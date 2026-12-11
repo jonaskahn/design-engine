@@ -18,7 +18,7 @@ Summarize the decisions in compact bullets under whichever labels are relevant:
 - Experience structure: sections, navigation, workspace, content flow, or task flow
 - Visual system: character, palette, theme strategy, type, imagery, controls, and density
 - Behavior: interaction, motion, device priority, responsive adaptation, and text direction or localization when in scope
-- Constraints: preserved elements, assets, placeholders, privacy treatment, accessibility target when set, and assumptions
+- Constraints: preserved elements, assets, placeholders, privacy treatment, accessibility target when set, and the defaults applied
 
 Tag each decision's origin inline — `[user]`, `[locked: source]`, `[reference: name]`, or `[default]` — so the reader can see what was chosen versus inferred. When a reference design is used, add one line naming it; its verification status belongs in Build Notes.
 
@@ -73,7 +73,7 @@ Only practical consequences useful outside the final prompt:
 - privacy-sensitive placeholders that must remain placeholders;
 - validation priorities;
 - reference verification status (verified against <URL> on <date>, or "stored tokens, unverified");
-- palette source, research URLs, contrast fixes, and "unconfirmed — review" when locked unattended (`palette.md` §4);
+- palette source, research URLs, the options shown and the pick, and contrast fixes (`palette.md` §4);
 - font licensing notes;
 - anti-slop patterns the user or a locked design chose deliberately;
 - platform profile defaults overridden, and what each override costs;

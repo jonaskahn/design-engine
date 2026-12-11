@@ -5,6 +5,7 @@ Catalog of decisions to draw from after the branch and core product facts are kn
 ## Contents
 
 - Core fact support
+- Scope and features
 - Grouping
 - Composition
 - Color system (`palette.md`)
@@ -21,6 +22,10 @@ Catalog of decisions to draw from after the branch and core product facts are kn
 ## Core fact support
 
 Ask for goals and audiences in free form. Offer examples only when the user needs choices, and do not force them when the real goal or audience is more specific.
+
+## Scope and features
+
+When the request doesn't say which screens or which features, never fill them in. Offer 2–4 scope options per `SKILL.md` → Questions, built from the request and the detected app: each names the screens or features it includes, one is recommended with a reason, and any option that adds a capability the product doesn't have says so. The user's pick becomes `[user]` in the direction.
 
 ## Grouping
 
@@ -73,7 +78,7 @@ Reconcile organization and density when they conflict. A dense card grid and a v
 
 ## Color system
 
-No fixed palette list. Follow `palette.md`: an existing palette is locked; otherwise research the context, derive one proposal, confirm, and lock it before the rest of the interview.
+No fixed palette list. Follow `palette.md`: an existing palette is locked; otherwise build 3–5 options from context, show quick-pick swatches and a small sample page per option, and lock the user's pick before the rest of the interview.
 
 ## Theme strategy
 
@@ -163,7 +168,7 @@ Device priority changes composition and interaction priorities; it never permits
 
 ## Accessibility target (gated)
 
-Ask only when the request signals a regulated, public-sector, or enterprise context; an EU consumer-facing product covered by the European Accessibility Act (e-commerce, banking, transport, e-books, communications); EU procurement; or a named standard. Otherwise state WCAG 2.2 AA as the assumption and move on.
+Ask only when the request signals a regulated, public-sector, or enterprise context; an EU consumer-facing product covered by the European Accessibility Act (e-commerce, banking, transport, e-books, communications); EU procurement; or a named standard. Otherwise state WCAG 2.2 AA as the `[default]` and move on.
 
 - Best-effort baseline
 - WCAG 2.2 AA (default when asked)
@@ -175,7 +180,7 @@ Reduced motion, focus visibility, and keyboard access are already mandated by th
 
 ## Localization and text direction (gated)
 
-Ask only when the request mentions multiple languages, markets, or regions; contains non-Latin content; or the codebase already has i18n infrastructure. Otherwise assume a single language, left-to-right, and layouts that tolerate longer strings without truncation.
+Ask only when the request mentions multiple languages, markets, or regions; contains non-Latin content; or the codebase already has i18n infrastructure. Otherwise state as `[default]`: a single language, left-to-right, and layouts that tolerate longer strings without truncation.
 
 ### Language scope
 

@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.4.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.4.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -70,7 +70,7 @@ No commands. Describe the job and the skill picks the mode. Every run starts by 
 
 ### Write a good request
 
-Cover four things. Anything missing is asked in one batch.
+Cover four things. Anything missing is asked in one batch. It never guesses what you want: when screens or features are unclear, you get 2–4 options to pick from. Every set of options comes with one marked as its recommendation, so you can answer in one word.
 
 - **What:** page, screen, app, or one component.
 - **Who and why:** audience and main action.
@@ -79,11 +79,11 @@ Cover four things. Anything missing is asked in one batch.
 
 ### New designs: pilot first
 
-With no existing design, it builds one or two pilot screens before writing anything down. These are real code when you asked for a build, or an HTML preview when the request was design-only. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
+With no existing design, it builds one or two pilot screens before writing anything down. When two directions fit, it asks whether you want to see both side by side or go with its recommendation. These are real code when you asked for a build, or an HTML preview when the request was design-only. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
 
 ### What it asks
 
-- **Palette.** If one exists, it's locked. If not, it's researched from your brand, competitors and market (built-in rules when offline). You get one proposal, and you see it on the pilot screens.
+- **Palette.** If one exists, it's locked. If not, or when you ask to change it, you get 3–5 options fitted to your app: adapted from real products with the same logic, plus built-in ones. Each comes as a swatch strip and a small sample page, and you pick or mix.
 - **Reference.** 2–3 design languages from the 45 built in. On native targets the platform's own system is the default.
 - **Theme, layout, density, type.** Only what your request leaves open and what changes the result.
 
@@ -106,7 +106,7 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 
 ### Unattended runs
 
-On a schedule, or with no one answering, it asks nothing. It takes the most reasonable option, builds the pilot without waiting, and lists every assumption in Build Notes, with the palette and the library marked "unconfirmed — review".
+On a schedule, or with no one answering, it builds nothing on an open decision. It prepares the options (with palette samples and pilot directions) and stops with them as questions. Work whose decisions are already settled, such as a screen on a confirmed library, continues.
 
 ## Output
 

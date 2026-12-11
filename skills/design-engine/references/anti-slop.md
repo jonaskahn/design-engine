@@ -111,7 +111,7 @@ Run it after the direction is defined and before the handoff. Repeat until it pa
 2. Count catalog-default decisions that match a tell.
    - 0: pass.
    - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason.
-   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design. Unattended (`SKILL.md` → Questions): pick the reference that best fits the routed core and audience, apply it, and record the choice and the reason in Build Notes.
+   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design. Unattended (`SKILL.md` → Questions): deliver the reference offer as the open question and stop.
 3. **Wave test.** Check the direction against all three waves in Generations. Two or more traits from one wave mean the direction has slid into that wave; replace them with subject-grounded choices.
 4. **Silhouette test.** Describe the page as a block outline. If the outline could belong to any product in the category, change one structural decision: section order, grid, or hero composition.
 5. **Distinctiveness.** Name at least two choices that only make sense for this product or audience, and one deliberate risk: a choice a safe default would not make, with its justification.

@@ -15,15 +15,16 @@ Rules for every file:
 ```markdown
 ---
 name: color-palette
-status: confirmed <date> | unconfirmed — review
+status: confirmed <date>
 source: <file:line of the theme / tokens in code, or "none">
 ---
 
 # Color palette
 
-Source: <existing file:line · confirmed by user on <date> · derived, unconfirmed>
-Hue origin: <one line: where each hue came from — the subject's world, the brand's marks, research>
+Source: <existing file:line · picked by user on <date>, option <n> from <source>>
+Hue origin: <one line: where each hue came from — the subject's world, the brand's marks, a same-logic product>
 Research: <URLs, or "none — built-in derivation">
+Options shown: <n: one-line origin each; the pick marked>
 
 ## Roles
 
@@ -40,6 +41,10 @@ Research: <URLs, or "none — built-in derivation">
 
 ## Derived roles
 <roles added after the lock, each labeled *derived* with the token it came from>
+
+## History
+| date | scope | previous values | reason |
+|---|---|---|---|
 ```
 
 ### typography.md

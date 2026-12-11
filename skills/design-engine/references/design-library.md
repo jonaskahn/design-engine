@@ -54,7 +54,8 @@ Mark each item *documented* (✓), *code only*, or *missing*. With no DESIGN.md,
 
 | found | state | what happens |
 |---|---|---|
-| DESIGN.md with status `confirmed` or `unconfirmed — review` | **confirmed library** | everything in it is locked; no pilot, no reference offer, no palette proposal |
+| DESIGN.md with status `confirmed` | **confirmed library** | everything in it is locked; no pilot, no reference offer, no palette options |
+| DESIGN.md with status `unconfirmed — review` (written unattended before 2.4.1) | **unconfirmed library** | locked for reading; before building on it, show its direction and palette and ask one confirmation question, then set `confirmed <date>` |
 | design in code, no DESIGN.md or library | **code-only design** | lock it per `existing-design.md`; backfill per §5 when the run writes files |
 | DESIGN.md status `draft`, or pilot previews without DESIGN.md | **pilot pending** | resume at §4 with the recorded direction |
 | nothing | **new design** | the full `build-new` workflow, with a pilot (§4) |
@@ -74,7 +75,7 @@ Read only what the task touches. Each extra file costs the user time and context
 
 - Library files are locked like DESIGN.md (`existing-design.md` → Locking rules). Values come from DESIGN.md tokens. Behavior, states, and usage come from the component file.
 - **Reuse before create.** A variant of an existing component (a new size, an icon-only form) is added to that component's file, with a new `components` key in DESIGN.md when it needs its own tokens. It is not a new component.
-- **Code is the truth for what ships, and DESIGN.md is the truth for token values.** When a component file disagrees with its code (a state exists in code but not in the file, or the source path moved), update the file to match the code and list the drift in Build Notes. When code uses a value that differs from DESIGN.md's token, that is a token conflict. Ask one question; unattended, keep DESIGN.md's value for new work and list the conflict.
+- **Code is the truth for what ships, and DESIGN.md is the truth for token values.** When a component file disagrees with its code (a state exists in code but not in the file, or the source path moved), update the file to match the code and list the drift in Build Notes. When code uses a value that differs from DESIGN.md's token, that is a token conflict. Ask one question; unattended, list it as an open question and leave the parts that use that token unbuilt.
 - A screen built from library components inherits their motion rows. The screen's Motion Map adds only its own moments.
 
 ## 4. Pilot screens (new design only)
@@ -89,6 +90,8 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 
 **Which screens:** one by default. Pick the screen that carries the most design decisions: the primary-action screen (the main dashboard view, the landing page through its first sections, a mobile app's main list). Add a second screen only when the product has a screen of a different task mode (`motion.md` §1) that would test the system differently, such as an operating table plus an onboarding moment, or a browsing catalog plus a reading view. Never more than two.
 
+**Two directions.** When the direction is still open between real alternatives (two references fit equally well, or the intent allows two registers), ask before building: "See two directions side by side, or go with the recommended one (<name>, because <reason>)?" Two directions means the same pilot screen built twice, each with its own reference, palette option, and type; the user picks one or mixes them, and the pilot continues with the pick. The recommended path is one pilot as usual. Skip the question when the direction is already settled.
+
 **What the pilot shows:**
 - the real structure, platform chrome, and navigation, using the components the direction calls for;
 - the locked palette and type; both themes when both ship (a toggle, or the two side by side);
@@ -99,13 +102,13 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 **The pilot response** (instead of the full handoff):
 1. the pilot itself: files written, plus screenshots when tools allow (light and dark, compact and expanded);
 2. a 3–5 line direction summary with origin tags (`output-contract.md` §1);
-3. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm, adjust (the user types what to change), and a different direction.
+3. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change), and a different direction.
 
 **Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to `SKILL.md` step 4 with the decisions that still stand.
 
 **Confirm** → write the library (§5), then give the handoff (`output-contract.md`), then continue the build when one was asked for.
 
-**Unattended:** build the pilot, do not wait for an answer, write the library with status `unconfirmed — review`, and continue.
+**Unattended:** build no pilot while a decision is open; deliver the open decisions per `SKILL.md` → Questions and stop. When every slot is already settled, build the pilot, write only the pilot and a `draft` DESIGN.md, and stop at the confirmation question. The library is written only on the user's confirmation.
 
 Before confirmation, the only writes are the pilot's own files (code or previews) and, when files are writable, a DESIGN.md with status `draft` that holds the direction's tokens, so a later session can resume the pilot. No library file is written until the user confirms.
 
@@ -124,7 +127,7 @@ Before confirmation, the only writes are the pilot's own files (code or previews
 Writing is part of a build or fix, so it needs no extra question. A design-only run with no confirmed pilot writes only on confirmation, as §4 says. When files are not writable (a chat with no project), the handoff carries the DESIGN.md block, and the library files go in the response only when the user asks for them.
 
 **Status values:**
-- DESIGN.md: `draft` (pilot pending) · `confirmed <date>` · `unconfirmed — review` (written unattended)
+- DESIGN.md: `draft` (pilot pending) · `confirmed <date>`. `unconfirmed — review` appears only in libraries written unattended before 2.4.1 (see §1).
 - screens: `planned` · `designed` (preview only) · `built` · `verified`
 - components: `designed` · `built` · `verified`
 
@@ -142,8 +145,8 @@ Writing is part of a build or fix, so it needs no extra question. A design-only 
 "Continue", "next screen", "pick up where we left off", and "add the X screen" all start with §1. Then:
 
 - **pilot pending** → resume at §4 with the recorded direction;
-- a named screen → its row in the Screens index. `planned` means design and build it as `fix-part` scoped to that screen. `built` means finish or change it as `fix-part`.
-- no screen named → offer the `planned` screens from the index as options in one question; unattended, take the first one;
+- a named screen → its row in the Screens index. `planned` means design and build it as `fix-part` scoped to that screen; when what it holds is unclear, offer feature options first (`SKILL.md` → Questions). `built` means finish or change it as `fix-part`.
+- no screen named → offer the `planned` screens from the index as options in one question, marking as **Recommended** the one the others depend on (or the next in the primary flow); unattended, deliver that question and stop;
 - the request names nothing in the index → treat it as a new screen inside the confirmed design (`fix-part`, §2 "New screen").
 
-A screen continued this way uses the confirmed library throughout: no reference offer, no palette proposal, no pilot.
+A screen continued this way uses the confirmed library throughout: no reference offer, no palette options, no pilot.

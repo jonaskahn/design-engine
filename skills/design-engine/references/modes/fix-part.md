@@ -4,7 +4,7 @@ Use when the user wants to change, fix, restyle, or add one component, section, 
 
 ## 1. Scope the change
 
-From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing (fold it into the routing question when there is one).
+From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing, with the safest boundary marked **Recommended** (fold it into the routing question when there is one). When the goal or the content of the part is unclear (what a new screen holds, which features a new component carries), offer 2–4 options per `SKILL.md` → Questions before editing. A color change runs through `palette.md` §5.
 
 ## 2. Harvest and lock
 
@@ -14,7 +14,7 @@ If the codebase itself breaks its own system (three button radii, raw hex next t
 
 ## 3. Decide only what is open
 
-Ask only about decisions the existing design cannot answer (a new component type with no precedent, a state the system never defined). Read the platform profile for the target's native pattern and offer it as the default; read the experience core only for its *Required states* relevant to the part.
+Ask only about decisions the existing design cannot answer (a new component type with no precedent, a state the system never defined). Read the platform profile for the target's native pattern and offer it as the **Recommended** option; read the experience core only for its *Required states* relevant to the part.
 
 ## 4. Handoff
 

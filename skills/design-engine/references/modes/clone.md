@@ -44,7 +44,7 @@ Then ask the save question (section 5) in one line and, without waiting for the 
 
 ## 5. Offer to save it to the skill
 
-When the source is not already in the library, ask (once, non-blocking; skip when unattended): "Save this as a reference design `<slug>` in design-engine so it can be offered next time?"
+When the source is not already in the library, ask (once, non-blocking, recommended answer: yes; skip when unattended): "Save this as a reference design `<slug>` in design-engine so it can be offered next time?"
 
 If the user agrees:
 1. Write `references/brands/<slug>.md` in the same format as the other brand files (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap), plus a `Provenance:` line — source URL or image name, extraction date, method (computed styles / screenshot quantization), confidence.

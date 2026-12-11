@@ -36,7 +36,7 @@ Record each value with its source `file:line` (or URL, or attachment name). When
 
 - Use exact values; never "close to".
 - Derive a missing role from the locked set (a dark neutral from the brand hue, for example) and label it *derived*.
-- A gap the locked set cannot settle becomes one question, not an invention.
+- A gap the locked set cannot settle becomes one question with a **Recommended** answer, not an invention.
 - A conflict with the locked design follows the precedence order in `SKILL.md`: an explicit instruction is applied and stated once, and a request that only implies a conflict becomes one question.
 - Skip every interview question the locked design already answers, and state it as "locked from <source>".
 

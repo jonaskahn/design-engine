@@ -19,12 +19,12 @@ In `build-new`, read it when page structure is open: no locked layout, and the u
 
 ## Choosing an archetype
 
-Models pick their favorite layout every time; a model can't roll its own dice. So separate *proposing* from *picking*:
+Models pick their favorite layout every time, so the model proposes and the user picks:
 
 1. **Propose.** From the branch file, shortlist 2–4 archetypes whose *use when* fits the real content and conversion goal. Drop any whose prerequisite is missing (no product photography → no cinematic storytelling; no release history → no changelog-as-homepage).
 2. **Pick.**
    - User present: offer the shortlist as options with one line each, and recommend one with a reason.
-   - Unattended: pick by an outside seed, not by preference. Take the brief's product or project name, sum its character codes, and use the remainder after dividing by the shortlist length as a 0-based index. If a script can run, compute it; otherwise do the arithmetic. Record the seed and result in Build Notes.
+   - Unattended: deliver the shortlist as the open question (`SKILL.md` → Questions) and stop. Never pick by preference.
 3. **Bend it.** An archetype is a skeleton, not a template. Change at least one thing for this subject (section order, grid, the hero's artifact), and record that change as one of the two distinctive choices the slop check requires.
 
 Archetypes can combine when they don't fight: product-as-hero + document-style body works, cinematic storytelling + bento doesn't. Use one primary archetype per page.

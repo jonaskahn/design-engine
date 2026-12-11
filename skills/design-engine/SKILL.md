@@ -1,9 +1,9 @@
 ---
 name: design-engine
-description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, and a design library (a DESIGN.md that points to per-foundation, per-component, and per-screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Detects and reuses an existing design first, shows pilot screens before writing a new one, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, extract, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
+description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, and a design library (a DESIGN.md that points to per-foundation, per-component, and per-screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Detects and reuses an existing design first, never assumes intent (offers options when the request is unclear and lets the user pick palettes from context-fitted samples), shows pilot screens before writing a new one, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, extract, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Design Engine
@@ -20,10 +20,19 @@ Every rule in the references is a default with a reason. When the user, a locked
 
 ## Questions
 
-- Ask only for missing decisions that change the result. Never run a fixed questionnaire.
-- Never ask what the request, an attachment, the codebase, the locked design, or the platform profile already answers. State nonessential assumptions instead.
-- Batch: one routing question at most (mode, platform, branch together), then 3–6 related decisions per interview turn.
-- **Unattended** (scheduled run, or no answer coming): ask nothing. Take the most reasonable reading, apply each file's unattended rule (layout seed in `layouts/index.md`, palette lock in `palette.md`, reference pick in `anti-slop.md`, pilot and library status in `design-library.md`), and record every assumption in Build Notes.
+Nothing is built on a guess. Every decision is one of two kinds:
+
+- **Intent**: what the user wants. Which screens, which features and content they hold, who it is for, which part to change and how far the change reaches, which direction among real alternatives, which palette. Intent is never assumed. When the request, an attachment, the codebase, or the library settles it, use it and tag where it came from. When nothing settles it, offer options (below) before building anything.
+- **Craft defaults**: how to do it well. Spacing, focus rings, state coverage, motion levels, platform conventions, the accessibility floor. These are the skill's job: apply them, tag them `[default]`, and don't ask.
+
+**Options when intent is unclear.** Offer 2–4 concrete options built from the request and the detected app, never from a fixed list. Each option is one line naming what the user would get (the screens, the features, or the visible direction). Mark one recommended, with a reason tied to the context. Free text always overrides. An option that adds a capability the product doesn't have yet says so ("adds: usage meter, new feature"). Example for "add a billing screen" in a SaaS app: (1) plan and invoices · (2) payment methods and tax details · (3) both plus a usage meter. Recommended: 1, because the app has no payment flow yet.
+
+**Every option set carries a recommendation.** Whenever the skill proposes options (intent, scope, references, layouts, palettes, pilot directions, next screen, a fix's boundary), it marks one as **Recommended** with a one-line reason tied to this app's context, never "it depends". The user can accept it with one word; it is a default to take or reject, never a pick made for them. A yes/no question names the recommended answer too.
+
+- Ask only what changes the result. Never run a fixed questionnaire, and never ask what the request, an attachment, the codebase, the locked design, or the platform profile already answers.
+- Batch: one routing question at most (intent, mode, platform, branch together), then 3–6 related decisions per interview turn.
+- Every open intent decision is settled before the pilot or any build starts.
+- **Unattended** (scheduled run, or no answer coming): nothing is built on an open decision. Run detection, prepare the options for every open decision with their previews (palette samples per `palette.md` §3, pilot directions per `design-library.md` §4), deliver them in one response as the questions to answer, and stop. Work whose decisions are all settled (a confirmed library, a fully specified `fix-part`) continues, with the craft defaults it applied listed in Build Notes.
 
 ## Step 0 — Detect, then mode, platform, branch
 
@@ -40,6 +49,8 @@ Settle the rest from the request when possible; otherwise in the single routing 
 `continue` ("continue", "next screen", "add the billing screen") is not a mode of its own. It resolves to one of the three modes from the library's Screens index, per `design-library.md` §6.
 
 A motion-only request on an existing interface ("add transitions", "make it smoother") is `fix-part` scoped to motion: harvest existing motion, then follow [references/motion.md](references/motion.md).
+
+A color-only request on an existing interface ("change the colors", "I don't like the blue", "make it warmer", "new accent") is `fix-part` scoped to color: follow [references/palette.md](references/palette.md) §5.
 
 **Platform targets** (one or more). Read one profile per target. A multi-platform app shares only the brand layer ([references/platforms/cross-platform.md](references/platforms/cross-platform.md)).
 
@@ -59,16 +70,16 @@ Each profile has a `Verified as of` date. With web tools and a date older than ~
 
 ## Workflow (`build-new`)
 
-1. **Retain** every decision already in the request.
+1. **Retain** every decision already in the request. When the intent is unclear (which screens, which features), offer options per [Questions](#questions) in the routing question.
 2. **Detect** per Step 0. A confirmed library or a found design is *locked*: extend it, never replace it. Load only the library files the task needs (`design-library.md` §2). A confirmed library already answers steps 4–6, so skip them unless the redesign overlay reopens a slot.
 3. **Route** to one core (Composition rule) plus the Step 0 profiles. Collect only the missing *Required context*. On a web core with open page structure, read [references/layouts/index.md](references/layouts/index.md) and the branch layout file, and pick one archetype by its procedure.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. If a design slot (type, shape, components; color goes to step 6) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 references for the open slots only, compatible with what is locked. On a native target the platform's own system is one of them and the recommended default. Going custom is valid.
 5. **Lock in.** For a chosen reference, read `references/brands/<slug>.md` and run the lock-in procedure in `design-references.md`.
-6. **Palette** per [references/palette.md](references/palette.md): follow and lock an existing palette; otherwise research the context on the web, fall back to built-in derivation, confirm one proposal with the user, lock it, and record it in DESIGN.md.
+6. **Palette** per [references/palette.md](references/palette.md): follow and lock an existing palette; otherwise build 3–5 options from context (adapted from same-logic products on the web, plus built-in derivation), show each as quick-pick swatches and a small sample page, let the user pick, lock the pick, and record it in DESIGN.md.
 7. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core and profile, per Questions. Accept option numbers, labels, or free text.
 8. **Motion.** Per [references/motion.md](references/motion.md): give each screen a motion profile, pick transitions by state relationship, inherit native motion before tuning. Deliver a Motion Map; never ask the user to design motion from scratch.
 9. **Slop check** per [references/anti-slop.md](references/anti-slop.md).
-10. **Pilot** (new design or redesign only) per `design-library.md` §4: build 1–2 pilot screens (real code when building, an HTML preview when design-only), show them, and ask one confirmation question. Adjust and re-show until the user confirms.
+10. **Pilot** (new design or redesign only) per `design-library.md` §4. When the direction is still open between real alternatives, first ask whether to see two directions side by side or go with the recommended one. Build 1–2 pilot screens (real code when building, an HTML preview when design-only), show them, and ask one confirmation question. Adjust and re-show until the user confirms.
 11. **Library and handoff.** On confirmation, write DESIGN.md and the library (`design-library.md` §5), then give the handoff per [references/output-contract.md](references/output-contract.md) in one response.
 12. **Build** the rest only when asked to build or implement ([Completion](#completion)).
 13. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md), including the library sync check.
@@ -115,8 +126,8 @@ One core, one profile per target, and at most one of: a variant (with its host c
 
 - Mirror the user's language. Use concrete interface terms, not mood labels. Bilingual only when asked or clearly useful.
 - The option catalog is decision support, not a checklist: options combine, free text overrides, irrelevant ones are skipped.
-- Asked for a recommendation: give one coherent combination and its tradeoff in a line.
-- No final prompt while a high-impact decision is open (unattended: assume and record it).
+- Every question with options marks one **Recommended** (see [Questions](#questions)). Asked for a recommendation outright: give one coherent combination and its tradeoff in a line.
+- No pilot, final prompt, or build while an intent decision is open (unattended: deliver the options and stop).
 
 ## Baselines
 

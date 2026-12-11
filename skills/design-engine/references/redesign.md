@@ -19,7 +19,7 @@ If the user supplied a URL, screenshot, design file, or codebase, inspect it bef
 - clarity, conversion, responsiveness, consistency, and accessibility problems;
 - technical or content constraints visible in the source.
 
-If no source is available, request one when visual fidelity or preservation matters. Continue with explicitly labeled assumptions if the user cannot provide it.
+If no source is available, request one when visual fidelity or preservation matters. If the user cannot provide it, offer options for what to preserve, one marked **Recommended**, and continue only on their answer.
 
 ## Required context
 
