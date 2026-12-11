@@ -5,11 +5,39 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a `DESIGN.md`. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.3.2-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.3.3-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
 </div>
+
+<p align="center">
+  <a href="assets/demo/web-01-marketing-tidemark.png"><img src="assets/demo/thumbs/web-01-marketing-tidemark.jpg" width="32%" alt="Tidemark, marketing site"></a>
+  <a href="assets/demo/web-02-dashboard-brewline.png"><img src="assets/demo/thumbs/web-02-dashboard-brewline.jpg" width="32%" alt="Brewline, dashboard"></a>
+  <a href="assets/demo/web-03-ecommerce-remnant.png"><img src="assets/demo/thumbs/web-03-ecommerce-remnant.jpg" width="32%" alt="Remnant, marketplace"></a>
+  <br><sub><b>Web</b> · Tidemark tide planner · Brewline fermentation dashboard · Remnant fabric marketplace</sub>
+</p>
+
+<p align="center">
+  <a href="assets/demo/desktop-01-macos-margin.png"><img src="assets/demo/thumbs/desktop-01-macos-margin.jpg" width="32%" alt="Margin, macOS 27"></a>
+  <a href="assets/demo/desktop-02-windows-stagehand.png"><img src="assets/demo/thumbs/desktop-02-windows-stagehand.jpg" width="32%" alt="Stagehand, Windows 11"></a>
+  <a href="assets/demo/desktop-03-pair-mise.png"><img src="assets/demo/thumbs/desktop-03-pair-mise.jpg" width="32%" alt="Mise, macOS and Windows"></a>
+  <br><sub><b>Desktop</b> · Margin on macOS 27 Liquid Glass · Stagehand on WinUI 3 and Mica · Mise with native chrome on each OS</sub>
+</p>
+
+<p align="center">
+  <a href="assets/demo/mobile-01-ios-fjord.png"><img src="assets/demo/thumbs/mobile-01-ios-fjord.jpg" width="32%" alt="Fjord Rail, iOS 27"></a>
+  <a href="assets/demo/mobile-02-android-pantry.png"><img src="assets/demo/thumbs/mobile-02-android-pantry.jpg" width="32%" alt="Pantry, Material 3 Expressive"></a>
+  <a href="assets/demo/mobile-03-pair-chorus.png"><img src="assets/demo/thumbs/mobile-03-pair-chorus.jpg" width="32%" alt="Chorus, iOS and Android"></a>
+  <br><sub><b>Mobile</b> · Fjord Rail on iOS 27 · Pantry on Material 3 Expressive · Chorus on iOS and Android</sub>
+</p>
+
+<details>
+<summary><sub>About these demos</sub></summary>
+
+Nine fictional products, one per case, designed with the `design-engine` skill on Claude Sonnet 5.5 and rendered at 2x from HTML. Each uses its platform's native chrome and navigation. Data is sample data. Mobile mockups sit in iPhone (402 × 874 pt) and Pixel (412 × 915 dp) frames with content inside the safe zones. Icons are Lucide, Material Symbols and Fluent UI System Icons. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass effects are CSS imitations. Click an image for full size.
+
+</details>
 
 ## Install
 
@@ -83,33 +111,6 @@ On a schedule, or with no one answering, it asks nothing. It takes the most reas
 | Final Prompt | a self-contained prompt for any design or coding agent, with an Avoid list |
 | `DESIGN.md` | Google Labs DESIGN.md spec: tokens, palette source, Motion section |
 | Build Notes | assets to supply, risks, overrides and their cost, verification plan |
-
-## Demo
-
-Nine designs made with Design Engine running on Claude Sonnet 5.5, one per case. Each is a different fictional product on its own platform, using that platform's native chrome and navigation. Data in the images is sample data. Mobile mockups sit inside iPhone (402 × 874 pt) and Pixel (412 × 915 dp) frames, with content kept inside the safe zones.
-
-### Web
-
-| marketing | web app | e-commerce |
-|---|---|---|
-| ![Tidemark, marketing site](assets/demo/web-01-marketing-tidemark.png) | ![Brewline, dashboard](assets/demo/web-02-dashboard-brewline.png) | ![Remnant, marketplace](assets/demo/web-03-ecommerce-remnant.png) |
-| **Tidemark**: tide and passage planner | **Brewline**: fermentation tracking | **Remnant**: fabric-remnant marketplace |
-
-### Desktop
-
-| macOS | Windows | macOS + Windows |
-|---|---|---|
-| ![Margin, macOS 27](assets/demo/desktop-01-macos-margin.png) | ![Stagehand, Windows 11](assets/demo/desktop-02-windows-stagehand.png) | ![Mise, macOS and Windows](assets/demo/desktop-03-pair-mise.png) |
-| **Margin**: research reader, Liquid Glass | **Stagehand**: live-show cue list, WinUI 3 and Mica | **Mise**: one app, native chrome on each OS |
-
-### Mobile
-
-| iOS | Android | iOS + Android |
-|---|---|---|
-| ![Fjord Rail, iOS 27](assets/demo/mobile-01-ios-fjord.png) | ![Pantry, Material 3 Expressive](assets/demo/mobile-02-android-pantry.png) | ![Chorus, iOS and Android](assets/demo/mobile-03-pair-chorus.png) |
-| **Fjord Rail**: train tickets, Liquid Glass | **Pantry**: household inventory, Material 3 Expressive | **Chorus**: birdsong player on both platforms |
-
-Designed with Claude Sonnet 5.5 and the `design-engine` skill, then rendered at 2x from HTML. Icons are Lucide, Material Symbols and Fluent UI System Icons. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. The glass effects are CSS imitations.
 
 ## Layout
 

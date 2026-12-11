@@ -3,7 +3,7 @@ name: design-engine
 description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, a DESIGN.md, and build notes. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Preserves existing designs, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, or extract an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.3.2"
+  version: "2.3.3"
 ---
 
 # Design Engine
