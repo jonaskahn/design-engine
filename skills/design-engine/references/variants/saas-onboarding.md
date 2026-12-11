@@ -1,6 +1,6 @@
 # SaaS Onboarding and Empty States Variant
 
-Variant of application-ui (in-product) or marketing-website (when signup is the surface). Adds only what onboarding and empty states adds.
+Variant of application-ui, mobile-app, or desktop-app (in-product), or marketing-website (when signup is the surface). Adds only what onboarding and empty states adds.
 
 ## Required context
 

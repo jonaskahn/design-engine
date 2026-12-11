@@ -1,13 +1,14 @@
 # Mobile App Branch
 
-Use for native or hybrid mobile app screens.
+Use for native or hybrid mobile app screens. Always read the platform profile(s) too — `platforms/ios-ipados.md` and/or `platforms/android-m3e.md`; they settle navigation chrome, controls, materials, type, and motion. This branch covers what the profiles don't: the product's screens and flows.
 
 ## Required context
 
 Missing facts to collect:
 
 - the screen or flow being designed;
-- target platform: iOS, Android, or both;
+- target platform: iOS/iPadOS, Android, or both (and tablets/foldables);
+- framework, if decided (SwiftUI, UIKit, Compose, Flutter, React Native, Compose Multiplatform, MAUI…);
 - user role and primary task;
 - primary and secondary actions on the screen;
 - required data, entities, and states;
@@ -17,35 +18,36 @@ Missing facts to collect:
 
 ### Platform approach
 
-- Platform-native on each platform (current iOS Human Interface Guidelines and Material 3)
-- Shared design system with light platform adaptation
-- Fully custom brand experience on both platforms
+- Native on each platform (recommended): Liquid Glass on iOS/iPadOS, Material 3 Expressive on Android
+- Shared product layout, native chrome and controls per platform
+- One custom brand experience on both (state the cost: loses automatic glass, slider, dynamic color, and OS design updates)
 
 ### Navigation model
 
-- Bottom tab bar
-- Stack navigation with back gesture
-- Side drawer
-- Modal-heavy flow
-- Gesture-led navigation
+Defaults come from the profile (iOS floating tab bar / iPad sidebar-adaptable tabs; Android navigation bar → rail by window size class). Decide only what is product-specific:
+
+- Tab-based top level (3–5 destinations)
+- Single stack with a home screen
+- Hub with search as the main entry
+- Modal task flows on top of either
 
 ### Screen structure
 
 - Single scrollable screen
 - Segmented or tabbed screen
-- List-to-detail flow
+- List-to-detail (adapts to split view on iPad / list-detail pane on Android tablets)
 - Form-driven flow
 
-### Action placement
+### Primary action placement
 
-- Floating action button
-- Bottom action bar
-- Top toolbar actions
-- Inline actions within content
+- In the toolbar / top app bar
+- Bottom accessory or bottom app bar
+- FAB or FAB menu (Android only, one per screen)
+- Inline within content
 
 ### Sheets and modals
 
-- Bottom sheet for secondary actions
+- Sheet with detents for secondary tasks
 - Full-screen modal for focused tasks
 - Minimal modal use
 
@@ -59,7 +61,8 @@ Missing facts to collect:
 - End-of-pagination
 - Validation and error
 - Destructive-action confirmation
+- Resized window / split view (iPhone apps are resizable on iOS 27; Android multi-window)
 
 ## Emphasis
 
-Account for thumb reach, safe areas, minimum touch target size (44pt iOS / 48dp Android), and dynamic type support.
+Thumb reach, safe areas and insets (edge-to-edge), minimum targets (44 pt iOS / 48 dp Android), text scaling, and the OS accessibility settings listed in each profile.

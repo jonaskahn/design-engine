@@ -1,6 +1,6 @@
 # Community and Social Platform Variant
 
-Variant of application-ui. Adds only what a feed-and-community surface adds.
+Variant of application-ui or mobile-app. Adds only what a feed-and-community surface adds.
 
 ## Required context
 

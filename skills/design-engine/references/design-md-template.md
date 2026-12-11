@@ -1,6 +1,8 @@
 # DESIGN.md Template
 
-Skeleton for the handoff's DESIGN.md section, following the Google Labs DESIGN.md spec (`version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
+Skeleton for the handoff's DESIGN.md section, following the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
+
+When the CLI is available, validate with `npx @google/design.md spec --rules-only` and export a W3C Design Tokens (DTCG 2025.10) file with `npx @google/design.md export --format dtcg` when another tool needs `tokens.json`. For native targets, add a short per-platform mapping under Colors and Typography (for example `accent` → iOS app tint, M3 seed, WinUI accent override, `--accent-bg-color`, Kirigami highlight) instead of inventing per-platform tokens.
 
 ## Rules
 

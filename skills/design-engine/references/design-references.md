@@ -8,6 +8,8 @@ Offer 2–3 references whose best-fit types include the routed core. For each, g
 
 If no entry lists the routed core (email-template is the usual case), say so, then offer 2–3 whose register suits the surface and name that as the reason.
 
+On a native platform target, the platform's own system is always one of the offers and the recommended default: `apple` (iOS, iPadOS, macOS), `material-3` (Android), `microsoft-fluent-2` (Windows), `adwaita` (GNOME), `breeze` (KDE). The other offers then cover only the brand layer (accent, illustration, voice) — see `platforms/cross-platform.md`.
+
 The user may decline references and go custom; that is a valid outcome.
 
 ## Reference index
@@ -57,6 +59,23 @@ The user may decline references and go custom; that is a valid outcome.
 | `gov-uk` | GOV.UK Design System | clear, plain, inclusive | application-ui, content-docs |
 | `the-verge` | The Verge | loud confident editorial | content-docs, marketing-website, personal-website |
 | `wise` | Wise | bright plainspoken fintech | marketing-website, application-ui, ecommerce |
+
+### Native platform systems
+
+| slug | name | character | best for |
+| --- | --- | --- | --- |
+| `apple` | Apple HIG (Liquid Glass) | restrained, physical, content-forward | mobile-app, desktop-app (macOS) |
+| `material-3` | Material 3 Expressive | tonal, springy, adaptive | mobile-app (Android) |
+| `microsoft-fluent-2` | Fluent 2 / WinUI 3 | calm productive Windows | desktop-app (Windows) |
+| `adwaita` | GNOME Adwaita | plain, adaptive, header-bar | desktop-app (GNOME) |
+| `breeze` | KDE Breeze / Kirigami | configurable, convergent | desktop-app (KDE) |
+
+### Saved references
+
+Designs extracted with `modes/clone.md` and saved by the user. Each row points to `brands/<slug>.md`, whose `Provenance:` line records source, date, method, and confidence.
+
+| slug | name | character | best for |
+| --- | --- | --- | --- |
 
 ## Lock-in research procedure
 

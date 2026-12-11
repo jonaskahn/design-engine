@@ -12,10 +12,11 @@ Read only design-bearing files. Never open `.env`, credentials, or secrets.
 4. CSS custom properties on `:root` and a dark-theme counterpart.
 5. Component-library themes: MUI `createTheme`, Chakra, Mantine, shadcn `components.json` with `globals.css`.
 6. Fonts that actually load: `@font-face`, `next/font`, `<link>` tags.
-7. Brand assets: logos, brand-guideline PDFs, attached screenshots or Figma exports.
-8. A live URL, when given.
+7. Native resources: Xcode asset catalogs and Color sets, SwiftUI `Color`/`Font` extensions; Android `colors.xml`, `themes.xml`, Compose `Theme.kt` / `ColorScheme`; WinUI/XAML `ResourceDictionary` and `ThemeDictionaries`; GTK CSS and `style.css` overrides; Kirigami/QML theme usage and Qt style sheets; Flutter `ThemeData`.
+8. Brand assets: logos, brand-guideline PDFs, attached screenshots or Figma exports.
+9. A live URL, when given.
 
-Untouched framework default palettes (stock shadcn, Tailwind indigo) are not a design; treat them as unset.
+Untouched framework default palettes (stock shadcn, Tailwind indigo, the Flutter/Compose template purple) are not a design; treat them as unset. Platform system colors and styles used as-is (iOS semantic colors, M3 dynamic color, WinUI theme resources, Adwaita accent) are a design choice: lock them as "platform default".
 
 ## Extract a locked inventory
 

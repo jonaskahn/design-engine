@@ -186,6 +186,12 @@ Specify where motion gives orientation, feedback, or storytelling. Decorative an
 - Equally strong on desktop and mobile
 - Custom device or platform priority
 
+For native apps, device priority is the set of platform targets from `SKILL.md` Step 0 (and tablets, foldables, or resizable windows within them). Ask only which target leads when the targets would pull the layout in different directions.
+
+## Platform deviation
+
+Ask only when the request hints at it ("make it look the same everywhere", "our own style"): follow each platform's native design, share a layout with native chrome, or one custom brand shell. Recommend native per platform and state the cost of the others once (see `platforms/cross-platform.md`).
+
 Device priority changes composition and interaction priorities; it never permits a broken secondary layout.
 
 ## Accessibility target (gated)

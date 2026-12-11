@@ -49,11 +49,20 @@ A tell is a default nobody chose. Models regress to the median of their training
 **Email**
 - a full-bleed gradient hero image that carries the critical copy
 
+**Native platforms** (full lists live in each `platforms/<profile>.md` under "Platform tells")
+- fake glass — blur plus a white hairline border — on any non-Apple target, or hand-painted glass on Apple where system bars would supply the real material
+- glass on Apple content layers (cards, list rows); glass stacked on glass
+- idiom leakage between platforms: FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME
+- hard-coded colors that ignore the system accent, dynamic color, or the user's color scheme
+- custom title bars or window chrome that break caption buttons, Snap Layouts, tiling, or full screen
+- web fonts (Inter, Roboto) replacing the platform's system face in a native app
+- one radius for every platform instead of each platform's shape scale
+
 ## The slop check
 
 Run it after the direction is defined and before the handoff. Repeat until it passes.
 
-1. List every visual decision in the direction and tag its origin: user, locked, reference, or catalog default.
+1. List every visual decision in the direction and tag its origin: user, locked, platform, reference, or catalog default. A decision taken from the active platform profile is not a tell, even if it resembles one in the generic catalog (capsule buttons on iOS, tonal surfaces on Android).
 2. Count catalog-default decisions that match a tell.
    - 0: pass.
    - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason.
@@ -63,6 +72,6 @@ Run it after the direction is defined and before the handoff. Repeat until it pa
 
 ## Where the result goes
 
-- The Final Prompt gets an **Avoid** list naming the tells that were not chosen, taken from the categories most relevant to this surface (12 items at most). A vague "avoid a generic AI look" does not count; name the patterns.
+- The Final Prompt gets an **Avoid** list naming the tells that were not chosen, taken from the categories most relevant to this surface and from the active platform profile's tells (12 items at most). A vague "avoid a generic AI look" does not count; name the patterns.
 - The DESIGN.md `Do's and Don'ts` section carries the same list.
 - Build Notes records each tell the user, a locked design, or the chosen reference design chose deliberately.

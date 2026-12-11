@@ -1,6 +1,6 @@
 # Booking and Reservation Variant
 
-Variant of marketing-website or application-ui (standalone page vs flow inside a product). Adds only what booking adds.
+Variant of marketing-website, application-ui, or mobile-app (standalone page, flow inside a web product, or native app flow). Adds only what booking adds.
 
 ## Required context
 

@@ -1,0 +1,46 @@
+# macOS profile
+
+Verified as of: 2026-12-11 · Current: macOS 27 (shipped 2026-09-14; Apple Silicon only), Liquid Glass. macOS 26 Tahoe introduced the material on the Mac.
+Official sources: https://developer.apple.com/design/human-interface-guidelines/ · https://developer.apple.com/videos/play/wwdc2025/310/ (AppKit with the new design) · https://developer.apple.com/videos/play/wwdc2026/269/
+
+Facts marked *(press)* come from secondary reporting; re-verify before encoding numbers.
+
+## Default and when to deviate
+
+Default: standard window, `NSToolbar` / SwiftUI toolbar, `NavigationSplitView` sidebar, inspectors, a full menu bar with keyboard shortcuts, standard controls. The system supplies glass, the transparency slider, window corners, and accessibility adaptation.
+
+Deviate for immersive or creative tools that want a custom canvas shell — keep the menu bar, standard traffic lights, full-screen and tiling behavior regardless.
+
+## What changed recently
+
+- **Tahoe (26):** control sizes mini / small / medium / large / **extra large**; mini–medium keep rounded rectangles, large and extra large become capsules; controls slightly taller. `NSView.prefersCompactControlSizeMetrics` restores older density (inspectors, dense tools). `borderShape` overrides button shape; `tintProminence` / `NSTintProminence` set emphasis. Glass via `NSGlassEffectView` (`cornerRadius`, `tintColor`) and `NSGlassEffectContainerView`. Floating glass sidebars, transparent menu bar, window radius varies by style (toolbar windows larger). 26.1 added Clear / Tinted.
+- **27:** Liquid Glass slider in System Settings › Appearance; glass follows it automatically; interactive glass tuned for pointer. *(press)* All windows share one corner radius (value unconfirmed — 16 pt and 20 pt both reported; never hard-code it); sidebars are edge-to-edge again with colored sidebar icons; uniform toolbars; stronger active-window shadows; darkened glass edge and brighter highlights. Menu bars show a minimal icon set by default (`labelStyle(.titleAndIcon)` keeps one). Touch-Mac reports are speculation — don't design for touch.
+
+## Tokens
+
+- **Type:** SF Pro; system body 13 pt; use the macOS text styles / `NSFont.preferredFont(forTextStyle:)`; SF Mono for code.
+- **Color:** semantic `NSColor` (`labelColor`, `secondaryLabelColor`, `windowBackgroundColor`, `controlAccentColor`, `separatorColor`). Respect the user's accent and highlight color; brand accent only where the app tint is set.
+- **Shape:** concentric to the window; don't hard-code window or sidebar radii.
+- **Density:** pick control size per region (regular for main content, small/compact metrics for inspectors).
+
+## Structure
+
+Sidebar (source list) · content · optional inspector; toolbar with unified title; real menus (App, File, Edit, View, Window, Help) where every command has a menu item and standard shortcut; Settings window (⌘,); multiple windows and tabs; document-based apps use `NSDocument` / `DocumentGroup`; drag and drop; context menus; full keyboard navigation.
+
+## Accessibility settings to honor
+
+Reduce Transparency, Increase Contrast, Reduce Motion, text size in sidebar/apps settings, VoiceOver, Full Keyboard Access, Differentiate Without Color. Test glass at slider extremes and with Reduce Transparency / Increase Contrast.
+
+## Implementation
+
+- **SwiftUI / AppKit:** native. Mac Catalyst gets the system treatment too.
+- **Electron / Tauri:** window vibrancy plus web content — close in look, not behavior; keep native menus and traffic lights.
+- **Qt / Flutter / Avalonia / Compose Desktop:** imitation; keep native menu bar integration.
+
+## Verification tools
+
+Xcode Accessibility Inspector, XCUITest accessibility audit, snapshot tests at light/dark × glass states, keyboard-only pass, VoiceOver pass.
+
+## Platform tells (add to Avoid when not chosen)
+
+iOS-sized controls everywhere · bottom tab bar in a window · hamburger menu · commands with no menu item or shortcut · custom traffic lights or a custom title bar that breaks full-screen and tiling · hard-coded window radii · single-window app that should be document-based · web-style modal overlays instead of sheets · centered titles with no toolbar.

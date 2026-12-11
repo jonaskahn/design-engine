@@ -1,7 +1,7 @@
 {
   "name": "design-engine",
-  "description": "Adaptive design intake that turns a vague idea into one non-generic design direction, a reusable generation prompt, a DESIGN.md, and build notes. Honors an existing design, grounds choices in reference design languages, and bans generic AI-default styling by default.",
-  "version": "1.2.1",
+  "description": "Adaptive design guidance for web, mobile (iOS/iPadOS Liquid Glass, Material 3 Expressive) and desktop (macOS, WinUI 3, GNOME libadwaita, KDE Kirigami): build new, fix a part, or clone a page into one platform-correct direction, a reusable prompt, a DESIGN.md, and build notes, then verify every component and page. Honors an existing design and bans generic AI-default styling by default.",
+  "version": "2.0.0",
   "author": {
     "name": "jonaskahn",
     "url": "https://github.com/jonaskahn"

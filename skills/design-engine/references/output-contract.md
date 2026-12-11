@@ -1,6 +1,13 @@
 # Output Contract
 
-Use after the direction is sufficiently defined. Return exactly four top-level sections.
+Use after the direction is sufficiently defined. The shape depends on the mode from `SKILL.md` Step 0.
+
+| mode | sections |
+|---|---|
+| `build-new` | all four sections below, in one response |
+| `fix-part` | the scoped handoff (see "Fix-part handoff") |
+| `clone` | the extraction report from `modes/clone.md`, the save question, then the handoff for whatever the user is building with it |
+
 
 ## 1. Selected UI Direction
 
@@ -42,6 +49,8 @@ Write directly: one direction, visible consequences instead of adjectives, no in
 - For a visual exploration tool, emphasize composition, states, content hierarchy, and visual language; do not imply production code.
 - For a coding agent with a codebase, require reuse of the existing stack, components, tokens, and conventions unless the user authorized replacement.
 - Do not add framework-specific instructions unless the framework is known.
+- For a native platform target, name the platform, its current version, and the toolkit; state which profile defaults apply (system bars, materials, type ramp, accessibility settings) and which were deliberately overridden.
+- For several platform targets, write one shared brand section and one short section per platform.
 
 ## 3. DESIGN.md
 
@@ -62,15 +71,27 @@ Only practical consequences useful outside the final prompt:
 - validation priorities;
 - reference verification status (verified against <URL> on <date>, or "stored tokens, unverified");
 - font licensing notes;
-- anti-slop patterns the user or a locked design chose deliberately.
+- anti-slop patterns the user or a locked design chose deliberately;
+- platform profile defaults overridden, and what each override costs;
+- framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`;
+- verification plan or results: which checklist rows and verification steps ran, and what needs a device or person.
 
 Do not repeat the selected direction or restate the full prompt. If no extra note is useful, write `No additional build notes.`
+
+## Fix-part handoff
+
+Return, in one response:
+
+1. **Change Summary** — the part, the problem, what changes and what stays untouched; locked values reused with their sources.
+2. **Final Prompt** — scoped to the part, in a fenced text block: task, files and components to reuse, states to cover, platform conventions, acceptance criteria, Avoid list.
+3. **DESIGN.md** — the merged update only when tokens were added or changed; otherwise the line `No token changes.`
+4. **Build Notes** — as above, plus inconsistencies found in the existing design that were left alone.
 
 ## Final quality check
 
 Before responding, verify:
 
-- all four sections are present, with Build Notes last — DESIGN.md was not the last thing said;
+- all sections for the mode are present, with Build Notes last — DESIGN.md was not the last thing said;
 - the four sections agree with each other;
 - DESIGN.md tokens match the Final Prompt values exactly;
 - the slop check passed and item 9 names specific patterns;

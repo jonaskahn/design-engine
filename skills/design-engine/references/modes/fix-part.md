@@ -1,0 +1,32 @@
+# Mode: fix-part
+
+Use when the user wants to change, fix, restyle, or add one component, section, or screen inside an interface that already exists. The goal is a change that looks like it was always there — not a mini redesign.
+
+## 1. Scope the change
+
+From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing.
+
+## 2. Harvest and lock
+
+Run `existing-design.md` discovery, scoped to what the target touches: its tokens, the components it uses or sits next to, and the platform conventions the codebase already follows. On native platforms also read the platform's resource files (asset catalogs and `Color` sets, `colors.xml` / `Theme.kt`, XAML `ResourceDictionary`, GTK CSS, Kirigami Theme usage). Everything found is locked.
+
+If the codebase itself breaks its own system (three button radii, raw hex next to tokens), do not silently "fix" the rest. Use the locked majority for your change and list the inconsistencies in Build Notes as optional follow-ups.
+
+## 3. Decide only what is open
+
+Ask only about decisions the existing design cannot answer (a new component type with no precedent, a state the system never defined). Read the platform profile for the target's native pattern and offer it as the default; read the experience core only for its *Required states* relevant to the part.
+
+## 4. Handoff
+
+Use the scoped handoff in `output-contract.md` (fix-part). The Final Prompt covers only the part, names the files and components to reuse, and states what must stay unchanged.
+
+## 5. Build and verify
+
+When asked to build or fix:
+- change only what the scope covers; reuse existing components and tokens; add a token only when no existing one fits, and record it;
+- run the component checklist for every component touched, including states the original lacked if they are needed for the change to work (for example a loading state on a button you made async);
+- run the relevant parts of `verification.md` on the containing page or screen, and compare before/after screenshots to confirm nothing outside the scope moved.
+
+## Guidance, not force
+
+If the user wants the part to break from the existing system on purpose (a promo banner, an experiment), do it and say once that it now diverges and where.
