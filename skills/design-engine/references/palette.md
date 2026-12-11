@@ -41,5 +41,7 @@ Unattended (`SKILL.md` → Questions): lock the proposal and record it in Build 
 
 ## 4. Record
 
-- DESIGN.md: `colors` in the YAML front matter (`-dark` suffix for dark), and under `## Colors` a `Source:` line (existing `file:line` · confirmed by user on <date> · derived, unconfirmed) plus research URLs. When the run builds or fixes and files are writable, write or merge DESIGN.md as soon as the palette locks, so later steps and later sessions read it from there. Otherwise it goes in the handoff's DESIGN.md block.
+- DESIGN.md: `colors` in the YAML front matter (`-dark` suffix for dark), and under `## Colors` a `Source:` line (existing `file:line` · confirmed by user on <date> · derived, unconfirmed) plus the pointer to the library's palette file.
+- `docs/designs/color-palette.md` (`library-templates.md`): the role table with contrast pairs, hue origin, research URLs, usage rules, platform mapping, and derived roles.
+- When they are written follows `design-library.md` §4–5. A new design's palette first appears in the pilot (and in a `draft` DESIGN.md when files are writable), and goes into the library on confirmation. A role added to a confirmed library is written as soon as it locks. Otherwise it goes in the handoff's DESIGN.md block.
 - Build Notes: research sources, contrast fixes, and any unconfirmed status.

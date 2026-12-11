@@ -3,9 +3,9 @@
 
 # Design Engine
 
-An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a `DESIGN.md`. Built and verified when you ask.
+An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.3.3-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.4.0-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -57,7 +57,7 @@ Or copy [`skills/design-engine`](skills/design-engine/SKILL.md) into any skills 
 
 ## Use
 
-No commands. Describe the job and the skill picks the mode.
+No commands. Describe the job and the skill picks the mode. Every run starts by detecting what already exists: `DESIGN.md`, its library in `docs/designs/`, then the code. It states the inventory in a few lines and reuses what it finds.
 
 | you say | mode | you get |
 |---|---|---|
@@ -66,6 +66,7 @@ No commands. Describe the job and the skill picks the mode.
 | "Our SwiftUI settings screen looks off. Fix it." | `fix-part` | a scoped change on your existing tokens, before/after check |
 | "Make our pricing page look like this screenshot." | `clone` | extracted palette, type, spacing; open-font swaps; offer to save it as a reference |
 | "Make list-to-detail feel native." | `fix-part` (motion) | Motion Map: pattern, native API or token, reduced-motion version |
+| "Continue with the billing screen." | `continue` | billing built from the components already in the library, then its files updated |
 
 ### Write a good request
 
@@ -76,9 +77,13 @@ Cover four things. Anything missing is asked in one batch.
 - **Where:** web, iOS/iPadOS, Android, macOS, Windows, GNOME, or KDE. Any language or framework.
 - **What exists:** repo, URL, screenshot, or brand guide. An existing design is locked and extended, never replaced.
 
+### New designs: pilot first
+
+With no existing design, it builds one or two pilot screens before writing anything down. These are real code when you asked for a build, or an HTML preview when the request was design-only. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
+
 ### What it asks
 
-- **Palette.** If one exists, it's locked. If not, it's researched from your brand, competitors and market (built-in rules when offline). You get one proposal; once you confirm, it goes into `DESIGN.md`.
+- **Palette.** If one exists, it's locked. If not, it's researched from your brand, competitors and market (built-in rules when offline). You get one proposal, and you see it on the pilot screens.
 - **Reference.** 2–3 design languages from the 45 built in. On native targets the platform's own system is the default.
 - **Theme, layout, density, type.** Only what your request leaves open and what changes the result.
 
@@ -101,7 +106,7 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 
 ### Unattended runs
 
-On a schedule, or with no one answering, it asks nothing. It takes the most reasonable option and lists every assumption in Build Notes, with the palette marked "unconfirmed — review".
+On a schedule, or with no one answering, it asks nothing. It takes the most reasonable option, builds the pilot without waiting, and lists every assumption in Build Notes, with the palette and the library marked "unconfirmed — review".
 
 ## Output
 
@@ -109,8 +114,22 @@ On a schedule, or with no one answering, it asks nothing. It takes the most reas
 |---|---|
 | Selected UI Direction | decisions, each tagged `[user]`, `[locked]`, `[reference]`, or `[default]` |
 | Final Prompt | a self-contained prompt for any design or coding agent, with an Avoid list |
-| `DESIGN.md` | Google Labs DESIGN.md spec: tokens, palette source, Motion section |
+| `DESIGN.md` + library | Google Labs DESIGN.md spec holding every token, with Components and Screens indexes that point to `docs/designs/` |
 | Build Notes | assets to supply, risks, overrides and their cost, verification plan |
+
+### The design library
+
+```text
+DESIGN.md                    every token value + indexes (Google Labs spec)
+docs/designs/
+├── color-palette.md         roles, sources, contrast, platform mapping
+├── typography.md · layout.md · motion.md   (elevation, shapes, icons when they need a file)
+├── components/<name>.md     anatomy, variants, states, motion, native equivalent, used in
+├── screens/<name>.md        purpose, structure, components, states, Motion Map, status
+└── previews/                pilot and design-only previews
+```
+
+Library files reference tokens and never redefine them. A later session opens `DESIGN.md`, then only the files its task needs. Screens move from planned to designed, built, and verified, so "continue" knows what is next.
 
 ## Layout
 
@@ -123,6 +142,7 @@ skills/design-engine/
     ├── layouts/      web page-structure archetypes
     ├── brands/       reference tokens (+ your saved clones)
     ├── variants/     event, donation, booking, onboarding, community
+    ├── design-library.md · library-templates.md
     ├── palette.md · motion.md · anti-slop.md · shared-intake.md
     ├── existing-design.md · design-references.md · output-contract.md
     ├── component-checklist.md · verification.md · design-md-template.md

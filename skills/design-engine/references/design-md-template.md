@@ -1,14 +1,16 @@
 # DESIGN.md Template
 
-Skeleton for the handoff's DESIGN.md section, following the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
+Skeleton for DESIGN.md, the entry point of the project's design library (`design-library.md`), following the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
 
 When the CLI is available, validate with `npx @google/design.md spec --rules-only` and export a W3C Design Tokens (DTCG 2025.10) file with `npx @google/design.md export --format dtcg` when another tool needs `tokens.json`. For native targets, add a short per-platform mapping under Colors and Typography (for example `accent` → iOS app tint, M3 seed, WinUI accent override, `--accent-bg-color`, Kirigami highlight) instead of inventing per-platform tokens.
 
 ## Rules
 
 - YAML front matter holds the normative token values; prose explains how to apply them. Both must agree.
-- Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts. Omit a section only by omitting it entirely, and never repeat a heading (a duplicate heading rejects the file).
-- Motion has no token group in the spec, but unknown sections are preserved without error. Add a `## Motion` section between Components and Do's and Don'ts, holding the motion tokens (durations, easings, springs, or the platform token names used) and the Motion Map from `motion.md`. Keep motion out of the YAML front matter; when `tokens.json` is exported, put motion there as DTCG `duration` and `cubicBezier` tokens.
+- DESIGN.md is the only place token values are defined. Library files in `docs/designs/` reference them and never redefine them. Each section's prose stays short and ends with a `Details:` pointer to its library file, or `Details: inline` when the detail fits here (`library-templates.md` → DESIGN.md pointers and indexes).
+- Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts. The two extra sections, Motion and Screens, sit between Components and Do's and Don'ts (see below). Omit a section only by omitting it entirely, and never repeat a heading (a duplicate heading rejects the file).
+- Motion has no token group in the spec, but unknown sections are preserved without error. Add a `## Motion` section between Components and Do's and Don'ts, holding the motion tokens (durations, easings, springs, or the platform token names used). Keep motion out of the YAML front matter; when `tokens.json` is exported, put motion there as DTCG `duration` and `cubicBezier` tokens. The project's per-screen Motion Maps live in the screen files; `## Motion` holds the token table plus a pointer to `docs/designs/motion.md`.
+- `## Screens` is the second unknown section. It sits after `## Motion` and holds the Screens index (screen, file, source, status). `## Components` opens with the Components index. Both indexes must match the files on disk (`design-library.md` §5).
 - Token groups: `colors` (any CSS color; define at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `components`. Dimensions use `px`, `em`, or `rem`.
 - Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys such as `button-primary-hover`.
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference must point to a single value, not a group.
@@ -61,28 +63,51 @@ components:
 ---
 
 ## Overview
+Library: docs/designs/ · Status: <draft | confirmed <date> | unconfirmed — review>
+
 <character, audience, what the interface should feel like, in visible terms>
 
 ## Colors
-<Source: existing file:line · confirmed by user on <date> · derived, unconfirmed; research URLs. Role of each color, light/dark mapping, contrast notes (`palette.md` §4)>
+<Source: existing file:line · confirmed by user on <date> · derived, unconfirmed. Light/dark mapping in a few lines.>
+
+Details: [docs/designs/color-palette.md](docs/designs/color-palette.md)
 
 ## Typography
 <families, licensing/fallback, hierarchy, reading character>
 
+Details: [docs/designs/typography.md](docs/designs/typography.md)
+
 ## Layout
 <grid, spacing scale, density, responsive behavior>
+
+Details: [docs/designs/layout.md](docs/designs/layout.md)
 
 ## Elevation & Depth
 <how surfaces separate: tone, border, or shadow>
 
+Details: inline
+
 ## Shapes
 <radius scale and where each applies>
 
+Details: inline
+
 ## Components
-<buttons, inputs, cards, navigation, states>
+| component | file | source | status |
+|---|---|---|---|
+| button | [components/button.md](docs/designs/components/button.md) | <path> | <designed / built / verified> |
+
+<shared conventions across components, in a few lines>
 
 ## Motion
-<per-screen motion profile; tokens: durations, easings, springs, or the platform's token names; the Motion Map; reduced-motion replacements>
+<motion tokens table: durations, easings, springs, or the platform's token names; reduced-motion replacements in one line>
+
+Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion Maps in each screen file
+
+## Screens
+| screen | file | source | status |
+|---|---|---|---|
+| <name> | [screens/<name>.md](docs/designs/screens/<name>.md) | <route or path> | <planned / designed / built / verified> |
 
 ## Do's and Don'ts
 - Do: <rules that keep the design consistent>

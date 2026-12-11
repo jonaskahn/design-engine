@@ -1,0 +1,234 @@
+# Library Templates
+
+Skeletons for the files in `docs/designs/` (`design-library.md`). Every file opens with a small YAML header so a later run can read a file's status and source without parsing its prose.
+
+Rules for every file:
+- Token values are referenced, never written out: `{colors.primary}`, `{typography.body}`, `{rounded.md}`, or a component key such as `button-primary-hover`. Motion tokens are referenced by their names in DESIGN.md's `## Motion` table. The one exception is the color role table, which may show hex values beside each token reference so contrast can be checked; DESIGN.md stays the source, and a mismatch is a sync error.
+- Write `TBD` for a decision that is still open. Never invent a value to fill it.
+- `source:` and `preview:` paths are relative to the repo root. Markdown links are relative to the file that contains them (`../screens/orders.md` from a component file; from DESIGN.md, whatever path reaches the library, such as `designs/…` when DESIGN.md lives in `docs/`).
+- Leave out any section that does not apply instead of writing "N/A".
+
+## Foundations
+
+### color-palette.md
+
+```markdown
+---
+name: color-palette
+status: confirmed <date> | unconfirmed — review
+source: <file:line of the theme / tokens in code, or "none">
+---
+
+# Color palette
+
+Source: <existing file:line · confirmed by user on <date> · derived, unconfirmed>
+Hue origin: <one line: where each hue came from — the subject's world, the brand's marks, research>
+Research: <URLs, or "none — built-in derivation">
+
+## Roles
+
+| role | token | light | dark | OKLCH (light) | contrast pair | ratio |
+|---|---|---|---|---|---|---|
+| surface | {colors.surface} | #… | #… | … | on-surface | 15.8:1 |
+| primary | {colors.primary} | #… | #… | … | on-primary | 4.9:1 |
+
+## Usage
+<which role goes where; what the accent is never used for; how semantic colors stay distinct from the action color>
+
+## Platform mapping
+<accent → iOS app tint / M3 seed / WinUI accent / --accent-bg-color / Kirigami highlight, when native targets ship>
+
+## Derived roles
+<roles added after the lock, each labeled *derived* with the token it came from>
+```
+
+### typography.md
+
+```markdown
+---
+name: typography
+source: <font loading file:line>
+---
+
+# Typography
+
+Families: <family → role; license; open fallback when proprietary>
+
+## Ramp usage
+
+| token | use for | never for |
+|---|---|---|
+| {typography.display} | page titles, one per screen | buttons, table cells |
+
+## Platform mapping
+<Dynamic Type styles, M3 type scale, WinUI type ramp, Adwaita / Kirigami heading levels>
+
+## Rules
+<numerals (tabular in tables), line length, truncation, localization expansion>
+```
+
+### layout.md
+
+```markdown
+---
+name: layout
+---
+
+# Layout
+
+Grid: <columns, gutters, max width, or the platform's adaptive layout>
+Spacing: <how {spacing.*} steps are used: inside components vs between groups vs between sections>
+Breakpoints / size classes: <values and what changes at each>
+Density: <comfortable / compact, and where each applies>
+Archetype: <web layout archetype from `layouts/`, when one was chosen>
+```
+
+### elevation.md · shapes.md · iconography.md
+
+Write each one only when its detail runs past ~10 lines; otherwise it stays in DESIGN.md prose (`Details: inline`). Shape: header, a one-line principle, then a table of token → where it applies. Iconography names the icon set, its license, sizes, stroke or fill style, and the imagery rules.
+
+### motion.md (the project's, not the skill's)
+
+```markdown
+---
+name: motion
+---
+
+# Motion
+
+Character: <calm / lively; the brand's level shift, ±1 at most>
+Tokens: the `## Motion` table in DESIGN.md (durations, easings, springs, or platform token names)
+
+## Vocabulary
+<the ~5 patterns this product uses, each with its trigger and token, e.g. "drill in → push, inherit NavigationStack">
+
+## Screen profiles
+
+| screen type | task mode | level | character |
+|---|---|---|---|
+| tables, settings | operating | 1 | standard, fast tokens |
+
+## Signature moment
+<the one product-specific moment and the source of its movement in the subject's world, or "none">
+
+## Reduced motion
+<the replacements this product uses, per `motion.md` §3 of the skill>
+```
+
+Each screen's own Motion Map table lives in its screen file, not here.
+
+## components/<name>.md
+
+```markdown
+---
+name: <kebab-case>
+status: designed | built | verified
+source: <path in code, or none>
+platforms: [web | ios | android | macos | windows | gnome | kde]
+tokens: [<component keys in DESIGN.md, e.g. button-primary, button-primary-hover>]
+---
+
+# <Component name>
+
+<one line: what it is for. When to use it instead of a similar component, and when not to use it.>
+
+## Anatomy
+<named parts: container, label, icon, supporting text, indicator; which are optional>
+
+## Variants
+
+| variant | tokens | use for |
+|---|---|---|
+| primary | button-primary | the single main action per view |
+
+## States
+
+| state | change | token |
+|---|---|---|
+| hover | surface tint | button-primary-hover |
+| loading | spinner replaces label, width kept | — |
+
+## Behavior
+<keyboard, semantics / role and accessible name, focus, what happens on long or localized text>
+
+## Motion
+<rows from the Motion Map: moment, pattern, inherit / tune, token or API, reduced-motion replacement>
+
+## Native equivalent
+<per target: SwiftUI `Button`, Compose `Button`, WinUI `Button`, … or "custom: <reason>">
+
+## Used in
+- [screens/<screen>.md](../screens/<screen>.md)
+
+## Verification
+<date · checklist rows checked · rows not verifiable here and why>
+```
+
+## screens/<name>.md
+
+```markdown
+---
+name: <kebab-case>
+status: planned | designed | built | verified
+source: <route or file in code, or none>
+preview: <previews/<name>.html or screenshot path, or none>
+platforms: [...]
+profile: <task mode> · <repetition> · <surface> → level <n>
+---
+
+# <Screen name>
+
+Purpose: <who uses it and the one primary action>
+Entry: <how the user arrives (route, tab, deep link), and where they go next>
+
+## Structure
+<regions in order: top to bottom, or leading to trailing; navigation; emphasis>
+
+## Components
+
+| component | variant / role here | new? |
+|---|---|---|
+| [data-table](../components/data-table.md) | main region, sortable | |
+| [status-chip](../components/status-chip.md) | per-row status | new in this screen |
+
+## Content and data
+<real fields and sections; labeled placeholders for anything not supplied>
+
+## States
+<empty, loading, error, partial, success: what each one shows>
+
+## Responsive
+<what changes at each breakpoint, size class, or window width>
+
+## Motion Map
+
+| moment | trigger | pattern | source | token / API | reduced motion |
+|---|---|---|---|---|---|
+
+## Verification
+<date · tools · matrix captured · failures fixed · open items needing a device or person>
+```
+
+## DESIGN.md pointers and indexes
+
+These are added to the Google-spec skeleton in `design-md-template.md`:
+
+- Under `## Overview`, put the line `Library: docs/designs/ · Status: confirmed <date>`.
+- Each foundation section ends with `Details: [docs/designs/<file>.md](docs/designs/<file>.md)`, or `Details: inline`.
+- `## Components` opens with the index:
+
+```markdown
+| component | file | source | status |
+|---|---|---|---|
+| button | [components/button.md](docs/designs/components/button.md) | src/lib/Button.svelte | verified |
+| toast | — | src/lib/Toast.svelte | code only |
+```
+
+- `## Screens` sits between `## Motion` and `## Do's and Don'ts`:
+
+```markdown
+| screen | file | source | status |
+|---|---|---|---|
+| orders | [screens/orders.md](docs/designs/screens/orders.md) | src/routes/orders | verified |
+| billing | — | — | planned |
+```

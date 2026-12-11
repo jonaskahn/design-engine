@@ -1,9 +1,9 @@
 ---
 name: design-engine
-description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, a DESIGN.md, and build notes. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Preserves existing designs, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, or extract an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
+description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, and a design library (a DESIGN.md that points to per-foundation, per-component, and per-screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Detects and reuses an existing design first, shows pilot screens before writing a new one, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, extract, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.3.3"
+  version: "2.4.0"
 ---
 
 # Design Engine
@@ -23,17 +23,21 @@ Every rule in the references is a default with a reason. When the user, a locked
 - Ask only for missing decisions that change the result. Never run a fixed questionnaire.
 - Never ask what the request, an attachment, the codebase, the locked design, or the platform profile already answers. State nonessential assumptions instead.
 - Batch: one routing question at most (mode, platform, branch together), then 3–6 related decisions per interview turn.
-- **Unattended** (scheduled run, or no answer coming): ask nothing. Take the most reasonable reading, apply each file's unattended rule (layout seed in `layouts/index.md`, palette lock in `palette.md`, reference pick in `anti-slop.md`), and record every assumption in Build Notes.
+- **Unattended** (scheduled run, or no answer coming): ask nothing. Take the most reasonable reading, apply each file's unattended rule (layout seed in `layouts/index.md`, palette lock in `palette.md`, reference pick in `anti-slop.md`, pilot and library status in `design-library.md`), and record every assumption in Build Notes.
 
-## Step 0 — Mode, platform, branch
+## Step 0 — Detect, then mode, platform, branch
 
-Settle from the request when possible; otherwise in the single routing question.
+**Detect first.** When a project is in reach, run [references/design-library.md](references/design-library.md) §1 before anything else: read DESIGN.md and its library, fall back to the code, and state the inventory in a few lines. Detection settles whether this is a **confirmed library**, a **code-only design**, a **pilot pending**, or a **new design**, and that state often settles the mode too.
+
+Settle the rest from the request when possible; otherwise in the single routing question.
 
 | mode | when | read |
 |---|---|---|
 | `build-new` | new page, screen, app, or full redesign | the workflow below |
 | `fix-part` | change, fix, restyle, or add one component, section, or screen inside something that exists | [references/modes/fix-part.md](references/modes/fix-part.md) |
 | `clone` | "make it look like <URL / screenshot / app>", "extract this design" | [references/modes/clone.md](references/modes/clone.md) |
+
+`continue` ("continue", "next screen", "add the billing screen") is not a mode of its own. It resolves to one of the three modes from the library's Screens index, per `design-library.md` §6.
 
 A motion-only request on an existing interface ("add transitions", "make it smoother") is `fix-part` scoped to motion: harvest existing motion, then follow [references/motion.md](references/motion.md).
 
@@ -56,7 +60,7 @@ Each profile has a `Verified as of` date. With web tools and a date older than ~
 ## Workflow (`build-new`)
 
 1. **Retain** every decision already in the request.
-2. **Discover.** When the request includes or implies a source defined in [references/existing-design.md](references/existing-design.md), run its discovery. A found design is *locked*: extend it, never replace it.
+2. **Detect** per Step 0. A confirmed library or a found design is *locked*: extend it, never replace it. Load only the library files the task needs (`design-library.md` §2). A confirmed library already answers steps 4–6, so skip them unless the redesign overlay reopens a slot.
 3. **Route** to one core (Composition rule) plus the Step 0 profiles. Collect only the missing *Required context*. On a web core with open page structure, read [references/layouts/index.md](references/layouts/index.md) and the branch layout file, and pick one archetype by its procedure.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. If a design slot (type, shape, components; color goes to step 6) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 references for the open slots only, compatible with what is locked. On a native target the platform's own system is one of them and the recommended default. Going custom is valid.
 5. **Lock in.** For a chosen reference, read `references/brands/<slug>.md` and run the lock-in procedure in `design-references.md`.
@@ -64,9 +68,10 @@ Each profile has a `Verified as of` date. With web tools and a date older than ~
 7. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core and profile, per Questions. Accept option numbers, labels, or free text.
 8. **Motion.** Per [references/motion.md](references/motion.md): give each screen a motion profile, pick transitions by state relationship, inherit native motion before tuning. Deliver a Motion Map; never ask the user to design motion from scratch.
 9. **Slop check** per [references/anti-slop.md](references/anti-slop.md).
-10. **Handoff** per [references/output-contract.md](references/output-contract.md), in one response.
-11. **Build** only when asked to build or implement ([Completion](#completion)).
-12. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md).
+10. **Pilot** (new design or redesign only) per `design-library.md` §4: build 1–2 pilot screens (real code when building, an HTML preview when design-only), show them, and ask one confirmation question. Adjust and re-show until the user confirms.
+11. **Library and handoff.** On confirmation, write DESIGN.md and the library (`design-library.md` §5), then give the handoff per [references/output-contract.md](references/output-contract.md) in one response.
+12. **Build** the rest only when asked to build or implement ([Completion](#completion)).
+13. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md), including the library sync check.
 
 ## Experience routing
 
@@ -104,7 +109,7 @@ Guards:
 
 ### Composition rule
 
-One core, one profile per target, and at most one of: a variant (with its host core) or the redesign overlay. Workflow files (intake, motion, anti-slop, output contract, checklists, modes) are always available and don't count. When a request spans two cores, use the one governing the designed surface, say so, and borrow only the other core's *Required context*, never its catalog. An unclear branch goes into the routing question.
+One core, one profile per target, and at most one of: a variant (with its host core) or the redesign overlay. Workflow files (design library, intake, motion, anti-slop, output contract, checklists, modes) are always available and don't count. When a request spans two cores, use the one governing the designed surface, say so, and borrow only the other core's *Required context*, never its catalog. An unclear branch goes into the routing question.
 
 ## Interview behavior
 
@@ -144,9 +149,9 @@ Deliver per [references/output-contract.md](references/output-contract.md).
 
 When the request asked to build, implement, or fix, the handoff is a midpoint. Then:
 
-1. Write DESIGN.md where one was found (repo root, `docs/`, or `design/`), else as `DESIGN.md` at the repo root. Merge into an existing file. In `fix-part`, write only when tokens changed.
+1. Write or merge DESIGN.md and the library per `design-library.md` §5: where DESIGN.md was found (repo root, `docs/`, or `design/`), else at the repo root, with the library in `docs/designs/` unless DESIGN.md's `Library:` line names another folder. A new design has already done this at pilot confirmation. In `fix-part`, update the files of the components and screens touched, and DESIGN.md only when tokens changed.
 2. Implement with the Final Prompt and DESIGN.md as the spec. Reuse the existing stack, components, tokens, and conventions. In an empty repo, scaffold the simplest sensible app for the experience and platform, on the native toolkit unless the user chose otherwise, and state the choice.
-3. Verify: component checklist on every component built or touched, then `verification.md` on each page or screen with the tools available. Fix failures and re-check.
-4. Report what was built, how to run it, what was verified and how, what could not be verified here (for example "VoiceOver pass needs a device"), and Build Notes that affected the build.
+3. Verify: component checklist on every component built or touched, then `verification.md` on each page or screen with the tools available, then the library sync check. Fix failures and re-check, and set each verified item's status in its library file.
+4. Report what was built, how to run it, what was verified and how, what could not be verified here (for example "VoiceOver pass needs a device"), the library files written or changed, and Build Notes that affected the build.
 
-Design-only requests (a prompt, a critique, a standalone DESIGN.md) stop after the handoff.
+Design-only requests (a prompt, a critique, a standalone DESIGN.md) stop after the handoff. A new design confirmed through its pilot in a writable project has its library written at that point; otherwise library files are written only when the user asks.

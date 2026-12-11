@@ -40,7 +40,7 @@ Present the analysis before building:
 - **Confidence:** extracted vs estimated per group;
 - **Substitutions:** open fonts replacing proprietary ones, placeholders replacing logos, copy, and imagery.
 
-Then ask the save question (section 5) in one line and, without waiting for the answer, continue with the user's actual goal (build-new or fix-part) using the extracted system as the chosen reference. A locked existing design still outranks it.
+Then ask the save question (section 5) in one line and, without waiting for the answer, continue with the user's actual goal (build-new or fix-part) using the extracted system as the chosen reference. A locked existing design still outranks it. When the goal is a new design for the user's own project, the pilot (`design-library.md` §4) shows the extracted system on the user's content, and confirming it writes the project's library. That is separate from saving a reference into the skill.
 
 ## 5. Offer to save it to the skill
 

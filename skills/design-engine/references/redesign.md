@@ -111,3 +111,7 @@ Use the shared intake for motion and device priority. Use its other categories o
 ## Emphasis
 
 Distinguish preserved elements from changes, and never silently remove existing content or functionality.
+
+## Library
+
+When the redesign changes the visual system, it runs the pilot (`design-library.md` §4) on the redesigned key screen. Confirming the pilot updates DESIGN.md (overridden values marked `# overridden by user instruction`) and the foundation files. Screens not yet redesigned keep their files, and their status in the Screens index goes back to `planned`, so `continue` picks them up one by one.

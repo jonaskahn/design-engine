@@ -38,4 +38,4 @@ Run for every component designed, built, or touched. A row that does not apply i
 
 ## Record
 
-For each component built or touched, record in Build Notes or the final report: which rows were checked, which were not verifiable here and why.
+For each component built or touched, record in Build Notes or the final report: which rows were checked, which were not verifiable here and why. When the project has a library, also write the result into the component file's `## Verification` section, update its `## States` table with any state added, and set its status to `verified` only when every applicable row passed.

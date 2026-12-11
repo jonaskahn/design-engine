@@ -4,7 +4,8 @@ Use after the direction is sufficiently defined. The shape depends on the mode f
 
 | mode | sections |
 |---|---|
-| `build-new` | all four sections below, in one response |
+| `build-new`, new design | first the pilot response (`design-library.md` §4); after confirmation, all four sections below in one response |
+| `build-new` on an existing design | all four sections below, in one response |
 | `fix-part` | the scoped handoff (see "Fix-part handoff") |
 | `clone` | the extraction report from `modes/clone.md`, the one-line save question (it never blocks), then the handoff for whatever the user is building with it |
 
@@ -52,13 +53,15 @@ Write directly: one direction, visible consequences instead of adjectives, no in
 - For a native platform target, name the platform, its current version, and the toolkit; state which profile defaults apply (system bars, materials, type ramp, accessibility settings) and which were deliberately overridden.
 - For several platform targets, write one shared brand section and one short section per platform.
 
-## 3. DESIGN.md
+## 3. DESIGN.md and library
 
-Always present: one fenced `markdown` block following `design-md-template.md` and the Google Labs DESIGN.md spec.
+Always present: one fenced `markdown` block following `design-md-template.md` and the Google Labs DESIGN.md spec, with its Components and Screens indexes.
 
 The block is emitted even when the file is also written to disk, and section 4 follows it in the same response. This section never ends the turn, and neither does a tool call that writes the file.
 
-Tell the user to save it where an existing DESIGN.md was found, else at the repo root as `DESIGN.md`. When the run continues into implementation per `SKILL.md` Completion, write the file there yourself — the write satisfies the save, never the block, and never the response.
+Tell the user to save it where an existing DESIGN.md was found, else at the repo root as `DESIGN.md`. When the library is written per `design-library.md` §5, write the file there yourself — the write satisfies the save, never the block, and never the response.
+
+After the block, give a **Library** list: each file in `docs/designs/` written, updated, or left as `planned` / `code only`, one line each with its status. Don't paste the library files themselves when they were written to disk; paste them only when they could not be written and the user asked for them.
 
 ## 4. Build Notes
 
@@ -86,7 +89,7 @@ Return, in one response:
 
 1. **Change Summary** — the part, the problem, what changes and what stays untouched; locked values reused with their sources.
 2. **Final Prompt** — scoped to the part, in a fenced text block: task, files and components to reuse, states to cover, platform conventions, the part's Motion Map rows when it moves, acceptance criteria, Avoid list.
-3. **DESIGN.md** — the merged update only when tokens were added or changed; otherwise the line `No token changes.`
+3. **DESIGN.md and library** — the merged DESIGN.md only when tokens were added or changed, otherwise the line `No token changes.`; then the Library list of component and screen files touched or created.
 4. **Build Notes** — as above, plus inconsistencies found in the existing design that were left alone.
 
 ## Final quality check
@@ -96,5 +99,6 @@ Before responding, verify:
 - all sections for the mode are present, with Build Notes last — DESIGN.md was not the last thing said;
 - the four sections agree with each other;
 - DESIGN.md tokens match the Final Prompt values exactly, motion tokens included;
+- the Library list matches what was written, and no library file redefines a token value;
 - the slop check passed and item 9 names specific patterns;
 - only one final direction is delivered.

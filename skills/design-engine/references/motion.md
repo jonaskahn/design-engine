@@ -157,6 +157,6 @@ Orders table — operating · high repetition · desktop pointer → level 1, st
 | bulk delete       | confirm        | rows collapse in place  | tune    | spatial fast / animateItem           | rows disappear   |
 ```
 
-The Motion Map goes in the Final Prompt's *Interaction and motion* item and in DESIGN.md's `## Motion` section (see `design-md-template.md`). When `tokens.json` is exported, motion tokens use DTCG 2025.10's `duration` and `cubicBezier` types (springs as a documented group, since DTCG has no spring type).
+The Motion Map goes in the Final Prompt's *Interaction and motion* item and, in the project's library, into each screen file's `## Motion Map` section. The motion tokens go in DESIGN.md's `## Motion` section, and the product's vocabulary, screen profiles, and signature moment go in `docs/designs/motion.md` (see `design-md-template.md` and `library-templates.md`). When `tokens.json` is exported, motion tokens use DTCG 2025.10's `duration` and `cubicBezier` types (springs as a documented group, since DTCG has no spring type).
 
 Motion slop lives in `anti-slop.md` → Motion, and motion checks live in `component-checklist.md` and `verification.md`.

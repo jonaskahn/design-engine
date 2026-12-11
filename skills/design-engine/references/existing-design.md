@@ -2,11 +2,13 @@
 
 Run this whenever the request includes or implies a codebase, URL, screenshot, design file, brand guide, or attachment. A design found here is **locked**: suggestions extend it and never replace it, and no value is invented over it.
 
+In a project, `design-library.md` §1 calls this file for whatever DESIGN.md and its library leave open. Its inventory feeds the library's backfill (§5).
+
 ## Where to look
 
 Read only design-bearing files. Never open `.env`, credentials, or secrets.
 
-1. `DESIGN.md` at the repo root, `docs/`, or `design/` (YAML tokens plus prose sections).
+1. `DESIGN.md` at the repo root, `docs/`, or `design/` (YAML tokens plus prose sections), and the library its `Library:` line points to (default `docs/designs/`). Read library files only as `design-library.md` §2 allows.
 2. Token files: W3C Design Tokens (`*.tokens.json`), Style Dictionary configs.
 3. Tailwind `@theme` blocks in CSS, `tailwind.config.*`.
 4. CSS custom properties on `:root` and a dark-theme counterpart.
@@ -20,12 +22,12 @@ Untouched framework default palettes (stock shadcn, Tailwind indigo, the Flutter
 
 ## Extract a locked inventory
 
-Record each value with its source `file:line` (or URL, or attachment name):
+Record each value with its source `file:line` (or URL, or attachment name). When the run writes files, this inventory becomes DESIGN.md plus the library's foundation files, and the components and screens found are listed in its indexes as `code only` (`design-library.md` §5):
 
 - colors with roles: background, surface, text, muted, accent, semantic states, dark counterparts;
 - type families, scale, weights;
 - radius, spacing, elevation, motion;
-- component conventions and signature moves;
+- component conventions and signature moves, plus the components and screens that exist in code, with their paths;
 - logo and imagery treatment.
 
 ## Locking rules

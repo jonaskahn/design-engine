@@ -46,6 +46,16 @@ Keyboard-only (every action reachable, visible focus, logical order) · screen r
 
 Re-run the slop check (generic catalog + the platform's tells) on what was actually built, and compare against the Final Prompt's acceptance criteria. Fix and re-check until they pass.
 
+## 7. Library sync
+
+When the project has a library (`design-library.md`):
+
+- every component and screen built or touched has a file, with `source`, `status`, and a `## Verification` entry dated today;
+- the DESIGN.md Components and Screens indexes match the files on disk (a row with no file only as `planned` or `code only`, and no file without a row);
+- no library file contains a raw token value that is missing from DESIGN.md or differs from it (search the library for hex values, px values, and font names, and compare them against the front matter);
+- each screen file's Components table matches the components the code actually renders, and each component's `Used in` list includes the screen;
+- pilot leftovers are resolved: the DESIGN.md status is no longer `draft`, and each preview of a confirmed screen is listed as `preview:` in its screen file. Delete previews only when the user asks.
+
 ## Report
 
 State what was verified with which tool, what failed and was fixed, and what remains unverified (with the reason).

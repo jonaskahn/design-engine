@@ -8,7 +8,7 @@ From the request, name: the target (component, section, screen), the problem or 
 
 ## 2. Harvest and lock
 
-Run `existing-design.md` discovery, scoped to what the target touches: its tokens, the components it uses or sits next to, and the platform conventions the codebase already follows. On native platforms also read the platform's resource files (asset catalogs and `Color` sets, `colors.xml` / `Theme.kt`, XAML `ResourceDictionary`, GTK CSS, Kirigami Theme usage). Everything found is locked, the palette per `palette.md` §1, and motion too: transition durations, easings, springs, and which native transitions the app already uses. New motion for the part matches them (see `motion.md`).
+Start from the library (`design-library.md` §1–2): DESIGN.md, the target's own component or screen file, and the files listed under its `Used in` or Components. A new screen first matches its parts against the Components index and reuses what fits (§2 "New screen"). Then run `existing-design.md` discovery for whatever the library leaves open, scoped to what the target touches: its tokens, the components it uses or sits next to, and the platform conventions the codebase already follows. On native platforms also read the platform's resource files (asset catalogs and `Color` sets, `colors.xml` / `Theme.kt`, XAML `ResourceDictionary`, GTK CSS, Kirigami Theme usage). Everything found is locked, the palette per `palette.md` §1, and motion too: transition durations, easings, springs, and which native transitions the app already uses. New motion for the part matches them (see `motion.md`).
 
 If the codebase itself breaks its own system (three button radii, raw hex next to tokens), do not silently "fix" the rest. Use the locked majority for your change and list the inconsistencies in Build Notes as optional follow-ups.
 
@@ -24,6 +24,7 @@ Use the scoped handoff in `output-contract.md` (fix-part). The Final Prompt cove
 
 When asked to build or fix:
 - change only what the scope covers; reuse existing components and tokens; add a token only when no existing one fits, and record it;
+- update the library (`design-library.md` §5): the target's file, the files of every component touched, a new file for each new component, and the index rows. In a code-only design, this is the backfill: foundations plus only what this change touches;
 - run the component checklist for every component touched, including states the original lacked if they are needed for the change to work (for example a loading state on a button you made async);
 - run the relevant parts of `verification.md` on the containing page or screen, and compare before/after screenshots to confirm nothing outside the scope moved.
 
