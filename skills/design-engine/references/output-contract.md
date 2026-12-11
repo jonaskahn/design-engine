@@ -70,6 +70,7 @@ Only practical consequences useful outside the final prompt:
 - privacy-sensitive placeholders that must remain placeholders;
 - validation priorities;
 - reference verification status (verified against <URL> on <date>, or "stored tokens, unverified");
+- palette source, research URLs, contrast fixes, and "unconfirmed — review" when locked unattended (`palette.md` §4);
 - font licensing notes;
 - anti-slop patterns the user or a locked design chose deliberately;
 - platform profile defaults overridden, and what each override costs;

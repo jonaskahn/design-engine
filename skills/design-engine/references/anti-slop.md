@@ -21,7 +21,7 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - purple or indigo to blue gradients; gradient headline text (`bg-clip-text`); glowing blur blobs
 - neon cyan or violet on near-black with glowing card borders; dark-only as a reflex
 - the second-generation "tasteful" defaults: warm cream or beige with a terracotta or soft-gold accent; near-black with one acid-green or vermilion accent; an emerald fallback accent
-- untouched shadcn or Tailwind default palettes; muted gray text below 4.5:1
+- untouched shadcn or Tailwind default palettes, or any palette not traced to a source per `palette.md`; muted gray text below 4.5:1
 - a teal or cyan default accent, the next reflex after purple
 
 **Typography**

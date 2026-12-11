@@ -3,7 +3,7 @@ name: design-engine
 description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, a DESIGN.md, and build notes. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Preserves existing designs, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, or extract an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
 # Design Engine
@@ -23,7 +23,7 @@ Every rule in the references is a default with a reason. When the user, a locked
 - Ask only for missing decisions that change the result. Never run a fixed questionnaire.
 - Never ask what the request, an attachment, the codebase, the locked design, or the platform profile already answers. State nonessential assumptions instead.
 - Batch: one routing question at most (mode, platform, branch together), then 3–6 related decisions per interview turn.
-- **Unattended** (scheduled run, or no answer coming): ask nothing. Take the most reasonable reading, apply each file's unattended rule (layout seed in `layouts/index.md`, reference pick in `anti-slop.md`), and record every assumption in Build Notes.
+- **Unattended** (scheduled run, or no answer coming): ask nothing. Take the most reasonable reading, apply each file's unattended rule (layout seed in `layouts/index.md`, palette lock in `palette.md`, reference pick in `anti-slop.md`), and record every assumption in Build Notes.
 
 ## Step 0 — Mode, platform, branch
 
@@ -58,14 +58,15 @@ Each profile has a `Verified as of` date. With web tools and a date older than ~
 1. **Retain** every decision already in the request.
 2. **Discover.** When the request includes or implies a source defined in [references/existing-design.md](references/existing-design.md), run its discovery. A found design is *locked*: extend it, never replace it.
 3. **Route** to one core (Composition rule) plus the Step 0 profiles. Collect only the missing *Required context*. On a web core with open page structure, read [references/layouts/index.md](references/layouts/index.md) and the branch layout file, and pick one archetype by its procedure.
-4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. If a design slot (palette, type, shape, components) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 references for the open slots only, compatible with what is locked. On a native target the platform's own system is one of them and the recommended default. Going custom is valid.
+4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. If a design slot (type, shape, components; color goes to step 6) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 references for the open slots only, compatible with what is locked. On a native target the platform's own system is one of them and the recommended default. Going custom is valid.
 5. **Lock in.** For a chosen reference, read `references/brands/<slug>.md` and run the lock-in procedure in `design-references.md`.
-6. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core and profile, per Questions. Accept option numbers, labels, or free text.
-7. **Motion.** Per [references/motion.md](references/motion.md): give each screen a motion profile, pick transitions by state relationship, inherit native motion before tuning. Deliver a Motion Map; never ask the user to design motion from scratch.
-8. **Slop check** per [references/anti-slop.md](references/anti-slop.md).
-9. **Handoff** per [references/output-contract.md](references/output-contract.md), in one response.
-10. **Build** only when asked to build or implement ([Completion](#completion)).
-11. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md).
+6. **Palette** per [references/palette.md](references/palette.md): follow and lock an existing palette; otherwise research the context on the web, fall back to built-in derivation, confirm one proposal with the user, lock it, and record it in DESIGN.md.
+7. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core and profile, per Questions. Accept option numbers, labels, or free text.
+8. **Motion.** Per [references/motion.md](references/motion.md): give each screen a motion profile, pick transitions by state relationship, inherit native motion before tuning. Deliver a Motion Map; never ask the user to design motion from scratch.
+9. **Slop check** per [references/anti-slop.md](references/anti-slop.md).
+10. **Handoff** per [references/output-contract.md](references/output-contract.md), in one response.
+11. **Build** only when asked to build or implement ([Completion](#completion)).
+12. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md).
 
 ## Experience routing
 

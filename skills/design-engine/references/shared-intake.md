@@ -1,13 +1,13 @@
 # Shared Intake
 
-Catalog of decisions to draw from after the branch and core product facts are known. Ask only about unresolved decisions that will materially change the result. A locked existing design answers its own questions (see `existing-design.md`); a chosen reference design supplies the palette, type, shape, and motion choices.
+Catalog of decisions to draw from after the branch and core product facts are known. Ask only about unresolved decisions that will materially change the result. A locked existing design answers its own questions (see `existing-design.md`); a chosen reference design supplies type, shape, and motion choices; color always goes through `palette.md`.
 
 ## Contents
 
 - Core fact support
 - Grouping
 - Composition
-- Color system
+- Color system (`palette.md`)
 - Theme strategy
 - Typography
 - Imagery
@@ -27,7 +27,7 @@ Ask for goals and audiences in free form. Offer examples only when the user need
 Group related decisions instead of asking one at a time.
 
 1. composition, organization, and density;
-2. palette, theme strategy, brand dependency, and accent;
+2. theme strategy, asked with the palette confirmation (`palette.md` §3);
 3. typography and imagery;
 4. controls, motion, and device priority;
 5. accessibility target and localization, only when gated.
@@ -73,37 +73,7 @@ Reconcile organization and density when they conflict. A dense card grid and a v
 
 ## Color system
 
-### Palette direction
-
-- Derived from the subject's own world (recommended; see `SKILL.md` step 4)
-- Black-and-white minimal
-- Deep gray with cool white
-- Deep navy-black with ice blue
-- Deep green-black with teal †
-- Deep burgundy with muted gold
-- Warm brown-gray with off-white †
-- Pure white with cool gray
-- Pale blue-gray with white
-- Light neutral with a cool accent
-- Light neutral with a warm accent †
-- Brand-color-led
-- Multicolor with stronger contrast
-- High-contrast color blocking
-- Custom palette
-
-Palette options are starting points for the user, never defaults picked on their behalf. † marks options that sit on an `anti-slop.md` tell (teal accent, wave-2 cream and clay): offer them only when the brief, a locked design, or a chosen reference points there. A user picking one makes it chosen.
-
-### Brand dependency
-
-- Independent of an existing brand
-- Use the existing brand system
-- Brand system is not decided yet
-
-When an existing or custom palette is selected, collect the actual colors, tokens, or asset reference. Otherwise keep a labeled placeholder.
-
-### Accent
-
-Blue, green, yellow, gold, orange, red, pink, existing brand color, no obvious accent, or a custom accent. Purple, cyan, and teal are tells as defaults; use them only when chosen. No accent that undermines the contrast, tone, or brand constraints.
+No fixed palette list. Follow `palette.md`: an existing palette is locked; otherwise research the context, derive one proposal, confirm, and lock it before the rest of the interview.
 
 ## Theme strategy
 
@@ -122,13 +92,7 @@ Ask in every web and email intake, because it changes every palette decision tha
 - Default dark with a manual toggle
 - Force one mode regardless of system setting
 
-### Dark base surface (if dark is in scope)
-
-- Neutral dark gray (roughly `#121212`–`#1C1B1F`; avoid pure black for large surfaces)
-- Pure black (OLED battery savings; watch halation on light text)
-- Tinted dark derived from the brand hue (the Material 3 approach: tone-based surface roles rather than white overlays)
-
-Reconcile the theme with the palette direction. Elevation in dark mode comes from lighter surface tones, not shadow. A palette chosen for light mode needs explicit dark neutrals, not a mechanical inversion.
+Dark surfaces, elevation, and the dark palette follow `palette.md` §2.
 
 ## Typography
 

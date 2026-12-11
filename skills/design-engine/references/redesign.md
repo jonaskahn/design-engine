@@ -83,10 +83,7 @@ Ask the core's navigation decision only when navigation exists and may change; a
 
 ### Color treatment
 
-- Keep most of the existing palette
-- Shift darker for greater visual weight
-- Shift lighter for greater clarity
-- Redefine the color system
+The existing palette is locked per `palette.md` §1. Ask only how far it may move (keep, refine, or redefine). A refine or redefine runs `palette.md` §2–3 with the old palette as input, and the result is confirmed before it replaces the lock.
 
 ### Typography update
 

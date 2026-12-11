@@ -4,7 +4,7 @@ Email rendering is fundamentally different from a web page; the constraints belo
 
 ## Shared-intake carve-out
 
-From `shared-intake.md`, use only: character, palette, theme strategy, typography, imagery, and information density. Skip motion, device priority, and the primary-action control-style catalog — email clients do not support animation, viewport-based layout, or arbitrary CSS control shapes.
+From `shared-intake.md`, use only: character, palette (`palette.md`), theme strategy, typography, imagery, and information density. Skip motion, device priority, and the primary-action control-style catalog — email clients do not support animation, viewport-based layout, or arbitrary CSS control shapes.
 
 ## Constraints (state these up front)
 

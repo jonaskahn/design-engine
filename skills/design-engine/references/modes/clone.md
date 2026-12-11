@@ -31,7 +31,7 @@ Snap values into scales: spacing onto a 4/8 grid, a radius set (usually 2–4 va
 ## 4. Report to the user
 
 Present the analysis before building:
-- **Palette** with roles, hex/OKLCH, and contrast ratios for text pairs (flag failures);
+- **Palette** with roles, hex/OKLCH, and contrast ratios for text pairs (flag failures); the user's confirmation locks it per `palette.md` §3;
 - **Typography:** families (and whether licensed/proprietary), ramp, reading character;
 - **Spacing, radius, elevation, motion** scales;
 - **Layout:** grid, max width, breakpoints, section rhythm;

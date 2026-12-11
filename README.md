@@ -5,7 +5,7 @@
 
 `[ idea · fix · clone :: adaptive interview :: platform-correct direction :: prompt · DESIGN.md :: verified build ]`
 
-[![version](https://img.shields.io/badge/version-2.3.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.3.1-10b981?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-10b981?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-10b981?style=flat-square)](LICENSE)
 
@@ -158,6 +158,14 @@ token conformance, automated accessibility, a slowed-down motion and interruptio
 audits, Accessibility Scanner, Accessibility Insights, Accerciser), a
 screenshot matrix, and manual passes. Anything that needs a device or a
 person is reported, not skipped.
+
+### ▸ palette
+
+No fixed palette list. An existing palette is followed and locked. With
+no palette, it researches the brand, category, and market on the web
+(built-in derivation rules when offline), proposes one role-based
+palette with contrast checked, asks you to confirm, locks it, and writes
+it to DESIGN.md with its sources.
 
 ### ▸ existing design
 

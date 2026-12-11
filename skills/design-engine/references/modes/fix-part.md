@@ -8,7 +8,7 @@ From the request, name: the target (component, section, screen), the problem or 
 
 ## 2. Harvest and lock
 
-Run `existing-design.md` discovery, scoped to what the target touches: its tokens, the components it uses or sits next to, and the platform conventions the codebase already follows. On native platforms also read the platform's resource files (asset catalogs and `Color` sets, `colors.xml` / `Theme.kt`, XAML `ResourceDictionary`, GTK CSS, Kirigami Theme usage). Everything found is locked, including motion: transition durations, easings, springs, and which native transitions the app already uses. New motion for the part matches them (see `motion.md`).
+Run `existing-design.md` discovery, scoped to what the target touches: its tokens, the components it uses or sits next to, and the platform conventions the codebase already follows. On native platforms also read the platform's resource files (asset catalogs and `Color` sets, `colors.xml` / `Theme.kt`, XAML `ResourceDictionary`, GTK CSS, Kirigami Theme usage). Everything found is locked, the palette per `palette.md` §1, and motion too: transition durations, easings, springs, and which native transitions the app already uses. New motion for the part matches them (see `motion.md`).
 
 If the codebase itself breaks its own system (three button radii, raw hex next to tokens), do not silently "fix" the rest. Use the locked majority for your change and list the inconsistencies in Build Notes as optional follow-ups.
 

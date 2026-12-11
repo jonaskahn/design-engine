@@ -64,7 +64,7 @@ components:
 <character, audience, what the interface should feel like, in visible terms>
 
 ## Colors
-<role of each color, light/dark mapping, contrast notes>
+<Source: existing file:line · confirmed by user on <date> · derived, unconfirmed; research URLs. Role of each color, light/dark mapping, contrast notes (`palette.md` §4)>
 
 ## Typography
 <families, licensing/fallback, hierarchy, reading character>

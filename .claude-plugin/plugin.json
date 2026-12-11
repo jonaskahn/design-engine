@@ -1,7 +1,7 @@
 {
   "name": "design-engine",
   "description": "Adaptive design guidance for web, mobile (iOS/iPadOS Liquid Glass, Material 3 Expressive) and desktop (macOS, WinUI 3, GNOME libadwaita, KDE Kirigami): build new, fix a part, or clone a page into one platform-correct direction, a reusable prompt, a DESIGN.md, and build notes, with native-first motion fitted to each screen, then verify every component and page. Honors an existing design and bans generic AI-default styling by default.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "author": {
     "name": "jonaskahn",
     "url": "https://github.com/jonaskahn"

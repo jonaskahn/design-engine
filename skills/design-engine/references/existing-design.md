@@ -30,6 +30,8 @@ Record each value with its source `file:line` (or URL, or attachment name):
 
 ## Locking rules
 
+- Color is locked and confirmed per `palette.md` §1.
+
 - Use exact values; never "close to".
 - Derive a missing role from the locked set (a dark neutral from the brand hue, for example) and label it *derived*.
 - A gap the locked set cannot settle becomes one question, not an invention.
