@@ -1,9 +1,9 @@
 ---
 name: design-engine
-description: Turns a UI idea, a fix request, or a page to clone into a specific, platform-correct design direction, a reusable prompt, a DESIGN.md, and build notes — for web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language or framework. Preserves an existing design, checks every component and the whole page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look or be structured, wants to build a new interface, fix or restyle part of one, clone or extract the design of an existing page or screenshot, or wants a design prompt or DESIGN.md. Not for implementation-only requests that already include a complete design spec.
+description: Turns a UI idea, a fix request, or a page to clone into a specific, platform-correct design direction with context-fitted, native-first motion and transitions, a reusable prompt, a DESIGN.md, and build notes — for web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language or framework. Preserves an existing design, checks every component and the whole page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look or be structured, wants to build a new interface, fix or restyle part of one, clone or extract the design of an existing page or screenshot, or wants a design prompt or DESIGN.md, or asks how screens should animate or transition. Not for implementation-only requests that already include a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Design Engine
@@ -27,6 +27,8 @@ Decide two things before anything else, from the request where possible, otherwi
 | `build-new` | a new page, screen, app, or a full redesign | the workflow below |
 | `fix-part` | change, fix, restyle, or add one component, section, or screen inside something that exists | [references/modes/fix-part.md](references/modes/fix-part.md) |
 | `clone` | "make it look like <URL / screenshot / app>", "extract this design" | [references/modes/clone.md](references/modes/clone.md) |
+
+A request only about motion ("add transitions", "make it feel smoother", "animate this screen") on an existing interface is `fix-part` scoped to motion: harvest the existing motion, then follow [references/motion.md](references/motion.md).
 
 **Platform targets** (one or more). Read one profile per target; a multi-platform app reads each target's profile and shares only the brand layer across them (see [references/platforms/cross-platform.md](references/platforms/cross-platform.md)).
 
@@ -52,10 +54,11 @@ Each profile carries a `Verified as of` date. Platform design moves fast: if web
 4. **Ground the direction.** First name the subject's own world in one line: its materials, instruments, artifacts, and vernacular. That is where distinctive choices come from. Then, if any design slot (palette, type, shape, components) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 reference design languages for the open slots only, each compatible with what is locked and with the platform. On a native platform target, the platform's own system (Apple HIG, Material 3 Expressive, Fluent 2, Adwaita, Breeze) is always one of the offers and is the recommended default. The user may decline and go custom.
 5. **Lock-in research.** When a reference is chosen, read `references/brands/<slug>.md`, then refresh it from the official source using the procedure in `design-references.md`.
 6. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core reference and profile. Prefer 3–6 related decisions per turn. Accept option numbers, labels, or free-form answers. Skip what the platform profile already settles unless the user wants to deviate.
-7. **Slop check.** Before the handoff, run the check in [references/anti-slop.md](references/anti-slop.md): generic tells across all three slop generations, the profile's platform tells, and one deliberate, justified risk.
-8. **Handoff** per [references/output-contract.md](references/output-contract.md), in one response.
-9. **Build** only when the request asked to build or implement — see [Completion](#completion).
-10. **Verify** every built or changed component against [references/component-checklist.md](references/component-checklist.md) and the whole page or screen against [references/verification.md](references/verification.md).
+7. **Motion.** Read [references/motion.md](references/motion.md). Classify each screen in scope (task mode, repetition, surface) into a motion profile, pick transitions by the relationship between states, and inherit the platform's native motion before tuning with its tokens. Suggest the result as a Motion Map; don't ask the user to design motion from scratch.
+8. **Slop check.** Before the handoff, run the check in [references/anti-slop.md](references/anti-slop.md): generic tells across all three slop generations, the profile's platform tells, and one deliberate, justified risk.
+9. **Handoff** per [references/output-contract.md](references/output-contract.md), in one response.
+10. **Build** only when the request asked to build or implement — see [Completion](#completion).
+11. **Verify** every built or changed component against [references/component-checklist.md](references/component-checklist.md) and the whole page or screen against [references/verification.md](references/verification.md).
 
 Order when rules collide: explicit user instruction > locked design > platform profile > chosen reference > catalog defaults. An explicit instruction that overrides a locked value or a platform default is applied, and the override and its cost are stated once. A request that only implies a conflict becomes one question. An anti-slop ban is lifted only when a higher level explicitly chose the pattern.
 
@@ -116,7 +119,8 @@ Apply these unless the user explicitly provides a stronger or conflicting requir
 - semantic structure and readable hierarchy; native controls before custom ones;
 - sufficient color contrast and non-color status cues;
 - visible focus and keyboard access for interactive controls;
-- the platform's accessibility settings honored: text scaling / Dynamic Type, reduced motion, reduced transparency, increased or high contrast;
+- the platform's accessibility settings honored: text scaling / Dynamic Type, reduced motion (replaced with a calmer equivalent, per `motion.md`), reduced transparency, increased or high contrast;
+- motion that is native first, fitted to the screen, and comfortable for the eyes: no flashing, no scroll-jacking, nothing moving inside text being read;
 - minimum target size per platform (24 CSS px web, 44 pt Apple touch, 48 dp Android);
 - realistic interface states where relevant, including empty, loading, error, disabled, and success states;
 - theme parity: when both light and dark themes ship, contrast and non-color status cues hold in each.

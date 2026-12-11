@@ -30,11 +30,19 @@ Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazz
 
 Look for: clipping and overlap, broken alignment to the grid, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty/loading/error states actually reachable.
 
-## 4. Manual passes (report if not possible here)
+## 4. Motion check
+
+- Slow motion down (Simulator › Debug › Slow Animations, Android animator scale 5×, the DevTools Animations panel at 10%) and watch each Motion Map moment: it starts from its cause, follows the chosen pattern, and settles without jank.
+- Interrupt each transition mid-flight (tap back, drag again, click twice): it retargets instead of queueing or freezing input.
+- Turn reduced motion / animations off on each platform: spatial motion becomes a crossfade or an instant change, state feedback still shows, and nothing is left at `opacity: 0`.
+- Web: Lighthouse CLS stays near 0 during transitions; only `transform` and `opacity` animate (DevTools Performance shows no layout or paint storms).
+- Eye comfort: no more than three flashes a second, no bright flash in a dark theme, nothing moves inside text being read, and auto-motion longer than 5 s can be paused.
+
+## 5. Manual passes (report if not possible here)
 
 Keyboard-only (every action reachable, visible focus, logical order) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
 
-## 5. Design review
+## 6. Design review
 
 Re-run the slop check (generic catalog + the platform's tells) on what was actually built, and compare against the Final Prompt's acceptance criteria. Fix and re-check until they pass.
 

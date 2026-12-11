@@ -64,6 +64,12 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - a transform on every image hover (zoom, tilt, color shift) (*most common in* Gemini)
 - scroll-driven reveals on every section: native `animation-timeline` makes this the new fade-up
 - content hidden at rest: sections that stay at `opacity: 0` if the reveal script or timeline fails
+- staggered page-load cascades where every element drops in one after another before the user can act
+- a spring with overshoot on everything, including opacity, color, and large panels
+- parallax layers, smooth-scroll libraries that take over the wheel, scroll-jacked sections
+- typewriter headings; magnetic buttons; cursor-following blobs or glows; a gradient border that rotates forever
+- the same slide transition for every navigation, whatever the relationship between screens
+- skeletons with a bright sweeping shimmer, especially in dark themes
 
 **Icons, imagery, copy**
 - a sparkle icon as shorthand for "AI"; emoji as feature icons; one stock icon set with no size or stroke system
@@ -90,6 +96,8 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - custom title bars or window chrome that break caption buttons, Snap Layouts, tiling, or full screen
 - web fonts (Inter, Roboto) replacing the platform's system face in a native app
 - one radius for every platform instead of each platform's shape scale
+- custom push or slide transitions that replace the platform's own navigation motion and break its back gesture; one transition style on every OS
+- iOS-style springy pushes on Windows or GNOME; Android-style fade through on iOS tabs; bounce on macOS window content
 
 ## Watch list
 

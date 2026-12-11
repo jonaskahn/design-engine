@@ -28,7 +28,7 @@ Shipping in all three engines: anchor positioning (Firefox 147), scroll-driven a
 
 ## Motion discipline for native scroll and transitions
 
-Now that these features are cheap, they become slop by default (see `anti-slop.md` → Watch list):
+General motion (context profiles, the transition table, eye comfort, the default web motion tokens) lives in `motion.md`. This section covers only scroll and view-transition discipline. Now that these features are cheap, they become slop by default (see `anti-slop.md` → Watch list):
 
 - Use view transitions for continuity: list → detail, thumbnail → closeup, step → step. Don't use them as page-load decoration.
 - Drive scroll animation from the subject: a product rotating, a chart building with its data story. Never animate every heading in.

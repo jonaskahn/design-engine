@@ -24,7 +24,7 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 - **Shape:** three shape kinds — fixed, capsule, concentric (radius = parent radius minus padding). Use concentric with a fallback radius for anything that might stand alone (`.rect(corner: .containerConcentric)`, `cornerConfiguration`). Don't hard-code radii that should nest.
 - **Spacing:** system margins and layout guides; 8 pt rhythm for custom spacing.
 - **Targets:** 44 × 44 pt minimum.
-- **Motion:** system springs; morphing via `glassEffectID`; everything respects Reduce Motion.
+- **Motion:** inherit system transitions (push with swipe-back, sheets, zoom via `navigationTransition(.zoom)`); tune with system springs (`.smooth` default, `.snappy`, `.bouncy` for moments only); morphing via `glassEffectID`; everything respects Reduce Motion. Full map: `motion.md` → iOS.
 
 ## Structure and navigation
 

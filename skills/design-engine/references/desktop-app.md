@@ -63,4 +63,4 @@ Missing facts to collect:
 
 ## Emphasis
 
-Keyboard first: every command reachable by menu or shortcut, visible focus, standard shortcuts never overridden. Window resizing never breaks the layout. Chrome belongs to the OS — keep caption buttons, traffic lights, Snap Layouts, tiling, and full screen working.
+Keyboard first: every command reachable by menu or shortcut, visible focus, standard shortcuts never overridden. Window resizing never breaks the layout. Chrome belongs to the OS — keep caption buttons, traffic lights, Snap Layouts, tiling, and full screen working. Desktop motion is faster and quieter than mobile: tools seen all day get feedback-level motion only (`motion.md`).

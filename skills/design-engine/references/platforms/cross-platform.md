@@ -31,6 +31,7 @@ When the chosen framework can only imitate, say so in Build Notes and follow the
 - Never fake Liquid Glass with blur + white border on non-Apple targets, and on Apple targets prefer embedding native bars over painting glass.
 - Map tokens per platform from one source (DESIGN.md + DTCG tokens with per-platform resolver sets) instead of one hard-coded theme.
 - Honor each OS's accessibility settings through the framework's APIs (text scale, reduced motion, high contrast).
+- Use each platform's transitions (back gesture, push, sheets) rather than one custom route animation everywhere; see `motion.md` → Cross-platform.
 
 ## Desktop Linux
 

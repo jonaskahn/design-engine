@@ -13,7 +13,7 @@ Deviate (custom colors, a custom style) only through Theme roles and Units so co
 
 ## Tokens
 
-- **Units (scale with the font):** `gridUnit` = font height (18 px at Noto Sans 10) · `smallSpacing` 4 · `mediumSpacing` 6 · `largeSpacing` 8 · `cornerRadius` (KF 6.2+) · `iconSizes` set · durations `veryShortDuration` / `shortDuration` / `longDuration` / `veryLongDuration`. Never hard-code pixels.
+- **Units (scale with the font):** `gridUnit` = font height (18 px at Noto Sans 10) · `smallSpacing` 4 · `mediumSpacing` 6 · `largeSpacing` 8 · `cornerRadius` (KF 6.2+) · `iconSizes` set · durations `veryShortDuration` / `shortDuration` / `longDuration` / `veryLongDuration` (they follow the animation-speed setting; see `motion.md` → KDE). Never hard-code pixels or milliseconds.
 - **Color roles (Kirigami.Theme):** backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive/neutral/negative text and background colors; color sets View, Window, Button, Selection, Tooltip, Complementary, Header.
 - **Type:** system font (Noto Sans 10 pt default), Hack for monospace — use Kirigami/QQC2 labels and `Kirigami.Heading`, never raw `Text{}`.
 - **Breeze Light reference (unofficial):** text #232629 · background #eff0f1 · highlight #3daee9 · negative #da4453 · neutral #f67400 · positive #27ae60.

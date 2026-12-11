@@ -14,7 +14,7 @@ Deviate:
 ## What changed vs baseline M3
 
 - **Shape:** 35-shape library with built-in morphing; components morph (buttons square up when pressed, loading indicator morphs continuously). Corner scale adds increased steps: Large-increased 20 dp, Extra-large-increased 32 dp, Extra-extra-large 48 dp *(from m3.material.io search snippets — confirm in Compose source)*.
-- **Motion:** spring physics replaces duration + easing. `MotionScheme.expressive()` (recommended default, overshoot) and `MotionScheme.standard()` (higher damping). Each has spatial and effects springs at fast / default / slow (`md.sys.motion.spring.fast.spatial` …). Spatial springs for position, size, shape; effects springs for color and opacity.
+- **Motion:** spring physics replaces duration + easing. `MotionScheme.expressive()` (recommended default, overshoot) and `MotionScheme.standard()` (higher damping). Each has spatial and effects springs at fast / default / slow (`md.sys.motion.spring.fast.spatial` …). Spatial springs for position, size, shape; effects springs for color and opacity. Values, transition patterns, and predictive back: `motion.md` → Android.
 - **Type:** an emphasized variant of every baseline style. Baseline scale (sp): Display 57/45/36 · Headline 32/28/24 · Title 22/16/14 · Body 16/14/12 · Label 14/12/11.
 - **Color:** dynamic color (HCT tonal palettes) and the `surfaceContainer*` hierarchy stay; expressive containers are more vibrant — re-check contrast.
 - **Components:** ButtonGroup, SplitButton, FAB menu, LoadingIndicator, docked and floating toolbars, wavy progress indicators, toggle buttons, expressive TimePicker, updated TopAppBar/BottomAppBar, expressive lists (segmented, rounded, highlighted selection), updated nav bar and rail.

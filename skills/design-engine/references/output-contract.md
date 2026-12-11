@@ -34,7 +34,7 @@ Include, in a natural order:
 3. **Structure and hierarchy** — composition, narrative order, information architecture, navigation, and emphasis.
 4. **Visual system** — palette, theme strategy (both light and dark token sets when both ship), typography, imagery, spacing, controls, cards, and other treatments. Give exact values when locked or referenced.
 5. **Responsive and accessible behavior** — the Baselines from SKILL.md, plus device priority and adaptations, the accessibility conformance target when set, text direction and expansion tolerance when localization is in scope.
-6. **Interaction and motion** — feedback, transitions, filtering, details, forms, or task-specific behavior.
+6. **Interaction and motion** — feedback, filtering, details, forms, or task-specific behavior; then the Motion Map from `motion.md`: each screen's motion profile, its moments with pattern, native source or token, and the reduced-motion replacement.
 7. **Constraints and preservation** — brand rules, existing content or functionality, technical constraints, privacy-safe placeholders, and prohibited invention.
 8. **Acceptance criteria** — observable qualities that indicate the result satisfies the selected direction.
 9. **Avoid** — the named anti-slop list for this surface, per `anti-slop.md` → "Where the result goes".
@@ -73,7 +73,8 @@ Only practical consequences useful outside the final prompt:
 - font licensing notes;
 - anti-slop patterns the user or a locked design chose deliberately;
 - platform profile defaults overridden, and what each override costs;
-- framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`;
+- framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`, including transitions the framework can only imitate;
+- motion risks: custom transitions that replace a native one and what they cost, known platform transition bugs to test on a device, and a signature moment if one was chosen;
 - verification plan or results: which checklist rows and verification steps ran, and what needs a device or person.
 
 Do not repeat the selected direction or restate the full prompt. If no extra note is useful, write `No additional build notes.`
@@ -83,7 +84,7 @@ Do not repeat the selected direction or restate the full prompt. If no extra not
 Return, in one response:
 
 1. **Change Summary** — the part, the problem, what changes and what stays untouched; locked values reused with their sources.
-2. **Final Prompt** — scoped to the part, in a fenced text block: task, files and components to reuse, states to cover, platform conventions, acceptance criteria, Avoid list.
+2. **Final Prompt** — scoped to the part, in a fenced text block: task, files and components to reuse, states to cover, platform conventions, the part's Motion Map rows when it moves, acceptance criteria, Avoid list.
 3. **DESIGN.md** — the merged update only when tokens were added or changed; otherwise the line `No token changes.`
 4. **Build Notes** — as above, plus inconsistencies found in the existing design that were left alone.
 
@@ -93,6 +94,6 @@ Before responding, verify:
 
 - all sections for the mode are present, with Build Notes last — DESIGN.md was not the last thing said;
 - the four sections agree with each other;
-- DESIGN.md tokens match the Final Prompt values exactly;
+- DESIGN.md tokens match the Final Prompt values exactly, motion tokens included;
 - the slop check passed and item 9 names specific patterns;
 - only one final direction is delivered.

@@ -170,14 +170,16 @@ For application interfaces, read this as the broader control language rather tha
 
 ## Motion
 
-- No animation
-- Very subtle feedback only
-- Noticeable but restrained
-- Strong sense of motion
-- Highly dynamic showcase motion
+Don't ask for motion by default. Derive each screen's motion profile from `motion.md` (task mode, repetition, surface), state it with the Motion Map, and ask only when the brand's character, a locked design, or the user's words point to a different intensity. These options are the override vocabulary, mapped to motion levels:
+
+- No animation → level 0
+- Very subtle feedback only → level 1 everywhere
+- Noticeable but restrained → the context default from `motion.md`
+- Strong sense of motion → one level up on browsing and moment screens; operating and reading screens stay at level 1
+- Highly dynamic showcase motion → level 3 on marketing or immersive surfaces only, with the eye-comfort rules still in force
 - Custom motion direction
 
-Specify where motion gives orientation, feedback, or storytelling. Decorative animation that competes with the main task is excluded.
+Motion gives orientation, feedback, or continuity. Decorative animation that competes with the main task is excluded.
 
 ## Device priority
 

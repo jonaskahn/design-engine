@@ -22,6 +22,7 @@ Deviate for immersive or creative tools that want a custom canvas shell — keep
 - **Color:** semantic `NSColor` (`labelColor`, `secondaryLabelColor`, `windowBackgroundColor`, `controlAccentColor`, `separatorColor`). Respect the user's accent and highlight color; brand accent only where the app tint is set.
 - **Shape:** concentric to the window; don't hard-code window or sidebar radii.
 - **Density:** pick control size per region (regular for main content, small/compact metrics for inspectors).
+- **Motion:** quieter than iOS: inherit window, sheet, popover, and sidebar animations; split-view content changes in place or crossfades, never pushes; desktop timing (about 150–250 ms). See `motion.md` → macOS.
 
 ## Structure
 

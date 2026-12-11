@@ -5,7 +5,7 @@
 
 `[ idea · fix · clone :: adaptive interview :: platform-correct direction :: prompt · DESIGN.md :: verified build ]`
 
-[![version](https://img.shields.io/badge/version-2.1.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.2.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-10b981?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-10b981?style=flat-square)](LICENSE)
 
@@ -128,13 +128,33 @@ same favorite every time.
 
 <br/>
 
+### ▸ motion and transitions
+
+Motion is suggested per screen, never one fixed style. Each screen is
+read for task mode (operating, reading, browsing, immersive, moment),
+how often it repeats, and the surface it runs on, and gets a motion
+level from feedback-only to expressive. Transitions are chosen by how
+two states relate (hierarchy, the same object persisting, peers,
+sequence, a temporary task, an in-place change), and the platform's own
+motion comes first: SwiftUI springs and zoom transitions, M3 Expressive
+motion schemes and predictive back, WinUI navigation transitions and
+connected animations, libadwaita and Kirigami animations, and web view
+transitions. Custom motion is tuned with the platform's tokens, and at
+most one signature moment is allowed. Eye-comfort rules (small travel,
+one focus at a time, no flashes or bright fades in dark themes, no
+scroll-jacking, nothing moving in text being read) and reduced-motion
+*replacements* are built in. Each handoff carries a Motion Map: moment,
+pattern, native source or token, and the reduced-motion version.
+
+<br/>
+
 ### ▸ every component, every page
 
 After a build or fix, each component built or touched goes through a
 checklist (anatomy, all states, tokens, target size, text scaling,
-themes, reduced motion, RTL, semantics, keyboard) with native
+themes, motion and reduced motion, RTL, semantics, keyboard) with native
 equivalents per platform. Then each page or screen is verified with
-token conformance, automated accessibility (axe, Lighthouse, XCUITest
+token conformance, automated accessibility, a slowed-down motion and interruption check (axe, Lighthouse, XCUITest
 audits, Accessibility Scanner, Accessibility Insights, Accerciser), a
 screenshot matrix, and manual passes. Anything that needs a device or a
 person is reported, not skipped.
@@ -199,6 +219,8 @@ design-engine/
         ├── platforms/            web, ios-ipados, android-m3e, macos,
         │                         windows-winui, gnome-adwaita,
         │                         kde-kirigami, cross-platform
+        ├── motion.md             motion profiles, transitions, eye comfort,
+        │                         native motion map per platform
         ├── component-checklist.md
         ├── verification.md
         ├── existing-design.md    discover + lock an existing design

@@ -20,6 +20,7 @@ Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables so 
 - **Accent:** follows the system by default. Nine accents: blue #3584e4 · teal #2190a4 · green #3a944a · yellow #c88800 · orange #ed5b00 · red #e62d42 · pink #d56199 · purple #9141ac · slate #6f8396. Use `--accent-bg-color`, `--accent-fg-color`, `--accent-color` (standalone text/icon variant). Override: `:root { --accent-bg-color: var(--accent-green); }`.
 - **Fonts:** Adwaita Sans (UI), Adwaita Mono; `--document-font-size` 12 pt, `--monospace-font-size` 11 pt.
 - **Style classes:** `.suggested-action`, `.destructive-action`, `.flat`, `.pill`, `.circular`, `.title-1`…`.title-4`, `.heading`, `.body`, `.caption`, `.caption-heading`, `.monospace`, `.numeric`, `.dimmed`, `.boxed-list`, `.boxed-list-separate`, `.card`, `.navigation-sidebar`, `.toolbar`, `.osd`, `.linked`, `.accent` / `.success` / `.warning` / `.error`.
+- **Motion:** inherit AdwNavigationView, dialogs, and toasts; tune with `AdwTimedAnimation` / `AdwSpringAnimation`; honor Reduce Animation. See `motion.md` → GNOME.
 - **Copy:** header capitalization for titles and buttons in headers, sentence case elsewhere (HIG writing style).
 
 ## Structure

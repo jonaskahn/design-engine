@@ -65,4 +65,4 @@ Defaults come from the profile (iOS floating tab bar / iPad sidebar-adaptable ta
 
 ## Emphasis
 
-Thumb reach, safe areas and insets (edge-to-edge), minimum targets (44 pt iOS / 48 dp Android), text scaling, and the OS accessibility settings listed in each profile.
+Thumb reach, safe areas and insets (edge-to-edge), minimum targets (44 pt iOS / 48 dp Android), text scaling, and the OS accessibility settings listed in each profile. Motion: native transitions and gestures first, a motion profile per screen, per `motion.md`.

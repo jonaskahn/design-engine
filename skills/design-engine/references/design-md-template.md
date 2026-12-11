@@ -8,6 +8,7 @@ When the CLI is available, validate with `npx @google/design.md spec --rules-onl
 
 - YAML front matter holds the normative token values; prose explains how to apply them. Both must agree.
 - Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts. Omit a section only by omitting it entirely, and never repeat a heading (a duplicate heading rejects the file).
+- Motion has no token group in the spec, but unknown sections are preserved without error. Add a `## Motion` section between Components and Do's and Don'ts, holding the motion tokens (durations, easings, springs, or the platform token names used) and the Motion Map from `motion.md`. Keep motion out of the YAML front matter; when `tokens.json` is exported, put motion there as DTCG `duration` and `cubicBezier` tokens.
 - Token groups: `colors` (any CSS color; define at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `components`. Dimensions use `px`, `em`, or `rem`.
 - Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys such as `button-primary-hover`.
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference must point to a single value, not a group.
@@ -79,6 +80,9 @@ components:
 
 ## Components
 <buttons, inputs, cards, navigation, states>
+
+## Motion
+<per-screen motion profile; tokens: durations, easings, springs, or the platform's token names; the Motion Map; reduced-motion replacements>
 
 ## Do's and Don'ts
 - Do: <rules that keep the design consistent>

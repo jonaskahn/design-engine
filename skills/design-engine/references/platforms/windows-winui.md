@@ -28,6 +28,7 @@ Windows App SDK 2.x: XAML conditionals, modern storage pickers, popup and anchor
 - **Color:** theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush` …) so Light, Dark, High Contrast, and the user's accent work.
 - **Icons:** Segoe Fluent Icons (system font, not redistributable); Fluent UI System Icons (MIT) when you must bundle.
 - **Focus:** two-stroke focus visual.
+- **Motion:** `Frame` navigation transitions (page refresh, drill in, slide, suppress), `ConnectedAnimation`, theme transitions; `ControlFaster/Fast/NormalAnimationDuration` 83 / 167 / 250 ms. See `motion.md` → Windows.
 
 ## Structure
 

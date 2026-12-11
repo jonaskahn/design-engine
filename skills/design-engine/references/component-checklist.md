@@ -10,7 +10,7 @@ Run for every component designed, built, or touched. A row that does not apply i
 - **Target size:** 24 CSS px web minimum · 44 pt Apple touch · 48 dp Android · platform control sizes on desktop.
 - **Text:** survives 200% text scale / Dynamic Type accessibility sizes / Android font scale without clipping or overlap; long and localized strings (≈ 35% longer) wrap or truncate deliberately.
 - **Themes:** light, dark, high/increased contrast; on Apple 27 also Reduce Transparency and the glass slider extremes.
-- **Motion:** has a reduced-motion version.
+- **Motion:** inherits the platform's native motion where the component has one; custom motion uses DESIGN.md or platform motion tokens; can be interrupted mid-animation; enter and exit are both defined (exit faster); no overshoot on opacity or color; a reduced-motion replacement that keeps the state change visible (`motion.md` §3).
 - **Direction:** mirrors correctly in RTL when localization is in scope.
 - **Semantics:** correct role, accessible name, state exposed to assistive tech (ARIA on web; accessibility traits/labels natively).
 - **Keyboard:** reachable, operable, visible focus, logical order.
