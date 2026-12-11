@@ -4,7 +4,7 @@ Verify at lock-in: the current material language (Liquid Glass, 2025).
 Character: Restrained, physical, and content-forward. Systems built on real materials, precise typography, and deference to the user's task.
 Poor fit for: dense data tools, playful social
 Palette roles: system background `#FFFFFF` / `#000000`, secondary background `#F2F2F7`, label `#000000`/`#FFFFFF`, secondary label `#3C3C4399`, blue `#007AFF`, green `#34C759`, red `#FF3B30`, orange `#FF9500`
-Typography: SF Pro / SF Pro Display / SF Pro Text (Apple platforms only, proprietary). Open fallback: Inter, Public Sans. Tight display tracking; text sizes scale with Dynamic Type.
+Typography: SF Pro / SF Pro Display / SF Pro Text (Apple platforms only, proprietary). Open fallback: `-apple-system` resolves to SF on Apple devices (legitimate only for this reference); elsewhere Hanken Grotesk, Public Sans. Tight display tracking; text sizes scale with Dynamic Type.
 Shape & space: 4–10pt radii, continuous/curved corners; 8pt spacing base; depth through translucency and light, not heavy shadow
 Motion: spring physics (bouncy, interruptible); fluid transitions; strong reduced-motion support
 Signature moves: translucent layered materials, large title navigation bars, system-metric spacing, segment controls, haptic-feeling feedback states

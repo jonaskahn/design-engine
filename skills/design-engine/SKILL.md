@@ -3,7 +3,7 @@ name: design-engine
 description: Turns a vague interface idea into one non-generic design direction, a reusable prompt, a DESIGN.md, and build notes — preserving an existing design when the codebase has one, otherwise grounding the choice in named reference design languages. Use when the user asks how a UI should look or be structured (sites, dashboards, storefronts, docs, mobile, AI chat, email, redesign), wants a design prompt or a DESIGN.md, or wants a design that avoids the generic AI look. Not for implementation-only requests that already include a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Design Engine

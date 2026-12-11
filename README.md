@@ -5,7 +5,7 @@
 
 `[ vague idea :: adaptive interview :: design direction :: reusable prompt · DESIGN.md ]`
 
-[![version](https://img.shields.io/badge/version-1.2.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-1.2.1-10b981?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-10b981?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-10b981?style=flat-square)](LICENSE)
 
@@ -90,7 +90,8 @@ overlays onto whichever type above matches the surface.
 
 #### ▸ always asked vs. only when it matters
 
-- **theme** (light / dark / both) — every intake
+- **theme** (light / dark / both) — every intake, unless an existing
+  design already settles it
 - **accessibility target**, **localization / RTL** — only when the
   request signals it (regulated, enterprise, EU, multi-language,
   non-Latin script); otherwise a stated default is assumed, no extra

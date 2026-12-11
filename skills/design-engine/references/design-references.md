@@ -64,6 +64,8 @@ Run this exact sequence when the user locks a reference. It is low-freedom on pu
 
 Stored brand tokens are model-knowledge snapshots, unverified until refreshed here. Record them as "stored tokens, unverified" unless step 3 succeeded.
 
+When the reference's typeface is proprietary or unlicensed for this project, use the open fallback named in its brand file, never Inter by reflex. Inter is legitimate only where the brand itself ships it (Linear, Figma, Notion, Raycast) and that reference is locked; the same holds for Geist with Vercel.
+
 1. Read `brands/<slug>.md`.
 2. If web tools are available, search for `<system> design system changelog OR release notes <current year>` and fetch the official color, typography, and component pages listed under `Source:`.
 3. Diff live values against the stored tokens. Live official values win. Record "verified against <URL> on <date>" in Build Notes.

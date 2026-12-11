@@ -106,7 +106,7 @@ Blue, cyan, green, yellow, gold, orange, red, purple, pink, existing brand color
 
 ## Theme strategy
 
-Ask in every intake, because it changes every palette decision that follows.
+Ask in every intake unless a locked design already settles it (then state it as "locked from <source>"), because it changes every palette decision that follows.
 
 ### Theme support
 

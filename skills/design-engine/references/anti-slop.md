@@ -12,7 +12,8 @@ A tell is a default nobody chose. Models regress to the median of their training
 
 **Typography**
 - one family for everything with no pairing (Inter or the system stack)
-- the free-font set used as a reflex: Space Grotesk, Geist, Instrument Serif, Fraunces
+- the free-font set used as a reflex: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces
+- Inter as the stand-in for every proprietary brand face; use the reference's own open fallback instead
 - one italic, serif, or accent-colored word inside a sans headline
 - tracked all-caps eyebrow over every section; monospace labels and `A · B · C` meta strings as decoration
 - a font declared in CSS but never loaded
@@ -56,7 +57,7 @@ Run it after the direction is defined and before the handoff. Repeat until it pa
 2. Count catalog-default decisions that match a tell.
    - 0: pass.
    - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason.
-   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design.
+   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design. If no one can answer (an unattended or scheduled run), pick the reference that best fits the routed core and audience, apply it, and record the choice and the reason in Build Notes.
 3. **Silhouette test.** Describe the page as a block outline. If the outline could belong to any product in the category, change one structural decision: section order, grid, or hero composition.
 4. **Distinctiveness.** Name at least two choices that only make sense for this product or audience.
 

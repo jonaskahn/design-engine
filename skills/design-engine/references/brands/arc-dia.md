@@ -4,7 +4,7 @@ Verify at lock-in: Arc is in maintenance and Dia is the successor browser from T
 Character: Playful, personal, and colorful. Expresses browser UI as something warm and customized rather than utilitarian.
 Poor fit for: enterprise admin, government
 Palette roles: soft off-white and deep charcoal backgrounds; a rotating accent palette (coral, lavender, sky) used for space/sidebar theming; rich gradient card surfaces
-Typography: custom playful type (proprietary/unknown licensing). Open fallback: SF Pro → Inter, Public Sans; for display, Fraunces or Instrument Serif but only as a chosen decision, never a default.
+Typography: custom playful type (proprietary/unknown licensing). Open fallback: Bricolage Grotesque for display, Public Sans for body.
 Shape & space: generous 8–16px rounding; wide margins; portrait/rounded card surfaces
 Motion: bouncy spring motion, fluid transitions between spaces
 Signature moves: colored space theming, rounded floating sidebar, playful onboarding, gradient-tinted hero cards
