@@ -84,6 +84,33 @@ On a schedule, or with no one answering, it asks nothing. It takes the most reas
 | `DESIGN.md` | Google Labs DESIGN.md spec: tokens, palette source, Motion section |
 | Build Notes | assets to supply, risks, overrides and their cost, verification plan |
 
+## Demo
+
+Nine designs made with Design Engine running on Claude Sonnet 5.5, one per case. Each is a different fictional product on its own platform, using that platform's native chrome and navigation. Data in the images is sample data. Mobile mockups sit inside iPhone (402 × 874 pt) and Pixel (412 × 915 dp) frames, with content kept inside the safe zones.
+
+### Web
+
+| marketing | web app | e-commerce |
+|---|---|---|
+| ![Tidemark, marketing site](assets/demo/web-01-marketing-tidemark.png) | ![Brewline, dashboard](assets/demo/web-02-dashboard-brewline.png) | ![Remnant, marketplace](assets/demo/web-03-ecommerce-remnant.png) |
+| **Tidemark**: tide and passage planner | **Brewline**: fermentation tracking | **Remnant**: fabric-remnant marketplace |
+
+### Desktop
+
+| macOS | Windows | macOS + Windows |
+|---|---|---|
+| ![Margin, macOS 27](assets/demo/desktop-01-macos-margin.png) | ![Stagehand, Windows 11](assets/demo/desktop-02-windows-stagehand.png) | ![Mise, macOS and Windows](assets/demo/desktop-03-pair-mise.png) |
+| **Margin**: research reader, Liquid Glass | **Stagehand**: live-show cue list, WinUI 3 and Mica | **Mise**: one app, native chrome on each OS |
+
+### Mobile
+
+| iOS | Android | iOS + Android |
+|---|---|---|
+| ![Fjord Rail, iOS 27](assets/demo/mobile-01-ios-fjord.png) | ![Pantry, Material 3 Expressive](assets/demo/mobile-02-android-pantry.png) | ![Chorus, iOS and Android](assets/demo/mobile-03-pair-chorus.png) |
+| **Fjord Rail**: train tickets, Liquid Glass | **Pantry**: household inventory, Material 3 Expressive | **Chorus**: birdsong player on both platforms |
+
+Designed with Claude Sonnet 5.5 and the `design-engine` skill, then rendered at 2x from HTML. Icons are Lucide, Material Symbols and Fluent UI System Icons. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. The glass effects are CSS imitations.
+
 ## Layout
 
 ```text
