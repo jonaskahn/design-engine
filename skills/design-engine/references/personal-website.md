@@ -15,6 +15,8 @@ Do not invent: biography, employers, clients, project outcomes, contact details,
 
 ## Branch decisions
 
+When page structure is open, pick a structural archetype first from [layouts/personal.md](layouts/personal.md); the decisions below then fill it in.
+
 ### Hero format
 
 - Full-screen photography or visual background

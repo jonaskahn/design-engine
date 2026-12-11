@@ -16,6 +16,8 @@ Do not invent: assistant capabilities, tools, data access, or sources.
 
 ## Branch decisions
 
+When page structure is open, pick a structural archetype first from [layouts/ai-chat.md](layouts/ai-chat.md); the decisions below then fill it in.
+
 ### Layout
 
 - Centered single column

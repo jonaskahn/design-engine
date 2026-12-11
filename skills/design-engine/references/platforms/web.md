@@ -1,6 +1,6 @@
 # Web profile
 
-Verified as of: 2026-12-11 · Standards: WCAG 2.2 AA (operative); WCAG 3 is a Working Draft (latest 2026-09-10), not a compliance target; W3C Design Tokens spec 2025.10 stable (Community Group Report); Google Labs DESIGN.md open-sourced 2026-04-21 (alpha).
+Verified as of: 2026-12-11 (support snapshot added for v2.1.0) · Standards: WCAG 2.2 AA (operative); WCAG 3 is a Working Draft (latest 2026-09-10), not a compliance target; W3C Design Tokens spec 2025.10 stable (Community Group Report); Google Labs DESIGN.md open-sourced 2026-04-21 (alpha).
 Official sources: https://www.w3.org/TR/WCAG22/ · https://www.w3.org/WAI/ARIA/apg/ · https://web.dev/baseline · https://developer.mozilla.org/ · https://www.designtokens.org/ · https://github.com/google-labs-code/design.md
 
 ## Default and when to deviate
@@ -21,6 +21,19 @@ Deviate when a target browser matrix forbids a feature; say which fallback repla
 - `light-dark()` with `color-scheme`: one-line theme pairs.
 - Scroll-driven animations (`animation-timeline: scroll()/view()`), always inside `@media (prefers-reduced-motion: no-preference)`.
 - Customizable `<select>` (`appearance: base-select`, `::picker(select)`): styled native select — progressive-enhance, never rebuild selects in divs.
+
+## Support snapshot (December 2026)
+
+Shipping in all three engines: anchor positioning (Firefox 147), scroll-driven animations (Firefox 159), cross-document view transitions (Firefox 162), `@starting-style` (Firefox doesn't animate `display` on exit by default), container style queries on custom properties (range syntax Chromium-only). Interop 2026 focus areas include anchor positioning, scroll-driven animations, scroll snap, and cross-document view transitions. Sub-features still differ, so re-check MDN compat data before relying on one.
+
+## Motion discipline for native scroll and transitions
+
+Now that these features are cheap, they become slop by default (see `anti-slop.md` → Watch list):
+
+- Use view transitions for continuity: list → detail, thumbnail → closeup, step → step. Don't use them as page-load decoration.
+- Drive scroll animation from the subject: a product rotating, a chart building with its data story. Never animate every heading in.
+- Content is visible at rest. Scroll-driven effects only add motion, behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`; no element may depend on JS or a timeline to reach `opacity: 1`.
+- Spring-like easing via CSS `linear()` is fine for brands that use spring motion (Material 3 Expressive); keep overshoot off for effects such as color and opacity.
 
 ## Accessibility bar (WCAG 2.2 AA, component-relevant)
 

@@ -16,6 +16,8 @@ Do not invent: claims, outcomes, customers, testimonials, prices, guarantees, or
 
 ## Branch decisions
 
+When page structure is open, pick a structural archetype first from [layouts/marketing.md](layouts/marketing.md); the decisions below then fill it in.
+
 ### Hero format
 
 - Full-screen image or visual background

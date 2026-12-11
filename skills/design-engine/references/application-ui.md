@@ -17,6 +17,8 @@ If a codebase is available, inspect its existing navigation, components, tokens,
 
 ## Branch decisions
 
+When page structure is open, pick a structural archetype first from [layouts/application.md](layouts/application.md); the decisions below then fill it in.
+
 ### Layout structure
 
 - Left navigation with main content

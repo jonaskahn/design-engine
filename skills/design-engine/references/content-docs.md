@@ -14,6 +14,8 @@ Do not invent: article content, authorship, publish dates, or version history.
 
 ## Branch decisions
 
+When page structure is open, pick a structural archetype first from [layouts/editorial.md](layouts/editorial.md); the decisions below then fill it in.
+
 ### Index layout
 
 - Large featured post with a list below

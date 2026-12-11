@@ -17,6 +17,8 @@ Do not invent: prices, stock levels, shipping times, return windows, review coun
 
 ## Branch decisions
 
+When page structure is open, pick a structural archetype first from [layouts/ecommerce.md](layouts/ecommerce.md); the decisions below then fill it in.
+
 ### Listing layout
 
 - Dense grid

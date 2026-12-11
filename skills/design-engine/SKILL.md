@@ -3,7 +3,7 @@ name: design-engine
 description: Turns a UI idea, a fix request, or a page to clone into a specific, platform-correct design direction, a reusable prompt, a DESIGN.md, and build notes — for web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language or framework. Preserves an existing design, checks every component and the whole page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look or be structured, wants to build a new interface, fix or restyle part of one, clone or extract the design of an existing page or screenshot, or wants a design prompt or DESIGN.md. Not for implementation-only requests that already include a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Design Engine
@@ -48,11 +48,11 @@ Each profile carries a `Verified as of` date. Platform design moves fast: if web
 
 1. **Retain** every decision already in the request.
 2. **Discover the existing design.** Read [references/existing-design.md](references/existing-design.md) and run its discovery whenever the request includes or implies one of the sources it defines. A found design is *locked*: suggestions extend it and never replace it.
-3. **Route** to one experience core per the Composition rule, plus the platform profile(s) from Step 0. Each reference lists its *Required context* — collect only what is missing.
-4. **Ground the direction.** If any design slot (palette, type, shape, components) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 reference design languages for the open slots only, each compatible with what is locked and with the platform. On a native platform target, the platform's own system (Apple HIG, Material 3 Expressive, Fluent 2, Adwaita, Breeze) is always one of the offers and is the recommended default. The user may decline and go custom.
+3. **Route** to one experience core per the Composition rule, plus the platform profile(s) from Step 0. Each reference lists its *Required context* — collect only what is missing. On a web core, when page structure is open, read [references/layouts/index.md](references/layouts/index.md) and the branch's layout file, and choose one structural archetype by its selection procedure: shortlist from the real content, then pick with the user or, when unattended, by an outside seed rather than preference.
+4. **Ground the direction.** First name the subject's own world in one line: its materials, instruments, artifacts, and vernacular. That is where distinctive choices come from. Then, if any design slot (palette, type, shape, components) is open, read [references/design-references.md](references/design-references.md) and offer 2–3 reference design languages for the open slots only, each compatible with what is locked and with the platform. On a native platform target, the platform's own system (Apple HIG, Material 3 Expressive, Fluent 2, Adwaita, Breeze) is always one of the offers and is the recommended default. The user may decline and go custom.
 5. **Lock-in research.** When a reference is chosen, read `references/brands/<slug>.md`, then refresh it from the official source using the procedure in `design-references.md`.
 6. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core reference and profile. Prefer 3–6 related decisions per turn. Accept option numbers, labels, or free-form answers. Skip what the platform profile already settles unless the user wants to deviate.
-7. **Slop check.** Before the handoff, run the check in [references/anti-slop.md](references/anti-slop.md) — generic tells plus the profile's platform tells.
+7. **Slop check.** Before the handoff, run the check in [references/anti-slop.md](references/anti-slop.md): generic tells across all three slop generations, the profile's platform tells, and one deliberate, justified risk.
 8. **Handoff** per [references/output-contract.md](references/output-contract.md), in one response.
 9. **Build** only when the request asked to build or implement — see [Completion](#completion).
 10. **Verify** every built or changed component against [references/component-checklist.md](references/component-checklist.md) and the whole page or screen against [references/verification.md](references/verification.md).
@@ -73,6 +73,8 @@ Do not ask again for information that can be inferred confidently from the reque
 - Native or hybrid mobile app screens: [references/mobile-app.md](references/mobile-app.md).
 - Native desktop app windows (macOS, Windows, GNOME, KDE): [references/desktop-app.md](references/desktop-app.md).
 - AI chat, assistant, or agent interface: [references/ai-chat.md](references/ai-chat.md).
+
+Web cores pair with a structural archetype file in `references/layouts/` (marketing, application, ecommerce, editorial, personal, ai-chat); email, mobile, and desktop do not.
 - Marketing, newsletter, or transactional email: [references/email-template.md](references/email-template.md).
 
 Guards where two branches look alike:

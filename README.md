@@ -5,7 +5,7 @@
 
 `[ idea · fix · clone :: adaptive interview :: platform-correct direction :: prompt · DESIGN.md :: verified build ]`
 
-[![version](https://img.shields.io/badge/version-2.0.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.1.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-10b981?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-10b981?style=flat-square)](LICENSE)
 
@@ -99,6 +99,18 @@ Qt can render natively versus imitate.
 
 `redesign` overlays onto whichever type matches the surface.
 
+#### ▸ web layout archetypes
+
+When page structure is open on a web type, the skill picks a structural
+archetype before styling: cinematic storytelling, product-as-hero,
+document-style, changelog-as-homepage, configurator, list + detail,
+command-palette-first, record page, canvas, price-first grid, editorial
+commerce, scrollytelling, three-pane docs, index portfolio, chat +
+artifact, agent task queue, and more (`references/layouts/`). It
+shortlists from your real content, then picks with you, or by a seed
+from the brief when nobody's there to ask, so it doesn't land on the
+same favorite every time.
+
 #### ▸ variants — layered on a type, at most one
 
 - `event-page`, `nonprofit-donation` → on `marketing`
@@ -140,15 +152,25 @@ No existing design? It offers 2-3 named references tuned to the
 experience type, platform, and audience. On native targets the
 platform's own system (Apple HIG, Material 3 Expressive, Fluent 2,
 Adwaita, Breeze) is the recommended default. Designs you clone and save
-join the library under "Saved references".
+join the library under "Saved references". v2.1 adds big-tech and
+editorial systems: AWS Cloudscape, SAP Horizon, Uber Base, Pinterest
+Gestalt, Twilio Paste, Supabase, Google Sans Flex / M3 Expressive,
+Duolingo, Mailchimp, Klarna, IKEA, Aesop, Polestar, FT, The Guardian,
+The New York Times, plus Anthropic, filed mainly to explain why its
+cream-and-clay look is banned by default.
 
 ### ▸ anti-slop
 
 Generic AI defaults (purple gradients, Inter-everywhere, cream +
 terracotta, pill buttons, glass blur, "Elevate your workflow") and
 platform idiom leaks (fake glass off Apple, FAB on iOS, hamburger on
-macOS, traffic lights on Windows) are banned by default. If you choose
-one deliberately, it keeps it and notes it once in Build Notes.
+macOS, traffic lights on Windows) are banned by default. Tells are tracked in three
+generations: the 2022 look (purple, glass, glow), paper editorial
+(beige, italic serif, `01` labels), and neo-brutal (hard shadows, bold
+borders, sticker badges). Jumping from one wave to the next doesn't
+count as an escape. Directions are grounded in the subject's own world
+and carry one justified risk. If you choose a banned pattern
+deliberately, it keeps it and notes it once in Build Notes.
 
 <br/>
 
@@ -187,6 +209,7 @@ design-engine/
         ├── output-contract.md    handoff per mode
         ├── <experience-type>.md  one per experience type
         ├── redesign.md
+        ├── layouts/              web page-structure archetypes per type
         ├── brands/               reference token files (+ saved clones)
         └── variants/
 ```
