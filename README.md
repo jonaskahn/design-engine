@@ -5,7 +5,7 @@
 
 `[ idea · fix · clone :: adaptive interview :: platform-correct direction :: prompt · DESIGN.md :: verified build ]`
 
-[![version](https://img.shields.io/badge/version-2.2.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.3.0-10b981?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-10b981?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-10b981?style=flat-square)](LICENSE)
 
@@ -120,8 +120,8 @@ same favorite every time.
 
 #### ▸ always asked vs. only when it matters
 
-- **theme** (light / dark / both) — every intake, unless an existing
-  design already settles it
+- **theme** (light / dark / both) — every web and email intake,
+  unless an existing design settles it; native targets follow the system
 - **accessibility target**, **localization / RTL**, **platform
   deviation** — only when the request signals it; otherwise a stated
   default is assumed

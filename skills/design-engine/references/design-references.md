@@ -4,7 +4,7 @@ Reference design languages to ground a direction when no existing design is lock
 
 ## How to choose
 
-Offer 2–3 references whose best-fit types include the routed core. Before offering, name the subject's own world in one line (its materials, instruments, artifacts, vernacular) and prefer references that suit it. For each, give one reason tied to the audience or content, plus one contrasting option from a different register. Never offer only dark/minimal tech brands — vary the register.
+Offer 2–3 references whose best-fit types include the routed core and that suit the subject's world named in `SKILL.md` step 4. Give each one reason tied to the audience or content. Make one of the 2–3 a contrast from a different register. Never offer only dark/minimal tech brands — vary the register.
 
 If no entry lists the routed core (email-template is the usual case), say so, then offer 2–3 whose register suits the surface and name that as the reason.
 

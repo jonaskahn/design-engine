@@ -33,6 +33,10 @@ Before suggesting motion for a screen, classify it on three inputs. The answer i
 | immersive | 2–3 | the content itself, gesture-driven chrome | the medium's own feel; springs on gestures | chrome motion that competes with the content |
 | moment | 3 — expressive | the one thing the moment is about (the completed item, the new space) | expressive allowed, once | confetti or loops that block the next action, motion repeated on each visit |
 
+Page types map onto task modes: a marketing or landing page is browsing, with its hero or conversion confirmation as the moment; a dashboard or settings screen is operating; docs and articles are reading.
+
+Levels set how much may move, not who authors it. Level 3 still uses rung-1 and rung-2 motion; rung-3 custom choreography stays one signature moment per product.
+
 Level 0 (none) is right when the user or brand asked for it, or for kiosk and accessibility-first products. Brand character moves a screen one level up or down at most. A dense screen inside a playful brand stays at level 1.
 
 The intake's Motion options are override vocabulary on top of this (see `shared-intake.md`).
@@ -124,7 +128,9 @@ What to inherit, which tokens to tune with, the user's switch, and how to test. 
   --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 @media (prefers-reduced-motion: no-preference) { /* author spatial motion here */ }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration: 0s; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-name: none; } /* no travel; old/new still crossfade */
+}
 ```
 
 Spring feel through `linear()` is only for spatial properties on brands that use springs. Hover motion on the web is limited to color, background, or elevation changes within 100–150 ms. Test with DevTools › Rendering › emulate `prefers-reduced-motion`, and slow animations to 10% in the Animations panel.

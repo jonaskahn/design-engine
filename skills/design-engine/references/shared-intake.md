@@ -75,22 +75,23 @@ Reconcile organization and density when they conflict. A dense card grid and a v
 
 ### Palette direction
 
+- Derived from the subject's own world (recommended; see `SKILL.md` step 4)
 - Black-and-white minimal
 - Deep gray with cool white
 - Deep navy-black with ice blue
-- Deep green-black with teal
+- Deep green-black with teal †
 - Deep burgundy with muted gold
-- Warm brown-gray with off-white
+- Warm brown-gray with off-white †
 - Pure white with cool gray
 - Pale blue-gray with white
 - Light neutral with a cool accent
-- Light neutral with a warm accent
+- Light neutral with a warm accent †
 - Brand-color-led
 - Multicolor with stronger contrast
 - High-contrast color blocking
 - Custom palette
 
-Palette options are starting points for the user, not defaults to pick on their behalf. Choose from audience, content, and brand; a palette named in `anti-slop.md` is offered only when the user, a locked design, or a chosen reference supplies it.
+Palette options are starting points for the user, never defaults picked on their behalf. † marks options that sit on an `anti-slop.md` tell (teal accent, wave-2 cream and clay): offer them only when the brief, a locked design, or a chosen reference points there. A user picking one makes it chosen.
 
 ### Brand dependency
 
@@ -102,11 +103,11 @@ When an existing or custom palette is selected, collect the actual colors, token
 
 ### Accent
 
-Blue, cyan, green, yellow, gold, orange, red, purple, pink, existing brand color, no obvious accent, or a custom accent. Do not select an accent that undermines the requested contrast, tone, or brand constraints.
+Blue, green, yellow, gold, orange, red, pink, existing brand color, no obvious accent, or a custom accent. Purple, cyan, and teal are tells as defaults; use them only when chosen. No accent that undermines the contrast, tone, or brand constraints.
 
 ## Theme strategy
 
-Ask in every intake unless a locked design already settles it (then state it as "locked from <source>"), because it changes every palette decision that follows.
+Ask in every web and email intake, because it changes every palette decision that follows. Skip it when a locked design settles it (state "locked from <source>") or on a native target, where the profile settles it: both themes, following the system setting.
 
 ### Theme support
 
@@ -175,8 +176,8 @@ Don't ask for motion by default. Derive each screen's motion profile from `motio
 - No animation → level 0
 - Very subtle feedback only → level 1 everywhere
 - Noticeable but restrained → the context default from `motion.md`
-- Strong sense of motion → one level up on browsing and moment screens; operating and reading screens stay at level 1
-- Highly dynamic showcase motion → level 3 on marketing or immersive surfaces only, with the eye-comfort rules still in force
+- Strong sense of motion → browsing screens go to level 3; moment screens stay at 3; operating and reading stay at level 1
+- Highly dynamic showcase motion → level 3 on marketing pages and immersive surfaces only; eye-comfort rules and the one-signature-moment limit still hold
 - Custom motion direction
 
 Motion gives orientation, feedback, or continuity. Decorative animation that competes with the main task is excluded.

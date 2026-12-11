@@ -1,6 +1,6 @@
 # Anti-Slop
 
-A tell is a default nobody chose. Models regress to the median of their training data, so unprompted output drifts toward the same few looks. The ban is on **unchosen** patterns: a pattern is allowed only when the user, a locked existing design, or the chosen reference design explicitly includes it. Then keep it, and note it once in Build Notes as "chosen deliberately".
+A tell is a default nobody chose. Models regress to the median of their training data, so unprompted output drifts toward the same few looks. The ban is on **unchosen** patterns: a pattern is allowed when a level above catalog default in the `SKILL.md` precedence (user, locked design, active platform profile, chosen reference) includes it. Keep it, and note it once in Build Notes as "chosen deliberately" (platform-profile patterns need no note).
 
 ## Generations
 
@@ -22,6 +22,7 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - neon cyan or violet on near-black with glowing card borders; dark-only as a reflex
 - the second-generation "tasteful" defaults: warm cream or beige with a terracotta or soft-gold accent; near-black with one acid-green or vermilion accent; an emerald fallback accent
 - untouched shadcn or Tailwind default palettes; muted gray text below 4.5:1
+- a teal or cyan default accent, the next reflex after purple
 
 **Typography**
 - one family for everything with no pairing (Inter or the system stack)
@@ -32,7 +33,7 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - a font declared in CSS but never loaded
 - an oversized hero headline with crushed negative tracking past the type designer's intent
 - heading stragglers and one-word last lines (use `text-wrap: balance` on headings, `pretty` on body)
-- undersized UI text: 11–12px footers, legal, and labels (14px minimum for UI copy)
+- undersized web UI text: 11–12px footers, legal, and labels (14px minimum for web UI copy; native targets follow their profile's type ramp, where 11–13 pt captions are correct)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 **Layout**
@@ -76,7 +77,6 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - placeholder avatar grids and invented testimonial names; invented metrics ("10x faster", "99.9%")
 - buzzwords (elevate, seamless, unlock, supercharge, "build the future") and a generic "Get started" CTA
 - copy cadence tells: em-dash in every sentence; forced contrast ("Not a feature. A platform."); "No X. No Y. Just Z."; calling things "theater"; the same claim repeated inside one section
-- a teal or cyan default accent, the next reflex after purple
 
 **Application UI**
 - a row of KPI cards with invented green up-arrow percentages; a sparkline on every card
@@ -111,7 +111,7 @@ Run it after the direction is defined and before the handoff. Repeat until it pa
 2. Count catalog-default decisions that match a tell.
    - 0: pass.
    - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason.
-   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design. If no one can answer (an unattended or scheduled run), pick the reference that best fits the routed core and audience, apply it, and record the choice and the reason in Build Notes.
+   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design. Unattended (`SKILL.md` → Questions): pick the reference that best fits the routed core and audience, apply it, and record the choice and the reason in Build Notes.
 3. **Wave test.** Check the direction against all three waves in Generations. Two or more traits from one wave mean the direction has slid into that wave; replace them with subject-grounded choices.
 4. **Silhouette test.** Describe the page as a block outline. If the outline could belong to any product in the category, change one structural decision: section order, grid, or hero composition.
 5. **Distinctiveness.** Name at least two choices that only make sense for this product or audience, and one deliberate risk: a choice a safe default would not make, with its justification.

@@ -4,7 +4,7 @@ Use when the user wants to change, fix, restyle, or add one component, section, 
 
 ## 1. Scope the change
 
-From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing.
+From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing (fold it into the routing question when there is one).
 
 ## 2. Harvest and lock
 

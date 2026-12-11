@@ -6,7 +6,7 @@ Use after the direction is sufficiently defined. The shape depends on the mode f
 |---|---|
 | `build-new` | all four sections below, in one response |
 | `fix-part` | the scoped handoff (see "Fix-part handoff") |
-| `clone` | the extraction report from `modes/clone.md`, the save question, then the handoff for whatever the user is building with it |
+| `clone` | the extraction report from `modes/clone.md`, the one-line save question (it never blocks), then the handoff for whatever the user is building with it |
 
 
 ## 1. Selected UI Direction
@@ -58,7 +58,7 @@ Always present: one fenced `markdown` block following `design-md-template.md` an
 
 The block is emitted even when the file is also written to disk, and section 4 follows it in the same response. This section never ends the turn, and neither does a tool call that writes the file.
 
-Tell the user to save it at the repo root as `DESIGN.md`. When the run continues into implementation per `SKILL.md` Completion, write the file there yourself — the write satisfies the save, never the block, and never the response.
+Tell the user to save it where an existing DESIGN.md was found, else at the repo root as `DESIGN.md`. When the run continues into implementation per `SKILL.md` Completion, write the file there yourself — the write satisfies the save, never the block, and never the response.
 
 ## 4. Build Notes
 
