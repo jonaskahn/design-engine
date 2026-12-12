@@ -55,10 +55,6 @@ curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/instal
 irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
 ```
 
-Both installers use a Specwright-style terminal layout with a compact Design Engine logo, teal frame, section dividers, and installation status. In interactive terminals, use arrow keys or number keys to select options, Enter to confirm, and `q` to cancel. Narrow terminals omit the frame; redirected output and `NO_COLOR=1` output have no ANSI colors.
-
-The installers detect supported agents and offer scope and agent choices in an interactive terminal. The default is **global** (all projects), for all detected agents; if none are found, they use the universal skills folder. Without an interactive terminal, these defaults apply automatically. Supported ids: `claude-code`, `codex`, `cursor`, `opencode`, `gemini-cli`, `github-copilot`, `windsurf`, and `universal`. Use `--list-agents` / `-ListAgents` to see their project and global paths.
-
 Choose agents, install into a project, or pin a release:
 
 ```sh
@@ -73,17 +69,11 @@ PowerShell arguments use a script block:
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 2.6.0 -Yes
 ```
 
-Use `--target /path/to/project` / `-Target C:\path\to\project` with project scope to choose another directory. Source options are `--branch` / `-Branch`, `--tag` / `-Tag` (exact tag), `--version` / `-Version` (adds `v`), or `--latest` / `-Latest` (downloads `main`). Release pins require the corresponding tag to exist. Run `bash install.sh --help` or `./install.ps1 -Help` for all options.
-
-From a clone, run `bash install.sh` or `./install.ps1`; the local skill is used unless a source option is specified. Re-run to update: each installer copies the complete `design-engine` folder, replaces its previous installation, and restores previous copies if installation fails. Other skills are left in place.
-
-No Node, Python, or Git is needed to install. Downloads require `tar`, plus `curl` or `wget` on macOS/Linux; PowerShell uses `Invoke-WebRequest`. The optional [scanner](#scan-any-project) requires Node to run.
-
 ### Skills CLI
 
 ```text
 npx skills add jonaskahn/design-engine        # this project
-npx skills add jonaskahn/design-engine -g -y  # all projects
+npx skills add jonaskahn/design-engine -g     # all projects
 ```
 
 Claude Code:
