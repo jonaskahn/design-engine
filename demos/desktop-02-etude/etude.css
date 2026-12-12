@@ -1,0 +1,75 @@
+/* Etude: shared brand layer. Only palette, figures (Maelzel scale, step chart, daily bars), glyph fonts.
+   Chrome, controls, type ramp, shape scale and density live in macos.css / windows.css. */
+
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; src: url("assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; src: url("assets/fonts/eb-garamond-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; src: url("assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bravura Text"; src: url("assets/fonts/BravuraText.woff2") format("woff2"); }
+
+:root {
+  /* ebony / rosin neutrals (OKLCH hue 62, chroma <= 0.012) */
+  --desktop: #1a1613;
+  --window: #211d1a;
+  --raised: #2b2723;
+  --raised-2: #352f2b;
+  --sunk: #161310;
+  --popover: #26221e;
+  --edge: #47413c;          /* decorative container edges */
+  --edge-strong: #857e75;   /* control edges, 3:1 or better on raised surfaces */
+  /* bone text ramp */
+  --text: #eeebe5;
+  --text-2: #bfbab2;
+  --text-3: #9f9b93;
+  /* brass: the sliding weight */
+  --brass: #dfb861;
+  --brass-hi: #ecce7e;
+  --brass-lo: #a67f38;
+  --on-brass: #1c1508;
+  /* varnish: the target mark; bone: the reached mark */
+  --varnish: #ed756a;
+  --bone: #e7e1cf;
+  --brass-tint: #3a3224;    /* brass at 14% over raised, for selected fills */
+  --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --music: "Bravura Text";
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1600px; height: 1000px; overflow: hidden; position: relative; background: var(--desktop); color: var(--text); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+svg { display: block; font-family: inherit; }
+.piece { font-family: var(--serif); font-weight: 500; letter-spacing: 0.005em; }
+.mm { font-family: var(--music); font-weight: 400; font-size: 1.55em; line-height: 0; position: relative; top: 0.08em; margin-right: 0.12em; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---- Maelzel scale figure ---- */
+.scale .sc-rod { fill: #3b352f; }
+.scale .sc-tick { stroke: var(--text-3); stroke-width: 1.25; }
+.scale .sc-tick.major { stroke: var(--text-2); stroke-width: 1.75; }
+.scale .sc-num { fill: var(--text-2); font-weight: 500; }
+.scale .sc-guide { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 2 3; }
+.scale .sc-reached { fill: var(--bone); }
+.scale .sc-target { fill: var(--varnish); stroke: var(--varnish); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.scale .sc-call { fill: var(--text-2); font-weight: 400; }
+.scale .sc-call .n { fill: var(--text); font-weight: 600; }
+.scale .sc-weight { fill: var(--brass); stroke: var(--brass-lo); stroke-width: 1; stroke-linejoin: round; }
+.scale .sc-weight-hi { stroke: var(--brass-hi); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.scale .sc-weight-text { fill: var(--on-brass); font-weight: 700; }
+
+/* ---- step chart and daily bars ---- */
+.chart .ch-grid, .days .ch-grid { stroke: #3a342f; stroke-width: 1; }
+.chart .ch-axis { stroke: var(--text-3); stroke-width: 1; }
+.chart .ch-tick, .days .ch-tick { fill: var(--text-2); }
+.days .ch-tick.now { fill: var(--text); font-weight: 600; }
+.chart .ch-axt, .days .ch-axt { fill: var(--text-2); }
+.chart .ch-target { stroke: var(--varnish); stroke-width: 1.75; stroke-dasharray: 6 4; }
+.chart .ch-lab.t { fill: var(--varnish); font-weight: 600; }
+.chart .ch-lab.v, .days .ch-lab.v { fill: var(--text); font-weight: 600; }
+.days .ch-lab { fill: var(--text-2); }
+.chart .ch-reached { fill: none; stroke: var(--bone); stroke-width: 2.25; stroke-linejoin: round; }
+.chart .ch-dot { fill: var(--window); stroke: var(--bone); stroke-width: 2; }
+.chart .ch-dot.now { fill: var(--brass); stroke: var(--brass); }
+.days .bar { fill: #8a7a54; }
+.days .bar.today { fill: var(--brass); }
+.days .bar.rest { fill: var(--text-3); }
+.days .bar.future { fill: none; stroke: var(--text-3); stroke-width: 1.25; stroke-dasharray: 3 3; }

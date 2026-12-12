@@ -1,0 +1,64 @@
+/* Toolshed brand layer: shared by all four platform renders. Chrome, type, shape and icons live in ios.css / android.css. */
+@font-face { font-family: "Big Shoulders Stencil"; font-weight: 800; src: url("assets/fonts/big-shoulders-stencil-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  /* Palette source: painted pegboard and shed paint chips (see brief.md) */
+  --wall: #D4D6CC;        /* pegboard ash: the painted hardboard */
+  --wall-deep: #B7BAAD;   /* peg holes, framing */
+  --paper: #F4F4EF;       /* loan-card stock, sheets, panes */
+  --paper-2: #E8E9E1;     /* tonal step off paper */
+  --line: #A7AB9C;        /* full 1px borders */
+  --ink: #1E211D;         /* silhouette paint, sign lettering */
+  --muted: #4A4F46;       /* secondary text, 5.7:1 on wall, 7.6:1 on paper */
+  --tag: #F5C400;         /* safety-yellow key tag */
+  --tag-soft: #FBEBA6;    /* tag tint for the chosen loan span */
+  --green: #1F5A47;       /* shed-door green: the one action colour */
+  --on-green: #FFFFFF;
+  --backdrop: #C9CBC0;    /* presentation backdrop behind the device */
+  --stencil: "Big Shoulders Stencil", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--backdrop); }
+body { width: 100%; height: 100%; overflow: hidden; color: var(--ink); -webkit-font-smoothing: antialiased; }
+svg { display: block; flex: none; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.stage { display: grid; place-items: center; width: 100vw; height: 100vh; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Pegboard wall */
+.wall { background-color: var(--wall); background-image: url("assets/peg.svg"); background-size: 24px 24px; }
+
+/* Silhouette: two stacked uses. .e is the painted outline, .f is the fill (ink = on the hook, wall colour = out on loan) */
+.sil { width: var(--s, 56px); height: var(--s, 56px); }
+.sil .e { fill: var(--ink); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.sil .f { fill: var(--sil); }
+.sil.on { --sil: var(--ink); }
+.sil.out { --sil: var(--wall); }
+.sil.paper.out { --sil: var(--paper); }
+
+/* Hung key tag: yellow, hole at the top, stencil number */
+.keytag { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 22px; padding: 0 8px; background: var(--tag); color: var(--ink); border: 1px solid var(--ink); border-radius: 4px; font: 800 15px/1 var(--stencil); letter-spacing: .06em; }
+
+/* Availability strip: 14 days, two weeks of seven, hatched = unavailable and labelled */
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.strip .wd { text-align: center; }
+.day { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background-color: var(--paper); border: 1px solid var(--line); }
+.day b { font-weight: 600; color: var(--ink); }
+.day i { font-style: normal; color: var(--ink); }
+.day.out, .day.shut { background-color: var(--paper-2); background-image: url("assets/hatch.svg"); background-size: 8px 8px; border-color: var(--line); }
+.day.pick { background: var(--tag); border: 2px solid var(--ink); }
+.day.loan { background: var(--tag-soft); border-color: var(--ink); }
+.day.back { background: var(--tag-soft); border: 2px solid var(--ink); }
+.day.back i, .day.pick i { font-weight: 700; }
+
+/* Loan-card terms list: icon, bold label, plain sentence */
+.terms { display: grid; gap: 12px; }
+.term { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+.term svg { color: var(--green); margin-top: 1px; }
+.term strong { font-weight: 600; display: block; }
+.term span { color: var(--muted); display: block; }
+
+/* Pickup-code ticket: the stamped loan card in the library-book pocket */
+.ticket { background: var(--paper); border: 1px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.ticket .code { font: 800 72px/1 var(--stencil); letter-spacing: .14em; color: var(--ink); padding-left: .14em; }
+.ticket .tag-head { background: var(--tag); color: var(--ink); }

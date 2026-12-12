@@ -12,30 +12,49 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
 </div>
 
 <p align="center">
-  <a href="assets/demo/web-01-marketing-tidemark.png"><img src="assets/demo/thumbs/web-01-marketing-tidemark.jpg" width="32%" alt="Tidemark, marketing site"></a>
-  <a href="assets/demo/web-02-dashboard-brewline.png"><img src="assets/demo/thumbs/web-02-dashboard-brewline.jpg" width="32%" alt="Brewline, dashboard"></a>
-  <a href="assets/demo/web-03-ecommerce-remnant.png"><img src="assets/demo/thumbs/web-03-ecommerce-remnant.jpg" width="32%" alt="Remnant, marketplace"></a>
-  <br><sub><b>Web</b> · Tidemark tide planner · Brewline fermentation dashboard · Remnant fabric marketplace</sub>
+  <a href="assets/demo/web-01-loam.png"><img src="assets/demo/thumbs/web-01-loam.jpg" width="32%" alt="Loam, marketing site"></a>
+  <a href="assets/demo/web-02-voucher.png"><img src="assets/demo/thumbs/web-02-voucher.jpg" width="32%" alt="Voucher, specimen catalogue"></a>
+  <a href="assets/demo/web-03-ledgerhand.png"><img src="assets/demo/thumbs/web-03-ledgerhand.jpg" width="32%" alt="Ledgerhand, bookkeeping assistant"></a>
+  <br><sub><b>Web</b> · Loam soil-test kit site · Voucher herbarium catalogue · Ledgerhand bookkeeping chat</sub>
 </p>
-
 <p align="center">
-  <a href="assets/demo/desktop-01-macos-margin.png"><img src="assets/demo/thumbs/desktop-01-macos-margin.jpg" width="32%" alt="Margin, macOS 27"></a>
-  <a href="assets/demo/desktop-02-windows-stagehand.png"><img src="assets/demo/thumbs/desktop-02-windows-stagehand.jpg" width="32%" alt="Stagehand, Windows 11"></a>
-  <a href="assets/demo/desktop-03-pair-mise.png"><img src="assets/demo/thumbs/desktop-03-pair-mise.jpg" width="32%" alt="Mise, macOS and Windows"></a>
-  <br><sub><b>Desktop</b> · Margin on macOS 27 Liquid Glass · Stagehand on WinUI 3 and Mica · Mise with native chrome on each OS</sub>
+  <a href="assets/demo/desktop-01-offcut-macos.png"><img src="assets/demo/thumbs/desktop-01-offcut-macos.jpg" width="32%" alt="Offcut, macOS"></a>
+  <a href="assets/demo/desktop-02-etude-macos.png"><img src="assets/demo/thumbs/desktop-02-etude-macos.jpg" width="32%" alt="Etude, macOS"></a>
+  <a href="assets/demo/desktop-03-proofsheet-macos.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-macos.jpg" width="32%" alt="Proofsheet, macOS"></a>
+  <br><sub><b>Desktop · macOS 27</b> · Offcut cut-list nesting · Etude menu-bar practice timer · Proofsheet photo culling</sub>
 </p>
-
 <p align="center">
-  <a href="assets/demo/mobile-01-ios-fjord.png"><img src="assets/demo/thumbs/mobile-01-ios-fjord.jpg" width="32%" alt="Fjord Rail, iOS 27"></a>
-  <a href="assets/demo/mobile-02-android-pantry.png"><img src="assets/demo/thumbs/mobile-02-android-pantry.jpg" width="32%" alt="Pantry, Material 3 Expressive"></a>
-  <a href="assets/demo/mobile-03-pair-chorus.png"><img src="assets/demo/thumbs/mobile-03-pair-chorus.jpg" width="32%" alt="Chorus, iOS and Android"></a>
-  <br><sub><b>Mobile</b> · Fjord Rail on iOS 27 · Pantry on Material 3 Expressive · Chorus on iOS and Android</sub>
+  <a href="assets/demo/desktop-01-offcut-windows.png"><img src="assets/demo/thumbs/desktop-01-offcut-windows.jpg" width="32%" alt="Offcut, Windows"></a>
+  <a href="assets/demo/desktop-02-etude-windows.png"><img src="assets/demo/thumbs/desktop-02-etude-windows.jpg" width="32%" alt="Etude, Windows"></a>
+  <a href="assets/demo/desktop-03-proofsheet-windows.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-windows.jpg" width="32%" alt="Proofsheet, Windows"></a>
+  <br><sub><b>Desktop · Windows 11</b> · the same three apps on WinUI 3 and Mica</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="24%" alt="Birdsong, iOS 27"></a>
+  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="24%" alt="Birdsong, Android, Material 3 Expressive"></a>
+  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="24%" alt="Birdsong, iPadOS"></a>
+  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="24%" alt="Birdsong, Android tablet"></a>
+  <br><sub><b>Mobile</b> · Birdsong, bird ID by sound · iOS, Android, iPadOS, Android tablet</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="24%" alt="Coulomb, iOS 27"></a>
+  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="24%" alt="Coulomb, Android, Material 3 Expressive"></a>
+  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="24%" alt="Coulomb, iPadOS"></a>
+  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="24%" alt="Coulomb, Android tablet"></a>
+  <br><sub><b>Mobile</b> · Coulomb, EV charging · iOS, Android, iPadOS, Android tablet</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="24%" alt="Toolshed, iOS 27"></a>
+  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="24%" alt="Toolshed, Android, Material 3 Expressive"></a>
+  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="24%" alt="Toolshed, iPadOS"></a>
+  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="24%" alt="Toolshed, Android tablet"></a>
+  <br><sub><b>Mobile</b> · Toolshed, tool library · iOS, Android, iPadOS, Android tablet</sub>
 </p>
 
 <details>
 <summary><sub>About these demos</sub></summary>
 
-Nine fictional products, one per case, designed with the `design-engine` skill on Claude Sonnet 5.5 and rendered at 2x from HTML. Each uses its platform's native chrome and navigation. Data is sample data. Mobile mockups sit in iPhone (402 × 874 pt) and Pixel (412 × 915 dp) frames with content inside the safe zones. Icons are Lucide, Material Symbols and Fluent UI System Icons. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass effects are CSS imitations. Click an image for full size.
+Nine fictional products, one per case, designed with the `design-engine` skill on Claude Sonnet 5.5 and rendered at 2x from HTML (sources and per-demo briefs in [`demos/`](demos/README.md)). Desktop apps ship on macOS and Windows, mobile apps on iOS, Android, iPadOS and Android tablet. Each platform variant shares only the brand layer and uses its own native chrome, navigation and type scale. Data is sample data. Icons are Lucide, Material Symbols and Fluent UI System Icons. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome, not by eye: look at them before relying on them. Click an image for full size.
 
 </details>
 

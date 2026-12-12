@@ -1,0 +1,56 @@
+/* Birdsong: shared brand layer (tokens, sonogram, meter, plumage swatch, device stage).
+   Platform chrome lives in ios.css / android.css. Colour tokens come from tokens.css (tools/palette.mjs). */
+@import url("tokens.css");
+
+@font-face{font-family:"Roboto Flex";src:url("assets/fonts/RobotoFlex-latin-full.woff2") format("woff2");font-weight:100 1000;font-stretch:25% 151%;font-style:normal;font-display:block}
+@font-face{font-family:"Literata";src:url("assets/fonts/Literata-latin-wght-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:block}
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%}
+body{background:var(--stage);display:grid;place-items:center;overflow:hidden;color-scheme:dark;color:var(--text);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;cursor:pointer}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+
+.ic{width:24px;height:24px;flex:none;display:block}
+svg.ic.l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.m{fill:currentColor}
+
+/* generic device: bezel only, no brand marks */
+.device{position:relative;background:var(--bezel);border:1px solid var(--bezel-line)}
+.screen{position:relative;overflow:hidden;background:var(--bg);color:var(--text)}
+
+.num{font-variant-numeric:tabular-nums}
+.latin{font-family:"Literata",Georgia,serif;font-style:italic;font-weight:420}
+
+/* ---------- the sonogram: the interface ---------- */
+.sono{--gut:40px;display:grid;grid-template-columns:var(--gut) var(--w);font-size:11px;line-height:1;color:var(--muted)}
+.sono-y{position:relative;height:var(--h)}
+.sono-y span{position:absolute;right:7px;transform:translateY(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sono-plot{position:relative;width:var(--w);height:var(--h);border-radius:var(--sono-r,12px);border:1px solid var(--outline);background:var(--tape)}
+.sono-plot>img{position:absolute;inset:0;width:100%;height:100%;border-radius:calc(var(--sono-r,12px) - 1px);display:block}
+.sono-x{grid-column:2;position:relative;height:16px;margin-top:8px;font-variant-numeric:tabular-nums}
+.sono-x span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.sono-x span:first-child{transform:none}
+.sono-x span:last-child{transform:translateX(-100%)}
+.sono-cap{grid-column:2;margin-top:8px}
+
+.phrase{position:absolute;border:2px solid var(--rufous);border-radius:9px}
+.phrase .tag{position:absolute;left:-2px;bottom:calc(100% + 5px);display:inline-flex;align-items:center;gap:8px;height:var(--tag-h,24px);padding:0 10px;border-radius:7px;background:var(--rufous);color:var(--on-rufous);font-size:var(--tag-fs,13px);font-weight:650;line-height:1;white-space:nowrap}
+.phrase .tag.below{bottom:auto;top:calc(100% + 5px)}
+.phrase .tag b{font-weight:760;font-variant-numeric:tabular-nums}
+.phrase.alt{border:1px dashed var(--faint);border-radius:6px}
+.phrase.alt .tag{height:var(--tag-alt-h,20px);padding:0 8px;background:var(--raised);color:var(--muted);border:1px solid var(--outline);font-weight:500;font-size:var(--tag-alt-fs,12px);bottom:auto;top:calc(100% + 4px);left:-1px}
+.phrase.alt .tag.r{left:auto;right:-1px}
+.now{position:absolute;right:-1px;top:0;bottom:0;width:2px;background:var(--text)}
+
+/* confidence meter: bar + numeric always travel together */
+.meter{position:relative;height:var(--mh,8px);border-radius:99px;background:var(--high);overflow:hidden}
+.meter i{display:block;height:100%;width:var(--v);border-radius:99px;background:var(--rufous)}
+.meter.dim i{background:var(--slate)}
+
+/* plumage swatch: real colours of the species named beside it */
+.plum{display:inline-flex;gap:4px}
+.plum i{width:20px;height:20px;border-radius:6px;border:1px solid var(--outline);background:var(--c)}
+
+.tape-thumb{display:block;width:84px;height:49px;border-radius:9px;border:1px solid var(--outline);background:var(--tape)}

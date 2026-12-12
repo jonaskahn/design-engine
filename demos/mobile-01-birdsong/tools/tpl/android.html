@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=530, initial-scale=1">
+<title>Birdsong · Listen · Android phone</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="android.css">
+<style>body{width:530px;height:1040px}</style>
+</head>
+<body class="and aphone">
+<!--SPRITE-->
+<div class="device">
+ <div class="screen">
+  <div class="asb" aria-hidden="true"><span class="num">6:12</span><span class="r"><svg class="ic m"><use href="#m-flight"/></svg><svg class="ic m"><use href="#mf-battery_full"/></svg></span></div>
+  <div class="cam"></div>
+
+  <header class="tab-app">
+   <h1 class="m-title-l">Listen</h1>
+   <button class="ibtn" aria-label="Clip and microphone settings"><svg class="ic m"><use href="#m-tune"/></svg></button>
+  </header>
+
+  <main class="abody">
+   <p class="achip m-label-l"><svg class="ic m"><use href="#m-cloud_off"/></svg><span>Offline: identifying on this phone</span></p>
+
+   <figure class="ac sonocard">
+    <div class="sono-head m-label-m">
+     <span class="live m-label-l"><span class="wave" aria-hidden="true"><i style="height:7px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:16px"></i></span>Listening · <span class="num">0:12</span></span>
+     <span class="muted" style="display:inline-flex;align-items:center;gap:4px"><svg class="ic m" style="width:16px;height:16px"><use href="#m-location_on"/></svg>Riverside meadow, 06:12</span>
+    </div>
+    <div class="sono" role="img" aria-label="Live spectrogram of the last 12 seconds, 0 to 8 kilohertz. The Eurasian Blackcap phrase, still running, is outlined and labelled 86 percent.">
+     <div class="sono-y" aria-hidden="true"><span style="top:0%">8 kHz</span><span style="top:25%">6</span><span style="top:50%">4</span><span style="top:75%">2</span><span style="top:100%">0</span></div>
+     <div class="sono-plot">
+      <img src="assets/sono/android.svg" alt="">
+      <div class="phrase alt" style="left:15.67%;top:1.88%;width:10.68%;height:36.07%"><span class="tag" style="padding:0 5px;left:-1px">Wren</span></div>
+      <div class="phrase" style="left:37.33%;top:14.53%;width:62.67%;height:60.64%"><span class="tag below">Eurasian Blackcap <b>86%</b></span></div>
+      <div class="now"></div>
+     </div>
+     <div class="sono-x" aria-hidden="true"><span style="left:0">−12 s</span><span style="left:25%">−9 s</span><span style="left:50%">−6 s</span><span style="left:75%">−3 s</span><span style="left:100%">now</span></div>
+    </div>
+   </figure>
+
+   <section class="atop" aria-label="Best match">
+    <div class="row1">
+     <div>
+      <h2 class="m-title-l">Eurasian Blackcap</h2>
+      <p class="latin m-body-m muted">Sylvia atricapilla</p>
+     </div>
+     <p class="pct num">86<small>%</small></p>
+    </div>
+    <div class="meter" role="meter" aria-label="Confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" style="--v:86%"><i></i></div>
+    <div class="mrow">
+     <p class="m-body-m muted">High confidence</p>
+     <p class="achip2"><svg class="ic m"><use href="#mf-verified"/></svg>First record</p>
+    </div>
+    <button class="fbtn"><svg class="ic m"><use href="#m-bookmark_add"/></svg>Save to life list</button>
+   </section>
+
+   <section class="ac acand" aria-label="Other candidates">
+    <p class="lh m-label-m muted">Also considered</p>
+    <button class="arow"><span class="nm"><span class="m-body-l">Garden Warbler</span><span class="latin m-body-s muted">Sylvia borin</span></span><span class="meter dim" style="--v:9%"><i></i></span><span class="pc num m-label-l">9%</span><svg class="ic m"><use href="#m-chevron_right"/></svg></button>
+    <button class="arow"><span class="nm"><span class="m-body-l">Song Thrush</span><span class="latin m-body-s muted">Turdus philomelos</span></span><span class="meter dim" style="--v:3%"><i></i></span><span class="pc num m-label-l">3%</span><svg class="ic m"><use href="#m-chevron_right"/></svg></button>
+   </section>
+  </main>
+
+  <button class="efab" aria-label="Stop listening"><svg class="ic m"><use href="#mf-stop"/></svg>Stop</button>
+
+  <nav class="navbar" aria-label="Sections">
+   <a class="sel" href="#" aria-current="page"><span class="pillx"><svg class="ic m"><use href="#mf-graphic_eq"/></svg></span>Listen</a>
+   <a href="#"><span class="pillx"><svg class="ic m"><use href="#m-checklist"/></svg></span>Life list</a>
+   <a href="#"><span class="pillx"><svg class="ic m"><use href="#m-map"/></svg></span>Map</a>
+   <a href="#"><span class="pillx"><svg class="ic m"><use href="#m-menu_book"/></svg></span>Library</a>
+  </nav>
+  <div class="gesture"></div>
+ </div>
+</div>
+</body>
+</html>

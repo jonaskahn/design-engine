@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coulomb · Charging now · iPad landscape</title>
+<meta name="viewport" content="width=1330">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* iPadOS 27 layer: sidebar-adaptable tab bar shown as a sidebar, split view: session | map + chargers */
+:root { --ui: -apple-system, "SF Pro Text", system-ui, sans-serif; --map-land: #e9e6df; --map-water: #cfdde6; --map-park: #d6e2d2; --map-road: #fbfbf9; --map-road-case: #c9c6bf; }
+body { width: 1330px; height: 970px; position: relative; overflow: hidden; font-family: var(--ui); }
+.device { position: absolute; left: 50px; top: 50px; width: 1230px; height: 870px; padding: 18px; border-radius: 40px; background: #17191d; }
+.screen { position: relative; width: 1194px; height: 834px; border-radius: 22px; overflow: hidden; background: var(--canvas); display: grid; grid-template-columns: 226px 424px 1fr; }
+
+.status { position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 24px; display: flex; justify-content: space-between; padding: 4px 24px 0; font-size: 13px; font-weight: 600; pointer-events: none; }
+.status .r { display: flex; gap: 6px; align-items: center; }
+.status .ic { width: 16px; height: 16px; stroke-width: 2.2; }
+
+/* sidebar: system floating sidebar */
+aside { margin: 30px 0 8px 8px; padding: 14px 10px; border-radius: 22px; background: rgba(249, 250, 252, .72); backdrop-filter: blur(22px) saturate(1.6); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 6px 22px rgba(19, 22, 28, .08); display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 14px; }
+.brand .logo { width: 32px; height: 32px; border-radius: 9px; background: var(--hv-deep); color: #fff; display: grid; place-items: center; }
+.brand .logo .ic { width: 20px; height: 20px; }
+.brand b { font-size: 20px; font-weight: 700; }
+.side { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 22px; font-size: 17px; font-weight: 500; color: var(--ink); }
+.side .ic { width: 22px; height: 22px; color: var(--ink-2); }
+.side.on { background: rgba(19, 22, 28, .08); font-weight: 600; color: var(--hv-deep); }
+.side.on .ic { color: var(--hv-deep); }
+.side .badge { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.sh { padding: 16px 12px 4px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.veh { margin-top: auto; padding: 12px; border-radius: 16px; background: var(--cont); font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.veh b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; }
+
+/* session pane */
+.sess { padding: 30px 14px 0 18px; display: flex; flex-direction: column; }
+.tb { display: flex; justify-content: space-between; align-items: center; height: 44px; }
+.tb h1 { font-size: 28px; line-height: 34px; font-weight: 700; }
+.glassbtn { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: rgba(249, 250, 252, .66); backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 2px 10px rgba(19, 22, 28, .10); }
+.sub { font-size: 15px; line-height: 20px; color: var(--ink-2); margin-top: 2px; }
+.chips { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: nowrap; }
+.chip { height: 28px; display: inline-flex; align-items: center; gap: 5px; padding: 0 11px; border-radius: 14px; background: var(--cont); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chips .ic { width: 16px; height: 16px; stroke-width: 2.4; }
+.chip.ok { background: var(--bay-cont); color: var(--bay); }
+.bay { height: 28px; font-size: 15px; }
+
+.hero { display: flex; justify-content: space-between; align-items: flex-end; height: 92px; margin-top: 10px; padding: 0 4px; }
+.soc .v { display: flex; align-items: baseline; line-height: 76px; height: 76px; }
+.soc .big { font-size: 84px; font-weight: 600; }
+.soc .pct { font-size: 38px; margin-left: 2px; color: var(--ink-2); }
+.soc .cap { font-size: 13px; line-height: 16px; color: var(--ink-2); }
+.eta { width: 214px; display: grid; gap: 6px; }
+.eta .r { display: grid; grid-template-columns: 62px auto 1fr; align-items: baseline; column-gap: 6px; }
+.eta dt { font-size: 15px; color: var(--ink-2); }
+.eta dd { font-size: 33px; line-height: 36px; }
+.eta .in { font-size: 13px; color: var(--ink-2); text-align: right; }
+.card { background: var(--surface); border-radius: 24px; }
+.curve { margin-top: 10px; padding: 6px 8px 8px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.tile { padding: 10px 16px; }
+.tile .k { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.tile .v { display: flex; align-items: baseline; gap: 5px; line-height: 46px; height: 46px; }
+.tile .big { font-size: 46px; font-weight: 600; }
+.tile .u { font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.tile .s { font-size: 12px; color: var(--ink-2); line-height: 17px; white-space: nowrap; }
+.leave { margin-top: 10px; padding: 4px 16px 12px; }
+.lrow { display: flex; align-items: center; gap: 12px; min-height: 54px; }
+.lrow .ic { color: var(--ink-2); }
+.lrow .t { flex: 1; }
+.lrow .t b { display: block; font-size: 17px; font-weight: 600; line-height: 22px; }
+.lrow .t span { font-size: 13px; color: var(--ink-2); }
+.lrow .at { font-size: 34px; font-weight: 600; margin-right: 4px; }
+.switch { width: 51px; height: 44px; position: relative; flex: none; }
+.switch::before { content: ""; position: absolute; inset: 6.5px 0; border-radius: 16px; background: var(--hv-deep); }
+.switch::after { content: ""; position: absolute; top: 8.5px; right: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.rule { display: flex; gap: 12px; font-size: 15px; line-height: 20px; background: var(--cont); border-radius: 16px; padding: 10px 12px; }
+.rule .ic { width: 20px; height: 20px; color: var(--ink-2); }
+.rule em { font-style: normal; font-weight: 600; }
+.actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 10px; }
+.btn { height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; }
+.actions .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+.btn.stop { background: var(--stop-cont); color: var(--stop); }
+.btn.alt { background: var(--cont-hi); }
+
+/* map + chargers pane */
+.stops { padding: 30px 8px 8px 4px; display: flex; flex-direction: column; min-width: 0; }
+.stops .tb h2 { font-size: 22px; line-height: 28px; font-weight: 700; }
+.seg { display: flex; padding: 0; border-radius: 22px; background: var(--cont); height: 44px; }
+.seg span { display: flex; align-items: center; padding: 0 18px; min-width: 56px; justify-content: center; border-radius: 22px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.seg .on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(19, 22, 28, .12); }
+.mapwrap { position: relative; margin-top: 6px; height: 336px; border-radius: 24px; overflow: hidden; background: #e9e6df; }
+.mapwrap .mp { width: 100%; height: 100%; }
+.mapbtn { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: rgba(249, 250, 252, .75); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .85); }
+.mapnote { position: absolute; left: 10px; top: 10px; height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 18px; font-size: 13px; font-weight: 600; background: rgba(249, 250, 252, .85); }
+.det { margin-top: 10px; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; background: var(--hv-cont); border-radius: 24px; color: var(--on-hv-cont); }
+.det h3 { font-size: 20px; line-height: 24px; font-weight: 700; }
+.det .m { font-size: 15px; line-height: 20px; }
+.det .go { grid-row: 1 / span 2; grid-column: 2; height: 48px; padding: 0 20px; border-radius: 24px; background: var(--hv-deep); color: #fff; font-size: 17px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.det .go .ic { width: 20px; height: 20px; }
+.list { margin-top: 10px; background: var(--surface); border-radius: 24px; padding: 4px 0; }
+.row { display: grid; grid-template-columns: 1fr auto 96px; align-items: center; gap: 12px; padding: 0 16px; height: 56px; }
+.row .n b { display: block; font-size: 17px; font-weight: 600; line-height: 22px; }
+.row .n span { font-size: 13px; color: var(--ink-2); line-height: 17px; }
+.row .st { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.row .st .ic { width: 18px; height: 18px; stroke-width: 2.4; }
+.row .st.ok { color: var(--bay); } .row .st.few { color: var(--hv-deep); } .row .st.busy { color: var(--ink-2); }
+.row .pr { text-align: right; font-size: 22px; line-height: 24px; }
+.row .pr small { display: block; font-family: var(--ui); font-size: 12px; color: var(--ink-2); font-weight: 500; line-height: 14px; }
+.row { margin: 0 4px; border-radius: 18px; }
+.row.sel { background: var(--hv-cont); }
+.homebar { position: absolute; z-index: 4; bottom: 6px; left: calc(50% - 110px); width: 220px; height: 5px; border-radius: 3px; background: var(--ink); }
+</style>
+</head>
+<body>
+<!--icons:lucide:plug,map-pin,route,receipt-text,sliders-horizontal,circle-check,clock,info,square,signal,wifi,battery-medium,navigation,search,circle-alert,x,layers,locate-->
+<div class="device"><div class="screen">
+  <div class="status"><span>14:27</span><span class="r"><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic" style="width:22px"><use href="#i-battery-medium"/></svg></span></div>
+
+  <aside aria-label="Sidebar">
+    <div class="brand"><span class="logo"><svg class="ic"><use href="#i-plug"/></svg></span><b>Coulomb</b></div>
+    <a class="side on" aria-current="page"><svg class="ic"><use href="#i-plug"/></svg>Charging<span class="badge">Live</span></a>
+    <a class="side"><svg class="ic"><use href="#i-map-pin"/></svg>Stops</a>
+    <a class="side"><svg class="ic"><use href="#i-route"/></svg>Trips</a>
+    <a class="side"><svg class="ic"><use href="#i-receipt-text"/></svg>History</a>
+    <div class="sh">Next trip</div>
+    <a class="side" style="font-weight:500"><svg class="ic"><use href="#i-navigation"/></svg>Halden to Corrin<span class="badge">88 km</span></a>
+    <div class="veh"><b>Kestrel 77</b>77 kWh usable, CCS and Type 2</div>
+  </aside>
+
+  <section class="sess" aria-label="Charging session">
+    <div class="tb"><h1>Charging now</h1><button class="glassbtn" aria-label="Charge settings"><svg class="ic"><use href="#i-sliders-horizontal"/></svg></button></div>
+    <p class="sub">Halden Road Hub, plugged in at 14:06</p>
+    <div class="chips"><span class="chip ok"><svg class="ic"><use href="#i-circle-check"/></svg>On track</span><span class="chip bay stencil">BAY 14</span><span class="chip">CCS</span><span class="chip">150 kW unit</span></div>
+    <div class="hero">
+      <div class="soc"><div class="v num"><span class="big">72</span><span class="pct">%</span></div><div class="cap">Was 18% at 14:06</div></div>
+      <dl class="eta"><div class="r"><dt>To 80%</dt><dd class="num">14:31</dd><span class="in num">in 4 min</span></div><div class="r"><dt>To 90%</dt><dd class="num">14:38</dd><span class="in num">in 11 min</span></div></dl>
+    </div>
+    <div class="card curve" aria-label="Charge curve"><!--chart:ipados--><svg class="ct" viewBox="0 0 366 228" width="366" height="228" role="img" aria-label="Charge power over time. Now 14:27, 72 percent at 106 kilowatts. Power tapers after 80 percent at 14:31. Projected to reach the 90 percent limit at 14:38. Idle fee starts 14:48."><rect class="ct-idle" x="268.6" y="40.0" width="89.4" height="160.0" rx="4"/><text class="ct-idle-t" x="274.6" y="55.5" font-size="12.5">Idle fee</text><text class="ct-idle-s" x="274.6" y="71.0" font-size="11.5">from 14:48</text><text class="ct-idle-s" x="274.6" y="85.5" font-size="11.5">£0.40/min</text><text class="ct-lab" x="25.0" y="30.0" text-anchor="end" font-size="12.5">kW</text><line class="ct-tick" x1="29.0" x2="34.0" y1="200.0" y2="200.0"/><text class="ct-lab" x="25.0" y="204.4" text-anchor="end" font-size="12.5">0</text><line class="ct-tick" x1="29.0" x2="34.0" y1="146.7" y2="146.7"/><text class="ct-lab" x="25.0" y="151.0" text-anchor="end" font-size="12.5">50</text><line class="ct-tick" x1="29.0" x2="34.0" y1="93.3" y2="93.3"/><text class="ct-lab" x="25.0" y="97.7" text-anchor="end" font-size="12.5">100</text><line class="ct-tick" x1="29.0" x2="34.0" y1="40.0" y2="40.0"/><text class="ct-lab" x="25.0" y="44.4" text-anchor="end" font-size="12.5">150</text><line class="ct-axis" x1="34.0" x2="358.0" y1="200.0" y2="200.0"/><line class="ct-tick" x1="84.3" x2="84.3" y1="200.0" y2="205.0"/><text class="ct-lab" x="84.3" y="220.5" text-anchor="middle" font-size="12.5">14:15</text><line class="ct-tick" x1="168.1" x2="168.1" y1="200.0" y2="205.0"/><text class="ct-lab" x="168.1" y="220.5" text-anchor="middle" font-size="12.5">14:30</text><line class="ct-tick" x1="251.9" x2="251.9" y1="200.0" y2="205.0"/><text class="ct-lab" x="251.9" y="220.5" text-anchor="middle" font-size="12.5">14:45</text><line class="ct-tick" x1="335.7" x2="335.7" y1="200.0" y2="205.0"/><text class="ct-lab" x="335.7" y="220.5" text-anchor="middle" font-size="12.5">15:00</text><path class="ct-area" d="M34.0 131.7L34.5 128.5L34.9 125.2L35.4 122.0L35.9 118.8L36.3 115.5L36.8 112.3L37.3 109.0L37.7 105.8L38.2 102.6L38.7 99.3L39.1 96.1L39.6 92.9L40.1 89.6L40.5 86.4L41.0 83.2L41.4 79.9L41.9 76.7L42.4 73.5L42.8 70.3L43.3 67.0L43.8 63.8L44.2 63.8L44.7 63.9L45.2 63.9L45.6 63.9L46.1 63.9L46.6 63.9L47.0 64.0L47.5 64.0L48.0 64.0L48.4 64.0L48.9 64.1L49.4 64.1L49.8 64.1L50.3 64.1L50.8 64.1L51.2 64.2L51.7 64.2L52.2 64.2L52.6 64.2L53.1 64.3L53.6 64.3L54.0 64.3L54.5 64.3L54.9 64.3L55.4 64.4L55.9 64.4L56.3 64.4L56.8 64.4L57.3 64.5L57.7 64.5L58.2 64.5L58.7 64.5L59.1 64.5L59.6 64.6L60.1 64.6L60.5 64.6L61.0 64.6L61.5 64.7L61.9 64.7L62.4 64.7L62.9 64.7L63.3 64.7L63.8 64.8L64.3 64.8L64.7 64.8L65.2 64.8L65.7 64.9L66.1 64.9L66.6 64.9L67.1 64.9L67.5 64.9L68.0 65.0L68.4 65.0L68.9 65.0L69.4 65.0L69.8 65.1L70.3 65.1L70.8 65.1L71.2 65.1L71.7 65.1L72.2 65.2L72.6 65.2L73.1 65.2L73.6 65.2L74.0 65.3L74.5 65.3L75.0 65.3L75.4 65.3L75.9 65.3L76.4 65.4L76.8 65.4L77.3 65.4L77.8 65.4L78.2 65.5L78.7 65.5L79.2 65.5L79.6 65.5L80.1 65.5L80.6 65.6L81.0 65.6L81.5 65.6L81.9 65.7L82.4 65.8L82.9 65.9L83.3 66.0L83.8 66.1L84.3 66.2L84.7 66.3L85.2 66.3L85.7 66.4L86.1 66.5L86.6 66.6L87.1 66.7L87.5 66.8L88.0 66.9L88.5 67.0L88.9 67.0L89.4 67.1L89.9 67.2L90.3 67.3L90.8 67.4L91.3 67.5L91.7 67.6L92.2 67.7L92.7 67.7L93.1 67.8L93.6 67.9L94.1 68.0L94.5 68.1L95.0 68.2L95.4 68.3L95.9 68.3L96.4 68.4L96.8 68.5L97.3 68.6L97.8 68.7L98.2 68.8L98.7 68.9L99.2 68.9L99.6 69.0L100.1 69.1L100.6 69.2L101.0 69.3L101.5 69.4L102.0 69.5L102.4 69.6L102.9 69.6L103.4 69.7L103.8 69.8L104.3 69.9L104.8 70.0L105.2 70.1L105.7 70.1L106.2 70.2L106.6 70.3L107.1 70.4L107.6 70.5L108.0 70.6L108.5 70.7L108.9 70.7L109.4 70.8L109.9 70.9L110.3 71.0L110.8 71.1L111.3 71.2L111.7 71.3L112.2 71.3L112.7 71.4L113.1 71.5L113.6 71.6L114.1 71.7L114.5 71.8L115.0 71.8L115.5 71.9L115.9 72.0L116.4 72.1L116.9 72.2L117.3 72.3L117.8 72.3L118.3 72.4L118.7 72.5L119.2 72.6L119.7 72.7L120.1 72.8L120.6 72.8L121.1 72.9L121.5 73.0L122.0 73.1L122.4 73.2L122.9 73.3L123.4 73.3L123.8 73.4L124.3 73.5L124.8 73.6L125.2 73.7L125.7 73.8L126.2 73.8L126.6 73.9L127.1 74.0L127.6 74.1L128.0 74.3L128.5 74.5L129.0 74.8L129.4 75.1L129.9 75.4L130.4 75.6L130.8 75.9L131.3 76.2L131.8 76.5L132.2 76.7L132.7 77.0L133.2 77.3L133.6 77.6L134.1 77.8L134.6 78.1L135.0 78.4L135.5 78.6L135.9 78.9L136.4 79.2L136.9 79.4L137.3 79.7L137.8 80.0L138.3 80.2L138.7 80.5L139.2 80.8L139.7 81.0L140.1 81.3L140.6 81.5L141.1 81.8L141.5 82.1L142.0 82.3L142.5 82.6L142.9 82.8L143.4 83.1L143.9 83.4L144.3 83.6L144.8 83.9L145.3 84.1L145.7 84.4L146.2 84.6L146.7 84.9L147.1 85.1L147.6 85.4L148.1 85.7L148.5 85.9L149.0 86.2L149.4 86.4L149.9 86.7L150.4 86.9L150.8 87.2L151.3 87.4L151.3 200.0L34.0 200.0Z"/><path class="ct-proj" d="M151.3 87.4L151.8 87.7L152.2 87.9L152.7 88.1L153.2 88.4L153.6 88.6L154.1 88.9L154.6 89.1L155.0 89.4L155.5 89.6L156.0 89.9L156.4 90.1L156.9 90.3L157.4 90.6L157.8 90.8L158.3 91.1L158.8 91.3L159.2 91.6L159.7 91.8L160.2 92.0L160.6 92.3L161.1 92.5L161.6 92.7L162.0 93.0L162.5 93.2L162.9 93.5L163.4 93.7L163.9 93.9L164.3 94.2L164.8 94.4L165.3 94.6L165.7 94.9L166.2 95.1L166.7 95.3L167.1 95.5L167.6 95.8L168.1 96.0L168.5 96.2L169.0 96.5L169.5 96.7L169.9 96.9L170.4 97.1L170.9 97.4L171.3 97.6L171.8 98.8L172.3 100.0L172.7 101.2L173.2 102.3L173.7 103.5L174.1 104.6L174.6 105.7L175.1 106.8L175.5 107.9L176.0 109.0L176.4 110.1L176.9 111.1L177.4 112.2L177.8 113.2L178.3 114.2L178.8 115.2L179.2 116.2L179.7 117.2L180.2 118.2L180.6 119.1L181.1 120.1L181.6 121.0L182.0 121.9L182.5 122.8L183.0 123.7L183.4 124.6L183.9 125.5L184.4 126.2L184.8 126.8L185.3 127.5L185.8 128.1L186.2 128.8L186.7 129.4L187.2 130.1L187.6 130.7L188.1 131.3L188.6 131.9L189.0 132.5L189.5 133.2L189.9 133.8L190.4 134.4L190.9 134.9L191.3 135.5L191.8 136.1L192.3 136.7L192.7 137.3L193.2 137.8L193.7 138.4L194.1 138.9L194.6 139.5L195.1 140.0L195.5 140.6L196.0 141.1L196.5 141.7L196.9 142.2L197.4 142.7L197.9 143.2L198.3 143.7L198.8 144.2L199.3 144.7L199.7 145.2L200.2 145.7L200.7 146.2L201.1 146.7L201.6 147.2L202.1 147.7L202.5 148.1L203.0 148.6L203.4 149.1L203.9 149.5L204.4 150.0L204.8 150.4L205.3 150.9L205.8 151.3L206.2 151.8L206.7 152.2L207.2 152.6L207.6 153.1L208.1 153.5L208.6 153.9L209.0 154.3L209.5 154.7L210.0 155.1L210.4 155.5L210.9 155.9L211.4 156.3L211.8 156.7L212.3 157.1L212.8 157.4" style="stroke-width:3.5px"/><path class="ct-past" d="M34.0 131.7L34.5 128.5L34.9 125.2L35.4 122.0L35.9 118.8L36.3 115.5L36.8 112.3L37.3 109.0L37.7 105.8L38.2 102.6L38.7 99.3L39.1 96.1L39.6 92.9L40.1 89.6L40.5 86.4L41.0 83.2L41.4 79.9L41.9 76.7L42.4 73.5L42.8 70.3L43.3 67.0L43.8 63.8L44.2 63.8L44.7 63.9L45.2 63.9L45.6 63.9L46.1 63.9L46.6 63.9L47.0 64.0L47.5 64.0L48.0 64.0L48.4 64.0L48.9 64.1L49.4 64.1L49.8 64.1L50.3 64.1L50.8 64.1L51.2 64.2L51.7 64.2L52.2 64.2L52.6 64.2L53.1 64.3L53.6 64.3L54.0 64.3L54.5 64.3L54.9 64.3L55.4 64.4L55.9 64.4L56.3 64.4L56.8 64.4L57.3 64.5L57.7 64.5L58.2 64.5L58.7 64.5L59.1 64.5L59.6 64.6L60.1 64.6L60.5 64.6L61.0 64.6L61.5 64.7L61.9 64.7L62.4 64.7L62.9 64.7L63.3 64.7L63.8 64.8L64.3 64.8L64.7 64.8L65.2 64.8L65.7 64.9L66.1 64.9L66.6 64.9L67.1 64.9L67.5 64.9L68.0 65.0L68.4 65.0L68.9 65.0L69.4 65.0L69.8 65.1L70.3 65.1L70.8 65.1L71.2 65.1L71.7 65.1L72.2 65.2L72.6 65.2L73.1 65.2L73.6 65.2L74.0 65.3L74.5 65.3L75.0 65.3L75.4 65.3L75.9 65.3L76.4 65.4L76.8 65.4L77.3 65.4L77.8 65.4L78.2 65.5L78.7 65.5L79.2 65.5L79.6 65.5L80.1 65.5L80.6 65.6L81.0 65.6L81.5 65.6L81.9 65.7L82.4 65.8L82.9 65.9L83.3 66.0L83.8 66.1L84.3 66.2L84.7 66.3L85.2 66.3L85.7 66.4L86.1 66.5L86.6 66.6L87.1 66.7L87.5 66.8L88.0 66.9L88.5 67.0L88.9 67.0L89.4 67.1L89.9 67.2L90.3 67.3L90.8 67.4L91.3 67.5L91.7 67.6L92.2 67.7L92.7 67.7L93.1 67.8L93.6 67.9L94.1 68.0L94.5 68.1L95.0 68.2L95.4 68.3L95.9 68.3L96.4 68.4L96.8 68.5L97.3 68.6L97.8 68.7L98.2 68.8L98.7 68.9L99.2 68.9L99.6 69.0L100.1 69.1L100.6 69.2L101.0 69.3L101.5 69.4L102.0 69.5L102.4 69.6L102.9 69.6L103.4 69.7L103.8 69.8L104.3 69.9L104.8 70.0L105.2 70.1L105.7 70.1L106.2 70.2L106.6 70.3L107.1 70.4L107.6 70.5L108.0 70.6L108.5 70.7L108.9 70.7L109.4 70.8L109.9 70.9L110.3 71.0L110.8 71.1L111.3 71.2L111.7 71.3L112.2 71.3L112.7 71.4L113.1 71.5L113.6 71.6L114.1 71.7L114.5 71.8L115.0 71.8L115.5 71.9L115.9 72.0L116.4 72.1L116.9 72.2L117.3 72.3L117.8 72.3L118.3 72.4L118.7 72.5L119.2 72.6L119.7 72.7L120.1 72.8L120.6 72.8L121.1 72.9L121.5 73.0L122.0 73.1L122.4 73.2L122.9 73.3L123.4 73.3L123.8 73.4L124.3 73.5L124.8 73.6L125.2 73.7L125.7 73.8L126.2 73.8L126.6 73.9L127.1 74.0L127.6 74.1L128.0 74.3L128.5 74.5L129.0 74.8L129.4 75.1L129.9 75.4L130.4 75.6L130.8 75.9L131.3 76.2L131.8 76.5L132.2 76.7L132.7 77.0L133.2 77.3L133.6 77.6L134.1 77.8L134.6 78.1L135.0 78.4L135.5 78.6L135.9 78.9L136.4 79.2L136.9 79.4L137.3 79.7L137.8 80.0L138.3 80.2L138.7 80.5L139.2 80.8L139.7 81.0L140.1 81.3L140.6 81.5L141.1 81.8L141.5 82.1L142.0 82.3L142.5 82.6L142.9 82.8L143.4 83.1L143.9 83.4L144.3 83.6L144.8 83.9L145.3 84.1L145.7 84.4L146.2 84.6L146.7 84.9L147.1 85.1L147.6 85.4L148.1 85.7L148.5 85.9L149.0 86.2L149.4 86.4L149.9 86.7L150.4 86.9L150.8 87.2L151.3 87.4" style="stroke-width:4px"/><circle class="ct-knee" cx="171.8" cy="98.8" r="5.5"/><text class="ct-note" x="180.8" y="76.3" font-size="12.5" font-weight="700">80% · 14:31</text><text class="ct-sub" x="180.8" y="91.8" font-size="11.5">power tapers</text><circle class="ct-goal" cx="212.8" cy="157.4" r="5.5"/><text class="ct-note" x="224.8" y="179.4" text-anchor="end" font-size="12.5" font-weight="700">90% limit</text><text class="ct-sub" x="224.8" y="194.9" text-anchor="end" font-size="12.5">14:38</text><line class="ct-now" x1="151.3" x2="151.3" y1="34.0" y2="200.0"/><circle class="ct-dot" cx="151.3" cy="87.4" r="6.5"/><circle class="ct-dot-ring" cx="151.3" cy="87.4" r="8.5"/><rect class="ct-chip" x="69.4" y="0" width="163.8" height="24.5" rx="12.3"/><text class="ct-chip-t" x="151.3" y="17.1" text-anchor="middle" font-size="13.5">14:27 · 72% · 106 kW</text></svg><!--/chart--></div>
+    <div class="tiles">
+      <div class="card tile"><div class="k">Energy added</div><div class="v"><span class="big num">41.7</span><span class="u">kWh</span></div><div class="s">13.7 kWh more to 90%</div></div>
+      <div class="card tile"><div class="k">Cost so far</div><div class="v"><span class="big num">£25.45</span></div><div class="s">£0.61/kWh, no session fee</div></div>
+    </div>
+    <div class="card leave">
+      <div class="lrow"><svg class="ic"><use href="#i-clock"/></svg><div class="t"><b>Leave by</b><span>Remind me at 14:40</span></div><span class="at num">14:45</span><span class="switch" role="switch" aria-checked="true" aria-label="Reminder on"></span></div>
+      <div class="rule"><svg class="ic"><use href="#i-info"/></svg><p>Idle fee <em>£0.40/min</em> from 14:48, capped at £12. Leaving by 14:45 avoids it.</p></div>
+    </div>
+    <div class="actions"><button class="btn stop"><svg class="ic"><use href="#i-square"/></svg>Stop charging</button><button class="btn alt">Raise limit to 100%</button></div>
+  </section>
+
+  <section class="stops" aria-label="Chargers on your route">
+    <div class="tb"><h2>Chargers on your route</h2><div class="seg" role="tablist"><span class="on" role="tab" aria-selected="true">Map</span><span role="tab">List</span></div></div>
+    <div class="mapwrap">
+      <!--map:ipados--><svg class="mp" viewBox="0 0 532 336" width="532" height="336" role="img" aria-label="Map of the route with four chargers: Millbrook Services 38 km, Ashgrove Retail Park 61 km, Tollgate Garage 74 km and Wren Lane Car Park 88 km. Millbrook Services is selected."><rect width="532" height="336" fill="var(--map-land)"/><path d="M329.8 336C372.4 289.0 457.5 302.4 532 268.8L532 336Z" fill="var(--map-water)"/><path d="M0 0H159.6C127.7 33.6 63.8 53.8 0 47.0Z" fill="var(--map-park)"/><rect x="212.8" y="208.3" width="63.8" height="73.9" rx="10" fill="var(--map-park)"/><path d="M0.0 100.8L95.8 114.2L191.5 73.9L266.0 26.9L276.6 0.0" fill="none" stroke="var(--map-road-case)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 309.1L117.0 289.0L234.1 268.8L372.4 295.7L532.0 282.2" fill="none" stroke="var(--map-road-case)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.8 336.0L127.7 268.8L159.6 188.2L180.9 100.8L212.8 0.0" fill="none" stroke="var(--map-road-case)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M340.5 0.0L319.2 67.2L292.6 117.6L308.6 201.6L351.1 275.5L361.8 336.0" fill="none" stroke="var(--map-road-case)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M532.0 188.2L468.2 201.6L393.7 208.3L319.2 221.8" fill="none" stroke="var(--map-road-case)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M425.6 0.0L446.9 73.9L478.8 100.8L500.1 188.2L521.4 248.6" fill="none" stroke="var(--map-road-case)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 100.8L95.8 114.2L191.5 73.9L266.0 26.9L276.6 0.0" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 309.1L117.0 289.0L234.1 268.8L372.4 295.7L532.0 282.2" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.8 336.0L127.7 268.8L159.6 188.2L180.9 100.8L212.8 0.0" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M340.5 0.0L319.2 67.2L292.6 117.6L308.6 201.6L351.1 275.5L361.8 336.0" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M532.0 188.2L468.2 201.6L393.7 208.3L319.2 221.8" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M425.6 0.0L446.9 73.9L478.8 100.8L500.1 188.2L521.4 248.6" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.3 262.1L63.8 241.9L106.4 221.8L159.6 188.2L223.4 168.0L266.0 141.1L292.6 117.6L340.5 134.4L393.7 208.3L436.2 168.0L478.8 100.8L516.0 80.6" fill="none" stroke="var(--surface)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.3 262.1L63.8 241.9L106.4 221.8L159.6 188.2L223.4 168.0L266.0 141.1L292.6 117.6L340.5 134.4L393.7 208.3L436.2 168.0L478.8 100.8L516.0 80.6" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.8" cy="241.9" r="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle cx="63.8" cy="241.9" r="4.5" fill="var(--hv)"/><text x="79.8" y="267.9" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="var(--ui)" paint-order="stroke" stroke="var(--map-land)" stroke-width="4">You are here · Bay 14</text><g><path d="M285.6 107.6L292.6 116.6L299.6 107.6Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="255.6" y="78.6" width="74" height="30" rx="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="286.6" y="105.6" width="12" height="4" fill="var(--surface)"/><g transform="translate(264.6 85.6) scale(.667)" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></g><text x="283.6" y="98.1" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="var(--ui)">1 free</text></g><g><path d="M386.7 198.3L393.7 207.3L400.7 198.3Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="356.7" y="169.3" width="74" height="30" rx="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="387.7" y="196.3" width="12" height="4" fill="var(--surface)"/><g transform="translate(365.7 176.3) scale(.667)" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g><text x="384.7" y="188.8" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="var(--ui)">Busy</text></g><g><path d="M471.8 90.8L478.8 99.8L485.8 90.8Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="441.8" y="61.8" width="74" height="30" rx="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><rect x="472.8" y="88.8" width="12" height="4" fill="var(--surface)"/><g transform="translate(450.8 68.8) scale(.667)" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g><text x="469.8" y="81.3" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="var(--ui)">3 free</text></g><g><path d="M152.6 178.2L159.6 187.2L166.6 178.2Z" fill="var(--hv-deep)" stroke="var(--hv-deep)" stroke-width="2"/><rect x="118.6" y="145.2" width="82" height="34" rx="17" fill="var(--hv-deep)" stroke="var(--hv-deep)" stroke-width="2"/><rect x="153.6" y="176.2" width="12" height="4" fill="var(--hv-deep)"/><g transform="translate(127.6 154.2) scale(.667)" fill="none" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g><text x="146.6" y="166.7" font-size="12.5" font-weight="700" fill="var(--surface)" font-family="var(--ui)">4 free</text></g></svg><!--/map-->
+      <span class="mapnote"><svg class="ic" style="width:16px;height:16px;margin-right:6px"><use href="#i-route"/></svg>Halden to Corrin, 88 km</span>
+      <button class="mapbtn" aria-label="Map layers"><svg class="ic"><use href="#i-layers"/></svg></button>
+    </div>
+    <div class="det">
+      <h3>Millbrook Services, 38 km ahead</h3>
+      <p class="m">Arrive at 82% with 4 of 6 bays free. CCS, 150 kW, £0.58/kWh.</p>
+      <button class="go"><svg class="ic"><use href="#i-navigation"/></svg>Add stop</button>
+    </div>
+    <div class="list" role="list">
+      <div class="row sel" role="listitem"><div class="n"><b>Millbrook Services</b><span>38 km · CCS, Type 2 · 150 kW</span></div><span class="st ok"><svg class="ic"><use href="#i-circle-check"/></svg>4 of 6 free</span><div class="pr num">£0.58<small>per kWh</small></div></div>
+      <div class="row" role="listitem"><div class="n"><b>Ashgrove Retail Park</b><span>61 km · CCS · 350 kW</span></div><span class="st few"><svg class="ic"><use href="#i-circle-alert"/></svg>1 of 4 free</span><div class="pr num">£0.66<small>per kWh</small></div></div>
+      <div class="row" role="listitem"><div class="n"><b>Tollgate Garage</b><span>74 km · Type 2 · 22 kW</span></div><span class="st busy"><svg class="ic"><use href="#i-clock"/></svg>0 of 2 free</span><div class="pr num">£0.45<small>per kWh</small></div></div>
+      <div class="row" role="listitem"><div class="n"><b>Wren Lane Car Park</b><span>88 km · CCS · 100 kW · destination</span></div><span class="st ok"><svg class="ic"><use href="#i-circle-check"/></svg>3 of 3 free</span><div class="pr num">£0.52<small>per kWh</small></div></div>
+    </div>
+  </section>
+  <div class="homebar"></div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# web-02-voucher · Voucher
+
+## Brief stub — Voucher
+- **Subject world:** herbarium sheets, determination slips, accession stamps, cabinet and pigeonhole numbering, Linnaean binomials in italics, archival rag paper, gummed straps, collector labels, colour cards.
+- **Job:** let a curator find a specimen, settle its name, and send it out on loan without leaving the table.
+- **Tasks (ranked):** 1 find a specimen (search `/`, filter, sort), 2 confirm or revise a determination (queue, history, Add determination), 3 record a loan (Mark for loan). Source: request.
+- **Posture:** sovereign, expert, compact. Origin: request + application-ui core.
+- **Conventions kept:** left nav with `aria-current` and group headings, top-row search + filters, sortable table with checkboxes, list-detail with fixed right panel, primary action trailing, native inputs/buttons. Distinctiveness goes in skin: the sheet, binomial typography, palette.
+- **Rejected (next default):** KPI row (→ stat tiles); identical icon-row sidebar (→ same rows under one heading); cream + terracotta archive look (wave 2); Inter / Geist / Fraunces / Instrument Serif reflex (→ Space Grotesk, DM Sans); stock plant photo (→ placeholder gradient); left-stripe nav marker (→ underline).
+- **Readings:** (A) the specimen sheet; (B) the cabinet index (pigeonhole grid, drawers); (C) the determination slip (stacked name revisions).
+
+## Direction choice
+Three bundles on paper:
+- **A. The sheet** — layout dominated by a large sheet image; table narrows to a list. Distinctive but starves the table, which is the working surface for task 1.
+- **B. The cabinet index** — table styled as pigeonhole grid with cabinet numbering as navigation. Strong but the table-as-grid conflicts with sortable rows and bulk selection (convention cost).
+- **C. The determination slip** — keep a conventional table and panel, but let the slip's logic shape type (italic binomial + author in the table), the history (stacked slips), the attention state (ochre slip tag), and let the real sheet be the one warm object.
+
+**Picked C with A's image as the signature.** It passes the plan check (no skeleton departure, signature visible in the first viewport) and gives the table its own typographic voice. B's pigeonhole survives as a small locator in the Storage block.
+
+## Full brief
+- **Signature:** the pressed *Gaultheria shallon* sheet in the fixed panel, drawn in SVG with real craft, plus the italic-binomial taxon column.
+- **Silhouette (content regions):** slim header line (title + count + primary action) / search + filter row / active-chip row / dense two-line table with one tinted selected row / key-hint status bar / right panel: sheet + identity, determination slips, collection data, storage locator, pinned action foot.
+- **Boldness spent:** the sheet illustration. Everything else is quiet slate.
+- **Self-test:** swap "Voucher" for a generic asset manager and the sheet, binomials, determination history, and cabinet locator all stop making sense: passes.
+
+## Palette sources (palette.md §2, built-in from the subject)
+- Moss `#3B5929` / tint `#D7E5C9` / wash `#EAF1E1`: the leaf greens in the pressed specimen; single accent (actions, selection, current nav, confirmed).
+- Ochre `#FAEBC2` bg, `#6A4300` ink, `#B58208` line: a yellowed determination slip; used only for "needs determination" and the queue count.
+- Sheet paper `#EDE5CF`, carmine stamp `#A8203A`, label cream: confined to the illustration.
+- UI neutrals: cool slate ramp `#FFFFFF / #F4F6F8 / #F1F4F7 / #E8ECF0 / #C3CCD5`, text `#17202A`, muted `#4D5A68`. Focus `#1F5AA6`.
+- Rejected: wave-2 cream/terracotta chrome, teal accent, purple. Status never relies on hue alone.
+
+## Type roles
+- Display and taxa: Newsreader (variable, roman + italic). Binomials italic; authors roman Atkinson.
+- UI and data: Atkinson Hyperlegible Next 400/500/600/700, tabular numerals, 14 px floor.
+- Label artifacts inside the sheet only: Courier Prime (typed labels, stamp).
+Not the reflex set.
+
+## Motion map
+- Specimens screen: 90 ms background-colour change on row/button/nav hover; no entrance motion; reduced-motion removes even that. Panel swap on selection would be an instant content swap (not shown).
+
+## Plan check
+Hard tells 0. Soft tells: none in the first viewport after replacing terracotta stamp with carmine. Wave test: 0 traits. Silhouette: not the stock KPI/cards sequence. UX plan: top 3 tasks reachable without disclosure (search, queue, Add determination, Mark for loan all visible); states shown: selected, needs determination, provisional, active filters with clear. Error/empty states for this view are specified, not rendered (see Build Notes).
+
+## Build Notes
+- Fonts (OFL, from fontsource via jsDelivr, saved in `assets/fonts/`): Atkinson Hyperlegible Next, Newsreader, Courier Prime.
+- Icons: Lucide (ISC), saved as SVG in `assets/icons/`, inlined as a sprite in `index.html`.
+- The herbarium sheet is hand-built SVG (generated by a script in scratch, pasted inline): imitation, not a scan. Collectors, curator, institution (Alder Ridge University Herbarium), accession numbers, and locations are fictional sample data. Taxa and authorities are real names; localities are plausible, not verified records.
+- Tooltip ("Previous page [") and the "N" "/" "D" "L" "P" "Z" hints are shown; shortcuts are working for `/` only (small inline JS, render does not depend on it).
+- Not rendered: empty (filtered to zero) and error states for the table. They would read "No sheets match these filters. Clear all filters or widen the collection dates." and "Specimens could not load. Retry".
+- **Visual limitation:** in this session the image viewer returned no image content, so the PNG was not inspected by eye. Verification was done by DOM geometry probes (overflow, clipping, overlap, region bounds), computed contrast on every text node (all >= 4.5:1, min size 14 px), target-size check (checkboxes use 24 px label hit area), a rasterised ASCII map of the sheet SVG, and the slop scanner. The five-second, swap, blur and grayscale tests were done on structure and computed colour, not on the images; a human look at the PNG is still recommended.
+- Reviews (anti-slop, UX lens) were run inline, not by subagents.
+
+Slop gate: floor 0 · hard 0 · soft 0 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "a herbarium specimen catalogue; the sheet on the right is the thing" (by structure; not eyeballed) · trunk ✓ · clickability ✓ · scan: slop-scan ✓ · visual ✗ not performed (viewer returned no image) · agents: slop inline ux inline align —

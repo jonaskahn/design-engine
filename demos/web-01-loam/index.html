@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loam: a soil-test kit for community gardens and allotments</title>
+<meta name="description" content="Loam is a soil-test kit for allotment groups. Twelve plots, a photo of the colour card, and a plain-language report on pH, N, P, K and organic matter.">
+<style>
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-standard-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("assets/fonts/public-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  /* neutrals: Munsell gley page (cool, slightly blue-green grey) */
+  --canvas:#edf0f1; --paper:#fafbfb; --white:#fff; --stone:#e1e6e8; --tint:#f3f5f6;
+  --ink:#1c2328; --muted:#4f5b63; --line:#c3ccd1; --control:#65727a;
+  /* accent: phenol red / phenolphthalein end of the indicator card, deepened for text */
+  --accent:#a01650; --accent-press:#8f1244;
+  /* soil chips: Munsell notation, approximate sRGB */
+  --o:#2a2623; --a:#4a3b30; --b:#8d6e43; --c:#c4bca8;
+  --display:"Archivo", system-ui, sans-serif;
+  --body:"Public Sans", system-ui, sans-serif;
+  --r:4px;
+  --wrap:1312px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+.wrap{max-width:calc(var(--wrap) + 128px);margin:0 auto;padding:0 64px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r);z-index:10}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* type */
+.h1{font:600 52px/1.04 var(--display);font-stretch:88%;letter-spacing:-.012em;text-wrap:balance}
+.h2{font:600 38px/1.1 var(--display);font-stretch:90%;letter-spacing:-.008em;text-wrap:balance}
+.h3{font:600 21px/1.25 var(--display);font-stretch:96%}
+.lede{font-size:19px;line-height:1.55;color:var(--ink);text-wrap:pretty;max-width:34em}
+.small{font-size:15px;line-height:1.5;color:var(--muted)}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);font:600 17px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-order{background:var(--accent);color:#fff}
+.btn-order:hover{background:var(--accent-press)}
+.btn-order:active{background:#7a0e3a}
+.btn-quiet{background:transparent;color:var(--ink);border-color:var(--ink);min-height:44px;padding:0 18px;font-size:16px}
+.btn-quiet:hover{background:var(--ink);color:#fff}
+.link{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
+.link:hover{color:var(--accent)}
+
+/* nav */
+.nav{background:var(--paper)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:40px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 28px/1 var(--display);font-stretch:100%;letter-spacing:-.01em}
+.nav ul{display:flex;gap:6px;margin-left:auto}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:16px;border-radius:var(--r)}
+.nav ul a:hover{background:var(--stone)}
+
+/* hero */
+.hero{padding:28px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:360px 1fr;column-gap:44px;align-items:start}
+.hero-copy{padding-top:26px;display:flex;flex-direction:column;gap:26px}
+.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.facts{display:grid;gap:4px;font-size:16px;color:var(--ink)}
+.facts b{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums}
+.facts span{color:var(--muted)}
+
+.core-fig{display:grid;grid-template-columns:356px 58px 1fr;position:relative;height:736px}
+.cf-left{position:relative;display:grid;grid-template-columns:170px 54px 132px;padding-top:32px}
+.hz{display:flex;flex-direction:column}
+.hz > div{display:flex;flex-direction:column;justify-content:center;padding-right:14px;gap:1px}
+.hz .t{font:600 18px/1.15 var(--display);font-stretch:92%}
+.hz .t b{font-weight:700;font-size:26px;margin-right:8px;font-stretch:80%}
+.hz .m{font-size:14px;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.hz > div.thin .t b{font-size:20px}
+.ruler{display:block}
+.tube{position:relative;border:2px solid var(--ink);border-radius:5px 5px 14px 14px;overflow:hidden;background:var(--c)}
+.tube i{display:block;width:100%}
+.tube .o{height:42px;background:var(--o)}
+.tube .a{height:210px;background:var(--a)}
+.tube .b{height:252px;background:var(--b)}
+.tube .cc{height:196px;background:var(--c);position:relative}
+.tube svg{position:absolute;inset:0;width:100%;height:100%}
+.sampled{position:absolute;left:218px;top:26px;width:144px;height:222px;border:2px solid var(--accent);border-radius:4px;pointer-events:none}
+.sampled-label{position:absolute;left:218px;top:0;font:600 15px/1.2 var(--body);color:var(--accent);white-space:nowrap}
+.fan{display:block;margin-top:26px;overflow:visible}
+.ledger{padding-top:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rd{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;height:84px;padding:0 16px 0 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.chip{width:44px;height:44px;border-radius:2px;background:var(--c);border:1px solid rgba(28,35,40,.55)}
+.rd .l1{display:flex;align-items:baseline;gap:10px;font:600 20px/1.2 var(--display);font-stretch:94%}
+.rd .l1 em{font-style:normal;font-family:var(--body);font-weight:600;font-size:16px;color:var(--ink)}
+.rd .l2{font-size:15.5px;line-height:1.35;color:var(--muted)}
+.rd .l2 strong{color:var(--ink);font-weight:600}
+.note{margin-top:14px;background:var(--stone);border-radius:var(--r);padding:18px 20px;font-size:15.5px;line-height:1.5;color:var(--ink);border:1px solid var(--line)}
+.note b{font-weight:600}
+
+/* sections */
+.sec{padding:96px 0 104px}
+.sec-head{display:grid;grid-template-columns:5fr 6fr;column-gap:64px;align-items:end;margin-bottom:44px}
+.sec-head p{color:var(--ink);max-width:34em}
+
+/* report */
+#report{background:var(--stone)}
+.sheet{background:var(--white);border:1px solid var(--control);border-radius:var(--r);padding:32px 32px 36px}
+.sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;margin-bottom:22px}
+.sheet-top h3{font:600 44px/1 var(--display);font-stretch:90%}
+.meta{display:flex;gap:28px;margin-top:12px;font-size:16px;color:var(--muted);flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+.tag{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1.5px solid var(--ink);border-radius:2px;font:600 14px/1 var(--body);white-space:nowrap}
+table{border-collapse:separate;border-spacing:0 6px;width:100%}
+th{text-align:left;font:600 14px/1.3 var(--body);color:var(--muted);padding:0 20px 4px}
+td{padding:18px 20px;vertical-align:top;background:var(--tint)}
+tr td:first-child{border-radius:var(--r) 0 0 var(--r)}
+tr td:last-child{border-radius:0 var(--r) var(--r) 0}
+.t-name{font:600 22px/1.2 var(--display);font-stretch:94%;margin-bottom:4px}
+.t-what{font-size:15px;line-height:1.45;color:var(--muted);max-width:21em}
+.strip{display:grid;gap:5px;width:max-content;padding-top:14px}
+.chips,.zones,.vals{display:grid;gap:3px;grid-template-columns:repeat(var(--n),40px)}
+.chips i{display:block;height:36px;border-radius:2px;background:var(--c);position:relative;border:1px solid rgba(28,35,40,.35)}
+.chips i.m{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.chips i.m::before{content:"";position:absolute;left:50%;top:-18px;width:14px;height:9px;margin-left:-7px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+.vals span{font:500 14px/1 var(--display);font-variant-numeric:tabular-nums;text-align:center;color:var(--muted)}
+.vals span.m{color:var(--ink);font-weight:700}
+.zones span{display:block;text-align:center;font:500 14px/1 var(--body);padding:6px 0;border-radius:2px;background:var(--stone);color:var(--muted);white-space:nowrap}
+.zones span.m{background:var(--ink);color:#fff;font-weight:600}
+.res .big{font:600 34px/1 var(--display);font-stretch:90%;font-variant-numeric:tabular-nums}
+.res .word{font:600 17px/1.3 var(--body);margin-top:6px}
+.res .why{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35}
+.add .what{font-weight:600;font-size:17px;line-height:1.3}
+.add .rate{font:600 26px/1.15 var(--display);font-stretch:92%;font-variant-numeric:tabular-nums;margin-top:3px}
+.add .rate small{font:500 16px var(--body);color:var(--muted);margin-left:2px}
+.add .how{font-size:15px;line-height:1.4;color:var(--muted);margin-top:5px}
+.add.none .rate{font-size:20px;color:var(--muted)}
+.shop{margin-top:20px;border:1px solid var(--control);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:230px repeat(3,1fr);gap:24px;align-items:start}
+.shop h4{font:600 21px/1.2 var(--display);font-stretch:94%;margin:0}
+.shop h4 + p{margin-top:4px}
+.shop .q{font:600 30px/1.1 var(--display);font-stretch:92%;font-variant-numeric:tabular-nums}
+.shop .q small{font:500 16px var(--body);color:var(--muted)}
+.shop .n{font-weight:600;margin-top:3px;font-size:16px}
+.shop .s{font-size:14.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.foot-note{margin-top:18px;font-size:15px;color:var(--muted);max-width:60em}
+
+/* sampling */
+#sampling{background:var(--canvas)}
+.samp{display:grid;grid-template-columns:560px 1fr;column-gap:72px;align-items:start}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 16px}
+.plan svg{display:block;width:100%;height:auto}
+.plan figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:1fr 112px;gap:20px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.step p{margin-top:4px;font-size:16px;line-height:1.5;color:var(--muted)}
+.step p strong{color:var(--ink);font-weight:600}
+.dur{font:600 17px/1.2 var(--display);font-stretch:94%;font-variant-numeric:tabular-nums;text-align:right}
+.dur small{display:block;font:500 14px/1.3 var(--body);color:var(--muted);margin-top:2px}
+.wait{background:var(--stone)}
+.time-total{margin-top:18px;font-size:16px;max-width:36em}
+
+/* kit */
+#kit{background:var(--paper)}
+.kit{display:grid;grid-template-columns:1fr 520px;column-gap:72px;align-items:center}
+.rack{background:var(--canvas);border:1px solid var(--line);border-radius:var(--r);padding:28px 20px 20px}
+.rack svg{display:block;width:100%;height:auto}
+.rack figcaption{margin-top:12px;font-size:15px;color:var(--muted)}
+.contents{display:grid;gap:0}
+.contents > div{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:baseline;padding:15px 0}
+.contents dt{font:600 34px/1 var(--display);font-stretch:90%;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.contents dd{font-size:16px;line-height:1.45;color:var(--muted)}
+.contents dd b{display:block;font:600 19px/1.25 var(--display);font-stretch:96%;color:var(--ink);margin-bottom:2px}
+
+/* order */
+#order{background:var(--canvas)}
+.order{display:grid;grid-template-columns:7fr 5fr;column-gap:64px;row-gap:28px;align-items:start}
+.order-head{grid-column:1}.order-main{grid-column:1}.order-side{grid-column:2;grid-row:2}
+.buy{background:var(--paper);border:1px solid var(--control);border-radius:var(--r);padding:28px 30px 30px}
+.buy fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
+.buy legend{font:600 17px/1.3 var(--body);padding:0;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px;border:1.5px solid var(--control);border-radius:var(--r);background:var(--white);cursor:pointer;font-size:16px;line-height:1.25}
+.seg label b{display:block;font-weight:600}
+.seg label span{color:var(--muted);font-size:14px}
+.seg .ck{width:22px;height:22px;flex:none;border:1.5px solid var(--control);border-radius:50%;display:grid;place-items:center;color:transparent;background:var(--white)}
+.seg .ck svg{width:14px;height:14px}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--stone);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.seg label:has(input:checked) .ck{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.sum{display:grid;gap:0;margin-bottom:22px}
+.sum > div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:11px 14px;font-size:17px}
+.sum > div:nth-child(odd){background:var(--tint)}
+.sum dd{font-family:var(--display);font-weight:500;font-variant-numeric:tabular-nums;font-size:18px}
+.sum .total{background:var(--stone) !important;font-weight:600;font-size:19px}
+.sum .total dd{font-weight:700;font-size:24px}
+.sum .taxrow dt{color:var(--muted);font-size:15.5px}
+.sum .taxrow dd{color:var(--muted);font:500 15.5px var(--body)}
+.buy .btn{width:100%;min-height:56px;font-size:18px}
+.delivery{display:grid;gap:6px;margin-top:18px;font-size:16px}
+.delivery b{font-weight:600}
+.limits{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 30px}
+.limits ul{display:grid;gap:14px;margin-top:16px}
+.limits li{font-size:16.5px;line-height:1.5;padding-left:0}
+.limits li b{font-weight:600}
+.contact{margin-top:22px;font-size:16px}
+
+/* footer */
+footer{background:var(--stone);padding:40px 0 44px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:12px 48px;align-items:start}
+footer p{font-size:15px;color:var(--muted)}
+footer ul{display:flex;gap:6px}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:15.5px;border-radius:var(--r)}
+.fine{grid-column:1/-1;max-width:62em}
+
+@media (max-width:1240px){
+  .hero .wrap{grid-template-columns:1fr;row-gap:20px}
+  .hero-copy{padding-top:8px;max-width:640px}
+  .core-fig{height:736px;max-width:100%}
+}
+@media (max-width:960px){
+  .wrap{padding:0 24px}
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .h1{font-size:40px}.h2{font-size:30px}
+  .core-fig{grid-template-columns:1fr;height:auto}
+  .fan{display:none}
+  .cf-left{height:760px;overflow:hidden;grid-template-columns:150px 50px 120px}
+  .sampled,.sampled-label{left:196px}
+  .sampled{width:132px}
+  .ledger{padding-top:20px}
+  .sec{padding:64px 0}
+  .sec-head,.samp,.kit,.order{grid-template-columns:1fr;row-gap:28px}
+  .order-side{grid-column:1;grid-row:auto}
+  .sheet{padding:20px 16px;overflow-x:auto}
+  table{min-width:900px}
+  .shop{grid-template-columns:1fr;gap:16px}
+  .seg{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr}
+  .dur{text-align:left}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .12s ease-out,color .12s ease-out}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order panel</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Loam, home">
+      <svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true"><rect x="1" y="1" width="14" height="28" rx="3" fill="#c4bca8" stroke="#1c2328" stroke-width="2"/><rect x="2" y="2" width="12" height="4" fill="#2a2623"/><rect x="2" y="6" width="12" height="10" fill="#4a3b30"/><rect x="2" y="16" width="12" height="8" fill="#8d6e43"/></svg>
+      Loam
+    </a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#report">Sample report</a></li>
+        <li><a href="#sampling">Taking a sample</a></li>
+        <li><a href="#kit">In the kit</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-quiet" href="#order">Order the 12-plot kit</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: the soil core is the report -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 class="h1" id="h1">What your soil is missing, plot by plot.</h1>
+      <p class="lede">Loam is a soil-test kit for community gardens and allotment groups. Pour a sample into the vials, photograph the colour cards with your phone, and read what each plot needs, in amounts per square metre.</p>
+      <div class="hero-actions">
+        <a class="btn btn-order" href="#order">Order the 12-plot kit</a>
+        <a class="link" href="#report">See a sample report</a>
+      </div>
+      <p class="facts"><span><b>$96</b> for the kit, enough for 12 plots.</span><span><b>$8</b> flat shipping. Tax added at checkout.</span></p>
+    </div>
+
+    <figure class="core-fig" aria-labelledby="corecap">
+      <div class="cf-left">
+        <span class="sampled-label">The kit reads the top 15 cm</span>
+        <div class="hz" aria-hidden="false">
+          <div class="thin" style="height:42px"><span class="t"><b>O</b>Litter</span><span class="m">10YR 2/1 · 0–3 cm</span></div>
+          <div style="height:210px"><span class="t"><b>A</b>Topsoil</span><span class="m">10YR 3/2 · 3–18 cm</span></div>
+          <div style="height:252px"><span class="t"><b>B</b>Subsoil</span><span class="m">10YR 5/6 · 18–36 cm</span></div>
+          <div style="height:196px"><span class="t"><b>C</b>Parent material</span><span class="m">2.5Y 7/2 · 36–50 cm</span></div>
+        </div>
+        <svg class="ruler" width="54" height="704" viewBox="0 0 54 704" role="img" aria-label="Depth ruler from 0 to 50 centimetres" style="margin-top:0">
+          <g stroke="#1c2328" stroke-width="1.5" fill="none">
+            <path d="M34 2h10M34 72h10M34 142h10M34 212h10M34 282h10M34 352h10M34 422h10M34 492h10M34 562h10M34 632h10M34 702h10"/>
+            <path d="M39 37h5M39 107h5M39 177h5M39 247h5M39 317h5M39 387h5M39 457h5M39 527h5M39 597h5M39 667h5"/>
+          </g>
+          <g font-family="Archivo, system-ui" font-size="14" fill="#4f5b63" text-anchor="end" style="font-variant-numeric:tabular-nums">
+            <text x="28" y="7">0</text><text x="28" y="147">10</text><text x="28" y="287">20</text><text x="28" y="427">30</text><text x="28" y="567">40</text><text x="28" y="707" dy="-2">50</text>
+          </g>
+        </svg>
+        <div class="tube" style="height:704px">
+          <i class="o"></i><i class="a"></i><i class="b"></i>
+          <i class="cc">
+            <svg viewBox="0 0 128 196" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse cx="30" cy="40" rx="14" ry="9" fill="#a39b86"/><ellipse cx="92" cy="22" rx="9" ry="6" fill="#8f8874"/><ellipse cx="78" cy="96" rx="17" ry="11" fill="#a9a28d"/><ellipse cx="22" cy="130" rx="10" ry="7" fill="#8f8874"/><ellipse cx="100" cy="150" rx="13" ry="9" fill="#9b947f"/><ellipse cx="54" cy="172" rx="8" ry="5" fill="#a9a28d"/>
+            </svg>
+          </i>
+        </div>
+        <div class="sampled" aria-hidden="true"></div>
+      </div>
+
+      <svg class="fan" width="58" height="460" viewBox="0 0 58 460" aria-hidden="true">
+        <g fill="none" stroke="#1c2328" stroke-width="1.5">
+          <path d="M0 111C30 111 28 42 58 42"/><path d="M0 111C30 111 28 136 58 136"/><path d="M0 111C30 111 28 230 58 230"/><path d="M0 111C30 111 28 324 58 324"/><path d="M0 111C30 111 28 418 58 418"/>
+        </g>
+        <circle cx="2" cy="111" r="4" fill="#a01650"/>
+      </svg>
+
+      <div class="ledger">
+        <div class="rd"><span class="chip" style="--c:#f3a81f"></span><div><div class="l1"><span>pH 5.5</span><em>Acidic</em></div><div class="l2">Add <strong>120 g</strong> ground limestone per m²</div></div></div>
+        <div class="rd"><span class="chip" style="--c:#efbcc6"></span><div><div class="l1"><span>Nitrogen</span><em>Low</em></div><div class="l2">Add <strong>100 g</strong> poultry manure pellets per m²</div></div></div>
+        <div class="rd"><span class="chip" style="--c:#7fb0d6"></span><div><div class="l1"><span>Phosphorus</span><em>Enough</em></div><div class="l2">Nothing to add</div></div></div>
+        <div class="rd"><span class="chip" style="--c:#9a5f10"></span><div><div class="l1"><span>Potassium</span><em>High</em></div><div class="l2">Nothing to add. Skip tomato feed this year.</div></div></div>
+        <div class="rd"><span class="chip" style="--c:#6b5642"></span><div><div class="l1"><span>Organic matter 3–5%</span><em>Fair</em></div><div class="l2">Add a <strong>3 cm</strong> layer of compost, about 30 L per m²</div></div></div>
+        <p class="note"><b>Plot 7, sampled 9 Oct.</b> The kit reads the top 15 cm, where roots feed. It does not read the subsoil, and it does not test for lead or other contaminants.</p>
+      </div>
+      <figcaption id="corecap" class="sr" style="position:absolute;left:-9999px">A soil core from Plot 7, drawn with its horizons O, A, B and C. The top 15 centimetres are the layer the kit tests; five readings fan out from it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SAMPLE REPORT -->
+<section class="sec" id="report" aria-labelledby="h-report">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="h-report">This is what comes back for one plot</h2>
+      <p>Photograph each vial against its colour card. The app matches the colour to the printed chips and writes the report below. You get one report per plot, so twelve vial sets give you twelve reports. This one is a sample.</p>
+    </div>
+
+    <article class="sheet" aria-label="Sample soil report for Plot 7">
+      <div class="sheet-top">
+        <div>
+          <h3>Plot 7</h3>
+          <div class="meta"><span><b>Hollin Lane Allotments</b></span><span>Sampled <b>9 Oct 2026</b>, 0–15 cm</span><span>Plot size <b>18 m²</b> (3 × 6 m)</span></div>
+        </div>
+        <span class="tag">Sample report</span>
+      </div>
+
+      <table>
+        <thead><tr><th scope="col" style="width:22%">Test</th><th scope="col" style="width:34%">Your colour card match</th><th scope="col" style="width:19%">Result</th><th scope="col">To add, per m²</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="t-name">pH</div><p class="t-what">How acid the soil is. Most vegetables do best between 6 and 7.</p></td>
+            <td><div class="strip" role="img" aria-label="pH card, 4.5 to 8.0. Your match is 5.5, in the acidic zone.">
+              <div class="chips" style="--n:8"><i style="--c:#e4552a"></i><i style="--c:#ee7c20"></i><i class="m" style="--c:#f3a81f"></i><i style="--c:#f2d31e"></i><i style="--c:#b9cf2f"></i><i style="--c:#5fb344"></i><i style="--c:#2aa08a"></i><i style="--c:#2a78b5"></i></div>
+              <div class="vals" style="--n:8"><span>4.5</span><span>5</span><span class="m">5.5</span><span>6</span><span>6.5</span><span>7</span><span>7.5</span><span>8</span></div>
+              <div class="zones" style="--n:8"><span class="m" style="grid-column:span 3">Acidic</span><span style="grid-column:span 3">About right</span><span style="grid-column:span 2">Alkaline</span></div>
+            </div></td>
+            <td class="res"><div class="big">5.5</div><div class="word">Acidic</div><div class="why">Half a point under the range most vegetables like.</div></td>
+            <td class="add"><div class="what">Ground limestone</div><div class="rate">120 <small>g per m²</small></div><div class="how">Fork into the top 10 cm. Wait 4 weeks before sowing.</div></td>
+          </tr>
+          <tr>
+            <td><div class="t-name">Nitrogen</div><p class="t-what">Feeds leaves and early growth. It washes out over winter.</p></td>
+            <td><div class="strip" role="img" aria-label="Nitrogen card, five steps. Your match is step 2, in the low zone.">
+              <div class="chips" style="--n:5"><i style="--c:#f6e4e6"></i><i class="m" style="--c:#efbcc6"></i><i style="--c:#e48aa3"></i><i style="--c:#cc4f7c"></i><i style="--c:#99275c"></i></div>
+              <div class="zones" style="--n:5"><span class="m" style="grid-column:span 2">Low</span><span style="grid-column:span 2">Enough</span><span>High</span></div>
+            </div></td>
+            <td class="res"><div class="big">Low</div><div class="word">Step 2 of 5</div></td>
+            <td class="add"><div class="what">Poultry manure pellets</div><div class="rate">100 <small>g per m²</small></div><div class="how">Rake in two weeks before planting.</div></td>
+          </tr>
+          <tr>
+            <td><div class="t-name">Phosphorus</div><p class="t-what">Helps roots and fruit set. It stays in the soil for years.</p></td>
+            <td><div class="strip" role="img" aria-label="Phosphorus card, five steps. Your match is step 3, in the enough zone.">
+              <div class="chips" style="--n:5"><i style="--c:#e9f1f6"></i><i style="--c:#bcd7ea"></i><i class="m" style="--c:#7fb0d6"></i><i style="--c:#4a82b8"></i><i style="--c:#25539a"></i></div>
+              <div class="zones" style="--n:5"><span style="grid-column:span 2">Low</span><span class="m" style="grid-column:span 2">Enough</span><span>High</span></div>
+            </div></td>
+            <td class="res"><div class="big">Enough</div><div class="word">Step 3 of 5</div></td>
+            <td class="add none"><div class="what">Nothing to add</div><div class="rate">0 <small>g per m²</small></div></td>
+          </tr>
+          <tr>
+            <td><div class="t-name">Potassium</div><p class="t-what">Sets fruit and toughens plants against disease.</p></td>
+            <td><div class="strip" role="img" aria-label="Potassium card, five steps. Your match is step 5, in the high zone.">
+              <div class="chips" style="--n:5"><i style="--c:#f6efd0"></i><i style="--c:#efd98f"></i><i style="--c:#e3bb4a"></i><i style="--c:#c98f1c"></i><i class="m" style="--c:#9a5f10"></i></div>
+              <div class="zones" style="--n:5"><span style="grid-column:span 2">Low</span><span style="grid-column:span 2">Enough</span><span class="m">High</span></div>
+            </div></td>
+            <td class="res"><div class="big">High</div><div class="word">Step 5 of 5</div><div class="why">Tomato feed is rich in potash. Skip it here this year.</div></td>
+            <td class="add none"><div class="what">Nothing to add</div><div class="rate">0 <small>g per m²</small></div></td>
+          </tr>
+          <tr>
+            <td><div class="t-name">Organic matter</div><p class="t-what">Holds water and feeds soil life. Read from the colour of a dry spoonful of soil.</p></td>
+            <td><div class="strip" role="img" aria-label="Soil colour chips, five steps from light to dark. Your match is step 3, 10YR 4/3, in the fair zone.">
+              <div class="chips" style="--n:5"><i style="--c:#a78c63"></i><i style="--c:#8b7458"></i><i class="m" style="--c:#6b5642"></i><i style="--c:#4a3b30"></i><i style="--c:#2a2623"></i></div>
+              <div class="zones" style="--n:5"><span style="grid-column:span 2">Low</span><span class="m">Fair</span><span style="grid-column:span 2">Good</span></div>
+            </div></td>
+            <td class="res"><div class="big">3–5%</div><div class="word">Fair</div><div class="why">Matched chip 10YR 4/3.</div></td>
+            <td class="add"><div class="what">Garden compost</div><div class="rate">3 <small>cm layer, about 30 L per m²</small></div><div class="how">Spread on top in autumn and leave the worms to it.</div></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="shop" role="group" aria-label="Shopping list for 18 square metres">
+        <div><h4>Shopping list for 18 m²</h4><p class="small">What Plot 7 needs in total.</p></div>
+        <div><div class="q">2.2 <small>kg</small></div><div class="n">Ground limestone</div><div class="s">120 g × 18 m²</div></div>
+        <div><div class="q">1.8 <small>kg</small></div><div class="n">Poultry manure pellets</div><div class="s">100 g × 18 m²</div></div>
+        <div><div class="q">540 <small>L</small></div><div class="n">Garden compost</div><div class="s">About 11 bags of 50 L</div></div>
+      </div>
+    </article>
+    <p class="foot-note">Amounts are for vegetable beds and rounded to a figure you can weigh out. The report is a guide to the top 15 cm of soil, not a lab analysis.</p>
+  </div>
+</section>
+
+<!-- HOW TO TAKE A SAMPLE -->
+<section class="sec" id="sampling" aria-labelledby="h-sampling" style="padding-top:88px;padding-bottom:84px">
+  <div class="wrap">
+    <div class="samp">
+      <figure class="plan">
+        <svg viewBox="0 0 520 330" role="img" aria-labelledby="plan-t plan-d">
+          <title id="plan-t">Plan of an 18 square metre plot with five sampling points on a zigzag</title>
+          <desc id="plan-d">A rectangle 6 metres long and 3 metres wide. Five scoop points sit along a zigzag path from one end to the other. A plot stake marked 7 stands at the left.</desc>
+          <rect x="70" y="40" width="420" height="210" fill="#eef1f2" stroke="#1c2328" stroke-width="2"/>
+          <path d="M110 80L190 210L280 80L370 210L450 80" fill="none" stroke="#4f5b63" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <g fill="#4a3b30" stroke="#fff" stroke-width="3"><circle cx="110" cy="80" r="12"/><circle cx="190" cy="210" r="12"/><circle cx="280" cy="80" r="12"/><circle cx="370" cy="210" r="12"/><circle cx="450" cy="80" r="12"/></g>
+          <!-- stake -->
+          <path d="M14 98h38v42l-19 20-19-20z" fill="#fafbfb" stroke="#1c2328" stroke-width="2" stroke-linejoin="round"/>
+          <text x="33" y="128" text-anchor="middle" font-family="Archivo, system-ui" font-weight="700" font-size="26" fill="#1c2328">7</text>
+          <!-- dims -->
+          <g stroke="#1c2328" stroke-width="1.5" fill="none"><path d="M70 276h420M70 270v12M490 270v12"/><path d="M512 40v210M507 40h10M507 250h10"/></g>
+          <g font-family="Public Sans, system-ui" font-size="15" fill="#1c2328" text-anchor="middle"><rect x="254" y="266" width="52" height="22" fill="#fafbfb"/><text x="280" y="282">6 m</text></g>
+                    <g font-family="Public Sans, system-ui" font-size="15" fill="#4f5b63"><text x="70" y="26">Plot 7 · 18 m²</text><text x="490" y="26" text-anchor="end">3 m wide</text></g>
+          <g font-family="Public Sans, system-ui" font-size="15" fill="#1c2328"><circle cx="76" cy="310" r="8" fill="#4a3b30"/><text x="92" y="315">Scoop point, 15 cm deep</text><text x="330" y="315" fill="#4f5b63">Dashed line: your path</text></g>
+        </svg>
+        <figcaption>Five scoops along a zigzag give an average of the whole plot, not of one lucky corner.</figcaption>
+      </figure>
+
+      <div>
+        <h2 class="h2" id="h-sampling" style="margin-bottom:12px">Take a sample in five scoops</h2>
+        <p class="lede" style="margin-bottom:26px">You need a clean bucket and the scoop from the kit. It is marked at 15 cm so you stop digging at the right depth.</p>
+        <div class="steps">
+          <div class="step"><div><h3 class="h3">Clear the spot</h3><p>Pull weeds and mulch from a hand-sized patch. <strong>Do not</strong> sample over fresh fertiliser or where you have just limed.</p></div><div class="dur">1 min<small>hands-on</small></div></div>
+          <div class="step"><div><h3 class="h3">Scoop at each of the five points</h3><p>Dig to the 15 cm mark and tip each scoop into the bucket. Break it up and mix it.</p></div><div class="dur">3 min<small>hands-on</small></div></div>
+          <div class="step"><div><h3 class="h3">Fill the vials to the line</h3><p>Four vials for this plot: pH, nitrogen, phosphorus, potassium. Add soil to the fill line, water to the second line, cap, shake for 30 seconds.</p></div><div class="dur">3 min<small>hands-on</small></div></div>
+          <div class="step wait"><div><h3 class="h3">Let them settle</h3><p>Stand the vials upright in the rack. The soil drops and the colour shows in the clear liquid. Start the next plot meanwhile.</p></div><div class="dur">10 min<small>waiting</small></div></div>
+          <div class="step"><div><h3 class="h3">Photograph vials against the card</h3><p>Hold each vial in front of its chips, in open shade, with the plot stake in the frame. Press a dry spoonful of soil on the organic matter chips and photograph that too.</p></div><div class="dur">2 min<small>hands-on</small></div></div>
+        </div>
+        <p class="time-total">About <b class="num">9 minutes</b> of work per plot and 10 minutes of waiting, which overlaps with the next plot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT CONTENTS -->
+<section class="sec" id="kit" aria-labelledby="h-kit" style="padding-top:96px;padding-bottom:96px">
+  <div class="wrap">
+    <h2 class="h2" id="h-kit" style="margin-bottom:40px;max-width:16em">Everything for 12 plots is in the box</h2>
+    <div class="kit">
+      <dl class="contents">
+        <div><dt>48</dt><dd><b>Vials, reagent already inside</b>Four per plot: pH, nitrogen, phosphorus and potassium.</dd></div>
+        <div><dt>12</dt><dd><b>Wipe-clean colour card sheets</b>One per plot, printed with the chips the report reads against.</dd></div>
+        <div><dt>12</dt><dd><b>Plot stakes with write-on tags</b>Put one in each plot so a photo and its plot never part ways.</dd></div>
+        <div><dt>1</dt><dd><b>Sampling scoop, marked at 15 cm</b>Stainless steel, so there is nothing in it to skew the pH reading.</dd></div>
+        <div><dt>1</dt><dd><b>Fold-flat vial rack</b>Holds 8 vials, which is two plots at a time.</dd></div>
+        <div><dt>1</dt><dd><b>Printed quick guide</b>The five steps on a single card for the bucket.</dd></div>
+      </dl>
+      <figure class="rack">
+        <svg viewBox="0 0 480 318" role="img" aria-labelledby="rk-t rk-d">
+          <title id="rk-t">The vial rack holding two plots of vials</title>
+          <desc id="rk-d">Eight vials stand in a rack. Plot 7 has pH, N, P and K vials with yellow-orange, pink, blue and amber liquid. Plot 8 has a different set of colours. Soil has settled at the bottom of each vial.</desc>
+          <defs>
+            <symbol id="vial" viewBox="0 0 44 232" overflow="visible">
+              <rect x="6" y="0" width="32" height="26" rx="4" fill="#1c2328"/>
+              <path d="M8 26h28v176a14 14 0 0 1-14 14h0a14 14 0 0 1-14-14z" fill="#f8fafb" stroke="#1c2328" stroke-width="2"/>
+              <path d="M9 70h26v132a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13z" fill="var(--liq)"/>
+              <path d="M9 166h26v36a13 13 0 0 1-13 13h0a13 13 0 0 1-13-13z" fill="var(--soil)"/>
+            </symbol>
+          </defs>
+          <!-- plot 7 -->
+          <use href="#vial" x="30" y="30" width="44" height="232" style="--liq:#f3a81f;--soil:#4a3b30"/>
+          <use href="#vial" x="84" y="30" width="44" height="232" style="--liq:#efbcc6;--soil:#4a3b30"/>
+          <use href="#vial" x="138" y="30" width="44" height="232" style="--liq:#7fb0d6;--soil:#4a3b30"/>
+          <use href="#vial" x="192" y="30" width="44" height="232" style="--liq:#9a5f10;--soil:#4a3b30"/>
+          <!-- plot 8 -->
+          <use href="#vial" x="254" y="30" width="44" height="232" style="--liq:#5fb344;--soil:#8d6e43"/>
+          <use href="#vial" x="308" y="30" width="44" height="232" style="--liq:#cc4f7c;--soil:#8d6e43"/>
+          <use href="#vial" x="362" y="30" width="44" height="232" style="--liq:#bcd7ea;--soil:#8d6e43"/>
+          <use href="#vial" x="416" y="30" width="44" height="232" style="--liq:#efd98f;--soil:#8d6e43"/>
+          <!-- labels on vials -->
+          <g font-family="Archivo, system-ui" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">
+            <text x="52" y="53">pH</text><text x="106" y="53">N</text><text x="160" y="53">P</text><text x="214" y="53">K</text><text x="276" y="53">pH</text><text x="330" y="53">N</text><text x="384" y="53">P</text><text x="438" y="53">K</text>
+          </g>
+          <!-- rack plate -->
+          <rect x="14" y="236" width="228" height="66" rx="4" fill="#fafbfb" stroke="#1c2328" stroke-width="2"/>
+          <rect x="238" y="236" width="228" height="66" rx="4" fill="#fafbfb" stroke="#1c2328" stroke-width="2"/>
+          <g font-family="Archivo, system-ui" font-weight="600" fill="#1c2328">
+            <text x="128" y="276" font-size="22" text-anchor="middle">Plot 7</text>
+            <text x="352" y="276" font-size="22" text-anchor="middle">Plot 8</text>
+          </g>
+        </svg>
+        <figcaption>Two plots in the rack at once. The soil settles at the bottom and the colour shows above it.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sec" id="order" aria-labelledby="h-order" style="padding-top:92px;padding-bottom:96px">
+  <div class="wrap">
+    <div class="order">
+      <div class="order-head">
+        <h2 class="h2" id="h-order">Order the 12-plot kit</h2>
+        <p class="lede" style="margin-top:14px">One price, one shipping charge, and tax once we know where the box is going.</p>
+      </div>
+      <div class="order-main">
+        <form class="buy" action="#order" onsubmit="return false" aria-label="Order the kit">
+          <fieldset>
+            <legend>How many 12-plot kits?</legend>
+            <div class="seg">
+              <label><input type="radio" name="qty" value="1" checked><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>1 kit</b><span>12 plots</span></span></label>
+              <label><input type="radio" name="qty" value="2"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>2 kits</b><span>24 plots</span></span></label>
+              <label><input type="radio" name="qty" value="3"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>3 kits</b><span>36 plots</span></span></label>
+            </div>
+          </fieldset>
+          <dl class="sum" aria-live="polite">
+            <div><dt id="l-kit">12-plot kit × 1</dt><dd id="v-kit">$96.00</dd></div>
+            <div><dt>Shipping, flat rate</dt><dd id="v-ship">$8.00</dd></div>
+            <div class="total"><dt>Total before tax</dt><dd id="v-total">$104.00</dd></div>
+            <div class="taxrow"><dt>Tax</dt><dd>Added at checkout</dd></div>
+          </dl>
+          <button class="btn btn-order" type="submit" id="go">Order the 12-plot kit</button>
+          <div class="delivery">
+            <p><b>Ships</b> within 2 working days, and arrives 3 to 5 working days after that.</p>
+            <p><b>Returns</b> Send back an unopened kit within 30 days for a refund.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="order-side">
+        <div class="limits">
+          <h3 class="h3">What the kit does not do</h3>
+          <ul>
+            <li><b>It reads the top 15 cm only.</b> Drainage and compaction below that need a spade, not a vial.</li>
+            <li><b>It does not test for lead, arsenic or other contaminants.</b> If your site was ever industrial or next to a busy road, send a sample to a lab first.</li>
+            <li><b>The amounts are for vegetable beds.</b> Lawns, fruit trees and acid-loving shrubs want different targets.</li>
+          </ul>
+        </div>
+        <p class="contact">Questions before you order? <a class="link" href="mailto:hello@loam.example">hello@loam.example</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><p style="color:var(--ink);font:700 22px/1 var(--display)">Loam</p><p style="margin-top:6px">Soil tests for community gardens and allotment groups.</p></div>
+    <nav aria-label="Footer"><ul><li><a class="link" href="#order">Shipping and returns</a></li><li><a class="link" href="mailto:hello@loam.example">hello@loam.example</a></li></ul></nav>
+    <p class="fine">Loam is a fictional product. The kit, prices, plots and reports on this page are samples made for a design demo.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var kit=96, ship=8, f=function(n){return '$'+n.toFixed(2)};
+  var radios=document.querySelectorAll('input[name=qty]');
+  function upd(){
+    var q=+document.querySelector('input[name=qty]:checked').value;
+    document.getElementById('l-kit').textContent='12-plot kit × '+q;
+    document.getElementById('v-kit').textContent=f(kit*q);
+    document.getElementById('v-total').textContent=f(kit*q+ship);
+    document.getElementById('go').textContent=q===1?'Order the 12-plot kit':'Order '+q+' kits';
+  }
+  radios.forEach(function(r){r.addEventListener('change',upd)});
+})();
+</script>
+</body>
+</html>
