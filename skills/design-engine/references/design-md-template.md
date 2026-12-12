@@ -16,7 +16,7 @@ When the CLI is available, validate with `npx @google/design.md spec --rules-onl
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference must point to a single value, not a group.
 - Locked values are copied exactly. Values not yet decided are written `TBD` in prose and left out of the YAML; never invent a hex value or typeface to fill a gap.
 - Token values must match the Final Prompt's visual system exactly.
-- `## Anti-slop ledger` is the third unknown section, after `## Screens`. It holds three labeled lists: **Signature** (one line from the brief), **Rejected defaults** (each with the next default it slides to, and what replaced it), and **Deliberate exceptions**. Each exception is one line in the form `` - `<rule-id>`: <value> — <reason> · <source> · <date> ``, which `scripts/slop-scan.mjs` reads as a waiver (`anti-slop.md` → Where the result goes). Every later session and subagent reads this section before building. Never add an exception without a reason and a source.
+- `## Anti-slop ledger` is the third unknown section, after `## Screens`. It holds four labeled lists: **Signature** (one line from the brief), **Rejected defaults** (each with the next default it slides to, and what replaced it), **Conventions** (the brief's Tasks, Posture, and Conventions lines: the skeleton kept, any departure the user picked, and the skin slots), and **Deliberate exceptions**. Each exception is one line in the form `` - `<rule-id>`: <value> — <reason> · <source> · <date> ``, which `scripts/slop-scan.mjs` reads as a waiver (`anti-slop.md` → Where the result goes). Every later session and subagent reads this section before building. Never add an exception without a reason and a source.
 - The `Do's and Don'ts` list is the same anti-slop list as the Final Prompt's Avoid item — same items, not a second list.
 - When a DESIGN.md already exists, output the merged file: preserve every existing token unless a higher-precedence rule in `SKILL.md` overrides it, and mark each addition with a trailing YAML comment (`# added`). An overridden value gets a comment naming the source (`# overridden by user instruction`). The spec defines no marker of its own; YAML comments are legal in the front matter.
 - Dark theme: add `colors` entries with a `-dark` suffix (for example `surface-dark`) when both themes ship, and describe the mapping under Colors.
@@ -115,6 +115,12 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 
 **Rejected defaults:**
 - <default> (and its next default: <next>) → <what replaced it>
+
+**Conventions:**
+- Tasks: <goal; top 3 tasks by frequency>
+- Posture: <sovereign | transient | occasional · expertise>
+- Skeleton: <nav model, back, form pattern, dialog order, settings apply model; departures picked by the user, with date>
+- Skin: <where distinctiveness goes>
 
 **Deliberate exceptions:**
 - `<rule-id>`: <value> — <reason> · <user | locked | platform | reference | brief> · <date>

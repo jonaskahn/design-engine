@@ -15,6 +15,8 @@ Missing facts to collect:
 
 Do not invent: prices, stock levels, shipping times, return windows, review counts, ratings, or payment methods.
 
+The top three tasks go on the brief's Tasks line (`ux-principles.md` §5). Pricing, stock, and urgency are where false persuasion hides: totals shown before the last step, stock and deadlines only from real data, consent never pre-checked (`UX-F3`), and cancellation as easy as sign-up (`UX-H9`). Checkout forms follow `forms.md`.
+
 ## Branch decisions
 
 When page structure is open, pick a structural archetype first from [layouts/ecommerce.md](layouts/ecommerce.md); the decisions below then fill it in.

@@ -14,6 +14,8 @@ Missing facts to collect:
 
 Do not invent: claims, outcomes, customers, testimonials, prices, guarantees, or integrations.
 
+The top three visitor tasks go on the brief's Tasks line (`ux-principles.md` §5). Pricing pages show the real total and terms up front; no fake countdowns or invented demand (`UX-F3`).
+
 ## Branch decisions
 
 When page structure is open, pick a structural archetype first from [layouts/marketing.md](layouts/marketing.md); the decisions below then fill it in.

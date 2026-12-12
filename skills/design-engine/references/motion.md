@@ -148,6 +148,8 @@ The brand shares the motion *character* (calm or lively, which level each screen
 
 For each screen in scope, state its profile in one line, then a short table. In `fix-part` mode, cover only the moments the part touches.
 
+Each row is a microinteraction (Saffer): a **trigger** (what starts it), a **rule** (what it changes; carried by the pattern column), and **feedback** (what the user sees, hears, or feels that tells them it worked). A row with no visible feedback is incomplete. Feedback timing follows `ux-principles.md` P8: under 0.1 s for the acknowledgement, a pending state by 1 s.
+
 ```text
 Orders table — operating · high repetition · desktop pointer → level 1, standard, fast tokens
 

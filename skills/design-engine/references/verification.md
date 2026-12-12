@@ -28,7 +28,7 @@ Render and look at the result — screenshots, not just a passing build. Capture
 
 Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi / Roborazzi, swift-snapshot-testing. In `fix-part` mode compare before/after to confirm nothing outside the scope changed.
 
-Look for: clipping and overlap, broken alignment to the grid, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty/loading/error states actually reachable.
+Look for: clipping and overlap, broken alignment to the grid, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty/loading/error/partial states actually reachable, and every flow reaching its closure state.
 
 ## 4. Motion check
 
@@ -36,15 +36,23 @@ Look for: clipping and overlap, broken alignment to the grid, wrong platform idi
 - Interrupt each transition mid-flight (tap back, drag again, click twice): it retargets instead of queueing or freezing input.
 - Turn reduced motion / animations off on each platform: spatial motion becomes a crossfade or an instant change, state feedback still shows, and nothing is left at `opacity: 0`.
 - Web: Lighthouse CLS stays near 0 during transitions; only `transform` and `opacity` animate (DevTools Performance shows no layout or paint storms).
+- Feedback timing (`UX-H6`): throttle the network (DevTools Slow 4G, Network Link Conditioner, Android emulator network delay) and run each async action. A pressed state shows at once, a pending state appears by 1 s, and anything past 10 s shows progress and a way to cancel.
 - Eye comfort: no more than three flashes a second, no bright flash in a dark theme, nothing moves inside text being read, and auto-motion longer than 5 s can be paused.
 
-## 5. Manual passes (report if not possible here)
+## 5. Failure walk and manual passes
 
-Keyboard-only (every action reachable, visible focus, logical order) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
+**Failure walk** (`UX-H5`, `UX-H7`, `UX-H8`), in the running build:
+
+- submit each form once empty, once with one invalid field, and once valid: errors sit next to their fields, say how to fix, keep every value, and focus moves to the first one;
+- run one destructive action: undo works, or the confirmation names the object and Cancel is the default;
+- go back or navigate away mid-task: entered data survives, or a draft is kept, or the user is warned;
+- take one action offline or with the server failing: the failure state says what happened and offers a retry.
+
+**Manual passes** (report if not possible here): keyboard-only (every action reachable, visible focus, logical order, shortcuts on sovereign desktop tools per the posture) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
 
 ## 6. Slop gate and design review
 
-Run the slop gate ([slop-gate.md](slop-gate.md)) on what was actually built: the scanner on the changed files, then the screenshot tests on the captures from §3, plus the fresh-eyes review when §4 of that file calls for it. Then compare the result against the Final Prompt's acceptance criteria. Fix and re-check, within the gate's two-loop limit; whatever remains is reported with options.
+Run the slop gate ([slop-gate.md](slop-gate.md)) on what was actually built: the scanner on the changed files, then the screenshot tests on the captures from §3, plus the review agents their triggers call for ([review-agents.md](review-agents.md) → When each runs). Then compare the result against the Final Prompt's acceptance criteria. Fix and re-check, within the gate's two-loop limit; whatever remains is reported with options.
 
 ## 7. Library sync
 

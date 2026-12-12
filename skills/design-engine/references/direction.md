@@ -21,7 +21,7 @@ A **bundle** is one coherent answer to all of the open slots at once: a referenc
 | reference | `design-references.md`, offered as the lesson it teaches; "custom" is valid |
 | palette | `palette.md` §2: one complete role set per bundle |
 | type | pairing and voice (`shared-intake.md` → Typography); faces by role, licensing per `design-references.md` → Lock-in |
-| shape and density | radius scale, density, card usage (`shared-intake.md` → Composition) |
+| shape and density | radius scale, density within the posture's range (below), card usage (`shared-intake.md` → Composition) |
 | composition character | `shared-intake.md` → Composition → Character |
 
 State every locked slot once ("type locked from `src/styles/fonts.css:4`"). A locked value is identical in every bundle.
@@ -30,6 +30,9 @@ State every locked slot once ("type locked from `src/styles/fonts.css:4`"). A lo
 - **Theme strategy.** It depends on the audience, not on the look, so it is asked once in the same turn (§3). Each sample page shows both themes when both could ship.
 - **Layout archetype.** It is picked in step 3 and shared by all bundles. Each bundle may bend it differently (`layouts/index.md` → Bend it).
 - **Content and scope.** Settled before this turn by the routing question (`SKILL.md` → Questions).
+- **The skeleton.** Navigation model, standard task flows, forms, and dialogs follow the brief's Conventions line in every bundle (`ux-principles.md` §1). Bundles differ in composition and skin, never in how a standard task works.
+
+**Posture bounds density.** The stub's Posture line sets the range bundles may use (`ux-principles.md` UX-S11): sovereign tools stay compact to comfortable, transient tools stay quick and focused, occasional and marketing surfaces may run airy. Bundles vary only inside that range.
 
 ## 2. Build three bundles
 
@@ -44,20 +47,21 @@ Each bundle has:
 - **Shape and density**: radius scale, spacing rhythm, card usage;
 - **Signature idea**: one line saying how this bundle would show the reading in the first viewport.
 
-**Diversity.** Bundles differ on at least two of these: hue family or neutral temperature, type voice, density and shape. Three shades of one idea is not a choice. At most one bundle sits close to the category's convention, and it is labeled "closest to the category".
+**Diversity.** Bundles differ on at least two of these: hue family or neutral temperature, type voice, shape, and density when the posture leaves a real range. For a sovereign tool, where the range is narrow, the two must come from hue, type, and shape. Three shades of one idea is not a choice. At most one bundle sits close to the category's convention, and it is labeled "closest to the category".
 
 **Pre-check before offering.** Run a light plan check (`anti-slop.md` → The plan check) on each bundle:
 - no Hard tell;
 - none of the stub's rejected defaults, and none of the next defaults they slide to;
 - at most 2 soft tells, each with a reason from the stub;
-- no two traits from one wave, and no two bundles from the same wave.
+- no two traits from one wave, and no two bundles from the same wave;
+- the skeleton matches the Conventions line, and the density sits in the posture's range.
 
 A bundle that fails is replaced before it is offered. The user is never offered slop to choose from.
 
 ## 3. Show and ask, in one response
 
 1. **Bundle cards.** Per bundle: name, lesson, palette quick-pick strip with contrast pass or fail (`palette.md` §3 item 1), type pair, shape and density, signature idea. One bundle is marked **Recommended**, with a reason tied to this app's audience and content.
-2. **Sample pages.** One small self-contained HTML page per bundle, filled with this app's own content. It holds what the palette sample page holds (`palette.md` §3 item 2), plus a headline and a body paragraph in the bundle's type, the shape scale on a card and a control, a few real rows at the bundle's density, and a light/dark toggle. Run `scripts/slop-scan.mjs` on the pages before showing them; a Hard tell is fixed first. Save to `docs/designs/previews/direction-<n>.html` when files are writable (deleted after the pick unless the user wants to keep them), otherwise deliver them as files or artifacts. Add side-by-side screenshots when tools allow.
+2. **Sample pages.** One small self-contained HTML page per bundle, filled with this app's own content. It holds what the palette sample page holds (`palette.md` §3 item 2), plus a headline and a body paragraph in the bundle's type, the shape scale on a card and a control, a few real rows at the bundle's density, and a light/dark toggle. Its controls follow the floor (target sizes, visible labels on its text field, states not by color alone), so the user never judges a look that could not ship. Run `scripts/slop-scan.mjs` on the pages before showing them; a Hard tell is fixed first. Save to `docs/designs/previews/direction-<n>.html` when files are writable (deleted after the pick unless the user wants to keep them), otherwise deliver them as files or artifacts. Add side-by-side screenshots when tools allow.
 3. **One question.** Pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only when two bundles are real alternatives. The Recommended path is one bundle unless the context truly splits.
 4. **In the same turn**, the decisions the bundles don't carry, 3–6 at most, each with a **Recommended** answer:
    - theme strategy, when open (`shared-intake.md` → Theme strategy);

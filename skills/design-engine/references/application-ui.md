@@ -15,6 +15,8 @@ Missing facts to collect:
 
 If a codebase is available, inspect its existing navigation, components, tokens, and interaction patterns before proposing replacements.
 
+The top three tasks and the posture go on the brief's Tasks and Posture lines (`ux-principles.md` §5). Application UI is usually sovereign: compact density, keyboard paths, and frequent actions never behind a disclosure.
+
 ## Branch decisions
 
 When page structure is open, pick a structural archetype first from [layouts/application.md](layouts/application.md); the decisions below then fill it in.

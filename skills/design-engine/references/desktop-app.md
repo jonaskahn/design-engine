@@ -14,6 +14,8 @@ Missing facts to collect:
 - required states, permissions, and destructive actions;
 - existing design system or codebase, if any.
 
+The top three tasks and the posture go on the brief's Tasks and Posture lines (`ux-principles.md` §5). Desktop tools are usually sovereign: compact density, menu or accelerator shortcuts for every frequent action, and the profile's `## UX conventions` for dialogs, undo, and settings.
+
 ## Branch decisions
 
 ### Platform approach (multi-desktop)

@@ -8,12 +8,15 @@ A tell is a default nobody chose. Models regress to the median of their training
 4. **Ledger.** Record the signature, the rejected defaults, and every deliberate exception in DESIGN.md, so later sessions and subagents don't slide back ([Where the result goes](#where-the-result-goes)).
 5. **Copy.** Words are held to the same standard as pixels ([copy.md](copy.md)).
 
+Tell-free is half the job. Whether the screen is self-evident, scannable, and forgiving is checked by the UX rules in [ux-principles.md](ux-principles.md), which share these tiers and the same gate. The two never fight over the same layer: the skeleton follows convention, composition and skin carry the product (`ux-principles.md` §1).
+
 ## Tiers
 
 | tier | rule | lifted by |
 |---|---|---|
-| **Hard** | never shipped | an explicit user instruction naming that pattern for this project; nothing else. A reference, the catalog, or "it looked better" never lifts one. |
-| **Soft** | off by default | any level above catalog default in the `SKILL.md` precedence (user, locked design, active platform profile, chosen reference), or a reason in the brief tied to the subject. Record it under Deliberate exceptions. Platform-profile patterns need no record. |
+| **Floor** | never shipped: the `SKILL.md` hard floors, including the accessibility floor (`UX-F1`, `UX-F2`) and false persuasion (`UX-F3`) | nothing. A request gets the closest compliant version plus one line on why. |
+| **Hard** | never shipped: the Hard tells below and the `UX-H*` rules | an explicit user instruction naming that pattern for this project; nothing else. A reference, the catalog, or "it looked better" never lifts one. |
+| **Soft** | off by default: the catalog below and the `UX-S*` rules | any level above catalog default in the `SKILL.md` precedence (user, locked design, active platform profile, chosen reference), or a reason in the brief tied to the subject. Record it under Deliberate exceptions. Platform-profile patterns need no record. |
 | **Stack** | individually fine | three or more different unrecorded soft tells in one viewport mean the result is generic, even if each one alone would pass. |
 
 **A locked design that already contains a Hard tell** keeps it where it is: a `fix-part` never restyles outside its scope. New components don't adopt it. Report it once in Build Notes with the fix as an option, marked **Recommended**. When the user keeps it, record it as a deliberate exception with `source: locked`.
@@ -35,9 +38,11 @@ Exceptions: platform components that draw their own separators or indicators (in
 
 **4. Content hidden at rest.** Anything that stays at `opacity: 0` or off-screen when the reveal script, timeline, or observer fails.
 
-**5. Idiom leakage between platforms.** A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME.
+**5. Idiom leakage between platforms.** A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME, dialog buttons hand-ordered against the platform (`## UX conventions` in each profile). Inside one platform, the same rule covers an unconventional skeleton for a standard task that the user did not pick (`UX-H12`): the skill may offer a departure as an option, never introduce one.
 
 **6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass stacked on glass, and fake glass (blur plus a white hairline) on any non-Apple target.
+
+**7. Manipulative patterns** (`UX-H9`). Confirmshaming decline copy ("No thanks, I like paying full price"), cancellation harder than sign-up, trick wording and double negatives on choices, nags that can't be dismissed for good. The false ones (fake timers, invented scarcity or activity, late costs, pre-checked consent, disguised ads) are not tells at all: they are a floor (`UX-F3`).
 
 ## Next defaults
 
@@ -128,7 +133,10 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - the stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers
 - grayscale logo walls and decorative avatar stacks (with invented people they are Hard: invented proof)
 
-**Copy:** buzzwords, cadence tells, and generic CTAs are catalogued in [copy.md](copy.md).
+**Copy:** buzzwords, cadence tells, generic CTAs, vague links, generic errors, and happy talk are catalogued in [copy.md](copy.md).
+
+**Engagement**
+- streaks, variable rewards, badges, autoplay, infinite feeds, or notification prompts with no Manipulation Matrix note in the brief and no visible way to limit them (`UX-S12`)
 
 **Application UI**
 - a row of KPI cards with invented green up-arrow percentages; a sparkline on every card
@@ -150,6 +158,10 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - custom push or slide transitions that replace the platform's own navigation motion and break its back gesture; one transition style on every OS
 - iOS-style springy pushes on Windows or GNOME; Android-style fade through on iOS tabs; bounce on macOS window content
 
+## Convention or cliché
+
+A convention is something users rely on to operate the interface: the back button, a tab bar, a cart at the top trailing edge, the platform's dialog. A cliché is something they merely recognize: three icon cards under "Features", a stats band, a "most popular" ring. Conventions in the skeleton are never tells, and clichés are never defended as conventions. When a review is unsure which one it is looking at, ask: would users be slower or make mistakes without it? If yes, it is a convention.
+
 ## Watch list
 
 Not tells yet, but heading there. Use them only when chosen, and say why: Google Sans Flex as a default face (newly free and very good, the next Geist); native scroll-driven storytelling; masonry galleries; web "liquid glass" after Apple's 2025 material; neo-brutalism as an "escape" from wave 2; a left-aligned split hero with a perspective-tilted product screenshot; grain overlays as the "human touch".
@@ -162,12 +174,15 @@ Written at Ground (`SKILL.md` step 4), before any reference, palette, or bundle 
 Brief stub — <product>
 Subject world   <materials, instruments, artifacts, vernacular>
 Job             <the one thing the primary screen must get done, for whom>
+Tasks           <user goal; top 3 tasks ranked by frequency, from the request or the routing question>
+Posture         <sovereign | transient | occasional · novice | intermediate | expert, with origin tag>
+Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Rejected        <3–6 defaults this product refuses, each with its next default: "centered hero (and split-screenshot hero)">
 Readings        <2–3 readings of the subject world, one per direction bundle: "the chart table", "the harbour signal board", "the logbook">
 ```
 
 Rules:
-- **A statement, not a question.** The stub is the skill's own grounding. It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
+- **A statement, not a question.** The stub is the skill's own grounding. Tasks are intent and come from the request or the routing question; Posture is stated from the core branch and asked only when it doesn't settle it; Conventions come from the platform profile and are never asked (`ux-principles.md` §5). It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
 - **Every option is checked against it:** references (`design-references.md`), palettes (`palette.md` §2), and bundles (`direction.md` §2). An option never uses a rejected default or the next default it slides to.
 - **Readings, not styles.** "The logbook" is a reading of the subject. "Editorial" is a style label and does not count. Each reading must be able to carry a signature in the first viewport.
 - The full brief may add rejected defaults. It never drops one unless the user chooses it, and then it becomes a deliberate exception.
@@ -175,12 +190,15 @@ Rules:
 
 ## The design brief
 
-The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
+The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, Tasks, Posture, Conventions, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
 
 ```text
 Brief — <product> · <screen>
 Subject world   <materials, instruments, artifacts, vernacular, from the stub>
 Job             <the one thing this screen must get done, for whom>
+Tasks           <from the stub>
+Posture         <from the stub>
+Conventions     <from the stub, plus any departure the user picked (UX-H12)>
 Signature       <one element only this product would have, taken from the subject's world, visible in the first viewport>
 Rejected        <3–6 defaults this direction refuses, each with its next default: "centered hero (and split-screenshot hero)">
 Silhouette      <5–10 line block outline of the screen, top to bottom>
@@ -205,18 +223,19 @@ Run it twice. A light pass on each direction bundle before it is offered (`direc
    - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason. Check that the replacement is not its next default.
    - 3 or more: the direction is generic. Reopen the direction pick with fresh bundles for the generic slots (`direction.md` → Returning here). Unattended (`SKILL.md` → Questions): deliver those bundles as the open question and stop.
 4. **Wave test.** Two or more traits from one wave in Generations mean the direction has slid into that wave. Replace them with subject-grounded choices.
-5. **Silhouette test.** Read the brief's silhouette. If the outline could belong to any product in the category, change one structural decision: section order, grid, or hero composition.
+5. **Silhouette test.** Read the brief's silhouette. If the outline could belong to any product in the category, change one composition decision: section order, grid, or hero composition. Never change the skeleton to pass it: navigation, standard task flows, forms, and dialogs stay conventional (`ux-principles.md` §1).
 6. **Distinctiveness.** The signature, plus one more choice that only makes sense for this product or audience. Each gets its reason.
+7. **UX plan check.** The skeleton matches the Conventions line; each of the top tasks is reachable without opening a disclosure (`UX-S8`); every data region has its states planned, and every flow its closure (`UX-S10`); the density fits the posture (`UX-S11`); nothing on the plan needs a floor or Hard UX rule lifted. A failure here is fixed in the plan, not reopened as a direction.
 
 ## Where the result goes
 
-- **DESIGN.md `## Anti-slop ledger`** (`design-md-template.md`): the brief's Signature and Rejected defaults, then Deliberate exceptions, one per line in a fixed form that `scripts/slop-scan.mjs` reads:
+- **DESIGN.md `## Anti-slop ledger`** (`design-md-template.md`): the brief's Signature, Rejected defaults, and Conventions (with Tasks and Posture), then Deliberate exceptions, one per line in a fixed form that `scripts/slop-scan.mjs` reads:
   `` - `<rule-id>`: <value> — <reason> · <source: user | locked | platform | reference | brief> · <date> ``
   (`: <value>` is optional and narrows the exception, for example `` `font-reflex`: Inter ``). Every later session, component, and subagent reads the ledger before building.
-- **Final Prompt Avoid list**: the Hard tells relevant to this surface, the brief's rejected defaults with their next defaults, and the active platform profile's tells, 12 items at most. A vague "avoid a generic AI look" does not count; name the patterns.
+- **Final Prompt Avoid list**: the Hard tells relevant to this surface, the UX Hard rules most at risk on it (a form: `UX-H4`, `UX-H5`; a delete flow: `UX-H7`), the brief's rejected defaults with their next defaults, and the active platform profile's tells, 12 items at most. A vague "avoid a generic AI look" does not count; name the patterns.
 - **DESIGN.md `Do's and Don'ts`**: the same list as the Avoid list, not a second one.
 - **Build Notes**: each deliberate exception added in this run, and each Hard tell found in a locked design.
 
 ## Tell-free is not the same as good
 
-Passing this check does not make a page accessible, well made, or wanted. The rendered gate (`slop-gate.md`) looks at what was actually built, and the accessibility and verification passes stay separate (`verification.md`).
+Passing this check does not make a page accessible, usable, well made, or wanted. The rendered gate (`slop-gate.md`) looks at what was actually built, the UX lens checks that it works for its user (`review-agents.md`), and the accessibility and verification passes stay separate (`verification.md`).

@@ -41,6 +41,19 @@ C · Rust (gtk4-rs, libadwaita-rs, Relm4) · Python (PyGObject) · Vala · JavaS
 
 Accerciser (AT-SPI tree), Orca smoke test, GTK Inspector (Ctrl+Shift+D) for CSS and widget tree, screenshots in light / dark / high contrast × narrow / wide.
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding:** header bar title or view switcher, a sidebar for many sections, the back button from AdwNavigationView.
+- **Signifiers:** flat buttons only in header bars and toolbars; buttons in content keep their frame.
+- **Dialog buttons:** AdwAlertDialog lays responses out with the affirmative trailing (Cancel, then the action). Mark a destructive response with the destructive appearance, and make the safe response the default and close response.
+- **Destructive:** prefer acting at once with an AdwToast Undo; an alert dialog naming the object for anything irreversible.
+- **Undo and recovery:** AdwToast with an "Undo" button for deletes; Ctrl+Z in editors.
+- **Settings apply model:** AdwPreferencesDialog applies changes instantly; no OK or Apply.
+- **Shortcuts:** the GNOME standard shortcuts, listed in AdwShortcutsDialog (libadwaita 1.8) and opened with Ctrl+?.
+- **Feedback:** AdwSpinner, toasts, progress in the header bar.
+
 ## Platform tells (add to Avoid when not chosen)
 
 A menubar · hard-coded colors instead of accent variables · custom CSS that breaks dark or high contrast · more than one suggested-action per view · title case everywhere · hand-made 1 px bordered cards instead of `.card` / boxed lists · fixed-width windows that don't adapt · GtkStackSidebar in new code · bundled custom fonts replacing Adwaita Sans.

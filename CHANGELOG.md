@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.6.0 — usable, not just distinctive
+
+Through 2.5.1 the skill made designs specific, but nothing checked that they were self-evident, scannable, and forgiving. 2.6.0 adds a UX layer distilled from the classic usability canon (Krug, Nielsen/NN/g, Norman, Shneiderman, Tognazzini, Laws of UX, *About Face*, Refactoring UI, Wroblewski, Redish, Saffer, Brignull, Walter), splits the single fresh-eyes review into three isolated reviewers, and widens the scanner to the Hard tells it could not see.
+
+**Added**
+- **`ux-principles.md`**: 18 principles with a one-line test each, rulings where the canon disagrees (Miller's 7±2, Hick, disclosure vs. recognition, disabled-until-valid, habit loops vs. deception), and the rule table: floor `UX-F1`–`F3`, Hard `UX-H1`–`H9` and `UX-H12`, Soft `UX-S1`–`S12`. Five rules are **calibrating** (◐): reported, never counted, until the evals promote them.
+- **Skeleton, composition, skin.** The skeleton (navigation, standard flows, forms, dialogs, back, settings) follows convention; composition is where the silhouette test applies; skin carries the product. Convention vs. cliché: a convention is relied on to operate the UI, a cliché is only recognized.
+- **`review-agents.md`**: three isolated reviewers (anti-slop, UX lens, context alignment) with fixed inputs, procedures, triggers by what changed, P0–P3 severity, merge rules, and the **evidence rule**: an agent's Hard finding needs a rule ID, the element, and a screenshot region, or it drops to P2 *unevidenced*.
+- **`forms.md`**: ask less, persistent visible labels, input types and `autocomplete`, tolerant formats, validation on blur for high-error fields only, errors next to the field that keep input, one primary action, long flows that never lose work, the platform's settings apply model.
+- **Floor: no false persuasion** (`UX-F3`) in `SKILL.md` hard floors: fake or reset-on-reload countdowns, invented scarcity or activity, late costs, pre-checked consent, disguised ads. Nothing lifts it.
+- **Hard tell 7: manipulative patterns** (`UX-H9`): confirmshaming, cancellation harder than sign-up, trick wording, undismissable nags. Lifted only by an explicit user instruction.
+- **Brief lines** Tasks (goal and top 3 tasks by frequency), Posture (sovereign, transient, occasional; expertise), Conventions (skeleton kept, skin slots). The ledger gains a Conventions block.
+- **`## UX conventions`** in every platform profile: wayfinding, signifiers, dialog button order (macOS and GNOME affirmative trailing; WinUI and KDE affirmative first; Android confirming action last), destructive style, undo, settings apply model, shortcuts, feedback.
+- **Slop gate tests 9–13**: trunk test, clickability map, hierarchy on blurred and grayscale copies (derived from existing captures, no new renders), color independence, error and empty states. The score line gains floor, trunk, clickability, and one field per agent.
+- **Verification**: feedback timing under a throttled network, and a failure walk (submit empty, invalid, valid; one destructive action; back mid-task; one offline action).
+- **Scanner tiers** `floor` and `cal`, and 21 rules: floor `small-target`, `color-only-state`, `fake-urgency`, `preticked-consent`; hard `placeholder-label`, `confirmshaming`, `hidden-at-rest`, `one-sided-native` (SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border`), `fake-glass-native`, `idiom-leakage` (GTK menubar); soft `multiple-primary`, `vague-link`, `generic-error`, `div-button`, `input-type-missing`, `keystroke-validation`, `off-scale-spacing` (reads DESIGN.md spacing tokens), `heading-depth`; calibrating `measure`, `happy-talk`, `wall-of-text`. Floor findings ignore the ledger; an inline `slop-ok: <id> — <reason>` only records a detector false positive. `--json` reports `floor` and `calibrating`; exit 1 on any floor or Hard finding.
+- **Evals**: UX fixtures for the scanner, prompts 13–15 (checkout, settings with delete, onboarding form), score fields for floor, trunk, UX Hard with evidence, states, agents, and calibrating rules, the calibrating promotion rule, and `evals/results/TEMPLATE.md`.
+
+**Changed**
+- `SKILL.md`: the description is 949 characters, back under the 1,024 limit (it was 1,084). The routing question carries top tasks, and posture when the core doesn't settle it; the 3-turn budget is unchanged. Precedence covers `UX-S*` and `UX-H*`. Baselines add color independence, pending and closure states, feedback limits, undo, and never losing work.
+- `anti-slop.md`: Tiers gain a Floor row and cover the UX rules. Idiom leakage covers an unconventional skeleton inside one platform that the user did not pick (`UX-H12`). The silhouette test changes composition, never the skeleton. The plan check gains step 7, the UX plan check.
+- `direction.md`: the posture bounds the density axis; for sovereign tools, bundle diversity comes from hue, type, and shape. Bundles never vary the skeleton, and sample pages meet the floor.
+- `slop-gate.md` §4 points to `review-agents.md`; the anti-slop reviewer replaces fresh-eyes.
+- `component-checklist.md`: signifier, feedback, destructive-variant, and hierarchy rows; pending, success, and disabled-with-reason states; a Form row; a Data views section.
+- `copy.md`: headings and labels front-loaded, no happy talk, meaningful links, errors that keep input, confirmations that repeat the verb, neutral declines; new tells `vague-link`, `generic-error`, `happy-talk`, `confirmshaming`.
+- `motion.md`: every Motion Map row is a microinteraction with a trigger, a rule, and feedback.
+- `shared-intake.md`, `output-contract.md`, `design-library.md`, `design-md-template.md`, `library-templates.md`, `modes/fix-part.md`, `modes/clone.md`, and the core branches follow the new rules and agents.
+
+**Mapping from the source research**: UX-H10 (target size) and UX-H11 (color-only state) were already in the accessibility floor and became `UX-F1` and `UX-F2`. The false half of UX-H9 became the floor `UX-F3`. UX-H12 lifts only by the user's pick, not by a reason in the brief. "Click here" is Soft (`vague-link`), not Hard.
+
 ## 2.5.1 — ask less before the pilot
 
 2.4.1 and 2.5.0 added questions and checks, and a new design could take up to six question turns before the user saw a pilot. 2.5.1 settles the whole look in one pick, and grounds every option before it is offered.

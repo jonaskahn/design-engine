@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.5.1-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.6.0-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -95,9 +95,10 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 
 - Follows the platform: Liquid Glass (iOS/iPadOS/macOS 26–27), Material 3 Expressive, WinUI 3 / Fluent 2, libadwaita, Kirigami.
 - Motion: native transitions first, fitted to each screen's task, easy on the eyes, with reduced-motion versions.
-- Keeps the accessibility floor: contrast, focus, keyboard, text scaling, reduced motion, target sizes.
-- Fights AI slop as a loop, not a list: a brief with one signature from your product and the defaults it rejects, a plan check, then a gate on what was actually rendered (a zero-dependency scanner, screenshot tests, a fresh-eyes review). Results go into an anti-slop ledger in `DESIGN.md` that later sessions follow. Hard tells, such as one-sided borders, emoji icons, and invented proof, never ship unless you ask for them. Soft ones, such as purple gradients, cream and clay, and reflex fonts, stay only when you or your design chose them.
-- After a build, checks every component (states, tokens, themes, motion, semantics, keyboard) and every page (accessibility tools, screenshot matrix, motion). Anything that needs a device or a person is reported.
+- Keeps the accessibility floor: contrast, focus, keyboard, text scaling, reduced motion, target sizes, and state never shown by color alone.
+- Makes it usable, not just distinctive: a conventional skeleton (navigation, forms, dialogs, undo, settings follow the platform) with a specific skin. Rules distilled from Krug, Nielsen, Norman, Shneiderman, Tognazzini, Laws of UX, Refactoring UI, Wroblewski, and Brignull: the trunk test, a self-evident primary path, obvious clickability, visible labels, errors that say how to fix them, feedback within 0.1 s / 1 s / 10 s, undo or a named confirmation for deletes, and every state designed. False persuasion (fake countdowns, invented scarcity, pre-checked consent, late costs) never ships, even on request.
+- Fights AI slop as a loop, not a list: a brief with one signature from your product and the defaults it rejects, a plan check, then a gate on what was actually rendered (a zero-dependency scanner, screenshot tests, and three isolated reviewers: anti-slop, UX lens, and context alignment with your existing app). Results go into an anti-slop ledger in `DESIGN.md` that later sessions follow. Hard tells, such as one-sided borders, emoji icons, and invented proof, never ship unless you ask for them. Soft ones, such as purple gradients, cream and clay, and reflex fonts, stay only when you or your design chose them.
+- After a build, checks every component (states, tokens, themes, motion, semantics, keyboard) and every page (accessibility tools, screenshot matrix, motion, a failure walk through errors, deletes, and back navigation). Anything that needs a device or a person is reported, and work that ships to real people gets a recommendation for a three-user think-aloud test.
 
 ### What it won't do
 
@@ -125,10 +126,11 @@ The scanner runs on its own too, no install needed:
 
 ```text
 node skills/design-engine/scripts/slop-scan.mjs src/          # report
-node skills/design-engine/scripts/slop-scan.mjs src/ --json   # for CI; exits 1 on a Hard tell
+node skills/design-engine/scripts/slop-scan.mjs src/ --json   # for CI; exits 1 on a floor or Hard finding
+node skills/design-engine/scripts/slop-scan.mjs --rules        # every rule, by tier
 ```
 
-It reads exceptions from your `DESIGN.md` ledger (`` - `font-reflex`: Inter — brand font · locked · 2026-12-12 ``) or from an inline `slop-ok: <rule>` comment.
+It reads exceptions from your `DESIGN.md` ledger (`` - `font-reflex`: Inter — brand font · locked · 2026-12-12 ``) or from an inline `slop-ok: <rule>` comment. Floor rules (target size, color-only state, false persuasion) can't be excepted: an inline `slop-ok: <rule> — <reason>` only records a false positive of the detector.
 
 ### The design library
 
@@ -149,7 +151,7 @@ Library files reference tokens and never redefine them. A later session opens `D
 ```text
 skills/design-engine/
 ├── SKILL.md          entry: modes, platforms, workflow, routing
-├── scripts/          slop-scan.mjs (zero-dependency tell scanner)
+├── scripts/          slop-scan.mjs (zero-dependency tell and UX-rule scanner)
 └── references/       loaded on demand
     ├── modes/        fix-part, clone
     ├── platforms/    web, ios-ipados, android-m3e, macos, windows-winui, gnome-adwaita, kde-kirigami, cross-platform
@@ -157,7 +159,8 @@ skills/design-engine/
     ├── brands/       reference tokens (+ your saved clones)
     ├── variants/     event, donation, booking, onboarding, community
     ├── design-library.md · library-templates.md
-    ├── palette.md · motion.md · anti-slop.md · slop-gate.md · copy.md · shared-intake.md
+    ├── direction.md · palette.md · motion.md · anti-slop.md · slop-gate.md · copy.md · shared-intake.md
+    ├── ux-principles.md · review-agents.md · forms.md
     ├── existing-design.md · design-references.md · output-contract.md
     ├── component-checklist.md · verification.md · design-md-template.md
     └── <experience>.md   personal, marketing, application-ui, ecommerce, content-docs, ai-chat, email, mobile-app, desktop-app, redesign

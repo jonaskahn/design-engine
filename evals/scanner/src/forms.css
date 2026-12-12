@@ -1,0 +1,7 @@
+.field input:invalid { border-color: #d33; }
+.icon-button { width: 20px; height: 20px; }
+.reveal { opacity: 0; transform: translateY(12px); }
+.prose a { color: var(--accent); text-decoration: none; }
+article p { max-width: 110ch; }
+.stack { padding: 13px; gap: 16px; }
+.fade-enter-from { opacity: 0; }

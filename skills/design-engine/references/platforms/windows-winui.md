@@ -56,6 +56,19 @@ Contrast themes (high contrast), text scaling (to 225%), transparency effects of
 
 Accessibility Insights for Windows (FastPass), UI Automation tree inspection, WinAppDriver/Appium UI tests, screenshots at light/dark/high-contrast × 100%/200% text scale, Narrator pass, keyboard-only pass.
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding:** NavigationView selection and page header, BreadcrumbBar for hierarchy, the app name in the title bar.
+- **Signifiers:** hover and pressed states from the control templates; visible focus visuals for keyboard use.
+- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, and CloseButton from leading to trailing, so the affirmative comes first. Set `DefaultButton` to the primary only when it is safe; for a destructive confirmation, the close (Cancel) button is the default.
+- **Destructive:** a ContentDialog naming the object and consequence, or an action with an InfoBar offering Undo.
+- **Undo and recovery:** Ctrl+Z for edits; an InfoBar with an Undo action for deletes.
+- **Settings apply model:** WinUI settings pages (SettingsCard rows) apply immediately; classic OK, Cancel, and Apply dialogs only where the app already uses them.
+- **Shortcuts:** KeyboardAccelerators and AccessKeys (Alt), with accelerators shown in tooltips and menus.
+- **Feedback:** ProgressRing or ProgressBar for waits, InfoBar for status.
+
 ## Platform tells (add to Avoid when not chosen)
 
 macOS traffic lights or centered window titles · custom title bar that breaks Snap Layouts or caption buttons · Acrylic on everything · 16–24 px radii · Inter or Roboto instead of Segoe UI Variable · bundling Segoe fonts (license violation) · hamburger-only nav on wide windows · ignoring high contrast · raw hex instead of theme resources.

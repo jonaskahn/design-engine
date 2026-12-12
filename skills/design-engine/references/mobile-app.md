@@ -14,6 +14,8 @@ Missing facts to collect:
 - required data, entities, and states;
 - existing design system or component library, if any.
 
+The top three tasks and the posture go on the brief's Tasks and Posture lines (`ux-principles.md` §5). Mobile utilities are often transient: the primary task reachable in one step from launch, and every gesture with a visible alternative.
+
 ## Branch decisions
 
 ### Platform approach

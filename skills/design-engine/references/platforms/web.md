@@ -57,6 +57,19 @@ React / Vue / Svelte / Solid / Angular / plain HTML all follow the same rules; p
 
 axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across light/dark × 100%/200% zoom × 320 / 768 / 1280 px × RTL, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding (trunk test):** a home link with the product name, persistent navigation with `aria-current="page"`, a page `<h1>` that matches `<title>`, breadcrumbs when the hierarchy is deeper than two levels, visible search when search is in scope.
+- **Signifiers:** links in running text are underlined; buttons look like buttons at rest; hover only adds. Real `<button>` and `<a>` elements, never clickable `div`s.
+- **Dialog buttons:** the web has no OS order. Keep the product's existing order; otherwise put the primary action trailing in the group, the same way everywhere. Electron and Tauri follow the host OS profile.
+- **Destructive:** an Undo toast for reversible deletes; otherwise a `<dialog>` that names the object and consequence, with Cancel focused first.
+- **Undo and recovery:** browser back never loses form input (no `unload` handlers, which also break the back/forward cache); drafts for long forms.
+- **Settings apply model:** explicit Save for forms; a single toggle may apply at once with a visible saved state.
+- **Shortcuts:** optional; a command palette for sovereign web apps; never override the browser's own shortcuts.
+- **Feedback:** pressed and pending states; async results announced through a polite live region.
+
 ## Platform tells
 
 The generic catalog in `anti-slop.md` is mostly about the web; additionally: div-buttons · removed outline with no replacement focus ring · fake `<select>` · tooltips holding essential information · auto-advancing carousels · viewport-only breakpoints for components · fixed headers that cover focused elements.

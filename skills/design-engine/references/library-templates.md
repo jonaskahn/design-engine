@@ -151,10 +151,12 @@ tokens: [<component keys in DESIGN.md, e.g. button-primary, button-primary-hover
 | state | change | token |
 |---|---|---|
 | hover | surface tint | button-primary-hover |
-| loading | spinner replaces label, width kept | — |
+| pressed | tone step, under 0.1 s | button-primary-pressed |
+| pending | spinner replaces label, width kept, double activation blocked | — |
+| error | message next to it with the fix; never color alone | — |
 
 ## Behavior
-<keyboard, semantics / role and accessible name, focus, what happens on long or localized text>
+<keyboard, semantics / role and accessible name, focus, what happens on long or localized text; signifier without hover; destructive variant: undo or named confirmation, never default-focused>
 
 ## Motion
 <rows from the Motion Map: moment, pattern, inherit / tune, token or API, reduced-motion replacement>
@@ -184,7 +186,9 @@ profile: <task mode> · <repetition> · <surface> → level <n>
 # <Screen name>
 
 Purpose: <who uses it and the one primary action>
+Tasks: <which of the brief's top tasks this screen serves>
 Entry: <how the user arrives (route, tab, deep link), and where they go next>
+Wayfinding: <title, place in the hierarchy, back or up path: what the trunk test reads>
 
 ## Structure
 <regions in order: top to bottom, or leading to trailing; navigation; emphasis>
@@ -200,7 +204,7 @@ Entry: <how the user arrives (route, tab, deep link), and where they go next>
 <real fields and sections; labeled placeholders for anything not supplied>
 
 ## States
-<empty, loading, error, partial, success: what each one shows>
+<empty, loading, error, partial, success, and closure when the screen ends a flow: what each one shows>
 
 ## Responsive
 <what changes at each breakpoint, size class, or window width>
@@ -211,7 +215,7 @@ Entry: <how the user arrives (route, tab, deep link), and where they go next>
 |---|---|---|---|---|---|
 
 ## Verification
-<date · tools · matrix captured · slop gate score line · failures fixed · open items needing a device or person>
+<date · tools · matrix captured · slop gate score line · review agents run (or inline) · failure walk · failures fixed · open items needing a device or person>
 ```
 
 ## DESIGN.md pointers and indexes

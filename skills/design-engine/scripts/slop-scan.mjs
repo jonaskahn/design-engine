@@ -1,21 +1,25 @@
 #!/usr/bin/env node
 // design-engine · slop-scan
-// Deterministic scan for unchosen AI-default tells in UI source. Node >= 18, no dependencies.
-// It catches what a regex can catch. It never proves a page is good: the visual pass in
-// references/slop-gate.md still runs.
+// Deterministic scan for unchosen AI-default tells and checkable UX rules in UI source.
+// Node >= 18, no dependencies. It catches what a regex can catch. It never proves a page is
+// good: the visual pass and the review agents in references/slop-gate.md still run.
 //
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules]
 //
+// Tiers: floor (SKILL.md hard floors, never lifted) · hard · soft · cal (calibrating: reported,
+// never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
 //   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` on the same or previous line
-//     (a family prefix works too: `one-sided` covers one-sided-accent and one-sided-divider)
+//     (a family prefix works too: `one-sided` covers every one-sided rule)
 //   - DESIGN.md: items under "Deliberate exceptions" in `## Anti-slop ledger`, written as
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
+//   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
+//     with a reason records a detector false positive; without a reason it waives nothing.
 //
-// Exit code: 1 when an unwaived hard tell is found, or unwaived soft tells exceed --max-soft.
+// Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
@@ -254,8 +258,141 @@ const LINE_RULES = [
     id: 'generic-cta', tier: 'soft', scope: 'all',
     hint: 'Name the outcome: "Plan a trip", "Create invoice", not "Get started" / "Learn more".',
     test: (line) => { const m = line.match(/[>"'`]\s*(Get [Ss]tarted|Learn [Mm]ore|Start [Nn]ow)\s*[<"'`]/); return m ? [{ match: m[1] }] : []; },
+  },  {
+    id: 'fake-urgency', tier: 'floor', scope: 'all',
+    hint: 'False persuasion (UX-F3). A deadline, stock count, or activity claim must come from real data with its source recorded; otherwise remove it.',
+    test: (line) => {
+      const pats = [
+        /\bonly\s+\d+\s+(?:left|remaining|in stock)\b/i,
+        /\b\d+\s+(?:people|others|users|shoppers|customers)\s+(?:are\s+)?(?:viewing|looking at|watching|have this in their cart)\b/i,
+        /\b\d+\s+(?:people|others)\s+(?:bought|booked|purchased)\s+(?:this\s+)?(?:in the last|today)\b/i,
+        /\b(?:offer|sale|deal|price)\s+ends\s+in\b/i,
+        /\b(?:deadline|endsAt|endTime|expiresAt|expiry|countdown|timerEnd)\w*\s*[:=]\s*(?:new Date\(\s*)?Date\.now\(\)\s*\+/i,
+      ];
+      const out = [];
+      for (const p of pats) { const m = line.match(p); if (m) out.push({ match: m[0] }); }
+      return out;
+    },
+  },
+  {
+    id: 'confirmshaming', tier: 'hard', scope: 'all',
+    hint: 'Decline copy that shames the user (UX-H9). Use a neutral "Not now" or "No thanks".',
+    test: (line) => {
+      const pats = [
+        /\bno,?\s+thanks?,?\s+I\s+(?:don[’']?t|do not|prefer|[’']?d rather|would rather|like|hate|enjoy|love)\b/i,
+        /\bI\s+(?:don[’']?t|do not)\s+(?:want|like|need|care about)\s+(?:to\s+)?(?:sav(?:e|ing)|free|discounts?|deals|money|better|improv\w*|grow\w*|success)/i,
+        /\bno,?\s+I[’']?(?:m| am)\s+(?:fine|happy|ok|okay)\s+(?:paying|with|missing|losing|staying)\b/i,
+      ];
+      for (const p of pats) { const m = line.match(p); if (m) return [{ match: m[0] }]; }
+      return [];
+    },
+  },
+  {
+    id: 'one-sided-native', tier: 'hard', scope: 'native',
+    hint: 'A hand-drawn one-sided rule or stripe in native code. Use the platform list or separator component, a tonal surface, or a full border.',
+    test: (line, ext) => {
+      if (ext !== '.dart') return [];
+      const m = line.match(/\bBorder(?:Directional)?\(\s*(?:top|bottom|left|right|start|end)\s*:\s*BorderSide/);
+      return m ? [{ match: m[0] }] : [];
+    },
+  },
+  {
+    id: 'idiom-leakage', tier: 'hard', scope: 'native',
+    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (references/platforms/gnome-adwaita.md).',
+    test: (line, ext) => {
+      if (!['.ui', '.blp', '.vala'].includes(ext)) return [];
+      const m = line.match(/\b(?:GtkPopoverMenuBar|Gtk\.PopoverMenuBar|PopoverMenuBar|GtkMenuBar|Gtk\.MenuBar)\b/);
+      return m ? [{ match: m[0] }] : [];
+    },
+  },
+  {
+    id: 'vague-link', tier: 'soft', scope: 'all',
+    hint: 'Link text that means nothing out of context. Name the destination: "Read the refund policy" (references/copy.md).',
+    test: (line) => {
+      if (!/<a\b|<Link\b|<NavLink\b|href=|HyperlinkButton|<Hyperlink\b/.test(line)) return [];
+      const m = line.match(/>\s*(click here|here|read more|more info|this link)\s*</i);
+      return m ? [{ match: m[1] }] : [];
+    },
+  },
+  {
+    id: 'generic-error', tier: 'soft', scope: 'all',
+    hint: 'An error with no next step (UX-H5). Say what happened and how to fix it, next to the cause.',
+    test: (line) => {
+      const m = line.match(/[>"'`]\s*(An error (?:has )?occurred[.!]?|Something went wrong[.!]?|Invalid input[.!]?|Invalid value[.!]?|Oops[,!.]?[^<"'`]{0,30})\s*[<"'`]/i);
+      return m ? [{ match: m[1] }] : [];
+    },
+  },
+  {
+    id: 'div-button', tier: 'soft', scope: 'web',
+    hint: 'A click handler on a non-interactive element (UX-H3). Use <button> or <a>, which bring focus, keyboard, and a signifier.',
+    test: (line) => {
+      const m = line.match(/<(div|span|li|img|p|td|tr)\b(?![^>]*\brole=)[^>]*\s(?:onClick|@click|on:click|v-on:click|\(click\))=/);
+      return m ? [{ match: `<${m[1]} … click handler>` }] : [];
+    },
+  },
+  {
+    id: 'keystroke-validation', tier: 'soft', scope: 'web',
+    hint: 'Validation on every keystroke (UX-S9). Validate high-error fields on blur, the rest on submit (references/forms.md).',
+    test: (line) => {
+      const m = line.match(/(?:onChange|onInput|@input|v-on:input|on:input|\(input\))\s*=\s*\{?\s*["'`]?[^}"'`]*\bvalidat\w*/i) || line.match(/\bmode\s*:\s*["'](?:onChange|all)["']/);
+      return m ? [{ match: m[0].slice(0, 60) }] : [];
+    },
+  },
+  {
+    id: 'happy-talk', tier: 'cal', scope: 'all',
+    hint: 'Happy talk or instructions on the primary path (UX-S5). If the screen needs instructions, fix the design.',
+    test: (line) => {
+      const pats = [/[>"'`][^<"'`]*\bWelcome to\b/, /\b(?:use|fill (?:in|out)|complete) the form below\b/i, /\bsimply (?:click|tap|enter|select|fill)\b/i, /\bjust (?:click|tap)\b/i, /\bbelow you (?:can|will)\b/i];
+      const out = [];
+      for (const p of pats) { const m = line.match(p); if (m) out.push({ match: m[0].replace(/^[>"'`]/, '').slice(0, 50) }); }
+      return out;
+    },
   },
 ];
+
+// ---------- CSS blocks and tags ----------
+
+const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.less']);
+const STYLE_IN_MARKUP = new Set(['.html', '.htm', '.vue', '.svelte', '.astro']);
+
+const lineAt = (text, idx) => text.slice(0, idx).split('\n').length - 1;
+
+// [{ selector, body, line }] from stylesheets and <style> blocks; never from JS/TS (braces everywhere)
+function cssBlocks(text, ext) {
+  const chunks = [];
+  if (STYLE_EXT.has(ext)) chunks.push({ src: text, offset: 0 });
+  else if (STYLE_IN_MARKUP.has(ext)) for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) chunks.push({ src: m[1], offset: m.index + m[0].indexOf(m[1]) });
+  const out = [];
+  for (const { src, offset } of chunks) {
+    for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
+      if (!selector || selector.startsWith('@')) continue;
+      out.push({ selector, body: m[2], line: lineAt(text, offset + m.index + m[0].indexOf(m[1].trim())) });
+    }
+  }
+  return out;
+}
+
+const decls = (body) => body.split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const i = d.indexOf(':'); return i < 0 ? null : { prop: d.slice(0, i).trim().toLowerCase(), value: d.slice(i + 1).trim() }; }).filter(Boolean);
+
+const toPx = (n, unit) => (unit === 'rem' || unit === 'em' ? n * 16 : n);
+
+// every <input>, <textarea>, <select> tag, joined across lines: [{ tag, name, attrs, line }]
+function formTags(lines) {
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    for (const m of lines[i].matchAll(/<(input|textarea|select)\b/gi)) {
+      let buf = lines[i].slice(m.index), j = i;
+      while (!/\/?>/.test(buf) && j < i + 12 && j < lines.length - 1) buf += ' ' + lines[++j];
+      const end = buf.search(/\/?>/);
+      out.push({ tag: m[1].toLowerCase(), attrs: end >= 0 ? buf.slice(0, end) : buf, line: i });
+    }
+  }
+  return out;
+}
+
+const attr = (attrs, name) => { const m = attrs.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|\\{\\s*["'\`]([^"'\`]*)["'\`]\\s*\\}|\\{([^}]*)\\})`, 'i')); return m ? (m[1] ?? m[2] ?? m[3] ?? m[4] ?? '') : null; };
+const hasAttr = (attrs, name) => new RegExp(`(?:^|\\s)${name}(?=[\\s=/>]|$)`, 'i').test(attrs);
 
 // ---------- file rules (stacked patterns) ----------
 
@@ -312,6 +449,218 @@ const FILE_RULES = [
       });
       return found.size >= 3 ? [{ line: first, match: [...found].join(', ') }] : [];
     },
+  },  {
+    id: 'small-target', tier: 'floor', scope: 'web',
+    hint: 'A control smaller than the target floor (UX-F1): 24 × 24 CSS px web, 44 pt Apple, 48 dp Android. Grow the hit area with padding or min-size; the visual pass confirms.',
+    test: (lines, ext) => {
+      const out = [];
+      lines.forEach((l, i) => {
+        const m = l.match(/<(button|a)\b[^>]*\bclass(?:Name)?=["'{`][^"'`}]*?(?<![\w-])((?:size|h)-(?:[1-5]|0\.5|1\.5|2\.5|3\.5|\[(?:1?\d|2[0-3])px\]))(?![\w.-])/);
+        if (m) out.push({ line: i, match: `<${m[1]}> ${m[2]}` });
+      });
+      const text = lines.join('\n');
+      for (const b of cssBlocks(text, ext)) {
+        if (!/(?:^|[\s,>+~])(?:button|\.btn[\w-]*|\.icon-button|\.icon-btn|\[role=["']?button["']?\]|\.chip|\.close)(?=$|[\s,:.[>+~])/.test(b.selector)) continue;
+        for (const d of decls(b.body)) {
+          if (!/^(?:min-)?(?:height|width|block-size|inline-size)$/.test(d.prop)) continue;
+          const v = d.value.match(/^(\d*\.?\d+)(px|rem|em)\b/);
+          if (v && toPx(+v[1], v[2]) < 24) { out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${d.prop}: ${d.value} }` }); break; }
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'color-only-state', tier: 'floor', scope: 'web',
+    hint: 'State carried by color alone (UX-F2). Add text, an icon, an underline, or a weight change; check the grayscale capture.',
+    test: (lines, ext) => {
+      const out = [];
+      const text = lines.join('\n');
+      const hasCue = /error[-_]?(?:message|text|hint)|field[-_]?error|helper|aria-describedby|::(?:before|after)/i.test(text);
+      for (const b of cssBlocks(text, ext)) {
+        const ds = decls(b.body);
+        if (/(?:^|[\s,])(?:p|li|article|main|blockquote|\.prose|\.content|\.body)\s+a(?=$|[\s,:])/.test(b.selector) && ds.some((d) => d.prop === 'text-decoration' && /^none\b/.test(d.value))) {
+          out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { text-decoration: none }` });
+          continue;
+        }
+        const stateSel = /:invalid|\[aria-invalid/.test(b.selector) || (/\.(?:error|is-invalid|has-error|invalid)(?![\w-])/.test(b.selector) && /input|textarea|select|field|control/i.test(b.selector));
+        if (hasCue || !stateSel || !ds.length) continue;
+        if (ds.every((d) => /^(?:color|border-color|outline-color|background-color|border(?:-(?:top|right|bottom|left))?-color)$/.test(d.prop) || (/^(?:border|outline)$/.test(d.prop) && /^\d*\.?\d+px\s+solid\s+\S+$/.test(d.value)))) {
+          out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${ds.map((d) => d.prop).join('; ')} }` });
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'preticked-consent', tier: 'floor', scope: 'web',
+    hint: 'A pre-checked consent or marketing box (UX-F3). Leave it unchecked; the user opts in.',
+    test: (lines) => {
+      const out = [];
+      const words = /newsletter|marketing|offers|promotion|subscribe|consent|partners|third[- ]part|share my|updates|tips|personali[sz]/i;
+      for (const f of formTags(lines)) {
+        if (f.tag !== 'input' || !/^checkbox$/i.test(attr(f.attrs, 'type') || '')) continue;
+        const checked = hasAttr(f.attrs, 'checked') && !/\bchecked\s*=\s*\{(?!\s*true\s*\})/.test(f.attrs) || hasAttr(f.attrs, 'defaultChecked') && !/\bdefaultChecked\s*=\s*\{\s*false\s*\}/.test(f.attrs);
+        if (!checked) continue;
+        const ctx = lines.slice(Math.max(0, f.line - 1), f.line + 3).join(' ');
+        if (words.test(ctx)) out.push({ line: f.line, match: 'checked consent box' });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'placeholder-label', tier: 'hard', scope: 'web',
+    hint: 'An input labelled only by its placeholder (UX-H4). Add a visible <label>, and mark required or optional in text.',
+    test: (lines) => {
+      const out = [];
+      const text = lines.join('\n');
+      const forIds = new Set([...text.matchAll(/\b(?:for|htmlFor)\s*=\s*["'{`]+([\w-]+)/g)].map((m) => m[1]));
+      for (const f of formTags(lines)) {
+        const type = (attr(f.attrs, 'type') || '').toLowerCase();
+        if (['hidden', 'submit', 'button', 'reset', 'image', 'checkbox', 'radio'].includes(type)) continue;
+        if (attr(f.attrs, 'placeholder') === null) continue;
+        if (attr(f.attrs, 'aria-label') !== null || attr(f.attrs, 'aria-labelledby') !== null) continue;
+        const id = attr(f.attrs, 'id');
+        if (id && forIds.has(id)) continue;
+        const before = lines.slice(Math.max(0, f.line - 2), f.line + 1).join(' ');
+        if (/<label\b(?![^>]*\b(?:for|htmlFor)=)[^>]*>(?![\s\S]*<\/label>)/.test(before)) continue;
+        out.push({ line: f.line, match: `<${f.tag} placeholder="${(attr(f.attrs, 'placeholder') || '').slice(0, 30)}">` });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'hidden-at-rest', tier: 'hard', scope: 'web',
+    hint: 'Content that stays invisible if the reveal script or observer never runs. Start visible, or hide it only after JS runs (a .js class, @media (scripting: enabled)).',
+    test: (lines, ext) => {
+      const out = [];
+      const text = lines.join('\n');
+      const fallback = /scripting\s*:\s*(?:none|enabled)|\.no-js|<noscript|html\.js\b|\.js\s+[.#[\w]/.test(text);
+      if (!fallback) {
+        for (const b of cssBlocks(text, ext)) {
+          if (!/reveal|fade|animate|aos|appear|in-?view|on-?scroll|data-animate/i.test(b.selector)) continue;
+          if (/-(?:enter|leave|exit|appear)(?:-from|-to|-active|-done)?(?![\w-])|-(?:from|to)(?![\w-])|data-state|\.is-hidden|:hover|:focus|\[hidden\]/.test(b.selector)) continue;
+          if (decls(b.body).some((d) => d.prop === 'opacity' && /^0(?:\.0+)?\s*(?:!important)?$/.test(d.value))) out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { opacity: 0 }` });
+        }
+      }
+      lines.forEach((l, i) => {
+        if (/\bdata-aos=/.test(l) && !fallback) out.push({ line: i, match: 'data-aos (hidden until AOS runs)' });
+        else if (/whileInView/.test(l) && /initial=\{\{[^}]*\bopacity:\s*0(?![.\d])/.test(l)) out.push({ line: i, match: 'initial opacity 0 + whileInView' });
+      });
+      return out;
+    },
+  },
+  {
+    id: 'one-sided-native', tier: 'hard', scope: 'native',
+    hint: 'A hand-drawn one-sided rule or stripe in native code. Use the platform list or separator component, a tonal surface, or a full border.',
+    test: (lines, ext) => {
+      const out = [];
+      for (let i = 0; i < lines.length; i++) {
+        const win = lines.slice(i, i + 6).join('\n');
+        if (ext === '.swift' && /\.overlay\(/.test(lines[i]) && /\.overlay\([\s\S]{0,160}?Rectangle\(\)[\s\S]{0,120}?\.frame\((?:width|height):\s*[\d.]+\s*\)/.test(win) && /alignment:\s*\.(?:top|bottom|leading|trailing)\b/.test(win)) out.push({ line: i, match: '.overlay(Rectangle().frame(…), alignment: edge)' });
+        if (ext === '.kt' && /\bdrawBehind\s*\{|drawWithContent\s*\{/.test(lines[i]) && /drawLine\(/.test(win)) out.push({ line: i, match: 'drawBehind { drawLine(…) }' });
+        if (ext === '.qml' && /^\s*Rectangle\s*\{/.test(lines[i])) {
+          const block = lines.slice(i, i + 8).join('\n');
+          if ((/\bheight:\s*[1-4]\b/.test(block) && /anchors\.(?:bottom|top):\s*parent\.(?:bottom|top)/.test(block) && !/anchors\.fill/.test(block)) || (/\bwidth:\s*[1-6]\b/.test(block) && /anchors\.(?:left|right):\s*parent\.(?:left|right)/.test(block))) out.push({ line: i, match: 'Rectangle pinned to one edge' });
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'fake-glass-native', tier: 'hard', scope: 'native',
+    hint: 'Blur plus a light translucent edge: fake glass on a non-Apple target. Use the platform material (Mica, Acrylic) or a solid tonal surface.',
+    test: (lines, ext) => {
+      if (['.swift'].includes(ext)) return [];
+      const text = lines.join('\n');
+      const blur = text.search(/Modifier\.blur\(|\.blur\(\s*[\d.]+\.dp|BackdropFilter\s*\(|ImageFilter\.blur|\bFastBlur\b|\bGaussianBlur\b|blurEnabled:\s*true/);
+      if (blur < 0) return [];
+      if (!/Color\.White\.copy\(\s*alpha|Colors\.white\.with(?:Opacity|Values|Alpha)|border\.color:\s*["']#(?:[0-9a-f]{2})ffffff["']|rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*0?\.\d+\s*\)|Qt\.rgba\(\s*1\s*,\s*1\s*,\s*1\s*,\s*0?\.\d+\)/i.test(text)) return [];
+      return [{ line: lineAt(text, blur), match: 'blur + translucent white edge' }];
+    },
+  },
+  {
+    id: 'multiple-primary', tier: 'soft', scope: 'all',
+    hint: 'Several primary actions in one view (UX-S1). Keep one dominant action; make the rest secondary or tertiary.',
+    test: (lines) => {
+      const re = /variant=\{?["']primary["']|\bbtn-primary\b|\bbutton--primary\b|\bsuggested-action\b|AccentButtonStyle|\.borderedProminent\b|\.glassProminent\b/;
+      const at = lines.map((l, i) => (re.test(l) ? i : -1)).filter((i) => i >= 0);
+      return at.length >= 3 ? [{ line: at[0], match: `${at.length} primary actions` }] : [];
+    },
+  },
+  {
+    id: 'input-type-missing', tier: 'soft', scope: 'web',
+    hint: 'A field without the right type, inputmode, or autocomplete (UX-S9). See references/forms.md → Input types and tolerance.',
+    test: (lines) => {
+      const out = [];
+      for (const f of formTags(lines)) {
+        if (f.tag !== 'input') continue;
+        const type = (attr(f.attrs, 'type') || 'text').toLowerCase();
+        const key = [attr(f.attrs, 'name'), attr(f.attrs, 'id'), attr(f.attrs, 'placeholder'), attr(f.attrs, 'aria-label')].filter(Boolean).join(' ').toLowerCase();
+        const ac = attr(f.attrs, 'autocomplete');
+        let miss = null;
+        if (type === 'number' && /card|cc-?num|zip|postal|postcode|phone|tel|otp|code|cvc|cvv|pin/.test(key)) miss = 'type="number" on a digit string: use inputmode="numeric"';
+        else if (/e-?mail/.test(key) && type !== 'email' && !ac) miss = 'email without type="email"';
+        else if (/phone|\btel\b|mobile/.test(key) && type !== 'tel' && !ac) miss = 'phone without type="tel"';
+        else if (/\botp\b|one-?time|verification code/.test(key) && ac !== 'one-time-code') miss = 'code without autocomplete="one-time-code"';
+        else if (/zip|postal|postcode|address|first-?name|last-?name|full-?name|card-?number|cc-/.test(key) && !ac) miss = 'no autocomplete token';
+        if (miss) out.push({ line: f.line, match: miss });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'off-scale-spacing', tier: 'soft', scope: 'web',
+    hint: 'Spacing off the token scale (UX-S6). Use a DESIGN.md spacing token; keep space between groups larger than within them.',
+    test: (lines, ext, ctx) => {
+      const at = [];
+      lines.forEach((l, i) => { for (const m of l.matchAll(/(?<![\w-])(?:[\w-]+:)*(?:p|px|py|pt|pb|pl|pr|ps|pe|m|mx|my|mt|mb|ml|mr|ms|me|gap|gap-x|gap-y|space-x|space-y)-\[(\d+(?:\.\d+)?)px\]/g)) if (!ctx.spacing.size || !ctx.spacing.has(+m[1])) at.push({ i, m: m[0] }); });
+      if (ctx.spacing.size) {
+        const text = lines.join('\n');
+        for (const b of cssBlocks(text, ext)) for (const d of decls(b.body)) {
+          if (!/^(?:padding|margin|gap|row-gap|column-gap)(?:-[\w-]+)?$/.test(d.prop)) continue;
+          for (const v of d.value.matchAll(/(\d*\.?\d+)px/g)) if (+v[1] > 1 && !ctx.spacing.has(+v[1])) { at.push({ i: b.line, m: `${d.prop}: ${d.value}` }); break; }
+        }
+      }
+      return at.length ? [{ line: at[0].i, match: `${at.length} off-scale (${at[0].m})` }] : [];
+    },
+  },
+  {
+    id: 'heading-depth', tier: 'soft', scope: 'web',
+    hint: 'Headings five or six levels deep (UX-S3). Keep content areas to three levels; style is not a heading level.',
+    test: (lines) => {
+      const i = lines.findIndex((l) => /<h[56]\b|^\s*#{5,6}\s/.test(l));
+      return i >= 0 ? [{ line: i, match: lines[i].trim().slice(0, 40) }] : [];
+    },
+  },
+  {
+    id: 'measure', tier: 'cal', scope: 'web',
+    hint: 'Running text too wide or too narrow (UX-S7): aim for about 45–75 characters per line.',
+    test: (lines, ext) => {
+      const out = [];
+      lines.forEach((l, i) => { const m = l.match(/(?:<p\b|<article\b|\bprose\b)[^>]*\b(max-w-(?:none|4xl|5xl|6xl|7xl|full|screen(?:-\w+)?))\b/); if (m) out.push({ line: i, match: m[1] }); });
+      for (const b of cssBlocks(lines.join('\n'), ext)) {
+        if (!/(?:^|[\s,])(?:p|article|\.prose|\.content|\.body-text|\.article)(?=$|[\s,:.])/.test(b.selector)) continue;
+        for (const d of decls(b.body)) {
+          if (d.prop !== 'max-width') continue;
+          const ch = d.value.match(/^(\d+)ch/); const px = d.value.match(/^(\d+)px/);
+          if ((ch && (+ch[1] > 80 || +ch[1] < 40)) || (px && +px[1] > 800)) out.push({ line: b.line, match: `${b.selector.slice(0, 30)} { max-width: ${d.value} }` });
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'wall-of-text', tier: 'cal', scope: 'web',
+    hint: 'A paragraph over ~90 words (UX-S3). Break it with a subheading, a list, or an emphasized key phrase.',
+    test: (lines) => {
+      const text = lines.join('\n');
+      for (const m of text.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+        const words = m[1].replace(/<[^>]+>|\{[^}]*\}/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+        if (words > 90) return [{ line: lineAt(text, m.index), match: `${words} words in one paragraph` }];
+      }
+      return [];
+    },
   },
 ];
 
@@ -326,10 +675,15 @@ function findDesign(explicit) {
 function readLedger(path) {
   const waivers = [];
   const fonts = new Set();
-  if (!path) return { waivers, fonts };
+  const spacing = new Set();
+  if (!path) return { waivers, fonts, spacing };
   const text = readFileSync(path, 'utf8');
   const fm = text.match(/^---\n([\s\S]*?)\n---/);
-  if (fm) for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
+  if (fm) {
+    for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
+    const sp = fm[1].match(/^spacing:\s*\n((?:[ \t]+.*\n?)*)/m);
+    if (sp) for (const m of sp[1].matchAll(/:\s*["']?(\d*\.?\d+)(px|rem)\b/g)) spacing.add(toPx(+m[1], m[2]));
+  }
   let inLedger = false, inExceptions = false;
   for (const raw of text.split('\n')) {
     if (/^##\s+/.test(raw)) { inLedger = /^##\s+Anti-slop ledger/i.test(raw); inExceptions = false; continue; }
@@ -340,7 +694,7 @@ function readLedger(path) {
     const m = raw.match(/^\s*[-*]\s*`([a-z0-9-]+)`(?:\s*:\s*([^—–]+?))?\s*(?:[—–]\s*(.*))?$/);
     if (m) waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason: (m[3] || '').trim() });
   }
-  return { waivers, fonts };
+  return { waivers, fonts, spacing };
 }
 
 // ---------- scan ----------
@@ -363,13 +717,14 @@ function walk(p, out) {
 // a waiver id matches the rule id or its family prefix (`one-sided` covers both one-sided rules)
 const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
 
-function inlineWaived(lines, i, id) {
+// returns null, or { reason } (reason may be '') for an inline `slop-ok` covering this rule
+function inlineWaiver(lines, i, id) {
   for (const j of [i, i - 1]) {
     if (j < 0) continue;
-    const m = lines[j].match(/slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)/);
-    if (m && m[1].split(/\s*,\s*/).some((w) => idMatches(id, w))) return true;
+    const m = lines[j].match(/slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)(?:\s*(?:—|–|--|:)\s*([^*\n]*?))?\s*(?:\*\/|-->|\}|$)/);
+    if (m && m[1].split(/\s*,\s*/).some((w) => idMatches(id, w))) return { reason: (m[2] || '').trim() };
   }
-  return false;
+  return null;
 }
 
 function main() {
@@ -381,18 +736,21 @@ function main() {
     else if (a === '--json') opt.json = true;
     else if (a === '--max-soft') opt.maxSoft = Number(args[++i]);
     else if (a === '--rules') opt.rules = true;
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 23).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.rules) {
-    for (const r of [...LINE_RULES, ...FILE_RULES]) console.log(`${r.tier.padEnd(4)}  ${r.id.padEnd(26)} ${r.hint}`);
-    console.log(`${'soft'.padEnd(4)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
+    const rank = { floor: 0, hard: 1, soft: 2, cal: 3 };
+    for (const r of [...LINE_RULES, ...FILE_RULES].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i).sort((a, b) => rank[a.tier] - rank[b.tier])) console.log(`${r.tier.padEnd(5)}  ${r.id.padEnd(26)} ${r.hint}`);
+    console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     return 0;
   }
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts } = readLedger(designPath);
+  const { waivers, fonts, spacing } = readLedger(designPath);
+  const ctx = { spacing };
+  const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
 
@@ -409,7 +767,7 @@ function main() {
 
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
-        if (rule.scope === 'web' && !isWeb) continue;
+        if (!inScope(rule, isWeb)) continue;
         for (const hit of rule.test(line, ext)) push(rule, i, hit);
       }
       for (const c of colorsIn(line)) {
@@ -418,8 +776,8 @@ function main() {
       }
     });
     for (const rule of FILE_RULES) {
-      if (rule.scope === 'web' && !isWeb) continue;
-      for (const hit of rule.test(lines)) push(rule, hit.line, hit);
+      if (!inScope(rule, isWeb)) continue;
+      for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
     }
   }
 
@@ -429,40 +787,48 @@ function main() {
 
   for (const f of findings) {
     const why = [];
-    if (f.lines && inlineWaived(f.lines, f.idx, f.id)) why.push('inline slop-ok');
-    if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
-    const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value)));
-    if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
+    const inline = f.lines ? inlineWaiver(f.lines, f.idx, f.id) : null;
+    if (f.tier === 'floor') {
+      // a floor can't be chosen: the ledger never waives it, and an inline waiver needs a reason
+      if (inline && inline.reason) why.push(`detector false positive: ${inline.reason}`);
+    } else {
+      if (inline) why.push('inline slop-ok');
+      if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
+      const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value)));
+      if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
+    }
     f.waived = why.length ? why.join('; ') : null;
     delete f.lines; delete f.idx;
   }
 
   const live = findings.filter((f) => !f.waived);
+  const floor = live.filter((f) => f.tier === 'floor').length;
   const hard = live.filter((f) => f.tier === 'hard').length;
   const soft = live.filter((f) => f.tier === 'soft').length;
+  const calibrating = live.filter((f) => f.tier === 'cal').length;
   const stacked = [];
   const byFile = new Map();
   for (const f of live.filter((x) => x.tier === 'soft')) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
   for (const [file, ids] of byFile) if (ids.size >= 3) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, files: files.length, hard, soft, waived: findings.length - live.length, stacked, findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
     console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'}`);
-    const order = (f) => (f.tier === 'hard' ? 0 : 1);
+    const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
     for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
-      const tag = f.waived ? 'ok  ' : f.tier.toUpperCase();
+      const tag = f.waived ? 'ok' : f.tier.toUpperCase();
       const id = f.value && f.id !== 'buzzword' ? `${f.id}[${f.value}]` : f.id;
-      console.log(`${tag.padEnd(4)}  ${id.padEnd(28)} ${f.file}:${f.line}  ${String(f.match).slice(0, 70)}${f.waived ? `  (waived: ${f.waived})` : ''}`);
+      console.log(`${tag.padEnd(5)}  ${id.padEnd(28)} ${f.file}:${f.line}  ${String(f.match).slice(0, 70)}${f.waived ? `  (waived: ${f.waived})` : ''}`);
     }
     const seen = new Set();
     const hints = live.filter((f) => !seen.has(f.id) && seen.add(f.id));
     if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
     if (stacked.length) { console.log('\nStacked (3+ different soft tells in one file)'); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
-    console.log(`\nHard ${hard} · Soft ${soft} · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
-    console.log('A clean scan is not a verdict: run the visual pass in references/slop-gate.md.');
+    console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
+    console.log('A clean scan is not a verdict: run the visual pass and the review agents in references/slop-gate.md.');
   }
-  return hard > 0 || soft > opt.maxSoft ? 1 : 0;
+  return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }
 
 process.exitCode = main();

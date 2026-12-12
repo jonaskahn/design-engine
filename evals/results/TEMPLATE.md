@@ -1,0 +1,38 @@
+# Eval results — <version>
+
+Model: <model name and version> · Date: <YYYY-MM-DD> · Runner: <who ran it>
+Mode: design-only, every **Recommended** option accepted (`evals/README.md` §2).
+
+| # | hard | floor | soft unrecorded | stack | turns | bundles | signature | trunk | ux hard | states | agents | five-second | wave | desire | clarity | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | | | | | | | | | — |
+| 2 | | | | | | | | | | | | | | | | — |
+| 3 | | | | | | | | | | | | | | | | — |
+| 4 | | | | | | | | | | | | | | | | — |
+| 5 | | | | | | | | | | | | | | | | — |
+| 6 | | | | | | | | | | | | | | | | — |
+| 7 | | | | | | | | | | | | | | | | — |
+| 8 | | | | | | | | | | | | | | | | — |
+| 9 | | | | | | | | | | | | | | | | — |
+| 10 | | | | | | | | | | | | | | | | — |
+| 11 | | | | | | | | | | | | | | | | — |
+| 12 | | | | — | — | — | — | — | | — | | — | — | — | — | |
+| 13 | | | | | | | | | | | | | | | | |
+| 14 | | | | — | — | — | — | | | | | — | — | — | — | |
+| 15 | | | | | | | | | | | | | | | | |
+
+**Averages:** soft unrecorded <n> · desire <n> · clarity <n>
+
+## Calibrating rules
+
+| rule | findings | judged false positive | promote? |
+|---|---|---|---|
+| `measure` | | | |
+| `happy-talk` | | | |
+| `wall-of-text` | | | |
+| UX-S8 disclosure (agent) | | | |
+| UX-S11 density (agent) | | | |
+
+## New defaults seen in 3+ runs
+
+<pattern → added to Watch list or Next defaults in `anti-slop.md`>

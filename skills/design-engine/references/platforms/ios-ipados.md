@@ -55,6 +55,19 @@ Layered icon from Icon Composer, rendered by the system in Default, Dark, Clear,
 
 XCUITest `XCUIApplication().performAccessibilityAudit()`, Xcode Accessibility Inspector, swift-snapshot-testing across Dynamic Type sizes × light/dark × the four glass states, VoiceOver pass on device.
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding:** navigation bar title (large title at the top level), a back button showing the parent's title, the tab bar for top-level sections (sidebar-adaptable on iPad). App identity is implicit, so the trunk test drops "which product".
+- **Signifiers:** no hover; system button styles and glass controls with checked label contrast; honor Button Shapes.
+- **Dialog buttons:** alerts and confirmation dialogs place buttons by role (`.cancel`, `.destructive`); never hand-order them. A destructive choice from a control uses a confirmation dialog (action sheet) with Cancel present.
+- **Destructive:** the `.destructive` role, Cancel always available; swipe-to-delete either asks or offers undo for anything costly.
+- **Undo and recovery:** an in-app Undo (button or banner) for deletes and edits; shake-to-undo through `UndoManager` exists but is not discoverable, so it is never the only path.
+- **Settings apply model:** changes apply immediately; no Save button.
+- **Shortcuts:** keyboard commands on iPad for productivity apps (`.keyboardShortcut`); every gesture has a visible alternative.
+- **Feedback:** `sensoryFeedback` haptics for confirmations and selection; system transitions.
+
 ## Platform tells (add to Avoid when not chosen)
 
 Custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards, or content · glass stacked on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · hard-coded 17 pt fonts instead of text styles · Android-style centered top bar plus left drawer · FAB · ignoring the home-indicator safe area · custom back buttons that break swipe-back · baked-in icon gloss or mask · layout keyed on "iPhone vs iPad" instead of size class.

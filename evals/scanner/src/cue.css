@@ -1,0 +1,2 @@
+.signup input:invalid { border-color: #d33; }
+.error-message { color: #d33; }

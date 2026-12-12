@@ -51,6 +51,19 @@ Font scale (to 200%, non-linear), display size, TalkBack, Switch Access, color c
 
 Compose UI tests with accessibility checks, Espresso `AccessibilityChecks`, Accessibility Scanner app, Compose Preview screenshot tests / Paparazzi / Roborazzi across font scale × light/dark × dynamic color on/off × size classes, TalkBack pass.
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding:** top app bar title, system and predictive back, navigation bar (compact) or rail (medium and up), drawer for many destinations.
+- **Signifiers:** the filled, tonal, outlined, and text button hierarchy; state layers and ripple on every interactive surface.
+- **Dialog buttons:** actions aligned to the trailing edge, the confirming action last and the dismissive one before it; the button names the action.
+- **Destructive:** prefer acting at once with a Snackbar Undo; a dialog only for irreversible actions, with the verb on the button.
+- **Undo and recovery:** Snackbar with an Undo action; predictive back never discards input without a prompt.
+- **Settings apply model:** preferences apply immediately; no Save button.
+- **Shortcuts:** keyboard shortcuts on large screens and ChromeOS, listed in the system Keyboard Shortcuts Helper.
+- **Feedback:** state layers, haptics, a loading indicator for waits over about 1 s.
+
 ## Platform tells (add to Avoid when not chosen)
 
 iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · ignored insets / no edge-to-edge · Material 2 components mixed with M3.

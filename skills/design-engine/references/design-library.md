@@ -77,7 +77,7 @@ Read only what the task touches. Each extra file costs the user time and context
 - **Reuse before create.** A variant of an existing component (a new size, an icon-only form) is added to that component's file, with a new `components` key in DESIGN.md when it needs its own tokens. It is not a new component.
 - **Code is the truth for what ships, and DESIGN.md is the truth for token values.** When a component file disagrees with its code (a state exists in code but not in the file, or the source path moved), update the file to match the code and list the drift in Build Notes. When code uses a value that differs from DESIGN.md's token, that is a token conflict. Ask one question; unattended, list it as an open question and leave the parts that use that token unbuilt.
 - A screen built from library components inherits their motion rows. The screen's Motion Map adds only its own moments.
-- **The ledger is locked too.** Its signature and rejected defaults hold for every new screen and component. A new exception is added with a reason and a source, never by quietly using a tell. Hand the ledger and the Avoid list to any subagent that builds part of the design.
+- **The ledger is locked too.** Its signature, rejected defaults, and Conventions hold for every new screen and component. A new exception is added with a reason and a source, never by quietly using a tell. Hand the ledger and the Avoid list to any subagent that builds part of the design.
 
 ## 4. Pilot screens (new design only)
 
@@ -97,14 +97,14 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 - the real structure, platform chrome, and navigation, using the components the direction calls for;
 - the brief's signature, visible in the first viewport;
 - the locked palette and type; both themes when both ship (a toggle, or the two side by side);
-- at least one non-default state per data region (empty, loading, or error), so the states are judged as well;
+- at least one non-default state per data region (empty, loading, or error), so the states are judged as well, and the closure state when the screen ends a flow;
 - the screen's key motion moment, when its level is 2 or higher;
 - draft copy per `copy.md` where the user gave none, and labeled placeholders for missing facts, data, and assets (`SKILL.md` → Privacy and accuracy).
 
 **The pilot response** (instead of the full handoff):
 1. the pilot itself: files written, plus screenshots when tools allow (light and dark, compact and expanded);
 2. a 3–5 line direction summary with origin tags (`output-contract.md` §1), then the brief (`anti-slop.md` → The design brief);
-3. the slop gate's score line (`slop-gate.md` §3), with the fresh-eyes findings that were fixed and any still open;
+3. the slop gate's score line (`slop-gate.md` §3), with the review agents' findings that were fixed and any still open (`review-agents.md`);
 4. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change), and a different direction.
 
 **Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to the direction pick (`SKILL.md` step 5, `direction.md` → Returning here) with the decisions that still stand; the rejected bundle is not offered again.

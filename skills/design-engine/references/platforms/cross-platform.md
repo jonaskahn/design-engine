@@ -36,3 +36,7 @@ When the chosen framework can only imitate, say so in Build Notes and follow the
 ## Desktop Linux
 
 Pick one: GTK/libadwaita for GNOME-first, Kirigami for KDE-first. Neither looks native on the other desktop. Say which and why.
+
+## UX conventions across platforms
+
+The skeleton is per platform even when the brand is shared: dialog button order, the settings apply model, undo, and back behavior follow each target's `## UX conventions`, never one order for every OS (`ux-principles.md` §1). A framework that can't render a platform's dialog or button box natively imitates its order and roles, and Build Notes say so.

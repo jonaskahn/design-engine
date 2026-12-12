@@ -20,6 +20,7 @@ Summarize the decisions in compact bullets under whichever labels are relevant:
 - Behavior: interaction, motion, device priority, responsive adaptation, and text direction or localization when in scope
 - Constraints: preserved elements, assets, placeholders, privacy treatment, accessibility target when set, and the defaults applied
 - Signature: the brief's signature in one line, and the rejected defaults (`anti-slop.md` → The design brief)
+- Usability: top tasks, posture, and the skeleton conventions kept (`ux-principles.md` §5)
 
 Tag each decision's origin inline — `[user]`, `[locked: source]`, `[reference: name]`, or `[default]` — so the reader can see what was chosen versus inferred. When a reference design is used, add one line naming it; its verification status belongs in Build Notes.
 
@@ -36,9 +37,9 @@ Include, in a natural order:
 3. **Structure and hierarchy** — composition, narrative order, information architecture, navigation, and emphasis, with the signature element and where it sits.
 4. **Visual system** — palette, theme strategy (both light and dark token sets when both ship), typography, imagery, spacing, controls, cards, and other treatments. Give exact values when locked or referenced.
 5. **Responsive and accessible behavior** — the Baselines from SKILL.md, plus device priority and adaptations, the accessibility conformance target when set, text direction and expansion tolerance when localization is in scope.
-6. **Interaction and motion** — feedback, filtering, details, forms, or task-specific behavior; then the Motion Map from `motion.md`: each screen's motion profile, its moments with pattern, native source or token, and the reduced-motion replacement.
+6. **Interaction and motion** — feedback timing, undo and confirmation, error and empty states, forms (`forms.md`), filtering, details, or task-specific behavior; then the Motion Map from `motion.md`: each screen's motion profile, its moments with pattern, native source or token, and the reduced-motion replacement.
 7. **Constraints and preservation** — brand rules, existing content or functionality, technical constraints, privacy-safe placeholders, and prohibited invention.
-8. **Acceptance criteria** — observable qualities that indicate the result satisfies the selected direction.
+8. **Acceptance criteria** — observable qualities that indicate the result satisfies the selected direction, including the trunk test and the top tasks completed without explanation.
 9. **Avoid** — the named list for this surface, per `anti-slop.md` → "Where the result goes": the relevant Hard tells (always including one-sided borders), the rejected defaults with their next defaults, and the platform profile's tells.
 
 When a reference design is used, say "in the spirit of <name>'s design language".
@@ -76,7 +77,8 @@ Only practical consequences useful outside the final prompt:
 - reference verification status (verified against <URL> on <date>, or "stored tokens, unverified");
 - the direction bundles shown and the pick or mix (`direction.md` §4), the palette source, research URLs, and contrast fixes (`palette.md` §4);
 - font licensing notes;
-- the slop gate result: the score line, findings still open, and what could not be checked here;
+- the slop gate result: the score line, the review agents' findings still open (unevidenced and calibrating ones listed apart), and what could not be checked here;
+- for work that ships to real people: a three-user think-aloud session on the primary task (`ux-principles.md` §7);
 - deliberate exceptions added to the ledger in this run, and Hard tells found in a locked design (with the fix offered);
 - platform profile defaults overridden, and what each override costs;
 - framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`, including transitions the framework can only imitate;
@@ -103,5 +105,5 @@ Before responding, verify:
 - DESIGN.md tokens match the Final Prompt values exactly, motion tokens included;
 - the Library list matches what was written, and no library file redefines a token value;
 - the brief exists (or the ledger was reused), the plan check passed, and item 9 names specific patterns;
-- after a build, the slop gate ran, or its skipped parts are stated with the reason;
+- after a build, the slop gate ran with the review agents its triggers call for, or its skipped parts are stated with the reason;
 - only one final direction is delivered.

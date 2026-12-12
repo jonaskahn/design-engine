@@ -37,6 +37,7 @@ Present the analysis before building:
 - **Layout:** grid, max width, breakpoints, section rhythm;
 - **Component inventory:** buttons, inputs, cards, nav, and their states seen;
 - **What makes it distinctive** (2–4 signature moves) and which of those are protected trade dress;
+- **UX overlap:** floor and Hard UX rules the source breaks (placeholder labels, color-only state, confirmshaming, fake urgency). Like slop, they never carry over: false persuasion is dropped always (`UX-F3`), the rest unless the user explicitly keeps them.
 - **Slop overlap:** the tells the source itself contains, from the gate's scan and visual sweep run as a report (`slop-gate.md`). A cloned look does not launder them: when the extracted system becomes the user's direction, its Hard tells are dropped unless the user explicitly keeps them, and each soft tell kept goes into the ledger as a deliberate exception with `source: reference`;
 - **Confidence:** extracted vs estimated per group;
 - **Substitutions:** open fonts replacing proprietary ones, placeholders replacing logos, copy, and imagery.

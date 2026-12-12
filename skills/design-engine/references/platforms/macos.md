@@ -42,6 +42,19 @@ Reduce Transparency, Increase Contrast, Reduce Motion, text size in sidebar/apps
 
 Xcode Accessibility Inspector, XCUITest accessibility audit, snapshot tests at light/dark × glass states, keyboard-only pass, VoiceOver pass.
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding:** window title, sidebar selection, toolbar; every command also lives in the menu bar.
+- **Signifiers:** pointer hover is expected but never the only cue; visible keyboard focus.
+- **Dialog buttons:** in alerts and sheets the default (Return) button is trailing, with Cancel just before it. A destructive button is never the default; use the destructive style.
+- **Destructive:** a sheet or alert naming the object, or an undoable action with a named Undo in the Edit menu.
+- **Undo and recovery:** Edit › Undo with ⌘Z for every reversible action, named for it ("Undo Delete Note"); documents autosave.
+- **Settings apply model:** the Settings window (⌘,) applies changes instantly; no OK or Apply.
+- **Shortcuts:** standard menu-bar shortcuts; every toolbar action also in a menu with its shortcut. A sovereign Mac app without them fails `UX-S11`.
+- **Feedback:** inline status, progress in the window or toolbar, notifications for long background work.
+
 ## Platform tells (add to Avoid when not chosen)
 
 iOS-sized controls everywhere · bottom tab bar in a window · hamburger menu · commands with no menu item or shortcut · custom traffic lights or a custom title bar that breaks full-screen and tiling · hard-coded window radii · single-window app that should be document-based · web-style modal overlays instead of sheets · centered titles with no toolbar.

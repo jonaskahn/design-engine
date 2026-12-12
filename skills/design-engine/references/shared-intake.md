@@ -8,6 +8,7 @@ In a new design, the visual slots in this catalog (composition character, densit
 
 - Core fact support
 - Scope and features
+- Top tasks and posture
 - Grouping
 - Composition
 - Color system (`palette.md`)
@@ -28,6 +29,13 @@ Ask for goals and audiences in free form. Offer examples only when the user need
 ## Scope and features
 
 When the request doesn't say which screens or which features, never fill them in. Offer 2–4 scope options per `SKILL.md` → Questions, built from the request and the detected app: each names the screens or features it includes, one is recommended with a reason, and any option that adds a capability the product doesn't have says so. The user's pick becomes `[user]` in the direction.
+
+## Top tasks and posture
+
+Both ride in the routing question (`SKILL.md` → Questions) and feed the brief's Tasks and Posture lines (`ux-principles.md` §5).
+
+- **Top tasks:** the user goal and the three tasks people do most, ranked. Intent: take them from the request, an attachment, or the existing app's navigation and analytics the user shares; otherwise offer 2–4 rankings built from the request, one **Recommended**. They decide what stays visible and what may sit behind a disclosure.
+- **Posture:** sovereign (used for hours, daily) · transient (in and out for one task) · occasional (now and then, often first-time), plus the users' expertise. The core branch usually settles it: application UI and desktop tools lean sovereign, mobile utilities transient, marketing and onboarding occasional. State it with its origin tag. Ask only when the core doesn't settle it (a web app that could be daily or monthly). Posture bounds density in the direction pick (`direction.md` §1).
 
 ## Grouping
 
@@ -62,6 +70,8 @@ Translate the character into visible decisions about hierarchy, whitespace, imag
 - Custom organization
 
 ### Information density
+
+The posture sets which of these the bundles may use (`direction.md` §1).
 
 - Very spacious with little information
 - Light but sufficient

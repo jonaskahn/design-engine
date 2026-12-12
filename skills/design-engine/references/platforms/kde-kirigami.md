@@ -37,6 +37,19 @@ The user's color scheme (including high-contrast schemes), font size, animation 
 
 Accerciser (AT-SPI), Orca, GammaRay for QtQuick inspection, screenshots across Breeze Light / Breeze Dark / a high-contrast scheme × font size × narrow/wide.
 
+## UX conventions
+
+Defaults to verify, not constants: refresh them with this profile's `Verified as of` date. Rule IDs are in `ux-principles.md`.
+
+- **Wayfinding:** page title in the page row or breadcrumb, GlobalDrawer for app-wide navigation, ContextDrawer for local actions.
+- **Signifiers:** Breeze button frames; hover highlight plus visible keyboard focus.
+- **Dialog buttons:** the affirmative comes first: OK, Apply, Cancel. Qt sets this per platform layout, so always use `QDialogButtonBox` or a Kirigami dialog's `standardButtons`, never hand-ordered buttons; the same app shows the GNOME order on GNOME.
+- **Destructive:** Kirigami.PromptDialog naming the object, with the destructive action styled as such; or act at once with a passive notification offering Undo.
+- **Undo and recovery:** Ctrl+Z through the standard undo action; a passive notification with an Undo action for deletes.
+- **Settings apply model:** explicit. System Settings modules use Apply, Reset, and Defaults; app configuration dialogs use OK, Apply, and Cancel.
+- **Shortcuts:** KDE standard shortcuts, user-configurable through the shortcuts dialog in QtWidgets apps.
+- **Feedback:** BusyIndicator, InlineMessage, passive notifications.
+
 ## Platform tells (add to Avoid when not chosen)
 
 Hard-coded colors or pixel spacing instead of Theme/Units · raw `Text{}` ignoring the system font · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.
