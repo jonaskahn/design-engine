@@ -18,6 +18,99 @@ param(
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+$script:Framed = $false
+$script:Width = 76
+$script:Accent = ''
+$script:Reset = ''
+$script:Esc = [string][char]27
+$script:Terminal = $false
+try { $script:Terminal = -not [Console]::IsOutputRedirected } catch { }
+if ($script:Terminal -and -not $env:NO_COLOR -and $env:TERM -ne 'dumb') {
+    $script:Accent = "$($script:Esc)[38;2;38;150;119m"
+    $script:Reset = "$($script:Esc)[0m"
+}
+# Generate glyphs from code points so Windows PowerShell's decoding of irm
+# does not corrupt the logo or box-drawing characters.
+function Write-Border([int] $Left, [int] $Right) {
+    Write-Host ($script:Accent + [char]$Left + (([string][char]0x2500) * $script:Width) + [char]$Right + $script:Reset)
+}
+function Write-Row([string] $Text = '', [string] $Tone = '') {
+    if (-not $script:Framed) { Write-Host ($Tone + $Text + $script:Reset); return }
+    $visible = $Text -replace "$($script:Esc)\[[0-9;]*m", ''
+    if ($visible.Length -gt $script:Width) {
+        $Text = $visible.Substring(0, $script:Width - 1) + [char]0x2026
+        $visible = $Text
+    }
+    $bar = [string][char]0x2502
+    Write-Host ($script:Accent + $bar + $script:Reset + $Tone + $Text + (' ' * ($script:Width - $visible.Length)) + $script:Reset + $script:Accent + $bar + $script:Reset)
+}
+function Write-Center([string] $Text, [int] $Canvas = 0) {
+    if ($Canvas -eq 0) { $Canvas = $Text.Length }
+    $padding = [Math]::Max(0, [int][Math]::Floor(($script:Width - $Canvas) / 2))
+    Write-Row ((' ' * $padding) + $Text) $script:Accent
+}
+function Write-Section([string] $Text) {
+    if ($script:Framed) { Write-Border 0x251C 0x2524 }
+    Write-Row ''; Write-Row "  $Text"; Write-Row ''
+}
+function Close-Screen {
+    if ($script:Framed) { Write-Border 0x2514 0x2518; $script:Framed = $false }
+}
+function Open-Screen {
+    $columns = 80
+    try { $columns = [Console]::WindowWidth } catch { }
+    $script:Framed = $script:Terminal -and $columns -ge 78 -and $env:TERM -ne 'dumb'
+    if ($script:Framed) { Write-Border 0x250C 0x2510 }
+    Write-Row ''
+    $logo = @(
+        '########  ######64',
+        '########  #########L',
+        '########  ##########',
+        '          4444444444',
+        '######## R..........',
+        '######## ..........T',
+        '######## ........T'
+    )
+    $glyphs = @{ '#' = 0x2588; '6' = 0x2586; '4' = 0x2584; 'L' = 0x2599; 'R' = 0x259F; '.' = 0x2591; 'T' = 0x259B }
+    foreach ($line in $logo) {
+        foreach ($key in $glyphs.Keys) { $line = $line.Replace($key, [string][char]$glyphs[$key]) }
+        Write-Center $line 20
+    }
+    Write-Row ''
+    Write-Center 'D E S I G N  E N G I N E'
+    Write-Center 'I N S T A L L E R'
+    Write-Row ''; Write-Center "skills $([char]0x00B7) $ref"; Write-Row ''
+}
+function Select-InstallOption([string] $Prompt, [string[]] $Options) {
+    $pick = 0
+    Write-Row "  $([char]0x25B6) $Prompt"
+    while ($true) {
+        $line = '  '
+        for ($i = 0; $i -lt $Options.Count; $i++) {
+            if ($i -eq $pick) {
+                if ($script:Accent) { $line += "$($script:Accent)$($script:Esc)[7m[ $($Options[$i]) ]$($script:Reset)  " }
+                else { $line += "[ > $($Options[$i]) < ]  " }
+            }
+            else { $line += "[$($Options[$i])]  " }
+        }
+        Write-Row $line
+        $key = [Console]::ReadKey($true)
+        switch ([string]$key.Key) {
+            'Enter' { return $pick }
+            'LeftArrow' { $pick = ($pick + $Options.Count - 1) % $Options.Count }
+            'UpArrow' { $pick = ($pick + $Options.Count - 1) % $Options.Count }
+            'RightArrow' { $pick = ($pick + 1) % $Options.Count }
+            'DownArrow' { $pick = ($pick + 1) % $Options.Count }
+            'Q' { return -1 }
+            'Escape' { return -1 }
+            default {
+                $digit = [string]$key.KeyChar
+                if ($digit -match '^[1-9]$' -and [int]$digit -le $Options.Count) { $pick = [int]$digit - 1 }
+            }
+        }
+        Write-Host "$($script:Esc)[1A`r$($script:Esc)[2K" -NoNewline
+    }
+}
 $userHome = [Environment]::GetFolderPath('UserProfile')
 $xdg = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $userHome '.config' }
 $claude = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $userHome '.claude' }
@@ -80,23 +173,35 @@ if ($selected.Count -eq 0) {
     } | ForEach-Object { $_.Id })
     if ($selected.Count -eq 0) { $selected = @('universal') }
 }
-Write-Host "`n  DESIGN ENGINE INSTALLER`n"
+Open-Screen
 $interactive = $false
 try { $interactive = -not $Yes -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected } catch { }
 if ($interactive) {
+    Write-Section 'Make it yours'
+    Write-Row "  Project: $Target"
+    Write-Row "  Arrow keys or numbers to move $([char]0x00B7) Enter to pick $([char]0x00B7) q to cancel"
     if (-not $Global -and -not $Project) {
-        $answer = Read-Host 'Scope: [g]lobal or [p]roject? [g]'
-        switch ($answer) {
-            { $_ -in 'p', 'project' } { $scope = 'project' }
-            { $_ -in '', 'g', 'global' } { }
-            default { throw 'Invalid scope' }
-        }
+        $pick = Select-InstallOption 'Where should the skill go?' @('All projects', 'This project')
+        if ($pick -lt 0) { Write-Row '  Setup canceled. Nothing was changed.'; Close-Screen; return }
+        if ($pick -eq 1) { $scope = 'project' }
     }
-    $answer = Read-Host "Agent ids [$($selected -join ',')] (comma-separated; -ListAgents shows paths)"
-    if ($answer) { $selected = @($answer -split '[,\s]+' | Where-Object { $_ }) }
-    $answer = Read-Host "Install for $($selected -join ', ') ($scope)? [Y/n]"
-    if ($answer -notin '', 'y', 'yes') { Write-Host 'Canceled.'; return }
+    Write-Row "  Selected agents: $($selected -join ', ')"
+    $pick = Select-InstallOption 'Which agents?' @('Use selected', 'Enter ids')
+    if ($pick -lt 0) { Write-Row '  Setup canceled. Nothing was changed.'; Close-Screen; return }
+    if ($pick -eq 1) {
+        foreach ($item in $agents) { Write-Row "    $($item.Id)" }
+        $answer = Read-Host '  Agent ids (comma-separated)'
+        if ($answer) { $selected = @($answer -split '[,\s]+' | Where-Object { $_ }) }
+    }
+    $pick = Select-InstallOption 'Ready to install?' @('Install', 'Cancel')
+    if ($pick -ne 0) { Write-Row '  Setup canceled. Nothing was changed.'; Close-Screen; return }
+} else {
+    Write-Section 'Use your selected settings'
+    Write-Row '  Running without prompts. Use -Help for setup options.'
 }
+Write-Row "  Agents: $($selected -join ', ')"
+Write-Row "  Scope: $scope"
+Write-Section 'Install Design Engine'
 $destinations = @()
 foreach ($id in $selected) {
     $item = $agents | Where-Object { $_.Id -eq $id } | Select-Object -First 1
@@ -126,12 +231,15 @@ try {
         $archive = Join-Path $download 'source.tar.gz'
         $root = Join-Path $download 'source'
         New-Item -ItemType Directory -Path $root | Out-Null
-        Write-Host "Downloading jonaskahn/design-engine@$ref..."
+        Write-Row "  $([char]0x25B6) Downloading jonaskahn/design-engine@$ref"
         # Windows PowerShell 5.1 can otherwise negotiate obsolete TLS defaults.
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
         Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/jonaskahn/design-engine/archive/refs/$kind/$ref.tar.gz" -OutFile $archive -TimeoutSec 120
         & tar -xzf $archive -C $root --strip-components=1
         if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the source archive' }
+        Write-Row "  $([char]0x2713) Downloaded and unpacked the source"
+    } else {
+        Write-Row "  Using the checkout at $root"
     }
     $source = Join-Path $root 'skills/design-engine'
     if (-not (Test-Path -LiteralPath (Join-Path $source 'SKILL.md') -PathType Leaf)) { throw 'Source has no skills/design-engine/SKILL.md' }
@@ -158,11 +266,19 @@ try {
         }
         Move-Item -LiteralPath (Join-Path $entry.Stage 'skill') -Destination $entry.Destination
         $entry.Written = $true
-        Write-Host "Installed: $($entry.Destination)"
+        Write-Row "  $([char]0x2713) Installed: $($entry.Destination)"
     }
     $committed = $true
-    Write-Host "`nDesign Engine is ready. Describe a UI to your agent to begin."
+    Write-Section 'Ready'
+    Write-Row "  $([char]0x2713) Installed 1 skill in $($entries.Count) location(s) ($scope)."
+    Write-Row '  Describe a UI to your agent to begin.'
+    Write-Row ''
+} catch {
+    Close-Screen
+    Write-Host "  ! $($_.Exception.Message)"
+    throw
 } finally {
+    Close-Screen
     foreach ($entry in $entries) {
         if (-not $committed) {
             if ($entry.Written) { Remove-InstallEntry $entry.Destination }

@@ -26,7 +26,98 @@ projects=(.claude/skills .agents/skills .agents/skills .agents/skills .agents/sk
 globals=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" "$HOME/.agents/skills" "$HOME/.cursor/skills" "$xdg/opencode/skills" "$HOME/.gemini/skills" "$HOME/.copilot/skills" "$HOME/.codeium/windsurf/skills" "$xdg/agents/skills")
 markers=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "${CODEX_HOME:-$HOME/.codex}" "$HOME/.cursor" "$xdg/opencode" "$HOME/.gemini" "$HOME/.copilot" "$HOME/.codeium/windsurf" '')
 
-fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
+# Terminal presentation follows Specwright's framed installer. Redirected output
+# stays plain; narrow terminals omit the frame so prompts never wrap its edges.
+framed=0
+width=76
+accent='' tint='' reset='' bold=''
+if [[ -t 1 && ${TERM:-dumb} != dumb && -z ${NO_COLOR:-} ]]; then
+    accent=$'\033[38;2;38;150;119m'
+    tint=$'\033[38;2;151;213;205m'
+    reset=$'\033[0m'
+    bold=$'\033[1m'
+fi
+border() {
+    local line
+    printf -v line '%*s' "$width" ''
+    printf '%s%s%s%s%s\n' "$accent" "$1" "${line// /─}" "$2" "$reset"
+}
+row() {
+    local text=${1:-} tone=${2:-} visible
+    # Selection styling must not count toward the frame's visible width.
+    visible=$(printf '%s' "$text" | sed $'s/\033\\[[0-9;]*m//g')
+    if [[ $framed == 1 ]]; then
+        if [[ ${#visible} -gt $width ]]; then text="${visible:0:$((width - 1))}…"; visible=$text; fi
+        printf '%s│%s%s%s%s%*s%s│%s\n' "$accent" "$reset" "$tone" "$text" "$reset" "$((width - ${#visible}))" '' "$accent" "$reset"
+    else
+        printf '%s%s%s\n' "$tone" "$text" "$reset"
+    fi
+}
+center() {
+    local text=$1 canvas=${2:-${#1}} padding
+    padding=$(((width - canvas) / 2))
+    if [[ $padding -lt 0 ]]; then padding=0; fi
+    printf -v text '%*s%s' "$padding" '' "$text"
+    row "$text" "$accent"
+}
+section() {
+    if [[ $framed == 1 ]]; then border '├' '┤'; fi
+    row ''; row "  $1"; row ''
+}
+close_screen() {
+    if [[ $framed == 1 ]]; then border '└' '┘'; framed=0; fi
+}
+open_screen() {
+    local columns=${COLUMNS:-80}
+    if [[ -t 1 && ${TERM:-dumb} != dumb && $columns -ge 78 ]]; then framed=1; border '┌' '┐'; fi
+    row ''
+    # Two tiles and the curved, overlapping right half of assets/logo.png.
+    center '████████  ██████▆▄' 20
+    center '████████  █████████▙' 20
+    center '████████  ██████████' 20
+    center '          ▄▄▄▄▄▄▄▄▄▄' 20
+    center '████████ ▟░░░░░░░░░░' 20
+    center '████████ ░░░░░░░░░░▛' 20
+    center '████████ ░░░░░░░░▛' 20
+    row ''
+    center 'D E S I G N  E N G I N E'
+    center 'I N S T A L L E R'
+    row ''; center "skills · $ref"; row ''
+}
+fail() { close_screen; printf '%s! %s%s\n' "$tint" "$*" "$reset" >&2; exit 1; }
+prompt() {
+    if [[ $framed == 1 ]]; then row "  ▶ $1"; fi
+    printf '%s  ▶ %s %s' "$accent" "$1" "$reset"
+    read -r answer </dev/tty || fail 'Input closed'
+}
+# Arrow keys or number keys move the selection; Enter confirms, q cancels.
+choose() {
+    local title=$1 pick=0 key tail i line
+    shift
+    local options=("$@")
+    row "  ▶ $title"
+    while :; do
+        line='  '
+        for i in "${!options[@]}"; do
+            if [[ $i == "$pick" ]]; then
+                if [[ -n $accent ]]; then line+="${accent}"$'\033[7m'"[ ${options[$i]} ]${reset}  "
+                else line+="[ > ${options[$i]} < ]  "; fi
+            else line+="[${options[$i]}]  "; fi
+        done
+        row "$line"
+        IFS= read -rsn1 key </dev/tty || fail 'Input closed'
+        case $key in
+            '') choice=$pick; return ;;
+            q|Q) row '  Setup canceled. Nothing was changed.'; close_screen; exit 0 ;;
+            $'\033')
+                tail=''
+                IFS= read -rsn2 -t 1 tail </dev/tty || true
+                case $tail in '[C'|'[B') pick=$(((pick + 1) % ${#options[@]})) ;; '[D'|'[A') pick=$(((pick + ${#options[@]} - 1) % ${#options[@]})) ;; esac ;;
+            [1-9]) if [[ $key -le ${#options[@]} ]]; then pick=$((key - 1)); fi ;;
+        esac
+        printf '\033[1A\r\033[2K'
+    done
+}
 help() {
     cat <<'EOF'
 Design Engine installer
@@ -95,7 +186,7 @@ done
 [[ -d $target ]] || fail "Project directory does not exist: $target"
 target=$(cd "$target" && pwd -P)
 
-printf '\n  DESIGN ENGINE INSTALLER\n\n'
+open_screen
 if [[ ${#agents[@]} == 0 ]]; then
     for i in "${!ids[@]}"; do
         if [[ -n ${markers[$i]} && ( -d ${markers[$i]} || -d $target/${projects[$i]%/skills} && ${projects[$i]} != .agents/skills ) ]]; then
@@ -106,18 +197,29 @@ if [[ ${#agents[@]} == 0 ]]; then
 fi
 # Read from the terminal so curl | bash can still offer interactive setup.
 if [[ $yes == 0 && -t 1 && -r /dev/tty ]]; then
+    section 'Make it yours'
+    row "  Project: $target"
+    row '  Arrow keys or numbers to move · Enter to pick · q to cancel'
     if [[ $scope_set == 0 ]]; then
-        printf 'Scope: [g]lobal or [p]roject? [g] '
-        read -r answer </dev/tty || fail 'Input closed'
-        case $answer in p|project) scope=project ;; g|global|'') ;; *) fail 'Invalid scope' ;; esac
+        choose 'Where should the skill go?' 'All projects' 'This project'
+        if [[ $choice == 1 ]]; then scope=project; fi
     fi
-    printf 'Agent ids [%s] (comma-separated; --list-agents shows paths): ' "${agents[*]}"
-    read -r answer </dev/tty || fail 'Input closed'
-    if [[ -n $answer ]]; then agents=(); add_agents "$answer"; fi
-    printf 'Install for %s (%s)? [Y/n] ' "${agents[*]}" "$scope"
-    read -r answer </dev/tty || fail 'Input closed'
-    case $answer in y|Y|yes|'') ;; *) printf 'Canceled.\n'; exit 0 ;; esac
+    row "  Selected agents: ${agents[*]}"
+    choose 'Which agents?' 'Use selected' 'Enter ids'
+    if [[ $choice == 1 ]]; then
+        row "  Available: ${ids[*]}"
+        prompt 'Agent ids (comma-separated):'
+        if [[ -n $answer ]]; then agents=(); add_agents "$answer"; fi
+    fi
+    choose 'Ready to install?' 'Install' 'Cancel'
+    if [[ $choice == 1 ]]; then row '  Setup canceled. Nothing was changed.'; exit 0; fi
+else
+    section 'Use your selected settings'
+    row '  · Running without prompts. Use --help for setup options.'
 fi
+row "  · Agents: ${agents[*]}"
+row "  · Scope: $scope"
+section 'Install Design Engine'
 
 cleanup() {
     local status=$? i
@@ -141,6 +243,8 @@ cleanup() {
         if [[ -n ${stages[$i]} ]]; then rm -rf -- "${stages[$i]}"; fi
     done
     if [[ -n $download ]]; then rm -rf -- "$download"; fi
+    if [[ $status != 0 ]]; then row '  ! Installation failed; previous copies restored where possible.'; fi
+    close_screen
     exit "$status"
 }
 trap cleanup EXIT
@@ -154,7 +258,7 @@ fi
 if [[ -z $root ]]; then
     download=$(mktemp -d "${TMPDIR:-/tmp}/design-engine-download.XXXXXXXX")
     url="https://github.com/$repo/archive/refs/$kind/$ref.tar.gz"
-    printf 'Downloading %s@%s...\n' "$repo" "$ref"
+    row "  ▶ Downloading $repo@$ref"
     if command -v curl >/dev/null 2>&1; then
         curl --fail --location --silent --show-error --connect-timeout 15 --max-time 120 "$url" -o "$download/source.tar.gz"
     elif command -v wget >/dev/null 2>&1; then
@@ -165,6 +269,9 @@ if [[ -z $root ]]; then
     mkdir "$download/source"
     tar -xzf "$download/source.tar.gz" -C "$download/source" --strip-components=1
     root=$download/source
+    row '  ✓ Downloaded and unpacked the source'
+else
+    row "  · Using the checkout at $root"
 fi
 source_path=$root/skills/design-engine
 [[ -f $source_path/SKILL.md ]] || fail 'Source has no skills/design-engine/SKILL.md'
@@ -199,7 +306,11 @@ for i in "${!destinations[@]}"; do
     fi
     mv -- "${stages[$i]}/skill" "$dest"
     written[$i]=1
-    printf 'Installed: %s\n' "$dest"
+    row "  ✓ Installed: $dest"
 done
 committed=1
-printf '\nDesign Engine is ready. Describe a UI to your agent to begin.\n'
+section 'Ready'
+row "  ✓ Installed 1 skill in ${#destinations[@]} location(s) ($scope)."
+row '  Describe a UI to your agent to begin.'
+row ''
+close_screen

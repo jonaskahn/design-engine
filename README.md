@@ -55,6 +55,8 @@ curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/instal
 irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
 ```
 
+Both installers use a Specwright-style terminal layout with a compact Design Engine logo, teal frame, section dividers, and installation status. In interactive terminals, use arrow keys or number keys to select options, Enter to confirm, and `q` to cancel. Narrow terminals omit the frame; redirected output and `NO_COLOR=1` output have no ANSI colors.
+
 The installers detect supported agents and offer scope and agent choices in an interactive terminal. The default is **global** (all projects), for all detected agents; if none are found, they use the universal skills folder. Without an interactive terminal, these defaults apply automatically. Supported ids: `claude-code`, `codex`, `cursor`, `opencode`, `gemini-cli`, `github-copilot`, `windsurf`, and `universal`. Use `--list-agents` / `-ListAgents` to see their project and global paths.
 
 Choose agents, install into a project, or pin a release:
