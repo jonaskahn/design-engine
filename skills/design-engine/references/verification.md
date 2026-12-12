@@ -24,6 +24,7 @@ Render and look at the result — screenshots, not just a passing build. Capture
 - 100% / 200% text (Dynamic Type accessibility size, Android font scale 2.0, Windows text scale);
 - compact / expanded (web 320 / 768 / 1280 px; mobile size classes; narrow / wide desktop windows);
 - RTL when localization is in scope;
+- text-spacing override (web, WCAG 1.4.12): inject line height 1.5, paragraph spacing 2× the font size, letter spacing 0.12em, and word spacing 0.16em with `!important` on every element, then check that nothing is clipped, overlapped, or lost, and no control label is cut off (the numbers are the standard's own);
 - Apple 27: glass slider fully clear and fully tinted, Reduce Transparency, Increase Contrast.
 
 Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi / Roborazzi, swift-snapshot-testing. In `fix-part` mode compare before/after to confirm nothing outside the scope changed.
@@ -63,6 +64,17 @@ When the project has a library (`design-library.md`):
 - no library file contains a raw token value that is missing from DESIGN.md or differs from it (search the library for hex values, px values, and font names, and compare them against the front matter);
 - each screen file's Components table matches the components the code actually renders, and each component's `Used in` list includes the screen;
 - pilot leftovers are resolved: the DESIGN.md status is no longer `draft`, and each preview of a confirmed screen is listed as `preview:` in its screen file. Delete previews only when the user asks.
+
+## 8. Rendered comfort measures
+
+The comfort rules (`comfort.md`) check numbers a stylesheet hides: computed padding, inherited line height, the gap between groups. On a web build, render the changed page at 1280 px and collect them:
+
+```text
+node <skill-dir>/scripts/measure.mjs http://localhost:3000/orders measures.json
+node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
+```
+
+`measure.mjs` needs Playwright, which the checks above already use; the scanner needs nothing. Run it once per changed page. The calibrating findings (`tight-padding`, `small-text`, `tight-leading`, `pure-black-white`, `group-gap`) are read against the screenshots from §3: a finding the capture contradicts is noted as a false positive for the evals, a real one is fixed or recorded as a deliberate exception. Native targets skip this step: their comfort comes from the platform's density settings, and the source rules cover what the scanner can see.
 
 ## Report
 

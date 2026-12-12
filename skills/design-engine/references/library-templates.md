@@ -84,7 +84,7 @@ name: layout
 Grid: <columns, gutters, max width, or the platform's adaptive layout>
 Spacing: <how {spacing.*} steps are used: inside components vs between groups vs between sections>
 Breakpoints / size classes: <values and what changes at each>
-Density: <comfortable / compact, and where each applies>
+Density: <compact | regular | comfortable, and where each applies; the project level is the `Density:` value on the Overview line>
 Archetype: <web layout archetype from `layouts/`, when one was chosen>
 ```
 

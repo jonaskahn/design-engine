@@ -1,0 +1,9 @@
+/* Comfort fixture: one finding per rule per file. Values sit on the DESIGN.md spacing scale (8, 16, 24). */
+.card-tight { padding: 8px 8px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
+.btn-ghost { padding: 8px 8px; }
+.prose p { font-size: 11px; line-height: 1.2; }
+.hero-copy { color: #000; background: #fff; }
+/* structural: separators between table rows are fine */
+tbody tr { border-bottom: 1px solid #ddd; }
+/* decorative: a rule under a site header is still the Hard tell */
+.site-header { border-bottom: 1px solid #ddd; }

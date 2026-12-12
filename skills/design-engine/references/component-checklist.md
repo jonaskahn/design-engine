@@ -16,6 +16,7 @@ Run for every component designed, built, or touched. A row that does not apply i
 - **Text:** survives 200% text scale / Dynamic Type accessibility sizes / Android font scale without clipping or overlap; long and localized strings (≈ 35% longer) wrap or truncate deliberately.
 - **Themes:** light, dark, high/increased contrast; on Apple 27 also Reduce Transparency and the glass slider extremes.
 - **Motion:** inherits the platform's native motion where the component has one; custom motion uses DESIGN.md or platform motion tokens; can be interrupted mid-animation; enter and exit are both defined (exit faster); no overshoot on opacity or color; a reduced-motion replacement that keeps the state change visible (`motion.md` §3).
+- **Comfort:** padding on every side, text size, and leading come from the project's tokens and fit its density level; text and background avoid the pure black and white extremes (`comfort.md`). The scanner's ◐ findings for the component are read and answered, or recorded as a deliberate exception.
 - **Icons:** from the project's one set at a size from its ramp; every optional icon is on the confirmed Icon Plan; an icon-only control has an accessible name and a tooltip on pointer platforms (`UX-F4`); a selected state changes fill or glyph, not only color (`iconography.md`).
 - **Direction:** mirrors correctly in RTL when localization is in scope, directional icons included and media icons not.
 - **Market:** dates, numbers, currency, names, and addresses follow the Market line's locale (`markets.md`).

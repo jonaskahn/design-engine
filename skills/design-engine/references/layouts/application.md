@@ -40,13 +40,13 @@ Read [index.md](index.md) first for the selection procedure.
 
 ### 7. Inbox / queue
 - **Use when:** work arrives and has to be cleared: approvals, moderation, support.
-- **Structure:** a prioritized queue with clear states, one-key actions (approve, reject, snooze), undo toast, a zero-state that celebrates done.
+- **Structure:** a prioritized queue with clear states, one-key actions (approve, reject, snooze), undo toast, a zero-state that says what is done and offers the next action, in a quiet tone (`copy.md`).
 - **Seen at:** Superhuman, Front, GitHub pull request review queues.
 - **Slop guard:** a decorative empty-state illustration standing in for a real next action.
 
 ### 8. Settings as a document
 - **Use when:** many settings across areas.
-- **Structure:** a left index plus one long scrolling page of grouped settings with anchored headings and search; instant save with per-field confirmation; no "Save" button lost at the bottom.
+- **Structure:** a left index plus one long scrolling page of grouped settings with anchored headings and search; a single toggle applies at once with a visible saved state, while grouped fields share one Save bar that stays in view and protects unsaved changes (`forms.md`).
 - **Seen at:** GitHub settings, macOS System Settings (web analogue), Vercel project settings.
 - **Slop guard:** every setting in its own bordered card.
 

@@ -80,7 +80,7 @@ The posture sets which of these the bundles may use (`direction.md` §1).
 - Compact and efficiency-first
 - Information-dense
 
-Reconcile organization and density when they conflict. A dense card grid and a very spacious presentation need an explicit priority.
+These map to the density levels in `comfort.md` §1: the first two to comfortable, "complete but clean" to regular, the last two to compact. A web product with no stated preference gets regular. Reconcile organization and density when they conflict. A dense card grid and a very spacious presentation need an explicit priority.
 
 ### Card usage
 

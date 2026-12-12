@@ -6,6 +6,7 @@
 //
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules]
+//                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //
 // Tiers: floor (SKILL.md hard floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -18,6 +19,8 @@
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - the icon set named on DESIGN.md's `Icon set:` line is a recorded choice (no `icon-reflex`)
 //   - `Text direction:` naming rtl in DESIGN.md turns on `rtl-physical`
+//   - `Density:` in DESIGN.md (compact | regular | comfortable, default regular) picks the COMFORT row below;
+//     --density overrides it for one run. --measures reads rendered values (references/verification.md §8).
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
@@ -81,6 +84,57 @@ function isPurple(c) {
 }
 const isCream = (c) => !c.oklch && c.l >= 0.9 && c.l < 0.985 && c.s >= 0.12 && c.h >= 25 && c.h <= 55;
 const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.35 && c.s <= 0.8 && c.h >= 5 && c.h <= 28;
+
+// ---------- comfort (the ONLY place comfort numbers live; references/comfort.md holds principles, no numbers) ----------
+// Starting values, tuned by the evals. pad = [vertical, horizontal] floors per component kind, in px.
+// body = size floor for running text; min = size floor for any text; leading = line-height ratio floor for
+// running text; group = how much larger the space between groups must be than the space inside one.
+const COMFORT = {
+  compact:     { body: 13, min: 11, leading: 1.35, group: 1.25, pad: { card: [12, 12], control: [4, 8],  cell: [6, 8],   chip: [2, 6] } },
+  regular:     { body: 14, min: 12, leading: 1.45, group: 1.5,  pad: { card: [16, 16], control: [6, 12], cell: [8, 12],  chip: [2, 8] } },
+  comfortable: { body: 15, min: 12, leading: 1.5,  group: 1.5,  pad: { card: [24, 24], control: [10, 16], cell: [12, 16], chip: [4, 10] } },
+};
+const LEVELS = Object.keys(COMFORT);
+const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800 };
+const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
+const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
+const PURE_BLACK = /^(?:#000(?:000)?|black|rgba?\(\s*0\s*[, ]\s*0\s*[, ]\s*0\s*(?:[,/]\s*1(?:\.0+)?\s*)?\))$/i;
+const PURE_WHITE = /^(?:#fff(?:fff)?|white|rgba?\(\s*255\s*[, ]\s*255\s*[, ]\s*255\s*(?:[,/]\s*1(?:\.0+)?\s*)?\))$/i;
+
+// [top, right, bottom, left] in px from a padding shorthand, or null when any part is not a plain length
+function boxSides(value) {
+  const parts = value.trim().replace(/\s*!important$/, '').split(/\s+/);
+  if (parts.length < 1 || parts.length > 4) return null;
+  const px = parts.map((p) => { if (/^0(?:\.0+)?$/.test(p)) return 0; const m = p.match(/^(\d*\.?\d+)(px|rem|em)$/); return m ? toPx(+m[1], m[2]) : null; });
+  if (px.some((v) => v === null)) return null;
+  const [a, b = a, c = a, d = b] = px;
+  return [a, b, c, d];
+}
+// Tailwind spacing token value in px: 4 -> 16, 0.5 -> 2, px -> 1, [12px] -> 12; null when unknown
+function twPx(v) { if (v === 'px') return 1; const m = v.match(/^\[(\d*\.?\d+)px\]$/); if (m) return +m[1]; return /^\d*\.?\d+$/.test(v) ? +v * 4 : null; }
+const TW_SIDE = { p: [0, 1, 2, 3], px: [1, 3], py: [0, 2], pt: [0], pr: [1], pb: [2], pl: [3], ps: [3], pe: [1] };
+const SIDE_NAME = ['top', 'right', 'bottom', 'left'];
+
+// returns the first side under its floor, as { side, got, floor }, or a lopsided card
+function paddingGap(kind, sides, lv, { fixedHeight = false } = {}) {
+  const [fv, fh] = lv.pad[kind];
+  for (let k = 0; k < 4; k++) {
+    if (sides[k] === null || sides[k] === undefined) continue;
+    const vertical = k === 0 || k === 2;
+    if (vertical && fixedHeight && kind === 'control') continue;
+    const floor = vertical ? fv : fh;
+    if (sides[k] < floor) return { side: SIDE_NAME[k], got: sides[k], floor, zero: sides[k] === 0 };
+  }
+  if (kind === 'card') {
+    for (const [a, b] of [[0, 2], [1, 3]]) {
+      if (sides[a] === null || sides[b] === null || sides[a] === undefined || sides[b] === undefined) continue;
+      const hi = Math.max(sides[a], sides[b]), lo = Math.min(sides[a], sides[b]);
+      if (hi > 0 && lo < hi / 2) return { side: `${SIDE_NAME[a]}/${SIDE_NAME[b]}`, got: lo, floor: hi / 2, lopsided: true };
+    }
+  }
+  return null;
+}
+const gapText = (g, lv, level) => g.lopsided ? `${g.side} ${g.got}px against ${g.floor * 2}px opposite · keep sides within half of each other` : `${g.side} ${g.got}px · expected ≥ ${g.floor}px at ${level}${g.zero ? ' · zero padding' : ''}`;
 
 // ---------- line rules ----------
 
@@ -169,6 +223,24 @@ function oneSidedBorders(line, ext) {
   return hits;
 }
 
+// A row separator in a table, list, or menu is structure, not decoration (anti-slop.md → Hard tell 1).
+const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
+const STRUCT_LIST = /<(?:ul|ol|table|tbody|menu|dl)\b|\brole=["'{]*(?:list|table|grid|listbox|menu|tree)/i;
+const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|item)(?=$|[\s,:.[>+~_-])|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
+function structuralContext(line, at) {
+  if (STRUCT_TAG.test(line)) return true;
+  if (/\bdivide-[xy]\b/.test(line) && STRUCT_LIST.test(line)) return true;
+  if (!at) return false;
+  // CSS: look back for the selector that opens the block this declaration sits in
+  for (let j = at.i; j >= Math.max(0, at.i - 12); j--) {
+    const l = at.lines[j];
+    if (j < at.i && /[}]/.test(l)) break;
+    const m = l.match(/^\s*([^{};]+)\{/);
+    if (m && !/^\s*@/.test(m[1])) return STRUCT_SEL.test(m[1]);
+  }
+  return false;
+}
+
 const LINE_RULES = [
   {
     id: 'one-sided-accent', tier: 'hard', scope: 'all',
@@ -177,8 +249,13 @@ const LINE_RULES = [
   },
   {
     id: 'one-sided-divider', tier: 'hard', scope: 'all',
-    hint: 'A 1px rule on one side. Separate with spacing, a tonal surface change, a full-border container, or the platform list component (its separators are system-drawn).',
-    test: (line, ext) => oneSidedBorders(line, ext).filter((h) => h.width === null || h.width <= 1).map(({ match }) => ({ match })),
+    hint: 'A decorative 1px rule on one side. Separate with spacing, a tonal surface change, a full-border container, or the platform list component. Separators between the rows of a table, list, or menu are structural and allowed.',
+    test: (line, ext, at) => {
+      const hits = oneSidedBorders(line, ext).filter((h) => h.width === null || h.width <= 1);
+      if (!hits.length) return [];
+      const structural = structuralContext(line, at);
+      return hits.filter((h) => !structural || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match)).map(({ match }) => ({ match }));
+    },
   },
   {
     id: 'emoji-icon', tier: 'hard', scope: 'all',
@@ -716,7 +793,7 @@ const FILE_RULES = [
   },
   {
     id: 'heading-depth', tier: 'soft', scope: 'web',
-    hint: 'Headings five or six levels deep (UX-S3). Keep content areas to three levels; style is not a heading level.',
+    hint: 'Headings more than three levels below the page title (h5, h6) (UX-S3). Keep content areas to h2–h4; style is not a heading level.',
     test: (lines) => {
       const i = lines.findIndex((l) => /<h[56]\b|^\s*#{5,6}\s/.test(l));
       return i >= 0 ? [{ line: i, match: lines[i].trim().slice(0, 40) }] : [];
@@ -724,7 +801,7 @@ const FILE_RULES = [
   },
   {
     id: 'measure', tier: 'cal', scope: 'web',
-    hint: 'Running text too wide or too narrow (UX-S7): aim for about 45–75 characters per line.',
+    hint: 'Running text too wide or too narrow (UX-S7): keep a measure a reader can follow (the MEASURE range in this script).',
     test: (lines, ext) => {
       const out = [];
       lines.forEach((l, i) => { const m = l.match(/(?:<p\b|<article\b|\bprose\b)[^>]*\b(max-w-(?:none|4xl|5xl|6xl|7xl|full|screen(?:-\w+)?))\b/); if (m) out.push({ line: i, match: m[1] }); });
@@ -733,10 +810,199 @@ const FILE_RULES = [
         for (const d of decls(b.body)) {
           if (d.prop !== 'max-width') continue;
           const ch = d.value.match(/^(\d+)ch/); const px = d.value.match(/^(\d+)px/);
-          if ((ch && (+ch[1] > 80 || +ch[1] < 40)) || (px && +px[1] > 800)) out.push({ line: b.line, match: `${b.selector.slice(0, 30)} { max-width: ${d.value} }` });
+          if ((ch && (+ch[1] > MEASURE.maxCh || +ch[1] < MEASURE.minCh)) || (px && +px[1] > MEASURE.maxPx)) out.push({ line: b.line, match: `${b.selector.slice(0, 30)} { max-width: ${d.value} }` });
         }
       }
       return out;
+    },
+  },
+  {
+    id: 'tight-padding', tier: 'cal', scope: 'all',
+    hint: 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (references/comfort.md).',
+    test: (lines, ext, ctx) => {
+      const lv = COMFORT[ctx.level];
+      const at = [];
+      const text = lines.join('\n');
+      if (WEB.has(ext)) {
+        const KIND = [
+          ['chip', /(?:^|[\s,.#>+~])[\w-]*(?:chip|badge|tag|pill)[\w-]*(?=$|[\s,:.[>+~])/i],
+          ['control', /(?:^|[\s,>+~])(?:button|input|select|textarea)(?=$|[\s,:.[>+~])|\.(?:btn|button|input|field-control|select)[\w-]*(?=$|[\s,:.[>+~])/i],
+          ['cell', /(?:^|[\s,>+~])(?:td|th)(?=$|[\s,:.[>+~])|\.(?:cell|table-cell)(?=$|[\s,:.[>+~])/i],
+          ['card', /\.[\w-]*(?:card|panel|dialog|modal|popover|sheet|callout|tile)[\w-]*/i],
+        ];
+        for (const b of cssBlocks(text, ext)) {
+          if (/::|@/.test(b.selector)) continue;
+          const kind = (KIND.find(([, re]) => re.test(b.selector)) || [])[0];
+          if (!kind) continue;
+          const ds = decls(b.body);
+          const hasBox = ds.some((d) => /^(?:background|background-color|box-shadow)$/.test(d.prop) && !NEUTRAL_VALUE.test(d.value)) || ds.some((d) => /^border(?:-width)?$/.test(d.prop) && !NEUTRAL_VALUE.test(d.value));
+          if ((kind === 'card' || kind === 'chip') && !hasBox) continue;
+          const sides = [null, null, null, null];
+          for (const d of ds) {
+            if (d.prop === 'padding') { const v = boxSides(d.value); if (v) v.forEach((n, k) => { sides[k] = n; }); }
+            else { const m = d.prop.match(/^padding-(top|right|bottom|left)$/); if (m) { const v = boxSides(d.value); if (v) sides[SIDE_NAME.indexOf(m[1])] = v[0]; } }
+          }
+          if (sides.every((n) => n === null)) continue;
+          const fixedHeight = ds.some((d) => /^(?:height|min-height|block-size|line-height)$/.test(d.prop));
+          const g = paddingGap(kind, sides, lv, { fixedHeight });
+          if (g) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} ${gapText(g, lv, ctx.level)}` });
+        }
+        lines.forEach((l, i) => {
+          if (!/\bclass(?:Name)?\s*=/.test(l)) return;
+          for (const m of l.matchAll(/<(button|input|select|textarea|td|th|div|section|article|li|span|a)\b[^>]*?\bclass(?:Name)?=["'{`]+([^"'`}]+)/g)) {
+            const [, tag, cls] = m;
+            const tokens = cls.split(/\s+/);
+            const has = (re) => tokens.some((t) => re.test(t));
+            let kind = null;
+            if (/^(?:button|input|select|textarea)$/.test(tag) || (tag === 'a' && has(/^(?:btn|button)(?:-[\w-]+)?$/))) kind = 'control';
+            else if (tag === 'td' || tag === 'th') kind = 'cell';
+            else if (has(/^(?:badge|chip|tag|pill)$/)) kind = 'chip';
+            else if (/^(?:div|section|article|li)$/.test(tag) && has(/^rounded(?:-[a-z0-9]+)?$/) && !has(/^rounded-full$/) && has(/^(?:border|shadow(?:-[\w[\]]+)?|bg-[\w[\]/#-]+)$/)) kind = 'card';
+            if (!kind) continue;
+            if (has(/^size-/) || (has(/^w-/) && has(/^h-/))) continue;
+            const sides = [null, null, null, null];
+            let any = false;
+            for (const key of ['p', 'px', 'py', 'pt', 'pr', 'pb', 'pl', 'ps', 'pe']) {
+              for (const t of tokens) {
+                const mm = t.match(new RegExp(`^${key}-(.+)$`));
+                if (!mm) continue;
+                const n = twPx(mm[1]);
+                if (n === null) continue;
+                any = true;
+                TW_SIDE[key].forEach((k) => { sides[k] = n; });
+              }
+            }
+            if (!any) continue;
+            const g = paddingGap(kind, sides, lv, { fixedHeight: has(/^h-/) });
+            if (g) at.push({ i, m: `<${tag}> ${gapText(g, lv, ctx.level)}` });
+          }
+        });
+      } else {
+        const numIn = (str) => { const m = str.match(/(\d*\.?\d+)/); return m ? +m[1] : null; };
+        lines.forEach((l, i) => {
+          let sides = null;
+          const near = (a, b) => lines.slice(Math.max(0, i + a), i + b + 1).join('\n');
+          if (ext === '.swift') {
+            const m = l.match(/\.padding\(\s*(?:\.(horizontal|vertical|all)\s*,\s*)?(\d*\.?\d+)\s*\)/);
+            if (!m || !/\.background\(/.test(near(0, 3)) || !/\.cornerRadius\(|\.clipShape\(|\.overlay\(/.test(near(0, 4))) return;
+            const n = +m[2];
+            sides = m[1] === 'horizontal' ? [null, n, null, n] : m[1] === 'vertical' ? [n, null, n, null] : [n, n, n, n];
+          } else if (ext === '.kt' || ext === '.kts') {
+            const m = l.match(/\.padding\(\s*(?:(all|horizontal|vertical)\s*=\s*)?(\d*\.?\d+)\.dp\s*(?:,\s*(?:(vertical|horizontal)\s*=\s*)?(\d*\.?\d+)\.dp)?\s*\)/);
+            if (!m || !/\b(?:Card|ElevatedCard|OutlinedCard|Surface)\s*\(/.test(near(-5, 0))) return;
+            const a = +m[2], b = m[4] ? +m[4] : null;
+            sides = m[1] === 'horizontal' || (b !== null && m[3] === 'vertical') ? [b, a, b, a] : m[1] === 'vertical' ? [a, null, a, null] : [a, a, a, a];
+          } else if (ext === '.dart') {
+            const all = l.match(/EdgeInsets\.all\(\s*(\d*\.?\d+)\s*\)/);
+            const sym = l.match(/EdgeInsets\.symmetric\(([^)]*)\)/);
+            if (!all && !sym) return;
+            if (!/\bdecoration\s*:\s*BoxDecoration|\bCard\s*\(/.test(near(-4, 4))) return;
+            if (all) sides = [+all[1], +all[1], +all[1], +all[1]];
+            else { const v = sym[1].match(/vertical\s*:\s*(\d*\.?\d+)/), h = sym[1].match(/horizontal\s*:\s*(\d*\.?\d+)/); sides = [v ? +v[1] : null, h ? +h[1] : null, v ? +v[1] : null, h ? +h[1] : null]; }
+          } else return;
+          const g = paddingGap('card', sides, lv);
+          if (g) at.push({ i, m: `card ${gapText(g, lv, ctx.level)}` });
+        });
+      }
+      at.sort((a, b) => a.i - b.i);
+      return at.length ? [{ line: at[0].i, match: `${at.length} tight (${at[0].m})` }] : [];
+    },
+  },
+  {
+    id: 'small-text', tier: 'cal', scope: 'web',
+    hint: 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception (references/comfort.md).',
+    test: (lines, ext, ctx) => {
+      const lv = COMFORT[ctx.level];
+      const at = [];
+      const text = lines.join('\n');
+      const BODYISH = /(?:^|[\s,>+~])(?:html|body|p|li|td|th|input|textarea|select|blockquote|dd)(?=$|[\s,:.[>+~])|\.(?:prose|content|body|body-text|text|article|lead|description)(?=$|[\s,:.[>+~])/i;
+      for (const b of cssBlocks(text, ext)) {
+        if (/::|@/.test(b.selector)) continue;
+        for (const d of decls(b.body)) {
+          if (d.prop !== 'font-size') continue;
+          const v = d.value.match(/^(\d*\.?\d+)(px|rem|em)\b/);
+          if (!v) continue;
+          const px = toPx(+v[1], v[2]);
+          if (px < lv.min) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { font-size: ${d.value} } · any text expected ≥ ${lv.min}px at ${ctx.level}` });
+          else if (BODYISH.test(b.selector) && px < lv.body) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { font-size: ${d.value} } · body text expected ≥ ${lv.body}px at ${ctx.level}` });
+        }
+      }
+      lines.forEach((l, i) => {
+        if (!/\bclass(?:Name)?\s*=/.test(l)) return;
+        for (const m of l.matchAll(/<(\w+)\b[^>]*?\bclass(?:Name)?=["'{`]+([^"'`}]+)/g)) {
+          const [, tag, cls] = m;
+          for (const t of cls.split(/\s+/)) {
+            const arb = t.match(/^text-\[(\d*\.?\d+)px\]$/);
+            const px = arb ? +arb[1] : TW_TEXT[t];
+            if (!px) continue;
+            if (px < lv.min) at.push({ i, m: `<${tag}> ${t} · any text expected ≥ ${lv.min}px at ${ctx.level}` });
+            else if (/^(?:p|li|td|th|input|textarea|select|blockquote|dd)$/.test(tag) && px < lv.body) at.push({ i, m: `<${tag}> ${t} · body text expected ≥ ${lv.body}px at ${ctx.level}` });
+          }
+        }
+      });
+      at.sort((a, b) => a.i - b.i);
+      return at.length ? [{ line: at[0].i, match: `${at.length} small (${at[0].m})` }] : [];
+    },
+  },
+  {
+    id: 'tight-leading', tier: 'cal', scope: 'web',
+    hint: 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text; headings may stay tighter (references/comfort.md).',
+    test: (lines, ext, ctx) => {
+      const lv = COMFORT[ctx.level];
+      const at = [];
+      const text = lines.join('\n');
+      const BODYISH = /(?:^|[\s,>+~])(?:html|body|p|li|td|dd|blockquote)(?=$|[\s,:.[>+~])|\.(?:prose|content|body|body-text|text|article|lead|description)(?=$|[\s,:.[>+~])/i;
+      for (const b of cssBlocks(text, ext)) {
+        if (/::|@/.test(b.selector) || !BODYISH.test(b.selector) || /(?:^|[\s,>+~])h[1-6](?=$|[\s,:.[>+~])/.test(b.selector)) continue;
+        const ds = decls(b.body);
+        const fs = ds.find((d) => d.prop === 'font-size');
+        const fsPx = fs && (fs.value.match(/^(\d*\.?\d+)(px|rem|em)\b/) ? toPx(+fs.value.match(/^(\d*\.?\d+)/)[1], fs.value.match(/(px|rem|em)\b/)[1]) : null);
+        for (const d of ds) {
+          if (d.prop !== 'line-height') continue;
+          let ratio = null;
+          if (/^\d*\.?\d+$/.test(d.value)) ratio = +d.value;
+          else if (/^\d*\.?\d+%$/.test(d.value)) ratio = parseFloat(d.value) / 100;
+          else { const v = d.value.match(/^(\d*\.?\d+)(px|rem|em)\b/); if (v && v[2] !== 'em' && fsPx) ratio = toPx(+v[1], v[2]) / fsPx; else if (v && v[2] === 'em') ratio = +v[1]; }
+          if (ratio !== null && ratio < lv.leading) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { line-height: ${d.value} } · ${ratio.toFixed(2)} < ${lv.leading} at ${ctx.level}` });
+        }
+      }
+      lines.forEach((l, i) => {
+        if (!/\bclass(?:Name)?\s*=/.test(l)) return;
+        for (const m of l.matchAll(/<(p|li|td|dd|blockquote)\b[^>]*?\bclass(?:Name)?=["'{`]+([^"'`}]+)/g)) {
+          for (const t of m[2].split(/\s+/)) {
+            const arb = t.match(/^leading-\[(\d*\.?\d+)\]$/);
+            const ratio = arb ? +arb[1] : TW_LEAD[t];
+            if (ratio && ratio < lv.leading) at.push({ i, m: `<${m[1]}> ${t} · ${ratio} < ${lv.leading} at ${ctx.level}` });
+          }
+        }
+      });
+      at.sort((a, b) => a.i - b.i);
+      return at.length ? [{ line: at[0].i, match: `${at.length} tight (${at[0].m})` }] : [];
+    },
+  },
+  {
+    id: 'pure-black-white', tier: 'cal', scope: 'web',
+    hint: 'Pure black text on pure white (or the reverse) glares over long reading (UX-S13). Use a near-black on a near-white, or the reverse in dark themes; check contrast still meets the target.',
+    test: (lines, ext) => {
+      const at = [];
+      const text = lines.join('\n');
+      for (const b of cssBlocks(text, ext)) {
+        const ds = decls(b.body);
+        const fg = ds.find((d) => d.prop === 'color');
+        const bg = ds.find((d) => d.prop === 'background' || d.prop === 'background-color');
+        if (!fg || !bg) continue;
+        const f = fg.value.replace(/\s*!important$/, ''), g = bg.value.replace(/\s*!important$/, '').split(/\s+/)[0];
+        if ((PURE_BLACK.test(f) && PURE_WHITE.test(g)) || (PURE_WHITE.test(f) && PURE_BLACK.test(g))) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { color: ${f}; background: ${g} }` });
+      }
+      lines.forEach((l, i) => {
+        if (!/\bclass(?:Name)?\s*=/.test(l)) return;
+        for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]+([^"'`}]+)/g)) {
+          const t = m[1].split(/\s+/);
+          if ((t.includes('text-black') && t.includes('bg-white')) || (t.includes('text-white') && t.includes('bg-black'))) at.push({ i, m: `${t.includes('text-black') ? 'text-black bg-white' : 'text-white bg-black'}` });
+        }
+      });
+      at.sort((a, b) => a.i - b.i);
+      return at.length ? [{ line: at[0].i, match: `${at.length} pairs (${at[0].m})` }] : [];
     },
   },
   {
@@ -765,12 +1031,14 @@ function readLedger(path) {
   const waivers = [];
   const fonts = new Set();
   const spacing = new Set();
-  if (!path) return { waivers, fonts, spacing, iconSet: null, rtl: false };
+  if (!path) return { waivers, fonts, spacing, iconSet: null, rtl: false, level: null };
   const text = readFileSync(path, 'utf8');
   const iconLine = text.match(/Icon set:\s*\**\s*([^·\n]+)/i);
   const dirLine = text.match(/Text direction:\s*\**\s*([^·\n]+)/i);
   const iconSet = iconLine ? iconLine[1].trim().toLowerCase() : null;
   const rtl = dirLine ? /\brtl\b/i.test(dirLine[1]) : false;
+  const densLine = text.match(/(?:^|[·|\s])Density:\s*\**\s*(compact|regular|comfortable)\b/im);
+  const level = densLine ? densLine[1].toLowerCase() : null;
   const fm = text.match(/^---\n([\s\S]*?)\n---/);
   if (fm) {
     for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
@@ -787,7 +1055,7 @@ function readLedger(path) {
     const m = raw.match(/^\s*[-*]\s*`([a-z0-9-]+)`(?:\s*:\s*([^—–]+?))?\s*(?:[—–]\s*(.*))?$/);
     if (m) waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason: (m[3] || '').trim() });
   }
-  return { waivers, fonts, spacing, iconSet, rtl };
+  return { waivers, fonts, spacing, iconSet, rtl, level };
 }
 
 // ---------- icon sets (project-level) ----------
@@ -854,19 +1122,22 @@ function inlineWaiver(lines, i, id) {
 
 function main() {
   const args = process.argv.slice(2);
-  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false };
+  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--design') opt.design = args[++i];
     else if (a === '--json') opt.json = true;
     else if (a === '--max-soft') opt.maxSoft = Number(args[++i]);
     else if (a === '--rules') opt.rules = true;
+    else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
+    else if (a === '--measures') opt.measures = args[++i];
     else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 25).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.rules) {
     const rank = { floor: 0, hard: 1, soft: 2, cal: 3 };
     for (const r of [...LINE_RULES, ...FILE_RULES].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i).sort((a, b) => rank[a.tier] - rank[b.tier])) console.log(`${r.tier.padEnd(5)}  ${r.id.padEnd(26)} ${r.hint}`);
+    console.log(`${'cal'.padEnd(5)}  ${'group-gap'.padEnd(26)} Space between groups is not clearly larger than space inside a group. Needs --measures (rendered page).`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`Icon set:\` record in DESIGN.md.`);
@@ -875,8 +1146,10 @@ function main() {
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing, iconSet, rtl } = readLedger(designPath);
-  const ctx = { spacing, rtl };
+  const { waivers, fonts, spacing, iconSet, rtl, level: designLevel } = readLedger(designPath);
+  if (opt.density && !LEVELS.includes(opt.density)) { console.error(`--density must be one of: ${LEVELS.join(', ')}`); return 2; }
+  const level = opt.density || designLevel || 'regular';
+  const ctx = { spacing, rtl, level };
   const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
@@ -896,7 +1169,7 @@ function main() {
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
         if (!inScope(rule, isWeb)) continue;
-        for (const hit of rule.test(line, ext)) push(rule, i, hit);
+        for (const hit of rule.test(line, ext, { lines, i })) push(rule, i, hit);
       }
       for (const c of colorsIn(line)) {
         if (isCream(c)) creams.push(`${rel}:${i + 1} ${c.raw}`);
@@ -908,6 +1181,30 @@ function main() {
       for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
     }
     if (isWeb) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
+  }
+
+  if (opt.measures) {
+    let m;
+    try { m = JSON.parse(readFileSync(opt.measures, 'utf8')); } catch (e) { console.error(`--measures: cannot read ${opt.measures}: ${e.message}`); return 2; }
+    const lv = COMFORT[level];
+    const px = (v) => (typeof v === 'number' ? v : null);
+    for (const it of Array.isArray(m) ? m : m.items || []) {
+      const where = it.where || '(rendered)';
+      const name = it.el || it.kind;
+      const add = (id, hint, match) => findings.push({ tier: 'cal', id, file: where, line: 1, match, value: null, hint, lines: null, idx: -1 });
+      if (lv.pad[it.kind] && Array.isArray(it.padding)) {
+        const g = paddingGap(it.kind, it.padding.map(px), lv, { fixedHeight: !!it.fixedHeight });
+        if (g) add('tight-padding', 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (references/comfort.md).', `rendered ${name} ${gapText(g, lv, level)}`);
+      }
+      if (it.kind === 'text') {
+        const fs = px(it.fontSize), lh = px(it.lineHeight);
+        if (fs !== null && fs < lv.min) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · any text expected ≥ ${lv.min}px at ${level}`);
+        else if (fs !== null && it.body && fs < lv.body) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · body text expected ≥ ${lv.body}px at ${level}`);
+        if (it.body && fs && lh && lh / fs < lv.leading) add('tight-leading', 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text.', `rendered ${name} ${(lh / fs).toFixed(2)} < ${lv.leading} at ${level}`);
+        if (it.color && it.background && ((PURE_BLACK.test(it.color) && PURE_WHITE.test(it.background)) || (PURE_WHITE.test(it.color) && PURE_BLACK.test(it.background)))) add('pure-black-white', 'Pure black text on pure white (or the reverse) glares over long reading (UX-S13). Use a near-black on a near-white.', `rendered ${name} ${it.color} on ${it.background}`);
+      }
+      if (it.kind === 'group' && px(it.within) !== null && px(it.between) !== null && it.within > 0 && it.between < it.within * lv.group) add('group-gap', 'Space between groups is not clearly larger than space inside a group (UX-S6, UX-S13). Raise the between-group space or lower the in-group space, from the spacing scale.', `rendered ${name} between ${it.between}px vs within ${it.within}px · expected ≥ ${(it.within * lv.group).toFixed(0)}px at ${level}`);
+    }
   }
 
   if (creams.length && terras.length) {
@@ -951,9 +1248,9 @@ function main() {
   for (const [file, ids] of byFile) if (ids.size >= 3) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, level, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
-    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'}`);
+    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level}${opt.measures ? ' · measures' : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
     for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();

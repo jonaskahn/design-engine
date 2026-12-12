@@ -3,7 +3,7 @@ name: design-engine
 description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction, native-first motion, a reusable prompt, and a design library (DESIGN.md plus per-foundation, component, and screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3, GNOME libadwaita, KDE Kirigami) in any language. Reuses an existing design first, never assumes intent, reads the market and current trends, remembers taste across projects, settles a new look in one direction pick, confirms it through pilot screens, and checks every result with a scanner, screenshot tests, and isolated anti-slop, UX, and context-alignment reviewers grounded in the usability canon. Use when the user asks how a UI should look, behave, animate, or be structured; wants to build, fix, restyle, clone, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.7.0"
+  version: "2.7.1"
 ---
 
 # Design Engine
@@ -16,7 +16,7 @@ Every rule in the references is a default with a reason. When the user, a locked
 
 **Hard floors.** No instruction lowers these: the accessibility floor in Baselines, protected assets (logos, proprietary fonts, copy, imagery) never copied, nothing invented as fact, and no false persuasion (fake countdowns, invented scarcity or activity, costs revealed late, pre-checked consent, disguised ads: `ux-principles.md` UX-F3). A user request that would break a floor gets the closest compliant version plus one line on why.
 
-**Precedence** for everything else: explicit user instruction > locked design > platform profile > chosen reference > catalog default. The user's memory (`~/.design-engine`, [references/user-store.md](references/user-store.md)) is not a level in this chain: it sets which option is **Recommended**, only among options the chain allows, and never lifts a floor or a Hard rule. An explicit override is applied and its cost stated once. A request that only implies a conflict becomes one question. A Soft rule (an anti-slop tell or a `UX-S*` rule) lifts only when a higher level chose it or the brief records a reason; a Hard rule (one-sided borders, emoji icons, invented proof, and the rest in `anti-slop.md` → Tiers, plus the `UX-H*` rules) lifts only on an explicit user instruction.
+**Precedence** is one ladder, highest first: the hard floors above (nothing lifts them) > Hard rules (lifted only by an explicit user instruction that names the pattern; a ledger entry, a reference, or a reason in the brief never lifts one) > explicit user instruction > locked design > platform profile > chosen reference > catalog default, Soft rules included. The user's memory (`~/.design-engine`, [references/user-store.md](references/user-store.md)) is not a level in this chain: it sets which option is **Recommended**, only among options the chain allows, and never lifts a floor or a Hard rule. An explicit override is applied and its cost stated once. A request that only implies a conflict becomes one question. A Soft rule (an anti-slop tell or a `UX-S*` rule) lifts when a level above it chose otherwise or the brief records a reason tied to the subject. The Hard rules are the Hard tells in `anti-slop.md` → Tiers plus the `UX-H*` rules.
 
 ## Questions
 
@@ -30,7 +30,7 @@ Nothing is built on a guess. Every decision is one of two kinds:
 **Every option set carries a recommendation.** Whenever the skill proposes options (intent, scope, references, layouts, palettes, pilot directions, next screen, a fix's boundary), it marks one as **Recommended** with a one-line reason tied to this app's context, never "it depends". The user can accept it with one word; it is a default to take or reject, never a pick made for them. A yes/no question names the recommended answer too.
 
 - Ask only what changes the result. Never run a fixed questionnaire, and never ask what the request, an attachment, the codebase, the locked design, or the platform profile already answers.
-- Batch: one routing question at most (intent, top tasks, mode, platform, branch together, plus posture when the core branch doesn't settle it), then 3–6 related decisions per interview turn.
+- Batch: one routing question at most. It carries intent, top tasks, mode, platform, and branch, plus posture when the core branch doesn't settle it, the market when signals conflict, and the archetype shortlist (2–4 options, one Recommended) on a web core with open page structure. It holds at most four of these decisions, most consequential first. Anything beyond four is stated as a `[default]` and stays open to correction. Then 3–6 related decisions per interview turn. Decisions that only shape one design (hero format, navigation style, density level) are bundle details or craft defaults, never extra turns.
 - Every open intent decision is settled before the pilot or any build starts.
 - **Unattended** (scheduled run, or no answer coming): nothing is built on an open decision. Run detection, prepare the options for every open decision with their previews (direction bundles and their sample pages per `direction.md`, or palette samples per `palette.md` §3 when color is the only open slot), deliver them in one response as the questions to answer, and stop. Optional icons are such a decision: build with the already-approved icons only and deliver the Icon Plan as an open question (`iconography.md` §9). Work whose decisions are all settled (a confirmed library, a fully specified `fix-part`) continues, with the craft defaults it applied listed in Build Notes.
 
@@ -78,7 +78,7 @@ A new design reaches its pilot in three question turns at most: the routing ques
 
 1. **Retain** every decision already in the request. When the intent is unclear (which screens, which features, which tasks matter most), offer options per [Questions](#questions) in the routing question.
 2. **Detect** per Step 0. A confirmed library or a found design is *locked*: extend it, never replace it. Load only the library files the task needs (`design-library.md` §2). A confirmed library already answers steps 4–6, so skip them unless the redesign overlay reopens a slot.
-3. **Route** to one core (Composition rule) plus the Step 0 profiles. Collect only the missing *Required context*. On a web core with open page structure, read [references/layouts/index.md](references/layouts/index.md) and the branch layout file, and pick one archetype by its procedure.
+3. **Route** to one core (Composition rule) plus the Step 0 profiles. Collect only the missing *Required context*. On a web core with open page structure, read [references/layouts/index.md](references/layouts/index.md) and the branch layout file, and pick one archetype by its procedure (the shortlist rides in the routing question, so it costs no turn).
 4. **Ground and brief stub.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then write the brief stub per [references/anti-slop.md](references/anti-slop.md) → Brief stub: the job, the top tasks, the posture, the skeleton conventions kept ([references/ux-principles.md](references/ux-principles.md) §5), the market ([references/markets.md](references/markets.md) §2), the rejected defaults with the next default each slides to, and 2–3 readings of the subject's world. Then run the trend check per [references/trends.md](references/trends.md): with no style given it grounds the bundles, with a named style it finds that style's current form, and whatever is becoming the default look joins the Rejected line. Every option offered from here on is checked against the stub. It is a statement, not a question. On a confirmed library, the ledger is the stub and no trend check runs.
 5. **Direction pick** per [references/direction.md](references/direction.md), in one question turn: list the open visual slots (reference, palette, type, shape and density, character), build three bundles from the stub's readings (on the web each names its icon set, `iconography.md` §2; the user's memory sets which bundle is Recommended), pre-check each against the stub, show each as a card and a sample page, and ask for a pick, a mix, or two to see as pilots. Theme strategy and the remaining intent decisions ride in the same turn. When no slot is open, skip this step. When only one is open, the bundles are that slot's options.
 6. **Lock in** the pick per `direction.md` §4: the reference's lock-in procedure (`references/brands/<slug>.md`, `design-references.md`), the palette per [references/palette.md](references/palette.md) §3–4, and type, shape, and density as `[user]` decisions.
@@ -126,7 +126,7 @@ Guards:
 
 ### Composition rule
 
-One core, one profile per target, and at most one of: a variant (with its host core) or the redesign overlay. Workflow files (design library, direction pick, intake, motion, iconography, trends, markets and their notes, user store, anti-slop, UX principles, forms, slop gate, review agents, copy, output contract, checklists, modes) are always available and don't count. When a request spans two cores, use the one governing the designed surface, say so, and borrow only the other core's *Required context*, never its catalog. An unclear branch goes into the routing question.
+One core, one profile per target, and at most one of: a variant (with its host core) or the redesign overlay. Workflow files (design library, direction pick, intake, motion, comfort, iconography, trends, markets and their notes, user store, anti-slop, UX principles, forms, slop gate, review agents, copy, output contract, checklists, modes) are always available and don't count. When a request spans two cores, use the one governing the designed surface, say so, and borrow only the other core's *Required context*, never its catalog. An unclear branch goes into the routing question.
 
 ## Interview behavior
 
@@ -143,7 +143,7 @@ Defaults on every result, not interview questions (except the gated topics in `s
 - color contrast that meets the accessibility target (WCAG 2.2 AA by default) and non-color status cues, in every shipped theme;
 - visible focus and keyboard access for interactive controls, and an accessible name on every control, icon-only ones included (UX-F4);
 - the platform's accessibility settings honored: text scaling / Dynamic Type, reduced motion (replaced by a calmer equivalent per `motion.md`), reduced transparency, increased or high contrast;
-- minimum target size: 24 CSS px web, 44 pt Apple touch, 48 dp Android, platform control sizes on desktop (UX-F1);
+- minimum target size: 24 CSS px on the web, and the touch size on a coarse pointer (`@media (pointer: coarse)`); 44 pt Apple touch, 48 dp Android, platform control sizes on desktop (UX-F1);
 - a market's legal accessibility floor applied when it sits above WCAG 2.2 AA (`markets.md` §2);
 - color never the only carrier of state or meaning (UX-F2);
 - no flashing above three per second, no scroll-jacking, nothing moving inside text being read.
@@ -154,6 +154,7 @@ Defaults on every result, not interview questions (except the gated topics in `s
 - realistic states where relevant: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (UX-S10);
 - feedback within the response-time limits, undo or a named confirmation for destructive actions, and work never lost (UX-H6–H8);
 - native-first motion fitted to the screen (`motion.md`);
+- comfortable space, text, and contrast for the project's density level, checked by the scanner after the build (`comfort.md`);
 - icons only where they earn their place, from one set, with every optional placement confirmed (`iconography.md`).
 
 ## Privacy and accuracy

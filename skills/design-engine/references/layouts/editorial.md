@@ -16,7 +16,7 @@ Read [index.md](index.md) first for the selection procedure.
 
 ### 3. Long-form essay
 - **Use when:** single-author writing meant to be read start to finish.
-- **Structure:** one column at 60–75ch, generous leading, footnotes or sidenotes in the margin on wide screens, a progress cue only if the piece is long.
+- **Structure:** one column at a real measure (`UX-S7`), generous leading, footnotes or sidenotes in the margin on wide screens, a progress cue only if the piece is long.
 - **Seen at:** gwern.net (sidenotes), Stripe Press, Craig Mod's essays.
 - **Slop guard:** the italic-serif-word headline and decorative drop caps by reflex.
 

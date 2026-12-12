@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.7.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.7.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -59,14 +59,14 @@ Choose agents, install into a project, or pin a release:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --agent claude-code,cursor --project --yes
-curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --version 2.7.0 --yes
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --version 2.7.1 --yes
 ```
 
 PowerShell arguments use a script block:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Agent claude-code,cursor -Project -Yes
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 2.7.0 -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 2.7.1 -Yes
 ```
 
 ### Skills CLI
@@ -131,6 +131,7 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 - Makes it usable, not just distinctive: a conventional skeleton (navigation, forms, dialogs, undo, settings follow the platform) with a specific skin. Rules distilled from Krug, Nielsen, Norman, Shneiderman, Tognazzini, Laws of UX, Refactoring UI, Wroblewski, and Brignull: the trunk test, a self-evident primary path, obvious clickability, visible labels, errors that say how to fix them, feedback within 0.1 s / 1 s / 10 s, undo or a named confirmation for deletes, and every state designed. False persuasion (fake countdowns, invented scarcity, pre-checked consent, late costs) never ships, even on request.
 - Fights AI slop as a loop, not a list: a brief with one signature from your product and the defaults it rejects, a plan check, then a gate on what was actually rendered (a zero-dependency scanner, screenshot tests, and three isolated reviewers: anti-slop, UX lens, and context alignment with your existing app). Results go into an anti-slop ledger in `DESIGN.md` that later sessions follow. Hard tells, such as one-sided borders, emoji icons, and invented proof, never ship unless you ask for them. Soft ones, such as purple gradients, cream and clay, and reflex fonts, stay only when you or your design chose them.
 - Reads the target market: script and line height, density, what colors mean there (red is up in Chinese, Japanese, and Korean markets), local sign-in and payment, formats, and the legal floor. Starter notes ship for Japan, China, South Korea, Germany, and the UK; any other market is researched when needed. A place named as a mood never turns into national symbols as decoration.
+- Easy on the eyes: three density levels (compact, regular, comfortable; regular is the web default), space inside components, readable text size and leading, and no pure black on pure white. The scanner measures the built result against the project's level, in the source and in the rendered page, so the rules carry no hard numbers.
 - Icons only where they earn their place, from one set matched to the type, with names on every icon-only control and labels on navigation.
 - After a build, checks every component (states, tokens, themes, motion, semantics, keyboard) and every page (accessibility tools, screenshot matrix, motion, a failure walk through errors, deletes, and back navigation). Anything that needs a device or a person is reported, and work that ships to real people gets a recommendation for a three-user think-aloud test.
 
@@ -179,6 +180,8 @@ The scanner runs on its own too, no install needed:
 node skills/design-engine/scripts/slop-scan.mjs src/          # report
 node skills/design-engine/scripts/slop-scan.mjs src/ --json   # for CI; exits 1 on a floor or Hard finding
 node skills/design-engine/scripts/slop-scan.mjs --rules        # every rule, by tier
+node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json   # rendered values (Playwright)
+node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json       # comfort rules on the rendered page
 ```
 
 It also checks icons (icon-only controls with no name, two icon sets in one project, unlabeled tab and navigation bars, Lucide by reflex) and, when `DESIGN.md` says `Text direction: ltr + rtl`, physical left/right properties.
@@ -204,7 +207,7 @@ Library files reference tokens and never redefine them. A later session opens `D
 ```text
 skills/design-engine/
 ├── SKILL.md          entry: modes, platforms, workflow, routing
-├── scripts/          slop-scan.mjs (zero-dependency tell and UX-rule scanner)
+├── scripts/          slop-scan.mjs (zero-dependency tell and UX-rule scanner), measure.mjs (rendered values for it, needs Playwright)
 └── references/       loaded on demand
     ├── modes/        fix-part, clone
     ├── platforms/    web, ios-ipados, android-m3e, macos, windows-winui, gnome-adwaita, kde-kirigami, cross-platform
@@ -214,7 +217,7 @@ skills/design-engine/
     ├── variants/     event, donation, booking, onboarding, community
     ├── design-library.md · library-templates.md
     ├── direction.md · palette.md · motion.md · anti-slop.md · slop-gate.md · copy.md · shared-intake.md
-    ├── iconography.md · trends.md · markets.md · user-store.md
+    ├── comfort.md · iconography.md · trends.md · markets.md · user-store.md
     ├── ux-principles.md · review-agents.md · forms.md
     ├── existing-design.md · design-references.md · output-contract.md
     ├── component-checklist.md · verification.md · design-md-template.md
