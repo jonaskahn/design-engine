@@ -80,8 +80,8 @@ body { font-family: -apple-system, system-ui, "SF Pro Text", sans-serif; font-si
 .side-item .n { margin-left: auto; color: var(--muted); font-size: 15px; letter-spacing: -.24px; }
 .side-item.sel { background: var(--paper-2); font-weight: 600; }
 .side-cap { padding: var(--sp-4) var(--sp-3) var(--sp-2); color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 600; }
-.brand { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-1) var(--sp-3) var(--sp-3); }
-.brand .word { font: 800 26px/26px var(--stencil); letter-spacing: .1em; }
+.brand { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-2) var(--sp-3); min-width: 0; }
+.brand .word { font: 800 22px/26px var(--stencil); letter-spacing: .06em; white-space: nowrap; }
 .shed-now { margin-top: auto; display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3); border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); }
 .shed-now svg { color: var(--green); }
 .col-list { display: flex; flex-direction: column; overflow: hidden; }
