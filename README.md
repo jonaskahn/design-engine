@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.5.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.5.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -79,13 +79,15 @@ Cover four things. Anything missing is asked in one batch. It never guesses what
 
 ### New designs: pilot first
 
-With no existing design, it builds one or two pilot screens before writing anything down. When two directions fit, it asks whether you want to see both side by side or go with its recommendation. These are real code when you asked for a build, or an HTML preview when the request was design-only. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
+With no existing design, you reach a pilot in three questions at most: what to build, which direction, and whether the pilot is right. The direction is one pick between three bundles. Each bundle is a coherent look (reference lesson, palette, type, shape, density) grown from a different reading of your product's world, and each comes as a small sample page. Pick one, mix them, or pick two to see both as pilots.
+
+The pilot is one or two screens, built before anything is written down. They are real code when you asked for a build, or an HTML preview when the request was design-only. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
 
 ### What it asks
 
-- **Palette.** If one exists, it's locked. If not, or when you ask to change it, you get 3–5 options fitted to your app: adapted from real products with the same logic, plus built-in ones. Each comes as a swatch strip and a small sample page, and you pick or mix.
-- **Reference.** 2–3 design languages from the 45 built in. On native targets the platform's own system is the default.
-- **Theme, layout, density, type.** Only what your request leaves open and what changes the result.
+- **Direction.** Three bundles for whatever your request and code leave open. Palettes are adapted from real products with the same logic, or built in; references come from the 45 built-in design languages; on native targets the platform's own system is the default. Anything already in your code stays fixed across all three.
+- **Palette change.** On an existing design, 3–5 options fitted to your app, each as a swatch strip and a small sample page. Pick or mix.
+- **Theme and the rest.** Asked in the same turn as the direction, and only what changes the result.
 
 Accessibility target, localization/RTL, and platform deviation come up only when your request signals them.
 

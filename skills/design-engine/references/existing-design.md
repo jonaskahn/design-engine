@@ -42,4 +42,4 @@ Record each value with its source `file:line` (or URL, or attachment name). When
 
 ## Partial designs
 
-When only some slots exist (a palette without type, for example), lock what exists and offer references for the open slots only, compatible with the locked values — `SKILL.md` step 4. The handoff's DESIGN.md section is then a merged update: see `design-md-template.md`.
+When only some slots exist (a palette without type, for example), lock what exists and run the direction pick for the open slots only, compatible with the locked values (`SKILL.md` step 5, `direction.md`). The handoff's DESIGN.md section is then a merged update: see `design-md-template.md`.

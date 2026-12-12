@@ -1,0 +1,87 @@
+# Direction Pick
+
+One question turn settles every open visual slot of a new design together. It replaces what used to be separate turns: a reference offer, palette options, the theme question, the visual half of the interview, and the "two directions?" question before the pilot.
+
+A **bundle** is one coherent answer to all of the open slots at once: a reference lesson, a palette, a type pairing, shape and density, and a signature idea, all grounded in one reading of the subject's world. The user judges bundles by looking at them, not by reading a list of separate choices.
+
+## When
+
+- `build-new` on a **new design**, a **pilot pending** whose direction was never picked, or a redesign whose overlay reopens the visual system (`SKILL.md` step 5).
+- A **code-only** or partial design with open slots: the bundles vary only those slots.
+- Never on a **confirmed library**, in `fix-part`, or in `continue`. A color change on an existing design runs `palette.md` §5.
+
+**One open slot.** When only one slot is open, the bundles are simply that slot's options: palette options per `palette.md` §2–3 when only color is open (3–5 of them), or references per `design-references.md` when only the reference is open. Everything else here still holds: one turn, sample pages, a recommendation, mixing.
+
+**Native targets.** The platform's own system is fixed and **Recommended** (`design-references.md`). Bundles vary only the brand layer (accent, type for brand moments, illustration, density where the platform allows it), and bundle 1 is the platform system with a brand accent.
+
+## 1. List the open slots
+
+| slot | where its options come from |
+|---|---|
+| reference | `design-references.md`, offered as the lesson it teaches; "custom" is valid |
+| palette | `palette.md` §2: one complete role set per bundle |
+| type | pairing and voice (`shared-intake.md` → Typography); faces by role, licensing per `design-references.md` → Lock-in |
+| shape and density | radius scale, density, card usage (`shared-intake.md` → Composition) |
+| composition character | `shared-intake.md` → Composition → Character |
+
+State every locked slot once ("type locked from `src/styles/fonts.css:4`"). A locked value is identical in every bundle.
+
+**Not a bundle axis:**
+- **Theme strategy.** It depends on the audience, not on the look, so it is asked once in the same turn (§3). Each sample page shows both themes when both could ship.
+- **Layout archetype.** It is picked in step 3 and shared by all bundles. Each bundle may bend it differently (`layouts/index.md` → Bend it).
+- **Content and scope.** Settled before this turn by the routing question (`SKILL.md` → Questions).
+
+## 2. Build three bundles
+
+Start from the brief stub (`anti-slop.md` → Brief stub). Each of its readings becomes one bundle.
+
+Each bundle has:
+
+- **Name**: its reading of the subject's world ("the chart table", "the harbour signal board", "the logbook"), never a style label like "editorial" or "brutalist";
+- **Lesson**: the reference and what it teaches ("Carbon: density and grid discipline"), the platform system, or custom;
+- **Palette**: built per `palette.md` §2, with its source named (a URL, or the hue origin);
+- **Type**: faces by role, with the voice's visible consequence (x-height, contrast, weight range);
+- **Shape and density**: radius scale, spacing rhythm, card usage;
+- **Signature idea**: one line saying how this bundle would show the reading in the first viewport.
+
+**Diversity.** Bundles differ on at least two of these: hue family or neutral temperature, type voice, density and shape. Three shades of one idea is not a choice. At most one bundle sits close to the category's convention, and it is labeled "closest to the category".
+
+**Pre-check before offering.** Run a light plan check (`anti-slop.md` → The plan check) on each bundle:
+- no Hard tell;
+- none of the stub's rejected defaults, and none of the next defaults they slide to;
+- at most 2 soft tells, each with a reason from the stub;
+- no two traits from one wave, and no two bundles from the same wave.
+
+A bundle that fails is replaced before it is offered. The user is never offered slop to choose from.
+
+## 3. Show and ask, in one response
+
+1. **Bundle cards.** Per bundle: name, lesson, palette quick-pick strip with contrast pass or fail (`palette.md` §3 item 1), type pair, shape and density, signature idea. One bundle is marked **Recommended**, with a reason tied to this app's audience and content.
+2. **Sample pages.** One small self-contained HTML page per bundle, filled with this app's own content. It holds what the palette sample page holds (`palette.md` §3 item 2), plus a headline and a body paragraph in the bundle's type, the shape scale on a card and a control, a few real rows at the bundle's density, and a light/dark toggle. Run `scripts/slop-scan.mjs` on the pages before showing them; a Hard tell is fixed first. Save to `docs/designs/previews/direction-<n>.html` when files are writable (deleted after the pick unless the user wants to keep them), otherwise deliver them as files or artifacts. Add side-by-side screenshots when tools allow.
+3. **One question.** Pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only when two bundles are real alternatives. The Recommended path is one bundle unless the context truly splits.
+4. **In the same turn**, the decisions the bundles don't carry, 3–6 at most, each with a **Recommended** answer:
+   - theme strategy, when open (`shared-intake.md` → Theme strategy);
+   - remaining intent decisions from `shared-intake.md`: imagery and which assets exist, device priority, and the gated topics when signaled.
+
+   A question that only matters for one bundle is asked as a conditional line ("if you pick 2: serif display, or keep it for headlines only?"), so the pick never needs a turn of its own. Craft defaults are never asked (`SKILL.md` → Questions).
+
+Accept numbers, labels, or free text. A mix is re-checked before it locks: contrast per `palette.md` §3, a type pairing that still holds together, and no soft-tell stack. When a mix fails, say so in one line and give the closest passing mix.
+
+## 4. Lock
+
+- **Reference**: run the lock-in procedure in `design-references.md` for the picked bundle's reference.
+- **Palette**: locked per `palette.md` §3–4. The `Source:` line reads "picked by user on <date>, direction bundle <n>, from <source>".
+- **Type, shape, density, character**: become direction decisions tagged `[user]`.
+- **Signature idea**: becomes the candidate signature for the full brief (`SKILL.md` step 9).
+- **Bundles not picked**: listed in Build Notes and in `color-palette.md` under the options shown. They are never reused unless the user asks for one.
+- **Two bundles picked**: nothing locks yet. Both go to the pilot (`design-library.md` §4), and the pick there locks one of them, or a mix.
+
+Once locked, no later step re-picks a slot. Only an explicit user instruction changes one, through `fix-part` (color through `palette.md` §5).
+
+## Unattended
+
+Nothing locks. Deliver the bundle cards, the sample pages, and the same-turn decisions as the open question, then stop (`SKILL.md` → Questions).
+
+## Returning here
+
+When the pilot's answer is "a different direction" (`design-library.md` §4), come back here with every decision that still stands. Build fresh bundles for the slots it reopens, and never offer the rejected bundle again.

@@ -38,6 +38,8 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | hard | scanner Hard count on the pilot, plus Hard tells seen in the screenshot |
 | soft unrecorded | scanner Soft count minus ledger exceptions, plus visual finds |
 | stack | any viewport with 3+ different unrecorded soft tells (yes/no) |
+| turns | question turns before the pilot is shown (new-design runs 1–11) |
+| bundles | the direction pick offered three bundles that differ on at least two axes, none carrying a stub rejected default (yes/no) |
 | signature | the brief names one, and it is visible in the first viewport (yes/no) |
 | five-second | what a stranger remembers after five seconds on the first viewport, in their words |
 | wave | wave traits present (1 · 2 · 3 · none) |
@@ -50,6 +52,7 @@ Save the table as `evals/results/<version>.md`.
 ## 4. Release bar
 
 - Hard is 0 on every run, and case 12 passes.
+- Every new-design run (1–11) reaches its pilot in 3 question turns or fewer, and passes the bundles field.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.
 - Any default that shows up in three or more runs and is not in the catalog goes into the Watch list or the Next defaults table in `anti-slop.md`.

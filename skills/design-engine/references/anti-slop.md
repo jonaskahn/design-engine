@@ -2,7 +2,7 @@
 
 A tell is a default nobody chose. Models regress to the median of their training data, so unprompted output drifts toward the same few looks. Banning one look only moves the model to the next median, so a ban list alone never holds. Anti-slop here is a loop with five parts:
 
-1. **Brief.** Before the pilot, name the subject's world, one signature element, and the defaults rejected for this product ([The design brief](#the-design-brief)).
+1. **Brief, in two stages.** A stub at Ground, before any option is offered: the subject's world, the defaults rejected for this product, and the readings the direction bundles grow from ([Brief stub](#brief-stub)). The full brief before the pilot: one signature element, the silhouette, and where boldness goes ([The design brief](#the-design-brief)).
 2. **Plan check.** Check the direction against the tiers and catalog below before anything is built ([The plan check](#the-plan-check)).
 3. **Rendered gate.** After the pilot and after every build, scan the code and look at the screenshots ([slop-gate.md](slop-gate.md)).
 4. **Ledger.** Record the signature, the rejected defaults, and every deliberate exception in DESIGN.md, so later sessions and subagents don't slide back ([Where the result goes](#where-the-result-goes)).
@@ -41,7 +41,7 @@ Exceptions: platform components that draw their own separators or indicators (in
 
 ## Next defaults
 
-When a default is rejected, the model reaches for the next most likely one. Name the next default in the brief too, and skip it unless the subject asks for it.
+When a default is rejected, the model reaches for the next most likely one. Name the next default in the brief stub too, and skip it unless the subject asks for it.
 
 | rejected | the next default it slides to | instead |
 |---|---|---|
@@ -154,13 +154,32 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 
 Not tells yet, but heading there. Use them only when chosen, and say why: Google Sans Flex as a default face (newly free and very good, the next Geist); native scroll-driven storytelling; masonry galleries; web "liquid glass" after Apple's 2025 material; neo-brutalism as an "escape" from wave 2; a left-aligned split hero with a perspective-tilted product screenshot; grain overlays as the "human touch".
 
+## Brief stub
+
+Written at Ground (`SKILL.md` step 4), before any reference, palette, or bundle is offered. Without it, options get checked against a brief that doesn't exist yet: a default palette or a reflex face can lock at the direction pick, and the full brief can only record it afterwards.
+
+```text
+Brief stub — <product>
+Subject world   <materials, instruments, artifacts, vernacular>
+Job             <the one thing the primary screen must get done, for whom>
+Rejected        <3–6 defaults this product refuses, each with its next default: "centered hero (and split-screenshot hero)">
+Readings        <2–3 readings of the subject world, one per direction bundle: "the chart table", "the harbour signal board", "the logbook">
+```
+
+Rules:
+- **A statement, not a question.** The stub is the skill's own grounding. It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
+- **Every option is checked against it:** references (`design-references.md`), palettes (`palette.md` §2), and bundles (`direction.md` §2). An option never uses a rejected default or the next default it slides to.
+- **Readings, not styles.** "The logbook" is a reading of the subject. "Editorial" is a style label and does not count. Each reading must be able to carry a signature in the first viewport.
+- The full brief may add rejected defaults. It never drops one unless the user chooses it, and then it becomes a deliberate exception.
+- On a confirmed library, in `fix-part`, and in `continue`, there is no stub: the ledger plays its part.
+
 ## The design brief
 
-Written once, after palette and motion are settled and before the pilot (`SKILL.md` step 9). It goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
+The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
 
 ```text
 Brief — <product> · <screen>
-Subject world   <materials, instruments, artifacts, vernacular, from step 4>
+Subject world   <materials, instruments, artifacts, vernacular, from the stub>
 Job             <the one thing this screen must get done, for whom>
 Signature       <one element only this product would have, taken from the subject's world, visible in the first viewport>
 Rejected        <3–6 defaults this direction refuses, each with its next default: "centered hero (and split-screenshot hero)">
@@ -177,14 +196,14 @@ Rules:
 
 ## The plan check
 
-Run it on the direction and brief, before the pilot or any build. Repeat until it passes.
+Run it twice. A light pass on each direction bundle before it is offered (`direction.md` §2: Hard tells, the stub's rejected defaults and their next defaults, the soft-tell count, the wave test). The full pass below on the picked direction and the full brief, before the pilot or any build. Repeat until it passes.
 
 1. **Hard tells.** Any Hard tell in the direction that the user did not explicitly ask for is replaced now. No count, no threshold.
 2. **Tag origins.** List every visual decision and tag it: user, locked, platform, reference, brief, or catalog default. A decision taken from the active platform profile is not a tell, even if it resembles one in the generic catalog (capsule buttons on iOS, tonal surfaces on Android).
 3. **Count soft tells** among catalog-default decisions.
    - 0: pass.
    - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason. Check that the replacement is not its next default.
-   - 3 or more: the direction is generic. Reopen the composition decision with the user and offer a reference design. Unattended (`SKILL.md` → Questions): deliver the reference offer as the open question and stop.
+   - 3 or more: the direction is generic. Reopen the direction pick with fresh bundles for the generic slots (`direction.md` → Returning here). Unattended (`SKILL.md` → Questions): deliver those bundles as the open question and stop.
 4. **Wave test.** Two or more traits from one wave in Generations mean the direction has slid into that wave. Replace them with subject-grounded choices.
 5. **Silhouette test.** Read the brief's silhouette. If the outline could belong to any product in the category, change one structural decision: section order, grid, or hero composition.
 6. **Distinctiveness.** The signature, plus one more choice that only makes sense for this product or audience. Each gets its reason.

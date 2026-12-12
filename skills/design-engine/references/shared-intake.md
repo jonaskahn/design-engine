@@ -2,6 +2,8 @@
 
 Catalog of decisions to draw from after the branch and core product facts are known. Ask only about unresolved decisions that will materially change the result. A locked existing design answers its own questions (see `existing-design.md`); a chosen reference design supplies type, shape, and motion choices; color always goes through `palette.md`.
 
+In a new design, the visual slots in this catalog (composition character, density, card usage, typography) are not asked one by one. They are the axes the direction bundles vary along, and the user settles them all with one pick (`direction.md`). Theme strategy and the remaining intent decisions are asked in that same turn. The catalog is asked directly only for what the pick leaves open, in `fix-part`, and for a partial design with a single open slot.
+
 ## Contents
 
 - Core fact support
@@ -32,7 +34,7 @@ When the request doesn't say which screens or which features, never fill them in
 Group related decisions instead of asking one at a time.
 
 1. composition, organization, and density;
-2. theme strategy, asked with the palette confirmation (`palette.md` §3);
+2. theme strategy, asked in the direction pick turn (`direction.md` §3), or with the palette confirmation when color is the only open slot (`palette.md` §3);
 3. typography and imagery;
 4. controls, motion, and device priority;
 5. accessibility target and localization, only when gated.
@@ -78,7 +80,7 @@ Reconcile organization and density when they conflict. A dense card grid and a v
 
 ## Color system
 
-No fixed palette list. Follow `palette.md`: an existing palette is locked; otherwise build 3–5 options from context, show quick-pick swatches and a small sample page per option, and lock the user's pick before the rest of the interview.
+No fixed palette list. Follow `palette.md`: an existing palette is locked. Otherwise, in a new design, each direction bundle carries one palette (`direction.md`). When color is the only open slot, build 3–5 options from context, show quick-pick swatches and a small sample page per option, and lock the user's pick before the rest of the interview.
 
 ## Theme strategy
 

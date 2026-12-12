@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.5.1 — ask less before the pilot
+
+2.4.1 and 2.5.0 added questions and checks, and a new design could take up to six question turns before the user saw a pilot. 2.5.1 settles the whole look in one pick, and grounds every option before it is offered.
+
+**Added**
+- **Direction pick** (`direction.md`): one question turn settles every open visual slot. Three bundles, each a coherent answer (reference lesson, palette, type, shape and density, signature idea) grown from a different reading of the subject's world, each shown as a card and a sample page. The user picks one, mixes them, or picks two to see as pilots. Theme strategy and the remaining intent decisions ride in the same turn. Locked slots stay identical across bundles. With one open slot, the bundles are that slot's options (palette options when only color is open).
+- **Bundle pre-check**: each bundle passes a light plan check (no Hard tell, none of the stub's rejected defaults or their next defaults, at most 2 soft tells, no wave pairs) and a scanner run on its sample page before it is offered.
+- **Brief stub** (`anti-slop.md` → Brief stub): subject world, job, rejected defaults with their next defaults, and 2–3 readings, written at Ground before any option is offered. Every reference, palette, and bundle is checked against it.
+
+**Changed**
+- `SKILL.md` workflow: step 4 is "Ground and brief stub", step 5 is the direction pick, step 6 locks the pick, step 7 interviews only what is still open, step 9 completes the stub into the full brief. A new design reaches its pilot in three question turns at most.
+- The pilot no longer asks "two directions or one?". Two directions come from picking two bundles; "a different direction" returns to the direction pick and never re-offers the rejected bundle.
+- `palette.md`: in a new design each bundle carries one palette; the standalone 3–5 options run when color is the only open slot, and for palette changes. The color tell check reads the brief stub, fixing a rule that pointed at a brief not yet written.
+- `design-references.md`, `shared-intake.md`, `existing-design.md`: references, composition, density, and type are offered inside bundles in a new design; asked directly only for what the pick leaves open.
+- `anti-slop.md` plan check runs twice: a light pass per bundle, the full pass on the picked direction and brief. A generic direction reopens the direction pick.
+- DESIGN.md Overview records the picked bundle on a `Direction:` line; the Colors `Source:` line names the bundle.
+- Evals score question turns before the pilot and bundle diversity; the release bar requires 3 turns or fewer on new-design runs.
+
 ## 2.5.0 — anti-slop as a closed loop
 
 Earlier releases checked the plan against a ban list. 2.5.0 adds four parts around that check: a brief before the pilot, a check on what was actually rendered, a record that later sessions read, and rules for copy.

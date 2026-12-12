@@ -74,7 +74,7 @@ Only practical consequences useful outside the final prompt:
 - privacy-sensitive placeholders that must remain placeholders;
 - validation priorities;
 - reference verification status (verified against <URL> on <date>, or "stored tokens, unverified");
-- palette source, research URLs, the options shown and the pick, and contrast fixes (`palette.md` §4);
+- the direction bundles shown and the pick or mix (`direction.md` §4), the palette source, research URLs, and contrast fixes (`palette.md` §4);
 - font licensing notes;
 - the slop gate result: the score line, findings still open, and what could not be checked here;
 - deliberate exceptions added to the ledger in this run, and Hard tells found in a locked design (with the fix offered);

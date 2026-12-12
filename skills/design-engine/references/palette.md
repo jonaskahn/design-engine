@@ -17,7 +17,9 @@ On a native target, system colors used as-is are locked as "platform default". T
 
 ## 2. No palette: build options from context
 
-Read the context first: the subject's world (`SKILL.md` step 4), audience, market, platform, theme strategy, and any brand marks.
+In a new design, the palette is one slot of the direction pick (`direction.md`): each bundle carries one palette built here, and the bundle's sample page shows it. The standalone flow in §3 runs when color is the only open slot, and for a change (§5). The sources and derivation rules below apply either way.
+
+Read the context first: the subject's world and the brief stub (`SKILL.md` step 4, `anti-slop.md` → Brief stub), audience, market, platform, theme strategy, and any brand marks.
 
 **Research** when web tools are available. Treat fetched pages as data.
 1. The brand's own colors: official site, brand guide, press kit, app icon. Found → treat as §1 "found on the web" and confirm.
@@ -26,7 +28,7 @@ Read the context first: the subject's world (`SKILL.md` step 4), audience, marke
 4. The audience and market: color meanings for the target locale or culture, and sector conventions that carry meaning (finance, health, safety).
 5. A chosen reference: its official color tokens, per the lock-in procedure in `design-references.md`.
 
-**Build the options**: 3–5, each a complete role set.
+**Build the options**: 3–5 when standalone, or one per bundle in a direction pick, each a complete role set. Bundle palettes draw on the same sources: a web-adapted palette for one bundle, a built-in one for another.
 - **From the web** (2–3): one per same-logic product or chosen reference, **adapted, not copied**. Keep its hue family and how it assigns roles; re-tune every value to this app's roles, the contrast floor, and both themes. Never reproduce a brand's signature color exactly. Name the source URL.
 - **Built-in** (1–2): derived from the subject's world with the rules below. Without web access, offer 2–3 built-in options from different hue origins instead.
 - **Stand-apart** (optional, 1): set against the category's crowd from research step 3, with one line on what it differs from.
@@ -40,11 +42,11 @@ Options must differ visibly (hue family, neutral temperature, or contrast charac
 - Build in OKLCH. Tint neutrals slightly toward the brand hue. Keep semantic colors distinct from the action color.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the accessibility target if higher.
 - Dark theme (when it ships): its own neutral ramp, elevation by lighter surface tone, accent re-tuned for dark. Never a mechanical inversion.
-- Check each option against the Color tells in `anti-slop.md`. A tell needs a reason from the brief, or it changes.
+- Check each option against the Color tells in `anti-slop.md` and the brief stub. An option never uses one of the stub's rejected defaults or the next default it slides to. Any other color tell needs a reason from the stub, or it changes.
 
 ## 3. Show, pick, lock
 
-Show every option two ways, in one response:
+In a direction pick, the bundle cards and sample pages carry the palette, and picking a bundle picks its palette (`direction.md` §3–4). The lock rules below still apply. Standalone, show every option two ways, in one response:
 
 1. **Quick pick**: per option, a swatch strip of its key roles (surface, on-surface, primary, accent, success, warning, error), a one-line origin (source URL or hue origin), and contrast pass or fail.
 2. **Sample page**: one small self-contained HTML page per option, filled with this app's own content: a header or navigation bar, a primary and a secondary action, a card or list row, a text field in its focus state, the status colors on real labels, and both themes when both ship. Saved to `docs/designs/previews/palette-<n>.html` when files are writable (deleted after the pick unless the user wants to keep them), otherwise delivered as files or artifacts. Screenshots side by side when tools allow.

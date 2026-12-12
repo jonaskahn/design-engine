@@ -54,7 +54,7 @@ Mark each item *documented* (✓), *code only*, or *missing*. With no DESIGN.md,
 
 | found | state | what happens |
 |---|---|---|
-| DESIGN.md with status `confirmed` | **confirmed library** | everything in it is locked; no pilot, no reference offer, no palette options |
+| DESIGN.md with status `confirmed` | **confirmed library** | everything in it is locked; no direction pick, no pilot |
 | DESIGN.md with status `unconfirmed — review` (written unattended before 2.4.1) | **unconfirmed library** | locked for reading; before building on it, show its direction and palette and ask one confirmation question, then set `confirmed <date>` |
 | design in code, no DESIGN.md or library | **code-only design** | lock it per `existing-design.md`; backfill per §5 when the run writes files |
 | DESIGN.md status `draft`, or pilot previews without DESIGN.md | **pilot pending** | resume at §4 with the recorded direction |
@@ -91,7 +91,7 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 
 **Which screens:** one by default. Pick the screen that carries the most design decisions: the primary-action screen (the main dashboard view, the landing page through its first sections, a mobile app's main list). Add a second screen only when the product has a screen of a different task mode (`motion.md` §1) that would test the system differently, such as an operating table plus an onboarding moment, or a browsing catalog plus a reading view. Never more than two.
 
-**Two directions.** When the direction is still open between real alternatives (two references fit equally well, or the intent allows two registers), ask before building: "See two directions side by side, or go with the recommended one (<name>, because <reason>)?" Two directions means the same pilot screen built twice, each with its own reference, palette option, and type; the user picks one or mixes them, and the pilot continues with the pick. The recommended path is one pilot as usual. Skip the question when the direction is already settled.
+**Two directions.** Settled in the direction pick (`direction.md` §3), never asked again here. When the user picked two bundles, build the same pilot screen once per bundle, each with its own reference, palette, and type. The user picks one or mixes them in the confirmation question, that pick locks per `direction.md` §4, and the pilot continues with it. One picked bundle means one pilot, as usual.
 
 **What the pilot shows:**
 - the real structure, platform chrome, and navigation, using the components the direction calls for;
@@ -107,7 +107,7 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 3. the slop gate's score line (`slop-gate.md` §3), with the fresh-eyes findings that were fixed and any still open;
 4. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change), and a different direction.
 
-**Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to `SKILL.md` step 4 with the decisions that still stand.
+**Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to the direction pick (`SKILL.md` step 5, `direction.md` → Returning here) with the decisions that still stand; the rejected bundle is not offered again.
 
 **Confirm** → write the library (§5), then give the handoff (`output-contract.md`), then continue the build when one was asked for.
 
@@ -121,7 +121,7 @@ Before confirmation, the only writes are the pilot's own files (code or previews
 
 | moment | write |
 |---|---|
-| pilot built (new design) | DESIGN.md with status `draft` only, its Anti-slop ledger holding the brief |
+| pilot built (new design) | DESIGN.md with status `draft` only, its Anti-slop ledger holding the brief, and its Overview naming the picked direction bundle. When two bundles were picked, the draft names both and holds no tokens until the pilot pick; each pilot's own files hold its values |
 | pilot confirmed | DESIGN.md (status `draft` → `confirmed <date>`), every foundation file with content, one component file per component in the pilot, one screen file per pilot screen, and the remaining screens from the direction's experience structure as `planned` rows in the Screens index (no file until they are designed) |
 | first write into a code-only design (backfill) | DESIGN.md built from the locked inventory with `file:line` sources, the foundation files, and only the components and screens this run touches. Everything else in code is listed in the indexes as `code only`, with no file. The library grows with each task. |
 | build or fix on a confirmed library | the files of every component and screen built or touched; new component files; new token keys in DESIGN.md marked `# added`; index rows updated |
@@ -152,4 +152,4 @@ Writing is part of a build or fix, so it needs no extra question. A design-only 
 - no screen named → offer the `planned` screens from the index as options in one question, marking as **Recommended** the one the others depend on (or the next in the primary flow); unattended, deliver that question and stop;
 - the request names nothing in the index → treat it as a new screen inside the confirmed design (`fix-part`, §2 "New screen").
 
-A screen continued this way uses the confirmed library throughout: no reference offer, no palette options, no pilot.
+A screen continued this way uses the confirmed library throughout: no direction pick, no pilot.

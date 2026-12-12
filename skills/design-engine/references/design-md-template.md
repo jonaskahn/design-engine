@@ -64,12 +64,12 @@ components:
 ---
 
 ## Overview
-Library: docs/designs/ · Status: <draft | confirmed <date>>
+Library: docs/designs/ · Status: <draft | confirmed <date>> · Direction: <picked bundle name, from the direction pick; both names while two pilots are pending>
 
 <character, audience, what the interface should feel like, in visible terms>
 
 ## Colors
-<Source: existing file:line · picked by user on <date>, option <n> from <source>. Light/dark mapping in a few lines.>
+<Source: existing file:line · picked by user on <date>, direction bundle <n> (or option <n>) from <source>. Light/dark mapping in a few lines.>
 
 Details: [docs/designs/color-palette.md](docs/designs/color-palette.md)
 

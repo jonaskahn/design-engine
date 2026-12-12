@@ -4,7 +4,9 @@ Reference design languages to ground a direction when no existing design is lock
 
 ## How to choose
 
-Offer 2–3 references whose best-fit types include the routed core and that suit the subject's world named in `SKILL.md` step 4. Give each one reason tied to the audience or content, and mark one **Recommended** with the reason it fits best. Make one of the 2–3 a contrast from a different register. Never offer only dark/minimal tech brands — vary the register.
+In a new design, references are offered inside the direction bundles (`direction.md`): each bundle carries one reference, or the platform system, or custom. Offer them standalone only when the reference is the only open slot, or when the user asks for references. Either way, choose by these rules.
+
+Offer 2–3 references whose best-fit types include the routed core and that suit the subject's world named in `SKILL.md` step 4. None may carry one of the brief stub's rejected defaults as its signature move (`anti-slop.md` → Brief stub). Give each one reason tied to the audience or content, and mark one **Recommended** with the reason it fits best. Make one of the 2–3 a contrast from a different register. Never offer only dark/minimal tech brands — vary the register.
 
 If no entry lists the routed core (email-template is the usual case), say so, then offer 2–3 whose register suits the surface, name that as the reason, and mark one **Recommended**.
 
