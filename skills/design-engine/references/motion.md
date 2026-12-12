@@ -11,7 +11,7 @@ Motion is suggested per screen, never applied as one fixed style. Go down this l
 
 1. **Inherit.** Use the system navigation, containers, and controls. They bring the platform's own transitions, gestures, interruption, and reduced-motion handling for free. Never re-implement or override them to look "smoother".
 2. **Tune.** When something custom must move, drive it with the platform's motion tokens (its springs, durations, curves) so it feels like the OS it runs on.
-3. **Compose.** Custom choreography only for a product-specific moment, built from rung-2 tokens and justified in Build Notes. At most one signature moment per product; it can serve as the slop check's deliberate risk.
+3. **Compose.** Custom choreography only for a product-specific moment, built from rung-2 tokens and justified in Build Notes. At most one signature moment per product; when the brief's signature is motion, this is it (`anti-slop.md` → The design brief).
 
 The web has no OS motion. There, rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`), and rung 2 is the chosen reference's motion tokens, else the web defaults below.
 

@@ -37,6 +37,7 @@ Present the analysis before building:
 - **Layout:** grid, max width, breakpoints, section rhythm;
 - **Component inventory:** buttons, inputs, cards, nav, and their states seen;
 - **What makes it distinctive** (2–4 signature moves) and which of those are protected trade dress;
+- **Slop overlap:** the tells the source itself contains, from the gate's scan and visual sweep run as a report (`slop-gate.md`). A cloned look does not launder them: when the extracted system becomes the user's direction, its Hard tells are dropped unless the user explicitly keeps them, and each soft tell kept goes into the ledger as a deliberate exception with `source: reference`;
 - **Confidence:** extracted vs estimated per group;
 - **Substitutions:** open fonts replacing proprietary ones, placeholders replacing logos, copy, and imagery.
 
@@ -47,7 +48,7 @@ Then ask the save question (section 5) in one line and, without waiting for the 
 When the source is not already in the library, ask (once, non-blocking, recommended answer: yes; skip when unattended): "Save this as a reference design `<slug>` in design-engine so it can be offered next time?"
 
 If the user agrees:
-1. Write `references/brands/<slug>.md` in the same format as the other brand files (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap), plus a `Provenance:` line — source URL or image name, extraction date, method (computed styles / screenshot quantization), confidence.
+1. Write `references/brands/<slug>.md` in the same format as the other brand files (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap filled from the report above), plus a `Provenance:` line — source URL or image name, extraction date, method (computed styles / screenshot quantization), confidence.
 2. Add a row for it under "Saved references" in `design-references.md`, with the cores it fits.
 3. If the skill folder is read-only or not available here, give the user the file content and the index row to add themselves, and say so plainly.
 

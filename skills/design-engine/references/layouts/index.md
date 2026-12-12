@@ -25,7 +25,7 @@ Models pick their favorite layout every time, so the model proposes and the user
 2. **Pick.**
    - User present: offer the shortlist as options with one line each, and recommend one with a reason.
    - Unattended: deliver the shortlist as the open question (`SKILL.md` → Questions) and stop. Never pick by preference.
-3. **Bend it.** An archetype is a skeleton, not a template. Change at least one thing for this subject (section order, grid, the hero's artifact), and record that change as one of the two distinctive choices the slop check requires.
+3. **Bend it.** An archetype is a skeleton, not a template. Change at least one thing for this subject (section order, grid, the hero's artifact), and record that change in the brief's silhouette, or as the second distinctive choice the plan check requires (`anti-slop.md`).
 
 Archetypes can combine when they don't fight: product-as-hero + document-style body works, cinematic storytelling + bento doesn't. Use one primary archetype per page.
 

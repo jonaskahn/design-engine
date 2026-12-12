@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.4.1-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.5.0-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -94,12 +94,12 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 - Follows the platform: Liquid Glass (iOS/iPadOS/macOS 26–27), Material 3 Expressive, WinUI 3 / Fluent 2, libadwaita, Kirigami.
 - Motion: native transitions first, fitted to each screen's task, easy on the eyes, with reduced-motion versions.
 - Keeps the accessibility floor: contrast, focus, keyboard, text scaling, reduced motion, target sizes.
-- Runs a slop check for unchosen AI defaults (purple gradients, cream and clay, neo-brutal stickers, fake glass). If you choose one on purpose, it stays.
+- Fights AI slop as a loop, not a list: a brief with one signature from your product and the defaults it rejects, a plan check, then a gate on what was actually rendered (a zero-dependency scanner, screenshot tests, a fresh-eyes review). Results go into an anti-slop ledger in `DESIGN.md` that later sessions follow. Hard tells, such as one-sided borders, emoji icons, and invented proof, never ship unless you ask for them. Soft ones, such as purple gradients, cream and clay, and reflex fonts, stay only when you or your design chose them.
 - After a build, checks every component (states, tokens, themes, motion, semantics, keyboard) and every page (accessibility tools, screenshot matrix, motion). Anything that needs a device or a person is reported.
 
 ### What it won't do
 
-- Invent copy, prices, metrics, testimonials, or brand assets. Missing ones stay as labeled placeholders.
+- Invent prices, metrics, testimonials, claims, or brand assets. Missing ones stay as labeled placeholders. Missing copy is drafted from the brief and marked `[draft copy]`, never lorem ipsum.
 - Copy logos, trademarks, copy, imagery, or unlicensed fonts from references or cloned pages.
 - Put secrets or customer data into an external prompt without your approval.
 - Build unasked. Design-only requests end at the handoff.
@@ -115,12 +115,23 @@ On a schedule, or with no one answering, it builds nothing on an open decision. 
 | Selected UI Direction | decisions, each tagged `[user]`, `[locked]`, `[reference]`, or `[default]` |
 | Final Prompt | a self-contained prompt for any design or coding agent, with an Avoid list |
 | `DESIGN.md` + library | Google Labs DESIGN.md spec holding every token, with Components and Screens indexes that point to `docs/designs/` |
-| Build Notes | assets to supply, risks, overrides and their cost, verification plan |
+| Build Notes | assets to supply, risks, overrides and their cost, slop gate result, verification plan |
+
+### Scan any project
+
+The scanner runs on its own too, no install needed:
+
+```text
+node skills/design-engine/scripts/slop-scan.mjs src/          # report
+node skills/design-engine/scripts/slop-scan.mjs src/ --json   # for CI; exits 1 on a Hard tell
+```
+
+It reads exceptions from your `DESIGN.md` ledger (`` - `font-reflex`: Inter — brand font · locked · 2026-12-12 ``) or from an inline `slop-ok: <rule>` comment.
 
 ### The design library
 
 ```text
-DESIGN.md                    every token value + indexes (Google Labs spec)
+DESIGN.md                    every token value + indexes + anti-slop ledger (Google Labs spec)
 docs/designs/
 ├── color-palette.md         roles, sources, contrast, platform mapping
 ├── typography.md · layout.md · motion.md   (elevation, shapes, icons when they need a file)
@@ -136,6 +147,7 @@ Library files reference tokens and never redefine them. A later session opens `D
 ```text
 skills/design-engine/
 ├── SKILL.md          entry: modes, platforms, workflow, routing
+├── scripts/          slop-scan.mjs (zero-dependency tell scanner)
 └── references/       loaded on demand
     ├── modes/        fix-part, clone
     ├── platforms/    web, ios-ipados, android-m3e, macos, windows-winui, gnome-adwaita, kde-kirigami, cross-platform
@@ -143,11 +155,13 @@ skills/design-engine/
     ├── brands/       reference tokens (+ your saved clones)
     ├── variants/     event, donation, booking, onboarding, community
     ├── design-library.md · library-templates.md
-    ├── palette.md · motion.md · anti-slop.md · shared-intake.md
+    ├── palette.md · motion.md · anti-slop.md · slop-gate.md · copy.md · shared-intake.md
     ├── existing-design.md · design-references.md · output-contract.md
     ├── component-checklist.md · verification.md · design-md-template.md
     └── <experience>.md   personal, marketing, application-ui, ecommerce, content-docs, ai-chat, email, mobile-app, desktop-app, redesign
 ```
+
+Maintainers: release checks live in [`evals/`](evals/README.md); changes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

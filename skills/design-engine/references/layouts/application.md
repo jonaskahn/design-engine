@@ -18,7 +18,7 @@ Read [index.md](index.md) first for the selection procedure.
 - **Use when:** CRM, ERP, case management, admin of one entity with many relations.
 - **Structure:** a header with identity and key fields that snaps to a compact title on scroll; tabs or anchored sections; related lists inline; a primary-actions group in the header.
 - **Seen at:** SAP Fiori object page, Salesforce record page, Stripe dashboard customer page.
-- **Slop guard:** nested cards (a card inside a card inside a card). Use sections and dividers; one surface level per region.
+- **Slop guard:** nested cards (a card inside a card inside a card). Use sections separated by spacing or a tonal step (not one-sided rules); one surface level per region.
 
 ### 4. Dense terminal / ops console
 - **Use when:** trading, monitoring, observability, logistics: experts watching live data.

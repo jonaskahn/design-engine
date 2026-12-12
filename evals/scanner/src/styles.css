@@ -1,0 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400");
+:root { --paper: #F4F1EA; --clay: #C96442; font-family: "Instrument Serif", serif; }
+.callout { border-left: 4px solid var(--accent); }
+.tab.active { box-shadow: inset 0 -2px 0 var(--accent); }
+.card { border: 1px solid var(--line); border-top-left-radius: 8px; border-bottom: none; border-top: 0; }
+.ring { box-shadow: inset 0 0 0 1px var(--line); }
+.hero { background: linear-gradient(135deg, #6d28d9, #2563eb); }
+.glass { backdrop-filter: blur(12px); }
+.ok-quote { border-inline-start: 2px solid red; } /* slop-ok: one-sided */
+.pill { border-start-start-radius: 4px; }

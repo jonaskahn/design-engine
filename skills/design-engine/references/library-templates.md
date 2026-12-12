@@ -211,7 +211,7 @@ Entry: <how the user arrives (route, tab, deep link), and where they go next>
 |---|---|---|---|---|---|
 
 ## Verification
-<date · tools · matrix captured · failures fixed · open items needing a device or person>
+<date · tools · matrix captured · slop gate score line · failures fixed · open items needing a device or person>
 ```
 
 ## DESIGN.md pointers and indexes

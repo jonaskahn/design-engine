@@ -14,6 +14,7 @@ Run for every component designed, built, or touched. A row that does not apply i
 - **Direction:** mirrors correctly in RTL when localization is in scope.
 - **Semantics:** correct role, accessible name, state exposed to assistive tech (ARIA on web; accessibility traits/labels natively).
 - **Keyboard:** reachable, operable, visible focus, logical order.
+- **Slop:** no Hard tell (a border on all four sides or none, no emoji icon, no invented proof); every soft tell it uses is in the ledger's Deliberate exceptions; it follows the ledger's rejected defaults. The scanner (`slop-gate.md` §1) passes on its file.
 
 ## Per component
 

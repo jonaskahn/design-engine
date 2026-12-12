@@ -64,7 +64,7 @@ Mark each item *documented* (✓), *code only*, or *missing*. With no DESIGN.md,
 
 Read only what the task touches. Each extra file costs the user time and context.
 
-- **Always:** DESIGN.md (the tokens and the index).
+- **Always:** DESIGN.md (the tokens, the indexes, and the Anti-slop ledger).
 - **Foundations:** open a foundation file only when the task touches its slot. Open `color-palette.md` to add or adjust a color role, `typography.md` for a new text style, `motion.md` whenever the result moves, and `layout.md` for a new screen or a responsive change.
 - **One screen:** read its file in `screens/`, then the component files it lists.
 - **New screen:** read the Components index, match each part of the new screen to an existing component, and name the matches before designing. Create a new component only when none fits, and say why in one line (for example "no existing component shows a timeline").
@@ -77,6 +77,7 @@ Read only what the task touches. Each extra file costs the user time and context
 - **Reuse before create.** A variant of an existing component (a new size, an icon-only form) is added to that component's file, with a new `components` key in DESIGN.md when it needs its own tokens. It is not a new component.
 - **Code is the truth for what ships, and DESIGN.md is the truth for token values.** When a component file disagrees with its code (a state exists in code but not in the file, or the source path moved), update the file to match the code and list the drift in Build Notes. When code uses a value that differs from DESIGN.md's token, that is a token conflict. Ask one question; unattended, list it as an open question and leave the parts that use that token unbuilt.
 - A screen built from library components inherits their motion rows. The screen's Motion Map adds only its own moments.
+- **The ledger is locked too.** Its signature and rejected defaults hold for every new screen and component. A new exception is added with a reason and a source, never by quietly using a tell. Hand the ledger and the Avoid list to any subagent that builds part of the design.
 
 ## 4. Pilot screens (new design only)
 
@@ -94,15 +95,17 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 
 **What the pilot shows:**
 - the real structure, platform chrome, and navigation, using the components the direction calls for;
+- the brief's signature, visible in the first viewport;
 - the locked palette and type; both themes when both ship (a toggle, or the two side by side);
 - at least one non-default state per data region (empty, loading, or error), so the states are judged as well;
 - the screen's key motion moment, when its level is 2 or higher;
-- labeled placeholders for missing copy, data, and assets (`SKILL.md` → Privacy and accuracy).
+- draft copy per `copy.md` where the user gave none, and labeled placeholders for missing facts, data, and assets (`SKILL.md` → Privacy and accuracy).
 
 **The pilot response** (instead of the full handoff):
 1. the pilot itself: files written, plus screenshots when tools allow (light and dark, compact and expanded);
-2. a 3–5 line direction summary with origin tags (`output-contract.md` §1);
-3. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change), and a different direction.
+2. a 3–5 line direction summary with origin tags (`output-contract.md` §1), then the brief (`anti-slop.md` → The design brief);
+3. the slop gate's score line (`slop-gate.md` §3), with the fresh-eyes findings that were fixed and any still open;
+4. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change), and a different direction.
 
 **Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to `SKILL.md` step 4 with the decisions that still stand.
 
@@ -118,7 +121,7 @@ Before confirmation, the only writes are the pilot's own files (code or previews
 
 | moment | write |
 |---|---|
-| pilot built (new design) | DESIGN.md with status `draft` only |
+| pilot built (new design) | DESIGN.md with status `draft` only, its Anti-slop ledger holding the brief |
 | pilot confirmed | DESIGN.md (status `draft` → `confirmed <date>`), every foundation file with content, one component file per component in the pilot, one screen file per pilot screen, and the remaining screens from the direction's experience structure as `planned` rows in the Screens index (no file until they are designed) |
 | first write into a code-only design (backfill) | DESIGN.md built from the locked inventory with `file:line` sources, the foundation files, and only the components and screens this run touches. Everything else in code is listed in the indexes as `code only`, with no file. The library grows with each task. |
 | build or fix on a confirmed library | the files of every component and screen built or touched; new component files; new token keys in DESIGN.md marked `# added`; index rows updated |

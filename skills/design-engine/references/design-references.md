@@ -10,6 +10,8 @@ If no entry lists the routed core (email-template is the usual case), say so, th
 
 On a native platform target, the platform's own system is always one of the offers and the recommended default: `apple` (iOS, iPadOS, macOS), `material-3` (Android), `microsoft-fluent-2` (Windows), `adwaita` (GNOME), `breeze` (KDE). The other offers then cover only the brand layer (accent, illustration, voice) — see `platforms/cross-platform.md`.
 
+**Lessons, not looks.** Offer each reference as the lesson it teaches ("Carbon: density and grid discipline", "Aesop: restraint and literary pacing"), not as a look to wear. Its signature moves belong to that brand. Some are tells on anyone else: Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay. A new product borrows the principle, and the plan check runs on the result. A reference never lifts a Hard tell: where a signature move is one (Carbon's and Notion's one-sided hairline dividers, for example), take its compliant equivalent, such as spacing, a tonal step, or a full-border container.
+
 The user may decline references and go custom; that is a valid outcome.
 
 ## Reference index

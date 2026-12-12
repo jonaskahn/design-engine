@@ -19,6 +19,7 @@ Summarize the decisions in compact bullets under whichever labels are relevant:
 - Visual system: character, palette, theme strategy, type, imagery, controls, and density
 - Behavior: interaction, motion, device priority, responsive adaptation, and text direction or localization when in scope
 - Constraints: preserved elements, assets, placeholders, privacy treatment, accessibility target when set, and the defaults applied
+- Signature: the brief's signature in one line, and the rejected defaults (`anti-slop.md` → The design brief)
 
 Tag each decision's origin inline — `[user]`, `[locked: source]`, `[reference: name]`, or `[default]` — so the reader can see what was chosen versus inferred. When a reference design is used, add one line naming it; its verification status belongs in Build Notes.
 
@@ -31,14 +32,14 @@ One self-contained prompt another design or implementation agent can use without
 Include, in a natural order:
 
 1. **Task and context** — what to design, for whom, why, and the primary action or workflow.
-2. **Required content or functionality** — real sections, content, data, tasks, and states; retain labeled placeholders where facts or assets are missing.
-3. **Structure and hierarchy** — composition, narrative order, information architecture, navigation, and emphasis.
+2. **Required content or functionality** — real sections, content, data, tasks, and states; retain labeled placeholders where facts or assets are missing; copy per `copy.md` (draft copy marked, facts never drafted).
+3. **Structure and hierarchy** — composition, narrative order, information architecture, navigation, and emphasis, with the signature element and where it sits.
 4. **Visual system** — palette, theme strategy (both light and dark token sets when both ship), typography, imagery, spacing, controls, cards, and other treatments. Give exact values when locked or referenced.
 5. **Responsive and accessible behavior** — the Baselines from SKILL.md, plus device priority and adaptations, the accessibility conformance target when set, text direction and expansion tolerance when localization is in scope.
 6. **Interaction and motion** — feedback, filtering, details, forms, or task-specific behavior; then the Motion Map from `motion.md`: each screen's motion profile, its moments with pattern, native source or token, and the reduced-motion replacement.
 7. **Constraints and preservation** — brand rules, existing content or functionality, technical constraints, privacy-safe placeholders, and prohibited invention.
 8. **Acceptance criteria** — observable qualities that indicate the result satisfies the selected direction.
-9. **Avoid** — the named anti-slop list for this surface, per `anti-slop.md` → "Where the result goes".
+9. **Avoid** — the named list for this surface, per `anti-slop.md` → "Where the result goes": the relevant Hard tells (always including one-sided borders), the rejected defaults with their next defaults, and the platform profile's tells.
 
 When a reference design is used, say "in the spirit of <name>'s design language".
 
@@ -75,7 +76,8 @@ Only practical consequences useful outside the final prompt:
 - reference verification status (verified against <URL> on <date>, or "stored tokens, unverified");
 - palette source, research URLs, the options shown and the pick, and contrast fixes (`palette.md` §4);
 - font licensing notes;
-- anti-slop patterns the user or a locked design chose deliberately;
+- the slop gate result: the score line, findings still open, and what could not be checked here;
+- deliberate exceptions added to the ledger in this run, and Hard tells found in a locked design (with the fix offered);
 - platform profile defaults overridden, and what each override costs;
 - framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`, including transitions the framework can only imitate;
 - motion risks: custom transitions that replace a native one and what they cost, known platform transition bugs to test on a device, and a signature moment if one was chosen;
@@ -88,7 +90,7 @@ Do not repeat the selected direction or restate the full prompt. If no extra not
 Return, in one response:
 
 1. **Change Summary** — the part, the problem, what changes and what stays untouched; locked values reused with their sources.
-2. **Final Prompt** — scoped to the part, in a fenced text block: task, files and components to reuse, states to cover, platform conventions, the part's Motion Map rows when it moves, acceptance criteria, Avoid list.
+2. **Final Prompt** — scoped to the part, in a fenced text block: task, files and components to reuse, states to cover, platform conventions, the part's Motion Map rows when it moves, acceptance criteria, Avoid list (from the ledger when one exists).
 3. **DESIGN.md and library** — the merged DESIGN.md only when tokens were added or changed, otherwise the line `No token changes.`; then the Library list of component and screen files touched or created.
 4. **Build Notes** — as above, plus inconsistencies found in the existing design that were left alone.
 
@@ -100,5 +102,6 @@ Before responding, verify:
 - the four sections agree with each other;
 - DESIGN.md tokens match the Final Prompt values exactly, motion tokens included;
 - the Library list matches what was written, and no library file redefines a token value;
-- the slop check passed and item 9 names specific patterns;
+- the brief exists (or the ledger was reused), the plan check passed, and item 9 names specific patterns;
+- after a build, the slop gate ran, or its skipped parts are stated with the reason;
 - only one final direction is delivered.

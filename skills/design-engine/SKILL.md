@@ -1,9 +1,9 @@
 ---
 name: design-engine
-description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction with native-first, context-fitted motion, a reusable prompt, and a design library (a DESIGN.md that points to per-foundation, per-component, and per-screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Detects and reuses an existing design first, never assumes intent (offers options when the request is unclear and lets the user pick palettes from context-fitted samples), shows pilot screens before writing a new one, verifies every component and page after a build, and bans generic AI-default styling. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, extract, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
+description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction, native-first motion, a reusable prompt, and a design library (DESIGN.md pointing to per-foundation, per-component, and per-screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3 / Fluent 2, GNOME libadwaita, KDE Kirigami) in any language. Reuses an existing design first, never assumes intent (options with a recommendation), confirms new designs through pilot screens, verifies every component and page after a build, and fights generic AI-default styling with a design brief, tiered tells, a rendered slop gate, and an anti-slop ledger. Use when the user asks how a UI should look, animate, or be structured; wants to build, fix, restyle, clone, extract, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that already carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.4.1"
+  version: "2.5.0"
 ---
 
 # Design Engine
@@ -16,7 +16,7 @@ Every rule in the references is a default with a reason. When the user, a locked
 
 **Hard floors.** No instruction lowers these: the accessibility floor in Baselines, protected assets (logos, proprietary fonts, copy, imagery) never copied, and nothing invented as fact. A user request that would break a floor gets the closest compliant version plus one line on why.
 
-**Precedence** for everything else: explicit user instruction > locked design > platform profile > chosen reference > catalog default. An explicit override is applied and its cost stated once. A request that only implies a conflict becomes one question. An anti-slop ban lifts only when a higher level explicitly chose the pattern.
+**Precedence** for everything else: explicit user instruction > locked design > platform profile > chosen reference > catalog default. An explicit override is applied and its cost stated once. A request that only implies a conflict becomes one question. A Soft anti-slop tell lifts only when a higher level chose it; a Hard tell (one-sided borders, emoji icons, invented proof, and the rest in `anti-slop.md` → Tiers) lifts only on an explicit user instruction.
 
 ## Questions
 
@@ -78,11 +78,11 @@ Each profile has a `Verified as of` date. With web tools and a date older than ~
 6. **Palette** per [references/palette.md](references/palette.md): follow and lock an existing palette; otherwise build 3–5 options from context (adapted from same-logic products on the web, plus built-in derivation), show each as quick-pick swatches and a small sample page, let the user pick, lock the pick, and record it in DESIGN.md.
 7. **Interview** with [references/shared-intake.md](references/shared-intake.md) plus the core and profile, per Questions. Accept option numbers, labels, or free text.
 8. **Motion.** Per [references/motion.md](references/motion.md): give each screen a motion profile, pick transitions by state relationship, inherit native motion before tuning. Deliver a Motion Map; never ask the user to design motion from scratch.
-9. **Slop check** per [references/anti-slop.md](references/anti-slop.md).
-10. **Pilot** (new design or redesign only) per `design-library.md` §4. When the direction is still open between real alternatives, first ask whether to see two directions side by side or go with the recommended one. Build 1–2 pilot screens (real code when building, an HTML preview when design-only), show them, and ask one confirmation question. Adjust and re-show until the user confirms.
-11. **Library and handoff.** On confirmation, write DESIGN.md and the library (`design-library.md` §5), then give the handoff per [references/output-contract.md](references/output-contract.md) in one response.
+9. **Brief and plan check** per [references/anti-slop.md](references/anti-slop.md): write the design brief (subject world, the screen's job, one signature from the subject, rejected defaults with the next default each slides to, a block silhouette, where boldness is spent), run the self-test, then the plan check. On a confirmed library, reuse its ledger instead.
+10. **Pilot** (new design or redesign only) per `design-library.md` §4. When the direction is still open between real alternatives, first ask whether to see two directions side by side or go with the recommended one. Build 1–2 pilot screens (real code when building, an HTML preview when design-only), run the slop gate on them ([references/slop-gate.md](references/slop-gate.md): scanner, screenshots, fresh-eyes review), then show them with the brief and the gate's score line, and ask one confirmation question. Adjust and re-show until the user confirms.
+11. **Library and handoff.** On confirmation, write DESIGN.md with its Anti-slop ledger and the library (`design-library.md` §5), then give the handoff per [references/output-contract.md](references/output-contract.md) in one response.
 12. **Build** the rest only when asked to build or implement ([Completion](#completion)).
-13. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md), including the library sync check.
+13. **Verify** each built or changed component with [references/component-checklist.md](references/component-checklist.md) and each page or screen with [references/verification.md](references/verification.md), including the slop gate and the library sync check.
 
 ## Experience routing
 
@@ -120,7 +120,7 @@ Guards:
 
 ### Composition rule
 
-One core, one profile per target, and at most one of: a variant (with its host core) or the redesign overlay. Workflow files (design library, intake, motion, anti-slop, output contract, checklists, modes) are always available and don't count. When a request spans two cores, use the one governing the designed surface, say so, and borrow only the other core's *Required context*, never its catalog. An unclear branch goes into the routing question.
+One core, one profile per target, and at most one of: a variant (with its host core) or the redesign overlay. Workflow files (design library, intake, motion, anti-slop, slop gate, copy, output contract, checklists, modes) are always available and don't count. When a request spans two cores, use the one governing the designed surface, say so, and borrow only the other core's *Required context*, never its catalog. An unclear branch goes into the routing question.
 
 ## Interview behavior
 
@@ -149,7 +149,7 @@ Defaults on every result, not interview questions (except the gated topics in `s
 ## Privacy and accuracy
 
 - External design or generation services are third parties: no secrets, private URLs, internal metrics, customer lists, unpublished roadmap, personal contacts, or proprietary data in their prompts without explicit approval.
-- Generalize confidential context. Use labeled placeholders for missing copy, assets, screenshots, metrics, testimonials, or customer names.
+- Generalize confidential context. Use labeled placeholders for missing assets, screenshots, metrics, testimonials, prices, or customer names. Missing copy may be drafted from the brief and marked `[draft copy]`, never with an invented fact ([references/copy.md](references/copy.md)).
 - Never invent product claims, social proof, capabilities, or brand assets.
 - Separate visual exploration from production-ready implementation.
 - References and cloned pages are inspiration: borrow principles, scales, and patterns, never logos, trademarks, product imagery, copy, or unlicensed proprietary typefaces.
@@ -161,8 +161,8 @@ Deliver per [references/output-contract.md](references/output-contract.md).
 When the request asked to build, implement, or fix, the handoff is a midpoint. Then:
 
 1. Write or merge DESIGN.md and the library per `design-library.md` §5: where DESIGN.md was found (repo root, `docs/`, or `design/`), else at the repo root, with the library in `docs/designs/` unless DESIGN.md's `Library:` line names another folder. A new design has already done this at pilot confirmation. In `fix-part`, update the files of the components and screens touched, and DESIGN.md only when tokens changed.
-2. Implement with the Final Prompt and DESIGN.md as the spec. Reuse the existing stack, components, tokens, and conventions. In an empty repo, scaffold the simplest sensible app for the experience and platform, on the native toolkit unless the user chose otherwise, and state the choice.
-3. Verify: component checklist on every component built or touched, then `verification.md` on each page or screen with the tools available, then the library sync check. Fix failures and re-check, and set each verified item's status in its library file.
+2. Implement with the Final Prompt and DESIGN.md as the spec. Any subagent or later session that builds a component or screen gets the DESIGN.md Anti-slop ledger and the Avoid list in its instructions; a brief only protects the work that reads it. Reuse the existing stack, components, tokens, and conventions. In an empty repo, scaffold the simplest sensible app for the experience and platform, on the native toolkit unless the user chose otherwise, and state the choice.
+3. Verify: component checklist on every component built or touched, then `verification.md` on each page or screen with the tools available (the slop gate included), then the library sync check. Fix failures and re-check, and set each verified item's status in its library file.
 4. Report what was built, how to run it, what was verified and how, what could not be verified here (for example "VoiceOver pass needs a device"), the library files written or changed, and Build Notes that affected the build.
 
 Design-only requests (a prompt, a critique, a standalone DESIGN.md) stop after the handoff. A new design confirmed through its pilot in a writable project has its library written at that point; otherwise library files are written only when the user asks.

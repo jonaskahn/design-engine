@@ -42,9 +42,9 @@ Look for: clipping and overlap, broken alignment to the grid, wrong platform idi
 
 Keyboard-only (every action reachable, visible focus, logical order) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
 
-## 6. Design review
+## 6. Slop gate and design review
 
-Re-run the slop check (generic catalog + the platform's tells) on what was actually built, and compare against the Final Prompt's acceptance criteria. Fix and re-check until they pass.
+Run the slop gate ([slop-gate.md](slop-gate.md)) on what was actually built: the scanner on the changed files, then the screenshot tests on the captures from §3, plus the fresh-eyes review when §4 of that file calls for it. Then compare the result against the Final Prompt's acceptance criteria. Fix and re-check, within the gate's two-loop limit; whatever remains is reported with options.
 
 ## 7. Library sync
 

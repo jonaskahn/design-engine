@@ -8,7 +8,7 @@ When the CLI is available, validate with `npx @google/design.md spec --rules-onl
 
 - YAML front matter holds the normative token values; prose explains how to apply them. Both must agree.
 - DESIGN.md is the only place token values are defined. Library files in `docs/designs/` reference them and never redefine them. Each section's prose stays short and ends with a `Details:` pointer to its library file, or `Details: inline` when the detail fits here (`library-templates.md` → DESIGN.md pointers and indexes).
-- Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts. The two extra sections, Motion and Screens, sit between Components and Do's and Don'ts (see below). Omit a section only by omitting it entirely, and never repeat a heading (a duplicate heading rejects the file).
+- Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts. The three extra sections, Motion, Screens, and Anti-slop ledger, sit between Components and Do's and Don'ts (see below). Omit a section only by omitting it entirely, and never repeat a heading (a duplicate heading rejects the file).
 - Motion has no token group in the spec, but unknown sections are preserved without error. Add a `## Motion` section between Components and Do's and Don'ts, holding the motion tokens (durations, easings, springs, or the platform token names used). Keep motion out of the YAML front matter; when `tokens.json` is exported, put motion there as DTCG `duration` and `cubicBezier` tokens. The project's per-screen Motion Maps live in the screen files; `## Motion` holds the token table plus a pointer to `docs/designs/motion.md`.
 - `## Screens` is the second unknown section. It sits after `## Motion` and holds the Screens index (screen, file, source, status). `## Components` opens with the Components index. Both indexes must match the files on disk (`design-library.md` §5).
 - Token groups: `colors` (any CSS color; define at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `components`. Dimensions use `px`, `em`, or `rem`.
@@ -16,6 +16,7 @@ When the CLI is available, validate with `npx @google/design.md spec --rules-onl
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference must point to a single value, not a group.
 - Locked values are copied exactly. Values not yet decided are written `TBD` in prose and left out of the YAML; never invent a hex value or typeface to fill a gap.
 - Token values must match the Final Prompt's visual system exactly.
+- `## Anti-slop ledger` is the third unknown section, after `## Screens`. It holds three labeled lists: **Signature** (one line from the brief), **Rejected defaults** (each with the next default it slides to, and what replaced it), and **Deliberate exceptions**. Each exception is one line in the form `` - `<rule-id>`: <value> — <reason> · <source> · <date> ``, which `scripts/slop-scan.mjs` reads as a waiver (`anti-slop.md` → Where the result goes). Every later session and subagent reads this section before building. Never add an exception without a reason and a source.
 - The `Do's and Don'ts` list is the same anti-slop list as the Final Prompt's Avoid item — same items, not a second list.
 - When a DESIGN.md already exists, output the merged file: preserve every existing token unless a higher-precedence rule in `SKILL.md` overrides it, and mark each addition with a trailing YAML comment (`# added`). An overridden value gets a comment naming the source (`# overridden by user instruction`). The spec defines no marker of its own; YAML comments are legal in the front matter.
 - Dark theme: add `colors` entries with a `-dark` suffix (for example `surface-dark`) when both themes ship, and describe the mapping under Colors.
@@ -108,6 +109,15 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 | screen | file | source | status |
 |---|---|---|---|
 | <name> | [screens/<name>.md](docs/designs/screens/<name>.md) | <route or path> | <planned / designed / built / verified> |
+
+## Anti-slop ledger
+**Signature:** <one element only this product has, from the brief>
+
+**Rejected defaults:**
+- <default> (and its next default: <next>) → <what replaced it>
+
+**Deliberate exceptions:**
+- `<rule-id>`: <value> — <reason> · <user | locked | platform | reference | brief> · <date>
 
 ## Do's and Don'ts
 - Do: <rules that keep the design consistent>

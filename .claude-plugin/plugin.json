@@ -1,7 +1,7 @@
 {
   "name": "design-engine",
-  "description": "Adaptive design guidance for web, mobile (iOS/iPadOS Liquid Glass, Material 3 Expressive) and desktop (macOS, WinUI 3, GNOME libadwaita, KDE Kirigami): build new, fix a part, or clone a page into one platform-correct direction, a reusable prompt, a design library (DESIGN.md pointing to per-foundation, per-component, and per-screen files in docs/designs/), and build notes, with native-first motion fitted to each screen, then verify every component and page. Detects and reuses an existing design first, confirms a new one through pilot screens, and bans generic AI-default styling by default.",
-  "version": "2.4.1",
+  "description": "Adaptive design guidance for web, mobile (iOS/iPadOS Liquid Glass, Material 3 Expressive) and desktop (macOS, WinUI 3, GNOME libadwaita, KDE Kirigami): build new, fix a part, or clone a page into one platform-correct direction, a reusable prompt, a design library (DESIGN.md pointing to per-foundation, per-component, and per-screen files in docs/designs/), and build notes, with native-first motion fitted to each screen, then verify every component and page. Detects and reuses an existing design first, confirms a new one through pilot screens, and fights generic AI-default styling with a design brief, tiered tells, a rendered slop gate with a zero-dependency scanner, and an anti-slop ledger.",
+  "version": "2.5.0",
   "author": {
     "name": "jonaskahn",
     "url": "https://github.com/jonaskahn"
