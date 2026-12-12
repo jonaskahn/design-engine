@@ -29,6 +29,15 @@
   --varnish: #ed756a;
   --bone: #e7e1cf;
   --brass-tint: #3a3224;    /* brass at 14% over raised, for selected fills */
+  /* spacing: one explicit 4/8 scale. Every padding, margin and gap in macos.css / windows.css is one of these.
+     in-group gaps use s1-s2, between-group gaps s3-s4, panel insets s3-s4, region gaps s5. */
+  --s0: 0;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
   --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
   --music: "Bravura Text";
 }

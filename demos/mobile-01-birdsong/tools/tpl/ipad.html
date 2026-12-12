@@ -12,7 +12,7 @@
 <!--SPRITE-->
 <div class="device">
  <div class="screen">
-  <div class="sb" aria-hidden="true"><span class="num">6:12 · Sat 12 Dec</span><span style="display:flex;gap:7px;align-items:center"><svg class="ic l"><use href="#l-plane"/></svg><span class="batt"><i><b></b></i><em></em></span></span></div>
+  <div class="sb" aria-hidden="true"><span class="num">6:12 · Sat 12 Dec</span><span class="r"><svg class="ic l"><use href="#l-plane"/></svg><span class="batt"><i><b></b></i><em></em></span></span></div>
 
   <nav class="sidebar glass" aria-label="Sections">
    <div class="brand"><svg class="ic l"><use href="#l-audio-lines"/></svg>Birdsong</div>
@@ -20,7 +20,14 @@
    <a class="side-item" href="#"><svg class="ic l"><use href="#l-list-checks"/></svg>Life list<span class="cnt">87</span></a>
    <a class="side-item" href="#"><svg class="ic l"><use href="#l-map"/></svg>Map</a>
    <a class="side-item" href="#"><svg class="ic l"><use href="#l-book-open"/></svg>Library</a>
-   <div class="side-foot"><p><svg class="ic l"><use href="#l-clock"/></svg><span>Today<em style="font-style:normal;font-weight:400;color:var(--muted)">3 species heard, 1 new</em></span></p></div>
+   <p class="side-h">Recent sessions</p>
+   <a class="side-row" href="#"><b>Riverside meadow</b><span class="num">Today, 06:12 · 3 species</span></a>
+   <a class="side-row" href="#"><b>Orchard edge</b><span class="num">Fri 11 Dec, 07:48 · 6 species</span></a>
+   <a class="side-row" href="#"><b>Reedbed hide</b><span class="num">Thu 10 Dec, 08:05 · 9 species</span></a>
+   <a class="side-row" href="#"><b>Garden hedge</b><span class="num">Wed 9 Dec, 16:20 · 4 species</span></a>
+   <a class="side-row" href="#"><b>Old quarry path</b><span class="num">Sun 6 Dec, 07:10 · 7 species</span></a>
+   <a class="side-row" href="#"><b>Church wood</b><span class="num">Sat 5 Dec, 06:55 · 5 species</span></a>
+   <div class="side-pack"><p><svg class="ic l"><use href="#l-hard-drive"/></svg><span><b>Europe bird pack</b><br>214 species · 1.2 GB<br>Updated 3 days ago</span></p></div>
   </nav>
 
   <section class="col-list" aria-label="Species in this recording">
@@ -28,47 +35,57 @@
    <h2 class="sec-h">Best matches</h2>
    <div class="list-group">
     <button class="crow sel" aria-current="true">
-     <span class="l1"><span class="t-head">Eurasian Blackcap</span><span class="meta-r pill" style="height:22px;padding:0 8px 0 6px;font-size:12px;background:rgba(0,0,0,.3)"><svg class="ic l"><use href="#l-badge-check"/></svg>First record</span></span>
-     <span class="latin t-foot">Sylvia atricapilla</span>
-     <span class="l2"><span class="meter" style="--v:86%"><i></i></span><span class="pc num">86%</span></span>
+     <span class="l1"><span class="t-head">Eurasian Blackcap</span><span class="pc num">86%</span></span>
+     <span class="l2"><span class="latin t-foot">Sylvia atricapilla</span><span class="meter" style="--v:86%"><i></i></span></span>
+     <span class="pill"><svg class="ic l"><use href="#l-badge-check"/></svg>First record</span>
     </button>
     <button class="crow">
-     <span class="l1"><span class="t-head">Garden Warbler</span></span>
-     <span class="latin t-foot muted">Sylvia borin</span>
-     <span class="l2"><span class="meter dim" style="--v:9%"><i></i></span><span class="pc num">9%</span></span>
+     <span class="l1"><span class="t-head">Garden Warbler</span><span class="pc num">9%</span></span>
+     <span class="l2"><span class="latin t-foot muted">Sylvia borin</span><span class="meter dim" style="--v:9%"><i></i></span></span>
     </button>
     <button class="crow">
-     <span class="l1"><span class="t-head">Song Thrush</span></span>
-     <span class="latin t-foot muted">Turdus philomelos</span>
-     <span class="l2"><span class="meter dim" style="--v:3%"><i></i></span><span class="pc num">3%</span></span>
+     <span class="l1"><span class="t-head">Song Thrush</span><span class="pc num">3%</span></span>
+     <span class="l2"><span class="latin t-foot muted">Turdus philomelos</span><span class="meter dim" style="--v:3%"><i></i></span></span>
+    </button>
+    <button class="crow">
+     <span class="l1"><span class="t-head">Common Whitethroat</span><span class="pc num">2%</span></span>
+     <span class="l2"><span class="latin t-foot muted">Curruca communis</span><span class="meter dim" style="--v:2%"><i></i></span></span>
     </button>
    </div>
    <h2 class="sec-h">Also heard in this clip</h2>
    <div class="list-group">
-    <button class="heard"><img class="tape-thumb" src="assets/sono/t-robin.svg" alt=""><span class="nm"><span class="t-call" style="font-weight:500;display:block">European Robin</span><span class="t-foot muted num">at 17.5 s · 78%</span></span><svg class="ic l" style="width:16px;height:16px;color:var(--faint)"><use href="#l-chevron-right"/></svg></button>
-    <button class="heard"><img class="tape-thumb" src="assets/sono/t-wren.svg" alt=""><span class="nm"><span class="t-call" style="font-weight:500;display:block">Eurasian Wren</span><span class="t-foot muted num">at 3.0 s · 71%</span></span><svg class="ic l" style="width:16px;height:16px;color:var(--faint)"><use href="#l-chevron-right"/></svg></button>
-    <button class="heard"><img class="tape-thumb" src="assets/sono/t-chiffchaff.svg" alt=""><span class="nm"><span class="t-call" style="font-weight:500;display:block">Common Chiffchaff</span><span class="t-foot muted num">at 5.8 s · 64%</span></span><svg class="ic l" style="width:16px;height:16px;color:var(--faint)"><use href="#l-chevron-right"/></svg></button>
+    <button class="heard"><img class="tape-thumb" src="assets/sono/t-robin.svg" alt=""><span class="nm"><span class="t-call">European Robin</span><span class="t-foot muted num">at 17.5 s · 78%</span></span><svg class="ic l chev"><use href="#l-chevron-right"/></svg></button>
+    <button class="heard"><img class="tape-thumb" src="assets/sono/t-wren.svg" alt=""><span class="nm"><span class="t-call">Eurasian Wren</span><span class="t-foot muted num">at 3.0 s · 71%</span></span><svg class="ic l chev"><use href="#l-chevron-right"/></svg></button>
+    <button class="heard"><img class="tape-thumb" src="assets/sono/t-chiffchaff.svg" alt=""><span class="nm"><span class="t-call">Common Chiffchaff</span><span class="t-foot muted num">at 5.8 s · 64%</span></span><svg class="ic l chev"><use href="#l-chevron-right"/></svg></button>
+   </div>
+   <h2 class="sec-h">Microphone</h2>
+   <div class="list-group mic">
+    <p class="mic-l1"><svg class="ic l"><use href="#l-mic"/></svg><span class="t-call">iPad microphone</span><span class="t-foot muted num">48 kHz</span></p>
+    <div class="mic-l2"><span class="meter dim" role="meter" aria-label="Input level" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-21" style="--v:58%"><i></i></span><span class="t-foot num">−21 dB</span></div>
+    <p class="mic-l3 t-foot muted"><svg class="ic l"><use href="#l-wind"/></svg>Wind filter on · gain automatic</p>
    </div>
   </section>
 
   <section class="col-detail" aria-label="Eurasian Blackcap">
-   <header class="dnav">
-    <p class="status t-sub"><svg class="ic l"><use href="#l-wifi-off"/></svg><span>Offline: identifying on this iPad</span></p>
-    <div class="acts"><button class="tbtn glass" aria-label="Microphone and clip settings"><svg class="ic l"><use href="#l-sliders-horizontal"/></svg></button></div>
+   <header class="dtop">
+    <div class="dnav">
+     <p class="status t-sub"><svg class="ic l"><use href="#l-wifi-off"/></svg><span>Offline: identifying on this iPad</span></p>
+     <button class="tbtn glass" aria-label="Microphone and clip settings"><svg class="ic l"><use href="#l-sliders-horizontal"/></svg></button>
+    </div>
+    <div class="dhead">
+     <div><h2 class="t-large dtitle">Eurasian Blackcap</h2><p class="latin t-call muted">Sylvia atricapilla · <span class="plum" aria-label="Plumage: black cap, ash grey, pale underparts"><i style="--c:var(--plum-black)"></i><i style="--c:var(--plum-ash)"></i><i style="--c:var(--plum-pale)"></i></span></p></div>
+     <div class="dconf"><p class="num big"><b>86</b>%</p><span class="meter" role="meter" aria-label="Confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" style="--v:86%;--mh:8px"><i></i></span><span class="t-foot muted">High confidence</span></div>
+    </div>
    </header>
-   <div class="dhead">
-    <div><h2 class="t-large" style="font-size:30px;line-height:36px">Eurasian Blackcap</h2><p class="latin t-call muted">Sylvia atricapilla · <span class="plum" style="vertical-align:-5px" aria-label="Plumage: black cap, ash grey, pale underparts"><i style="--c:var(--plum-black)"></i><i style="--c:var(--plum-ash)"></i><i style="--c:var(--plum-pale)"></i></span></p></div>
-    <div class="dconf"><p class="num"><b>86</b>%</p><span class="meter" style="--v:86%;--mh:8px"><i></i></span><span class="t-foot muted">High confidence</span></div>
-   </div>
 
    <figure class="card sonocard">
     <div class="sono" role="img" aria-label="Spectrogram of the last 20 seconds, 0 to 8 kilohertz. The Eurasian Blackcap phrase from 8 to 17 seconds is outlined and labelled 86 percent. Robin, Wren and Chiffchaff are marked as other birds.">
      <div class="sono-y" aria-hidden="true"><span style="top:0%">8 kHz</span><span style="top:25%">6</span><span style="top:50%">4</span><span style="top:75%">2</span><span style="top:100%">0</span></div>
      <div class="sono-plot">
       <img src="assets/sono/ipad.svg" alt="">
-      <div class="phrase alt" style="left:14.4%;top:1.88%;width:8.25%;height:36.18%"><span class="tag" style="left:-1px">Wren</span></div>
+      <div class="phrase alt" style="left:14.4%;top:1.88%;width:8.25%;height:36.18%"><span class="tag">Wren</span></div>
       <div class="phrase alt" style="left:28.4%;top:23.68%;width:9.07%;height:26.91%"><span class="tag r">Chiffchaff</span></div>
-      <div class="phrase alt" style="left:86.9%;top:6.25%;width:5.09%;height:41.86%"><span class="tag" style="left:-1px">Robin</span></div>
+      <div class="phrase alt" style="left:86.9%;top:6.25%;width:5.09%;height:41.86%"><span class="tag">Robin</span></div>
       <div class="phrase" style="left:41.4%;top:18.59%;width:43.7%;height:60.13%"><span class="tag">Eurasian Blackcap <b>86%</b></span></div>
       <div class="now"></div>
      </div>
@@ -78,20 +95,21 @@
 
    <div class="ctl">
     <button class="bigbtn" aria-label="Stop listening">
-     <svg class="arc" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="43" fill="none" stroke="#313b40" stroke-width="3"/><circle cx="46" cy="46" r="43" fill="none" stroke="#eb9c6a" stroke-width="3" stroke-linecap="round" stroke-dasharray="190 270"/></svg>
-     <svg class="ic l" style="fill:currentColor"><use href="#l-square"/></svg>
+     <svg class="arc" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="39" fill="none" stroke="#313b40" stroke-width="3"/><circle cx="42" cy="42" r="39" fill="none" stroke="#eb9c6a" stroke-width="3" stroke-linecap="round" stroke-dasharray="170 245"/></svg>
+     <svg class="ic l sq"><use href="#l-square"/></svg>
     </button>
-    <div><p class="t-head">Listening · <span class="num">0:20</span></p><p class="t-foot muted" style="display:flex;gap:5px;align-items:center"><svg class="ic l" style="width:15px;height:15px"><use href="#l-map-pin"/></svg>Riverside meadow, 06:12</p></div>
+    <div class="txt"><p class="t-head">Listening · <span class="num">0:20</span></p><p class="t-foot muted"><svg class="ic l"><use href="#l-map-pin"/></svg>Riverside meadow, 06:12 · stays on this iPad</p></div>
     <div class="save"><button class="btn fill"><svg class="ic l ic-21"><use href="#l-bookmark-plus"/></svg>Save to life list</button></div>
    </div>
    <div class="infos">
-    <section class="card"><h3>What it sounds like</h3><p class="t-sub muted">A fast, rambling warble of short notes that ends in a slower, louder fluting phrase. Most of the pitch sits between 2.5 and 5.5 kHz.</p></section>
-    <section class="card"><h3>This recording</h3>
-     <ul class="facts t-sub">
-      <li><svg class="ic l"><use href="#l-map-pin"/></svg>Riverside meadow</li>
-      <li><svg class="ic l"><use href="#l-clock"/></svg><span class="num">06:12, Saturday 12 December</span></li>
-      <li><svg class="ic l"><use href="#l-wifi-off"/></svg>Clip stays on this iPad until you sync</li>
-     </ul></section>
+    <section class="card"><h3>This phrase</h3>
+     <dl class="stat-grid">
+      <div><dt>Length</dt><dd>8.7 s</dd></div>
+      <div><dt>Pitch</dt><dd>2.7 to 5.6 kHz</dd></div>
+      <div><dt>Pace</dt><dd>5 notes/s</dd></div>
+      <div><dt>Loudest</dt><dd>3.9 kHz</dd></div>
+     </dl></section>
+    <section class="card"><h3>What it sounds like</h3><p class="t-read muted">A fast, rambling warble of short notes that ends in a slower, louder fluting phrase. Most of the pitch sits between 2.7 and 5.6 kHz.</p></section>
    </div>
   </section>
   <div class="homebar" style="width:200px"></div>

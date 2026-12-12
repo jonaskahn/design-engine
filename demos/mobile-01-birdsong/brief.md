@@ -76,3 +76,27 @@ Hard tells: none (no one-sided borders, no emoji, no invented proof, nothing hid
 
 ## Slop gate
 Slop gate: floor 0 · hard 0 · soft 0 (0 unrecorded; 1 waived: backdrop-blur, platform) · stack ok · signature visible ✓ (by structure) · five-second: "bird-song identifier with a labelled sonogram and a 86% match" (reasoned, not viewed) · trunk ✓ · clickability ✓ (measured) · scan: slop-scan ✓ · visual ✗ (not performed) · agents: slop inline ux inline align —
+
+## Revision 2 (density and spacing)
+Density: regular (phones), tablets use the width for panes. Platform metrics unchanged (44 pt / 48 dp targets, 56 dp buttons, M3 and iOS text styles).
+**What changed.**
+- One spacing scale in `tokens.css` (`--space-1..8` = 2 4 8 12 16 24 32 48), used for every padding, margin and gap in `common.css`, `ios.css`, `android.css` (also listed in DESIGN.md front matter). Group gaps 16, in-group gaps 2 to 8, card padding 16.
+- Zero and lopsided padding fixed: global `button,a` now 8/12 (icon-only `.tbtn`/`.ibtn` stay padding 0 at their native 44/48 target), `.achip`/`.status` 4/12, `.card` 16 all sides, sonocards 16 all sides (were 10/12/8/4 and 14/12/10/6; measured lopsided clearance 3.5 top vs 22 right on iPhone, now 8 vs 16 inside the plot axis labels).
+- Text: all 11 px text raised to 12 (tab labels, sonogram axes); Android `.dconf2 p` 40px on 36px gone (`.m-num-l`, display numerals keep tight leading); 13/18 `.side-foot` replaced by 15/22 copy; wrapped paragraphs now 1.46 (iPad 15/22) and 1.5 (Android note 14/21). Tag line height 1.25.
+- Density, iPhone: offline status moved into the nav row, Listen control 72 to 56 pt, candidate rows 52 to 54 pt with a 16 gap between groups; sonogram card 194 to 196 incl. 16 padding, all content still above the tab bar (4 px gap to rows bottom 770, tab bar top 786 = 16).
+- Density, Android phone: offline chip into the top app bar row; main column now starts at y 92 and ends at 740 with 16 between groups.
+- iPad: sidebar gained Recent sessions (6 rows) and an offline pack card; list column grew from 3+3 rows to 4 candidates, 3 other birds and a Microphone level group; detail column adds a phrase stats grid next to the description, and the sonogram is 488x290 in a 566 pt column with no empty margins.
+- Android tablet: list pane 4 candidates + 3 other birds + sync note; detail pane puts the reference recording beside phrase stats; sonogram redrawn at 654x280 to fit the 16 dp pane padding (sonogram SVGs regenerated, phrase boxes unchanged).
+**Measured (headless Chrome DOM, `tools/measure.mjs`, `tools/audit.mjs`; no images viewed in this session beyond a single iPad render).**
+| | before | after |
+|---|---|---|
+| text under 12 px | iOS 14, Android 10, tablets 0 | 0 on all four |
+| lopsided or tight content clearance in boxes | iOS 3, iPad 1, Android 1, tablet 1 | iOS 1 (tab bar capsule, native), others 0 |
+| gap between groups (iPhone main) | 6/8/10/10/8 | 8 under title, then 16/16/16 |
+| iPad list column rows visible | 6 | 10 plus mic group |
+| targets under 44/48 | none | none |
+| audit (clipping, overlap, contrast, tags in plot) | clean | clean |
+Scanner: before Soft 1 (backdrop-blur, waived) and 7 CAL; after Soft 0 unrecorded, 0 source CAL. A rendered-measures scan (`--measures`, my CDP script) reports 23 container CAL lines, all recorded as platform exceptions in DESIGN.md (list containers, tab bar capsule, M3 indicator, snackbar, 12/16 ramp floors).
+**Leading record.** Body ≥ 1.45 only where text wraps; single-line styles keep the platform ramp (iOS Body 17/22 = 1.29, Footnote 13/18 = 1.38; M3 body-m 14/20 = 1.43, label-m 12/16 = 1.33) as the ramp defines them.
+**Not verified.** Visual pass: images are unreliable here, the PNGs were checked by measurement; sidebar spacing, optical balance of the denser lists and the regenerated sonograms need a human look.
+Slop gate: floor 0 · hard 0 · soft 0 (0 unrecorded; 1 waived: backdrop-blur, platform) · stack ok · signature visible ✓ (by structure) · scan: slop-scan ✓ (CAL 0) · density: regular · clickability ✓ (measured) · visual ✗ (measurement only) · agents: slop inline ux inline align —

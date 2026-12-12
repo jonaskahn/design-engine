@@ -14,8 +14,21 @@
   --tag-soft: #FBEBA6;    /* tag tint for the chosen loan span */
   --green: #1F5A47;       /* shed-door green: the one action colour */
   --on-green: #FFFFFF;
+  --error: #8A1F17;       /* cancel, taken-slot notice icon; 7.5:1 on paper-2 */
   --backdrop: #C9CBC0;    /* presentation backdrop behind the device */
   --stencil: "Big Shoulders Stencil", "Arial Narrow", sans-serif;
+
+  /* Spacing scale: every padding, margin and gap in this folder is one of these steps. */
+  --sp-0: 2px;            /* hairline offsets: icon to label, tab icon to tab label */
+  --sp-1: 4px;            /* inside a control, between lines of one text block */
+  --sp-2: 8px;            /* inside a group: rows of a list, chips in a row, label to field */
+  --sp-3: 12px;           /* padding inside a boxed element */
+  --sp-4: 16px;           /* screen margin, padding of a card, between groups on a phone */
+  --sp-5: 24px;           /* between groups on a tablet, padding of a pane */
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --gap-in: var(--sp-2);       /* inside a group */
+  --gap-between: var(--sp-4);  /* between groups; tablet panes set var(--sp-5) */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--backdrop); }
@@ -24,6 +37,12 @@ svg { display: block; flex: none; }
 button { font: inherit; color: inherit; background: none; border: 0; }
 .stage { display: grid; place-items: center; width: 100vw; height: 100vh; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Layout helpers: a .blocks column of .block groups. Space between blocks is larger than space inside one. */
+.blocks { display: flex; flex-direction: column; gap: var(--gap-between); }
+.block { display: flex; flex-direction: column; gap: var(--gap-in); }
+.block.tight { gap: var(--sp-1); }
+.wide { --gap-between: var(--sp-5); }
 
 /* Pegboard wall */
 .wall { background-color: var(--wall); background-image: url("assets/peg.svg"); background-size: 24px 24px; }
@@ -36,29 +55,38 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .sil.out { --sil: var(--wall); }
 .sil.paper.out { --sil: var(--paper); }
 
-/* Hung key tag: yellow, hole at the top, stencil number */
-.keytag { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 22px; padding: 0 8px; background: var(--tag); color: var(--ink); border: 1px solid var(--ink); border-radius: 4px; font: 800 15px/1 var(--stencil); letter-spacing: .06em; }
+/* Hero: three hooks on the wall, key tag under each silhouette */
+.hero { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: var(--sp-5); padding-bottom: var(--sp-3); }
+.hero .hook { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
 
-/* Availability strip: 14 days, two weeks of seven, hatched = unavailable and labelled */
-.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.strip .wd { text-align: center; }
-.day { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background-color: var(--paper); border: 1px solid var(--line); }
+/* Hung key tag: yellow, stencil number */
+.keytag { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; padding: var(--sp-1) var(--sp-2); background: var(--tag); color: var(--ink); border: 1px solid var(--ink); border-radius: 4px; font: 800 15px/16px var(--stencil); letter-spacing: .06em; }
+
+/* Availability strip: weeks of seven days, hatched = unavailable and labelled. .weeks adds a week-start column (tablets, four weeks) */
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-1); }
+.strip.weeks { grid-template-columns: var(--wk, 40px) repeat(7, 1fr); }
+.strip .wd, .strip .wl { color: var(--muted); display: flex; align-items: center; }
+.strip .wd { justify-content: center; }
+.strip .wl { justify-content: flex-start; font-weight: 500; }
+.day { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--sp-1); background-color: var(--paper); border: 1px solid var(--line); }
 .day b { font-weight: 600; color: var(--ink); }
-.day i { font-style: normal; color: var(--ink); }
+.day i { font-style: normal; color: var(--ink); white-space: nowrap; }
 .day.out, .day.shut { background-color: var(--paper-2); background-image: url("assets/hatch.svg"); background-size: 8px 8px; border-color: var(--line); }
 .day.pick { background: var(--tag); border: 2px solid var(--ink); }
 .day.loan { background: var(--tag-soft); border-color: var(--ink); }
 .day.back { background: var(--tag-soft); border: 2px solid var(--ink); }
 .day.back i, .day.pick i { font-weight: 700; }
-
-/* Loan-card terms list: icon, bold label, plain sentence */
-.terms { display: grid; gap: 12px; }
-.term { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
-.term svg { color: var(--green); margin-top: 1px; }
-.term strong { font-weight: 600; display: block; }
-.term span { color: var(--muted); display: block; }
+.swatch { width: 16px; height: 16px; border: 1px solid var(--line); border-radius: 4px; background-color: var(--paper-2); background-image: url("assets/hatch.svg"); background-size: 8px 8px; flex: none; }
+.legend { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted); }
 
 /* Pickup-code ticket: the stamped loan card in the library-book pocket */
 .ticket { background: var(--paper); border: 1px solid var(--ink); border-radius: 12px; overflow: hidden; }
 .ticket .code { font: 800 72px/1 var(--stencil); letter-spacing: .14em; color: var(--ink); padding-left: .14em; }
-.ticket .tag-head { background: var(--tag); color: var(--ink); }
+.ticket .tag-head { background: var(--tag); color: var(--ink); display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-4); }
+.ticket .tag-head span { font: 800 20px/24px var(--stencil); letter-spacing: .12em; }
+.ticket .tk-body { padding: var(--sp-4); text-align: center; }
+.ticket .tk-note { padding: 0 var(--sp-4) var(--sp-4); text-align: center; color: var(--muted); }
+.ticket .tk-rows { background: var(--paper-2); padding: var(--sp-4); display: grid; gap: var(--sp-2); }
+.ticket .tk-rows div { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.ticket .tk-rows b { font-weight: 600; text-align: right; }
+.ticket .tk-rows span { color: var(--muted); }

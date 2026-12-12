@@ -42,32 +42,25 @@ rounded:
   win-overlay: 8px
   frame: 0px
 spacing:
-  hair: 2px
-  tight: 3px
-  xs: 4px
-  nudge: 5px
-  s6: 6px
-  sm: 8px
-  s10: 10px
-  md: 12px
-  s14: 14px
-  lg: 16px
-  s18: 18px
-  xl: 20px
-  s24: 24px
-  s32: 32px
+  sp-1: 4px
+  sp-2: 8px
+  sp-3: 12px
+  sp-4: 16px
+  sp-5: 20px
+  sp-6: 24px
+  sp-8: 32px
 components:
   contact-cell:
     backgroundColor: "{colors.surface-sunken}"
     textColor: "{colors.muted}"
     rounded: "{rounded.frame}"
-    width: 128px
-    height: 107px
+    width: 112px
+    height: 95px
   rebate-strip:
     backgroundColor: "{colors.rebate}"
     textColor: "{colors.on-surface}"
     typography: "{typography.rebate}"
-    height: 22px
+    height: 20px
   export-selects:
     backgroundColor: "{colors.pick}"
     textColor: "{colors.on-pick}"
@@ -76,7 +69,7 @@ components:
 ---
 
 ## Overview
-Library: none (demo) · Status: draft · Direction: The proofing table
+Library: none (demo) · Status: draft · Direction: The proofing table · Density: compact
 
 A sovereign, keyboard-first culling tool for photographers sitting with several hundred frames. The chrome is a true neutral grey ramp (R = G = B) so it never tints the photographs. Colour belongs to the frames; the only chrome colour is chinagraph yellow for picks and the one primary action, and chinagraph red for rejects, each always paired with a shape and a word.
 
@@ -90,7 +83,8 @@ macOS uses the system face (SF) at 13 pt body, 12 pt caption. Windows uses Segoe
 Details: inline
 
 ## Layout
-Sidebar of shoots (232 / 236 px) · contact sheet · compare stage below it · inspector (300 px). Compact density: 28 px rows on macOS, 32 px on Windows, 4 px spacing grid. The contact sheet is a fixed 7-column grid of 128 px cells so frame numbers line up like a printed sheet.
+Sidebar of shoots, in-shoot filters, collections and keywords (232 / 236 px) · contact sheet · compare stage below it · inspector (300 px). Compact density: sidebar rows 24 px on macOS (small control size) and 28 px on Windows, toolbar 44 px / CommandBar 40 px with 28 / 32 px controls, inspector controls 24 px on macOS and 28 px on Windows, status and filter bars 28 px, every target at or above 24 px, text at or above 12 px (scanner compact floor 11). The contact sheet is a fixed 8-column grid of 112 px (macOS) / 116 px (Windows) prints on a 20 px rebate strip, four rows, so frame numbers line up like a printed sheet and 32 frames are visible.
+Spacing: one 4 / 8 scale as custom properties in shared.css (`--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16, `--sp-5` 20, `--sp-6` 24, `--sp-8` 32) used for every padding, margin and gap in all three stylesheets. In-group space 4 / 8 (rows, label to value, icon to label), region padding 12 / 16, between groups 12 / 16 (inspector sections 16 against 8 under a heading; sheet rows 12 against columns 8; sidebar group heads 16 against 8).
 Details: inline
 
 ## Elevation & Depth
@@ -136,11 +130,13 @@ Details: inline
 - Skin: rebate strips, grease-pencil marks, neutral grey ramp, chinagraph yellow and red.
 
 **Deliberate exceptions:**
+- `tight-padding` — `.stack` (burst tray) 4 px: the tray is a print mat, 4 px round the three prints so the prints stay on the sheet's column grid and the tray reads as one outlined group; a 12 px mat would push the prints off the 8-column grid · locked · 2026-12-12
 - `cream-terracotta` — found inside the generated harbour photographs (lamp and sunset colours), subject imagery and not UI palette, which is a neutral grey ramp with chinagraph yellow and red · brief · 2026-12-12
 
 ## Do's and Don'ts
 - Do: keep every state carried by a shape and a word as well as a colour (circle + Pick, cross + Reject, letter badge A/B).
 - Do: keep the grey ramp R = G = B so the chrome never tints the frames.
+- Do: take every padding, margin and gap from the `--sp-*` ladder (4 / 8 / 12 / 16 / 20 / 24 / 32); only 1 px hairline gaps between regions and bar segments are off it.
 - Do: show a shortcut for every frequent command in the menu and the hint bar.
 - Don't: use glass, blur or shadows on the sheet or the frames; glass only on macOS system chrome.
 - Don't: use red for anything except rejects, or yellow for anything except picks and Export Selects.

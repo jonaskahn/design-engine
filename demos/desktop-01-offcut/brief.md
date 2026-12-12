@@ -33,8 +33,9 @@ Hard tells: none. Soft: backdrop-filter on macOS menu bar and toolbar groups onl
 - Fonts: Osifont (`assets/fonts/osifont.woff`), Selawik 400/600/700 woff2 (OFL, licence file saved). Selawik is an imitation of Segoe UI Variable; SF is the platform face on this Mac.
 - Icons: Lucide strokes (ISC) as an SF Symbols stand-in on macOS; Fluent UI System Icons (MIT) on Windows. Inlined.
 - `build.mjs` expands icon and sheet placeholders into static HTML; no script needed to render. `audit.mjs` is the measurement check.
+- Rendered by DOM measurement (`measure.mjs`, `audit.mjs`) only; image viewing was unreliable here, so Revision 2 layout checks are numeric, not by eye.
 - Imitations: macOS glass is CSS `backdrop-filter`, not the system material; window radius 22 px is a visual guess, not a spec value; traffic lights and the menu bar are drawn approximations. Windows Mica is a flat tint. Windows caption glyphs and taskbar are generic; no OS logos.
-- Sample data is fictional. Sheet 2 numbers are computed from the layout: 8 parts, 5.7% waste (area 2440 x 1220 minus the part areas), offcut 434.4 x 596 shown as 434 x 596. Sheet 1 (4.9%), Sheet 3 (18.2%), 31 parts and 9.6% run waste are illustrative and not derived from drawn geometry.
+- Sample data is fictional. Since Revision 2 every figure on screen is computed by `build.mjs` from one geometry table (see Revision 2); the sheet 2 drawing is the same geometry the numbers come from.
 - Kerf is drawn to scale but clamped to at least 1.35 px, so it reads about 1.15 mm wide at 0.36 px/mm.
 - Unrendered states: empty first-run, optimise progress, offline, unsaved-close, narrow window, grayscale and blurred derived images.
 
@@ -47,3 +48,20 @@ No one in this session can view images, and the Read tool returned no image cont
 - Context alignment: N/A (new design).
 
 Slop gate: floor 0 · hard 0 · soft 0 (0 unrecorded, 2 waived platform glass) · stack ok · signature visible not eyeballed (by construction) · five-second: not performed · trunk by structure ✓ · clickability not performed · scan: slop-scan ✓ · visual ✗ (not performed) · agents: slop inline ✓ ux inline ✓ align —
+
+
+## Revision 2 (density and spacing)
+Scope: density, spacing scale, comfort findings, computed figures. Product, brand layer and platform idioms unchanged. `Density: compact` is now on DESIGN.md's second Overview line.
+
+**Density.** Compact metrics per platform: macOS controls and list rows 24 px (small control size, was 22 to 28 mixed), WinUI controls and list rows 28 px with 24 px dense table rows (was 32 to 36), command bar 48 to 40 px, inspector cards 36 px headers to 24 px, panels on a 12 px inner padding. Native control sizes kept; targets are at least 24 px except checkbox, radio and switch glyphs, which sit in 24 to 28 px labelled rows. Text: nothing in HTML below 12 px; running text (notes, captions, status, meta, notice) is 13/18 on both OSes; UI labels keep the platform ramp (macOS 13/16, Windows 14/20). Dead zones removed: the sidebar gap (552 px macOS, 356 px Windows) now holds the part-type list, stock, offcut library (3 to 5 saved offcuts) and a run-total panel; inspector bottom slack 144 / 114 px now holds copies of part A, banded length and position; the cut-order strip and a parts-on-sheet table fill the band under the drawing; the key to marks became one row; the Windows status line moved into the command bar.
+Measured at 1600x1000 (before then after): HTML text rows 125 to 211 (macOS), 124 to 197 (Windows); sidebar dead gap 552 to 16 px and 356 to 12 px; inspector bottom slack 144 to 12 px and 114 to 16 px; the drawing share of the window 38.7% to 37.8% and 34.5% to 36.3% (sheet scale 0.36 to 0.357 and 0.34 to 0.354).
+
+**Spacing.** `--s-h 2` (hairline inset only), `--s-1 4`, `--s-2 8`, `--s-3 12`, `--s-4 16`, `--s-5 24`, `--s-6 32` in shared.css; macos.css and windows.css use only these for padding, margin and gap (inline styles removed). Measured off-scale computed spacing: 86 to 0 (macOS), 83 to 0 (Windows; the one left is an auto margin that pushes the shortcut key right). Group gaps: sidebar sections 16 (macOS) / 12 (Windows) against 2 inside a section; inspector groups 16 / 8 against 4 inside; canvas blocks 12. No box with zero or one-sided padding: the Run total panel replaced a one-sided top rule (a Hard scan finding); the 24 px toggle and stepper hit areas are padded boxes around the drawn 20 px glyph.
+
+**Comfort scan (compact).** CAL before: small-text x3, tight-padding x1, tight-leading x1 (rules' own count 4 at compact once Density was set). After, source rules and the `--measures` pass of `measure.mjs` (rendered padding, size, leading): Floor 0 Hard 0 Soft 0 CAL 0, Waived 2 (platform glass). No comfort exception was needed. The 11 px numerals inside the drawn cut-order circles are SVG drawing annotation at the compact floor.
+
+**Computed figures.** The old Sheet 1 4.9%, Sheet 3 18.2% and run 9.6% were illustrative. `build.mjs` now holds part types and placements for all three sheets, throws on overlap or a part outside the sheet, and derives every figure from them: waste per sheet (sheet area minus part area minus the kept offcut: 6.8%, 5.7%, 9.4%), run waste 0.65 m2 / 7.3% of 3 sheets, parts placed 30 of 31, edge-band length 8.5 m and cut length 8.9 m for sheet 2, part A copies and positions, the Run total panel, and the legend counts. Part J was 1260 x 610, a size no free area holds; it is now 540 x 410 and the build proves it fits no free area on any sheet as drawn but fits the 434 x 596 offcut space on sheet 2 turned 90 degrees (the notice says so). Sheets 1 and 3 are not drawn in these renders; their placements exist only as build data. Stock count "3 + 2", the offcut library rows and the 0.4 s optimise time are sample inputs, not derived.
+
+**Not verified by eye.** All Revision 2 checks are DOM measurement only: audit.mjs clean on both pages (no clip, overlap, viewport spill, contrast at least 5.06:1 macOS / 4.83:1 Windows), measure.mjs numbers above. A person should look at both PNGs.
+
+Slop gate: floor 0 · hard 0 · soft 0 (0 unrecorded, 2 waived platform glass) · CAL 0 · density compact · scan: slop-scan ✓ · visual ✗ (measured, not viewed) · agents: slop inline ✓ ux inline ✓ align —

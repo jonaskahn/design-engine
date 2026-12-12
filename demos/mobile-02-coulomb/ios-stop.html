@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=520">
 <link rel="stylesheet" href="shared.css">
 <style>
-/* iOS 27 layer: system font, text styles, floating tab bar, large title, capsule controls, inset cards */
+/* iOS 27 layer: system font, text styles, floating tab bar, large title, capsule controls, inset cards.
+   Spacing comes from shared.css (--s-1..--s-6); only the bezel, status bar and home indicator use hardware values. */
 :root { --ui: -apple-system, "SF Pro Text", system-ui, sans-serif; --tint: var(--hv-deep); }
 body { width: 520px; height: 1000px; position: relative; overflow: hidden; font-family: var(--ui); }
 
@@ -18,66 +19,63 @@ body { width: 520px; height: 1000px; position: relative; overflow: hidden; font-
 .status .r { display: flex; gap: 6px; align-items: center; }
 .status .ic { width: 20px; height: 20px; stroke-width: 2.2; }
 
-.nav { position: absolute; top: 54px; left: 0; right: 0; padding: 0 16px; }
+.nav { position: absolute; top: 54px; left: 0; right: 0; padding: 0 var(--s-4); }
 .nav .row { display: flex; justify-content: space-between; align-items: flex-end; height: 44px; }
 h1 { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .01em; }
 .glassbtn { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: var(--ink); background: rgba(249, 250, 252, .62); backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 2px 10px rgba(19, 22, 28, .10); }
-.sub { margin-top: 2px; font-size: 15px; line-height: 20px; color: var(--ink-2); }
+.sub { font-size: 15px; line-height: var(--lh-text); color: var(--ink-2); }
 
-.chips { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-.chip { height: 28px; display: inline-flex; align-items: center; gap: 5px; padding: 0 11px; border-radius: 14px; background: var(--cont); color: var(--ink); font-size: 13px; font-weight: 600; }
+.chips { display: flex; gap: var(--gap-in); align-items: center; margin-top: var(--s-2); }
+.chip { height: 28px; display: inline-flex; align-items: center; gap: var(--s-1); padding: var(--pad-chip); border-radius: 14px; background: var(--cont); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .chips .ic { width: 16px; height: 16px; stroke-width: 2.4; }
 .chip.ok { background: var(--bay-cont); color: var(--bay); }
+.chip.off { background: var(--cont-hi); color: var(--ink); }
 .bay { height: 28px; font-size: 15px; }
 
-main { position: absolute; top: 164px; left: 16px; right: 16px; }
+main { position: absolute; top: 164px; left: var(--s-4); right: var(--s-4); display: flex; flex-direction: column; gap: var(--gap-between); }
 
-.hero { display: flex; justify-content: space-between; align-items: flex-end; height: 92px; padding: 0 4px; }
-.soc { display: flex; flex-direction: column; }
-.soc .v { display: flex; align-items: baseline; line-height: 76px; height: 76px; }
-.soc .big { font-size: 84px; font-weight: 600; }
-.soc .pct { font-size: 38px; margin-left: 2px; color: var(--ink-2); }
-.soc .cap { margin-top: 0; line-height: 16px; font-size: 13px; color: var(--ink-2); }
-.eta { width: 200px; display: grid; gap: 6px; padding-bottom: 0; }
-.eta .r { display: grid; grid-template-columns: 68px auto 1fr; align-items: baseline; column-gap: 6px; }
+.hero { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 var(--s-1); }
+.soc { display: flex; align-items: flex-end; gap: var(--s-2); }
+.soc .v { display: flex; align-items: baseline; }
+.soc .big { font-size: 80px; font-weight: 600; }
+.soc .pct { font-size: 36px; margin-left: 2px; color: var(--ink-2); line-height: 1; }
+.eta { width: 214px; display: grid; gap: var(--s-1); }
+.eta .r { display: grid; grid-template-columns: 62px auto 1fr; align-items: baseline; column-gap: var(--s-2); }
 .eta dt { font-size: 15px; color: var(--ink-2); }
-.eta dd { font-size: 33px; line-height: 36px; }
-.eta .in { font-size: 13px; color: var(--ink-2); text-align: right; }
+.eta .in { font-size: 13px; color: var(--ink-2); text-align: right; white-space: nowrap; }
 
-.card { background: var(--surface); border-radius: 26px; }
-.curve { margin-top: 10px; padding: 6px 8px 8px; }
+.card { background: var(--surface); border-radius: 26px; padding: var(--pad-card); }
 
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.tile { padding: 10px 14px 10px; }
-.tile .k { font-size: 13px; color: var(--ink-2); font-weight: 500; }
-.tile .v { display: flex; align-items: baseline; gap: 5px; line-height: 46px; height: 46px; }
-.tile .big { font-size: 46px; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-in); }
+.tile .k { font-size: 13px; line-height: var(--lh-text); color: var(--ink-2); font-weight: 500; }
+.tile .v { display: flex; align-items: baseline; gap: var(--s-1); }
+.tile .big { font-size: 38px; font-weight: 600; }
 .tile .u { font-size: 17px; font-weight: 600; color: var(--ink-2); }
-.tile .s { font-size: 12px; white-space: nowrap; color: var(--ink-2); line-height: 17px; }
+.tile .s { font-size: 12px; white-space: nowrap; color: var(--ink-2); line-height: var(--lh-text); }
 
-.leave { margin-top: 10px; padding: 4px 16px 12px; }
-.lrow { display: flex; align-items: center; gap: 12px; min-height: 54px; }
+.leave { display: flex; flex-direction: column; gap: var(--gap-in); }
+.lrow { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; }
 .lrow .ic { color: var(--ink-2); }
 .lrow .t { flex: 1; }
 .lrow .t b { display: block; font-size: 17px; font-weight: 600; line-height: 22px; }
-.lrow .t span { font-size: 13px; color: var(--ink-2); }
-.lrow .at { font-size: 34px; font-weight: 600; margin-right: 4px; }
+.lrow .t span { font-size: 13px; line-height: var(--lh-text); color: var(--ink-2); }
+.lrow .at { font-size: 34px; font-weight: 600; }
 .switch { width: 51px; height: 44px; position: relative; flex: none; }
 .switch::before { content: ""; position: absolute; inset: 6.5px 0; border-radius: 16px; background: var(--hv-deep); }
 .switch::after { content: ""; position: absolute; top: 8.5px; right: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
-.rule { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 20px; color: var(--ink); background: var(--cont); border-radius: 16px; padding: 10px 12px; }
+.rule { display: flex; gap: var(--s-3); align-items: flex-start; font-size: 15px; line-height: var(--lh-text); color: var(--ink); background: var(--cont); border-radius: 16px; padding: var(--pad-note); }
 .rule .ic { width: 20px; height: 20px; margin-top: 0; color: var(--ink-2); }
 .rule em { font-style: normal; font-weight: 600; }
 
-.actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 10px; }
-.btn { height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; }
+.actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap-in); }
+.btn { height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: var(--s-2); padding: 0 var(--s-4); font-size: 17px; font-weight: 600; }
 .actions .ic { width: 20px; height: 20px; stroke-width: 2.4; }
 .btn.stop { background: var(--stop-cont); color: var(--stop); }
 .btn.alt { background: var(--cont-hi); color: var(--ink); }
 
 /* floating Liquid Glass tab bar (system component on iOS; drawn here as an imitation) */
-.tabbar { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 24px; height: 64px; padding: 5px; border-radius: 32px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(249, 250, 252, .66); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 8px 28px rgba(19, 22, 28, .14); }
-.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 27px; font-size: 11px; font-weight: 600; color: var(--ink-2); }
+.tabbar { position: absolute; z-index: 3; left: var(--s-4); right: var(--s-4); bottom: 18px; height: 56px; padding: var(--s-1); border-radius: 28px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(249, 250, 252, .66); backdrop-filter: blur(22px) saturate(1.7); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 8px 28px rgba(19, 22, 28, .14); }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 24px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .tab .ic { width: 24px; height: 24px; }
 .tab.on { background: rgba(19, 22, 28, .08); color: var(--hv-deep); }
 .homebar { position: absolute; z-index: 4; bottom: 8px; left: calc(50% - 68px); width: 136px; height: 5px; border-radius: 3px; background: var(--ink); }
@@ -85,57 +83,61 @@ main { position: absolute; top: 164px; left: 16px; right: 16px; }
 /* confirmation dialog (action sheet) shown only in the stop state */
 .scrim, .dlg { display: none; }
 body.stop .scrim { display: block; position: absolute; z-index: 8; inset: 0; background: rgba(19, 22, 28, .34); }
-body.stop .dlg { display: block; position: absolute; z-index: 9; left: 8px; right: 8px; bottom: 8px; }
+body.stop .dlg { display: block; position: absolute; z-index: 9; left: var(--s-2); right: var(--s-2); bottom: var(--s-2); }
 .sheet { background: rgba(249, 250, 252, .9); backdrop-filter: blur(24px) saturate(1.6); border-radius: 26px; overflow: hidden; }
-.sheet + .sheet { margin-top: 8px; }
-.sheet .msg { padding: 18px 20px 14px; text-align: center; }
-.sheet .msg b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
-.sheet .msg span { display: block; margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--ink-2); }
-.sheet .msg .tot { font-family: var(--num); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sheet + .sheet { margin-top: var(--s-2); }
+.sheet .msg { padding: var(--s-5) var(--s-5) var(--s-4); text-align: center; }
+.sheet .msg b { display: block; font-size: 15px; line-height: var(--lh-text); font-weight: 600; }
+.sheet .msg > span { display: block; margin-top: var(--s-1); font-size: 15px; line-height: var(--lh-text); color: var(--ink-2); }
+.sheet .msg .tot { font-family: var(--num); font-weight: 600; font-variant-numeric: tabular-nums; display: inline; color: inherit; }
+.sheet .err { margin: var(--s-4) 0 0; display: flex; gap: var(--s-3); align-items: flex-start; text-align: left; padding: var(--pad-note); border-radius: 16px; background: var(--cont-hi); font-size: 15px; line-height: var(--lh-text); color: var(--ink); }
+.sheet .err .ic { width: 20px; height: 20px; flex: none; }
+.sheet .err b { display: inline; font-size: 15px; }
 .sheet button { display: block; width: 100%; height: 56px; font-size: 20px; background: rgba(19, 22, 28, .06); }
 .sheet .d { color: var(--stop); font-weight: 600; }
 .sheet .c { font-weight: 600; color: var(--hv-deep); }
 .sheet.cancel button { background: transparent; }
 </style>
 </head>
-<body class="stop">
-<!--icons:lucide:plug,map-pin,route,receipt-text,sliders-horizontal,circle-check,clock,info,square,chevron-right,signal,wifi,battery-medium,cable,circle-dashed,x-->
+<body class="stop off">
+<!--icons:lucide:plug,map-pin,route,receipt-text,sliders-horizontal,circle-check,clock,info,square,chevron-right,signal,wifi,wifi-off,battery-medium,cable,circle-dashed,x-->
 <div class="device"><div class="screen">
   <div class="island"></div>
-  <div class="status"><span>14:27</span><span class="r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic" style="width:26px"><use href="#i-battery-medium"/></svg></span></div>
+  <div class="status"><span>14:27</span><span class="r"><svg class="ic st-live"><use href="#i-signal"/></svg><svg class="ic st-live"><use href="#i-wifi"/></svg><svg class="ic st-off"><use href="#i-wifi-off"/></svg><svg class="ic" style="width:26px"><use href="#i-battery-medium"/></svg></span></div>
 
   <header class="nav">
     <div class="row"><h1>Charging now</h1>
       <button class="glassbtn" aria-label="Charge settings"><svg class="ic"><use href="#i-sliders-horizontal"/></svg></button></div>
-    <p class="sub">Halden Road Hub, plugged in at 14:06</p>
+    <p class="sub">Halden Road Hub, plugged in at 14:06 at 18%</p>
     <div class="chips">
-      <span class="chip ok"><svg class="ic"><use href="#i-circle-check"/></svg>On track</span>
+      <span class="chip ok st-live"><svg class="ic"><use href="#i-circle-check"/></svg>On track</span>
+      <span class="chip off st-off"><svg class="ic"><use href="#i-wifi-off"/></svg>Offline since 14:27</span>
       <span class="chip bay stencil">BAY 14</span>
       <span class="chip">CCS</span>
-      <span class="chip">150 kW unit</span>
+      <span class="chip st-live">150 kW unit</span>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-label="Battery and time estimates">
-      <div class="soc"><div class="v num"><span class="big">72</span><span class="pct">%</span></div><div class="cap">Was 18% at 14:06</div></div>
+      <div class="soc"><div class="v num"><span class="big fig-l">72</span><span class="pct">%</span></div></div>
       <dl class="eta">
-        <div class="r"><dt>To 80%</dt><dd class="num">14:31</dd><span class="in num">in 4 min</span></div>
-        <div class="r"><dt>To 90%</dt><dd class="num">14:38</dd><span class="in num">in 11 min</span></div>
+        <div class="r"><dt>To 80%</dt><dd class="num fig-m">14:31</dd><span class="in num">in 4 min</span></div>
+        <div class="r"><dt>To 90%</dt><dd class="num fig-m">14:38</dd><span class="in num">in 11 min</span></div>
       </dl>
     </section>
 
     <section class="card curve" aria-label="Charge curve">
-      <!--chart:ios--><svg class="ct" viewBox="0 0 346 178" width="346" height="178" role="img" aria-label="Charge power over time. Now 14:27, 72 percent at 106 kilowatts. Power tapers after 80 percent at 14:31. Projected to reach the 90 percent limit at 14:38. Idle fee starts 14:48."><rect class="ct-idle" x="254.1" y="40.0" width="83.9" height="110.0" rx="4"/><text class="ct-idle-t" x="260.1" y="55.0" font-size="12">Idle fee</text><text class="ct-idle-s" x="260.1" y="70.0" font-size="11">from 14:48</text><text class="ct-idle-s" x="260.1" y="84.0" font-size="11">£0.40/min</text><text class="ct-lab" x="25.0" y="30.0" text-anchor="end" font-size="12">kW</text><line class="ct-tick" x1="29.0" x2="34.0" y1="150.0" y2="150.0"/><text class="ct-lab" x="25.0" y="154.2" text-anchor="end" font-size="12">0</text><line class="ct-tick" x1="29.0" x2="34.0" y1="113.3" y2="113.3"/><text class="ct-lab" x="25.0" y="117.5" text-anchor="end" font-size="12">50</text><line class="ct-tick" x1="29.0" x2="34.0" y1="76.7" y2="76.7"/><text class="ct-lab" x="25.0" y="80.9" text-anchor="end" font-size="12">100</text><line class="ct-tick" x1="29.0" x2="34.0" y1="40.0" y2="40.0"/><text class="ct-lab" x="25.0" y="44.2" text-anchor="end" font-size="12">150</text><line class="ct-axis" x1="34.0" x2="338.0" y1="150.0" y2="150.0"/><line class="ct-tick" x1="81.2" x2="81.2" y1="150.0" y2="155.0"/><text class="ct-lab" x="81.2" y="170.0" text-anchor="middle" font-size="12">14:15</text><line class="ct-tick" x1="159.8" x2="159.8" y1="150.0" y2="155.0"/><text class="ct-lab" x="159.8" y="170.0" text-anchor="middle" font-size="12">14:30</text><line class="ct-tick" x1="238.4" x2="238.4" y1="150.0" y2="155.0"/><text class="ct-lab" x="238.4" y="170.0" text-anchor="middle" font-size="12">14:45</text><line class="ct-tick" x1="317.0" x2="317.0" y1="150.0" y2="155.0"/><text class="ct-lab" x="317.0" y="170.0" text-anchor="middle" font-size="12">15:00</text><path class="ct-area" d="M34.0 103.1L34.4 100.8L34.9 98.6L35.3 96.4L35.7 94.1L36.2 91.9L36.6 89.7L37.1 87.5L37.5 85.2L37.9 83.0L38.4 80.8L38.8 78.6L39.2 76.3L39.7 74.1L40.1 71.9L40.6 69.7L41.0 67.5L41.4 65.2L41.9 63.0L42.3 60.8L42.7 58.6L43.2 56.4L43.6 56.4L44.0 56.4L44.5 56.4L44.9 56.4L45.4 56.4L45.8 56.5L46.2 56.5L46.7 56.5L47.1 56.5L47.5 56.5L48.0 56.5L48.4 56.6L48.9 56.6L49.3 56.6L49.7 56.6L50.2 56.6L50.6 56.6L51.0 56.6L51.5 56.7L51.9 56.7L52.3 56.7L52.8 56.7L53.2 56.7L53.7 56.7L54.1 56.8L54.5 56.8L55.0 56.8L55.4 56.8L55.8 56.8L56.3 56.8L56.7 56.8L57.1 56.9L57.6 56.9L58.0 56.9L58.5 56.9L58.9 56.9L59.3 56.9L59.8 57.0L60.2 57.0L60.6 57.0L61.1 57.0L61.5 57.0L62.0 57.0L62.4 57.0L62.8 57.1L63.3 57.1L63.7 57.1L64.1 57.1L64.6 57.1L65.0 57.1L65.4 57.2L65.9 57.2L66.3 57.2L66.8 57.2L67.2 57.2L67.6 57.2L68.1 57.2L68.5 57.3L68.9 57.3L69.4 57.3L69.8 57.3L70.3 57.3L70.7 57.3L71.1 57.3L71.6 57.4L72.0 57.4L72.4 57.4L72.9 57.4L73.3 57.4L73.7 57.4L74.2 57.5L74.6 57.5L75.1 57.5L75.5 57.5L75.9 57.5L76.4 57.5L76.8 57.5L77.2 57.6L77.7 57.6L78.1 57.6L78.6 57.6L79.0 57.7L79.4 57.7L79.9 57.8L80.3 57.9L80.7 57.9L81.2 58.0L81.6 58.1L82.0 58.1L82.5 58.2L82.9 58.2L83.4 58.3L83.8 58.4L84.2 58.4L84.7 58.5L85.1 58.5L85.5 58.6L86.0 58.7L86.4 58.7L86.9 58.8L87.3 58.8L87.7 58.9L88.2 59.0L88.6 59.0L89.0 59.1L89.5 59.1L89.9 59.2L90.3 59.3L90.8 59.3L91.2 59.4L91.7 59.4L92.1 59.5L92.5 59.5L93.0 59.6L93.4 59.7L93.8 59.7L94.3 59.8L94.7 59.8L95.1 59.9L95.6 60.0L96.0 60.0L96.5 60.1L96.9 60.1L97.3 60.2L97.8 60.3L98.2 60.3L98.6 60.4L99.1 60.4L99.5 60.5L100.0 60.6L100.4 60.6L100.8 60.7L101.3 60.7L101.7 60.8L102.1 60.8L102.6 60.9L103.0 61.0L103.4 61.0L103.9 61.1L104.3 61.1L104.8 61.2L105.2 61.3L105.6 61.3L106.1 61.4L106.5 61.4L106.9 61.5L107.4 61.5L107.8 61.6L108.3 61.7L108.7 61.7L109.1 61.8L109.6 61.8L110.0 61.9L110.4 61.9L110.9 62.0L111.3 62.1L111.7 62.1L112.2 62.2L112.6 62.2L113.1 62.3L113.5 62.4L113.9 62.4L114.4 62.5L114.8 62.5L115.2 62.6L115.7 62.6L116.1 62.7L116.6 62.8L117.0 62.8L117.4 62.9L117.9 62.9L118.3 63.0L118.7 63.0L119.2 63.1L119.6 63.2L120.0 63.2L120.5 63.3L120.9 63.3L121.4 63.4L121.8 63.4L122.2 63.6L122.7 63.8L123.1 63.9L123.5 64.1L124.0 64.3L124.4 64.5L124.9 64.7L125.3 64.9L125.7 65.1L126.2 65.3L126.6 65.4L127.0 65.6L127.5 65.8L127.9 66.0L128.3 66.2L128.8 66.4L129.2 66.6L129.7 66.7L130.1 66.9L130.5 67.1L131.0 67.3L131.4 67.5L131.8 67.7L132.3 67.8L132.7 68.0L133.1 68.2L133.6 68.4L134.0 68.6L134.5 68.7L134.9 68.9L135.3 69.1L135.8 69.3L136.2 69.5L136.6 69.6L137.1 69.8L137.5 70.0L138.0 70.2L138.4 70.3L138.8 70.5L139.3 70.7L139.7 70.9L140.1 71.0L140.6 71.2L141.0 71.4L141.4 71.6L141.9 71.7L142.3 71.9L142.8 72.1L143.2 72.2L143.6 72.4L144.1 72.6L144.1 150.0L34.0 150.0Z"/><path class="ct-proj" d="M144.1 72.6L144.5 72.8L144.9 72.9L145.4 73.1L145.8 73.3L146.3 73.4L146.7 73.6L147.1 73.8L147.6 73.9L148.0 74.1L148.4 74.3L148.9 74.4L149.3 74.6L149.7 74.8L150.2 74.9L150.6 75.1L151.1 75.3L151.5 75.4L151.9 75.6L152.4 75.8L152.8 75.9L153.2 76.1L153.7 76.3L154.1 76.4L154.6 76.6L155.0 76.7L155.4 76.9L155.9 77.1L156.3 77.2L156.7 77.4L157.2 77.6L157.6 77.7L158.0 77.9L158.5 78.0L158.9 78.2L159.4 78.3L159.8 78.5L160.2 78.7L160.7 78.8L161.1 79.0L161.5 79.1L162.0 79.3L162.4 79.4L162.9 79.6L163.3 80.4L163.7 81.2L164.2 82.0L164.6 82.8L165.0 83.6L165.5 84.4L165.9 85.2L166.3 85.9L166.8 86.7L167.2 87.4L167.7 88.2L168.1 88.9L168.5 89.6L169.0 90.3L169.4 91.0L169.8 91.7L170.3 92.4L170.7 93.1L171.1 93.7L171.6 94.4L172.0 95.0L172.5 95.7L172.9 96.3L173.3 97.0L173.8 97.6L174.2 98.2L174.6 98.8L175.1 99.2L175.5 99.7L176.0 100.1L176.4 100.6L176.8 101.0L177.3 101.5L177.7 101.9L178.1 102.3L178.6 102.8L179.0 103.2L179.4 103.6L179.9 104.0L180.3 104.5L180.8 104.9L181.2 105.3L181.6 105.7L182.1 106.1L182.5 106.5L182.9 106.9L183.4 107.3L183.8 107.6L184.3 108.0L184.7 108.4L185.1 108.8L185.6 109.2L186.0 109.5L186.4 109.9L186.9 110.2L187.3 110.6L187.7 111.0L188.2 111.3L188.6 111.7L189.1 112.0L189.5 112.3L189.9 112.7L190.4 113.0L190.8 113.4L191.2 113.7L191.7 114.0L192.1 114.3L192.6 114.7L193.0 115.0L193.4 115.3L193.9 115.6L194.3 115.9L194.7 116.2L195.2 116.5L195.6 116.8L196.0 117.1L196.5 117.4L196.9 117.7L197.4 118.0L197.8 118.3L198.2 118.6L198.7 118.9L199.1 119.2L199.5 119.4L200.0 119.7L200.4 120.0L200.9 120.3L201.3 120.5L201.7 120.7" style="stroke-width:3px"/><path class="ct-past" d="M34.0 103.1L34.4 100.8L34.9 98.6L35.3 96.4L35.7 94.1L36.2 91.9L36.6 89.7L37.1 87.5L37.5 85.2L37.9 83.0L38.4 80.8L38.8 78.6L39.2 76.3L39.7 74.1L40.1 71.9L40.6 69.7L41.0 67.5L41.4 65.2L41.9 63.0L42.3 60.8L42.7 58.6L43.2 56.4L43.6 56.4L44.0 56.4L44.5 56.4L44.9 56.4L45.4 56.4L45.8 56.5L46.2 56.5L46.7 56.5L47.1 56.5L47.5 56.5L48.0 56.5L48.4 56.6L48.9 56.6L49.3 56.6L49.7 56.6L50.2 56.6L50.6 56.6L51.0 56.6L51.5 56.7L51.9 56.7L52.3 56.7L52.8 56.7L53.2 56.7L53.7 56.7L54.1 56.8L54.5 56.8L55.0 56.8L55.4 56.8L55.8 56.8L56.3 56.8L56.7 56.8L57.1 56.9L57.6 56.9L58.0 56.9L58.5 56.9L58.9 56.9L59.3 56.9L59.8 57.0L60.2 57.0L60.6 57.0L61.1 57.0L61.5 57.0L62.0 57.0L62.4 57.0L62.8 57.1L63.3 57.1L63.7 57.1L64.1 57.1L64.6 57.1L65.0 57.1L65.4 57.2L65.9 57.2L66.3 57.2L66.8 57.2L67.2 57.2L67.6 57.2L68.1 57.2L68.5 57.3L68.9 57.3L69.4 57.3L69.8 57.3L70.3 57.3L70.7 57.3L71.1 57.3L71.6 57.4L72.0 57.4L72.4 57.4L72.9 57.4L73.3 57.4L73.7 57.4L74.2 57.5L74.6 57.5L75.1 57.5L75.5 57.5L75.9 57.5L76.4 57.5L76.8 57.5L77.2 57.6L77.7 57.6L78.1 57.6L78.6 57.6L79.0 57.7L79.4 57.7L79.9 57.8L80.3 57.9L80.7 57.9L81.2 58.0L81.6 58.1L82.0 58.1L82.5 58.2L82.9 58.2L83.4 58.3L83.8 58.4L84.2 58.4L84.7 58.5L85.1 58.5L85.5 58.6L86.0 58.7L86.4 58.7L86.9 58.8L87.3 58.8L87.7 58.9L88.2 59.0L88.6 59.0L89.0 59.1L89.5 59.1L89.9 59.2L90.3 59.3L90.8 59.3L91.2 59.4L91.7 59.4L92.1 59.5L92.5 59.5L93.0 59.6L93.4 59.7L93.8 59.7L94.3 59.8L94.7 59.8L95.1 59.9L95.6 60.0L96.0 60.0L96.5 60.1L96.9 60.1L97.3 60.2L97.8 60.3L98.2 60.3L98.6 60.4L99.1 60.4L99.5 60.5L100.0 60.6L100.4 60.6L100.8 60.7L101.3 60.7L101.7 60.8L102.1 60.8L102.6 60.9L103.0 61.0L103.4 61.0L103.9 61.1L104.3 61.1L104.8 61.2L105.2 61.3L105.6 61.3L106.1 61.4L106.5 61.4L106.9 61.5L107.4 61.5L107.8 61.6L108.3 61.7L108.7 61.7L109.1 61.8L109.6 61.8L110.0 61.9L110.4 61.9L110.9 62.0L111.3 62.1L111.7 62.1L112.2 62.2L112.6 62.2L113.1 62.3L113.5 62.4L113.9 62.4L114.4 62.5L114.8 62.5L115.2 62.6L115.7 62.6L116.1 62.7L116.6 62.8L117.0 62.8L117.4 62.9L117.9 62.9L118.3 63.0L118.7 63.0L119.2 63.1L119.6 63.2L120.0 63.2L120.5 63.3L120.9 63.3L121.4 63.4L121.8 63.4L122.2 63.6L122.7 63.8L123.1 63.9L123.5 64.1L124.0 64.3L124.4 64.5L124.9 64.7L125.3 64.9L125.7 65.1L126.2 65.3L126.6 65.4L127.0 65.6L127.5 65.8L127.9 66.0L128.3 66.2L128.8 66.4L129.2 66.6L129.7 66.7L130.1 66.9L130.5 67.1L131.0 67.3L131.4 67.5L131.8 67.7L132.3 67.8L132.7 68.0L133.1 68.2L133.6 68.4L134.0 68.6L134.5 68.7L134.9 68.9L135.3 69.1L135.8 69.3L136.2 69.5L136.6 69.6L137.1 69.8L137.5 70.0L138.0 70.2L138.4 70.3L138.8 70.5L139.3 70.7L139.7 70.9L140.1 71.0L140.6 71.2L141.0 71.4L141.4 71.6L141.9 71.7L142.3 71.9L142.8 72.1L143.2 72.2L143.6 72.4L144.1 72.6" style="stroke-width:3.5px"/><circle class="ct-knee" cx="163.3" cy="80.4" r="5.5"/><text class="ct-note" x="172.3" y="58.4" font-size="12" font-weight="700">80% · 14:31</text><text class="ct-sub" x="172.3" y="73.4" font-size="11">power tapers</text><circle class="ct-goal" cx="201.7" cy="120.7" r="5.5"/><text class="ct-note" x="213.7" y="142.7" text-anchor="end" font-size="12" font-weight="700">90% limit</text><text class="ct-sub" x="213.7" y="157.7" text-anchor="end" font-size="12">14:38</text><line class="ct-now" x1="144.1" x2="144.1" y1="34.0" y2="150.0"/><circle class="ct-dot" cx="144.1" cy="72.6" r="6.5"/><circle class="ct-dot-ring" cx="144.1" cy="72.6" r="8.5"/><rect class="ct-chip" x="64.9" y="0" width="158.4" height="24.0" rx="12.0"/><text class="ct-chip-t" x="144.1" y="16.7" text-anchor="middle" font-size="13">14:27 · 72% · 106 kW</text></svg><!--/chart-->
+      <!--chart:ios--><svg class="ct" viewBox="0 0 338 140" width="338" height="140" role="img" aria-label="Charge power over time. Now 14:27, 72 percent at 106 kilowatts. Power tapers after 80 percent at 14:31. Projected to reach the 90 percent limit at 14:38. Idle fee starts 14:48."><rect class="ct-idle" x="248.3" y="40.0" width="81.7" height="72.0" rx="4"/><text class="ct-idle-t" x="254.3" y="55.0" font-size="12">Idle fee</text><text class="ct-idle-s" x="254.3" y="70.0" font-size="12">from 14:48</text><text class="ct-idle-s" x="254.3" y="84.0" font-size="12">£0.40/min</text><text class="ct-lab" x="25.0" y="30.0" text-anchor="end" font-size="12">kW</text><line class="ct-tick" x1="29.0" x2="34.0" y1="112.0" y2="112.0"/><text class="ct-lab" x="25.0" y="116.2" text-anchor="end" font-size="12">0</text><line class="ct-tick" x1="29.0" x2="34.0" y1="88.0" y2="88.0"/><text class="ct-lab" x="25.0" y="92.2" text-anchor="end" font-size="12">50</text><line class="ct-tick" x1="29.0" x2="34.0" y1="64.0" y2="64.0"/><text class="ct-lab" x="25.0" y="68.2" text-anchor="end" font-size="12">100</text><line class="ct-tick" x1="29.0" x2="34.0" y1="40.0" y2="40.0"/><text class="ct-lab" x="25.0" y="44.2" text-anchor="end" font-size="12">150</text><line class="ct-axis" x1="34.0" x2="330.0" y1="112.0" y2="112.0"/><line class="ct-tick" x1="79.9" x2="79.9" y1="112.0" y2="117.0"/><text class="ct-lab" x="79.9" y="132.0" text-anchor="middle" font-size="12">14:15</text><line class="ct-tick" x1="156.5" x2="156.5" y1="112.0" y2="117.0"/><text class="ct-lab" x="156.5" y="132.0" text-anchor="middle" font-size="12">14:30</text><line class="ct-tick" x1="233.0" x2="233.0" y1="112.0" y2="117.0"/><text class="ct-lab" x="233.0" y="132.0" text-anchor="middle" font-size="12">14:45</text><line class="ct-tick" x1="309.6" x2="309.6" y1="112.0" y2="117.0"/><text class="ct-lab" x="309.6" y="132.0" text-anchor="middle" font-size="12">15:00</text><path class="ct-area" d="M34.0 81.3L34.4 79.8L34.9 78.4L35.3 76.9L35.7 75.4L36.1 74.0L36.6 72.5L37.0 71.1L37.4 69.6L37.8 68.2L38.3 66.7L38.7 65.2L39.1 63.8L39.5 62.3L40.0 60.9L40.4 59.4L40.8 58.0L41.2 56.5L41.7 55.1L42.1 53.6L42.5 52.2L42.9 50.7L43.4 50.7L43.8 50.7L44.2 50.7L44.6 50.8L45.1 50.8L45.5 50.8L45.9 50.8L46.3 50.8L46.8 50.8L47.2 50.8L47.6 50.8L48.0 50.8L48.5 50.8L48.9 50.9L49.3 50.9L49.7 50.9L50.2 50.9L50.6 50.9L51.0 50.9L51.4 50.9L51.9 50.9L52.3 50.9L52.7 50.9L53.1 51.0L53.6 51.0L54.0 51.0L54.4 51.0L54.8 51.0L55.3 51.0L55.7 51.0L56.1 51.0L56.5 51.0L57.0 51.0L57.4 51.1L57.8 51.1L58.2 51.1L58.7 51.1L59.1 51.1L59.5 51.1L59.9 51.1L60.4 51.1L60.8 51.1L61.2 51.1L61.6 51.2L62.1 51.2L62.5 51.2L62.9 51.2L63.3 51.2L63.8 51.2L64.2 51.2L64.6 51.2L65.0 51.2L65.5 51.2L65.9 51.3L66.3 51.3L66.7 51.3L67.2 51.3L67.6 51.3L68.0 51.3L68.4 51.3L68.9 51.3L69.3 51.3L69.7 51.3L70.1 51.4L70.6 51.4L71.0 51.4L71.4 51.4L71.9 51.4L72.3 51.4L72.7 51.4L73.1 51.4L73.6 51.4L74.0 51.4L74.4 51.5L74.8 51.5L75.3 51.5L75.7 51.5L76.1 51.5L76.5 51.5L77.0 51.5L77.4 51.5L77.8 51.6L78.2 51.6L78.7 51.7L79.1 51.7L79.5 51.7L79.9 51.8L80.4 51.8L80.8 51.9L81.2 51.9L81.6 51.9L82.1 52.0L82.5 52.0L82.9 52.1L83.3 52.1L83.8 52.1L84.2 52.2L84.6 52.2L85.0 52.2L85.5 52.3L85.9 52.3L86.3 52.4L86.7 52.4L87.2 52.4L87.6 52.5L88.0 52.5L88.4 52.6L88.9 52.6L89.3 52.6L89.7 52.7L90.1 52.7L90.6 52.8L91.0 52.8L91.4 52.8L91.8 52.9L92.3 52.9L92.7 52.9L93.1 53.0L93.5 53.0L94.0 53.1L94.4 53.1L94.8 53.1L95.2 53.2L95.7 53.2L96.1 53.3L96.5 53.3L96.9 53.3L97.4 53.4L97.8 53.4L98.2 53.5L98.6 53.5L99.1 53.5L99.5 53.6L99.9 53.6L100.3 53.6L100.8 53.7L101.2 53.7L101.6 53.8L102.0 53.8L102.5 53.8L102.9 53.9L103.3 53.9L103.7 53.9L104.2 54.0L104.6 54.0L105.0 54.1L105.4 54.1L105.9 54.1L106.3 54.2L106.7 54.2L107.1 54.3L107.6 54.3L108.0 54.3L108.4 54.4L108.9 54.4L109.3 54.4L109.7 54.5L110.1 54.5L110.6 54.6L111.0 54.6L111.4 54.6L111.8 54.7L112.3 54.7L112.7 54.7L113.1 54.8L113.5 54.8L114.0 54.9L114.4 54.9L114.8 54.9L115.2 55.0L115.7 55.0L116.1 55.0L116.5 55.1L116.9 55.1L117.4 55.2L117.8 55.2L118.2 55.2L118.6 55.3L119.1 55.3L119.5 55.3L119.9 55.4L120.3 55.5L120.8 55.7L121.2 55.8L121.6 55.9L122.0 56.0L122.5 56.2L122.9 56.3L123.3 56.4L123.7 56.5L124.2 56.7L124.6 56.8L125.0 56.9L125.4 57.0L125.9 57.1L126.3 57.3L126.7 57.4L127.1 57.5L127.6 57.6L128.0 57.7L128.4 57.9L128.8 58.0L129.3 58.1L129.7 58.2L130.1 58.3L130.5 58.5L131.0 58.6L131.4 58.7L131.8 58.8L132.2 58.9L132.7 59.0L133.1 59.2L133.5 59.3L133.9 59.4L134.4 59.5L134.8 59.6L135.2 59.7L135.6 59.9L136.1 60.0L136.5 60.1L136.9 60.2L137.3 60.3L137.8 60.4L138.2 60.5L138.6 60.7L139.0 60.8L139.5 60.9L139.9 61.0L140.3 61.1L140.7 61.2L141.2 61.3L141.2 112.0L34.0 112.0Z"/><path class="ct-proj" d="M141.2 61.3L141.6 61.4L142.0 61.6L142.4 61.7L142.9 61.8L143.3 61.9L143.7 62.0L144.1 62.1L144.6 62.2L145.0 62.3L145.4 62.4L145.9 62.5L146.3 62.7L146.7 62.8L147.1 62.9L147.6 63.0L148.0 63.1L148.4 63.2L148.8 63.3L149.3 63.4L149.7 63.5L150.1 63.6L150.5 63.7L151.0 63.8L151.4 63.9L151.8 64.1L152.2 64.2L152.7 64.3L153.1 64.4L153.5 64.5L153.9 64.6L154.4 64.7L154.8 64.8L155.2 64.9L155.6 65.0L156.1 65.1L156.5 65.2L156.9 65.3L157.3 65.4L157.8 65.5L158.2 65.6L158.6 65.7L159.0 65.8L159.5 65.9L159.9 66.5L160.3 67.0L160.7 67.5L161.2 68.0L161.6 68.6L162.0 69.1L162.4 69.6L162.9 70.1L163.3 70.6L163.7 71.0L164.1 71.5L164.6 72.0L165.0 72.5L165.4 72.9L165.8 73.4L166.3 73.8L166.7 74.3L167.1 74.7L167.5 75.2L168.0 75.6L168.4 76.0L168.8 76.5L169.2 76.9L169.7 77.3L170.1 77.7L170.5 78.1L170.9 78.5L171.4 78.8L171.8 79.1L172.2 79.4L172.6 79.7L173.1 80.0L173.5 80.2L173.9 80.5L174.3 80.8L174.8 81.1L175.2 81.4L175.6 81.6L176.0 81.9L176.5 82.2L176.9 82.5L177.3 82.7L177.7 83.0L178.2 83.3L178.6 83.5L179.0 83.8L179.4 84.0L179.9 84.3L180.3 84.5L180.7 84.8L181.1 85.0L181.6 85.3L182.0 85.5L182.4 85.7L182.9 86.0L183.3 86.2L183.7 86.4L184.1 86.7L184.6 86.9L185.0 87.1L185.4 87.4L185.8 87.6L186.3 87.8L186.7 88.0L187.1 88.2L187.5 88.4L188.0 88.7L188.4 88.9L188.8 89.1L189.2 89.3L189.7 89.5L190.1 89.7L190.5 89.9L190.9 90.1L191.4 90.3L191.8 90.5L192.2 90.7L192.6 90.9L193.1 91.1L193.5 91.3L193.9 91.4L194.3 91.6L194.8 91.8L195.2 92.0L195.6 92.2L196.0 92.4L196.5 92.5L196.9 92.7L197.3 92.8" style="stroke-width:3px"/><path class="ct-past" d="M34.0 81.3L34.4 79.8L34.9 78.4L35.3 76.9L35.7 75.4L36.1 74.0L36.6 72.5L37.0 71.1L37.4 69.6L37.8 68.2L38.3 66.7L38.7 65.2L39.1 63.8L39.5 62.3L40.0 60.9L40.4 59.4L40.8 58.0L41.2 56.5L41.7 55.1L42.1 53.6L42.5 52.2L42.9 50.7L43.4 50.7L43.8 50.7L44.2 50.7L44.6 50.8L45.1 50.8L45.5 50.8L45.9 50.8L46.3 50.8L46.8 50.8L47.2 50.8L47.6 50.8L48.0 50.8L48.5 50.8L48.9 50.9L49.3 50.9L49.7 50.9L50.2 50.9L50.6 50.9L51.0 50.9L51.4 50.9L51.9 50.9L52.3 50.9L52.7 50.9L53.1 51.0L53.6 51.0L54.0 51.0L54.4 51.0L54.8 51.0L55.3 51.0L55.7 51.0L56.1 51.0L56.5 51.0L57.0 51.0L57.4 51.1L57.8 51.1L58.2 51.1L58.7 51.1L59.1 51.1L59.5 51.1L59.9 51.1L60.4 51.1L60.8 51.1L61.2 51.1L61.6 51.2L62.1 51.2L62.5 51.2L62.9 51.2L63.3 51.2L63.8 51.2L64.2 51.2L64.6 51.2L65.0 51.2L65.5 51.2L65.9 51.3L66.3 51.3L66.7 51.3L67.2 51.3L67.6 51.3L68.0 51.3L68.4 51.3L68.9 51.3L69.3 51.3L69.7 51.3L70.1 51.4L70.6 51.4L71.0 51.4L71.4 51.4L71.9 51.4L72.3 51.4L72.7 51.4L73.1 51.4L73.6 51.4L74.0 51.4L74.4 51.5L74.8 51.5L75.3 51.5L75.7 51.5L76.1 51.5L76.5 51.5L77.0 51.5L77.4 51.5L77.8 51.6L78.2 51.6L78.7 51.7L79.1 51.7L79.5 51.7L79.9 51.8L80.4 51.8L80.8 51.9L81.2 51.9L81.6 51.9L82.1 52.0L82.5 52.0L82.9 52.1L83.3 52.1L83.8 52.1L84.2 52.2L84.6 52.2L85.0 52.2L85.5 52.3L85.9 52.3L86.3 52.4L86.7 52.4L87.2 52.4L87.6 52.5L88.0 52.5L88.4 52.6L88.9 52.6L89.3 52.6L89.7 52.7L90.1 52.7L90.6 52.8L91.0 52.8L91.4 52.8L91.8 52.9L92.3 52.9L92.7 52.9L93.1 53.0L93.5 53.0L94.0 53.1L94.4 53.1L94.8 53.1L95.2 53.2L95.7 53.2L96.1 53.3L96.5 53.3L96.9 53.3L97.4 53.4L97.8 53.4L98.2 53.5L98.6 53.5L99.1 53.5L99.5 53.6L99.9 53.6L100.3 53.6L100.8 53.7L101.2 53.7L101.6 53.8L102.0 53.8L102.5 53.8L102.9 53.9L103.3 53.9L103.7 53.9L104.2 54.0L104.6 54.0L105.0 54.1L105.4 54.1L105.9 54.1L106.3 54.2L106.7 54.2L107.1 54.3L107.6 54.3L108.0 54.3L108.4 54.4L108.9 54.4L109.3 54.4L109.7 54.5L110.1 54.5L110.6 54.6L111.0 54.6L111.4 54.6L111.8 54.7L112.3 54.7L112.7 54.7L113.1 54.8L113.5 54.8L114.0 54.9L114.4 54.9L114.8 54.9L115.2 55.0L115.7 55.0L116.1 55.0L116.5 55.1L116.9 55.1L117.4 55.2L117.8 55.2L118.2 55.2L118.6 55.3L119.1 55.3L119.5 55.3L119.9 55.4L120.3 55.5L120.8 55.7L121.2 55.8L121.6 55.9L122.0 56.0L122.5 56.2L122.9 56.3L123.3 56.4L123.7 56.5L124.2 56.7L124.6 56.8L125.0 56.9L125.4 57.0L125.9 57.1L126.3 57.3L126.7 57.4L127.1 57.5L127.6 57.6L128.0 57.7L128.4 57.9L128.8 58.0L129.3 58.1L129.7 58.2L130.1 58.3L130.5 58.5L131.0 58.6L131.4 58.7L131.8 58.8L132.2 58.9L132.7 59.0L133.1 59.2L133.5 59.3L133.9 59.4L134.4 59.5L134.8 59.6L135.2 59.7L135.6 59.9L136.1 60.0L136.5 60.1L136.9 60.2L137.3 60.3L137.8 60.4L138.2 60.5L138.6 60.7L139.0 60.8L139.5 60.9L139.9 61.0L140.3 61.1L140.7 61.2L141.2 61.3" style="stroke-width:3.5px"/><circle class="ct-knee" cx="159.9" cy="66.5" r="5.5"/><text class="ct-note" x="168.9" y="44.5" font-size="12" font-weight="700">80% · 14:31</text><text class="ct-sub" x="168.9" y="59.5" font-size="12">power tapers</text><circle class="ct-goal" cx="197.3" cy="92.8" r="5.5"/><text class="ct-note" x="209.3" y="114.8" text-anchor="end" font-size="12" font-weight="700">90% limit</text><text class="ct-sub" x="209.3" y="129.8" text-anchor="end" font-size="12">14:38</text><line class="ct-now" x1="141.2" x2="141.2" y1="34.0" y2="112.0"/><circle class="ct-dot" cx="141.2" cy="61.3" r="6.5"/><circle class="ct-dot-ring" cx="141.2" cy="61.3" r="8.5"/><rect class="ct-chip" x="62.0" y="0" width="158.4" height="24.0" rx="12.0"/><text class="ct-chip-t" x="141.2" y="16.7" text-anchor="middle" font-size="13">14:27 · 72% · 106 kW</text></svg><!--/chart-->
     </section>
 
     <section class="tiles">
-      <div class="card tile"><div class="k">Energy added</div><div class="v"><span class="big num">41.7</span><span class="u">kWh</span></div><div class="s">13.7 kWh more to 90%</div></div>
-      <div class="card tile"><div class="k">Cost so far</div><div class="v"><span class="big num">£25.45</span></div><div class="s">£0.61/kWh, no session fee</div></div>
+      <div class="card tile"><div class="k">Energy added</div><div class="v"><span class="big num fig-l">41.7</span><span class="u">kWh</span></div><div class="s">13.7 kWh more to 90%</div></div>
+      <div class="card tile"><div class="k">Cost so far</div><div class="v"><span class="big num fig-l">£25.45</span></div><div class="s">£0.61/kWh, no session fee</div></div>
     </section>
 
     <section class="card leave">
-      <div class="lrow"><svg class="ic"><use href="#i-clock"/></svg><div class="t"><b>Leave by</b><span>Remind me at 14:40</span></div><span class="at num">14:45</span><span class="switch" role="switch" aria-checked="true" aria-label="Reminder on"></span></div>
+      <div class="lrow"><svg class="ic"><use href="#i-clock"/></svg><div class="t"><b>Leave by</b><span>Remind me at 14:40</span></div><span class="at num fig-m" style="font-size:34px">14:45</span><span class="switch" role="switch" aria-checked="true" aria-label="Reminder on"></span></div>
       <div class="rule"><svg class="ic"><use href="#i-info"/></svg><p>Idle fee <em>£0.40/min</em> from 14:48, capped at £12. Leaving by 14:45 avoids it.</p></div>
     </section>
 
@@ -155,8 +157,9 @@ body.stop .dlg { display: block; position: absolute; z-index: 9; left: 8px; righ
   <div class="scrim"></div>
   <div class="dlg" role="alertdialog" aria-label="Stop this session?">
     <div class="sheet">
-      <div class="msg"><b>Stop this session at 72%?</b><span>Charging ends now. You pay for <span class="tot" style="display:inline;color:inherit">41.7 kWh, £25.45</span>, and no idle fee starts. The receipt goes to History.</span></div>
-      <button class="d">Stop charging</button>
+      <div class="msg"><b>Stop this session at 72%?</b><span>Charging ends now. You pay for <span class="tot">41.7 kWh, £25.45</span>, and no idle fee starts. The receipt goes to History.</span>
+        <p class="err st-off"><svg class="ic"><use href="#i-wifi-off"/></svg><span><b>No connection.</b> The stop was not sent, so charging continues at 106 kW. Try again, or end it at the charger on Bay 14.</span></p></div>
+      <button class="d"><span class="st-live">Stop charging</span><span class="st-off">Try stopping again</span></button>
     </div>
     <div class="sheet cancel"><button class="c">Keep charging</button></div>
   </div>

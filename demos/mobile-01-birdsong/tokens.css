@@ -27,4 +27,14 @@
   --tape-5:#4f6f7f;
   --tape-8:#b7c892;
   --tape-10:#fff2af;
+  /* spacing scale (one scale for every platform; native control sizes stay as the platform profile sets them).
+     in-group gaps use 2 to 8, group gaps 12 to 16, card padding 16, pane and screen margins 16 to 24 */
+  --space-1:2px;
+  --space-2:4px;
+  --space-3:8px;
+  --space-4:12px;
+  --space-5:16px;
+  --space-6:24px;
+  --space-7:32px;
+  --space-8:48px;
 }

@@ -49,7 +49,7 @@ Chosen level 1 (operating, high repetition, touch), standard springs, no oversho
 - No hidden fee: tariff per kWh on the cost tile, "no session fee", idle-fee rate, start time and cap in plain words, and the zone drawn on the chart. It states the avoidance time ("Leaving by 14:45 avoids it") which is a real computation from the model, not urgency.
 - Stop is destructive-confirm on both phones, naming the object and the cost (41.7 kWh, £25.45), saying no idle fee starts and where the receipt goes. iOS: sheet with `Stop charging` (destructive) and separate `Keep charging` (cancel), never default-focused. Android: M3 dialog, dismissive first, confirming `Stop charging` last, verb on the button.
 - Status is icon + text everywhere (On track, 4 of 6 free, 1 of 4 free, 0 of 2 free).
-- Extra state shown in the set: Stop confirmation on both phones (`ios-stop.html`, `android-stop.html`; renders in `assets/demo/mobile-02-coulomb-ios-stop.png` and `-android-stop.png`). Empty, offline and error states are not drawn in this set.
+- Extra state shown in the set: Stop confirmation on both phones (`ios-stop.html`, `android-stop.html`, generated from the main pages by `stops.sh`; renders in `assets/demo/mobile-02-coulomb-ios-stop.png` and `-android-stop.png`). The stop renders now draw the offline failure of that flow (see Revision 2). Empty states are not drawn in this set.
 
 ## Plan-check result
 Hard tells 0 · rejected defaults avoided · soft tells in first viewport 0 · wave test pass · silhouette distinct · UX plan check pass (skeleton conventional, three tasks reachable, closure shown via receipt line).
@@ -70,3 +70,35 @@ Hard tells 0 · rejected defaults avoided · soft tells in first viewport 0 · w
 - **Context alignment:** not applicable (new design).
 
 Slop gate: floor 0 · hard 0 · soft 0 (0 unrecorded; 8 backdrop-blur and one off-scale-spacing exception recorded in the ledger with reasons) · stack ok · signature visible ✓ (by DOM and measurement; not by eye) · five-second: "live EV charge on track, 72%, ready at 14:38, £25.45 so far" (reasoned, not viewed) · trunk ✓ · clickability ✓ (by DOM: targets are buttons/links) · scan: slop-scan ✓ · visual ✗ not performed · agents: slop inline ux inline align —
+
+## Revision 2 (density and spacing)
+Density is `regular` on phones and tablets (recorded on DESIGN.md's second Overview line). Product, brand layer and platform idioms are unchanged: chrome, nav, type ramp and shape scale still come from each platform profile, and native density governs (44 pt / 48 dp targets).
+
+**What changed and why**
+- **One spacing scale.** `shared.css` defines `--s-1..--s-6` (4, 8, 12, 16, 24, 32) and the roles `--gap-in` 8, `--gap-between` 16, `--gap-region` 24, `--pad-card` 16, `--pad-chip` 4/12, `--pad-note` 8/12. All four platform sheets use them for every padding, margin and gap; only bezel, status bar and home-indicator offsets, and two 2 px component-spec gaps, stay literal (ledger exception). Sections now stack in a flex column with an explicit gap, so group spacing is a property, not a coincidence of margins.
+- **Group gap vs in-group gap.** Between sections 16, inside a group 8 (4 for label and value stacks): ratio 2.0 on every render. Before: 10 between sections with up to 40 px of unstructured slack inside cards.
+- **Card padding 16 on every side** (was 6 / 8 / 10 / 14, lopsided). Chips 4 / 12 (was top and bottom 0). The idle-fee rule and vehicle line are inset notes at the cell floor, 8 / 12.
+- **Phones stay one screen.** To pay for the larger padding without scrolling: the "Was 18% at 14:06" caption moved into the place line ("plugged in at 14:06 at 18%"), the Android charge-limit group moved into the same card as leave-by and the fee rule (one plan card), charts were trimmed to 140 pt (iOS) and 132 dp (Android) with all chart text raised to 12, numerals set at 72 to 80 px. Bottom clearance above the tab or navigation bar: iOS 14 px, Android 17 px.
+- **Tablets add panes and data, not wider cards.** iPad: three panes (sidebar 220, session 456, map plus a chargers table with Bays free, Arrive and Per kWh columns and column headers, 64 pt rows). Android tablet: list-detail rebuilt as list (arrival charge added to each row) plus tall route map, a new Trip to Corrin summary card under the list (leave 14:45 at 90%, arrive 16:00 at 68%, no stop needed, Millbrook adds 9 min), session as a flat 480 dp supporting pane with the charge limit beside Stop. Session pane clearance 19 pt (iPad) and 16 dp (Android).
+- **Text.** `.eta dd` (32 px, was 34 to 36 px line box) is now an explicit display style: `.fig-m` leading 1.2, `.fig-l` (numerals 38 to 80 px) 1.05, tokens `--lh-fig-m` / `--lh-fig-l`, recorded as a `tight-leading` display exception in DESIGN.md. Running text uses `--lh-text` 1.5. iOS tab labels 11 to 12 (Caption 1 step, the platform floor), chart annotations 11 to 12, idle-fee rule 13 to 15 (iOS Subheadline) / 14 (M3 body medium), dialog message 13 to 15, vehicle line 13 to 14. Nothing renders under 12 px.
+- **Offline failure drawn** (`ios-stop`, `android-stop`; `body.stop.off`). The Stop confirmation is kept and now shows what happens after the driver confirms with no connection: the header chip changes from On track to "Offline since 14:27" (icon plus text, neutral tone, no red because red is Stop only), the status bar shows the wifi-off icon, the dialog gains an inline note ("No connection. The stop was not sent, so charging continues at 106 kW. Try again, or end it at the charger on Bay 14.") and the destructive button reads "Try stopping again"; Keep charging stays the cancel action. The plain live renders (`ios`, `android`) are unchanged in content.
+
+**Measured, before to after** (headless Chrome over CDP, `measure.mjs` in this folder, same data on each run)
+| check | before | after |
+|---|---|---|
+| gap between groups / in-group (iOS, Android) | 10 / 44 (slack) , 2 / 40 | 16 / 8, 16 / 8 (ratio 2.0) |
+| chip padding top / bottom | 0 / 0 | 4 / 4 |
+| card padding minimum | 6 | 16 |
+| text under 12 px (iOS / Android / iPad / Android tablet) | 4 / 2 / 2 / 2 | 0 / 0 / 0 / 0 |
+| running text with leading under 1.45 | 3 / 3 / 5 / 5 | 0 / 0 / 0 / 0 |
+| overflow, clipped, text-in-box (all six pages) | 0 | 0 |
+| text overlap (all six pages) | 1 to 12 (line-box false positives) | 0 real (one wrapped inline pair in the Android dialog is a bounding-box artefact) |
+| touch targets under floor | 0 | 0 (44 pt Apple, 48 dp Android) |
+| contrast pairs under 4.5:1 (3:1 large) | 1 (map pin, measure error) | 0 |
+| slop-scan, run from the folder with DESIGN.md | Floor 0 Hard 0 Soft 9 CAL 14 | Floor 0 Hard 0 Soft 0 CAL 0, waived 15 (blur 9 platform, off-scale hardware 6) |
+
+**CAL findings:** all 14 cleared by the changes above (chip top 0, `.eta dd` leading, `.tab` 11 px). Recorded exceptions in DESIGN.md: `tight-leading` for display figures, `tight-padding` for inset notes (cell floor), `off-scale-spacing` narrowed to hardware, `backdrop-blur` unchanged.
+
+**Verified by measurement only, not by eye** (image viewing is unavailable in this environment): every number above, bottom clearance, overlap, clipping, target size, contrast, computed padding and leading. The visual pass, blurred-silhouette and grayscale tests were not run on images. Chart plots are small on phones (iOS 140 pt tall with a 72 pt plot, Android 132 dp), which is the main thing a human should look at. `measure.mjs` writes the `--measures` file the scanner reads.
+
+Slop gate (revision 2): floor 0 · hard 0 · soft 0 (0 unrecorded; 9 backdrop-blur and the hardware off-scale exception recorded) · CAL 0 · density regular · stack ok · signature visible ✓ (by DOM and measurement) · five-second: "live EV charge on track, 72%, ready at 14:38, £25.45 so far" (reasoned) · clickability ✓ (by DOM) · scan: slop-scan ✓ · visual ✗ not performed · agents: slop inline ux inline align —

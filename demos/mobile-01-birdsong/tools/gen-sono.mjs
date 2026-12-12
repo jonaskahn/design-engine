@@ -94,19 +94,19 @@ function variant(name,{W,H,T,seed,s,build}){
   meta[name]={W,H,T,ratio:(W/H).toFixed(4)};for(const[k,v]of Object.entries(groups))meta[name][k]=box(v,T);
 }
 // iPhone: finished phrase 3.2-9.7 s, now = 12 s
-variant('ios',{W:306,H:150,T:12,seed:11,s:1,build:(r,T)=>{
+variant('ios',{W:300,H:138,T:12,seed:11,s:1,build:(r,T)=>{
   const bc=blackcap(r,3.3,9.7);const ro1=robin(r,0.5,4),ro2=robin(r,10.35,3),wr=wren(1.55,0.95),pg=pigeon(0.3,1),pg2=pigeon(6.2,0).concat([]),ch=chiff(5.0,0);
   return {notes:[...bc,...ro1,...ro2,...wr,...pg],groups:{bc,ro:ro2,wr}}}});
 // Android phone: phrase still running, reaches the right edge (now)
-variant('android',{W:316,H:160,T:12,seed:23,s:1,build:(r,T)=>{
+variant('android',{W:308,H:160,T:12,seed:23,s:1,build:(r,T)=>{
   const bc=blackcap(r,4.6,11.95,{ending:false,crescendo:0.7});const ro=robin(r,0.9,4),wr=wren(2.0,1.05),pg=pigeon(0.2,1),ch=chiff(2.8,2);
   return {notes:[...bc,...ro,...wr,...pg,...ch],groups:{bc,ro,wr}}}});
 // iPad: 20 s window, finished phrase
-variant('ipad',{W:498,H:320,T:20,seed:31,s:1.3,build:(r,T)=>{
+variant('ipad',{W:488,H:290,T:20,seed:31,s:1.3,build:(r,T)=>{
   const bc=blackcap(r,8.4,16.9);const ro1=robin(r,0.6,5),ro2=robin(r,17.5,4),wr=wren(3.0,1.4),ch=chiff(5.8,4),pg=pigeon(0.2,1).concat(pigeon(10.5,0));
   return {notes:[...bc,...ro1,...ro2,...wr,...ch,...pg],groups:{bc,ro:ro2,wr,ch}}}});
 // Android tablet: saved clip, 16 s
-variant('android-tablet',{W:644,H:290,T:16,seed:47,s:1.5,build:(r,T)=>{
+variant('android-tablet',{W:654,H:280,T:16,seed:47,s:1.5,build:(r,T)=>{
   const bc=blackcap(r,4.9,12.6);const ro=robin(r,0.8,5),wr=wren(13.3,1.3),ch=chiff(2.4,3),pg=pigeon(0.4,1);
   return {notes:[...bc,...ro,...wr,...ch,...pg],groups:{bc,ro,wr,ch}}}});
 // species thumbnails (tape labels), 3 s windows

@@ -11,6 +11,16 @@
 }
 
 :root {
+  /* spacing scale, 4/8 base. Every padding, margin and gap in macos.css and windows.css is one of these.
+     --s-h is the hairline step, used only for the 2 px inset of a segmented control or a glass group. */
+  --s-h: 2px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
   /* plywood */
   --ply-sheet: #ecdab6;
   --ply-part: #dfbd86;
@@ -73,10 +83,11 @@ svg.sheet { display: block; overflow: visible; font-family: var(--ui); }
 .sheet .tag-s { font-size: 11px; fill: var(--ink-2); }
 
 /* the cut-order list under the sheet and the key to marks, shared shapes */
-.cutlist li { display: flex; align-items: center; gap: 8px; }
+.cutlist li { display: flex; align-items: center; gap: var(--s-2); }
 .cutlist .no {
   width: 20px; height: 20px; border-radius: 50%; flex: none;
   background: var(--paper); border: 1.2px solid var(--ink);
-  font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; line-height: 1; color: var(--ink);
 }
 .key-sw { width: 22px; height: 14px; flex: none; display: block; }

@@ -34,8 +34,8 @@ export function curve(o) {
   const ix = X(IDLE_T), iw = X(XMAX) - ix;
   s += `<rect class="ct-idle" x="${f(ix)}" y="${f(pt)}" width="${f(iw)}" height="${f(y0 - pt)}" rx="4"/>`;
   s += `<text class="ct-idle-t" x="${f(ix + 6)}" y="${f(pt + fs + 3)}" font-size="${fs}">Idle fee</text>`;
-  s += `<text class="ct-idle-s" x="${f(ix + 6)}" y="${f(pt + 2 * fs + 6)}" font-size="${fs - 1}">from ${clock(IDLE_T)}</text>`;
-  s += `<text class="ct-idle-s" x="${f(ix + 6)}" y="${f(pt + 3 * fs + 8)}" font-size="${fs - 1}">£0.40/min</text>`;
+  s += `<text class="ct-idle-s" x="${f(ix + 6)}" y="${f(pt + 2 * fs + 6)}" font-size="${fs}">from ${clock(IDLE_T)}</text>`;
+  s += `<text class="ct-idle-s" x="${f(ix + 6)}" y="${f(pt + 3 * fs + 8)}" font-size="${fs}">£0.40/min</text>`;
   // y axis labels, no grid
   s += `<text class="ct-lab" x="${f(pl - 9)}" y="${f(pt - 10)}" text-anchor="end" font-size="${fs}">kW</text>`;
   for (const v of [0, 50, 100, 150]) {
@@ -55,7 +55,7 @@ export function curve(o) {
   // 80 % knee
   s += `<circle class="ct-knee" cx="${f(X(k.t))}" cy="${f(Y(k.p))}" r="5.5"/>`;
   s += `<text class="ct-note" x="${f(X(k.t) + 9)}" y="${f(Y(k.p) - fs - 10)}" font-size="${fs}" font-weight="700">80% · ${clock(k.t)}</text>`;
-  s += `<text class="ct-sub" x="${f(X(k.t) + 9)}" y="${f(Y(k.p) - 7)}" font-size="${fs - 1}">power tapers</text>`;
+  s += `<text class="ct-sub" x="${f(X(k.t) + 9)}" y="${f(Y(k.p) - 7)}" font-size="${fs}">power tapers</text>`;
   // 90 % limit
   s += `<circle class="ct-goal" cx="${f(X(g.t))}" cy="${f(Y(g.p))}" r="5.5"/>`;
   s += `<text class="ct-note" x="${f(X(g.t) + 12)}" y="${f(Y(g.p) + 22)}" text-anchor="end" font-size="${fs}" font-weight="700">90% limit</text>`;
@@ -141,14 +141,14 @@ function sprite(set, names) {
 
 // ---- write into the pages -------------------------------------------------------------------------------
 export const SPECS = {
-  ios: { W: 346, H: 178, fs: 12, fsb: 13 },
-  android: { W: 364, H: 196, fs: 12, fsb: 13 },
-  ipados: { W: 366, H: 228, fs: 12.5, fsb: 13.5, lw: 4 },
-  'android-tablet': { W: 370, H: 224, fs: 12.5, fsb: 13.5, lw: 4 },
+  ios: { W: 338, H: 140, fs: 12, fsb: 13 },
+  android: { W: 348, H: 132, fs: 12, fsb: 13 },
+  ipados: { W: 392, H: 182, fs: 12.5, fsb: 13.5, lw: 4 },
+  'android-tablet': { W: 416, H: 154, fs: 12.5, fsb: 13.5, lw: 4 },
 };
 export const MAPS = {
-  ipados: { W: 532, H: 336, sel: 'mill', fs: 12.5 },
-  'android-tablet': { W: 388, H: 696, sel: 'mill', fs: 13 },
+  ipados: { W: 494, H: 272, sel: 'mill', fs: 12.5 },
+  'android-tablet': { W: 340, H: 692, sel: 'mill', fs: 13 },
   'ios-stops': { W: 402, H: 520, sel: 'mill', fs: 12.5 },
 };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

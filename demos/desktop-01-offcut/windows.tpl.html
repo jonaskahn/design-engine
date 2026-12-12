@@ -29,9 +29,11 @@
     <span class="sepv"></span>
     <div class="tog" role="group" aria-label="Units"><span class="on">mm</span><span>in</span></div>
     <span class="sepv"></span>
-    <div class="abtn" title="Undo (Ctrl+Z)">{{fl:arrow_undo_20_regular}}Undo</div>
+    <div class="abtn" title="Undo lock grain (Ctrl+Z)">{{fl:arrow_undo_20_regular}}Undo lock grain<kbd>Ctrl+Z</kbd></div>
     <div class="abtn" title="Redo (Ctrl+Y)">{{fl:arrow_redo_20_regular}}Redo</div>
     <span class="sp"></span>
+    <span class="cstat">{{fl:checkmark_circle_16_filled}}Optimised 10:41 in 0.4 s · {{stat:placed}} of {{stat:total}} placed</span>
+    <span class="sepv"></span>
     <div class="splitb"><div class="abtn">{{fl:arrow_export_20_regular}}Export</div><div class="abtn arrow">{{fl:chevron_down_12_regular}}</div></div>
   </div>
 
@@ -39,23 +41,46 @@
 
     <!-- navigation pane -->
     <aside class="sidebar" aria-label="Project">
-      <div class="nav-h">{{fl:folder_20_regular}}<b style="font-weight:600">Kitchen base run</b></div>
-      <div class="nav-sec">Project</div>
-      <ul class="nav">
-        <li class="ni">{{fl:text_bullet_list_20_regular}}<span class="lbl">Parts list</span><span class="n num">31</span></li>
-        <li class="ni">{{fl:layer_20_regular}}<span class="lbl">Stock</span><span class="n num">3 + 2</span></li>
-        <li class="ni">{{fl:cut_20_regular}}<span class="lbl">Layouts</span><span class="n num">3</span></li>
-        <li class="ni sub">{{fl:rectangle_landscape_16_regular}}<span class="lbl">Sheet 1</span><span class="n num">4.9%</span></li>
-        <li class="ni sub sel" aria-current="page"><i class="pill"></i>{{fl:rectangle_landscape_16_regular}}<span class="lbl">Sheet 2</span><span class="n num">5.7%</span></li>
-        <li class="ni sub">{{fl:rectangle_landscape_16_regular}}<span class="lbl">Sheet 3</span><span class="n num">18.2%</span></li>
-        <li class="ni sub alert">{{fl:warning_16_filled}}<span class="lbl">Not placed</span><span class="n num">1</span></li>
-        <li class="ni">{{fl:library_20_regular}}<span class="lbl">Offcuts library</span><span class="n num">6</span></li>
-      </ul>
-      <div class="nav-foot">
-        <div class="nav-sec">Run total</div>
-        <p><b>3 sheets, 30 of 31 parts placed.</b> 9.6% waste across the run. Birch ply 18 mm, 2440 × 1220.</p>
-        <ul class="nav"><li class="ni">{{fl:settings_20_regular}}<span class="lbl">Settings</span></li></ul>
-      </div>
+      <div class="nav-h">{{fl:folder_20_regular}}<b>Kitchen base run</b></div>
+      <section class="nav-sec">
+        <h4>Project</h4>
+        <ul class="nav">
+          <li class="ni">{{fl:text_bullet_list_20_regular}}<span class="lbl">Parts list</span><span class="n num">{{stat:total}}</span></li>
+          {{gen:sbparts}}
+        </ul>
+      </section>
+      <section class="nav-sec">
+        <ul class="nav">
+          <li class="ni">{{fl:layer_20_regular}}<span class="lbl">Stock</span><span class="n num">3 + 2</span></li>
+          <li class="ni sub">{{fl:rectangle_landscape_16_regular}}<span class="lbl">Birch ply 18, 2440 × 1220</span></li>
+        </ul>
+      </section>
+      <section class="nav-sec">
+        <ul class="nav">
+          <li class="ni">{{fl:cut_20_regular}}<span class="lbl">Layouts</span><span class="n num">3</span></li>
+          <li class="ni sub">{{fl:rectangle_landscape_16_regular}}<span class="lbl">Sheet 1</span><span class="n num">{{stat:s1w}}%</span></li>
+          <li class="ni sub sel" aria-current="page"><i class="ind"></i>{{fl:rectangle_landscape_16_regular}}<span class="lbl">Sheet 2</span><span class="n num">{{stat:s2w}}%</span></li>
+          <li class="ni sub">{{fl:rectangle_landscape_16_regular}}<span class="lbl">Sheet 3</span><span class="n num">{{stat:s3w}}%</span></li>
+          <li class="ni sub alert">{{fl:warning_16_filled}}<span class="lbl">Not placed</span><span class="n num">1</span></li>
+        </ul>
+      </section>
+      <section class="nav-sec">
+        <ul class="nav">
+          <li class="ni">{{fl:library_20_regular}}<span class="lbl">Offcuts library</span><span class="n num">6</span></li>
+          {{gen:sblib}}
+        </ul>
+      </section>
+      <section class="nav-sec runtot" aria-label="Run total">
+        <h4>Run total</h4>
+        <dl class="kv">
+          <dt>Sheets used</dt><dd class="num">3 of 5</dd>
+          <dt>Parts placed</dt><dd class="num">{{stat:placed}} of {{stat:total}}</dd>
+          <dt>Part area</dt><dd class="num">{{stat:partm2}} m²</dd>
+          <dt>Waste</dt><dd class="num">{{stat:runm2}} m² · {{stat:runw}}%</dd>
+          <dt>Not placed</dt><dd class="num">J · {{stat:jdim}}</dd>
+        </dl>
+      </section>
+      <ul class="nav settings"><li class="ni">{{fl:settings_20_regular}}<span class="lbl">Settings</span></li></ul>
     </aside>
 
     <section class="main">
@@ -66,7 +91,7 @@
           <div class="chead">
             <h1>Sheet 2</h1>
             <span class="meta">Birch ply 18 mm · 2440 × 1220 mm · kerf 3.2 mm</span>
-            <div class="pager" role="group" aria-label="Sheet pager">
+            <div class="pager push" role="group" aria-label="Sheet pager">
               <span class="pb" title="Previous sheet">{{fl:chevron_left_20_regular}}</span>
               <span class="pt num">Sheet 2 of 3</span>
               <span class="pb" title="Next sheet">{{fl:chevron_right_20_regular}}</span>
@@ -76,7 +101,7 @@
 
           <div class="infobar" role="alert">
             {{fl:warning_20_filled}}
-            <div class="tx"><b>Part J 1260 × 610</b> does not fit any stock; rotate not allowed by grain lock</div>
+            <div class="tx"><b>Part J {{stat:jdim}}</b> fits no free area with its grain locked. Turned 90° it fits the {{stat:offcut}} space on sheet 2</div>
             <span class="btn def">Unlock grain on J</span>
             <span class="btn">Add stock…</span>
             <span class="x" title="Dismiss">{{fl:dismiss_16_regular}}</span>
@@ -84,24 +109,7 @@
 
           <div class="drawing">{{sheet:windows}}</div>
 
-          <div class="under">
-            <div>
-              <h2>Saw-cut order · 9 cuts</h2>
-              <ol class="cutlist">
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">1</span><span style="color:var(--t1)">Rip at 560 <span>· top strip</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">2</span><span style="color:var(--t1)">Rip at 1159.2 <span>· middle strip</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">3</span><span style="color:var(--t1)">Cross at 720 <span>· top</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">4</span><span style="color:var(--t1)">Cross at 1443.2 <span>· top</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">5</span><span style="color:var(--t1)">Cross at 2166.4 <span>· top</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">6</span><span style="color:var(--t1)">Cross at 716 <span>· middle</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">7</span><span style="color:var(--t1)">Cross at 1435.2 <span>· middle</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">8</span><span style="color:var(--t1)">Cross at 2002.4 <span>· middle</span></span></li>
-                <li style="display:flex;align-items:center;gap:8px"><span class="no">9</span><span style="color:var(--t1)">Rip at 1083.2 <span>· B1 / E1</span></span></li>
-              </ol>
-            </div>
-            <div>
-              <h2>Marks</h2>
-              <ul class="keys">
+          <ul class="legend" aria-label="Marks">
                 <li><svg class="key-sw" viewBox="0 0 22 14"><rect width="22" height="14" fill="var(--ply-sheet)"/><g stroke="var(--ink)" stroke-opacity=".5"><path d="M-2 14L10 2M4 16L18 2M10 18L24 4"/></g><rect x=".5" y=".5" width="21" height="13" fill="none" stroke="var(--ink)"/></svg>Waste</li>
                 <li><svg class="key-sw" viewBox="0 0 22 14"><rect x="1.5" y="1.5" width="19" height="11" fill="var(--ply-part)" stroke="var(--keep)" stroke-width="1.6" stroke-dasharray="4 2.5"/></svg>Offcut to keep</li>
                 <li><svg class="key-sw" viewBox="0 0 22 14"><rect x=".5" y=".5" width="21" height="13" fill="var(--ply-part)" stroke="var(--ink)"/><path d="M3 10.5H19" stroke="var(--ink)"/></svg>Edge band</li>
@@ -109,19 +117,35 @@
                 <li><svg class="key-sw" viewBox="0 0 22 14"><rect x="0" y="5.3" width="22" height="3.4" fill="var(--ink)"/></svg>Kerf, to scale</li>
                 <li><svg class="key-sw" viewBox="0 0 22 14"><g transform="translate(11 7)" stroke="var(--ink)" stroke-width="1.3" fill="none" stroke-linecap="round"><path d="M-3.6 .4a3.6 3.6 0 1 0 1.2-2.8"/><path d="M-4.6 -3.4v2.2h2.2"/></g></svg>Free to rotate</li>
               </ul>
-            </div>
-          </div>
 
-          <div class="status">
-            <span>{{fl:checkmark_circle_16_filled}}Optimised at 10:41 in 0.4 s · 30 of 31 parts placed</span>
-            <span>Undo lock grain <kbd>Ctrl+Z</kbd></span>
+          <div class="under">
+            <div>
+              <h2>Saw-cut order · {{stat:cuts}} cuts</h2>
+              <ol class="cutlist">
+<li><span class="no">1</span>Rip at 560 <span>· top strip</span></li>
+<li><span class="no">2</span>Rip at 1159.2 <span>· middle strip</span></li>
+<li><span class="no">3</span>Cross at 720 <span>· top</span></li>
+<li><span class="no">4</span>Cross at 1443.2 <span>· top</span></li>
+<li><span class="no">5</span>Cross at 2166.4 <span>· top</span></li>
+<li><span class="no">6</span>Cross at 716 <span>· middle</span></li>
+<li><span class="no">7</span>Cross at 1435.2 <span>· middle</span></li>
+<li><span class="no">8</span>Cross at 2002.4 <span>· middle</span></li>
+<li><span class="no">9</span>Rip at 1083.2 <span>· B1 / E1</span></li>
+              </ol>
+            </div>
+            <div>
+              <h2>Parts on sheet 2 · {{stat:s2parts}}</h2>
+              <ul class="ptable">
+                {{gen:partstable}}
+              </ul>
+            </div>
           </div>
         </section>
 
         <!-- inspector -->
         <aside class="insp" aria-label="Inspector">
           <section class="exp">
-            <h3><span>Part A2 · Side panel</span>{{fl:chevron_up_12_regular}}</h3>
+            <h3><span>Part A2 · Side panel · x {{stat:ax}}, y {{stat:ay}}</span>{{fl:chevron_up_12_regular}}</h3>
             <div class="rows">
               <div class="row"><label>Label</label><div class="nb"><div class="f wide">Side panel</div></div></div>
               <div class="row"><label>Quantity</label><div class="nb"><div class="f num"><span>6</span>{{fl:chevron_down_12_regular}}</div><span class="u"></span></div></div>
@@ -136,7 +160,7 @@
             <div class="rows">
               <div class="row"><label>Lock grain</label><div class="tsw"><span>On</span><span class="sw"></span></div></div>
               <div class="row"><label>Runs along</label><ul class="radios"><li><span class="rd on"></span>Length</li><li><span class="rd"></span>Width</li></ul></div>
-              <p class="cap">A2 cannot rotate, so it stays with the sheet's grain.</p>
+              <p class="cap">Rotation is off for A2, so it keeps the sheet's grain.</p>
             </div>
           </section>
 
@@ -151,7 +175,7 @@
                 </svg>
                 <ul class="band-opts">
                   <li><span class="cbx"></span>Top</li>
-                  <li><span class="cbx on">{{fl:checkmark_12_filled}}</span><b style="font-weight:600">Bottom</b></li>
+                  <li><span class="cbx on">{{fl:checkmark_12_filled}}</span><b>Bottom</b></li>
                   <li><span class="cbx"></span>Left</li>
                   <li><span class="cbx"></span>Right</li>
                 </ul>
@@ -160,15 +184,24 @@
           </section>
 
           <section class="exp">
+            <h3><span>Copies of A · 6</span>{{fl:chevron_up_12_regular}}</h3>
+            <div class="rows">
+              <ul class="cps">
+                {{gen:copies}}
+              </ul>
+            </div>
+          </section>
+
+          <section class="exp">
             <h3><span>Sheet 2 summary</span>{{fl:chevron_up_12_regular}}</h3>
             <div class="rows">
               <div class="sum">
-                <span class="k">Parts placed</span><span class="v num">8</span>
-                <span class="k">Waste</span><span class="v num">5.7%<small>0.17 m²</small></span>
-                <span class="k">Offcut kept</span><span class="v num"><span class="keepchip">{{fl:bookmark_16_regular}}434 × 596</span></span>
-                <span class="k">Saw cuts</span><span class="v num">9</span>
+                <span class="k">Parts placed</span><span class="v num">{{stat:s2parts}}</span>
+                <span class="k">Waste</span><span class="v num">{{stat:s2w}}%<small>{{stat:s2m2}} m²</small></span>
+                <span class="k">Offcut kept</span><span class="v num"><span class="keepchip">{{fl:bookmark_16_regular}}{{stat:offcut}}</span></span>
+                <span class="k">Saw cuts</span><span class="v num">{{stat:cuts}}</span>
               </div>
-              <div class="btn wideb" style="margin:4px 0 8px">Save offcut to library</div>
+              <div class="btn wideb">Save offcut to library</div>
             </div>
           </section>
         </aside>

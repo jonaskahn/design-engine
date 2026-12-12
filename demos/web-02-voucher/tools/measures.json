@@ -1,0 +1,946 @@
+{
+  "page": "index.html",
+  "items": [
+    {
+      "kind": "chip",
+      "el": "span.flag",
+      "where": "/index.html",
+      "padding": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.ibtn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "kbd",
+      "where": "/index.html",
+      "padding": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "/index.html",
+      "padding": [
+        4,
+        32,
+        4,
+        32
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "kbd",
+      "where": "/index.html",
+      "padding": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "span.chip",
+      "where": "/index.html",
+      "padding": [
+        2,
+        8,
+        2,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button",
+      "where": "/index.html",
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "span.chip",
+      "where": "/index.html",
+      "padding": [
+        2,
+        8,
+        2,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button",
+      "where": "/index.html",
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.link",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "card",
+      "el": "a.tile",
+      "where": "/index.html",
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "card",
+      "el": "section.tray",
+      "where": "/index.html",
+      "padding": [
+        12,
+        16,
+        12,
+        16
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.link",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        0
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "card",
+      "el": "li.q",
+      "where": "/index.html",
+      "padding": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "card",
+      "el": "li.q",
+      "where": "/index.html",
+      "padding": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.ibtn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.ibtn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.ibtn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.ibtn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "card",
+      "el": "li.slip",
+      "where": "/index.html",
+      "padding": [
+        8,
+        12,
+        8,
+        12
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "li.slip",
+      "where": "/index.html",
+      "padding": [
+        8,
+        12,
+        8,
+        12
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "li.slip",
+      "where": "/index.html",
+      "padding": [
+        8,
+        12,
+        8,
+        12
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span.on",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "span",
+      "where": "/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "kbd",
+      "where": "/index.html",
+      "padding": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "kbd",
+      "where": "/index.html",
+      "padding": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.ibtn",
+      "where": "/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "text",
+      "el": "span.count",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(22,49,77,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "i.bi",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(14,18,21,1)"
+    },
+    {
+      "kind": "text",
+      "el": "span.qn",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(242, 160, 171)",
+      "background": "rgb(46,26,31,1)"
+    },
+    {
+      "kind": "text",
+      "el": "span.qn",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "p.name",
+      "where": "/index.html",
+      "fontSize": 22,
+      "lineHeight": 26,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "li.ok",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "span.by",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(22,49,77,1)"
+    },
+    {
+      "kind": "text",
+      "el": "span.by",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(21,26,31,1)"
+    },
+    {
+      "kind": "text",
+      "el": "span.by",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(21,26,31,1)"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "/index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": true,
+      "color": "rgb(231, 234, 237)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/index.html",
+      "fontSize": 13,
+      "lineHeight": 18,
+      "body": true,
+      "color": "rgb(163, 174, 185)",
+      "background": "rgb(26,33,39,1)"
+    },
+    {
+      "kind": "group",
+      "el": "inspector sections vs slip stack",
+      "where": "/index.html",
+      "within": 8,
+      "between": 24
+    },
+    {
+      "kind": "group",
+      "el": "inspector sections vs state list",
+      "where": "/index.html",
+      "within": 4,
+      "between": 24
+    },
+    {
+      "kind": "group",
+      "el": "plate rows vs sheet-caption",
+      "where": "/index.html",
+      "within": 8,
+      "between": 15.96875
+    }
+  ]
+}

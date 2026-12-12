@@ -31,23 +31,33 @@ export const STATUS_TEXT = { avail: 'Available today', back: 'Back Thursday', lo
 export const LU_ICON = { avail: 'circle-check', back: 'calendar-clock', loan: 'clock', yours: 'ticket' };
 export const MS_ICON = { avail: 'check_circle', back: 'event_upcoming', loan: 'schedule', yours: 'confirmation_number' };
 
-// 14-day strip, Sat 12 Dec to Fri 25 Dec. state per day. Labels for every non-free state.
-export function strip(pickedState = 'pick') {
+// Availability strip, Sat 12 Dec onwards. 2 weeks on phones; 4 weeks plus a week-start column on tablets.
+// state per day; a label for every non-free state so nothing depends on colour or hatch alone.
+const MONTH = { 12: 'December', 1: 'January' };
+export function strip(weeks = 2, pickedState = 'pick') {
   const wd = ['Sa', 'Su', 'Mo', 'Tu', 'We', 'Th', 'Fr'];
   const days = [
     [12, 'out', 'Out'], [13, 'out', 'Out'], [14, 'out', 'Out'], [15, 'free', ''], [16, 'free', ''], [17, 'free', ''], [18, 'free', ''],
     [19, pickedState, 'Pick up'], [20, 'loan', 'Loan'], [21, 'back', 'Back'], [22, 'free', ''], [23, 'free', ''], [24, 'shut', 'Shut'], [25, 'shut', 'Shut'],
-  ];
-  const cell = ([d, s, l]) => `<div class="day ${s}" role="img" aria-label="${d} December${l ? ', ' + l : ', free'}"><b>${d}</b><i>${l || '&nbsp;'}</i></div>`;
-  return `<div class="strip" role="group" aria-label="Availability, 12 to 25 December">${wd.map(w => `<div class="wd">${w}</div>`).join('')}${days.map(cell).join('')}</div>`;
+    [26, 'shut', 'Shut'], [27, 'shut', 'Shut'], [28, 'free', ''], [29, 'free', ''], [30, 'free', ''], [31, 'free', ''], [1, 'shut', 'Shut'], [2, 'free', ''],
+    [3, 'free', ''], [4, 'free', ''], [5, 'out', 'Out'], [6, 'out', 'Out'], [7, 'free', ''], [8, 'free', ''],
+  ].slice(0, weeks * 7);
+  const mo = (i) => (i < 20 ? 'December' : i < 21 ? 'January' : 'January');
+  const cell = ([d, s, l], i) => `<div class="day ${s}" role="img" aria-label="${d} ${i < 20 ? 'December' : 'January'}${l ? ', ' + l : ', free'}"><b>${d}</b><i>${l || '&nbsp;'}</i></div>`;
+  const wk = ['12 Dec', '19 Dec', '26 Dec', '2 Jan'];
+  let body = '';
+  for (let w = 0; w < weeks; w++) body += (weeks > 2 ? `<div class="wl">${wk[w]}</div>` : '') + days.slice(w * 7, w * 7 + 7).map((c, j) => cell(c, w * 7 + j)).join('');
+  const last = days[days.length - 1][0];
+  return `<div class="strip${weeks > 2 ? ' weeks' : ''}" role="group" aria-label="Availability, 12 December to ${last} ${weeks > 2 ? 'January' : 'December'}">${weeks > 2 ? '<div></div>' : ''}${wd.map(w => `<div class="wd">${w}</div>`).join('')}${body}</div>`;
 }
-export const hatchSwatch = `<span style="width:14px;height:14px;border:1px solid var(--line);border-radius:3px;background-color:var(--paper-2);background-image:url(assets/hatch.svg);background-size:8px 8px;display:inline-block;flex:none"></span>`;
+export const hatchSwatch = `<span class="swatch"></span>`;
 
 export const stenc = (t) => `<span class="keytag">${t}</span>`;
-export function hero(h, sz, extraClass = '') {
-  return `<div class="hero wall ${extraClass}" style="height:${h}px">
+// Three hooks on the wall: claw hammer (on), cordless drill (out), spirit level (on). sz is the small silhouette size.
+export function hero(cls, sz) {
+  return `<div class="hero wall ${cls}">
     <div class="hook">${sil('hammer', 'on', sz)}${stenc('05')}</div>
-    <div class="hook">${sil('drill', 'out', sz + 12)}${stenc('07')}</div>
+    <div class="hook">${sil('drill', 'out', sz + 8)}${stenc('07')}</div>
     <div class="hook">${sil('level', 'on', sz)}${stenc('08')}</div>
   </div>`;
 }

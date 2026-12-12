@@ -1,0 +1,364 @@
+[
+ {
+  "where": "macos.html",
+  "el": ".sheet",
+  "kind": "card",
+  "padding": [
+   12,
+   16,
+   12,
+   16
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".insp",
+  "kind": "card",
+  "padding": [
+   12,
+   16,
+   12,
+   16
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".prog",
+  "kind": "card",
+  "padding": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".expo",
+  "kind": "card",
+  "padding": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".stack",
+  "kind": "card",
+  "padding": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".tbc",
+  "kind": "control",
+  "padding": [
+   0,
+   12,
+   0,
+   12
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".toggle",
+  "kind": "control",
+  "padding": [
+   0,
+   8,
+   0,
+   12
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".primary",
+  "kind": "control",
+  "padding": [
+   0,
+   12,
+   0,
+   12
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".keep",
+  "kind": "control",
+  "padding": [
+   0,
+   12,
+   0,
+   12
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".seg .s",
+  "kind": "control",
+  "padding": [
+   0,
+   8,
+   0,
+   8
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".seg2 span",
+  "kind": "control",
+  "padding": [
+   0,
+   12,
+   0,
+   12
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".src",
+  "kind": "control",
+  "padding": [
+   0,
+   8,
+   0,
+   8
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".burst .b",
+  "kind": "control",
+  "padding": [
+   0,
+   8,
+   0,
+   8
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".field",
+  "kind": "control",
+  "padding": [
+   0,
+   8,
+   0,
+   8
+  ],
+  "fixedHeight": true
+ },
+ {
+  "where": "macos.html",
+  "el": ".badge",
+  "kind": "chip",
+  "padding": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".stackbadge",
+  "kind": "chip",
+  "padding": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".kw span",
+  "kind": "chip",
+  "padding": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": "kbd",
+  "kind": "chip",
+  "padding": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".loupe-cap",
+  "kind": "chip",
+  "padding": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "el": ".primary em",
+  "kind": "chip",
+  "padding": [
+   4,
+   8,
+   4,
+   8
+  ],
+  "fixedHeight": false
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": ".mi",
+  "fontSize": 13,
+  "lineHeight": 16,
+  "body": false,
+  "color": "rgb(240, 240, 240)",
+  "text": "Proofsheet"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": "h3",
+  "fontSize": 12,
+  "lineHeight": 16,
+  "body": false,
+  "color": "rgb(160, 160, 160)",
+  "text": "Shoots"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": "kbd",
+  "fontSize": 12,
+  "lineHeight": 12,
+  "body": false,
+  "color": "rgb(240, 240, 240)",
+  "text": "C"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": ".no",
+  "fontSize": 14,
+  "lineHeight": 16,
+  "body": false,
+  "color": "rgb(240, 240, 240)",
+  "text": "0131"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": ".stackbadge",
+  "fontSize": 13,
+  "lineHeight": 12,
+  "body": false,
+  "color": "rgb(240, 240, 240)",
+  "text": "×2"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": ".badge",
+  "fontSize": 16,
+  "lineHeight": 16,
+  "body": false,
+  "color": "rgb(17, 17, 17)",
+  "text": "A"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": ".expo",
+  "fontSize": 13,
+  "lineHeight": 18,
+  "body": true,
+  "color": "rgb(194, 194, 194)",
+  "text": "Export Selects sends the 38 pi"
+ },
+ {
+  "where": "macos.html",
+  "kind": "text",
+  "el": "b",
+  "fontSize": 13,
+  "lineHeight": 18,
+  "body": false,
+  "color": "rgb(240, 240, 240)",
+  "text": "Export Selects"
+ },
+ {
+  "where": "macos.html",
+  "el": "inspector sections",
+  "kind": "group",
+  "between": 16,
+  "within": 8
+ },
+ {
+  "where": "macos.html",
+  "el": "sheet rows vs columns",
+  "kind": "group",
+  "between": 12,
+  "within": 8
+ },
+ {
+  "where": "macos.html",
+  "el": "compare panels",
+  "kind": "group",
+  "between": 16,
+  "within": 8
+ },
+ {
+  "where": "macos.html",
+  "el": "sidebar groups",
+  "kind": "group",
+  "between": 16,
+  "within": 8
+ },
+ {
+  "where": "macos.html",
+  "el": "toolbar groups",
+  "kind": "group",
+  "between": 12,
+  "within": 1
+ },
+ {
+  "where": "macos.html",
+  "el": "hint pairs",
+  "kind": "group",
+  "between": 16,
+  "within": 4
+ }
+]

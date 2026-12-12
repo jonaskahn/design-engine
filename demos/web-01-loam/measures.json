@@ -1,0 +1,683 @@
+{
+  "page": "web-01-loam",
+  "items": [
+    {
+      "kind": "chip",
+      "el": "span.tag",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "figure.plot-card",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.tag",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "article.stage",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "article.stage",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "article.stage",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "article.stage",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "article.stage",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.tag",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "padding": [
+        12,
+        24,
+        12,
+        24
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "text",
+      "el": "p.lede",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 20,
+      "lineHeight": 32,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.sheet-meta",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p.sheet-foot",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p.lede",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 20,
+      "lineHeight": 32,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(229, 236, 242)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.time-total",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(229, 236, 242)"
+    },
+    {
+      "kind": "text",
+      "el": "p.lede",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 20,
+      "lineHeight": 32,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.what",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.add",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 27.9,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.what",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.add",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 27.9,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.what",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.add",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 27.9,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.what",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.add",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 27.9,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.what",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.add",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 27.9,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.sub",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p.note-box",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24.8,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p.lede",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 20,
+      "lineHeight": 32,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(229, 236, 242)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 18,
+      "lineHeight": 28.8,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p.lede",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 20,
+      "lineHeight": 32,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 17,
+      "lineHeight": 26.35,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 17,
+      "lineHeight": 26.35,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 17,
+      "lineHeight": 26.35,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p.contact",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 17,
+      "lineHeight": 27.2,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(245, 247, 244)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24.8,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 24.8,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(252, 253, 251)"
+    },
+    {
+      "kind": "text",
+      "el": "p",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(229, 236, 242)"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(23, 32, 43)",
+      "background": "rgb(229, 236, 242)"
+    },
+    {
+      "kind": "text",
+      "el": "p.fine",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "fontSize": 16,
+      "lineHeight": 25.6,
+      "body": true,
+      "color": "rgb(74, 86, 99)",
+      "background": "rgb(229, 236, 242)"
+    },
+    {
+      "kind": "group",
+      "el": "section.band",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "within": 4,
+      "between": 16
+    },
+    {
+      "kind": "group",
+      "el": "section.band",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "within": 4,
+      "between": 16
+    },
+    {
+      "kind": "group",
+      "el": "section.band",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "within": 4,
+      "between": 16
+    },
+    {
+      "kind": "group",
+      "el": "section.band",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "within": 4,
+      "between": 16
+    },
+    {
+      "kind": "group",
+      "el": "section.band",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "within": 4,
+      "between": 16
+    },
+    {
+      "kind": "group",
+      "el": "form.buy",
+      "where": "/Volumes/WS/Projects/Personal/design-engine/demos/web-01-loam/index.html",
+      "within": 12,
+      "between": 104
+    }
+  ]
+}

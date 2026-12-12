@@ -3,421 +3,396 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>March bank reconciliation off by $412.80 · Fenwick Bakehouse · Ledgerhand</title>
+<title>March bank reconciliation, 1010 Operating · Fenwick Bakehouse · Ledgerhand</title>
 <style>
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/atkinson-hyperlegible-next-latin-wght.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("assets/atkinson-hyperlegible-mono-latin-wght.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("assets/public-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Red Hat Mono";src:url("assets/red-hat-mono-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 
 :root{
-  color-scheme:dark;
-  /* graphite ramp: pencil lead on tracing paper, hue 70 */
-  --rail:#0f0e0c; --canvas:#161513; --panel:#1b1917; --raised:#211f1c; --band:#282522; --hover:#2e2b28;
-  --line:#433f3b; --edge:#837f7b;
-  --text:#eeede8; --text2:#d0cdca; --muted:#aeaaa5;
-  /* blue pencil: the one accent (ticks, folios, links, focus, send) */
-  --accent:#83bef0; --accent-fill:#8cc4f4; --accent-ink:#091018; --accent-tint:#193043;
-  /* red pencil: status only (unmatched / variance), never an action */
-  --red:#f97676; --red-tint:#451819; --red-line:#d95256;
-  --ui:"Atkinson Hyperlegible Next",system-ui,sans-serif;
-  --fig:"Atkinson Hyperlegible Mono",ui-monospace,monospace;
-  --r-sm:4px; --r-md:6px; --r-lg:8px;
-  --t-fast:120ms;
+  /* Columnar analysis pad: the pale green paper accountants rule their worksheets on. */
+  --desk:#d3dfcf;      /* the pad's backing sheet, behind the worksheets */
+  --pad:#e8efe4;       /* thread and tab strip */
+  --paper:#f7faf4;     /* the worksheet, ledger pages, composer */
+  --band:#dde8d9;      /* column heads, totals */
+  --rule:#b4c6b0;      /* printed column rules */
+  --edge:#6f8a74;      /* control borders (3.2:1 or better) */
+  --ink:#15251b;       /* lead and ink */
+  --ink2:#33473b;
+  --muted:#485c4f;
+  /* The checking pencil: ticks, folios, the one action colour. */
+  --tick:#1d5c39; --tick-tint:#d9eadb;
+  /* The query pencil: rings and unresolved items only. */
+  --query:#a3271b; --query-tint:#f6e1da;
+  /* The highlighter: the folio the reader has open. */
+  --hi:#f4e68a;
+  --ui:"Public Sans",system-ui,sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --r1:4px;--r2:8px;
+  --thread:368px;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--canvas);color:var(--text);font:400 14px/20px var(--ui);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a{color:var(--accent)}
-svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-svg.i.sm{width:16px;height:16px}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 14px/22px var(--ui);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;
+  display:grid;grid-template-rows:52px 48px minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:var(--s1);cursor:pointer;text-align:inherit}
+a{color:var(--tick)}
+h1,h2,h3,p{margin:0}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+svg.pencil{width:20px;height:20px;flex:none;fill:none;stroke:var(--tick);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+svg.pencil.q{stroke:var(--query)}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fig{font-family:var(--fig);font-variant-numeric:tabular-nums;font-feature-settings:"zero" 1,"tnum" 1}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;left:8px;top:-48px;background:var(--accent-fill);color:var(--accent-ink);padding:8px 12px;border-radius:var(--r-md);z-index:9}
-.skip:focus{top:8px}
+.skip{position:absolute;left:var(--s2);top:-64px;background:var(--paper);padding:var(--s2) var(--s4);border:1px solid var(--edge);z-index:9}
+.skip:focus{top:var(--s2)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:14px;font-variant-numeric:normal}
 
-kbd{font:500 14px/18px var(--fig);display:inline-block;min-width:22px;text-align:center;padding:1px 4px;border:1px solid var(--edge);border-radius:var(--r-sm);background:var(--raised);color:var(--text2)}
+/* ---------- buttons ---------- */
+.btn{flex:none;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:var(--s1) var(--s4);border:1px solid var(--edge);border-radius:var(--r1);background:var(--paper);font-weight:600;color:var(--ink);white-space:nowrap;transition:background-color 120ms}
+.btn:hover{background:var(--tick-tint)}
+.btn.primary{background:var(--tick);border-color:var(--tick);color:var(--paper)}
+.btn.primary:hover{background:#174a2e}
+.btn.stop{border-color:var(--ink);border-width:2px}
+.btn.icon{width:44px;padding:var(--s1);justify-content:center}
 
-/* ---------- shell ---------- */
-.app{display:grid;grid-template-columns:272px minmax(0,1fr) 360px;height:100vh}
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;gap:var(--s5);padding:0 var(--s5);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:var(--s2);font-weight:800;font-size:20px;line-height:28px;letter-spacing:-.01em;color:var(--ink)}
+.brand svg{width:28px;height:28px;stroke:var(--tick);stroke-width:2.1}
+.client{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s1) var(--s3) var(--s1) var(--s4);border:1px solid var(--edge);border-radius:var(--r1);background:var(--paper)}
+.client:hover{background:var(--tick-tint)}
+.client .nm{font-weight:600;display:block;line-height:22px}
+.client .sub{display:block;color:var(--muted);line-height:22px}
+.bar .sp{flex:1}
+.jump{min-width:248px;justify-content:space-between;font-weight:400;color:var(--muted)}
+.jump .l{display:flex;gap:var(--s2);align-items:center}
+kbd{font:500 14px/22px var(--mono);padding:0 var(--s2);border:1px solid var(--edge);border-radius:var(--r1);background:var(--pad);color:var(--ink2)}
+.firm{color:var(--muted)}
 
-/* ---------- left rail ---------- */
-.rail{background:var(--rail);display:flex;flex-direction:column;min-height:0;padding:12px 12px 12px}
-.brand{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;font-weight:700;font-size:17px;letter-spacing:.005em}
-.brand svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.client{width:100%;display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;min-height:52px;text-align:left;background:var(--raised);border:1px solid var(--edge);border-radius:var(--r-md)}
-.client:hover{background:var(--hover)}
-.client .nm{display:block;font-weight:600;color:var(--text)}
-.client .sub{display:block;color:var(--muted)}
-.client .txt{flex:1;min-width:0}
-.rail-btn{width:100%;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border-radius:var(--r-md);text-align:left;color:var(--text2)}
-.rail-btn:hover{background:var(--hover)}
-.rail-btn .grow{flex:1}
-.rail-btn.new{margin-top:8px;border:1px solid var(--edge);color:var(--text)}
-.rail-btn.jump{margin-top:4px;color:var(--muted)}
-.hist{flex:1;min-height:0;overflow:auto;margin-top:14px}
-.grp-h{display:flex;align-items:center;gap:6px;width:100%;min-height:32px;padding:0 8px;font-weight:600;color:var(--text2);border-radius:var(--r-md)}
-.grp-h:hover{background:var(--hover)}
-.grp-h .n{margin-left:auto;color:var(--muted);font:400 14px/20px var(--fig)}
-.grp-h svg{color:var(--muted)}
-.convs{list-style:none;margin:0 0 10px;padding:0}
-.conv{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px 0 28px;border:1px solid transparent;border-radius:var(--r-md);color:var(--text2);text-decoration:none}
-.conv:hover{background:var(--hover)}
-.conv .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conv .d{color:var(--muted);font:400 14px/20px var(--fig)}
-.conv[aria-current="true"]{background:var(--band);color:var(--text);font-weight:600;border-color:var(--edge)}
-.stamp{display:inline-block;font:700 14px/16px var(--fig);letter-spacing:.06em;text-transform:uppercase;padding:1px 4px;border:2px double currentColor;border-radius:var(--r-sm);white-space:nowrap}
-.stamp.done{color:var(--accent)}
-.stamp.open{color:var(--red)}
-.rail-foot{display:flex;align-items:center;gap:4px;margin-top:8px;padding:8px 4px 0 8px;color:var(--muted)}
-.rail-foot .firm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ibtn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:var(--r-md);color:var(--text2);position:relative}
-.ibtn:hover{background:var(--hover);color:var(--text)}
+/* ---------- sheet tabs (one tab per question) ---------- */
+.tabs{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s5);background:var(--pad);overflow-x:auto}
+.tab{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:var(--s1) var(--s4);border:1px solid transparent;border-radius:var(--r1);color:var(--ink2);white-space:nowrap;transition:background-color 120ms}
+.tab:hover{background:var(--band)}
+.tab[aria-selected="true"]{background:var(--paper);border-color:var(--edge);color:var(--ink);font-weight:700}
+.tab .st{font:600 14px/22px var(--ui);padding:0 var(--s2);border:2px double var(--tick);border-radius:var(--r1);color:var(--tick);text-transform:uppercase;letter-spacing:.04em}
+.tab .st.open{border-color:var(--query);color:var(--query)}
+.tabs .sp{flex:1}
+.newq{font-weight:600;color:var(--tick)}
 
-/* ---------- centre ---------- */
-.main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--canvas)}
-.top{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 28px;background:var(--panel)}
-.top h1{font-size:17px;line-height:24px;font-weight:700;margin:0}
-.top .scope-line{color:var(--muted)}
-.top .ttl{flex:1;min-width:0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--edge);border-radius:var(--r-md);color:var(--text);background:transparent;font-weight:500;white-space:nowrap}
-.btn:hover{background:var(--hover)}
-.btn[aria-pressed="true"]{background:var(--band)}
-.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink);font-weight:700}
-.btn.primary:hover{background:#a3d1f7}
+/* ---------- workspace ---------- */
+.work{display:grid;grid-template-columns:var(--thread) minmax(0,1fr);min-height:0}
 
-.stream{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 28px 6px}
-.msg{margin-top:12px}
-.msg:first-child{margin-top:0}
-.who{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}
-.who .time{font-weight:400;color:var(--muted)}
-.who svg.mark{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.q{font-size:15px;line-height:22px;margin:0;color:var(--text)}
-.a{font-size:15px;line-height:23px}
-.a p{margin:0}
-
-/* folio references: boxed, ledger-style */
-.folio{display:inline-block;font:600 14px/18px var(--fig);padding:0 4px;margin:0 1px;border:1px solid var(--accent);border-radius:var(--r-sm);color:var(--accent);text-decoration:none;vertical-align:1px;background:transparent;transition:background var(--t-fast),color var(--t-fast)}
-.folio:hover{background:var(--accent-tint)}
-.folio.is-focus,.app[data-focus="1"] .folio[data-f="1"],.app[data-focus="2"] .folio[data-f="2"],.app[data-focus="3"] .folio[data-f="3"],.app[data-focus="4"] .folio[data-f="4"]{background:var(--accent-fill);color:var(--accent-ink);border-color:var(--accent-fill)}
-.folio.is-focus{outline:2px solid var(--accent);outline-offset:2px}
-td .folio,.g-h .folio{display:inline-flex;align-items:center;min-height:24px;vertical-align:middle}
-.unsure .folio{padding:0 4px}
-mark.cl{background:var(--accent-tint);color:inherit;border-radius:var(--r-sm);padding:0 2px}
-
-/* worksheet */
-.sheet{margin-top:10px;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.sheet-h{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 12px;background:var(--band)}
-.sheet-h .tt{flex:1;font-weight:700}
-.sheet-h .tt span{font-weight:400;color:var(--muted)}
-table.ws{width:100%;border-collapse:collapse;table-layout:fixed}
-.ws th{height:30px;padding:0 8px;font-weight:600;font-size:14px;color:var(--muted);text-align:left;background:var(--panel)}
-.ws td{height:34px;padding:0 8px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ws tbody tr:nth-child(odd) td{background-color:var(--raised)}
-.ws tbody tr:nth-child(even) td{background-color:var(--band)}
-.ws .num{text-align:right;font-family:var(--fig);font-feature-settings:"zero" 1,"tnum" 1}
-.ws th.num{font-family:var(--ui)}
-.ws .c-tick{width:44px;text-align:center;padding:0}
-.ws td.c-tick{box-shadow:inset 0 0 0 100px rgba(131,190,240,.075)}
-.ws th.c-tick{color:var(--accent)}
-.ws .c-f{width:70px}
-.ws .c-d{width:78px;font-family:var(--fig)}
-.ws .c-dr,.ws .c-cr{width:92px}
-.ws td.c-dr,.ws td.c-cr{box-shadow:inset 0 0 0 100px rgba(255,255,255,.028)}
-.ws .c-df{width:100px}
-.ws td.c-df{font-weight:600}
-.ws td b{font-weight:700}
-.ws tr.open td{background-color:var(--red-tint)!important}
-.ws tr.open td.c-tick{box-shadow:none}
-.ws tr.start td{color:var(--text2)}
-svg.tick{width:24px;height:24px;display:block;margin:0 auto;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-svg.ring{width:24px;height:24px;display:block;margin:0 auto;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sheet-f{display:flex;align-items:center;gap:12px;padding:8px 12px 10px;background:var(--panel)}
-.sheet-f .note{flex:1;color:var(--muted)}
-.tot{display:flex;align-items:center;gap:8px;padding:2px 10px;border:3px double var(--text2);border-radius:var(--r-sm);font-weight:700;white-space:nowrap}
-.tot .fig{font-size:15px}
-
-.unsure{display:flex;gap:10px;margin-top:10px;padding:8px 12px;background:var(--red-tint);border:1px solid var(--red-line);border-radius:var(--r-md)}
-.unsure svg{color:var(--red);margin-top:2px}
-.unsure p{margin:0;font-size:15px;line-height:22px}
-.unsure b{color:var(--red)}
-.next{margin-top:10px}
-.next h2{font-size:15px;line-height:22px;margin:0 0 2px;font-weight:700}
-.next ol{margin:0;padding-left:24px;font-size:15px;line-height:24px}
-.next li::marker{font-family:var(--fig);color:var(--accent);font-weight:700}
-.next code{font:500 14px/20px var(--fig);color:var(--text)}
-
-.acts{display:flex;align-items:center;gap:2px;margin-top:6px}
-.acts .meta{margin-left:auto;color:var(--muted)}
-.tip{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);display:inline-flex;gap:8px;align-items:center;white-space:nowrap;padding:4px 8px;background:var(--text);color:var(--canvas);border-radius:var(--r-sm);font-weight:500;pointer-events:none;z-index:3}
-.tip kbd{background:transparent;color:var(--canvas);border-color:rgba(22,21,19,.55);font-size:14px}
-.ibtn[aria-disabled="true"]{color:#8a8681;cursor:not-allowed}
-.ibtn.is-hover{background:var(--hover);color:var(--text)}
+/* thread */
+.thread{background:var(--pad);display:flex;flex-direction:column;min-height:0}
+.stream{flex:1;min-height:0;overflow-y:auto;padding:var(--s4) var(--s5) var(--s2);display:flex;flex-direction:column;gap:var(--s6)}
+.exch{display:flex;flex-direction:column;gap:var(--s4)}
+.turn{display:flex;flex-direction:column;gap:var(--s1)}
+.who{display:flex;align-items:center;gap:var(--s2);font-weight:700;color:var(--ink2);line-height:22px}
+.who svg{width:20px;height:20px;stroke:var(--tick);stroke-width:2.1}
+.who .t{font-weight:400;color:var(--muted)}
+.q{font-size:15px;line-height:24px;font-weight:600}
+.a p{font-size:15px;line-height:26px}
+.a p+p{margin-top:var(--s2)}
+.a{display:flex;flex-direction:column;gap:var(--s1)}
+.f{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:28px;margin:calc(var(--s1) * -1) var(--s1);padding:0 var(--s2);border:1px solid var(--tick);border-radius:var(--r1);background:var(--paper);color:var(--tick);font:600 14px/22px var(--mono);text-decoration:none;vertical-align:middle;transition:background-color 120ms}
+.f::after{content:"";position:absolute;inset:-9px -2px}
+.f:hover{background:var(--tick-tint)}
+.f[aria-current="true"]{background:var(--tick);color:var(--paper)}
+.unsure{display:grid;grid-template-columns:24px 1fr;gap:var(--s3);padding:var(--s4);border:1px solid var(--query);border-radius:var(--r1);background:var(--query-tint)}
+.unsure svg{width:24px;height:24px;margin-top:0}
+.unsure h3{font-size:15px;line-height:24px;font-weight:700;color:var(--query)}
+.unsure p{margin-top:var(--s1);line-height:22px;color:var(--ink)}
+.run{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2);padding:var(--s1) var(--s1) var(--s1) var(--s4);border:1px solid var(--edge);border-radius:var(--r1);background:var(--paper)}
+.run .msg{line-height:22px;color:var(--ink2)}
+.run .msg b{display:block;color:var(--ink)}
+.caret{display:inline-block;width:8px;height:18px;margin-left:var(--s1);background:var(--tick);vertical-align:-3px}
 
 /* composer */
-.composer-wrap{padding:4px 28px 12px}
-.composer{background:var(--raised);border:1px solid var(--accent);box-shadow:0 0 0 1px var(--accent);border-radius:var(--r-lg);padding:8px 10px 8px}
-.ctx{display:flex;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 4px 0 8px;border:1px solid var(--edge);border-radius:var(--r-md);background:var(--band)}
-.chip .sz{color:var(--muted)}
-.chip .ibtn{width:24px;height:24px}
-.scope{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 8px;border:1px solid var(--edge);border-radius:var(--r-md);background:transparent}
-.scope:hover{background:var(--hover)}
-.scope .k{color:var(--muted)}
-.composer textarea{display:block;width:100%;margin:6px 0 0;padding:4px 2px;background:transparent;color:var(--text);border:0;outline:0;resize:none;font:400 15px/22px var(--ui);height:44px}
-.send-row{display:flex;align-items:center;gap:10px;margin-top:2px}
-.send-row .hint{flex:1;color:var(--muted)}
-.send-row .hint kbd{margin:0 1px}
+.composer-wrap{padding:0 var(--s5) var(--s4)}
+.composer{background:var(--paper);border:1px solid var(--edge);border-radius:var(--r2);padding:var(--s3) var(--s3) var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.composer:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.composer textarea{width:100%;border:0;background:none;resize:none;font:400 15px/24px var(--ui);color:var(--ink);padding:var(--s1);outline:0;height:56px}
+.tools{display:flex;align-items:center;gap:var(--s2)}
+.tools .count{margin-left:auto;color:var(--muted);padding-right:var(--s2)}
+.limits{display:flex;flex-direction:column;gap:0;padding:var(--s1) var(--s2) var(--s1) 0;color:var(--muted);line-height:22px}
+.limits b{color:var(--ink2);font-weight:600}
 
-/* ---------- sources ---------- */
-.src-panel{background:var(--panel);display:flex;flex-direction:column;min-height:0}
-.src-h{display:flex;align-items:flex-start;gap:8px;padding:10px 12px 8px 16px;min-height:56px}
-.src-h h2{margin:0;font-size:17px;line-height:24px}
-.src-h .sub{color:var(--muted)}
-.src-h .cnt{margin-left:auto;font-family:var(--fig);color:var(--text2);padding-top:2px}
-.src-list{flex:1;min-height:0;overflow:hidden;padding:2px 12px 12px}
-.g{margin-bottom:12px}
-.g-h{display:flex;align-items:center;gap:8px;min-height:28px;font-weight:600}
-.g-h .st{margin-left:auto;font-weight:400;color:var(--text2)}
-.g-sub{margin:0 0 4px;color:var(--muted)}
-.s{display:block;margin-top:6px;padding:8px 10px;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-md)}
-.s .l1,.s .l2{display:flex;align-items:baseline;gap:8px;min-width:0}
-.s .id{font:700 14px/20px var(--fig);color:var(--text)}
-.s .id i{font-style:normal;font-weight:500;color:var(--muted);margin-right:6px}
-.s .lk{margin-left:auto;font-size:14px;display:inline-flex;align-items:center;gap:4px;min-height:24px;margin-top:-2px;margin-bottom:-2px;white-space:nowrap;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-.s .ds{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
-.s .am{font:500 14px/20px var(--fig);color:var(--text)}
-.s .dup{font-weight:600;color:var(--text)}
-/* cited rows: full border, tint, heavier edge, "cited" text tag */
-.app[data-focus="1"] .g[data-f="1"] .s,.app[data-focus="2"] .g[data-f="2"] .s,.app[data-focus="3"] .g[data-f="3"] .s,.app[data-focus="4"] .g[data-f="4"] .s{background:var(--accent-tint);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.app[data-focus="1"] .g[data-f="1"] .g-h .folio,.app[data-focus="2"] .g[data-f="2"] .g-h .folio,.app[data-focus="3"] .g[data-f="3"] .g-h .folio,.app[data-focus="4"] .g[data-f="4"] .g-h .folio{background:var(--accent-fill);color:var(--accent-ink);border-color:var(--accent-fill)}
-.g .cited{display:none;font-weight:600;color:var(--accent)}
-.app[data-focus="1"] .g[data-f="1"] .cited,.app[data-focus="2"] .g[data-f="2"] .cited,.app[data-focus="3"] .g[data-f="3"] .cited,.app[data-focus="4"] .g[data-f="4"] .cited{display:inline}
+/* ---------- canvas ---------- */
+.canvas{background:var(--desk);overflow-y:auto;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s5);min-width:0}
+.sheet,.pg{background:var(--paper);border:1px solid #9db397;border-radius:var(--r1);min-width:0}
+.sheet-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s5);padding:var(--s3) var(--s4) var(--s3) var(--s5)}
+.sheet-h h1{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.005em}
+.sheet-h .sub{color:var(--muted);line-height:22px;margin-top:var(--s1)}
+.sheet-h .acts{display:flex;align-items:center;gap:var(--s4)}
+.stamp{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border:3px double var(--query);border-radius:var(--r1);color:var(--query);font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:22px;white-space:nowrap}
+.stamp svg{width:20px;height:20px;stroke:var(--query)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;table-layout:fixed;width:100%}
+th,td{border:1px solid var(--rule);padding:0 var(--s2);height:44px;text-align:left;font-weight:400;vertical-align:middle}
+.wrap>table{border-left:0;border-right:0}
+thead th{background:var(--band);font-weight:700;color:var(--ink2);height:36px}
+th.n,td.n{text-align:right}
+td.n{padding-right:32px;position:relative;white-space:nowrap}
+th.n{padding-right:32px}
+.m{position:relative;display:inline-block}
+.m.neg::before{content:"(";position:absolute;right:100%}
+.m.neg::after{content:")";position:absolute;left:100%}
+.tm{position:absolute;right:var(--s2);top:50%;transform:translateY(-50%);font:700 14px/22px var(--mono);color:var(--tick)}
+.tk{text-align:center;white-space:nowrap}
+.tk .x{font:600 14px/22px var(--mono);color:var(--ink2);margin-left:var(--s1);vertical-align:4px}
+.tk svg{vertical-align:middle}
+.tb th,.tb td{background:var(--paper)}
+tr.start td{background:var(--pad);font-weight:600}
+tr.sel td{background:var(--hi)}
+tr.sel .it{font-weight:700}
+tr.tot td{background:var(--band);font-weight:700}
+tr.tot .dbl{text-decoration:underline double;text-underline-offset:4px;text-decoration-thickness:1px}
+.it b{font-weight:700}
+.it .tag{font-weight:700}
+td.fo{text-align:center;padding:0 var(--s1)}
+td.fo{position:relative}
+td.fo .f{margin:0;position:static;min-width:40px;min-height:32px}
+td.fo .f::after{inset:0}
+.q-cell{color:var(--query);font-weight:700}
+.sheet-f{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;padding:var(--s2) var(--s5) var(--s3);color:var(--ink2);line-height:22px}
+.lg{display:inline-flex;align-items:center;gap:var(--s2)}
+.lg .mono{font-weight:700;color:var(--tick)}
 
-@media (prefers-reduced-motion:no-preference){
-  .btn,.ibtn,.conv,.rail-btn,.grp-h,.s{transition:background var(--t-fast),border-color var(--t-fast)}
+/* open pages */
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.pg-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s1) var(--s2) var(--s1) var(--s4)}
+.pg-h h2{font-size:15px;line-height:22px;font-weight:700}
+.pg-h .sub{color:var(--muted);line-height:22px}
+.link{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:var(--s1) var(--s3);border-radius:var(--r1);font-weight:600;color:var(--tick);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.link:hover{background:var(--tick-tint)}
+.pg table th,.pg table td{padding:0 var(--s1);height:36px;white-space:nowrap}
+.pg table td.n,.pg table th.n{padding-right:var(--s2)}
+.pg table td.n{padding-right:var(--s2)}
+.pg table tr>*:first-child{border-left:0}
+.pg table tr>*:last-child{border-right:0}
+.pg td.ref{font-family:var(--mono);font-size:14px;font-variant-numeric:normal;padding-left:var(--s2)}
+.pg td.fo{padding:0 var(--s1)}
+.pg td.fo .f{min-width:36px;min-height:28px;margin:0;padding:0 var(--s1)}
+.pg tr.bf td{background:var(--pad);color:var(--ink2)}
+.pg tr.gap td{background:var(--query-tint);color:var(--ink)}
+.pg tr.gap .q-cell{display:flex;align-items:center;gap:var(--s2)}
+.pg tr.gap svg{width:20px;height:20px}
+.dup{font-weight:700;color:var(--query)}
+.xref{padding:var(--s2) var(--s4);color:var(--ink2);line-height:22px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  :root{--thread:344px}
+  .pages{grid-template-columns:1fr}
+  .jump{min-width:0}.jump .l span.txt{display:none}
+  .firm{display:none}
 }
-@media (max-width:1100px){.app{grid-template-columns:240px minmax(0,1fr)}.src-panel{display:none}}
+@media (max-width:860px){
+  body{display:block;overflow:auto;height:auto}
+  .bar{height:56px;gap:var(--s3);padding:0 var(--s4)}
+  .bar .firm{display:none}
+  .tabs{height:52px;padding:0 var(--s4)}
+  .work{display:block}
+  .stream{overflow:visible;padding:var(--s5) var(--s4) var(--s4)}
+  .composer-wrap{padding:0 var(--s4) var(--s5)}
+  .canvas{overflow:visible;padding:var(--s5) var(--s4)}
+  .sheet-h{flex-direction:column;gap:var(--s3)}
+  .wrap>table{min-width:760px}
+  .pg-wrap{overflow-x:auto}
+  .pg table{min-width:480px}
+  .client .sub{display:none}
+  .jump kbd{display:none}
+  .jump{min-width:44px;width:44px;padding:var(--s1);justify-content:center}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
-<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
-<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
-<symbol id="i-circle-dashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0" /> <path d="M13.9 21.818a10 10 0 0 1-3.8 0" /> <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" /> <path d="M2.182 13.9a10 10 0 0 1 0-3.8" /> <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" /> <path d="M21.818 10.1a10 10 0 0 1 0 3.8" /> <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" /> <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" /></symbol>
-<symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
-<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
-<symbol id="i-corner-down-left" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" /> <path d="m9 10-5 5 5 5" /></symbol>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
-<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
-<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol>
-<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
-<symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /></symbol>
-<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
-<symbol id="i-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M15 3v18" /></symbol>
-<symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
-<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
-<symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol>
-<symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol>
-<symbol id="i-text-cursor-input" viewBox="0 0 24 24"><path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" /> <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" /> <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" /> <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" /> <path d="M9 6v12" /></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
-</defs></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <symbol id="tick-a" viewBox="0 0 24 24"><path d="M3.6 13.4c1.6 1.2 3.4 3.2 5 5.2 1.8-4.6 5.4-10.4 11-14.4"/></symbol>
-  <symbol id="tick-b" viewBox="0 0 24 24"><path d="M3.2 12.8c1.8 1.4 3.6 3.6 5.4 5.8 1.6-4.2 5.2-10.2 11.4-14.6"/></symbol>
-  <symbol id="ring" viewBox="0 0 24 24"><path d="M13.5 3.8c-4.9-.6-9.6 2.4-9.9 7.2-.3 4.8 3.4 9.2 8.4 9.2 4.7 0 8.6-3.2 8.4-8-.1-3.3-2.5-6-5.8-6.8"/><path d="M10.2 9.6c.2-1 1-1.6 1.9-1.6 1 0 1.8.7 1.8 1.6 0 1.5-1.8 1.6-1.8 3.1M12.1 15.6h.01"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+  <!-- hand-drawn pencil marks -->
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M3.4 13.2c1.7 1.1 3.5 3 5.1 5.4 1.9-4.7 5.6-10.5 11.4-14.5"/></symbol>
+  <symbol id="ring" viewBox="0 0 24 24"><path d="M13.5 3.6c-4.9-.6-9.6 2.4-9.9 7.2-.3 4.8 3.4 9.2 8.4 9.2 4.7 0 8.6-3.2 8.4-8-.1-3.3-2.5-6-5.8-6.8"/><path d="M10 9.5c.2-1 1-1.6 2-1.6 1 0 1.8.7 1.8 1.6 0 1.5-1.8 1.6-1.8 3.1M12 15.8h.01"/></symbol>
   <symbol id="mark" viewBox="0 0 24 24"><path d="M5 3v16h6"/><path d="M10.2 12.2l3.2 3.4c1.2-3.6 3.4-7.6 7-10.4"/></symbol>
 </defs></svg>
 
-<a class="skip" href="#answer">Skip to the latest answer</a>
-<div class="app" data-focus="3">
+<a class="skip" href="#sheet">Skip to the worksheet</a>
 
-  <!-- ======= left rail ======= -->
-  <nav class="rail" aria-label="Clients and conversations">
-    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg><span>Ledgerhand</span></div>
+<!-- ============ top bar ============ -->
+<header class="bar">
+  <div class="brand"><svg class="pencil" aria-hidden="true"><use href="#mark"/></svg><span>Ledgerhand</span></div>
+  <button class="client" aria-haspopup="listbox" aria-label="Client: Fenwick Bakehouse, year end 31 December. Switch client">
+    <span><span class="nm">Fenwick Bakehouse</span><span class="sub">Bakery · year end 31 Dec</span></span>
+    <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+  </button>
+  <span class="sp"></span>
+  <button class="btn jump" aria-keyshortcuts="Meta+K Control+K" aria-label="Search questions or jump to a client">
+    <span class="l"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="txt">Search or jump to</span></span><kbd>⌘K</kbd>
+  </button>
+  <span class="firm">Pellam &amp; Quay Bookkeeping</span>
+  <button class="btn icon" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
+</header>
 
-    <button class="client" aria-haspopup="listbox" aria-label="Client: Fenwick Bakehouse. Switch client">
-      <span class="txt"><span class="nm">Fenwick Bakehouse</span><span class="sub">Bakery · year end 31 Dec</span></span>
-      <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-    </button>
-    <button class="rail-btn new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>New question</span></button>
-    <button class="rail-btn jump" aria-keyshortcuts="Meta+K Control+K" title="Search and switch client (⌘K or Ctrl+K)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="grow">Search or jump to</span><kbd>⌘K</kbd></button>
+<!-- ============ questions as worksheet tabs ============ -->
+<nav class="tabs" aria-label="Fenwick Bakehouse questions">
+  <div role="tablist" style="display:contents">
+    <button class="tab" role="tab" aria-selected="true">Mar bank rec <span class="st open">Not reconciled</span></button>
+    <button class="tab" role="tab" aria-selected="false">Flour cost variance, Q1</button>
+    <button class="tab" role="tab" aria-selected="false">Van lease capitalised?</button>
+    <button class="tab" role="tab" aria-selected="false">Feb bank rec <span class="st">Reconciled</span></button>
+  </div>
+  <button class="tab newq"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>New question</button>
+</nav>
 
-    <div class="hist">
-      <button class="grp-h" aria-expanded="true"><svg class="i sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>Fenwick Bakehouse<span class="n">4</span></button>
-      <ul class="convs">
-        <li><a class="conv" href="#" aria-current="true"><span class="t">Mar rec, off $412.80</span><span class="d">now</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Flour cost variance, Q1</span><span class="d">11 Mar</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Van lease capitalised?</span><span class="d">4 Mar</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Feb bank rec</span><span class="stamp done">Reconciled</span></a></li>
-      </ul>
+<div class="work">
 
-      <button class="grp-h" aria-expanded="true"><svg class="i sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>Hale Dental Practice<span class="n">3</span></button>
-      <ul class="convs">
-        <li><a class="conv" href="#"><span class="t">Insurer remittances</span><span class="d">10 Mar</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Lab fees accrual</span><span class="d">2 Mar</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Mar bank rec</span><span class="stamp done">Reconciled</span></a></li>
-      </ul>
+  <!-- ============ thread ============ -->
+  <section class="thread" aria-label="Conversation about the March reconciliation">
+    <div class="stream" role="log" aria-live="polite">
 
-      <button class="grp-h" aria-expanded="true"><svg class="i sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>Tern Row Cycles<span class="n">3</span></button>
-      <ul class="convs">
-        <li><a class="conv" href="#"><span class="t">Workshop rent accrual</span><span class="d">9 Mar</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Supplier statement gaps</span><span class="d">25 Feb</span></a></li>
-        <li><a class="conv" href="#"><span class="t">Feb bank rec</span><span class="stamp done">Reconciled</span></a></li>
-      </ul>
-    </div>
-
-    <div class="rail-foot">
-      <span class="firm">Pellam &amp; Quay Bookkeeping</span>
-      <button class="ibtn" aria-label="Keyboard shortcuts"><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg></button>
-      <button class="ibtn" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
-    </div>
-  </nav>
-
-  <!-- ======= conversation ======= -->
-  <main class="main" id="main">
-    <header class="top">
-      <div class="ttl">
-        <h1>March bank reconciliation off by $412.80</h1>
-        <div class="scope-line">Fenwick Bakehouse · 1010 Operating · statement of 31 Mar 2026</div>
+      <div class="exch">
+        <div class="turn">
+          <div class="who">You <span class="t">09:40</span></div>
+          <p class="q">Why is March off by $412.80?</p>
+        </div>
+        <div class="turn a" aria-label="Ledgerhand answer">
+          <div class="who"><svg class="pencil" aria-hidden="true"><use href="#mark"/></svg>Ledgerhand <span class="t">09:41 · finished</span></div>
+          <p>Ledger 1010 is $412.80 above the statement. <a class="f" href="#row-f1">f.1</a> <a class="f" href="#row-f2">f.2</a> <a class="f" href="#row-f3" aria-current="true">f.3</a> explain $374.60. I could not verify the last $38.20 <a class="f" href="#row-f4">f.4</a>.</p>
+        </div>
+        <div class="unsure" role="note">
+          <svg class="pencil q" aria-hidden="true"><use href="#ring"/></svg>
+          <div>
+            <h3>Cannot answer from these books</h3>
+            <p>Whether J-2263 was a real deposit. No statement line or document supports it.</p>
+          </div>
+        </div>
       </div>
-      <button class="btn"><svg class="i sm" aria-hidden="true"><use href="#i-download"/></svg>Export worksheet</button>
-      <button class="btn" aria-pressed="true" aria-label="Sources panel, shown"><svg class="i sm" aria-hidden="true"><use href="#i-panel-right"/></svg>Sources</button>
-    </header>
 
-    <div class="stream" role="log" aria-label="Conversation">
-      <section class="msg" aria-label="Your question">
-        <div class="who">You <span class="time">09:40</span></div>
-        <p class="q">Why is the March bank reconciliation off by $412.80 for Fenwick Bakehouse?</p>
-      </section>
-
-      <article class="msg" id="answer" aria-label="Ledgerhand answer">
-        <div class="who"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg>Ledgerhand <span class="time">09:41 · read 31 ledger rows and 38 statement lines</span></div>
-        <div class="a">
-          <p>Ledger 1010 sits $412.80 above the 31 March statement. Two timing differences (the 31 Mar card batch <a class="folio" data-f="1" href="#g1">f.1</a> and cheque 4417 <a class="folio" data-f="2" href="#g2">f.2</a>) and <mark class="cl">one duplicated supplier payment <a class="folio is-focus" data-f="3" href="#g3" aria-describedby="focus-note">f.3</a></mark> explain $374.60 of it. The last $38.20 <a class="folio" data-f="4" href="#g4">f.4</a> is not explained.</p>
-
-          <div class="sheet" role="group" aria-label="Reconciliation worksheet">
-            <div class="sheet-h"><span class="tt">Bank reconciliation <span>· 1010 Operating · 31 Mar 2026</span></span><span class="stamp open">Not reconciled</span></div>
-            <table class="ws">
-              <thead><tr>
-                <th class="c-tick" scope="col"><svg class="tick" style="width:20px;height:20px;stroke-width:2.2" aria-hidden="true"><use href="#tick-a"/></svg><span class="sr">Ticked to statement</span></th>
-                <th class="c-f" scope="col">Folio</th><th class="c-d" scope="col">Date</th><th scope="col">Item</th>
-                <th class="num c-dr" scope="col">Dr</th><th class="num c-cr" scope="col">Cr</th><th class="num c-df" scope="col">Difference</th>
-              </tr></thead>
-              <tbody>
-                <tr class="start"><td class="c-tick"></td><td class="c-f"></td><td class="c-d">31 Mar</td><td>Opening difference, ledger less bank</td><td class="num c-dr"></td><td class="num c-cr"></td><td class="num c-df">412.80</td></tr>
-                <tr><td class="c-tick"><svg class="tick" aria-hidden="true"><use href="#tick-a"/></svg><span class="sr">Ticked</span></td><td class="c-f"><a class="folio" data-f="1" href="#g1">f.1</a></td><td class="c-d">31 Mar</td><td><b>Timing</b> · card batch, banked 1 Apr</td><td class="num c-dr">1,284.40</td><td class="num c-cr"></td><td class="num c-df">−871.60</td></tr>
-                <tr><td class="c-tick"><svg class="tick" aria-hidden="true"><use href="#tick-b"/></svg><span class="sr">Ticked</span></td><td class="c-f"><a class="folio" data-f="2" href="#g2">f.2</a></td><td class="c-d">28 Mar</td><td><b>Timing</b> · cheque 4417, cleared 2 Apr</td><td class="num c-dr"></td><td class="num c-cr">640.00</td><td class="num c-df">−231.60</td></tr>
-                <tr><td class="c-tick"><svg class="tick" aria-hidden="true"><use href="#tick-a"/></svg><span class="sr">Ticked</span></td><td class="c-f"><a class="folio is-focus" data-f="3" href="#g3">f.3</a></td><td class="c-d">19 Mar</td><td><b>Duplicate</b> · J-2297 repeats J-2291</td><td class="num c-dr"></td><td class="num c-cr">269.80</td><td class="num c-df">38.20</td></tr>
-                <tr class="open"><td class="c-tick"><svg class="ring" aria-hidden="true"><use href="#ring"/></svg><span class="sr">Query, not matched</span></td><td class="c-f"><a class="folio" data-f="4" href="#g4">f.4</a></td><td class="c-d">12 Mar</td><td><b>Unmatched</b> · till float, J-2263</td><td class="num c-dr">38.20</td><td class="num c-cr"></td><td class="num c-df">0.00</td></tr>
-              </tbody>
-            </table>
-            <div class="sheet-f">
-              <span class="note">Dr subtracts, Cr adds back. f.4 closes the gap but is unverified.</span>
-              <span class="tot">Difference to zero <span class="fig">0.00</span></span>
-            </div>
-          </div>
-
-          <div class="unsure" role="note">
-            <svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg>
-            <p><b>Not matched.</b> I could not match $38.20. J-2263 (till float adjustment, 12 Mar) has no statement line within 5 days <a class="folio" data-f="4" href="#g4">f.4</a>, so I left it open instead of guessing.</p>
-          </div>
-
-          <div class="next">
-            <h2>Next actions</h2>
-            <ol>
-              <li>Reverse <code>J-2297</code>, the second entry for Halloran invoice 20318 ($269.80).</li>
-              <li>Carry cheque 4417 and the 31 Mar card batch as March reconciling items; both cleared in April.</li>
-              <li>Ask Fenwick for the deposit slip behind <code>J-2263</code> ($38.20); with no slip, reverse it.</li>
-            </ol>
-          </div>
+      <div class="exch">
+        <div class="turn">
+          <div class="who">You <span class="t">09:44</span></div>
+          <p class="q">Did 20318 leave the bank twice?</p>
         </div>
-
-        <div class="acts" role="toolbar" aria-label="Answer actions">
-          <button class="ibtn" aria-label="Copy answer"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button>
-          <button class="ibtn" aria-label="Copy worksheet as CSV"><svg class="i" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg></button>
-          <button class="ibtn" aria-label="Stop generating (nothing is running)" aria-disabled="true"><svg class="i" aria-hidden="true"><use href="#i-square"/></svg></button>
-          <button class="ibtn is-hover" aria-label="Regenerate answer" aria-describedby="tip-regen"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="tip" id="tip-regen" role="tooltip">Regenerate answer <kbd>⌘⇧R</kbd></span></button>
-          <span class="meta">Ledger read at 09:38</span>
+        <div class="turn a" aria-label="Ledgerhand answer, in progress">
+          <div class="who"><svg class="pencil" aria-hidden="true"><use href="#mark"/></svg>Ledgerhand <span class="t">09:44 · reading February</span></div>
+          <p>One EFT of 269.80 on the statement, line 0314-11 <a class="f" href="#row-f3" aria-current="true">f.3</a>. Only the ledger doubled it. Checking February<span class="caret" aria-hidden="true"></span></p>
         </div>
-        <span class="sr" id="focus-note">Footnote f.3 is focused; its source lines are highlighted in the Sources panel.</span>
-      </article>
+      </div>
+
     </div>
 
     <div class="composer-wrap">
       <form class="composer" onsubmit="return false" aria-label="Ask a follow-up">
-        <div class="ctx">
-          <span class="chip"><svg class="i sm" aria-hidden="true"><use href="#i-file-text"/></svg>halloran-stmt-mar-2026.pdf <span class="sz">214 KB</span><button type="button" class="ibtn" aria-label="Remove halloran-stmt-mar-2026.pdf"><svg class="i sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
-          <button type="button" class="scope" aria-haspopup="listbox" aria-label="Scope: Fenwick Bakehouse, Mar 2026. Change scope"><svg class="i sm" aria-hidden="true"><use href="#i-book-open"/></svg><span><span class="k">Scope:</span> Fenwick Bakehouse, Mar 2026</span><svg class="i sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        </div>
         <label class="sr" for="q">Follow-up question</label>
-        <textarea id="q" rows="2">Did invoice 20318 also leave the bank feed twice, or only the ledger? Check Feb and</textarea>
-        <div class="send-row">
-          <span class="hint"><kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line</span>
-          <button type="submit" class="btn primary" aria-keyshortcuts="Enter">Send<svg class="i sm" aria-hidden="true"><use href="#i-corner-down-left"/></svg></button>
+        <textarea id="q" aria-describedby="lim">Draft the reversing entry for J-2297.</textarea>
+        <div class="tools">
+          <button type="button" class="btn icon" aria-label="Attach a file"><svg class="i" aria-hidden="true"><use href="#i-paperclip"/></svg></button>
+          <button type="button" class="btn stop" style="margin-left:auto" aria-label="Stop generating"><svg class="i" aria-hidden="true"><use href="#i-square"/></svg>Stop</button>
+          <button type="submit" class="btn primary" aria-keyshortcuts="Enter">Queue</button>
+        </div>
+        <div class="limits" id="lim">
+          <span><b>Reads</b> Fenwick books to 31 Mar · <span class="mono">37 / 2,000</span></span>
+          <span><b>Files</b> PDF, CSV, OFX · 3 max · 10 MB each</span>
         </div>
       </form>
     </div>
+  </section>
+
+  <!-- ============ canvas: worksheet and the ledger pages it cites ============ -->
+  <main class="canvas" id="main">
+
+    <section class="sheet" id="sheet" aria-labelledby="t-sheet">
+      <div class="sheet-h">
+        <div>
+          <h1 id="t-sheet">March bank reconciliation, 1010 Operating</h1>
+          <p class="sub">Fenwick Bakehouse · ledger 24,731.45 less statement 24,318.65 · read at 09:38</p>
+        </div>
+        <div class="acts">
+          <span class="stamp"><svg class="pencil q" aria-hidden="true"><use href="#ring"/></svg>Not reconciled</span>
+          <button class="btn"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+        </div>
+      </div>
+      <div class="wrap" role="region" aria-label="Reconciliation worksheet" tabindex="0">
+      <table class="ws">
+        <colgroup><col style="width:64px"><col style="width:64px"><col style="width:64px"><col style="width:72px"><col><col style="width:112px"><col style="width:112px"><col style="width:128px"></colgroup>
+        <thead><tr>
+          <th scope="col" class="tk">Ledger</th><th scope="col" class="tk">Bank</th><th scope="col" class="fo">Folio</th><th scope="col">Date</th><th scope="col">Item</th>
+          <th scope="col" class="n">Dr</th><th scope="col" class="n">Cr</th><th scope="col" class="n">Running difference</th>
+        </tr></thead>
+        <tbody>
+          <tr class="start"><td></td><td></td><td></td><td>31 Mar</td><td class="it">To explain · ledger less bank</td><td class="n"></td><td class="n"></td><td class="n"><span class="m">412.80</span></td></tr>
+          <tr id="row-f1"><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="sr">Agreed to ledger</span></td><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="sr">Agreed to statement, 1 April</span></td><td class="fo"><a class="f" href="#row-f1">f.1</a></td><td>31 Mar</td><td class="it"><span class="tag">Timing</span> · card batch, banked 1 Apr</td><td class="n"><span class="m">1,284.40</span></td><td class="n"></td><td class="n"><span class="m neg">871.60</span></td></tr>
+          <tr id="row-f2"><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="sr">Agreed to ledger</span></td><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="sr">Agreed to statement, 2 April</span></td><td class="fo"><a class="f" href="#row-f2">f.2</a></td><td>28 Mar</td><td class="it"><span class="tag">Timing</span> · cheque 4417, cleared 2 Apr</td><td class="n"></td><td class="n"><span class="m">640.00</span></td><td class="n"><span class="m neg">231.60</span></td></tr>
+          <tr class="sel" id="row-f3" aria-selected="true"><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="x">×2</span><span class="sr">Found twice in the ledger</span></td><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="x">×1</span><span class="sr">Found once on the statement</span></td><td class="fo"><a class="f" href="#row-f3" aria-current="true">f.3</a></td><td>19 Mar</td><td class="it"><span class="tag">Duplicate</span> · J-2297 repeats J-2291</td><td class="n"></td><td class="n"><span class="m">269.80</span></td><td class="n"><span class="m">38.20</span></td></tr>
+          <tr id="row-f4"><td class="tk"><svg class="pencil"><use href="#tick"/></svg><span class="sr">Agreed to ledger</span></td><td class="tk"><svg class="pencil q"><use href="#ring"/></svg><span class="sr">No statement line found</span></td><td class="fo"><a class="f" href="#row-f4">f.4</a></td><td>12 Mar</td><td class="it"><span class="tag q-cell">Unmatched</span> · till float J-2263</td><td class="n"><span class="m">38.20</span></td><td class="n"></td><td class="n q-cell"><span class="m">0.00</span></td></tr>
+          <tr class="tot"><td></td><td></td><td></td><td></td><td class="it">Totals · 1,322.60 less 909.80 = 412.80, agrees to the opening line</td><td class="n"><span class="m">1,322.60</span><span class="tm">F</span></td><td class="n"><span class="m">909.80</span><span class="tm">F</span></td><td class="n"><span class="m dbl">0.00</span><span class="tm">CF</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="sheet-f">
+        <span class="lg"><svg class="pencil"><use href="#tick"/></svg>Agreed to a source line</span>
+        <span class="lg"><svg class="pencil q"><use href="#ring"/></svg>No source line found</span>
+        <span class="lg"><span class="mono">×2</span>Lines found</span>
+        <span class="lg"><span class="mono">F</span>Footed</span>
+        <span class="lg"><span class="mono">CF</span>Cross-footed</span>
+      </div>
+    </section>
+
+    <div class="pages" aria-label="Pages opened for folio f.3">
+
+      <section class="pg" aria-labelledby="t-gl">
+        <div class="pg-h">
+          <div><h2 id="t-gl">Ledger 1010 Operating, page 14</h2><p class="sub">11 to 19 Mar 2026 · opened for f.3</p></div>
+          <a class="link" href="#gl/14">Open<svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+        </div>
+        <div class="pg-wrap"><table>
+          <colgroup><col style="width:44px"><col style="width:54px"><col style="width:68px"><col><col style="width:72px"><col style="width:72px"><col style="width:84px"></colgroup>
+          <thead><tr><th scope="col"><span class="sr">Folio</span></th><th scope="col">Date</th><th scope="col">Ref</th><th scope="col">Entry</th><th scope="col" class="n">Dr</th><th scope="col" class="n">Cr</th><th scope="col" class="n">Balance</th></tr></thead>
+          <tbody>
+            <tr class="bf"><td></td><td>11 Mar</td><td></td><td colspan="3">Balance brought forward</td><td class="n"><span class="m">20,459.85</span></td></tr>
+            <tr><td class="fo"><a class="f" href="#row-f4">f.4</a></td><td>12 Mar</td><td class="ref">J-2263</td><td>Till float</td><td class="n"><span class="m">38.20</span></td><td class="n"></td><td class="n"><span class="m">20,498.05</span></td></tr>
+            <tr class="sel"><td class="fo"><a class="f" href="#row-f3" aria-current="true">f.3</a></td><td>14 Mar</td><td class="ref">J-2291</td><td>Halloran 20318</td><td class="n"></td><td class="n"><span class="m">269.80</span></td><td class="n"><span class="m">20,228.25</span></td></tr>
+            <tr><td></td><td>17 Mar</td><td class="ref">J-2294</td><td>Takings 14–16</td><td class="n"><span class="m">3,412.60</span></td><td class="n"></td><td class="n"><span class="m">23,640.85</span></td></tr>
+            <tr class="sel"><td class="fo"><a class="f" href="#row-f3" aria-current="true">f.3</a></td><td>19 Mar</td><td class="ref">J-2297</td><td><span class="dup">Repeat</span> 20318</td><td class="n"></td><td class="n"><span class="m">269.80</span></td><td class="n"><span class="m">23,371.05</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="pg" aria-labelledby="t-bk">
+        <div class="pg-h">
+          <div><h2 id="t-bk">Bank statement, page 2</h2><p class="sub">11 to 19 Mar 2026 · opened for f.3</p></div>
+          <a class="link" href="#bk/2">Open<svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+        </div>
+        <div class="pg-wrap"><table>
+          <colgroup><col style="width:44px"><col style="width:54px"><col style="width:68px"><col><col style="width:72px"><col style="width:72px"><col style="width:84px"></colgroup>
+          <thead><tr><th scope="col"><span class="sr">Folio</span></th><th scope="col">Date</th><th scope="col">Line</th><th scope="col">Entry</th><th scope="col" class="n">Out</th><th scope="col" class="n">In</th><th scope="col" class="n">Balance</th></tr></thead>
+          <tbody>
+            <tr class="bf"><td></td><td>11 Mar</td><td></td><td colspan="3">Balance brought forward</td><td class="n"><span class="m">20,459.85</span></td></tr>
+            <tr class="gap"><td class="fo"><a class="f" href="#row-f4">f.4</a></td><td>12 Mar</td><td colspan="5"><span class="q-cell"><svg class="pencil q" aria-hidden="true"><use href="#ring"/></svg>No line of 38.20, 7 to 17 Mar</span></td></tr>
+            <tr class="sel"><td class="fo"><a class="f" href="#row-f3" aria-current="true">f.3</a></td><td>14 Mar</td><td class="ref">0314-11</td><td>EFT Halloran</td><td class="n"><span class="m">269.80</span></td><td class="n"></td><td class="n"><span class="m">20,190.05</span></td></tr>
+            <tr><td></td><td>18 Mar</td><td class="ref">0318-02</td><td>Deposit</td><td class="n"></td><td class="n"><span class="m">3,412.60</span></td><td class="n"><span class="m">23,602.65</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="xref">19 Mar: 23,371.05 less 23,602.65 = <span class="m neg">231.60</span> = f.4 38.20 less f.3 269.80</p>
+      </section>
+
+    </div>
   </main>
-
-  <!-- ======= sources ======= -->
-  <aside class="src-panel" aria-label="Sources for the latest answer">
-    <div class="src-h">
-      <div><h2>Sources</h2><div class="sub">Lines the latest answer cites</div></div>
-      <span class="cnt">9 lines</span>
-    </div>
-    <div class="src-list">
-
-      <section class="g" id="g1" data-f="1">
-        <div class="g-h"><a class="folio" data-f="1" href="#g1">f.1</a>Deposit in transit<span class="st">Dr 1,284.40</span></div>
-        <p class="g-sub">Booked 31 Mar, banked 1 Apr</p>
-        <div class="s"><div class="l1"><span class="id"><i>GL</i>J-2284</span><a class="lk" href="#gl/J-2284" aria-label="Open J-2284 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">31 Mar · Card batch</span><span class="am">Dr 1,284.40</span></div></div>
-        <div class="s"><div class="l1"><span class="id"><i>BK</i>0401-03</span><a class="lk" href="#bk/0401-03" aria-label="Open statement line 0401-03 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">1 Apr · CARD SETTLE 0331</span><span class="am">In 1,284.40</span></div></div>
-      </section>
-
-      <section class="g" id="g2" data-f="2">
-        <div class="g-h"><a class="folio" data-f="2" href="#g2">f.2</a>Outstanding cheque<span class="st">Cr 640.00</span></div>
-        <p class="g-sub">Written 28 Mar, cleared 2 Apr</p>
-        <div class="s"><div class="l1"><span class="id"><i>GL</i>CH-4417</span><a class="lk" href="#gl/CH-4417" aria-label="Open CH-4417 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">28 Mar · Halloran Flour Mills</span><span class="am">Cr 640.00</span></div></div>
-        <div class="s"><div class="l1"><span class="id"><i>BK</i>0402-09</span><a class="lk" href="#bk/0402-09" aria-label="Open statement line 0402-09 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">2 Apr · CHQ 004417</span><span class="am">Out 640.00</span></div></div>
-      </section>
-
-      <section class="g" id="g3" data-f="3">
-        <div class="g-h"><a class="folio is-focus" data-f="3" href="#g3">f.3</a>Duplicate supplier payment<span class="st"><span class="cited">Cited · </span>Cr 269.80</span></div>
-        <p class="g-sub">Entered twice, paid by the bank once</p>
-        <div class="s"><div class="l1"><span class="id"><i>GL</i>J-2291</span><a class="lk" href="#gl/J-2291" aria-label="Open J-2291 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">14 Mar · Halloran inv 20318</span><span class="am">Cr 269.80</span></div></div>
-        <div class="s"><div class="l1"><span class="id"><i>GL</i>J-2297</span><a class="lk" href="#gl/J-2297" aria-label="Open J-2297 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds"><span class="dup">Repeat</span> · 19 Mar · inv 20318</span><span class="am">Cr 269.80</span></div></div>
-        <div class="s"><div class="l1"><span class="id"><i>BK</i>0314-11</span><a class="lk" href="#bk/0314-11" aria-label="Open statement line 0314-11 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">14 Mar · EFT HALLORAN FLOUR</span><span class="am">Out 269.80</span></div></div>
-        <div class="s"><div class="l1"><span class="id"><i>DOC</i>S-0331</span><a class="lk" href="#doc/S-0331" aria-label="Open document S-0331">Open document<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">31 Mar · Halloran statement</span><span class="am">Paid 269.80</span></div></div>
-      </section>
-
-      <section class="g" id="g4" data-f="4">
-        <div class="g-h"><a class="folio" data-f="4" href="#g4">f.4</a>Unmatched<span class="st">Dr 38.20</span></div>
-        <p class="g-sub">No statement line within 5 days</p>
-        <div class="s"><div class="l1"><span class="id"><i>GL</i>J-2263</span><a class="lk" href="#gl/J-2263" aria-label="Open J-2263 in ledger">Open in ledger<svg class="i sm" aria-hidden="true"><use href="#i-external-link"/></svg></a></div><div class="l2"><span class="ds">12 Mar · Till float adjustment</span><span class="am">Dr 38.20</span></div></div>
-      </section>
-    </div>
-  </aside>
 </div>
 
 <script>
-/* Optional: hover or focus a folio to highlight its source lines. The render does not depend on this. */
-(function(){
-  var app=document.querySelector('.app'),rest=app.getAttribute('data-focus');
-  document.querySelectorAll('.folio').forEach(function(f){
-    var on=function(){app.setAttribute('data-focus',f.dataset.f)};
-    var off=function(){app.setAttribute('data-focus',rest)};
-    f.addEventListener('mouseenter',on);f.addEventListener('focus',on);
-    f.addEventListener('mouseleave',off);f.addEventListener('blur',off);
-  });
-  document.addEventListener('keydown',function(e){
-    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('.rail-btn.jump').focus();}
-  });
-})();
+/* Optional: Cmd/Ctrl+K focuses the jump control. The render does not depend on this. */
+document.addEventListener('keydown',function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('.jump').focus();}
+});
 </script>
 </body>
 </html>

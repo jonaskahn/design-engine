@@ -39,8 +39,11 @@ export const SHOOT = [
   { stack: [{ id: '0142', r: 4, sel: 'A' }, { id: '0143', r: 3, sel: 'B' }, { id: '0144', r: 2, f: 'rej' }] },
   { id: '0145', r: 3 }, { id: '0146', r: 0, f: 'rej' },
   { id: '0147', r: 2 }, { id: '0148', r: 4, f: 'pick' }, { id: '0149', r: 3 }, { id: '0150', r: 1, f: 'rej' }, { id: '0151', r: 3 }, { id: '0152', r: 5, f: 'pick' }, { id: '0153', r: 4, f: 'pick' },
+  { id: '0154', r: 3 }, { id: '0155', r: 4, f: 'pick' }, { id: '0156', r: 2 },
+  { id: '0157', r: 1, f: 'rej' }, { id: '0158', r: 3 }, { id: '0159', r: 5, f: 'pick' }, { id: '0160', r: 0, f: 'rej' }, { id: '0161', r: 3 }, { id: '0162', r: 4, f: 'pick' }, { id: '0163', r: 2 }, { id: '0164', r: 3 },
 ];
 export const imgSize = (id, w, h) => { const a = frameAspect(id); return a >= w / h ? [w, Math.round(w / a)] : [Math.round(h * a), h]; };
+export const fill = (id) => `<svg class="img" role="img" aria-label="Frame ${id}"><use href="#f${id}"/></svg>`;
 export const img = (id, w, h) => { const [W, H] = imgSize(id, w, h); return `<svg class="img" width="${W}" height="${H}" role="img" aria-label="Frame ${id}"><use href="#f${id}"/></svg>`; };
 
 const ARROW = '<svg class="arrow" viewBox="0 0 7 9" aria-hidden="true"><path d="M0 0 L7 4.5 L0 9z"/></svg>';
@@ -51,7 +54,7 @@ export function cell(c, ic) {
   const cls = ['cell', c.f === 'rej' ? 'rej' : '', c.sel === 'A' ? 'sel' : '', c.sel === 'B' ? 'sel2' : '', c.collapsed ? 'collapsed' : ''].filter(Boolean).join(' ');
   const badge = c.sel ? `<span class="badge ${c.sel === 'B' ? 'b' : ''}">${c.sel}</span>` : '';
   const sb = c.collapsed ? `<span class="stackbadge">${ic.layers}×${c.collapsed}</span>` : c.pos ? `<span class="stackbadge">${ic.layers}${c.pos}</span>` : '';
-  return `<div class="${cls}"><div class="ph">${img(c.id, 130, 87)}${badge}${sb}${mark}</div><div class="reb">${ARROW}<span class="no nums">${c.id}</span>${rt}${flag}</div></div>`;
+  return `<div class="${cls}"><div class="ph">${fill(c.id)}${badge}${sb}${mark}</div><div class="reb">${ARROW}<span class="no nums">${c.id}</span>${rt}${flag}</div></div>`;
 }
 export function grid(ic) {
   return `<div class="grid">${SHOOT.map((c) => {
@@ -74,5 +77,5 @@ export const histogram = () => {
   for (let i = 0; i <= 64; i++) { const x = (i / 64) * 256; const v = 6 + 44 * Math.exp(-Math.pow((i - 14) / 12, 2)) + 22 * Math.exp(-Math.pow((i - 46) / 8, 2)) + 10 * Math.exp(-Math.pow((i - 24) / 18, 2)) + r() * 3; d += ` L${x.toFixed(0)},${(64 - Math.min(60, v)).toFixed(1)}`; }
   return `<svg class="hist" viewBox="0 0 256 64" preserveAspectRatio="none" role="img" aria-label="Luminance histogram, weighted to the shadows"><path d="${d} L256,64Z" fill="#a0a0a0"/></svg>`;
 };
-export const EXIF = [['Camera', 'Varda X2'], ['Lens', 'Linden 35 mm f/1.4'], ['Focal length', '35 mm'], ['Aperture', 'f/2.8'], ['Shutter', '1/60 s'], ['ISO', '3200'], ['Exposure comp.', '−0.7 EV'], ['Captured', '19 Sep 2026, 19:41:08'], ['Size', '6000 × 4000, 24 MP']];
-export const KEYWORDS = ['harbour', 'blue hour', 'boats', 'quay', 'walk to reception'];
+export const EXIF = [['Camera', 'Varda X2'], ['Lens', 'Linden 35 mm f/1.4'], ['Focal length', '35 mm'], ['Exposure', 'f/2.8 · 1/60 s · ISO 3200'], ['Exposure comp.', '−0.7 EV'], ['White balance', '5200 K, +4 tint'], ['Captured', '19 Sep 2026, 19:41:08'], ['Size', '6000 × 4000, 24 MP']];
+export const KEYWORDS = ['harbour', 'blue hour', 'boats', 'quay', 'walk to reception', 'masts'];

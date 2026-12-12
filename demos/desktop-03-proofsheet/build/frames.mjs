@@ -356,6 +356,19 @@ def('0151', '140 0 320 400', (u) => arch(u, { seed: 151 }));
 def('0152', '0 0 600 400', (u) => harbour(u, { seed: 152, hz: 226, ...dusk, boats: [{ x: 110, y: 296, s: 1.7 }, { x: 290, y: 264, s: 1.2 }, { x: 430, y: 255, s: 0.9 }, { x: 540, y: 252, s: 0.7 }], lamps: [{ x: 64, y: 206 }, { x: 214, y: 218, r: 26 }, { x: 380, y: 219, r: 26 }, { x: 560, y: 220, r: 30 }], gx: 280 }));
 def('0153', '0 0 600 400', (u) => harbour(u, { seed: 153, hz: 262, ...golden, gx: 200, boats: [{ x: 210, y: 300, s: 1.8 }, { x: 440, y: 286, s: 1.3 }], lamps: [{ x: 560, y: 220, r: 34 }], qy: 340, qx: 80 }));
 
+// ---- revision 2: eleven more frames so the sheet shows four rows (cheap generators, new seeds) ----
+def('0154', '0 31 600 338', (u) => jetty(u, { seed: 154 }));
+def('0155', '0 0 600 400', (u) => placesetting(u, { seed: 155 }));
+def('0156', '140 0 320 400', (u) => arch(u, { seed: 156 }));
+def('0157', '0 0 600 400', (u) => seafog(u, { seed: 157 }));
+def('0158', '0 0 600 400', (u) => windowlight(u, { seed: 158, wx: 90, wy: 50, ww: 170, wh: 190 }));
+def('0159', '140 0 320 400', (u) => mast(u, { seed: 159 }));
+def('0160', '0 0 600 400', (u) => bollard(u, { seed: 160 }));
+def('0161', '0 0 600 400', (u) => stairs(u, { seed: 161 }));
+def('0162', '140 0 320 400', (u) => stilllife(u, { seed: 162 }));
+def('0163', '0 0 600 400', (u) => arch(u, { seed: 163 }));
+def('0164', '0 31 600 338', (u) => jetty(u, { seed: 164 }));
+
 export const FRAME_IDS = Object.keys(frames);
 export function symbolMarkup() {
   return FRAME_IDS.map((id) => {

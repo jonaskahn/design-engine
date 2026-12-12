@@ -38,23 +38,13 @@ rounded:
   mac-control: 6px
   mac-card: 10px
 spacing:
-  s2: 2px
-  s3: 3px
-  s4: 4px
-  s5: 5px
-  s6: 6px
-  s7: 7px
-  s8: 8px
-  s9: 9px
-  s10: 10px
-  s12: 12px
-  s14: 14px
-  s16: 16px
-  s18: 18px
-  s20: 20px
-  s24: 24px
-  s28: 28px
-  s32: 32px
+  s-h: 2px
+  s-1: 4px
+  s-2: 8px
+  s-3: 12px
+  s-4: 16px
+  s-5: 24px
+  s-6: 32px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -65,7 +55,8 @@ components:
 
 ## Overview
 
-Offcut nests parts onto sheet stock and shows the saw-cut order and the offcut worth keeping. Posture: sovereign, intermediate-to-expert, compact density. The cutting layout is drawn like a shop drawing; chrome is cool and neutral so the plywood is the one warm object. Light theme in both renders. Details: brief.md.
+Offcut nests parts onto sheet stock and shows the saw-cut order and the offcut worth keeping. Posture: sovereign, intermediate-to-expert. The cutting layout is drawn like a shop drawing; chrome is cool and neutral so the plywood is the one warm object. Light theme in both renders. Details: brief.md.
+Density: compact · Market: none · Icon set: Lucide strokes (macOS), Fluent UI System Icons (Windows)
 
 ## Colors
 
@@ -79,7 +70,7 @@ Details: inline.
 
 ## Layout
 
-Sidebar or navigation pane, central sheet canvas, right inspector (296 px macOS, 324 px Windows). Windows follows a 4 px grid.
+Sidebar or navigation pane (232 px macOS, 252 px Windows), central sheet canvas, right inspector (304 px macOS, 324 px Windows). Compact metrics: macOS controls and rows 24 px (small control size); WinUI controls and rows 28 px, dense table rows 24 px. Spacing is the `--s-*` scale in shared.css (4/8 base with a 2 px hairline for the inset of segmented controls and glass groups). Group gaps are 12 to 16 px against 2 to 4 px inside a group. Canvas: sheet drawing, one-row key to marks, saw-cut order and parts-on-sheet table; sidebar: parts, stock, layouts, offcut library and run totals; inspector: part fields, grain, edge banding, copies, sheet summary.
 
 ## Elevation & Depth
 
