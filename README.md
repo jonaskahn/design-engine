@@ -12,56 +12,11 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
 </div>
 
 <p align="center">
-  <a href="assets/demo/web-01-lockkeeper.png"><img src="assets/demo/thumbs/web-01-lockkeeper.jpg" width="280" height="175" alt="Lockkeeper, waterways console"></a>
-  <a href="assets/demo/web-02-kilnshare.png"><img src="assets/demo/thumbs/web-02-kilnshare.jpg" width="280" height="175" alt="Kilnshare, kiln-load booking"></a>
-  <a href="assets/demo/web-03-salvor.png"><img src="assets/demo/thumbs/web-03-salvor.jpg" width="280" height="175" alt="Salvor, salvage marketplace"></a>
-  <br><sub><b>Web</b> · Lockkeeper canal lock scheduling · Kilnshare pottery kiln booking · Salvor architectural salvage</sub>
+  <a href="assets/demo/gallery.png"><img src="assets/demo/gallery.png" width="960" alt="All nine Design Engine demos across web, macOS, Windows, iOS, Android, and tablets"></a>
+  <br><sub>Web · Desktop · Mobile · Tablet</sub>
 </p>
-<p align="center">
-  <a href="assets/demo/desktop-01-offcut-macos.png"><img src="assets/demo/thumbs/desktop-01-offcut-macos.jpg" width="440" height="275" alt="Offcut, macOS"></a>
-  <a href="assets/demo/desktop-01-offcut-windows.png"><img src="assets/demo/thumbs/desktop-01-offcut-windows.jpg" width="440" height="275" alt="Offcut, Windows"></a>
-  <br><sub><b>Desktop</b> · Offcut, cut-list nesting for sheet goods · macOS 27 and Windows 11</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/desktop-02-etude-macos.png"><img src="assets/demo/thumbs/desktop-02-etude-macos.jpg" width="440" height="275" alt="Etude, macOS"></a>
-  <a href="assets/demo/desktop-02-etude-windows.png"><img src="assets/demo/thumbs/desktop-02-etude-windows.jpg" width="440" height="275" alt="Etude, Windows"></a>
-  <br><sub><b>Desktop</b> · Etude, menu-bar practice timer · macOS 27 and Windows 11</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/desktop-03-proofsheet-macos.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-macos.jpg" width="440" height="275" alt="Proofsheet, macOS"></a>
-  <a href="assets/demo/desktop-03-proofsheet-windows.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-windows.jpg" width="440" height="275" alt="Proofsheet, Windows"></a>
-  <br><sub><b>Desktop</b> · Proofsheet, photo culling · macOS 27 and Windows 11</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="280" height="520" alt="Birdsong, iOS 27"></a>
-  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="280" height="520" alt="Birdsong, Android"></a>
-  <br><sub><b>Mobile</b> · Birdsong, bird ID by sound · iPhone and Android phone</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="432" height="300" alt="Birdsong, iPadOS"></a>
-  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="432" height="300" alt="Birdsong, Android tablet"></a>
-  <br><sub><b>Tablet</b> · Birdsong · iPad and Android tablet</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="280" height="520" alt="Coulomb, iOS 27"></a>
-  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="280" height="520" alt="Coulomb, Android"></a>
-  <br><sub><b>Mobile</b> · Coulomb, EV charging · iPhone and Android phone</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="432" height="300" alt="Coulomb, iPadOS"></a>
-  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="432" height="300" alt="Coulomb, Android tablet"></a>
-  <br><sub><b>Tablet</b> · Coulomb · iPad and Android tablet</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="280" height="520" alt="Toolshed, iOS 27"></a>
-  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="280" height="520" alt="Toolshed, Android"></a>
-  <br><sub><b>Mobile</b> · Toolshed, tool library · iPhone and Android phone</sub>
-</p>
-<p align="center">
-  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="432" height="300" alt="Toolshed, iPadOS"></a>
-  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="432" height="300" alt="Toolshed, Android tablet"></a>
-  <br><sub><b>Tablet</b> · Toolshed · iPad and Android tablet</sub>
-</p>
+
+[View detailed screenshots](assets/demo/README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/user-attachments/files/36262385/demos.zip)
 
 <details>
 <summary><sub>About these demos</sub></summary>
@@ -69,9 +24,7 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
 | **Oneshot design with Claude Code / Claude Sonnet 5.5** |
 | :---: |
 
-Download the full demo assets and resources: [demos.zip](https://github.com/user-attachments/files/36261548/demos.zip).
-
-Nine fictional products designed with the `design-engine` skill and rendered at 2x from HTML. The web apps use matching single-viewport screenshots. Each desktop app is shown as a macOS and Windows pair; each mobile app has a phone pair and a separate tablet pair. Screenshots in each row are captured directly from matching browser viewports with each demo’s own background—no added image padding, stretching or cropping. Phone captures use a 560 × 1040 canvas and tablet captures use 1440 × 1000. Click an image for its full-size render.
+Nine fictional products designed with the `design-engine` skill and rendered at 2x from HTML. The overview combines every demo screenshot, scaled proportionally without cropping. Open the detailed screenshots for the original full-size renders, including the Coulomb stop-charging states. Download the ZIP above for the full HTML demos and resources.
 
 Each platform variant shares only the brand layer and uses platform-specific chrome, navigation and type scales. Data is sample data. The Windows mockups use Selawik in place of Segoe UI Variable. Glass and Mica effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome; visual verification remains incomplete.
 
