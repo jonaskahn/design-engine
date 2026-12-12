@@ -3,7 +3,7 @@ name: design-engine
 description: Turns a UI idea, a fix request, or a page to clone into a platform-correct design direction, native-first motion, a reusable prompt, and a design library (DESIGN.md plus per-foundation, component, and screen files in docs/designs/) that later runs reuse. Covers web, mobile (iOS/iPadOS 26–27 Liquid Glass, Material 3 Expressive) and desktop (macOS 26–27, WinUI 3, GNOME libadwaita, KDE Kirigami) in any language. Reuses an existing design first, never assumes intent, reads the market and current trends, remembers taste across projects, settles a new look in one direction pick, confirms it through pilot screens, and checks every result with a scanner, screenshot tests, and isolated anti-slop, UX, and context-alignment reviewers grounded in the usability canon. Use when the user asks how a UI should look, behave, animate, or be structured; wants to build, fix, restyle, clone, or continue an interface; or wants a design prompt or DESIGN.md. Not for implementation-only requests that carry a complete design spec.
 license: GPL-3.0
 metadata:
-  version: "2.7.1"
+  version: "2.7.2"
 ---
 
 # Design Engine

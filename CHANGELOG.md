@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.2 — demo gallery
+
+- One optimized square PNG combines all 23 demo screenshots.
+- A dedicated screenshot index links to every full-size render.
+- Updated the full HTML demo resource download.
+
 ## 2.7.1 — easier on the eyes, and fewer clashes between rules
 
 2.7.0 left a few rules contradicting each other, and nothing in the skill said how roomy a screen should be. 2.7.1 settles the clashes and adds comfort as a checked property: the rules say what to keep, and the scanner measures the built result after the build, so the numbers live in one table instead of in prose.
