@@ -47,7 +47,7 @@ Forms are where generated UI fails most: placeholder labels, vague errors, valid
 
 - Split by topic, not by field count. A multi-step flow shows where the user is and how many steps remain, allows going back without losing input, and keeps a draft or warns before leaving (UX-H8).
 - Review before an irreversible submit (payment, legal submission) when the form spans steps.
-- Settings follow the platform's apply model (`## UX conventions` in each profile): instant apply on iOS, Android, macOS, and GNOME, so no Save button there; explicit Save or Apply where the platform or a web form expects it, with unsaved changes protected.
+- Settings follow the platform's apply model (`## UX conventions` in each profile): instant apply on iOS, Android, macOS, and GNOME, so no Save button there; explicit Save or Apply where the platform or a web form expects it, with unsaved changes protected. On the web, grouped fields share one Save and a single toggle applies at once with a visible saved state (`platforms/web.md`).
 
 ## Checks
 

@@ -59,7 +59,7 @@ Run the agents in parallel when the environment allows. They never see each othe
 5. **Gulf check** per action: can the user tell what it will do, and can they tell that it worked? (UX-H6, UX-S10)
 6. **Failure walk:** trigger one error, one destructive action, and one back navigation mid-task, in the build when one runs, else in the states shown (UX-H5, UX-H7, UX-H8).
 7. **Ethics sweep:** pricing, consent, cancellation, notifications, engagement mechanics (UX-F3, UX-H9, UX-S12).
-8. **Hierarchy and density:** blurred and grayscale top three focal points (UX-S2), primary action count (UX-S1), density against posture (UX-S11 ◐).
+8. **Hierarchy and density:** blurred and grayscale top three focal points (UX-S2), primary action count (UX-S1), density against posture (UX-S11 ◐), and the scanner's comfort findings (UX-S13 ◐) read against the screenshots: a ◐ finding the capture contradicts is noted as a false positive for the evals.
 
 **Output:** pass or fail per Hard and floor rule in scope, each failure with its evidence and smallest fix; then the ranked Soft list, each with an "accept with reason" slot the user can fill to record a deliberate exception.
 

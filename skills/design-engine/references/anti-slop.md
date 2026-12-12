@@ -15,7 +15,7 @@ Tell-free is half the job. Whether the screen is self-evident, scannable, and fo
 | tier | rule | lifted by |
 |---|---|---|
 | **Floor** | never shipped: the `SKILL.md` hard floors, including the accessibility floor (`UX-F1`, `UX-F2`) and false persuasion (`UX-F3`) | nothing. A request gets the closest compliant version plus one line on why. |
-| **Hard** | never shipped: the Hard tells below and the `UX-H*` rules | an explicit user instruction naming that pattern for this project; nothing else. A reference, the catalog, or "it looked better" never lifts one. |
+| **Hard** | never shipped: the Hard tells below and the `UX-H*` rules | an explicit user instruction naming that pattern for this project; nothing else. A reference, the catalog, the ledger, or "it looked better" never lifts one. |
 | **Soft** | off by default: the catalog below and the `UX-S*` rules | any level above catalog default in the `SKILL.md` precedence (user, locked design, active platform profile, chosen reference), or a reason in the brief tied to the subject. Record it under Deliberate exceptions. Platform-profile patterns need no record. |
 | **Stack** | individually fine | three or more different unrecorded soft tells in one viewport mean the result is generic, even if each one alone would pass. |
 
@@ -26,11 +26,11 @@ Tell-free is half the job. Whether the screen is self-evident, scannable, and fo
 **1. One-sided borders.** A border runs on all four sides or not at all. Two scanner ids, so a project can relax one without the other:
 
 - `one-sided-accent`: a stripe thicker than 1px on one or two sides of a card, callout, alert, quote, list row, nav item, tab, or section; an inset single-side shadow used the same way (`inset 4px 0 0`, `inset 0 -2px 0`); a pseudo-element bar pinned to one edge; a colored underline under a heading or the active tab drawn as a border.
-- `one-sided-divider`: a 1px rule on one side: under a header, beside a sidebar, between rows (`border-b`, `divide-y`, `border-top: 1px`).
+- `one-sided-divider`: a decorative 1px rule on one side: under a header, beside a sidebar, as a flourish (`border-b`, `border-top: 1px`). A structural separator between the rows of a table, list, or menu (`tr`, `td`, `li`, `divide-y` on a list) is not this tell: it shows structure, and tables and lists may keep it.
 
 Instead: spacing and grouping; a tonal surface change (header or sidebar one step off the canvas); a full 1px border around the whole container; a tinted background or a leading icon for status; type weight or a selected-state fill for the active item (a tonal pill, not an underline). Text underlines on links are not borders.
 
-Exceptions: platform components that draw their own separators or indicators (inset-grouped lists on Apple, `AdwPreferencesGroup` boxed lists, Kirigami `FormCard`, WinUI `NavigationView` selection, the M3 tab indicator) stay as the system draws them. Use the component and never hand-draw an imitation. A project that wants structural dividers records `one-sided-divider` as a deliberate exception. `one-sided-accent` lifts only on an explicit user instruction.
+Exceptions: platform components that draw their own separators or indicators (inset-grouped lists on Apple, `AdwPreferencesGroup` boxed lists, Kirigami `FormCard`, WinUI `NavigationView` selection, the M3 tab indicator) stay as the system draws them. Use the component and never hand-draw an imitation. Both ids lift only on an explicit user instruction, like every Hard tell.
 
 **2. Emoji as icons or bullets.** Use the platform icon set or the project's own set. Emoji that are user content (chat messages, reactions, a user's own labels) are not icons.
 
@@ -93,7 +93,7 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 - a font declared in CSS but never loaded
 - an oversized hero headline with crushed negative tracking past the type designer's intent; display weight 700+ by reflex (restrained weights are the norm on well-regarded sites)
 - heading stragglers and one-word last lines (use `text-wrap: balance` on headings, `pretty` on body)
-- undersized web UI text: 11–12px footers, legal, and labels (14px minimum for web UI copy; native targets follow their profile's type ramp, where 11–13 pt captions are correct)
+- undersized web UI text: footers, legal copy, and labels set smaller than the project's density level allows (`comfort.md`; the scanner's `small-text` measures it; native targets follow their profile's type ramp, where small captions are correct)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 **Layout**

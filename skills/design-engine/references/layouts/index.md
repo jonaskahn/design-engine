@@ -23,8 +23,9 @@ Models pick their favorite layout every time, so the model proposes and the user
 
 1. **Propose.** From the branch file, shortlist 2–4 archetypes whose *use when* fits the real content and conversion goal. Drop any whose prerequisite is missing (no product photography → no cinematic storytelling; no release history → no changelog-as-homepage).
 2. **Pick.**
-   - User present: offer the shortlist as options with one line each, and recommend one with a reason.
+   - User present: put the shortlist in the routing question as options with one line each, and recommend one with a reason (`SKILL.md` → Questions). With no routing question, it rides in the direction pick turn. It never takes a turn of its own.
    - Unattended: deliver the shortlist as the open question (`SKILL.md` → Questions) and stop. Never pick by preference.
+   - An archetype whose skeleton departs from the platform's convention (command-palette-first, canvas or spatial workspace, desktop or OS metaphor) is offered with its cost stated (`ux-principles.md` UX-H12) and must still pass UX-H1 and UX-H3 once picked. It is never the Recommended option for a standard task.
 3. **Bend it.** An archetype is a skeleton, not a template. Change at least one thing for this subject (section order, grid, the hero's artifact), and record that change in the brief's silhouette, or as the second distinctive choice the plan check requires (`anti-slop.md`).
 
 Archetypes can combine when they don't fight: product-as-hero + document-style body works, cinematic storytelling + bento doesn't. Use one primary archetype per page.

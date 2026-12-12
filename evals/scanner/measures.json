@@ -1,0 +1,9 @@
+{
+  "page": "dashboard at 1280",
+  "items": [
+    { "kind": "card", "el": "div.card", "where": "rendered/dashboard", "padding": [8, 8, 8, 8] },
+    { "kind": "control", "el": "button.save", "where": "rendered/dashboard", "padding": [8, 16, 8, 16] },
+    { "kind": "text", "el": "p.note", "where": "rendered/dashboard", "fontSize": 11, "lineHeight": 14, "body": true, "color": "#000000", "background": "#ffffff" },
+    { "kind": "group", "el": "form.settings", "where": "rendered/dashboard", "within": 16, "between": 20 }
+  ]
+}

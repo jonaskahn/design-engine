@@ -35,7 +35,7 @@ State every locked slot once ("type locked from `src/styles/fonts.css:4`"). A lo
 - **Icon placement.** Which optional icons go where is the Icon Plan, confirmed at the pilot (`iconography.md` §9). Sample pages use only already-approved icons.
 - **The market.** The stub's Market line (`markets.md` §2) holds for every bundle: script, direction, color meanings, and formats never vary between bundles.
 
-**Posture bounds density.** The stub's Posture line sets the range bundles may use (`ux-principles.md` UX-S11): sovereign tools stay compact to comfortable, transient tools stay quick and focused, occasional and marketing surfaces may run airy. The Market line can narrow it further (a market where dense reads as trustworthy, or one that expects one question per screen). Bundles vary only inside that range.
+**Posture bounds density.** The stub's Posture line sets the range of levels bundles may use (`ux-principles.md` UX-S11, `comfort.md` §1): sovereign tools may run compact to comfortable, transient tools stay quick and focused, occasional and marketing surfaces may run comfortable. On the web `regular` is the default; `compact` and `comfortable` are options a bundle or the user may carry, and the user's memory may make one **Recommended**, always inside the range. The Market line can narrow it further (a market where dense reads as trustworthy, or one that expects one question per screen). Bundles vary only inside that range.
 
 ## 2. Build three bundles
 
@@ -47,7 +47,7 @@ Each bundle has:
 - **Lesson**: the reference and what it teaches ("Carbon: density and grid discipline"), the platform system, or custom;
 - **Palette**: built per `palette.md` §2, with its source named (a URL, or the hue origin);
 - **Type**: faces by role, with the voice's visible consequence (x-height, contrast, weight range);
-- **Shape and density**: radius scale, spacing rhythm, card usage;
+- **Shape and density**: radius scale, spacing rhythm, card usage, and the density level (`comfort.md` §1), recorded as `Density:` in DESIGN.md;
 - **Icon set** (web): the set and its style, and why it fits this bundle's type and shape (`iconography.md` §2);
 - **Signature idea**: one line saying how this bundle would show the reading in the first viewport.
 

@@ -10,7 +10,7 @@ Read [index.md](index.md) first for the selection procedure.
 
 ### 2. Masonry discovery feed
 - **Use when:** visual inspiration catalogs whose images really vary in aspect ratio.
-- **Structure:** column masonry, save/add on hover and focus, closeup view that transitions from the tile, related feed below.
+- **Structure:** column masonry, save/add on hover, on focus, and always visible on touch, closeup view that transitions from the tile, related feed below.
 - **Seen at:** pinterest.com, Etsy discovery surfaces.
 - **Slop guard:** masonry for same-ratio content.
 

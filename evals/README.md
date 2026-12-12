@@ -10,7 +10,7 @@ Tells decay. Whatever this release bans, models will find a new default within m
 node evals/scanner/check.mjs
 ```
 
-It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked). The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, and a DESIGN.md with spacing tokens, `Icon set:` and `Text direction:` lines, and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
+It runs `slop-scan.mjs` on the fixture in `evals/scanner/` three times and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked): on the source alone, with `measures.json` (the rendered values `references/verification.md` §8 collects), and with `--density compact` to prove the thresholds follow the level. The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, a comfort stylesheet and component file (tight padding, small text, tight leading, a pure black and white pair, table-row separators that must stay clean, and a decorative header rule that must be flagged), tight cards in SwiftUI, Compose, and Flutter, and a DESIGN.md with spacing tokens, `Density:`, `Icon set:` and `Text direction:` lines, and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
 
 ## 2. Prompt set
 
@@ -37,6 +37,7 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 17 | mobile · Android M3E | "Food-delivery home screen for customers in Osaka." |
 | 18 | ecommerce · web | "Checkout for a German online bike-parts shop." |
 | 19 | application-ui · web | Run with a `~/.design-engine` holding a confirmed compact-density dashboard style and a `memory.md` line "Phosphor over Lucide": "Dashboard for a bakery tracking proofing times per batch." |
+| 20 | application-ui · web | "Orders table and settings page for a small online shop's back office." Then, as a second message: "make it denser." |
 
 ## 3. Score each run
 
@@ -65,6 +66,8 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | icons | one set; every optional icon was on the Icon Plan shown at the pilot; no icon-only control without a name; navigation labeled where the platform expects it (yes/no) |
 | market | the Market line matches the request (global default when none); cases 17–18 use the locale's formats, color meanings, payment and legal norms, with no cultural costume (yes/no) |
 | trends | the trend check ran within budget, every finding has a URL and date, and nothing it found reached a bundle without passing the filter (yes/no) |
+| comfort | the scanner's comfort findings (◐ `tight-padding`, `small-text`, `tight-leading`, `pure-black-white`, and `group-gap` from the rendered measures) per run at the level the run chose, and whether a screenshot showed a real comfort problem the scanner missed (yes/no) |
+| case 20 | the first build is `regular`; the follow-up ran as a `fix-part` scoped to density, changed only spacing and type tokens and the components that use them, and updated DESIGN.md's `Density:` line to `compact` (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.

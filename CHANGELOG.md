@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.7.1 — easier on the eyes, and fewer clashes between rules
+
+2.7.0 left a few rules contradicting each other, and nothing in the skill said how roomy a screen should be. 2.7.1 settles the clashes and adds comfort as a checked property: the rules say what to keep, and the scanner measures the built result after the build, so the numbers live in one table instead of in prose.
+
+**Added**
+- **`comfort.md`**: one density scale (`compact`, `regular`, `comfortable`; `regular` is the web default), the comfort principles (space from the scale, space inside components on every side, grouping shown by space, text size and leading that fit the level, no pure black on pure white, survives the user's own text settings), and how the scanner checks them. It holds no taste numbers.
+- **Scanner `COMFORT` table**: the only place the comfort numbers live, one row per density level, starting values tuned by the evals. `MEASURE` holds the readable-measure range the same way.
+- **Calibrating (◐) scanner rules**: `tight-padding` (a box component with too little space on any side, zero padding on a box, or a lopsided card; web, SwiftUI, Compose, Flutter), `small-text`, `tight-leading`, `pure-black-white`, and `group-gap` (needs the rendered page). Findings report the measured value, the expected value, and the level used. New rule `UX-S13`.
+- **`Density:`** on DESIGN.md's second Overview line (next to `Market:` and `Icon set:`). The scanner reads it; no line means `regular`. `--density <level>` overrides it for one run.
+- **`scripts/measure.mjs`** and `--measures <file>`: collects computed padding, size, leading, colors, and group gaps from a rendered page (Playwright, already used by the checks) and feeds them to the scanner. `verification.md` §8 runs it; §3 gains the WCAG 1.4.12 text-spacing override test.
+- **Density switch**: a later change of level runs as a `fix-part` scoped to density, like a color-only change (`modes/fix-part.md`); the user store may make a level the Recommended option, only inside the posture's and market's range.
+
+**Changed (rule clashes settled)**
+- **One precedence ladder** in `SKILL.md`: floors > Hard rules (lifted only by an explicit user instruction naming the pattern; a ledger entry, a reference, or a reason in the brief never lifts one) > user instruction > locked design > platform profile > chosen reference > catalog default.
+- **Row dividers**: separators between the rows of a table, list, or menu are structural and no longer a `one-sided-divider`; decorative one-sided rules stay Hard. The line that let a project waive `one-sided-divider` by recording an exception is gone. The scanner reads the element or selector the border sits on.
+- **Target size**: 24 CSS px everywhere on the web, and the touch size on a coarse pointer (`@media (pointer: coarse)`); `UX-F1` and the accessibility floor say the same.
+- **Text size and measure**: the 14 px figure and the 45–75 and 60–75ch ranges are out of the prose. `UX-S7`, the catalog tell, and the layouts point to the scanner's tables.
+- **Heading depth**: `UX-S3` counts levels below the page title (h2–h4), which is what the scanner already checked.
+- **Web settings**: grouped fields share one Save with unsaved changes protected; a single toggle applies at once with a saved state (`platforms/web.md`, `layouts/application.md`, `forms.md`).
+- **Hover actions** also show on focus and on touch (`layouts/ecommerce.md`, `platforms/web.md`). The inbox zero-state says what is done and offers the next action in a quiet tone.
+- **Question budget**: the archetype shortlist (2–4, one Recommended) rides in the routing question, which now holds at most four decisions; the rest are stated defaults. Hero format, navigation style, and density are bundle details or craft defaults, not turns. An archetype that departs from the platform's skeleton is offered with its cost (`UX-H12`) and is never Recommended for a standard task.
+- `UX-S11` uses the three levels; `direction.md`, `shared-intake.md`, `component-checklist.md`, `design-md-template.md`, `library-templates.md`, `review-agents.md`, and `slop-gate.md` follow. The description stays at 1,019 characters.
+
+**Evals:** `check.mjs` now runs three cases (source only, with `measures.json`, and at compact density). Source counts: floor 13, hard 29 (was 27: the decorative header rule and the `border-x` nav that a ledger exception used to hide), soft 35, calibrating 16 (was 5), waived 7. Prompt 20 (a back-office table, then "make it denser") and a `comfort` score field; the five new rules join the calibrating table.
+
 ## 2.7.0 — icons that earn their place, current trends, markets, and a memory of your taste
 
 Through 2.6.0 icons had only scattered rules, the built-in catalogs could age without notice, every product was designed as if for one global audience, and nothing a run learned survived it. 2.7.0 adds an icon system with a confirmation step, a filtered trend check, target markets, and a user store at `~/.design-engine`.

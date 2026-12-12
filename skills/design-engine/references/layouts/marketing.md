@@ -16,7 +16,7 @@ Read [index.md](index.md) first for the selection procedure.
 
 ### 3. Document-style landing
 - **Use when:** developer or technical audiences, open-source projects, research, standards.
-- **Structure:** one readable column at a real measure (60–75ch), actual headings, code blocks, tables, inline links; no cards, no hero art; install or quickstart within the first screen.
+- **Structure:** one readable column at a real measure (`UX-S7`), actual headings, code blocks, tables, inline links; no cards, no hero art; install or quickstart within the first screen.
 - **Seen at:** htmx.org, sqlite.org, many RFC-style project pages.
 - **Slop guard:** "plain brutalist" worn as an affectation on a consumer product. It only works when the audience reads docs for pleasure.
 

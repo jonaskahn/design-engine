@@ -66,7 +66,7 @@ Defaults to verify, not constants: refresh them with this profile's `Verified as
 - **Dialog buttons:** the web has no OS order. Keep the product's existing order; otherwise put the primary action trailing in the group, the same way everywhere. Electron and Tauri follow the host OS profile.
 - **Destructive:** an Undo toast for reversible deletes; otherwise a `<dialog>` that names the object and consequence, with Cancel focused first.
 - **Undo and recovery:** browser back never loses form input (no `unload` handlers, which also break the back/forward cache); drafts for long forms.
-- **Settings apply model:** explicit Save for forms; a single toggle may apply at once with a visible saved state.
+- **Settings apply model:** explicit Save for grouped forms, with unsaved changes protected; a single toggle applies at once with a visible saved state. Controls revealed on hover also show on focus and on touch.
 - **Shortcuts:** optional; a command palette for sovereign web apps; never override the browser's own shortcuts.
 - **Feedback:** pressed and pending states; async results announced through a polite live region.
 
