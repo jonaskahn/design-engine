@@ -1,7 +1,0 @@
-// Tiny PNG decoder (8-bit RGBA/RGB, non-interlaced) + ASCII preview, so shapes can be checked without eyes.
-import fs from 'node:fs'; import zlib from 'node:zlib';
-export function decode(file){const b=fs.readFileSync(file);let p=8,w,h,ct,idat=[];while(p<b.length){const l=b.readUInt32BE(p),t=b.toString('ascii',p+4,p+8);if(t==='IHDR'){w=b.readUInt32BE(p+8);h=b.readUInt32BE(p+12);ct=b[p+17];}if(t==='IDAT')idat.push(b.subarray(p+8,p+8+l));p+=12+l;}
-const bpp=ct===6?4:3,raw=zlib.inflateSync(Buffer.concat(idat)),st=w*bpp,out=Buffer.alloc(h*st);
-for(let y=0;y<h;y++){const f=raw[y*(st+1)];for(let x=0;x<st;x++){const v=raw[y*(st+1)+1+x],a=x>=bpp?out[y*st+x-bpp]:0,u=y?out[(y-1)*st+x]:0,c=(x>=bpp&&y)?out[(y-1)*st+x-bpp]:0;let r;if(f===0)r=v;else if(f===1)r=v+a;else if(f===2)r=v+u;else if(f===3)r=v+((a+u)>>1);else{const pp=a+u-c,pa=Math.abs(pp-a),pb=Math.abs(pp-u),pc=Math.abs(pp-c);r=v+(pa<=pb&&pa<=pc?a:pb<=pc?u:c);}out[y*st+x]=r&255;}}
-return{w,h,bpp,data:out,px:(x,y)=>{const i=(y*w+x)*bpp;return[out[i],out[i+1],out[i+2]]}};}
-export function ascii(img,x0,y0,cw,ch,cols,rows,thr=110){let s='';for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){let n=0,t=0;const xa=x0+Math.floor(c*cw/cols),xb=x0+Math.floor((c+1)*cw/cols),ya=y0+Math.floor(r*ch/rows),yb=y0+Math.floor((r+1)*ch/rows);for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++){const[R,G,B]=img.px(x,y);t++;if((R+G+B)/3<thr)n++;}s+=n/t>.5?'#':n/t>.2?'+':' ';}s+='\n';}return s;}
