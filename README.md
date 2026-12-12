@@ -12,30 +12,68 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
 </div>
 
 <p align="center">
-  <a href="assets/demo/web-01-marketing-tidemark.png"><img src="assets/demo/thumbs/web-01-marketing-tidemark.jpg" width="32%" alt="Tidemark, marketing site"></a>
-  <a href="assets/demo/web-02-dashboard-brewline.png"><img src="assets/demo/thumbs/web-02-dashboard-brewline.jpg" width="32%" alt="Brewline, dashboard"></a>
-  <a href="assets/demo/web-03-ecommerce-remnant.png"><img src="assets/demo/thumbs/web-03-ecommerce-remnant.jpg" width="32%" alt="Remnant, marketplace"></a>
-  <br><sub><b>Web</b> · Tidemark tide planner · Brewline fermentation dashboard · Remnant fabric marketplace</sub>
+  <a href="assets/demo/web-01-lockkeeper.png"><img src="assets/demo/thumbs/web-01-lockkeeper.jpg" width="280" height="175" alt="Lockkeeper, waterways console"></a>
+  <a href="assets/demo/web-02-kilnshare.png"><img src="assets/demo/thumbs/web-02-kilnshare.jpg" width="280" height="175" alt="Kilnshare, kiln-load booking"></a>
+  <a href="assets/demo/web-03-salvor.png"><img src="assets/demo/thumbs/web-03-salvor.jpg" width="280" height="175" alt="Salvor, salvage marketplace"></a>
+  <br><sub><b>Web</b> · Lockkeeper canal lock scheduling · Kilnshare pottery kiln booking · Salvor architectural salvage</sub>
 </p>
-
 <p align="center">
-  <a href="assets/demo/desktop-01-macos-margin.png"><img src="assets/demo/thumbs/desktop-01-macos-margin.jpg" width="32%" alt="Margin, macOS 27"></a>
-  <a href="assets/demo/desktop-02-windows-stagehand.png"><img src="assets/demo/thumbs/desktop-02-windows-stagehand.jpg" width="32%" alt="Stagehand, Windows 11"></a>
-  <a href="assets/demo/desktop-03-pair-mise.png"><img src="assets/demo/thumbs/desktop-03-pair-mise.jpg" width="32%" alt="Mise, macOS and Windows"></a>
-  <br><sub><b>Desktop</b> · Margin on macOS 27 Liquid Glass · Stagehand on WinUI 3 and Mica · Mise with native chrome on each OS</sub>
+  <a href="assets/demo/desktop-01-offcut-macos.png"><img src="assets/demo/thumbs/desktop-01-offcut-macos.jpg" width="440" height="275" alt="Offcut, macOS"></a>
+  <a href="assets/demo/desktop-01-offcut-windows.png"><img src="assets/demo/thumbs/desktop-01-offcut-windows.jpg" width="440" height="275" alt="Offcut, Windows"></a>
+  <br><sub><b>Desktop</b> · Offcut, cut-list nesting for sheet goods · macOS 27 and Windows 11</sub>
 </p>
-
 <p align="center">
-  <a href="assets/demo/mobile-01-ios-fjord.png"><img src="assets/demo/thumbs/mobile-01-ios-fjord.jpg" width="32%" alt="Fjord Rail, iOS 27"></a>
-  <a href="assets/demo/mobile-02-android-pantry.png"><img src="assets/demo/thumbs/mobile-02-android-pantry.jpg" width="32%" alt="Pantry, Material 3 Expressive"></a>
-  <a href="assets/demo/mobile-03-pair-chorus.png"><img src="assets/demo/thumbs/mobile-03-pair-chorus.jpg" width="32%" alt="Chorus, iOS and Android"></a>
-  <br><sub><b>Mobile</b> · Fjord Rail on iOS 27 · Pantry on Material 3 Expressive · Chorus on iOS and Android</sub>
+  <a href="assets/demo/desktop-02-etude-macos.png"><img src="assets/demo/thumbs/desktop-02-etude-macos.jpg" width="440" height="275" alt="Etude, macOS"></a>
+  <a href="assets/demo/desktop-02-etude-windows.png"><img src="assets/demo/thumbs/desktop-02-etude-windows.jpg" width="440" height="275" alt="Etude, Windows"></a>
+  <br><sub><b>Desktop</b> · Etude, menu-bar practice timer · macOS 27 and Windows 11</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/desktop-03-proofsheet-macos.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-macos.jpg" width="440" height="275" alt="Proofsheet, macOS"></a>
+  <a href="assets/demo/desktop-03-proofsheet-windows.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-windows.jpg" width="440" height="275" alt="Proofsheet, Windows"></a>
+  <br><sub><b>Desktop</b> · Proofsheet, photo culling · macOS 27 and Windows 11</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="280" height="520" alt="Birdsong, iOS 27"></a>
+  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="280" height="520" alt="Birdsong, Android"></a>
+  <br><sub><b>Mobile</b> · Birdsong, bird ID by sound · iPhone and Android phone</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="432" height="300" alt="Birdsong, iPadOS"></a>
+  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="432" height="300" alt="Birdsong, Android tablet"></a>
+  <br><sub><b>Tablet</b> · Birdsong · iPad and Android tablet</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="280" height="520" alt="Coulomb, iOS 27"></a>
+  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="280" height="520" alt="Coulomb, Android"></a>
+  <br><sub><b>Mobile</b> · Coulomb, EV charging · iPhone and Android phone</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="432" height="300" alt="Coulomb, iPadOS"></a>
+  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="432" height="300" alt="Coulomb, Android tablet"></a>
+  <br><sub><b>Tablet</b> · Coulomb · iPad and Android tablet</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="280" height="520" alt="Toolshed, iOS 27"></a>
+  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="280" height="520" alt="Toolshed, Android"></a>
+  <br><sub><b>Mobile</b> · Toolshed, tool library · iPhone and Android phone</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="432" height="300" alt="Toolshed, iPadOS"></a>
+  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="432" height="300" alt="Toolshed, Android tablet"></a>
+  <br><sub><b>Tablet</b> · Toolshed · iPad and Android tablet</sub>
 </p>
 
 <details>
 <summary><sub>About these demos</sub></summary>
 
-Nine fictional products, one per case, designed with the `design-engine` skill on Claude Sonnet 5.5 and rendered at 2x from HTML. Each uses its platform's native chrome and navigation. Data is sample data. Mobile mockups sit in iPhone (402 × 874 pt) and Pixel (412 × 915 dp) frames with content inside the safe zones. Icons are Lucide, Material Symbols and Fluent UI System Icons. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass effects are CSS imitations. Click an image for full size.
+| **Oneshot design with Claude Code / Claude Sonnet 5.5** |
+| :---: |
+
+Download the full demo assets and resources: [demos.zip](https://github.com/user-attachments/files/36261548/demos.zip).
+
+Nine fictional products designed with the `design-engine` skill and rendered at 2x from HTML. The web apps use matching single-viewport screenshots. Each desktop app is shown as a macOS and Windows pair; each mobile app has a phone pair and a separate tablet pair. Screenshots in each row are captured directly from matching browser viewports with each demo’s own background—no added image padding, stretching or cropping. Phone captures use a 560 × 1040 canvas and tablet captures use 1440 × 1000. Click an image for its full-size render.
+
+Each platform variant shares only the brand layer and uses platform-specific chrome, navigation and type scales. Data is sample data. The Windows mockups use Selawik in place of Segoe UI Variable. Glass and Mica effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome; visual verification remains incomplete.
 
 </details>
 
