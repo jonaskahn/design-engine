@@ -33,33 +33,33 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
   <br><sub><b>Desktop</b> · Proofsheet, photo culling · macOS 27 and Windows 11</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="280" height="560" alt="Birdsong, iOS 27"></a>
-  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="280" height="560" alt="Birdsong, Android"></a>
+  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="280" height="520" alt="Birdsong, iOS 27"></a>
+  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="280" height="520" alt="Birdsong, Android"></a>
   <br><sub><b>Mobile</b> · Birdsong, bird ID by sound · iPhone and Android phone</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="440" height="330" alt="Birdsong, iPadOS"></a>
-  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="440" height="330" alt="Birdsong, Android tablet"></a>
+  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="432" height="300" alt="Birdsong, iPadOS"></a>
+  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="432" height="300" alt="Birdsong, Android tablet"></a>
   <br><sub><b>Tablet</b> · Birdsong · iPad and Android tablet</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="280" height="560" alt="Coulomb, iOS 27"></a>
-  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="280" height="560" alt="Coulomb, Android"></a>
+  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="280" height="520" alt="Coulomb, iOS 27"></a>
+  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="280" height="520" alt="Coulomb, Android"></a>
   <br><sub><b>Mobile</b> · Coulomb, EV charging · iPhone and Android phone</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="440" height="330" alt="Coulomb, iPadOS"></a>
-  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="440" height="330" alt="Coulomb, Android tablet"></a>
+  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="432" height="300" alt="Coulomb, iPadOS"></a>
+  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="432" height="300" alt="Coulomb, Android tablet"></a>
   <br><sub><b>Tablet</b> · Coulomb · iPad and Android tablet</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="280" height="560" alt="Toolshed, iOS 27"></a>
-  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="280" height="560" alt="Toolshed, Android"></a>
+  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="280" height="520" alt="Toolshed, iOS 27"></a>
+  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="280" height="520" alt="Toolshed, Android"></a>
   <br><sub><b>Mobile</b> · Toolshed, tool library · iPhone and Android phone</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="440" height="330" alt="Toolshed, iPadOS"></a>
-  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="440" height="330" alt="Toolshed, Android tablet"></a>
+  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="432" height="300" alt="Toolshed, iPadOS"></a>
+  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="432" height="300" alt="Toolshed, Android tablet"></a>
   <br><sub><b>Tablet</b> · Toolshed · iPad and Android tablet</sub>
 </p>
 
@@ -71,7 +71,7 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
 
 Download the full demo assets and resources: [demos.zip](https://github.com/user-attachments/files/36261548/demos.zip).
 
-Nine fictional products designed with the `design-engine` skill and rendered at 2x from HTML. The web apps use matching single-viewport screenshots. Each desktop app is shown as a macOS and Windows pair; each mobile app has a phone pair and a separate tablet pair. Gallery thumbnails share the same width and height within each row, with padding where needed to preserve proportions; click an image for its original full-size render.
+Nine fictional products designed with the `design-engine` skill and rendered at 2x from HTML. The web apps use matching single-viewport screenshots. Each desktop app is shown as a macOS and Windows pair; each mobile app has a phone pair and a separate tablet pair. Screenshots in each row are captured directly from matching browser viewports with each demo’s own background—no added image padding, stretching or cropping. Phone captures use a 560 × 1040 canvas and tablet captures use 1440 × 1000. Click an image for its full-size render.
 
 Each platform variant shares only the brand layer and uses platform-specific chrome, navigation and type scales. Data is sample data. The Windows mockups use Selawik in place of Segoe UI Variable. Glass and Mica effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome; visual verification remains incomplete.
 
