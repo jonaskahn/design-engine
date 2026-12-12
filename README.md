@@ -16,8 +16,6 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
   <br><sub>Web · Desktop · Mobile · Tablet</sub>
 </p>
 
-[View detailed screenshots](assets/demo/README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/user-attachments/files/36262385/demos.zip)
-
 <details>
 <summary><sub>About these demos</sub></summary>
 
@@ -29,6 +27,9 @@ Nine fictional products designed with the `design-engine` skill and rendered at 
 Each platform variant shares only the brand layer and uses platform-specific chrome, navigation and type scales. Data is sample data. The Windows mockups use Selawik in place of Segoe UI Variable. Glass and Mica effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome; visual verification remains incomplete.
 
 </details>
+
+[View detailed screenshots](assets/demo/README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/user-attachments/files/36262385/demos.zip)
+
 
 ## Install
 
