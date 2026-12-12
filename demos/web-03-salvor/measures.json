@@ -1,0 +1,1936 @@
+{
+  "page": "demos/web-03-salvor/index.html",
+  "items": [
+    {
+      "kind": "text",
+      "el": "a.skip",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(241, 242, 236)",
+      "sample": "Skip to the results"
+    },
+    {
+      "kind": "text",
+      "el": "a.brand",
+      "where": "index.html",
+      "fontSize": 28,
+      "lineHeight": 28,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Salvor"
+    },
+    {
+      "kind": "text",
+      "el": "button.btn",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 18,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Search"
+    },
+    {
+      "kind": "text",
+      "el": "a",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(63, 74, 72)",
+      "sample": "Browse"
+    },
+    {
+      "kind": "text",
+      "el": "a",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Yards"
+    },
+    {
+      "kind": "text",
+      "el": "a",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Sell a piece"
+    },
+    {
+      "kind": "text",
+      "el": "a",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Saved"
+    },
+    {
+      "kind": "text",
+      "el": "span.num",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(241, 242, 236)",
+      "sample": "7"
+    },
+    {
+      "kind": "text",
+      "el": "a.acct",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Account"
+    },
+    {
+      "kind": "text",
+      "el": "h2.h-s",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "Your opening"
+    },
+    {
+      "kind": "text",
+      "el": "label",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "Saved as"
+    },
+    {
+      "kind": "text",
+      "el": "label",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "Width"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "mm"
+    },
+    {
+      "kind": "text",
+      "el": "label",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "Height"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "mm"
+    },
+    {
+      "kind": "text",
+      "el": "p.note",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(250, 239, 189)",
+      "sample": "Gaps left: 3 mm each side, 3 m"
+    },
+    {
+      "kind": "text",
+      "el": "legend",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Era"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Georgian, to 1837"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "4"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Victorian"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "14"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Edwardian"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "8"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "1920s–30s"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "7"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Post-war"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "4"
+    },
+    {
+      "kind": "text",
+      "el": "legend",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Condition"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Grade A, ready to hang"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "6"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Grade B, sound"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "17"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Grade C, needs repair"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "14"
+    },
+    {
+      "kind": "text",
+      "el": "legend",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Material"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Pitch pine"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "11"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Deal (softwood)"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "16"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Oak"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "5"
+    },
+    {
+      "kind": "text",
+      "el": "span.lb",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Mahogany and other"
+    },
+    {
+      "kind": "text",
+      "el": "span.ct",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "5"
+    },
+    {
+      "kind": "text",
+      "el": "button.btn",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 18,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(230, 233, 231)",
+      "sample": "Tell me when another door fits"
+    },
+    {
+      "kind": "text",
+      "el": "a",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Salvage"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "/"
+    },
+    {
+      "kind": "text",
+      "el": "a",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Doors"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "/"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Interior doors"
+    },
+    {
+      "kind": "text",
+      "el": "h1",
+      "where": "index.html",
+      "fontSize": 28,
+      "lineHeight": 32,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Interior doors"
+    },
+    {
+      "kind": "text",
+      "el": "strong",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "5 of 37"
+    },
+    {
+      "kind": "text",
+      "el": "p.count",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22.5,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "fit your 790 × 2018 mm opening"
+    },
+    {
+      "kind": "text",
+      "el": "button.chip",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(235, 238, 236)",
+      "sample": "Within 25 mi of SE15"
+    },
+    {
+      "kind": "text",
+      "el": "button.chip",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(235, 238, 236)",
+      "sample": "Grade A to C"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Hide the 32 that cannot fit"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(223, 230, 226)",
+      "sample": "Four-panel door, Victorian"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(223, 230, 226)",
+      "sample": "778 × 2000 × 40 mm · Pitch pin"
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(223, 230, 226)",
+      "sample": "Grade B · Pennant Yard, Peckha"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(223, 230, 226)",
+      "sample": "£185"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(219, 234, 223)",
+      "sample": "Fits"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Six-panel door, Georgian"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "780 × 2002 × 44 mm · Deal · c."
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade B · Kiln Lane Reclamatio"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£260"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(219, 234, 223)",
+      "sample": "Fits"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Half-glazed vestibule door"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "784 × 2005 × 38 mm · Pitch pin"
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade A · Alder Row Salvage, C"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£340"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(219, 234, 223)",
+      "sample": "Fits"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Ledged and braced door"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "792 × 2012 × 32 mm · Deal · c."
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade C · Tanner’s Wharf Yard,"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£70"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(122, 67, 0)",
+      "background": "rgb(245, 226, 198)",
+      "sample": "Plane 8 mm"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Four-panel door, Edwardian"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "789 × 2005 × 45 mm · Oak · c. "
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade A · Private seller, Broc"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£295"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(122, 67, 0)",
+      "background": "rgb(245, 226, 198)",
+      "sample": "Plane 5 mm"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Two-panel door, 1930s"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "813 × 2032 × 35 mm · Deal · c."
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade B · Pennant Yard, Peckha"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£95"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(155, 44, 31)",
+      "background": "rgb(243, 219, 214)",
+      "sample": "Too wide by 29 mm"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Four-panel door, 1930s"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "762 × 1930 × 35 mm · Deal · c."
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade C · Private seller, Lewi"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£60"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(155, 44, 31)",
+      "background": "rgb(243, 219, 214)",
+      "sample": "Short by 75 mm"
+    },
+    {
+      "kind": "text",
+      "el": "span.t",
+      "where": "index.html",
+      "fontSize": 17,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Ledged and braced door"
+    },
+    {
+      "kind": "text",
+      "el": "span.sz",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "838 × 1981 × 30 mm · Deal · c."
+    },
+    {
+      "kind": "text",
+      "el": "span.sub",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade C · Alder Row Salvage, C"
+    },
+    {
+      "kind": "text",
+      "el": "span.price",
+      "where": "index.html",
+      "fontSize": 20,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£55"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(155, 44, 31)",
+      "background": "rgb(243, 219, 214)",
+      "sample": "Too wide by 54 mm"
+    },
+    {
+      "kind": "text",
+      "el": "span.lot",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 16,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Lot 0418"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Pennant Yard, Peckham · 6.2 mi"
+    },
+    {
+      "kind": "text",
+      "el": "h2",
+      "where": "index.html",
+      "fontSize": 24,
+      "lineHeight": 28,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Four-panel door, Victorian"
+    },
+    {
+      "kind": "text",
+      "el": "h3.h-s",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Collection or delivery"
+    },
+    {
+      "kind": "text",
+      "el": "strong",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "24 kg."
+    },
+    {
+      "kind": "text",
+      "el": "p.wt",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Carry it with two people."
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Collect from Pennant Yard"
+    },
+    {
+      "kind": "text",
+      "el": "span.muted",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "free, Tue to Sat"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Yard van"
+    },
+    {
+      "kind": "text",
+      "el": "span.muted",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "£38 within 10 mi"
+    },
+    {
+      "kind": "text",
+      "el": "label",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Postcode for the van quote"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(155, 44, 31)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "A postcode ends in two letters"
+    },
+    {
+      "kind": "text",
+      "el": "h3.h-s",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Against your opening"
+    },
+    {
+      "kind": "text",
+      "el": "span.fit",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(219, 234, 223)",
+      "sample": "Fits"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Width"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Height"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Your opening"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "790"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "2018"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Gaps to leave"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "− 6"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "− 13"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Largest door"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "784"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "2005"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "This door, yard’s tape"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "778"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "2000"
+    },
+    {
+      "kind": "text",
+      "el": "th",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Spare"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "6"
+    },
+    {
+      "kind": "text",
+      "el": "td",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 22,
+      "body": false,
+      "color": "rgb(31, 107, 69)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "5"
+    },
+    {
+      "kind": "text",
+      "el": "h3.h-s",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Where it came from"
+    },
+    {
+      "kind": "text",
+      "el": "dt",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(251, 251, 248)",
+      "sample": "Out of"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(251, 251, 248)",
+      "sample": "a terrace on Cobb Lane, SE15, "
+    },
+    {
+      "kind": "text",
+      "el": "dt",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(251, 251, 248)",
+      "sample": "Demolished"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(251, 251, 248)",
+      "sample": "11 March 2026, for flats"
+    },
+    {
+      "kind": "text",
+      "el": "dt",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(251, 251, 248)",
+      "sample": "Age"
+    },
+    {
+      "kind": "text",
+      "el": "dd",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(251, 251, 248)",
+      "sample": "c. 1890, judged by the yard fr"
+    },
+    {
+      "kind": "text",
+      "el": "h3.h-s",
+      "where": "index.html",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Condition, plainly"
+    },
+    {
+      "kind": "text",
+      "el": "span.grade",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": false,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Grade B: sound, signs of use"
+    },
+    {
+      "kind": "text",
+      "el": "b",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Original:"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "stiles, rails and all four pan"
+    },
+    {
+      "kind": "text",
+      "el": "b",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Repaired:"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "bottom rail re-glued and pegge"
+    },
+    {
+      "kind": "text",
+      "el": "b",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(95, 26, 17)",
+      "background": "rgb(243, 219, 214)",
+      "sample": "Missing:"
+    },
+    {
+      "kind": "text",
+      "el": "span",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(95, 26, 17)",
+      "background": "rgb(243, 219, 214)",
+      "sample": "lock, handles and all three hi"
+    },
+    {
+      "kind": "text",
+      "el": "b",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "Marks:"
+    },
+    {
+      "kind": "text",
+      "el": "li",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(245, 246, 244)",
+      "sample": "3 mm dent, upper left panel. O"
+    },
+    {
+      "kind": "text",
+      "el": "p.price-l",
+      "where": "index.html",
+      "fontSize": 28,
+      "lineHeight": 32,
+      "body": true,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(235, 238, 236)",
+      "sample": "£185"
+    },
+    {
+      "kind": "text",
+      "el": "p.cap",
+      "where": "index.html",
+      "fontSize": 14,
+      "lineHeight": 21,
+      "body": true,
+      "color": "rgb(71, 82, 80)",
+      "background": "rgb(235, 238, 236)",
+      "sample": "Yard price, no buyer fee. Held"
+    },
+    {
+      "kind": "text",
+      "el": "button.btn",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 18,
+      "body": false,
+      "color": "rgb(29, 36, 35)",
+      "background": "rgb(235, 238, 236)",
+      "sample": "Ask the yard"
+    },
+    {
+      "kind": "text",
+      "el": "button.btn",
+      "where": "index.html",
+      "fontSize": 15,
+      "lineHeight": 18,
+      "body": false,
+      "color": "rgb(241, 242, 236)",
+      "background": "rgb(43, 51, 50)",
+      "sample": "Reserve for collection"
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "card",
+      "el": "section.opening",
+      "where": "index.html",
+      "padding": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "select",
+      "where": "index.html",
+      "padding": [
+        8,
+        32,
+        8,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "index.html",
+      "padding": [
+        8,
+        32,
+        8,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "index.html",
+      "padding": [
+        8,
+        32,
+        8,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "index.html",
+      "padding": [
+        8,
+        16,
+        8,
+        16
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.chip",
+      "where": "index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.chip",
+      "where": "index.html",
+      "padding": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "select",
+      "where": "index.html",
+      "padding": [
+        4,
+        32,
+        4,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "chip",
+      "el": "span.lot",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.iconbtn",
+      "where": "index.html",
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "input",
+      "where": "index.html",
+      "padding": [
+        8,
+        12,
+        8,
+        12
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "chip",
+      "el": "span.fit",
+      "where": "index.html",
+      "padding": [
+        4,
+        8,
+        4,
+        8
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "div.tag",
+      "where": "index.html",
+      "padding": [
+        16,
+        16,
+        16,
+        32
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "card",
+      "el": "li.miss",
+      "where": "index.html",
+      "padding": [
+        16,
+        12,
+        16,
+        12
+      ],
+      "fixedHeight": false
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "index.html",
+      "padding": [
+        8,
+        16,
+        8,
+        16
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "control",
+      "el": "button.btn",
+      "where": "index.html",
+      "padding": [
+        8,
+        16,
+        8,
+        16
+      ],
+      "fixedHeight": true
+    },
+    {
+      "kind": "group",
+      "el": ".col-r",
+      "where": "index.html",
+      "within": 8,
+      "between": 16
+    },
+    {
+      "kind": "group",
+      "el": ".rail",
+      "where": "index.html",
+      "within": 12,
+      "between": 24
+    }
+  ]
+}

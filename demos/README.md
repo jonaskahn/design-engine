@@ -4,9 +4,9 @@ Nine fictional products designed with the `design-engine` skill. Each is an HTML
 
 | id | product | core | targets |
 |---|---|---|---|
-| `web-01-loam` | Loam: soil-test kits for community gardens | marketing site | web |
-| `web-02-voucher` | Voucher: herbarium specimen catalogue | application UI | web |
-| `web-03-ledgerhand` | Ledgerhand: ask-the-books assistant for bookkeepers | AI chat | web |
+| `web-01-lockkeeper` | Lockkeeper: lock and passage scheduling for a canal authority | application UI | web |
+| `web-02-kilnshare` | Kilnshare: kiln-load planning and booking for a pottery studio | application UI, booking | web |
+| `web-03-salvor` | Salvor: architectural salvage marketplace | marketplace | web |
 | `desktop-01-offcut` | Offcut: cut-list nesting for sheet goods | desktop app | macOS + Windows |
 | `desktop-02-etude` | Etude: practice timer and log for musicians | desktop utility | macOS + Windows |
 | `desktop-03-proofsheet` | Proofsheet: contact-sheet photo culling | desktop app | macOS + Windows |
@@ -27,7 +27,7 @@ demos/tools/shot.mjs       HTML to PNG (headless Chrome over CDP, no dependencie
 Render:
 
 ```sh
-node demos/tools/shot.mjs demos/web-01-loam/index.html assets/demo/web-01-loam.png --w 1440 --h 900 --full --thumb assets/demo/thumbs/web-01-loam.jpg
+node demos/tools/shot.mjs demos/web-01-lockkeeper/index.html assets/demo/web-01-lockkeeper.png --w 1440 --h 900 --thumb assets/demo/thumbs/web-01-lockkeeper.jpg
 ```
 
 Fonts are open-licensed files kept beside each source. Apple system faces render through `system-ui` on a Mac. Windows renders use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass and Mica are CSS imitations.

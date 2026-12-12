@@ -12,49 +12,61 @@ An Agent Skill. Describe a UI; get a platform-correct design direction, a reusab
 </div>
 
 <p align="center">
-  <a href="assets/demo/web-01-loam.png"><img src="assets/demo/thumbs/web-01-loam.jpg" width="32%" alt="Loam, marketing site"></a>
-  <a href="assets/demo/web-02-voucher.png"><img src="assets/demo/thumbs/web-02-voucher.jpg" width="32%" alt="Voucher, specimen catalogue"></a>
-  <a href="assets/demo/web-03-ledgerhand.png"><img src="assets/demo/thumbs/web-03-ledgerhand.jpg" width="32%" alt="Ledgerhand, bookkeeping assistant"></a>
-  <br><sub><b>Web</b> · Loam soil-test kit site · Voucher herbarium catalogue · Ledgerhand bookkeeping chat</sub>
+  <a href="assets/demo/web-01-lockkeeper.png"><img src="assets/demo/thumbs/web-01-lockkeeper.jpg" width="32%" alt="Lockkeeper, waterways console"></a>
+  <a href="assets/demo/web-02-kilnshare.png"><img src="assets/demo/thumbs/web-02-kilnshare.jpg" width="32%" alt="Kilnshare, kiln-load booking"></a>
+  <a href="assets/demo/web-03-salvor.png"><img src="assets/demo/thumbs/web-03-salvor.jpg" width="32%" alt="Salvor, salvage marketplace"></a>
+  <br><sub><b>Web</b> · Lockkeeper canal lock scheduling · Kilnshare pottery kiln booking · Salvor architectural salvage</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/desktop-01-offcut-macos.png"><img src="assets/demo/thumbs/desktop-01-offcut-macos.jpg" width="32%" alt="Offcut, macOS"></a>
-  <a href="assets/demo/desktop-02-etude-macos.png"><img src="assets/demo/thumbs/desktop-02-etude-macos.jpg" width="32%" alt="Etude, macOS"></a>
-  <a href="assets/demo/desktop-03-proofsheet-macos.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-macos.jpg" width="32%" alt="Proofsheet, macOS"></a>
-  <br><sub><b>Desktop · macOS 27</b> · Offcut cut-list nesting · Etude menu-bar practice timer · Proofsheet photo culling</sub>
+  <a href="assets/demo/desktop-01-offcut-macos.png"><img src="assets/demo/thumbs/desktop-01-offcut-macos.jpg" width="48%" alt="Offcut, macOS"></a>
+  <a href="assets/demo/desktop-01-offcut-windows.png"><img src="assets/demo/thumbs/desktop-01-offcut-windows.jpg" width="48%" alt="Offcut, Windows"></a>
+  <br><sub><b>Desktop</b> · Offcut, cut-list nesting for sheet goods · macOS 27 and Windows 11</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/desktop-01-offcut-windows.png"><img src="assets/demo/thumbs/desktop-01-offcut-windows.jpg" width="32%" alt="Offcut, Windows"></a>
-  <a href="assets/demo/desktop-02-etude-windows.png"><img src="assets/demo/thumbs/desktop-02-etude-windows.jpg" width="32%" alt="Etude, Windows"></a>
-  <a href="assets/demo/desktop-03-proofsheet-windows.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-windows.jpg" width="32%" alt="Proofsheet, Windows"></a>
-  <br><sub><b>Desktop · Windows 11</b> · the same three apps on WinUI 3 and Mica</sub>
+  <a href="assets/demo/desktop-02-etude-macos.png"><img src="assets/demo/thumbs/desktop-02-etude-macos.jpg" width="48%" alt="Etude, macOS"></a>
+  <a href="assets/demo/desktop-02-etude-windows.png"><img src="assets/demo/thumbs/desktop-02-etude-windows.jpg" width="48%" alt="Etude, Windows"></a>
+  <br><sub><b>Desktop</b> · Etude, menu-bar practice timer · macOS 27 and Windows 11</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="24%" alt="Birdsong, iOS 27"></a>
-  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="24%" alt="Birdsong, Android, Material 3 Expressive"></a>
-  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="24%" alt="Birdsong, iPadOS"></a>
-  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="24%" alt="Birdsong, Android tablet"></a>
-  <br><sub><b>Mobile</b> · Birdsong, bird ID by sound · iOS, Android, iPadOS, Android tablet</sub>
+  <a href="assets/demo/desktop-03-proofsheet-macos.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-macos.jpg" width="48%" alt="Proofsheet, macOS"></a>
+  <a href="assets/demo/desktop-03-proofsheet-windows.png"><img src="assets/demo/thumbs/desktop-03-proofsheet-windows.jpg" width="48%" alt="Proofsheet, Windows"></a>
+  <br><sub><b>Desktop</b> · Proofsheet, photo culling · macOS 27 and Windows 11</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="24%" alt="Coulomb, iOS 27"></a>
-  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="24%" alt="Coulomb, Android, Material 3 Expressive"></a>
-  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="24%" alt="Coulomb, iPadOS"></a>
-  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="24%" alt="Coulomb, Android tablet"></a>
-  <br><sub><b>Mobile</b> · Coulomb, EV charging · iOS, Android, iPadOS, Android tablet</sub>
+  <a href="assets/demo/mobile-01-birdsong-ios.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ios.jpg" width="30%" alt="Birdsong, iOS 27"></a>
+  <a href="assets/demo/mobile-01-birdsong-android.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android.jpg" width="30%" alt="Birdsong, Android"></a>
+  <br><sub><b>Mobile</b> · Birdsong, bird ID by sound · iPhone and Android phone</sub>
 </p>
 <p align="center">
-  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="24%" alt="Toolshed, iOS 27"></a>
-  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="24%" alt="Toolshed, Android, Material 3 Expressive"></a>
-  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="24%" alt="Toolshed, iPadOS"></a>
-  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="24%" alt="Toolshed, Android tablet"></a>
-  <br><sub><b>Mobile</b> · Toolshed, tool library · iOS, Android, iPadOS, Android tablet</sub>
+  <a href="assets/demo/mobile-01-birdsong-ipados.png"><img src="assets/demo/thumbs/mobile-01-birdsong-ipados.jpg" width="48%" alt="Birdsong, iPadOS"></a>
+  <a href="assets/demo/mobile-01-birdsong-android-tablet.png"><img src="assets/demo/thumbs/mobile-01-birdsong-android-tablet.jpg" width="48%" alt="Birdsong, Android tablet"></a>
+  <br><sub><b>Tablet</b> · Birdsong · iPad and Android tablet</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-02-coulomb-ios.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ios.jpg" width="30%" alt="Coulomb, iOS 27"></a>
+  <a href="assets/demo/mobile-02-coulomb-android.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android.jpg" width="30%" alt="Coulomb, Android"></a>
+  <br><sub><b>Mobile</b> · Coulomb, EV charging · iPhone and Android phone</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-02-coulomb-ipados.png"><img src="assets/demo/thumbs/mobile-02-coulomb-ipados.jpg" width="48%" alt="Coulomb, iPadOS"></a>
+  <a href="assets/demo/mobile-02-coulomb-android-tablet.png"><img src="assets/demo/thumbs/mobile-02-coulomb-android-tablet.jpg" width="48%" alt="Coulomb, Android tablet"></a>
+  <br><sub><b>Tablet</b> · Coulomb · iPad and Android tablet</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-03-toolshed-ios.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ios.jpg" width="30%" alt="Toolshed, iOS 27"></a>
+  <a href="assets/demo/mobile-03-toolshed-android.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android.jpg" width="30%" alt="Toolshed, Android"></a>
+  <br><sub><b>Mobile</b> · Toolshed, tool library · iPhone and Android phone</sub>
+</p>
+<p align="center">
+  <a href="assets/demo/mobile-03-toolshed-ipados.png"><img src="assets/demo/thumbs/mobile-03-toolshed-ipados.jpg" width="48%" alt="Toolshed, iPadOS"></a>
+  <a href="assets/demo/mobile-03-toolshed-android-tablet.png"><img src="assets/demo/thumbs/mobile-03-toolshed-android-tablet.jpg" width="48%" alt="Toolshed, Android tablet"></a>
+  <br><sub><b>Tablet</b> · Toolshed · iPad and Android tablet</sub>
 </p>
 
 <details>
 <summary><sub>About these demos</sub></summary>
 
-Nine fictional products, one per case, designed with the `design-engine` skill on Claude Sonnet 5.5 and rendered at 2x from HTML (sources and per-demo briefs in [`demos/`](demos/README.md)). Desktop apps ship on macOS and Windows, mobile apps on iOS, Android, iPadOS and Android tablet. Each platform variant shares only the brand layer and uses its own native chrome, navigation and type scale. Data is sample data. Icons are Lucide, Phosphor, Material Symbols and Fluent UI System Icons. Desktop demos use compact density, the rest regular or compact as recorded in each `DESIGN.md`. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome, not by eye: look at them before relying on them. Click an image for full size.
+Nine fictional products, one per case, designed with the `design-engine` skill on Claude Sonnet 5.5 and rendered at 2x from HTML (sources and per-demo briefs in [`demos/`](demos/README.md)). Desktop apps ship on macOS and Windows, mobile apps on iOS, Android, iPadOS and Android tablet. Each platform variant shares only the brand layer and uses its own native chrome, navigation and type scale. Data is sample data. Icons are Lucide, Material Symbols and Fluent UI System Icons. Desktop demos use compact density, the rest regular or compact as recorded in each `DESIGN.md`. The Windows mockups use Selawik in place of Segoe UI Variable, which isn't redistributable. Glass effects are CSS imitations. The renders were checked by scanner and by measurement in headless Chrome, not by eye: look at them before relying on them. Click an image for full size.
 
 </details>
 
