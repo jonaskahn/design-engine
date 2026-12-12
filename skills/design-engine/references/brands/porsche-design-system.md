@@ -1,5 +1,6 @@
 # Porsche Design System
 Source: https://designsystem.porsche.com/ (official web component design system)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Engineered luxury. Precise, restrained, technical — the system treats interfaces like precision instruments.
 Poor fit for: playful consumer apps, community platforms
 Palette roles: light background `#FFF`, dark background `#0E0E12`, text `#000`/`#FFF`, neutral shades `#626669`, state colors: error `#FF0223`, success `#01BA1D`, warning `#FFF500`, focus `#0178B0`

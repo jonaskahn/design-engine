@@ -1,5 +1,6 @@
 # Google (Sans Flex + Material 3 Expressive marketing)
 Source: https://design.google/library/google-sans-flex-font (official); https://m3.material.io/ (official)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Friendly, rounded, expressive type at huge scale; shape morphing and spring motion.
 Poor fit for: luxury, editorial gravitas, brutalist work
 Palette roles: four logo colors for brand moments only (commonly cited `#4285f4`, `#ea4335`, `#fbbc05`, `#34a853` — verify); product UI uses Material dynamic/tonal color, not the logo set

@@ -1,5 +1,6 @@
 # The New York Times
 Source: observed from https://www.nytimes.com (no public design system)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: The editorial baseline — serif authority, gray structure, almost no color.
 Poor fit for: SaaS, apps, playful brands
 Palette roles: background `#ffffff`, text `#121212`, secondary `#333333`, promo cream `#fffaf0`, breaking red `#d0021b` (observed)

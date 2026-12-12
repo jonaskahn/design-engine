@@ -1,5 +1,6 @@
 # Twilio Paste
 Source: https://paste.twilio.design (official; tokens in `@twilio-paste/design-tokens`)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Accessibility-first developer product UI. Tokens only — Paste primitives refuse raw hex, font sizes, or pixel values.
 Poor fit for: expressive marketing, luxury, editorial
 Palette roles: primary `#006dfa`, text `#121c2d`, text tiers `color-text` / `-weak` / `-weaker` / `-weakest` (official names, observed values); marketing site differs: navy `#000d25` text, crimson `#db132a` CTA

@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.7.0 — icons that earn their place, current trends, markets, and a memory of your taste
+
+Through 2.6.0 icons had only scattered rules, the built-in catalogs could age without notice, every product was designed as if for one global audience, and nothing a run learned survived it. 2.7.0 adds an icon system with a confirmation step, a filtered trend check, target markets, and a user store at `~/.design-engine`.
+
+**Added**
+- **`iconography.md`**: when an icon earns its place (convention, recognition at speed, status, scanning, space), the platform sets (SF Symbols, Material Symbols, Fluent, Adwaita symbolic, Breeze) and one web set per direction bundle matched to its type and shape, sizes from the type ramp, icon-only rules, selected states by fill, icon motion as feedback only, RTL mirroring, custom glyphs only on request, and the **Icon Plan**: every optional placement shown as one table in the pilot's confirmation question (no extra turn), new placements in `fix-part`'s scope question, platform-required and locked icons never asked, unattended runs build with approved icons only.
+- **`trends.md`**: when research runs (no style given; or a named style, to find its current form without replacing it; never on a confirmed library), source tiers (standards, shipped products, trend articles as warnings only), a five-step filter against the slop waves, two independent sources per finding, a budget of about 5 searches and 3 fetches, and a dated December 2026 snapshot.
+- **`markets.md`** and starter notes **`markets/ja-jp.md`, `zh-cn.md`, `ko-kr.md`, `de-de.md`, `en-gb.md`**: the target market is read from signals about the product, never from the user's location; US English is the global default. A **Market** line on the brief stub (script, direction, density range, color meanings, sign-in and payment, legal floor) feeds the bundles, copy, icons, and the accessibility target. Other markets are researched when needed and saved to the user store.
+- **`user-store.md`**: `~/.design-engine` (or `$DESIGN_ENGINE_HOME`) with `memory.md` (habits by scope: always, by app type, by market, by situation, never, open), `index.md`, and entries for styles, trends, markets, icon sets, and saved references, each with the same front matter (`kind`, `app_types`, `tags`, `market`, `status`, `verified_as_of`, `sources`). Read after project detection, only matching entries opened. Writes are automatic and listed at the end of each response with an undo line. Memory sets the Recommended option among those the precedence allows and never lifts a floor or a Hard rule.
+- **Rules:** floor `UX-F4` (every control has an accessible name), Hard `UX-H13` (navigation keeps the labels its platform expects), Hard tell 8 (mixed icon sets), Soft tells `icon-reflex` (Lucide by reflex) and **cultural costume** (national symbols, festival motifs, or faux-script type as decoration).
+- **Scanner:** floor `icon-no-name` (web, Compose, Flutter), hard `icon-only-nav` (web bottom nav, Compose, SwiftUI, Flutter) and `mixed-icon-sets` (project-level, web imports and class prefixes), soft `icon-reflex` (reads DESIGN.md's `Icon set:` line) and `rtl-physical` (on when DESIGN.md's `Text direction:` names rtl).
+- **Slop gate tests 14–15** (icons, market); review agents check icon sets, icon-only controls, the Icon Plan, cultural costume, and the Market line.
+- **Evals:** icon and RTL fixtures; prompts 16–19 (an all-day editor toolbar, an Osaka delivery app, a German checkout, a run with a seeded user store); score fields for icons, market, trends, and case 19.
+
+**Changed**
+- `SKILL.md`: Step 0 reads the user store and settles the target market; step 4 adds the Market line and the trend check; step 5 bundles carry an icon set on the web; step 10 shows the Icon Plan with the pilot; step 11 saves to the user store. The accessibility floor names `UX-F4` and a market's legal floor. The description stays under 1,024 characters (1,019).
+- `direction.md`: icon set is a bundle slot on the web; icon placement and the market are not bundle axes; the market can narrow the density range; the pre-check covers trend rejections, cultural costume, color meanings, and icon reflex.
+- `anti-slop.md`: Market line on the stub and brief; trend findings join the Rejected line; plan check step 8 (icons and market).
+- **Brand files:** all 45 carry a `Verified as of:` line (`never — stored snapshot, last edited <date>`), and `design-references.md` gains a staleness rule that runs the lock-in refresh whenever web tools are available.
+- **Clone mode** saves references to `~/.design-engine/references/`, outside the skill folder, so updates never erase them. References saved in `references/brands/` by earlier versions still load.
+- `design-md-template.md`: Overview's second line holds `Market:`, `Icon set:`, and `Text direction:`, which the scanner reads. `library-templates.md` adds the `iconography.md` template with the confirmed Icon Plan.
+- `design-library.md`, `shared-intake.md`, `modes/fix-part.md`, `component-checklist.md`, `output-contract.md`, `motion.md`, `ux-principles.md`, `review-agents.md`, `slop-gate.md` follow the new rules.
+
+**Evals:** `check.mjs` expects floor 13 (was 9: four `icon-no-name`), hard 27 (was 22: four `icon-only-nav`, one `mixed-icon-sets`), soft 35 (was 31: one `icon-reflex`, three `rtl-physical`).
+
 ## 2.6.0 — usable, not just distinctive
 
 Through 2.5.1 the skill made designs specific, but nothing checked that they were self-evident, scannable, and forgiving. 2.6.0 adds a UX layer distilled from the classic usability canon (Krug, Nielsen/NN/g, Norman, Shneiderman, Tognazzini, Laws of UX, *About Face*, Refactoring UI, Wroblewski, Redish, Saffer, Brignull, Walter), splits the single fresh-eyes review into three isolated reviewers, and widens the scanner to the Hard tells it could not see.

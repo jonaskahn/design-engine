@@ -1,5 +1,6 @@
 # Aesop
 Source: observed from https://www.aesop.com
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Quiet-luxury apothecary — graphite and cream, literary copy, no saturated color.
 Poor fit for: mass retail, tech, high-urgency conversion
 Palette roles: graphite `#333333` with cream text `#fffef2` on the homepage; inverse cream canvas `#fffef2` with graphite ink elsewhere (observed)

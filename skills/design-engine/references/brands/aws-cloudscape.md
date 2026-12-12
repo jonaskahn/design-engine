@@ -1,5 +1,6 @@
 # AWS Cloudscape
 Source: https://cloudscape.design/foundation/visual-foundation/design-tokens/ (official; tokens in `@cloudscape-design/design-tokens`)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Console-grade enterprise density. White and grayscale surfaces; color is kept for calls to action and status. Built to carry hundreds of AWS service consoles.
 Poor fit for: consumer marketing, lifestyle ecommerce, personal sites, anything that sells emotion
 Palette roles: background `#ffffff`, text `#0f141a`, link/primary `#0972d3`, panel `#f9f9fa`-range grays; every color token ships a `{light, dark}` pair (observed values, official token structure)

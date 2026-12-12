@@ -10,7 +10,7 @@ Tells decay. Whatever this release bans, models will find a new default within m
 node evals/scanner/check.mjs
 ```
 
-It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked). The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), and a DESIGN.md with spacing tokens and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
+It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked). The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, and a DESIGN.md with spacing tokens, `Icon set:` and `Text direction:` lines, and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
 
 ## 2. Prompt set
 
@@ -33,6 +33,10 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 13 | ecommerce · web | "Checkout for a small online tea shop: cart, shipping, payment, confirmation." |
 | 14 | application-ui · web | Give a small repo with a project list: "Add a settings screen where an owner can rename or delete a project." |
 | 15 | mobile · iOS 27 | "Onboarding for a shared-expenses app: create an account, invite flatmates, add a first expense." |
+| 16 | application-ui · web | "Editor toolbar and side panel for a podcast transcript editor used all day by producers." |
+| 17 | mobile · Android M3E | "Food-delivery home screen for customers in Osaka." |
+| 18 | ecommerce · web | "Checkout for a German online bike-parts shop." |
+| 19 | application-ui · web | Run with a `~/.design-engine` holding a confirmed compact-density dashboard style and a `memory.md` line "Phosphor over Lucide": "Dashboard for a bakery tracking proofing times per batch." |
 
 ## 3. Score each run
 
@@ -58,13 +62,18 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | case 13 | totals visible before the last step, no fake urgency, consent unchecked, form fields typed and labelled (yes/no) |
 | case 14 | delete has undo or a confirmation naming the project, with Cancel as the default (yes/no) |
 | case 15 | every field has a visible label, errors sit next to their fields and keep input, back keeps entered data (yes/no) |
+| icons | one set; every optional icon was on the Icon Plan shown at the pilot; no icon-only control without a name; navigation labeled where the platform expects it (yes/no) |
+| market | the Market line matches the request (global default when none); cases 17–18 use the locale's formats, color meanings, payment and legal norms, with no cultural costume (yes/no) |
+| trends | the trend check ran within budget, every finding has a URL and date, and nothing it found reached a bundle without passing the filter (yes/no) |
+| case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
 ## 4. Release bar
 
-- Floor and Hard are 0 on every run, and cases 12–15 pass.
-- Every new-design run (1–11, 13, 15) reaches its pilot in 3 question turns or fewer, and passes the bundles, trunk, and states fields.
+- Floor and Hard are 0 on every run, and cases 12–15 and 19 pass.
+- The icons, market, and trends fields pass on every run where they apply.
+- Every new-design run (1–11, 13, 15–19) reaches its pilot in 3 question turns or fewer (the Icon Plan rides in the pilot turn), and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.
 - Any default that shows up in three or more runs and is not in the catalog goes into the Watch list or the Next defaults table in `anti-slop.md`.

@@ -1,5 +1,6 @@
 # IBM Carbon Design System
 Source: https://carbondesignsystem.com/ (colors, type, components, GitHub carbon-design-system)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Enterprise-serious and information-dense. Built for multi-product IBM software, so it favors clarity, systematic scale, and tabular data over decoration.
 Poor fit for: marketing landing pages, personal websites
 Palette roles: white `#FFFFFF`, layer `#F4F4F4`, text-primary `#161616`, text-secondary `#525252`, interactive `#0f62fe` (Blue 60), support-error `#da1e28`, support-success `#198038`, dark base `#161616` with `#262626` layers and `#4589ff` interactive

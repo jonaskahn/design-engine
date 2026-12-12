@@ -1,5 +1,6 @@
 # KDE Breeze / Kirigami (Plasma 6, Qt 6)
 Source: https://develop.kde.org/hig/ , https://develop.kde.org/docs/getting-started/kirigami/ , https://api.kde.org/kirigami-platform-units.html
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Platform profile: `platforms/kde-kirigami.md` — for native KDE it takes precedence over this file.
 Verify at lock-in: Plasma version (6.8 current) and whether the Union style engine (opt-in since 6.7) is targeted.
 Character: Practical, configurable, and convergent. Respects the user's color scheme and font; menus and toolbars for power users; Kirigami pages that become columns on wide windows.

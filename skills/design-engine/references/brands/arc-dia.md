@@ -1,5 +1,6 @@
 # Arc / Dia (The Browser Company)
 Source: https://arc.net/ , https://diabrowser.com/ (observable brand/product design)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Verify at lock-in: Arc is in maintenance and Dia is the successor browser from The Browser Company — confirm current status and which to reference.
 Character: Playful, personal, and colorful. Expresses browser UI as something warm and customized rather than utilitarian.
 Poor fit for: enterprise admin, government

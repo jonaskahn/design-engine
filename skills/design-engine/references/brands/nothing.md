@@ -1,5 +1,6 @@
 # Nothing (Nothing OS / Nothing Technology)
 Source: https://nothing.tech/ , https://nothing.tech/pages/os (observable product/marketing)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Stark monochrome with a single warm accent, dot-matrix texture, and industrial restraint. Deliberately unlike typical consumer tech.
 Poor fit for: enterprise dashboards, content-heavy docs
 Palette roles: black `#000000`, off-white `#F5F5F5`, pure white `#FFFFFF`, accent warm red/orange, transparent/dot-texture neutrals

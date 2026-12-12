@@ -4,7 +4,7 @@ Use when the user asks to make something "look like" an existing page, app, or s
 
 ## 1. Check the library first
 
-Match the source against `design-references.md` (built-in references and any saved under "Saved references"). If one matches, say so and use it through the normal lock-in procedure; skip extraction unless the user wants a fresh read.
+Match the source against `design-references.md` (built-in references) and the user store's saved references (`~/.design-engine/index.md`, kind `reference`). If one matches, say so and use it through the normal lock-in procedure; skip extraction unless the user wants a fresh read.
 
 ## 2. Extract
 
@@ -42,18 +42,20 @@ Present the analysis before building:
 - **Confidence:** extracted vs estimated per group;
 - **Substitutions:** open fonts replacing proprietary ones, placeholders replacing logos, copy, and imagery.
 
-Then ask the save question (section 5) in one line and, without waiting for the answer, continue with the user's actual goal (build-new or fix-part) using the extracted system as the chosen reference. A locked existing design still outranks it. When the goal is a new design for the user's own project, the pilot (`design-library.md` §4) shows the extracted system on the user's content, and confirming it writes the project's library. That is separate from saving a reference into the skill.
+Then ask the save question (section 5) in one line and, without waiting for the answer, continue with the user's actual goal (build-new or fix-part) using the extracted system as the chosen reference. A locked existing design still outranks it. When the goal is a new design for the user's own project, the pilot (`design-library.md` §4) shows the extracted system on the user's content, and confirming it writes the project's library. That is separate from saving a reference into the user store.
 
-## 5. Offer to save it to the skill
+## 5. Offer to save it to the user store
 
-When the source is not already in the library, ask (once, non-blocking, recommended answer: yes; skip when unattended): "Save this as a reference design `<slug>` in design-engine so it can be offered next time?"
+When the source is not already a built-in or saved reference, ask (once, non-blocking, recommended answer: yes; skip when unattended): "Save this as a reference design `<slug>` so it can be offered next time?"
 
 If the user agrees:
-1. Write `references/brands/<slug>.md` in the same format as the other brand files (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap filled from the report above), plus a `Provenance:` line — source URL or image name, extraction date, method (computed styles / screenshot quantization), confidence.
-2. Add a row for it under "Saved references" in `design-references.md`, with the cores it fits.
-3. If the skill folder is read-only or not available here, give the user the file content and the index row to add themselves, and say so plainly.
+1. Write `~/.design-engine/references/<slug>.md` (`user-store.md`) in the same format as the brand files (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap filled from the report above), with `kind: reference` front matter and a `Provenance:` line — source URL or image name, extraction date, method (computed styles / screenshot quantization), confidence.
+2. Add its row to `~/.design-engine/index.md` with the cores it fits as `app_types`.
+3. List the write at the end of the response (`user-store.md` §5). If the home folder is not writable here, give the user the file content and the index row, and say so plainly.
 
-Never save logos, brand names as the reference's visual identity, proprietary font files, copy, or imagery into the skill.
+The store lives outside the skill folder, so a reinstall or update never erases it. References saved inside `references/brands/` by 2.6.x and earlier still load; move them to the store when convenient.
+
+Never save logos, brand names as the reference's visual identity, proprietary font files, copy, or imagery into the store.
 
 ## Legal and ethical boundaries (general guidance, not legal advice)
 

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const scanner = join(here, '..', '..', 'skills', 'design-engine', 'scripts', 'slop-scan.mjs');
-const expected = { floor: 9, hard: 22, soft: 31, calibrating: 5, waived: 9, stacked: 3 };
+const expected = { floor: 13, hard: 27, soft: 35, calibrating: 5, waived: 9, stacked: 3 };
 
 let out;
 try {

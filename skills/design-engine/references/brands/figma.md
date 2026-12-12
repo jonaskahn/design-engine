@@ -1,5 +1,6 @@
 # Figma
 Source: https://www.figma.com/ (observable brand/product design; Design System for marketing)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Confident creative-tool energy. Colorful and expressive in marketing, precise and compact in the product canvas.
 Poor fit for: regulated government, understated luxury
 Palette roles: canvas `#FFFFFF`, dark canvas `#1E1E1E`, text `#0D0D0D`/`#FFFFFF`, blue `#0D99FF`, purple `#9747FF`, red `#F24822`, green `#14AE5C`, orange `#FFCD29`

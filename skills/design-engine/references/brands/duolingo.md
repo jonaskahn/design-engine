@@ -1,5 +1,6 @@
 # Duolingo
 Source: https://design.duolingo.com (official brand portal)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Gamified, character-led, loud and friendly. "When in doubt, lean in to green."
 Poor fit for: finance, healthcare, legal, luxury
 Palette roles: primary Feather Green `#58cc02`, secondary Mask Green `#89e219`, text Eel `#4b4b4b` (never pure black), background Snow `#ffffff`, surface Polar `#f7f7f7`, border Swan `#e5e5e5`, link Macaw `#1cb0f6`, error Cardinal `#ff4b4b`, highlight Bee `#ffc800`, button lip `#58a700` (official names; values widely reproduced)

@@ -1,5 +1,6 @@
 # Atlassian Design System
 Source: https://atlassian.design/ (foundations: color, typography, spacing, components)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Productive and confident, tuned for dense multi-product work tools like Jira and Confluence. Approachable without being playful.
 Poor fit for: luxury branding, editorial magazines
 Palette roles: surface `#FFFFFF`, surface-sunken `#F7F8F9`, text `#172B4D`, text-subtle `#626F86`, selected/blue `#0C66E4`, text-success `#216E4E`, text-danger `#AE2E24`, dark `#1D2125`

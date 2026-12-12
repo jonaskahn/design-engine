@@ -1,5 +1,6 @@
 # Teenage Engineering
 Source: https://teenage.engineering/ (observable product/site design)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Playful industrial. Bright blocks of color, hardware-like controls, naive typography, zero corporate polish.
 Poor fit for: enterprise SaaS, government, fintech
 Palette roles: white/off-white base, black, and a set of saturated accents (orange, green, blue, yellow, red) used as physical-looking blocks; no gradients

@@ -18,7 +18,7 @@ docs/designs/
 ├── elevation.md               Elevation & Depth (optional, see below)
 ├── shapes.md                  Shapes (optional, see below)
 ├── motion.md                  Motion: vocabulary, per-screen profiles, signature moment
-├── iconography.md             icons and imagery (optional)
+├── iconography.md             icon set, sizes, the confirmed Icon Plan, imagery (optional)
 ├── components/<name>.md       one per component
 ├── screens/<name>.md          one per screen or page
 └── previews/<screen>.html     pilot and design-only previews; screenshots beside them
@@ -42,10 +42,11 @@ Report the result in a short inventory before anything else. This is a statement
 
 ```text
 Design library — docs/designs/ · confirmed 2026-11-02
-Language: in the spirit of Linear · theme: light + dark · targets: web
+Language: in the spirit of Linear · theme: light + dark · targets: web · market: de-DE · icons: Phosphor regular
 Foundations: palette ✓ · type ✓ · layout ✓ · motion ✓ · shapes inline
 Components (12): button ✓ · text-field ✓ · data-table ✓ … · code only: toast, date-picker
 Screens (5): orders verified · order-detail built · settings planned · billing planned · onboarding planned
+User store — ~/.design-engine · memory 14 lines · 2 entries match (styles/harbour-signal, markets/de-de)
 ```
 
 Mark each item *documented* (✓), *code only*, or *missing*. With no DESIGN.md, no library, and no design in code, say "No existing design" in one line and continue.
@@ -105,11 +106,12 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 1. the pilot itself: files written, plus screenshots when tools allow (light and dark, compact and expanded);
 2. a 3–5 line direction summary with origin tags (`output-contract.md` §1), then the brief (`anti-slop.md` → The design brief);
 3. the slop gate's score line (`slop-gate.md` §3), with the review agents' findings that were fixed and any still open (`review-agents.md`);
-4. one confirmation question that says what confirming does. For example: "Confirm this direction? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change), and a different direction.
+4. the Icon Plan: every optional icon the pilot uses or considered, one row each, with the already-approved ones stated in one line (`iconography.md` §9);
+5. one confirmation question that says what confirming does, and covers the Icon Plan too. For example: "Confirm this direction and the icon plan? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change, including icon rows by number), and a different direction.
 
 **Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to the direction pick (`SKILL.md` step 5, `direction.md` → Returning here) with the decisions that still stand; the rejected bundle is not offered again.
 
-**Confirm** → write the library (§5), then give the handoff (`output-contract.md`), then continue the build when one was asked for.
+**Confirm** → write the library (§5) and the user store (`user-store.md` §5), then give the handoff (`output-contract.md`), then continue the build when one was asked for.
 
 **Unattended:** build no pilot while a decision is open; deliver the open decisions per `SKILL.md` → Questions and stop. When every slot is already settled, build the pilot, write only the pilot and a `draft` DESIGN.md, and stop at the confirmation question. The library is written only on the user's confirmation.
 
@@ -122,7 +124,7 @@ Before confirmation, the only writes are the pilot's own files (code or previews
 | moment | write |
 |---|---|
 | pilot built (new design) | DESIGN.md with status `draft` only, its Anti-slop ledger holding the brief, and its Overview naming the picked direction bundle. When two bundles were picked, the draft names both and holds no tokens until the pilot pick; each pilot's own files hold its values |
-| pilot confirmed | DESIGN.md (status `draft` → `confirmed <date>`), every foundation file with content, one component file per component in the pilot, one screen file per pilot screen, and the remaining screens from the direction's experience structure as `planned` rows in the Screens index (no file until they are designed) |
+| pilot confirmed | DESIGN.md (status `draft` → `confirmed <date>`, with its `Icon set:` and `Market:` lines), every foundation file with content (`iconography.md` holds the confirmed Icon Plan when it runs past ~10 lines), one component file per component in the pilot, one screen file per pilot screen, and the remaining screens from the direction's experience structure as `planned` rows in the Screens index (no file until they are designed) |
 | first write into a code-only design (backfill) | DESIGN.md built from the locked inventory with `file:line` sources, the foundation files, and only the components and screens this run touches. Everything else in code is listed in the indexes as `code only`, with no file. The library grows with each task. |
 | build or fix on a confirmed library | the files of every component and screen built or touched; new component files; new token keys in DESIGN.md marked `# added`; index rows updated |
 | design-only run on a confirmed library | nothing on disk. The handoff's DESIGN.md block and the changed library files go in the response, with one line offering to save them. |

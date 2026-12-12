@@ -21,6 +21,8 @@ Summarize the decisions in compact bullets under whichever labels are relevant:
 - Constraints: preserved elements, assets, placeholders, privacy treatment, accessibility target when set, and the defaults applied
 - Signature: the brief's signature in one line, and the rejected defaults (`anti-slop.md` → The design brief)
 - Usability: top tasks, posture, and the skeleton conventions kept (`ux-principles.md` §5)
+- Market: the Market line, with its origin tag and the note it came from (`markets.md` §2)
+- Icons: the set, and the Icon Plan's confirmed rows in one line (`iconography.md` §9)
 
 Tag each decision's origin inline — `[user]`, `[locked: source]`, `[reference: name]`, or `[default]` — so the reader can see what was chosen versus inferred. When a reference design is used, add one line naming it; its verification status belongs in Build Notes.
 
@@ -35,8 +37,8 @@ Include, in a natural order:
 1. **Task and context** — what to design, for whom, why, and the primary action or workflow.
 2. **Required content or functionality** — real sections, content, data, tasks, and states; retain labeled placeholders where facts or assets are missing; copy per `copy.md` (draft copy marked, facts never drafted).
 3. **Structure and hierarchy** — composition, narrative order, information architecture, navigation, and emphasis, with the signature element and where it sits.
-4. **Visual system** — palette, theme strategy (both light and dark token sets when both ship), typography, imagery, spacing, controls, cards, and other treatments. Give exact values when locked or referenced.
-5. **Responsive and accessible behavior** — the Baselines from SKILL.md, plus device priority and adaptations, the accessibility conformance target when set, text direction and expansion tolerance when localization is in scope.
+4. **Visual system** — palette, theme strategy (both light and dark token sets when both ship), typography, the icon set with its sizes and the confirmed Icon Plan, imagery, spacing, controls, cards, and other treatments. Give exact values when locked or referenced.
+5. **Responsive and accessible behavior** — the Baselines from SKILL.md, plus device priority and adaptations, the accessibility conformance target when set (a market's legal floor included), text direction and expansion tolerance when localization is in scope, and the market's formats for dates, numbers, currency, names, and addresses.
 6. **Interaction and motion** — feedback timing, undo and confirmation, error and empty states, forms (`forms.md`), filtering, details, or task-specific behavior; then the Motion Map from `motion.md`: each screen's motion profile, its moments with pattern, native source or token, and the reduced-motion replacement.
 7. **Constraints and preservation** — brand rules, existing content or functionality, technical constraints, privacy-safe placeholders, and prohibited invention.
 8. **Acceptance criteria** — observable qualities that indicate the result satisfies the selected direction, including the trunk test and the top tasks completed without explanation.
@@ -83,7 +85,9 @@ Only practical consequences useful outside the final prompt:
 - platform profile defaults overridden, and what each override costs;
 - framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`, including transitions the framework can only imitate;
 - motion risks: custom transitions that replace a native one and what they cost, known platform transition bugs to test on a device, and a signature moment if one was chosen;
-- verification plan or results: which checklist rows and verification steps ran, and what needs a device or person.
+- verification plan or results: which checklist rows and verification steps ran, and what needs a device or person;
+- trend findings used, with URL and date, or "trend snapshot from <date>, not refreshed" (`trends.md` §2); market note used, researched, or "market research not run" (`markets.md` §4);
+- last: the user-store writes of this run, with the undo line (`user-store.md` §5), or nothing when there were none.
 
 Do not repeat the selected direction or restate the full prompt. If no extra note is useful, write `No additional build notes.`
 

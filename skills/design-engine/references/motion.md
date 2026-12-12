@@ -96,6 +96,7 @@ Use the platform's switch (below) or the framework's binding to it. Never make r
 - **Direction from cause.** Enter from the anchor, the tapped item, or the edge the gesture came from. Decelerate on the way in and accelerate on the way out.
 - **Choreography.** The acted-on element leads, and the rest follows within about one beat (≈ 50 ms). Stagger rarely: at most the first ~5 items, ≤ 30 ms apart, ≤ 200 ms in total.
 - **Cheap to render.** On the web, animate only `transform` and `opacity` (and `filter` on small elements), and keep layout shift at zero. On native platforms, avoid effects that force offscreen rendering every frame. Hold 60 fps, or 120 fps where the display offers it.
+- **Icons move only as feedback** for the action that touched them, never at rest or on every hover (`iconography.md` §6).
 - **Grounded signature.** The single signature moment, if any, comes from the subject's own world named in the grounding step: how its objects actually move, settle, or stack.
 
 ## 5. Native motion map

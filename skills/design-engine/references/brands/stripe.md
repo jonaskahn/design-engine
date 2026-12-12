@@ -1,5 +1,6 @@
 # Stripe
 Source: https://stripe.com/ (observable marketing/product design; docs at https://docs.stripe.com/)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Precise and trustworthy fintech polish. Dense information delivered with confidence, restraint, and meticulous craft.
 Poor fit for: playful consumer brands, government
 Palette roles: surface `#FFFFFF`, ink `#0A2540`, muted `#425466`, accent blurple `#635BFF`, cyan `#00D4FF`, green `#00D924`, light section `#F6F9FC`

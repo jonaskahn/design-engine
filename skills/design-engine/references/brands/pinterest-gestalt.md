@@ -1,5 +1,6 @@
 # Pinterest Gestalt
 Source: https://gestalt.pinterest.systems (official)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Image-first discovery. Warm grays, one saturated red, masonry flow.
 Poor fit for: data dashboards, text-heavy docs, B2B tooling
 Palette roles: primary `#e60023`, ink `#211922`, muted `#62625b`, secondary button "sand" `#e5e5e0`, background `#ffffff` (observed); official 12-color categorical data-viz palette (e.g. `#003c96`, `#11a69c`, `#924af7`, `#d17711`)

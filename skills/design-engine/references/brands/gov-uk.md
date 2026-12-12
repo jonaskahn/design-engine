@@ -1,5 +1,6 @@
 # GOV.UK Design System
 Source: https://design-system.service.gov.uk/ (styles: colour, typography, layout, components)
+Verified as of: never — stored snapshot, last edited 2026-10-06; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Clear, plain, and inclusive. Optimized for task completion by the widest possible public audience, not for brand expression.
 Poor fit for: luxury/consumer brand sites
 Palette roles: canvas `#FFFFFF`, secondary canvas `#F3F2F1`, text `#0B0C0C`, muted text `#505A5F`, focus yellow `#FFDD00`, link blue `#1D70B8`, success green `#00703C`, error red `#D4351C`, dark blue `#0B0C0C` banner

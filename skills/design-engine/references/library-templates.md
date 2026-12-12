@@ -92,6 +92,31 @@ Archetype: <web layout archetype from `layouts/`, when one was chosen>
 
 Write each one only when its detail runs past ~10 lines; otherwise it stays in DESIGN.md prose (`Details: inline`). Shape: header, a one-line principle, then a table of token → where it applies. Iconography names the icon set, its license, sizes, stroke or fill style, and the imagery rules.
 
+`iconography.md` follows `iconography.md` in the skill:
+
+```markdown
+---
+name: iconography
+---
+
+# Iconography
+
+Set: <name, style, license> — <why it fits the type and shape, or "platform set">
+Sizes: <icon size ↔ text size pairs from the type ramp>
+Stroke / fill: <stroke per size; filled variant for selected states>
+Mirroring: <RTL rules, when RTL is in scope>
+
+## Icon Plan (confirmed <date>)
+| # | where | icon | why | label |
+|---|---|---|---|---|
+
+Already approved: <platform-required glyphs and locked placements, one line>
+Custom glyphs: <file, grid, and who asked for it; or none>
+
+## Imagery
+<imagery rules>
+```
+
 ### motion.md (the project's, not the skill's)
 
 ```markdown

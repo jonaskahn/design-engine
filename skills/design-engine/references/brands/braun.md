@@ -1,5 +1,6 @@
 # Braun (Dieter Rams design principles)
 Source: https://www.braun.com/ , and Dieter Rams "Ten Principles for Good Design" (attributed via official Braun/Vitsoe/Rams foundation sources)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Verify at lock-in: treat as a philosophy reference more than a token set; the brand site is regularly updated.
 Character: "Weniger, aber besser" — less, but better. Unobtrusive, honest, useful, and long-lived. A strong antidote to decorative AI defaults.
 Poor fit for: playful/social products, expressive campaigns

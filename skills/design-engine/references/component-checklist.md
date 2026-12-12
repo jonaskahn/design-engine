@@ -16,7 +16,9 @@ Run for every component designed, built, or touched. A row that does not apply i
 - **Text:** survives 200% text scale / Dynamic Type accessibility sizes / Android font scale without clipping or overlap; long and localized strings (≈ 35% longer) wrap or truncate deliberately.
 - **Themes:** light, dark, high/increased contrast; on Apple 27 also Reduce Transparency and the glass slider extremes.
 - **Motion:** inherits the platform's native motion where the component has one; custom motion uses DESIGN.md or platform motion tokens; can be interrupted mid-animation; enter and exit are both defined (exit faster); no overshoot on opacity or color; a reduced-motion replacement that keeps the state change visible (`motion.md` §3).
-- **Direction:** mirrors correctly in RTL when localization is in scope.
+- **Icons:** from the project's one set at a size from its ramp; every optional icon is on the confirmed Icon Plan; an icon-only control has an accessible name and a tooltip on pointer platforms (`UX-F4`); a selected state changes fill or glyph, not only color (`iconography.md`).
+- **Direction:** mirrors correctly in RTL when localization is in scope, directional icons included and media icons not.
+- **Market:** dates, numbers, currency, names, and addresses follow the Market line's locale (`markets.md`).
 - **Semantics:** correct role, accessible name, state exposed to assistive tech (ARIA on web; accessibility traits/labels natively).
 - **Keyboard:** reachable, operable, visible focus, logical order.
 - **Slop:** no Hard tell (a border on all four sides or none, no emoji icon, no invented proof); every soft tell it uses is in the ledger's Deliberate exceptions; it follows the ledger's rejected defaults. The scanner (`slop-gate.md` §1) passes on its file.

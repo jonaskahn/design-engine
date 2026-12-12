@@ -16,6 +16,8 @@
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
+//   - the icon set named on DESIGN.md's `Icon set:` line is a recorded choice (no `icon-reflex`)
+//   - `Text direction:` naming rtl in DESIGN.md turns on `rtl-physical`
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
@@ -356,6 +358,8 @@ const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.less']);
 const STYLE_IN_MARKUP = new Set(['.html', '.htm', '.vue', '.svelte', '.astro']);
 
 const lineAt = (text, idx) => text.slice(0, idx).split('\n').length - 1;
+// lines from i up to n lines, stopping before the next line that opens the same construct
+const windowAt = (lines, i, n, opener) => { const out = [lines[i]]; for (let j = i + 1; j < Math.min(lines.length, i + n); j++) { if (opener.test(lines[j])) break; out.push(lines[j]); } return out.join('\n'); };
 
 // [{ selector, body, line }] from stylesheets and <style> blocks; never from JS/TS (braces everywhere)
 function cssBlocks(text, ext) {
@@ -449,7 +453,92 @@ const FILE_RULES = [
       });
       return found.size >= 3 ? [{ line: first, match: [...found].join(', ') }] : [];
     },
-  },  {
+  },
+  {
+    id: 'icon-no-name', tier: 'floor', scope: 'all',
+    hint: 'An icon-only control with no accessible name (UX-F4). Add aria-label or visually hidden text (web), contentDescription (Compose), tooltip or semanticLabel (Flutter), plus a tooltip on pointer platforms. See references/iconography.md §4.',
+    test: (lines, ext) => {
+      const out = [];
+      const text = lines.join('\n');
+      if (WEB.has(ext)) {
+        for (const m of text.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+          const [, tag, attrs, inner] = m;
+          if (/\b(?:aria-label|aria-labelledby|title)\s*=|[:[](?:attr\.)?aria-label\]?\s*=|\{\s*\.\.\./i.test(attrs)) continue;
+          if (!/<svg\b|<i\b|<[A-Z][\w.]*\b[^>]*\/>|<img\b/.test(inner)) continue;
+          if (/<img\b[^>]*\balt\s*=\s*["'][^"']+["']/.test(inner)) continue;
+          const rest = inner.replace(/<svg\b[\s\S]*?<\/svg>/g, ' ').replace(/<i\b[^>]*>[\s\S]*?<\/i>/g, ' ').replace(/<[^>]+>/g, ' ');
+          if (/[\p{L}\p{N}{]/u.test(rest)) continue;
+          out.push({ line: lineAt(text, m.index), match: `<${tag}> icon only, no accessible name` });
+        }
+      } else if (ext === '.kt' || ext === '.kts') {
+        lines.forEach((l, i) => {
+          if (!/\bIconButton\s*\(/.test(l)) return;
+          const win = windowAt(lines, i, 8, /\bIconButton\s*\(/);
+          if (/contentDescription\s*=\s*null/.test(win)) out.push({ line: i, match: 'IconButton with contentDescription = null' });
+        });
+      } else if (ext === '.dart') {
+        lines.forEach((l, i) => {
+          if (!/\bIconButton\s*\(/.test(l)) return;
+          const win = windowAt(lines, i, 10, /\bIconButton\s*\(/);
+          if (!/\btooltip\s*:|\bsemanticLabel\s*:/.test(win) && !/\bSemantics\s*\(/.test(lines.slice(Math.max(0, i - 3), i).join('\n'))) out.push({ line: i, match: 'IconButton without tooltip or semanticLabel' });
+        });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'icon-only-nav', tier: 'hard', scope: 'all',
+    hint: 'Navigation without the labels its platform expects (UX-H13): tab bars, navigation bars, and mobile bottom navigation always show labels. See references/iconography.md §4.',
+    test: (lines, ext) => {
+      const out = [];
+      const text = lines.join('\n');
+      if (WEB.has(ext)) {
+        for (const m of text.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/g)) {
+          if (!/bottom|tab-?bar|mobile-nav|bottom-nav/i.test(m[1])) continue;
+          const items = [...m[2].matchAll(/<(a|button)\b[^>]*>([\s\S]*?)<\/\1>/g)];
+          const iconOnly = items.filter((it) => !/[\p{L}\p{N}{]/u.test(it[2].replace(/<svg\b[\s\S]*?<\/svg>/g, ' ').replace(/<i\b[^>]*>[\s\S]*?<\/i>/g, ' ').replace(/<[^>]+>/g, ' ')));
+          if (items.length >= 3 && iconOnly.length === items.length) out.push({ line: lineAt(text, m.index), match: `${items.length} icon-only items in bottom navigation` });
+        }
+      } else if (ext === '.kt' || ext === '.kts') {
+        lines.forEach((l, i) => {
+          if (!/\bNavigationBarItem\s*\(/.test(l)) return;
+          const win = windowAt(lines, i, 10, /\bNavigationBarItem\s*\(/);
+          if (!/\blabel\s*=/.test(win) || /alwaysShowLabel\s*=\s*false/.test(win)) out.push({ line: i, match: 'NavigationBarItem without a shown label' });
+        });
+      } else if (ext === '.swift') {
+        lines.forEach((l, i) => {
+          if (!/\.tabItem\s*\{/.test(l)) return;
+          const win = windowAt(lines, i, 4, /\.tabItem\s*\{/);
+          if (/\bImage\s*\(/.test(win) && !/\b(?:Text|Label)\s*\(/.test(win)) out.push({ line: i, match: '.tabItem with an image and no label' });
+        });
+      } else if (ext === '.dart') {
+        lines.forEach((l, i) => {
+          if (/show(?:Selected|Unselected)Labels\s*:\s*false|NavigationDestinationLabelBehavior\.alwaysHide/.test(l)) out.push({ line: i, match: l.trim().slice(0, 60) });
+        });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'rtl-physical', tier: 'soft', scope: 'web',
+    hint: 'RTL is in scope (DESIGN.md Text direction) but layout uses physical left/right. Use logical properties: margin-inline-start, padding-inline-end, inset-inline-start, text-align: start; Tailwind ms-/me-/ps-/pe-/start-/end-.',
+    test: (lines, ext, ctx) => {
+      if (!ctx.rtl) return [];
+      const at = [];
+      const text = lines.join('\n');
+      for (const b of cssBlocks(text, ext)) for (const d of decls(b.body)) {
+        if (/^(?:margin|padding|border)-(?:left|right)(?:-[\w-]+)?$|^(?:left|right)$/.test(d.prop) || (/^(?:text-align|float|clear)$/.test(d.prop) && /\b(?:left|right)\b/.test(d.value))) at.push({ i: b.line, m: `${d.prop}: ${d.value}` });
+      }
+      lines.forEach((l, i) => {
+        if (!/\bclass(?:Name)?\s*=|@apply\b/.test(l)) return;
+        const m = l.match(/(?<![\w-])(?:[\w-]+:)*(?:-?m[lr]-[\w.[\]-]+|p[lr]-[\w.[\]-]+|(?:left|right)-[\w.[\]-]+|rounded-[lr](?:-[\w-]+)?|border-[lr](?:-[\w-]+)?|text-(?:left|right)|float-(?:left|right))(?![\w-])/);
+        if (m) at.push({ i, m: m[0] });
+      });
+      at.sort((a, b) => a.i - b.i);
+      return at.length ? [{ line: at[0].i, match: `${at.length} physical (${at[0].m})` }] : [];
+    },
+  },
+  {
     id: 'small-target', tier: 'floor', scope: 'web',
     hint: 'A control smaller than the target floor (UX-F1): 24 × 24 CSS px web, 44 pt Apple, 48 dp Android. Grow the hit area with padding or min-size; the visual pass confirms.',
     test: (lines, ext) => {
@@ -676,8 +765,12 @@ function readLedger(path) {
   const waivers = [];
   const fonts = new Set();
   const spacing = new Set();
-  if (!path) return { waivers, fonts, spacing };
+  if (!path) return { waivers, fonts, spacing, iconSet: null, rtl: false };
   const text = readFileSync(path, 'utf8');
+  const iconLine = text.match(/Icon set:\s*\**\s*([^·\n]+)/i);
+  const dirLine = text.match(/Text direction:\s*\**\s*([^·\n]+)/i);
+  const iconSet = iconLine ? iconLine[1].trim().toLowerCase() : null;
+  const rtl = dirLine ? /\brtl\b/i.test(dirLine[1]) : false;
   const fm = text.match(/^---\n([\s\S]*?)\n---/);
   if (fm) {
     for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
@@ -694,7 +787,39 @@ function readLedger(path) {
     const m = raw.match(/^\s*[-*]\s*`([a-z0-9-]+)`(?:\s*:\s*([^—–]+?))?\s*(?:[—–]\s*(.*))?$/);
     if (m) waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason: (m[3] || '').trim() });
   }
-  return { waivers, fonts, spacing };
+  return { waivers, fonts, spacing, iconSet, rtl };
+}
+
+// ---------- icon sets (project-level) ----------
+
+const ICON_SETS = [
+  ['Lucide', /from\s+['"](?:lucide-react|lucide-vue-next|lucide-svelte|lucide-solid|lucide-angular|lucide-preact|lucide|@lucide\/[\w-]+)['"]|<i\b[^>]*\bdata-lucide=/],
+  ['Heroicons', /from\s+['"]@heroicons\//],
+  ['Phosphor', /from\s+['"](?:@phosphor-icons\/[\w-]+|phosphor-react)['"]|\bclass(?:Name)?=["'][^"']*\bph(?:-(?:bold|fill|light|thin|duotone))?\s+ph-[\w-]+/],
+  ['Tabler', /from\s+['"]@tabler\/icons|\bti\s+ti-[\w-]+/],
+  ['Radix Icons', /from\s+['"]@radix-ui\/react-icons['"]/],
+  ['MUI icons', /from\s+['"]@mui\/icons-material/],
+  ['Font Awesome', /from\s+['"]@fortawesome\/|\bfa-(?:solid|regular|brands|light|thin|duotone)\b/],
+  ['Iconoir', /from\s+['"]iconoir(?:-react)?['"]/],
+  ['Remix Icon', /from\s+['"]@remixicon\/|\bri-[a-z0-9-]+-(?:line|fill)\b/],
+  ['Bootstrap Icons', /from\s+['"]react-bootstrap-icons['"]|\bbi\s+bi-[\w-]+/],
+  ['Material Symbols', /material-symbols-(?:outlined|rounded|sharp)|family=Material\+Symbols|from\s+['"]@material-symbols\//],
+  ['Material Icons', /\bmaterial-icons(?:-outlined|-round|-sharp)?\b|family=Material\+Icons/],
+  ['Ionicons', /<ion-icon\b|from\s+['"]ionicons/],
+  ['Carbon icons', /from\s+['"]@carbon\/icons/],
+  ['Fluent icons', /from\s+['"]@fluentui\/react-icons['"]/],
+  ['Feather', /from\s+['"](?:react-feather|feather-icons)['"]/],
+];
+
+// returns the icon sets a web file uses, as names (react-icons subsets count as their own set)
+function iconSetsIn(text) {
+  const found = new Map();
+  text.split('\n').forEach((l, i) => {
+    for (const [name, re] of ICON_SETS) if (re.test(l) && !found.has(name)) found.set(name, i);
+    const ri = l.match(/from\s+['"]react-icons\/(\w+)['"]/);
+    if (ri && !found.has(`react-icons/${ri[1]}`)) found.set(`react-icons/${ri[1]}`, i);
+  });
+  return found;
 }
 
 // ---------- scan ----------
@@ -736,26 +861,29 @@ function main() {
     else if (a === '--json') opt.json = true;
     else if (a === '--max-soft') opt.maxSoft = Number(args[++i]);
     else if (a === '--rules') opt.rules = true;
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 23).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 25).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.rules) {
     const rank = { floor: 0, hard: 1, soft: 2, cal: 3 };
     for (const r of [...LINE_RULES, ...FILE_RULES].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i).sort((a, b) => rank[a.tier] - rank[b.tier])) console.log(`${r.tier.padEnd(5)}  ${r.id.padEnd(26)} ${r.hint}`);
+    console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
+    console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`Icon set:\` record in DESIGN.md.`);
     return 0;
   }
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing } = readLedger(designPath);
-  const ctx = { spacing };
+  const { waivers, fonts, spacing, iconSet, rtl } = readLedger(designPath);
+  const ctx = { spacing, rtl };
   const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
 
   const findings = [];
   const creams = [], terras = [];
+  const iconSets = new Map(); // set name -> first `file:line`
 
   for (const file of files) {
     const ext = extname(file).toLowerCase();
@@ -779,10 +907,21 @@ function main() {
       if (!inScope(rule, isWeb)) continue;
       for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
     }
+    if (isWeb) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
   }
 
   if (creams.length && terras.length) {
     findings.push({ tier: 'soft', id: 'cream-terracotta', file: creams[0].split(' ')[0].replace(/:\d+$/, ''), line: Number(creams[0].split(' ')[0].split(':').pop()), match: `${creams[0].split(' ')[1]} + ${terras[0].split(' ')[1]} (${terras[0].split(' ')[0]})`, value: null, hint: 'Wave-2 "paper editorial" palette. Ground the palette in the subject (references/palette.md).', lines: null, idx: -1 });
+  }
+
+  if (iconSets.size >= 2) {
+    const sets = [...iconSets.entries()];
+    const at = sets[1][1];
+    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets in one project. Keep one set with one stroke system (references/iconography.md §2); record a second only on an explicit user instruction.', lines: null, idx: -1 });
+  }
+  const lucide = iconSets.get('Lucide');
+  if (lucide && !(iconSet && iconSet.includes('lucide'))) {
+    findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `Icon set:` record in DESIGN.md', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide on DESIGN.md\'s `Icon set:` line with a reason (references/iconography.md §2).', lines: null, idx: -1 });
   }
 
   for (const f of findings) {

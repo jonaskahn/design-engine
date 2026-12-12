@@ -1,5 +1,6 @@
 # Wise
 Source: https://wise.com/ , https://wise.design/ (Wise Design / "Neptune" system if published — verify)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Bright, plainspoken, trustworthy fintech. Optimistic color, clear numbers, and direct language for international money.
 Poor fit for: luxury, editorial
 Palette roles: forest/bright green `#163300` and accent green `#9FE870`, white `#FFFFFF`, off-white `#F0F7E9`, text dark green `#0E0F0C`, dark surface `#163300`

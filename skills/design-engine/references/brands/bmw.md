@@ -1,5 +1,6 @@
 # BMW
 Source: https://www.bmw.com/ , https://www.bmwgroup.com/ (observable brand/site design)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Premium precision engineering. Confident, technical, understated luxury with strong photography and controlled typography.
 Poor fit for: developer docs, social/community
 Palette roles: black `#000000`/near-black `#1C1C1C`, white `#FFFFFF`, light gray `#F2F2F2`, accent blue `#1C69D4`-family (BMW blue), muted silver

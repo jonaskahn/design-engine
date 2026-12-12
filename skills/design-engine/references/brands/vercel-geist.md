@@ -1,5 +1,6 @@
 # Vercel Geist
 Source: https://vercel.com/geist (design system: colors, typography, components) , https://github.com/vercel/geist-font
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Precise, monochrome, engineering-first. High contrast, zero ornament, maximum legibility for technical interfaces.
 Poor fit for: playful consumer, hospitality
 Palette roles: background `#000000`/`#FFFFFF`, gray-100 `#FFFFFF`, gray-200 `#FAFAFA`, gray-1000 `#0A0A0A`, accent blue `#0070F3`, success `#0070F3`-family, warning amber, error red `#E5484D`; both themes required

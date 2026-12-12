@@ -36,11 +36,11 @@ Run the agents in parallel when the environment allows. They never see each othe
 
 ## 1. Anti-slop reviewer
 
-**Inputs:** the styled captures (`slop-gate.md` §2), DESIGN.md with its Anti-slop ledger, the brief, `anti-slop.md`.
+**Inputs:** the styled captures (`slop-gate.md` §2), DESIGN.md with its Anti-slop ledger, the brief (with its Market line), the confirmed Icon Plan when one exists, `anti-slop.md`.
 
 **Role:** a design director seeing this for the first time.
 
-**Procedure:** Hard tells drawn any way (stripes from pseudo-elements, overlays, or images; emoji; proof the user never supplied; idiom leakage; wrong glass) → catalog sweep and stack count per viewport → five-second test → swap test → silhouette test (composition only, `ux-principles.md` §1) → wave test → desire → over-correction.
+**Procedure:** Hard tells drawn any way (stripes from pseudo-elements, overlays, or images; emoji; proof the user never supplied; idiom leakage; wrong glass; two icon sets) → catalog sweep and stack count per viewport, including icons placed by reflex and cultural costume (`markets.md` §5) → five-second test → swap test → silhouette test (composition only, `ux-principles.md` §1) → wave test → desire → over-correction.
 
 **Output:** ranked findings, its five-second answer, and the one change that would make the screen more memorable.
 
@@ -54,7 +54,7 @@ Run the agents in parallel when the environment allows. They never see each othe
 
 1. **Five-second pass:** what is this, who is it for, what is the one thing to do here?
 2. **Trunk test** on a non-home screen (UX-H1).
-3. **Clickability map:** list everything that looks tappable, then compare with the real handlers in the code (UX-H3).
+3. **Clickability map:** list everything that looks tappable, then compare with the real handlers in the code (UX-H3). Every icon-only control is conventional for its action and has an accessible name (UX-F4); navigation keeps the labels its platform expects (UX-H13).
 4. **Primary-path walk:** for each of the top tasks, rate every step self-evident, needs a moment, or needs explanation (UX-H2), and note any step that is not a mindless choice (P6).
 5. **Gulf check** per action: can the user tell what it will do, and can they tell that it worked? (UX-H6, UX-S10)
 6. **Failure walk:** trigger one error, one destructive action, and one back navigation mid-task, in the build when one runs, else in the states shown (UX-H5, UX-H7, UX-H8).
@@ -77,6 +77,7 @@ Run the agents in parallel when the environment allows. They never see each othe
 4. **Interaction consistency:** the same task works the same way as elsewhere in the product (P2), with the same feedback, confirmation, and undo patterns.
 5. **Navigation:** the new screen's entry, exit, and place in the hierarchy match the Screens index.
 6. **Words and motion:** one name per action through the flow (`copy.md`), and the existing motion vocabulary reused (`motion.md`).
+7. **Icons and market:** the project's one icon set, sizes from its ramp, and no optional icon outside the confirmed Icon Plan or `iconography.md` (P1); formats, script, and color meanings that match the Market line in DESIGN.md (P1 when a meaning is contradicted, for example falling prices drawn red for a market where red means up).
 
 **Output:** ranked findings, each naming the existing file or screen it conflicts with. P0 when the new part breaks existing logic (a wrong status, a contradicting duplicate flow, a locked token overridden); P1 for an inconsistent pattern for the same task.
 

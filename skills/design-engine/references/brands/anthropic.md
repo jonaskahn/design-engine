@@ -1,5 +1,6 @@
 # Anthropic / Claude
 Source: observed from https://www.anthropic.com and https://claude.com (no public token spec)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Warm editorial "paper" for a research lab — ivory ground, slate ink, documentary photography, hand-drawn illustration.
 Poor fit for: almost anything that is not Anthropic-adjacent. This look is the second-generation AI default (see `anti-slop.md` → Generations).
 Palette roles: background ivory `#faf9f5`, text slate `#141413`, light surface `#e8e6dc`, mid gray `#b0aea5`, clay `#d97757` (Claude sub-brand), clay-interactive `#c96442`, olive `#788c5d`, sky `#6a9bcc` (observed)

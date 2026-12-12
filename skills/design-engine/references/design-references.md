@@ -16,6 +16,8 @@ On a native platform target, the platform's own system is always one of the offe
 
 The user may decline references and go custom; that is a valid outcome.
 
+**From the user store.** Styles and references the user saved (`~/.design-engine`, kinds `style` and `reference`, `user-store.md`) are offered alongside this index when their `app_types` include the routed core, under the same rules: a lesson, never a look, checked against the stub. Entries marked `rejected` are never offered.
+
 ## Reference index
 
 ### Product / app UI systems
@@ -98,7 +100,7 @@ The user may decline references and go custom; that is a valid outcome.
 
 ### Saved references
 
-Designs extracted with `modes/clone.md` and saved by the user. Each row points to `brands/<slug>.md`, whose `Provenance:` line records source, date, method, and confidence.
+Since 2.7.0, references saved from `modes/clone.md` go to the user store (`~/.design-engine/references/<slug>.md`, `user-store.md`), so a skill update never erases them. This table only lists references saved inside the skill by 2.6.x and earlier; each row points to `brands/<slug>.md`, whose `Provenance:` line records source, date, method, and confidence.
 
 | slug | name | character | best for |
 | --- | --- | --- | --- |
@@ -108,6 +110,8 @@ Designs extracted with `modes/clone.md` and saved by the user. Each row points t
 Run this exact sequence when the user locks a reference. It is low-freedom on purpose.
 
 Stored brand tokens are model-knowledge snapshots, unverified until refreshed here. Record them as "stored tokens, unverified" unless step 3 succeeded.
+
+**Staleness rule.** Every brand file carries a `Verified as of:` line under its `Source:` line. `never` (a stored snapshot, with the date it was last edited) or a date older than ~3 months means steps 2–3 run whenever web tools are available, and a successful check is reported in Build Notes with the new date. The skill's own files are updated only on a release; the run's verified values live in the project's DESIGN.md and Build Notes.
 
 When the reference's typeface is proprietary or unlicensed for this project, use the open fallback named in its brand file, never Inter by reflex. Inter is legitimate only where the brand itself ships it (Linear, Figma, Notion, Raycast) and that reference is locked; the same holds for Geist with Vercel.
 

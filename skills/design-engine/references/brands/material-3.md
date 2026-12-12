@@ -1,5 +1,6 @@
 # Material Design 3 Expressive (Google)
 Source: https://m3.material.io/ (color, typography, shape, motion, components; Material Theme Builder) , https://m3.material.io/blog/compose-material-3-is-stable
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Platform profile: `platforms/android-m3e.md` — for native Android it takes precedence over this file.
 Verify at lock-in: Expressive (default since Compose Material3 1.5.0, 2026-11-18) vs baseline M3; Flutter has no official Expressive.
 Character: Systematic and accessible by construction, now more emotive: tonal palettes from a seed or the user's wallpaper, a 35-shape library with morphing, and spring-based motion.

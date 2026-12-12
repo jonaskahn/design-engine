@@ -1,0 +1,3 @@
+/* fixture: RTL is in scope in DESIGN.md (Text direction: ltr + rtl) */
+.row { margin-inline-start: 16px; padding-inline-end: 8px; }
+.badge { margin-left: 8px; text-align: left; }

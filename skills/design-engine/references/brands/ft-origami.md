@@ -1,5 +1,6 @@
 # Financial Times — Origami
 Source: https://registry.origami.ft.com/components/o-colors (official; npm `@financial-times/o-colors`)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Sober financial authority on salmon paper.
 Poor fit for: playful consumer brands, dev tools
 Palette roles: paper `#fff1e5`, text black-80 ≈ `#33302e`, action teal `#0d7680` (hover `#0a5e66`), claret `#990f3d` (personal/myFT, never a background), opinion oxford `#0f5499`, slate `#262a33`, wheat `#f2dfce`; grays and rules mixed from paper, not white (`#e6d9ce`, `#ccc1b7`)

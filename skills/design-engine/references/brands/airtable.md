@@ -1,5 +1,6 @@
 # Airtable
 Source: https://www.airtable.com/ (observable product/marketing design; no full public token spec — record "observed from https://www.airtable.com/")
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Friendly, colorful productivity. Emphasizes legible records, visible structure, and approachable color for non-technical users.
 Poor fit for: developer documentation, luxury
 Palette roles: surface `#FFFFFF`, grid background `#F7F8FA`, text `#1D1F25`, yellow `#FFBF00`, blue `#2D7FF9`, red `#F82B60`, green `#20C933`, purple `#8B46FF`; single-select field colors span the palette

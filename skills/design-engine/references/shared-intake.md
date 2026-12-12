@@ -19,6 +19,7 @@ In a new design, the visual slots in this catalog (composition character, densit
 - Motion
 - Device priority
 - Accessibility target
+- Target market
 - Localization and text direction
 - Completion check
 
@@ -180,7 +181,7 @@ Device priority changes composition and interaction priorities; it never permits
 
 ## Accessibility target (gated)
 
-Ask only when the request signals a regulated, public-sector, or enterprise context; an EU consumer-facing product covered by the European Accessibility Act (e-commerce, banking, transport, e-books, communications); EU procurement; or a named standard. Otherwise state WCAG 2.2 AA as the `[default]` and move on.
+A legal floor on the Market line (`markets.md`) applies without asking. Otherwise ask only when the request signals a regulated, public-sector, or enterprise context; an EU consumer-facing product covered by the European Accessibility Act (e-commerce, banking, transport, e-books, communications); EU procurement; or a named standard. Otherwise state WCAG 2.2 AA as the `[default]` and move on.
 
 - Best-effort baseline
 - WCAG 2.2 AA (default when asked)
@@ -189,6 +190,10 @@ Ask only when the request signals a regulated, public-sector, or enterprise cont
 - A named in-house or client standard
 
 Reduced motion, focus visibility, and keyboard access are already mandated by the skill's baselines, so do not re-ask them. Escalate detail only for AAA or a named in-house standard.
+
+## Target market
+
+Settled at Step 0 from signals about the product, never from the user's location (`markets.md` §1), and stated on the brief's Market line. Ask only when the signals conflict, in the routing question, with **Recommended: global (US English)** unless the product clearly serves one place. The Market line decides the defaults below (language, direction, formats) and can raise the accessibility target; the gated questions here then cover only what it leaves open.
 
 ## Localization and text direction (gated)
 
@@ -211,7 +216,7 @@ Ask only when the request mentions multiple languages, markets, or regions; cont
 - Fixed layouts (single language, controlled copy)
 - Flexible layouts that tolerate roughly 35% text expansion (short UI strings can expand far more)
 
-When right-to-left is in scope, mirror layout, directional icons, and progress or timeline order, not only text alignment. Never bake translatable text into images.
+When right-to-left is in scope, mirror layout, directional icons (`iconography.md` §7), and progress or timeline order, not only text alignment, and record `Text direction: ltr + rtl` in DESIGN.md so the scanner checks physical properties (`rtl-physical`). Never bake translatable text into images.
 
 ## Completion check
 

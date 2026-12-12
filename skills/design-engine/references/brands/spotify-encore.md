@@ -1,5 +1,6 @@
 # Spotify (Encore Design System)
 Source: https://developer.spotify.com/ (Encore design system / brand guidelines; observable consumer app)
+Verified as of: never — stored snapshot, last edited 2026-10-06; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Energetic and audio-first. Bold color, high contrast, dense media browsing.
 Poor fit for: enterprise dashboards, government
 Palette roles: base black `#000000`/`#121212`, elevated `#242424`, text `#FFFFFF`, muted `#B3B3B3`, accent green `#1DB954`/`#1ED760`, bright accent set used in editorial cards

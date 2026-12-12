@@ -67,6 +67,7 @@ The canon asks for convention; anti-slop asks for distinctiveness. They apply to
 | UX-F1 | **Target size.** 24 × 24 CSS px web (WCAG 2.2 AA), 44 px design target on touch layouts, 44 × 44 pt Apple, 48 × 48 dp Android, platform control metrics on desktop. Spacing that meets WCAG 2.5.8's offset rule counts. | S (partial) + V | `small-target` |
 | UX-F2 | **Color is never the only carrier** of state or meaning (errors, required fields, status, chart series, links in text). Every state survives the grayscale capture. | S (partial) + V | `color-only-state` |
 | UX-F3 | **No false persuasion.** No fake or reset-on-reload countdowns; no scarcity, stock, or activity claims ("12 people viewing", "only 3 left") without a real data source; no costs revealed only at the last step; no pre-checked marketing or consent boxes; no ads disguised as content or navigation. A real deadline or a live stock count is fine when its source is recorded. A user request for one gets the closest honest version plus one line on why. | S (partial) + A | `fake-urgency`, `preticked-consent` |
+| UX-F4 | **Every control has an accessible name.** Icon-only buttons, links, and toggles carry a programmatic name (`aria-label` or visually hidden text on the web; `accessibilityLabel`, `contentDescription`, `AutomationProperties.Name`, an accessible label in GTK, `Accessible.name` in QML), and a tooltip with the same name on pointer platforms (`iconography.md` §4). | S (partial) + V | `icon-no-name` |
 
 ### Hard
 
@@ -82,6 +83,7 @@ The canon asks for convention; anti-slop asks for distinctiveness. They apply to
 | UX-H8 | **Never lose work.** Long forms and editors keep a draft or warn before leaving; an error never clears valid fields; back mid-flow keeps what was entered. | A | `verification.md` §5 failure walk |
 | UX-H9 | **No manipulative patterns.** No confirmshaming decline copy ("No thanks, I prefer paying more"); cancellation no harder than sign-up (same channel, comparable steps); no trick wording or double negatives on choices; no nagging that can't be dismissed for good. | S (partial: `confirmshaming`) + A | `anti-slop.md` → Hard tells, `copy.md` |
 | UX-H12 | **Novelty budget.** No unconventional skeleton for a standard task unless the user picked it. The skill may offer one as an option (with its cost), never introduce one on its own. A picked departure still has to pass UX-H1 and UX-H3. Extends idiom leakage (`anti-slop.md` → Hard tell 5) to departures inside one platform. | A | brief → Conventions line |
+| UX-H13 | **Navigation keeps its labels where the platform expects them.** iOS tab bars, Android navigation bars, and bottom navigation on the mobile web always show labels. An icon-only rail on desktop or web is allowed only when it expands to a labeled state, every item has a tooltip, and the posture is sovereign (`iconography.md` §4). | S (partial) + V + A | `iconography.md`, profile → UX conventions |
 
 UX-H10 and UX-H11 from the source research are UX-F1 and UX-F2: they were already floor rules.
 

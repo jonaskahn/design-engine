@@ -1,5 +1,6 @@
 # IKEA — Skapa
 Source: observed from https://www.ikea.com (Skapa is internal; component versions visible in page source)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Democratic retail — blue and yellow, dense product grids, practical type, price as hero.
 Poor fit for: luxury, editorial, dev tools
 Palette roles: brand blue `#0058a3` (also emphasized button), brand yellow `#ffdb00`, headings and primary buttons `#111111` (hover `#333333`), body `#484848`, secondary background `#f5f5f5`, sale red `#cc0008` (observed from live CSS variables)

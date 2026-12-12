@@ -1,5 +1,6 @@
 # Polestar
 Source: observed from https://www.polestar.com
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Scandinavian automotive minimalism — one typeface, essentially one weight; hierarchy from space and image scale.
 Poor fit for: playful, content-dense, editorial
 Palette roles: background `#fefefe`, text `#151d1b`, neutral grays in the `#cccccc` family (verify), no UI accent — gold appears only on physical product (observed)

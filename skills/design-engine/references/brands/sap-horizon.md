@@ -1,5 +1,6 @@
 # SAP Fiori — Horizon
 Source: https://www.sap.com/design-system/fiori-design-web/ (official); theme parameters at https://github.com/SAP/theming-base-content (official)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: "Bold yet friendly" enterprise. Morning Horizon (light), Evening Horizon (dark), plus high-contrast black and white themes.
 Poor fit for: startup marketing sites, creative portfolios, playful consumer apps
 Palette roles: brand/primary `#0070f2` (`sapBrandColor`, official), base `#ffffff` (`sapBaseColor`, official), shell background `#f5f6f7`, text `#1d2d3e`, label/muted `#556b82` (observed); Evening Horizon background `#14171a`, dark-theme accent `#4db1ff`

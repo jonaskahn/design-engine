@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-2.6.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-2.7.0-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -59,14 +59,14 @@ Choose agents, install into a project, or pin a release:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --agent claude-code,cursor --project --yes
-curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --version 2.6.0 --yes
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --version 2.7.0 --yes
 ```
 
 PowerShell arguments use a script block:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Agent claude-code,cursor -Project -Yes
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 2.6.0 -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 2.7.0 -Yes
 ```
 
 ### Skills CLI
@@ -111,7 +111,9 @@ Cover four things. Anything missing is asked in one batch. It never guesses what
 
 With no existing design, you reach a pilot in three questions at most: what to build, which direction, and whether the pilot is right. The direction is one pick between three bundles. Each bundle is a coherent look (reference lesson, palette, type, shape, density) grown from a different reading of your product's world, and each comes as a small sample page. Pick one, mix them, or pick two to see both as pilots.
 
-The pilot is one or two screens, built before anything is written down. They are real code when you asked for a build, or an HTML preview when the request was design-only. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
+Before the bundles, it checks what is current: official platform docs and shipped products first, trend articles only as a warning about what is becoming the default look. A style you name keeps its name; research only finds its current form.
+
+The pilot is one or two screens, built before anything is written down. They are real code when you asked for a build, or an HTML preview when the request was design-only. The pilot also lists every optional icon in one small table, so you see where icons go before they ship. You confirm or adjust what you see; confirming writes `DESIGN.md` and the library.
 
 ### What it asks
 
@@ -119,7 +121,7 @@ The pilot is one or two screens, built before anything is written down. They are
 - **Palette change.** On an existing design, 3–5 options fitted to your app, each as a swatch strip and a small sample page. Pick or mix.
 - **Theme and the rest.** Asked in the same turn as the direction, and only what changes the result.
 
-Accessibility target, localization/RTL, and platform deviation come up only when your request signals them.
+Accessibility target, localization/RTL, and platform deviation come up only when your request signals them. The target market is read from the product, never from where you live; with no signal it designs for a global audience.
 
 ### What it always does
 
@@ -128,6 +130,8 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 - Keeps the accessibility floor: contrast, focus, keyboard, text scaling, reduced motion, target sizes, and state never shown by color alone.
 - Makes it usable, not just distinctive: a conventional skeleton (navigation, forms, dialogs, undo, settings follow the platform) with a specific skin. Rules distilled from Krug, Nielsen, Norman, Shneiderman, Tognazzini, Laws of UX, Refactoring UI, Wroblewski, and Brignull: the trunk test, a self-evident primary path, obvious clickability, visible labels, errors that say how to fix them, feedback within 0.1 s / 1 s / 10 s, undo or a named confirmation for deletes, and every state designed. False persuasion (fake countdowns, invented scarcity, pre-checked consent, late costs) never ships, even on request.
 - Fights AI slop as a loop, not a list: a brief with one signature from your product and the defaults it rejects, a plan check, then a gate on what was actually rendered (a zero-dependency scanner, screenshot tests, and three isolated reviewers: anti-slop, UX lens, and context alignment with your existing app). Results go into an anti-slop ledger in `DESIGN.md` that later sessions follow. Hard tells, such as one-sided borders, emoji icons, and invented proof, never ship unless you ask for them. Soft ones, such as purple gradients, cream and clay, and reflex fonts, stay only when you or your design chose them.
+- Reads the target market: script and line height, density, what colors mean there (red is up in Chinese, Japanese, and Korean markets), local sign-in and payment, formats, and the legal floor. Starter notes ship for Japan, China, South Korea, Germany, and the UK; any other market is researched when needed. A place named as a mood never turns into national symbols as decoration.
+- Icons only where they earn their place, from one set matched to the type, with names on every icon-only control and labels on navigation.
 - After a build, checks every component (states, tokens, themes, motion, semantics, keyboard) and every page (accessibility tools, screenshot matrix, motion, a failure walk through errors, deletes, and back navigation). Anything that needs a device or a person is reported, and work that ships to real people gets a recommendation for a three-user think-aloud test.
 
 ### What it won't do
@@ -136,6 +140,23 @@ Accessibility target, localization/RTL, and platform deviation come up only when
 - Copy logos, trademarks, copy, imagery, or unlicensed fonts from references or cloned pages.
 - Put secrets or customer data into an external prompt without your approval.
 - Build unasked. Design-only requests end at the handoff.
+
+### Your design memory
+
+Your taste lives in `~/.design-engine/` (or `$DESIGN_ENGINE_HOME`), outside every project and outside the skill, so it works everywhere and survives updates:
+
+```text
+~/.design-engine/
+├── memory.md       habits by scope: always, by app type, by market, by situation, never, open
+├── index.md        one table of every saved entry, so only matching files are read
+├── styles/         styles researched on the web and confirmed (or rejected)
+├── trends/         dated trend snapshots
+├── markets/        researched market notes
+├── icons/          icon sets you chose
+└── references/     designs saved from clone mode
+```
+
+Memory decides which option is recommended, never which one you get, and never lifts a floor or a Hard rule. Saves happen automatically and are listed at the end of each response with an undo line. Plain Markdown: edit it by hand any time.
 
 ### Unattended runs
 
@@ -160,6 +181,8 @@ node skills/design-engine/scripts/slop-scan.mjs src/ --json   # for CI; exits 1 
 node skills/design-engine/scripts/slop-scan.mjs --rules        # every rule, by tier
 ```
 
+It also checks icons (icon-only controls with no name, two icon sets in one project, unlabeled tab and navigation bars, Lucide by reflex) and, when `DESIGN.md` says `Text direction: ltr + rtl`, physical left/right properties.
+
 It reads exceptions from your `DESIGN.md` ledger (`` - `font-reflex`: Inter — brand font · locked · 2026-12-12 ``) or from an inline `slop-ok: <rule>` comment. Floor rules (target size, color-only state, false persuasion) can't be excepted: an inline `slop-ok: <rule> — <reason>` only records a false positive of the detector.
 
 ### The design library
@@ -168,7 +191,7 @@ It reads exceptions from your `DESIGN.md` ledger (`` - `font-reflex`: Inter — 
 DESIGN.md                    every token value + indexes + anti-slop ledger (Google Labs spec)
 docs/designs/
 ├── color-palette.md         roles, sources, contrast, platform mapping
-├── typography.md · layout.md · motion.md   (elevation, shapes, icons when they need a file)
+├── typography.md · layout.md · motion.md   (elevation, shapes, iconography with the Icon Plan when they need a file)
 ├── components/<name>.md     anatomy, variants, states, motion, native equivalent, used in
 ├── screens/<name>.md        purpose, structure, components, states, Motion Map, status
 └── previews/                pilot and design-only previews
@@ -186,10 +209,12 @@ skills/design-engine/
     ├── modes/        fix-part, clone
     ├── platforms/    web, ios-ipados, android-m3e, macos, windows-winui, gnome-adwaita, kde-kirigami, cross-platform
     ├── layouts/      web page-structure archetypes
-    ├── brands/       reference tokens (+ your saved clones)
+    ├── brands/       reference tokens, each with a Verified as of line
+    ├── markets/      ja-jp, zh-cn, ko-kr, de-de, en-gb starter notes
     ├── variants/     event, donation, booking, onboarding, community
     ├── design-library.md · library-templates.md
     ├── direction.md · palette.md · motion.md · anti-slop.md · slop-gate.md · copy.md · shared-intake.md
+    ├── iconography.md · trends.md · markets.md · user-store.md
     ├── ux-principles.md · review-agents.md · forms.md
     ├── existing-design.md · design-references.md · output-contract.md
     ├── component-checklist.md · verification.md · design-md-template.md

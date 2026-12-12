@@ -1,5 +1,6 @@
 # Notion
 Source: https://www.notion.com/ (observable product/marketing design; no full public token spec — record "observed from https://www.notion.com/")
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Quiet, document-first, and warm. Text is the interface; chrome recedes.
 Poor fit for: dense data dashboards, gaming
 Palette roles: canvas `#FFFFFF`, sidebar `#F7F7F5`, text `#37352F`, muted `#787774`, border `#E9E9E7`, accent blue `#2383E2`; dark `#191919`

@@ -1,5 +1,6 @@
 # Raycast
 Source: https://www.raycast.com/ (observable brand/product design)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Fast, confident developer tooling. Dense, dark, keyboard-driven, with sharp typographic polish.
 Poor fit for: public/consumer retail, government
 Palette roles: background `#1C1C1C`-family, elevated panel `#242424`, text `#FFFFFF`, muted `#98989E`, accent red/orange `#FF6363`-family, focus ring blue

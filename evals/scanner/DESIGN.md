@@ -10,7 +10,8 @@ spacing:
   lg: 24px
 ---
 ## Overview
-x
+Library: docs/designs/ · Status: confirmed 2026-12-12 · Direction: the tide clock
+Market: global default · Icon set: Phosphor regular, MIT — matches the 1.5px stems of the body face · Text direction: ltr + rtl
 ## Anti-slop ledger
 **Signature:** the tide clock
 **Rejected defaults:**

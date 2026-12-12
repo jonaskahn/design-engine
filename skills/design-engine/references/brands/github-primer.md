@@ -1,5 +1,6 @@
 # GitHub Primer
 Source: https://primer.style/ (foundations, color, components; github/primer GitHub)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Technical and utilitarian, optimized for code, diffs, and long lists of records. The design stays out of the way of content.
 Poor fit for: emotive brand marketing, hospitality
 Palette roles: canvas-default `#ffffff`, canvas-subtle `#f6f8fa`, fg-default `#1F2328`, fg-muted `#656D76`, accent-emphasis `#0969da`, success-emphasis `#1a7f37`, danger-emphasis `#cf222e`, done `#8250df`, dark canvas `#0d1117` with `#30363d` borders

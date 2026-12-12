@@ -1,5 +1,6 @@
 # Supabase
 Source: observed from https://supabase.com (no public token spec — record "observed from https://supabase.com/")
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Dark-native developer platform where green marks identity, not decoration.
 Poor fit for: consumer lifestyle, nonprofit, editorial
 Palette roles: background `#171717` / `#0f0f0f`, borders stepping `#242424` → `#2e2e2e` → `#363636`, brand `#3ecf8e`, link `#00c573`, green border `rgba(62,207,142,0.3)`; light theme canvas `#ffffff`/`#fafafa`, hairline `#dfdfdf` (observed)

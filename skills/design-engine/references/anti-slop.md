@@ -44,6 +44,8 @@ Exceptions: platform components that draw their own separators or indicators (in
 
 **7. Manipulative patterns** (`UX-H9`). Confirmshaming decline copy ("No thanks, I like paying full price"), cancellation harder than sign-up, trick wording and double negatives on choices, nags that can't be dismissed for good. The false ones (fake timers, invented scarcity or activity, late costs, pre-checked consent, disguised ads) are not tells at all: they are a floor (`UX-F3`).
 
+**8. Mixed icon sets.** Two icon sets in one product, for example a Heroicons toolbar beside Phosphor menus (`mixed-icon-sets`). One set, one stroke system, per project (`iconography.md` §2). Icons that native controls draw themselves, third-party logos used per their guidelines, flags, and file-type artwork don't count.
+
 ## Next defaults
 
 When a default is rejected, the model reaches for the next most likely one. Name the next default in the brief stub too, and skip it unless the subject asks for it.
@@ -71,7 +73,7 @@ Slop moves. Once a look is widely mocked, models drift to the next median, and t
 | 2 · "paper editorial" | cream/beige paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | most common in Claude-family output (it mirrors Anthropic's own brand; see `brands/anthropic.md`) |
 | 3 · "neo-brutal" | bold black borders, hard offset shadows, sticker badges, tilted stamps, marker-font annotations | most common in GPT/Codex-family output |
 
-Escaping one wave by jumping to another is not a fix. Ground the direction in the subject instead. Some tells are model-specific (noted with *most common in* below). Use those tags to check harder for your own family's habits, not to excuse the others.
+Escaping one wave by jumping to another is not a fix. Ground the direction in the subject instead. The trend check (`trends.md`) watches for the next wave forming: what most trend lists push is added to a run's Rejected line, and promoting it into this table is a release decision. Some tells are model-specific (noted with *most common in* below). Use those tags to check harder for your own family's habits, not to excuse the others.
 
 ## Catalog of soft tells
 
@@ -130,10 +132,16 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 
 **Icons and imagery**
 - a sparkle icon as shorthand for "AI"; one stock icon set with no size or stroke system
+- an icon set by reflex: Lucide (the shadcn default) with no `Icon set:` record in DESIGN.md is the icon version of Inter (`icon-reflex`)
+- icons on placements that don't earn them: every settings row, every heading, every feature (`iconography.md` §1)
 - the stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers
 - grayscale logo walls and decorative avatar stacks (with invented people they are Hard: invented proof)
 
 **Copy:** buzzwords, cadence tells, generic CTAs, vague links, generic errors, and happy talk are catalogued in [copy.md](copy.md).
+
+**Market**
+- cultural costume: national symbols, festival motifs, flags, or faux-script type used as decoration to signal a place (`markets.md` §5)
+- a "Western default" applied to a named market without checking it: price colors that contradict local meaning, name fields split the Western way, formats in `en-US`
 
 **Engagement**
 - streaks, variable rewards, badges, autoplay, infinite feeds, or notification prompts with no Manipulation Matrix note in the brief and no visible way to limit them (`UX-S12`)
@@ -177,12 +185,13 @@ Job             <the one thing the primary screen must get done, for whom>
 Tasks           <user goal; top 3 tasks ranked by frequency, from the request or the routing question>
 Posture         <sovereign | transient | occasional · novice | intermediate | expert, with origin tag>
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
-Rejected        <3–6 defaults this product refuses, each with its next default: "centered hero (and split-screenshot hero)">
+Market          <locale · script and direction · density range · color meanings · sign-in and payment · legal floor, with origin tag (markets.md §2)>
+Rejected        <3–6 defaults this product refuses, each with its next default: "centered hero (and split-screenshot hero)"; plus what the trend check found becoming default>
 Readings        <2–3 readings of the subject world, one per direction bundle: "the chart table", "the harbour signal board", "the logbook">
 ```
 
 Rules:
-- **A statement, not a question.** The stub is the skill's own grounding. Tasks are intent and come from the request or the routing question; Posture is stated from the core branch and asked only when it doesn't settle it; Conventions come from the platform profile and are never asked (`ux-principles.md` §5). It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
+- **A statement, not a question.** The stub is the skill's own grounding. Tasks are intent and come from the request or the routing question; Posture is stated from the core branch and asked only when it doesn't settle it; Conventions come from the platform profile and are never asked (`ux-principles.md` §5); Market comes from signals about the product and is asked only when they conflict (`markets.md` §1). It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
 - **Every option is checked against it:** references (`design-references.md`), palettes (`palette.md` §2), and bundles (`direction.md` §2). An option never uses a rejected default or the next default it slides to.
 - **Readings, not styles.** "The logbook" is a reading of the subject. "Editorial" is a style label and does not count. Each reading must be able to carry a signature in the first viewport.
 - The full brief may add rejected defaults. It never drops one unless the user chooses it, and then it becomes a deliberate exception.
@@ -190,7 +199,7 @@ Rules:
 
 ## The design brief
 
-The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, Tasks, Posture, Conventions, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
+The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, Tasks, Posture, Conventions, Market, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
 
 ```text
 Brief — <product> · <screen>
@@ -199,6 +208,7 @@ Job             <the one thing this screen must get done, for whom>
 Tasks           <from the stub>
 Posture         <from the stub>
 Conventions     <from the stub, plus any departure the user picked (UX-H12)>
+Market          <from the stub>
 Signature       <one element only this product would have, taken from the subject's world, visible in the first viewport>
 Rejected        <3–6 defaults this direction refuses, each with its next default: "centered hero (and split-screenshot hero)">
 Silhouette      <5–10 line block outline of the screen, top to bottom>
@@ -226,6 +236,7 @@ Run it twice. A light pass on each direction bundle before it is offered (`direc
 5. **Silhouette test.** Read the brief's silhouette. If the outline could belong to any product in the category, change one composition decision: section order, grid, or hero composition. Never change the skeleton to pass it: navigation, standard task flows, forms, and dialogs stay conventional (`ux-principles.md` §1).
 6. **Distinctiveness.** The signature, plus one more choice that only makes sense for this product or audience. Each gets its reason.
 7. **UX plan check.** The skeleton matches the Conventions line; each of the top tasks is reachable without opening a disclosure (`UX-S8`); every data region has its states planned, and every flow its closure (`UX-S10`); the density fits the posture (`UX-S11`); nothing on the plan needs a floor or Hard UX rule lifted. A failure here is fixed in the plan, not reopened as a direction.
+8. **Icons and market.** Every icon on the plan is either already approved or on the Icon Plan with a reason from `iconography.md` §1; one set; navigation keeps the labels its platform expects (`UX-H13`). Formats, script, color meanings, and the legal floor follow the Market line, and nothing on the plan is cultural costume.
 
 ## Where the result goes
 

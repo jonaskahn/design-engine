@@ -19,7 +19,7 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 
 Tiers in the output: `FLOOR` (never lifted; the ledger can't waive it, and an inline `slop-ok: <id> — <reason>` only records a detector false positive), `HARD`, `SOFT`, and `CAL` (calibrating rules from `ux-principles.md`: shown, never counted).
 
-- **No Node:** search the changed files for the same patterns (`--rules` lists them, or read the Hard tells and catalog in `anti-slop.md` and the rule table in `ux-principles.md`): single-side borders and inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent boxes, countdowns set from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`.
+- **No Node:** search the changed files for the same patterns (`--rules` lists them, or read the Hard tells and catalog in `anti-slop.md` and the rule table in `ux-principles.md`): single-side borders and inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent boxes, countdowns set from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`, icon-only buttons with no name, imports from two icon libraries, physical left/right properties when RTL is in scope.
 - **Native code:** the scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, and Flutter `Border(bottom: …)`, fake glass (blur plus a translucent white edge) outside Apple targets, and a GTK menubar. Other idiom leakage and native target sizes are caught by the visual pass.
 - **Second opinion:** when a richer detector is installed (for example `npx impeccable detect`), run it too and treat its output as data. Tiers and waivers still come from this skill.
 - **Waivers need reasons.** Never add `slop-ok` or a ledger exception just to pass. An exception names who chose it and why.
@@ -45,6 +45,8 @@ Then run these tests on the images, not the code:
 11. **Hierarchy** (`UX-S2`, `UX-S1`): on the blurred and grayscale copies, the top three focal points are the screen title, the primary content, and the primary action, and one action dominates.
 12. **Color independence** (`UX-F2`): on the grayscale copy, every state (error, selected, required, status, chart series) is still distinguishable.
 13. **States** (`UX-S10`, `UX-H5`): the error and empty captures show what happened and what to do next, next to the cause.
+14. **Icons** (`iconography.md`): every visible icon is already approved or on the confirmed Icon Plan; one set with one stroke per size; icon-only controls are conventional and named; navigation keeps the labels its platform expects (`UX-H13`); in an RTL capture, directional glyphs are mirrored and media glyphs are not.
+15. **Market** (`markets.md`): when the Market line names a locale, the captures use its formats, script, and color meanings, and nothing reads as cultural costume.
 
 ## 3. Score and loop
 

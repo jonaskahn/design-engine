@@ -1,5 +1,6 @@
 # The Verge
 Source: https://www.theverge.com/ (observable editorial site design)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Loud, confident tech journalism. Big type, strong color blocking, and an unmistakable point of view.
 Poor fit for: enterprise tools, regulated services
 Palette roles: black `#000000`, white `#FFFFFF`, accent hot pink/magenta `#E2219B`-family, yellow highlights, bold border blacks

@@ -1,5 +1,6 @@
 # Linear
 Source: https://linear.app/ (observable product/marketing design; no public token spec — record "observed from https://linear.app/")
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Precise, fast, and low-chrome. Keyboard-first product tooling with a quiet dark surface and restrained accent.
 Poor fit for: public sector, retail ecommerce, playful brands
 Palette roles: background near `#08090a`/`#101012`, panel `#141516`, border `#23252a`, text `#f7f8f8`, muted `#8a8f98`, accent violet `#5e6ad2`; light theme exists in marketing surfaces

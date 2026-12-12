@@ -1,5 +1,6 @@
 # Mailchimp
 Source: https://mailchimp.com/about/brand-assets/ (official: Cavendish Yellow hero color, Peppercorn accents)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Playful, off-kilter small-business brand (2018 Collins identity, now under Intuit).
 Poor fit for: enterprise security, medical, anything solemn
 Palette roles: hero/background Cavendish Yellow `#ffe01b`, text/accent Peppercorn `#241c15`, current Intuit-era indigo `#0d0031` (observed)

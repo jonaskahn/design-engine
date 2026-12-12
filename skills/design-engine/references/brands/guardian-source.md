@@ -1,5 +1,6 @@
 # The Guardian — Source
 Source: https://guardian.github.io/theguardian.design/ (official)
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`design-references.md`) before relying on values
 Character: The most explicit editorial grid in news; slab-serif voice; section color coding.
 Poor fit for: product UI, luxury, minimal brands
 Palette roles: masthead brand `#052962`, brand dark `#041f4a`, deepest `#001536`, callout yellow `#ffe500`, background `#ffffff`, plus per-pillar section colors (observed, matched to Source token names)

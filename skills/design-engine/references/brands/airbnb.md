@@ -1,5 +1,6 @@
 # Airbnb
 Source: https://www.airbnb.com/ (observable brand/product design; brand resources)
+Verified as of: never — stored snapshot, last edited 2026-10-06; run the lock-in procedure (`design-references.md`) before relying on values
 Character: Warm, human, photographic. Emphasizes real places and people over graphic decoration.
 Poor fit for: developer documentation, industrial tools
 Palette roles: surface `#FFFFFF`, text `#222222`, muted `#717171`, accent rausch/pink-red `#FF385C`, dark `#222222`, soft highlight `#FFF0EC`
