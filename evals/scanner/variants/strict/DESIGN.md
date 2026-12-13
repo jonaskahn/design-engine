@@ -1,3 +1,13 @@
+---
+name: test
+settings:
+  status: confirmed
+  library: docs/designs/
+  market: global
+  density: regular
+  borders: strict
+  icons: essential
+  range: safe
+---
 ## Overview
-Library: docs/designs/ · Status: confirmed · Direction: tide clock
-Market: global default · Density: regular · Borders: strict · Icons: essential · Range: Safe
+Direction: tide clock

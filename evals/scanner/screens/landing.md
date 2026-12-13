@@ -5,4 +5,4 @@ range: bold
 ---
 # Landing
 
-Range: Bold — marketing surface of a Safe app (creativity.md §2)
+Marketing surface of a Safe app (range in front matter).

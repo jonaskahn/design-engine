@@ -2,7 +2,7 @@
 // design-engine · measure
 // Collects the rendered values the comfort rules need (computed padding, font size, line height,
 // text and background colors, group gaps) from a running page and writes measures.json for
-// `slop-scan.mjs --measures measures.json` (references/comfort.md §3, references/verification.md §8).
+// `slop-scan.mjs --measures measures.json` (_shared/craft/comfort.md, _shared/quality/verify.md → Rendered comfort).
 //
 // Usage: node measure.mjs <url> [out.json]
 // Needs Playwright (the web check in verification.md already uses it). The scanner itself needs nothing.

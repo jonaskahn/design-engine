@@ -1,0 +1,59 @@
+# Component checklist
+
+Run on every component designed, built or touched. Skip a row that doesn't apply. Never fake one. Platform values come from the active profile.
+
+## Every component
+
+- **Anatomy:** named parts (container, label, icon, supporting text, indicator), which are optional.
+- **States:** default, hover (pointer only, never the only signifier), focus-visible, pressed, selected or checked, disabled (reason visible or announced), pending, success, error, empty, read-only. Only those that can occur, but never omit one that can.
+- **Signifier:** looks interactive without hover (shape, fill, underline, chevron, container). Static elements never borrow those cues (`UX-H3`). Web: a real `<button>`, `<a>` or form control, never a clickable `div` (`div-button`).
+- **Feedback:** pressed or selected under 0.1 s. Over 1 s: pending state, double activation blocked. Can fail: failure state with a next step (`UX-H6`).
+- **Destructive variant:** undo (preferred) or a confirmation naming object and consequence. Never default-focused. Platform destructive style (`UX-H7`).
+- **Hierarchy:** at most one primary variant per view or region. Secondary and tertiary visibly quieter (`UX-S1`).
+- **Tokens:** every color, size, radius and spacing value from DESIGN.md or platform resources. No raw values.
+- **Target size:** `UX-F1`. State never by color alone (`UX-F2`).
+- **Spacing:** token scale; more space between groups than within (`UX-S6`).
+- **Text:** survives 200% text, Dynamic Type accessibility sizes, Android font scale, without clipping or overlap. Long and localized strings (≈ 35% longer) wrap or truncate on purpose.
+- **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and the glass slider extremes.
+- **Motion:** native motion where the component has one. Custom motion uses tokens, is interruptible, defines enter and exit (exit faster), no overshoot on opacity or color, a reduced-motion replacement that keeps the state change visible (`_shared/motion.md` → Eye comfort).
+- **Comfort:** padding on every side, text size and leading from tokens, fit for the density level. No pure black on pure white. Answer the scanner's ◐ findings, or record an exception (`_shared/craft/comfort.md`).
+- **Icons:** one set, size from its ramp. Matches the component's Icon slots at the project level: no missing glyph, no unapproved exception. Icon-only: accessible name plus pointer tooltip (`UX-F4`). Selected state changes fill or glyph, not only color (`_shared/icons.md`).
+- **Direction:** mirrors in RTL when localization is in scope. Directional icons mirror, media icons don't.
+- **Market:** dates, numbers, currency, names, addresses follow the Market line's locale.
+- **Semantics:** correct role, accessible name, state exposed to assistive tech.
+- **Keyboard:** reachable, operable, visible focus, logical order.
+- **Slop:** no Hard tell. Every soft tell used is a recorded exception. Follows the ledger's rejected defaults. The scanner passes on its file.
+
+## Per component
+
+| Component | Role / semantics | Keyboard and behavior | Native equivalent |
+|---|---|---|---|
+| Button / icon button | `button`; icon-only needs an accessible name | Enter/Space; loading keeps width and announces | SwiftUI `Button`, Compose `Button`/`IconButton`, WinUI `Button`, GTK `GtkButton`, QQC2 `Button` |
+| Toggle / switch | `switch` or `aria-pressed` | Space toggles; state not by color alone | `Toggle`, `Switch`, `ToggleSwitch`, `AdwSwitchRow`, `Switch` |
+| Checkbox / radio | `checkbox` (tri-state `mixed`), `radiogroup` | Space checks; arrows move within a group | platform checkbox / radio |
+| Text field | real visible label (never placeholder-as-label, `UX-H4`), required/optional in text, `aria-describedby` for help and error, `aria-invalid` | right input type, `inputmode`, and autocomplete tokens; tolerant formats; validate on blur for high-error fields only; error next to the field in text with a fix, input kept; paste allowed (`_shared/craft/forms.md`) | `TextField`, `OutlinedTextField`, `TextBox`, `AdwEntryRow`, `TextField` |
+| Select / combobox | native `<select>`, or `combobox` + `listbox`, `aria-expanded`, `aria-activedescendant` | Alt+Down opens; arrows, Home/End, type-ahead; Esc closes | `Picker`/`Menu`, `ExposedDropdownMenu`, `ComboBox`, `AdwComboRow`, `ComboBox` |
+| Tabs / segmented | `tablist` / `tab` / `tabpanel`, `aria-selected` | arrows move; Home/End; choose auto vs manual activation | segmented control, `TabRow`/`ButtonGroup`, `SelectorBar`/`TabView`, `AdwViewSwitcher`, `TabBar` |
+| Navigation (bar, rail, drawer, sidebar) | `navigation` landmark, `aria-current="page"` | max 5 bar destinations; modal drawer traps focus | tab bar / sidebar, `NavigationBar`/`Rail`, `NavigationView`, `AdwSidebar`/`AdwViewSwitcherBar`, GlobalDrawer / PageRow |
+| Dialog / sheet | `dialog` + `aria-modal`, labelled | focus in, returns on close; Esc closes; not obscured; sheets have grabber and detents; buttons in the platform's order via its own button box; a destructive confirmation names the object and repeats the verb on its button, and Cancel is the default focus | `.sheet`/`.alert`, `ModalBottomSheet`/`AlertDialog`, `ContentDialog`, `AdwDialog`/`AdwAlertDialog`, `Kirigami.Dialog` |
+| Menu / menu button | `menu` / `menuitem`; trigger `aria-haspopup`, `aria-expanded` | arrows, Home/End, type-ahead; Esc returns focus | `Menu`, `DropdownMenu`, `MenuFlyout`, `GtkPopoverMenu`, `Menu` |
+| Toast / snackbar | `status` (polite) or `alert` | never sole carrier of critical info; long enough or pausable (pauses on hover and focus); action keyboard-reachable; an Undo toast lasts at least the platform default, and a costly delete stays recoverable elsewhere | — , `Snackbar`, `InfoBar`, `AdwToast`, `InlineMessage`/`showPassiveNotification` |
+| Table / grid / list | `table` or `grid` with headers; `listbox` when selectable | grid arrow navigation; sortable headers expose `aria-sort` | `Table`/`List`, `LazyColumn`, `ListView`/`ItemsView`, `GtkColumnView`/boxed list, `TableView`/`ListView` |
+| Date picker | text input + `dialog` containing a `grid` | typing a date always allowed; arrows by day, PgUp/PgDn by month | `DatePicker`, `DatePicker`, `CalendarDatePicker`, `GtkCalendar`, `DateTimePicker` (Addons) |
+| Search | `search` landmark, `searchbox` | labelled clear button; result count announced | search tab/toolbar, `SearchBar`, `AutoSuggestBox`, `GtkSearchBar`, `SearchField` |
+| Tooltip | `tooltip` via `aria-describedby` | hoverable, dismissible (Esc), persistent; never the only label | `.help`, `TooltipBox`, `ToolTip`, tooltip-text, `ToolTip` |
+| Progress / loading | `progressbar` with value or busy state | announces start/finish; no infinite spinner without timeout path | `ProgressView`, `LoadingIndicator`/wavy progress, `ProgressRing`, `AdwSpinner`, `BusyIndicator` |
+| Empty state | heading + explanation + primary action | action focusable; first run, no results, and cleared list each have their own copy | `ContentUnavailableView`, — , — , `AdwStatusPage`, `PlaceholderMessage` |
+| Form | `form` with a labelled submit; error summary for long forms | one primary action named by outcome; pending state and no double submit; focus moves to the first error; closure state after success (`_shared/craft/forms.md`) | `Form`, — , `StackPanel` + header controls, `AdwPreferencesPage`, `FormLayout` / FormCard |
+
+## Data views
+
+Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
+
+- **empty** with why and the first action; **loading** as skeleton or progress (no bright shimmer); **error** with what happened and a retry; **partial** (some rows failed or still loading); **success**;
+- **overflow:** long names, many items, huge numbers, missing values, each with a planned treatment (wrap, truncate with full text available, paginate or virtualize, an em dash for empty);
+- a flow that ends here ends in a closure state.
+
+## Record
+
+Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. With a library, also write the result into the component file's `## Verification`, add new states to its `## States` table, and set `status: verified` only when every applicable row passed.

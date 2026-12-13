@@ -1,0 +1,166 @@
+# DESIGN.md template
+
+The entry point of the project's library (`_shared/library/library.md`). Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
+
+CLI available: validate with `npx @google/design.md spec --rules-only`. Export W3C Design Tokens (DTCG 2025.10) with `npx @google/design.md export --format dtcg` when another tool needs `tokens.json`.
+
+## Rules
+
+- Front matter holds normative token values and project `settings:`. Prose explains how to apply them. Both agree.
+- DESIGN.md is the only place token values live. Library files reference them. Each section's prose stays short and ends with `Details:` pointing to its library file, or `Details: inline`.
+- Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, then the three extra sections Motion, Screens, Anti-slop ledger, then Do's and Don'ts. Omit a section entirely or not at all. Never repeat a heading: a duplicate rejects the file.
+- **`settings:`** (the scanner reads it; unknown keys are preserved):
+
+  | key | values | read by |
+  |---|---|---|
+  | `status` | `draft` · `confirmed <date>` | detect |
+  | `library` | folder, default `docs/designs/` | detect |
+  | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | router |
+  | `market` | locale or `global` | everything market-bound |
+  | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
+  | `icon-set` | set, style, license — reason; or `platform` | scanner (no `icon-reflex`) |
+  | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
+  | `range` | `safe` · `distinct` · `bold` (project baseline) | scanner (stack threshold) |
+  | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
+  | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
+
+  One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
+- Motion has no token group in the spec. `## Motion` holds the motion token table (durations, easings, springs, or platform token names), between Components and Screens. Keep motion out of the YAML. In `tokens.json` motion goes in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps live in screen files.
+- `## Screens` holds the Screens index. `## Components` opens with the Components index. Both match files on disk.
+- Token groups: `colors` (define at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
+- Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys (`button-primary-hover`).
+- Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
+- Locked values copied exactly. Undecided values: `TBD` in prose, left out of the YAML. Never invent a hex or a typeface.
+- Token values match the Final Prompt exactly.
+- `## Anti-slop ledger` holds four labeled lists: **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Tasks, Posture, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
+- `Do's and Don'ts` is the same list as the Final Prompt's Avoid item.
+- Existing DESIGN.md: output the merged file. Keep every token unless a higher precedence level overrides it. Mark additions `# added`, overrides `# overridden by user instruction`.
+- Both themes ship: `-dark` color keys (`surface-dark`), mapping described under Colors.
+- Several targets: a `## Platform mapping` table under Colors and Typography (`_shared/multi-target.md` → Library).
+
+## Skeleton
+
+```markdown
+---
+version: alpha
+name: <project name>
+description: <one sentence>
+settings:
+  status: draft
+  library: docs/designs/
+  targets: [web]
+  market: global
+  density: regular
+  icon-set: <set, style, license — reason>
+  icons: balanced
+  range: distinct
+  borders: structural
+  text-direction: ltr
+colors:
+  primary: "<hex>"
+  secondary: "<hex>"
+  neutral: "<hex>"
+  surface: "<hex>"
+  on-surface: "<hex>"
+  accent: "<hex>"
+  error: "<hex>"
+typography:
+  display:
+    fontFamily: <family>
+    fontSize: <px>
+    fontWeight: <number>
+    lineHeight: <number>
+    letterSpacing: <em>
+  body:
+    fontFamily: <family>
+    fontSize: <px>
+    fontWeight: <number>
+    lineHeight: <number>
+rounded:
+  sm: <px>
+  md: <px>
+spacing:
+  sm: <px>
+  md: <px>
+  lg: <px>
+icons:
+  filter: "<glyph ID in the chosen set>"
+  expand: "<glyph ID in the chosen set>"
+components:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.md}"
+    padding: <px>
+---
+
+## Overview
+Direction: <picked bundle name; both names while two pilots are pending>
+
+<character, audience, what the interface should feel like, in visible terms>
+
+## Colors
+Source: <existing file:line · picked by user on <date>, direction bundle <n> from <source>>
+<light/dark mapping in a few lines>
+
+Details: [docs/designs/color-palette.md](docs/designs/color-palette.md)
+
+## Typography
+<families, licensing and fallback, hierarchy, reading character>
+
+Details: [docs/designs/typography.md](docs/designs/typography.md)
+
+## Layout
+<grid, spacing scale, density, responsive behavior>
+
+Details: [docs/designs/layout.md](docs/designs/layout.md)
+
+## Elevation & Depth
+<how surfaces separate: tone, border or shadow>
+
+Details: inline
+
+## Shapes
+<radius scale and where each applies>
+
+Details: inline
+
+## Components
+| component | file | source | status |
+|---|---|---|---|
+| button | [components/button.md](docs/designs/components/button.md) | <path> | <designed / built / verified> |
+| toast | — | <path> | code only |
+
+<shared conventions across components, in a few lines>
+
+## Motion
+<motion token table; reduced-motion replacements in one line>
+
+Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion Maps in screen files
+
+## Screens
+| screen | file | source | status |
+|---|---|---|---|
+| <name> | [screens/<name>.md](docs/designs/screens/<name>.md) | <route or path> | <planned / designed / built / verified> |
+
+## Anti-slop ledger
+**Signature:** <subject-specific visual move; add the motion counterpart on Bold>
+
+**Rejected defaults:**
+- <default> (and its next default: <next>) → <what replaced it>
+
+**Conventions:**
+- Tasks: <goal; top 3 tasks by frequency>
+- Posture: <sovereign | transient | occasional · expertise>
+- Skeleton: <nav model, back, form pattern, dialog order, settings apply model; departures picked by the user, with date>
+- Skin: <where distinctiveness goes>
+
+**Deliberate exceptions:**
+- `<rule-id>`: <value> — <reason> · <user | locked | platform | reference | brief> · <date>
+
+## Do's and Don'ts
+- Do: <rules that keep the design consistent>
+- Don't: <the Avoid list, plus brand-specific prohibitions>
+```
+
+Markdown links are relative to DESIGN.md's own location (`designs/…` when DESIGN.md lives in `docs/`).

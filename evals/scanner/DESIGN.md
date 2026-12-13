@@ -1,6 +1,13 @@
 ---
 version: alpha
 name: test
+settings:
+  status: confirmed 2026-12-12
+  library: docs/designs/
+  market: global
+  density: regular
+  icon-set: Phosphor regular, MIT — matches the 1.5px stems of the body face
+  text-direction: ltr + rtl
 typography:
   body:
     fontFamily: Space Grotesk
@@ -10,8 +17,7 @@ spacing:
   lg: 24px
 ---
 ## Overview
-Library: docs/designs/ · Status: confirmed 2026-12-12 · Direction: the tide clock
-Market: global default · Density: regular · Icon set: Phosphor regular, MIT — matches the 1.5px stems of the body face · Text direction: ltr + rtl
+Direction: the tide clock
 ## Anti-slop ledger
 **Signature:** the tide clock
 **Rejected defaults:**

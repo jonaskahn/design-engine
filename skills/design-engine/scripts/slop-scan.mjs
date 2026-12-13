@@ -2,14 +2,14 @@
 // design-engine · slop-scan
 // Deterministic scan for unchosen AI-default tells and checkable UX rules in UI source.
 // Node >= 18, no dependencies. It catches what a regex can catch. It never proves a page is
-// good: the visual pass and the review agents in references/slop-gate.md still run.
+// good: the visual pass and the review agents in _shared/quality/gate.md still run.
 //
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //
-// Tiers: floor (SKILL.md hard floors, never lifted) · hard · soft · cal (calibrating: reported,
+// Tiers: floor (kernel/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
 //   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` on the same or previous line
@@ -18,14 +18,15 @@
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
-//   - the icon set named on DESIGN.md's `Icon set:` line is a recorded choice (no `icon-reflex`)
-//   - `Icons:` sets placement density (default balanced); `Borders: strict` flags row dividers;
-//     `Range: Bold` raises the soft stack threshold from three distinct tells to four.
-//     Range precedence: --range > `Range:` in the --screen file (the screen's effective range,
-//     references/creativity.md §2) > `Range:` on DESIGN.md's Overview > distinct.
-//   - `Text direction:` naming rtl in DESIGN.md turns on `rtl-physical`
-//   - `Density:` in DESIGN.md (compact | regular | comfortable, default regular) picks the COMFORT row below;
-//     --density overrides it for one run. --measures reads rendered values (references/verification.md §8).
+//   - project switches come only from the DESIGN.md front matter `settings:` block:
+//       icon-set: <name>       a recorded choice (no `icon-reflex`)
+//       icons: none|essential|balanced|rich   placement density (default balanced)
+//       borders: structural|strict             strict flags authored row dividers
+//       range: safe|distinct|bold              bold raises the soft stack threshold from 3 to 4
+//       text-direction: ltr + rtl              rtl turns on `rtl-physical`
+//       density: compact|regular|comfortable   picks the COMFORT row below (default regular)
+//     Range precedence: --range > `range:` in the --screen file's front matter > settings > distinct.
+//     --density overrides density for one run. --measures reads rendered values (_shared/quality/verify.md).
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
@@ -90,7 +91,7 @@ function isPurple(c) {
 const isCream = (c) => !c.oklch && c.l >= 0.9 && c.l < 0.985 && c.s >= 0.12 && c.h >= 25 && c.h <= 55;
 const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.35 && c.s <= 0.8 && c.h >= 5 && c.h <= 28;
 
-// ---------- comfort (the ONLY place comfort numbers live; references/comfort.md holds principles, no numbers) ----------
+// ---------- comfort (the ONLY place comfort numbers live; _shared/craft/comfort.md holds principles, no numbers) ----------
 // Starting values, tuned by the evals. pad = [vertical, horizontal] floors per component kind, in px.
 // body = size floor for running text; min = size floor for any text; leading = line-height ratio floor for
 // running text; group = how much larger the space between groups must be than the space inside one.
@@ -228,7 +229,7 @@ function oneSidedBorders(line, ext) {
   return hits;
 }
 
-// Unless Borders is strict, a row separator in a table, list, or menu is structure (anti-slop.md → Hard tell 1).
+// Unless Borders is strict, a row separator in a table, list, or menu is structure (_shared/craft/anti-slop.md → Hard tells).
 const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
 const STRUCT_LIST = /<(?:ul|ol|table|tbody|menu|dl)\b|\brole=["'{]*(?:list|table|grid|listbox|menu|tree)/i;
 const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|item)(?=$|[\s,:.[>+~_-])|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
@@ -325,7 +326,7 @@ const LINE_RULES = [
   },
   {
     id: 'buzzword', tier: 'soft', scope: 'all',
-    hint: 'Say what the product does for whom, in the user\'s words (references/copy.md).',
+    hint: 'Say what the product does for whom, in the user\'s words (_shared/craft/copy.md).',
     test: (line) => BUZZ.filter(([, re]) => re.test(line)).map(([word]) => ({ match: word, value: word })),
   },
   {
@@ -382,7 +383,7 @@ const LINE_RULES = [
   },
   {
     id: 'idiom-leakage', tier: 'hard', scope: 'native',
-    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (references/platforms/gnome-adwaita.md).',
+    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (apps/desktop/gnome.md).',
     test: (line, ext) => {
       if (!['.ui', '.blp', '.vala'].includes(ext)) return [];
       const m = line.match(/\b(?:GtkPopoverMenuBar|Gtk\.PopoverMenuBar|PopoverMenuBar|GtkMenuBar|Gtk\.MenuBar)\b/);
@@ -391,7 +392,7 @@ const LINE_RULES = [
   },
   {
     id: 'vague-link', tier: 'soft', scope: 'all',
-    hint: 'Link text that means nothing out of context. Name the destination: "Read the refund policy" (references/copy.md).',
+    hint: 'Link text that means nothing out of context. Name the destination: "Read the refund policy" (_shared/craft/copy.md).',
     test: (line) => {
       if (!/<a\b|<Link\b|<NavLink\b|href=|HyperlinkButton|<Hyperlink\b/.test(line)) return [];
       const m = line.match(/>\s*(click here|here|read more|more info|this link)\s*</i);
@@ -416,7 +417,7 @@ const LINE_RULES = [
   },
   {
     id: 'keystroke-validation', tier: 'soft', scope: 'web',
-    hint: 'Validation on every keystroke (UX-S9). Validate high-error fields on blur, the rest on submit (references/forms.md).',
+    hint: 'Validation on every keystroke (UX-S9). Validate high-error fields on blur, the rest on submit (_shared/craft/forms.md).',
     test: (line) => {
       const m = line.match(/(?:onChange|onInput|@input|v-on:input|on:input|\(input\))\s*=\s*\{?\s*["'`]?[^}"'`]*\bvalidat\w*/i) || line.match(/\bmode\s*:\s*["'](?:onChange|all)["']/);
       return m ? [{ match: m[0].slice(0, 60) }] : [];
@@ -594,7 +595,7 @@ const FILE_RULES = [
   },
   {
     id: 'fade-up-everywhere', tier: 'soft', scope: 'web',
-    hint: 'The same reveal on every section. At most one orchestrated moment per screen (references/motion.md).',
+    hint: 'The same reveal on every section. At most one orchestrated moment per screen (_shared/motion.md).',
     test: (lines) => {
       const re = /initial=\{\{\s*opacity:\s*0\s*,\s*y:\s*\d+|data-aos=["']fade-up|animate-fade-(?:up|in-up)|fadeInUp|\bfade-up\b/;
       const at = lines.map((l, i) => (re.test(l) ? i : -1)).filter((i) => i >= 0);
@@ -617,12 +618,12 @@ const FILE_RULES = [
   },
   {
     id: 'icon-missing', tier: 'soft', scope: 'all',
-    hint: 'Check the component icon slot: search, dialog close and navigation back at essential+, toolbar buttons at balanced+. Keep the text label where required (references/iconography.md §9).',
+    hint: 'Check the component icon slot: search, dialog close and navigation back at essential+, toolbar buttons at balanced+. Keep the text label where required (_shared/icons.md → Plan).',
     test: missingIcons,
   },
   {
     id: 'icon-no-name', tier: 'floor', scope: 'all',
-    hint: 'An icon-only control with no accessible name (UX-F4). Add aria-label or visually hidden text (web), contentDescription (Compose), tooltip or semanticLabel (Flutter), plus a tooltip on pointer platforms. See references/iconography.md §4.',
+    hint: 'An icon-only control with no accessible name (UX-F4). Add aria-label or visually hidden text (web), contentDescription (Compose), tooltip or semanticLabel (Flutter), plus a tooltip on pointer platforms. See _shared/icons.md → Icon-only.',
     test: (lines, ext) => {
       const out = [];
       const text = lines.join('\n');
@@ -654,7 +655,7 @@ const FILE_RULES = [
   },
   {
     id: 'icon-only-nav', tier: 'hard', scope: 'all',
-    hint: 'Navigation without the labels its platform expects (UX-H13): tab bars, navigation bars, and mobile bottom navigation always show labels. See references/iconography.md §4.',
+    hint: 'Navigation without the labels its platform expects (UX-H13): tab bars, navigation bars, and mobile bottom navigation always show labels. See _shared/icons.md → Icon-only.',
     test: (lines, ext) => {
       const out = [];
       const text = lines.join('\n');
@@ -687,7 +688,7 @@ const FILE_RULES = [
   },
   {
     id: 'rtl-physical', tier: 'soft', scope: 'web',
-    hint: 'RTL is in scope (DESIGN.md Text direction) but layout uses physical left/right. Use logical properties: margin-inline-start, padding-inline-end, inset-inline-start, text-align: start; Tailwind ms-/me-/ps-/pe-/start-/end-.',
+    hint: 'RTL is in scope (DESIGN.md text-direction) but layout uses physical left/right. Use logical properties: margin-inline-start, padding-inline-end, inset-inline-start, text-align: start; Tailwind ms-/me-/ps-/pe-/start-/end-.',
     test: (lines, ext, ctx) => {
       if (!ctx.rtl) return [];
       const at = [];
@@ -845,7 +846,7 @@ const FILE_RULES = [
   },
   {
     id: 'input-type-missing', tier: 'soft', scope: 'web',
-    hint: 'A field without the right type, inputmode, or autocomplete (UX-S9). See references/forms.md → Input types and tolerance.',
+    hint: 'A field without the right type, inputmode, or autocomplete (UX-S9). See _shared/craft/forms.md → Input types and tolerance.',
     test: (lines) => {
       const out = [];
       for (const f of formTags(lines)) {
@@ -907,7 +908,7 @@ const FILE_RULES = [
   },
   {
     id: 'tight-padding', tier: 'cal', scope: 'all',
-    hint: 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (references/comfort.md).',
+    hint: 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (_shared/craft/comfort.md).',
     test: (lines, ext, ctx) => {
       const lv = COMFORT[ctx.level];
       const at = [];
@@ -999,7 +1000,7 @@ const FILE_RULES = [
   },
   {
     id: 'small-text', tier: 'cal', scope: 'web',
-    hint: 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception (references/comfort.md).',
+    hint: 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception (_shared/craft/comfort.md).',
     test: (lines, ext, ctx) => {
       const lv = COMFORT[ctx.level];
       const at = [];
@@ -1035,7 +1036,7 @@ const FILE_RULES = [
   },
   {
     id: 'tight-leading', tier: 'cal', scope: 'web',
-    hint: 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text; headings may stay tighter (references/comfort.md).',
+    hint: 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text; headings may stay tighter (_shared/craft/comfort.md).',
     test: (lines, ext, ctx) => {
       const lv = COMFORT[ctx.level];
       const at = [];
@@ -1117,16 +1118,23 @@ function findDesign(explicit) {
 }
 
 const RANGES = ['safe', 'distinct', 'bold'];
-function readRange(text) {
-  const m = String(text || '').match(/(?:^|[·|\s])Range:\s*\**\s*(safe|distinct|bold)\b/im);
-  return m ? m[1].toLowerCase() : null;
+// Front matter `settings:` block: one `key: value` per indented line.
+function readSettings(fmText) {
+  const out = {};
+  const block = String(fmText || '').match(/^settings:[ \t]*\r?\n((?:[ \t]+.*(?:\r?\n|$))*)/m);
+  if (!block) return out;
+  for (const m of block[1].matchAll(/^[ \t]+([a-z-]+):[ \t]*["']?([^"'\n]*?)["']?[ \t]*$/gm)) out[m[1].toLowerCase()] = m[2].trim();
+  return out;
 }
-// The screen file's effective range: its front matter `range:` or a `Range:` line.
+function pick(value, allowed) {
+  const v = String(value || '').toLowerCase().match(/^[a-z]+/)?.[0];
+  return allowed.includes(v) ? v : null;
+}
+// The screen file's effective range: its front matter `range:`.
 function readScreenRange(path) {
-  const text = readFileSync(path, 'utf8');
-  const fm = text.match(/^---\n([\s\S]*?)\n---/);
-  const fromFm = fm ? fm[1].match(/^range:\s*["']?(safe|distinct|bold)\b/im) : null;
-  return fromFm ? fromFm[1].toLowerCase() : readRange(text);
+  const fm = readFileSync(path, 'utf8').match(/^---\n([\s\S]*?)\n---/);
+  const m = fm ? fm[1].match(/^range:\s*["']?(safe|distinct|bold)\b/im) : null;
+  return m ? m[1].toLowerCase() : null;
 }
 
 function readLedger(path) {
@@ -1134,20 +1142,15 @@ function readLedger(path) {
   const fonts = new Set();
   const spacing = new Set();
   const text = path ? readFileSync(path, 'utf8') : '';
-  // Only read project switches in Overview, not YAML icon tokens or ledger examples.
-  // A short DESIGN.md without headings can also supply the fields directly.
-  const header = text.match(/^##[ \t]+Overview[ \t]*\r?\n(?:[ \t]*\r?\n)*([^\n]*)\n?([^\n]*)/im);
-  const overview = header ? `${header[1]}\n${header[2]}` : text.split(/^##\s+/m)[0];
-  const icons = overview.match(/\bIcons:\s*\**\s*(none|essential|balanced|rich)\b/i)?.[1].toLowerCase() ?? 'balanced';
-  const borders = /\bBorders:\s*\**\s*strict\b/i.test(overview) ? 'strict' : 'structural';
-  const range = readRange(overview);
-  const iconLine = text.match(/Icon set:\s*\**\s*([^·\n]+)/i);
-  const dirLine = text.match(/Text direction:\s*\**\s*([^·\n]+)/i);
-  const iconSet = iconLine ? iconLine[1].trim().toLowerCase() : null;
-  const rtl = dirLine ? /\brtl\b/i.test(dirLine[1]) : false;
-  const densLine = text.match(/(?:^|[·|\s])Density:\s*\**\s*(compact|regular|comfortable)\b/im);
-  const level = densLine ? densLine[1].toLowerCase() : null;
   const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  // Project switches live only in the front matter `settings:` block.
+  const s = readSettings(fm ? fm[1] : '');
+  const icons = pick(s.icons, ['none', 'essential', 'balanced', 'rich']) ?? 'balanced';
+  const borders = pick(s.borders, ['strict', 'structural']) ?? 'structural';
+  const range = pick(s.range, RANGES);
+  const iconSet = s['icon-set'] ? s['icon-set'].toLowerCase() : null;
+  const rtl = /\brtl\b/i.test(s['text-direction'] || '');
+  const level = pick(s.density, ['compact', 'regular', 'comfortable']);
   if (fm) {
     for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
     const sp = fm[1].match(/^spacing:\s*\n((?:[ \t]+.*\n?)*)/m);
@@ -1250,7 +1253,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'group-gap'.padEnd(26)} Space between groups is not clearly larger than space inside a group. Needs --measures (rendered page).`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
-    console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`Icon set:\` record in DESIGN.md.`);
+    console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
     return 0;
   }
   if (!opt.paths.length) opt.paths.push('.');
@@ -1310,7 +1313,7 @@ function main() {
       const add = (id, hint, match) => findings.push({ tier: 'cal', id, file: where, line: 1, match, value: null, hint, lines: null, idx: -1 });
       if (lv.pad[it.kind] && Array.isArray(it.padding)) {
         const g = paddingGap(it.kind, it.padding.map(px), lv, { fixedHeight: !!it.fixedHeight });
-        if (g) add('tight-padding', 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (references/comfort.md).', `rendered ${name} ${gapText(g, lv, level)}`);
+        if (g) add('tight-padding', 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (_shared/craft/comfort.md).', `rendered ${name} ${gapText(g, lv, level)}`);
       }
       if (it.kind === 'text') {
         const fs = px(it.fontSize), lh = px(it.lineHeight);
@@ -1324,17 +1327,17 @@ function main() {
   }
 
   if (creams.length && terras.length) {
-    findings.push({ tier: 'soft', id: 'cream-terracotta', file: creams[0].split(' ')[0].replace(/:\d+$/, ''), line: Number(creams[0].split(' ')[0].split(':').pop()), match: `${creams[0].split(' ')[1]} + ${terras[0].split(' ')[1]} (${terras[0].split(' ')[0]})`, value: null, hint: 'Wave-2 "paper editorial" palette. Ground the palette in the subject (references/palette.md).', lines: null, idx: -1 });
+    findings.push({ tier: 'soft', id: 'cream-terracotta', file: creams[0].split(' ')[0].replace(/:\d+$/, ''), line: Number(creams[0].split(' ')[0].split(':').pop()), match: `${creams[0].split(' ')[1]} + ${terras[0].split(' ')[1]} (${terras[0].split(' ')[0]})`, value: null, hint: 'Wave-2 "paper editorial" palette. Ground the palette in the subject (_shared/direction/palette.md).', lines: null, idx: -1 });
   }
 
   if (iconSets.size >= 2) {
     const sets = [...iconSets.entries()];
     const at = sets[1][1];
-    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets in one project. Keep one set with one stroke system (references/iconography.md §2); record a second only on an explicit user instruction.', lines: null, idx: -1 });
+    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets in one project. Keep one set with one stroke system (_shared/icons.md → Set); record a second only on an explicit user instruction.', lines: null, idx: -1 });
   }
   const lucide = iconSets.get('Lucide');
   if (lucide && !(iconSet && iconSet.includes('lucide'))) {
-    findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `Icon set:` record in DESIGN.md', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide on DESIGN.md\'s `Icon set:` line with a reason (references/iconography.md §2).', lines: null, idx: -1 });
+    findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `icon-set:` in DESIGN.md settings', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide as `icon-set:` in DESIGN.md settings with a reason (_shared/icons.md → Set).', lines: null, idx: -1 });
   }
 
   for (const f of findings) {
@@ -1378,7 +1381,7 @@ function main() {
     if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
     if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
-    console.log('A clean scan is not a verdict: run the visual pass and the review agents in references/slop-gate.md.');
+    console.log('A clean scan is not a verdict: run the visual pass and the review agents in _shared/quality/gate.md.');
   }
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }

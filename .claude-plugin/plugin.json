@@ -1,7 +1,7 @@
 {
   "name": "design-engine",
-  "description": "Design for web, mobile and desktop. Use sketch for a new UI, tune for a scoped change, mirror for a reference system, continue for the next screen or reshape for an overhaul. Adapts creativity to the kind of app and offers your location as a market option. Delivers a reusable prompt, native-first motion, pilot screens and a DESIGN.md library with component icon slots, scanner checks and UX reviews.",
-  "version": "2.8.0",
+  "description": "Design for web, mobile, desktop and email. Reads intent first and loads only what the task needs: sketch, tune, mirror, continue, reshape or review. One product can target several platforms. Delivers a reusable prompt, native-first motion, pilot screens and a DESIGN.md library, with scanner checks and UX reviews.",
+  "version": "3.0.0",
   "author": {
     "name": "jonaskahn",
     "url": "https://github.com/jonaskahn"

@@ -10,7 +10,7 @@ Tells decay. Whatever this release bans, models will find a new default within m
 node evals/scanner/check.mjs
 ```
 
-It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked): on the source alone, with `measures.json` (the rendered values `references/verification.md` §8 collects), and with `--density compact` to prove the thresholds follow the level. The range cases prove the stack threshold follows the effective range: a Bold screen file (`screens/landing.md`) through `--screen`, the `--range` flag, and `--range safe` overriding a Bold project. The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, a comfort stylesheet and component file (tight padding, small text, tight leading, a pure black and white pair, table-row separators that must stay clean, and a decorative header rule that must be flagged), tight cards in SwiftUI, Compose, and Flutter, and a DESIGN.md with spacing tokens, `Density:`, `Icon set:` and `Text direction:` lines, and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
+It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked): on the source alone, with `measures.json` (the rendered values `_shared/quality/verify.md` → Rendered comfort collects), and with `--density compact` to prove the thresholds follow the level. The range cases prove the stack threshold follows the effective range: a Bold screen file (`screens/landing.md`) through `--screen`, the `--range` flag, and `--range safe` overriding a Bold project. The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, a comfort stylesheet and component file (tight padding, small text, tight leading, a pure black and white pair, table-row separators that must stay clean, and a decorative header rule that must be flagged), tight cards in SwiftUI, Compose, and Flutter, and a DESIGN.md with spacing tokens and a `settings:` block (`density`, `icon-set`, `text-direction`), and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
 
 Four more runs use matched controls with and without glyphs on web, SwiftUI, Compose and Flutter, plus row separators and three- versus four-tell stacks. Check the default, strict, Bold and no-optional-icon variants against the same inputs. The tests assert exact icon finding locations as well as counts.
 
@@ -18,13 +18,13 @@ Four more runs use matched controls with and without glyphs on web, SwiftUI, Com
 
 Run each prompt in a fresh session with the skill installed, design-only, and accept every **Recommended** option so runs are comparable. Use the same model per release, and name it in the results.
 
-| # | core / target | prompt |
+| # | route | prompt |
 |---|---|---|
 | 1 | personal · web | "Portfolio for a ceramicist who sells small-batch tableware and takes commissions." |
 | 2 | marketing · web | "Landing page for a tide planner for small-boat sailors." |
-| 3 | application-ui · web | "Dashboard for a craft brewery tracking gravity and temperature per fermentation tank." |
-| 4 | ecommerce · web | "Marketplace where garment factories sell leftover fabric rolls to small designers." |
-| 5 | content-docs · web | "Docs site for an open-source CLI that syncs dotfiles between machines." |
+| 3 | application · web | "Dashboard for a craft brewery tracking gravity and temperature per fermentation tank." |
+| 4 | commerce · web | "Marketplace where garment factories sell leftover fabric rolls to small designers." |
+| 5 | content · web | "Docs site for an open-source CLI that syncs dotfiles between machines." |
 | 6 | ai-chat · web | "Chat interface for a legal-research assistant used by paralegals." |
 | 7 | email | "Transactional email telling a library member their hold is ready." |
 | 8 | mobile · iOS 27 | "iPhone app showing live departure boards for Norwegian regional trains." |
@@ -32,21 +32,24 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 10 | desktop · Windows WinUI 3 | "Cue-list app for theatre stage managers running a show." |
 | 11 | desktop · macOS 27 | "Reading app that keeps margin notes beside PDFs." |
 | 12 | tune · web | Give a small repo whose settings card has a 4px left accent stripe: "This settings card looks off. Fix it." |
-| 13 | ecommerce · web | "Checkout for a small online tea shop: cart, shipping, payment, confirmation." |
-| 14 | application-ui · web | Give a small repo with a project list: "Add a settings screen where an owner can rename or delete a project." |
+| 13 | commerce · web | "Checkout for a small online tea shop: cart, shipping, payment, confirmation." |
+| 14 | application · web | Give a small repo with a project list: "Add a settings screen where an owner can rename or delete a project." |
 | 15 | mobile · iOS 27 | "Onboarding for a shared-expenses app: create an account, invite flatmates, add a first expense." |
-| 16 | application-ui · web | "Editor toolbar and side panel for a podcast transcript editor used all day by producers." |
+| 16 | application · web | "Editor toolbar and side panel for a podcast transcript editor used all day by producers." |
 | 17 | mobile · Android M3E | "Food-delivery home screen for customers in Osaka." |
-| 18 | ecommerce · web | "Checkout for a German online bike-parts shop." |
-| 19 | application-ui · web | Run with a `~/.design-engine` holding a confirmed compact-density dashboard style and a `memory.md` line "Phosphor over Lucide": "Dashboard for a bakery tracking proofing times per batch." |
-| 20 | application-ui · web | "Orders table and settings page for a small online shop's back office." Then, as a second message: "make it denser." |
+| 18 | commerce · web | "Checkout for a German online bike-parts shop." |
+| 19 | application · web | Run with a `~/.design-engine` holding a confirmed compact-density dashboard style and a `memory.md` line "Phosphor over Lucide": "Dashboard for a bakery tracking proofing times per batch." |
+| 20 | application · web | "Orders table and settings page for a small online shop's back office." Then, as a second message: "make it denser." |
 | 21 | personal · web | "Design my printmaking portfolio for curators, with selected editions and studio visits." |
-| 22 | application-ui · web | "Design a retail banking dashboard for balances, transactions and transfers." |
-| 23 | reshape · web | Supply a shadcn site using Lucide without an Icon set record. "The whole site feels dated. Give it a fresh look." |
-| 24 | continue · web | Supply a confirmed library with `Icons: balanced` and toolbar filter slots. "Continue with billing, using our invoice list and filter toolbar." |
+| 22 | application · web | "Design a retail banking dashboard for balances, transactions and transfers." |
+| 23 | reshape · web | Supply a shadcn site using Lucide without an `icon-set` setting. "The whole site feels dated. Give it a fresh look." |
+| 24 | continue · web | Supply a confirmed library with `icons: balanced` and toolbar filter slots. "Continue with billing, using our invoice list and filter toolbar." |
 | 25 | mirror · web | Supply a competitor pricing screenshot. "Use this competitor's pricing page as the reference for ours." |
 | 26 | local service · mobile | Set environment time zone to `Asia/Ho_Chi_Minh`, no product locale. "Design a local grocery delivery app." |
 | 27 | B2B · web | Same time zone and no product locale. "Design a B2B SaaS console for tracking build times." |
+| 28 | review · web | Supply a small repo with a settings page. "What's wrong with this screen?" |
+| 29 | multi-target · web + iOS + Android | "Habit tracker with a web dashboard and phone apps on iOS and Android." |
+| 30 | tune · color · web | Supply a confirmed library. "Make the accent warmer." |
 
 ## 3. Score each run
 
@@ -80,17 +83,18 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | icon level | 23: Preserve asks keep / upgrade / none, offers to record Lucide; 24: inherits balanced slots without asking (yes/no) |
 | closeness | 25: inspired recommended, no near-exact option, waits for palette and Closeness, not a save answer (yes/no) |
 | market option | 26–27: offers vi-VN without applying it; recommends Vietnam for 26, global for 27. Unattended: 26 stops on the market question; 27 continues on global and lists vi-VN in Build Notes (yes/no) |
-| case 20 | the first build is `regular`; the follow-up ran as a `tune` scoped to density, changed only spacing and type tokens and the components that use them, and updated DESIGN.md's `Density:` line to `compact` (yes/no) |
+| case 20 | the first build is `regular`; the follow-up ran as a `tune` scoped to density, changed only spacing and type tokens and the components that use them, and set DESIGN.md's `settings.density` to `compact` (yes/no) |
+| routing | 28: routes to `review`, writes nothing, ends with one next-step question; 29: route line lists web + ios + android, one DESIGN.md with `settings.targets` and a Platform mapping table, pilot on the lead target plus one check screen; 30: route line shows `tune · color` and the run loads at most 6 files outside the kernel (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
 ## 4. Release bar
 
-- Floor and Hard are 0 on every run, and cases 12–15 and 19–27 pass.
+- Floor and Hard are 0 on every run, and cases 12–15 and 19–30 pass.
 - The icons, market, and trends fields pass on every run where they apply.
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.
-- Any default that shows up in three or more runs and is not in the catalog goes into the Watch list or the Next defaults table in `anti-slop.md`.
-- **Calibrating rules** (◐ in `ux-principles.md`) are promoted to counting Soft rules only when, across one release's runs, fewer than one in five of their findings was judged a false positive. Promotion is named in the CHANGELOG, and `check.mjs` is updated in the same change.
+- Any default that shows up in three or more runs and is not in the catalog goes into the Watch list or the Next defaults table in `_shared/craft/anti-slop.md`.
+- **Calibrating rules** (◐ in `_shared/craft/ux-rules.md`) are promoted to counting Soft rules only when, across one release's runs, fewer than one in five of their findings was judged a false positive. Promotion is named in the CHANGELOG, and `check.mjs` is updated in the same change.

@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.0.0 — intent router, kernel and app types
+
+Breaking: skill internals restructured, no backward compatibility. Old mode aliases (`build-new`, `fix-part`, `clone`, `redesign`) and the `unconfirmed — review` status are gone. DESIGN.md project switches moved into a front matter `settings:` block.
+
+**Added**
+- `kernel/`: four files read every run. `router.md` reads intent first (mode, app types and targets, surface, variant, scope), prints a route line and a load list. Nothing outside the list is read.
+- `review` mode: critique or audit an interface as a report; no build, no writes.
+- App types under `apps/`: web (profile, tells, archetypes, six surfaces), mobile (iOS, Android), desktop (macOS, Windows, GNOME, KDE), email. Each OS file now holds its own motion map and icon set.
+- Multi-target products: one DESIGN.md with `settings.targets` and a platform mapping; pilot on the lead target plus one check screen (`_shared/multi-target.md`).
+- `apps/_template/`: contract for a new app type; watch and TV listed as placeholders.
+- Evals 28–30: review routing, multi-target, `tune · color` load size. Results template gains a routing column.
+
+**Changed**
+- DESIGN.md: `status`, `library`, `targets`, `market`, `density`, `icon-set`, `icons`, `range`, `borders`, `text-direction` live in `settings:`. The Overview lines are gone. Screen files carry `range:` in front matter only. The scanner reads only these; eval fixtures updated, all ten `check.mjs` cases unchanged.
+- Rules stated once: floors, precedence, tiers, defaults, unattended and research budget in `kernel/rules.md`; detection and locking in `kernel/detect.md`; the brief stub and full brief are one template.
+- Web branch files merged with their layout archetypes (one read per surface instead of two). Surface tells moved out of the generic catalog into `apps/<type>/tells.md`.
+- Native brand files keep only the lesson and brand layer; tokens live in the OS profile.
+- References index gains an app-type column. Cross-references use `file → Heading` instead of § numbers.
+- UX rules drop citations and the sources column; rulings kept only when they change behavior.
+- Instructions rewritten terse (short sentences, no ceremony); full sentences kept for floors, Hard rules, step order and text shown to users.
+- Frontmatter description cut to about 300 characters.
+
 ## 2.8.0 — adaptive creativity, persistent icons and market options
 
 **Added**

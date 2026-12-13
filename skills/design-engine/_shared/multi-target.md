@@ -1,0 +1,51 @@
+# Multi-target
+
+One product on several app types (web + mobile + desktop), several OS targets (iOS + Android), or a cross-platform framework. Verified as of: 2026-12-11.
+
+## Brand layer vs platform layer
+
+Default: **native per platform, brand in content.**
+
+- **Brand layer (shared):** accent mapped to each platform's accent slot, logo and app icon art, illustration and icon style, voice and copy, content hierarchy, product-specific components (a chart style, a card for your domain object), motion *character* (calm or lively, which level each screen type gets) and the signature moment.
+- **Platform layer (per target):** navigation structure, window chrome and title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
+
+**One brand design everywhere** only for content-led consumer apps (media, games, marketing-heavy commerce), and only when the user asks. Even then keep platform idioms: back gesture, tab placement, menu bar on Mac, caption buttons and Snap on Windows, system text scaling, reduced motion and transparency. State the cost once: the app stops picking up platform design updates for free.
+
+## Library
+
+- **One DESIGN.md** for every target. Brand tokens are shared. A `## Platform mapping` table under Colors and Typography maps each brand token to each target's slot (`accent` → iOS app tint, M3 seed, WinUI accent, `--accent-bg-color`, Kirigami highlight). Never invent per-platform tokens.
+- `settings.targets` lists the targets, lead target first.
+- Component and screen files carry `platforms:`. A screen that differs per target holds one Structure and Motion Map block per target.
+- **Pilot:** the lead target's key screen, plus one check screen on a second target that pulls the layout differently (phone vs desktop window). The check screen proves the brand layer travels. It is not a second direction.
+- Bundles vary only the brand layer. Each sample page shows the lead target.
+
+## Frameworks
+
+| framework | Apple Liquid Glass | M3 Expressive | Fluent / WinUI | libadwaita | Breeze |
+|---|---|---|---|---|---|
+| SwiftUI / UIKit / AppKit | native | — | — | — | — |
+| Jetpack Compose | — | native (1.5.0) | — | — | — |
+| Compose Multiplatform | imitation on iOS (can embed UIKit views) | Material3, lags Android | imitation | no | no |
+| Flutter | imitation (Cupertino is pre-glass) | not official; `material_ui` in progress | `fluent_ui` (imitation) | community packages (imitation) | no |
+| React Native | native system bars on iOS get glass | partial via libraries | RN Windows native | no | no |
+| .NET MAUI / Uno | native on iOS / Mac Catalyst | imitation | native (WinUI head) | no | no |
+| Avalonia | imitation | imitation | Fluent theme (imitation) | no | no |
+| Tauri / Electron | window vibrancy only | web imitation | Mica/Acrylic backdrop + Fluent web | no | no |
+| Qt / Slint | imitation | Material style (pre-expressive) | Fluent style (imitation) | no | Qt: native via Breeze / Union |
+| GTK 4 (any binding) | no | no | no | native | no |
+
+When the framework can only imitate, say so once in Build Notes, then:
+- imitate structure and behavior first (navigation placement, back, sheets, menus), materials last;
+- never fake Liquid Glass with blur + white border on non-Apple targets; on Apple targets prefer embedding native bars over painting glass;
+- map tokens per platform from one source (DESIGN.md + DTCG tokens with per-platform resolver sets), not one hard-coded theme;
+- honor each OS's accessibility settings through the framework's APIs;
+- use each platform's transitions, never one custom route animation everywhere:
+  - **Flutter:** platform-adaptive page transitions (`CupertinoPageRoute` on Apple, `PageTransitionsTheme` with the predictive-back builder on Android);
+  - **React Native:** a native stack (react-native-screens) gives native push, sheets and back gestures; a JS-drawn stack only imitates;
+  - **Compose Multiplatform, MAUI, Avalonia:** each platform's transition style where the framework allows; say where it can't;
+  - **Electron, Tauri:** OS window animations untouched; content follows the web rules.
+- A framework that can't render a platform's dialog or button box natively imitates its order and roles. Build Notes say so.
+
+## Desktop Linux
+
+Pick one: GTK/libadwaita for GNOME-first, Kirigami for KDE-first. Neither looks native on the other desktop. Say which and why.
