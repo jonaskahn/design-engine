@@ -11,7 +11,7 @@ Contract for a new folder under `apps/`. A type ships only when every file below
 | `kinds.md` (optional) | product kinds as open points: one heading each with Ask, Look up, Watch for, Borrow. Never a layout (`kernel/router.md` → Kind) |
 | `<os>.md` per platform | Verified as of + sources · Default and when to deviate · Recent changes · Tokens · Structure · Accessibility settings · Motion (inherit list, relationship → API table, tuning tokens, reduce-motion switch, test) · Icons (set, sizes, selected state, mirroring, license) · Implementation by framework · Verification tools · UX conventions (wayfinding, signifiers, dialog buttons, destructive, undo, settings apply model, shortcuts, feedback) · Tells |
 
-A type with one platform may fold the OS file into `app.md` (as `apps/email/app.md` does).
+A type with one platform may fold the OS file and its tells into `app.md`, tells under `## Tells` (as `apps/email/app.md` does). The router then loads no `tells.md` for it.
 
 ## Wiring
 
