@@ -20,7 +20,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
   | `icon-set` | set, style, license — reason; or `platform` | scanner (no `icon-reflex`) |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
-  | `range` | `safe` · `distinct` · `bold` (project baseline) | scanner (stack threshold) |
+  | `range` | `safe` · `distinct` · `bold` (project baseline, default distinct) | scanner (stack threshold) |
   | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
 
