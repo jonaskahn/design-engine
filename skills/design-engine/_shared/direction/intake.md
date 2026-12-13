@@ -66,7 +66,7 @@ Options: WCAG 2.2 AA (default) · WCAG 2.2 AA plus a WCAG 2.1 AA citation (when 
 
 ## Localization and direction (gated)
 
-Ask only when the request mentions several languages, markets or regions, holds non-Latin content, or the code has i18n. Else `[default]`: one language, LTR, layouts that tolerate longer strings without truncation.
+Ask only when the request mentions several languages, markets or regions, holds non-Latin content, or the code has i18n. Else the language and direction follow the market (`_shared/markets/index.md` → Choose): one language, its direction, layouts that tolerate longer strings without truncation, under the market's tag.
 
 - **Scope:** single language · localizable now, one language first · multi-language from launch.
 - **Direction:** LTR only · LTR and RTL (mirrored layout with logical properties, not just text alignment) · RTL primary.

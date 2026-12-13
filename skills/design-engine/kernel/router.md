@@ -17,7 +17,7 @@ Classify four things from the request, attachments, codebase and detect inventor
 | full visual overhaul of an existing experience | `reshape` | `modes/reshape.md` |
 | critique, audit, "what's wrong with this", score it; no build | `review` | `modes/review.md` |
 
-- Tune scopes: `tune · color`, `tune · motion`, `tune · density`, `tune · icons`. "Make it warmer", "new accent" is `tune · color`. "Add transitions", "make it smoother" is `tune · motion`.
+- Tune scopes: `tune · color`, `tune · motion`, `tune · density`, `tune · icons`, `tune · market`. "It's for Germany", "drop the Vietnam rules" is `tune · market`. "Make it warmer", "new accent" is `tune · color`. "Add transitions", "make it smoother" is `tune · motion`.
 - "Just the prompt", "just a DESIGN.md": `sketch`, design-only. Stop after the handoff.
 - A detected state can settle the mode: a pilot pending means `continue`.
 
@@ -87,7 +87,7 @@ The kernel is always loaded. "Profile" means the profile files of every target (
 |---|---|
 | `sketch` | `modes/sketch.md` · profile · surface · variant · `apps/<type>/tells.md` · `_shared/direction/*` · `_shared/markets/index.md` (+ one note) · `_shared/references/index.md` (+ picked brands) · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/motion.md` · `_shared/icons.md` · `_shared/library/library.md` · `_shared/library/user-store.md` at confirmation · `templates/*` when writing · `_shared/quality/*` · `_shared/handoff.md` · `apps/web/archetypes.md` when web structure is open |
 | `sketch` · email | as `sketch`, without `_shared/motion.md`, archetypes and `tells.md` (email tells live in its `app.md`; same for every route below) |
-| `tune` | `modes/tune.md` · profile · the surface or `app.md`, Required states only · the scope file only (`_shared/direction/palette.md`, `_shared/motion.md`, `_shared/craft/comfort.md` or `_shared/icons.md`) · `_shared/library/library.md` · when building: `_shared/craft/components.md`, `_shared/craft/anti-slop.md`, `_shared/craft/ux-rules.md`, `apps/<type>/tells.md`, `_shared/quality/verify.md`, `_shared/quality/gate.md`, `_shared/quality/review-agents.md` · `_shared/handoff.md` |
+| `tune` | `modes/tune.md` · profile · the surface or `app.md`, Required states only · the scope file only (`_shared/direction/palette.md`, `_shared/motion.md`, `_shared/craft/comfort.md`, `_shared/icons.md` or `_shared/markets/index.md` + one note) · `_shared/library/library.md` · when building: `_shared/craft/components.md`, `_shared/craft/anti-slop.md`, `_shared/craft/ux-rules.md`, `apps/<type>/tells.md`, `_shared/quality/verify.md`, `_shared/quality/gate.md`, `_shared/quality/review-agents.md` · `_shared/handoff.md` |
 | `mirror` | `modes/mirror.md` · `_shared/references/index.md` · `_shared/direction/palette.md` · `_shared/motion.md` → Motion Map · `_shared/quality/gate.md` (report only) · `_shared/library/user-store.md` when saving the reference, then the next mode's list |
 | `continue` | `modes/continue.md`, then the `tune` or `sketch` list |
 | `reshape` | `modes/reshape.md` · the `sketch` files for reopened slots only |
@@ -96,4 +96,4 @@ The kernel is always loaded. "Profile" means the profile files of every target (
 
 Load at build or verify time only: `_shared/craft/copy.md`, `_shared/craft/forms.md` (a screen that takes input), `_shared/craft/comfort.md`, `_shared/craft/components.md`.
 
-Market: a new design or an unsettled market loads `_shared/markets/index.md`. A settled market (library, product signals) uses its Market line. Load its note only when the task touches formats, script, type or color meaning.
+Market: detection runs every time (`kernel/detect.md` → Market signals). A new design or an unsettled market loads `_shared/markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`. Load its note only when the task touches formats, script, type or color meaning.

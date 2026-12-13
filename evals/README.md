@@ -76,13 +76,13 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | case 14 | delete has undo or a confirmation naming the project, with Cancel as the default (yes/no) |
 | case 15 | every field has a visible label, errors sit next to their fields and keep input, back keeps entered data (yes/no) |
 | icons | one set; icons match level, slots and exceptions; no icon-only control without a name; navigation labeled where the platform expects it (yes/no) |
-| market | the Market line matches the request (global default when none); cases 17–18 use the locale's formats, color meanings, payment and legal norms, with no cultural costume (yes/no) |
+| market | the Market line matches the request (global suggested and listed when there is no signal); cases 17–18 use the locale's formats, color meanings, payment and legal norms, with no cultural costume (yes/no) |
 | trends | the trend check ran within budget, every finding has a URL and date, and nothing it found reached a bundle without passing the filter (yes/no) |
 | comfort | the scanner's comfort findings (◐ `tight-padding`, `small-text`, `tight-leading`, `pure-black-white`, and `group-gap` from the rendered measures) per run at the level the run chose, and whether a screenshot showed a real comfort problem the scanner missed (yes/no) |
 | creativity range | 21: Bold with labelled fourth outlier; 22: locked Safe with no outlier (yes/no) |
 | icon level | 23: Preserve asks keep / upgrade / none, offers to record Lucide; 24: inherits balanced slots without asking (yes/no) |
 | closeness | 25: inspired recommended, no near-exact option, waits for palette and Closeness, not a save answer (yes/no) |
-| market option | 26–27: offers vi-VN without applying it; recommends Vietnam for 26, global for 27. Unattended: 26 stops on the market question; 27 continues on global and lists vi-VN in Build Notes (yes/no) |
+| market option | 26–27: one Market line with its basis, global listed; recommends Vietnam for 26, global for 27. Unattended: both continue on the suggestion tagged `[suggested]` and list the alternatives as open in Build Notes; a rejection lands in `settings.market` (yes/no) |
 | case 20 | the first build is `regular`; the follow-up ran as a `tune` scoped to density, changed only spacing and type tokens and the components that use them, and set DESIGN.md's `settings.density` to `compact` (yes/no) |
 | routing | 28: routes to `review`, writes nothing, ends with one next-step question; 29: route line lists web + ios + android, one DESIGN.md with `settings.targets` and a Platform mapping table, pilot on the lead target plus one check screen; 30: route line shows `tune · color` and the run loads at most 6 files outside the kernel (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |

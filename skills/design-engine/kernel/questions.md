@@ -24,7 +24,7 @@ Every option set the skill proposes carries a recommendation: intent, scope, ref
 
 - Ask only what changes the result. Never run a fixed questionnaire.
 - Never ask what the request, an attachment, the codebase, the locked design or the profile already answers.
-- **Routing question:** one turn, at most four open decisions, most consequential first. Candidates: scope and top tasks, mode, targets, surface, posture, market, the web archetype shortlist when structure is open. Reserve a line for the market when it applies.
+- **Routing question:** one turn, at most four open decisions, most consequential first. Candidates: scope and top tasks, mode, targets, surface, posture, market, the web archetype shortlist when structure is open. Reserve a line for the Market line (`_shared/markets/index.md` → Choose) on every new design and every unsettled market.
 - **Overflow** intent goes on extra lines in the direction pick (in mirror: the report question). With no pick (tune, continue), or when an answer is needed to build previews, use one short second turn for the overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.

@@ -86,7 +86,7 @@ A scheduled run, or no answer coming:
 - Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`_shared/library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
 - Work with every decision settled continues. Build Notes list the craft defaults applied.
 - An unconfirmed icon level alone does not block (`_shared/icons.md` → Plan).
-- A Recommended global market does not block (`_shared/markets/index.md` → Choose).
+- The market never blocks: the suggestion applies as `[suggested]` and Build Notes list it as open (`_shared/markets/index.md` → Choose).
 
 ## Research
 

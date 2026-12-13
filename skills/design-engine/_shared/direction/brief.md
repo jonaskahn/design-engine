@@ -24,7 +24,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 - **Tasks** are intent: from the request or the routing question. Never assumed.
 - **Posture** is stated from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app that could be daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. A leaning is confirmed by task frequency, never assumed.
 - **Conventions** come from the profile. Never asked. A departure the user picked (`UX-H12`) is recorded here.
-- **Market** follows product signals. Location is only an option.
+- **Market** is detected, suggested and answered by the user (`_shared/markets/index.md` → Choose). Product signals outrank location. Never locked.
 - The stub reaches the user only as bundle names (its readings) and one line on what the direction refuses.
 
 ## Rules

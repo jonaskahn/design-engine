@@ -8,9 +8,9 @@ Question turns: routing, direction pick, pilot confirmation. One more only for o
 
 1. **Retain** every decision already in the request. Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`kernel/detect.md`). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the library files the task needs (`_shared/library/library.md` → Load).
-3. **Route.** Load the profile, surface and variant from `kernel/router.md`. Collect only the missing items of their Required context. Web with open page structure: read `apps/web/archetypes.md` and the surface's archetypes, put the shortlist in the routing question.
+3. **Route.** Load the profile, surface and variant from `kernel/router.md`. Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `apps/web/archetypes.md` and the surface's archetypes, put the shortlist in the routing question.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
-   - market: `_shared/markets/index.md` → Choose (new or unsettled market only);
+   - market: record the answer to the routing Market line (`_shared/markets/index.md` → Choose);
    - brief stub: `_shared/direction/brief.md`, stub stage;
    - divergence: `_shared/direction/creativity.md` → Diverge;
    - trend check: `_shared/direction/trends.md`.

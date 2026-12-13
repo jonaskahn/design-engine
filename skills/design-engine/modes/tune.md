@@ -17,12 +17,13 @@ Scoped tunes:
 | `tune · density` | same flow as color, scoped to density: tokens first, then only components whose spacing or type uses them | `settings.density` in DESIGN.md (`_shared/craft/comfort.md` → Levels) |
 | `tune · motion` | harvest existing motion, then `_shared/motion.md` | the part's Motion Map rows |
 | `tune · icons` | only the requested set, level or exceptions, and the slots they touch | persist in DESIGN.md settings and component files |
+| `tune · market` | `_shared/markets/index.md` → Choose with the new pick or rejection, then the market note; list what changes (formats, script, color meanings, legal floor, density range) and the cost once | `settings.market`; only the parts the change touches |
 
 ## Harvest and lock
 
 1. Start from the library (`_shared/library/library.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches its parts against the Components index first.
 2. Run `kernel/detect.md` → Look for what the library leaves open, scoped to what the target touches: its tokens, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
-3. Everything found is locked: palette, icon set (`settings.icon-set`, or the set the code imports), market (`settings.market`), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them.
+3. Everything found is locked: palette, icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`.
 
 The codebase breaks its own system (three button radii, raw hex beside tokens)? Don't silently fix the rest.
 

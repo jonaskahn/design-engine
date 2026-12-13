@@ -6,28 +6,30 @@ Starter notes: `ja-jp.md`, `zh-cn.md`, `ko-kr.md`, `de-de.md`, `en-gb.md`, `vi-v
 
 ## Choose
 
-1. **Product signals decide.** The audience the user names, a confirmed library, content or strings, currency, payment methods, tax and legal terms, address formats, domain and store listings. A designer in Hanoi may build for Germany. The request's language isn't product copy. "Japanese calm" is a mood (Costume). Conflicting signals: ask which market leads; extra markets become localization scope (`_shared/direction/intake.md` → Localization).
-2. **User location is an option, never a decision.** Only a country clearly suggested by an available time zone, OS locale or stated location. A language or shared UTC offset alone is ambiguous. Never geolocate, look up an IP or save the signal. A distinct local option exists: show the market line in routing, even when global is Recommended. Name the basis, never a claim about residence. Settled market: state it, show the alternative, don't ask again. Never reopen a locked library.
-3. **Global default.** No product or location signal: global (US English, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings) as `[default]`, no question.
+The market is detected, suggested and confirmed by the user. It never locks: the user can reject the suggestion now and change the market at any time.
 
-Open choice: offer local, global and another market.
-
-- **Recommended:** product evidence first. Otherwise the detected country for local delivery, booking, payments, clinics, government, local commerce and community services. Global for SaaS, developer tools and B2B platforms.
-- A confirmed market habit in memory can break a tie, never decide the audience.
-- Detected country **Recommended**: an unanswered market is open intent, also unattended. Deliver the question; apply no regional assumptions until chosen.
-- Global **Recommended**: global is the `[default]`; the local option stays listed as a later correction. Unattended runs continue on global and list the alternative in Build Notes.
-
-Example, local delivery: `Market: Vietnam (vi-VN, detected from your time zone) — Recommended · global (US English) · other`. For B2B SaaS with the same signal, mark global.
+1. **Detect.** `kernel/detect.md` → Market signals. Product signals outrank environment signals. A designer in Hanoi may build for Germany. The request's language isn't product copy. "Japanese calm" is a mood (Costume).
+2. **Suggest one**, marked **Recommended**:
+   - product signals point to one market: that market;
+   - product signals conflict: the one with the most evidence; the others become localization scope (`_shared/direction/intake.md` → Localization);
+   - only an environment signal: that country for local delivery, booking, payments, clinics, government, local commerce and community services; global for SaaS, developer tools and B2B platforms, with the country as the next option;
+   - no signal: global (`en-US`, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings).
+   A confirmed market habit in memory can break a tie, never decide the audience.
+3. **Show one Market line in routing, every time**, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global is always a listed option, never applied in silence. The basis names the signal, never a claim about where the user lives. It takes a line of the routing question. A reply that skips the line keeps the suggestion as `[suggested]`, and Build Notes list it as open.
+4. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`. A rejected market is not suggested again from the same signal. A new product signal may bring it back once, named.
+5. **Until answered** the suggestion is `[detected: <basis>]`: options and previews may show it, nothing market-bound is built on it.
+6. **Unattended:** apply the suggestion as `[suggested]`, build on it, and list it in Build Notes as open with the alternatives. The market never stops a run.
+7. **Never locked.** A confirmed library states its market with its origin. The user changes it with `tune · market` (`modes/tune.md`). Detection that disagrees with the library is mentioned once in the inventory (`kernel/detect.md` → Inventory), never applied on its own.
 
 ## Market line
 
 The brief's Market line, stated, not asked:
 
 ```text
-Market   <locale(s) · script and direction · density range · color meanings · sign-in and payment norms · legal floor> — <origin> · note: _shared/markets/<locale>.md | ~/.design-engine/markets/<locale>.md | researched now | global default
+Market   <locale(s) · script and direction · density range · color meanings · sign-in and payment norms · legal floor> — <origin: [user] | [detected: basis] | [suggested]> · note: _shared/markets/<locale>.md | <user store>/markets/<locale>.md | researched now | global
 ```
 
-Example: `Market   ja-JP · Japanese, LTR, no vertical text · comfortable-to-dense · red up / green down for prices · LINE login, konbini and PayPay · APPI, reasonable accommodation — [user] · note: _shared/markets/ja-jp.md`
+Example: `Market   ja-JP · Japanese, LTR, no vertical text · regular to compact · red up / green down for prices · LINE login, konbini and PayPay · APPI, reasonable accommodation — [user] · note: _shared/markets/ja-jp.md`
 
 It feeds: the density range bundles may use (intersected with posture) · type and line height for the script · color meanings no bundle may break · copy formats (dates, numbers, currency, names, addresses) · culture-bound icon checks · a legal accessibility floor above WCAG 2.2 AA, never lowered · the alignment reviewer's market check. Recorded in DESIGN.md as `settings.market`.
 
@@ -51,7 +53,7 @@ Tendencies to check, never stereotypes. Each behavior finding needs two independ
 ## Notes
 
 For a market with no starter note:
-1. Check the store (`~/.design-engine/markets/<locale>.md`). Younger than about 3 months: use it.
+1. Check the user store (`markets/<locale>.md`, `_shared/library/user-store.md`). Younger than about 3 months: use it.
 2. Else, with web tools, research it **when needed**, inside the shared budget (after platform facts, before references and trends). Tier A first (the national accessibility law or standard, W3C `jlreq`, `clreq`, `klreq`, the platform's localization guides), then 3–5 shipped products from that market in the same category. Two independent sources per finding.
 3. Write the note in the starter shape. Save it to the store, `status: draft` until a direction built on it is confirmed.
 4. No web tools: apply only what the request states plus the global default. Build Notes: "market research not run".

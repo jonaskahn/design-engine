@@ -118,7 +118,7 @@ The pilot is one or two screens: real code for a build, an HTML preview for desi
 - **Palette change.** On an existing design, 3–5 options fitted to your app, each as a swatch strip and a small sample page. Pick or mix.
 - **Theme and the rest.** Asked in the same turn as the direction, and only what changes the result.
 
-Product evidence decides the market. A time zone, OS locale or stated location can add an option, never choose it for you. In a Vietnam time zone, a delivery service gets Vietnam as the recommendation; a B2B tool still gets global. Both show the choice. With no signals, the default is global. Research shares a budget of about eight searches and five fetches, with skipped refreshes noted.
+The market is detected, suggested and yours to answer. Product evidence comes first; a time zone, OS locale or stated location only adds a suggestion. In a Vietnam time zone, a delivery service gets Vietnam as the recommendation; a B2B tool gets global with Vietnam as the next option. Every new design shows one Market line with its basis, and global is always on it. Reject the suggestion and it is recorded, so it isn't offered again from the same signal. Nothing locks the market: change it later with `tune · market`. Unattended runs apply the suggestion, mark it `[suggested]`, and list it as open. Research shares a budget of about eight searches and five fetches, with skipped refreshes noted.
 
 ### What it always does
 

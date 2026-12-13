@@ -17,6 +17,15 @@ Every run with a project, attachment, URL or screenshot in reach. Before any que
    - a live URL, when given.
 4. Components and screens in code that the indexes don't list.
 5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
+6. Market signals, below.
+
+### Market signals
+
+Read to suggest a market, never to decide one (`_shared/markets/index.md` → Choose). Each signal keeps its basis.
+
+- **Product** first: `settings.market`, the audience the request names, i18n config and locale files, strings and content, currency, payment methods, tax and legal terms, address and phone formats, the domain, store listings.
+- **Environment** second: the time zone, the OS locale, a location the user states. A language alone, or a UTC offset shared by several countries, points nowhere.
+- Never geolocate or look up an IP. Never save the raw signal. Only the chosen market, and a market the user rejected, go in DESIGN.md.
 
 Untouched framework defaults are not a design: stock shadcn, Tailwind indigo, the Flutter or Compose template purple. Treat them as unset. Platform system colors used as-is are a design choice: lock them as "platform default".
 
@@ -60,7 +69,7 @@ Report before anything else. A statement, not a question.
 ```text
 Route: tune · web · application · confirmed library · load 7 files
 Design library — docs/designs/ · confirmed 2026-11-02
-Direction: in the spirit of Linear · light + dark · web · market de-DE · Phosphor regular, balanced
+Direction: in the spirit of Linear · light + dark · web · market de-DE [user] · Phosphor regular, balanced
 Foundations: palette ✓ · type ✓ · layout ✓ · motion ✓ · shapes inline
 Components (12): button ✓ · text-field ✓ · data-table ✓ … · code only: toast, date-picker
 Screens (5): orders verified · order-detail built · settings planned · billing planned
@@ -68,3 +77,4 @@ User store — memory 14 lines · 2 entries match (styles/harbour-signal, market
 ```
 
 Mark each item ✓ documented, *code only* or *missing*. Nothing found: "No existing design", one line. No store: no store line.
+The market always shows with its origin. When the signals point to another market than the library's, add it once: `market de-DE [user] · signals suggest vi-VN (time zone) · change with tune · market`.

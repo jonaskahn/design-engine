@@ -16,7 +16,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `status` | `draft` · `confirmed <date>` | detect |
   | `library` | folder, default `docs/designs/` | detect |
   | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | router |
-  | `market` | locale or `global` | everything market-bound |
+  | `market` | locale or `global`, then `· rejected <locale>` for each market the user turned down | everything market-bound |
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
   | `icon-set` | set, style, license — reason; or `platform` | scanner (no `icon-reflex`) |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
