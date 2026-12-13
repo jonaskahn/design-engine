@@ -20,6 +20,9 @@ Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan �
 ## Sign-in, payment, messaging
 - LINE Login is widely expected alongside Apple and Google. Payment: cards, convenience-store (konbini) payment, PayPay and other QR wallets, carrier billing, bank transfer.
 
+## Behavior
+- If konbini payment is supported, test retrieving the reference and deadline on a phone with poor reception. Check Golden Week delivery cutoffs with the actual carrier before changing checkout copy.
+
 ## Formats and forms
 - Dates `2026年12月12日` or `2026/12/12`; some government and insurance forms use era years (令和). Currency `¥1,234`, no decimals.
 - Names family name first, with a separate reading field (furigana, katakana) on most forms.

@@ -15,6 +15,9 @@ Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/ac
 ## Sign-in, payment, messaging
 - Cards, Apple Pay and Google Pay, Open Banking payments, pay-later services. Address entry by postcode lookup, with manual entry always available.
 
+## Behavior
+- For a banking-app handoff, test return on the same phone and approval on a second device. Can customers check payment status after a timeout without paying twice?
+
 ## Formats and forms
 - Dates `12 December 2026` in text, `12/12/2026` in tables (day first); currency `£1,234.56`; postcodes like `SW1A 1AA` accepted with or without the space and in any case; times like `5:30pm` in public-service style.
 

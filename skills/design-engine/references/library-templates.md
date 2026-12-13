@@ -106,6 +106,8 @@ Sizes: <icon size ↔ text size pairs from the type ramp>
 Stroke / fill: <stroke per size; filled variant for selected states>
 Mirroring: <RTL rules, when RTL is in scope>
 
+Level: <none | essential | balanced | rich> · Exceptions: <where and why, or none>
+
 ## Icon Plan (confirmed <date>)
 | # | where | icon | why | label |
 |---|---|---|---|---|
@@ -165,6 +167,15 @@ tokens: [<component keys in DESIGN.md, e.g. button-primary, button-primary-hover
 ## Anatomy
 <named parts: container, label, icon, supporting text, indicator; which are optional>
 
+## Icon slots
+| slot | glyph | shown at | label rule |
+|---|---|---|---|
+| leading | `{icons.filter}` | balanced+ | keeps label |
+| trailing | `{icons.expand}` | essential+ | keeps label |
+| icon-only variant | `{icons.filter}` | rich | accessible name and pointer tooltip; replaces leading when space is tight |
+
+Keep only applicable rows, with each slot's minimum density; write “none” for a component without icons.
+
 ## Variants
 
 | variant | tokens | use for |
@@ -210,6 +221,7 @@ profile: <task mode> · <repetition> · <surface> → level <n>
 
 # <Screen name>
 
+Range: <Safe | Distinct | Bold> — <surface and origin>
 Purpose: <who uses it and the one primary action>
 Tasks: <which of the brief's top tasks this screen serves>
 Entry: <how the user arrives (route, tab, deep link), and where they go next>

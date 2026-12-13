@@ -15,7 +15,7 @@ Read only the file for the routed core. Mobile and desktop native screens don't 
 
 ## When to read
 
-In `build-new`, read it when page structure is open: no locked layout, and the user hasn't described the sections. In `redesign`, read it when the silhouette test in `anti-slop.md` fails. Skip it in `fix-part` unless the part *is* the page structure.
+In `sketch`, read it when page structure is open: no locked layout, and the user hasn't described the sections. In `reshape`, read it when the silhouette test in `anti-slop.md` fails. Skip it in `tune` unless the part *is* the page structure.
 
 ## Choosing an archetype
 

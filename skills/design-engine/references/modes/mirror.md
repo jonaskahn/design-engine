@@ -1,10 +1,12 @@
-# Mode: clone
+# Mode: mirror
+
+mirror copies the system (scales, roles, rhythm), never the pixels or protected assets.
 
 Use when the user asks to make something "look like" an existing page, app, or screenshot, or to extract a design from one. The output is a reusable design system *inspired by* the source — never a pixel-identical replica, never its protected assets.
 
 ## 1. Check the library first
 
-Match the source against `design-references.md` (built-in references) and the user store's saved references (`~/.design-engine/index.md`, kind `reference`). If one matches, say so and use it through the normal lock-in procedure; skip extraction unless the user wants a fresh read.
+Match the source against `design-references.md` (built-in references) and the user store's saved references (`~/.design-engine/index.md`, kind `reference`). If one matches, say so and use it through the normal lock-in procedure; skip extraction unless the user wants a fresh read, but still run §4.
 
 ## 2. Extract
 
@@ -38,11 +40,17 @@ Present the analysis before building:
 - **Component inventory:** buttons, inputs, cards, nav, and their states seen;
 - **What makes it distinctive** (2–4 signature moves) and which of those are protected trade dress;
 - **UX overlap:** floor and Hard UX rules the source breaks (placeholder labels, color-only state, confirmshaming, fake urgency). Like slop, they never carry over: false persuasion is dropped always (`UX-F3`), the rest unless the user explicitly keeps them.
-- **Slop overlap:** the tells the source itself contains, from the gate's scan and visual sweep run as a report (`slop-gate.md`). A cloned look does not launder them: when the extracted system becomes the user's direction, its Hard tells are dropped unless the user explicitly keeps them, and each soft tell kept goes into the ledger as a deliberate exception with `source: reference`;
+- **Slop overlap:** the tells the source itself contains, from the gate's scan and visual sweep run as a report (`slop-gate.md`). A mirrored look does not launder them: when the extracted system becomes the user's direction, its Hard tells are dropped unless the user explicitly keeps them, and each soft tell kept goes into the ledger as a deliberate exception with `source: reference`;
 - **Confidence:** extracted vs estimated per group;
 - **Substitutions:** open fonts replacing proprietary ones, placeholders replacing logos, copy, and imagery.
 
-Then ask the save question (section 5) in one line and, without waiting for the answer, continue with the user's actual goal (build-new or fix-part) using the extracted system as the chosen reference. A locked existing design still outranks it. When the goal is a new design for the user's own project, the pilot (`design-library.md` §4) shows the extracted system on the user's content, and confirming it writes the project's library. That is separate from saving a reference into the user store.
+**One blocking question:** confirm the palette (show the actual roles and passing fixes per `palette.md` §3) **and** pick Closeness. Show the proposed accent for each option alongside it so the answer settles both. No silent accent swap.
+
+- **inspired** — change one signature move and use a distinct accent. **Recommended** for a competitor or public brand to avoid confusion.
+- **close** — same system, open fonts, the user's content. Recommend for the user's established system. Keep the confirmed accent.
+- **near-exact layout** — offer only for the user's own property or when they explicitly say they own the source. Match layout, not assets; floors still apply.
+
+Omit any option that would cause confusion about origin. If unattended, deliver the report and question and stop. Only the §5 save offer is non-blocking; answering it is not a design decision. After both picks, hand off to sketch, tune or reshape as appropriate, using the confirmed system as a reference beneath existing locks. For a new design, pilot it with the user's content (`design-library.md` §4); confirming the pilot writes the project library, not the source reference.
 
 ## 5. Offer to save it to the user store
 
@@ -61,5 +69,5 @@ Never save logos, brand names as the reference's visual identity, proprietary fo
 
 - Generally reusable: colors, spacing, generic layout ideas, interaction patterns.
 - Never copy: logos and trademarks, brand names in the output, proprietary or unlicensed fonts (substitute an open equivalent and note it), copy text, photography, illustrations, icon sets, source code or CSS verbatim.
-- Avoid reproducing a distinctive overall look and feel that could confuse users about origin (trade dress / passing off), especially for a competitor's product. Default output is "inspired by": change the accent or another signature move, use open fonts, and keep the user's own content.
+- Avoid reproducing a distinctive overall look and feel that could confuse users about origin (trade dress / passing off), especially for a competitor's product. Change the accent for inspiration only on an explicit **inspired** pick.
 - Respect the site's terms and robots rules when fetching. If a page can't be reached, ask the user for a screenshot instead of working around the block.

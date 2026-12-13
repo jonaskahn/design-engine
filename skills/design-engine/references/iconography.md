@@ -3,7 +3,7 @@
 Verified as of: 2026-12-12 · Current: SF Symbols 8 (27 generation), Material Symbols (variable), Segoe Fluent Icons / Fluent System Icons, Adwaita symbolic, Breeze.
 Official sources: https://developer.apple.com/sf-symbols/ · https://developer.apple.com/design/human-interface-guidelines/sf-symbols · https://developers.google.com/fonts/docs/material_symbols · https://m3.material.io/styles/icons · https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font · https://github.com/microsoft/fluentui-system-icons · https://developer.gnome.org/hig/guidelines/ui-icons.html · https://develop.kde.org/hig/ · https://www.w3.org/WAI/WCAG22/Understanding/non-text-content
 
-Icons go where they earn their place, never by reflex, and the user sees every optional placement before it ships. Read whenever a screen, a component, or a direction bundle places icons.
+Use one set with predictable placements across screens. Read when a bundle, screen or component places icons.
 
 ## 1. When an icon earns its place
 
@@ -22,7 +22,7 @@ Leave it out when:
 - the concept has no shared glyph ("AI", "insights", "growth"): a sparkle or a rocket is a tell, not a meaning;
 - the set has no honest glyph for the object, and a near miss would mislead.
 
-When in doubt, the word wins. A label alone never fails a user; an ambiguous icon does.
+Leaving out an icon that items 1–3 call for at the project level is a gap, not restraint (`icon-missing`, Soft). For items 4–5 only: when in doubt, the word wins.
 
 ## 2. Pick the set
 
@@ -97,35 +97,43 @@ Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest hon
 
 ## 9. The Icon Plan
 
-Optional icons are an intent decision. The user sees them as one table and confirms them in a turn that already exists.
+Derive the plan from §9a and each component’s `## Icon slots` (`library-templates.md`). Show only slots that meet their minimum density and apply to this variant. Use `{icons.<name>}` to look up the glyph ID in DESIGN.md. Apply confirmed exceptions last, without breaking platform or accessibility requirements. Confirm the level and exceptions, not every placement on every screen.
 
 **Already approved** (never asked, tagged `[platform]` or `[locked]`):
 
 - icons the platform requires: back or up, close in modal chrome, window controls, the search field's glyph, tab bar and navigation bar glyphs on iOS and Android (they keep labels), icons that native menus and controls draw themselves;
 - placements a locked design already settled (an existing toolbar keeps its icons);
-- status icons paired with their text (`UX-F2` asks for them).
+- status icons paired with text, and convention placements (§1 item 1) at every level except none.
 
-**Everything else** goes into the Icon Plan:
+**Pilot example** (show the derived table, including exceptions):
 
 ```text
-Icon plan — Orders · set: Phosphor regular, 20 px beside 15 px text
+Icon plan — Orders · Icons: balanced · Phosphor regular, 20 px beside 15 px text
 | # | where             | icon                  | why          | label                               |
 | 1 | toolbar · filter  | Funnel                | recognition  | keeps its label                     |
-| 2 | toolbar · export  | DownloadSimple        | recognition  | icon-only, tooltip "Export CSV"     |
+| 2 | toolbar · export  | DownloadSimple        | recognition  | keeps its label                     |
 | 3 | row · status      | CheckCircle / Warning | status       | keeps its text                      |
 | — | sidebar items     | none                  | labels scan well alone | —                         |
 ```
 
-Placements considered and rejected stay in the table as "none", so the user can ask for them. **Recommended:** accept the plan as shown. The user can confirm it, edit rows by number, or answer "no optional icons".
+**Recommended:** confirm this level for the project. The user may change levels or edit exceptions by row. “No optional icons” sets none.
 
 Where it is asked:
 
-- **Direction pick:** no plan yet. Each web bundle names its set, and its sample page uses only already-approved icons.
-- **Pilot:** the plan rides in the pilot response and its confirmation question (`design-library.md` §4). No extra turn.
-- **`fix-part`:** only new optional placements, folded into the scope question `modes/fix-part.md` §1 already asks. A part that adds none asks nothing.
-- **Build after confirmation:** the confirmed plan goes into `iconography.md` (or DESIGN.md prose when short). A later optional placement goes through `fix-part`.
-- **Unattended:** build with the already-approved icons only, and deliver the Icon Plan as an open question. Optional icons stay out until it is answered.
-- **Memory:** a confirmed habit ("no icons on settings rows", "icon-only toolbars are fine in editors") is saved per `user-store.md` and sets the Recommended answer next time. It never skips the plan.
+- **Direction pick:** render the set at the Recommended level as “icon preview”. No approval implied.
+- **Pilot:** confirming the table confirms the level and exceptions. Record `Icons:` beside `Icon set:` on Overview line two, exceptions in the foundation and reusable slots in component files.
+- **Continue / tune:** inherit level and slots without a question. Derive slots for new components. Ask only for placements outside the level in the scope question. For older libraries infer from locked placements and preserve them; the scanner fallback is not consent.
+- **Unattended:** build settled work normally with a confirmed level. Without one use Recommended placements, flag `[pending icon level]` in Build Notes and deliver the open question. Never mark the level confirmed.
+### 9a. Icon density
+
+| Level | Cumulative placements | Recommended for |
+|---|---|---|
+| none | platform-required and status with text only | reading, editorial, email |
+| essential | + convention (§1.1) | marketing, occasional use, forms |
+| balanced | + recognition at speed (§1.2) and scanning different kinds (§1.4) | apps, dashboards, desktop tools, mobile utilities |
+| rich | + icon-only where space requires it (§1.5 and §4) and meaningful leading menu glyphs | sovereign editors and pro tools |
+
+Choose one project level from core and posture. `memory.md` can shift the recommendation one step. A locked placement survives level changes unless explicitly reopened. For reshape use `modes/reshape.md`.
 
 ## 10. Checks
 
@@ -137,4 +145,5 @@ Where it is asked:
 | emoji as icons | Hard | `emoji-icon` |
 | a set used by reflex (Lucide with no `Icon set:` record) | Soft | `icon-reflex` |
 | stock feature icons, a sparkle for AI, icons in tiles | Soft | `lucide-five`, `sparkle-ai`, visual pass |
-| an optional icon shipped outside the confirmed plan | P1 (context alignment) | `review-agents.md` §3 |
+| outside the level or component slots without an exception | P1 (context alignment) | `review-agents.md` §3 |
+| missing an expected glyph | Soft, P2 | `icon-missing` (web, SwiftUI, Compose, Flutter heuristics) + visual pass |

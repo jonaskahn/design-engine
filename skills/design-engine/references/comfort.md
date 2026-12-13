@@ -16,7 +16,7 @@ One scale for every file in the skill: **compact**, **regular**, **comfortable**
 - **Compact and comfortable are opt-in** on the web: a direction bundle may carry one, the user may ask for one, or the user store may make one the **Recommended** option (`user-store.md` §2). Memory never moves a product outside its range.
 - **Native targets** follow the platform's own density setting (`desktop-app.md` → Density). This file's table does not override a platform control metric.
 - **The level is recorded** as `Density:` on DESIGN.md's second Overview line, next to `Market:` and `Icon set:`. The scanner reads it; with no line it uses `regular`.
-- **Changing it later** is a `fix-part` scoped to density, run like a color-only change (`palette.md` §5): tokens first, then only the components whose spacing or type depends on them, then the line in DESIGN.md.
+- **Changing it later** is a `tune` scoped to density, run like a color-only change (`palette.md` §5): tokens first, then only the components whose spacing or type depends on them, then the line in DESIGN.md.
 
 Dense is a choice, not a trend to follow: the trend snapshot (`trends.md`) may report compact tool screens, and that never raises a product's level by itself.
 
@@ -27,7 +27,7 @@ Dense is a choice, not a trend to follow: the trend snapshot (`trends.md`) may r
 3. **Grouping is shown by space.** The space between groups is clearly larger than the space inside a group (`group-gap`, measured in the rendered page). Rules and borders are for structure, not a substitute for space.
 4. **Text has room to breathe.** Running text keeps a size that fits its level and a line height that fits its script (`small-text`, `tight-leading`). A market note can raise either, never lower it (`markets.md` §3). Headings may be tighter than body.
 5. **Contrast without glare.** Text meets its contrast target without pure black on pure white. A near-black on a near-white (or the reverse in dark themes) reads longer than the extreme pair (`pure-black-white`). Dark themes lift surfaces by tone, not by shadow, and avoid saturated colors on dark surfaces.
-6. **Structure may be drawn.** Row dividers in tables and lists, and the separators of grouped lists, are structural and fine. Decorative one-sided rules stay a Hard tell (`anti-slop.md` → Hard tell 1).
+6. **Structure may be drawn.** Keep native separators. Authored row dividers are allowed only under `Borders: structural`; in strict mode use space or tint. Decorative one-sided rules stay a Hard tell (`anti-slop.md` → Hard tell 1).
 7. **Survives the user's own settings.** Content stays readable when the user overrides line height, paragraph spacing, letter spacing, and word spacing (WCAG 1.4.12), and when text scales (`verification.md` §3 and §8).
 8. **Pointer targets grow on touch.** The web target floor holds everywhere (UX-F1); on a coarse pointer (`@media (pointer: coarse)`) controls reach the touch size.
 

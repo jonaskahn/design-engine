@@ -18,6 +18,9 @@ Sources: https://www.w3.org/TR/clreq/ · https://www.thoughtworks.com/en-us/insi
 ## Sign-in, payment, messaging
 - Phone number plus SMS code is the default sign-in; WeChat login is expected. Payment: WeChat Pay and Alipay first; QR codes everywhere.
 
+## Behavior
+- If people arrive from a shared mini-program link, test a cold start, a wallet handoff and a return to the same order. Compare slow-network completion with the standalone app before adding imagery.
+
 ## Formats and forms
 - Dates `2026年12月12日` or `2026-12-12`; currency `¥` / `CN¥`; names family name first, usually without a split field; addresses run from province down.
 

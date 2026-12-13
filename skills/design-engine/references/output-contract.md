@@ -4,10 +4,11 @@ Use after the direction is sufficiently defined. The shape depends on the mode f
 
 | mode | sections |
 |---|---|
-| `build-new`, new design | first the pilot response (`design-library.md` §4); after confirmation, all four sections below in one response |
-| `build-new` on an existing design | all four sections below, in one response |
-| `fix-part` | the scoped handoff (see "Fix-part handoff") |
-| `clone` | the extraction report from `modes/clone.md`, the one-line save question (it never blocks), then the handoff for whatever the user is building with it |
+| `sketch`, new design, or `reshape` with a new direction | first the pilot response (`design-library.md` §4); after confirmation, all four sections below in one response |
+| `sketch` on an existing design | all four sections below, in one response |
+| `tune` | the scoped handoff (see "Tune handoff") |
+| `mirror` | report and blocking palette + Closeness question (`modes/mirror.md`); only saving is optional and non-blocking. After confirmation follow the target mode. |
+| `continue` | handoff for the resolved tune or sketch path |
 
 
 ## 1. Selected UI Direction
@@ -19,10 +20,11 @@ Summarize the decisions in compact bullets under whichever labels are relevant:
 - Visual system: character, palette, theme strategy, type, imagery, controls, and density
 - Behavior: interaction, motion, device priority, responsive adaptation, and text direction or localization when in scope
 - Constraints: preserved elements, assets, placeholders, privacy treatment, accessibility target when set, and the defaults applied
+- Range and border policy: origin and visible effect
 - Signature: the brief's signature in one line, and the rejected defaults (`anti-slop.md` → The design brief)
 - Usability: top tasks, posture, and the skeleton conventions kept (`ux-principles.md` §5)
 - Market: the Market line, with its origin tag and the note it came from (`markets.md` §2)
-- Icons: the set, and the Icon Plan's confirmed rows in one line (`iconography.md` §9)
+- Icons: the set, and the icon level, slots and exceptions in one line (`iconography.md` §9)
 
 Tag each decision's origin inline — `[user]`, `[locked: source]`, `[reference: name]`, or `[default]` — so the reader can see what was chosen versus inferred. When a reference design is used, add one line naming it; its verification status belongs in Build Notes.
 
@@ -86,12 +88,12 @@ Only practical consequences useful outside the final prompt:
 - framework limits (imitation instead of native rendering), per `platforms/cross-platform.md`, including transitions the framework can only imitate;
 - motion risks: custom transitions that replace a native one and what they cost, known platform transition bugs to test on a device, and a signature moment if one was chosen;
 - verification plan or results: which checklist rows and verification steps ran, and what needs a device or person;
-- trend findings used, with URL and date, or "trend snapshot from <date>, not refreshed" (`trends.md` §2); market note used, researched, or "market research not run" (`markets.md` §4);
+- `not refreshed (budget)` items; trend findings used, with URL and date, or "trend snapshot from <date>, not refreshed" (`trends.md` §2); market note used, researched, or "market research not run" (`markets.md` §4);
 - last: the user-store writes of this run, with the undo line (`user-store.md` §5), or nothing when there were none.
 
 Do not repeat the selected direction or restate the full prompt. If no extra note is useful, write `No additional build notes.`
 
-## Fix-part handoff
+## Tune handoff
 
 Return, in one response:
 

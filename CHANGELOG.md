@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.8.0 — adaptive creativity, persistent icons and market options
+
+**Added**
+- Safe, Distinct and Bold creative ranges by surface. Bold adds an outlier and a motion signature without changing standard task flows.
+- Project `Icons:`, `Range:` and `Borders:` settings, icon tokens and component slots. The scanner checks missing glyphs, strict row dividers and range-specific stacks.
+- A sourced Vietnam starter note and behavior checks for all six markets. Location can suggest a market but never selects one.
+
+**Changed**
+- Five modes: sketch, tune, mirror, continue and reshape. Old requests and saved names still work. Reshape preserves selected slots; mirror waits for palette and closeness, not a save decision.
+- Overflow intent stays open. Inferred habits require consent. Platform, market, reference and trend research share one budget.
+
+**Evals**
+- Prompts 21–27 cover range, icon inheritance and preservation, competitor references and market recommendations.
+- The missing-glyph fixtures bring the source run to 13 floor, 29 hard, 48 soft, 16 calibrating, 7 waived and 3 stacked. Measures bring calibrating to 21 (20 compact). In the focused runs, strict catches four authored dividers; Bold flags only the four-tell stack. All four icon levels have location checks.
+
 ## 2.7.2 — demo gallery
 
 - One optimized square PNG combines all 23 demo screenshots.

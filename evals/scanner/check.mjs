@@ -2,31 +2,52 @@
 // Regression check for skills/design-engine/scripts/slop-scan.mjs.
 // Run from anywhere: node evals/scanner/check.mjs
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const scanner = join(here, '..', '..', 'skills', 'design-engine', 'scripts', 'slop-scan.mjs');
+const samples = ['variants', 'src/Icons.tsx', 'native/Icons.swift', 'native/Icons.kt', 'native/icons.dart', '--json'];
 // Each case: scanner arguments and the counts they must produce.
 const cases = [
-  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 13, hard: 29, soft: 35, calibrating: 16, waived: 7, stacked: 3 } },
+  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 13, hard: 29, soft: 48, calibrating: 16, waived: 7, stacked: 3 } },
   // the rendered values in measures.json add five calibrating findings: tight-padding, small-text, tight-leading, pure-black-white, group-gap
-  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 13, hard: 29, soft: 35, calibrating: 21, waived: 7, stacked: 3 } },
+  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 13, hard: 29, soft: 48, calibrating: 21, waived: 7, stacked: 3 } },
   // the same measures at compact density: the card, the text, the leading, and the pure pair still miss, but the 20px group gap now meets the compact ratio
-  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 13, hard: 29, soft: 35, calibrating: 20, waived: 7, stacked: 3 } },
+  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 13, hard: 29, soft: 48, calibrating: 20, waived: 7, stacked: 3 } },
+  // Same controls and rows in all four cases. The stack inputs have exactly three and four distinct soft tells.
+  { name: 'project defaults', args: samples, expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'balanced', dividers: 0 } },
+  { name: 'strict borders', args: [...samples, '--design', 'variants/strict/DESIGN.md'], expected: { floor: 0, hard: 4, soft: 16, stacked: 2, icons: 'essential', dividers: 4 } },
+  { name: 'bold range', args: [...samples, '--design', 'variants/bold/DESIGN.md'], expected: { floor: 0, hard: 0, soft: 20, stacked: 1, icons: 'rich', dividers: 0 } },
+  { name: 'no optional icons', args: [...samples, '--design', 'variants/none/DESIGN.md'], expected: { floor: 0, hard: 0, soft: 7, stacked: 2, icons: 'none', dividers: 0 } },
 ];
 
 let failed = false;
 for (const c of cases) {
-  let out;
+  let out, status = 0;
   try {
     out = execFileSync(process.execPath, [scanner, ...c.args], { cwd: here, encoding: 'utf8' });
   } catch (e) {
-    out = e.stdout; // exit 1 is expected: the fixture contains floor and Hard findings
+    if (e.status !== 1) throw e;
+    status = e.status;
+    out = e.stdout;
   }
   const r = JSON.parse(out);
   const got = { floor: r.floor, hard: r.hard, soft: r.soft, calibrating: r.calibrating, waived: r.waived, stacked: r.stacked.length };
-  const ok = Object.keys(c.expected).every((k) => c.expected[k] === got[k]);
+  if (c.expected.icons) {
+    got.icons = r.icons;
+    got.dividers = r.findings.filter(f => f.id === 'one-sided-divider' && !f.waived).length;
+    // Check actual control locations, not just totals: e.g. a glyph missed on
+    // one button must not cancel out a false positive on its neighbour.
+    const locations = r.findings.filter(f => f.id === 'icon-missing' && !f.waived).map(f => `${f.file.split(sep).join('/')}:${f.line}`).sort();
+    const expected = c.expected.icons === 'none' ? [] : [
+      'src/Icons.tsx:3', 'src/Icons.tsx:5', 'src/Icons.tsx:6', 'native/Icons.swift:1', 'native/Icons.swift:4',
+      'native/Icons.kt:1', 'native/Icons.kt:8', 'native/icons.dart:1', 'native/icons.dart:4',
+    ];
+    if (['balanced', 'rich'].includes(c.expected.icons)) expected.push('src/Icons.tsx:8', 'native/Icons.swift:5', 'native/Icons.kt:5', 'native/icons.dart:5');
+    if (locations.join() !== expected.sort().join()) { console.error(`FAIL  ${c.name}: icon locations`, locations); failed = true; }
+  }
+  const ok = status === Number(c.expected.hard + c.expected.floor > 0) && Object.keys(c.expected).every((k) => c.expected[k] === got[k]);
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${c.name}  expected ${JSON.stringify(c.expected)}  got ${JSON.stringify(got)}`);
   if (!ok) failed = true;
 }

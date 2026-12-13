@@ -2,7 +2,7 @@
 
 Catalog of decisions to draw from after the branch and core product facts are known. Ask only about unresolved decisions that will materially change the result. A locked existing design answers its own questions (see `existing-design.md`); a chosen reference design supplies type, shape, and motion choices; color always goes through `palette.md`.
 
-In a new design, the visual slots in this catalog (composition character, density, card usage, typography) are not asked one by one. They are the axes the direction bundles vary along, and the user settles them all with one pick (`direction.md`). Theme strategy and the remaining intent decisions are asked in that same turn. The catalog is asked directly only for what the pick leaves open, in `fix-part`, and for a partial design with a single open slot.
+In a new design, the visual slots in this catalog (composition character, density, card usage, typography) are not asked one by one. They are the axes the direction bundles vary along, and the user settles them all with one pick (`direction.md`). Theme strategy and the remaining intent decisions are asked in that same turn. The catalog is asked directly only for what the pick leaves open, in `tune`, and for a partial design with a single open slot.
 
 ## Contents
 
@@ -40,7 +40,7 @@ Both ride in the routing question (`SKILL.md` → Questions) and feed the brief'
 
 ## Grouping
 
-Group related decisions instead of asking one at a time.
+Group related decisions. Follow `SKILL.md` → Questions for overflow: defer intent, never default it.
 
 1. composition, organization, and density;
 2. theme strategy, asked in the direction pick turn (`direction.md` §3), or with the palette confirmation when color is the only open slot (`palette.md` §3);
@@ -159,7 +159,7 @@ Don't ask for motion by default. Derive each screen's motion profile from `motio
 - Very subtle feedback only → level 1 everywhere
 - Noticeable but restrained → the context default from `motion.md`
 - Strong sense of motion → browsing screens go to level 3; moment screens stay at 3; operating and reading stay at level 1
-- Highly dynamic showcase motion → level 3 on marketing pages and immersive surfaces only; eye-comfort rules and the one-signature-moment limit still hold
+- Highly dynamic showcase motion → level 3 where the context and range allow (`motion.md` §1); keep eye-comfort rules
 - Custom motion direction
 
 Motion gives orientation, feedback, or continuity. Decorative animation that competes with the main task is excluded.
@@ -193,7 +193,7 @@ Reduced motion, focus visibility, and keyboard access are already mandated by th
 
 ## Target market
 
-Settled at Step 0 from signals about the product, never from the user's location (`markets.md` §1), and stated on the brief's Market line. Ask only when the signals conflict, in the routing question, with **Recommended: global (US English)** unless the product clearly serves one place. The Market line decides the defaults below (language, direction, formats) and can raise the accessibility target; the gated questions here then cover only what it leaves open.
+Settle from product signals (`markets.md` §1). Where location suggests a non-global country, show the option and source in routing, never apply it automatically. Recommend the product market first, otherwise local for local services or global for SaaS and B2B tools. Only the selected market governs formats, language, direction, routines and legal floors.
 
 ## Localization and text direction (gated)
 

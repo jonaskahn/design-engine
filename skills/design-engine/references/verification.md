@@ -27,7 +27,7 @@ Render and look at the result — screenshots, not just a passing build. Capture
 - text-spacing override (web, WCAG 1.4.12): inject line height 1.5, paragraph spacing 2× the font size, letter spacing 0.12em, and word spacing 0.16em with `!important` on every element, then check that nothing is clipped, overlapped, or lost, and no control label is cut off (the numbers are the standard's own);
 - Apple 27: glass slider fully clear and fully tinted, Reduce Transparency, Increase Contrast.
 
-Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi / Roborazzi, swift-snapshot-testing. In `fix-part` mode compare before/after to confirm nothing outside the scope changed.
+Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi / Roborazzi, swift-snapshot-testing. In `tune` mode compare before/after to confirm nothing outside the scope changed.
 
 Look for: clipping and overlap, broken alignment to the grid, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty/loading/error/partial states actually reachable, and every flow reaching its closure state.
 

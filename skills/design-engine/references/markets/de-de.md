@@ -16,6 +16,9 @@ Sources: https://www.gesetze-im-internet.de/ddg/__5.html · https://www.taylorwe
 ## Sign-in, payment, messaging
 - Payment: PayPal, SEPA direct debit, buy on invoice (Kauf auf Rechnung) and pay-later services, cards. Account creation should be optional at checkout (guest checkout).
 
+## Behavior
+- For invoice or direct-debit checkout, test whether buyers can find the due date and distinguish “order placed” from “paid”. Compare abandonment before and after showing fees beside each method.
+
 ## Formats and forms
 - Dates `12.12.2026`, 24-hour time, numbers `1.234,56`, prices `12,90 €`. Salutation field only when needed, with a neutral option. Postcode is five digits, before the city.
 

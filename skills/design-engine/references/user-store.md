@@ -1,6 +1,6 @@
 # User Store
 
-The user's own design memory, kept outside any project and outside the skill folder (so reinstalling the skill never erases it): styles researched and confirmed on the web, trend snapshots, market notes, icon sets, saved clone references, and `memory.md`, the user's habits and taste. It works across every project.
+The user's own design memory, kept outside any project and outside the skill folder (so reinstalling the skill never erases it): styles researched and confirmed on the web, trend snapshots, market notes, icon sets, saved mirror references, and `memory.md`, the user's habits and taste. It works across every project.
 
 ## Location
 
@@ -15,7 +15,7 @@ The user's own design memory, kept outside any project and outside the skill fol
 ├── trends/<YYYY-MM>.md  dated trend snapshots, newer than the skill's trends.md
 ├── markets/<locale>.md  researched market notes (vi-vn.md, pt-br.md…)
 ├── icons/<slug>.md      icon sets chosen, with their size and stroke notes
-└── references/<slug>.md references saved from clone mode (modes/clone.md §5)
+└── references/<slug>.md references saved from mirror mode (modes/mirror.md §5)
 ```
 
 Slugs are kebab-case; locales are lowercase BCP 47 (`vi-vn`, `de-de`).
@@ -48,7 +48,7 @@ name: Harbour signal board
 app_types: [dashboard, mobile-utility]   # the core branches it fits
 tags: [dense, high-contrast, maritime]
 market: any            # or a locale: vi-vn
-status: confirmed      # confirmed | rejected
+status: confirmed      # confirmed | rejected | draft
 verified_as_of: 2026-12-12
 sources:
   - url: https://…
@@ -86,32 +86,33 @@ Habits and taste the user showed, organized by scope so a run can read the part 
 
 ## By market
 ### vi-vn
-- Payment via VietQR shown before card fields · seen 1× · 2026-12
+- Payment via VietQR shown before card fields · stated · 2026-12
 
 ## By situation
 - Pitch demo: bolder type, one screen, no settings · stated · 2026-12
 
 ## Never
 - Lucide by default — asked for Phosphor twice · seen 2× · 2026-12
-
-## Open (seen once, not a rule yet)
-- Prefers icon-only toolbars in editors · seen 1× · 2026-12 · margin-reader
+- One-sided borders, including row dividers · stated · 2026-12
 ```
 
 Line form: `- <rule in plain words> · <evidence: stated | seen N×> · <YYYY-MM> · <projects, optional>`.
 
-- **Open → rule.** A choice seen once goes to Open. Seen twice in different projects, or stated by the user as a standing rule ("always", "never", "from now on"), it moves to its scope section.
+- **Standing rules** (“always”, “never”, “from now on”) save directly. Repeated choices are evidence for a proposal, not permission to save. Use existing confirmed entries or conversation context; don't write first observations or promote legacy Open lines without consent.
+- A saved “you usually build for vi-VN” can set **Recommended** among otherwise open market options, never override product evidence or apply location silently. A Never rule against one-sided borders including row dividers recommends `Borders: strict`; without it the default is structural.
 - **Rules are about design choices**: themes, density, type voice, icon habits, palettes refused, references liked, market defaults, question style. Never secrets, client names, private URLs, people, or anything `SKILL.md` → Privacy and accuracy keeps out of prompts.
 - **Size.** Keep it under ~150 lines. When it grows past that, merge overlapping lines and drop Open lines older than six months.
-- A rule the user contradicts twice is removed, not kept beside its opposite.
+- Propose removing a twice-contradicted rule; change it only on consent.
 
 ## 5. Write
 
-Writes happen automatically, and every write is listed at the end of the response so the user can undo it:
+Save explicit standing rules, confirmed pilot entries and agreed mirror references directly. Propose inferred habits seen in two projects on one line at the end: “Save to memory: ‘compact density on dashboards’ (seen 2×)? **Recommended: yes**, to reuse this preference.” Write only after yes. Silence is not consent. Unattended, list proposals and never save inferences.
+
+List actual writes separately so the user can undo them:
 
 ```text
 Saved to ~/.design-engine
-- memory.md · Open → Always: "Phosphor regular over Lucide"
+- memory.md · Always (approved): "Phosphor regular over Lucide"
 - styles/harbour-signal.md · new · confirmed (direction bundle 2)
 - index.md · 1 row added
 Undo: tell me which line to drop.
@@ -124,9 +125,9 @@ When to write:
 | a direction is confirmed at the pilot | the picked bundle as a `style` entry when it came from web research or a style the store doesn't have; the bundles not picked as `rejected` entries only when the user said why |
 | a trend finding is used in a confirmed direction | the month's `trends/<YYYY-MM>.md` gains the finding with its source |
 | a market note is researched (`markets.md` §4) | `markets/<locale>.md`, `confirmed` once the user confirms a direction built on it, else `status: draft` |
-| an icon plan is confirmed | `icons/<slug>.md` for the set when it is new to the store; habits to memory.md |
-| the user states a standing rule, or a choice repeats | memory.md per §4 |
-| clone mode saves a reference | `references/<slug>.md` (`modes/clone.md` §5) |
+| an icon plan is confirmed | `icons/<slug>.md` for the set when it is new to the store; only approved habits to memory.md |
+| the user states a standing rule, or accepts a habit proposal | memory.md per §4 |
+| the user agrees to save a mirror reference | `references/<slug>.md` (`modes/mirror.md` §5) |
 
 - Nothing is written from an unconfirmed pilot, an unanswered question, or an unattended run's open decisions.
 - **Unattended:** writes still happen for decisions that were settled, and are listed in the response like any other.

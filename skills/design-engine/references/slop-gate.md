@@ -5,7 +5,7 @@ The plan check (`anti-slop.md`) judges a direction. The gate judges what was act
 **When it runs:**
 - on the pilot, after it is built and before it is shown (`design-library.md` §4);
 - on every page or screen after a build or fix (`verification.md` §6), scoped to what changed;
-- on a cloned source, as a report only: its tells are flagged so they don't carry over unnoticed (`modes/clone.md`).
+- on a mirrored source, as a report only: its tells are flagged so they don't carry over unnoticed (`modes/mirror.md`).
 
 ## 1. Scan the code
 
@@ -45,7 +45,7 @@ Then run these tests on the images, not the code:
 11. **Hierarchy** (`UX-S2`, `UX-S1`): on the blurred and grayscale copies, the top three focal points are the screen title, the primary content, and the primary action, and one action dominates.
 12. **Color independence** (`UX-F2`): on the grayscale copy, every state (error, selected, required, status, chart series) is still distinguishable.
 13. **States** (`UX-S10`, `UX-H5`): the error and empty captures show what happened and what to do next, next to the cause.
-14. **Icons** (`iconography.md`): every visible icon is already approved or on the confirmed Icon Plan; one set with one stroke per size; icon-only controls are conventional and named; navigation keeps the labels its platform expects (`UX-H13`); in an RTL capture, directional glyphs are mirrored and media glyphs are not.
+14. **Icons** (`iconography.md`): check for missing and extra glyphs against the level, slots and exceptions (use proposed values at pilot); one set with one stroke per size; icon-only controls are conventional and named; navigation keeps the labels its platform expects (`UX-H13`); in an RTL capture, directional glyphs are mirrored and media glyphs are not.
 15. **Market** (`markets.md`): when the Market line names a locale, the captures use its formats, script, and color meanings, and nothing reads as cultural costume.
 
 ## 3. Score and loop
@@ -61,8 +61,8 @@ Agent fields read ✓ (ran, no open P0 or P1), ✗ (open P0 or P1), `inline` (pa
 It passes when:
 - **Floor:** 0 anywhere, always;
 - **Hard:** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger). This counts Hard tells and `UX-H*` rules; an agent's Hard finding counts only with evidence (`review-agents.md` → Evidence rule);
-- **Soft, unrecorded:** 0 in the first viewport of the pilot or primary screen, and at most 2 elsewhere on a screen;
-- **Stack:** no viewport with 3 or more different unrecorded soft tells;
+- **Soft, unrecorded:** 0 in the first viewport of the pilot or primary screen, and below the range threshold elsewhere on a screen;
+- **Stack:** no viewport with 3 or more different unrecorded soft tells (4 on Bold, `creativity.md` §1);
 - **Signature:** visible in the first viewport, and named by the five-second answer;
 - **Trunk and clickability:** both pass on the screens they apply to;
 - **Calibrating rules** (◐ in `ux-principles.md`) are listed but never counted.

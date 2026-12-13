@@ -18,6 +18,8 @@
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - the icon set named on DESIGN.md's `Icon set:` line is a recorded choice (no `icon-reflex`)
+//   - `Icons:` sets placement density (default balanced); `Borders: strict` flags row dividers;
+//     `Range: Bold` raises the soft stack threshold from three distinct tells to four.
 //   - `Text direction:` naming rtl in DESIGN.md turns on `rtl-physical`
 //   - `Density:` in DESIGN.md (compact | regular | comfortable, default regular) picks the COMFORT row below;
 //     --density overrides it for one run. --measures reads rendered values (references/verification.md §8).
@@ -223,7 +225,7 @@ function oneSidedBorders(line, ext) {
   return hits;
 }
 
-// A row separator in a table, list, or menu is structure, not decoration (anti-slop.md → Hard tell 1).
+// Unless Borders is strict, a row separator in a table, list, or menu is structure (anti-slop.md → Hard tell 1).
 const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
 const STRUCT_LIST = /<(?:ul|ol|table|tbody|menu|dl)\b|\brole=["'{]*(?:list|table|grid|listbox|menu|tree)/i;
 const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|item)(?=$|[\s,:.[>+~_-])|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
@@ -249,11 +251,11 @@ const LINE_RULES = [
   },
   {
     id: 'one-sided-divider', tier: 'hard', scope: 'all',
-    hint: 'A decorative 1px rule on one side. Separate with spacing, a tonal surface change, a full-border container, or the platform list component. Separators between the rows of a table, list, or menu are structural and allowed.',
+    hint: 'A one-sided rule. Separate with spacing, tonal rows, a full-border container, or the platform list component. Custom row separators are allowed only with structural borders.',
     test: (line, ext, at) => {
       const hits = oneSidedBorders(line, ext).filter((h) => h.width === null || h.width <= 1);
       if (!hits.length) return [];
-      const structural = structuralContext(line, at);
+      const structural = at.borders !== 'strict' && structuralContext(line, at);
       return hits.filter((h) => !structural || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match)).map(({ match }) => ({ match }));
     },
   },
@@ -475,6 +477,85 @@ function formTags(lines) {
 const attr = (attrs, name) => { const m = attrs.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|\\{\\s*["'\`]([^"'\`]*)["'\`]\\s*\\}|\\{([^}]*)\\})`, 'i')); return m ? (m[1] ?? m[2] ?? m[3] ?? m[4] ?? '') : null; };
 const hasAttr = (attrs, name) => new RegExp(`(?:^|\\s)${name}(?=[\\s=/>]|$)`, 'i').test(attrs);
 
+// ---------- missing icons (soft: source cannot see rendered component slots) ----------
+
+function missingIcons(lines, ext, { icons }) {
+  if (icons === 'none') return [];
+  const toolbar = icons === 'balanced' || icons === 'rich';
+  const out = [];
+  const text = lines.join('\n');
+  function check(index, label, context) {
+    let match;
+    if (/^close\b/i.test(label) && /(?:dialog|modal)(?:[-_ ]?header|.*\bheader\b)/i.test(context)) match = 'dialog close';
+    else if (/^back\b/i.test(label) && /\bnav\b|nav(?:igation)?[-_ ]?(?:bar|header)|appbar/i.test(context)) match = 'navigation back';
+    else if (toolbar && /toolbar|appbar/i.test(context)) match = 'toolbar button';
+    if (match) out.push({ line: lineAt(text, index), match });
+  }
+  if (WEB.has(ext) && !STYLE_EXT.has(ext)) {
+    // Keep ancestry, so the button after a toolbar is not part of it. Ignore
+    // attributes like onClick={...} when deciding whether a button has a glyph.
+    const parents = [];
+    const glyph = /<(?:svg|img|i|ion-icon)\b|<[A-Z][\w.]*\b[^>]*\/>|\b(?:icon|startIcon|endIcon|prefixIcon)\s*=|material-symbols|[×←]|&times;/;
+    for (const m of text.matchAll(/<(\/?)([a-zA-Z][\w.-]*)\b((?:[^<>{]|\{[^{}]*\})*)>/g)) {
+      const [, closing, tag, attrs] = m;
+      if (closing) {
+        const start = parents.findLastIndex((p) => p.tag === tag);
+        if (start >= 0) parents.length = start;
+        continue;
+      }
+      if (/^input$/i.test(tag) && (/\b(?:type|role)\s*=\s*[{"'`]*(?:search|searchbox)\b/i.test(attrs) || /^search\b/i.test(attr(attrs, 'aria-label') || attr(attrs, 'placeholder') || ''))) {
+        const before = text.slice(Math.max(0, m.index - 300), m.index);
+        const after = text.slice(m.index + m[0].length, m.index + m[0].length + 300);
+        const adjacent = /(?:<\/(?:svg|i|ion-icon)>|<(?:[A-Z][\w.]*|img)\b[^>]*\/>)\s*$/.test(before) || /^\s*<(?:svg\b|i\b|img\b|ion-icon\b|[A-Z][\w.]*\b[^>]*\/>)/.test(after);
+        if (!adjacent && !glyph.test(attrs)) out.push({ line: lineAt(text, m.index), match: 'search input' });
+      }
+      if (/^(?:button|a)$/i.test(tag) && !/\/\s*$/.test(attrs)) {
+        const inner = text.slice(m.index + m[0].length, m.index + m[0].length + 800).match(/^([\s\S]*?)<\/(?:button|a)>/i)?.[1];
+        if (inner && !glyph.test(attrs + '>' + inner)) {
+          const label = inner.replace(/<[^>]*>/g, '').trim();
+          if (/[\p{L}\p{N}]/u.test(label) && (tag !== 'a' || /^back\b/i.test(label))) check(m.index, label, parents.map(p => p.name).join(' '));
+        }
+      }
+      if (!/\/\s*$/.test(attrs) && !/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i.test(tag)) {
+        parents.push({ tag, name: [tag, attr(attrs, 'role'), attr(attrs, 'className'), attr(attrs, 'class')].join(' ') });
+      }
+    }
+  } else if (['.swift', '.kt', '.kts', '.dart'].includes(ext)) {
+    // Native calls can span several lines and contain closures. Bound each
+    // control at its own closing delimiter, not the next unrelated icon.
+    let contexts = [];
+    const calls = /\b((?:Outlined|Basic)?TextField|TextFormField|(?:Text|Outlined|Elevated|Filled)?Button|Toolbar\w*|toolbar|\w*AppBar|\w*(?:Dialog|Modal)Header|NavigationBar|NavHeader|Dialog|Header)\b\s*(?=[({])/g;
+    for (const m of text.matchAll(calls)) {
+      contexts = contexts.filter(c => c.end > m.index);
+      const start = m.index + m[0].length;
+      const block = text.slice(start, start + 4096);
+      let end = 0, depth = 0;
+      for (const t of block.matchAll(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[(){}]/g)) {
+        if (t[0].length > 1) continue;
+        depth += /[({]/.test(t[0]) ? 1 : -1;
+        if (depth === 0) {
+          end = t.index + 1;
+          if (!/^\s*(?:label\s*:\s*)?\{/.test(block.slice(end))) break;
+        }
+      }
+      if (!end) continue;
+      const body = block.slice(0, end);
+      if (!/(?:Field|Button)$/.test(m[1])) {
+        contexts.push({ name: m[1] + (/navigationBarLeading/.test(body) ? ' navigationBarLeading' : ''), end: start + end });
+        continue;
+      }
+      if (/\b(?:Icon|Image|Label)\s*\(|\bsystemImage\s*:|\b(?:leadingIcon|prefixIcon|suffixIcon)\s*[:=]\s*(?!\s*null\b)/.test(body)) continue;
+      if (m[1].endsWith('Field')) {
+        if (/["']search\b/i.test(body) && !/Image\(systemName:\s*"magnifyingglass"\)\s*;?\s*$/.test(text.slice(Math.max(0, m.index - 100), m.index))) out.push({ line: lineAt(text, m.index), match: 'search input' });
+      } else {
+        const label = body.match(/(?:^\(|\bText\s*\()\s*["']([^"']+)["']/)?.[1];
+        if (label) check(m.index, label, contexts.map(c => c.name).join(' '));
+      }
+    }
+  }
+  return out;
+}
+
 // ---------- file rules (stacked patterns) ----------
 
 const FILE_RULES = [
@@ -530,6 +611,11 @@ const FILE_RULES = [
       });
       return found.size >= 3 ? [{ line: first, match: [...found].join(', ') }] : [];
     },
+  },
+  {
+    id: 'icon-missing', tier: 'soft', scope: 'all',
+    hint: 'Check the component icon slot: search, dialog close and navigation back at essential+, toolbar buttons at balanced+. Keep the text label where required (references/iconography.md §9).',
+    test: missingIcons,
   },
   {
     id: 'icon-no-name', tier: 'floor', scope: 'all',
@@ -1031,8 +1117,14 @@ function readLedger(path) {
   const waivers = [];
   const fonts = new Set();
   const spacing = new Set();
-  if (!path) return { waivers, fonts, spacing, iconSet: null, rtl: false, level: null };
-  const text = readFileSync(path, 'utf8');
+  const text = path ? readFileSync(path, 'utf8') : '';
+  // Only read project switches in Overview, not YAML icon tokens or ledger examples.
+  // A short DESIGN.md without headings can also supply the fields directly.
+  const header = text.match(/^##[ \t]+Overview[ \t]*\r?\n(?:[ \t]*\r?\n)*([^\n]*)\n?([^\n]*)/im);
+  const overview = header ? `${header[1]}\n${header[2]}` : text.split(/^##\s+/m)[0];
+  const icons = overview.match(/\bIcons:\s*\**\s*(none|essential|balanced|rich)\b/i)?.[1].toLowerCase() ?? 'balanced';
+  const borders = /\bBorders:\s*\**\s*strict\b/i.test(overview) ? 'strict' : 'structural';
+  const stackLimit = /\bRange:\s*\**\s*bold\b/i.test(overview) ? 4 : 3;
   const iconLine = text.match(/Icon set:\s*\**\s*([^·\n]+)/i);
   const dirLine = text.match(/Text direction:\s*\**\s*([^·\n]+)/i);
   const iconSet = iconLine ? iconLine[1].trim().toLowerCase() : null;
@@ -1055,7 +1147,7 @@ function readLedger(path) {
     const m = raw.match(/^\s*[-*]\s*`([a-z0-9-]+)`(?:\s*:\s*([^—–]+?))?\s*(?:[—–]\s*(.*))?$/);
     if (m) waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason: (m[3] || '').trim() });
   }
-  return { waivers, fonts, spacing, iconSet, rtl, level };
+  return { waivers, fonts, spacing, iconSet, icons, borders, stackLimit, rtl, level };
 }
 
 // ---------- icon sets (project-level) ----------
@@ -1131,7 +1223,7 @@ function main() {
     else if (a === '--rules') opt.rules = true;
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
     else if (a === '--measures') opt.measures = args[++i];
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 25).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 30).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.rules) {
@@ -1146,10 +1238,10 @@ function main() {
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing, iconSet, rtl, level: designLevel } = readLedger(designPath);
+  const { waivers, fonts, spacing, iconSet, icons, borders, stackLimit, rtl, level: designLevel } = readLedger(designPath);
   if (opt.density && !LEVELS.includes(opt.density)) { console.error(`--density must be one of: ${LEVELS.join(', ')}`); return 2; }
   const level = opt.density || designLevel || 'regular';
-  const ctx = { spacing, rtl, level };
+  const ctx = { spacing, rtl, level, icons };
   const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
@@ -1169,7 +1261,7 @@ function main() {
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
         if (!inScope(rule, isWeb)) continue;
-        for (const hit of rule.test(line, ext, { lines, i })) push(rule, i, hit);
+        for (const hit of rule.test(line, ext, { lines, i, borders })) push(rule, i, hit);
       }
       for (const c of colorsIn(line)) {
         if (isCream(c)) creams.push(`${rel}:${i + 1} ${c.raw}`);
@@ -1245,12 +1337,12 @@ function main() {
   const stacked = [];
   const byFile = new Map();
   for (const f of live.filter((x) => x.tier === 'soft')) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
-  for (const [file, ids] of byFile) if (ids.size >= 3) stacked.push({ file, ids: [...ids] });
+  for (const [file, ids] of byFile) if (ids.size >= stackLimit) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, level, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, level, icons, borders, stackLimit, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
-    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level}${opt.measures ? ' · measures' : ''}`);
+    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
     for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();
@@ -1260,7 +1352,7 @@ function main() {
     const seen = new Set();
     const hints = live.filter((f) => !seen.has(f.id) && seen.add(f.id));
     if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
-    if (stacked.length) { console.log('\nStacked (3+ different soft tells in one file)'); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
+    if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
     console.log('A clean scan is not a verdict: run the visual pass and the review agents in references/slop-gate.md.');
   }

@@ -17,6 +17,9 @@ Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republi
 ## Sign-in, payment, messaging
 - Kakao and Naver login are expected alongside Apple and Google. Payment: KakaoPay, Naver Pay, Toss, cards. Identity verification by phone (본인인증) appears in many sign-ups: design it as its own step.
 
+## Behavior
+- When a sign-up switches to a phone verification app, test whether returning restores the form. Check completion and retry rates by device before shortening the flow.
+
 ## Formats and forms
 - Dates `2026. 12. 12.` or `2026년 12월 12일`; currency `₩1,234` or `1,234원`, no decimals; names family name first, often one field; addresses from road-name address search.
 

@@ -3,7 +3,7 @@
 Verified as of: 2026-12-11 · The single source for motion in this skill. Platform profiles name only their motion APIs and point here.
 Official sources: https://developer.apple.com/design/human-interface-guidelines/motion · https://developer.apple.com/videos/play/wwdc2023/10158/ (Animate with springs) · https://m3.material.io/styles/motion/overview · https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md · https://learn.microsoft.com/windows/apps/design/motion/ · https://fluent2.microsoft.design/motion · https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/ · https://api.kde.org/kirigami-platform-units.html · https://developer.mozilla.org/docs/Web/API/View_Transition_API · https://www.w3.org/TR/WCAG22/#seizures-and-physical-reactions
 
-Read whenever the result moves: a build, a fix to an interactive part, a clone that captured motion, or a request about animation or transitions.
+Read whenever the result moves: a build, a fix to an interactive part, a mirror that captured motion, or a request about animation or transitions.
 
 ## Stance: native first, then fit the screen
 
@@ -11,7 +11,7 @@ Motion is suggested per screen, never applied as one fixed style. Go down this l
 
 1. **Inherit.** Use the system navigation, containers, and controls. They bring the platform's own transitions, gestures, interruption, and reduced-motion handling for free. Never re-implement or override them to look "smoother".
 2. **Tune.** When something custom must move, drive it with the platform's motion tokens (its springs, durations, curves) so it feels like the OS it runs on.
-3. **Compose.** Custom choreography only for a product-specific moment, built from rung-2 tokens and justified in Build Notes. At most one signature moment per product; when the brief's signature is motion, this is it (`anti-slop.md` → The design brief).
+3. **Compose.** Custom choreography only for a product-specific moment, built from rung-2 tokens and justified in Build Notes. Count signatures per `creativity.md` §1: Safe and Distinct can spend their single signature on motion; Bold pairs one visual signature with one motion moment (`anti-slop.md` → The design brief).
 
 The web has no OS motion. There, rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`), and rung 2 is the chosen reference's motion tokens, else the web defaults below.
 
@@ -35,7 +35,7 @@ Before suggesting motion for a screen, classify it on three inputs. The answer i
 
 Page types map onto task modes: a marketing or landing page is browsing, with its hero or conversion confirmation as the moment; a dashboard or settings screen is operating; docs and articles are reading.
 
-Levels set how much may move, not who authors it. Level 3 still uses rung-1 and rung-2 motion; rung-3 custom choreography stays one signature moment per product.
+Bold raises browsing to a ceiling of 3 for a signature moment, not for repeated interactions. Operating and reading stay at 1. Levels set how much may move, not who authors it. Level 3 still uses rung-1 and rung-2 motion; rung-3 custom choreography stays one signature moment per product.
 
 Level 0 (none) is right when the user or brand asked for it, or for kiosk and accessibility-first products. Brand character moves a screen one level up or down at most. A dense screen inside a playful brand stays at level 1.
 
@@ -147,7 +147,7 @@ The brand shares the motion *character* (calm or lively, which level each screen
 
 ## 7. The Motion Map (handoff)
 
-For each screen in scope, state its profile in one line, then a short table. In `fix-part` mode, cover only the moments the part touches.
+For each screen in scope, state its profile in one line, then a short table. In `tune` mode, cover only the moments the part touches.
 
 Each row is a microinteraction (Saffer): a **trigger** (what starts it), a **rule** (what it changes; carried by the pattern column), and **feedback** (what the user sees, hears, or feels that tells them it worked). A row with no visible feedback is incomplete. Feedback timing follows `ux-principles.md` P8: under 0.1 s for the acknowledgement, a pending state by 1 s.
 

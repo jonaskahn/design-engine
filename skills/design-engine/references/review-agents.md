@@ -15,11 +15,11 @@ Separate agents, because rubrics in one head compete for attention: the reviewer
 | moment | anti-slop | UX lens | alignment |
 |---|---|---|---|
 | pilot of a new design (`design-library.md` §4) | ✓ | ✓ | only when the new design must fit something existing (a partial or code-only design, a product the request names) |
-| pilot of a redesign | ✓ | ✓ | ✓, checking what the user asked to keep |
-| clone turned into a new design | ✓ | ✓ | — |
-| clone as a report | — (the gate's scan and sweep only) | — | — |
-| `fix-part`, including `continue` and new screens on a confirmed library | when a foundation changes (palette, type, shape, layout grid) or the part adds a new component | when a flow, form, interaction, navigation, or state changes. Not for a pure color or type restyle. | whenever a locked design or library exists |
-| build of the remaining screens after confirmation | per screen, by the `fix-part` row | per screen, by the `fix-part` row | per screen |
+| pilot of a reshape | ✓ | ✓ | ✓, checking what the user asked to keep |
+| mirror turned into a new design | ✓ | ✓ | — |
+| mirror as a report | — (the gate's scan and sweep only) | — | — |
+| `tune`, including `continue` and new screens on a confirmed library | when a foundation changes (palette, type, shape, layout grid) or the part adds a new component | when a flow, form, interaction, navigation, or state changes. Not for a pure color or type restyle. | whenever a locked design or library exists |
+| build of the remaining screens after confirmation | per screen, by the `tune` row | per screen, by the `tune` row | per screen |
 
 Run the agents in parallel when the environment allows. They never see each other's findings.
 
@@ -28,7 +28,7 @@ Run the agents in parallel when the environment allows. They never see each othe
 - **Isolation.** An agent gets only its listed inputs: not the conversation, not the build reasoning, not the other agents' findings. Its role line says it is seeing this for the first time.
 - **Severity.** P0 a floor or Hard rule broken, with evidence · P1 a blocked or confusing task, stacked or generic structure, a conflict with existing logic · P2 a single Soft issue · P3 polish. (The source research's 0–4 scale maps 4→P0, 3→P1, 2→P2, 1→P3.)
 - **Evidence rule.** An agent's Hard or floor finding names three things: the rule ID, the element (component name, selector, or visible label text), and the screenshot region (capture file and area). A finding missing any of them is recorded as P2 and marked *unevidenced*. Scanner findings already carry `file:line` and need nothing more.
-- **Targeted fixes only.** Every finding comes with the smallest fix that would resolve it. Agents never propose a redesign and never re-pick a locked decision (direction, palette, type, a deliberate exception). A deliberate exception in the ledger is never a finding.
+- **Targeted fixes only.** Every finding comes with the smallest fix that would resolve it. Agents never propose a reshape and never re-pick a locked decision (direction, palette, type, a deliberate exception). A deliberate exception in the ledger is never a finding.
 - **Rank and cap.** P0 and P1 are listed in full. P2 and P3: at most five per agent, worst first. ◐ calibrating rules (`ux-principles.md`) go in a separate list that never fails the gate.
 - **Merge.** The builder merges the three outputs. The same element flagged by two agents is one finding at the higher severity, with both rule IDs.
 - **Fix loop.** The slop gate's limit of two fix loops covers all agents together (`slop-gate.md` §3). P0 and P1 are fixed; P2 and P3 are listed. Whatever still fails after two loops is shown with options (fix · keep and record it as an exception · try a different direction), one **Recommended**.
@@ -65,19 +65,19 @@ Run the agents in parallel when the environment allows. They never see each othe
 
 ## 3. Context alignment
 
-**Inputs:** the user's request (it says what may change: extend, fix, or redesign); DESIGN.md and its ledger; the library files the task touches (the Components and Screens indexes, the touched component and screen files, the files under their `Used in`); a capture of one existing neighboring screen and the captures of the new work; the code of the new part.
+**Inputs:** the user's request (it says what may change: extend, fix, or reshape); DESIGN.md and its ledger; the library files the task touches (the Components and Screens indexes, the touched component and screen files, the files under their `Used in`); a capture of one existing neighboring screen and the captures of the new work; the code of the new part.
 
 **Role:** a maintainer of this product who knows the existing app and checks that the new part belongs to it.
 
 **Procedure:**
 
-1. **Scope:** nothing outside what the request asked for changed; in a redesign, what the user asked to keep is kept and what they asked to change did change.
+1. **Scope:** nothing outside what the request asked for changed; in a reshape, what the user asked to keep is kept and what they asked to change did change.
 2. **Reuse:** existing components and tokens are used; no near-duplicate component, no raw value that a token covers (`design-library.md` §3).
 3. **Logic and data:** names of objects, statuses, units, fields, and states match the existing app ("Archived" stays "Archived", not "Closed"); flows that already exist are entered, exited, and confirmed the same way; business rules visible in the existing screens still hold.
 4. **Interaction consistency:** the same task works the same way as elsewhere in the product (P2), with the same feedback, confirmation, and undo patterns.
 5. **Navigation:** the new screen's entry, exit, and place in the hierarchy match the Screens index.
 6. **Words and motion:** one name per action through the flow (`copy.md`), and the existing motion vocabulary reused (`motion.md`).
-7. **Icons and market:** the project's one icon set, sizes from its ramp, and no optional icon outside the confirmed Icon Plan or `iconography.md` (P1); formats, script, and color meanings that match the Market line in DESIGN.md (P1 when a meaning is contradicted, for example falling prices drawn red for a market where red means up).
+7. **Icons and market:** the project's one icon set, sizes from its ramp, and no icon outside the level’s rules or component slots without an exception (P1), no missing icon where the level places one (P2); formats, script, and color meanings that match the Market line in DESIGN.md (P1 when a meaning is contradicted, for example falling prices drawn red for a market where red means up).
 
 **Output:** ranked findings, each naming the existing file or screen it conflicts with. P0 when the new part breaks existing logic (a wrong status, a contradicting duplicate flow, a locked token overridden); P1 for an inconsistent pattern for the same task.
 

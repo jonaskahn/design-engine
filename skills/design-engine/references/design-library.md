@@ -31,7 +31,7 @@ docs/designs/
 
 ## 1. Detect (every run, before routing)
 
-Run this at the start of `build-new`, `fix-part`, `continue`, and `clone` when a project is in reach. Read only design-bearing files and never open secrets.
+Run this at the start of `sketch`, `tune`, `continue`, `reshape`, and `mirror` when a project is in reach. Read only design-bearing files and never open secrets.
 
 1. **DESIGN.md:** look at the repo root, then `docs/`, then `design/`. Read its front matter, its `Library:` line, its Components index, and its Screens index.
 2. **Library:** check the path on the `Library:` line, else `docs/designs/`. List the files; do not read them all (§2).
@@ -55,11 +55,11 @@ Mark each item *documented* (✓), *code only*, or *missing*. With no DESIGN.md,
 
 | found | state | what happens |
 |---|---|---|
-| DESIGN.md with status `confirmed` | **confirmed library** | everything in it is locked; no direction pick, no pilot |
+| DESIGN.md with status `confirmed` | **confirmed library** | locked except for explicit reshape slots; otherwise no direction pick or pilot |
 | DESIGN.md with status `unconfirmed — review` (written unattended before 2.4.1) | **unconfirmed library** | locked for reading; before building on it, show its direction and palette and ask one confirmation question, then set `confirmed <date>` |
 | design in code, no DESIGN.md or library | **code-only design** | lock it per `existing-design.md`; backfill per §5 when the run writes files |
 | DESIGN.md status `draft`, or pilot previews without DESIGN.md | **pilot pending** | resume at §4 with the recorded direction |
-| nothing | **new design** | the full `build-new` workflow, with a pilot (§4) |
+| nothing | **new design** | the full `sketch` workflow, with a pilot (§4) |
 
 ## 2. Load smartly
 
@@ -69,7 +69,7 @@ Read only what the task touches. Each extra file costs the user time and context
 - **Foundations:** open a foundation file only when the task touches its slot. Open `color-palette.md` to add or adjust a color role, `typography.md` for a new text style, `motion.md` whenever the result moves, and `layout.md` for a new screen or a responsive change.
 - **One screen:** read its file in `screens/`, then the component files it lists.
 - **New screen:** read the Components index, match each part of the new screen to an existing component, and name the matches before designing. Create a new component only when none fits, and say why in one line (for example "no existing component shows a timeline").
-- **One component:** read its file and the files of the screens listed under its `Used in`. Those screens are where a change can spread (`modes/fix-part.md` §1).
+- **One component:** read its file and the files of the screens listed under its `Used in`. Those screens are where a change can spread (`modes/tune.md` §1).
 - **Never** read the whole library by default. A request for a full audit or a full backfill is the exception.
 
 ## 3. Reuse rules
@@ -82,9 +82,9 @@ Read only what the task touches. Each extra file costs the user time and context
 
 ## 4. Pilot screens (new design only)
 
-A new design, or a redesign, is shown as real screens before DESIGN.md and the library are written. The pilot is where the user confirms the direction by seeing it, not by reading a token table.
+A new design, or a reshape, is shown as real screens before DESIGN.md and the library are written. The pilot is where the user confirms the direction by seeing it, not by reading a token table.
 
-**When:** in `build-new` when detection found a **new design** or **pilot pending**, or when the redesign overlay changes the visual system. Never in `fix-part`, or in `continue` on a confirmed library. Skip it only when the user says to ("no preview, just the prompt").
+**When:** in `sketch` when detection found a **new design** or **pilot pending**, or when reshape changes the visual system. Never in `tune`, or in `continue` on a confirmed library. Skip it only when the user says to ("no preview, just the prompt").
 
 **Form:**
 - the request asks to build or implement → real code in the target stack. The pilot screens become the app's first screens.
@@ -106,14 +106,14 @@ A new design, or a redesign, is shown as real screens before DESIGN.md and the l
 1. the pilot itself: files written, plus screenshots when tools allow (light and dark, compact and expanded);
 2. a 3–5 line direction summary with origin tags (`output-contract.md` §1), then the brief (`anti-slop.md` → The design brief);
 3. the slop gate's score line (`slop-gate.md` §3), with the review agents' findings that were fixed and any still open (`review-agents.md`);
-4. the Icon Plan: every optional icon the pilot uses or considered, one row each, with the already-approved ones stated in one line (`iconography.md` §9);
-5. one confirmation question that says what confirming does, and covers the Icon Plan too. For example: "Confirm this direction and the icon plan? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change, including icon rows by number), and a different direction.
+4. the Icon Plan: the proposed level, derived slots and exceptions, with the already-approved ones stated in one line (`iconography.md` §9);
+5. one confirmation question that says what confirming does, and covers the Icon Plan too. For example: "Confirm this direction, icon level and exceptions? Confirming writes DESIGN.md and `docs/designs/` (5 foundations, 6 components, 1 screen)." The options are confirm (**Recommended** unless a check failed), adjust (the user types what to change, including icon rows by number), and a different direction.
 
 **Adjust** revises the pilot and asks again. A color change is an explicit user instruction, so it updates the locked palette and is labeled `[user]`. **A different direction** goes back to the direction pick (`SKILL.md` step 5, `direction.md` → Returning here) with the decisions that still stand; the rejected bundle is not offered again.
 
 **Confirm** → write the library (§5) and the user store (`user-store.md` §5), then give the handoff (`output-contract.md`), then continue the build when one was asked for.
 
-**Unattended:** build no pilot while a decision is open; deliver the open decisions per `SKILL.md` → Questions and stop. When every slot is already settled, build the pilot, write only the pilot and a `draft` DESIGN.md, and stop at the confirmation question. The library is written only on the user's confirmation.
+**Unattended:** build no pilot while intent is open (an unconfirmed icon level alone follows `iconography.md` §9); deliver the open decisions per `SKILL.md` → Questions and stop. When every slot is already settled, build the pilot, write only the pilot and a `draft` DESIGN.md, and stop at the confirmation question. The library is written only on the user's confirmation.
 
 Before confirmation, the only writes are the pilot's own files (code or previews) and, when files are writable, a DESIGN.md with status `draft` that holds the direction's tokens, so a later session can resume the pilot. No library file is written until the user confirms.
 
@@ -124,7 +124,7 @@ Before confirmation, the only writes are the pilot's own files (code or previews
 | moment | write |
 |---|---|
 | pilot built (new design) | DESIGN.md with status `draft` only, its Anti-slop ledger holding the brief, and its Overview naming the picked direction bundle. When two bundles were picked, the draft names both and holds no tokens until the pilot pick; each pilot's own files hold its values |
-| pilot confirmed | DESIGN.md (status `draft` → `confirmed <date>`, with its `Icon set:` and `Market:` lines), every foundation file with content (`iconography.md` holds the confirmed Icon Plan when it runs past ~10 lines), one component file per component in the pilot, one screen file per pilot screen, and the remaining screens from the direction's experience structure as `planned` rows in the Screens index (no file until they are designed) |
+| pilot confirmed | DESIGN.md (status `draft` → `confirmed <date>`, with `Market:`, `Icon set:`, `Icons:`, `Range:` and `Borders:` on Overview line two), every foundation file with content (`iconography.md` holds the confirmed Icon Plan when it runs past ~10 lines), one component file per component in the pilot, one screen file per pilot screen, and the remaining screens from the direction's experience structure as `planned` rows in the Screens index (no file until they are designed) |
 | first write into a code-only design (backfill) | DESIGN.md built from the locked inventory with `file:line` sources, the foundation files, and only the components and screens this run touches. Everything else in code is listed in the indexes as `code only`, with no file. The library grows with each task. |
 | build or fix on a confirmed library | the files of every component and screen built or touched; new component files; new token keys in DESIGN.md marked `# added`; index rows updated |
 | design-only run on a confirmed library | nothing on disk. The handoff's DESIGN.md block and the changed library files go in the response, with one line offering to save them. |
@@ -147,11 +147,4 @@ Writing is part of a build or fix, so it needs no extra question. A design-only 
 
 ## 6. Continue
 
-"Continue", "next screen", "pick up where we left off", and "add the X screen" all start with §1. Then:
-
-- **pilot pending** → resume at §4 with the recorded direction;
-- a named screen → its row in the Screens index. `planned` means design and build it as `fix-part` scoped to that screen; when what it holds is unclear, offer feature options first (`SKILL.md` → Questions). `built` means finish or change it as `fix-part`.
-- no screen named → offer the `planned` screens from the index as options in one question, marking as **Recommended** the one the others depend on (or the next in the primary flow); unattended, deliver that question and stop;
-- the request names nothing in the index → treat it as a new screen inside the confirmed design (`fix-part`, §2 "New screen").
-
-A screen continued this way uses the confirmed library throughout: no direction pick, no pilot.
+See [modes/continue.md](modes/continue.md) for resume and next-screen routing.

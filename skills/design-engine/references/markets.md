@@ -2,19 +2,15 @@
 
 Who the product is for changes more than its language: how dense a screen may be, which type and line height a script needs, what a color means, how people sign in and pay, and which laws set the floor. This file settles the **target market** and turns it into visible decisions without turning it into a costume.
 
-**Global default.** With no market signal, design for a global, US-English audience: left-to-right, `en-US` formats, WCAG 2.2 AA, no regional color meanings. That is the `[default]`, stated in one line, never a question.
+## 1. Choose the target market
 
-## 1. Detect the target market, not the user's location
+1. **Product signals decide.** Use the audience named by the user, a confirmed library, content or strings, currency, payment methods, tax and legal terms, address formats, domain and store listings. A designer in Hanoi may build for Germany. The language of the request isn't product copy, and “Japanese calm” describes a mood (§5). If signals conflict, ask which market leads; for multiple markets, track the rest as localization scope (`shared-intake.md`).
+2. **User location is an option, never a decision.** Use only a country clearly suggested by an already available time zone, OS locale or stated environment location. A language or shared UTC offset alone is ambiguous. Don't geolocate, look up an IP, or save the signal. Whenever a distinct local option exists, show the market line in routing, even when global is Recommended. Name the basis, not a claim about residence. For a settled market, state it and show the alternative without requiring reconfirmation; don't reopen a locked library.
+3. **Global default.** With neither product nor location signal, state global (US English, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings) as `[default]` without a question.
 
-Where the user lives, the language they write in, or their time zone says nothing reliable about who the product is for: a designer in Hanoi may build for Germany. Use only signals about the product:
+For an open choice, offer local, global and another market. **Recommended:** product evidence first; otherwise the detected country for local delivery, booking, payments, clinics, government, local commerce and community services; global for SaaS, developer tools and B2B platforms. A confirmed market habit can guide a tie, never decide the audience. Treat unanswered options as open intent, including unattended; don't apply regional assumptions until chosen.
 
-- the market or users named in the request ("for Japanese clinics", "German freelancers", "our Korean launch");
-- the product's own content language (copy, strings files, i18n locales in the codebase);
-- currency, payment methods, tax or legal terms (VAT, Impressum, MwSt, ¥, ₩), phone and address formats;
-- domain and store listings (`.de`, a Japan App Store link), the locked design's existing locale;
-- tone words that name a place ("Japanese-calm", "Nordic") — these describe a **mood** (§3), not a market, until the request says the users are there.
-
-One signal clear → state the market with its origin tag. Signals conflict or point nowhere specific → ask once in the routing question, with **Recommended: global (US English)** unless the product clearly serves one place. Several markets → the one the launch leads with, plus the others as localization scope (`shared-intake.md` → Localization).
+Example for local delivery: `Market: Vietnam (vi-VN, detected from your time zone) — Recommended · global (US English) · other`. For B2B SaaS with the same signal, mark global instead.
 
 ## 2. The Market line
 
@@ -44,24 +40,25 @@ The line feeds:
 | **Text length** | expansion tolerance | German strings run long and compound words don't break; plan hyphenation and wrapping |
 | **Color meaning** | meanings that change data reading | in Chinese, Japanese, Korean, and Taiwanese markets rising prices are red and falling ones green or blue, the reverse of the West; white has mourning associations in parts of East Asia |
 | **Sign-in, payment, messaging** | which local platforms are expected | LINE (JP, TH, TW), Kakao and Naver (KR), WeChat and Alipay (CN), Zalo, MoMo, VietQR (VN), PayPal and SEPA (DE) |
+| **Behavior and routines** | peak hours and session length; mobile vs desktop share, data costs, network quality and low-end devices; messaging, sign-in, calls vs chat; QR, COD and wallets; seasonal peaks (Tết, Golden Week, Black Friday) | choose offline and slow-network states, image weight, payment placement, notification timing and copy, and density |
 | **Legal floor** | accessibility and disclosure rules | the EU's EAA, Germany's BFSG and Impressum, the UK's public sector regulations |
 | **Formats and names** | date, time, number, currency, name order, address, phone | `2026/12/12`, `12.12.2026`, `12/12/2026`; family name first in CJK and Vietnamese |
 | **Tone** | formality of address, directness, humor | German *Sie* vs *du*, Japanese keigo levels, Korean honorific endings |
 
-Use a market's tendencies as defaults to check, never as stereotypes to apply. Inside a market, posture and product type still decide (`ux-principles.md` §5): density follows the task first.
+These are tendencies to check, never stereotypes. Each behavior finding needs two independent, dated sources for the relevant audience. Otherwise keep it a question to test, not a regional default. Inside a market, posture and product type still decide (`ux-principles.md` §5): density follows the task first.
 
 ## 4. Market notes
 
-Starter notes ship for the five markets with the most influence on product design today, besides the global default: Japan, China, South Korea, Germany, and the UK. They live in `markets/<locale>.md`, each dated with sources.
+Starter notes ship for six markets: Japan, China, South Korea, Germany, the UK and Vietnam (`markets/vi-vn.md`). They live in `markets/<locale>.md`, each dated with sources.
 
 For any other market:
 
 1. Check the user store (`~/.design-engine/markets/<locale>.md`, `user-store.md`). A note younger than ~3 months is used as is.
-2. Otherwise, with web tools, research it **at the time it is needed**, within the trends budget (`trends.md` §2): Tier A sources first (the national accessibility law or standard, W3C language requirements such as `jlreq`, `clreq`, `klreq`, the platform's localization guides), then 3–5 shipped products from that market in the same category. Two independent sources per finding.
+2. Otherwise, with web tools, research it **at the time it is needed**, within the shared `SKILL.md` Research budget (after platform facts, before reference refresh and trends): Tier A sources first (the national accessibility law or standard, W3C language requirements such as `jlreq`, `clreq`, `klreq`, the platform's localization guides), then 3–5 shipped products from that market in the same category. Two independent sources per finding.
 3. Write the note in the same shape as the starter notes and save it to the user store (`user-store.md` §5, `status: draft` until a direction built on it is confirmed).
 4. Without web tools: apply only what the request states plus the global default, and list "market research not run" in Build Notes.
 
-A starter note older than ~3 months is refreshed the same way when web tools are available.
+For a starter note older than ~3 months, follow the same steps, preferring a fresher user-store note. If the budget runs out, list the skipped checks as `not refreshed (budget)` in Build Notes. Never present an unchecked finding as current.
 
 ## 5. Mood is not costume
 

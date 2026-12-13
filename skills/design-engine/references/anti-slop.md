@@ -2,7 +2,7 @@
 
 A tell is a default nobody chose. Models regress to the median of their training data, so unprompted output drifts toward the same few looks. Banning one look only moves the model to the next median, so a ban list alone never holds. Anti-slop here is a loop with five parts:
 
-1. **Brief, in two stages.** A stub at Ground, before any option is offered: the subject's world, the defaults rejected for this product, and the readings the direction bundles grow from ([Brief stub](#brief-stub)). The full brief before the pilot: one signature element, the silhouette, and where boldness goes ([The design brief](#the-design-brief)).
+1. **Brief, in two stages.** A stub at Ground, before any option is offered: the subject's world, the defaults rejected for this product, and the readings the direction bundles grow from ([Brief stub](#brief-stub)). The full brief before the pilot: signatures per range, the silhouette, and where boldness goes ([The design brief](#the-design-brief)).
 2. **Plan check.** Check the direction against the tiers and catalog below before anything is built ([The plan check](#the-plan-check)).
 3. **Rendered gate.** After the pilot and after every build, scan the code and look at the screenshots ([slop-gate.md](slop-gate.md)).
 4. **Ledger.** Record the signature, the rejected defaults, and every deliberate exception in DESIGN.md, so later sessions and subagents don't slide back ([Where the result goes](#where-the-result-goes)).
@@ -17,16 +17,16 @@ Tell-free is half the job. Whether the screen is self-evident, scannable, and fo
 | **Floor** | never shipped: the `SKILL.md` hard floors, including the accessibility floor (`UX-F1`, `UX-F2`) and false persuasion (`UX-F3`) | nothing. A request gets the closest compliant version plus one line on why. |
 | **Hard** | never shipped: the Hard tells below and the `UX-H*` rules | an explicit user instruction naming that pattern for this project; nothing else. A reference, the catalog, the ledger, or "it looked better" never lifts one. |
 | **Soft** | off by default: the catalog below and the `UX-S*` rules | any level above catalog default in the `SKILL.md` precedence (user, locked design, active platform profile, chosen reference), or a reason in the brief tied to the subject. Record it under Deliberate exceptions. Platform-profile patterns need no record. |
-| **Stack** | individually fine | three or more different unrecorded soft tells in one viewport mean the result is generic, even if each one alone would pass. |
+| **Stack** | individually fine | In one viewport, fail at 3 different unrecorded soft tells (4 on Bold, `creativity.md` §1). Record each intentional exception. |
 
-**A locked design that already contains a Hard tell** keeps it where it is: a `fix-part` never restyles outside its scope. New components don't adopt it. Report it once in Build Notes with the fix as an option, marked **Recommended**. When the user keeps it, record it as a deliberate exception with `source: locked`.
+**A locked design that already contains a Hard tell** keeps it where it is: a `tune` never restyles outside its scope. New components don't adopt it. Report it once in Build Notes with the fix as an option, marked **Recommended**. When the user keeps it, record it as a deliberate exception with `source: locked`.
 
 ## Hard tells
 
 **1. One-sided borders.** A border runs on all four sides or not at all. Two scanner ids, so a project can relax one without the other:
 
 - `one-sided-accent`: a stripe thicker than 1px on one or two sides of a card, callout, alert, quote, list row, nav item, tab, or section; an inset single-side shadow used the same way (`inset 4px 0 0`, `inset 0 -2px 0`); a pseudo-element bar pinned to one edge; a colored underline under a heading or the active tab drawn as a border.
-- `one-sided-divider`: a decorative 1px rule on one side: under a header, beside a sidebar, as a flourish (`border-b`, `border-top: 1px`). A structural separator between the rows of a table, list, or menu (`tr`, `td`, `li`, `divide-y` on a list) is not this tell: it shows structure, and tables and lists may keep it.
+- `one-sided-divider`: a decorative 1px rule on one side, such as `border-b` under a header or `border-top: 1px` as a flourish. `Borders: structural` (default) allows functional row separators in tables, lists and menus (`tr`, `td`, `li`, `divide-y`). `Borders: strict` makes these authored separators Hard too. Use zebra tint, tonal hover or spacing instead. Keep platform-drawn separators such as iOS inset grouped lists or Adwaita boxed lists in either mode. A memory of “Never: one-sided borders, including row dividers” makes strict **Recommended** for new projects; show it with the direction, never change a lock.
 
 Instead: spacing and grouping; a tonal surface change (header or sidebar one step off the canvas); a full 1px border around the whole container; a tinted background or a leading icon for status; type weight or a selected-state fill for the active item (a tonal pill, not an underline). Text underlines on links are not borders.
 
@@ -132,6 +132,7 @@ Escaping one wave by jumping to another is not a fix. Ground the direction in th
 
 **Icons and imagery**
 - a sparkle icon as shorthand for "AI"; one stock icon set with no size or stroke system
+- missing a convention, speed or status glyph called for at the project level (`icon-missing`, `iconography.md` §1, §9a)
 - an icon set by reflex: Lucide (the shadcn default) with no `Icon set:` record in DESIGN.md is the icon version of Inter (`icon-reflex`)
 - icons on placements that don't earn them: every settings row, every heading, every feature (`iconography.md` §1)
 - the stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers
@@ -187,19 +188,21 @@ Posture         <sovereign | transient | occasional · novice | intermediate | e
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Market          <locale · script and direction · density range · color meanings · sign-in and payment · legal floor, with origin tag (markets.md §2)>
 Rejected        <3–6 defaults this product refuses, each with its next default: "centered hero (and split-screenshot hero)"; plus what the trend check found becoming default>
-Readings        <2–3 readings of the subject world, one per direction bundle: "the chart table", "the harbour signal board", "the logbook">
+Range: <level> — <origin and reason, creativity.md §2>
+Readings considered: <8–12 → kept 3, or 4 for Bold, and why>
+Readings        <one per bundle: “the chart table”, “the harbour signal board”, “the logbook”>
 ```
 
 Rules:
-- **A statement, not a question.** The stub is the skill's own grounding. Tasks are intent and come from the request or the routing question; Posture is stated from the core branch and asked only when it doesn't settle it; Conventions come from the platform profile and are never asked (`ux-principles.md` §5); Market comes from signals about the product and is asked only when they conflict (`markets.md` §1). It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
+- **A statement, not a question.** The stub is the skill's own grounding. Tasks are intent and come from the request or the routing question; Posture is stated from the core branch and asked only when it doesn't settle it; Conventions come from the platform profile and are never asked (`ux-principles.md` §5); Market follows product signals, with location offered only as an option (`markets.md` §1). It appears in the direction pick only as the bundle names (its readings) and one line on what this direction refuses.
 - **Every option is checked against it:** references (`design-references.md`), palettes (`palette.md` §2), and bundles (`direction.md` §2). An option never uses a rejected default or the next default it slides to.
 - **Readings, not styles.** "The logbook" is a reading of the subject. "Editorial" is a style label and does not count. Each reading must be able to carry a signature in the first viewport.
 - The full brief may add rejected defaults. It never drops one unless the user chooses it, and then it becomes a deliberate exception.
-- On a confirmed library, in `fix-part`, and in `continue`, there is no stub: the ledger plays its part.
+- On a confirmed library, reuse the ledger. Only reshape revisits the stub for reopened slots.
 
 ## The design brief
 
-The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, Tasks, Posture, Conventions, Market, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it, don't rewrite it.
+The stub, completed after the direction pick, palette, and motion are settled and before the pilot (`SKILL.md` step 9). Subject world, Job, Tasks, Posture, Conventions, Market, Range, and Rejected carry over from the stub. Signature comes from the picked bundle's signature idea; Silhouette and Boldness are new. The brief goes into the pilot response (`design-library.md` §4) and, on confirmation, into the DESIGN.md ledger. On a confirmed library it already exists: reuse it outside reopened slots.
 
 ```text
 Brief — <product> · <screen>
@@ -209,18 +212,19 @@ Tasks           <from the stub>
 Posture         <from the stub>
 Conventions     <from the stub, plus any departure the user picked (UX-H12)>
 Market          <from the stub>
-Signature       <one element only this product would have, taken from the subject's world, visible in the first viewport>
+Range: <from the stub, with origin>
+Signature       <subject-specific move visible in the first viewport; Bold pairs this with a motion move>
 Rejected        <3–6 defaults this direction refuses, each with its next default: "centered hero (and split-screenshot hero)">
 Silhouette      <5–10 line block outline of the screen, top to bottom>
-Boldness        <the one place the design spends its boldness; everything else stays quiet>
+Boldness        <where the permitted signatures belong; everything else stays quiet>
 ```
 
 Rules:
 - **Signature from the subject, not a style.** "The hero *is* a tide table" is a signature. "Brutalist", "editorial", or "bold typography" is a style label and does not count. Fonts and hex codes alone are not a signature either.
-- **One signature, one place for boldness.** A second bold move dilutes the first. Before handing over, remove one accessory: the decoration that adds least.
+- **Signatures per the creative range** (`creativity.md` §1). Remove the decoration that adds least.
 - **Self-test.** Ask: "Would I produce this for any similar product?" If yes, the signature or the silhouette is generic. Change one of them and ask again.
 - **Desire, not just absence.** A tell-free page can still be cold. The brief has to name what makes this product worth looking at, not just what it avoids.
-- In `fix-part`, no new brief. The part follows the existing brief, or the locked design when no brief exists.
+- In `tune`, no new brief. The part follows the existing brief, or the locked design when no brief exists.
 
 ## The plan check
 
@@ -230,13 +234,13 @@ Run it twice. A light pass on each direction bundle before it is offered (`direc
 2. **Tag origins.** List every visual decision and tag it: user, locked, platform, reference, brief, or catalog default. A decision taken from the active platform profile is not a tell, even if it resembles one in the generic catalog (capsule buttons on iOS, tonal surfaces on Android).
 3. **Count soft tells** among catalog-default decisions.
    - 0: pass.
-   - 1–2: replace each with a choice tied to this audience, content, or brand, and give the reason. Check that the replacement is not its next default.
-   - 3 or more: the direction is generic. Reopen the direction pick with fresh bundles for the generic slots (`direction.md` → Returning here). Unattended (`SKILL.md` → Questions): deliver those bundles as the open question and stop.
+   - Below the range threshold: replace each with a choice tied to this audience, content, or brand, and give the reason. Check that the replacement is not its next default.
+   - At the range threshold or above: the direction is generic. Reopen the direction pick with fresh bundles for the generic slots (`direction.md` → Returning here). Unattended (`SKILL.md` → Questions): deliver those bundles as the open question and stop.
 4. **Wave test.** Two or more traits from one wave in Generations mean the direction has slid into that wave. Replace them with subject-grounded choices.
 5. **Silhouette test.** Read the brief's silhouette. If the outline could belong to any product in the category, change one composition decision: section order, grid, or hero composition. Never change the skeleton to pass it: navigation, standard task flows, forms, and dialogs stay conventional (`ux-principles.md` §1).
 6. **Distinctiveness.** The signature, plus one more choice that only makes sense for this product or audience. Each gets its reason.
 7. **UX plan check.** The skeleton matches the Conventions line; each of the top tasks is reachable without opening a disclosure (`UX-S8`); every data region has its states planned, and every flow its closure (`UX-S10`); the density fits the posture (`UX-S11`); nothing on the plan needs a floor or Hard UX rule lifted. A failure here is fixed in the plan, not reopened as a direction.
-8. **Icons and market.** Every icon on the plan is either already approved or on the Icon Plan with a reason from `iconography.md` §1; one set; navigation keeps the labels its platform expects (`UX-H13`). Formats, script, color meanings, and the legal floor follow the Market line, and nothing on the plan is cultural costume.
+8. **Icons and market.** Check for both missing and extra icons against the level, exceptions and component slots (`iconography.md` §9); one set; navigation keeps the labels its platform expects (`UX-H13`). Formats, script, color meanings, and the legal floor follow the Market line, and nothing on the plan is cultural costume.
 
 ## Where the result goes
 

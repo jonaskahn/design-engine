@@ -1,10 +1,10 @@
-# Mode: fix-part
+# Mode: tune
 
-Use when the user wants to change, fix, restyle, or add one component, section, or screen inside an interface that already exists. The goal is a change that looks like it was always there — not a mini redesign.
+Use when the user wants to change, fix, restyle, or add one component, section, or screen inside an interface that already exists. The goal is a change that looks like it was always there — not a full overhaul.
 
 ## 1. Scope the change
 
-From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing, with the safest boundary marked **Recommended** (fold it into the routing question when there is one). When the goal or the content of the part is unclear (what a new screen holds, which features a new component carries), offer 2–4 options per `SKILL.md` → Questions before editing. A color change runs through `palette.md` §5. A density change (compact, regular, comfortable) runs the same way, scoped to density: tokens first, then only the components whose spacing or type depends on them, then DESIGN.md's `Density:` line (`comfort.md` §1). Nothing else in the design moves. When the part adds optional icons (`iconography.md` §9), list only those new placements in this same question as a short Icon Plan, **Recommended** answer included; icons the platform requires and placements the locked design already settled are not asked.
+From the request, name: the target (component, section, screen), the problem or goal (bug, inconsistency, new feature, "looks off"), and the boundary (what must not change). If the boundary is unclear and the change could spread (a shared button component, a global token), ask one question before editing, with the safest boundary marked **Recommended** (fold it into the routing question when there is one). When the goal or the content of the part is unclear (what a new screen holds, which features a new component carries), offer 2–4 options per `SKILL.md` → Questions before editing. A color change runs through `palette.md` §5. A density change (compact, regular, comfortable) runs the same way, scoped to density: tokens first, then only the components whose spacing or type depends on them, then DESIGN.md's `Density:` line (`comfort.md` §1). Nothing else in the design moves. Inherit the icon level and component slots (`iconography.md` §9). Fold only out-of-level placements into the scope question. For `tune · icons`, change only the requested set, level or exceptions and affected slots; persist those decisions.
 
 ## 2. Harvest and lock
 
@@ -18,7 +18,7 @@ Ask only about decisions the existing design cannot answer (a new component type
 
 ## 4. Handoff
 
-Use the scoped handoff in `output-contract.md` (fix-part). The Final Prompt covers only the part, names the files and components to reuse, and states what must stay unchanged.
+Use the scoped handoff in `output-contract.md` (tune). The Final Prompt covers only the part, names the files and components to reuse, and states what must stay unchanged.
 
 ## 5. Build and verify
 

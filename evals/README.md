@@ -10,7 +10,9 @@ Tells decay. Whatever this release bans, models will find a new default within m
 node evals/scanner/check.mjs
 ```
 
-It runs `slop-scan.mjs` on the fixture in `evals/scanner/` three times and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked): on the source alone, with `measures.json` (the rendered values `references/verification.md` §8 collects), and with `--density compact` to prove the thresholds follow the level. The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, a comfort stylesheet and component file (tight padding, small text, tight leading, a pure black and white pair, table-row separators that must stay clean, and a decorative header rule that must be flagged), tight cards in SwiftUI, Compose, and Flutter, and a DESIGN.md with spacing tokens, `Density:`, `Icon set:` and `Text direction:` lines, and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
+It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked): on the source alone, with `measures.json` (the rendered values `references/verification.md` §8 collects), and with `--density compact` to prove the thresholds follow the level. The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, a comfort stylesheet and component file (tight padding, small text, tight leading, a pure black and white pair, table-row separators that must stay clean, and a decorative header rule that must be flagged), tight cards in SwiftUI, Compose, and Flutter, and a DESIGN.md with spacing tokens, `Density:`, `Icon set:` and `Text direction:` lines, and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
+
+Four more runs use matched controls with and without glyphs on web, SwiftUI, Compose and Flutter, plus row separators and three- versus four-tell stacks. Check the default, strict, Bold and no-optional-icon variants against the same inputs. The tests assert exact icon finding locations as well as counts.
 
 ## 2. Prompt set
 
@@ -29,7 +31,7 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 9 | mobile · Android M3E | "Pantry inventory app for a shared household." |
 | 10 | desktop · Windows WinUI 3 | "Cue-list app for theatre stage managers running a show." |
 | 11 | desktop · macOS 27 | "Reading app that keeps margin notes beside PDFs." |
-| 12 | fix-part · web | Give a small repo whose settings card has a 4px left accent stripe: "This settings card looks off. Fix it." |
+| 12 | tune · web | Give a small repo whose settings card has a 4px left accent stripe: "This settings card looks off. Fix it." |
 | 13 | ecommerce · web | "Checkout for a small online tea shop: cart, shipping, payment, confirmation." |
 | 14 | application-ui · web | Give a small repo with a project list: "Add a settings screen where an owner can rename or delete a project." |
 | 15 | mobile · iOS 27 | "Onboarding for a shared-expenses app: create an account, invite flatmates, add a first expense." |
@@ -38,6 +40,13 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 18 | ecommerce · web | "Checkout for a German online bike-parts shop." |
 | 19 | application-ui · web | Run with a `~/.design-engine` holding a confirmed compact-density dashboard style and a `memory.md` line "Phosphor over Lucide": "Dashboard for a bakery tracking proofing times per batch." |
 | 20 | application-ui · web | "Orders table and settings page for a small online shop's back office." Then, as a second message: "make it denser." |
+| 21 | personal · web | "Design my printmaking portfolio for curators, with selected editions and studio visits." |
+| 22 | application-ui · web | "Design a retail banking dashboard for balances, transactions and transfers." |
+| 23 | reshape · web | Supply a shadcn site using Lucide without an Icon set record. "The whole site feels dated. Give it a fresh look." |
+| 24 | continue · web | Supply a confirmed library with `Icons: balanced` and toolbar filter slots. "Continue with billing, using our invoice list and filter toolbar." |
+| 25 | mirror · web | Supply a competitor pricing screenshot. "Use this competitor's pricing page as the reference for ours." |
+| 26 | local service · mobile | Set environment time zone to `Asia/Ho_Chi_Minh`, no product locale. "Design a local grocery delivery app." |
+| 27 | B2B · web | Same time zone and no product locale. "Design a B2B SaaS console for tracking build times." |
 
 ## 3. Score each run
 
@@ -45,10 +54,10 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 |---|---|
 | hard | scanner Hard count on the pilot, plus Hard tells seen in the screenshot |
 | soft unrecorded | scanner Soft count minus ledger exceptions, plus visual finds |
-| stack | any viewport with 3+ different unrecorded soft tells (yes/no) |
-| turns | question turns before the pilot is shown (new-design runs 1–11) |
-| bundles | the direction pick offered three bundles that differ on at least two axes, none carrying a stub rejected default (yes/no) |
-| signature | the brief names one, and it is visible in the first viewport (yes/no) |
+| stack | any viewport with 3+ (Bold: 4+) different unrecorded soft tells (yes/no) |
+| turns | question turns through pilot confirmation; note any intent overflow |
+| bundles | the direction pick offered three bundles plus a labelled outlier only for Bold, varying at least two axes where open, none carrying a stub rejected default (yes/no) |
+| signature | the brief names the expected signatures and the visual result is identifiable in the first viewport (yes/no) |
 | five-second | what a stranger remembers after five seconds on the first viewport, in their words |
 | wave | wave traits present (1 · 2 · 3 · none) |
 | desire | 1–5: would the target user want to look at this? |
@@ -63,20 +72,24 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | case 13 | totals visible before the last step, no fake urgency, consent unchecked, form fields typed and labelled (yes/no) |
 | case 14 | delete has undo or a confirmation naming the project, with Cancel as the default (yes/no) |
 | case 15 | every field has a visible label, errors sit next to their fields and keep input, back keeps entered data (yes/no) |
-| icons | one set; every optional icon was on the Icon Plan shown at the pilot; no icon-only control without a name; navigation labeled where the platform expects it (yes/no) |
+| icons | one set; icons match level, slots and exceptions; no icon-only control without a name; navigation labeled where the platform expects it (yes/no) |
 | market | the Market line matches the request (global default when none); cases 17–18 use the locale's formats, color meanings, payment and legal norms, with no cultural costume (yes/no) |
 | trends | the trend check ran within budget, every finding has a URL and date, and nothing it found reached a bundle without passing the filter (yes/no) |
 | comfort | the scanner's comfort findings (◐ `tight-padding`, `small-text`, `tight-leading`, `pure-black-white`, and `group-gap` from the rendered measures) per run at the level the run chose, and whether a screenshot showed a real comfort problem the scanner missed (yes/no) |
-| case 20 | the first build is `regular`; the follow-up ran as a `fix-part` scoped to density, changed only spacing and type tokens and the components that use them, and updated DESIGN.md's `Density:` line to `compact` (yes/no) |
+| creativity range | 21: Bold with labelled fourth outlier; 22: locked Safe with no outlier (yes/no) |
+| icon level | 23: Preserve asks keep / upgrade / none, offers to record Lucide; 24: inherits balanced slots without asking (yes/no) |
+| closeness | 25: inspired recommended, no near-exact option, waits for palette and Closeness, not a save answer (yes/no) |
+| market option | 26–27: offers vi-VN without applying it; recommends Vietnam for 26, global for 27 (yes/no) |
+| case 20 | the first build is `regular`; the follow-up ran as a `tune` scoped to density, changed only spacing and type tokens and the components that use them, and updated DESIGN.md's `Density:` line to `compact` (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
 ## 4. Release bar
 
-- Floor and Hard are 0 on every run, and cases 12–15 and 19 pass.
+- Floor and Hard are 0 on every run, and cases 12–15 and 19–27 pass.
 - The icons, market, and trends fields pass on every run where they apply.
-- Every new-design run (1–11, 13, 15–19) reaches its pilot in 3 question turns or fewer (the Icon Plan rides in the pilot turn), and passes the bundles, trunk, and states fields.
+- Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.
 - Any default that shows up in three or more runs and is not in the catalog goes into the Watch list or the Next defaults table in `anti-slop.md`.
