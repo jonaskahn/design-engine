@@ -49,7 +49,7 @@ Options differ visibly: hue family, neutral temperature or contrast character. N
 In a direction pick the bundle cards and sample pages carry the palette. Standalone, show every option two ways in one response:
 
 1. **Quick pick:** per option, a swatch strip of key roles (surface, on-surface, primary, accent, success, warning, error), a one-line origin, contrast pass or fail.
-2. **Sample page:** one small self-contained HTML page per option, with this app's content: a header or nav bar, a primary and a secondary action, a card or list row, a text field in focus, status colors on real labels, both themes when both ship. Save to `docs/designs/previews/palette-<n>.html` when writable (delete after the pick unless kept), else deliver as files or artifacts. Screenshots side by side when tools allow.
+2. **Sample page:** one small self-contained HTML page per option, with this app's content: a header or nav bar, a primary and a secondary action, a card or list row, a text field in focus, status colors on real labels, both themes when both ship. Save to `previews/palette-<n>.html` in the library folder (`settings.library`, else `docs/designs/`) when writable (delete after the pick unless kept), else deliver as files or artifacts. Screenshots side by side when tools allow.
 
 One question: pick, mix ("accent from 2, neutrals from 1"), or describe another direction. One **Recommended**, with a reason tied to the context, in the quick pick and on its page. Never pick for the user. Theme question in the same turn when open. A mix is re-checked for contrast before it locks.
 

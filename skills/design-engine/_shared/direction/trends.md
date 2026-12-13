@@ -1,6 +1,6 @@
 # Trends
 
-Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`~/.design-engine/trends/`) outranks this file.
+Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `kernel/detect.md` → User store) outranks this file.
 
 Trends are evidence of **what is becoming default**. Not a menu of looks.
 
@@ -52,5 +52,5 @@ A Tier C trend that passes all five is listed in the bundle's lesson with its so
 ## Where results live
 
 - Per run: Build Notes, plus Rejected items added to the stub.
-- User store: a new finding used in a confirmed direction is saved to `~/.design-engine/trends/<YYYY-MM>.md` (`_shared/library/user-store.md` → Write).
+- User store: a new finding used in a confirmed direction is saved to the store's `trends/<YYYY-MM>.md` (`_shared/library/user-store.md` → Write).
 - This file changes only on a release. Promoting a new wave into `_shared/craft/anti-slop.md` is the maintainer's call, never a run's.
