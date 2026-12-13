@@ -5,12 +5,12 @@ Added to the generic catalog (`_shared/craft/anti-slop.md`). Soft unless marked.
 ## Platform
 
 - div-buttons (`div-button`)
-- outline removed with no replacement focus ring
+- outline removed with no replacement focus ring (Floor: `kernel/rules.md` → Floors)
 - a fake `<select>` rebuilt from divs
 - tooltips holding essential information
 - auto-advancing carousels
 - viewport-only breakpoints for components
-- fixed headers that cover focused elements
+- fixed headers that cover focused elements (Floor: `kernel/rules.md` → Floors)
 - a mobile-web bottom bar without labels (Hard, `UX-H13`)
 
 ## Application UI

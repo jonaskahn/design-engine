@@ -68,11 +68,13 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 
 ## Soft tells
 
+Floor breaches are never tells: low text contrast, missing focus, ignored reduced motion, scroll-jacking and wheel-hijacking (`kernel/rules.md` → Floors).
+
 **Color**
 - purple or indigo → blue gradients; gradient headline text (`bg-clip-text`); glowing blur blobs
 - neon cyan or violet on near-black with glowing card borders; dark-only as a reflex
 - second-generation "tasteful" defaults: cream or beige with terracotta or soft gold; near-black with one acid-green or vermilion accent; an emerald fallback accent; a teal or cyan default accent
-- untouched shadcn or Tailwind palettes, or any palette not traced to a source; muted gray text below 4.5:1
+- untouched shadcn or Tailwind palettes, or any palette not traced to a source
 
 **Typography**
 - one family for everything with no pairing (Inter or the system stack)
@@ -83,7 +85,7 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 - a font declared in CSS but never loaded
 - oversized hero headline with crushed negative tracking; display weight 700+ by reflex
 - heading stragglers and one-word last lines (`text-wrap: balance` on headings, `pretty` on body)
-- web UI text smaller than the density level allows (`small-text`; native targets follow their type ramp)
+- ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 **Layout**
@@ -100,7 +102,7 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 - `rounded-2xl` + `shadow-lg` on everything; glass and `backdrop-blur` navbars by reflex
 - icons in rounded-square tiles; pill buttons with a permanent trailing arrow
 - fake window dots and terminal mockups; stock spotlight, beam, marquee or meteor effects
-- purposeless dot-grid or noise-grain backgrounds; missing focus states
+- purposeless dot-grid or noise-grain backgrounds
 - ghost cards: a 1px hairline plus a wide soft shadow on one element (*GPT/Codex*)
 - hard offset shadows, thick black borders, sticker badges, tilted stamps (wave 3)
 - a thick colored border on a heavily rounded element; 32–44px radius on small cards (*Codex*)
@@ -110,12 +112,12 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 
 **Motion**
 - the same fade-up on every section; bounce easing; count-up stats
-- lift and scale on every card hover; motion that ignores `prefers-reduced-motion`
+- lift and scale on every card hover
 - a transform on every image hover (*Gemini*)
 - scroll-driven reveals on every section
 - staggered page-load cascades before the user can act
 - springs with overshoot on everything, opacity, color and large panels included
-- parallax, wheel-hijacking smooth-scroll, scroll-jacked sections
+- parallax by reflex
 - typewriter headings; magnetic buttons; cursor-following glows; a forever-rotating gradient border
 - one slide transition for every navigation
 - skeletons with a bright sweeping shimmer, worst in dark themes

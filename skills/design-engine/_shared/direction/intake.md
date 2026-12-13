@@ -62,7 +62,7 @@ Ask only when the request hints at it ("same everywhere", "our own style"): nati
 
 A market legal floor applies without asking. Otherwise ask only on signals: regulated, public-sector or enterprise context; EU consumer product under the EAA (e-commerce, banking, transport, e-books, communications); EU procurement; a named standard. Else state WCAG 2.2 AA as `[default]`.
 
-Options: best-effort · WCAG 2.2 AA (default) · WCAG 2.1 AA (only when a contract cites it) · WCAG 2.2 AAA for selected criteria · a named in-house standard. Reduced motion, focus and keyboard are already mandated. Don't re-ask them.
+Options: WCAG 2.2 AA (default) · WCAG 2.2 AA plus a WCAG 2.1 AA citation (when a contract names 2.1) · WCAG 2.2 AAA for selected criteria · a named in-house standard. Reduced motion, focus and keyboard are already mandated. Don't re-ask them.
 
 ## Localization and direction (gated)
 
