@@ -13,6 +13,14 @@ One scale for the whole skill: **compact**, **regular**, **comfortable**.
 | comfortable | occasional, first-time, touch-first, reading-heavy, accessibility-first | opt-in |
 
 - **The range comes from outside.** The Posture line (`UX-S11`) and the Market line set which levels a product may use. Default: `regular` when inside that range, else the nearest level that is.
+
+  | posture | levels |
+  |---|---|
+  | sovereign | compact · regular |
+  | transient | regular |
+  | occasional | regular · comfortable |
+
+  A novice audience drops compact. Accessibility-first products add comfortable to any posture. The Market line can narrow the range, never widen it.
 - Compact and comfortable are opt-in on the web: a bundle may carry one, the user may ask, or memory may make one **Recommended**. Memory never moves a product outside its range.
 - Native targets follow the platform's own density metrics. This file never overrides a platform control metric.
 - Recorded as `settings.density` in DESIGN.md. The scanner reads it. No value means `regular`.
