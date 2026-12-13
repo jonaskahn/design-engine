@@ -65,8 +65,8 @@ Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` pass do
 Passes when:
 - **Floor:** 0 anywhere, always.
 - **Hard:** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger). Counts Hard tells and `UX-H*`. An agent's Hard finding counts only with evidence.
-- **Soft, unrecorded:** 0 in the first viewport of the pilot or primary screen; below the range threshold elsewhere.
-- **Stack:** no viewport with 3+ different unrecorded soft tells (4 on Bold).
+- **Soft, unrecorded:** 0 in the first viewport of the pilot or primary screen; below the stack threshold elsewhere.
+- **Stack:** no viewport at the stack threshold (`kernel/rules.md` → Tiers).
 - **Signature:** visible in the first viewport, named by the five-second answer.
 - **Trunk and clickability** pass where they apply.
 - ◐ rules are listed, never counted.

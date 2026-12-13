@@ -40,7 +40,7 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 
 - One primary action named by outcome ("Create account", "Pay €42.00"). Secondary actions quieter (`UX-S1`).
 - No Reset button. Cancel never styled destructive. A destructive action is never the primary button of a data-entry form.
-- Submit shows a pending state and blocks double submission. A slow submit says what is happening after about 2 s (`UX-H6`).
+- Submit shows a pending state and blocks double submission. A slow submit names what is happening (`UX-H6`, wording: `_shared/craft/copy.md` → States).
 - After success: a closure state naming what was created or changed, and the next step.
 
 ## Long forms and flows

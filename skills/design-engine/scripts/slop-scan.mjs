@@ -596,7 +596,7 @@ const FILE_RULES = [
   },
   {
     id: 'fade-up-everywhere', tier: 'soft', scope: 'web',
-    hint: 'The same reveal on every section. At most one orchestrated moment per screen (_shared/motion.md).',
+    hint: 'The same reveal on every section. At most one orchestrated moment per product; Bold adds one motion signature (_shared/motion.md).',
     test: (lines) => {
       const re = /initial=\{\{\s*opacity:\s*0\s*,\s*y:\s*\d+|data-aos=["']fade-up|animate-fade-(?:up|in-up)|fadeInUp|\bfade-up\b/;
       const at = lines.map((l, i) => (re.test(l) ? i : -1)).filter((i) => i >= 0);

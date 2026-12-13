@@ -10,7 +10,7 @@ A tell is a default nobody chose. Models regress to the median of their training
 
 Tell-free is half the job. Usability is checked by `_shared/craft/ux-rules.md`, with the same tiers (`kernel/rules.md` → Tiers) and the same gate. They never fight over one layer: the skeleton follows convention; composition and skin carry the product.
 
-App-specific tells live in `apps/<type>/tells.md` and in each OS file.
+App-specific tells live in `apps/<type>/tells.md` and in each OS file. Scanner ids in code: a ledger exception names the id.
 
 ## Hard tells
 
@@ -21,15 +21,17 @@ App-specific tells live in `apps/<type>/tells.md` and in each OS file.
 
 Instead: spacing and grouping; a tonal surface step; a full 1px border around the container; a tint or leading icon for status; type weight or a selected fill (a tonal pill, not an underline). Link underlines are not borders.
 
+In native code the scanner id is `one-sided-native`.
+
 Platform components that draw their own separators or indicators (Apple inset-grouped lists, `AdwPreferencesGroup`, Kirigami `FormCard`, WinUI `NavigationView` selection, the M3 tab indicator) stay as the system draws them. Use the component. Never hand-draw an imitation.
 
 **2. Emoji as icons or bullets.** Use the platform or project icon set. Emoji that are user content (messages, reactions, user labels) are not icons.
 
 **3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. A floor (`kernel/rules.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
 
-**4. Content hidden at rest.** Anything left at `opacity: 0` or off-screen when the reveal script, timeline or observer fails.
+**4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when the reveal script, timeline or observer fails.
 
-**5. Idiom leakage.** A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME, dialog buttons hand-ordered against the platform. Inside one platform: an unconventional skeleton for a standard task the user did not pick (`UX-H12`). The skill may offer a departure as an option, never introduce one.
+**5. Idiom leakage** (`idiom-leakage`). A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME, dialog buttons hand-ordered against the platform. Inside one platform: an unconventional skeleton for a standard task the user did not pick (`UX-H12`). The skill may offer a departure as an option, never introduce one.
 
 **6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus a white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is a Soft tell (Components, below).
 
@@ -71,9 +73,9 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 Floor breaches are never tells: low text contrast, missing focus, ignored reduced motion, scroll-jacking and wheel-hijacking (`kernel/rules.md` → Floors).
 
 **Color**
-- purple or indigo → blue gradients; gradient headline text (`bg-clip-text`); glowing blur blobs
+- purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
 - neon cyan or violet on near-black with glowing card borders; dark-only as a reflex
-- second-generation "tasteful" defaults: cream or beige with terracotta or soft gold; near-black with one acid-green or vermilion accent; an emerald fallback accent; a teal or cyan default accent
+- second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); near-black with one acid-green or vermilion accent; an emerald fallback accent; a teal or cyan default accent
 - untouched shadcn or Tailwind palettes, or any palette not traced to a source
 
 **Typography**
@@ -81,7 +83,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins
 - Inter as stand-in for every proprietary brand face (use the reference's own open fallback)
 - one italic, serif or accent-colored word inside a sans headline
-- tracked all-caps eyebrow over every section; monospace labels and `A · B · C` meta strings as decoration
+- tracked all-caps eyebrow over every section (`eyebrow-everywhere`); monospace labels and `A · B · C` meta strings as decoration
 - a font declared in CSS but never loaded
 - oversized hero headline with crushed negative tracking; display weight 700+ by reflex
 - heading stragglers and one-word last lines (`text-wrap: balance` on headings, `pretty` on body)
@@ -92,14 +94,14 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - centered hero with a pill badge above and two buttons below
 - the stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include a section only when the product has that content.
 - bento grids by reflex; decorative "01 / 02 / 03"; everything centered
-- uniform padding and radius on everything (every section `py-24`); broadsheet hairline styling
+- uniform padding and radius on everything (`uniform-section-padding`: every section `py-24`); broadsheet hairline styling
 - hero metric layout: big number, small label, supporting stats, gradient accent
 - nested cards
 - grid-line or graph-paper backgrounds on non-canvas pages (*Codex*)
 - reflex masonry for content that shares one aspect ratio
 
 **Components**
-- `rounded-2xl` + `shadow-lg` on everything; glass and `backdrop-blur` navbars by reflex
+- `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
 - icons in rounded-square tiles; pill buttons with a permanent trailing arrow
 - fake window dots and terminal mockups; stock spotlight, beam, marquee or meteor effects
 - purposeless dot-grid or noise-grain backgrounds
@@ -111,7 +113,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - a pulsing "all systems operational" dot or blinking cursor as decoration
 
 **Motion**
-- the same fade-up on every section; bounce easing; count-up stats
+- the same fade-up on every section (`fade-up-everywhere`); bounce easing; count-up stats
 - lift and scale on every card hover
 - a transform on every image hover (*Gemini*)
 - scroll-driven reveals on every section
@@ -123,11 +125,11 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - skeletons with a bright sweeping shimmer, worst in dark themes
 
 **Icons and imagery**
-- a sparkle for "AI"; one stock set with no size or stroke system
+- a sparkle for "AI" (`sparkle-ai`); one stock set with no size or stroke system
 - a missing convention, speed or status glyph the level calls for (`icon-missing`)
 - Lucide with no `icon-set:` record (`icon-reflex`)
 - icons that don't earn their place: every settings row, every heading, every feature
-- stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers
+- stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers (`lucide-five`)
 - grayscale logo walls; decorative avatar stacks (Hard with invented people)
 
 **Copy:** buzzwords, cadence tells, generic CTAs, vague links, generic errors, happy talk (`_shared/craft/copy.md` → Tells).
@@ -160,7 +162,7 @@ Runs twice. A light pass on each bundle before it is offered (`_shared/direction
 2. **Tag origins.** Tag every visual decision (`kernel/rules.md` → Origin tags). A decision from the active platform profile is not a tell, even when it looks like one (capsule buttons on iOS, tonal surfaces on Android).
 3. **Count soft tells** among catalog defaults.
    - 0: pass.
-   - Below the range threshold: replace each with a choice tied to this audience, content or brand. Give the reason. The replacement is not its next default.
+   - Below the stack threshold (`kernel/rules.md` → Tiers, counted across the direction at plan time): replace each with a choice tied to this audience, content or brand. Give the reason. The replacement is not its next default.
    - At the threshold or above: the direction is generic. Reopen the direction pick with fresh bundles for the generic slots. Unattended: deliver them, stop.
 4. **Wave test.** Two or more traits from one wave: replace them with subject-grounded choices.
 5. **Silhouette test.** Could the brief's silhouette belong to any product in the category? Change one composition decision: section order, grid or hero. Never change the skeleton to pass it.

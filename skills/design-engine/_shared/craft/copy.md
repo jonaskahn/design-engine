@@ -36,7 +36,7 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 
 - **Errors:** what happened, why when known, how to fix, in the field's own terms ("Enter a date after today"), next to the cause. Input kept. No apology, no blame, no "Oops", no bare codes (`UX-H5`).
 - **Empty:** why it's empty plus the first action. First run, no results and a cleared list each get their own copy.
-- **Loading:** after about 2 s, say what is loading.
+- **Loading:** once the pending state shows (`UX-H6`), name what is loading.
 - **Success:** name the object and what changed. No celebration for routine actions. The end of a flow says what happens next.
 - Drafted state strings carry `[draft copy]` too.
 
