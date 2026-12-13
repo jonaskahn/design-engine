@@ -78,7 +78,7 @@ React, Vue, Svelte, Solid, Angular and plain HTML follow the same rules. Prefer 
 
 ## Verification tools
 
-axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across light/dark × 100%/200% zoom × 320 / 768 / 1280 px × RTL, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
+axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across the matrix in `_shared/quality/verify.md` → Visual, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
 
 ## UX conventions
 
