@@ -7,6 +7,7 @@
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
+//                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //
 // Tiers: floor (SKILL.md hard floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -20,6 +21,8 @@
 //   - the icon set named on DESIGN.md's `Icon set:` line is a recorded choice (no `icon-reflex`)
 //   - `Icons:` sets placement density (default balanced); `Borders: strict` flags row dividers;
 //     `Range: Bold` raises the soft stack threshold from three distinct tells to four.
+//     Range precedence: --range > `Range:` in the --screen file (the screen's effective range,
+//     references/creativity.md §2) > `Range:` on DESIGN.md's Overview > distinct.
 //   - `Text direction:` naming rtl in DESIGN.md turns on `rtl-physical`
 //   - `Density:` in DESIGN.md (compact | regular | comfortable, default regular) picks the COMFORT row below;
 //     --density overrides it for one run. --measures reads rendered values (references/verification.md §8).
@@ -1113,6 +1116,19 @@ function findDesign(explicit) {
   return null;
 }
 
+const RANGES = ['safe', 'distinct', 'bold'];
+function readRange(text) {
+  const m = String(text || '').match(/(?:^|[·|\s])Range:\s*\**\s*(safe|distinct|bold)\b/im);
+  return m ? m[1].toLowerCase() : null;
+}
+// The screen file's effective range: its front matter `range:` or a `Range:` line.
+function readScreenRange(path) {
+  const text = readFileSync(path, 'utf8');
+  const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  const fromFm = fm ? fm[1].match(/^range:\s*["']?(safe|distinct|bold)\b/im) : null;
+  return fromFm ? fromFm[1].toLowerCase() : readRange(text);
+}
+
 function readLedger(path) {
   const waivers = [];
   const fonts = new Set();
@@ -1124,7 +1140,7 @@ function readLedger(path) {
   const overview = header ? `${header[1]}\n${header[2]}` : text.split(/^##\s+/m)[0];
   const icons = overview.match(/\bIcons:\s*\**\s*(none|essential|balanced|rich)\b/i)?.[1].toLowerCase() ?? 'balanced';
   const borders = /\bBorders:\s*\**\s*strict\b/i.test(overview) ? 'strict' : 'structural';
-  const stackLimit = /\bRange:\s*\**\s*bold\b/i.test(overview) ? 4 : 3;
+  const range = readRange(overview);
   const iconLine = text.match(/Icon set:\s*\**\s*([^·\n]+)/i);
   const dirLine = text.match(/Text direction:\s*\**\s*([^·\n]+)/i);
   const iconSet = iconLine ? iconLine[1].trim().toLowerCase() : null;
@@ -1147,7 +1163,7 @@ function readLedger(path) {
     const m = raw.match(/^\s*[-*]\s*`([a-z0-9-]+)`(?:\s*:\s*([^—–]+?))?\s*(?:[—–]\s*(.*))?$/);
     if (m) waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason: (m[3] || '').trim() });
   }
-  return { waivers, fonts, spacing, iconSet, icons, borders, stackLimit, rtl, level };
+  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level };
 }
 
 // ---------- icon sets (project-level) ----------
@@ -1214,7 +1230,7 @@ function inlineWaiver(lines, i, id) {
 
 function main() {
   const args = process.argv.slice(2);
-  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null };
+  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, range: null, screen: null };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--design') opt.design = args[++i];
@@ -1223,7 +1239,9 @@ function main() {
     else if (a === '--rules') opt.rules = true;
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
     else if (a === '--measures') opt.measures = args[++i];
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 30).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
+    else if (a === '--screen') opt.screen = args[++i];
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 33).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.rules) {
@@ -1238,7 +1256,13 @@ function main() {
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing, iconSet, icons, borders, stackLimit, rtl, level: designLevel } = readLedger(designPath);
+  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel } = readLedger(designPath);
+  if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
+  if (opt.screen && !existsSync(opt.screen)) { console.error(`--screen: cannot read ${opt.screen}`); return 2; }
+  const screenRange = opt.screen ? readScreenRange(opt.screen) : null;
+  const range = opt.range || screenRange || designRange || 'distinct';
+  const rangeFrom = opt.range ? '--range' : screenRange ? opt.screen : designRange ? 'DESIGN.md' : 'default';
+  const stackLimit = range === 'bold' ? 4 : 3;
   if (opt.density && !LEVELS.includes(opt.density)) { console.error(`--density must be one of: ${LEVELS.join(', ')}`); return 2; }
   const level = opt.density || designLevel || 'regular';
   const ctx = { spacing, rtl, level, icons };
@@ -1340,7 +1364,7 @@ function main() {
   for (const [file, ids] of byFile) if (ids.size >= stackLimit) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, level, icons, borders, stackLimit, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
     console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];

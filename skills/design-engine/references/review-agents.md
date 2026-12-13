@@ -36,7 +36,7 @@ Run the agents in parallel when the environment allows. They never see each othe
 
 ## 1. Anti-slop reviewer
 
-**Inputs:** the styled captures (`slop-gate.md` §2), DESIGN.md with its Anti-slop ledger, the brief (with its Market line), the confirmed Icon Plan when one exists, `anti-slop.md`.
+**Inputs:** the styled captures (`slop-gate.md` §2), DESIGN.md with its Anti-slop ledger, the brief (with its Market line), the icon level, its exceptions and the component icon slots (`iconography.md` §9), `anti-slop.md`.
 
 **Role:** a design director seeing this for the first time.
 

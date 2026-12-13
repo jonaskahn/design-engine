@@ -19,6 +19,10 @@ const cases = [
   { name: 'project defaults', args: samples, expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'balanced', dividers: 0 } },
   { name: 'strict borders', args: [...samples, '--design', 'variants/strict/DESIGN.md'], expected: { floor: 0, hard: 4, soft: 16, stacked: 2, icons: 'essential', dividers: 4 } },
   { name: 'bold range', args: [...samples, '--design', 'variants/bold/DESIGN.md'], expected: { floor: 0, hard: 0, soft: 20, stacked: 1, icons: 'rich', dividers: 0 } },
+  // Per-surface range: a Bold screen file inside a project with no Range line, and the one-run overrides.
+  { name: 'screen range', args: [...samples, '--screen', 'screens/landing.md'], expected: { floor: 0, hard: 0, soft: 20, stacked: 1, icons: 'balanced', dividers: 0, range: 'bold' } },
+  { name: 'range flag', args: [...samples, '--range', 'bold'], expected: { floor: 0, hard: 0, soft: 20, stacked: 1, icons: 'balanced', dividers: 0, range: 'bold' } },
+  { name: 'range flag beats project', args: [...samples, '--design', 'variants/bold/DESIGN.md', '--range', 'safe'], expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'rich', dividers: 0, range: 'safe' } },
   { name: 'no optional icons', args: [...samples, '--design', 'variants/none/DESIGN.md'], expected: { floor: 0, hard: 0, soft: 7, stacked: 2, icons: 'none', dividers: 0 } },
 ];
 
@@ -34,6 +38,7 @@ for (const c of cases) {
   }
   const r = JSON.parse(out);
   const got = { floor: r.floor, hard: r.hard, soft: r.soft, calibrating: r.calibrating, waived: r.waived, stacked: r.stacked.length };
+  if (c.expected.range) got.range = r.range;
   if (c.expected.icons) {
     got.icons = r.icons;
     got.dividers = r.findings.filter(f => f.id === 'one-sided-divider' && !f.waived).length;

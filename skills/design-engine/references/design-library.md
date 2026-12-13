@@ -18,7 +18,7 @@ docs/designs/
 ├── elevation.md               Elevation & Depth (optional, see below)
 ├── shapes.md                  Shapes (optional, see below)
 ├── motion.md                  Motion: vocabulary, per-screen profiles, signature moment
-├── iconography.md             icon set, sizes, the confirmed Icon Plan, imagery (optional)
+├── iconography.md             icon set, sizes, Icons level, exceptions, imagery (optional)
 ├── components/<name>.md       one per component
 ├── screens/<name>.md          one per screen or page
 └── previews/<screen>.html     pilot and design-only previews; screenshots beside them

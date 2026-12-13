@@ -10,10 +10,14 @@
 **Changed**
 - Five modes: sketch, tune, mirror, continue and reshape. Old requests and saved names still work. Reshape preserves selected slots; mirror waits for palette and closeness, not a save decision.
 - Overflow intent stays open. Inferred habits require consent. Platform, market, reference and trend research share one budget.
+- An unanswered market blocks only when the detected country is Recommended. When global is Recommended, global is the `[default]` and the local option stays listed, so unattended B2B and SaaS runs continue.
+- Reviewers, the handoff and the library tree name the icon level, its exceptions and component slots instead of a per-screen "confirmed Icon Plan".
+- The scanner reads a screen's own range: `--screen <screens/name.md>` takes its `Range:` (front matter `range:` or a `Range:` line), and `--range safe|distinct|bold` overrides it for one run. Precedence: flag > screen file > DESIGN.md > distinct. JSON output adds `range` and `rangeFrom`.
+- Fixed a sentence in `design-md-template.md` where the Overview settings had been pasted into the ledger's waiver description.
 
 **Evals**
 - Prompts 21–27 cover range, icon inheritance and preservation, competitor references and market recommendations.
-- The missing-glyph fixtures bring the source run to 13 floor, 29 hard, 48 soft, 16 calibrating, 7 waived and 3 stacked. Measures bring calibrating to 21 (20 compact). In the focused runs, strict catches four authored dividers; Bold flags only the four-tell stack. All four icon levels have location checks.
+- The missing-glyph fixtures bring the source run to 13 floor, 29 hard, 48 soft, 16 calibrating, 7 waived and 3 stacked. Measures bring calibrating to 21 (20 compact). In the focused runs, strict catches four authored dividers; Bold flags only the four-tell stack. All four icon levels have location checks. Three range cases (screen file, flag, flag over a Bold project) bring `check.mjs` to ten cases.
 
 ## 2.7.2 — demo gallery
 

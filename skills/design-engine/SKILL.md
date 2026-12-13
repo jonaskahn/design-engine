@@ -41,7 +41,7 @@ Nothing is built on a guess. Every decision is one of two kinds:
 
 **Then the user store.** Read `~/.design-engine/memory.md` and `index.md` when they exist, and open only the entries that match this task (`user-store.md` §1). Add one line for it to the inventory; with no store, say nothing.
 
-**Then the target market.** Product signals win ([references/markets.md](references/markets.md) §1). Always show a non-global country suggested by available time zone, OS locale or stated location as a routing option with its source, never apply it on its own. With a settled product market this is informational, not a new question. Otherwise recommend the country for local services, global (US English) for SaaS, B2B and developer tools. Ask on conflicting product signals. With no signals use global.
+**Then the target market.** Product signals win ([references/markets.md](references/markets.md) §1). Always show a non-global country suggested by available time zone, OS locale or stated location as a routing option with its source, never apply it on its own. With a settled product market this is informational, not a new question. Otherwise recommend the country for local services, global (US English) for SaaS, B2B and developer tools. A Recommended local country is open intent until answered; a Recommended global is the `[default]`, with the local option listed (`markets.md` §1). Ask on conflicting product signals. With no signals use global.
 
 Settle the rest from the request when possible; otherwise in the single routing question.
 

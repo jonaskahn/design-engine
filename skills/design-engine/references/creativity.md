@@ -30,7 +30,7 @@ The threshold is a failure signal, not an allowance. Record each intentional tel
 
 Move one step down for sovereign use, up for occasional use. Move down one if the selected market note documents restraint as a trust signal for this audience. Clamp each step to the scale. A matching `memory.md` preference can shift the recommendation by at most one further step. Name the reason and tag the source. Explicit choice wins over modifiers; never lift a regulated lock.
 
-Split mixed products by surface. For example, use Bold for the occasional marketing site and Safe for the daily app shell. Store the project baseline in DESIGN.md and the effective range in each screen file. Check each surface against its own threshold.
+Split mixed products by surface. For example, use Bold for the occasional marketing site and Safe for the daily app shell. Store the project baseline in DESIGN.md and the effective range in each screen file. Check each surface against its own threshold: scan a screen with `--screen docs/designs/screens/<name>.md`, which reads that file's `Range:` line (or `--range <level>` for a one-off). Without either, the scanner uses DESIGN.md's baseline.
 
 ## 3. Diverge internally at Ground
 
