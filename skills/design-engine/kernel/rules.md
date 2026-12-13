@@ -76,6 +76,8 @@ Craft defaults, not questions. Override with a stated cost.
 
 Tag every decision: `[user]`, `[locked: <source>]`, `[platform]`, `[reference: <name>]`, `[brief]`, `[default]`. `[default]` is for craft only, never for an intent decision.
 
+Open intent carries a provisional tag until the user answers: `[detected: <basis>]` (read from signals, `kernel/detect.md` → Market signals) · `[suggested]` (applied for now in an unattended run, listed as open in Build Notes) · `[assumed]` (review only, `modes/review.md`) · `[pending icon level]` (`_shared/icons.md` → Plan). None of them is a decision.
+
 ## Unattended
 
 A scheduled run, or no answer coming:
