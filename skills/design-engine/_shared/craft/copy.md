@@ -48,7 +48,7 @@ Soft unless marked. Scanner ids in brackets.
 - Cadence [`copy-cadence`]: forced contrast ("Not a feature. A platform."), "No X. No Y. Just Z.", "It's not just…", an em-dash in every sentence, "theater", rhetorical openers ("Tired of…?"), "Whether you're X or Y…", "Say goodbye to…", adjective triplets, the same claim repeated in one section.
 - Generic CTAs [`generic-cta`]: "Get started", "Learn more", "Start now".
 - Vague links [`vague-link`]: "Click here", "here", "Read more".
-- Generic errors [`generic-error`]: "Invalid input", "Something went wrong", "An error occurred", "Error".
+- Generic errors (Hard, `UX-H5`) [`generic-error`]: "Invalid input", "Something went wrong", "An error occurred", "Error".
 - Happy talk [`happy-talk`, ◐]: "Welcome to…", "Use the form below", "Simply…", "Just click…".
 - Confirmshaming [`confirmshaming`, **Hard**]: decline copy that mocks the user for saying no.
 - "AI-powered" as the headline value, a sparkle beside it, "magic" for any automated step.

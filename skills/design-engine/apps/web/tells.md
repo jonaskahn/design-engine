@@ -4,7 +4,7 @@ Added to the generic catalog (`_shared/craft/anti-slop.md`). Soft unless marked.
 
 ## Platform
 
-- div-buttons (`div-button`)
+- div-buttons (Hard, `UX-H3`, `div-button`)
 - outline removed with no replacement focus ring (Floor: `kernel/rules.md` → Floors)
 - a fake `<select>` rebuilt from divs
 - tooltips holding essential information

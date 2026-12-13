@@ -5,7 +5,7 @@
 // `slop-scan.mjs --measures measures.json` (_shared/craft/comfort.md, _shared/quality/verify.md → Rendered comfort).
 //
 // Usage: node measure.mjs <url> [out.json]
-// Needs Playwright (the web check in verification.md already uses it). The scanner itself needs nothing.
+// Needs Playwright (the web check in verify.md already uses it). The scanner itself needs nothing.
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 

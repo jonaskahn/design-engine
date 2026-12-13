@@ -16,6 +16,7 @@
 //     (a family prefix works too: `one-sided` covers every one-sided rule)
 //   - DESIGN.md: items under "Deliberate exceptions" in `## Anti-slop ledger`, written as
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
+//     A Hard finding is waived only when <source> is `user` or `locked` (kernel/rules.md → Precedence).
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - project switches come only from the DESIGN.md front matter `settings:` block:
@@ -269,8 +270,8 @@ const LINE_RULES = [
     test: (line) => [...line.matchAll(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu)].map((m) => ({ match: m[0] })),
   },
   {
-    id: 'invented-proof', tier: 'hard', scope: 'all',
-    hint: 'Proof must be real and sourced (record the source in the ledger) or stay a labeled placeholder: [needs real data].',
+    id: 'invented-proof', tier: 'floor', scope: 'all',
+    hint: 'Proof must be real or stay a labeled placeholder: [needs real data]. Real, sourced proof: an inline `slop-ok: invented-proof — <source>` records the false positive.',
     test: (line) => {
       const out = [];
       const pats = [
@@ -400,7 +401,7 @@ const LINE_RULES = [
     },
   },
   {
-    id: 'generic-error', tier: 'soft', scope: 'all',
+    id: 'generic-error', tier: 'hard', scope: 'all',
     hint: 'An error with no next step (UX-H5). Say what happened and how to fix it, next to the cause.',
     test: (line) => {
       const m = line.match(/[>"'`]\s*(An error (?:has )?occurred[.!]?|Something went wrong[.!]?|Invalid input[.!]?|Invalid value[.!]?|Oops[,!.]?[^<"'`]{0,30})\s*[<"'`]/i);
@@ -408,7 +409,7 @@ const LINE_RULES = [
     },
   },
   {
-    id: 'div-button', tier: 'soft', scope: 'web',
+    id: 'div-button', tier: 'hard', scope: 'web',
     hint: 'A click handler on a non-interactive element (UX-H3). Use <button> or <a>, which bring focus, keyboard, and a signifier.',
     test: (line) => {
       const m = line.match(/<(div|span|li|img|p|td|tr)\b(?![^>]*\brole=)[^>]*\s(?:onClick|@click|on:click|v-on:click|\(click\))=/);
@@ -1164,7 +1165,10 @@ function readLedger(path) {
     if (label) { inExceptions = /exception/i.test(label[1]); continue; }
     if (!inExceptions) continue;
     const m = raw.match(/^\s*[-*]\s*`([a-z0-9-]+)`(?:\s*:\s*([^—–]+?))?\s*(?:[—–]\s*(.*))?$/);
-    if (m) waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason: (m[3] || '').trim() });
+    if (m) {
+      const [reason = '', source = ''] = (m[3] || '').split('·').map((s) => s.trim());
+      waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason, source: source.toLowerCase() });
+    }
   }
   return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level };
 }
@@ -1349,7 +1353,9 @@ function main() {
     } else {
       if (inline) why.push('inline slop-ok');
       if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
-      const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value)));
+      // a Hard rule lifts only on an explicit user instruction or a locked design (kernel/rules.md → Precedence)
+      const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value))
+        && (f.tier !== 'hard' || /^(user|locked)\b/.test(x.source)));
       if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
     }
     f.waived = why.length ? why.join('; ') : null;

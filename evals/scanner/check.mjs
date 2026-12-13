@@ -10,11 +10,13 @@ const scanner = join(here, '..', '..', 'skills', 'design-engine', 'scripts', 'sl
 const samples = ['variants', 'src/Icons.tsx', 'native/Icons.swift', 'native/Icons.kt', 'native/icons.dart', '--json'];
 // Each case: scanner arguments and the counts they must produce.
 const cases = [
-  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 13, hard: 29, soft: 48, calibrating: 16, waived: 7, stacked: 3 } },
+  // invented-proof is a floor; generic-error (UX-H5) and div-button (UX-H3) are hard. The ledger's
+  // `confirmshaming` line has source `brief`, so it waives nothing (only user or locked lift a Hard rule).
+  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 27, soft: 46, calibrating: 16, waived: 7, stacked: 3 } },
   // the rendered values in measures.json add five calibrating findings: tight-padding, small-text, tight-leading, pure-black-white, group-gap
-  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 13, hard: 29, soft: 48, calibrating: 21, waived: 7, stacked: 3 } },
+  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 27, soft: 46, calibrating: 21, waived: 7, stacked: 3 } },
   // the same measures at compact density: the card, the text, the leading, and the pure pair still miss, but the 20px group gap now meets the compact ratio
-  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 13, hard: 29, soft: 48, calibrating: 20, waived: 7, stacked: 3 } },
+  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 27, soft: 46, calibrating: 20, waived: 7, stacked: 3 } },
   // Same controls and rows in all four cases. The stack inputs have exactly three and four distinct soft tells.
   { name: 'project defaults', args: samples, expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'balanced', dividers: 0 } },
   { name: 'strict borders', args: [...samples, '--design', 'variants/strict/DESIGN.md'], expected: { floor: 0, hard: 4, soft: 16, stacked: 2, icons: 'essential', dividers: 4 } },

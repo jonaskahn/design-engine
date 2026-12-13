@@ -25,13 +25,13 @@ Platform components that draw their own separators or indicators (Apple inset-gr
 
 **2. Emoji as icons or bullets.** Use the platform or project icon set. Emoji that are user content (messages, reactions, user labels) are not icons.
 
-**3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. Also a floor. Missing proof stays `[needs real data]`.
+**3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. A floor (`kernel/rules.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
 
 **4. Content hidden at rest.** Anything left at `opacity: 0` or off-screen when the reveal script, timeline or observer fails.
 
 **5. Idiom leakage.** A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME, dialog buttons hand-ordered against the platform. Inside one platform: an unconventional skeleton for a standard task the user did not pick (`UX-H12`). The skill may offer a departure as an option, never introduce one.
 
-**6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus a white hairline) on any non-Apple target.
+**6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus a white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is a Soft tell (Components, below).
 
 **7. Manipulative patterns** (`UX-H9`). Confirmshaming decline copy, cancellation harder than sign-up, trick wording and double negatives on choices, nags that can't be dismissed for good. The false ones (fake timers, invented scarcity, late costs, pre-checked consent, disguised ads) are a floor (`UX-F3`), not a tell.
 

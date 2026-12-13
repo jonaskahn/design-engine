@@ -26,5 +26,6 @@ Direction: the tide clock
 - `backdrop-blur` — map overlay needs legibility over scrolling chart · user · 2026-12-12
 - `font-reflex`: Instrument Serif — brand display face · locked: brand.css:2 · 2026-12-12
 - `small-target` — compact toolbar · user · 2026-12-12
+- `confirmshaming` — brand voice · brief · 2026-12-13
 ## Do's and Don'ts
 - Don't: x
