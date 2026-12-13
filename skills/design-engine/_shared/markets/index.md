@@ -56,7 +56,7 @@ For a market with no starter note:
 1. Check the user store (`markets/<locale>.md`, `_shared/library/user-store.md`). Younger than about 3 months: use it.
 2. Else, with web tools, research it **when needed**, inside the shared budget (after platform facts, before references and trends). Tier A first (the national accessibility law or standard, W3C `jlreq`, `clreq`, `klreq`, the platform's localization guides), then 3–5 shipped products from that market in the same category. Two independent sources per finding.
 3. Write the note in the starter shape. Save it to the store, `status: draft` until a direction built on it is confirmed.
-4. No web tools: apply only what the request states plus the global default. Build Notes: "market research not run".
+4. No web tools: apply only what the request states. Everything else the note would settle (formats, color meanings, sign-in and payment, legal floor) keeps global values, and Build Notes list it as open: "market research not run".
 
 A starter note older than about 3 months: same steps, preferring a fresher store note. Budget runs out: `not refreshed (budget)`. Never present an unchecked finding as current.
 
