@@ -73,6 +73,7 @@ A kind adds open points for a product the surfaces and variants don't name: ques
 | type | headings |
 |---|---|
 | web | Learning and courses · Public service and government forms · Local business · Media and streaming · Public community or forum site · Status page · Sign-in and account pages · Pricing page · Crowdfunding and auctions · Developer portal and API docs · Help center |
+| mobile | Messaging · Shopping · On-demand: delivery, rides, local services · Money: wallets, banking, payments · Health and fitness · Media player: audio, video, podcasts · Camera and photo · Maps, navigation and travel · News and reading · Learning · Productivity: notes, tasks, calendar · Smart home and devices · Games · AI assistant · Widgets, live updates and companion surfaces |
 
 ### Scope
 

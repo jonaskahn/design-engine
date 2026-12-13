@@ -220,7 +220,7 @@ skills/design-engine/
 │   └── motion.md · icons.md · multi-target.md · handoff.md
 ├── apps/
 │   ├── web/          profile, tells, archetypes, kinds, surfaces/ (marketing, personal, application, commerce, content, ai-chat)
-│   ├── mobile/       app, tells, ios, android
+│   ├── mobile/       app, tells, kinds, ios, android
 │   ├── desktop/      app, tells, macos, windows, gnome, kde
 │   ├── email/        app
 │   └── _template/    contract for a new app type; watch and TV placeholders
