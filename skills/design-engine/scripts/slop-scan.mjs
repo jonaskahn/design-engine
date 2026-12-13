@@ -5,7 +5,7 @@
 // good: the visual pass and the review agents in _shared/quality/gate.md still run.
 //
 // Usage:
-//   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules]
+//   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //
@@ -102,7 +102,21 @@ const COMFORT = {
   comfortable: { body: 15, min: 12, leading: 1.5,  group: 1.5,  pad: { card: [24, 24], control: [10, 16], cell: [12, 16], chip: [4, 10] } },
 };
 const LEVELS = Object.keys(COMFORT);
-const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800 };
+// blockWords / blockLines: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
+const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5 };
+
+// ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
+// MOTION: durations in ms, travel in px. timing = [min, max] per surface; exitFaster = share shorter than the entry.
+const MOTION = {
+  timing: { phone: [100, 400], desktop: [80, 300] }, fullScreen: 500, exitFaster: [0.2, 0.3],
+  travel: [4, 16], peerFade: 150, popoverScale: 0.96, press: 100,
+  follow: 50, stagger: { items: 5, gap: 30, total: 200 },
+};
+// ICONS: stroke in px at a 20 px icon, the text weights it matches, and the size ramp [icon px, text px range].
+const ICONS = { stroke: { at20: 1.5, weights: [400, 500], heavy: 2 }, ramp: [[16, [13, 14]], [20, [15, 16]], [24, [18, 20]]] };
+// SCRIPT: per-market reading values for CJK body text. TEXT: localized-string expansion over English.
+const SCRIPT = { 'ja-jp': { leading: [1.7, 1.8], body: 16 }, 'zh-cn': { leading: [1.6, 1.8] }, 'ko-kr': { leading: [1.5, 1.7] } };
+const TEXT = { expansion: 0.35 };
 const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
 const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
 const PURE_BLACK = /^(?:#000(?:000)?|black|rgba?\(\s*0\s*[, ]\s*0\s*[, ]\s*0\s*(?:[,/]\s*1(?:\.0+)?\s*)?\))$/i;
@@ -1098,12 +1112,12 @@ const FILE_RULES = [
   },
   {
     id: 'wall-of-text', tier: 'cal', scope: 'web',
-    hint: 'A paragraph over ~90 words (UX-S3). Break it with a subheading, a list, or an emphasized key phrase.',
+    hint: 'A paragraph over MEASURE.blockWords words (UX-S3). Break it with a subheading, a list, or an emphasized key phrase.',
     test: (lines) => {
       const text = lines.join('\n');
       for (const m of text.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
         const words = m[1].replace(/<[^>]+>|\{[^}]*\}/g, ' ').trim().split(/\s+/).filter(Boolean).length;
-        if (words > 90) return [{ line: lineAt(text, m.index), match: `${words} words in one paragraph` }];
+        if (words > MEASURE.blockWords) return [{ line: lineAt(text, m.index), match: `${words} words in one paragraph` }];
       }
       return [];
     },
@@ -1244,12 +1258,17 @@ function main() {
     else if (a === '--json') opt.json = true;
     else if (a === '--max-soft') opt.maxSoft = Number(args[++i]);
     else if (a === '--rules') opt.rules = true;
+    else if (a === '--tables') opt.tables = true;
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
     else if (a === '--measures') opt.measures = args[++i];
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
     else if (a === '--screen') opt.screen = args[++i];
     else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 33).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
+  }
+  if (opt.tables) {
+    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
+    return 0;
   }
   if (opt.rules) {
     const rank = { floor: 0, hard: 1, soft: 2, cal: 3 };

@@ -13,7 +13,7 @@ Run on every component designed, built or touched. Skip a row that doesn't apply
 - **Tokens:** every color, size, radius and spacing value from DESIGN.md or platform resources. No raw values.
 - **Target size:** `UX-F1`. State never by color alone (`UX-F2`).
 - **Spacing:** token scale; more space between groups than within (`UX-S6`).
-- **Text:** survives 200% text, Dynamic Type accessibility sizes, Android font scale, without clipping or overlap. Long and localized strings (≈ 35% longer) wrap or truncate on purpose.
+- **Text:** survives 200% text, Dynamic Type accessibility sizes, Android font scale, without clipping or overlap. Long and localized strings (`TEXT.expansion` in the scanner tables) wrap or truncate on purpose.
 - **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and the glass slider extremes.
 - **Motion:** native motion where the component has one. Custom motion uses tokens, is interruptible, defines enter and exit (exit faster), no overshoot on opacity or color, a reduced-motion replacement that keeps the state change visible (`_shared/motion.md` → Eye comfort).
 - **Comfort:** padding on every side, text size and leading from tokens, fit for the density level. No pure black on pure white. Answer the scanner's ◐ findings, or record an exception (`_shared/craft/comfort.md`).

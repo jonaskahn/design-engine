@@ -4,7 +4,7 @@ Verified as of: 2026-12-12 · Starter note (`_shared/markets/index.md` → Notes
 Sources: https://www.gesetze-im-internet.de/ddg/__5.html · https://www.taylorwessing.com/en/insights-and-events/insights/2026/06/the-eaa-and-bfsg-recap-and-update · https://www.levelaccess.com/blog/eaa-compliance-in-2026-how-enforcement-has-evolved-and-what-to-expect-next/
 
 ## Script and type
-- Latin with ä, ö, ü, ß (capital ẞ). Long compound words: `lang="de"` with `hyphens: auto`, and layouts that tolerate about 30% longer strings than English. Buttons and tabs must wrap or abbreviate deliberately, never clip.
+- Latin with ä, ö, ü, ß (capital ẞ). Long compound words: `lang="de"` with `hyphens: auto`, and layouts that tolerate longer strings than English (`TEXT.expansion` in the scanner tables). Buttons and tabs must wrap or abbreviate deliberately, never clip.
 - Quotes „…“; no special emphasis habits.
 
 ## Density and layout

@@ -16,6 +16,8 @@ Web has no OS motion. Rung 1 is browser-native behavior (view transitions, `<dia
 
 A locked design's motion (durations and easings in code) outranks this file.
 
+Numbers below live in the scanner table `MOTION` (`node scripts/slop-scan.mjs --tables`). Standards keep their own (flashes, auto-motion).
+
 ## Read the screen
 
 Classify each screen. The result is a **motion profile** you state, not a question.
@@ -47,15 +49,15 @@ Choose the pattern from how two states relate, never from taste. Native APIs per
 |---|---|---|
 | hierarchy (list → detail, drill in/out) | push / pop following the hierarchy | view transition with `forwards` / `backwards` types |
 | object persists (card, thumbnail, FAB → its detail) | container transform / shared element | matching `view-transition-name` on both states |
-| peers (tabs, top-level nav) | none, or fade through | none, or a crossfade ≤ 150 ms |
+| peers (tabs, top-level nav) | none, or fade through | none, or a short crossfade (`MOTION.peerFade`) |
 | sequence (steps, pages, months) | shared axis following direction | view transition types, mirrored in RTL |
 | temporary task | the system modal | `<dialog>.showModal()` with `@starting-style` |
-| anchored transient (menu, popover, tooltip) | grow from the anchor + fade | `popover` + anchor positioning; scale 0.96 → 1 from the anchor side |
+| anchored transient (menu, popover, tooltip) | grow from the anchor + fade | `popover` + anchor positioning; a slight scale-up (`MOTION.popoverScale` → 1) from the anchor side |
 | in-place change (toggle, expand, select, filter) | morph the element; animate size, crossfade content | CSS transition; `interpolate-size` (Chromium) or grid-rows for height |
 | list change (insert, remove, reorder) | items move to their new place | FLIP or per-item view transitions |
 | content arrival | crossfade at final size | skeleton → content crossfade, no layout shift |
 | gesture (drag, swipe, sheet pull, pinch) | track 1:1, release into a spring with the finger's velocity | Pointer Events + Web Animations, interruptible |
-| feedback (press, success, error) | instant state change, optional haptic | `:active` within 100 ms; never delay the action |
+| feedback (press, success, error) | instant state change, optional haptic | `:active` within `MOTION.press`; never delay the action |
 
 Values that change in place (counts, prices) use a content transition or a short crossfade. Never count up from zero.
 
@@ -63,13 +65,13 @@ Values that change in place (counts, prices) use a content transition or a short
 
 For people who look at the screen all day and people sensitive to motion.
 
-- **Small area, short distance.** Large-area motion triggers vestibular issues. In-page: opacity plus a translate of about 4–16 px. Large travel only for real navigation, which the system already handles.
+- **Small area, short distance.** Large-area motion triggers vestibular issues. In-page: opacity plus a small translate (`MOTION.travel`). Large travel only for real navigation, which the system already handles.
 - **One focus at a time.** Only the element acted on, or the one that needs attention, moves. Nothing loops in peripheral vision. A spinner sits where the content will appear.
 - **No flashes, no luminance jumps.** At most three flashes a second (WCAG 2.3.1). In dark themes never fade through a bright surface. Skeletons pulse gently, no bright sheen.
 - **The scroll belongs to the user.** No scroll-jacking, wheel-changing smooth scroll, parallax, zoom-on-scroll, spinning content.
 - **Leave reading alone.** Text being read never moves or reflows. No typewriter headings. AI responses stream in whole words or lines with the scroll anchored. Never jump to the bottom while the user reads higher up.
 - **Auto-motion can stop.** Anything moving on its own over 5 s gets pause, stop or hide (WCAG 2.2.2). Prefer no autoplay.
-- **Bounded timing.** About 100–400 ms on phones, 80–300 ms on desktop. Only full-screen spatial transitions reach about 500 ms. Exits about 20–30% faster than entries.
+- **Bounded timing.** Durations stay inside `MOTION.timing` for the surface; pointer surfaces run shorter. Only full-screen spatial transitions reach `MOTION.fullScreen`. Exits are faster than entries (`MOTION.exitFaster`).
 - **Overshoot is narrow.** Only on spatial properties (position, size, shape), small elements, level 3 or an expressive brand. Opacity, color, blur and large surfaces never overshoot.
 - **Don't animate blur** on large areas. Platform materials animate themselves.
 
@@ -89,7 +91,7 @@ Use the platform's switch. Never make reduced motion an in-app setting only.
 - **Continuity.** Same object across two states: keep its identity with a shared element. Not the same object: don't fake a connection.
 - **Physics where hands are.** Anything touched, dragged or interrupted uses springs and retargets mid-flight. Time curves are fine for system-triggered fades. Never queue animations. Never block input during a non-modal transition.
 - **Direction from cause.** Enter from the anchor, the tapped item or the gesture's edge. Decelerate in, accelerate out.
-- **Choreography.** The acted-on element leads; the rest follows within about 50 ms. Stagger rarely: first ~5 items, ≤ 30 ms apart, ≤ 200 ms total.
+- **Choreography.** The acted-on element leads; the rest follows within `MOTION.follow`. Stagger rarely, inside `MOTION.stagger`.
 - **Cheap to render.** Web: only `transform` and `opacity` (and `filter` on small elements), zero layout shift. Native: avoid per-frame offscreen rendering. Hold 60 fps, 120 where the display offers it.
 - **Icons move only as feedback** for the action that touched them (`_shared/icons.md` → Motion).
 - **Grounded signature.** The one signature moment comes from the subject's world: how its objects really move, settle or stack.
@@ -104,7 +106,7 @@ Each row is a microinteraction: a **trigger**, a **pattern**, and **feedback** t
 Orders table — operating · high repetition · desktop pointer → level 1, standard, fast tokens
 
 | moment        | trigger       | pattern                | source  | token / API                        | reduced motion |
-| open order    | row click     | detail swaps in place  | inherit | split-view selection, 150 ms fade  | instant swap   |
+| open order    | row click     | detail swaps in place  | inherit | split-view selection, short fade   | instant swap   |
 | status change | server update | cell tint fades, 1.5 s | tune    | effects default / ease-standard    | tint, no fade  |
 | bulk delete   | confirm       | rows collapse in place | tune    | spatial fast / animateItem         | rows disappear |
 ```

@@ -27,7 +27,7 @@ Leaving out an icon that items 1–3 call for at the project level is a gap, not
 **Native targets** use the platform set, fixed and **Recommended** (profile → Icons).
 
 **Web, no set yet:** each bundle names one, matched to its type and shape:
-- **stroke** near the body text's stem weight at the icon size: 1.5 px at 20 px reads with a 400–500 weight; heavier type wants 2 px or a filled style;
+- **stroke** near the body text's stem weight at the icon size: the scanner table `ICONS` gives the pairing (`node scripts/slop-scan.mjs --tables`); heavier type wants a heavier stroke or a filled style;
 - **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
 - **a filled companion** exists when selected states need one.
 
@@ -45,7 +45,7 @@ A lock, or a reference with its own set (Carbon, Polaris, Primer Octicons, Spect
 
 ## Size and alignment
 
-- Sizes come from the type ramp: one icon size per text size, e.g. 16 px with 13–14 px text, 20 px with 15–16 px, 24 px with 18–20 px. Native: platform sizes.
+- Sizes come from the type ramp: one icon size per text size (`ICONS.ramp`). Native: platform sizes.
 - One stroke per size. Never scale a 24 px drawing to 14 px with its stroke: use the smaller size or the optical-size axis.
 - Center on the text's cap height, not the line box. Gap from spacing tokens.
 - An icon takes its label's color. Status icons use the status role and keep their text. Accent on every icon is decoration.

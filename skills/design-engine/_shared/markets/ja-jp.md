@@ -5,7 +5,7 @@ Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan �
 
 ## Script and type
 - Mixed kanji, kana, and Latin. System faces first: Hiragino Sans (Apple), Yu Gothic UI and Meiryo (Windows); open faces Noto Sans JP and BIZ UDGothic (universal-design forms). Web fonts are large: subset them or use the system stack.
-- Body line height about 1.7–1.8; body text at least 16 px on reading surfaces. No true italics: emphasis is weight or color.
+- Body line height and body size on reading surfaces: `SCRIPT.ja-jp` in the scanner tables (`node scripts/slop-scan.mjs --tables`). No true italics: emphasis is weight or color.
 - Line breaking follows kinsoku rules: `line-break: strict`; `word-break: auto-phrase` (Chromium) for headings so phrases don't split.
 - Vertical text only for editorial or literary products that ask for it.
 

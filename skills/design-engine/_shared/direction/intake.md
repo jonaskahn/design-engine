@@ -70,6 +70,6 @@ Ask only when the request mentions several languages, markets or regions, holds 
 
 - **Scope:** single language · localizable now, one language first · multi-language from launch.
 - **Direction:** LTR only · LTR and RTL (mirrored layout with logical properties, not just text alignment) · RTL primary.
-- **Expansion:** fixed layouts (one language, controlled copy) · flexible, about 35% expansion (short UI strings expand far more).
+- **Expansion:** fixed layouts (one language, controlled copy) · flexible, with room for expansion (`TEXT.expansion`; short UI strings expand far more).
 
 RTL in scope: mirror layout, directional icons (`_shared/icons.md` → Direction), and progress or timeline order. Record `text-direction: ltr + rtl` in DESIGN.md settings so the scanner checks physical properties (`rtl-physical`). Never bake translatable text into images.

@@ -99,4 +99,4 @@ A scheduled run, or no answer coming:
 ## Limits
 
 - Agent review is not user testing. For work that ships to real people, Build Notes recommend a three-user think-aloud session on the primary task.
-- Taste numbers (spacing, text size, leading, measure) live only in the scanner tables `COMFORT` and `MEASURE`. Never in rule text.
+- Taste numbers (spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion) live only in the scanner tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT` (`node scripts/slop-scan.mjs --tables`, or read the top of that file without Node). Rule text cites the table. Standards keep their own numbers (target size, contrast, text spacing, flashes, timing limits). A tell may quote the default it describes.

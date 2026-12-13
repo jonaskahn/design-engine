@@ -87,7 +87,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`_shared/quality/gat
 |---|---|---|---|
 | UX-S1 | **One primary action per view** (or per independent region), with a primary, secondary, tertiary hierarchy. Destructive is not automatically big and red. | S + V | `multiple-primary` |
 | UX-S2 | **Hierarchy survives blur and grayscale.** Screen title, primary content and primary action stay the top three focal points. | V | — |
-| UX-S3 | **Scannable content.** At most three heading levels below the page title. Headings are front-loaded statements, questions or verb phrases. ◐ No block over about 90 words or 5 lines without a subheading, list or emphasized phrase. | S | `heading-depth`, ◐ `wall-of-text` |
+| UX-S3 | **Scannable content.** At most three heading levels below the page title. Headings are front-loaded statements, questions or verb phrases. ◐ No block of running text past the `MEASURE` block limit without a subheading, list or emphasized phrase. | S | `heading-depth`, ◐ `wall-of-text` |
 | UX-S4 | **Key word first, outcome-named actions, meaningful links.** Verb + object buttons. Links that make sense out of context. | S | `generic-cta`, `vague-link` |
 | UX-S5 | ◐ **No happy talk or instructions** on the primary path. Needed instructions mean UX-H2 failed. | S + A | ◐ `happy-talk` |
 | UX-S6 | **Spacing encodes grouping.** Space between groups exceeds space within. All spacing from the token scale. | S + A | `off-scale-spacing`, ◐ `group-gap` |

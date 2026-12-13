@@ -5,7 +5,7 @@ Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republi
 
 ## Script and type
 - Hangul, with occasional Latin. System faces: Apple SD Gothic Neo (Apple), Malgun Gothic (Windows); open faces Pretendard (very common in Korean products), Noto Sans KR, Spoqa Han Sans Neo.
-- Korean uses spaces between words: `word-break: keep-all` so lines break at spaces, not inside words. Body line height about 1.5–1.7. No true italics.
+- Korean uses spaces between words: `word-break: keep-all` so lines break at spaces, not inside words. Body line height: `SCRIPT.ko-kr` in the scanner tables. No true italics.
 
 ## Density and layout
 - Portals (search, news, commerce) are dense. Fintech and newer consumer apps set the opposite benchmark: one question per screen, very large type, plain words. Pick by posture and task, not by "Korean style".

@@ -5,7 +5,7 @@ Sources: https://www.w3.org/TR/clreq/ · https://www.thoughtworks.com/en-us/insi
 
 ## Script and type
 - Simplified Chinese. System faces first: PingFang SC (Apple), Microsoft YaHei (Windows); open faces Noto Sans SC and Source Han Sans; HarmonyOS Sans on Huawei devices (check its license before bundling). CJK web fonts are very large: subset them or use the system stack.
-- Body line height about 1.6–1.8. No true italics: emphasis is weight or color. Full-width punctuation; follow `clreq` for spacing between Chinese and Latin text.
+- Body line height: `SCRIPT.zh-cn` in the scanner tables. No true italics: emphasis is weight or color. Full-width punctuation; follow `clreq` for spacing between Chinese and Latin text.
 
 ## Density and layout
 - Super apps and commerce (marketplaces, delivery, travel) bundle many services and entry points per screen, with saturated color and many calls to action. Users read it as efficient, not cluttered. Busy layouts are also partly commercial competition, not only taste.
