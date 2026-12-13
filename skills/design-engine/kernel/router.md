@@ -4,7 +4,7 @@ Runs first, after `kernel/detect.md` → Look. Output: one route line and a load
 
 ## Intent
 
-Classify four things from the request, attachments, codebase and detect inventory. Anything still unclear goes into the routing question (`kernel/questions.md` → Turns).
+Classify each item below from the request, attachments, codebase and detect inventory. Anything still unclear goes into the routing question (`kernel/questions.md` → Turns).
 
 ### Action → mode
 
@@ -66,6 +66,14 @@ Guards:
 | SaaS onboarding and empty states | application, marketing, mobile, desktop | `_shared/variants/saas-onboarding.md` |
 | community, social, forum | application, mobile | `_shared/variants/community-social.md` |
 
+### Kind (0 or 1, all types)
+
+A kind adds open points for a product the surfaces and variants don't name: questions, research, risks. It never sets a layout. Match the request to one heading in `apps/<type>/kinds.md` and read that heading only, e.g. `apps/web/kinds.md` → Status page. No match: no kind. A kind and a variant can both apply. Unsure between two: name both in the routing question.
+
+| type | headings |
+|---|---|
+| web | Learning and courses · Public service and government forms · Local business · Media and streaming · Public community or forum site · Status page · Sign-in and account pages · Pricing page · Crowdfunding and auctions · Developer portal and API docs · Help center |
+
 ### Scope
 
 Screens, features, the part and its boundary. Take them from the request, codebase or library. Otherwise offer options (`kernel/questions.md` → Options).
@@ -77,6 +85,7 @@ First line of the inventory (`kernel/detect.md` → Inventory). A statement, not
 ```text
 Route: tune · color · web · application · confirmed library · load 6 files
 Route: sketch · web + ios · marketing + event-page · new design · load 19 files
+Route: sketch · web · content · kind: Status page · new design · load 18 files
 ```
 
 ## Load lists
@@ -85,13 +94,13 @@ The kernel is always loaded. "Profile" means the profile files of every target (
 
 | route | files |
 |---|---|
-| `sketch` | `modes/sketch.md` · profile · surface · variant · `apps/<type>/tells.md` · `_shared/direction/*` · `_shared/markets/index.md` (+ one note) · `_shared/references/index.md` (+ picked brands) · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/motion.md` · `_shared/icons.md` · `_shared/library/library.md` · `_shared/library/user-store.md` at confirmation · `templates/*` when writing · `_shared/quality/*` · `_shared/handoff.md` · `apps/web/archetypes.md` when web structure is open |
+| `sketch` | `modes/sketch.md` · profile · surface · variant · kind heading · `apps/<type>/tells.md` · `_shared/direction/*` · `_shared/markets/index.md` (+ one note) · `_shared/references/index.md` (+ picked brands) · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/motion.md` · `_shared/icons.md` · `_shared/library/library.md` · `_shared/library/user-store.md` at confirmation · `templates/*` when writing · `_shared/quality/*` · `_shared/handoff.md` · `apps/web/archetypes.md` when web structure is open |
 | `sketch` · email | as `sketch`, without `_shared/motion.md`, archetypes and `tells.md` (email tells live in its `app.md`; same for every route below) |
 | `tune` | `modes/tune.md` · profile · the surface or `app.md`, Required states only · the scope file only (`_shared/direction/palette.md`, `_shared/motion.md`, `_shared/craft/comfort.md`, `_shared/icons.md` or `_shared/markets/index.md` + one note) · `_shared/library/library.md` · when building: `_shared/craft/components.md`, `_shared/craft/anti-slop.md`, `_shared/craft/ux-rules.md`, `apps/<type>/tells.md`, `_shared/quality/verify.md`, `_shared/quality/gate.md`, `_shared/quality/review-agents.md` · `_shared/handoff.md` |
 | `mirror` | `modes/mirror.md` · `_shared/references/index.md` · `_shared/direction/palette.md` · `_shared/motion.md` → Motion Map · `_shared/quality/gate.md` (report only) · `_shared/library/user-store.md` when saving the reference, then the next mode's list |
 | `continue` | `modes/continue.md`, then the `tune` or `sketch` list |
 | `reshape` | `modes/reshape.md` · the `sketch` files for reopened slots only |
-| `review` | `modes/review.md` · profile · `apps/<type>/tells.md` · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/craft/copy.md` · `_shared/icons.md` · `_shared/quality/gate.md` · `_shared/quality/review-agents.md` |
+| `review` | `modes/review.md` · profile · kind heading (Watch for only) · `apps/<type>/tells.md` · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/craft/copy.md` · `_shared/icons.md` · `_shared/quality/gate.md` · `_shared/quality/review-agents.md` |
 | multi-target | + `_shared/multi-target.md` |
 
 Load at build or verify time only: `_shared/craft/copy.md`, `_shared/craft/forms.md` (a screen that takes input), `_shared/craft/comfort.md`, `_shared/craft/components.md`.

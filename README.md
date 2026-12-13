@@ -219,7 +219,7 @@ skills/design-engine/
 │   ├── variants/     event, donation, booking, onboarding, community
 │   └── motion.md · icons.md · multi-target.md · handoff.md
 ├── apps/
-│   ├── web/          profile, tells, archetypes, surfaces/ (marketing, personal, application, commerce, content, ai-chat)
+│   ├── web/          profile, tells, archetypes, kinds, surfaces/ (marketing, personal, application, commerce, content, ai-chat)
 │   ├── mobile/       app, tells, ios, android
 │   ├── desktop/      app, tells, macos, windows, gnome, kde
 │   ├── email/        app
