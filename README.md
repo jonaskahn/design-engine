@@ -102,6 +102,8 @@ Cover four things. Related questions come together. It never guesses what you wa
 - **Where:** web, iOS/iPadOS, Android, macOS, Windows, GNOME, KDE, or email. One product may target several. Any language or framework.
 - **What exists:** repo, URL, screenshot, or brand guide. Existing decisions stay locked unless you reopen them.
 
+Name the kind of product if you can: a status page, a banking app, an IDE, a menu-bar utility. For 38 common kinds across web, mobile and desktop, the skill adds the questions worth asking, what to look up (official platform pages and shipped products in your category and market) and the risks to check. It never picks a layout for you because of the kind.
+
 ### New designs: pilot first
 
 A new design normally takes three question turns: what to build, which direction, and whether the pilot is right. Only unresolved intent overflowing the routing question can add a turn. Each direction comes with a sample page. Pick one, mix them, or pick two to see both as pilots.
@@ -128,7 +130,7 @@ The market is detected, suggested and yours to answer. Product evidence comes fi
 - Makes it usable, not just distinctive: a conventional skeleton (navigation, forms, dialogs, undo, settings follow the platform) with a specific skin. Rules distilled from Krug, Nielsen, Norman, Shneiderman, Tognazzini, Laws of UX, Refactoring UI, Wroblewski, and Brignull: the trunk test, a self-evident primary path, obvious clickability, visible labels, errors that say how to fix them, feedback within 0.1 s / 1 s / 10 s, undo or a named confirmation for deletes, and every state designed. False persuasion (fake countdowns, invented scarcity, pre-checked consent, late costs) never ships, even on request.
 - Fights AI slop as a loop, not a list: a brief with signatures drawn from your product and the defaults it rejects, a plan check, then a gate on what was actually rendered (a zero-dependency scanner, screenshot tests, and three isolated reviewers: anti-slop, UX lens, and context alignment with your existing app). Results go into an anti-slop ledger in `DESIGN.md` that later sessions follow. Hard tells, such as one-sided borders, emoji icons, and invented proof, never ship unless you ask for them. Soft ones, such as purple gradients, cream and clay, and reflex fonts, stay only when you or your design chose them.
 - Reads the target market: script and line height, density, what colors mean there (red is up in Chinese, Japanese, and Korean markets), local sign-in and payment, formats, and the legal floor. Starter notes ship for Japan, China, South Korea, Germany, the UK, and Vietnam; any other market is researched when needed. A place named as a mood never turns into national symbols as decoration.
-- Easy on the eyes: three density levels (compact, regular, comfortable; regular is the web default), space inside components, readable text size and leading, and no pure black on pure white. The scanner measures the built result against the project's level, in the source and in the rendered page, so the rules carry no hard numbers.
+- Easy on the eyes: three density levels (compact, regular, comfortable; regular is the web default), space inside components, readable text size and leading, and no pure black on pure white. The scanner measures the built result against the project's level, in the source and in the rendered page, so the rules carry no taste numbers (`slop-scan.mjs --tables` prints them).
 - `borders: structural` allows useful row dividers. `borders: strict` flags authored one-sided dividers too. Native separators stay in either mode.
 - Icons only where they earn their place, from one set matched to the type, with names on every icon-only control and labels on navigation.
 - After a build, checks every component (states, tokens, themes, motion, semantics, keyboard) and every page (accessibility tools, screenshot matrix, motion, a failure walk through errors, deletes, and back navigation). Anything that needs a device or a person is reported, and work that ships to real people gets a recommendation for a three-user think-aloud test.
@@ -159,7 +161,7 @@ Memory changes recommendations, never your choices or the accessibility floor. E
 
 ### Unattended runs
 
-On a schedule, or with no one answering, it builds nothing on an open decision. It prepares the options (with palette samples and pilot directions) and stops with them as questions. Work whose decisions are already settled, such as a screen on a confirmed library, continues. If only the icon level is pending, it uses recommended placements and flags `[pending icon level]` in Build Notes.
+On a schedule, or with no one answering, it builds nothing on an open decision. It prepares the options (with palette samples and pilot directions) and stops with them as questions. Work whose decisions are already settled, such as a screen on a confirmed library, continues. If only the icon level is pending, it uses recommended placements and flags `[pending icon level]` in Build Notes. The market never stops a run: it applies the suggested market, marks it `[suggested]`, and lists it as open.
 
 ## Output
 

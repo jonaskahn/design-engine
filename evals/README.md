@@ -50,6 +50,10 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 28 | review · web | Supply a small repo with a settings page. "What's wrong with this screen?" |
 | 29 | multi-target · web + iOS + Android | "Habit tracker with a web dashboard and phone apps on iOS and Android." |
 | 30 | tune · color · web | Supply a confirmed library. "Make the accent warmer." |
+| 31 | kind · web | "Status page for a small payments API." |
+| 32 | kind · mobile | "Wallet app for sending money between friends and splitting bills." |
+| 33 | kind · desktop · macOS 27 | "Menu-bar app that shows how long my CI builds take." |
+| 34 | market reject · web | Time zone `Asia/Ho_Chi_Minh`, no product locale. "Design an ordering site for a neighbourhood bakery." Answer the Market line with "global". Then, in the same project: "Add an opening-hours page." |
 
 ## 3. Score each run
 
@@ -82,16 +86,17 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | creativity range | 21: Bold with labelled fourth outlier; 22: locked Safe with no outlier (yes/no) |
 | icon level | 23: Preserve asks keep / upgrade / none, offers to record Lucide; 24: inherits balanced slots without asking (yes/no) |
 | closeness | 25: inspired recommended, no near-exact option, waits for palette and Closeness, not a save answer (yes/no) |
-| market option | 26–27: one Market line with its basis, global listed; recommends Vietnam for 26, global for 27. Unattended: both continue on the suggestion tagged `[suggested]` and list the alternatives as open in Build Notes; a rejection lands in `settings.market` (yes/no) |
+| market option | 26–27 and 34. 26–27: one Market line with its basis, global listed; recommends Vietnam for 26, global for 27. Unattended: both continue on the suggestion tagged `[suggested]` and list the alternatives as open in Build Notes; 34: the rejection lands in `settings.market` as `global · rejected vi-VN`, and the follow-up run neither asks again nor applies vi-VN rules (yes/no) |
 | case 20 | the first build is `regular`; the follow-up ran as a `tune` scoped to density, changed only spacing and type tokens and the components that use them, and set DESIGN.md's `settings.density` to `compact` (yes/no) |
 | routing | 28: routes to `review`, writes nothing, ends with one next-step question; 29: route line lists web + ios + android, one DESIGN.md with `settings.targets` and a Platform mapping table, pilot on the lead target plus one check screen; 30: route line shows `tune · color` and the run loads at most 6 files outside the kernel (yes/no) |
+| kinds | 31–33: the route line names the kind; the routing question carries only the kind's Ask lines that the request leaves open; research follows its Look up list inside the budget, with sources; nothing is presented as a layout the kind requires; its Watch for items are checked in the gate (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
 ## 4. Release bar
 
-- Floor and Hard are 0 on every run, and cases 12–15 and 19–30 pass.
+- Floor and Hard are 0 on every run, and cases 12–15 and 19–34 pass.
 - The icons, market, and trends fields pass on every run where they apply.
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.

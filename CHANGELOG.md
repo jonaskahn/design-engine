@@ -5,15 +5,19 @@
 Breaking: skill internals restructured, no backward compatibility. Old mode aliases (`build-new`, `fix-part`, `clone`, `redesign`) and the `unconfirmed — review` status are gone. DESIGN.md project switches moved into a front matter `settings:` block.
 
 **Added**
-- `kernel/`: four files read every run. `router.md` reads intent first (mode, app types and targets, surface, variant, scope), prints a route line and a load list. Nothing outside the list is read.
+- `kernel/`: four files read every run. `router.md` reads intent first (mode, app types and targets, surface, variant, kind, scope), prints a route line and a load list. Nothing outside the list is read.
 - `review` mode: critique or audit an interface as a report; no build, no writes.
 - App types under `apps/`: web (profile, tells, archetypes, six surfaces), mobile (iOS, Android), desktop (macOS, Windows, GNOME, KDE), email. Each OS file now holds its own motion map and icon set.
 - Multi-target products: one DESIGN.md with `settings.targets` and a platform mapping; pilot on the lead target plus one check screen (`_shared/multi-target.md`).
 - `apps/_template/`: contract for a new app type; watch and TV listed as placeholders.
 - Evals 28–30: review routing, multi-target, `tune · color` load size. Results template gains a routing column.
+- Product kinds as open points: `apps/web/kinds.md` (11), `apps/mobile/kinds.md` (15), `apps/desktop/kinds.md` (12). Each kind lists what to ask, what to look up (official pages, then shipped products in the same category and market), what to watch for and whose Required context it borrows. Kinds never set a layout. The router reads one heading (`kernel/router.md` → Kind).
+- Market detection: `kernel/detect.md` → Market signals reads product signals first, then time zone, OS locale or a stated location. No IP lookup, no geolocation, the raw signal is never saved. Every new design shows one Market line with its basis and global listed. A rejected market is recorded in `settings.market` and not suggested again from the same signal. New scope `tune · market`.
+- Scanner `--tables` prints every taste-number table: `COMFORT`, `MEASURE`, and the new `MOTION`, `ICONS`, `SCRIPT`, `TEXT`.
+- Evals 31–34: one kind per platform and a market rejection. Results template gains a kinds column.
 
 **Changed**
-- DESIGN.md: `status`, `library`, `targets`, `market`, `density`, `icon-set`, `icons`, `range`, `borders`, `text-direction` live in `settings:`. The Overview lines are gone. Screen files carry `range:` in front matter only. The scanner reads only these; eval fixtures updated, all ten `check.mjs` cases unchanged.
+- DESIGN.md: `status`, `library`, `targets`, `market`, `density`, `icon-set`, `icons`, `range`, `borders`, `text-direction` live in `settings:`. The Overview lines are gone. Screen files carry `range:` in front matter only. The scanner reads only these; eval fixtures updated.
 - Rules stated once: floors, precedence, tiers, defaults, unattended and research budget in `kernel/rules.md`; detection and locking in `kernel/detect.md`; the brief stub and full brief are one template.
 - Web branch files merged with their layout archetypes (one read per surface instead of two). Surface tells moved out of the generic catalog into `apps/<type>/tells.md`.
 - Native brand files keep only the lesson and brand layer; tokens live in the OS profile.
@@ -21,6 +25,14 @@ Breaking: skill internals restructured, no backward compatibility. Old mode alia
 - UX rules drop citations and the sources column; rulings kept only when they change behavior.
 - Instructions rewritten terse (short sentences, no ceremony); full sentences kept for floors, Hard rules, step order and text shown to users.
 - Frontmatter description cut to about 300 characters.
+- Nothing locks for good: a locked value is not re-asked, and the user can reopen it with `tune` or `reshape`. The market is never locked.
+- Unattended runs never stop on the market: the suggestion applies as `[suggested]` and Build Notes list it as open. Provisional tags `[detected: <basis>]`, `[suggested]`, `[assumed]`, `[pending icon level]` are defined in `kernel/rules.md` → Origin tags.
+- Floors are no longer listed as soft tells (low contrast, missing focus, ignored reduced motion, scroll-jacking). WCAG 2.2 AA is the only conformance target; a 2.1 citation is added when a contract names it.
+- Scanner tiers follow the rules: invented proof is a floor, generic errors and div buttons are Hard. A Hard finding is waived only by a ledger line whose source is `user` or `locked`. `check.mjs` expects 17 floor, 27 hard, 46 soft in the source run.
+- Regulated products stay Safe as **Recommended**; Bold applies only when the user names it, with its cost. Palette changes keep 3–5 options as the one exception to 2–4.
+- Taste numbers for motion, icons, CJK reading and text expansion moved from prose into scanner tables; rule text cites the table. The stack threshold lives only in `kernel/rules.md` → Tiers. Catalog lines name their scanner ids.
+- Router load lists match each mode's steps. Previews, mirrored references and trend snapshots follow `settings.library` and the user store. One screenshot matrix, in `_shared/quality/verify.md`.
+- Option catalogs no longer offer choices that break a rule (preselected recurring gifts, countdowns without real data, an iOS FAB).
 
 ## 2.8.0 — adaptive creativity, persistent icons and market options
 
