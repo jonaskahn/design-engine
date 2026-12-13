@@ -10,7 +10,7 @@ metadata:
 
 Product intent in, interface direction out: specific to this product, correct for its platform, free of AI defaults, usable at a glance. Conventional skeleton, specific skin (`_shared/craft/ux-rules.md → Layers`).
 
-Every run starts with the four kernel files:
+Every run starts with the four kernel files, listed in reading order. Running order: `kernel/detect.md` → Look runs first, then the router.
 
 1. `kernel/router.md`: read intent, pick the route and the files to load.
 2. `kernel/rules.md`: floors, precedence, tiers, defaults, unattended runs.

@@ -86,12 +86,12 @@ The kernel is always loaded. "Profile" means the profile files of every target (
 | route | files |
 |---|---|
 | `sketch` | `modes/sketch.md` · profile · surface · variant · `apps/<type>/tells.md` · `_shared/direction/*` · `_shared/markets/index.md` (+ one note) · `_shared/references/index.md` (+ picked brands) · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/motion.md` · `_shared/icons.md` · `_shared/library/library.md` · `_shared/library/user-store.md` at confirmation · `templates/*` when writing · `_shared/quality/*` · `_shared/handoff.md` · `apps/web/archetypes.md` when web structure is open |
-| `sketch` · email | as `sketch`, without `_shared/motion.md`, archetypes and `tells.md` (email tells live in its `app.md`) |
-| `tune` | `modes/tune.md` · profile · the scope file only (`_shared/direction/palette.md`, `_shared/motion.md`, `_shared/craft/comfort.md` or `_shared/icons.md`) · `_shared/library/library.md` · `_shared/craft/components.md`, `_shared/quality/verify.md` and `_shared/quality/gate.md` when building · `_shared/handoff.md` |
-| `mirror` | `modes/mirror.md` · `_shared/references/index.md` · `_shared/direction/palette.md` · `_shared/quality/gate.md` (report only), then the next mode's list |
+| `sketch` · email | as `sketch`, without `_shared/motion.md`, archetypes and `tells.md` (email tells live in its `app.md`; same for every route below) |
+| `tune` | `modes/tune.md` · profile · the surface or `app.md`, Required states only · the scope file only (`_shared/direction/palette.md`, `_shared/motion.md`, `_shared/craft/comfort.md` or `_shared/icons.md`) · `_shared/library/library.md` · when building: `_shared/craft/components.md`, `_shared/craft/anti-slop.md`, `_shared/craft/ux-rules.md`, `apps/<type>/tells.md`, `_shared/quality/verify.md`, `_shared/quality/gate.md`, `_shared/quality/review-agents.md` · `_shared/handoff.md` |
+| `mirror` | `modes/mirror.md` · `_shared/references/index.md` · `_shared/direction/palette.md` · `_shared/motion.md` → Motion Map · `_shared/quality/gate.md` (report only) · `_shared/library/user-store.md` when saving the reference, then the next mode's list |
 | `continue` | `modes/continue.md`, then the `tune` or `sketch` list |
 | `reshape` | `modes/reshape.md` · the `sketch` files for reopened slots only |
-| `review` | `modes/review.md` · profile · `apps/<type>/tells.md` · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/quality/gate.md` · `_shared/quality/review-agents.md` |
+| `review` | `modes/review.md` · profile · `apps/<type>/tells.md` · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/craft/copy.md` · `_shared/icons.md` · `_shared/quality/gate.md` · `_shared/quality/review-agents.md` |
 | multi-target | + `_shared/multi-target.md` |
 
 Load at build or verify time only: `_shared/craft/copy.md`, `_shared/craft/forms.md` (a screen that takes input), `_shared/craft/comfort.md`, `_shared/craft/components.md`.
