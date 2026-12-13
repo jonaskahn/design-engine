@@ -39,6 +39,7 @@ A found design is locked: suggestions extend it and never replace it. No value i
 - A gap the locked set can't settle becomes one question with a **Recommended** answer.
 - A conflict follows `kernel/rules.md` → Precedence.
 - Skip every question the lock answers. State "locked from <source>".
+- Locked means not re-asked, never closed. The user can reopen any locked value at any time: `tune` for one slot, `reshape` for many. State the cost once. Nothing reopens a lock on its own.
 - Partial design: lock what exists. The direction pick runs only for the open slots.
 
 The inventory captures: color roles with dark counterparts · type families, scale, weights · radius, spacing, elevation · motion (durations, easings, springs, native transitions in use) · component conventions and signature moves · components and screens in code, with paths · logo and imagery treatment. When the run writes files, this becomes DESIGN.md and the foundation files.

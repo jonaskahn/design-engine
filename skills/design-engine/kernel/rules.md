@@ -81,7 +81,7 @@ Tag every decision: `[user]`, `[locked: <source>]`, `[platform]`, `[reference: <
 A scheduled run, or no answer coming:
 
 - Nothing is built on open intent. Run detection, prepare the options and previews for every open decision, deliver them in one response as questions, then stop.
-- Nothing locks. Nothing is saved from unconfirmed work.
+- Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`_shared/library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
 - Work with every decision settled continues. Build Notes list the craft defaults applied.
 - An unconfirmed icon level alone does not block (`_shared/icons.md` → Plan).
 - A Recommended global market does not block (`_shared/markets/index.md` → Choose).

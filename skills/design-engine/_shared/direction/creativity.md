@@ -26,12 +26,12 @@ The threshold is a failure signal, not an allowance. Record each intentional tel
 | native mobile | Safe | accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | email | Safe | header art, email-safe type |
-| regulated: banking, health, government, legal | Safe, locked | clarity and evidence of trust; no outlier |
+| regulated: banking, health, government, legal | Safe; Bold only when the user names it | clarity and evidence of trust; no outlier unless asked |
 
 - One step down for sovereign use, one up for occasional use.
 - One step down when the market note documents restraint as a trust signal for this audience.
 - A matching `memory.md` line shifts the recommendation one more step at most.
-- Clamp to the scale. Name the reason, tag the source. An explicit choice wins over modifiers. Never lift a regulated lock.
+- Clamp to the scale. Name the reason, tag the source. An explicit choice wins over modifiers. Regulated: Safe stays **Recommended**; a named Bold applies with its cost stated once (trust, clarity, review effort).
 
 **Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. DESIGN.md holds the baseline (`settings.range`). Each screen file holds its effective range in front matter (`range:`). Scan a screen against its own threshold with `--screen docs/designs/screens/<name>.md`, or `--range <level>` for one run.
 
