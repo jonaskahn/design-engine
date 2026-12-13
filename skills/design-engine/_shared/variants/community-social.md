@@ -23,7 +23,7 @@ Never invent: user names, avatars, post content, or engagement counts. Do not de
 
 - Always-visible inline composer
 - Modal or dedicated composer screen
-- Floating action button opens composer
+- Floating action button opens composer (Android only; iOS uses a toolbar or tab-bar action, `apps/mobile/app.md` → Decisions)
 
 ### Thread presentation
 

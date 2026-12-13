@@ -16,7 +16,7 @@ In a new design the visual slots here (composition, density, cards, typography) 
 
 ## Theme
 
-Ask in every web and email intake: it changes every palette decision after it. Skip when a locked design settles it ("locked from <source>") or on a native target (both themes, following the system).
+Ask in web intake when open: it changes every palette decision after it. Email uses its own Dark mode decision (`apps/email/app.md`). Skip when a locked design settles it ("locked from <source>") or on a native target (both themes, following the system).
 
 - Light only · dark only · **both (Recommended)**.
 - Both: follow system `prefers-color-scheme` with a manual override (**Recommended**) · default light with toggle · default dark with toggle · force one mode.

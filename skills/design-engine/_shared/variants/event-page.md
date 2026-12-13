@@ -15,8 +15,8 @@ Never invent: speakers, agenda items, sponsors, prices, capacity, or deadlines.
 ### Date and urgency treatment
 
 - Simple date block
-- Countdown timer
-- Deadline banner (limited seats, early-bird pricing)
+- Countdown timer, only to a real date (`UX-F3`)
+- Deadline banner (limited seats, early-bird pricing), only from real data with its source recorded (`UX-F3`)
 
 ### Agenda presentation
 

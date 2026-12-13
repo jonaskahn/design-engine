@@ -15,7 +15,7 @@ Collect only what is missing:
 
 If a codebase is available, inspect its existing navigation, components, tokens, and interaction patterns before proposing replacements.
 
-The top three tasks and the posture go on the brief's Tasks and Posture lines (`_shared/direction/brief.md` → Line sources). Application UI is usually sovereign: compact density, keyboard paths, and frequent actions never behind a disclosure.
+The top three tasks and the posture go on the brief's Tasks and Posture lines (`_shared/direction/brief.md` → Line sources). Application UI usually leans sovereign: compact density allowed (`UX-S11`, regular stays the default), keyboard paths, and frequent actions never behind a disclosure.
 
 ## Decisions
 
@@ -37,7 +37,7 @@ Page structure open: pick an archetype first (Archetypes below, procedure in `ap
 - Compact icon-led navigation
 - Custom navigation model
 
-Choose navigation from information architecture and task frequency, not visual preference alone. Include labels or accessible names for icon-led navigation.
+Choose navigation from information architecture and task frequency, not visual preference alone. Icon-led navigation follows `UX-H13`.
 
 ### Workspace emphasis
 

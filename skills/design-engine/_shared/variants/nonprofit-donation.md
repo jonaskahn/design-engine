@@ -35,7 +35,7 @@ Never invent: impact figures, beneficiary stories, financial ratios, charity rat
 ### Giving frequency
 
 - One-time only
-- Recurring emphasized as the default
+- Recurring offered prominently, nothing preselected (`UX-F3`)
 - Equal one-time and recurring options
 
 ### Progress display

@@ -40,7 +40,7 @@ It feeds: the density range bundles may use (intersected with posture) · type a
 | direction | LTR or RTL, mirrored layout and icons | Arabic, Hebrew, Persian, Urdu |
 | text length | expansion tolerance | German runs long, compounds don't break |
 | color meaning | meanings that change data reading | CN, JP, KR, TW: rising prices red, falling green or blue; white has mourning associations in parts of East Asia |
-| sign-in, payment, messaging | expected local platforms | LINE (JP, TH, TW), Kakao and Naver (KR), WeChat and Alipay (CN), Zalo, MoMo, VietQR (VN), PayPal and SEPA (DE) |
+| sign-in, payment, messaging | local platforms to check, never assumed | LINE (JP, TH, TW), Kakao and Naver (KR), WeChat and Alipay (CN), Zalo, MoMo, VietQR (VN), PayPal and SEPA (DE) |
 | behavior and routines | peak hours, session length, mobile share, data costs, network and device quality, calls vs chat, QR, COD and wallets, seasonal peaks (Tết, Golden Week, Black Friday) | offline and slow-network states, image weight, payment placement, notification timing, density |
 | legal floor | accessibility and disclosure rules | EU EAA, Germany's BFSG and Impressum, UK public sector regulations |
 | formats and names | date, time, number, currency, name order, address, phone | `2026/12/12`, `12.12.2026`, `12/12/2026`; family name first in CJK and Vietnamese |

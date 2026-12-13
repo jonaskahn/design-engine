@@ -15,7 +15,7 @@ Collect only what is missing:
 - states, permissions, destructive actions;
 - an existing design system or codebase.
 
-Posture leans sovereign: compact density, menu or accelerator shortcuts for every frequent action, the OS file's UX conventions for dialogs, undo and settings.
+Posture leans sovereign; confirm it by task frequency. Density follows the platform metrics (Density, below). Menu or accelerator shortcuts for every frequent action, the OS file's UX conventions for dialogs, undo and settings.
 
 ## Decisions
 
