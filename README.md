@@ -221,7 +221,7 @@ skills/design-engine/
 ├── apps/
 │   ├── web/          profile, tells, archetypes, kinds, surfaces/ (marketing, personal, application, commerce, content, ai-chat)
 │   ├── mobile/       app, tells, kinds, ios, android
-│   ├── desktop/      app, tells, macos, windows, gnome, kde
+│   ├── desktop/      app, tells, kinds, macos, windows, gnome, kde
 │   ├── email/        app
 │   └── _template/    contract for a new app type; watch and TV placeholders
 ├── templates/        design-md, library-files (read only when writing)
