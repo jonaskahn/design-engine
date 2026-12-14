@@ -10,7 +10,7 @@ Classify each item below from the request, attachments, codebase and detect inve
 
 | request | mode | file |
 |---|---|---|
-| new page, screen or app | `sketch` | `modes/sketch.md` |
+| new page, screen or app, with no design yet | `sketch` | `modes/sketch.md` |
 | change, fix, restyle, or add one component, section or screen inside something that exists | `tune` | `modes/tune.md` |
 | "make it look like <URL / screenshot / app>", "extract this design" | `mirror` | `modes/mirror.md` |
 | next screen, resume a pilot | `continue` | `modes/continue.md` |
@@ -20,6 +20,7 @@ Classify each item below from the request, attachments, codebase and detect inve
 - Tune scopes: `tune · color`, `tune · motion`, `tune · density`, `tune · icons`, `tune · market`. "It's for Germany", "drop the Vietnam rules" is `tune · market`. "Make it warmer", "new accent" is `tune · color`. "Add transitions", "make it smoother" is `tune · motion`.
 - "Just the prompt", "just a DESIGN.md": `sketch`, design-only. Stop after the handoff.
 - A detected state can settle the mode: a pilot pending means `continue`.
+- A design exists (confirmed library or code-only design): a new screen or page is `tune` (`modes/tune.md` → New screen), or `continue` when the Screens index plans it. `sketch` only when the user says the new area gets its own direction. Its shell stays the product's unless they reopen it.
 
 ### App type and targets
 

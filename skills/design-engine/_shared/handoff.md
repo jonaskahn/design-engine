@@ -84,8 +84,8 @@ Never repeat the direction or the prompt. Nothing useful: `No additional build n
 
 One response:
 
-1. **Change summary:** the part, the problem, what changes and what stays; locked values reused, with sources.
-2. **Final Prompt**, scoped to the part, in a fenced block: task, files and components to reuse, states to cover, platform conventions, the part's Motion Map rows when it moves, acceptance criteria, Avoid list (from the ledger when one exists).
+1. **Change summary:** the part, the problem, its slot and layout boundary, what changes and what stays; locked values reused, with sources.
+2. **Final Prompt**, scoped to the part, in a fenced block: task, files and components to reuse, the shell and template it sits in, what must not move, states to cover, platform conventions, the part's Motion Map rows when it moves, acceptance criteria, Avoid list (from the ledger when one exists).
 3. **DESIGN.md and library:** the merged DESIGN.md only when tokens or settings changed, else `No token changes.`; then the Library list of files touched or created.
 4. **Build Notes** as above, plus inconsistencies found in the existing design and left alone.
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.0.1 — keep existing layouts in place
+
+A new screen or part inside an existing product keeps its shell, template and neighbours.
+
+**Added**
+- Detect harvests layout: the shell, breakpoints, container widths, grid, sticky regions and shared page templates. The inventory gains a Layout line.
+- `modes/tune.md` → New screen: pick the sibling's template, decide the entry, then content and states. Scope names the slot and the layout boundary. A part that adds to the shell (navigation destination, global banner, sticky bar) spreads like a global token and checks the shell's capacity first.
+- `modes/tune.md` → Baseline: captures before any edit, in a temp folder deleted after Verify. `_shared/quality/verify.md` → Layout drift compares after the build.
+- `layout.md` gains Shell and Page templates (only templates two or more screens share). Screen files carry `template:`.
+- `settings.breakpoints` and `settings.container` in DESIGN.md.
+- Scanner: `measure.mjs --regions --scope`, `slop-scan.mjs --baseline`, ◐ `layout-drift` (numbers in the new `DRIFT` table), Soft `off-scale-breakpoint`. Native targets diff snapshot tests only.
+- Alignment reviewer: a Layout fit step against one sibling screen at the narrowest and widest widths.
+- Evals 35–37 and a `layout drift` scanner case.
+
+**Changed**
+- Router: with a design in place, a new screen is `tune` (or `continue`); `sketch` only when the user gives the area its own direction.
+- Design-only previews of a new screen or part render inside the product's shell.
+
 ## 3.0.0 — intent router, kernel and app types
 
 Breaking: skill internals restructured, no backward compatibility. Old mode aliases (`build-new`, `fix-part`, `clone`, `redesign`) and the `unconfirmed — review` status are gone. DESIGN.md project switches moved into a front matter `settings:` block.

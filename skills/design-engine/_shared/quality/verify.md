@@ -20,9 +20,28 @@ Render and look: screenshots, not just a passing build. Capture the matrix that 
 - web text-spacing override (WCAG 1.4.12): line height 1.5, paragraph spacing 2× font size, letter spacing 0.12em, word spacing 0.16em, `!important` on every element. Nothing clipped, overlapped or lost; no control label cut;
 - the profile's extra states (Apple 27: glass slider fully clear and fully tinted, Reduce Transparency, Increase Contrast).
 
-Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi or Roborazzi, swift-snapshot-testing. In `tune`, compare before and after: nothing outside the scope moved.
+Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi or Roborazzi, swift-snapshot-testing. In `tune`, compare with the Baseline captures (Layout drift, below).
 
 Look for: clipping and overlap, broken grid alignment, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty, loading, error and partial states actually reachable, every flow reaching closure.
+
+## Layout drift
+
+`tune`, and every fix on an existing screen. `modes/tune.md` → Baseline captured the screens the change can reach before the edit. After the build:
+
+- the same screens, widths and themes; live data (times, counts, avatars) masked in both captures;
+- web: measure the regions before and after, then diff them:
+
+```text
+node <skill-dir>/scripts/measure.mjs http://localhost:3000/orders before.json --regions --scope '[data-region=usage]'
+node <skill-dir>/scripts/measure.mjs http://localhost:3000/orders after.json --regions --scope '[data-region=usage]'
+node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures after.json --baseline before.json
+```
+
+  `--scope` names the part being changed. Regions inside it may change. Regions holding it may grow in height, never in width. ◐ `layout-drift` lists every other region that moved or resized past the `DRIFT` table. `off-scale-breakpoint` flags media queries outside `settings.breakpoints`;
+- native: diff the snapshot tests of the Baseline screens. No region dump;
+- design-only: set the preview beside the sibling screen's capture: same shell, container and template.
+
+A real drift is fixed, or the boundary is widened with the user's yes. A drift the captures contradict is noted as a false positive for the evals. Delete the temp captures after the report.
 
 ## Motion
 

@@ -13,6 +13,7 @@ Every run with a project, attachment, URL or screenshot in reach. Before any que
    - component-library themes: MUI `createTheme`, Chakra, Mantine, shadcn `components.json` with `globals.css`;
    - fonts that actually load: `@font-face`, `next/font`, `<link>`;
    - native resources: Xcode asset catalogs and Color sets, SwiftUI `Color`/`Font` extensions, `colors.xml`, `themes.xml`, Compose `Theme.kt`, XAML `ResourceDictionary` and `ThemeDictionaries`, GTK CSS, Kirigami/QML theme use, Qt style sheets, Flutter `ThemeData`;
+   - layout: the shell (route layouts such as `app/layout.tsx`, `_layout`, `App.vue`; root views such as `Scaffold`, `NavigationSplitView`, `NavigationView`, the main window), breakpoints and container widths (Tailwind `screens` and `container`, media queries in use, size classes), grid columns, sticky or fixed regions, which element scrolls, page patterns two or more screens share;
    - brand assets: logos, guideline PDFs, screenshots, Figma exports;
    - a live URL, when given.
 4. Components and screens in code that the indexes don't list.
@@ -51,7 +52,7 @@ A found design is locked: suggestions extend it and never replace it. No value i
 - Locked means not re-asked, never closed. The user can reopen any locked value at any time: `tune` for one slot, `reshape` for many. State the cost once. Nothing reopens a lock on its own.
 - Partial design: lock what exists. The direction pick runs only for the open slots.
 
-The inventory captures: color roles with dark counterparts · type families, scale, weights · radius, spacing, elevation · motion (durations, easings, springs, native transitions in use) · component conventions and signature moves · components and screens in code, with paths · logo and imagery treatment. When the run writes files, this becomes DESIGN.md and the foundation files.
+The inventory captures: color roles with dark counterparts · type families, scale, weights · radius, spacing, elevation · motion (durations, easings, springs, native transitions in use) · layout: shell regions, navigation model and capacity, container widths, breakpoints, shared page templates, with paths · component conventions and signature moves · components and screens in code, with paths · logo and imagery treatment. When the run writes files, this becomes DESIGN.md and the foundation files.
 
 ## User store
 
@@ -71,6 +72,7 @@ Route: tune · web · application · confirmed library · load 7 files
 Design library — docs/designs/ · confirmed 2026-11-02
 Direction: in the spirit of Linear · light + dark · web · market de-DE [user] · Phosphor regular, balanced
 Foundations: palette ✓ · type ✓ · layout ✓ · motion ✓ · shapes inline
+Layout: shell ✓ (sidebar + top bar, app/layout.tsx:12) · breakpoints 640/1024/1280 ✓ · templates: list ✓ · form ✓ · code only: list-detail
 Components (12): button ✓ · text-field ✓ · data-table ✓ … · code only: toast, date-picker
 Screens (5): orders verified · order-detail built · settings planned · billing planned
 User store — memory 14 lines · 2 entries match (styles/harbour-signal, markets/de-de)

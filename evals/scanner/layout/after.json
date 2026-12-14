@@ -1,0 +1,131 @@
+{
+ "page": "/orders",
+ "items": [
+  {
+   "kind": "region",
+   "key": "header",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    0,
+    0,
+    1280,
+    72
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "nav",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    0,
+    72,
+    240,
+    884
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "main",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    240,
+    72,
+    1100,
+    884
+   ],
+   "sticky": false,
+   "scope": "contains"
+  },
+  {
+   "kind": "region",
+   "key": "usage",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    256,
+    88,
+    1068,
+    200
+   ],
+   "sticky": false,
+   "scope": "inside"
+  },
+  {
+   "kind": "region",
+   "key": "footer",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    0,
+    956,
+    1280,
+    40
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "header",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    0,
+    0,
+    320,
+    56
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "main",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    0,
+    56,
+    320,
+    1100
+   ],
+   "sticky": false,
+   "scope": "contains"
+  },
+  {
+   "kind": "region",
+   "key": "usage",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    16,
+    72,
+    288,
+    200
+   ],
+   "sticky": false,
+   "scope": "inside"
+  },
+  {
+   "kind": "region",
+   "key": "footer",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    0,
+    1156,
+    320,
+    40
+   ],
+   "sticky": false,
+   "scope": null
+  }
+ ]
+}

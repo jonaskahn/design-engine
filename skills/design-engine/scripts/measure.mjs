@@ -4,12 +4,20 @@
 // text and background colors, group gaps) from a running page and writes measures.json for
 // `slop-scan.mjs --measures measures.json` (_shared/craft/comfort.md, _shared/quality/verify.md → Rendered comfort).
 //
-// Usage: node measure.mjs <url> [out.json]
+// Usage: node measure.mjs <url> [out.json] [--regions] [--widths 320,768,1280] [--scope <css selector>]
+//   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
+//              [data-region]) at each width, for `slop-scan.mjs --baseline` (_shared/quality/verify.md → Layout drift).
+//   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
 // Needs Playwright (the web check in verify.md already uses it). The scanner itself needs nothing.
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 
-const [url, out = 'measures.json'] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const flag = (name) => { const i = argv.indexOf(name); return i < 0 ? null : argv.splice(i, 2)[1]; };
+const regionsOn = argv.includes('--regions') && argv.splice(argv.indexOf('--regions'), 1);
+const widths = (flag('--widths') || '320,768,1280').split(',').map(Number).filter(Boolean);
+const scope = flag('--scope');
+const [url, out = 'measures.json'] = argv;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await page.goto(url);
@@ -45,6 +53,27 @@ const items = await page.evaluate(() => {
   }
   return out;
 });
+if (regionsOn) {
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(250);
+    items.push(...await page.evaluate(({ width, scope }) => {
+      const scoped = scope ? [...document.querySelectorAll(scope)] : [];
+      const seen = new Map();
+      const out = [];
+      for (const el of document.querySelectorAll('header, nav, main, aside, footer, [role=banner], [role=navigation], [role=main], [role=complementary], [role=contentinfo], [data-region]')) {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        const name = el.dataset.region || el.getAttribute('role') || el.tagName.toLowerCase() + (el.id ? `#${el.id}` : typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
+        const n = (seen.get(name) || 0) + 1; seen.set(name, n);
+        const s = scoped.some((x) => x === el || x.contains(el)) ? 'inside' : scoped.some((x) => el.contains(x)) ? 'contains' : null;
+        const pos = getComputedStyle(el).position;
+        out.push({ kind: 'region', key: n > 1 ? `${name}[${n}]` : name, where: location.pathname, width, box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round), sticky: pos === 'sticky' || pos === 'fixed', scope: s });
+      }
+      return out;
+    }, { width, scope }));
+  }
+}
 writeFileSync(out, JSON.stringify({ page: url, items }, null, 2));
 console.log(`${items.length} measures -> ${out}`);
 await browser.close();

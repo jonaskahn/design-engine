@@ -1,0 +1,117 @@
+{
+ "page": "/orders",
+ "items": [
+  {
+   "kind": "region",
+   "key": "header",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    0,
+    0,
+    1280,
+    56
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "nav",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    0,
+    56,
+    240,
+    700
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "main",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    240,
+    56,
+    960,
+    700
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "promo",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    1200,
+    56,
+    80,
+    300
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "footer",
+   "where": "/orders",
+   "width": 1280,
+   "box": [
+    0,
+    756,
+    1280,
+    40
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "header",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    0,
+    0,
+    320,
+    56
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "main",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    0,
+    56,
+    320,
+    900
+   ],
+   "sticky": false,
+   "scope": null
+  },
+  {
+   "kind": "region",
+   "key": "footer",
+   "where": "/orders",
+   "width": 320,
+   "box": [
+    0,
+    956,
+    320,
+    40
+   ],
+   "sticky": false,
+   "scope": null
+  }
+ ]
+}

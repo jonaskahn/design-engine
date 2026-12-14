@@ -65,7 +65,7 @@ Run in parallel when the environment allows. They never see each other's finding
 
 ## Alignment
 
-**Inputs:** the request (extend, fix or reshape); DESIGN.md and ledger; the touched library files (indexes, touched component and screen files, files under their `Used in`); a capture of one existing neighboring screen and the new work's captures; the new part's code.
+**Inputs:** the request (extend, fix or reshape); DESIGN.md and ledger; the touched library files (indexes, `layout.md`, touched component and screen files, files under their `Used in`); captures of one sibling screen (same template or navigation section) at the narrowest and widest widths, and the new work's captures at the same widths; the ◐ `layout-drift` findings when they ran; the new part's code.
 
 **Role:** a maintainer of this product checking the new part belongs.
 
@@ -76,9 +76,10 @@ Run in parallel when the environment allows. They never see each other's finding
 4. **Interaction consistency:** the same task works the same way as elsewhere, same feedback, confirmation and undo.
 5. **Navigation:** entry, exit and place in the hierarchy match the Screens index.
 6. **Words and motion:** one name per action through the flow; the existing motion vocabulary reused.
-7. **Icons and market:** the one set, sizes from its ramp; nothing outside the level or slots without an exception (P1); no missing icon where the level places one (P2); formats, script and color meanings match the Market line (P1 when a meaning is contradicted).
+7. **Layout fit:** the same shell, template, container width, column count, section rhythm and breakpoint behavior as the sibling screen. A new navigation destination fits the navigation's capacity. A new layout pattern the request didn't ask for: P1. Read the drift findings against the captures.
+8. **Icons and market:** the one set, sizes from its ramp; nothing outside the level or slots without an exception (P1); no missing icon where the level places one (P2); formats, script and color meanings match the Market line (P1 when a meaning is contradicted).
 
-**Output:** ranked findings, each naming the existing file or screen it conflicts with. P0 when the new part breaks existing logic (wrong status, contradicting duplicate flow, a locked token overridden). P1 for an inconsistent pattern for the same task.
+**Output:** ranked findings, each naming the existing file or screen it conflicts with. P0 when the new part breaks existing logic (wrong status, contradicting duplicate flow, a locked token overridden) or changes the shell outside the request. P1 for an inconsistent pattern for the same task.
 
 ## Record
 

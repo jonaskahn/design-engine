@@ -26,6 +26,11 @@ const cases = [
   { name: 'range flag', args: [...samples, '--range', 'bold'], expected: { floor: 0, hard: 0, soft: 20, stacked: 1, icons: 'balanced', dividers: 0, range: 'bold' } },
   { name: 'range flag beats project', args: [...samples, '--design', 'variants/bold/DESIGN.md', '--range', 'safe'], expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'rich', dividers: 0, range: 'safe' } },
   { name: 'no optional icons', args: [...samples, '--design', 'variants/none/DESIGN.md'], expected: { floor: 0, hard: 0, soft: 7, stacked: 2, icons: 'none', dividers: 0 } },
+  // Layout: one 900px media query in CSS and one in a Tailwind variant sit off `settings.breakpoints`. Against the
+  // baseline, the header grew above the change, `main` (holds the change) got wider, and a region vanished. The
+  // region inside the change, the footer pushed down below it, and the nav beside it are not drift.
+  { name: 'layout drift', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/after.json', '--baseline', 'layout/before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 3, waived: 0, stacked: 0 },
+    drift: ['header at 1280px: height 56→72', 'main at 1280px: width 960→1100', 'promo at 1280px is gone'] },
 ];
 
 let failed = false;
@@ -53,6 +58,10 @@ for (const c of cases) {
     ];
     if (['balanced', 'rich'].includes(c.expected.icons)) expected.push('src/Icons.tsx:8', 'native/Icons.swift:5', 'native/Icons.kt:5', 'native/icons.dart:5');
     if (locations.join() !== expected.sort().join()) { console.error(`FAIL  ${c.name}: icon locations`, locations); failed = true; }
+  }
+  if (c.drift) {
+    const drift = r.findings.filter((f) => f.id === 'layout-drift').map((f) => f.match).sort();
+    if (drift.join() !== [...c.drift].sort().join()) { console.error(`FAIL  ${c.name}: drift`, drift); failed = true; }
   }
   const ok = status === Number(c.expected.hard + c.expected.floor > 0) && Object.keys(c.expected).every((k) => c.expected[k] === got[k]);
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${c.name}  expected ${JSON.stringify(c.expected)}  got ${JSON.stringify(got)}`);

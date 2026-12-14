@@ -5,7 +5,10 @@ Change, fix, restyle or add one component, section or screen inside something th
 ## Scope
 
 - Name the target, the problem or goal, and the boundary (what must not change).
-- Boundary unclear and the change can spread (a shared button, a global token): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
+- Name the slot: the page template and region the part goes into. A new screen: New screen, below.
+- Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None of them moves.
+- Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
+- A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`_shared/craft/components.md`, Navigation row). Over capacity: the platform's overflow pattern is **Recommended**.
 - The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`kernel/questions.md` → Options).
 - Inherit the icon level and component slots. Only placements outside the level go into the scope question.
 
@@ -21,9 +24,9 @@ Scoped tunes:
 
 ## Harvest and lock
 
-1. Start from the library (`_shared/library/library.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches its parts against the Components index first.
-2. Run `kernel/detect.md` → Look for what the library leaves open, scoped to what the target touches: its tokens, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
-3. Everything found is locked: palette, icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`.
+1. Start from the library (`_shared/library/library.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches a page template first, then its parts against the Components index.
+2. Run `kernel/detect.md` → Look for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
+3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`.
 
 The codebase breaks its own system (three button radii, raw hex beside tokens)? Don't silently fix the rest.
 
@@ -32,16 +35,29 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 - Anything outside the scope: Build Notes, as optional follow-ups.
 - Use the locked majority for your change.
 
+## New screen
+
+A screen the product doesn't have yet.
+
+1. **Template.** Match the screen to a page template (`_shared/library/library.md` → Load → New screen). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
+2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
+3. **Content.** Unclear: 2–4 options first (`kernel/questions.md` → Options).
+4. **States:** the Required states of the surface or `app.md`.
+
+The screen file records `template:` and its Entry line.
+
 ## Decide only what is open
 
 Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file read only the Required states that apply to the part.
 
 ## Handoff and build
 
-- Handoff: `_shared/handoff.md` → Tune handoff. The prompt covers only the part, names the files and components to reuse, and states what must not change.
+- Handoff: `_shared/handoff.md` → Tune handoff. The prompt covers only the part, names the files and components to reuse, the slot it goes into, and states what must not change: the shell, the template, the neighbours.
+- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation.
+- **Baseline**, before any edit: capture the containing screen and every screen under the touched components' `Used in`, at the widths and themes of `_shared/quality/verify.md` → Visual. Web: measure their regions too (`_shared/quality/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
 - Update the library (`_shared/library/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
-- Verify: `_shared/craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `_shared/quality/verify.md` on the containing screen, the gate's scan on the changed files, and the review agents the change triggers (`_shared/quality/review-agents.md` → When). Compare before and after screenshots: nothing outside the scope moved.
+- Verify: `_shared/craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `_shared/quality/verify.md` on the containing screen, the gate's scan on the changed files, and the review agents the change triggers (`_shared/quality/review-agents.md` → When). Compare with the Baseline (`_shared/quality/verify.md` → Layout drift): nothing outside the boundary moved.
 
 ## Breaking on purpose
 

@@ -8,6 +8,7 @@
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
+//                      [--baseline <before.json>]
 //
 // Tiers: floor (kernel/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -26,8 +27,11 @@
 //       range: safe|distinct|bold              bold raises the soft stack threshold from 3 to 4
 //       text-direction: ltr + rtl              rtl turns on `rtl-physical`
 //       density: compact|regular|comfortable   picks the COMFORT row below (default regular)
+//       breakpoints: [640, 1024, 1280]         the project's widths in px; turns on `off-scale-breakpoint`
 //     Range precedence: --range > `range:` in the --screen file's front matter > settings > distinct.
 //     --density overrides density for one run. --measures reads rendered values (_shared/quality/verify.md).
+//     --baseline reads the regions measured before the edit and compares them with the --measures regions
+//     (◐ `layout-drift`, _shared/quality/verify.md → Layout drift).
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
@@ -117,6 +121,9 @@ const ICONS = { stroke: { at20: 1.5, weights: [400, 500], heavy: 2 }, ramp: [[16
 // SCRIPT: per-market reading values for CJK body text. TEXT: localized-string expansion over English.
 const SCRIPT = { 'ja-jp': { leading: [1.7, 1.8], body: 16 }, 'zh-cn': { leading: [1.6, 1.8] }, 'ko-kr': { leading: [1.5, 1.7] } };
 const TEXT = { expansion: 0.35 };
+// DRIFT: how far a region outside the change may move or resize, in px, before ◐ layout-drift reports it.
+// bp: how far a media-query width may sit from a project breakpoint (767px beside 768px is the same step).
+const DRIFT = { px: 2, bp: 1 };
 const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
 const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
 const PURE_BLACK = /^(?:#000(?:000)?|black|rgba?\(\s*0\s*[, ]\s*0\s*[, ]\s*0\s*(?:[,/]\s*1(?:\.0+)?\s*)?\))$/i;
@@ -897,6 +904,20 @@ const FILE_RULES = [
     },
   },
   {
+    id: 'off-scale-breakpoint', tier: 'soft', scope: 'web',
+    hint: 'A media query at a width the project does not use. Use a width from `settings.breakpoints` in DESIGN.md, or add the new step there with the user\'s yes (_shared/quality/verify.md → Layout drift).',
+    test: (lines, ext, ctx) => {
+      if (!ctx.breakpoints.size) return [];
+      const known = (n) => [...ctx.breakpoints].some((b) => Math.abs(b - n) <= DRIFT.bp);
+      const at = [];
+      lines.forEach((l, i) => {
+        if (/@media\b/.test(l)) for (const m of l.matchAll(/(?:(?:min|max)-width\s*:|width\s*(?:<=?|>=?))\s*(\d*\.?\d+)(px|em|rem)\b/g)) { const n = toPx(+m[1], m[2]); if (!known(n)) at.push({ i, m: m[0] }); }
+        for (const m of l.matchAll(/(?<![\w-])(?:min|max)-\[(\d*\.?\d+)(px|em|rem)\]:/g)) { const n = toPx(+m[1], m[2]); if (!known(n)) at.push({ i, m: m[0] }); }
+      });
+      return at.length ? [{ line: at[0].i, match: `${at.length} off-scale (${at[0].m.trim()})` }] : [];
+    },
+  },
+  {
     id: 'heading-depth', tier: 'soft', scope: 'web',
     hint: 'Headings more than three levels below the page title (h5, h6) (UX-S3). Keep content areas to h2–h4; style is not a heading level.',
     test: (lines) => {
@@ -1124,6 +1145,32 @@ const FILE_RULES = [
   },
 ];
 
+// ---------- layout drift ----------
+// Regions come from `measure.mjs --regions`: { kind: 'region', key, where, width, box: [x, y, w, h], scope }.
+// scope 'inside' (part of the change): skipped. scope 'contains' (holds the change): may grow in height,
+// never in x or width. Any other region: x and width always; y and height too when it sits above the change.
+function layoutDrift(before, after) {
+  const regions = (m) => (Array.isArray(m) ? m : m.items || []).filter((it) => it.kind === 'region' && Array.isArray(it.box));
+  const id = (r) => `${r.where} @${r.width} ${r.key}`;
+  const b = regions(before), a = new Map(regions(after).map((r) => [id(r), r]));
+  const top = new Map();
+  for (const r of [...b, ...a.values()]) if (r.scope) { const k = `${r.where} @${r.width}`; top.set(k, Math.min(top.get(k) ?? Infinity, r.box[1])); }
+  const out = [];
+  for (const r of b) {
+    const n = a.get(id(r));
+    const scope = r.scope || n?.scope;
+    if (scope === 'inside') continue;
+    if (!n) { out.push({ where: r.where, match: `${r.key} at ${r.width}px is gone` }); continue; }
+    const [x0, y0, w0, h0] = r.box, [x1, y1, w1, h1] = n.box;
+    const above = y0 + h0 <= (top.get(`${r.where} @${r.width}`) ?? Infinity);
+    const moved = [['x', x0, x1], ['width', w0, w1]];
+    if (scope !== 'contains' && above) moved.push(['y', y0, y1], ['height', h0, h1]);
+    const off = moved.filter(([, p, q]) => Math.abs(q - p) > DRIFT.px);
+    if (off.length) out.push({ where: r.where, match: `${r.key} at ${r.width}px: ${off.map(([k, p, q]) => `${k} ${p}→${q}`).join(', ')}` });
+  }
+  return out;
+}
+
 // ---------- DESIGN.md waivers ----------
 
 function findDesign(explicit) {
@@ -1166,6 +1213,7 @@ function readLedger(path) {
   const iconSet = s['icon-set'] ? s['icon-set'].toLowerCase() : null;
   const rtl = /\brtl\b/i.test(s['text-direction'] || '');
   const level = pick(s.density, ['compact', 'regular', 'comfortable']);
+  const breakpoints = new Set([...String(s.breakpoints || '').matchAll(/(\d*\.?\d+)(px|em|rem)?/g)].map((m) => toPx(+m[1], m[2] || 'px')));
   if (fm) {
     for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
     const sp = fm[1].match(/^spacing:\s*\n((?:[ \t]+.*\n?)*)/m);
@@ -1184,7 +1232,7 @@ function readLedger(path) {
       waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason, source: source.toLowerCase() });
     }
   }
-  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level };
+  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level, breakpoints };
 }
 
 // ---------- icon sets (project-level) ----------
@@ -1251,7 +1299,7 @@ function inlineWaiver(lines, i, id) {
 
 function main() {
   const args = process.argv.slice(2);
-  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, range: null, screen: null };
+  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, baseline: null, range: null, screen: null };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--design') opt.design = args[++i];
@@ -1261,19 +1309,21 @@ function main() {
     else if (a === '--tables') opt.tables = true;
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
     else if (a === '--measures') opt.measures = args[++i];
+    else if (a === '--baseline') opt.baseline = args[++i];
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
     else if (a === '--screen') opt.screen = args[++i];
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 33).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 37).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.tables) {
-    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
+    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
     return 0;
   }
   if (opt.rules) {
     const rank = { floor: 0, hard: 1, soft: 2, cal: 3 };
     for (const r of [...LINE_RULES, ...FILE_RULES].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i).sort((a, b) => rank[a.tier] - rank[b.tier])) console.log(`${r.tier.padEnd(5)}  ${r.id.padEnd(26)} ${r.hint}`);
     console.log(`${'cal'.padEnd(5)}  ${'group-gap'.padEnd(26)} Space between groups is not clearly larger than space inside a group. Needs --measures (rendered page).`);
+    console.log(`${'cal'.padEnd(5)}  ${'layout-drift'.padEnd(26)} A region outside the change moved or resized against the baseline. Needs --measures and --baseline (rendered regions).`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
@@ -1282,7 +1332,7 @@ function main() {
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel } = readLedger(designPath);
+  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints } = readLedger(designPath);
   if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
   if (opt.screen && !existsSync(opt.screen)) { console.error(`--screen: cannot read ${opt.screen}`); return 2; }
   const screenRange = opt.screen ? readScreenRange(opt.screen) : null;
@@ -1291,7 +1341,7 @@ function main() {
   const stackLimit = range === 'bold' ? 4 : 3;
   if (opt.density && !LEVELS.includes(opt.density)) { console.error(`--density must be one of: ${LEVELS.join(', ')}`); return 2; }
   const level = opt.density || designLevel || 'regular';
-  const ctx = { spacing, rtl, level, icons };
+  const ctx = { spacing, rtl, level, icons, breakpoints };
   const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
@@ -1347,6 +1397,14 @@ function main() {
       }
       if (it.kind === 'group' && px(it.within) !== null && px(it.between) !== null && it.within > 0 && it.between < it.within * lv.group) add('group-gap', 'Space between groups is not clearly larger than space inside a group (UX-S6, UX-S13). Raise the between-group space or lower the in-group space, from the spacing scale.', `rendered ${name} between ${it.between}px vs within ${it.within}px · expected ≥ ${(it.within * lv.group).toFixed(0)}px at ${level}`);
     }
+  }
+
+  if (opt.baseline) {
+    if (!opt.measures) { console.error('--baseline needs --measures (the regions measured after the edit)'); return 2; }
+    let before, after;
+    try { before = JSON.parse(readFileSync(opt.baseline, 'utf8')); } catch (e) { console.error(`--baseline: cannot read ${opt.baseline}: ${e.message}`); return 2; }
+    after = JSON.parse(readFileSync(opt.measures, 'utf8'));
+    for (const d of layoutDrift(before, after)) findings.push({ tier: 'cal', id: 'layout-drift', file: d.where, line: 1, match: d.match, value: null, hint: 'A region outside the change moved or resized against the baseline (modes/tune.md → Scope). Keep it where it was, or widen the boundary with the user\'s yes (_shared/quality/verify.md → Layout drift).', lines: null, idx: -1 });
   }
 
   if (creams.length && terras.length) {

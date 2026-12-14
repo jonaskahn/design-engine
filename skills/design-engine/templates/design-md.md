@@ -23,6 +23,8 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `range` | `safe` · `distinct` · `bold` (project baseline, default distinct) | scanner (stack threshold) |
   | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
+  | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
+  | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
 
   One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
 - Motion has no token group in the spec. `## Motion` holds the motion token table (durations, easings, springs, or platform token names), between Components and Screens. Keep motion out of the YAML. In `tokens.json` motion goes in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps live in screen files.
@@ -56,6 +58,8 @@ settings:
   range: distinct
   borders: structural
   text-direction: ltr
+  breakpoints: [640, 1024, 1280]
+  container: 1200px
 colors:
   primary: "<hex>"
   secondary: "<hex>"
@@ -111,7 +115,7 @@ Details: [docs/designs/color-palette.md](docs/designs/color-palette.md)
 Details: [docs/designs/typography.md](docs/designs/typography.md)
 
 ## Layout
-<grid, spacing scale, density, responsive behavior>
+<grid, spacing scale, density, responsive behavior, shell, page templates>
 
 Details: [docs/designs/layout.md](docs/designs/layout.md)
 

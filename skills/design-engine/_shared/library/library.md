@@ -12,7 +12,7 @@ DESIGN.md                      tokens + settings + indexes (root, docs/ or desig
 docs/designs/
 ├── color-palette.md           roles, sources, contrast, platform mapping
 ├── typography.md              families, licensing, ramp usage
-├── layout.md                  grid, spacing use, breakpoints or size classes, density
+├── layout.md                  grid, spacing use, breakpoints or size classes, density, shell, page templates
 ├── elevation.md · shapes.md   optional
 ├── motion.md                  vocabulary, screen profiles, signature moment
 ├── iconography.md             set, sizes, level, exceptions, imagery (optional)
@@ -31,15 +31,16 @@ docs/designs/
 Read only what the task touches.
 
 - **Always:** DESIGN.md (tokens, settings, indexes, ledger).
-- **Foundations:** only the slot the task touches. `color-palette.md` to add or adjust a role, `typography.md` for a new text style, `motion.md` whenever the result moves, `layout.md` for a new screen or a responsive change.
+- **Foundations:** only the slot the task touches. `color-palette.md` to add or adjust a role, `typography.md` for a new text style, `motion.md` whenever the result moves, `layout.md` for a new screen, a responsive change, or any part that touches the shell.
 - **One screen:** its file, then the component files it lists.
-- **New screen:** read the Components index, match each part of the screen to an existing component, name the matches before designing. A new component only when none fits, with one line why ("no existing component shows a timeline").
+- **New screen:** match the screen to a page template in `layout.md` → Page templates, or to its closest sibling screen. Then read the Components index, match each part of the screen to an existing component, name the matches before designing. A new template or component only when none fits, with one line why ("no existing component shows a timeline").
 - **One component:** its file and the screens under its `Used in`. Those are where a change spreads.
 - **Never** the whole library, unless the user asks for a full audit or backfill.
 
 ## Reuse
 
 - Library files are locked like DESIGN.md (`kernel/detect.md` → Lock). Values come from DESIGN.md tokens. Behavior, states and usage from the component file.
+- **Shell and templates are reused.** A new screen sits in the existing shell and an existing template. A template shared by two or more screens is written in `layout.md` → Page templates. A one-off stays in its screen's Structure.
 - **Reuse before create.** A variant (a new size, an icon-only form) goes into the existing component's file, with a new `components` key when it needs tokens. Not a new component.
 - **Code is the truth for what ships; DESIGN.md for token values.** A component file disagrees with its code (a state exists only in code, the path moved): update the file, list the drift in Build Notes. Code uses a value that differs from the token: a token conflict. One question. Unattended: list it as open, leave the parts that use that token unbuilt.
 - A screen built from library components inherits their motion rows. Its Motion Map adds only its own moments.
@@ -100,6 +101,7 @@ Writing is part of a build or fix: no extra question. No writable files (a chat 
 **Sync rules:**
 - A library file never holds a raw token value. It references the token, so a DESIGN.md change reaches everywhere.
 - Every component and screen file records its `source` path, or `none` while still a preview.
+- A screen's `template:` names a template in `layout.md` → Page templates, or `none`.
 - Indexes and files on disk match. A row without a file only as `planned` or `code only`. A file without a row is an error.
 - A component removed from code: mark it `removed` in the index. Delete its file only when the user asks.
 - Library changes are listed in the handoff and checked in `_shared/quality/verify.md` → Library sync.

@@ -5,7 +5,7 @@
 
 An Agent Skill. Describe a UI; get a platform-correct design direction, a reusable prompt, and a design library (`DESIGN.md` plus one file per foundation, component, and screen) that the next session reuses. Built and verified when you ask.
 
-[![version](https://img.shields.io/badge/version-3.0.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-3.0.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -51,14 +51,14 @@ Choose agents, install into a project, or pin a release:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --agent claude-code,cursor --project --yes
-curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --version 3.0.0 --yes
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --version 3.0.1 --yes
 ```
 
 PowerShell arguments use a script block:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Agent claude-code,cursor -Project -Yes
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 3.0.0 -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Version 3.0.1 -Yes
 ```
 
 ### Skills CLI
@@ -85,7 +85,7 @@ No commands. Describe the job. The skill reads your intent first (mode, app type
 |---|---|---|
 | "Design a landing page for a tide planner for small-boat sailors." | `sketch` | direction, Final Prompt, `DESIGN.md`, Build Notes |
 | "…and build it in SvelteKit." | `sketch` + build | the above, then code, then component and page checks |
-| "Our SwiftUI settings screen looks off. Fix it." | `tune` | a scoped change on your existing tokens, before/after check |
+| "Our SwiftUI settings screen looks off. Fix it." | `tune` | a scoped change on your existing tokens and layout, baseline and drift check |
 | "Make list-to-detail feel native." | `tune · motion` | Motion Map: pattern, native API or token, reduced-motion version |
 | "Make our pricing page look like this screenshot." | `mirror` | extracted system, open-font swaps, palette and closeness confirmation, offer to save |
 | "Our dashboard feels dated. Give it a new look." | `reshape` | preserve list, new direction and a pilot on the key screen |
@@ -186,7 +186,7 @@ node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json       # c
 
 It also checks icons (icon-only controls with no name, two icon sets in one project, unlabeled tab and navigation bars, Lucide by reflex) and, when `DESIGN.md` settings say `text-direction: ltr + rtl`, physical left/right properties.
 
-Project switches live in a `settings:` block in the `DESIGN.md` front matter: `density`, `icon-set`, `icons`, `range`, `borders`, `text-direction` (plus `status`, `library`, `targets`, `market`).
+Project switches live in a `settings:` block in the `DESIGN.md` front matter: `density`, `icon-set`, `icons`, `range`, `borders`, `text-direction`, `breakpoints` (plus `status`, `library`, `targets`, `market`, `container`). With `--measures` and `--baseline`, it also reports page regions that moved outside a scoped change (◐ `layout-drift`).
 
 It reads exceptions from your `DESIGN.md` ledger (`` - `font-reflex`: Inter — brand font · locked · 2026-12-12 ``) or from an inline `slop-ok: <rule>` comment. Floor rules (target size, color-only state, false persuasion) can't be excepted: an inline `slop-ok: <rule> — <reason>` only records a false positive of the detector.
 

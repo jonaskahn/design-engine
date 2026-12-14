@@ -81,11 +81,30 @@ name: layout
 
 # Layout
 
-Grid: <columns, gutters, max width, or the platform's adaptive layout>
+Grid: <columns, gutters, or the platform's adaptive layout>
+Containers: <content max width (`settings.container`) and any narrower one, such as prose>
 Spacing: <how {spacing.*} steps are used: inside components vs between groups vs between sections>
-Breakpoints / size classes: <values and what changes at each>
+Breakpoints / size classes: <what changes at each; the widths live in `settings.breakpoints`>
 Density: <compact | regular | comfortable, and where each applies; the project level is `settings.density`>
 Archetype: <web archetype from the surface file, when one was chosen>
+
+## Shell
+
+Source: <file:line of the shell in code, or none>
+
+| region | holds | size | sticky / scrolls | changes at |
+|---|---|---|---|---|
+| top bar | product, search, account | {spacing.xl} tall | sticky | collapses below the first breakpoint |
+
+Navigation: <model (sidebar, tab bar, rail, header bar); destinations now; capacity and the overflow pattern past it>
+
+## Page templates
+
+Only templates two or more screens share. A one-off stays in its screen's Structure.
+
+| template | regions in order | used by |
+|---|---|---|
+| list | page header · filter bar · table · pagination | orders, invoices |
 ```
 
 ### elevation.md · shapes.md · iconography.md
@@ -217,6 +236,7 @@ source: <route or file in code, or none>
 preview: <previews/<name>.html or screenshot path, or none>
 platforms: [...]
 profile: <task mode> · <repetition> · <surface> → level <n>
+template: <name from layout.md → Page templates, or none>
 range: <safe | distinct | bold>   # this screen's effective range; the scanner reads it with --screen
 ---
 
