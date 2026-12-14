@@ -1,24 +1,21 @@
 # Demo screenshots
 
-[Back to Design Engine](../../README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/user-attachments/files/36262385/demos.zip)
+[Back to Design Engine](../../README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/jonaskahn/design-engine/releases/download/3.1.1/demos.zip)
 
-Nine fictional products, with full-size screenshots for every platform. Select a link to inspect the original render.
+Seven fictional products, with full-size screenshots for every platform. Select a link to inspect the original render.
 
 ## Web
 
-- **Lockkeeper** — canal lock scheduling: [Web](web-01-lockkeeper.png)
-- **Kilnshare** — pottery kiln booking: [Web](web-02-kilnshare.png)
-- **Salvor** — architectural salvage: [Web](web-03-salvor.png)
+- **Hivecount** — beekeeping co-op inspections: [Web](web-01-hivecount.png)
+- **Platen Press** — letterpress invitation order: [Web](web-02-platen.png)
+- **Gazetteer** — archive research chat, dark: [Web](web-03-gazetteer.png)
 
 ## Desktop
 
-- **Offcut** — cut-list nesting: [macOS](desktop-01-offcut-macos.png) · [Windows](desktop-01-offcut-windows.png)
-- **Etude** — practice timer: [macOS](desktop-02-etude-macos.png) · [Windows](desktop-02-etude-windows.png)
-- **Proofsheet** — photo culling: [macOS](desktop-03-proofsheet-macos.png) · [Windows](desktop-03-proofsheet-windows.png)
+- **Warpline** — weaving draft editor: [macOS](desktop-01-warpline-macos.png) · [Windows](desktop-01-warpline-windows.png) · [GNOME](desktop-01-warpline-gnome.png)
+- **Tidemark** — backup browser, dark: [macOS](desktop-02-tidemark-macos.png) · [Windows](desktop-02-tidemark-windows.png) · [GNOME](desktop-02-tidemark-gnome.png)
 
 ## Mobile and tablet
 
-- **Birdsong** — bird identification: [iPhone](mobile-01-birdsong-ios.png) · [Android](mobile-01-birdsong-android.png) · [iPad](mobile-01-birdsong-ipados.png) · [Android tablet](mobile-01-birdsong-android-tablet.png)
-- **Coulomb** — EV charging: [iPhone](mobile-02-coulomb-ios.png) · [Android](mobile-02-coulomb-android.png) · [iPad](mobile-02-coulomb-ipados.png) · [Android tablet](mobile-02-coulomb-android-tablet.png)
-- **Coulomb, stop charging**: [iPhone](mobile-02-coulomb-ios-stop.png) · [Android](mobile-02-coulomb-android-stop.png)
-- **Toolshed** — tool library: [iPhone](mobile-03-toolshed-ios.png) · [Android](mobile-03-toolshed-android.png) · [iPad](mobile-03-toolshed-ipados.png) · [Android tablet](mobile-03-toolshed-android-tablet.png)
+- **Belay** — climbing session log, dark: [iPhone](mobile-01-belay-ios.png) · [Android](mobile-01-belay-android.png) · [iPad](mobile-01-belay-ipados.png) · [Android tablet](mobile-01-belay-android-tablet.png)
+- **Larder** — community fridge pickups: [iPhone](mobile-02-larder-ios.png) · [Android](mobile-02-larder-android.png) · [iPad](mobile-02-larder-ipados.png) · [Android tablet](mobile-02-larder-android-tablet.png)

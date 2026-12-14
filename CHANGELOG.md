@@ -22,6 +22,7 @@ The screen is the truth: checks judge what the rendered screen shows, after the 
 - User store: final results only, never raw data; an `index.md` in every subfolder.
 - Library, `sketch`, `tune`, `review`, `verify`, gate, handoff and the router name the component sheet: where it is written, when it changes, how it is checked (no stack count and no `multiple-primary` on the sheet).
 - `components.md`: per-component rows for link, accordion, popover, breadcrumb, pagination, slider, file upload, alert, badge, card and steps, which the web flow used but had no rules for.
+- Demos: seven new products replace the nine old ones (Hivecount, Platen Press, Gazetteer on web; Warpline and Tidemark on macOS, Windows and GNOME; Belay and Larder on iPhone, Android, iPad and Android tablet). New `gallery.png` and screenshots, each rendered and checked on screen; unused `assets/demo/thumbs/` removed. Old demos stay in git history.
 
 ## 3.1.1 — rule conflicts resolved
 
