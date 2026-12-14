@@ -16,7 +16,7 @@ An agent skill for designing web, mobile, desktop, and email interfaces. Get a p
   <br><sub>Web · Desktop · Mobile · Tablet</sub>
 </p>
 
-[View detailed screenshots](assets/demo/README.md) · [Download HTML demos and resources](https://github.com/jonaskahn/design-engine/releases/download/3.1.1/demos.zip)
+[View detailed screenshots](assets/demo/README.md) · [Download HTML demos and resources](https://github.com/user-attachments/files/36332488/demos.zip)
 
 ## Install
 

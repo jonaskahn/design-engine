@@ -1,6 +1,6 @@
 # Demo screenshots
 
-[Back to Design Engine](../../README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/jonaskahn/design-engine/releases/download/3.1.1/demos.zip)
+[Back to Design Engine](../../README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/user-attachments/files/36332488/demos.zip)
 
 Seven fictional products, with full-size screenshots for every platform. Select a link to inspect the original render.
 
