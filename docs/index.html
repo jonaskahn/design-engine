@@ -78,7 +78,7 @@
     <tr><td><code>--list-agents</code></td><td>Show supported ids and paths</td></tr>
   </tbody>
 </table></div>
-<div class="callout warn"><p>Release tags from 3.0.0 on have no <code>v</code> prefix, so <code>--version 3.1.1</code> looks for a tag that does not exist. Use <code>--tag 3.1.1</code> to pin one of those releases.</p></div>
+<div class="callout warn"><p>Releases 3.0.0 through 3.1.1 have no <code>v</code> prefix; use an exact tag such as <code>--tag 3.1.1</code> for those releases. Starting with v3.1.2, tags include the prefix and <code>--version</code> works as documented.</p></div>
 <p>Example, piping the installer with options:</p>
 <div class="codebox"><pre class="code">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --agent claude-code,cursor --project -y</pre></div>
 
@@ -145,7 +145,7 @@ Build it in SvelteKit.</pre></div>
 </div>
 <footer class="foot">
   <div class="wrap">
-    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <p>Design Engine 3.1.2 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
     <ul>
       <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
