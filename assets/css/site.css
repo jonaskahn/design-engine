@@ -173,17 +173,31 @@ code, kbd, pre { font-family: var(--mono); font-size: 0.875em; letter-spacing: 0
 .icon-btn:hover { background: var(--fill); }
 .menu-btn { display: none; margin-left: auto; }
 
-.theme-control select {
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
+.theme-control {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-sm);
-  background: var(--fill);
   color: var(--label);
-  font: inherit;
-  font-size: 0.875rem;
+}
+.theme-control:hover { background: var(--fill); }
+.theme-control:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.theme-control select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
+.theme-control [data-theme-icon] { display: none; }
+.theme-control[data-preference="auto"] [data-theme-icon="auto"],
+.theme-control[data-preference="light"] [data-theme-icon="light"],
+.theme-control[data-preference="dark"] [data-theme-icon="dark"] { display: inline; }
+.github-link { flex-shrink: 0; }
 
 @media (max-width: 760px) {
   .menu-btn { display: inline-grid; }
