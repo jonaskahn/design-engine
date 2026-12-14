@@ -10,6 +10,9 @@ The screen is the truth: checks judge what the rendered screen shows, after the 
 - Probe kit `scripts/probe/`: in-page collector, runner (devices × themes × states with Playwright, or `--records`), seven checks (inset and balance, fit, target, contrast, consistency, floating, cascade), summary only (raw records deleted). Exit 3 and **Not checked on screen** when nothing renders. Template `templates/probe-spec.md`; per-app probes live in `.design-engine/probes/`.
 - `design/ios.md` and `design/android.md`: a `json metrics` block for the probe, with `unconfirmed` fields. iOS button padding and height are not in Apple's text: padding is *(secondary)*, height ◌, both reported Soft until checked in the UI Kit or Simulator (Open items).
 - Evals: four scanner cases (`evals/scanner/cascade/`) and a probe suite (`evals/probe/`). Existing counts unchanged.
+- Component sheet (`apps/web/component-sheet.md`, template `templates/component-sheet.md`): once a web look is locked, one page `previews/components.html` shows every standard part in that look, each with its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. Also called a kitchen sink or UI style sheet; "pinboard" was not used because it means a mood board, made before the look exists. Built at pilot confirmation, kept in step by `tune`, read first by `review`. A catalog of 98 parts: 35 core on every sheet, surface packs that become core on application, commerce, content, marketing, AI chat and personal, and 10 left out with a reason (tour, speed dial, dock, knob, swap, signature pad, mockup, QR code, watermark, virtual scroller).
+- `scripts/sheet-check.mjs`: catalog coverage, Components index coverage, states per part, the token block against DESIGN.md (light and dark), and forced states that share one selector with the real state. `--print-tokens` writes the token block from DESIGN.md. Exit 1 on a Hard finding.
+- Evals: `evals/sheet/` with a sample sheet in step with its DESIGN.md (Gravity, a brewery tracker) and the same sheet after drift; prompt 44 and a component sheet score row.
 
 **Changed**
 - Gate: a probe step and a `probe` field in the score line; with no browser the report says **Not checked on screen** and never "passes" (replaces the old no-browser line).
@@ -17,6 +20,8 @@ The screen is the truth: checks judge what the rendered screen shows, after the 
 - `tune`: fix the base layer first, override budget, one-line reason per kept override. `review`: probe step and base-layer findings first.
 - `comfort.md`, `components.md`: padding, fit and inset judged on the rendered value.
 - User store: final results only, never raw data; an `index.md` in every subfolder.
+- Library, `sketch`, `tune`, `review`, `verify`, gate, handoff and the router name the component sheet: where it is written, when it changes, how it is checked (no stack count and no `multiple-primary` on the sheet).
+- `components.md`: per-component rows for link, accordion, popover, breadcrumb, pagination, slider, file upload, alert, badge, card and steps, which the web flow used but had no rules for.
 
 ## 3.1.1 — rule conflicts resolved
 

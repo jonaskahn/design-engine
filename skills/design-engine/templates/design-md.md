@@ -139,6 +139,8 @@ Details: inline
 | button | [components/button.md](docs/designs/components/button.md) | <path> | <designed / built / verified> |
 | toast | — | <path> | code only |
 
+Sheet: [previews/components.html](docs/designs/previews/components.html) · synced <date> (web; `apps/web/component-sheet.md`)
+
 <shared conventions across components, in a few lines>
 
 ## Motion

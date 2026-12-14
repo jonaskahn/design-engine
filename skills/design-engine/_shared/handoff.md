@@ -56,7 +56,7 @@ Target tool:
 
 - Always present: one fenced `markdown` block per `templates/design-md.md`, with its indexes. Emitted even when the file is also written to disk. It never ends the turn; Build Notes follow.
 - Save location: where DESIGN.md was found, else the repo root. When the library is written (`_shared/library/library.md` → Write), write the file yourself. The write never replaces the block.
-- Then a **Library** list: each file written, updated, or left `planned` / `code only`, one line each with status. Don't paste written library files. Paste them only when they couldn't be written and the user asked.
+- Then a **Library** list: each file written, updated, or left `planned` / `code only`, one line each with status. A web library names its component sheet on its own line with the sheet's score line (`apps/web/component-sheet.md` → Checks). Don't paste written library files. Paste them only when they couldn't be written and the user asked.
 
 ## 4. Build Notes
 

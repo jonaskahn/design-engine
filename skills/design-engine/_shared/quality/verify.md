@@ -92,6 +92,7 @@ With a library:
 - indexes match files on disk (a row without a file only as `planned` or `code only`; no file without a row);
 - no library file holds a raw token value missing from DESIGN.md or differing from it (search for hex, px and font names, compare with the front matter);
 - each screen's Components table matches what the code renders; each component's `Used in` lists the screen;
+- web: the component sheet is in step: `node <skill-dir>/scripts/sheet-check.mjs <library>/previews/components.html --design DESIGN.md --surface <surface>` shows no Hard finding (`apps/web/component-sheet.md` → Keep in step);
 - pilot leftovers resolved: `settings.status` is no longer `draft`; each preview of a confirmed screen is listed as `preview:` in its screen file. Delete screen previews only when the user asks; direction and palette previews go after the pick unless kept (`_shared/direction/direction.md`).
 
 ## Probe

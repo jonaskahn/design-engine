@@ -65,6 +65,7 @@ Ask only what the existing design can't answer: a component type with no precede
 - **Baseline**, before any edit: capture the containing screen and every screen under the touched components' `Used in`, at the widths and themes of `_shared/quality/verify.md` → Visual. Web: measure their regions too (`_shared/quality/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
 - Update the library (`_shared/library/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
+- Component sheet, when the library has one (`apps/web/component-sheet.md` → Keep in step): the sections of the components touched; `tune · color`, `tune · density`, `tune · icons` and any token change re-render the whole sheet. Run `scripts/sheet-check.mjs` on it.
 - Verify: `_shared/craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `_shared/quality/verify.md` on the containing screen, the gate's scan on the changed files, the probe on the touched parts and their states, and the review agents the change triggers (`_shared/quality/review-agents.md` → When). Compare with the Baseline (`_shared/quality/verify.md` → Layout drift): nothing outside the boundary moved.
 
 ## Breaking on purpose

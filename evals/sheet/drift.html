@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity component sheet</title>
+<meta name="claude:search" content="Component sheet for Gravity, a fermentation tracker for craft breweries: every standard web component in the locked copper and steel look, with hover, focus, pressed, disabled, error, loading and empty states in light and dark. Sample for the design-engine skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+/* tokens:begin — generated from DESIGN.md confirmed 2026-12-14; never edit by hand */
+:root {
+  color-scheme: light dark;
+  --color-surface: light-dark(#F6F4F1, #15171A);
+  --color-surface-raised: light-dark(#FFFFFF, #1E2125);
+  --color-surface-sunken: light-dark(#ECE8E2, #0F1113);
+  --color-on-surface: light-dark(#1C1F23, #E9E6E1);
+  --color-on-surface-variant: light-dark(#5A6068, #A3A9B0);
+  --color-outline: light-dark(#D8D2C9, #30353B);
+  --color-field-border: light-dark(#7D838B, #7A8088);
+  --color-primary: light-dark(#A4501C, #E08A52);
+  --color-on-primary: light-dark(#FFFFFF, #1A0F08);
+  --color-primary-hover: light-dark(#8C4215, #EC9A64);
+  --color-primary-pressed: light-dark(#74360F, #F3AC7C);
+  --color-primary-container: light-dark(#F6E3D5, #3A2416);
+  --color-on-primary-container: light-dark(#5A2A0B, #F6D7C2);
+  --color-success: light-dark(#2F6B2A, #7FBF6E);
+  --color-success-container: light-dark(#E1EFDC, #1C2E19);
+  --color-warning: light-dark(#8A5A00, #E2B34B);
+  --color-warning-container: light-dark(#F8ECCF, #33280F);
+  --color-error: light-dark(#B3123A, #FF8098);
+  --color-error-container: light-dark(#FBE0E6, #3A1019);
+  --color-info: light-dark(#255E8C, #7DB4E0);
+  --color-info-container: light-dark(#DFEBF5, #13263A);
+  --color-focus: light-dark(#1E5FAD, #8DB8F0);
+  --color-scrim: #0B0D10;
+  --type-display-family: Barlow Condensed, Arial Narrow, sans-serif;
+  --type-display-size: 32px;
+  --type-display-weight: 600;
+  --type-display-leading: 1.1;
+  --type-display-tracking: 0;
+  --type-title-family: Barlow Condensed, Arial Narrow, sans-serif;
+  --type-title-size: 22px;
+  --type-title-weight: 600;
+  --type-title-leading: 1.2;
+  --type-heading-family: Barlow, Arial, sans-serif;
+  --type-heading-size: 17px;
+  --type-heading-weight: 600;
+  --type-heading-leading: 1.3;
+  --type-body-family: Barlow, Arial, sans-serif;
+  --type-body-size: 16px;
+  --type-body-weight: 400;
+  --type-body-leading: 1.5;
+  --type-label-family: Barlow, Arial, sans-serif;
+  --type-label-size: 15px;
+  --type-label-weight: 500;
+  --type-label-leading: 1.3;
+  --type-caption-family: Barlow, Arial, sans-serif;
+  --type-caption-size: 14px;
+  --type-caption-weight: 400;
+  --type-caption-leading: 1.4;
+  --type-data-family: Barlow, Arial, sans-serif;
+  --type-data-size: 16px;
+  --type-data-weight: 500;
+  --type-data-leading: 1.3;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --color-brand: #C2410C;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+/* tokens:end */
+
+
+/* ---- Gravity product stylesheet (the sheet uses it whole, never edited for the sheet) ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--color-surface); color: var(--color-on-surface); }
+body { margin: 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-leading); font-weight: var(--type-body-weight); }
+h1, h2, h3, h4 { margin: 0; }
+p { margin: 0; }
+:where(button, input, select, textarea) { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.icon { inline-size: 20px; block-size: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sm { inline-size: 16px; block-size: 16px; }
+.icon-lg { inline-size: 24px; block-size: 24px; }
+.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* focus: one ring for everything */
+:is(a, button, input, select, textarea, summary, [tabindex]):is(:focus-visible, [data-force~=focus]) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* skip link */
+.skip-link { position: absolute; inset-inline-start: var(--space-lg); inset-block-start: var(--space-sm); padding: var(--space-sm) var(--space-lg); background: var(--color-surface-raised); color: var(--color-on-surface); border-radius: var(--radius-md); font-weight: 500; transform: translateY(-200%); z-index: 20; }
+.skip-link:is(:focus-visible, [data-force~=focus]) { transform: none; }
+.skip-link.static { position: static; transform: none; display: inline-block; border: 1px solid var(--color-outline); }
+
+/* button */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); min-block-size: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-md); border: 1px solid transparent; font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-leading); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+.btn-primary:is(:hover, [data-force~=hover]) { background: var(--color-primary-hover); }
+.btn-primary:is(:active, [data-force~=pressed]) { background: var(--color-primary-pressed); }
+.btn-secondary { background: var(--color-surface-raised); color: var(--color-on-surface); border-color: var(--color-field-border); }
+.btn-secondary:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); }
+.btn-secondary:is(:active, [data-force~=pressed]) { background: var(--color-outline); }
+.btn-tertiary { background: transparent; color: var(--color-primary); padding-inline: var(--space-md); }
+.btn-tertiary:is(:hover, [data-force~=hover]) { background: var(--color-primary-container); color: var(--color-on-primary-container); }
+.btn-tertiary:is(:active, [data-force~=pressed]) { background: var(--color-primary-container); }
+.btn-danger { background: var(--color-error); color: var(--color-surface-raised); }
+.btn-danger:is(:hover, [data-force~=hover]) { filter: brightness(0.92); }
+.btn-danger:is(:active, [data-force~=pressed]) { filter: brightness(0.84); }
+.btn-sm { min-block-size: 36px; padding-inline: var(--space-md); font-size: var(--type-caption-size); position: relative; }
+.btn-sm::after { content: ""; position: absolute; inset: -4px 0; }
+.btn:disabled, .btn[aria-disabled=true] { background: var(--color-surface-sunken); color: var(--color-on-surface-variant); border-color: var(--color-outline); cursor: not-allowed; filter: none; }
+.btn[aria-busy=true] { cursor: progress; }
+
+/* icon button: 44 hit area, 20 glyph */
+.icon-btn { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; padding: var(--space-md); border-radius: var(--radius-md); border: 1px solid transparent; background: transparent; color: var(--color-on-surface-variant); cursor: pointer; }
+.icon-btn:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); color: var(--color-on-surface); }
+.icon-btn:is(:active, [aria-pressed=true], [data-force~=pressed]) { background: var(--color-primary-container); color: var(--color-on-primary-container); }
+.icon-btn:disabled { color: var(--color-outline); background: transparent; cursor: not-allowed; }
+
+/* link */
+.link { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link:is(:hover, [data-force~=hover]) { text-decoration-thickness: 2px; color: var(--color-primary-hover); }
+.link:is(:visited, [data-force~=visited]) { color: var(--color-on-primary-container); }
+.link-standalone { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 500; text-decoration: none; }
+.link-standalone:is(:hover, [data-force~=hover]) { text-decoration: underline; }
+
+/* fields */
+.field { display: grid; gap: var(--space-xs); inline-size: 100%; max-inline-size: 320px; }
+.field-label { font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); }
+.field-label .opt { font-weight: 400; color: var(--color-on-surface-variant); }
+.field-help { font-size: var(--type-caption-size); line-height: var(--type-caption-leading); color: var(--color-on-surface-variant); }
+.field-error { display: flex; gap: var(--space-xs); align-items: start; font-size: var(--type-caption-size); line-height: var(--type-caption-leading); color: var(--color-error); }
+.control { display: flex; align-items: center; gap: var(--space-sm); min-block-size: 44px; padding: 0 var(--space-md); background: var(--color-surface-raised); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); }
+.control input, .control select { flex: 1; min-inline-size: 0; border: 0; background: transparent; min-block-size: 42px; outline: none; }
+.control .affix { color: var(--color-on-surface-variant); font-size: var(--type-caption-size); }
+.control:is(:focus-within, [data-force~=focus]) { border-color: var(--color-focus); box-shadow: 0 0 0 1px var(--color-focus); }
+.control[data-invalid] { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+.control[data-disabled] { background: var(--color-surface-sunken); border-color: var(--color-outline); color: var(--color-on-surface-variant); }
+.control[data-readonly] { background: transparent; border-style: dashed; }
+textarea.textarea { display: block; inline-size: 100%; min-block-size: 96px; padding: var(--space-md); background: var(--color-surface-raised); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); resize: vertical; }
+textarea.textarea:is(:focus-visible, [data-force~=focus]) { outline: none; border-color: var(--color-focus); box-shadow: 0 0 0 1px var(--color-focus); }
+textarea.textarea[aria-invalid=true] { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+textarea.textarea:disabled { background: var(--color-surface-sunken); border-color: var(--color-outline); }
+.count { justify-self: end; font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.control select { appearance: none; cursor: pointer; }
+.control .chev { pointer-events: none; color: var(--color-on-surface-variant); }
+
+/* checkbox, radio */
+.choice { display: flex; align-items: center; gap: var(--space-sm); min-block-size: 44px; cursor: pointer; }
+.choice input { appearance: none; margin: 0; inline-size: 20px; block-size: 20px; border: 1.5px solid var(--color-field-border); background: var(--color-surface-raised); display: grid; place-items: center; flex: none; cursor: pointer; }
+.choice input[type=checkbox] { border-radius: var(--radius-sm); }
+.choice input[type=radio] { border-radius: var(--radius-full); }
+.choice input:is(:checked, :indeterminate) { background: var(--color-primary); border-color: var(--color-primary); }
+.choice input[type=checkbox]:checked::after { content: ""; inline-size: 10px; block-size: 5px; border: solid var(--color-on-primary); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+.choice input[type=checkbox]:indeterminate::after { content: ""; inline-size: 10px; block-size: 2px; background: var(--color-on-primary); }
+.choice input[type=radio]:checked { background: var(--color-surface-raised); border-width: 6px; }
+.choice input[aria-invalid=true] { border-color: var(--color-error); }
+.choice:has(input:disabled) { color: var(--color-on-surface-variant); cursor: not-allowed; }
+.choice input:disabled { border-color: var(--color-outline); background: var(--color-surface-sunken); }
+fieldset.group { border: 0; padding: 0; margin: 0; display: grid; gap: 0; }
+fieldset.group legend { padding: 0; margin-block-end: var(--space-xs); font-weight: 500; font-size: var(--type-label-size); }
+
+/* switch */
+.switch { display: flex; align-items: center; gap: var(--space-md); min-block-size: 44px; cursor: pointer; }
+.switch input { appearance: none; margin: 0; inline-size: 40px; block-size: 24px; border-radius: var(--radius-full); background: var(--color-field-border); position: relative; flex: none; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 18px; block-size: 18px; border-radius: var(--radius-full); background: var(--color-surface-raised); transition: translate 120ms ease-out; }
+.switch input:checked { background: var(--color-primary); }
+.switch input:checked::after { translate: 16px 0; }
+.switch input:disabled { background: var(--color-outline); cursor: not-allowed; }
+.switch:has(input:disabled) { color: var(--color-on-surface-variant); }
+.switch .state { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+
+/* form */
+.form { display: grid; gap: var(--space-lg); max-inline-size: 420px; padding: var(--space-xl); background: var(--color-surface-raised); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.form-actions { display: flex; gap: var(--space-sm); justify-content: flex-end; flex-wrap: wrap; }
+.summary { padding: var(--space-md) var(--space-lg); border: 1px solid var(--color-error); border-radius: var(--radius-md); background: var(--color-error-container); }
+.summary h4 { font-size: var(--type-label-size); }
+.summary ul { margin: var(--space-xs) 0 0; padding-inline-start: var(--space-lg); }
+.summary a { color: inherit; }
+.closure { display: grid; gap: var(--space-sm); justify-items: start; }
+
+/* top bar */
+.top-bar { display: flex; align-items: center; gap: var(--space-lg); min-block-size: 56px; padding-inline: var(--space-lg); background: var(--color-surface-raised); }
+.brand { display: flex; align-items: center; gap: var(--space-sm); font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight); color: var(--color-on-surface); text-decoration: none; }
+.brand .mark { inline-size: 28px; block-size: 28px; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-on-primary); display: grid; place-items: center; }
+.top-nav { display: flex; gap: var(--space-xs); }
+.top-nav a { display: flex; align-items: center; min-block-size: 44px; padding-inline: var(--space-md); color: var(--color-on-surface-variant); text-decoration: none; font-weight: 500; border-radius: var(--radius-md); }
+.top-nav a:is(:hover, [data-force~=hover]) { color: var(--color-on-surface); background: var(--color-surface-sunken); }
+.top-nav a[aria-current=page] { color: var(--color-on-primary-container); background: var(--color-primary-container); }
+.top-bar .end { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-xs); }
+.avatar { inline-size: 32px; block-size: 32px; border-radius: var(--radius-full); background: var(--color-info-container); color: var(--color-info); display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 600; }
+
+/* tabs */
+.tabs { display: flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-surface-sunken); border-radius: var(--radius-lg); overflow-x: auto; scrollbar-width: thin; inline-size: fit-content; max-inline-size: 100%; }
+.tab { display: flex; align-items: center; gap: var(--space-xs); min-block-size: 40px; padding: 0 var(--space-md); background: none; border: 1px solid transparent; border-radius: var(--radius-md); color: var(--color-on-surface-variant); font-weight: 500; cursor: pointer; white-space: nowrap; }
+.tab:is(:hover, [data-force~=hover]) { color: var(--color-on-surface); background: color-mix(in srgb, var(--color-surface-raised) 60%, transparent); }
+.tab:is([aria-selected=true], [data-force~=selected]) { color: var(--color-on-surface); background: var(--color-surface-raised); border-color: var(--color-outline); box-shadow: 0 1px 2px rgb(11 13 16 / 0.08); }
+.tab:disabled { color: var(--color-outline); cursor: not-allowed; }
+.tab .n { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+
+/* breadcrumb */
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; font-size: var(--type-caption-size); }
+.crumbs li { display: flex; align-items: center; gap: var(--space-xs); color: var(--color-on-surface-variant); }
+.crumbs a { color: var(--color-on-surface-variant); }
+.crumbs a:is(:hover, [data-force~=hover]) { color: var(--color-on-surface); }
+.crumbs [aria-current=page] { color: var(--color-on-surface); font-weight: 500; }
+
+/* pagination */
+.pager { display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; }
+.pager a, .pager span { display: grid; place-items: center; min-inline-size: 44px; block-size: 44px; padding-inline: var(--space-sm); border-radius: var(--radius-md); color: var(--color-on-surface); text-decoration: none; font-variant-numeric: tabular-nums; }
+.pager a:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); }
+.pager a[aria-current=page] { background: var(--color-primary-container); color: var(--color-on-primary-container); font-weight: 600; }
+.pager [aria-disabled=true] { color: var(--color-outline); }
+.pager .of { min-inline-size: auto; color: var(--color-on-surface-variant); }
+
+/* menu */
+.menu { display: grid; min-inline-size: 220px; padding: var(--space-xs); margin: 0; background: var(--color-surface-raised); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); box-shadow: 0 8px 24px rgb(11 13 16 / 0.14); list-style: none; }
+.menu [role=menuitem] { display: flex; align-items: center; gap: var(--space-sm); inline-size: 100%; min-block-size: 40px; padding: 0 var(--space-md); background: none; border: 0; border-radius: var(--radius-md); text-align: start; cursor: pointer; }
+.menu [role=menuitem]:is(:hover, :focus-visible, [data-force~=focus]) { background: var(--color-surface-sunken); outline: none; }
+.menu [role=menuitem][aria-disabled=true] { color: var(--color-on-surface-variant); cursor: not-allowed; background: none; }
+.menu [role=menuitem].danger { color: var(--color-error); }
+.menu [role=separator] { block-size: 1px; margin: var(--space-xs) 0; background: var(--color-outline); }
+.menu .kbd { margin-inline-start: auto; font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+[popover].menu { position: fixed; inset: auto; margin: 0; }
+
+/* badge */
+.badge { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-full); font-size: var(--type-caption-size); font-weight: 500; line-height: 1.4; background: var(--color-surface-sunken); color: var(--color-on-surface); }
+.badge .icon { inline-size: 14px; block-size: 14px; }
+.badge.info { background: var(--color-info-container); color: var(--color-info); }
+.badge.success { background: var(--color-success-container); color: var(--color-success); }
+.badge.warning { background: var(--color-warning-container); color: var(--color-warning); }
+.badge.error { background: var(--color-error-container); color: var(--color-error); }
+
+/* alert */
+.alert { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-md); align-items: start; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-md); border: 1px solid; max-inline-size: 640px; }
+.alert .body { display: grid; gap: var(--space-2xs); }
+.alert .title { font-weight: 600; }
+.alert .act { display: flex; gap: var(--space-sm); margin-block-start: var(--space-xs); }
+.alert .icon-btn { margin: calc(var(--space-sm) * -1); }
+.alert.info { background: var(--color-info-container); border-color: color-mix(in srgb, var(--color-info) 40%, transparent); }
+.alert.info > .icon { color: var(--color-info); }
+.alert.success { background: var(--color-success-container); border-color: color-mix(in srgb, var(--color-success) 40%, transparent); }
+.alert.success > .icon { color: var(--color-success); }
+.alert.warning { background: var(--color-warning-container); border-color: color-mix(in srgb, var(--color-warning) 40%, transparent); }
+.alert.warning > .icon { color: var(--color-warning); }
+.alert.error { background: var(--color-error-container); border-color: color-mix(in srgb, var(--color-error) 40%, transparent); }
+.alert.error > .icon { color: var(--color-error); }
+
+/* toast */
+.toast { display: flex; align-items: center; gap: var(--space-md); min-inline-size: 280px; max-inline-size: 420px; padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg); background: var(--color-on-surface); color: var(--color-surface); border-radius: var(--radius-md); box-shadow: 0 8px 24px rgb(11 13 16 / 0.2); }
+.toast p { flex: 1; }
+.toast .btn-tertiary { color: var(--color-primary-container); }
+.toast .btn-tertiary:is(:hover, [data-force~=hover]) { background: color-mix(in srgb, var(--color-surface) 14%, transparent); color: var(--color-surface); }
+.toast .icon-btn { color: inherit; }
+.toast-region { position: fixed; inset-block-end: var(--space-xl); inset-inline: 0; display: grid; justify-items: center; pointer-events: none; z-index: 30; }
+.toast-region .toast { pointer-events: auto; }
+
+/* progress, spinner, skeleton */
+.progress { display: grid; gap: var(--space-xs); max-inline-size: 320px; }
+.progress .row { display: flex; justify-content: space-between; font-size: var(--type-caption-size); }
+.bar { block-size: 8px; border-radius: var(--radius-full); background: var(--color-surface-sunken); overflow: hidden; }
+.bar > span { display: block; block-size: 100%; border-radius: inherit; background: var(--color-primary); }
+.bar.indet > span { inline-size: 35%; animation: slide 1.4s ease-in-out infinite; }
+@keyframes slide { from { translate: -100% 0; } to { translate: 290% 0; } }
+.spinner { --ring: 2px; inline-size: 20px; block-size: 20px; border-radius: var(--radius-full); background: conic-gradient(currentColor 0 90deg, color-mix(in srgb, currentColor 25%, transparent) 90deg); mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring))); animation: spin 0.8s linear infinite; flex: none; }
+.spinner.lg { --ring: 3px; inline-size: 32px; block-size: 32px; }
+@keyframes spin { to { rotate: 1turn; } }
+.skel { background: var(--color-surface-sunken); border-radius: var(--radius-sm); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .bar.indet > span, .spinner, .skel { animation-duration: 0s; animation-iteration-count: 1; } }
+
+/* empty state */
+.empty { display: grid; justify-items: center; gap: var(--space-sm); padding: var(--space-2xl) var(--space-xl); text-align: center; border: 1px dashed var(--color-outline); border-radius: var(--radius-lg); max-inline-size: 420px; }
+.empty .icon { inline-size: 32px; block-size: 32px; color: var(--color-on-surface-variant); }
+.empty h4 { font-family: var(--type-heading-family); font-size: var(--type-heading-size); }
+.empty p { color: var(--color-on-surface-variant); max-inline-size: 36ch; }
+
+/* tooltip */
+.tip-wrap { position: relative; display: inline-grid; justify-items: center; }
+.tooltip { padding: var(--space-xs) var(--space-sm); background: var(--color-on-surface); color: var(--color-surface); border-radius: var(--radius-sm); font-size: var(--type-caption-size); white-space: nowrap; }
+.tip-wrap .tooltip { position: absolute; inset-block-end: calc(100% + 6px); visibility: hidden; }
+.tip-wrap:is(:hover, :focus-within, [data-force~=hover]) .tooltip { visibility: visible; }
+
+/* dialog and drawer */
+.scrim-frame { position: relative; padding: var(--space-xl); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--color-scrim) 45%, var(--color-surface)); display: grid; place-items: center; min-block-size: 280px; }
+.dialog, dialog.dialog { inline-size: min(440px, 100%); padding: var(--space-xl); background: var(--color-surface-raised); color: var(--color-on-surface); border: 0; border-radius: var(--radius-lg); box-shadow: 0 16px 48px rgb(11 13 16 / 0.24); display: grid; gap: var(--space-md); }
+dialog.dialog:not([open]) { display: none; }
+dialog.dialog::backdrop { background: rgb(11 13 16 / 0.5); }
+.dialog h4 { font-family: var(--type-heading-family); font-size: var(--type-heading-size); }
+.dialog p { color: var(--color-on-surface-variant); }
+.dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-block-start: var(--space-sm); flex-wrap: wrap; }
+.dialog.sheet { border-end-start-radius: 0; border-end-end-radius: 0; align-self: end; inline-size: 100%; }
+.drawer { inline-size: min(360px, 100%); block-size: 100%; display: grid; grid-template-rows: auto 1fr auto; background: var(--color-surface-raised); box-shadow: -8px 0 24px rgb(11 13 16 / 0.16); }
+.drawer header, .drawer footer { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); }
+.drawer header h4 { flex: 1; font-size: var(--type-heading-size); }
+.drawer footer { background: var(--color-surface-sunken); justify-content: flex-end; }
+.drawer .content { padding: var(--space-lg); display: grid; gap: var(--space-lg); align-content: start; overflow: auto; }
+.drawer-frame { display: flex; justify-content: flex-end; block-size: 420px; border-radius: var(--radius-lg); overflow: hidden; background: color-mix(in srgb, var(--color-scrim) 45%, var(--color-surface)); }
+
+/* card */
+.card { display: grid; gap: var(--space-sm); padding: var(--space-lg); background: var(--color-surface-raised); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); color: inherit; text-decoration: none; inline-size: 260px; max-inline-size: 100%; }
+a.card:is(:hover, [data-force~=hover]) { border-color: var(--color-field-border); box-shadow: 0 4px 12px rgb(11 13 16 / 0.08); }
+.card h4 { font-size: var(--type-heading-size); font-family: var(--type-heading-family); }
+.card .meta { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+
+/* tank card (product) */
+.tank { inline-size: 280px; gap: var(--space-md); }
+.tank .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.tank .id { font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-title-leading); }
+.tank .reading { display: flex; align-items: baseline; gap: var(--space-sm); }
+.tank .reading b { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); font-variant-numeric: tabular-nums; }
+.tank svg.curve { inline-size: 100%; block-size: 40px; stroke: var(--color-primary); fill: none; stroke-width: 1.5; }
+.tank .facts { display: flex; gap: var(--space-lg); font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.tank .facts b { color: var(--color-on-surface); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* list */
+.list { margin: 0; padding: 0; list-style: none; max-inline-size: 520px; background: var(--color-surface-raised); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); }
+.list li + li { border-block-start: 1px solid var(--color-outline); }
+.list .row { display: flex; align-items: center; gap: var(--space-md); min-block-size: 56px; padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg); }
+.list .row:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); }
+.list .row[aria-selected=true] { background: var(--color-primary-container); }
+.list .text { flex: 1; display: grid; }
+.list .sub { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+
+/* accordion */
+.acc { display: grid; gap: var(--space-xs); max-inline-size: 520px; }
+.acc details { border: 1px solid var(--color-outline); border-radius: var(--radius-lg); background: var(--color-surface-raised); }
+.acc summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-block-size: 48px; padding: 0 var(--space-lg); font-weight: 500; cursor: pointer; list-style: none; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary .icon { transition: rotate 150ms ease-out; color: var(--color-on-surface-variant); }
+.acc details:is([open], [data-force~=open]) summary .icon { rotate: 180deg; }
+.acc .panel { padding: 0 var(--space-lg) var(--space-lg); color: var(--color-on-surface-variant); }
+
+/* divider */
+.divider { border: 0; block-size: 1px; background: var(--color-outline); margin: 0; }
+.divider-label { display: flex; align-items: center; gap: var(--space-md); font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.divider-label::before, .divider-label::after { content: ""; flex: 1; block-size: 1px; background: var(--color-outline); }
+
+/* chip */
+.chip { display: inline-flex; align-items: center; gap: var(--space-xs); min-block-size: 36px; padding: 0 var(--space-md); border-radius: var(--radius-full); border: 1px solid var(--color-field-border); background: var(--color-surface-raised); font-size: var(--type-caption-size); font-weight: 500; cursor: pointer; position: relative; }
+.chip::after { content: ""; position: absolute; inset: -4px 0; }
+.chip:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); }
+.chip:is([aria-pressed=true], [data-force~=selected]) { background: var(--color-primary-container); border-color: var(--color-primary); color: var(--color-on-primary-container); }
+.chip[data-force~=hover] { background: var(--color-surface-sunken); }
+.chip:disabled { color: var(--color-on-surface-variant); border-color: var(--color-outline); cursor: not-allowed; }
+.chip.input { padding-inline-end: var(--space-2xs); cursor: default; }
+.chip .x { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--radius-full); border: 0; background: none; color: inherit; cursor: pointer; }
+.chip .x:hover { background: var(--color-outline); }
+
+/* combobox */
+.combo { position: relative; max-inline-size: 320px; }
+.listbox { margin: var(--space-xs) 0 0; padding: var(--space-xs); list-style: none; background: var(--color-surface-raised); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); box-shadow: 0 8px 24px rgb(11 13 16 / 0.14); }
+.listbox [role=option] { display: flex; justify-content: space-between; gap: var(--space-sm); align-items: center; min-block-size: 40px; padding: 0 var(--space-md); border-radius: var(--radius-md); cursor: pointer; }
+.listbox [role=option]:is([aria-selected=true], [data-force~=selected]) { background: var(--color-surface-sunken); }
+.listbox mark { background: none; color: inherit; font-weight: 600; }
+.listbox .none { padding: var(--space-md); color: var(--color-on-surface-variant); font-size: var(--type-caption-size); }
+
+/* sidebar */
+.app-frame { display: grid; grid-template-columns: auto 1fr; min-block-size: 360px; border: 1px solid var(--color-outline); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+.sidebar { inline-size: 232px; padding: var(--space-md) var(--space-sm); background: var(--color-surface-raised); display: grid; align-content: start; gap: var(--space-2xs); }
+.sidebar .section { padding: var(--space-md) var(--space-md) var(--space-xs); font-size: var(--type-caption-size); color: var(--color-on-surface-variant); font-weight: 500; }
+.sidebar a { display: flex; align-items: center; gap: var(--space-md); min-block-size: 40px; padding: 0 var(--space-md); border-radius: var(--radius-md); color: var(--color-on-surface-variant); text-decoration: none; font-weight: 500; }
+.sidebar a:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); color: var(--color-on-surface); }
+.sidebar a[aria-current=page] { background: var(--color-primary-container); color: var(--color-on-primary-container); }
+.sidebar a .n { margin-inline-start: auto; font-size: var(--type-caption-size); font-variant-numeric: tabular-nums; }
+.sidebar.collapsed { inline-size: 64px; }
+.sidebar.collapsed a { justify-content: center; padding: 0; }
+.sidebar.collapsed .label, .sidebar.collapsed .section, .sidebar.collapsed .n { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* command palette */
+.palette { inline-size: min(560px, 100%); background: var(--color-surface-raised); border-radius: var(--radius-lg); box-shadow: 0 16px 48px rgb(11 13 16 / 0.24); overflow: hidden; }
+.palette .q { display: flex; align-items: center; gap: var(--space-sm); padding: 0 var(--space-lg); min-block-size: 52px; background: var(--color-surface-sunken); }
+.palette .q input { flex: 1; border: 0; background: none; min-block-size: 50px; outline: none; font-size: var(--type-body-size); }
+.palette .grp { padding: var(--space-sm) var(--space-lg) var(--space-2xs); font-size: var(--type-caption-size); color: var(--color-on-surface-variant); font-weight: 500; }
+.palette ul { list-style: none; margin: 0; padding: 0 var(--space-xs) var(--space-xs); }
+.palette li { display: flex; align-items: center; gap: var(--space-md); min-block-size: 40px; padding: 0 var(--space-md); border-radius: var(--radius-md); }
+.palette li[aria-selected=true] { background: var(--color-surface-sunken); }
+.palette kbd, .kbd-key { font-family: inherit; font-size: var(--type-caption-size); padding: 0 var(--space-xs); border: 1px solid var(--color-field-border); border-radius: var(--radius-sm); color: var(--color-on-surface-variant); background: var(--color-surface-raised); }
+.palette li kbd { margin-inline-start: auto; }
+
+/* toolbar */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; }
+.toolbar .grow { flex: 1; }
+.toolbar .control { min-inline-size: 220px; }
+.applied { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.seg { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); background: var(--color-surface-sunken); border-radius: var(--radius-md); }
+.seg button { display: grid; place-items: center; inline-size: 44px; block-size: 40px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-on-surface-variant); cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--color-surface-raised); color: var(--color-on-surface); box-shadow: 0 1px 2px rgb(11 13 16 / 0.1); }
+
+/* table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--color-outline); border-radius: var(--radius-lg); background: var(--color-surface-raised); }
+table.data { inline-size: 100%; border-collapse: collapse; font-size: var(--type-body-size); }
+table.data th { text-align: start; font-size: var(--type-caption-size); font-weight: 500; color: var(--color-on-surface-variant); padding: 0 var(--space-md); block-size: 44px; border-block-end: 1px solid var(--color-outline); white-space: nowrap; }
+table.data th button { display: inline-flex; align-items: center; gap: var(--space-xs); min-block-size: 40px; padding: 0; border: 0; background: none; color: inherit; font-weight: inherit; cursor: pointer; }
+table.data th[aria-sort] { color: var(--color-on-surface); }
+table.data td { padding: 0 var(--space-md); block-size: 52px; border-block-end: 1px solid var(--color-outline); }
+table.data tr:last-child td { border-block-end: 0; }
+table.data td.n, table.data th.n { text-align: end; font-variant-numeric: tabular-nums; }
+table.data tbody tr:is(:hover, [data-force~=hover]) { background: var(--color-surface-sunken); }
+table.data tbody tr[aria-selected=true] { background: var(--color-primary-container); }
+table.data .check { inline-size: 44px; }
+table.data .choice { min-block-size: 40px; }
+.bulk { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-lg); background: var(--color-on-surface); color: var(--color-surface); border-radius: var(--radius-md); margin-block-end: var(--space-sm); }
+.bulk p { flex: 1; }
+.bulk .btn-tertiary { color: var(--color-primary-container); }
+.table-state { padding: var(--space-xl); }
+.cards { display: grid; gap: var(--space-sm); }
+.cards .card { inline-size: auto; }
+
+/* description list */
+.dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-sm) var(--space-xl); margin: 0; max-inline-size: 420px; }
+.dl dt { color: var(--color-on-surface-variant); }
+.dl dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* stat */
+.stat { display: grid; gap: var(--space-2xs); padding: var(--space-lg); background: var(--color-surface-raised); border: 1px solid var(--color-outline); border-radius: var(--radius-lg); min-inline-size: 200px; }
+.stat .label { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.stat .value { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); font-variant-numeric: tabular-nums; }
+.stat .period { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+
+/* search */
+.search .control { padding-inline-end: var(--space-2xs); }
+.search .result { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+
+@media (pointer: coarse) {
+  .menu [role=menuitem], .listbox [role=option], .sidebar a, .palette li { min-block-size: 44px; }
+}
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .form { padding: var(--space-lg); }
+}
+</style>
+<style>
+/* sheet frame only: .sheet-* classes */
+.sheet-head { position: sticky; inset-block-start: 0; z-index: 10; display: grid; gap: var(--space-sm); padding: var(--space-lg) var(--space-xl); background: var(--color-surface-raised); box-shadow: 0 2px 12px rgb(11 13 16 / 0.06); }
+.sheet-head .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); justify-content: space-between; }
+.sheet-head h1 { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); }
+.sheet-meta { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.sheet-theme { display: flex; gap: var(--space-2xs); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); padding: var(--space-2xs); margin: 0; }
+.sheet-theme legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.sheet-theme label { display: grid; place-items: center; min-block-size: 36px; padding: 0 var(--space-md); border-radius: var(--radius-sm); font-size: var(--type-caption-size); font-weight: 500; cursor: pointer; }
+.sheet-theme input { position: absolute; opacity: 0; }
+.sheet-theme label:has(input:checked) { background: var(--color-primary-container); color: var(--color-on-primary-container); }
+.sheet-theme label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.sheet-nav { display: flex; gap: var(--space-2xs); overflow-x: auto; margin-inline: calc(var(--space-sm) * -1); }
+.sheet-nav a { display: grid; place-items: center; min-block-size: 36px; padding: 0 var(--space-sm); color: var(--color-on-surface-variant); font-size: var(--type-caption-size); font-weight: 500; text-decoration: none; border-radius: var(--radius-sm); white-space: nowrap; }
+.sheet-nav a:hover { color: var(--color-on-surface); background: var(--color-surface-sunken); }
+main.sheet { max-inline-size: 1280px; margin-inline: auto; padding: 0 var(--space-xl) var(--space-3xl); }
+.sheet-group { padding-block: var(--space-2xl) var(--space-lg); scroll-margin-top: 140px; }
+.sheet-group > h2 { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); }
+.sheet-component { display: grid; gap: var(--space-md); margin-block-start: var(--space-lg); padding: var(--space-xl); background: color-mix(in srgb, var(--color-surface-raised) 55%, var(--color-surface)); border-radius: var(--radius-lg); scroll-margin-top: 140px; }
+.sheet-component > h3 { font-family: var(--type-heading-family); font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); }
+.sheet-component > p { color: var(--color-on-surface-variant); max-inline-size: 72ch; font-size: var(--type-caption-size); }
+.sheet-states { display: flex; flex-wrap: wrap; gap: var(--space-xl) var(--space-xl); align-items: start; }
+.sheet-state { display: grid; gap: var(--space-sm); justify-items: start; align-content: start; }
+.sheet-state.wide { flex-basis: 100%; justify-items: stretch; }
+.sheet-label { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); font-family: var(--type-caption-family); }
+.sheet-phone { inline-size: 360px; max-inline-size: 100%; border: 1px solid var(--color-field-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-sm); inline-size: 100%; }
+.swatch { display: grid; grid-template-rows: 56px auto; border: 1px solid var(--color-outline); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-raised); }
+.swatch .chip-color { display: grid; place-items: center; font-size: var(--type-caption-size); font-weight: 600; }
+.swatch .info { padding: var(--space-xs) var(--space-sm); font-size: 13px; line-height: 1.35; }
+.swatch code { color: var(--color-on-surface-variant); font-size: 12px; }
+.ramp { display: grid; gap: var(--space-md); inline-size: 100%; }
+.ramp .r { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-lg); align-items: baseline; }
+.ramp code, .scale code { font-size: 13px; color: var(--color-on-surface-variant); }
+.scale { display: grid; gap: var(--space-xs); }
+.scale .s { display: grid; grid-template-columns: 72px auto; align-items: center; gap: var(--space-md); }
+.scale .s span.bar-s { block-size: 12px; background: var(--color-primary); border-radius: 2px; }
+.radii { display: flex; gap: var(--space-lg); flex-wrap: wrap; }
+.radii div { display: grid; gap: var(--space-xs); justify-items: center; }
+.radii span.box { inline-size: 64px; block-size: 48px; border: 1.5px solid var(--color-field-border); background: var(--color-surface-raised); }
+.icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-sm); inline-size: 100%; }
+.icons-grid figure { margin: 0; display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-md) var(--space-xs); border: 1px solid var(--color-outline); border-radius: var(--radius-md); background: var(--color-surface-raised); font-size: 12px; color: var(--color-on-surface-variant); }
+.ring-row { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+.ring-row > div { padding: var(--space-lg); border-radius: var(--radius-md); }
+.left-out { columns: 2 280px; padding-inline-start: var(--space-lg); color: var(--color-on-surface-variant); }
+.left-out li { margin-block-end: var(--space-xs); break-inside: avoid; }
+.left-out b { color: var(--color-on-surface); font-weight: 500; }
+@media (max-width: 640px) {
+  .sheet-head { padding: var(--space-md) var(--space-lg); position: static; }
+  main.sheet { padding-inline: var(--space-lg); }
+  .ramp .r { grid-template-columns: 1fr; gap: var(--space-2xs); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.2v.2"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.7L16 9.5"/></symbol>
+  <symbol id="i-tank" viewBox="0 0 24 24"><path d="M7 3.5h10v10.5l-5 5.5-5-5.5z"/><path d="M7 8.5h10M12 20v1.5M9 21.5h6"/></symbol>
+  <symbol id="i-hydro" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M10 3h4"/><ellipse cx="12" cy="16.5" rx="3" ry="4.5"/><path d="M10.5 6h1.5M10.5 9h1.5"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 014 0v9.5a3.5 3.5 0 11-4 0z"/><path d="M12 9v7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M4.5 15.5L8 19l3.5-3.5M16 19V5M12.5 8.5L16 5l3.5 3.5"/></symbol>
+  <symbol id="i-sort-down" viewBox="0 0 24 24"><path d="M12 5v14M7.5 14.5L12 19l4.5-4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0111 0v5.5l1.5 1.5H5z"/><path d="M10 20.5h4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 010 10h-2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5M7.5 9L12 4.5 16.5 9M5 15v4.5h14V15"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l1-4L15.5 5.5l3 3L9 18z"/><path d="M13.5 7.5l3 3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V5.5a1 1 0 00-1-1h-9a1 1 0 00-1 1v9a1 1 0 001 1h3"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5L11 13M17 14v5.5H4.5V7H10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1"/><rect x="13.5" y="4.5" width="6" height="6" rx="1"/><rect x="4.5" y="13.5" width="6" height="6" rx="1"/><rect x="13.5" y="13.5" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6 15l4-5 3.5 3L19 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A1.5 1.5 0 016.5 4H19v14H6.5A1.5 1.5 0 005 19.5z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2L18 18M6 18l1.8-1.8M16.2 7.8L18 6"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5V9L5 19a1 1 0 00.9 1.5h12.2A1 1 0 0019 19l-5.5-10V3.5"/><path d="M7.5 15h9"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to the components</a>
+<header class="sheet-head">
+  <div class="top">
+    <div>
+      <h1>Gravity components</h1>
+      <p class="sheet-meta">Built 2026-12-14 · density regular · market global · icons Gravity line, balanced · surface application</p>
+    </div>
+    <fieldset class="sheet-theme">
+      <legend>Theme</legend>
+      <label><input type="radio" name="theme" value="system" checked>System</label>
+      <label><input type="radio" name="theme" value="light">Light</label>
+      <label><input type="radio" name="theme" value="dark">Dark</label>
+    </fieldset>
+  </div>
+  <nav class="sheet-nav" aria-label="Groups">
+    <a href="#foundations">Foundations</a><a href="#actions">Actions</a><a href="#inputs">Inputs</a><a href="#navigation">Navigation</a><a href="#feedback">Feedback</a><a href="#overlays">Overlays</a><a href="#layout">Layout</a><a href="#data">Data</a><a href="#left-out">Not on this sheet</a>
+  </nav>
+</header>
+
+<main class="sheet" id="main">
+
+<!-- ================= FOUNDATIONS ================= -->
+<section class="sheet-group" id="foundations" aria-labelledby="g-foundations">
+  <h2 id="g-foundations">Foundations</h2>
+
+  <section class="sheet-component" data-component="color" aria-labelledby="c-color">
+    <h3 id="c-color">Color</h3>
+    <p>Copper is the one accent and marks the main action. Crimson is the error color and stays far from copper. Each swatch shows the text that sits on it and the contrast ratio for this theme.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default">
+        <div class="swatches">
+          <div class="swatch"><div class="chip-color" style="background:var(--color-primary);color:var(--color-on-primary)">Aa</div><div class="info">primary<br><code>on-primary · 5.6 / 7.1</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-primary-container);color:var(--color-on-primary-container)">Aa</div><div class="info">primary-container<br><code>9.5 / 8.9</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-surface);color:var(--color-on-surface)">Aa</div><div class="info">surface<br><code>on-surface · 15.3 / 14.1</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-surface-raised);color:var(--color-on-surface-variant)">Aa</div><div class="info">surface-raised<br><code>on-surface-variant · 6.4 / 6.8</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-surface-sunken);color:var(--color-on-surface)">Aa</div><div class="info">surface-sunken<br><code>on-surface</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-field-border)"></div><div class="info">field-border<br><code>3.5 / 4.5 on surface</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-success-container);color:var(--color-success)">On track</div><div class="info">success<br><code>5.4 / 6.6</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-warning-container);color:var(--color-warning)">Check</div><div class="info">warning<br><code>5.1 / 7.4</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-error-container);color:var(--color-error)">Stuck</div><div class="info">error<br><code>5.5 / 6.9</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-info-container);color:var(--color-info)">Note</div><div class="info">info<br><code>5.7 / 6.9</code></div></div>
+          <div class="swatch"><div class="chip-color" style="background:var(--color-surface);outline:2px solid var(--color-focus);outline-offset:-8px"></div><div class="info">focus<br><code>5.8 / 8.8 on surface</code></div></div>
+        </div>
+        <span class="sheet-label">Light / dark ratios, from the DESIGN.md pairs</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="type" aria-labelledby="c-type">
+    <h3 id="c-type">Type</h3>
+    <p>Barlow for text and numbers, always tabular in data. Barlow Condensed only for titles and big readings.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default">
+        <div class="ramp">
+          <div class="r"><code>display 32/1.1</code><span style="font-family:var(--type-display-family);font-size:var(--type-display-size);font-weight:var(--type-display-weight);line-height:var(--type-display-leading)" class="num">1.012 SG</span></div>
+          <div class="r"><code>title 22/1.2</code><span style="font-family:var(--type-title-family);font-size:var(--type-title-size);font-weight:var(--type-title-weight);line-height:var(--type-title-leading)">FV-03 · Saison 42</span></div>
+          <div class="r"><code>heading 17/1.3</code><span style="font-family:var(--type-heading-family);font-size:var(--type-heading-size);font-weight:var(--type-heading-weight);line-height:var(--type-heading-leading)">Readings this week</span></div>
+          <div class="r"><code>body 16/1.5</code><span>Log a reading after each sample. Gravity, temperature and pH are enough; notes are optional.</span></div>
+          <div class="r"><code>label 15/1.3</code><span style="font-size:var(--type-label-size);font-weight:var(--type-label-weight);line-height:var(--type-label-leading)">Original gravity</span></div>
+          <div class="r"><code>caption 14/1.4</code><span style="font-size:var(--type-caption-size);line-height:var(--type-caption-leading);color:var(--color-on-surface-variant)">Last sample 2 h ago by Mira</span></div>
+          <div class="r"><code>data 16 tabular</code><span class="num" style="font-weight:var(--type-data-weight)">1.048 → 1.021 → 1.012 · 19.5 °C · pH 4.31</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="spacing" aria-labelledby="c-spacing">
+    <h3 id="c-spacing">Spacing, radius and elevation</h3>
+    <p>A 4-based scale. Radius stays small: tools, not toys. Elevation only for things that float above the page.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default">
+        <div class="scale">
+          <div class="s"><code>2xs 2</code><span class="bar-s" style="inline-size:var(--space-2xs)"></span></div>
+          <div class="s"><code>xs 4</code><span class="bar-s" style="inline-size:var(--space-xs)"></span></div>
+          <div class="s"><code>sm 8</code><span class="bar-s" style="inline-size:var(--space-sm)"></span></div>
+          <div class="s"><code>md 12</code><span class="bar-s" style="inline-size:var(--space-md)"></span></div>
+          <div class="s"><code>lg 16</code><span class="bar-s" style="inline-size:var(--space-lg)"></span></div>
+          <div class="s"><code>xl 24</code><span class="bar-s" style="inline-size:var(--space-xl)"></span></div>
+          <div class="s"><code>2xl 32</code><span class="bar-s" style="inline-size:var(--space-2xl)"></span></div>
+          <div class="s"><code>3xl 48</code><span class="bar-s" style="inline-size:var(--space-3xl)"></span></div>
+        </div>
+        <span class="sheet-label">Spacing</span>
+      </div>
+      <div class="sheet-state" data-state="default">
+        <div class="radii">
+          <div><span class="box" style="border-radius:var(--radius-sm)"></span><code>sm 4</code></div>
+          <div><span class="box" style="border-radius:var(--radius-md)"></span><code>md 6</code></div>
+          <div><span class="box" style="border-radius:var(--radius-lg)"></span><code>lg 10</code></div>
+          <div><span class="box" style="border-radius:var(--radius-full);inline-size:48px"></span><code>full</code></div>
+        </div>
+        <span class="sheet-label">Radius</span>
+      </div>
+      <div class="sheet-state" data-state="default">
+        <div class="radii">
+          <div><span class="box" style="border-radius:var(--radius-lg);border-color:var(--color-outline)"></span><code>flat + border</code></div>
+          <div><span class="box" style="border-radius:var(--radius-lg);border:0;box-shadow:0 8px 24px rgb(11 13 16 / 0.14)"></span><code>menu</code></div>
+          <div><span class="box" style="border-radius:var(--radius-lg);border:0;box-shadow:0 16px 48px rgb(11 13 16 / 0.24)"></span><code>dialog</code></div>
+        </div>
+        <span class="sheet-label">Elevation</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="icons" aria-labelledby="c-icons">
+    <h3 id="c-icons">Icons</h3>
+    <p>Gravity line: 24 grid, 1.5 stroke, round ends. Drawn for the product because tank, hydrometer and thermometer look wrong in common sets. 20 px in controls, 16 in badges, 24 in empty states.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default">
+        <div class="icons-grid">
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-tank"/></svg>tank</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-hydro"/></svg>gravity</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-temp"/></svg>temperature</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-flask"/></svg>batch</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-chart"/></svg>curve</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-book"/></svg>recipes</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"/></svg>schedule</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-search"/></svg>search</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-filter"/></svg>filter</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-plus"/></svg>add</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-edit"/></svg>edit</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-trash"/></svg>delete</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-ok"/></svg>success</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-warn"/></svg>warning</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-error"/></svg>error</figure>
+          <figure><svg class="icon icon-lg" aria-hidden="true"><use href="#i-info"/></svg>info</figure>
+        </div>
+        <span class="sheet-label">24 px ramp size; 20 and 16 shown in the components below</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="focus-ring" aria-labelledby="c-focus-ring">
+    <h3 id="c-focus-ring">Focus ring</h3>
+    <p>One ring for every control: 2 px focus blue, 2 px gap. Blue so it never reads as the copper accent.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="focus">
+        <div class="ring-row">
+          <div style="background:var(--color-surface)"><button class="btn btn-secondary" data-force="focus">On surface</button></div>
+          <div style="background:var(--color-surface-raised);border:1px solid var(--color-outline)"><button class="btn btn-primary" data-force="focus">On accent</button></div>
+          <div style="background:var(--color-primary-container)"><a class="link" href="#c-focus-ring" data-force="focus">On a tinted panel</a></div>
+        </div>
+        <span class="sheet-label">Focus, forced on three backgrounds</span>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= ACTIONS ================= -->
+<section class="sheet-group" id="actions" aria-labelledby="g-actions">
+  <h2 id="g-actions">Actions</h2>
+
+  <section class="sheet-component" data-component="button" aria-labelledby="c-button">
+    <h3 id="c-button">Button</h3>
+    <p>Primary for the one main action in a region, labelled by its outcome. Secondary and tertiary for the rest. Destructive only inside a confirmation.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><button class="btn btn-primary">Log reading</button><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="hover"><button class="btn btn-primary" data-force="hover">Log reading</button><span class="sheet-label">Hover</span></div>
+      <div class="sheet-state" data-state="focus"><button class="btn btn-primary" data-force="focus">Log reading</button><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="pressed"><button class="btn btn-primary" data-force="pressed">Log reading</button><span class="sheet-label">Pressed</span></div>
+      <div class="sheet-state" data-state="disabled"><button class="btn btn-primary" disabled>Log reading</button><span class="sheet-label">Disabled: no tank picked</span></div>
+      <div class="sheet-state" data-state="default"><button class="btn btn-primary" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Saving…</button><span class="sheet-label">Pending</span></div>
+    </div>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><button class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Import readings</button><span class="sheet-label">Secondary, icon and label</span></div>
+      <div class="sheet-state" data-state="hover"><button class="btn btn-secondary" data-force="hover">Export CSV</button><span class="sheet-label">Secondary hover</span></div>
+      <div class="sheet-state" data-state="pressed"><button class="btn btn-secondary" data-force="pressed">Export CSV</button><span class="sheet-label">Secondary pressed</span></div>
+      <div class="sheet-state" data-state="default"><button class="btn btn-tertiary">View curve</button><span class="sheet-label">Tertiary</span></div>
+      <div class="sheet-state" data-state="hover"><button class="btn btn-tertiary" data-force="hover">View curve</button><span class="sheet-label">Tertiary hover</span></div>
+      <div class="sheet-state" data-state="default"><button class="btn btn-danger">Delete batch</button><span class="sheet-label">Destructive</span></div>
+      <div class="sheet-state" data-state="default"><button class="btn btn-secondary btn-sm">Add note</button><span class="sheet-label">Small, 36 + 44 hit row</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="icon-button" aria-labelledby="c-icon-button">
+    <h3 id="c-icon-button">Icon button</h3>
+    <p>44 × 44, 20 px glyph, always named. The tooltip repeats the name for mouse users; it is never the only label.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><button class="icon-btn" aria-label="More actions for FV-03"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="hover"><button class="icon-btn" aria-label="Edit reading" data-force="hover"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button><span class="sheet-label">Hover</span></div>
+      <div class="sheet-state" data-state="focus"><button class="icon-btn" aria-label="Copy batch code" data-force="focus"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="pressed"><button class="icon-btn" aria-label="Show alerts" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button><span class="sheet-label">Pressed (toggle on)</span></div>
+      <div class="sheet-state" data-state="disabled"><button class="icon-btn" aria-label="Delete reading" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button><span class="sheet-label">Disabled</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="link" aria-labelledby="c-link">
+    <h3 id="c-link">Link</h3>
+    <p>Underlined in running text. Standalone links are bold and gain the underline on hover.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><p>Gravity is stuck above <a class="link" href="#c-link">the target for Saison 42</a> since Monday.</p><span class="sheet-label">Default, in text</span></div>
+      <div class="sheet-state" data-state="hover"><a class="link" href="#c-link" data-force="hover">Recipe notes</a><span class="sheet-label">Hover</span></div>
+      <div class="sheet-state" data-state="focus"><a class="link" href="#c-link" data-force="focus">Recipe notes</a><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="visited"><a class="link" href="#c-link" data-force="visited">Last week's log</a><span class="sheet-label">Visited</span></div>
+      <div class="sheet-state" data-state="default"><a class="link link-standalone" href="#c-link">All readings <svg class="icon icon-sm" aria-hidden="true"><use href="#i-right"/></svg></a><span class="sheet-label">Standalone</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= INPUTS ================= -->
+<section class="sheet-group" id="inputs" aria-labelledby="g-inputs">
+  <h2 id="g-inputs">Inputs</h2>
+
+  <section class="sheet-component" data-component="text-field" aria-labelledby="c-text-field">
+    <h3 id="c-text-field">Text field</h3>
+    <p>Label above, help below, the unit as a suffix. Errors say what to type, sit under the field and keep the input.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default">
+        <div class="field"><label class="field-label" for="tf1">Gravity</label><div class="control"><input id="tf1" inputmode="decimal" placeholder=""><span class="affix">SG</span></div><span class="field-help">Read at 20 °C, three decimals.</span></div>
+        <span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="focus">
+        <div class="field"><label class="field-label" for="tf2">Gravity</label><div class="control" data-force="focus"><input id="tf2" inputmode="decimal"><span class="affix">SG</span></div><span class="field-help">Read at 20 °C, three decimals.</span></div>
+        <span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="filled">
+        <div class="field"><label class="field-label" for="tf3">Gravity</label><div class="control"><input id="tf3" class="num" value="1.012"><span class="affix">SG</span></div><span class="field-help">Read at 20 °C, three decimals.</span></div>
+        <span class="sheet-label">Filled</span></div>
+      <div class="sheet-state" data-state="error">
+        <div class="field"><label class="field-label" for="tf4">Gravity</label><div class="control" data-invalid><input id="tf4" class="num" value="10.12" aria-invalid="true" aria-describedby="tf4e"><span class="affix">SG</span></div><span class="field-error" id="tf4e"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-error"/></svg>Enter a value between 0.990 and 1.130, like 1.012.</span></div>
+        <span class="sheet-label">Error</span></div>
+      <div class="sheet-state" data-state="disabled">
+        <div class="field"><label class="field-label" for="tf5">Original gravity</label><div class="control" data-disabled><input id="tf5" class="num" value="1.048" disabled><span class="affix">SG</span></div><span class="field-help">Set at brew day. Unlock the batch to change it.</span></div>
+        <span class="sheet-label">Disabled</span></div>
+      <div class="sheet-state" data-state="readonly">
+        <div class="field"><label class="field-label" for="tf6">Batch code <span class="opt">(set by the system)</span></label><div class="control" data-readonly><input id="tf6" value="SAI-42-1214" readonly></div></div>
+        <span class="sheet-label">Read only</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="textarea" aria-labelledby="c-textarea">
+    <h3 id="c-textarea">Textarea</h3>
+    <p>For tasting and process notes. The count shows only near the limit.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div class="field"><label class="field-label" for="ta1">Notes <span class="opt">(optional)</span></label><textarea class="textarea" id="ta1"></textarea></div><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="focus"><div class="field"><label class="field-label" for="ta2">Notes <span class="opt">(optional)</span></label><textarea class="textarea" id="ta2" data-force="focus">Krausen dropping, light sulfur.</textarea></div><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="error"><div class="field"><label class="field-label" for="ta3">Reason for dumping</label><textarea class="textarea" id="ta3" aria-invalid="true" aria-describedby="ta3e"></textarea><span class="field-error" id="ta3e"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-error"/></svg>Say why, so the next brewer knows. One line is enough.</span><span class="count">0 / 500</span></div><span class="sheet-label">Error, with count</span></div>
+      <div class="sheet-state" data-state="disabled"><div class="field"><label class="field-label" for="ta4">Notes</label><textarea class="textarea" id="ta4" disabled>Batch closed on 2 Dec.</textarea></div><span class="sheet-label">Disabled</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="select" aria-labelledby="c-select">
+    <h3 id="c-select">Select</h3>
+    <p>The native select, styled only at rest. A long option is cut in the closed field and shown whole in the list.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div class="field"><label class="field-label" for="se1">Tank</label><div class="control"><select id="se1"><option>FV-03 · Saison 42</option><option>FV-05 · Copper Ale, second fermentation with dry hops</option></select><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div></div><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="focus"><div class="field"><label class="field-label" for="se2">Tank</label><div class="control" data-force="focus"><select id="se2"><option>FV-05 · Copper Ale, second fermentation with dry hops</option></select><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div></div><span class="sheet-label">Focus, long option</span></div>
+      <div class="sheet-state" data-state="error"><div class="field"><label class="field-label" for="se3">Yeast</label><div class="control" data-invalid><select id="se3" aria-invalid="true" aria-describedby="se3e"><option>Pick a yeast</option></select><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div><span class="field-error" id="se3e"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-error"/></svg>Pick the yeast you pitched.</span></div><span class="sheet-label">Error</span></div>
+      <div class="sheet-state" data-state="disabled"><div class="field"><label class="field-label" for="se4">Tank</label><div class="control" data-disabled><select id="se4" disabled><option>FV-01 · empty</option></select><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div></div><span class="sheet-label">Disabled</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="checkbox" aria-labelledby="c-checkbox">
+    <h3 id="c-checkbox">Checkbox</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><label class="choice"><input type="checkbox">Dry hopped</label><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="checked"><label class="choice"><input type="checkbox" checked>Dry hopped</label><span class="sheet-label">Checked</span></div>
+      <div class="sheet-state" data-state="mixed"><label class="choice"><input type="checkbox" id="cb-mixed">All tanks in cellar 2</label><span class="sheet-label">Mixed</span></div>
+      <div class="sheet-state" data-state="focus"><label class="choice"><input type="checkbox" data-force="focus">Dry hopped</label><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="error"><label class="choice"><input type="checkbox" aria-invalid="true" aria-describedby="cbe">I checked the valve is closed</label><span class="field-error" id="cbe"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-error"/></svg>Check the valve before transfer.</span><span class="sheet-label">Error</span></div>
+      <div class="sheet-state" data-state="disabled"><label class="choice"><input type="checkbox" disabled checked>Cold crashed</label><span class="sheet-label">Disabled</span></div>
+      <div class="sheet-state" data-state="default"><fieldset class="group"><legend>Alert me when</legend><label class="choice"><input type="checkbox" checked>Gravity stops dropping for 48 h</label><label class="choice"><input type="checkbox">Temperature leaves the range</label></fieldset><span class="sheet-label">Group with legend</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="radio" aria-labelledby="c-radio">
+    <h3 id="c-radio">Radio</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default checked"><fieldset class="group"><legend>Temperature unit</legend><label class="choice"><input type="radio" name="u" checked>Celsius</label><label class="choice"><input type="radio" name="u">Fahrenheit</label></fieldset><span class="sheet-label">Default and checked</span></div>
+      <div class="sheet-state" data-state="focus"><label class="choice"><input type="radio" name="u2" data-force="focus">Fahrenheit</label><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="disabled"><label class="choice"><input type="radio" name="u3" disabled>Plato (coming later)</label><span class="sheet-label">Disabled</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="switch" aria-labelledby="c-switch">
+    <h3 id="c-switch">Switch</h3>
+    <p>Applies at once and says so. For settings only, never inside a form that has a Save button.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><label class="switch"><input type="checkbox" role="switch">Night alerts<span class="state">Off</span></label><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="checked"><label class="switch"><input type="checkbox" role="switch" checked>Night alerts<span class="state">On · saved</span></label><span class="sheet-label">Checked</span></div>
+      <div class="sheet-state" data-state="focus"><label class="switch"><input type="checkbox" role="switch" data-force="focus">Night alerts<span class="state">Off</span></label><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="disabled"><label class="switch"><input type="checkbox" role="switch" disabled>SMS alerts<span class="state">Add a phone number first</span></label><span class="sheet-label">Disabled</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="search" aria-labelledby="c-search">
+    <h3 id="c-search">Search</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div class="field search" role="search"><label class="visually-hidden" for="sr1">Search batches</label><div class="control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="sr1" type="search" placeholder="Search batches, tanks, recipes"></div></div><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="focus"><div class="field search"><label class="visually-hidden" for="sr2">Search batches</label><div class="control" data-force="focus"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="sr2" type="search"></div></div><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="filled"><div class="field search"><label class="visually-hidden" for="sr3">Search batches</label><div class="control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="sr3" type="search" value="saison"><button class="icon-btn" aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><span class="result" role="status">4 batches</span></div><span class="sheet-label">Filled, with clear and count</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="form" aria-labelledby="c-form">
+    <h3 id="c-form">Form</h3>
+    <p>One primary action named by its outcome. On submit with errors, a summary on top links to each field. After saving, a closing state says what happened and what is next.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default">
+        <form class="form" onsubmit="return false">
+          <h4 style="font-size:var(--type-heading-size)">New reading · FV-03</h4>
+          <div class="form-row">
+            <div class="field"><label class="field-label" for="f1">Gravity</label><div class="control"><input id="f1" class="num" value="1.012"><span class="affix">SG</span></div></div>
+            <div class="field"><label class="field-label" for="f2">Temperature</label><div class="control"><input id="f2" class="num" value="19.5"><span class="affix">°C</span></div></div>
+          </div>
+          <div class="field"><label class="field-label" for="f3">pH <span class="opt">(optional)</span></label><div class="control"><input id="f3" class="num"></div></div>
+          <div class="form-actions"><button class="btn btn-tertiary" type="button">Cancel</button><button class="btn btn-primary">Log reading</button></div>
+        </form>
+        <span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="pending">
+        <form class="form" onsubmit="return false" aria-busy="true">
+          <h4 style="font-size:var(--type-heading-size)">New reading · FV-03</h4>
+          <div class="form-row">
+            <div class="field"><label class="field-label" for="f4">Gravity</label><div class="control" data-readonly><input id="f4" class="num" value="1.012" readonly><span class="affix">SG</span></div></div>
+            <div class="field"><label class="field-label" for="f5">Temperature</label><div class="control" data-readonly><input id="f5" class="num" value="19.5" readonly><span class="affix">°C</span></div></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-tertiary" type="button" disabled>Cancel</button><button class="btn btn-primary" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Logging…</button></div>
+        </form>
+        <span class="sheet-label">Pending</span></div>
+      <div class="sheet-state" data-state="error">
+        <form class="form" onsubmit="return false">
+          <div class="summary" role="alert" tabindex="-1"><h4>2 fields need a fix</h4><ul><li><a href="#f6">Gravity is out of range</a></li><li><a href="#f7">Temperature is missing</a></li></ul></div>
+          <div class="form-row">
+            <div class="field"><label class="field-label" for="f6">Gravity</label><div class="control" data-invalid><input id="f6" class="num" value="10.12" aria-invalid="true"><span class="affix">SG</span></div><span class="field-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-error"/></svg>Between 0.990 and 1.130.</span></div>
+            <div class="field"><label class="field-label" for="f7">Temperature</label><div class="control" data-invalid><input id="f7" class="num" aria-invalid="true"><span class="affix">°C</span></div><span class="field-error"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-error"/></svg>Enter the sample temperature.</span></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-tertiary" type="button">Cancel</button><button class="btn btn-primary">Log reading</button></div>
+        </form>
+        <span class="sheet-label">Error summary</span></div>
+      <div class="sheet-state" data-state="success">
+        <div class="form closure" role="status">
+          <svg class="icon icon-lg" style="color:var(--color-success)" aria-hidden="true"><use href="#i-ok"/></svg>
+          <h4 style="font-size:var(--type-heading-size)">Reading logged for FV-03</h4>
+          <p style="color:var(--color-on-surface-variant)">1.012 SG at 19.5 °C. Next sample is due tomorrow at 08:00.</p>
+          <div class="form-actions" style="justify-content:start"><button class="btn btn-secondary">Log another tank</button><a class="link link-standalone" href="#c-form">Open FV-03</a></div>
+        </div>
+        <span class="sheet-label">Success (closure)</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="chip" aria-labelledby="c-chip">
+    <h3 id="c-chip">Chip</h3>
+    <p>Filter chips toggle with <code>aria-pressed</code>. Input chips show an applied value with a named remove button. 36 px tall with a 44 px hit area.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><button class="chip" aria-pressed="false">Ales</button><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="hover"><button class="chip" aria-pressed="false" data-force="hover">Lagers</button><span class="sheet-label">Hover</span></div>
+      <div class="sheet-state" data-state="focus"><button class="chip" aria-pressed="false" data-force="focus">Sours</button><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="selected"><button class="chip" aria-pressed="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Ales</button><span class="sheet-label">Selected</span></div>
+      <div class="sheet-state" data-state="disabled"><button class="chip" disabled>Barrel aged (none)</button><span class="sheet-label">Disabled</span></div>
+      <div class="sheet-state" data-state="default"><span class="chip input">Cellar 2<button class="x" aria-label="Remove filter: Cellar 2"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span><span class="sheet-label">Input chip</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="combobox" aria-labelledby="c-combobox">
+    <h3 id="c-combobox">Combobox</h3>
+    <p>Type to narrow a long list, like yeast strains. Matches are bold. No results says what to do next.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div class="field combo"><label class="field-label" for="cx1">Yeast</label><div class="control"><input id="cx1" role="combobox" aria-expanded="false" aria-controls="lb1" aria-autocomplete="list"><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div></div><span class="sheet-label">Default</span></div>
+      <div class="sheet-state" data-state="open focus filled"><div class="field combo"><label class="field-label" for="cx2">Yeast</label><div class="control" data-force="focus"><input id="cx2" role="combobox" aria-expanded="true" aria-controls="lb2" aria-autocomplete="list" value="sai"><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div>
+        <ul class="listbox" role="listbox" id="lb2" aria-label="Yeast"><li role="option" aria-selected="true"><span><mark>Sai</mark>son Belgian dry</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg></li><li role="option" aria-selected="false"><span><mark>Sai</mark>son French liquid</span></li><li role="option" aria-selected="false"><span>Farmhouse blend (<mark>sai</mark>son)</span></li></ul></div>
+        <span class="sheet-label">Open, focus, filled</span></div>
+      <div class="sheet-state" data-state="error"><div class="field combo"><label class="field-label" for="cx3">Yeast</label><div class="control" data-invalid><input id="cx3" role="combobox" aria-expanded="true" aria-invalid="true" aria-controls="lb3" value="kveikk"><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></div>
+        <div class="listbox" id="lb3"><p class="none">No yeast called “kveikk”. Check the spelling or <a class="link" href="#c-combobox">add a new strain</a>.</p></div></div>
+        <span class="sheet-label">Error, no results</span></div>
+      <div class="sheet-state" data-state="disabled"><div class="field combo"><label class="field-label" for="cx4">Yeast</label><div class="control" data-disabled><input id="cx4" role="combobox" aria-expanded="false" disabled value="Saison Belgian dry"></div></div><span class="sheet-label">Disabled</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= NAVIGATION ================= -->
+<section class="sheet-group" id="navigation" aria-labelledby="g-navigation">
+  <h2 id="g-navigation">Navigation</h2>
+
+  <section class="sheet-component" data-component="top-bar" aria-labelledby="c-top-bar">
+    <h3 id="c-top-bar">Top bar</h3>
+    <p>Product name, the current page marked with a copper underline, search and account. On phone the links move into the menu button.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default current">
+        <div class="top-bar">
+          <a class="brand" href="#c-top-bar"><span class="mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-hydro"/></svg></span>Gravity</a>
+          <nav class="top-nav" aria-label="Main"><a href="#c-top-bar" aria-current="page">Tanks</a><a href="#c-top-bar">Batches</a><a href="#c-top-bar" data-force="hover">Recipes</a><a href="#c-top-bar">Reports</a></nav>
+          <div class="end"><button class="icon-btn" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button><button class="icon-btn" aria-label="Alerts, 2 new"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button><span class="avatar" aria-label="Mira Holt">MH</span></div>
+        </div>
+        <span class="sheet-label">Desktop: Tanks current, Recipes on hover</span></div>
+      <div class="sheet-state" data-state="default">
+        <div class="sheet-phone"><div class="top-bar"><button class="icon-btn" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><a class="brand" href="#c-top-bar">Tanks</a><div class="end"><button class="icon-btn" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button></div></div></div>
+        <span class="sheet-label">Phone, 360 px</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="sidebar" aria-labelledby="c-sidebar">
+    <h3 id="c-sidebar">Sidebar</h3>
+    <p>The app's main navigation on wide screens: section labels, counts, the current page in copper. Collapses to icons with names kept for screen readers.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default current hover focus">
+        <div class="app-frame" style="inline-size:min(560px,100%)">
+          <nav class="sidebar" aria-label="App">
+            <span class="section">Cellar</span>
+            <a href="#c-sidebar" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg><span class="label">Tanks</span><span class="n">8</span></a>
+            <a href="#c-sidebar" data-force="hover"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span class="label">Batches</span><span class="n">5</span></a>
+            <a href="#c-sidebar" data-force="focus"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="label">Schedule</span></a>
+            <span class="section">Library</span>
+            <a href="#c-sidebar"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="label">Recipes</span></a>
+            <a href="#c-sidebar"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="label">Reports</span></a>
+            <a href="#c-sidebar"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span class="label">Settings</span></a>
+          </nav>
+          <div style="padding:var(--space-lg);color:var(--color-on-surface-variant);font-size:var(--type-caption-size)">Page content</div>
+        </div>
+        <span class="sheet-label">Expanded: Tanks current, Batches hover, Schedule focus</span></div>
+      <div class="sheet-state" data-state="default">
+        <div class="app-frame" style="inline-size:200px">
+          <nav class="sidebar collapsed" aria-label="App, collapsed">
+            <a href="#c-sidebar" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg><span class="label">Tanks</span></a>
+            <a href="#c-sidebar"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span class="label">Batches</span></a>
+            <a href="#c-sidebar"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="label">Schedule</span></a>
+            <a href="#c-sidebar"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="label">Recipes</span></a>
+          </nav>
+          <div></div>
+        </div>
+        <span class="sheet-label">Collapsed</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="tabs" aria-labelledby="c-tabs">
+    <h3 id="c-tabs">Tabs</h3>
+    <p>Switch views of one thing. On phone the row scrolls sideways; it never wraps.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default hover focus selected disabled">
+        <div class="tabs" role="tablist" aria-label="FV-03 views">
+          <button class="tab" role="tab" aria-selected="true">Readings <span class="n">14</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-force="hover">Curve</button>
+          <button class="tab" role="tab" aria-selected="false" data-force="focus">Additions</button>
+          <button class="tab" role="tab" aria-selected="false">Notes</button>
+          <button class="tab" role="tab" aria-selected="false" disabled>Packaging (after transfer)</button>
+        </div>
+        <span class="sheet-label">Readings selected · Curve hover · Additions focus · Packaging disabled</span></div>
+      <div class="sheet-state" data-state="default">
+        <div class="sheet-phone"><div class="tabs" role="tablist" aria-label="FV-03 views, phone"><button class="tab" role="tab" aria-selected="true">Readings <span class="n">14</span></button><button class="tab" role="tab" aria-selected="false">Curve</button><button class="tab" role="tab" aria-selected="false">Additions</button><button class="tab" role="tab" aria-selected="false">Notes</button><button class="tab" role="tab" aria-selected="false">Packaging</button></div></div>
+        <span class="sheet-label">Phone: scrolls sideways</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="breadcrumb" aria-labelledby="c-breadcrumb">
+    <h3 id="c-breadcrumb">Breadcrumb</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default current"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#c-breadcrumb">Tanks</a></li><li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-right"/></svg><a href="#c-breadcrumb">FV-03</a></li><li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">Reading 14</span></li></ol></nav><span class="sheet-label">Default, current page last</span></div>
+      <div class="sheet-state" data-state="default"><nav class="crumbs" aria-label="Breadcrumb, shortened"><ol><li><a href="#c-breadcrumb">Reports</a></li><li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-right"/></svg><button class="btn btn-tertiary btn-sm" aria-label="Show 2 hidden levels">…</button></li><li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">Attenuation by yeast</span></li></ol></nav><span class="sheet-label">Middle shortened</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="pagination" aria-labelledby="c-pagination">
+    <h3 id="c-pagination">Pagination</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default current hover disabled">
+        <nav class="pager" aria-label="Readings pages"><span aria-disabled="true" aria-label="Previous page"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></span><a href="#c-pagination" aria-current="page">1</a><a href="#c-pagination" data-force="hover">2</a><a href="#c-pagination">3</a><span>…</span><a href="#c-pagination">12</a><a href="#c-pagination" aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></nav>
+        <span class="sheet-label">Page 1 current · previous disabled · 2 hover</span></div>
+      <div class="sheet-state" data-state="focus"><nav class="pager" aria-label="Readings pages, focus"><a href="#c-pagination" data-force="focus">4</a></nav><span class="sheet-label">Focus</span></div>
+      <div class="sheet-state" data-state="default"><nav class="pager" aria-label="Readings pages, phone"><a href="#c-pagination" aria-label="Previous page"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></a><span class="of num">Page 4 of 12</span><a href="#c-pagination" aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></nav><span class="sheet-label">Phone form</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="menu" aria-labelledby="c-menu">
+    <h3 id="c-menu">Menu</h3>
+    <p>Actions for one object. The destructive item sits last, after a divider, in crimson. The button opens the live menu.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false" popovertarget="live-menu" id="menu-btn">Tank actions<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <ul class="menu" role="menu" id="live-menu" popover aria-label="Tank actions"><li role="none"><button role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit tank</button></li><li role="none"><button role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate batch</button></li><li role="separator"></li><li role="none"><button role="menuitem" class="danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Dump batch…</button></li></ul>
+        <span class="sheet-label">Default (opens the live menu)</span></div>
+      <div class="sheet-state" data-state="open focus disabled">
+        <ul class="menu" role="menu" aria-label="Tank actions, open copy">
+          <li role="none"><button role="menuitem" data-force="focus"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit tank<span class="kbd">E</span></button></li>
+          <li role="none"><button role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg>Set temperature range</button></li>
+          <li role="none"><button role="menuitem" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg>Transfer (needs a free tank)</button></li>
+          <li role="separator"></li>
+          <li role="none"><button role="menuitem" class="danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Dump batch…</button></li>
+        </ul>
+        <span class="sheet-label">Open: first item focused, one disabled</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="command-palette" aria-labelledby="c-command-palette">
+    <h3 id="c-command-palette">Command palette</h3>
+    <p>Opened with <kbd class="kbd-key">Ctrl</kbd> <kbd class="kbd-key">K</kbd>. Jump to a tank or run an action by name.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="open">
+        <div class="scrim-frame" style="inline-size:min(640px,100%)">
+          <div class="palette" role="dialog" aria-label="Command palette">
+            <div class="q"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input aria-label="Type a command or search" value="fv"><kbd>Esc</kbd></div>
+            <div class="grp">Tanks</div>
+            <ul role="listbox" aria-label="Tanks"><li role="option" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg>FV-03 · Saison 42<kbd>↵</kbd></li><li role="option" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg>FV-05 · Copper Ale</li></ul>
+            <div class="grp">Actions</div>
+            <ul role="listbox" aria-label="Actions"><li role="option" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Log reading for FV…<kbd>R</kbd></li></ul>
+          </div>
+        </div>
+        <span class="sheet-label">Open with results</span></div>
+      <div class="sheet-state" data-state="open">
+        <div class="palette" role="dialog" aria-label="Command palette, no results" style="inline-size:min(420px,100%)">
+          <div class="q"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input aria-label="Type a command or search" value="kettle sour"></div>
+          <p class="grp" style="padding-block:var(--space-lg)">Nothing called “kettle sour”. Try a tank number or a recipe name.</p>
+        </div>
+        <span class="sheet-label">No results</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="skip-link" aria-labelledby="c-skip-link">
+    <h3 id="c-skip-link">Skip link</h3>
+    <p>First thing on every page, hidden until it has focus. Press Tab on this page to see the live one.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="focus"><a class="skip-link static" href="#main" data-force="focus">Skip to the components</a><span class="sheet-label">Focus (shown)</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section class="sheet-group" id="feedback" aria-labelledby="g-feedback">
+  <h2 id="g-feedback">Feedback</h2>
+
+  <section class="sheet-component" data-component="badge" aria-labelledby="c-badge">
+    <h3 id="c-badge">Badge</h3>
+    <p>Tank status. Always a word, with an icon on the ones that ask for action; never color alone.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div style="display:flex;flex-wrap:wrap;gap:var(--space-sm)"><span class="badge">Empty</span><span class="badge info">Conditioning</span><span class="badge success"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg>On track</span><span class="badge warning"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>Sample due</span><span class="badge error"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>Stuck</span></div><span class="sheet-label">Neutral, info, success, warning, error</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="alert" aria-labelledby="c-alert">
+    <h3 id="c-alert">Alert</h3>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default">
+        <div style="display:grid;gap:var(--space-md)">
+          <div class="alert info" role="status"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div class="body"><p class="title">Readings sync every 5 minutes</p><p>Tilt sensors in cellar 2 report on their own. Manual readings save at once.</p></div></div>
+          <div class="alert success" role="status"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg><div class="body"><p class="title">FV-05 reached final gravity</p><p>1.010 for 3 days. It is ready to cold crash.</p><div class="act"><button class="btn btn-secondary btn-sm">Plan cold crash</button></div></div><button class="icon-btn" aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+          <div class="alert warning" role="status"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg><div class="body"><p class="title">FV-02 sample is 6 hours late</p><p>Last reading 08:00 yesterday.</p><div class="act"><button class="btn btn-secondary btn-sm">Log reading</button></div></div></div>
+          <div class="alert error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg><div class="body"><p class="title">FV-03 looks stuck</p><p>Gravity has held at 1.021 for 48 hours, above the 1.010 target. Check the temperature and yeast health.</p><div class="act"><button class="btn btn-secondary btn-sm">Open FV-03</button></div></div></div>
+        </div>
+        <span class="sheet-label">Info, success with action and dismiss, warning, error</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="toast" aria-labelledby="c-toast">
+    <h3 id="c-toast">Toast</h3>
+    <p>Confirms a quick action and offers Undo. Stays while hovered or focused. The button shows the live one.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="open"><div class="toast" role="status"><p>Reading deleted from FV-03</p><button class="btn btn-tertiary btn-sm"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-undo"/></svg>Undo</button><button class="icon-btn" aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><span class="sheet-label">Open (static copy)</span></div>
+      <div class="sheet-state" data-state="default"><button class="btn btn-secondary" data-open id="toast-open">Show live toast</button><span class="sheet-label">Live trigger</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="progress" aria-labelledby="c-progress">
+    <h3 id="c-progress">Progress</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div class="progress"><div class="row"><span>Attenuation</span><span class="num">75%</span></div><div class="bar" role="progressbar" aria-label="Attenuation" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span style="inline-size:75%"></span></div></div><span class="sheet-label">Determinate</span></div>
+      <div class="sheet-state" data-state="loading"><div class="progress" style="inline-size:320px"><div class="row"><span>Importing 240 readings</span></div><div class="bar indet" role="progressbar" aria-label="Importing readings"><span></span></div></div><span class="sheet-label">Indeterminate</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="spinner" aria-labelledby="c-spinner">
+    <h3 id="c-spinner">Spinner</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="loading"><button class="btn btn-secondary" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Exporting…</button><span class="sheet-label">In a button</span></div>
+      <div class="sheet-state" data-state="loading"><div role="status" style="display:flex;gap:var(--space-sm);align-items:center;color:var(--color-on-surface-variant)"><span class="spinner lg" aria-hidden="true"></span>Loading the curve</div><span class="sheet-label">Alone, with text</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="skeleton" aria-labelledby="c-skeleton">
+    <h3 id="c-skeleton">Skeleton</h3>
+    <p>Same shape as what loads. A soft pulse, no bright shimmer, still under reduced motion.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="loading"><div class="card tank" aria-busy="true" aria-label="Loading tank"><div class="skel" style="block-size:22px;inline-size:40%"></div><div class="skel" style="block-size:34px;inline-size:60%"></div><div class="skel" style="block-size:40px"></div><div class="skel" style="block-size:14px;inline-size:80%"></div></div><span class="sheet-label">Card</span></div>
+      <div class="sheet-state" data-state="loading"><div style="display:grid;gap:var(--space-md);inline-size:320px" aria-busy="true" aria-label="Loading readings"><div style="display:flex;gap:var(--space-md)"><div class="skel" style="block-size:16px;flex:2"></div><div class="skel" style="block-size:16px;flex:1"></div></div><div style="display:flex;gap:var(--space-md)"><div class="skel" style="block-size:16px;flex:2"></div><div class="skel" style="block-size:16px;flex:1"></div></div><div class="skel" style="block-size:16px;inline-size:70%"></div></div><span class="sheet-label">Rows and text</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="empty-state" aria-labelledby="c-empty-state">
+    <h3 id="c-empty-state">Empty state</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="empty"><div class="empty"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg><h4>No tanks yet</h4><p>Add your fermenters once. Then each batch you brew goes into one.</p><button class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add a tank</button></div><span class="sheet-label">First run</span></div>
+      <div class="sheet-state" data-state="empty"><div class="empty"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><h4>No batches match “kettle”</h4><p>Try a style or a tank number.</p><button class="btn btn-secondary">Clear search</button></div><span class="sheet-label">No results</span></div>
+      <div class="sheet-state" data-state="empty"><div class="empty"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg><h4>No samples due</h4><p>The next one is FV-05 at 16:00.</p></div><span class="sheet-label">Cleared list</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= OVERLAYS ================= -->
+<section class="sheet-group" id="overlays" aria-labelledby="g-overlays">
+  <h2 id="g-overlays">Overlays</h2>
+
+  <section class="sheet-component" data-component="tooltip" aria-labelledby="c-tooltip">
+    <h3 id="c-tooltip">Tooltip</h3>
+    <p>Repeats an icon button's name on hover and focus. Never holds anything the user needs to act.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="open"><span class="tip-wrap" data-force="hover" style="margin-block-start:36px"><button class="icon-btn" aria-label="Export CSV" aria-describedby="tip1"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></button><span class="tooltip" role="tooltip" id="tip1">Export CSV</span></span><span class="sheet-label">Open (static); hover the next one for the live tooltip</span></div>
+      <div class="sheet-state" data-state="default"><span class="tip-wrap" style="margin-block-start:36px"><button class="icon-btn" aria-label="Copy batch code" aria-describedby="tip2"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><span class="tooltip" role="tooltip" id="tip2">Copy batch code</span></span><span class="sheet-label">Live</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="dialog" aria-labelledby="c-dialog">
+    <h3 id="c-dialog">Dialog</h3>
+    <p>A destructive confirmation names the object and what is lost. Cancel has focus first. On phone the dialog becomes a bottom sheet.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="open">
+        <div class="scrim-frame" style="inline-size:min(560px,100%)">
+          <div class="dialog" role="dialog" aria-modal="false" aria-labelledby="dlg1t">
+            <h4 id="dlg1t">Dump Saison 42 from FV-03?</h4>
+            <p>The batch and its 14 readings move to Dumped. The tank becomes free. You can't undo this.</p>
+            <div class="field"><label class="field-label" for="dlg1r">Reason</label><div class="control"><input id="dlg1r" value="Infection, sour off-flavour"></div></div>
+            <div class="actions"><button class="btn btn-secondary" data-force="focus">Cancel</button><button class="btn btn-danger">Dump batch</button></div>
+          </div>
+        </div>
+        <span class="sheet-label">Open, destructive, Cancel focused</span></div>
+      <div class="sheet-state" data-state="open">
+        <div class="sheet-phone" style="block-size:420px;display:grid;background:color-mix(in srgb, var(--color-scrim) 45%, var(--color-surface))">
+          <div class="dialog sheet" role="dialog" aria-modal="false" aria-labelledby="dlg2t">
+            <h4 id="dlg2t">Set temperature range</h4>
+            <div class="form-row"><div class="field"><label class="field-label" for="dlg2a">Low</label><div class="control"><input id="dlg2a" class="num" value="18"><span class="affix">°C</span></div></div><div class="field"><label class="field-label" for="dlg2b">High</label><div class="control"><input id="dlg2b" class="num" value="21"><span class="affix">°C</span></div></div></div>
+            <div class="actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Save range</button></div>
+          </div>
+        </div>
+        <span class="sheet-label">Phone: bottom sheet</span></div>
+      <div class="sheet-state" data-state="default"><button class="btn btn-secondary" data-open id="dialog-open">Open live dialog</button>
+        <dialog class="dialog" id="live-dialog" aria-labelledby="ldt"><h4 id="ldt">Dump Saison 42 from FV-03?</h4><p>The batch and its 14 readings move to Dumped. You can't undo this.</p><form method="dialog" class="actions"><button class="btn btn-secondary" autofocus>Cancel</button><button class="btn btn-danger">Dump batch</button></form></dialog>
+        <span class="sheet-label">Live trigger</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="drawer" aria-labelledby="c-drawer">
+    <h3 id="c-drawer">Drawer</h3>
+    <p>Edit a tank without leaving the list. Full width on phone.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="open">
+        <div class="drawer-frame" style="inline-size:min(640px,100%)">
+          <aside class="drawer" role="dialog" aria-modal="false" aria-labelledby="drw1">
+            <header><h4 id="drw1">FV-03 settings</h4><button class="icon-btn" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+            <div class="content">
+              <div class="field"><label class="field-label" for="drw1a">Name</label><div class="control"><input id="drw1a" value="FV-03"></div></div>
+              <div class="field"><label class="field-label" for="drw1b">Volume</label><div class="control"><input id="drw1b" class="num" value="1000"><span class="affix">L</span></div></div>
+              <label class="switch"><input type="checkbox" role="switch" checked>Glycol jacket<span class="state">On</span></label>
+            </div>
+            <footer><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Save tank</button></footer>
+          </aside>
+        </div>
+        <span class="sheet-label">Open</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= LAYOUT ================= -->
+<section class="sheet-group" id="layout" aria-labelledby="g-layout">
+  <h2 id="g-layout">Layout</h2>
+
+  <section class="sheet-component" data-component="card" aria-labelledby="c-card">
+    <h3 id="c-card">Card</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><div class="card"><h4>Saison 42</h4><p class="meta">Brewed 2 Dec · FV-03 · Belgian dry yeast</p><p>Dry and peppery. Target 1.008 by day 12.</p></div><span class="sheet-label">Static</span></div>
+      <div class="sheet-state" data-state="hover"><a class="card" href="#c-card" data-force="hover"><h4>Copper Ale</h4><p class="meta">Brewed 6 Dec · FV-05</p><p>Amber, English yeast. Dry hop on day 5.</p></a><span class="sheet-label">Whole-card link, hover</span></div>
+      <div class="sheet-state" data-state="focus"><a class="card" href="#c-card" data-force="focus"><h4>Night Shift Stout</h4><p class="meta">Brewed 9 Dec · FV-07</p><p>Oatmeal stout. Slow and steady.</p></a><span class="sheet-label">Focus</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="tank-card" aria-labelledby="c-tank-card">
+    <h3 id="c-tank-card">Tank card</h3>
+    <p>The product's signature: the current reading large, the gravity curve as one thin copper line under it.</p>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><a class="card tank" href="#c-tank-card"><div class="head"><span class="id">FV-05</span><span class="badge success"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg>On track</span></div><div><span class="sheet-label">Copper Ale · day 8</span><div class="reading"><b>1.014</b><span class="sheet-label">SG</span></div></div><svg class="curve" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 C40 6 60 14 90 22 S150 34 240 36"/></svg><div class="facts"><span><b>19.0 °C</b> temp</span><span><b>72%</b> attenuated</span></div></a><span class="sheet-label">On track</span></div>
+      <div class="sheet-state" data-state="default"><a class="card tank" href="#c-tank-card" data-force="hover"><div class="head"><span class="id">FV-03</span><span class="badge error"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>Stuck</span></div><div><span class="sheet-label">Saison 42 · day 12</span><div class="reading"><b>1.021</b><span class="sheet-label">SG</span></div></div><svg class="curve" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 C40 8 70 18 110 24 S180 25 240 25"/></svg><div class="facts"><span><b>17.5 °C</b> temp</span><span><b>56%</b> attenuated</span></div></a><span class="sheet-label">Stuck, hover</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="list" aria-labelledby="c-list">
+    <h3 id="c-list">List</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default hover selected">
+        <ul class="list" role="listbox" aria-label="Samples due" style="inline-size:min(480px,100vw - 64px)">
+          <li class="row" role="option" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg><span class="text"><span>FV-02 · Pale 17</span><span class="sub">Due 08:00 · 6 h late</span></span><button class="btn btn-secondary btn-sm">Log</button></li>
+          <li class="row" role="option" aria-selected="false" data-force="hover"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg><span class="text"><span>FV-05 · Copper Ale</span><span class="sub">Due 16:00</span></span><button class="btn btn-secondary btn-sm">Log</button></li>
+          <li class="row" role="option" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-tank"/></svg><span class="text"><span>FV-07 · Night Shift Stout</span><span class="sub">Due tomorrow 08:00</span></span><button class="btn btn-secondary btn-sm">Log</button></li>
+        </ul>
+        <span class="sheet-label">Default · hover · selected</span></div>
+      <div class="sheet-state" data-state="empty"><div class="empty" style="padding:var(--space-xl)"><h4>No samples due today</h4><p>Next: FV-05 tomorrow at 08:00.</p></div><span class="sheet-label">Empty</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="accordion" aria-labelledby="c-accordion">
+    <h3 id="c-accordion">Accordion</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default open focus">
+        <div class="acc" style="inline-size:min(480px,100vw - 64px)">
+          <details open><summary>Mash schedule<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="panel">65 °C for 60 minutes, mash out at 76 °C.</div></details>
+          <details><summary data-force="focus">Hop additions<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="panel">Saaz at 60 and 10 minutes.</div></details>
+          <details><summary>Water profile<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="panel">Soft, light sulfate.</div></details>
+        </div>
+        <span class="sheet-label">One open · one focused · one closed</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="divider" aria-labelledby="c-divider">
+    <h3 id="c-divider">Divider</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default" style="inline-size:min(420px,100%)"><hr class="divider" style="inline-size:100%"><span class="sheet-label">Structural rule</span></div>
+      <div class="sheet-state" data-state="default" style="inline-size:min(420px,100%)"><p class="divider-label" style="inline-size:100%">Earlier readings</p><span class="sheet-label">With a label</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= DATA ================= -->
+<section class="sheet-group" id="data" aria-labelledby="g-data">
+  <h2 id="g-data">Data</h2>
+
+  <section class="sheet-component" data-component="toolbar" aria-labelledby="c-toolbar">
+    <h3 id="c-toolbar">Toolbar</h3>
+    <p>Above a table or grid: search, filters, sort, view switch. Applied filters show as chips with a clear-all.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default">
+        <div>
+          <div class="toolbar">
+            <div class="control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input aria-label="Search batches" placeholder="Search batches"></div>
+            <button class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>Filters<span class="badge">2</span></button>
+            <button class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg>Sort: Due first</button>
+            <span class="grow"></span>
+            <div class="seg" role="group" aria-label="View"><button aria-pressed="true" aria-label="Grid view"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button><button aria-pressed="false" aria-label="Table view"><svg class="icon" aria-hidden="true"><use href="#i-rows"/></svg></button></div>
+          </div>
+          <div class="applied"><span>2 filters:</span><span class="chip input">Ales<button class="x" aria-label="Remove filter: Ales"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span><span class="chip input">Cellar 2<button class="x" aria-label="Remove filter: Cellar 2"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span><button class="btn btn-tertiary btn-sm">Clear all</button></div>
+        </div>
+        <span class="sheet-label">Default, two filters applied</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="table" aria-labelledby="c-table">
+    <h3 id="c-table">Table</h3>
+    <p>Numbers right-aligned and tabular. Sortable headers say their order. Selecting rows brings up the bulk bar. On phone, rows become cards with the three most-used fields.</p>
+    <div class="sheet-states">
+      <div class="sheet-state wide" data-state="default hover selected">
+        <div>
+          <div class="bulk" role="region" aria-label="Bulk actions"><p>1 batch selected</p><button class="btn btn-tertiary btn-sm">Export</button><button class="btn btn-tertiary btn-sm">Move to cellar…</button></div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">Active batches</caption>
+              <thead><tr><th class="check"><label class="choice"><input type="checkbox" aria-label="Select all batches" id="tbl-all"></label></th><th aria-sort="none"><button>Batch<svg class="icon icon-sm" aria-hidden="true"><use href="#i-sort"/></svg></button></th><th>Tank</th><th>Status</th><th class="n" aria-sort="descending"><button>Gravity<svg class="icon icon-sm" aria-hidden="true"><use href="#i-sort-down"/></svg></button></th><th class="n">Temp</th><th class="n">Day</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody>
+                <tr><td class="check"><label class="choice"><input type="checkbox" aria-label="Select Saison 42"></label></td><td>Saison 42</td><td>FV-03</td><td><span class="badge error"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>Stuck</span></td><td class="n">1.021</td><td class="n">17.5 °C</td><td class="n">12</td><td><button class="icon-btn" aria-label="Actions for Saison 42"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></td></tr>
+                <tr data-force="hover"><td class="check"><label class="choice"><input type="checkbox" aria-label="Select Copper Ale"></label></td><td>Copper Ale</td><td>FV-05</td><td><span class="badge success"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg>On track</span></td><td class="n">1.014</td><td class="n">19.0 °C</td><td class="n">8</td><td><button class="icon-btn" aria-label="Actions for Copper Ale"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></td></tr>
+                <tr aria-selected="true"><td class="check"><label class="choice"><input type="checkbox" checked aria-label="Select Night Shift Stout"></label></td><td>Night Shift Stout</td><td>FV-07</td><td><span class="badge warning"><svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>Sample due</span></td><td class="n">1.032</td><td class="n">18.5 °C</td><td class="n">5</td><td><button class="icon-btn" aria-label="Actions for Night Shift Stout"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <span class="sheet-label">Sorted by gravity · Copper Ale hover · Night Shift selected</span></div>
+      <div class="sheet-state" data-state="loading"><div class="table-wrap" style="inline-size:min(420px,100vw - 64px)" aria-busy="true"><table class="data"><caption class="visually-hidden">Active batches, loading</caption><thead><tr><th>Batch</th><th class="n">Gravity</th><th class="n">Temp</th></tr></thead><tbody><tr><td><div class="skel" style="block-size:14px;inline-size:120px"></div></td><td class="n"><div class="skel" style="block-size:14px;inline-size:48px;margin-inline-start:auto"></div></td><td class="n"><div class="skel" style="block-size:14px;inline-size:48px;margin-inline-start:auto"></div></td></tr><tr><td><div class="skel" style="block-size:14px;inline-size:96px"></div></td><td class="n"><div class="skel" style="block-size:14px;inline-size:48px;margin-inline-start:auto"></div></td><td class="n"><div class="skel" style="block-size:14px;inline-size:48px;margin-inline-start:auto"></div></td></tr></tbody></table></div><span class="sheet-label">Loading</span></div>
+      <div class="sheet-state" data-state="empty"><div class="table-wrap table-state" style="inline-size:min(420px,100vw - 64px)"><div class="empty" style="border:0;padding:var(--space-lg)"><h4>No active batches</h4><p>Brew day adds one here.</p><button class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Start a batch</button></div></div><span class="sheet-label">Empty</span></div>
+      <div class="sheet-state" data-state="error"><div class="table-wrap table-state" style="inline-size:min(420px,100vw - 64px)"><div class="alert error" role="alert" style="border:0"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg><div class="body"><p class="title">Batches didn't load</p><p>The server didn't answer. Your readings are safe.</p><div class="act"><button class="btn btn-secondary btn-sm">Try again</button></div></div></div></div><span class="sheet-label">Error</span></div>
+      <div class="sheet-state" data-state="default">
+        <div class="sheet-phone" style="padding:var(--space-md)"><div class="cards">
+          <a class="card" href="#c-table"><div style="display:flex;justify-content:space-between;gap:var(--space-sm)"><h4>Saison 42</h4><span class="badge error"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>Stuck</span></div><p class="meta num">FV-03 · 1.021 SG · 17.5 °C</p></a>
+          <a class="card" href="#c-table"><div style="display:flex;justify-content:space-between;gap:var(--space-sm)"><h4>Copper Ale</h4><span class="badge success"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg>On track</span></div><p class="meta num">FV-05 · 1.014 SG · 19.0 °C</p></a>
+        </div></div>
+        <span class="sheet-label">Phone: rows become cards</span></div>
+    </div>
+  </section>
+
+  <section class="sheet-component" data-component="description-list" aria-labelledby="c-description-list">
+    <h3 id="c-description-list">Description list</h3>
+    <div class="sheet-states">
+      <div class="sheet-state" data-state="default"><dl class="dl"><dt>Batch</dt><dd>Saison 42</dd><dt>Original gravity</dt><dd>1.048</dd><dt>Yeast</dt><dd>Belgian saison, dry</dd><dt>Pitched at</dt><dd>20.0 °C</dd><dt>Transfer date</dt><dd aria-label="not set">—</dd></dl><span class="sheet-label">Empty value as an em dash</span></div>
+    </div>
+  </section>
+
+  <!-- stat removed -->
+</section>
+
+<!-- ================= LEFT OUT ================= -->
+<section class="sheet-group" id="left-out" aria-labelledby="g-left-out">
+  <h2 id="g-left-out">Not on this sheet</h2>
+  <ul class="left-out">
+    <li data-left-out="bottom-bar"><b>Bottom bar:</b> Gravity uses the top bar with a menu on phone; brewers have five sections and two hands busy.</li>
+    <li data-left-out="date-picker"><b>Date picker:</b> no screen picks dates yet; brew dates come from the batch.</li>
+    <li data-left-out="file-upload"><b>File upload:</b> CSV import is planned, not designed.</li>
+    <li data-left-out="carousel"><b>Carousel:</b> no screen uses one.</li>
+    <li data-left-out="tour"><b>Tour:</b> empty states and inline help do this job.</li>
+    <li data-left-out="speed-dial"><b>Speed dial:</b> hides actions behind one button.</li>
+    <li data-left-out="dock"><b>Dock:</b> desktop-OS mimicry.</li>
+    <li data-left-out="knob"><b>Knob:</b> a range field does this better.</li>
+    <li data-left-out="swap"><b>Swap:</b> an animation trick, not a component.</li>
+    <li data-left-out="signature-pad"><b>Signature pad:</b> Gravity doesn't sign anything.</li>
+    <li data-left-out="mockup"><b>Mockup:</b> a device frame, not a component.</li>
+    <li data-left-out="qr-code"></li>
+    <li data-left-out="watermark"><b>Watermark:</b> an asset.</li>
+    <li data-left-out="virtual-scroller"><b>Virtual scroller:</b> behaviour, shown through the table and list.</li>
+  </ul>
+</section>
+</main>
+
+<div class="toast-region" aria-live="polite" id="toast-region"></div>
+<script>
+// theme switch: sets data-theme on <html>; "system" removes it.
+document.querySelectorAll('.sheet-theme input').forEach((r) => r.addEventListener('change', () => {
+  if (r.value === 'system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', r.value);
+}));
+const t = document.documentElement.getAttribute('data-theme');
+if (t === 'light' || t === 'dark') document.querySelector(`.sheet-theme input[value=${t}]`).checked = true;
+document.getElementById('cb-mixed').indeterminate = true;
+document.getElementById('tbl-all').indeterminate = true;
+// live toast with undo; pauses while hovered or focused
+document.getElementById('toast-open').addEventListener('click', () => {
+  const region = document.getElementById('toast-region');
+  region.innerHTML = '<div class="toast" role="status"><p>Reading deleted from FV-03</p><button class="btn btn-tertiary btn-sm">Undo</button><button class="icon-btn" aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>';
+  const toast = region.firstChild; let timer; let paused = false;
+  const close = () => { region.innerHTML = ''; };
+  const arm = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused) close(); }, 6000); };
+  toast.addEventListener('mouseenter', () => { paused = true; }); toast.addEventListener('mouseleave', () => { paused = false; arm(); });
+  toast.addEventListener('focusin', () => { paused = true; }); toast.addEventListener('focusout', () => { paused = false; arm(); });
+  toast.querySelectorAll('button').forEach((b) => b.addEventListener('click', close));
+  arm();
+});
+document.getElementById('dialog-open').addEventListener('click', () => document.getElementById('live-dialog').showModal());
+// live menu next to its button
+const menuBtn = document.getElementById('menu-btn'); const menu = document.getElementById('live-menu');
+menu.addEventListener('toggle', (e) => {
+  menuBtn.setAttribute('aria-expanded', String(e.newState === 'open'));
+  if (e.newState === 'open') { const r = menuBtn.getBoundingClientRect(); menu.style.top = `${r.bottom + 4}px`; menu.style.left = `${r.left}px`; menu.querySelector('[role=menuitem]').focus(); }
+});
+</script>
+</body>
+</html>

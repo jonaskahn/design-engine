@@ -45,6 +45,17 @@ Run on every component designed, built or touched. Skip a row that doesn't apply
 | Tooltip | `tooltip` via `aria-describedby` | hoverable, dismissible (Esc), persistent; never the only label | `.help`, `TooltipBox`, `ToolTip`, tooltip-text, `ToolTip` |
 | Progress / loading | `progressbar` with value or busy state | announces start/finish; no infinite spinner without timeout path | `ProgressView`, `LoadingIndicator`/wavy progress, `ProgressRing`, `AdwSpinner`, `BusyIndicator` |
 | Empty state | heading + explanation + primary action | action focusable; first run, no results, and cleared list each have their own copy | `ContentUnavailableView`, — , — , `AdwStatusPage`, `PlaceholderMessage` |
+| Link | `link`; in running text underlined | Enter activates (not Space); visited state where returning matters; opens in the same tab unless the user chose otherwise | `Link`, `LinkAnnotation`, `HyperlinkButton`, `GtkLinkButton`, `Kirigami.UrlButton` |
+| Accordion / disclosure | `<details>`/`<summary>`, or a `button` with `aria-expanded` and `aria-controls` | Enter/Space toggles; content stays findable by page search; state not by the chevron alone | `DisclosureGroup`, — , `Expander`, `GtkExpander`/`AdwExpanderRow`, — |
+| Popover | `popover` attribute or a non-modal `dialog`, labelled | Esc and light dismiss close; focus returns to the trigger; anchored, flips at the edge | `.popover`, `Popup`, `Flyout`, `GtkPopover`, `Popup` |
+| Breadcrumb | `nav` labelled "Breadcrumb", `aria-current="page"` on the last item | links; long trails truncate in the middle with the full path reachable | — , — , `BreadcrumbBar`, — , — |
+| Pagination | `nav` labelled, `aria-current="page"`, Previous/Next with names | current page not a link; disabled ends say why or hide; phone shows Previous, page n of m, Next | — |
+| Slider / range | `<input type=range>`, or `slider` with `aria-valuenow` and `aria-valuetext` | arrows, PgUp/PgDn, Home/End; value shown in text; a typed field beside it when precision matters | `Slider`, `Slider`, `Slider`, `GtkScale`, `Slider` |
+| File upload | `<input type=file>` behind a visible button | drop zone adds to the button, never replaces it; progress, error and remove per file; type and size limits said before the pick | `.fileImporter`, platform picker, `FileOpenPicker`, `GtkFileDialog`, `FileDialog` |
+| Alert / banner | `status`; `alert` only when it must interrupt | never leaves on a timer; icon and text, not color alone; its action is a real button | — , — , `InfoBar`, `AdwBanner`, `Kirigami.InlineMessage` |
+| Badge / status | text that says the state; a count badge has a name ("3 unread") | not focusable unless it acts; never color alone | `.badge`, `Badge`, `InfoBadge`, — , — |
+| Card | `article` or a list item; a whole-card link is one `<a>` stretched over the card | other controls inside stay reachable and named; focus ring on the whole card; hover adds, never the only signifier | — |
+| Steps | `ol`, `aria-current="step"` | done steps link back without losing input; the step count and name in text | — |
 | Form | `form` with a labelled submit; error summary for long forms | one primary action named by outcome; pending state and no double submit; focus moves to the first error; closure state after success (`_shared/craft/forms.md`) | `Form`, — , `StackPanel` + header controls, `AdwPreferencesPage`, `FormLayout` / FormCard |
 
 ## Data views

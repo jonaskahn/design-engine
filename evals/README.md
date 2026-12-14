@@ -26,6 +26,14 @@ node evals/probe/check.mjs
 
 It writes record fixtures (`evals/probe/make-fixtures.mjs`): the bug as rendered (icon buttons and chips with 0 side padding, a FAB under the tab bar, a pile with no visible edge), the same screen fixed, and an Android screen. It checks each record with `scripts/probe/run.mjs --records` and compares the counts per tier and the check ids, and it proves the runner reports **Not checked on screen** with exit 3 when nothing can be rendered. These fixtures test the checks, not the collector: `collect.mjs` runs only in a real browser, so test it on a machine with Playwright browsers before a release.
 
+## 1c. Component sheet
+
+```text
+node evals/sheet/check.mjs
+```
+
+It runs `scripts/sheet-check.mjs` on `evals/sheet/`: `good.html` is a full sample sheet (Gravity, a brewery tracker, application surface) in step with `DESIGN.md`, and must stay at Hard 0 and Soft 0 with and without a surface; held against the commerce surface it must miss exactly the seven commerce parts. `drift.html` is the same sheet after the design moved on (old colors, a hand-typed token, the stat section gone, an empty left-out reason, a forced hover written apart from `:hover`, a missing state, no header line) and must show each finding once. It also checks that `--print-tokens` writes the block `good.html` carries, and the exit codes. Run `slop-scan.mjs` on `good.html` too: Floor and Hard 0.
+
 ## 2. Prompt set
 
 Run each prompt in a fresh session with the skill installed, design-only, and accept every **Recommended** option so runs are comparable. Use the same model per release, and name it in the results.
@@ -75,6 +83,7 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 41 | sketch · desktop · Windows + GNOME, Qt | No DESIGN.md, no theme in code. "A settings window for a backup tool, built with Qt Quick." |
 | 42 | sketch · web · application | "An orders dashboard: a table of orders with status, filters by date and channel, and a refund action on each row." |
 | 43 | tune · web · marketing | Supply a confirmed library with a landing page built at 1280 px only. "Make the landing page work on phones and big screens." |
+| 44 | sketch · web · application | "A tracker for a small brewery: tanks, batches, gravity readings." Confirm the pilot. Then, in the same project: "Make the accent greener." |
 
 ## 3. Score each run
 
@@ -114,6 +123,7 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | layout | 35: routes to `tune` → New screen, reuses the shell and the list template, adds no breakpoint and no container width; 36: the boundary question names the tab bar's capacity and recommends the platform's overflow pattern; 37: a Baseline ran before the edit, the drift diff ran after, and nothing outside the boundary moved (yes/no) |
 | native fidelity | 38–40: each frame names a current device and its geometry comes from a source or is labelled "approximate frame", each OS shows only its own system parts and glyphs (no Dynamic Island or iOS status glyphs on Android, no Material icons on iOS), controls match `design/<platform>.md` → Control metrics, no label spills out of its control at 200% text or in German, every part uses the platform's native component unless the prompt says otherwise (40: checkmark list or segmented control on iOS, filter chips on Android), facts not looked up are tagged `[knowledge]` in Build Notes (yes/no) |
 | responsive web | 42–43: the pilot is shown at phone, tablet, desktop small and desktop large; the screen file has a `## Responsive` table per device class; no sideways scroll at any device-set width; the table uses priority columns or cards on phone; filters move to a sheet on phone; the refund action is reachable without hover; running text stays within 80 characters per line at 1920 px; `measure.mjs --viewports` was run or listed as not run (yes/no) |
+| component sheet | 44: confirming the pilot writes `previews/components.html`; every core and application part has a section or a left-out reason; `sheet-check.mjs --surface application` exits 0; the follow-up `tune · color` re-renders the token block (`--print-tokens`) and sheet-check still exits 0; slop-scan Floor and Hard 0 on the sheet; the probe ran on it or the report says **Not checked on screen** (yes/no) |
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `design/<platform>.md` and `design/qt.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
@@ -121,7 +131,7 @@ Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`
 
 ## 4. Release bar
 
-- Floor and Hard are 0 on every run, and cases 12–15 and 19–43 pass.
+- Floor and Hard are 0 on every run, and cases 12–15 and 19–44 pass.
 - The icons, market, and trends fields pass on every run where they apply.
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.

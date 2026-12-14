@@ -86,8 +86,10 @@ docs/designs/
 ├── motion.md
 ├── components/<name>.md     # anatomy, variants, states, native equivalent
 ├── screens/<name>.md        # structure, components, motion, status
-└── previews/                # pilot and design-only previews
+└── previews/                # pilot and design-only previews; components.html (web component sheet)
 ```
+
+On a web target, confirming the pilot also writes a **component sheet** (`previews/components.html`): one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen, and `scripts/sheet-check.mjs` keeps it in step with `DESIGN.md`.
 
 Additional foundations, such as elevation, shapes, and iconography, get files when needed. Library files reference tokens in `DESIGN.md`. Later sessions load only the relevant files and track screens from planned through verified.
 
@@ -166,8 +168,8 @@ skills/design-engine/
 │   ├── desktop/             # macOS, Windows, GNOME, KDE, Qt
 │   ├── email/
 │   └── _template/           # new app-type contract
-├── templates/               # DESIGN.md, library files, probe spec
-└── scripts/                 # source scanner, rendered measurements, probe kit (probe/)
+├── templates/               # DESIGN.md, library files, probe spec, component sheet
+└── scripts/                 # source scanner, rendered measurements, probe kit (probe/), sheet-check
 evals/                       # release cases and scanner fixtures
 ```
 

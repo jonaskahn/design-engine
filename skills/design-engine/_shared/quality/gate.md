@@ -5,6 +5,7 @@ The plan check judges a direction. The gate judges what was rendered: did it sli
 **Runs:**
 - on the pilot, after it is built, before it is shown;
 - on every page or screen after a build or fix, scoped to what changed;
+- on the web component sheet after it is built or changed, with its own limits (`apps/web/component-sheet.md` → Checks): no stack count, no `multiple-primary`, no screen tests;
 - on a mirrored source or in `review`, as a report only, no fix loop.
 
 ## 1. Scan

@@ -23,4 +23,6 @@ Load nothing else up front. The router names every other file. The mode file say
 
 Checks judge the rendered screen, not the source (`kernel/rules.md` → Screen is the truth): `scripts/slop-scan.mjs` scans the source, `scripts/probe/` checks the rendered screen in every state, theme and device. What was not rendered is reported as **not checked on screen**.
 
+Web: once the look is locked, the library gets a component sheet, one page with every standard component in every state (`apps/web/component-sheet.md`); `scripts/sheet-check.mjs` keeps it in step with DESIGN.md.
+
 Paths are from this skill's folder. `file.md → Heading` means that heading in that file.

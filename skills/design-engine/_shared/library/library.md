@@ -18,7 +18,8 @@ docs/designs/
 ├── iconography.md             set, sizes, level, exceptions, imagery (optional)
 ├── components/<name>.md       one per component
 ├── screens/<name>.md          one per screen or page
-└── previews/<screen>.html     pilot and design-only previews; screenshots beside them
+├── previews/<screen>.html     pilot and design-only previews; screenshots beside them
+└── previews/components.html    web: the component sheet, every component in every state (apps/web/component-sheet.md)
 ```
 
 - The project keeps design docs elsewhere: use that folder, record it in `settings.library`. Never move existing files.
@@ -75,7 +76,7 @@ A new design, or a reshape, is shown as real screens before DESIGN.md and the li
 
 - **Adjust:** revise and ask again. A color change is an explicit instruction: update the locked palette, tag `[user]`.
 - **Different direction:** back to the pick (`_shared/direction/direction.md` → Returning here), with the decisions that still stand. The rejected bundle is never offered again.
-- **Confirm:** write the library (Write), save store entries (`_shared/library/user-store.md` → Write), give the handoff, continue the build when asked.
+- **Confirm:** write the library (Write), build the component sheet on a web target (`apps/web/component-sheet.md`), save store entries (`_shared/library/user-store.md` → Write), give the handoff, continue the build when asked.
 - **Unattended:** no pilot while intent is open (icon level alone: `_shared/icons.md` → Plan). Deliver the open decisions, stop. Everything settled: build the pilot, write only the pilot and a `draft` DESIGN.md, stop at the confirmation question.
 
 Before confirmation the only writes are direction and palette previews (`previews/`), the pilot's own files and, when writable, a `draft` DESIGN.md holding the direction's tokens so a later session can resume. No library file before the user confirms.
@@ -85,9 +86,9 @@ Before confirmation the only writes are direction and palette previews (`preview
 | moment | write |
 |---|---|
 | pilot built | DESIGN.md with `status: draft` only: ledger holds the brief, Overview names the picked bundle. Two bundles: the draft names both and holds no tokens; each pilot's files hold its values |
-| pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`), every foundation with content, one file per component in the pilot, one per pilot screen, the remaining screens of the experience as `planned` index rows (no file yet) |
+| pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`), every foundation with content, one file per component in the pilot, one per pilot screen, the remaining screens of the experience as `planned` index rows (no file yet); web: the component sheet `previews/components.html` |
 | first write into a code-only design (backfill) | DESIGN.md from the locked inventory with `file:line` sources, the foundations, and only the components and screens this run touches. Everything else in code: index rows marked `code only`, no file |
-| build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows updated |
+| build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows updated; the sheet's sections for every component touched, or the whole sheet when tokens or settings changed |
 | design-only run on a confirmed library | nothing on disk; the DESIGN.md block and changed files go in the response, with one line offering to save |
 
 Writing is part of a build or fix: no extra question. No writable files (a chat with no project): the handoff carries the DESIGN.md block; library files go in the response only when asked.
@@ -104,4 +105,5 @@ Writing is part of a build or fix: no extra question. No writable files (a chat 
 - A screen's `template:` names a template in `layout.md` → Page templates, or `none`.
 - Indexes and files on disk match. A row without a file only as `planned` or `code only`. A file without a row is an error.
 - A component removed from code: mark it `removed` in the index. Delete its file only when the user asks.
+- The component sheet follows DESIGN.md and the component files, never the other way: a look changed only on the sheet is drift (`apps/web/component-sheet.md` → Keep in step).
 - Library changes are listed in the handoff and checked in `_shared/quality/verify.md` → Library sync.
