@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modes and routing · Design Engine docs</title>
+<meta name="description" content="How Design Engine reads a request and picks the work: the six modes, tune scopes, app types, web surfaces, variants and kinds.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Modes and routing · Design Engine docs">
+<meta property="og:description" content="How Design Engine reads a request and picks the work: the six modes, tune scopes, app types, web surfaces, variants and kinds.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Site">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Docs">
+    <h2>Docs</h2>
+    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+  </nav>
+  <main id="main" class="doc">
+    <details class="docs-menu">
+      <summary>Docs pages</summary>
+      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+    </details>
+<!--desc: How Design Engine reads a request and picks the work: the six modes, tune scopes, app types, web surfaces, variants and kinds.-->
+<h1>Modes and routing</h1>
+<p class="intro">The skill reads intent first, then loads only what the task needs. A router turns your request into one route line and a short list of files to load. You never name a mode yourself.</p>
+
+<h2 id="route-line">The route line</h2>
+<p>Every run starts by detecting what exists, then routing. The first line of the skill's inventory is a statement of the route, for example:</p>
+<pre class="code">Route: tune · color · web · application · confirmed library · load 6 files
+Route: sketch · web + ios · marketing + event-page · new design · load 19 files
+Route: sketch · web · content · kind: Status page · new design · load 18 files</pre>
+<p>It names the mode, the targets, the surface or variant, the detected state, and how many files the run loads. The skill reads no file outside that list.</p>
+
+<h2 id="modes">The six modes</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Mode</th><th scope="col">When</th></tr></thead>
+  <tbody>
+    <tr><td><code>sketch</code></td><td>A new page, screen or app, with no design yet</td></tr>
+    <tr><td><code>tune</code></td><td>Change, fix, restyle, or add one component, section or screen inside something that exists</td></tr>
+    <tr><td><code>mirror</code></td><td>“Make it look like &lt;URL / screenshot / app&gt;”, “extract this design”</td></tr>
+    <tr><td><code>continue</code></td><td>Next screen, resume a pilot</td></tr>
+    <tr><td><code>reshape</code></td><td>Full visual overhaul of an existing experience</td></tr>
+    <tr><td><code>review</code></td><td>Critique, audit, “what's wrong with this”, score it; no build</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="sketch">sketch: new design</h3>
+<p>For a new page, screen or app. It keeps every decision already in your request, detects existing design, routes, then grounds the direction in your subject's own world: its materials, instruments, artifacts and vernacular. You pick a direction, see a pilot, and confirm. Confirming writes the library.</p>
+<p>“Just the prompt” or “just a DESIGN.md” runs <code>sketch</code> design-only and stops after the handoff.</p>
+
+<h3 id="tune">tune: scoped change</h3>
+<p>The goal is a change that looks like it was always there, not an overhaul. The skill names the target, the problem, and the boundary: what must not change. The shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport don't move.</p>
+<p>Scoped tunes are picked from what you say:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Scope</th><th scope="col">You might say</th><th scope="col">What changes</th></tr></thead>
+  <tbody>
+    <tr><td><code>tune · color</code></td><td>“Make it warmer”, “new accent”</td><td>The palette; nothing else moves</td></tr>
+    <tr><td><code>tune · density</code></td><td>Tighter or roomier spacing</td><td>Tokens first, then only components that use them</td></tr>
+    <tr><td><code>tune · motion</code></td><td>“Add transitions”, “make it smoother”</td><td>The part's Motion Map rows</td></tr>
+    <tr><td><code>tune · icons</code></td><td>A different icon set, level or exceptions</td><td>Only the slots they touch</td></tr>
+    <tr><td><code>tune · market</code></td><td>“It's for Germany”, “drop the Vietnam rules”</td><td>Formats, script, color meanings, legal floor, density range</td></tr>
+  </tbody>
+</table></div>
+<p>A new screen inside an existing design is also <code>tune</code>. It reuses the page template of the closest sibling screen in the same navigation section, and never gets a new shell.</p>
+
+<h3 id="mirror">mirror: reference match</h3>
+<p>The output is a reusable design system <em>inspired by</em> the source. It copies the system (scales, roles, rhythm), never the pixels, never protected assets. It first checks the built-in references and your saved ones, then extracts from a live URL, screenshots or a design file, reports what it found, and offers to save the reference for later projects.</p>
+
+<h3 id="continue">continue: pick up where you left off</h3>
+<p>Starts from the detected state. A pending pilot resumes at the pilot. A named screen that is planned in the Screens index gets designed, and built when you ask. With no screen named, it offers the planned screens and recommends the one the others depend on, or the next in the primary flow.</p>
+
+<h3 id="reshape">reshape: redesign</h3>
+<p>A full overhaul of an existing experience. It inspects the source first and records the current structure, the recognizable brand elements, what already works, and the problems. Then it reopens only the parts your answer permits. One bounded change is <code>tune</code>, not <code>reshape</code>.</p>
+
+<h3 id="review">review: findings only</h3>
+<p>No build, no direction pick, no writes to the library or your user store. The report gives a score line, findings ranked P0 to P3 (each with rule ID, element, evidence and the smallest fix), up to three things that work and should stay, the three changes that matter most, and one next-step question.</p>
+<div class="callout"><p>A review never presents a check as done when it did not run.</p></div>
+
+<h2 id="types">App types and targets</h2>
+<p>One request can name one or more targets. Language and framework never change the type; they pick only the API section.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Signal</th><th scope="col">Type</th></tr></thead>
+  <tbody>
+    <tr><td>Browser page, web app, PWA, responsive site, any web framework</td><td>web</td></tr>
+    <tr><td>iPhone, iPad, Android phone, tablet or foldable; native or hybrid</td><td>mobile</td></tr>
+    <tr><td>Native window on macOS, Windows, GNOME or KDE</td><td>desktop</td></tr>
+    <tr><td>Marketing, newsletter or transactional email</td><td>email</td></tr>
+    <tr><td>Watch, TV</td><td>not supported yet; the skill says so and uses the mobile type</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>A responsive web page on a phone is web, mobile-first. Not mobile.</li>
+  <li>A browser dashboard is web. Not desktop.</li>
+  <li>Electron or Tauri: desktop for the window and chrome, web for the content.</li>
+  <li>Flutter, React Native, Compose Multiplatform, MAUI: the type follows the targets shipped.</li>
+  <li>Several types or several OS targets make it multi-target, with one DESIGN.md for all targets.</li>
+</ul>
+
+<h2 id="surfaces">Web surfaces</h2>
+<p>A web request gets exactly one surface:</p>
+<ul>
+  <li><b>Personal:</b> personal site, portfolio</li>
+  <li><b>Marketing:</b> marketing, product or conversion site</li>
+  <li><b>Application:</b> web app, dashboard, admin panel, internal tool</li>
+  <li><b>Commerce:</b> e-commerce, marketplace, real estate, job board, directory</li>
+  <li><b>Content:</b> blog, editorial, docs, knowledge base, changelog</li>
+  <li><b>AI chat:</b> AI chat, assistant, agent interface. A page that promotes an AI product is marketing.</li>
+</ul>
+
+<h3 id="variants">Variants</h3>
+<p>Zero or one, only with its host: event or conference page, nonprofit or donation page, booking or reservation flow, SaaS onboarding and empty states, community, social or forum.</p>
+
+<h3 id="kinds">Kinds</h3>
+<p>A kind adds questions, research and risks for a product the surfaces and variants don't name. It never sets a layout. Examples: a status page, a pricing page or a developer portal on the web; messaging, money or health apps on mobile; a code editor, a creative canvas or a menu bar utility on desktop.</p>
+
+    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>Previous</small>Getting started</a><a class="next" href="platforms.html"><small>Next</small>Platforms and looks</a></nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul></ul>
+  </aside>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul>
+      <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/issues">Issues</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

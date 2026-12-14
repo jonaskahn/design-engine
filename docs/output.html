@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What you get · Design Engine docs</title>
+<meta name="description" content="What Design Engine gives back: the four-part handoff, the pilot, DESIGN.md and the design library, the web component sheet, and your user store.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="What you get · Design Engine docs">
+<meta property="og:description" content="What Design Engine gives back: the four-part handoff, the pilot, DESIGN.md and the design library, the web component sheet, and your user store.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Site">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Docs">
+    <h2>Docs</h2>
+    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+  </nav>
+  <main id="main" class="doc">
+    <details class="docs-menu">
+      <summary>Docs pages</summary>
+      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+    </details>
+<!--desc: What Design Engine gives back: the four-part handoff, the pilot, DESIGN.md and the design library, the web component sheet, and your user store.-->
+<h1>What you get</h1>
+<p class="intro">A run ends with a handoff you can use on its own, and a design library on disk that later sessions reuse instead of working the design out again.</p>
+
+<h2 id="handoff">The handoff</h2>
+<p>Four sections:</p>
+<ul>
+  <li><b>Selected UI Direction:</b> decisions and their sources. Every decision is tagged with where it came from, such as <code>[user]</code>, <code>[locked: &lt;source&gt;]</code>, <code>[platform]</code>, <code>[reference: &lt;name&gt;]</code>, <code>[brief]</code> or <code>[default]</code>.</li>
+  <li><b>Final Prompt:</b> one self-contained prompt another design or coding agent can use without the interview.</li>
+  <li><b>Design library:</b> tokens, foundations, components, and screen specifications.</li>
+  <li><b>Build Notes:</b> missing assets, risks, overrides, and verification results or next checks.</li>
+</ul>
+<p>A <code>tune</code> gets a shorter tune handoff, and a <code>review</code> gets its report instead.</p>
+
+<h2 id="pilot">The pilot</h2>
+<p>A new design, or a reshape, is shown as real screens before DESIGN.md and the library are written. You confirm by seeing, not by reading a token table.</p>
+<ul>
+  <li><b>Which screens:</b> one by default, the screen that carries the most decisions. A second only for a screen of a different task mode. Never more than two.</li>
+  <li><b>Form:</b> asked to build, the pilot is real code in your stack and becomes the app's first screens. Design-only, it is one self-contained HTML preview per screen in <code>previews/</code>.</li>
+  <li><b>What it shows:</b> real structure and navigation, the locked palette and type, both themes when both ship, at least one empty, loading or error state, and draft copy with labelled placeholders for missing facts and assets.</li>
+</ul>
+<p>Before you confirm, the only files written are previews, the pilot's own files, and a <code>draft</code> DESIGN.md so a later session can resume. No library file is written before you confirm.</p>
+
+<h2 id="library">DESIGN.md and the design library</h2>
+<p>Two layers. <b>DESIGN.md</b> is the entry point: it holds every token value and the project <code>settings:</code>, and points to each library file. <b>The library</b>, by default <code>docs/designs/</code>, has one file per foundation, component and screen. It explains how tokens are applied and never redefines a value.</p>
+<pre class="tree">DESIGN.md                    <span class="c"># tokens, settings (look, viewports), indexes, anti-slop ledger</span>
+docs/designs/
+├── color-palette.md         <span class="c"># roles, contrast, platform mapping</span>
+├── typography.md
+├── layout.md
+├── motion.md
+├── components/&lt;name&gt;.md     <span class="c"># anatomy, variants, states, native equivalent</span>
+├── screens/&lt;name&gt;.md        <span class="c"># structure, components, motion, status</span>
+└── previews/                <span class="c"># pilot and design-only previews; components.html</span></pre>
+<p>Elevation, shapes and iconography get files when needed. If your project keeps design docs elsewhere, the skill uses that folder and records it in <code>settings.library</code>; it never moves existing files.</p>
+<p>DESIGN.md follows the Google Labs DESIGN.md spec. Later sessions read DESIGN.md, open only the files their task touches, and track screens from planned through verified.</p>
+
+<h3 id="settings">Settings the scanner reads</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Key</th><th scope="col">Values</th></tr></thead>
+  <tbody>
+    <tr><td><code>status</code></td><td><code>draft</code> · <code>confirmed &lt;date&gt;</code></td></tr>
+    <tr><td><code>library</code></td><td>Folder, default <code>docs/designs/</code></td></tr>
+    <tr><td><code>targets</code></td><td>For example <code>[web]</code> or <code>[ios, android]</code>; lead target first</td></tr>
+    <tr><td><code>market</code></td><td>Locale or <code>global</code></td></tr>
+    <tr><td><code>density</code></td><td><code>compact</code> · <code>regular</code> · <code>comfortable</code></td></tr>
+    <tr><td><code>icon-set</code> · <code>icons</code></td><td>The set and its reason; the icon level, <code>none</code> to <code>rich</code></td></tr>
+    <tr><td><code>range</code></td><td><code>safe</code> · <code>distinct</code> · <code>bold</code></td></tr>
+    <tr><td><code>borders</code></td><td><code>structural</code> · <code>strict</code></td></tr>
+    <tr><td><code>text-direction</code></td><td><code>ltr</code> · <code>ltr + rtl</code> · <code>rtl</code></td></tr>
+    <tr><td><code>breakpoints</code> · <code>viewports</code> · <code>container</code></td><td>Layout widths in px</td></tr>
+    <tr><td><code>look</code></td><td><code>native</code> · <code>reference: &lt;name or link&gt;</code> · <code>custom</code></td></tr>
+    <tr><td><code>preview-devices</code></td><td>Named devices previews draw</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="ledger">The anti-slop ledger</h3>
+<p>DESIGN.md ends with a ledger of four lists: <b>Signature</b>, <b>Rejected defaults</b>, <b>Conventions</b>, and <b>Deliberate exceptions</b>. Every exception carries a reason and a source. The scanner reads the exceptions as waivers, and later sessions read the ledger so they don't slide back to the defaults you rejected.</p>
+
+<h2 id="component-sheet">The web component sheet</h2>
+<p>On a web target, confirming the pilot also writes <code>previews/components.html</code>: one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen.</p>
+<ul>
+  <li>It is built at pilot confirmation, kept in step by <code>tune</code>, and read first by <code>review</code>.</li>
+  <li>It uses real copy from your product, never lorem ipsum.</li>
+  <li><code>scripts/sheet-check.mjs</code> keeps it in step with DESIGN.md.</li>
+  <li>It is a design file, never shipped in the product build. Native targets use their platform's own gallery instead.</li>
+</ul>
+
+<h2 id="user-store">Your user store</h2>
+<p>Confirmed preferences and researched references live outside projects and survive skill updates, so reinstalling the skill never erases them.</p>
+<pre class="tree">~/.design-engine/            <span class="c"># override with DESIGN_ENGINE_HOME</span>
+├── memory.md                <span class="c"># standing preferences</span>
+├── index.md                 <span class="c"># saved-entry index</span>
+├── styles/
+├── trends/
+├── markets/
+├── icons/
+└── references/</pre>
+<ul>
+  <li>On Windows it is <code>%USERPROFILE%\.design-engine\</code>. It is created on the first save, never before.</li>
+  <li>It is plain Markdown: you can read it, edit it, or keep it in git.</li>
+  <li>It keeps final results only: what was decided and confirmed. Never raw data such as probe records, screenshots or scan output.</li>
+  <li>Every subfolder has its own <code>index.md</code>.</li>
+  <li><code>memory.md</code> sets which option is <b>Recommended</b>. It never picks for you: intent is still asked, and the current request wins when they disagree.</li>
+  <li>Rejected entries stay, so a look you turned down isn't offered again.</li>
+</ul>
+
+    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="platforms.html"><small>Previous</small>Platforms and looks</a><a class="next" href="checks.html"><small>Next</small>Checks</a></nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul></ul>
+  </aside>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul>
+      <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/issues">Issues</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

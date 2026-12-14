@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Design Engine docs</title>
+<meta name="description" content="Install Design Engine and make your first request: install methods, installer options, supported agents and what a run gives back.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Getting started · Design Engine docs">
+<meta property="og:description" content="Install Design Engine and make your first request: install methods, installer options, supported agents and what a run gives back.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Site">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Docs">
+    <h2>Docs</h2>
+    <ul><li><a href="index.html" aria-current="page">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+  </nav>
+  <main id="main" class="doc">
+    <details class="docs-menu">
+      <summary>Docs pages</summary>
+      <ul><li><a href="index.html" aria-current="page">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+    </details>
+<!--desc: Install Design Engine and make your first request: install methods, installer options, supported agents and what a run gives back.-->
+<h1>Getting started</h1>
+<p class="intro">Design Engine is an agent skill for designing web, mobile, desktop, and email interfaces. You install it once, then talk to your agent in plain words. There are no special commands.</p>
+
+<h2 id="install">Install</h2>
+<p>Pick one way. The skill needs no build step or dependencies.</p>
+
+<h3 id="install-cli">Skills CLI</h3>
+<p>Add <code>-g</code> to install for all projects.</p>
+<div class="codebox"><pre class="code">npx skills add jonaskahn/design-engine</pre></div>
+
+<h3 id="install-sh">macOS and Linux</h3>
+<div class="codebox"><pre class="code">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash</pre></div>
+
+<h3 id="install-ps">Windows</h3>
+<p>PowerShell 5.1 or later.</p>
+<div class="codebox"><pre class="code">irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex</pre></div>
+
+<h3 id="install-plugin">Claude Code plugin</h3>
+<div class="codebox"><pre class="code">/plugin marketplace add jonaskahn/design-engine
+/plugin install design-engine@design-engine</pre></div>
+
+<h3 id="install-manual">By hand</h3>
+<p>Copy the <a href="https://github.com/jonaskahn/design-engine/tree/main/skills/design-engine"><code>skills/design-engine</code></a> folder into your agent's skills folder.</p>
+
+<h2 id="installer-options">Installer options</h2>
+<p>The Bash installer takes these options (<code>bash install.sh --help</code> prints them). Without <code>--agent</code>, it selects the agents it detects, or <code>universal</code> if none are detected. Running it again updates only the design-engine skill in the selected locations.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Option</th><th scope="col">Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--agent &lt;ids&gt;</code></td><td>Comma-separated agent ids; may be repeated</td></tr>
+    <tr><td><code>--global</code></td><td>Install for all projects (default)</td></tr>
+    <tr><td><code>--project</code></td><td>Install for this project</td></tr>
+    <tr><td><code>--target &lt;path&gt;</code></td><td>Project directory (default: current directory)</td></tr>
+    <tr><td><code>--branch &lt;name&gt;</code></td><td>Download a branch instead of using the local checkout</td></tr>
+    <tr><td><code>--tag &lt;name&gt;</code></td><td>Download an exact tag</td></tr>
+    <tr><td><code>--version &lt;v&gt;</code></td><td>Download a release tag, adding a <code>v</code> prefix (2.6.0 becomes v2.6.0)</td></tr>
+    <tr><td><code>--latest</code></td><td>Download main</td></tr>
+    <tr><td><code>--yes</code>, <code>-y</code></td><td>Use defaults without prompting</td></tr>
+    <tr><td><code>--list-agents</code></td><td>Show supported ids and paths</td></tr>
+  </tbody>
+</table></div>
+<div class="callout warn"><p>Release tags from 3.0.0 on have no <code>v</code> prefix, so <code>--version 3.1.1</code> looks for a tag that does not exist. Use <code>--tag 3.1.1</code> to pin one of those releases.</p></div>
+<p>Example, piping the installer with options:</p>
+<div class="codebox"><pre class="code">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --agent claude-code,cursor --project -y</pre></div>
+
+<h3 id="agents">Supported agents</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Id</th><th scope="col">Project folder</th><th scope="col">Global folder</th></tr></thead>
+  <tbody>
+    <tr><td><code>claude-code</code></td><td><code>.claude/skills</code></td><td><code>~/.claude/skills</code></td></tr>
+    <tr><td><code>codex</code></td><td><code>.agents/skills</code></td><td><code>~/.agents/skills</code></td></tr>
+    <tr><td><code>cursor</code></td><td><code>.agents/skills</code></td><td><code>~/.cursor/skills</code></td></tr>
+    <tr><td><code>opencode</code></td><td><code>.agents/skills</code></td><td><code>~/.config/opencode/skills</code></td></tr>
+    <tr><td><code>gemini-cli</code></td><td><code>.agents/skills</code></td><td><code>~/.gemini/skills</code></td></tr>
+    <tr><td><code>github-copilot</code></td><td><code>.agents/skills</code></td><td><code>~/.copilot/skills</code></td></tr>
+    <tr><td><code>windsurf</code></td><td><code>.windsurf/skills</code></td><td><code>~/.codeium/windsurf/skills</code></td></tr>
+    <tr><td><code>universal</code></td><td><code>.agents/skills</code></td><td><code>~/.config/agents/skills</code></td></tr>
+  </tbody>
+</table></div>
+<p class="src"><code>~/.claude</code> follows <code>CLAUDE_CONFIG_DIR</code> and <code>~/.config</code> follows <code>XDG_CONFIG_HOME</code> when set.</p>
+
+<h2 id="first-request">Your first request</h2>
+<p>Describe the interface, audience, main action, target platform, and framework. Include any existing repo, URL, screenshot, or brand guide.</p>
+<div class="codebox"><pre class="code">Design a tide-planning landing page for small-boat sailors.
+The main action is checking the next safe departure window.
+Build it in SvelteKit.</pre></div>
+<p>You don't need to name a mode. These plain requests select the work:</p>
+<ul>
+  <li><b>New design:</b> “Design a habit tracker for web, iOS, and Android.”</li>
+  <li><b>Scoped fix:</b> “Fix the spacing on our SwiftUI settings screen.”</li>
+  <li><b>Reference match:</b> “Make our pricing page look like this screenshot.”</li>
+  <li><b>Redesign:</b> “Give this dashboard a new look.”</li>
+  <li><b>Continue:</b> “Build the billing screen using our design library.”</li>
+  <li><b>Review:</b> “What's wrong with this screen?” Returns ranked findings without changing files.</li>
+</ul>
+
+<h2 id="what-happens">What happens next</h2>
+<ol>
+  <li><b>Detect.</b> The skill looks for an existing DESIGN.md, a design library, tokens and themes in code, and brand assets. A design it finds is locked: suggestions extend it and never replace it.</li>
+  <li><b>Route.</b> It reads your intent and picks the mode, the platforms, and only the files the task needs.</li>
+  <li><b>Ask.</b> It asks only what changes the result, in one turn with at most four open decisions. Each question offers 2 to 4 concrete options, one marked <b>Recommended</b>. Free text always overrides.</li>
+  <li><b>Directions.</b> For a new design it offers directions with sample pages.</li>
+  <li><b>Pilot.</b> It previews one or two pilot screens. You confirm by seeing real screens.</li>
+  <li><b>Library.</b> Confirming writes DESIGN.md and <code>docs/designs/</code>, which later sessions reuse.</li>
+  <li><b>Build and check.</b> Only when you ask it to build. It implements the screens and checks the rendered result.</li>
+</ol>
+<div class="callout"><p>Design-only requests stop at the handoff. Implementation requires a build request. “Just the prompt” or “just a DESIGN.md” gives you the handoff and stops there.</p></div>
+
+<h2 id="questions">How the skill asks</h2>
+<p>Every decision is one of two kinds:</p>
+<ul>
+  <li><b>Intent</b> is what you want: screens, features, content, audience, the direction, the palette, any departure from a platform convention. It is never assumed. When nothing settles it, the skill offers options before building.</li>
+  <li><b>Craft</b> is how to do it well: spacing, focus rings, state coverage, form mechanics, motion levels, platform conventions, the accessibility floor. The skill applies it and tags it <code>[default]</code> without asking.</li>
+</ul>
+<p>A new design takes three question turns: routing, the direction pick, and pilot confirmation. One more only when there is overflow. Revisions you ask for on the pilot don't count as questions.</p>
+
+<h2 id="unattended">Unattended runs</h2>
+<p>In a scheduled run, or when no answer is coming, nothing is built on open intent. The skill runs detection, prepares options and previews for every open decision, delivers them as questions, then stops. Work where every decision is settled continues, and Build Notes list the craft defaults applied.</p>
+
+    <nav class="doc-pager" aria-label="Previous and next page"><a class="next" href="modes.html"><small>Next</small>Modes and routing</a></nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul></ul>
+  </aside>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul>
+      <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/issues">Issues</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

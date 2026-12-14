@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks · Design Engine docs</title>
+<meta name="description" content="How Design Engine checks its work: floors and tiers, the anti-slop loop, the source scanner, rendered measurements, the probe kit and the component sheet check.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Checks · Design Engine docs">
+<meta property="og:description" content="How Design Engine checks its work: floors and tiers, the anti-slop loop, the source scanner, rendered measurements, the probe kit and the component sheet check.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Site">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Docs">
+    <h2>Docs</h2>
+    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html" aria-current="page">Checks</a></li></ul>
+  </nav>
+  <main id="main" class="doc">
+    <details class="docs-menu">
+      <summary>Docs pages</summary>
+      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html" aria-current="page">Checks</a></li></ul>
+    </details>
+<!--desc: How Design Engine checks its work: floors and tiers, the anti-slop loop, the source scanner, rendered measurements, the probe kit and the component sheet check.-->
+<h1>Checks</h1>
+<p class="intro">Checks judge the rendered screen, not the source. A design choice is done when the rendered screen shows it. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p>
+
+<h2 id="floors">Floors</h2>
+<p>No instruction lowers a floor. A request that would break one gets the closest compliant version plus one line on why.</p>
+<ol>
+  <li>The accessibility floor: WCAG 2.2 AA contrast by default in every shipped theme, color never the only carrier of meaning, visible focus and keyboard access, an accessible name on every control, the platform's text scaling and reduced motion honored, and minimum target sizes (24 CSS px on the web, 44 pt on Apple, 48 dp on Android).</li>
+  <li>Protected assets are never copied: logos, trademarks, proprietary fonts, copy, imagery.</li>
+  <li>Nothing is invented as fact: claims, proof, capabilities, brand assets.</li>
+  <li>No false persuasion: fake countdowns, invented scarcity, costs revealed late, pre-checked consent, disguised ads.</li>
+</ol>
+
+<h2 id="tiers">Tiers</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Tier</th><th scope="col">Meaning</th><th scope="col">Lifted by</th></tr></thead>
+  <tbody>
+    <tr><td>Floor</td><td>Never shipped</td><td>Nothing</td></tr>
+    <tr><td>Hard</td><td>Never shipped</td><td>An explicit user instruction naming the pattern</td></tr>
+    <tr><td>Soft</td><td>Off by default</td><td>A higher precedence level, or a subject reason in the brief; the exception is recorded</td></tr>
+    <tr><td>Stack</td><td>Each fine alone</td><td>Fails at 3 distinct unrecorded soft tells in one viewport (4 on Bold)</td></tr>
+    <tr><td>◐ Calibrating</td><td>Reported, never counted</td><td>Promoted only in a release note, after the evals agree</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="anti-slop">The anti-slop loop</h2>
+<p>A tell is a default nobody chose. Banning one look only moves a model to the next most likely one, so a ban list alone never holds. The skill runs a loop instead:</p>
+<ol>
+  <li><b>Brief:</b> a stub before any option is offered, the full brief before the pilot.</li>
+  <li><b>Plan check:</b> the direction is checked before anything is built.</li>
+  <li><b>Rendered gate:</b> after the pilot and every build, it scans the code and looks at the screenshots.</li>
+  <li><b>Ledger:</b> the signature, rejected defaults and every deliberate exception go into DESIGN.md.</li>
+  <li><b>Copy:</b> words meet the same bar as pixels.</li>
+</ol>
+<p>Hard tells include one-sided accent borders, emoji used as icons, invented proof such as testimonials or user counts you did not supply, content hidden at rest when a reveal script fails, idioms from the wrong platform, wrong glass, manipulative patterns, and two icon sets on one target.</p>
+
+<h2 id="scanner">Source scanner</h2>
+<p><code>slop-scan.mjs</code> needs only Node 18 or later, with no install. It finds DESIGN.md at the root, in <code>docs/</code> or in <code>design/</code>, reads <code>settings:</code>, and honors the ledger's deliberate exceptions.</p>
+<div class="codebox"><pre class="code">node skills/design-engine/scripts/slop-scan.mjs src/
+node skills/design-engine/scripts/slop-scan.mjs src/ --json
+node skills/design-engine/scripts/slop-scan.mjs --rules</pre></div>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Flag</th><th scope="col">Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--json</code></td><td>Machine-readable output</td></tr>
+    <tr><td><code>--max-soft &lt;n&gt;</code></td><td>Fail when soft findings exceed n, for CI</td></tr>
+    <tr><td><code>--rules</code></td><td>List every rule</td></tr>
+    <tr><td><code>--tables</code></td><td>Print the taste-number tables</td></tr>
+    <tr><td><code>--measures &lt;file&gt;</code></td><td>Add rendered values from <code>measure.mjs</code></td></tr>
+    <tr><td><code>--density &lt;level&gt;</code></td><td>Override density for one run</td></tr>
+    <tr><td><code>--baseline &lt;file&gt;</code></td><td>Compare against regions measured before the edit</td></tr>
+    <tr><td><code>--screen &lt;file&gt;</code></td><td>Use that screen file's <code>range:</code></td></tr>
+    <tr><td><code>--range &lt;level&gt;</code></td><td><code>safe</code>, <code>distinct</code> or <code>bold</code></td></tr>
+    <tr><td><code>--platform &lt;name&gt;</code></td><td>The platform an HTML preview stands for: <code>web</code>, <code>ios</code> or <code>android</code></td></tr>
+    <tr><td><code>--design &lt;path&gt;</code></td><td>Point to a DESIGN.md somewhere else</td></tr>
+  </tbody>
+</table></div>
+<p>It exits with code 1 on an unwaived floor or Hard finding, or when soft findings exceed <code>--max-soft</code>. Output tiers are <code>FLOOR</code>, <code>HARD</code>, <code>SOFT</code> and <code>CAL</code>.</p>
+<p>The scanner also pairs reset and global rules with the component rules they reach. A reset like <code>.app button{padding:0}</code> that beats <code>.btn</code> and leaves it under its padding floor is a Hard <code>cascade-floor</code> finding, with the rule that won.</p>
+<p>It also covers native code: XAML, GTK CSS, SwiftUI overlays, Compose, QML and Flutter, for one-sided strokes, fake glass outside Apple targets, emoji, fonts and copy.</p>
+
+<h2 id="measure">Rendered measurements</h2>
+<p><code>measure.mjs</code> needs Playwright. It collects the rendered values the comfort rules need and writes them for the scanner.</p>
+<div class="codebox"><pre class="code">node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json
+node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json</pre></div>
+<p>For a web page, <code>--viewports</code> loads it at every width of the device set (320 to 2560 px) to catch sideways scroll and long lines. For a preview of a native screen, <code>--width</code> sets the device width and <code>--platform</code> names the platform:</p>
+<div class="codebox"><pre class="code">node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json --viewports
+node skills/design-engine/scripts/measure.mjs preview.html m.json --width 402
+node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json</pre></div>
+
+<h2 id="probe">Rendered probe</h2>
+<p>The probe kit in <code>scripts/probe/</code> renders the screen and checks what it shows after the cascade, in every state, theme and device frame its spec lists. Each app gets its own probe, generated from <code>templates/probe-spec.md</code> and saved in the project at <code>.design-engine/probes/&lt;app&gt;.probe.mjs</code>, so the next run reuses it.</p>
+<div class="codebox"><pre class="code"># write .design-engine/probes/&lt;app&gt;.probe.mjs from templates/probe-spec.md, then:
+node .design-engine/probes/&lt;app&gt;.probe.mjs
+node skills/design-engine/scripts/probe/run.mjs --records records.json</pre></div>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Check</th><th scope="col">Rule</th></tr></thead>
+  <tbody>
+    <tr><td><code>inset</code></td><td>Every side of a drawn box is at least the comfort floor for its kind</td></tr>
+    <tr><td><code>inset-balance</code></td><td>Left and right stay close to each other</td></tr>
+    <tr><td><code>fit</code></td><td>No clipped text without an ellipsis, nothing sticking out, no sideways page scroll</td></tr>
+    <tr><td><code>target</code></td><td>Hit area at least 44 pt iOS, 48 dp Android, 24 px web</td></tr>
+    <tr><td><code>contrast</code></td><td>Text 4.5:1 (3:1 large); an icon-only control's glyph 3:1</td></tr>
+    <tr><td><code>consistency</code></td><td>Parts of the same role and size match their group</td></tr>
+    <tr><td><code>floating</code></td><td>FAB, toast, bottom bars and sheets never overlap each other or the system bars</td></tr>
+    <tr><td><code>cascade</code></td><td>A reset or global rule that beats a component and leaves it under its floor</td></tr>
+  </tbody>
+</table></div>
+<p>Exit codes: <b>0</b> no Floor or Hard finding in what ran, <b>1</b> a Floor or Hard finding, <b>3</b> not checked on screen.</p>
+<div class="callout"><p>With no Playwright or no browser, the probe renders nothing, exits 3, and its summary opens with <b>Not checked on screen</b>, the reason, and every check that did not run. It keeps only <code>summary.md</code> and <code>summary.json</code>; raw records are deleted.</p></div>
+
+<h2 id="sheet-check">Component sheet check</h2>
+<p><code>sheet-check.mjs</code> keeps the web component sheet in step with the design: catalog coverage, the Components index, states per part, the token block against DESIGN.md in light and dark, and forced states that share one selector with the real state.</p>
+<div class="codebox"><pre class="code">node skills/design-engine/scripts/sheet-check.mjs docs/designs/previews/components.html --design DESIGN.md
+node skills/design-engine/scripts/sheet-check.mjs --print-tokens --design DESIGN.md</pre></div>
+<p>Exit codes: <b>0</b> no Hard finding, <b>1</b> a Hard finding, <b>2</b> bad input.</p>
+
+<h2 id="gate">The score line</h2>
+<p>After a build, the gate reports one score line, for example:</p>
+<pre class="code">Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "&lt;answer&gt;" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · agents: slop ✓ ux ✓ align —</pre>
+<p>A <code>not checked on screen</code> field never becomes ✓ by default, and the score line then never reads as a pass.</p>
+
+<h2 id="evals">Release checks</h2>
+<p>Maintainers run the evals in <code>evals/</code> before each release: scanner regression, the probe suite, the component sheet check, and a prompt set. They are not part of the skill and are never loaded at run time. See the <a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">evals README</a>.</p>
+
+    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="output.html"><small>Previous</small>What you get</a></nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul></ul>
+  </aside>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul>
+      <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/issues">Issues</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

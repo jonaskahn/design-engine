@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platforms and looks · Design Engine docs</title>
+<meta name="description" content="Native default looks for iOS, Android, macOS, Windows, GNOME, KDE and Qt; the look question; multi-target brand layer; web device set; email.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Platforms and looks · Design Engine docs">
+<meta property="og:description" content="Native default looks for iOS, Android, macOS, Windows, GNOME, KDE and Qt; the look question; multi-target brand layer; web device set; email.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Site">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Docs">
+    <h2>Docs</h2>
+    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html" aria-current="page">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+  </nav>
+  <main id="main" class="doc">
+    <details class="docs-menu">
+      <summary>Docs pages</summary>
+      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html" aria-current="page">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+    </details>
+<!--desc: Native default looks for iOS, Android, macOS, Windows, GNOME, KDE and Qt; the look question; multi-target brand layer; web device set; email.-->
+<h1>Platforms and looks</h1>
+<p class="intro">Native targets get their platform's own look by default, with your brand on top. Web has no default look. Email follows the rules of email clients, not web pages.</p>
+
+<h2 id="default-looks">Default native looks</h2>
+<p>The <code>design/</code> folder holds one file per platform. Each is the look a native screen gets when the project has no design rules and you have not pointed to another look.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Platform</th><th scope="col">File</th></tr></thead>
+  <tbody>
+    <tr><td>iOS, iPadOS</td><td><code>design/ios.md</code></td></tr>
+    <tr><td>Android (Material 3 Expressive)</td><td><code>design/android.md</code></td></tr>
+    <tr><td>macOS</td><td><code>design/macos.md</code></td></tr>
+    <tr><td>Windows (WinUI 3, Fluent 2)</td><td><code>design/windows.md</code></td></tr>
+    <tr><td>GNOME (GTK 4, libadwaita)</td><td><code>design/gnome.md</code></td></tr>
+    <tr><td>KDE Plasma (Breeze, Kirigami)</td><td><code>design/kde.md</code></td></tr>
+    <tr><td>Qt (Qt Quick Controls, Widgets)</td><td><code>design/qt.md</code>, with the OS file of each target</td></tr>
+  </tbody>
+</table></div>
+<p>Each file holds the verified sizes, frames, icons, and native parts for one platform, with its sources and the date it was checked. Every number carries a status mark:</p>
+<ul>
+  <li><b>✓</b> read in an official doc, kit or first-party source code;</li>
+  <li><b><em>(secondary)</em></b> from a named third-party source;</li>
+  <li><b>◌</b> model knowledge, not checked. Used as “approximate” and listed under Build Notes.</li>
+</ul>
+<p>A part with no checked number is looked up before it is drawn, or drawn as approximate. Facts the skill lacks are looked up, not guessed.</p>
+
+<h2 id="look-question">The look question</h2>
+<p>For native targets only. The skill asks once, on the first build of a project whose look is open: no <code>settings.look</code>, no confirmed DESIGN.md, no token files or theme in code, and no look in the request or attachments. Any of those settles it.</p>
+<ol>
+  <li><b>Native default (Recommended):</b> each platform's own look, your accent and content on top.</li>
+  <li><b>A look you point to:</b> a link, Figma file, screenshots, an app or a brand. The skill reads it and turns it into the brand layer; platform structure and system parts stay native unless you say otherwise.</li>
+  <li><b>Describe it:</b> your words become the brand layer.</li>
+</ol>
+<p>The answer is saved as <code>settings.look</code> in DESIGN.md (<code>native</code>, <code>reference: &lt;name or link&gt;</code>, or <code>custom</code>). <code>continue</code> and <code>tune</code> never ask it again; <code>tune · color</code> or a reshape can reopen it.</p>
+
+<h2 id="multi-target">One product, several platforms</h2>
+<p>The default is <b>native per platform, brand in content</b>. Multi-platform products share a brand layer while keeping native navigation, controls, typography, and motion.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Brand layer (shared)</th><th scope="col">Platform layer (per target)</th></tr></thead>
+  <tbody>
+    <tr><td>Accent mapped to each platform's accent slot, logo and app icon art, illustration style, voice and copy, content hierarchy, product-specific components, brand type for display moments only, density among the platform's own options, motion character, the signature moment</td><td>Navigation structure, window chrome and title bars, materials, system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo</td></tr>
+  </tbody>
+</table></div>
+<p>Shared layout never means shared controls. Unless you say how a part should look, each target draws it the way its platform does. Some common pairs:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Need</th><th scope="col">iOS</th><th scope="col">Android</th></tr></thead>
+  <tbody>
+    <tr><td>Pick one of a few, inline</td><td>Segmented control</td><td>Segmented button or button group</td></tr>
+    <tr><td>Primary action</td><td>Toolbar button or prominent button</td><td>FAB (one per screen) or filled button</td></tr>
+    <tr><td>Back</td><td>Back button with the parent's title, swipe back</td><td>Top app bar arrow, predictive back</td></tr>
+    <tr><td>Brief notice with undo</td><td>In-app banner or inline undo</td><td>Snackbar</td></tr>
+    <tr><td>On/off</td><td>Toggle</td><td>Switch</td></tr>
+    <tr><td>Top-level sections</td><td>Floating tab bar</td><td>Navigation bar</td></tr>
+  </tbody>
+</table></div>
+<p>One brand design everywhere is only for content-led consumer apps, and only when you ask. Even then, platform idioms stay.</p>
+
+<h3 id="previews">Previews of native screens</h3>
+<p>Previews and mockups of native screens look like the platform: the right device frame, native parts, native sizes, no overflow. Preview devices can be named in <code>settings.preview-devices</code>. An unchecked frame is labelled “approximate frame”.</p>
+
+<h2 id="web">Web</h2>
+<p>Web has no default look: a web product's look is always your decision. Every web screen works on phone, tablet and desktop, at every width of the device set:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Name</th><th scope="col">Viewport (CSS px)</th></tr></thead>
+  <tbody>
+    <tr><td>Reflow floor</td><td>320 × 568</td></tr>
+    <tr><td>Phone</td><td>360 × 800</td></tr>
+    <tr><td>Tablet portrait</td><td>768 × 1024</td></tr>
+    <tr><td>Tablet landscape</td><td>1024 × 768</td></tr>
+    <tr><td>Desktop small</td><td>1280 × 720</td></tr>
+    <tr><td>Desktop medium</td><td>1536 × 864</td></tr>
+    <tr><td>Desktop large</td><td>1920 × 1080</td></tr>
+    <tr><td>Wide check</td><td>2560 × 1600, a check of max widths, not a design target</td></tr>
+  </tbody>
+</table></div>
+<p>A project can replace these in <code>settings.viewports</code>, for example from its own analytics. A layout must hold at every width, not only at these points. Web pilots are shown at four widths in one preview sheet.</p>
+
+<h2 id="email">Email</h2>
+<p>Marketing, newsletter or transactional email. The skill states plainly that the output is HTML email markup, not a web page: table-based layout with inline CSS, no external stylesheets, no JavaScript, a web-safe font stack, and care for classic Outlook for Windows, which renders with the Word engine. Email gets no motion file and no archetypes.</p>
+
+<h2 id="markets">Markets</h2>
+<p>The skill reads market signals (the audience you name, locale files, currency, formats) to suggest a market, never to decide one. Regional notes exist for en-GB, de-DE, ja-JP, ko-KR, zh-CN and vi-VN. It never geolocates or looks up an IP, and saves only the chosen market in DESIGN.md.</p>
+
+    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="modes.html"><small>Previous</small>Modes and routing</a><a class="next" href="output.html"><small>Next</small>What you get</a></nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul></ul>
+  </aside>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul>
+      <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/issues">Issues</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

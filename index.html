@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Engine · an agent skill for interface design</title>
+<meta name="description" content="An agent skill for designing web, mobile, desktop, and email interfaces: a platform-correct direction, a reusable prompt, and a design library later sessions reuse.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Design Engine · an agent skill for interface design">
+<meta property="og:description" content="An agent skill for designing web, mobile, desktop, and email interfaces: a platform-correct direction, a reusable prompt, and a design library later sessions reuse.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Site">
+      <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="docs/index.html">Docs</a></li><li><a href="index.html#demos">Demos</a></li><li><a href="index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <img class="hero-logo" src="assets/img/logo.png" alt="" width="88" height="88">
+    <p class="eyebrow">Agent Skill · 3.1.1</p>
+    <h1 id="hero-title">Design Engine</h1>
+    <p class="lead">An agent skill for designing web, mobile, desktop, and email interfaces.</p>
+    <p class="sub">Get a platform-correct direction, a reusable prompt, and a design library that later sessions reuse. Ask it to build, and it implements and checks the result.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#install">Install the Skill</a>
+      <a class="link-more" href="docs/index.html">Read the docs</a>
+    </div>
+    <ul class="meta">
+      <li><b>Format</b> <a href="https://agentskills.io">Agent Skill</a></li>
+      <li><b>License</b> GPL-3.0</li>
+      <li><b>Needs</b> no build step or dependencies</li>
+    </ul>
+  </div>
+</section>
+
+<section class="demos" id="demos" aria-labelledby="demos-title">
+  <div class="wrap">
+    <h2 id="demos-title" class="visually-hidden">Demos</h2>
+  </div>
+  <div class="cf" role="region" aria-roledescription="carousel" aria-label="Demo screenshots">
+    <div class="cf-bar">
+      <div class="segmented" role="group" aria-label="Show demos for">
+        <button type="button" data-filter="all" aria-pressed="true">All<span class="count">17</span></button>
+        <button type="button" data-filter="web" aria-pressed="false">Web<span class="count">3</span></button>
+        <button type="button" data-filter="desktop" aria-pressed="false">Desktop<span class="count">6</span></button>
+        <button type="button" data-filter="mobile" aria-pressed="false">Mobile<span class="count">8</span></button>
+      </div>
+    </div>
+    <div class="cf-view">
+      <ul class="cf-stage">
+        <li class="cf-item" data-kind="web" data-name="Hivecount" data-desc="Beekeeping co-op inspections" data-platform="Web"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/web-01-hivecount.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/web-01-hivecount.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Hivecount, beekeeping co-op inspections, on the web"></a><span class="cf-cap"><b>Hivecount</b> <span>Web · Beekeeping co-op inspections</span></span></li>
+        <li class="cf-item" data-kind="web" data-name="Platen Press" data-desc="Letterpress invitation order" data-platform="Web"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/web-02-platen.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/web-02-platen.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Platen Press, letterpress invitation order, on the web"></a><span class="cf-cap"><b>Platen Press</b> <span>Web · Letterpress invitation order</span></span></li>
+        <li class="cf-item" data-kind="web" data-name="Gazetteer" data-desc="Archive research chat, dark" data-platform="Web"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/web-03-gazetteer.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/web-03-gazetteer.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Gazetteer, archive research chat, dark, on the web"></a><span class="cf-cap"><b>Gazetteer</b> <span>Web · Archive research chat, dark</span></span></li>
+        <li class="cf-item" data-kind="desktop" data-name="Warpline" data-desc="Weaving draft editor" data-platform="macOS"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/desktop-01-warpline-macos.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/desktop-01-warpline-macos.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Warpline, weaving draft editor, on macOS"></a><span class="cf-cap"><b>Warpline</b> <span>macOS · Weaving draft editor</span></span></li>
+        <li class="cf-item" data-kind="desktop" data-name="Warpline" data-desc="Weaving draft editor" data-platform="Windows"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/desktop-01-warpline-windows.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/desktop-01-warpline-windows.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Warpline, weaving draft editor, on Windows"></a><span class="cf-cap"><b>Warpline</b> <span>Windows · Weaving draft editor</span></span></li>
+        <li class="cf-item" data-kind="desktop" data-name="Warpline" data-desc="Weaving draft editor" data-platform="GNOME"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/desktop-01-warpline-gnome.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/desktop-01-warpline-gnome.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Warpline, weaving draft editor, on GNOME"></a><span class="cf-cap"><b>Warpline</b> <span>GNOME · Weaving draft editor</span></span></li>
+        <li class="cf-item" data-kind="desktop" data-name="Tidemark" data-desc="Backup browser, dark" data-platform="macOS"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/desktop-02-tidemark-macos.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/desktop-02-tidemark-macos.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tidemark, backup browser, dark, on macOS"></a><span class="cf-cap"><b>Tidemark</b> <span>macOS · Backup browser, dark</span></span></li>
+        <li class="cf-item" data-kind="desktop" data-name="Tidemark" data-desc="Backup browser, dark" data-platform="Windows"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/desktop-02-tidemark-windows.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/desktop-02-tidemark-windows.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tidemark, backup browser, dark, on Windows"></a><span class="cf-cap"><b>Tidemark</b> <span>Windows · Backup browser, dark</span></span></li>
+        <li class="cf-item" data-kind="desktop" data-name="Tidemark" data-desc="Backup browser, dark" data-platform="GNOME"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/desktop-02-tidemark-gnome.png" style="aspect-ratio:1280/800"><img src="assets/img/demo/desktop-02-tidemark-gnome.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tidemark, backup browser, dark, on GNOME"></a><span class="cf-cap"><b>Tidemark</b> <span>GNOME · Backup browser, dark</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Belay" data-desc="Climbing session log, dark" data-platform="iPhone"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-01-belay-ios.png" style="aspect-ratio:520/966"><img src="assets/img/demo/mobile-01-belay-ios.webp" width="520" height="966" loading="lazy" decoding="async" alt="Belay, climbing session log, dark, on iPhone"></a><span class="cf-cap"><b>Belay</b> <span>iPhone · Climbing session log, dark</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Belay" data-desc="Climbing session log, dark" data-platform="Android"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-01-belay-android.png" style="aspect-ratio:520/966"><img src="assets/img/demo/mobile-01-belay-android.webp" width="520" height="966" loading="lazy" decoding="async" alt="Belay, climbing session log, dark, on Android"></a><span class="cf-cap"><b>Belay</b> <span>Android · Climbing session log, dark</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Belay" data-desc="Climbing session log, dark" data-platform="iPad"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-01-belay-ipados.png" style="aspect-ratio:1280/889"><img src="assets/img/demo/mobile-01-belay-ipados.webp" width="1280" height="889" loading="lazy" decoding="async" alt="Belay, climbing session log, dark, on iPad"></a><span class="cf-cap"><b>Belay</b> <span>iPad · Climbing session log, dark</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Belay" data-desc="Climbing session log, dark" data-platform="Android tablet"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-01-belay-android-tablet.png" style="aspect-ratio:1280/889"><img src="assets/img/demo/mobile-01-belay-android-tablet.webp" width="1280" height="889" loading="lazy" decoding="async" alt="Belay, climbing session log, dark, on Android tablet"></a><span class="cf-cap"><b>Belay</b> <span>Android tablet · Climbing session log, dark</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Larder" data-desc="Community fridge pickups" data-platform="iPhone"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-02-larder-ios.png" style="aspect-ratio:520/966"><img src="assets/img/demo/mobile-02-larder-ios.webp" width="520" height="966" loading="lazy" decoding="async" alt="Larder, community fridge pickups, on iPhone"></a><span class="cf-cap"><b>Larder</b> <span>iPhone · Community fridge pickups</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Larder" data-desc="Community fridge pickups" data-platform="Android"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-02-larder-android.png" style="aspect-ratio:520/966"><img src="assets/img/demo/mobile-02-larder-android.webp" width="520" height="966" loading="lazy" decoding="async" alt="Larder, community fridge pickups, on Android"></a><span class="cf-cap"><b>Larder</b> <span>Android · Community fridge pickups</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Larder" data-desc="Community fridge pickups" data-platform="iPad"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-02-larder-ipados.png" style="aspect-ratio:1280/889"><img src="assets/img/demo/mobile-02-larder-ipados.webp" width="1280" height="889" loading="lazy" decoding="async" alt="Larder, community fridge pickups, on iPad"></a><span class="cf-cap"><b>Larder</b> <span>iPad · Community fridge pickups</span></span></li>
+        <li class="cf-item" data-kind="mobile" data-name="Larder" data-desc="Community fridge pickups" data-platform="Android tablet"><a class="shot cf-card" href="https://github.com/jonaskahn/design-engine/blob/main/assets/demo/mobile-02-larder-android-tablet.png" style="aspect-ratio:1280/889"><img src="assets/img/demo/mobile-02-larder-android-tablet.webp" width="1280" height="889" loading="lazy" decoding="async" alt="Larder, community fridge pickups, on Android tablet"></a><span class="cf-cap"><b>Larder</b> <span>Android tablet · Community fridge pickups</span></span></li>
+      </ul>
+      <button class="cf-nav cf-prev" type="button" aria-label="Previous screenshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="cf-nav cf-next" type="button" aria-label="Next screenshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="cf-status" aria-live="polite"><div class="t"></div><div class="d"></div></div>
+  </div>
+  <div class="wrap">
+    <p class="cf-hint">Seven fictional products, each designed with the skill. Select the front screenshot to see it larger.</p>
+    <div class="download">
+      <a class="btn btn-tinted" href="https://github.com/user-attachments/files/36332488/demos.zip">Download HTML Demos</a>
+      <p>demos.zip, the demos and resources as linked from the project README.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="run" aria-labelledby="run-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="run-title">One request in. A design library out.</h2>
+      <p>Describe the interface in plain words. The skill gives back four things and writes the design to your repo.</p>
+    </div>
+    <div class="run">
+      <div class="card">
+        <p class="run-label">You ask, in plain words</p>
+        <p class="run-request">Design a tide-planning landing page for small-boat sailors. The main action is checking the next safe departure window. Build it in SvelteKit.</p>
+      </div>
+      <div class="card">
+        <p class="run-label">You get back</p>
+        <ul class="list">
+          <li><b>Selected UI Direction</b><span>decisions and their sources</span></li>
+          <li><b>Final Prompt</b><span>a self-contained handoff for a design or coding agent</span></li>
+          <li><b>Design library</b><span>tokens, foundations, components, and screen specifications</span></li>
+          <li><b>Build Notes</b><span>missing assets, risks, overrides, and verification results or next checks</span></li>
+        </ul>
+        <pre class="tree" aria-label="Files the skill writes">DESIGN.md                <span class="c"># tokens, settings, indexes, anti-slop ledger</span>
+docs/designs/
+├── color-palette.md
+├── typography.md
+├── layout.md
+├── motion.md
+├── components/&lt;name&gt;.md
+├── screens/&lt;name&gt;.md
+└── previews/            <span class="c"># pilots, components.html</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="how-title">How a run goes</h2>
+      <p>Describe the interface, audience, main action, target platform, and framework. Include any existing repo, URL, screenshot, or brand guide. No special commands required.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Reads what exists</h3><p>Detects existing design files and code, and locks what it finds so suggestions extend it instead of replacing it.</p></li>
+      <li><h3>Asks what is open</h3><p>Asks only about unresolved choices, with concrete options and one marked as recommended.</p></li>
+      <li><h3>Offers directions</h3><p>Shows directions with sample pages, grounded in your product's own world rather than a stock look.</p></li>
+      <li><h3>Previews a pilot</h3><p>Builds one or two pilot screens. You confirm by seeing real screens, not by reading a token table.</p></li>
+      <li><h3>Saves the design</h3><p>Writes DESIGN.md and the design library, so later sessions pick up the agreed design.</p></li>
+      <li><h3>Builds and checks</h3><p>When you ask it to build, it implements the screens and checks the rendered result.</p></li>
+    </ol>
+    <p class="note">Design-only requests stop at the handoff; implementation requires a build request.</p>
+  </div>
+</section>
+
+<section class="section tint" id="modes" aria-labelledby="modes-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="modes-title">Six kinds of work, picked from what you say</h2>
+      <p>The skill reads intent first and loads only what the task needs. You never name a mode; plain requests select it.</p>
+    </div>
+    <table class="modes">
+      <thead><tr><th scope="col">Mode</th><th scope="col">You might say</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mode-name">New design</span><span class="mode-key">sketch</span></td><td><q>Design a habit tracker for web, iOS, and Android.</q></td><td>A full direction, pilot screens, then the library.</td></tr>
+        <tr><td><span class="mode-name">Scoped fix</span><span class="mode-key">tune</span></td><td><q>Fix the spacing on our SwiftUI settings screen.</q></td><td>A change that looks like it was always there, inside a named boundary.</td></tr>
+        <tr><td><span class="mode-name">Reference match</span><span class="mode-key">mirror</span></td><td><q>Make our pricing page look like this screenshot.</q></td><td>A reusable system inspired by the source: scales, roles, rhythm, never its pixels or protected assets.</td></tr>
+        <tr><td><span class="mode-name">Redesign</span><span class="mode-key">reshape</span></td><td><q>Give this dashboard a new look.</q></td><td>A full visual overhaul that inspects the current design first.</td></tr>
+        <tr><td><span class="mode-name">Continue</span><span class="mode-key">continue</span></td><td><q>Build the billing screen using our design library.</q></td><td>Picks up the saved design and the next planned screen.</td></tr>
+        <tr><td><span class="mode-name">Review</span><span class="mode-key">review</span></td><td><q>What's wrong with this screen?</q></td><td>Ranked findings without changing files.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">More detail in <a href="docs/modes.html">Modes and routing</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="platforms" aria-labelledby="plat-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="plat-title">Native where it should be, one brand across targets</h2>
+      <p>Multi-platform products share a brand layer while keeping native navigation, controls, typography, and motion.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Default native looks</h3>
+        <p class="src">Each file in <code>design/</code> holds the verified sizes, frames, icons, and native parts for one platform, with its sources and the date it was checked.</p>
+        <ul class="list">
+          <li><b>iOS, iPadOS</b><span>design/ios.md</span></li>
+          <li><b>Android</b><span>Material 3 Expressive · design/android.md</span></li>
+          <li><b>macOS</b><span>design/macos.md</span></li>
+          <li><b>Windows</b><span>WinUI 3, Fluent 2 · design/windows.md</span></li>
+          <li><b>GNOME</b><span>GTK 4, libadwaita · design/gnome.md</span></li>
+          <li><b>KDE Plasma</b><span>Breeze, Kirigami · design/kde.md</span></li>
+          <li><b>Qt</b><span>Qt Quick Controls, Widgets · design/qt.md</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>When a project sets no look</h3>
+        <p>The skill asks once whether to use the native default, follow a reference, or describe a custom look, and saves the answer as <code>look</code> in DESIGN.md.</p>
+        <h3>Web and email</h3>
+        <p>Web has no default look: a web product's look is always your decision. Every web screen is planned for phone, tablet and desktop, checked from 320 to 2560 px. Email has its own profile.</p>
+        <p><a href="docs/platforms.html">Platforms and looks</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="checks" aria-labelledby="checks-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="checks-title">Checks judge the rendered screen</h2>
+      <p>Checks cover accessibility, component states, layout drift, and generic design patterns. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p>
+    </div>
+    <div class="checks">
+      <div class="check card">
+        <div><h3>Source scanner</h3><p>Zero dependencies. Reads project settings and documented exceptions from DESIGN.md. With <code>--json</code>, it exits with code 1 on a floor or Hard finding.</p></div>
+        <div class="codebox"><pre class="code">node skills/design-engine/scripts/slop-scan.mjs src/</pre></div>
+      </div>
+      <div class="check card">
+        <div><h3>Rendered measurements</h3><p>With Playwright, <code>--viewports</code> loads a web page at every width of the device set to catch sideways scroll and long lines.</p></div>
+        <div class="codebox"><pre class="code">node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json --viewports</pre></div>
+      </div>
+      <div class="check card">
+        <div><h3>Rendered probe</h3><p>Checks inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists.</p></div>
+        <div class="codebox"><pre class="code">node .design-engine/probes/&lt;app&gt;.probe.mjs</pre></div>
+      </div>
+    </div>
+    <p class="note">All flags and exit codes: <a href="docs/checks.html">Checks</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="install" aria-labelledby="install-title">
+  <div class="wrap install-grid">
+    <div>
+      <div class="section-head">
+        <h2 id="install-title">Install</h2>
+        <p>Pick one way. The skill needs no build step or dependencies.</p>
+      </div>
+      <div class="tabs">
+        <div class="segmented" role="tablist" aria-label="Install method">
+          <button role="tab" id="t-cli" aria-controls="p-cli" aria-selected="true" type="button">Skills CLI</button>
+          <button role="tab" id="t-sh" aria-controls="p-sh" aria-selected="false" type="button">macOS / Linux</button>
+          <button role="tab" id="t-ps" aria-controls="p-ps" aria-selected="false" type="button">Windows</button>
+          <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" type="button">Claude Code</button>
+        </div>
+        <div role="tabpanel" id="p-cli" aria-labelledby="t-cli">
+          <p>Add <code>-g</code> for all projects.</p>
+          <div class="codebox"><pre class="code">npx skills add jonaskahn/design-engine</pre></div>
+        </div>
+        <div role="tabpanel" id="p-sh" aria-labelledby="t-sh" hidden>
+          <p>Bash installer. Run with <code>--help</code> for options.</p>
+          <div class="codebox"><pre class="code">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash</pre></div>
+        </div>
+        <div role="tabpanel" id="p-ps" aria-labelledby="t-ps" hidden>
+          <p>PowerShell 5.1 or later.</p>
+          <div class="codebox"><pre class="code">irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex</pre></div>
+        </div>
+        <div role="tabpanel" id="p-cc" aria-labelledby="t-cc" hidden>
+          <p>Claude Code plugin: two commands inside Claude Code.</p>
+          <div class="codebox"><pre class="code">/plugin marketplace add jonaskahn/design-engine
+/plugin install design-engine@design-engine</pre></div>
+        </div>
+      </div>
+      <p class="note">Or copy <a href="https://github.com/jonaskahn/design-engine/tree/main/skills/design-engine"><code>skills/design-engine</code></a> into your agent's skills folder.</p>
+    </div>
+    <div class="card">
+      <h3>Then ask</h3>
+      <p>Describe the interface, who it is for, the main action, the platform and the framework. Attach what you already have.</p>
+      <div class="codebox"><pre class="code">Fix the spacing on our SwiftUI settings screen.</pre></div>
+      <p><a class="link-more" href="docs/index.html">Getting started guide</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Design Engine 3.1.1 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul>
+      <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>
+      <li><a href="https://github.com/jonaskahn/design-engine/issues">Issues</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
