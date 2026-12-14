@@ -108,6 +108,22 @@ Confirmed preferences and researched references live outside projects and surviv
 
 ## Standalone checks
 
+Run all script regression tests (Node.js 22+ and Bash; no npm dependencies):
+
+```sh
+bash scripts/test.sh
+```
+
+GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux and macOS with Node.js 22 and 24.
+
+### Releases
+
+Every push to `main` runs the tests, increments the highest stable version found in the plugin metadata or Git tags by **patch** (for example, `3.1.1` → `3.1.2`), and pushes a version commit and annotated tag atomically. Both plugin manifests and this README's version badge stay in sync. Use the **Auto tag** workflow's manual trigger for a minor or major increment.
+
+Pushing a `vMAJOR.MINOR.PATCH` tag runs the release tests and publishes a GitHub release with generated notes. Auto tag also calls that release workflow directly, because tags pushed with `GITHUB_TOKEN` do not trigger another push workflow. Existing releases are left in place on retries.
+
+The workflow needs permission to push to `main`; repository branch protection must allow the release bot's version commit. To prepare a release locally from a clean checkout, run `bash scripts/release.sh [patch|minor|major]`, then push its commit and tag together with `git push --atomic origin HEAD:main v<VERSION>`.
+
 Run the zero-dependency source scanner from this repository:
 
 ```sh

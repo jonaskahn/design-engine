@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Prepare a version commit and local tag. The workflow pushes them atomically.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+increment=${1:-patch}
+case "$increment" in patch|minor|major) ;; *) echo 'Usage: bash scripts/release.sh [patch|minor|major]' >&2; exit 2 ;; esac
+[[ -z $(git status --porcelain) ]] || { echo 'Release requires a clean working tree' >&2; exit 1; }
+
+version=$(node scripts/version.mjs "$increment")
+git add .claude-plugin/plugin.json .claude-plugin/marketplace.json README.md
+git commit -m "chore: release v$version [skip ci]"
+git tag -a "v$version" -m "Release v$version"
+echo "tag=v$version"
+if [[ -n ${GITHUB_OUTPUT:-} ]]; then echo "tag=v$version" >> "$GITHUB_OUTPUT"; fi
