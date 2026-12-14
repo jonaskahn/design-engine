@@ -7,6 +7,7 @@ on:
   workflow_call:
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -43,6 +44,23 @@ jobs:
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: site
+      - name: Wait for Pages artifact visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          for attempt in {1..12}; do
+            count=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')
+            if [[ "$count" == 1 ]]; then
+              echo 'Pages artifact is visible to the deployment API.'
+              exit 0
+            fi
+            echo "Waiting for Pages artifact metadata (attempt $attempt/12, found $count)."
+            sleep 5
+          done
+          echo '::error::Pages artifact did not become visible within 60 seconds.'
+          exit 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
