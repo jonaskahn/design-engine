@@ -78,7 +78,7 @@ Existing tokens and layouts guide scoped changes. Multi-platform products share 
 - **Build Notes:** missing assets, risks, overrides, and verification results or next checks.
 
 ```text
-DESIGN.md                    # tokens, settings, indexes, anti-slop ledger
+DESIGN.md                    # tokens, settings (look, viewports), indexes, anti-slop ledger
 docs/designs/
 ├── color-palette.md         # roles, contrast, platform mapping
 ├── typography.md
@@ -121,6 +121,14 @@ node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json
 node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json
 ```
 
+For a web page, `--viewports` loads it at every width of the device set (320 to 2560 px) to catch sideways scroll and long lines. For a preview of a native screen, `--width` sets the device width and `--platform` names the platform:
+
+```sh
+node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json --viewports
+node skills/design-engine/scripts/measure.mjs preview.html m.json --width 402
+node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json
+```
+
 The scanner reads project settings and documented exceptions from `DESIGN.md`. With `--json`, it exits with code 1 on a floor or Hard finding.
 
 ## Project structure
@@ -130,6 +138,7 @@ skills/design-engine/
 ├── SKILL.md                 # entry point
 ├── kernel/                  # routing, rules, questions, existing-design detection
 ├── modes/                   # sketch, tune, mirror, continue, reshape, review
+├── design/                  # default native looks: iOS, Android, macOS, Windows, GNOME, KDE, Qt
 ├── _shared/                 # loaded on demand
 │   ├── craft/               # UX, copy, forms, comfort, components, anti-slop
 │   ├── direction/           # briefs, creativity, palettes, trends, intake
@@ -140,13 +149,16 @@ skills/design-engine/
 │   ├── variants/            # event, donation, booking, onboarding, community
 │   └── motion.md · icons.md · multi-target.md · handoff.md
 ├── apps/
-│   ├── web/                 # marketing, personal, app, commerce, content, AI chat
-│   ├── mobile/              # iOS, Android
-│   ├── desktop/             # macOS, Windows, GNOME, KDE
+│   ├── web/                 # marketing, personal, app, commerce, content, AI chat; responsive device set
+│   ├── mobile/              # iOS, Android, device frames
+│   ├── desktop/             # macOS, Windows, GNOME, KDE, Qt
 │   ├── email/
 │   └── _template/           # new app-type contract
 ├── templates/               # DESIGN.md and library files
 └── scripts/                 # source scanner and rendered measurements
+evals/                       # release cases and scanner fixtures
 ```
+
+Each file in `design/` holds the verified sizes, frames, icons, and native parts for one platform, with its sources and the date it was checked. When a project sets no look, the skill asks whether to use the native default, follow a reference, or describe a custom look, and saves the answer as `look` in `DESIGN.md`.
 
 [Release checks](evals/README.md) · [Changelog](CHANGELOG.md) · [GPL-3.0 license](LICENSE)
