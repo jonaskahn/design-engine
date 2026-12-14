@@ -6,7 +6,7 @@ Installer and release scripts now have regression coverage. GitHub Actions tests
 
 **Added**
 - Script tests for installation, version increments, release commits and tags, and repeatable GitHub release publishing.
-- GitHub Actions test workflow on Node.js 20 and 22, an automatic version-tag workflow, and a reusable release workflow with manual publishing for an existing tag.
+- GitHub Actions test workflow on Node.js 22 and 24, an automatic version-tag workflow, and a reusable release workflow with manual publishing for an existing tag.
 - `scripts/test.sh`, `scripts/version.mjs`, `scripts/release.sh` and `scripts/publish-release.sh` for local checks and the release pipeline.
 
 **Changed**
