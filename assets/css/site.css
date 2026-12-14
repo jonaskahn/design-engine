@@ -1,7 +1,7 @@
 /* Design Engine site: plain CSS, no build step.
    Apple-style layout and type (system font, grouped surfaces, translucent bar,
    segmented controls). The brand teal (#226766, from the project logo) is the
-   single accent. Light and dark follow the system setting. */
+   single accent. Auto follows the system; light and dark can be selected. */
 
 :root {
   color-scheme: light dark;
@@ -57,8 +57,8 @@
   --dur-fast: 0.15s;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #000000;
     --bg-2: #161617;
     --card: #1c1c1e;
@@ -89,7 +89,6 @@
     --glass-bg: rgba(22, 22, 23, 0.72);
     --glass-border: rgba(255, 255, 255, 0.1);
   }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -173,6 +172,18 @@ code, kbd, pre { font-family: var(--mono); font-size: 0.875em; letter-spacing: 0
 }
 .icon-btn:hover { background: var(--fill); }
 .menu-btn { display: none; margin-left: auto; }
+
+.theme-control select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--fill);
+  color: var(--label);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
 
 @media (max-width: 760px) {
   .menu-btn { display: inline-grid; }
