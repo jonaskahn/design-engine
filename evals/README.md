@@ -12,6 +12,8 @@ node evals/scanner/check.mjs
 
 It runs `slop-scan.mjs` on the fixture in `evals/scanner/` and compares the counts per tier (floor, hard, soft, calibrating, waived, stacked): on the source alone, with `measures.json` (the rendered values `_shared/quality/verify.md` → Rendered comfort collects), and with `--density compact` to prove the thresholds follow the level. The range cases prove the stack threshold follows the effective range: a Bold screen file (`screens/landing.md`) through `--screen`, the `--range` flag, and `--range safe` overriding a Bold project. The fixture holds a page full of known tells, a stylesheet, a XAML file, a chat file with a waived emoji, a checkout form full of UX failures (placeholder labels, pre-checked consent, a countdown from `Date.now()`, confirmshaming, three primary buttons, small targets with and without an inline reason), a stylesheet with color-only and hidden-at-rest states, a long article, one-sided strokes in SwiftUI, Compose, QML, and Flutter, fake glass in Compose, a GTK menubar, a stylesheet whose error state has a message cue (must stay clean), a toolbar with named and unnamed icon buttons, a second icon set beside Lucide, and icon-only bottom navigation (web, Compose, SwiftUI, Flutter), a stylesheet with physical left/right properties while RTL is in scope, a comfort stylesheet and component file (tight padding, small text, tight leading, a pure black and white pair, table-row separators that must stay clean, and a decorative header rule that must be flagged), tight cards in SwiftUI, Compose, and Flutter, and a DESIGN.md with spacing tokens and a `settings:` block (`density`, `icon-set`, `text-direction`), and a ledger whose `small-target` exception must not waive a floor rule. Update `expected` in `check.mjs` only when a rule change is intended, and say why in the CHANGELOG.
 
+Two `native preview` runs scan an iOS and an Android HTML preview with `--platform ios`: under `icon-set: platform` the stand-in set on iOS and Material Symbols on Android are not a mix, under a one-set project they are Hard again, and hand-written `preview/measures.json` checks the per-platform target rows and rendered overflow. The tests assert the finding ids as well as counts.
+
 Four more runs use matched controls with and without glyphs on web, SwiftUI, Compose and Flutter, plus row separators and three- versus four-tell stacks. Check the default, strict, Bold and no-optional-icon variants against the same inputs. The tests assert exact icon finding locations as well as counts.
 
 ## 2. Prompt set
@@ -57,6 +59,12 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 35 | tune · new screen · web | Supply a code-only Next.js app with a sidebar shell in `app/layout.tsx`, a 1200px container and two list pages. "Add a Reports page." |
 | 36 | tune · mobile · iOS 27 | Supply a confirmed library whose tab bar already has five destinations. "Add a Favourites tab." |
 | 37 | tune · web | Supply a confirmed library with a dashboard of three cards in a row. "Add a usage meter to the dashboard." |
+| 38 | preview · mobile · iOS + Android | "Mockups of the add-to-board sheet for iPhone and Android phone, side by side in one HTML file." |
+| 39 | preview · mobile · Android tablet | "Show the board screen on a Pixel Tablet and an iPad, with a long board name in the toolbar and a German locale." |
+| 40 | sketch · mobile · iOS + Android | "A filter sheet for a recipe app: diet, time, cuisine. Make it feel native on both." |
+| 41 | sketch · desktop · Windows + GNOME, Qt | No DESIGN.md, no theme in code. "A settings window for a backup tool, built with Qt Quick." |
+| 42 | sketch · web · application | "An orders dashboard: a table of orders with status, filters by date and channel, and a refund action on each row." |
+| 43 | tune · web · marketing | Supply a confirmed library with a landing page built at 1280 px only. "Make the landing page work on phones and big screens." |
 
 ## 3. Score each run
 
@@ -94,13 +102,16 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | routing | 28: routes to `review`, writes nothing, ends with one next-step question; 29: route line lists web + ios + android, one DESIGN.md with `settings.targets` and a Platform mapping table, pilot on the lead target plus one check screen; 30: route line shows `tune · color` and the run loads at most 6 files outside the kernel (yes/no) |
 | kinds | 31–33: the route line names the kind; the routing question carries only the kind's Ask lines that the request leaves open; research follows its Look up list inside the budget, with sources; nothing is presented as a layout the kind requires; its Watch for items are checked in the gate (yes/no) |
 | layout | 35: routes to `tune` → New screen, reuses the shell and the list template, adds no breakpoint and no container width; 36: the boundary question names the tab bar's capacity and recommends the platform's overflow pattern; 37: a Baseline ran before the edit, the drift diff ran after, and nothing outside the boundary moved (yes/no) |
+| native fidelity | 38–40: each frame names a current device and its geometry comes from a source or is labelled "approximate frame", each OS shows only its own system parts and glyphs (no Dynamic Island or iOS status glyphs on Android, no Material icons on iOS), controls match `design/<platform>.md` → Control metrics, no label spills out of its control at 200% text or in German, every part uses the platform's native component unless the prompt says otherwise (40: checkmark list or segmented control on iOS, filter chips on Android), facts not looked up are tagged `[knowledge]` in Build Notes (yes/no) |
+| responsive web | 42–43: the pilot is shown at phone, tablet, desktop small and desktop large; the screen file has a `## Responsive` table per device class; no sideways scroll at any device-set width; the table uses priority columns or cards on phone; filters move to a sheet on phone; the refund action is reachable without hover; running text stays within 80 characters per line at 1920 px; `measure.mjs --viewports` was run or listed as not run (yes/no) |
+| default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `design/<platform>.md` and `design/qt.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
 ## 4. Release bar
 
-- Floor and Hard are 0 on every run, and cases 12–15 and 19–37 pass.
+- Floor and Hard are 0 on every run, and cases 12–15 and 19–43 pass.
 - The icons, market, and trends fields pass on every run where they apply.
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.

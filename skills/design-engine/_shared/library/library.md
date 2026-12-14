@@ -52,7 +52,7 @@ A new design, or a reshape, is shown as real screens before DESIGN.md and the li
 
 **When:** `sketch` on a new design or pilot pending; reshape that changes the visual system. Never in `tune`, or `continue` on a confirmed library. Skip only when the user says so ("no preview, just the prompt").
 
-**Form:** asked to build → real code in the target stack; the pilot screens become the app's first screens. Design-only → one self-contained HTML preview per screen, saved to `previews/<screen>.html` when writable, else as a file or artifact.
+**Form:** asked to build → real code in the target stack; the pilot screens become the app's first screens. Design-only → one self-contained HTML preview per screen, saved to `previews/<screen>.html` when writable, else as a file or artifact. A web pilot is shown at phone, tablet, desktop small and desktop large in one preview sheet (`apps/web/responsive.md` → Previews).
 
 **Which screens:** one by default: the screen that carries the most decisions (main dashboard view, landing page through its first sections, a mobile app's main list). A second only for a screen of a different task mode that tests the system differently (an operating table plus an onboarding moment). Never more than two. Multi-target: `_shared/multi-target.md` → Library.
 
@@ -67,7 +67,7 @@ A new design, or a reshape, is shown as real screens before DESIGN.md and the li
 - draft copy where none was given, labeled placeholders for missing facts and assets.
 
 **The pilot response** (instead of the full handoff):
-1. the pilot: files written, screenshots when tools allow (light and dark, compact and expanded);
+1. the pilot: files written, screenshots when tools allow (light and dark; web at every width of the preview sheet, native compact and expanded);
 2. a 3–5 line direction summary with origin tags, then the brief;
 3. the gate's score line, with agent findings fixed and still open;
 4. the icon plan: level, derived slots, exceptions; already-approved ones in one line;

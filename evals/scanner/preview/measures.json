@@ -1,0 +1,12 @@
+{
+  "page": "preview/ios.html",
+  "items": [
+    { "kind": "target", "el": "button.gb", "where": "/preview/ios.html", "size": [32, 32], "hit": [32, 32], "platform": "ios" },
+    { "kind": "target", "el": "button.btn", "where": "/preview/ios.html", "size": [120, 36], "hit": [120, 44], "platform": "ios" },
+    { "kind": "target", "el": "button.icon", "where": "/preview/android.html", "size": [40, 40], "hit": [48, 48], "platform": "android" },
+    { "kind": "target", "el": "button.chip", "where": "/preview/android.html", "size": [88, 32], "hit": [88, 40], "platform": "android" },
+    { "kind": "target", "el": "a.link", "where": "/preview/web.html", "size": [60, 24], "hit": [60, 24], "platform": "web" },
+    { "kind": "overflow", "el": "button.btn", "where": "/preview/ios.html", "by": 18, "clipped": false, "text": "Plug into Workspace", "platform": "ios" },
+    { "kind": "overflow", "el": "span.title", "where": "/preview/ios.html", "by": 1, "clipped": true, "text": "Kitchen board", "platform": "ios" }
+  ]
+}

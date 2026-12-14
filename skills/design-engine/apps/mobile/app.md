@@ -1,6 +1,6 @@
 # Mobile app
 
-Native or hybrid mobile screens. Always load the OS files too: `apps/mobile/ios.md` and/or `apps/mobile/android.md`. They settle chrome, controls, materials, type, motion and icons. This file covers the product's screens and flows. Tells: `apps/mobile/tells.md`.
+Native or hybrid mobile screens. Always load the OS files too: `apps/mobile/ios.md` and/or `apps/mobile/android.md`. They settle chrome, controls, materials, type, motion and icons. This file covers the product's screens and flows. Tells: `apps/mobile/tells.md`. Any preview, mockup or sample that draws a phone or tablet frame also loads `apps/mobile/devices.md`.
 
 A responsive web page on a phone is not this type: it is web, mobile-first.
 
@@ -18,6 +18,8 @@ Collect only what is missing:
 Posture leans transient: the primary task one step from launch, every gesture with a visible alternative.
 
 ## Decisions
+
+**Default:** every part looks native on its platform unless the user says otherwise (`_shared/multi-target.md` → Native by default).
 
 **Platform approach:** native on each platform (**Recommended**: Liquid Glass on iOS, M3 Expressive on Android) · shared product layout, native chrome and controls per platform · one custom brand experience (state the cost: loses automatic glass, slider, dynamic color, OS design updates).
 

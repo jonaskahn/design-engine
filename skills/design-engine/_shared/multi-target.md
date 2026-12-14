@@ -6,10 +6,31 @@ One product on several app types (web + mobile + desktop), several OS targets (i
 
 Default: **native per platform, brand in content.**
 
-- **Brand layer (shared):** accent mapped to each platform's accent slot, logo and app icon art, illustration and icon style, voice and copy, content hierarchy, product-specific components (a chart style, a card for your domain object), motion *character* (calm or lively, which level each screen type gets) and the signature moment.
+- **Brand layer (shared):** accent mapped to each platform's accent slot, logo and app icon art, illustration style, icon placement and meaning (glyphs come from each platform: `_shared/icons.md` → Per target), voice and copy, content hierarchy, product-specific components (a chart style, a card for your domain object), motion *character* (calm or lively, which level each screen type gets) and the signature moment.
 - **Platform layer (per target):** navigation structure, window chrome and title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
 
 **One brand design everywhere** only for content-led consumer apps (media, games, marketing-heavy commerce), and only when the user asks. Even then keep platform idioms: back gesture, tab placement, menu bar on Mac, caption buttons and Snap on Windows, system text scaling, reduced motion and transparency. State the cost once: the app stops picking up platform design updates for free.
+
+## Native by default
+
+Unless the user says how a part should look, each target draws it the way its platform does. Shared layout never means shared controls. Common pairs:
+
+| need | iOS | Android |
+|---|---|---|
+| pick one of a few, inline | segmented control | segmented button or button group |
+| pick one of many, in a sheet | list rows with a checkmark | radio list, or filter chips when several can stay on |
+| filter by tags | tokens in the search field, or a menu | filter chips |
+| primary action | toolbar button or prominent button | FAB (one per screen) or filled button |
+| back | back button with the parent's title, swipe back | top app bar `arrow_back`, predictive back |
+| more actions | `Menu` from `ellipsis` | `DropdownMenu` from `more_vert` |
+| confirm a destructive act | confirmation dialog with Cancel | dialog with the verb, or act and offer Undo |
+| brief notice with undo | in-app banner or inline undo | Snackbar |
+| text entry | plain text field in a list or form | filled or outlined text field |
+| on/off | toggle | switch |
+| top-level sections | floating tab bar | navigation bar |
+| sheet | sheet with detents and grabber | modal bottom sheet with drag handle |
+
+A cell with no current platform answer: look it up (`kernel/rules.md` → Research → Missing facts), don't borrow the other column.
 
 ## Library
 
@@ -31,7 +52,8 @@ Default: **native per platform, brand in content.**
 | .NET MAUI / Uno | native on iOS / Mac Catalyst | imitation | native (WinUI head) | no | no |
 | Avalonia | imitation | imitation | Fluent theme (imitation) | no | no |
 | Tauri / Electron | window vibrancy only | web imitation | Mica/Acrylic backdrop + Fluent web | no | no |
-| Qt / Slint | imitation | Material style (pre-expressive) | Fluent style (imitation) | no | Qt: native via Breeze / Union |
+| Qt | macOS: Quick `macOS` style draws natively (no Switch, TabBar: Fusion fallback); iOS style is an image imitation | Material style: M3 baseline, M2 default colours (set the accent) | native `Windows` style by default; `FluentWinUI3` opt-in imitation, no Mica | Fusion (look-alike) | native via Breeze / `org.kde.desktop`; Union in beta |
+| Slint | imitation | imitation | Fluent-style (imitation) | no | no |
 | GTK 4 (any binding) | no | no | no | native | no |
 
 When the framework can only imitate, say so once in Build Notes, then:

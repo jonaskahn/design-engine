@@ -3,7 +3,7 @@ name: design-engine
 description: Design UI for web, mobile, desktop and email. New screens, scoped changes, look-alikes, overhauls and reviews. Reads intent first, then loads only what the task needs. Gives a platform-correct direction, a DESIGN.md library, a reusable prompt and checked builds. Not for implementing a complete spec.
 license: GPL-3.0
 metadata:
-  version: "3.0.1"
+  version: "3.1.0"
 ---
 
 # Design Engine
@@ -18,5 +18,7 @@ Every run starts with the four kernel files, listed in reading order. Running or
 4. `kernel/detect.md`: find the existing design and the user store.
 
 Load nothing else up front. The router names every other file. The mode file says at which step each one loads.
+
+`design/` holds the default look of each native platform, with sizes and sources (`design/README.md`). The router loads it with the OS profile.
 
 Paths are from this skill's folder. `file.md → Heading` means that heading in that file.

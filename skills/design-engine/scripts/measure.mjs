@@ -4,22 +4,47 @@
 // text and background colors, group gaps) from a running page and writes measures.json for
 // `slop-scan.mjs --measures measures.json` (_shared/craft/comfort.md, _shared/quality/verify.md → Rendered comfort).
 //
-// Usage: node measure.mjs <url> [out.json] [--regions] [--widths 320,768,1280] [--scope <css selector>]
+// Usage: node measure.mjs <url|file.html> [out.json] [--width 1280] [--viewports [320,360,...]] [--regions] [--widths 320,768,1280] [--scope <css selector>]
+//   --width    the viewport width for the comfort, target and overflow measures (a preview of a native screen:
+//              its device width, e.g. 402). Default 1280.
+// Also records, for slop-scan's ◐ rendered-target and content-overflow:
+//   target    each control's drawn size and hit area (a positioned ::before/::after larger than the box counts),
+//             with the platform from the nearest [data-platform] ancestor (ios, android, web), if any;
+//   overflow  text wider than its box with no ellipsis, and children that stick out of a control.
+//   --viewports  also loads the page at each width of the web device set (apps/web/responsive.md → Device set),
+//              or at the widths given (`--viewports 320,360,768`), and records for slop-scan:
+//     page     the page's scroll width at that viewport (◐ page-overflow: sideways scroll);
+//     line     characters per line of running text (◐ long-line on large screens);
+//     overflow text wider than its box, as above, tagged with the width.
 //   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
 //              [data-region]) at each width, for `slop-scan.mjs --baseline` (_shared/quality/verify.md → Layout drift).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
 // Needs Playwright (the web check in verify.md already uses it). The scanner itself needs nothing.
 import { chromium } from 'playwright';
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const argv = process.argv.slice(2);
 const flag = (name) => { const i = argv.indexOf(name); return i < 0 ? null : argv.splice(i, 2)[1]; };
 const regionsOn = argv.includes('--regions') && argv.splice(argv.indexOf('--regions'), 1);
 const widths = (flag('--widths') || '320,768,1280').split(',').map(Number).filter(Boolean);
 const scope = flag('--scope');
-const [url, out = 'measures.json'] = argv;
+const width0 = Number(flag('--width')) || 1280;
+// the web device set (apps/web/responsive.md → Device set): reflow floor, phone, tablet portrait and landscape,
+// desktop small, medium and large, and a wide check
+const DEVICE_SET = [[320, 568], [360, 800], [768, 1024], [1024, 768], [1280, 720], [1536, 864], [1920, 1080], [2560, 1600]];
+const vpArg = argv.includes('--viewports') ? (argv[argv.indexOf('--viewports') + 1] || '') : null;
+let viewports = null;
+if (vpArg !== null) {
+  const given = /^\d+(,\d+)*$/.test(vpArg) ? vpArg.split(',').map(Number) : null;
+  argv.splice(argv.indexOf('--viewports'), given ? 2 : 1);
+  viewports = given ? given.map((w) => [w, (DEVICE_SET.find(([x]) => x === w) || [w, 900])[1]]) : DEVICE_SET;
+}
+const [target, out = 'measures.json'] = argv;
+const url = /^[a-z]+:/i.test(target) || !existsSync(target) ? target : pathToFileURL(resolve(target)).href;
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const page = await browser.newPage({ viewport: { width: width0, height: 800 } });
 await page.goto(url);
 const items = await page.evaluate(() => {
   const px = (v) => parseFloat(v) || 0;
@@ -42,6 +67,36 @@ const items = await page.evaluate(() => {
     const fs = px(cs.fontSize), lh = cs.lineHeight === 'normal' ? fs * 1.2 : px(cs.lineHeight);
     out.push({ kind: 'text', el: label(el), where: location.pathname, fontSize: fs, lineHeight: lh, body: el.tagName !== 'LABEL', color: cs.color, background: bgOf(el) });
   }
+  const platformOf = (el) => el.closest('[data-platform]')?.dataset.platform?.toLowerCase() || null;
+  const inText = (el) => el.tagName === 'A' && el.parentElement && /^(P|LI|TD|DD|BLOCKQUOTE|SPAN)$/.test(el.parentElement.tagName) && (el.parentElement.textContent || '').trim().length > (el.textContent || '').trim().length + 20;
+  for (const el of document.querySelectorAll('button, a[href], [role=button], [role=tab], [role=switch], [role=checkbox], [role=radio], [role=menuitem], input:not([type=hidden]):not([type=range]), select, summary')) {
+    if (!visible(el) || inText(el) || el.closest('[aria-hidden=true], [inert]')) continue;
+    const r = el.getBoundingClientRect();
+    let hw = r.width, hh = r.height;
+    for (const pseudo of ['::before', '::after']) {
+      const cs = getComputedStyle(el, pseudo);
+      if (cs.content === 'none' || cs.position !== 'absolute') continue;
+      const side = (v) => (v === 'auto' ? 0 : px(v));
+      hw = Math.max(hw, r.width + Math.max(0, -side(cs.left)) + Math.max(0, -side(cs.right)), px(cs.width));
+      hh = Math.max(hh, r.height + Math.max(0, -side(cs.top)) + Math.max(0, -side(cs.bottom)), px(cs.height));
+    }
+    out.push({ kind: 'target', el: label(el), where: location.pathname, size: [r.width, r.height].map(Math.round), hit: [hw, hh].map(Math.round), platform: platformOf(el) });
+  }
+  for (const el of document.querySelectorAll('button, a, label, li, td, th, h1, h2, h3, h4, h5, h6, p, span, [role=button], [role=tab], [class*=btn], [class*=chip], [class*=tag], [class*=pill], [class*=badge], [class*=title]')) {
+    if (!visible(el) || !el.clientWidth || !(el.textContent || '').trim()) continue;
+    const cs = getComputedStyle(el);
+    if (/auto|scroll/.test(cs.overflowX) || cs.textOverflow === 'ellipsis') continue;
+    const by = el.scrollWidth - el.clientWidth;
+    if (by > 1) { out.push({ kind: 'overflow', el: label(el), where: location.pathname, by, clipped: /hidden|clip/.test(cs.overflowX), text: el.textContent.trim().slice(0, 40), platform: platformOf(el) }); continue; }
+    if (!/^(BUTTON)$/.test(el.tagName) && !/btn|chip|tag|pill|badge/i.test(String(el.className || ''))) continue;
+    const r = el.getBoundingClientRect();
+    for (const c of el.children) {
+      const cr = c.getBoundingClientRect();
+      if (cr.width <= 0) continue;
+      const stick = Math.max(r.left - cr.left, cr.right - r.right, r.top - cr.top, cr.bottom - r.bottom);
+      if (stick > 1) { out.push({ kind: 'overflow', el: label(el), where: location.pathname, by: Math.round(stick), clipped: /hidden|clip/.test(cs.overflowX), text: `child ${label(c)} sticks out`, platform: platformOf(el) }); break; }
+    }
+  }
   const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
   const gaps = (els) => els.slice(1).map((e, i) => Math.max(0, e.getBoundingClientRect().top - els[i].getBoundingClientRect().bottom));
   for (const c of document.querySelectorAll('form, fieldset, section, main, [role=group]')) {
@@ -53,6 +108,37 @@ const items = await page.evaluate(() => {
   }
   return out;
 });
+if (viewports) {
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(250);
+    items.push(...await page.evaluate((width) => {
+      const px = (v) => parseFloat(v) || 0;
+      const label = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '');
+      const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+      const out = [];
+      const doc = document.scrollingElement || document.documentElement;
+      let widest = null, far = innerWidth;
+      for (const el of document.body.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.right > far + 1 && visible(el)) { far = r.right; widest = label(el); } }
+      out.push({ kind: 'page', where: location.pathname, width, scrollWidth: doc.scrollWidth, widest });
+      for (const el of document.querySelectorAll('p, li, dd, blockquote')) {
+        if (!visible(el) || (el.textContent || '').trim().length < 160) continue;
+        const cs = getComputedStyle(el);
+        // about 0.5em per character for Latin text: a readable estimate, not a count
+        const chars = Math.round(el.clientWidth / (px(cs.fontSize) * 0.5));
+        out.push({ kind: 'line', el: label(el), where: location.pathname, width, chars });
+      }
+      for (const el of document.querySelectorAll('button, a, label, th, h1, h2, h3, [role=button], [role=tab], [class*=btn], [class*=chip], [class*=tag], [class*=pill], [class*=badge], [class*=title]')) {
+        if (!visible(el) || !el.clientWidth || !(el.textContent || '').trim()) continue;
+        const cs = getComputedStyle(el);
+        if (/auto|scroll/.test(cs.overflowX) || cs.textOverflow === 'ellipsis') continue;
+        const by = el.scrollWidth - el.clientWidth;
+        if (by > 1) out.push({ kind: 'overflow', el: label(el), where: location.pathname, width, by, clipped: /hidden|clip/.test(cs.overflowX), text: el.textContent.trim().slice(0, 40) });
+      }
+      return out;
+    }, width));
+  }
+}
 if (regionsOn) {
   for (const width of widths) {
     await page.setViewportSize({ width, height: 800 });

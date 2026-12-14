@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders</title>
+<style>
+  .hero { min-height: 100vh; }
+  .row-actions { opacity: 0; }
+  .row:hover .row-actions { opacity: 1; }
+  .filters { width: 520px; }
+  .search { width: 100%; max-width: 480px; }
+</style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>Orders</h1>
+      <div class="filters">Status, date and channel</div>
+      <input class="search" type="search" aria-label="Search orders">
+    </section>
+    <ul>
+      <li class="row">Order 1042 <span class="row-actions"><button type="button">Refund</button></span></li>
+    </ul>
+    <aside class="min-w-[640px] p-4">Summary</aside>
+  </main>
+</body>
+</html>

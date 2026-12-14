@@ -8,7 +8,7 @@
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
-//                      [--baseline <before.json>]
+//                      [--baseline <before.json>] [--platform web|ios|android]
 //
 // Tiers: floor (kernel/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -21,7 +21,8 @@
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - project switches come only from the DESIGN.md front matter `settings:` block:
-//       icon-set: <name>       a recorded choice (no `icon-reflex`)
+//       icon-set: <name>       a recorded choice (no `icon-reflex`); `platform` = one native set per target
+//                              (no `mixed-icon-sets` across targets, _shared/icons.md → Per target)
 //       icons: none|essential|balanced|rich   placement density (default balanced)
 //       borders: structural|strict             strict flags authored row dividers
 //       range: safe|distinct|bold              bold raises the soft stack threshold from 3 to 4
@@ -32,6 +33,8 @@
 //     --density overrides density for one run. --measures reads rendered values (_shared/quality/verify.md).
 //     --baseline reads the regions measured before the edit and compares them with the --measures regions
 //     (◐ `layout-drift`, _shared/quality/verify.md → Layout drift).
+//     --platform names the platform an HTML preview stands for (default web): it sets the TARGET row for
+//     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on ◐ `platform-icon-leak`.
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
@@ -106,6 +109,9 @@ const COMFORT = {
   comfortable: { body: 15, min: 12, leading: 1.5,  group: 1.5,  pad: { card: [24, 24], control: [10, 16], cell: [12, 16], chip: [4, 10] } },
 };
 const LEVELS = Object.keys(COMFORT);
+// TARGET: minimum hit area per platform (UX-F1): CSS px on the web, pt on Apple, dp on Android. Standards, not taste.
+const TARGET = { web: 24, ios: 44, android: 48 };
+const PLATFORMS = Object.keys(TARGET);
 // blockWords / blockLines: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
 const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5 };
 
@@ -1143,6 +1149,98 @@ const FILE_RULES = [
       return [];
     },
   },
+  {
+    id: 'nowrap-no-overflow', tier: 'cal', scope: 'web',
+    hint: 'Text kept on one line with no plan for a long label (components.md → Fit). Add an ellipsis (overflow hidden + text-overflow: ellipsis, or Tailwind `truncate`), let it wrap, or give the control room.',
+    test: (lines, ext) => {
+      const out = [];
+      lines.forEach((l, i) => {
+        for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]([^"'`}]*)/g)) {
+          if (/(?:^|\s)whitespace-nowrap(?:\s|$)/.test(m[1]) && !/(?:^|\s)(?:truncate|text-ellipsis|overflow-(?:x-)?(?:auto|scroll))(?:\s|$)/.test(m[1])) { out.push({ line: i, match: 'whitespace-nowrap, no truncate' }); break; }
+        }
+      });
+      for (const b of cssBlocks(lines.join('\n'), ext)) {
+        const d = decls(b.body);
+        if (!d.some((x) => x.prop === 'white-space' && /^nowrap\b/.test(x.value))) continue;
+        if (d.some((x) => x.prop === 'text-overflow' || (/^overflow(?:-x)?$/.test(x.prop) && /auto|scroll/.test(x.value)))) continue;
+        out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { white-space: nowrap }` });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'platform-icon-leak', tier: 'cal', scope: 'web',
+    hint: 'A preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (_shared/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs.',
+    test: (lines, ext, ctx) => {
+      // frames that say what they stand for (data-platform) win over --platform
+      const text = lines.join('\n');
+      const declared = new Set([...text.matchAll(/data-platform=["'](ios|android|web)["']/gi)].map((m) => m[1].toLowerCase()));
+      if (!(declared.size ? declared.has('ios') : ctx.platform === 'ios')) return [];
+      const i = lines.findIndex((l) => /material-symbols-(?:outlined|rounded|sharp)|family=Material\+(?:Symbols|Icons)|\bmaterial-icons\b|from\s+['"]@(?:material-symbols|mui\/icons-material)|viewBox=["']0 -960 960 960["']/.test(l));
+      if (i < 0) return [];
+      // a file with iOS and Android frames may use Material on the Android ones: flag only when Material is its only set
+      if (declared.has('android') && [...iconSetsIn(text).keys()].some((n) => !/^Material|^MUI/.test(n))) return [];
+      return [{ line: i, match: lines[i].trim().slice(0, 50) }];
+    },
+  },
+  {
+    id: 'vh-no-dvh', tier: 'cal', scope: 'web',
+    hint: 'A full-height block sized with 100vh only (apps/web/responsive.md → Input and viewport). Phone browsers count the hidden address bar in vh, so the bottom is cut off. Add a dvh or svh value after it (`min-height: 100vh; min-height: 100dvh`), or Tailwind `min-h-dvh`.',
+    test: (lines, ext) => {
+      const text = lines.join('\n');
+      if (/\d+(?:d|s|l)vh\b|\b(?:min-|max-)?h-(?:dvh|svh|lvh)\b/.test(text)) return [];
+      const out = [];
+      lines.forEach((l, i) => {
+        for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]([^"'`}]*)/g)) if (/(?:^|\s)(?:min-)?h-screen(?:\s|$)/.test(m[1])) { out.push({ line: i, match: 'h-screen, no dvh' }); break; }
+      });
+      for (const b of cssBlocks(text, ext)) for (const d of decls(b.body)) if (/^(?:min-|max-)?height$/.test(d.prop) && /^100vh\b/.test(d.value)) out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${d.prop}: 100vh }` });
+      return out;
+    },
+  },
+  {
+    id: 'hover-only', tier: 'cal', scope: 'web',
+    hint: 'A control or detail shown only on hover (apps/web/responsive.md → Input and viewport). Touch screens have no hover. Show it on focus too (`:focus-within`, Tailwind `group-focus-within:`), keep it visible where `@media (hover: none)` or `(pointer: coarse)`, or show it at rest.',
+    test: (lines, ext) => {
+      const text = lines.join('\n');
+      const out = [];
+      const shows = (v) => /^(?:1|visible|block|flex|grid|inline(?:-\w+)?)\b/.test(v);
+      if (!/:focus-within|:focus-visible|@media\s*\(\s*(?:hover|any-hover|pointer)/.test(text)) {
+        for (const b of cssBlocks(text, ext)) {
+          if (!/:hover\b/.test(b.selector)) continue;
+          const d = decls(b.body);
+          if (d.some((x) => (x.prop === 'opacity' || x.prop === 'visibility' || x.prop === 'display') && shows(x.value))) out.push({ line: b.line, match: `${b.selector.slice(0, 40)} reveals on hover` });
+        }
+      }
+      lines.forEach((l, i) => {
+        for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]([^"'`}]*)/g)) {
+          if (/(?:^|\s)(?:group-)?hover:(?:opacity-100|visible|block|flex|grid|inline-flex)(?:\s|$)/.test(m[1]) && !/(?:group-)?focus(?:-within|-visible)?:|(?:pointer-coarse|hover-none):/.test(m[1])) { out.push({ line: i, match: 'shown on hover only' }); break; }
+        }
+      });
+      return out;
+    },
+  },
+  {
+    id: 'fixed-wide-width', tier: 'cal', scope: 'web',
+    hint: 'A fixed width wider than a phone screen (apps/web/responsive.md → Patterns). At 360px the page scrolls sideways. Use max-width with a fluid width (`width: 100%; max-width: 480px`), minmax() in a grid, or a container query.',
+    test: (lines, ext) => {
+      const out = [];
+      for (const b of cssBlocks(lines.join('\n'), ext)) {
+        const d = decls(b.body);
+        if (d.some((x) => x.prop === 'max-width' || x.prop === 'max-inline-size')) continue;
+        for (const x of d) {
+          const m = /^(width|min-width|inline-size|min-inline-size)$/.test(x.prop) && x.value.match(/^(\d+(?:\.\d+)?)(px|rem)\b/);
+          if (m && toPx(+m[1], m[2]) >= 400) { out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${x.prop}: ${x.value} }` }); break; }
+        }
+      }
+      lines.forEach((l, i) => {
+        for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]([^"'`}]*)/g)) {
+          const w = m[1].match(/(?:^|\s)((?:min-)?w-\[(\d+)px\])/);
+          if (w && +w[2] >= 400 && !/(?:^|\s)max-w-/.test(m[1])) { out.push({ line: i, match: `${w[1]}, no max-w` }); break; }
+        }
+      });
+      return out;
+    },
+  },
 ];
 
 // ---------- layout drift ----------
@@ -1299,7 +1397,7 @@ function inlineWaiver(lines, i, id) {
 
 function main() {
   const args = process.argv.slice(2);
-  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, baseline: null, range: null, screen: null };
+  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, baseline: null, range: null, screen: null, platform: 'web' };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--design') opt.design = args[++i];
@@ -1312,17 +1410,22 @@ function main() {
     else if (a === '--baseline') opt.baseline = args[++i];
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
     else if (a === '--screen') opt.screen = args[++i];
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 37).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 42).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.tables) {
-    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
+    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, TARGET })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
     return 0;
   }
   if (opt.rules) {
     const rank = { floor: 0, hard: 1, soft: 2, cal: 3 };
     for (const r of [...LINE_RULES, ...FILE_RULES].filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i).sort((a, b) => rank[a.tier] - rank[b.tier])) console.log(`${r.tier.padEnd(5)}  ${r.id.padEnd(26)} ${r.hint}`);
     console.log(`${'cal'.padEnd(5)}  ${'group-gap'.padEnd(26)} Space between groups is not clearly larger than space inside a group. Needs --measures (rendered page).`);
+    console.log(`${'cal'.padEnd(5)}  ${'rendered-target'.padEnd(26)} A rendered control whose hit area is under its platform's TARGET row. Needs --measures (rendered targets).`);
+    console.log(`${'cal'.padEnd(5)}  ${'content-overflow'.padEnd(26)} Rendered text or a child sticks out of its box with no ellipsis. Needs --measures (rendered overflow).`);
+    console.log(`${'cal'.padEnd(5)}  ${'page-overflow'.padEnd(26)} The page scrolls sideways at a viewport of the device set. Needs --measures (measure.mjs --viewports).`);
+    console.log(`${'cal'.padEnd(5)}  ${'long-line'.padEnd(26)} Running text longer than MEASURE.maxCh characters per line at a viewport. Needs --measures (measure.mjs --viewports).`);
     console.log(`${'cal'.padEnd(5)}  ${'layout-drift'.padEnd(26)} A region outside the change moved or resized against the baseline. Needs --measures and --baseline (rendered regions).`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
@@ -1341,7 +1444,8 @@ function main() {
   const stackLimit = range === 'bold' ? 4 : 3;
   if (opt.density && !LEVELS.includes(opt.density)) { console.error(`--density must be one of: ${LEVELS.join(', ')}`); return 2; }
   const level = opt.density || designLevel || 'regular';
-  const ctx = { spacing, rtl, level, icons, breakpoints };
+  if (!PLATFORMS.includes(opt.platform)) { console.error(`--platform must be one of: ${PLATFORMS.join(', ')}`); return 2; }
+  const ctx = { spacing, rtl, level, icons, breakpoints, platform: opt.platform };
   const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
@@ -1395,6 +1499,15 @@ function main() {
         if (it.body && fs && lh && lh / fs < lv.leading) add('tight-leading', 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text.', `rendered ${name} ${(lh / fs).toFixed(2)} < ${lv.leading} at ${level}`);
         if (it.color && it.background && ((PURE_BLACK.test(it.color) && PURE_WHITE.test(it.background)) || (PURE_WHITE.test(it.color) && PURE_BLACK.test(it.background)))) add('pure-black-white', 'Pure black text on pure white (or the reverse) glares over long reading (UX-S13). Use a near-black on a near-white.', `rendered ${name} ${it.color} on ${it.background}`);
       }
+      if (it.kind === 'target' && Array.isArray(it.hit)) {
+        const plat = PLATFORMS.includes(it.platform) ? it.platform : opt.platform;
+        const need = TARGET[plat], [w, h] = it.hit.map(px);
+        if (w !== null && h !== null && Math.min(w, h) < need) add('rendered-target', 'A control whose hit area is smaller than its platform\'s minimum (UX-F1). Grow the control to the profile\'s Control metric, or extend its hit area with padding or a positioned pseudo-element.', `rendered ${name} hit ${w}×${h} · ${plat} expects ≥ ${need}×${need}`);
+      }
+      const at = px(it.width) !== null ? ` at ${it.width}px` : '';
+      if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (components.md → Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
+      if (it.kind === 'page' && px(it.scrollWidth) !== null && px(it.width) !== null && it.scrollWidth > it.width + 1) add('page-overflow', 'The page scrolls sideways at this width (WCAG 1.4.10, apps/web/responsive.md → Device set). Find the wide element (fixed width, long word, table, image) and let it shrink, wrap or scroll inside its own box.', `page ${it.scrollWidth}px wide in a ${it.width}px viewport${it.widest ? ` · widest: ${it.widest}` : ''}`);
+      if (it.kind === 'line' && px(it.chars) !== null && it.chars > MEASURE.maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S3, apps/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${MEASURE.maxCh}`);
       if (it.kind === 'group' && px(it.within) !== null && px(it.between) !== null && it.within > 0 && it.between < it.within * lv.group) add('group-gap', 'Space between groups is not clearly larger than space inside a group (UX-S6, UX-S13). Raise the between-group space or lower the in-group space, from the spacing scale.', `rendered ${name} between ${it.between}px vs within ${it.within}px · expected ≥ ${(it.within * lv.group).toFixed(0)}px at ${level}`);
     }
   }
@@ -1411,7 +1524,7 @@ function main() {
     findings.push({ tier: 'soft', id: 'cream-terracotta', file: creams[0].split(' ')[0].replace(/:\d+$/, ''), line: Number(creams[0].split(' ')[0].split(':').pop()), match: `${creams[0].split(' ')[1]} + ${terras[0].split(' ')[1]} (${terras[0].split(' ')[0]})`, value: null, hint: 'Wave-2 "paper editorial" palette. Ground the palette in the subject (_shared/direction/palette.md).', lines: null, idx: -1 });
   }
 
-  if (iconSets.size >= 2) {
+  if (iconSets.size >= 2 && iconSet !== 'platform') {
     const sets = [...iconSets.entries()];
     const at = sets[1][1];
     findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets in one project. Keep one set with one stroke system (_shared/icons.md → Set); record a second only on an explicit user instruction.', lines: null, idx: -1 });
@@ -1452,7 +1565,7 @@ function main() {
   if (opt.json) {
     console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
-    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}`);
+    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
     for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();

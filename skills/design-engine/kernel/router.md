@@ -28,17 +28,19 @@ One or more.
 
 | signal | type | profile files |
 |---|---|---|
-| browser page, web app, PWA, responsive site, any web framework | web | `apps/web/profile.md` |
-| iPhone, iPad, Android phone, tablet or foldable; native or hybrid | mobile | `apps/mobile/app.md` + `apps/mobile/ios.md` and/or `apps/mobile/android.md` |
-| native window on macOS, Windows, GNOME or KDE | desktop | `apps/desktop/app.md` + one of `macos.md`, `windows.md`, `gnome.md`, `kde.md` per target |
+| browser page, web app, PWA, responsive site, any web framework | web | `apps/web/profile.md` + `apps/web/responsive.md` |
+| iPhone, iPad, Android phone, tablet or foldable; native or hybrid | mobile | `apps/mobile/app.md` + `apps/mobile/ios.md` and/or `apps/mobile/android.md`; + `apps/mobile/devices.md` when a preview draws a device frame |
+| native window on macOS, Windows, GNOME or KDE | desktop | `apps/desktop/app.md` + one of `macos.md`, `windows.md`, `gnome.md`, `kde.md` per target; + `apps/desktop/qt.md` when the framework is Qt |
 | marketing, newsletter or transactional email | email | `apps/email/app.md` |
 | watch, TV | placeholder | not supported yet: say so in one line, use the mobile type, list the gap in Build Notes (`apps/_template/README.md`) |
+
+Each OS profile brings its default look: `design/<platform>.md` for every native target (`design/ios.md`, `design/android.md`, `design/macos.md`, `design/windows.md`, `design/gnome.md`, `design/kde.md`), plus `design/qt.md` with `apps/desktop/qt.md`. They count as profile files. Under `settings.look: reference` or `custom` they still load, for structure, targets and system parts.
 
 Guards:
 - A responsive web page on a phone is web, mobile-first. Not mobile.
 - A browser dashboard is web (application surface). Not desktop.
 - Electron or Tauri: desktop for window and chrome, web for content. Both profiles.
-- Language and framework never change the type. They pick only the API section. Flutter, React Native, Compose Multiplatform, MAUI: the type follows the targets shipped.
+- Language and framework never change the type. They pick only the API section, except Qt, which adds its framework profile (style per target). Flutter, React Native, Compose Multiplatform, MAUI: the type follows the targets shipped.
 - Several types, or several OS targets in one type: multi-target. Add `_shared/multi-target.md`. One DESIGN.md for all targets.
 
 ### Surface (web only, exactly one)

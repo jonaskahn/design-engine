@@ -1,9 +1,9 @@
 # KDE — Plasma 6 / Qt 6 / Kirigami
 
-Verified as of: 2026-12-11. Current: Plasma 6.8.x (6.8.4 on 2026-12-01). Union (CSS-driven style engine for QtWidgets and QtQuick) is opt-in since Plasma 6.7 (Settings › Colours & Themes › Application Style › Union); Breeze stays default. "Ocean" design-system work is unannounced: don't target it.
-Sources: https://develop.kde.org/hig/ · https://develop.kde.org/docs/getting-started/kirigami/ · https://api.kde.org/kirigami-platform-units.html
+Verified as of: 2026-12-14. Current: Plasma 6.8 (6.8.4 on 2026-12-01); 6.9 due 2027-02-23. Breeze is the default style. Union (CSS-driven style engine for QtWidgets and QtQuick) is beta since 6.8, off by default, picked as "Breeze (Union)" under System Settings › Colors & Themes › Application Style; with Breeze it should look the same. Ocean is the VDG's public, in-progress design system built on Union, with no ship date or published values: don't target it.
+Sources: https://develop.kde.org/hig/ · https://develop.kde.org/docs/getting-started/kirigami/ · https://kde.org/announcements/plasma/6/6.8.0/
 
-Breeze hex values and some sizes come from unofficial mirrors: re-verify on develop.kde.org.
+Sizes, radii, type and frames: `design/kde.md`.
 
 ## Default
 
@@ -13,14 +13,13 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 
 ## Tokens
 
-- **Units** (scale with the font): `gridUnit` = font height (18 px at Noto Sans 10) · `smallSpacing` 4 · `mediumSpacing` 6 · `largeSpacing` 8 · `cornerRadius` (KF 6.2+) · `iconSizes` set. Never hard-code pixels or milliseconds.
-- **Color roles** (Kirigami.Theme): backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive/neutral/negative text and background; color sets View, Window, Button, Selection, Tooltip, Complementary, Header.
-- **Type:** system font (Noto Sans 10 pt default), Hack for monospace. Kirigami/QQC2 labels and `Kirigami.Heading`, never raw `Text{}`.
-- **Breeze Light reference** (unofficial): text #232629 · background #eff0f1 · highlight #3daee9 · negative #da4453 · neutral #f67400 · positive #27ae60.
+- **Units** (`Kirigami.Units`, scale with the font): gridUnit, small/medium/largeSpacing, `cornerRadius` (KF 6.2+), `iconSizes`, durations. Never hard-code pixels or milliseconds. Values: `design/kde.md`.
+- **Color roles** (`Kirigami.Theme`): backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive/neutral/negative text and background; color sets View, Window, Button, Selection, Tooltip, Complementary, Header. Breeze Light and Dark values: `design/kde.md`.
+- **Type:** the system font through QQC2 `Label` and `Kirigami.Heading`, never raw `Text{}`.
 
 ## Structure
 
-`Kirigami.ApplicationWindow` with `pageStack` (PageRow: columns on wide windows, swipe on narrow) · GlobalDrawer for app-wide navigation and actions · ContextDrawer · `Kirigami.Page.actions` (toolbar or bottom actions by form factor) · ScrollablePage · FormLayout or Kirigami Addons FormCard for settings and About · Cards / CardsListView · InlineMessage · PlaceholderMessage for empty states · NavigationTabBar on mobile. QtWidgets apps: menubar plus toolbars via KXmlGui (users can hide the menubar; a hamburger menu is the fallback).
+`Kirigami.ApplicationWindow` with `pageStack` (PageRow: columns on wide windows, swipe on narrow) · GlobalDrawer for app-wide navigation and actions · ContextDrawer · `Kirigami.Page.actions` (toolbar or bottom actions by form factor) · ScrollablePage · FormLayout or Kirigami Addons FormCard for settings and About · Cards / CardsListView · InlineMessage · PlaceholderMessage for empty states · NavigationTabBar for 5 or fewer destinations (above content on desktop, below on phones), GlobalDrawer for more. QtWidgets apps: menubar plus toolbars via KXmlGui (users can hide the menubar; a hamburger menu is the fallback only with about 15 items or fewer).
 
 ## Accessibility settings
 
@@ -47,7 +46,7 @@ Inherit `pageStack` column push and swipe on narrow windows, drawers, `Kirigami.
 
 ## Icons
 
-Breeze through theme icon names (`Kirigami.Icon`). Follow the user's icon theme. Never bundle a replacement theme.
+Breeze through theme icon names (`Kirigami.Icon`). Follow the user's icon theme. Never bundle a replacement theme. License (LGPL-3) and preview webfont: `design/kde.md`.
 
 ## Implementation
 
@@ -66,7 +65,7 @@ Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** page title in the page row or breadcrumb, GlobalDrawer for app-wide navigation, ContextDrawer for local actions.
 - **Signifiers:** Breeze button frames; hover highlight plus visible keyboard focus.
-- **Dialog buttons:** affirmative first: OK, Apply, Cancel. Qt sets this per platform: always `QDialogButtonBox` or a Kirigami dialog's `standardButtons`, never hand-ordered. The same app shows the GNOME order on GNOME.
+- **Dialog buttons:** affirmative first: OK, Apply, Cancel [knowledge], not re-verified 2026-12-14. Qt sets this per platform: always `QDialogButtonBox` or a Kirigami dialog's `standardButtons`, never hand-ordered. The same app shows the GNOME order on GNOME.
 - **Destructive:** Kirigami.PromptDialog naming the object, destructive action styled as such; or act at once with a passive notification offering Undo.
 - **Undo:** Ctrl+Z through the standard undo action; a passive notification with Undo for deletes.
 - **Settings apply model:** explicit. System Settings modules use Apply, Reset, Defaults; app configuration dialogs use OK, Apply, Cancel.

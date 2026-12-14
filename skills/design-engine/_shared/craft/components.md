@@ -11,9 +11,10 @@ Run on every component designed, built or touched. Skip a row that doesn't apply
 - **Destructive variant:** undo (preferred) or a confirmation naming object and consequence. Never default-focused. Platform destructive style (`UX-H7`).
 - **Hierarchy:** at most one primary variant per view or region. Secondary and tertiary visibly quieter (`UX-S1`).
 - **Tokens:** every color, size, radius and spacing value from DESIGN.md or platform resources. No raw values.
-- **Target size:** `UX-F1`. State never by color alone (`UX-F2`).
+- **Target size:** `UX-F1`. On native targets the drawn control follows `design/<platform>.md` → Control metrics; a hit area larger than the drawn control only where the platform's own control does the same. State never by color alone (`UX-F2`).
 - **Spacing:** token scale; more space between groups than within (`UX-S6`).
 - **Text:** survives 200% text, Dynamic Type accessibility sizes, Android font scale, without clipping or overlap. Long and localized strings (`TEXT.expansion` in the scanner tables) wrap or truncate on purpose.
+- **Fit:** content stays inside its control at every text size in the matrix. Every label has a planned behavior for the longest real or localized string: wrap (list rows, alerts, body), truncate with an ellipsis and keep the full text in the accessible name (bars, buttons, chips, tabs), or give the control room (stacked buttons, a sheet footer that switches to vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding come from the control's metric and stay fixed while the label grows: the label gives way, not the padding.
 - **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and the glass slider extremes.
 - **Motion:** native motion where the component has one. Custom motion uses tokens, is interruptible, defines enter and exit (exit faster), no overshoot on opacity or color, a reduced-motion replacement that keeps the state change visible (`_shared/motion.md` → Eye comfort).
 - **Comfort:** padding on every side, text size and leading from tokens, fit for the density level. No pure black on pure white. Answer the scanner's ◐ findings, or record an exception (`_shared/craft/comfort.md`).

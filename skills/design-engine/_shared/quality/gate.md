@@ -27,7 +27,7 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 ## 2. Look
 
 Capture screenshots:
-- web: the narrowest and widest widths of `_shared/quality/verify.md` → Visual, first viewport and full page, both themes when both ship;
+- web: the first viewport at every width of the device set (`apps/web/responsive.md`), the full page at phone and desktop large, both themes when both ship;
 - native: simulator or preview at compact and expanded sizes;
 - neither runs: the HTML preview;
 - plus one error-state and one empty-state capture of the primary screen.

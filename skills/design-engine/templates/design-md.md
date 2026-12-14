@@ -18,13 +18,16 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | router |
   | `market` | locale or `global`, then `· rejected <locale>` for each market the user turned down | everything market-bound |
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
-  | `icon-set` | set, style, license — reason; or `platform` | scanner (no `icon-reflex`) |
+  | `icon-set` | set, style, license — reason; or `platform` (one native set per target) | scanner (no `icon-reflex`; with `platform`, no `mixed-icon-sets` across targets) |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
   | `range` | `safe` · `distinct` · `bold` (project baseline, default distinct) | scanner (stack threshold) |
   | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
   | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
+  | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default: `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
+  | `look` | `native` · `reference: <name or link>` · `custom` (set by the look question, `kernel/questions.md` → Look) | router (`design/<platform>.md`), direction |
+  | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
 
   One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
 - Motion has no token group in the spec. `## Motion` holds the motion token table (durations, easings, springs, or platform token names), between Components and Screens. Keep motion out of the YAML. In `tokens.json` motion goes in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps live in screen files.
@@ -51,6 +54,7 @@ settings:
   status: draft
   library: docs/designs/
   targets: [web]
+  look: native
   market: global
   density: regular
   icon-set: <set, style, license — reason>

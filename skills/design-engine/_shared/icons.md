@@ -26,6 +26,26 @@ Leaving out an icon that items 1–3 call for at the project level is a gap, not
 
 **Native targets** use the platform set, fixed and **Recommended** (profile → Icons).
 
+**Per target.** A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `design/<platform>.md` → Icons and fonts in previews. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`apps/desktop/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual.
+
+**Previews.** A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs, because a wrong set reads as the wrong platform:
+- **Apple:** SF Symbols 27 exported from the SF Symbols app, only in a local, design-only mockup of an Apple-platform app, never on a public web page (`design/ios.md`): check the current license text before it is used, and never ship them in the web build. Otherwise the nearest open glyph, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
+- **Android:** Material Symbols, the profile's style.
+- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) are drawn as that OS draws them: never the other OS's glyphs, never the product's own set.
+
+| meaning | iOS (SF Symbols) | Android (Material Symbols) |
+|---|---|---|
+| back | `chevron.left` with the parent title | `arrow_back` |
+| share | `square.and.arrow.up` | `share` |
+| more | `ellipsis` or `ellipsis.circle` | `more_vert` |
+| close | `xmark` | `close` |
+| add | `plus` | `add` |
+| search | `magnifyingglass` | `search` |
+| settings | `gearshape` | `settings` |
+| delete | `trash` | `delete` |
+
+Names are each set's IDs; confirm them in the current set before use.
+
 **Web, no set yet:** each bundle names one, matched to its type and shape:
 - **stroke** near the body text's stem weight at the icon size: the scanner table `ICONS` gives the pairing (`node scripts/slop-scan.mjs --tables`); heavier type wants a heavier stroke or a filled style;
 - **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
@@ -41,7 +61,7 @@ Open sets (confirm license before shipping):
 
 A lock, or a reference with its own set (Carbon, Polaris, Primer Octicons, Spectrum, Atlassian, Gestalt), uses that set. A brand's proprietary set is never copied into another product.
 
-**One set per project.** Two sets is Hard (`mixed-icon-sets`). Not a second set: icons native controls draw themselves, third-party logos per their guidelines (sign-in, payment marks), flags, file-type artwork. A second set only on an explicit user instruction, recorded in the ledger.
+**One set per project, per target.** Two sets on one target is Hard (`mixed-icon-sets`); different sets on different native targets is the rule above, not a mix. Not a second set: icons native controls draw themselves, third-party logos per their guidelines (sign-in, payment marks), flags, file-type artwork. A second set only on an explicit user instruction, recorded in the ledger.
 
 ## Size and alignment
 
@@ -121,7 +141,8 @@ Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px 
 | rule | tier | detect |
 |---|---|---|
 | icon-only control with no accessible name | Floor `UX-F4` | `icon-no-name` + visual pass |
-| two icon sets in one project | Hard | `mixed-icon-sets` + visual pass |
+| two icon sets on one target | Hard | `mixed-icon-sets` + visual pass |
+| one OS's glyphs on another OS's screen or system bar | Hard (idiom leakage) | visual pass (`_shared/quality/verify.md` → Preview frames) |
 | icon-only navigation where labels are expected | Hard `UX-H13` | `icon-only-nav` (partial) + UX lens |
 | emoji as icons | Hard | `emoji-icon` |
 | a set by reflex (Lucide, no `icon-set:`) | Soft | `icon-reflex` |

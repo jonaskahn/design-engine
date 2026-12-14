@@ -12,13 +12,14 @@ Every run with a project, attachment, URL or screenshot in reach. Before any que
    - CSS custom properties on `:root` and their dark counterpart;
    - component-library themes: MUI `createTheme`, Chakra, Mantine, shadcn `components.json` with `globals.css`;
    - fonts that actually load: `@font-face`, `next/font`, `<link>`;
-   - native resources: Xcode asset catalogs and Color sets, SwiftUI `Color`/`Font` extensions, `colors.xml`, `themes.xml`, Compose `Theme.kt`, XAML `ResourceDictionary` and `ThemeDictionaries`, GTK CSS, Kirigami/QML theme use, Qt style sheets, Flutter `ThemeData`;
+   - native resources: Xcode asset catalogs and Color sets, SwiftUI `Color`/`Font` extensions, `colors.xml`, `themes.xml`, Compose `Theme.kt`, XAML `ResourceDictionary` and `ThemeDictionaries`, GTK CSS, Kirigami/QML theme use, Qt style sheets and the Qt Quick Controls style (`qtquickcontrols2.conf`, `QT_QUICK_CONTROLS_STYLE`, `QQuickStyle::setStyle`, a `QtQuick.Controls.<Style>` import), Flutter `ThemeData`;
    - layout: the shell (route layouts such as `app/layout.tsx`, `_layout`, `App.vue`; root views such as `Scaffold`, `NavigationSplitView`, `NavigationView`, the main window), breakpoints and container widths (Tailwind `screens` and `container`, media queries in use, size classes), grid columns, sticky or fixed regions, which element scrolls, page patterns two or more screens share;
    - brand assets: logos, guideline PDFs, screenshots, Figma exports;
    - a live URL, when given.
 4. Components and screens in code that the indexes don't list.
 5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
 6. Market signals, below.
+7. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look question (`kernel/questions.md` → Look). None, on a native target: the look is open.
 
 ### Market signals
 

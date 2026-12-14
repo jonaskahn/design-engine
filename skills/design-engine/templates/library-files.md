@@ -265,7 +265,7 @@ Wayfinding: <title, place in the hierarchy, back or up path: what the trunk test
 <empty, loading, error, partial, success, and closure when the screen ends a flow: what each one shows>
 
 ## Responsive
-<what changes at each breakpoint, size class, or window width>
+<web: the table of `apps/web/responsive.md` → Plan each screen, one column per device class (phone, tablet, desktop S, desktop M / L), one row per region that changes; native: what changes per size class or window width>
 
 ## Motion Map
 

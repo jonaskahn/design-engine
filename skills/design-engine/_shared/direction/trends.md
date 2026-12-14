@@ -40,7 +40,7 @@ A Tier C trend that passes all five is listed in the bundle's lesson with its so
 
 **Holding up (Tier A, changes how things are built):**
 - Web: view transitions (same- and cross-document), scroll-driven animations, container queries, `:has()`, anchor positioning, `popover` and `<dialog>`, customizable `<select>`, OKLCH and `color-mix()` tokens, `light-dark()`, `text-wrap: balance | pretty`, variable fonts. Support: `apps/web/profile.md`.
-- Apple 27: Liquid Glass with the user's transparency slider; SF Symbols 8 (draw animations, variable rendering, gradients).
+- Apple 27: Liquid Glass with the user's transparency slider; SF Symbols 27 (draw animations, variable rendering, gradients).
 - Material Symbols variable axes; M3 Expressive shape and motion.
 - Accessibility as baseline: WCAG 2.2 AA. EU: EN 301 549 v4.1.1 (published 2026-09-02, includes WCAG 2.2 AA) expected to become the EAA's presumed standard. Source: https://www.levelaccess.com/blog/eaa-compliance-in-2026-how-enforcement-has-evolved-and-what-to-expect-next/
 - Compact, information-dense tool screens return for sovereign work.

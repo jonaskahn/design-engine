@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.1.0 — native fidelity in previews
+
+Previews and mockups of native screens look like the platform: the right device frame, native parts, native sizes, no overflow. Facts the skill lacks are looked up, not guessed. Each native platform gets a researched default look.
+
+**Added**
+- `design/`: the default look of iOS, Android (M3 Expressive), macOS, Windows (WinUI 3), GNOME (libadwaita), KDE (Breeze) and Qt, one file each, verified as of 2026-12-14. Each has sources, default rules, foundations, a control metrics table with a status and source per row (✓ verified, *(secondary)*, ◌ knowledge), the frame, icon and font licenses for previews, native parts and open items. `design/README.md` says how they apply and how to keep them true.
+- Look question (`kernel/questions.md` → Look): asked once when a native project has no design rules and the user named no look. Native default (Recommended), a look the user points to, or one they describe. Saved as `settings.look`; unattended runs apply native as `[suggested]`.
+- `apps/web/responsive.md`: every web screen works on phone, tablet and desktop small, medium and large. A device set from usage data and WCAG reflow (320, 360, 768, 1024, 1280, 1536, 1920, a 2560 check; `settings.viewports` overrides it), a `## Responsive` table per screen, default patterns per part (navigation, tables, forms, modals, panels, grids, media), large-screen rules (line length, spare width for structure), input rules (`pointer` and `hover`, `dvh`, safe areas). Web pilots show a preview sheet at four widths.
+- Scanner: ◐ `vh-no-dvh`, ◐ `hover-only`, ◐ `fixed-wide-width`, and from measures ◐ `page-overflow` and ◐ `long-line`. `measure.mjs --viewports` loads the page at every width of the device set. New fixture `evals/scanner/responsive/` and a `responsive web` case. Evals 42–43 and a responsive web score row.
+- `apps/desktop/qt.md`: Qt framework profile, loaded with each target's OS profile. Style per target (Native style in 6.12, Windows style by default, FluentWinUI3 opt-in, macOS native-drawn, iOS imitation, Material accent).
+- `apps/mobile/devices.md`: named preview devices (`settings.preview-devices`), the geometry each frame needs and where to look it up, known rows with sources, each OS drawing only its own system parts, frames marked with `data-platform` and `data-device`. An unchecked frame says "approximate frame".
+- `_shared/multi-target.md` → Native by default: each target draws a part its platform's way unless the user says otherwise, with a table of common iOS and Android pairs.
+- `_shared/icons.md` → Per target and Previews: one native set per target (`icon-set: platform`), SF Symbols or a labelled stand-in in iOS previews, a glyph map for common meanings.
+- `kernel/rules.md` → Research → Missing facts: source order (official docs, official kits and tools, first-party apps, secondary, then model knowledge tagged `[knowledge]`), with part of the budget kept for platform facts. Native by default in Defaults.
+- `components.md` → Fit: every label has a planned wrap, ellipsis or room; padding and icon size stay fixed while the label grows.
+- `_shared/quality/verify.md` → Preview frames; Rendered comfort now covers HTML previews of native screens.
+- Scanner: `--platform web|ios|android` and the `TARGET` table; ◐ `rendered-target`, ◐ `content-overflow` (from `measure.mjs`, which now records targets with their hit area and overflow, takes `--width` and local files), ◐ `nowrap-no-overflow`, ◐ `platform-icon-leak`. New fixture `evals/scanner/preview/` and two `native preview` cases; existing counts unchanged.
+- Evals 38–40 and a native fidelity score row.
+
+**Changed**
+- OS profiles point to `design/<platform>.md` for sizes, radii, type and frames, so each number lives in one place; the router loads both. Corrections from the research: SF Symbols 27, the App Store SDK rule (iOS 26 SDK since 2026-04-28), Expressive button icon sizes and the 64 dp short navigation bar, Pixel 11, no plain iPhone 18 and the iPhone Duo, Windows radius tiers, macOS window radius and motion claims removed, GNOME 51 / libadwaita 1.10, KDE Union and Ocean status, Qt row in `_shared/multi-target.md`.
+- Detect reads the Qt Quick Controls style and the look signals.
+- Research budget: about 10 searches and 6 fetches (was 8 and 5), the first 4 searches and 3 fetches kept for platform facts.
+- `mixed-icon-sets` is not raised across targets when `settings.icon-set` is `platform`.
+- Mobile tells and both OS files list frame, icon and sizing tells.
+
 ## 3.0.1 — keep existing layouts in place
 
 A new screen or part inside an existing product keeps its shell, template and neighbours.

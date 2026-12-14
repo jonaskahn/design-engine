@@ -60,7 +60,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`_shared/quality/gat
 
 | ID | rule | detect | scanner id |
 |---|---|---|---|
-| UX-F1 | **Target size.** 24 × 24 CSS px on the web everywhere; touch size (44 px) on a coarse pointer; 44 × 44 pt Apple; 48 × 48 dp Android; platform control metrics on desktop. Spacing that meets WCAG 2.5.8's offset rule counts. | S (partial) + V | `small-target` |
+| UX-F1 | **Target size.** 24 × 24 CSS px on the web everywhere; touch size (44 px) on a coarse pointer; 44 × 44 pt Apple; 48 × 48 dp Android; platform control metrics on desktop. Spacing that meets WCAG 2.5.8's offset rule counts. | S (partial) + V | `small-target`, ◐ `rendered-target` |
 | UX-F2 | **Color is never the only carrier** of state or meaning: errors, required fields, status, chart series, links in text. Every state survives the grayscale capture. | S (partial) + V | `color-only-state` |
 | UX-F3 | **No false persuasion.** No fake or reset-on-reload countdowns. No scarcity, stock or activity claims without a real data source. No costs revealed only at the last step. No pre-checked marketing or consent boxes. No ads disguised as content. A real deadline or live stock count is fine with its source recorded. | S (partial) + A | `fake-urgency`, `preticked-consent` |
 | UX-F4 | **Every control has an accessible name.** Icon-only buttons, links and toggles carry a programmatic name. Tooltips: `_shared/icons.md` → Icon-only. | S (partial) + V | `icon-no-name` |
@@ -97,8 +97,8 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`_shared/quality/gat
 | UX-S10 | **State coverage.** Every data view designs empty (with a next action), loading, error (with retry), partial and success. Every flow ends in closure. A missing error state on async data is Hard (UX-H6). | A | — |
 | UX-S11 | ◐ **Density fits posture.** Sovereign tools may be compact with keyboard paths. Transient tools are quick in and out. Occasional and marketing surfaces may be comfortable. Web default `regular`. | A | — |
 | UX-S12 | **Engagement mechanics justified.** Streaks, variable rewards, notifications, autoplay, infinite feeds: each needs a Manipulation Matrix note in the brief (would the makers use it; does it improve users' lives) and a visible way to limit it. | A | — |
-| UX-S13 | ◐ **Comfortable inside.** Content clear of the component edge on every side. Text size and leading fit the density level. No pure black on pure white. Numbers live in the scanner's `COMFORT` table. | S + V | ◐ `tight-padding`, ◐ `small-text`, ◐ `tight-leading`, ◐ `pure-black-white` |
+| UX-S13 | ◐ **Comfortable inside.** Content clear of the component edge on every side. Text size and leading fit the density level. No pure black on pure white. Numbers live in the scanner's `COMFORT` table. Labels and icons stay inside their control at every text size, with a planned wrap or ellipsis (`components.md` → Fit). | S + V | ◐ `tight-padding`, ◐ `small-text`, ◐ `tight-leading`, ◐ `pure-black-white`, ◐ `nowrap-no-overflow`, ◐ `content-overflow` |
 
 ## Platform conventions
 
-Wayfinding, dialog button order, destructive styles, undo, settings apply model, shortcuts and feedback live in each OS file and the web profile under `UX conventions`. Use the platform's own dialog and button-box components: they order buttons correctly. Hand-ordering them is idiom leakage.
+Wayfinding, dialog button order, destructive styles, undo, settings apply model, shortcuts and feedback live in each OS file and the web profile under `UX conventions`. Use the platform's own dialog and button-box components: they order buttons correctly. Hand-ordering them is idiom leakage. So is one platform's control, glyph or system part on another platform's screen, previews included (◐ `platform-icon-leak`, `_shared/multi-target.md` → Native by default).

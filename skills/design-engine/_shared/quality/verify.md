@@ -15,14 +15,33 @@ Run the profile's `Verification tools` (axe-core and Lighthouse on web, XCUITest
 Render and look: screenshots, not just a passing build. Capture the matrix that applies:
 - light / dark, plus high or increased contrast;
 - 100% / 200% text (Dynamic Type accessibility size, Android font scale 2.0, Windows text scale);
-- compact / expanded (web 320 / 768 / 1280 px; mobile size classes; narrow and wide desktop windows);
+- compact / expanded (web: every width of the device set, `apps/web/responsive.md` → Device set; mobile size classes; narrow and wide desktop windows);
 - RTL when localization is in scope;
 - web text-spacing override (WCAG 1.4.12): line height 1.5, paragraph spacing 2× font size, letter spacing 0.12em, word spacing 0.16em, `!important` on every element. Nothing clipped, overlapped or lost; no control label cut;
 - the profile's extra states (Apple 27: glass slider fully clear and fully tinted, Reduce Transparency, Increase Contrast).
 
 Tools: Playwright `toHaveScreenshot`, Compose Preview screenshot tests, Paparazzi or Roborazzi, swift-snapshot-testing. In `tune`, compare with the Baseline captures (Layout drift, below).
 
-Look for: clipping and overlap, broken grid alignment, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty, loading, error and partial states actually reachable, every flow reaching closure.
+Look for: clipping and overlap, text or icons spilling out of their control, broken grid alignment, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings hidden by sticky elements, empty, loading, error and partial states actually reachable, every flow reaching closure.
+
+### Responsive
+
+Web, at every width of the device set (`apps/web/responsive.md`):
+- no sideways scroll at any width, the reflow floor included; a table or code block scrolls inside its own box only;
+- the screen's `## Responsive` table holds: each region does what its cell says, and regions not in the table don't change;
+- navigation, the primary action and the filters stay reachable at every width; nothing only on hover;
+- running text keeps 45–80 characters per line at desktop large and the wide check; spare width goes to structure;
+- `measure.mjs --viewports` and `slop-scan.mjs --measures`: no ◐ `page-overflow`, `long-line` or `content-overflow` left unexplained;
+- one resize sweep from 320 to 2560 px: no jump, overlap or empty gap between the device set's widths.
+
+### Preview frames
+
+A design-only preview that draws a phone or tablet (`apps/mobile/devices.md`):
+- the device is named, and screen size, safe areas, status bar, cutout, bottom indicator and display corners match its row or carry "approximate frame";
+- each OS shows only its own system parts and glyphs (`_shared/icons.md` → Previews);
+- no control, label or tap target sits under the status bar, cutout, home indicator or gesture handle;
+- every part looks native on its platform unless the user chose otherwise (`_shared/multi-target.md` → Native by default);
+- controls match `design/<platform>.md` → Control metrics; facts tagged `[knowledge]` are listed in Build Notes.
 
 ## Layout drift
 
@@ -84,7 +103,14 @@ node <skill-dir>/scripts/measure.mjs http://localhost:3000/orders measures.json
 node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
 ```
 
-`measure.mjs` needs Playwright. Read the ◐ findings against the screenshots: a finding the capture contradicts is noted as a false positive for the evals; a real one is fixed or recorded as an exception. Native targets skip this: their comfort comes from platform density metrics.
+An HTML preview of a native screen renders at its device's width, with the platform, so targets and overflow are judged by that platform's numbers:
+
+```text
+node <skill-dir>/scripts/measure.mjs preview.html measures.json --width 402
+node <skill-dir>/scripts/slop-scan.mjs preview.html --measures measures.json --platform ios
+```
+
+`measure.mjs` needs Playwright. Read the ◐ findings against the screenshots: a finding the capture contradicts is noted as a false positive for the evals; a real one is fixed or recorded as an exception. Native builds skip this: their comfort comes from the platform controls themselves, checked in the screenshot matrix.
 
 ## Report
 

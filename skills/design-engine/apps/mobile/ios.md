@@ -1,9 +1,11 @@
 # iOS / iPadOS
 
-Verified as of: 2026-12-11. Current: iOS 27 / iPadOS 27 (shipped 2026-09-14), Liquid Glass. App Store minimum from April 2027: built with the iOS 27 / iPadOS 27 SDK.
+Verified as of: 2026-12-14. Current: iOS 27.2.1 / iPadOS 27 (27 shipped 2026-09-14), Liquid Glass. App Store minimum since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. Apple has published no later date: check https://developer.apple.com/news/upcoming-requirements/ before naming one.
 Sources: https://developer.apple.com/design/human-interface-guidelines/ · https://developer.apple.com/videos/play/wwdc2026/269/ · https://developer.apple.com/videos/play/wwdc2025/356/ · https://developer.apple.com/videos/play/wwdc2025/284/
 
 Facts marked *(press)* come from secondary reporting. Re-verify before encoding numbers.
+
+Sizes, radii, type and frames: `design/ios.md`.
 
 ## Default
 
@@ -13,29 +15,31 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 
 ## Recent changes
 
-- **iOS 26 (2025):** Liquid Glass, a material for the *functional layer* (controls and navigation floating above content) that refracts content behind it and morphs between states. Content stays on standard materials. 26.1 added a Clear / Tinted choice.
+- **iOS 26 (2025):** Liquid Glass, a material for the *functional layer* (controls and navigation floating above content) that refracts content behind it and morphs between states. Content stays on standard materials. 26.1 added a Clear / Tinted choice `[knowledge]`: not found on official pages.
 - **iOS 27 (2026):** the choice became a slider (Settings › Appearance › Liquid Glass, "ultraclear" to fully tinted); standard glass follows it. `UIDesignRequiresCompatibility` is ignored with the 27 SDK: no way back to pre-glass chrome. iPhone apps can be resized: layout by size class, never by device idiom. iPad apps get a distinct inactive appearance (`appearsActive` lets custom chrome dim). New `prominent` tab role; toolbar `visibilityPriority`, `ToolbarOverflowMenu`, `topBarPinnedTrailing`; `toolbarMinimizeBehavior(.onScrollDown)` for navigation bars. Sharper app icons.
+- **iPhone Duo (2026-10):** the first folding iPhone, outer and inner display. Bars, status bar and Dynamic Island move to the trailing side; camera and fold are reserved regions; iPhone gets Split View. Rules and frame: `design/ios.md` → Frame.
 - *(press)* 27 glass diffuses busy content more, adds a darkened edge and brighter highlights, dark-mode glass is lighter. Don't encode a "high-contrast glass mode" or `glassEffect` signature changes from blogs: unverified.
 
 ## Tokens
 
-- **Type:** SF Pro (optical sizes automatic), SF Mono, New York. Always text styles. At "Large" content size (pt): Large Title 34 · Title 1 28 · Title 2 22 · Title 3 20 · Headline 17 semibold · Body 17 · Callout 16 · Subheadline 15 · Footnote 13 · Caption 1 12 · Caption 2 11.
+- **Type:** SF Pro, SF Mono, New York. Always text styles, never fixed point sizes.
 - **Color:** semantic system colors (`label`, `secondaryLabel`, `systemBackground`, `secondarySystemBackground`, `tint`) so light, dark and Increase Contrast resolve automatically. Brand accent in the app tint.
 - **Shape:** fixed, capsule, concentric (radius = parent radius minus padding). Concentric with a fallback radius for anything that may stand alone (`.rect(corner: .containerConcentric)`, `cornerConfiguration`). Never hard-code radii that should nest.
-- **Spacing:** system margins and layout guides; 8 pt rhythm for custom spacing.
-- **Targets:** 44 × 44 pt minimum.
+- **Spacing:** system margins and layout guides.
+- **Drawing controls:** padding follows the control, not the frame: a label is centered on both axes; an icon and its label share one baseline. Text in a control never runs past its edges: long labels wrap to a second line in list rows and alerts, and truncate with an ellipsis in bars and buttons (`components.md` → Fit).
 
 ## Structure
 
-- **iPhone (compact):** floating tab bar (≤ 5 tabs, can minimize on scroll), navigation stack with swipe-back, search as a dedicated tab (`Tab(role: .search)`) or in the toolbar, sheets that start inset and grow more opaque, `bottomAccessory` / `UITabAccessory` for a persistent mini-player-style element.
+- **iPhone (compact):** floating tab bar (five or fewer is a heuristic, the HIG default for customizable tabs; avoid the More tab; can minimize on scroll), navigation stack with swipe-back, search as a dedicated tab (`Tab(role: .search)`) or in the toolbar, sheets that start inset and grow more opaque, `bottomAccessory` / `UITabAccessory` for a persistent mini-player-style element.
 - **iPad (regular):** `TabView` with `.sidebarAdaptable`, `NavigationSplitView`, inspectors, menu bar commands (27 shows a minimal icon set; `labelStyle(.titleAndIcon)` keeps one), pointer and keyboard support.
+- **iPhone Duo:** compact on the outer display, regular on the inner; bars on the trailing side; arrangement views (split or overlay) for two panes; Split View puts each app's controls on its outer edge.
 - Content extends under bars; `backgroundExtensionEffect()` for imagery under sidebars and inspectors. Respect safe areas and the home indicator.
 
 **Signature components:** glass toolbars with grouped buttons (`ToolbarSpacer` splits groups), `.buttonStyle(.glass)` / `.glassProminent`, segmented controls, menus and context menus, swipe actions, inset grouped lists, sheets with detents and grabber, alerts and confirmation dialogs, pull-to-refresh, search with scopes and suggestions, Live Activities and widgets where relevant.
 
 ## Accessibility settings
 
-Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. On 27, Reduce Transparency or Increase Contrast must be off before the slider applies: test all four states (slider fully clear, fully tinted, Reduce Transparency, Increase Contrast). Check `glassProminent` label contrast on warm accents (yellow, orange): weak on 26.
+Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. On 27, Reduce Transparency or Increase Contrast may need to be off before the slider applies `[knowledge]`, not found on official pages: test all four states (slider fully clear, fully tinted, Reduce Transparency, Increase Contrast). Check `glassProminent` label contrast on warm accents (yellow, orange): weak on 26.
 
 ## Motion
 
@@ -62,7 +66,9 @@ Inherit `NavigationStack` push and swipe-back, sheets with detents, tab bar mini
 
 ## Icons
 
-SF Symbols 8. Follow the text weight and style (`.font`, `.imageScale`). Rendering modes: monochrome, hierarchical, palette, multicolor; variable values for levels. Selected: the `.fill` variant. Motion: `symbolEffect` (bounce on tap, replace for a state change, draw on and off for appear). Mirroring: follow the localized symbol variants. Custom glyphs from the SF Symbols custom symbol template. Licensed for Apple platforms only: never on the web, Android or Windows.
+SF Symbols 27 (27.3 beta as of 2026-12-14). Check the current version at https://developer.apple.com/sf-symbols/ before naming it. Follow the text weight and style (`.font`, `.imageScale`). Rendering modes: monochrome, hierarchical, palette, multicolor, optional gradient; Variable Color and Variable Draw for levels. Selected: the `.fill` variant. Motion: `symbolEffect` (bounce on tap, replace for a state change, draw on and off for appear). Mirroring: follow the localized symbol variants. Custom glyphs from the SF Symbols custom symbol template.
+
+License: Apple Design Resources License §2A allows mockups of UIs for software that runs only on Apple OSes; §2B forbids website content and embedding in software. The HIG bans symbols in app icons, logos or any trademarked use. So SF Symbols appear only in local, design-only mockups of Apple-platform apps, never on a public web page, in a web build, or on Android or Windows. Anywhere else a design-only preview of an iOS screen follows `_shared/icons.md` → Previews with the stand-in named in `design/ios.md` → Icons and fonts in previews, labelled as a stand-in, never Material Symbols drawn as if they were the iOS set. The SF Symbols app's own license was not read: treat its terms as `[knowledge]`.
 
 ## App icons
 
@@ -94,4 +100,4 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · hard-coded 17 pt fonts instead of text styles · Android-style centered top bar plus left drawer · FAB · ignoring the home-indicator safe area · custom back buttons that break swipe-back · baked-in icon gloss or mask · layout keyed on "iPhone vs iPad" instead of size class.
+Add to Avoid when not chosen: custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · hard-coded 17 pt fonts instead of text styles · Android-style centered top bar plus left drawer · FAB · ignoring the home-indicator safe area · custom back buttons that break swipe-back · baked-in icon gloss or mask · layout keyed on "iPhone vs iPad" instead of size class · Material chips, outlined text fields or Material Symbols on an iOS screen · Android status bar glyphs or punch-hole on an iPhone frame · a device frame drawn from remembered numbers · controls under 44 pt with no larger hit area · labels clipped or spilling out of buttons.

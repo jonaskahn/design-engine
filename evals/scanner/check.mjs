@@ -31,6 +31,23 @@ const cases = [
   // region inside the change, the footer pushed down below it, and the nav beside it are not drift.
   { name: 'layout drift', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/after.json', '--baseline', 'layout/before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 3, waived: 0, stacked: 0 },
     drift: ['header at 1280px: height 56→72', 'main at 1280px: width 960→1100', 'promo at 1280px is gone'] },
+  // Native previews (apps/mobile/devices.md, _shared/icons.md → Previews). With `icon-set: platform`, Phosphor as the iOS
+  // stand-in beside Material Symbols on Android is one set per target, not a mix. ◐ nowrap-no-overflow: the iOS `.btn`
+  // keeps one line with no ellipsis (the Android one truncates). ◐ platform-icon-leak: a Material Symbols path
+  // (viewBox 0 -960 960 960) inside the iOS frame. The measures add two targets under their platform's row (a 32 pt
+  // iOS glass button, a 40 dp Android chip) and one label spilling 18px; a 36 pt button with a 44 pt ::after hit
+  // area, a 48 dp icon button, a 24 px web link and a 1px rounding overflow pass.
+  { name: 'native preview', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 5, waived: 0, stacked: 0 },
+    ids: ['content-overflow', 'nowrap-no-overflow', 'platform-icon-leak', 'rendered-target', 'rendered-target'] },
+  // The same previews under a project with one set for the whole product: two sets is Hard again.
+  { name: 'native preview, one set', args: ['preview/ios.html', 'preview/android.html', '--platform', 'ios', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 2, waived: 0, stacked: 0 },
+    ids: ['mixed-icon-sets', 'nowrap-no-overflow', 'platform-icon-leak'] },
+  // Responsive web (apps/web/responsive.md). Static: a 100vh hero with no dvh, row actions shown on hover only, a
+  // 520px fixed width and a Tailwind min-w-[640px] with no max width (the 480px search with max-width: 100% passes).
+  // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label
+  // spilling at 360px; the page at 1280px and the 72-character line at 1280px pass. icon-missing: the search input.
+  { name: 'responsive web', args: ['responsive/page.html', '--measures', 'responsive/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 7, waived: 0, stacked: 0 },
+    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },
 ];
 
 let failed = false;
@@ -62,6 +79,10 @@ for (const c of cases) {
   if (c.drift) {
     const drift = r.findings.filter((f) => f.id === 'layout-drift').map((f) => f.match).sort();
     if (drift.join() !== [...c.drift].sort().join()) { console.error(`FAIL  ${c.name}: drift`, drift); failed = true; }
+  }
+  if (c.ids) {
+    const ids = r.findings.filter((f) => !f.waived).map((f) => f.id).sort();
+    if (ids.join() !== [...c.ids].sort().join()) { console.error(`FAIL  ${c.name}: ids`, ids); failed = true; }
   }
   const ok = status === Number(c.expected.hard + c.expected.floor > 0) && Object.keys(c.expected).every((k) => c.expected[k] === got[k]);
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${c.name}  expected ${JSON.stringify(c.expected)}  got ${JSON.stringify(got)}`);

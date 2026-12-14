@@ -24,11 +24,25 @@ Every option set the skill proposes carries a recommendation: intent, scope, ref
 
 - Ask only what changes the result. Never run a fixed questionnaire.
 - Never ask what the request, an attachment, the codebase, the locked design or the profile already answers.
-- **Routing question:** one turn, at most four open decisions, most consequential first. Candidates: scope and top tasks, mode, targets, surface, posture, market, the web archetype shortlist when structure is open. Reserve a line for the Market line (`_shared/markets/index.md` → Choose) on every new design and every unsettled market.
+- **Routing question:** one turn, at most four open decisions, most consequential first. Candidates: scope and top tasks, mode, targets, surface, posture, market, the look on a native target whose look is open (Look below), the web archetype shortlist when structure is open. Reserve a line for the Market line (`_shared/markets/index.md` → Choose) on every new design and every unsettled market.
 - **Overflow** intent goes on extra lines in the direction pick (in mirror: the report question). With no pick (tune, continue), or when an answer is needed to build previews, use one short second turn for the overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.
 - No pilot, final prompt or build while an intent decision is open. Unattended: `kernel/rules.md` → Unattended.
+
+## Look
+
+Native targets only (web has no default look). Ask once, on the first build of a project whose look is open: no `settings.look`, no confirmed DESIGN.md, no token files or theme in code, and no look in the request or attachments. Any of those settles it: use it and tag the source.
+
+One line in the routing question:
+
+1. **Native default (Recommended):** each platform's own look (`design/<platform>.md`), your accent and content on top.
+2. **A look you point me to:** a link, Figma file, screenshots, an app or a brand. I read it and turn it into the brand layer; platform structure and system parts stay native unless you say otherwise.
+3. **Describe it:** your words become the brand layer.
+
+- Record the answer as `settings.look` (`native` · `reference: <name or link>` · `custom`). Continue and tune never ask it again; `tune · color` or a reshape can reopen it.
+- Option 2 runs `modes/mirror.md` → Extract on the reference before the direction pick.
+- Unattended: apply native as `[suggested]` and list the look as open in Build Notes.
 
 ## Voice
 

@@ -1,0 +1,10 @@
+{
+  "page": "responsive/page.html",
+  "items": [
+    { "kind": "page", "where": "/orders", "width": 360, "scrollWidth": 640, "widest": "aside.min-w-[640px]" },
+    { "kind": "page", "where": "/orders", "width": 1280, "scrollWidth": 1280, "widest": null },
+    { "kind": "line", "el": "p.intro", "where": "/orders", "width": 1920, "chars": 142 },
+    { "kind": "line", "el": "p.intro", "where": "/orders", "width": 1280, "chars": 72 },
+    { "kind": "overflow", "el": "th.status", "where": "/orders", "width": 360, "by": 14, "clipped": false, "text": "Fulfilment status" }
+  ]
+}

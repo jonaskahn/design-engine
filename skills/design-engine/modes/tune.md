@@ -53,7 +53,7 @@ Ask only what the existing design can't answer: a component type with no precede
 ## Handoff and build
 
 - Handoff: `_shared/handoff.md` → Tune handoff. The prompt covers only the part, names the files and components to reuse, the slot it goes into, and states what must not change: the shell, the template, the neighbours.
-- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation.
+- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`apps/mobile/devices.md`).
 - **Baseline**, before any edit: capture the containing screen and every screen under the touched components' `Used in`, at the widths and themes of `_shared/quality/verify.md` → Visual. Web: measure their regions too (`_shared/quality/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
 - Update the library (`_shared/library/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
