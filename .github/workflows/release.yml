@@ -40,6 +40,7 @@ jobs:
   pages:
     needs: publish
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
