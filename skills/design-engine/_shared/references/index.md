@@ -7,7 +7,7 @@ Reference design languages that ground a direction when nothing is locked. Each 
 - In a new design, references ride inside the bundles (`_shared/direction/direction.md`): each bundle carries one reference, the platform system, or custom. Offer them standalone only when the reference is the only open slot, or the user asks.
 - Offer 2–3 whose app types match the route and suit the subject's world. None may carry a stub's rejected default as its signature move. One reason each, tied to audience or content. One **Recommended**. One of them a contrast from a different register. Never only dark minimal tech brands.
 - No row matches the route (email is the usual case): say so, offer 2–3 whose register suits the surface, mark one **Recommended**.
-- Native targets: the platform system is always one of the offers, and **Recommended**. The others cover only the brand layer (`_shared/multi-target.md`).
+- Native targets: the platform system is always one of the offers. It is **Recommended** with `settings.look: native`; with `reference` or `custom`, the bundle carrying the user's look is (`_shared/direction/direction.md` → Native targets). The others cover only the brand layer (`_shared/multi-target.md`).
 - **Lessons, not looks.** Offer each as the lesson it teaches ("Carbon: density and grid discipline", "Aesop: restraint and literary pacing"). Its signature moves belong to that brand. Some are tells on anyone else: Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay. A new product borrows the principle; the plan check runs on the result.
 - A reference never lifts a Hard tell. A signature move that is one (Carbon's and Notion's one-sided hairline dividers) is taken as its compliant equivalent: spacing, a tonal step, a full-border container.
 - The user may decline references and go custom.
@@ -65,7 +65,7 @@ App types: web surfaces (`application`, `marketing`, `personal`, `commerce`, `co
 | `adwaita` | GNOME Adwaita | plain, adaptive, header-bar | desktop (GNOME) |
 | `breeze` | KDE Breeze / Kirigami | configurable, convergent | desktop (KDE) |
 
-Native system brands (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their tokens, chrome and structure live in the OS profile, which wins on a native target.
+Native system brands (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their numbers live in `design/<platform>.md` and their workflow and structure in the OS profile (`apps/*/<os>.md`); both win on a native target.
 
 ## Lock-in
 

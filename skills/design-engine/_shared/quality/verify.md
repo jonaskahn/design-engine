@@ -30,7 +30,7 @@ Web, at every width of the device set (`apps/web/responsive.md`):
 - no sideways scroll at any width, the reflow floor included; a table or code block scrolls inside its own box only;
 - the screen's `## Responsive` table holds: each region does what its cell says, and regions not in the table don't change;
 - navigation, the primary action and the filters stay reachable at every width; nothing only on hover;
-- running text keeps 45–80 characters per line at desktop large and the wide check; spare width goes to structure;
+- running text stays inside the `MEASURE` range at desktop large and the wide check; spare width goes to structure;
 - `measure.mjs --viewports` and `slop-scan.mjs --measures`: no ◐ `page-overflow`, `long-line` or `content-overflow` left unexplained;
 - one resize sweep from 320 to 2560 px: no jump, overlap or empty gap between the device set's widths.
 
@@ -92,7 +92,7 @@ With a library:
 - indexes match files on disk (a row without a file only as `planned` or `code only`; no file without a row);
 - no library file holds a raw token value missing from DESIGN.md or differing from it (search for hex, px and font names, compare with the front matter);
 - each screen's Components table matches what the code renders; each component's `Used in` lists the screen;
-- pilot leftovers resolved: `settings.status` is no longer `draft`; each preview of a confirmed screen is listed as `preview:` in its screen file. Delete previews only when the user asks.
+- pilot leftovers resolved: `settings.status` is no longer `draft`; each preview of a confirmed screen is listed as `preview:` in its screen file. Delete screen previews only when the user asks; direction and palette previews go after the pick unless kept (`_shared/direction/direction.md`).
 
 ## Rendered comfort
 

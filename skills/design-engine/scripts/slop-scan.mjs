@@ -193,6 +193,9 @@ const BUZZ = [
   ['build-the-future', /\b(?:build|shape|built for)\s+the\s+future\b/i],
 ];
 
+// platform system faces: a font stack that starts with one of these is the platform's own stack
+const SYSTEM_FACE = /^(?:["']?(?:Adwaita Sans|Cantarell|Noto Sans|Segoe UI(?: Variable)?(?: (?:Text|Display))?|SF Pro(?: Text| Display)?|Roboto(?: Flex)?|-apple-system|BlinkMacSystemFont|system-ui|ui-sans-serif)["']?)(?:\s*,|\s*$)/i;
+
 const FONTS = [
   ['Inter', /\bInter(?:[ +]Tight)?\b(?![\w-])|@fontsource(?:-variable)?\/inter\b|family=Inter\b/],
   ['Geist', /\bGeist(?: Mono)?\b|geist\/font|@fontsource\/geist/],
@@ -334,6 +337,9 @@ const LINE_RULES = [
     hint: 'A reflex face. Fine when chosen for this brief or locked: record it under Deliberate exceptions with the reason.',
     test: (line) => {
       if (!/font|family/i.test(line)) return [];
+      // a stack that starts with a platform system face only lists the reflex name as a fallback (design/<platform>.md)
+      const stack = line.match(/font-family\s*:\s*([^;}]+)|fontFamily\s*:\s*["'`]([^"'`]+)/i);
+      if (stack && SYSTEM_FACE.test((stack[1] || stack[2]).trim())) return [];
       return FONTS.filter(([, re]) => re.test(line)).map(([name]) => ({ match: name, value: name }));
     },
   },
@@ -1436,6 +1442,7 @@ function main() {
 
   const designPath = findDesign(opt.design);
   const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints } = readLedger(designPath);
+  const platformSets = !!iconSet && /^platform\b/.test(iconSet);
   if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
   if (opt.screen && !existsSync(opt.screen)) { console.error(`--screen: cannot read ${opt.screen}`); return 2; }
   const screenRange = opt.screen ? readScreenRange(opt.screen) : null;
@@ -1476,7 +1483,9 @@ function main() {
       if (!inScope(rule, isWeb)) continue;
       for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
     }
-    if (isWeb) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
+    // with `icon-set: platform`, native previews draw each platform's own set (_shared/icons.md → Per target); web files are still checked
+    const nativePreview = opt.platform !== 'web' || /data-platform=["'](?:ios|android)["']/i.test(text);
+    if (isWeb && !(platformSets && nativePreview)) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
   }
 
   if (opt.measures) {
@@ -1524,10 +1533,10 @@ function main() {
     findings.push({ tier: 'soft', id: 'cream-terracotta', file: creams[0].split(' ')[0].replace(/:\d+$/, ''), line: Number(creams[0].split(' ')[0].split(':').pop()), match: `${creams[0].split(' ')[1]} + ${terras[0].split(' ')[1]} (${terras[0].split(' ')[0]})`, value: null, hint: 'Wave-2 "paper editorial" palette. Ground the palette in the subject (_shared/direction/palette.md).', lines: null, idx: -1 });
   }
 
-  if (iconSets.size >= 2 && iconSet !== 'platform') {
+  if (iconSets.size >= 2) {
     const sets = [...iconSets.entries()];
     const at = sets[1][1];
-    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets in one project. Keep one set with one stroke system (_shared/icons.md → Set); record a second only on an explicit user instruction.', lines: null, idx: -1 });
+    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets on one target. Keep one set with one stroke system (_shared/icons.md → Set); record a second only on an explicit user instruction.', lines: null, idx: -1 });
   }
   const lucide = iconSets.get('Lucide');
   if (lucide && !(iconSet && iconSet.includes('lucide'))) {

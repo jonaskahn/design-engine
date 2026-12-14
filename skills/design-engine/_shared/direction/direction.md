@@ -10,7 +10,7 @@ A **bundle** is one coherent answer to all open slots: a reference lesson, a pal
 - A code-only or partial design: bundles vary only the open slots.
 - Never on a confirmed library (except reshape slots). Never in `tune` or `continue`. Color-only change: `_shared/direction/palette.md` → Change.
 - **One open slot:** the bundles are that slot's options. Palette only: `_shared/direction/palette.md` → Build. Reference only: `_shared/references/index.md`. Still one turn, sample pages, a recommendation, mixing.
-- **Native targets:** the platform system is fixed and **Recommended**. Bundles vary only the brand layer (accent, type for brand moments, illustration, density where the platform allows). Bundle 1 is the platform system with a brand accent.
+- **Native targets:** the platform system is fixed and **Recommended**. Bundles vary only the brand layer (`_shared/multi-target.md` → Brand layer). Bundle 1 is the platform system with a brand accent, or, when `settings.look` is `reference` or `custom`, the platform system carrying that brand layer; that bundle is the Recommended one.
 
 ## Slots
 

@@ -71,7 +71,7 @@ Passes when:
 - **Trunk and clickability** pass where they apply.
 - ◐ rules are listed, never counted.
 
-Fails: fix and re-shoot, **at most two loops**, covering scanner, screenshot tests and every agent together. Floor and Hard findings are always fixed before anything is shown. Still failing after two loops: show it with the result, never hidden. Per finding: fix it · keep it as a recorded exception · try a different direction. One **Recommended**. The gate never blocks silently and never passes silently.
+Fails: fix and re-shoot, **at most two loops**, covering scanner, screenshot tests and every agent together. The two-loop limit covers Soft, ◐ and visual findings: still failing after two loops, show them with the result, never hidden. Floor and Hard findings are never shown as a pass: keep fixing them past the limit, or, when a fix needs the user (real data, a choice, an asset), show the result marked **blocked**, with each finding and what it needs. Per finding: fix it · keep it as a recorded exception · try a different direction. One **Recommended**. The gate never blocks silently and never passes silently.
 
 ## 4. Review agents
 

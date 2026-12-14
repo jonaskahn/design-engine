@@ -26,7 +26,7 @@ Leaving out an icon that items 1–3 call for at the project level is a gap, not
 
 **Native targets** use the platform set, fixed and **Recommended** (profile → Icons).
 
-**Per target.** A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `design/<platform>.md` → Icons and fonts in previews. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`apps/desktop/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual.
+**Per target.** A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `design/<platform>.md` → Icons and fonts in previews. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`apps/desktop/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>` (no colon after `web`, so the YAML stays one value).
 
 **Previews.** A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs, because a wrong set reads as the wrong platform:
 - **Apple:** SF Symbols 27 exported from the SF Symbols app, only in a local, design-only mockup of an Apple-platform app, never on a public web page (`design/ios.md`): check the current license text before it is used, and never ship them in the web build. Otherwise the nearest open glyph, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
@@ -116,7 +116,7 @@ One project level, from surface and posture. Memory can shift the recommendation
 
 Derive placements from the level and each component's `## Icon slots` (`templates/library-files.md`). Show only slots that meet their minimum level and apply to the variant. `{icons.<name>}` maps a slot to its glyph ID in DESIGN.md. Apply confirmed exceptions last, never against platform or accessibility needs. Confirm the level and exceptions, not every placement on every screen.
 
-**Already approved** (never asked, tagged `[platform]` or `[locked]`): platform-required icons (back or up, modal close, window controls, search-field glyph, iOS and Android bar glyphs with labels, icons native menus draw); placements a lock settled; status icons with text and convention placements at every level except none.
+**Already approved** (never asked, tagged `[platform]` or `[locked]`): platform-required icons (back or up, modal close, window controls, search-field glyph, iOS and Android bar glyphs with labels, icons native menus draw); placements a lock settled; status icons with text at every level; convention placements at every level except none.
 
 Pilot example:
 

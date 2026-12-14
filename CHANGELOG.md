@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.1.1 — rule conflicts resolved
+
+Rules that said different things in different files now say one thing. No new features.
+
+**Changed**
+- Gate (`_shared/quality/gate.md`): the two-loop limit covers Soft, ◐ and visual findings. Floor and Hard findings are never shown as a pass; one that needs the user is shown marked blocked.
+- Icon sets: `mixed-icon-sets` is per target, as `_shared/icons.md` already said (anti-slop #8 said per product). A product with native targets and a web target records `icon-set: platform · web <set>`. Scanner: with `platform`, native previews are left out of the set count, and web files are still checked (before, `platform` switched the check off for every file).
+- Touch targets: 44 × 44 on a coarse pointer is a floor in `apps/web/responsive.md` too, matching `kernel/rules.md` and `UX-F1` (it said "aim for").
+- Line length: `apps/web/responsive.md` and `verify.md` cite the `MEASURE` table instead of their own 45–80 (the table starts at 40; `kernel/rules.md` → Limits).
+- Font tell: Roboto on Android and Inter as a fallback in GNOME's stack are not the web-font tell. Scanner: `font-reflex` skips a font stack that starts with a platform system face.
+- Brand layer: one definition, in `_shared/multi-target.md` (now with brand type for display moments and density among the platform's options); `design/README.md` and `direction.md` cite it.
+- `settings.look`: with `reference` or `custom`, the bundle carrying that look is Recommended on native targets (`direction.md`, `_shared/references/index.md`), not the plain platform system.
+- Look option 2: mirror's palette and closeness question rides in the direction-pick turn and the save offer waits for the pilot, so the new-design question budget holds and the closeness guard is not skipped.
+- Unattended: an open native look is listed beside icon level and market in `kernel/rules.md` → Unattended, matching `kernel/questions.md` → Look.
+- Icons: status icons with text are approved at every level, convention placements at every level except none (matches the Density table).
+- Multi-target pilot: the check screen takes the place of the second screen, so the pilot stays at two.
+- `templates/design-md.md`: `look` is for native targets only, and `range` is derived from the kind.
+- `user-store.md` names the draft market note exception from `kernel/rules.md` → Unattended.
+- Small fixes: `design/README.md` tags, GNOME density in `apps/desktop/app.md`, `_shared/references/index.md` points to `design/<platform>.md`, previews before the pilot (`library.md`, `verify.md`), Windows and KDE in the forms apply model.
+- Evals: two scanner cases, `platform sets, web target` and `platform font stack` (fixture `evals/scanner/targets/`). Existing counts unchanged.
+
 ## 3.1.0 — native fidelity in previews
 
 Previews and mockups of native screens look like the platform: the right device frame, native parts, native sizes, no overflow. Facts the skill lacks are looked up, not guessed. Each native platform gets a researched default look.

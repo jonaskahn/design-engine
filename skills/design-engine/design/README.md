@@ -18,7 +18,7 @@ Web has no default look: a web product's look is always an intent decision (`ker
 
 `settings.look` in DESIGN.md decides (`templates/design-md.md`):
 
-- `native`: these files are the look. The brand layer adds only accent, icon placement and meaning (`_shared/multi-target.md`).
+- `native`: these files are the look. The brand layer on top is the one `_shared/multi-target.md` → Brand layer defines; everything in its platform layer comes from these files.
 - `reference: <name or link>`: the user pointed to a look. Read it (`modes/mirror.md` → Extract) and record it as the brand layer. These files still give the platform's structure, targets and system parts, which the reference never overrides unless the user says so.
 - `custom`: the user described a look. Same as reference: their words are the brand layer.
 
@@ -31,7 +31,7 @@ No `settings.look` and no design rules in the project (no confirmed DESIGN.md, n
   - ✓ read this check in an official doc, kit or first-party source code;
   - *(secondary)* from a named third-party source;
   - ◌ model knowledge, not checked. Use it as "approximate" and list it under Build Notes → Unchecked facts.
-- **Default rules** are craft defaults (`[platform]`). The user can turn any of them off; record the departure in DESIGN.md with its date.
+- **Default rules** are platform defaults, tagged `[platform]` (craft defaults from `_shared/` keep `[default]`). The user can turn any of them off; record the departure in DESIGN.md with its date.
 - **Control metrics** give size, padding, radius, icon and target per part. A part not listed has no checked number: look it up (`kernel/rules.md` → Missing facts) before you draw it, or draw it as approximate.
 - **Frame** gives the device or window chrome a preview draws. Mobile frames load `apps/mobile/devices.md` for the rules.
 

@@ -42,6 +42,14 @@ const cases = [
   // The same previews under a project with one set for the whole product: two sets is Hard again.
   { name: 'native preview, one set', args: ['preview/ios.html', 'preview/android.html', '--platform', 'ios', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 2, waived: 0, stacked: 0 },
     ids: ['mixed-icon-sets', 'nowrap-no-overflow', 'platform-icon-leak'] },
+  // 3.1.1: under `icon-set: platform` the native previews are left out of the set count, but a web target still
+  // keeps one set: Lucide beside Heroicons on the web page is Hard, and Lucide with no web set recorded is icon-reflex.
+  { name: 'platform sets, web target', args: ['preview/ios.html', 'preview/android.html', 'targets/web.html', '--design', 'preview/DESIGN.md', '--json'], expected: { floor: 0, hard: 1, soft: 1, calibrating: 2, waived: 0, stacked: 0 },
+    ids: ['icon-reflex', 'mixed-icon-sets', 'nowrap-no-overflow', 'platform-icon-leak'] },
+  // 3.1.1: a stack that starts with the platform's system face (GNOME's "Adwaita Sans", Inter, …) is not font-reflex;
+  // Inter picked first on a web page still is.
+  { name: 'platform font stack', args: ['targets/gnome.css', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 0, waived: 0, stacked: 0 },
+    ids: ['font-reflex'] },
   // Responsive web (apps/web/responsive.md). Static: a 100vh hero with no dvh, row actions shown on hover only, a
   // 520px fixed width and a Tailwind min-w-[640px] with no max width (the 480px search with max-width: 100% passes).
   // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label

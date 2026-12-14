@@ -107,7 +107,7 @@ Line form: `- <rule in plain words> · <stated | seen N×> · <YYYY-MM> · <proj
 | a standing rule stated, or a habit proposal accepted | `memory.md` |
 | the user agrees to save a mirror reference | `references/<slug>.md` |
 
-- Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions. Settled decisions still save in unattended runs, listed like any other.
+- Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions, except a researched market note marked `draft` (table above, `kernel/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
 - Read-only or missing home folder: say so in one line, give the lines to add by hand.
 - "Don't remember this": skip that write, record nothing about it. "Forget <x>": delete the line or entry. "Stop saving": no writes for the rest of the session. Hand edits are fine; the next read takes them as they are.
 

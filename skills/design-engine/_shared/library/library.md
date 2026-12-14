@@ -78,7 +78,7 @@ A new design, or a reshape, is shown as real screens before DESIGN.md and the li
 - **Confirm:** write the library (Write), save store entries (`_shared/library/user-store.md` → Write), give the handoff, continue the build when asked.
 - **Unattended:** no pilot while intent is open (icon level alone: `_shared/icons.md` → Plan). Deliver the open decisions, stop. Everything settled: build the pilot, write only the pilot and a `draft` DESIGN.md, stop at the confirmation question.
 
-Before confirmation the only writes are the pilot's own files and, when writable, a `draft` DESIGN.md holding the direction's tokens so a later session can resume. No library file before the user confirms.
+Before confirmation the only writes are direction and palette previews (`previews/`), the pilot's own files and, when writable, a `draft` DESIGN.md holding the direction's tokens so a later session can resume. No library file before the user confirms.
 
 ## Write
 

@@ -18,9 +18,9 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | router |
   | `market` | locale or `global`, then `· rejected <locale>` for each market the user turned down | everything market-bound |
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
-  | `icon-set` | set, style, license — reason; or `platform` (one native set per target) | scanner (no `icon-reflex`; with `platform`, no `mixed-icon-sets` across targets) |
+  | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner (no `icon-reflex` for the named set; with `platform`, native previews are left out of `mixed-icon-sets`, web files are still checked) |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
-  | `range` | `safe` · `distinct` · `bold` (project baseline, default distinct) | scanner (stack threshold) |
+  | `range` | `safe` · `distinct` · `bold` (project baseline, derived from the kind: `_shared/direction/creativity.md`; the scanner reads distinct when unset) | scanner (stack threshold) |
   | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
   | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
@@ -54,12 +54,12 @@ settings:
   status: draft
   library: docs/designs/
   targets: [web]
-  look: native
+  look: native        # native targets only; leave out on a web-only product (design/README.md)
   market: global
   density: regular
   icon-set: <set, style, license — reason>
   icons: balanced
-  range: distinct
+  range: distinct     # derived from the kind (_shared/direction/creativity.md)
   borders: structural
   text-direction: ltr
   breakpoints: [640, 1024, 1280]

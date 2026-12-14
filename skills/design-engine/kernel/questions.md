@@ -41,7 +41,7 @@ One line in the routing question:
 3. **Describe it:** your words become the brand layer.
 
 - Record the answer as `settings.look` (`native` · `reference: <name or link>` · `custom`). Continue and tune never ask it again; `tune · color` or a reshape can reopen it.
-- Option 2 runs `modes/mirror.md` → Extract on the reference before the direction pick.
+- Option 2 runs `modes/mirror.md` → Extract and Cluster on the reference before the direction pick. Mirror's blocking question (palette and closeness, → Report) rides in the direction-pick turn, so it adds no turn; the save offer (→ Offer to save) waits until the pilot is confirmed.
 - Unattended: apply native as `[suggested]` and list the look as open in Build Notes.
 
 ## Voice

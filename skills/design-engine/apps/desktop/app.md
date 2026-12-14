@@ -27,7 +27,7 @@ Posture leans sovereign; confirm it by task frequency. Density follows the platf
 
 **Settings and secondary windows:** separate settings window (macOS ⌘,; GNOME AdwPreferencesDialog) · in-app settings page (WinUI NavigationView settings item; Kirigami FormCard pages) · inspector for per-object properties.
 
-**Density:** follows the platform metrics: comfortable for consumer tools; compact for pro tools (macOS compact control metrics, WinUI compact density, GNOME `.compact` patterns).
+**Density:** follows the platform metrics: comfortable for consumer tools; compact for pro tools (macOS compact control metrics, WinUI compact density, on GNOME the standard Adwaita metrics, since its `.compact` class is for status pages only: `apps/desktop/gnome.md`).
 
 ## Required states
 

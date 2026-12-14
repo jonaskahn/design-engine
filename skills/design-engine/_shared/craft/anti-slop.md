@@ -37,7 +37,7 @@ Platform components that draw their own separators or indicators (Apple inset-gr
 
 **7. Manipulative patterns** (`UX-H9`). Confirmshaming decline copy, cancellation harder than sign-up, trick wording and double negatives on choices, nags that can't be dismissed for good. The false ones (fake timers, invented scarcity, late costs, pre-checked consent, disguised ads) are a floor (`UX-F3`), not a tell.
 
-**8. Mixed icon sets** (`mixed-icon-sets`). Two sets in one product. One set, one stroke system per project (`_shared/icons.md` → Set).
+**8. Mixed icon sets** (`mixed-icon-sets`). Two sets on one target. One set, one stroke system per target; several native targets each use their platform's set, which is not a mix (`_shared/icons.md` → Set, Per target).
 
 ## Next defaults
 
