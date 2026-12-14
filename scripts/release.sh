@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepare a version commit and local tag. The workflow pushes them atomically.
+# Optional local helper: prepare a version commit and local tag. Nothing is pushed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 increment=${1:-patch}

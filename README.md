@@ -118,11 +118,13 @@ GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux
 
 ### Releases
 
-Every push to `main` runs the tests, increments the highest stable version found in the plugin metadata or Git tags by **patch** (for example, `3.1.1` → `3.1.2`), and pushes a version commit and annotated tag atomically. Both plugin manifests and this README's version badge stay in sync. Use the **Auto tag** workflow's manual trigger for a minor or major increment.
+Pushes and merges to `main` run tests only. CI never increments versions or creates tags.
 
-Pushing a `vMAJOR.MINOR.PATCH` tag runs the release tests and publishes a GitHub release with generated notes. Auto tag also calls that release workflow directly, because tags pushed with `GITHUB_TOKEN` do not trigger another push workflow. Existing releases are left in place on retries.
+To publish a production release, manually create and push a `vMAJOR.MINOR.PATCH` tag on a commit already on `main`. The tag triggers release tests, a GitHub release with generated notes, and GitHub Pages deployment. Existing releases are left in place on retries. The **Release** workflow can also be run manually with an existing version tag.
 
-The workflow needs permission to push to `main`; repository branch protection must allow the release bot's version commit. To prepare a release locally from a clean checkout, run `bash scripts/release.sh [patch|minor|major]`, then push its commit and tag together with `git push --atomic origin HEAD:main v<VERSION>`.
+Update both plugin manifests and this README's version badge in your release pull request. After it merges, create the tag with `git tag -a v<VERSION> <MAIN_COMMIT> -m "Release v<VERSION>"` and push it with `git push origin v<VERSION>`. The optional local helper `bash scripts/release.sh [patch|minor|major]` prepares a version commit and local tag; it does not push anything. If using that helper, merge the version changes first and ensure the tag points to the resulting commit on `main` before pushing it.
+
+Pages takes its displayed version from the latest published release when building the deployment artifact. CI does not commit version changes back to `gh-pages`, avoiding conflicts with site edits.
 
 Run the zero-dependency source scanner from this repository:
 
