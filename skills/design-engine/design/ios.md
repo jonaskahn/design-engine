@@ -15,6 +15,9 @@ Verified as of 2026-12-14 · iOS 27 (27.2.1) / iPadOS 27, Liquid Glass (27 refin
 - iPhone compare: https://www.apple.com/iphone/compare/
 - iPhone Duo specs: https://www.apple.com/iphone-duo/specs/
 - iPad compare: https://www.apple.com/ipad/compare/
+- HIG Buttons (Markdown, read 2026-12-14): https://developer.apple.com/design/human-interface-guidelines/buttons.md
+- HIG Accessibility (Markdown, read 2026-12-14): https://developer.apple.com/design/human-interface-guidelines/accessibility.md
+- *(secondary)* Developer forum, UIButton.Configuration default content insets (a user's answer, not Apple staff): https://developer.apple.com/forums/thread/733541
 
 ## When this is the default
 - `settings.look: native` for iPhone and iPad targets: SwiftUI, UIKit, and imitation previews for React Native, MAUI, Flutter or web shells of an iOS app.
@@ -100,8 +103,8 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 |---|---|---|---|---|---|---|
 | any tappable control | hit area 44 × 44 pt, absolute min 28 × 28 | 12 bezeled, 24 unbezeled | n/a | n/a | 44 | ✓ HIG Accessibility, Buttons |
 | button sizes | mini, small, regular, large, extraLarge | look up | n/a | n/a | 44 | ✓ ControlSize (sizes only) |
-| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1–2 per view; regular ≈ 44 tall ◌ | look up | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌ |
-| secondary button | `.glass` / `.bordered`; height ◌ (pre-26 regular ≈ 34, large ≈ 50) | look up | capsule | n/a | 44 | ✓ style; height ◌ |
+| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1–2 per view; regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets, per the developer forum thread in Sources; Apple's text gives none. Check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
+| secondary button | `.glass` / `.bordered`; height ◌ (pre-26 regular ≈ 34, large ≈ 50) | as primary *(secondary)* | capsule | n/a | 44 | ✓ style; height ◌; padding *(secondary)* |
 | bar item | symbol, no border ring; glass groups; title kept for overflow | look up | capsule group | bar size ◌ | 44 | ✓ HIG Toolbars, Duo page |
 | text / search field | ≈ 34–36 tall ◌ | look up | concentric in bars | n/a | 44 | ✓ shape · HIG Toolbars; height ◌ |
 | switch | regular and mini; 51 × 31 pre-26 ◌ | n/a | capsule | n/a | 44 | ✓ behaviour · HIG Toggles; size ◌ |
@@ -115,6 +118,31 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 | home indicator | ≈ 134 × 5, 8 from bottom ◌ | n/a | capsule | n/a | n/a | ◌ |
 
 No native checkbox, radio, chip or tooltip on iOS: use switches, checkmark rows, pickers, and pointer-hover help only ✓ HIG Toggles (chips, tooltip ◌).
+
+### Machine-readable metrics
+
+The rendered probe (`scripts/probe/`) reads this block; keep it in step with the table above. Values in pt.
+Apple's text gives the 44 × 44 hit area and the 28 × 28 minimum (✓ HIG Buttons, Accessibility) but no button
+padding or height: those fields are listed in `unconfirmed`, so the probe reports a miss against them as Soft with
+"unconfirmed value" and never as Hard. Confirm them from the iOS 27 UI Kit or a Simulator measure (Open items).
+
+```json metrics
+{
+  "platform": "ios",
+  "unit": "pt",
+  "verified": "2026-12-14",
+  "parts": {
+    "button": { "height": 44, "pad": { "sides": 12, "vertical": 7 }, "radius": "capsule", "target": 44, "minTarget": 28, "unconfirmed": ["height", "pad"], "source": "HIG Buttons (target ✓); padding *(secondary)* forum thread 733541; height ◌" },
+    "icon-button": { "target": 44, "minTarget": 28, "radius": "capsule", "source": "HIG Buttons (target ✓); size look up" },
+    "list-row": { "height": 44, "pad": { "sides": 16 }, "target": 44, "unconfirmed": ["pad"], "source": "HIG Layout (min height ✓); inset ◌" },
+    "tab-bar": { "target": 44, "source": "HIG Tab bars; height look up" },
+    "sheet": { "handle": [36, 5], "unconfirmed": ["handle"], "source": "HIG Sheets (placement ✓); size ◌" }
+  }
+}
+```
+
+No `chip` or `fab` row: iOS has no native chip or floating action button. A preview that draws one takes the
+`button` row and COMFORT's floors, and records the departure (`kernel/rules.md` → Stance).
 
 ## Frame
 
@@ -163,6 +191,7 @@ Mark the screen element `data-platform="ios"` and `data-device="<name>"`. Rules:
 - Imagery under sidebars: `backgroundExtensionEffect()`.
 
 ## Open items
+- Button and icon-button padding and height under iOS 27: the metrics block above holds 12 / 7 pt *(secondary)* and 44 pt ◌. Measure a `.bordered` and a `.glassProminent` button at the default Dynamic Type size in the Simulator or read the iOS 27 UI Kit, then mark them ✓.
 - iOS 27 point heights for nav bar, tab bar, fields, switch, slider, segmented control, row, grabber, status bar, home indicator: read from the iOS 27 Figma kit or the Simulator.
 - @3x / @2x scale factors behind every derived pt size; the Duo inner display (430 ppi) may use another scale.
 - 18 Pro and Duo safe areas, status bar, Dynamic Island size, screen corner radius: only in bezel art or the Simulator.

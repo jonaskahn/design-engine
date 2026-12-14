@@ -35,6 +35,14 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 - Anything outside the scope: Build Notes, as optional follow-ups.
 - Use the locked majority for your change.
 
+## Fix the source first
+
+A part that looks wrong (no side padding, a lost background, a button that floats in the wrong place) is fixed where the wrong value comes from, not with one more rule on top (`kernel/rules.md` → Screen is the truth).
+
+1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope: one line saying so.
+2. **Override budget.** `!important`, a longer selector added only to win, or more than one override for one problem means the base layer is wrong: stop and fix it there. An override that stays gets a one-line comment beside it with the reason.
+3. **Check on screen.** Run the probe on the part in every state it has (`_shared/quality/verify.md` → Probe). No browser: say **Not checked on screen**, never "fixed".
+
 ## New screen
 
 A screen the product doesn't have yet.
@@ -57,7 +65,7 @@ Ask only what the existing design can't answer: a component type with no precede
 - **Baseline**, before any edit: capture the containing screen and every screen under the touched components' `Used in`, at the widths and themes of `_shared/quality/verify.md` → Visual. Web: measure their regions too (`_shared/quality/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
 - Update the library (`_shared/library/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
-- Verify: `_shared/craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `_shared/quality/verify.md` on the containing screen, the gate's scan on the changed files, and the review agents the change triggers (`_shared/quality/review-agents.md` → When). Compare with the Baseline (`_shared/quality/verify.md` → Layout drift): nothing outside the boundary moved.
+- Verify: `_shared/craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `_shared/quality/verify.md` on the containing screen, the gate's scan on the changed files, the probe on the touched parts and their states, and the review agents the change triggers (`_shared/quality/review-agents.md` → When). Compare with the Baseline (`_shared/quality/verify.md` → Layout drift): nothing outside the boundary moved.
 
 ## Breaking on purpose
 

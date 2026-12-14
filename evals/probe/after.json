@@ -1,0 +1,1031 @@
+{
+ "page": "/preview/ios.html",
+ "device": "iPhone 18 Pro",
+ "platform": "ios",
+ "theme": "light",
+ "state": "default (fixed)",
+ "viewport": {
+  "w": 402,
+  "h": 874
+ },
+ "scroll": {
+  "w": 402,
+  "h": 874
+ },
+ "safeArea": {
+  "top": 62,
+  "bottom": 34
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "tag": "main",
+   "role": "box",
+   "size": "default",
+   "name": "",
+   "text": "",
+   "ink": null,
+   "padding": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": false,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 402,
+    "h": 874
+   },
+   "hit": {
+    "w": 402,
+    "h": 874
+   }
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "tag": "button",
+   "role": "icon-button",
+   "size": "default",
+   "name": "Search",
+   "text": "",
+   "ink": {
+    "x": 26,
+    "y": 80,
+    "w": 24,
+    "h": 24
+   },
+   "padding": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(238, 241, 246)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": true,
+   "iconOnly": true,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.icon-btn",
+   "box": {
+    "x": 16,
+    "y": 70,
+    "w": 44,
+    "h": 44
+   },
+   "hit": {
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "tag": "button",
+   "role": "button",
+   "size": "default",
+   "name": "",
+   "text": "Save",
+   "ink": {
+    "x": 86,
+    "y": 81,
+    "w": 40,
+    "h": 22
+   },
+   "padding": [
+    11,
+    16,
+    11,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.btn",
+   "box": {
+    "x": 70,
+    "y": 70,
+    "w": 72,
+    "h": 44
+   },
+   "hit": {
+    "w": 72,
+    "h": 44
+   }
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "tag": "button",
+   "role": "button",
+   "size": "default",
+   "name": "",
+   "text": "Continue",
+   "ink": {
+    "x": 166,
+    "y": 713,
+    "w": 70,
+    "h": 22
+   },
+   "padding": [
+    13,
+    16,
+    13,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "div.actions > button.cta",
+   "box": {
+    "x": 16,
+    "y": 700,
+    "w": 370,
+    "h": 48
+   },
+   "hit": {
+    "w": 370,
+    "h": 48
+   }
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "tag": "button",
+   "role": "chip",
+   "size": "default",
+   "name": "",
+   "text": "Travel",
+   "ink": {
+    "x": 28,
+    "y": 141,
+    "w": 40,
+    "h": 22
+   },
+   "padding": [
+    6,
+    12,
+    6,
+    12
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(238, 241, 246)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 999,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.topic",
+   "box": {
+    "x": 16,
+    "y": 130,
+    "w": 64,
+    "h": 44
+   },
+   "hit": {
+    "w": 64,
+    "h": 44
+   }
+  },
+  {
+   "id": 5,
+   "parent": 0,
+   "tag": "button",
+   "role": "chip",
+   "size": "default",
+   "name": "",
+   "text": "Food",
+   "ink": {
+    "x": 102,
+    "y": 141,
+    "w": 40,
+    "h": 22
+   },
+   "padding": [
+    6,
+    12,
+    6,
+    12
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 999,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": true,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.topic.on:nth(1)",
+   "box": {
+    "x": 90,
+    "y": 130,
+    "w": 64,
+    "h": 44
+   },
+   "hit": {
+    "w": 64,
+    "h": 44
+   }
+  },
+  {
+   "id": 6,
+   "parent": 0,
+   "tag": "button",
+   "role": "chip",
+   "size": "default",
+   "name": "",
+   "text": "Art",
+   "ink": {
+    "x": 176,
+    "y": 141,
+    "w": 40,
+    "h": 22
+   },
+   "padding": [
+    6,
+    12,
+    6,
+    12
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 999,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": true,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.topic.on:nth(2)",
+   "box": {
+    "x": 164,
+    "y": 130,
+    "w": 64,
+    "h": 44
+   },
+   "hit": {
+    "w": 64,
+    "h": 44
+   }
+  },
+  {
+   "id": 7,
+   "parent": 0,
+   "tag": "button",
+   "role": "chip",
+   "size": "default",
+   "name": "",
+   "text": "Music",
+   "ink": {
+    "x": 250,
+    "y": 141,
+    "w": 40,
+    "h": 22
+   },
+   "padding": [
+    6,
+    12,
+    6,
+    12
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 999,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": true,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.topic.on:nth(3)",
+   "box": {
+    "x": 238,
+    "y": 130,
+    "w": 64,
+    "h": 44
+   },
+   "hit": {
+    "w": 64,
+    "h": 44
+   }
+  },
+  {
+   "id": 8,
+   "parent": 0,
+   "tag": "button",
+   "role": "fab",
+   "size": "default",
+   "name": "New",
+   "text": "",
+   "ink": {
+    "x": 346,
+    "y": 636,
+    "w": 24,
+    "h": 24
+   },
+   "padding": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 16,
+   "position": "fixed",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": true,
+   "iconOnly": true,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": true,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.fab",
+   "box": {
+    "x": 330,
+    "y": 620,
+    "w": 56,
+    "h": 56
+   },
+   "hit": {
+    "w": 56,
+    "h": 56
+   }
+  },
+  {
+   "id": 9,
+   "parent": 0,
+   "tag": "div",
+   "role": "toast",
+   "size": "default",
+   "name": "",
+   "text": "Saved",
+   "ink": null,
+   "padding": [
+    12,
+    16,
+    12,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(32, 33, 36)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "fixed",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": false,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": true,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "div.toast",
+   "box": {
+    "x": 16,
+    "y": 760,
+    "w": 370,
+    "h": 48
+   },
+   "hit": {
+    "w": 370,
+    "h": 48
+   }
+  },
+  {
+   "id": 10,
+   "parent": 0,
+   "tag": "div",
+   "role": "card",
+   "size": "default",
+   "name": "",
+   "text": "",
+   "ink": null,
+   "padding": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(244, 245, 247)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": false,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "div.stack > div.pile-1",
+   "box": {
+    "x": 24,
+    "y": 200,
+    "w": 354,
+    "h": 160
+   },
+   "hit": {
+    "w": 354,
+    "h": 160
+   }
+  },
+  {
+   "id": 11,
+   "parent": 0,
+   "tag": "div",
+   "role": "card",
+   "size": "default",
+   "name": "",
+   "text": "",
+   "ink": null,
+   "padding": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "border": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "borderColor": "rgb(118, 123, 133)",
+   "bg": "rgb(236, 238, 242)",
+   "behind": "rgb(244, 245, 247)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": false,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": true,
+   "sel": "div.stack > div.pile-2",
+   "box": {
+    "x": 32,
+    "y": 210,
+    "w": 338,
+    "h": 160
+   },
+   "hit": {
+    "w": 338,
+    "h": 160
+   }
+  },
+  {
+   "id": 12,
+   "parent": 0,
+   "tag": "button",
+   "role": "icon-button",
+   "size": "default",
+   "name": "Close",
+   "text": "",
+   "ink": {
+    "x": 360,
+    "y": 76,
+    "w": 16,
+    "h": 16
+   },
+   "padding": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(238, 241, 246)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 14,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": true,
+   "iconOnly": true,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "header > button.close",
+   "box": {
+    "x": 346,
+    "y": 62,
+    "w": 44,
+    "h": 44
+   },
+   "hit": {
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "id": 13,
+   "parent": 0,
+   "tag": "p",
+   "role": "text",
+   "size": "default",
+   "name": "",
+   "text": "Updated two minutes ago",
+   "ink": null,
+   "padding": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(95, 99, 104)",
+   "font": {
+    "size": 13,
+    "weight": 400,
+    "lineHeight": 18
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": false,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": false,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "p.caption",
+   "box": {
+    "x": 16,
+    "y": 380,
+    "w": 200,
+    "h": 18
+   },
+   "hit": {
+    "w": 200,
+    "h": 18
+   }
+  },
+  {
+   "id": 14,
+   "parent": 0,
+   "tag": "button",
+   "role": "button",
+   "size": "default",
+   "name": "",
+   "text": "Add to reading list",
+   "ink": {
+    "x": 28,
+    "y": 431,
+    "w": 96,
+    "h": 22
+   },
+   "padding": [
+    11,
+    12,
+    11,
+    12
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(31, 94, 255)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main.app > button.btn.wide",
+   "box": {
+    "x": 16,
+    "y": 420,
+    "w": 180,
+    "h": 44
+   },
+   "hit": {
+    "w": 180,
+    "h": 44
+   }
+  }
+ ]
+}

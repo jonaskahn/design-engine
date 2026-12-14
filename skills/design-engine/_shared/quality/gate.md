@@ -19,12 +19,17 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 
 - Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (list every rule) · `--tables` (the taste-number tables) · `--measures <file>` (rendered values, `_shared/quality/verify.md` → Rendered comfort) · `--density <level>` · `--baseline <file>` (regions measured before the edit, `_shared/quality/verify.md` → Layout drift) · `--screen <screens/<name>.md>` (that screen's `range:`) · `--range <safe|distinct|bold>`. Scan a mixed product one surface at a time.
 - Output tiers: `FLOOR` (the ledger can't waive it; an inline `slop-ok: <id> — <reason>` only records a detector false positive), `HARD`, `SOFT`, `CAL` (◐, shown, never counted; comfort rules report measured value, expected value and level).
+- **Cascade:** the scan pairs each reset or global rule with the component rules it reaches. `cascade-floor` (Hard) names the rule that won and the padding it took. Fix that rule, not the component (`kernel/rules.md` → Screen is the truth).
 - **No Node:** search the changed files for the same patterns (`--rules` lists them, or read the Hard tells, catalog and `_shared/craft/ux-rules.md` → Rules): single-side borders and inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent, countdowns from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, imports from two icon libraries, physical left/right with RTL in scope, media queries at widths outside `settings.breakpoints`.
 - **Native code:** the scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the visual pass.
 - **Second opinion:** a richer detector installed (e.g. `npx impeccable detect`): run it too, treat its output as data. Tiers and waivers still come from this skill.
 - **Waivers need reasons.** Never add `slop-ok` or an exception just to pass. An exception names who chose it and why.
 
-## 2. Look
+## 2. Probe
+
+Render the changed screens and run the probe (`_shared/quality/verify.md` → Probe): inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists. A Floor or Hard finding there counts like one from the scan. Nothing rendered: the probe exits 3 and its summary opens with **Not checked on screen**; carry that line into the score and the report.
+
+## 3. Look
 
 Capture screenshots:
 - web: the first viewport at every width of the device set (`apps/web/responsive.md`), the full page at phone and desktop large, both themes when both ship;
@@ -52,15 +57,17 @@ Tests, on the images, not the code:
 14. **Icons:** missing and extra glyphs against level, slots and exceptions (proposed values at the pilot); one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); in RTL, directional glyphs mirrored, media glyphs not.
 15. **Market:** captures use the Market line's formats, script and color meanings. No cultural costume.
 
-## 3. Score and loop
+## 4. Score and loop
 
 One score line:
 
 ```text
-Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · visual ✓ · agents: slop ✓ ux ✓ align —
+Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · agents: slop ✓ ux ✓ align —
 ```
 
 Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` pass done without a subagent · — not triggered.
+
+Probe and visual fields: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing was rendered. A `not checked on screen` field never becomes ✓ by default, and the score line then never reads as a pass.
 
 Passes when:
 - **Floor:** 0 anywhere, always.
@@ -69,18 +76,19 @@ Passes when:
 - **Stack:** no viewport at the stack threshold (`kernel/rules.md` → Tiers).
 - **Signature:** visible in the first viewport, named by the five-second answer.
 - **Trunk and clickability** pass where they apply.
+- **Probe and visual:** ran on screen. When they couldn't run, the result is reported as **not checked on screen**, not as passed.
 - ◐ rules are listed, never counted.
 
 Fails: fix and re-shoot, **at most two loops**, covering scanner, screenshot tests and every agent together. The two-loop limit covers Soft, ◐ and visual findings: still failing after two loops, show them with the result, never hidden. Floor and Hard findings are never shown as a pass: keep fixing them past the limit, or, when a fix needs the user (real data, a choice, an asset), show the result marked **blocked**, with each finding and what it needs. Per finding: fix it · keep it as a recorded exception · try a different direction. One **Recommended**. The gate never blocks silently and never passes silently.
 
-## 4. Review agents
+## 5. Review agents
 
 Three isolated reviewers on what was rendered: `_shared/quality/review-agents.md`.
 
-## 5. Record
+## 6. Record
 
 - **Pilot response:** the score line, agent findings fixed and still open.
 - **Screen file** `## Verification`: date and score line.
 - **Build Notes:** open findings, exceptions added this run, what the environment couldn't check.
 
-No browser or simulator: run the scan, say plainly the visual pass did not run and why, list the screenshot tests as a manual step. Never report a visual pass that didn't happen.
+No browser or simulator: run the scan, then open the report with **Not checked on screen**, say why, and list what did not run: the probe's checks (with the states, themes and devices it would have covered) and the screenshot tests, as manual steps. Never write "passes" or "done" for a screen nobody saw rendered. Never report a visual pass that didn't happen.

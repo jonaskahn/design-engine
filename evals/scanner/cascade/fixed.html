@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cascade: reset fixed at the source</title>
+<style>
+  /* the fix at the source: the reset is scoped with :where(), (0,0,1), so every component rule wins */
+  :where(.app) button { font: inherit; border: 0; padding: 0; background: none; }
+  /* components: (0,1,0) each, so the reset wins on padding and background */
+  .btn { padding: 10px 16px; background: #1f5eff; color: #fff; border-radius: 10px; }
+  .icon-btn { padding: 8px 12px 8px 10px; background: #eef1f6; border-radius: 10px; }
+  .topic { padding: 6px 12px; background: #eef1f6; border-radius: 999px; }
+  .fab { position: fixed; right: 16px; bottom: 24px; padding: 16px; background: #1f5eff; border-radius: 16px; }
+  /* a centred flex:1 button: equal space on both sides hides the zero padding until the label grows */
+  .actions { display: flex; gap: 8px; }
+  .cta { flex: 1; justify-content: center; padding: 12px 16px; background: #1f5eff; color: #fff; border-radius: 10px; }
+  /* fine: the reset is scoped with :where(), (0,0,0), so the component wins */
+  :where(.shell) button { padding: 0; }
+  .ok { padding: 10px 16px; background: #1f5eff; }
+</style>
+</head>
+<body>
+<main class="app">
+  <button class="btn" type="button">Save</button>
+  <button class="icon-btn" type="button" aria-label="Search"><svg width="20" height="20" aria-hidden="true"></svg> Search</button>
+  <button class="topic" type="button">Design</button>
+  <div class="actions"><button class="cta" type="button">Continue</button></div>
+  <button class="fab" type="button" aria-label="New"><svg width="24" height="24" aria-hidden="true"></svg></button>
+</main>
+<div class="shell"><button class="ok" type="button">Fine</button></div>
+</body>
+</html>

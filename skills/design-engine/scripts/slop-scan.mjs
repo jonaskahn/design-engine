@@ -38,6 +38,13 @@
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
+// Cascade (kernel/rules.md → Screen is the truth): one project-wide pass pairs each reset or global rule (a bare
+//   element or `*` subject) with the component rules it can land on, from the markup when there is markup, and
+//   decides the winner by !important, specificity and order in one file. A reset that takes a box's padding under
+//   its floor is Hard `cascade-floor`; other lost values are ◐ `cascade-override`; inline style="" over a
+//   component rule is ◐ `inline-override`. Rendered `layer` items in --measures add ◐ `layer-contrast`.
+//   This is the fast static pre-check; scripts/probe/ reads the winners from the rendered page.
+//
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -101,12 +108,13 @@ const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.3
 
 // ---------- comfort (the ONLY place comfort numbers live; _shared/craft/comfort.md holds principles, no numbers) ----------
 // Starting values, tuned by the evals. pad = [vertical, horizontal] floors per component kind, in px.
+// icon = the visual inset of an icon-only control (box edge to glyph edge), read only by scripts/probe/ (rendered).
 // body = size floor for running text; min = size floor for any text; leading = line-height ratio floor for
 // running text; group = how much larger the space between groups must be than the space inside one.
 const COMFORT = {
-  compact:     { body: 13, min: 11, leading: 1.35, group: 1.25, pad: { card: [12, 12], control: [4, 8],  cell: [6, 8],   chip: [2, 6] } },
-  regular:     { body: 14, min: 12, leading: 1.45, group: 1.5,  pad: { card: [16, 16], control: [6, 12], cell: [8, 12],  chip: [2, 8] } },
-  comfortable: { body: 15, min: 12, leading: 1.5,  group: 1.5,  pad: { card: [24, 24], control: [10, 16], cell: [12, 16], chip: [4, 10] } },
+  compact:     { body: 13, min: 11, leading: 1.35, group: 1.25, pad: { card: [12, 12], control: [4, 8],  cell: [6, 8],   chip: [2, 6],  icon: [4, 4] } },
+  regular:     { body: 14, min: 12, leading: 1.45, group: 1.5,  pad: { card: [16, 16], control: [6, 12], cell: [8, 12],  chip: [2, 8],  icon: [6, 6] } },
+  comfortable: { body: 15, min: 12, leading: 1.5,  group: 1.5,  pad: { card: [24, 24], control: [10, 16], cell: [12, 16], chip: [4, 10], icon: [8, 8] } },
 };
 const LEVELS = Object.keys(COMFORT);
 // TARGET: minimum hit area per platform (UX-F1): CSS px on the web, pt on Apple, dp on Android. Standards, not taste.
@@ -130,6 +138,9 @@ const TEXT = { expansion: 0.35 };
 // DRIFT: how far a region outside the change may move or resize, in px, before ◐ layout-drift reports it.
 // bp: how far a media-query width may sit from a project breakpoint (767px beside 768px is the same step).
 const DRIFT = { px: 2, bp: 1 };
+// CONSIST: when a part differs from the others of its role, size and platform in the rendered probe
+// (scripts/probe/invariants/consistency.mjs): more than px AND more than share of the group's median; groups under min are skipped.
+const CONSIST = { px: 4, share: 0.25, min: 3 };
 const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
 const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
 const PURE_BLACK = /^(?:#000(?:000)?|black|rgba?\(\s*0\s*[, ]\s*0\s*[, ]\s*0\s*(?:[,/]\s*1(?:\.0+)?\s*)?\))$/i;
@@ -473,6 +484,7 @@ const LINE_RULES = [
 
 const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.less']);
 const STYLE_IN_MARKUP = new Set(['.html', '.htm', '.vue', '.svelte', '.astro']);
+const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro']);
 
 const lineAt = (text, idx) => text.slice(0, idx).split('\n').length - 1;
 // lines from i up to n lines, stopping before the next line that opens the same construct
@@ -497,6 +509,205 @@ function cssBlocks(text, ext) {
 const decls = (body) => body.split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const i = d.indexOf(':'); return i < 0 ? null : { prop: d.slice(0, i).trim().toLowerCase(), value: d.slice(i + 1).trim() }; }).filter(Boolean);
 
 const toPx = (n, unit) => (unit === 'rem' || unit === 'em' ? n * 16 : n);
+
+// ---------- cascade (project-level: kernel/rules.md → Screen is the truth → Cascade) ----------
+// A reset or global rule (its subject is a bare element or `*`, e.g. `.app button`, `button`, `*`) that beats a
+// component rule (its subject carries a class) takes the component's value away. Specificity first, then
+// `!important`, then source order; across two files the order is unknown and the pair is skipped. Inline
+// `style=""` beats every stylesheet rule without `!important`. This reads the source: the rendered check in
+// scripts/probe/ (invariants/cascade.mjs) reads the winning rule from the page itself.
+
+// top-level split on a character, ignoring anything inside () or []
+function splitTop(s, sep) {
+  const out = []; let depth = 0, cur = '';
+  for (const ch of s) {
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth--;
+    if (depth === 0 && sep.test(ch)) { out.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map((x) => x.trim()).filter(Boolean);
+}
+// [ids, classes/attributes/pseudo-classes, elements/pseudo-elements] of one complex selector
+function specificity(sel) {
+  let a = 0, b = 0, c = 0;
+  let s = sel;
+  // :where() counts 0; :is(), :not(), :has() count their most specific argument
+  s = s.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, ' ');
+  s = s.replace(/:(?:is|not|has|matches)\(((?:[^()]|\([^()]*\))*)\)/g, (_, inner) => {
+    const best = splitTop(inner, /,/).map(specificity).sort((x, y) => y[0] - x[0] || y[1] - x[1] || y[2] - x[2])[0] || [0, 0, 0];
+    a += best[0]; b += best[1]; c += best[2]; return ' ';
+  });
+  s = s.replace(/\[[^\]]*\]/g, () => { b++; return ' '; });
+  s = s.replace(/::[\w-]+(?:\([^)]*\))?/g, () => { c++; return ' '; });
+  s = s.replace(/:[\w-]+(?:\([^)]*\))?/g, () => { b++; return ' '; });
+  s = s.replace(/#[\w-]+/g, () => { a++; return ' '; });
+  s = s.replace(/\.[\w-]+/g, () => { b++; return ' '; });
+  for (const t of s.split(/[\s>+~,]+/)) if (/^[a-z][\w-]*$/i.test(t)) c++;
+  return [a, b, c];
+}
+const cmpSpec = (x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+// the rightmost compound of a complex selector: { tag, classes, ids, attrs, ancestors (classes left of it) }
+function subjectOf(sel) {
+  const parts = splitTop(sel.replace(/::?[\w-]+(?:\((?:[^()]|\([^()]*\))*\))?/g, (m) => (/^:(?:is|where)\(/.test(m) ? m.replace(/^:(?:is|where)\(|\)$/g, '') : '')), /[\s>+~]/);
+  const last = parts[parts.length - 1] || '';
+  const tag = (last.match(/^([a-z][\w-]*|\*)/i) || [])[1]?.toLowerCase() || null;
+  const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+  const ids = [...last.matchAll(/#([\w-]+)/g)].map((m) => m[1]);
+  const attrs = /\[/.test(last);
+  const ancestors = parts.slice(0, -1).flatMap((p) => [...p.matchAll(/\.([\w-]+)/g)].map((m) => m[1]));
+  return { tag, classes, ids, attrs, ancestors };
+}
+const isGlobal = (sub) => !!sub.tag && !sub.classes.length && !sub.ids.length && !sub.attrs;
+const LOGICAL_PAD = { 'padding-inline': [3, 1], 'padding-inline-start': [3], 'padding-inline-end': [1], 'padding-block': [0, 2], 'padding-block-start': [0], 'padding-block-end': [2] };
+// { side index -> { px, important } } from one declaration list (logical sides read as left-to-right)
+function padSides(ds) {
+  const out = {};
+  for (const d of ds) {
+    const important = /!important\s*$/i.test(d.value);
+    const v = d.value.replace(/\s*!important\s*$/i, '');
+    const s = /^padding/.test(d.prop) ? boxSides(v) : null;
+    if (!s) continue;
+    if (d.prop === 'padding') { s.forEach((n, k) => { out[k] = { px: n, important }; }); continue; }
+    const m = d.prop.match(/^padding-(top|right|bottom|left)$/);
+    if (m) { out[SIDE_NAME.indexOf(m[1])] = { px: s[0], important }; continue; }
+    if (LOGICAL_PAD[d.prop]) LOGICAL_PAD[d.prop].forEach((k, j) => { out[k] = { px: s[j], important }; });
+  }
+  return out;
+}
+const DRAWS_BOX = (ds) => ds.some((d) => /^(?:background|background-color|box-shadow)$/.test(d.prop) && !NEUTRAL_VALUE.test(d.value.replace(/\s*!important\s*$/i, ''))) || ds.some((d) => /^border(?:-width)?$/.test(d.prop) && !NEUTRAL_VALUE.test(d.value.replace(/\s*!important\s*$/i, '')));
+const CASCADE_PROPS = /^(?:background|background-color|border|border-width|border-color|border-radius|box-shadow|color|height|min-height|width|min-width|font-size|line-height|gap|top|right|bottom|left|inset|margin|display)$/;
+const CHIP_NAME = /chip|badge|tag|pill|topic/i;
+
+// markup elements: { file, line, tag, classes, up (classes of the open elements around it), style (declarations) }
+// from html/jsx/tsx/vue/svelte/astro; nesting is read from open and close tags, so a stray tag only blurs `up`
+const VOID_TAG = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr|path|circle|rect|line|polyline|polygon|use)$/i;
+function markupElements(text, rel) {
+  const out = [], open = [];
+  for (const m of text.matchAll(/<(\/?)([a-z][\w-]*)\b((?:[^<>"']|"[^"]*"|'[^']*')*?)(\/?)>/gi)) {
+    const [, close, rawTag, attrs, self] = m;
+    const tag = rawTag.toLowerCase();
+    if (close) { const k = open.map((o) => o.tag).lastIndexOf(tag); if (k >= 0) open.length = k; continue; }
+    const cls = attrs.match(/\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`]*)["'`]\s*\})/);
+    const sty = attrs.match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/);
+    const classes = cls ? (cls[1] ?? cls[2] ?? cls[3] ?? '').split(/\s+/).filter(Boolean) : [];
+    if (tag !== 'style' && tag !== 'script') out.push({ file: rel, line: lineAt(text, m.index), tag, classes, up: open.flatMap((o) => o.classes), style: sty ? decls(sty[1] ?? sty[2]) : [] });
+    if (!self && !VOID_TAG.test(tag)) open.push({ tag, classes });
+  }
+  return out;
+}
+
+// sheets: [{ file, order, selector, body, line, lines }], elements: markupElements(), ctx: { level }
+function cascadeFindings(sheets, elements, ctx) {
+  const lv = COMFORT[ctx.level];
+  const haveMarkup = elements.length > 0;
+  const rules = [];
+  for (const b of sheets) {
+    if (/@/.test(b.selector)) continue;
+    const ds = decls(b.body);
+    for (const sel of splitTop(b.selector, /,/)) rules.push({ ...b, sel, spec: specificity(sel), sub: subjectOf(sel), ds, pads: padSides(ds) });
+  }
+  const globals = rules.filter((r) => isGlobal(r.sub));
+  const comps = rules.filter((r) => r.sub.classes.length && !r.sub.ids.length);
+  // can a global rule's subject land on an element that carries the component's classes? With markup, an element
+  // must exist with the global's tag, the component's classes, and both rules' ancestor classes around it.
+  const meets = (g, c) => {
+    const gt = g.sub.tag;
+    if (c.sub.tag && gt !== '*' && c.sub.tag !== gt) return false;
+    if (haveMarkup) {
+      return elements.some((e) => (gt === '*' || e.tag === gt) && c.sub.classes.every((k) => e.classes.includes(k))
+        && [...g.sub.ancestors, ...c.sub.ancestors].every((a) => e.up.includes(a)));
+    }
+    if (gt === '*' || c.sub.tag === gt) return true;
+    return /^(?:button|input|select|textarea|a)$/.test(gt) && c.sub.classes.some((k) => /btn|button|chip|fab|pill|tag|badge|icon|topic|tab|seg/i.test(k));
+  };
+  // does rule g win over rule c for one declaration? null when the order can't be known
+  const beats = (g, gImp, c, cImp) => {
+    if (gImp !== cImp) return gImp;
+    const s = cmpSpec(g.spec, c.spec);
+    if (s) return s > 0;
+    if (g.file !== c.file) return null;
+    return g.line > c.line || (g.line === c.line && g.order > c.order);
+  };
+  const out = [];
+  const seen = new Set();
+  for (const c of comps) {
+    const kind = CHIP_NAME.test(c.sub.classes.join(' ')) ? 'chip' : 'control';
+    const box = DRAWS_BOX(comps.filter((x) => x.sub.classes.some((k) => c.sub.classes.includes(k))).flatMap((x) => x.ds)) ;
+    for (const g of globals) {
+      if (!meets(g, c)) continue;
+      // padding: sides the component sets at or above the floor, taken under it by the global rule
+      if (box) {
+        const lost = [];
+        for (const [k, cv] of Object.entries(c.pads)) {
+          const gv = g.pads[k];
+          if (!gv) continue;
+          const vertical = k === '0' || k === '2';
+          const floor = lv.pad[kind][vertical ? 0 : 1];
+          if (cv.px < floor || gv.px >= floor) continue;
+          if (vertical && c.ds.some((d) => /^(?:height|min-height|block-size)$/.test(d.prop))) continue;
+          if (beats(g, gv.important, c, cv.important)) lost.push(`${SIDE_NAME[k]} ${gv.px}px (wants ${cv.px}px)`);
+        }
+        if (lost.length) {
+          const key = `${c.file}:${c.line}:${c.sel}:pad`;
+          if (!seen.has(key)) { seen.add(key); out.push({ tier: 'hard', id: 'cascade-floor', rule: c, match: `${g.sel.slice(0, 24)} (${g.spec.join(',')}) beats ${c.sel.slice(0, 24)} (${c.spec.join(',')}): ${lost.join(', ')} · floor ${lv.pad[kind][0]}px top/bottom, ${lv.pad[kind][1]}px sides at ${ctx.level}`, at: g }); }
+        }
+      }
+      // any other property the component sets and the global rule takes away
+      const gProps = new Map(g.ds.filter((d) => CASCADE_PROPS.test(d.prop)).map((d) => [d.prop, d]));
+      for (const d of c.ds) {
+        const gd = gProps.get(d.prop);
+        if (!gd) continue;
+        if (beats(g, /!important\s*$/i.test(gd.value), c, /!important\s*$/i.test(d.value))) {
+          const key = `${c.file}:${c.line}:${c.sel}:${d.prop}`;
+          if (seen.has(key)) continue; seen.add(key);
+          out.push({ tier: 'cal', id: 'cascade-override', rule: c, at: g, match: `${g.sel.slice(0, 24)} (${g.spec.join(',')}) beats ${c.sel.slice(0, 24)} (${c.spec.join(',')}) on ${d.prop}: ${gd.value.slice(0, 20)} instead of ${d.value.slice(0, 20)}` });
+        }
+      }
+    }
+  }
+  // inline style="" beats every stylesheet value without !important
+  for (const e of elements) {
+    if (!e.style.length || !e.classes.length) continue;
+    const mine = comps.filter((r) => r.sub.classes.every((k) => e.classes.includes(k)) && (!r.sub.tag || r.sub.tag === e.tag));
+    const ePads = padSides(e.style);
+    const kind = CHIP_NAME.test(e.classes.join(' ')) ? 'chip' : 'control';
+    const box = DRAWS_BOX([...mine.flatMap((r) => r.ds), ...e.style]);
+    for (const [k, iv] of Object.entries(ePads)) {
+      const vertical = k === '0' || k === '2';
+      const floor = lv.pad[kind][vertical ? 0 : 1];
+      const won = mine.find((r) => r.pads[k] && !r.pads[k].important && r.pads[k].px >= floor);
+      if (box && won && iv.px < floor) out.push({ tier: 'hard', id: 'cascade-floor', el: e, at: e, match: `inline style on <${e.tag} class="${e.classes.join(' ').slice(0, 20)}"> beats ${won.sel.slice(0, 24)}: ${SIDE_NAME[k]} ${iv.px}px (wants ${won.pads[k].px}px) · floor ${floor}px at ${ctx.level}` });
+    }
+    for (const d of e.style) {
+      if (/^padding/.test(d.prop)) continue;
+      const r = mine.find((x) => x.ds.some((y) => y.prop === d.prop && !/!important\s*$/i.test(y.value)));
+      if (!r) continue;
+      const theirs = r.ds.find((y) => y.prop === d.prop).value;
+      if (theirs.trim() === d.value.trim()) continue;
+      out.push({ tier: 'cal', id: 'inline-override', el: e, at: e, match: `style="${d.prop}: ${d.value.slice(0, 20)}" on <${e.tag} class="${e.classes.join(' ').slice(0, 20)}"> beats ${r.sel.slice(0, 24)} { ${d.prop}: ${theirs.slice(0, 20)} }` });
+    }
+  }
+  return out;
+}
+
+// WCAG relative luminance contrast of two colours (hex or rgb()); null when either can't be read
+function rgbOf(v) {
+  if (typeof v !== 'string') return null;
+  let m = v.trim().match(/^#([0-9a-f]{3,8})$/i);
+  if (m) { let h = m[1]; if (h.length <= 4) h = h.slice(0, 3).split('').map((c) => c + c).join(''); h = h.slice(0, 6); if (h.length !== 6) return null; return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+  m = v.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+  return m ? [+m[1], +m[2], +m[3]] : null;
+}
+function contrastOf(a, b) {
+  const lum = (c) => { const [r, g, bl] = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+  const x = rgbOf(a), y = rgbOf(b);
+  if (!x || !y) return null;
+  const [hi, lo] = [lum(x), lum(y)].sort((p, q) => q - p);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 
 // every <input>, <textarea>, <select> tag, joined across lines: [{ tag, name, attrs, line }]
 function formTags(lines) {
@@ -1417,11 +1628,11 @@ function main() {
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
     else if (a === '--screen') opt.screen = args[++i];
     else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 42).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 48).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.tables) {
-    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, TARGET })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
+    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, CONSIST, TARGET })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
     return 0;
   }
   if (opt.rules) {
@@ -1433,6 +1644,10 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'page-overflow'.padEnd(26)} The page scrolls sideways at a viewport of the device set. Needs --measures (measure.mjs --viewports).`);
     console.log(`${'cal'.padEnd(5)}  ${'long-line'.padEnd(26)} Running text longer than MEASURE.maxCh characters per line at a viewport. Needs --measures (measure.mjs --viewports).`);
     console.log(`${'cal'.padEnd(5)}  ${'layout-drift'.padEnd(26)} A region outside the change moved or resized against the baseline. Needs --measures and --baseline (rendered regions).`);
+    console.log(`${'hard'.padEnd(5)}  ${'cascade-floor'.padEnd(26)} A reset, global rule or inline style wins over a component rule and leaves a box (background or border) under its padding floor.`);
+    console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
+    console.log(`${'cal'.padEnd(5)}  ${'inline-override'.padEnd(26)} An inline style beats the component's own stylesheet value (e.g. style="bottom:…" on a FAB).`);
+    console.log(`${'cal'.padEnd(5)}  ${'layer-contrast'.padEnd(26)} A stacked layer under 3:1 against what is behind it. Needs --measures (rendered layers).`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
@@ -1460,6 +1675,7 @@ function main() {
   const findings = [];
   const creams = [], terras = [];
   const iconSets = new Map(); // set name -> first `file:line`
+  const sheets = [], elements = [], fileLines = new Map(); // project-wide cascade pass
 
   for (const file of files) {
     const ext = extname(file).toLowerCase();
@@ -1468,6 +1684,11 @@ function main() {
     const lines = text.split('\n');
     const rel = relative(process.cwd(), file) || file;
     const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: hit.match, value: hit.value || null, hint: rule.hint, lines, idx: i });
+    if (isWeb) {
+      fileLines.set(rel, lines);
+      cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
+      if (MARKUP_EXT.has(ext)) elements.push(...markupElements(text, rel));
+    }
 
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
@@ -1486,6 +1707,15 @@ function main() {
     // with `icon-set: platform`, native previews draw each platform's own set (_shared/icons.md → Per target); web files are still checked
     const nativePreview = opt.platform !== 'web' || /data-platform=["'](?:ios|android)["']/i.test(text);
     if (isWeb && !(platformSets && nativePreview)) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
+  }
+
+  const CASCADE_HINT = {
+    'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (kernel/rules.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
+    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (kernel/rules.md → Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
+    'inline-override': 'An inline style beats the component\'s own rule (kernel/rules.md → Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
+  };
+  for (const f of cascadeFindings(sheets, elements, { level })) {
+    findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file) || null, idx: f.at.line });
   }
 
   if (opt.measures) {
@@ -1517,6 +1747,11 @@ function main() {
       if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (components.md → Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
       if (it.kind === 'page' && px(it.scrollWidth) !== null && px(it.width) !== null && it.scrollWidth > it.width + 1) add('page-overflow', 'The page scrolls sideways at this width (WCAG 1.4.10, apps/web/responsive.md → Device set). Find the wide element (fixed width, long word, table, image) and let it shrink, wrap or scroll inside its own box.', `page ${it.scrollWidth}px wide in a ${it.width}px viewport${it.widest ? ` · widest: ${it.widest}` : ''}`);
       if (it.kind === 'line' && px(it.chars) !== null && it.chars > MEASURE.maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S3, apps/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${MEASURE.maxCh}`);
+      if (it.kind === 'layer') {
+        const c1 = contrastOf(it.color, it.behind), c2 = it.border ? contrastOf(it.border, it.behind) : null;
+        const best = Math.max(c1 ?? 0, c2 ?? 0);
+        if (c1 !== null && best < 3) add('layer-contrast', 'A layer that sits on another (stacked cards, a sheet, a pile) is hard to tell from what is behind it (WCAG 1.4.11, kernel/rules.md → Screen is the truth). Give the layer or its edge at least 3:1 against what is behind it, or separate the layers with space.', `rendered ${name} ${it.color}${it.border ? ` (edge ${it.border})` : ''} on ${it.behind} · ${best.toFixed(2)}:1 · expected ≥ 3:1`);
+      }
       if (it.kind === 'group' && px(it.within) !== null && px(it.between) !== null && it.within > 0 && it.between < it.within * lv.group) add('group-gap', 'Space between groups is not clearly larger than space inside a group (UX-S6, UX-S13). Raise the between-group space or lower the in-group space, from the spacing scale.', `rendered ${name} between ${it.between}px vs within ${it.within}px · expected ≥ ${(it.within * lv.group).toFixed(0)}px at ${level}`);
     }
   }

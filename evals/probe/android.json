@@ -1,0 +1,361 @@
+{
+ "page": "/preview/android.html",
+ "device": "Pixel 11",
+ "platform": "android",
+ "theme": "light",
+ "state": "default",
+ "viewport": {
+  "w": 412,
+  "h": 915
+ },
+ "scroll": {
+  "w": 412,
+  "h": 915
+ },
+ "safeArea": {
+  "top": 52,
+  "bottom": 24
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "parent": null,
+   "tag": "main",
+   "role": "box",
+   "size": "default",
+   "name": "",
+   "text": "",
+   "ink": null,
+   "padding": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 251, 254)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(17, 24, 39)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 10,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": false,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 412,
+    "h": 915
+   },
+   "hit": {
+    "w": 412,
+    "h": 915
+   }
+  },
+  {
+   "id": 1,
+   "parent": 0,
+   "tag": "button",
+   "role": "button",
+   "size": "default",
+   "name": "",
+   "text": "Share",
+   "ink": {
+    "x": 32,
+    "y": 110,
+    "w": 68,
+    "h": 20
+   },
+   "padding": [
+    10,
+    16,
+    10,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(103, 80, 164)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 20,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main > button.narrow",
+   "box": {
+    "x": 16,
+    "y": 100,
+    "w": 100,
+    "h": 40
+   },
+   "hit": {
+    "w": 100,
+    "h": 48
+   }
+  },
+  {
+   "id": 2,
+   "parent": 0,
+   "tag": "button",
+   "role": "button",
+   "size": "default",
+   "name": "",
+   "text": "Share",
+   "ink": {
+    "x": 146,
+    "y": 110,
+    "w": 60,
+    "h": 20
+   },
+   "padding": [
+    10,
+    24,
+    10,
+    16
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(103, 80, 164)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 20,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": true,
+   "iconOnly": false,
+   "iconSide": "start",
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main > button.with-icon",
+   "box": {
+    "x": 130,
+    "y": 100,
+    "w": 100,
+    "h": 40
+   },
+   "hit": {
+    "w": 100,
+    "h": 48
+   }
+  },
+  {
+   "id": 3,
+   "parent": 0,
+   "tag": "button",
+   "role": "button",
+   "size": "default",
+   "name": "",
+   "text": "Share",
+   "ink": {
+    "x": 262,
+    "y": 110,
+    "w": 60,
+    "h": 20
+   },
+   "padding": [
+    10,
+    28,
+    10,
+    12
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(103, 80, 164)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(255, 255, 255)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 20,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": false,
+   "iconOnly": false,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main > button.lopsided",
+   "box": {
+    "x": 250,
+    "y": 100,
+    "w": 100,
+    "h": 40
+   },
+   "hit": {
+    "w": 100,
+    "h": 48
+   }
+  },
+  {
+   "id": 4,
+   "parent": 0,
+   "tag": "button",
+   "role": "icon-button",
+   "size": "default",
+   "name": "More",
+   "text": "",
+   "ink": {
+    "x": 368,
+    "y": 108,
+    "w": 24,
+    "h": 24
+   },
+   "padding": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "borderColor": "rgb(0, 0, 0)",
+   "bg": "rgb(232, 222, 248)",
+   "behind": "rgb(255, 255, 255)",
+   "color": "rgb(29, 25, 43)",
+   "font": {
+    "size": 17,
+    "weight": 500,
+    "lineHeight": 22
+   },
+   "radius": 20,
+   "position": "static",
+   "z": 0,
+   "overflow": {
+    "by": 0,
+    "clipped": false,
+    "ellipsis": false,
+    "scrolls": false
+   },
+   "interactive": true,
+   "disabled": false,
+   "icon": true,
+   "iconOnly": true,
+   "iconSide": null,
+   "drawsBox": true,
+   "floating": false,
+   "inlineText": false,
+   "inline": [],
+   "platform": null,
+   "selected": false,
+   "cascade": {},
+   "stacked": false,
+   "sel": "main > button.more",
+   "box": {
+    "x": 360,
+    "y": 100,
+    "w": 40,
+    "h": 40
+   },
+   "hit": {
+    "w": 48,
+    "h": 48
+   }
+  }
+ ]
+}

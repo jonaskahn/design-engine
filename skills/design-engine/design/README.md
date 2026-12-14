@@ -33,6 +33,7 @@ No `settings.look` and no design rules in the project (no confirmed DESIGN.md, n
   - ◌ model knowledge, not checked. Use it as "approximate" and list it under Build Notes → Unchecked facts.
 - **Default rules** are platform defaults, tagged `[platform]` (craft defaults from `_shared/` keep `[default]`). The user can turn any of them off; record the departure in DESIGN.md with its date.
 - **Control metrics** give size, padding, radius, icon and target per part. A part not listed has no checked number: look it up (`kernel/rules.md` → Missing facts) before you draw it, or draw it as approximate.
+- **Machine-readable metrics:** a fenced ```` ```json metrics ```` block under Control metrics holds the same numbers for the probe (`scripts/probe/`): one entry per part (`button`, `icon-button`, `chip`, `fab`, `list-row`, `tab-bar`, `sheet`, …) with `height`, `pad`, `radius`, `target`, a `source`, and an `unconfirmed` list of the fields not marked ✓. The probe reports a miss against an unconfirmed field as Soft, never Hard. iOS and Android have the block now; the other files add it when their numbers are re-checked. Change the table and the block together.
 - **Frame** gives the device or window chrome a preview draws. Mobile frames load `apps/mobile/devices.md` for the rules.
 
 ## Icons and fonts in previews

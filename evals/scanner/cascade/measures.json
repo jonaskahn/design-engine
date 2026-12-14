@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "kind": "layer", "el": ".stack .pile-2", "where": "/cascade/reset.html", "color": "#f4f5f7", "behind": "#ffffff" },
+    { "kind": "layer", "el": ".stack .pile-3", "where": "/cascade/reset.html", "color": "#eceef2", "behind": "#f4f5f7", "border": "#e3e6eb" },
+    { "kind": "layer", "el": ".sheet", "where": "/cascade/reset.html", "color": "#ffffff", "behind": "#1b1d22" },
+    { "kind": "layer", "el": ".stack .pile-1", "where": "/cascade/reset.html", "color": "#ffffff", "behind": "#f4f5f7", "border": "#767b85" }
+  ]
+}

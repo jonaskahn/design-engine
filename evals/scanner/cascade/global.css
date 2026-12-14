@@ -1,0 +1,6 @@
+/* No markup beside this sheet, so the scanner pairs a bare element rule with button-like class names. */
+/* !important on the reset beats any component rule without it, whatever the specificity. */
+button { padding: 0 !important; }
+.chip { padding: 4px 10px; background: #eef1f6; border-radius: 999px; }
+/* not button-like, and no markup shows a <button class="panel">, so no pair */
+.panel { padding: 16px; background: #fff; border: 1px solid #d9dce1; }

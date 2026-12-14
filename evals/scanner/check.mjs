@@ -55,7 +55,24 @@ const cases = [
   // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label
   // spilling at 360px; the page at 1280px and the 72-character line at 1280px pass. icon-missing: the search input.
   { name: 'responsive web', args: ['responsive/page.html', '--measures', 'responsive/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 7, waived: 0, stacked: 0 },
-    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },
+    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },  // Cascade (kernel/rules.md → Screen is the truth). The reset `.app button { padding: 0; background: none }` is (0,1,1)
+  // and beats every one-class component: .btn, .icon-btn, .topic, .fab and the centred flex:1 .cta (whose equal empty
+  // sides hide the zero padding on screen) each lose their padding (Hard cascade-floor) and their background
+  // (◐ cascade-override). The FAB's inline `bottom` beats its own rule (◐ inline-override). `.ok` sits outside `.app`
+  // under a :where() reset, so it is not paired. The reset's own zero padding stays ◐ tight-padding.
+  { name: 'cascade reset beats components', args: ['cascade/reset.html', '--design', 'cascade/DESIGN.md', '--json'], expected: { floor: 0, hard: 5, soft: 0, calibrating: 7, waived: 0, stacked: 0 },
+    ids: ['cascade-floor', 'cascade-floor', 'cascade-floor', 'cascade-floor', 'cascade-floor', 'cascade-override', 'cascade-override', 'cascade-override', 'cascade-override', 'cascade-override', 'inline-override', 'tight-padding'] },
+  // The same page fixed at the source: the reset is scoped with :where() and the inline `bottom` is gone. Only the
+  // reset's own ◐ tight-padding is left.
+  { name: 'cascade fixed at the source', args: ['cascade/fixed.html', '--design', 'cascade/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 1, waived: 0, stacked: 0 },
+    ids: ['tight-padding'] },
+  // A sheet with no markup: `button { padding: 0 !important }` beats `.chip` (button-like name); `.panel` is not paired.
+  { name: 'cascade !important, no markup', args: ['cascade/global.css', '--design', 'cascade/DESIGN.md', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 1, waived: 0, stacked: 0 },
+    ids: ['cascade-floor', 'tight-padding'] },
+  // Stacked layers (the "pile"): two layers under 3:1 against what is behind them, edge included; a layer whose edge
+  // reaches 3:1 and a white sheet on a dark scrim pass.
+  { name: 'layer contrast', args: ['cascade/fixed.html', '--design', 'cascade/DESIGN.md', '--measures', 'cascade/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 3, waived: 0, stacked: 0 },
+    ids: ['layer-contrast', 'layer-contrast', 'tight-padding'] },
 ];
 
 let failed = false;

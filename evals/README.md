@@ -16,6 +16,16 @@ Two `native preview` runs scan an iOS and an Android HTML preview with `--platfo
 
 Four more runs use matched controls with and without glyphs on web, SwiftUI, Compose and Flutter, plus row separators and three- versus four-tell stacks. Check the default, strict, Bold and no-optional-icon variants against the same inputs. The tests assert exact icon finding locations as well as counts.
 
+Four cascade runs use `evals/scanner/cascade/`: a page whose `.app button` reset beats `.btn`, icon buttons, topic chips and the FAB (with an inline `bottom` that beats the stylesheet), the same page fixed at the source with `:where()`, a global `button{padding:0 !important}` with no markup, and `measures.json` layers whose fill and border both fall under 3:1 against the page (`layer-contrast`). The fixed page must show no `cascade-floor`.
+
+## 1b. Probe
+
+```text
+node evals/probe/check.mjs
+```
+
+It writes record fixtures (`evals/probe/make-fixtures.mjs`): the bug as rendered (icon buttons and chips with 0 side padding, a FAB under the tab bar, a pile with no visible edge), the same screen fixed, and an Android screen. It checks each record with `scripts/probe/run.mjs --records` and compares the counts per tier and the check ids, and it proves the runner reports **Not checked on screen** with exit 3 when nothing can be rendered. These fixtures test the checks, not the collector: `collect.mjs` runs only in a real browser, so test it on a machine with Playwright browsers before a release.
+
 ## 2. Prompt set
 
 Run each prompt in a fresh session with the skill installed, design-only, and accept every **Recommended** option so runs are comparable. Use the same model per release, and name it in the results.

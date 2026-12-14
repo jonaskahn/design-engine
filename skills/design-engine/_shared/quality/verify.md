@@ -94,6 +94,23 @@ With a library:
 - each screen's Components table matches what the code renders; each component's `Used in` lists the screen;
 - pilot leftovers resolved: `settings.status` is no longer `draft`; each preview of a confirmed screen is listed as `preview:` in its screen file. Delete screen previews only when the user asks; direction and palette previews go after the pick unless kept (`_shared/direction/direction.md`).
 
+## Probe
+
+The probe checks the rendered screen, not the source (`kernel/rules.md` → Screen is the truth). Write one spec per app from `templates/probe-spec.md` and keep it at `.design-engine/probes/<app>.probe.mjs`, next to its summary.
+
+- **What it covers:** every changed screen, in every state it can reach (default, pressed, selected, disabled, empty, loading, error, toast open, sheet open, menu open), every shipped theme (light, dark, high contrast where offered) and every device frame in the spec. A state the screen can't show goes under `noStates` with a reason, so the summary says it was skipped on purpose.
+- **Checks:** inset and balance, fit and overflow, target, contrast, consistency, floating items, cascade (`scripts/probe/README.md` → Checks). Numbers come from the scanner tables and the `json metrics` block of `design/<platform>.md`; an unconfirmed value is reported Soft with that note, never Hard.
+- **Run:**
+
+```text
+node .design-engine/probes/<app>.probe.mjs
+node <skill-dir>/scripts/probe/run.mjs --records records.json
+```
+
+- **Native:** the probe renders the HTML preview of a native screen at its device frame. A native runner (XCUITest, Compose test) may write records in the probe's format, and `--records` checks them; say they are only as true as the runner that wrote them.
+- **Output:** `summary.md` and `summary.json` stay in `.design-engine/probes/<app>/`; raw records are deleted unless `--keep-raw`. Only the summary goes into `~/.design-engine` (`_shared/library/user-store.md`).
+- **Nothing rendered** (no Playwright, no browser, no preview that loads): exit 3, and the summary opens with **Not checked on screen**. Carry that line into the gate score and the report as it is.
+
 ## Rendered comfort
 
 The comfort rules check numbers a stylesheet hides: computed padding, inherited line height, gaps between groups. On a web build, render each changed page at 1280 px and collect them:
@@ -110,8 +127,8 @@ node <skill-dir>/scripts/measure.mjs preview.html measures.json --width 402
 node <skill-dir>/scripts/slop-scan.mjs preview.html --measures measures.json --platform ios
 ```
 
-`measure.mjs` needs Playwright. Read the ◐ findings against the screenshots: a finding the capture contradicts is noted as a false positive for the evals; a real one is fixed or recorded as an exception. Native builds skip this: their comfort comes from the platform controls themselves, checked in the screenshot matrix.
+`measure.mjs` needs Playwright. Read the ◐ findings against the screenshots: a finding the capture contradicts is noted as a false positive for the evals; a real one is fixed or recorded as an exception. Native builds check comfort with the probe on their HTML preview or on records from a native runner (Probe above), not on trust in the platform controls.
 
 ## Report
 
-What was verified, with which tool; what failed and was fixed; what remains unverified, and why.
+What was verified, with which tool; what failed and was fixed; what remains unverified, and why. When the probe or the screenshots could not run, the report opens with **Not checked on screen**, says why, and lists those checks as manual steps. It never says the screen passes.

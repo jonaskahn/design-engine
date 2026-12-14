@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — version stays 3.1.1
+
+The screen is the truth: checks judge what the rendered screen shows, after the cascade, not what the source says. Found from icon buttons that touched their edge: `.app button{padding:0}` (0,1,1) beat `.btn, .topic, .fab` (0,1,0), so icon buttons and topic chips had no side padding, unselected iOS topics lost their background, and the FAB had none; centered `flex:1` text buttons hid it, and an inline `bottom` beat the stylesheet.
+
+**Added**
+- Rule: `kernel/rules.md` → Screen is the truth (measurable spec, rendered checks, Cascade, fix the source with an override budget and a reason per kept override, honest report).
+- Scanner: `cascade-floor` (Hard) when a reset, global rule or inline `style` beats a component rule and leaves a box under its padding floor; `cascade-override` and `inline-override` (◐); `layer-contrast` (◐, from `--measures`) for stacked layers with neither fill nor border at 3:1. `COMFORT` gains an `icon` row (visual inset of icon-only controls) and a `CONSIST` table (consistency tolerance).
+- Probe kit `scripts/probe/`: in-page collector, runner (devices × themes × states with Playwright, or `--records`), seven checks (inset and balance, fit, target, contrast, consistency, floating, cascade), summary only (raw records deleted). Exit 3 and **Not checked on screen** when nothing renders. Template `templates/probe-spec.md`; per-app probes live in `.design-engine/probes/`.
+- `design/ios.md` and `design/android.md`: a `json metrics` block for the probe, with `unconfirmed` fields. iOS button padding and height are not in Apple's text: padding is *(secondary)*, height ◌, both reported Soft until checked in the UI Kit or Simulator (Open items).
+- Evals: four scanner cases (`evals/scanner/cascade/`) and a probe suite (`evals/probe/`). Existing counts unchanged.
+
+**Changed**
+- Gate: a probe step and a `probe` field in the score line; with no browser the report says **Not checked on screen** and never "passes" (replaces the old no-browser line).
+- `verify.md` → Probe; native comfort is checked on the preview or on runner records, not trusted to platform controls.
+- `tune`: fix the base layer first, override budget, one-line reason per kept override. `review`: probe step and base-layer findings first.
+- `comfort.md`, `components.md`: padding, fit and inset judged on the rendered value.
+- User store: final results only, never raw data; an `index.md` in every subfolder.
+
 ## 3.1.1 — rule conflicts resolved
 
 Rules that said different things in different files now say one thing. No new features.

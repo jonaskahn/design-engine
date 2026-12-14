@@ -62,9 +62,19 @@ Craft defaults, not questions. Override with a stated cost.
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
 - Native-first motion fitted to the screen (`_shared/motion.md`).
-- Space, text and contrast fitted to the density level, checked by the scanner after the build (`_shared/craft/comfort.md`).
+- Space, text and contrast fitted to the density level, checked by the scanner after the build and by the probe on the rendered screen (`_shared/craft/comfort.md`, Screen is the truth below).
 - One icon set per target. Placements come from the project level and component slots (`_shared/icons.md`).
 - Structural row dividers allowed unless `borders: strict`.
+
+## Screen is the truth
+
+A design choice is done when the rendered screen shows it, not when the source says it.
+
+- **Measurable.** Every choice becomes a number someone can check on screen: from `design/<platform>.md` (its `json metrics` block), DESIGN.md, the scanner tables, or the user's own words. "Comfortable padding" becomes "≥ the `COMFORT` floor on every side, left and right even".
+- **Read the computed result.** The probe (`scripts/probe/`) renders the screen and checks inset and balance, fit, target, contrast, consistency, floating items and the cascade, in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`_shared/quality/verify.md` → Probe). The scanner stays the fast check before it.
+- **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. A reset or global rule that wins over a component rule and leaves a box with a background or border under its padding floor is Hard (scanner `cascade-floor`, probe `cascade`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
+- **Fix the source, not the symptom.** Before adding a rule, find the layer that set the wrong value: resets, globals, inline styles, then the component. Override budget: `!important`, a longer selector added only to win, or several overrides for one problem mean the base layer is wrong. Fix it there. Every override that stays gets a one-line reason beside it.
+- **Honest report.** Nothing rendered (no browser, no simulator, no preview that loads): the report opens with **Not checked on screen**, says why, and lists the checks that did not run. It never says "passes" or "done" for what was not seen.
 
 ## Privacy and accuracy
 
@@ -115,4 +125,4 @@ Two facts that disagree: the higher source wins, Build Notes name both. A fact t
 ## Limits
 
 - Agent review is not user testing. For work that ships to real people, Build Notes recommend a three-user think-aloud session on the primary task.
-- Taste numbers (spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion, layout drift) live only in the scanner tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT`, `DRIFT` (`node scripts/slop-scan.mjs --tables`, or read the top of that file without Node). Rule text cites the table. Standards keep their own numbers (target size, contrast, text spacing, flashes, timing limits). A tell may quote the default it describes.
+- Taste numbers (spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion, layout drift, consistency tolerance) live only in the scanner tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT`, `DRIFT`, `CONSIST` (`node scripts/slop-scan.mjs --tables`, or read the top of that file without Node). Platform measurements live in `design/<platform>.md` (Control metrics and its `json metrics` block). Rule text cites the table. Standards keep their own numbers (target size, contrast, text spacing, flashes, timing limits). A tell may quote the default it describes.

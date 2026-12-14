@@ -122,6 +122,31 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 - Outlined button stroke: 1 for XS–M, 2 for L, 3 for XL ✓. Button labels ✓: Label Large (default, XS, S), Title Medium (M), Headline Small (L), Headline Large (XL). Other components' label styles are ◌ (Open items).
 - A part not listed: look it up (`kernel/rules.md` → Missing facts) or draw it as approximate.
 
+### Machine-readable metrics
+
+The rendered probe (`scripts/probe/`) reads this block; keep it in step with the table above. Values in dp. A field
+named in `unconfirmed` is ◌ in the table: the probe reports a miss against it as Soft with "unconfirmed value".
+
+```json metrics
+{
+  "platform": "android",
+  "unit": "dp",
+  "verified": "2026-12-14",
+  "parts": {
+    "button": { "height": 40, "pad": { "sides": 24, "iconSide": 16, "vertical": 8 }, "icon": 18, "iconGap": 8, "radius": "full", "target": 48, "unconfirmed": ["target"], "source": "T:BaselineButtonTokens, C:Button" },
+    "icon-button": { "height": 40, "pad": { "sides": 8 }, "icon": 24, "radius": "full", "target": 48, "source": "T:IconButtonSmallTokens" },
+    "chip": { "height": 32, "pad": { "sides": 16, "iconSide": 8 }, "icon": 18, "radius": 8, "target": 48, "unconfirmed": ["pad.sides", "target"], "source": "T:*ChipTokens" },
+    "fab": { "height": 56, "radius": 16, "icon": 24, "sizes": { "S": 40, "baseline": 56, "M": 80, "L": 96 }, "source": "T:Fab*Tokens" },
+    "fab-extended": { "height": 56, "pad": { "sides": 16 }, "icon": 24, "iconGap": 8, "radius": 16, "source": "T:ExtendedFab*Tokens" },
+    "list-row": { "height": 56, "pad": { "sides": 16, "vertical": 8 }, "iconGap": 16, "source": "T:ListTokens, C:ListItem" },
+    "tab-bar": { "height": 64, "indicator": [56, 32], "icon": 24, "source": "T:NavigationBarTokens" },
+    "sheet": { "radiusTop": 28, "handle": [32, 4], "maxWidth": 640, "source": "C:SheetDefaults, T:SheetBottomTokens" },
+    "toast": { "height": 48, "pad": { "sides": 16 }, "radius": 4, "unconfirmed": ["pad.sides"], "source": "T:SnackbarTokens" },
+    "dialog": { "pad": { "sides": 24, "vertical": 24 }, "radius": 28, "source": "C:AlertDialog, T:DialogTokens" }
+  }
+}
+```
+
 ## Frame
 
 | device | dp | safe area / insets | screen corner | status |

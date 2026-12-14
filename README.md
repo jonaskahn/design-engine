@@ -131,6 +131,18 @@ node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --me
 
 The scanner reads project settings and documented exceptions from `DESIGN.md`. With `--json`, it exits with code 1 on a floor or Hard finding.
 
+The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
+
+The rendered probe checks what the screen shows after the cascade: inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser:
+
+```sh
+# write .design-engine/probes/<app>.probe.mjs from templates/probe-spec.md, then:
+node .design-engine/probes/<app>.probe.mjs
+node skills/design-engine/scripts/probe/run.mjs --records records.json
+```
+
+With no browser it renders nothing, exits 3, and says **Not checked on screen** instead of a pass. It keeps only `summary.md` and `summary.json`; raw records are deleted. See `skills/design-engine/scripts/probe/README.md`.
+
 ## Project structure
 
 ```text
@@ -154,8 +166,8 @@ skills/design-engine/
 │   ├── desktop/             # macOS, Windows, GNOME, KDE, Qt
 │   ├── email/
 │   └── _template/           # new app-type contract
-├── templates/               # DESIGN.md and library files
-└── scripts/                 # source scanner and rendered measurements
+├── templates/               # DESIGN.md, library files, probe spec
+└── scripts/                 # source scanner, rendered measurements, probe kit (probe/)
 evals/                       # release cases and scanner fixtures
 ```
 

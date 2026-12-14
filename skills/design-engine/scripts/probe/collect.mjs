@@ -1,0 +1,184 @@
+// design-engine · probe · collect
+// Runs inside the rendered page (Playwright page.evaluate) and returns one record in the node format of
+// README.md: every visible node that is interactive, draws a box, holds its own text, floats, or matches a role
+// in the probe spec, with its computed box, padding, colours, font, the edges of what it draws inside (ink), and
+// which stylesheet rule won each layout and paint property (the cascade, read from the CSSOM).
+// The function is self-contained on purpose: Playwright sends its source to the page.
+//
+// Use: const rec = await page.evaluate(collectInPage, { roles, scope, platform });
+
+export function collectInPage(opts = {}) {
+  const roles = opts.roles || {};
+  const scope = (opts.scope && document.querySelector(opts.scope)) || document.body;
+  const px = (v) => (v === 'auto' || v === '' || v == null ? 0 : parseFloat(v) || 0);
+  const round = (n) => Math.round(n * 10) / 10;
+  const rect = (r) => ({ x: round(r.left), y: round(r.top), w: round(r.width), h: round(r.height) });
+  const transparent = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\s*\)$/.test(c) || /\/\s*0\s*\)$/.test(c);
+
+  // ---- cascade: who wins each property, from the CSSOM ----
+  const splitTop = (s) => { const out = []; let d = 0, cur = ''; for (const ch of s) { if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--; if (d === 0 && ch === ',') { out.push(cur.trim()); cur = ''; } else cur += ch; } out.push(cur.trim()); return out.filter(Boolean); };
+  const spec = (sel) => {
+    let a = 0, b = 0, c = 0, s = sel;
+    s = s.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, ' ');
+    s = s.replace(/:(?:is|not|has)\(((?:[^()]|\([^()]*\))*)\)/g, (_, inner) => { const best = splitTop(inner).map(spec).sort((x, y) => y[0] - x[0] || y[1] - x[1] || y[2] - x[2])[0] || [0, 0, 0]; a += best[0]; b += best[1]; c += best[2]; return ' '; });
+    s = s.replace(/\[[^\]]*\]/g, () => { b++; return ' '; });
+    s = s.replace(/::[\w-]+(?:\([^)]*\))?/g, () => { c++; return ' '; });
+    s = s.replace(/:[\w-]+(?:\([^)]*\))?/g, () => { b++; return ' '; });
+    s = s.replace(/#[\w-]+/g, () => { a++; return ' '; });
+    s = s.replace(/\.[\w-]+/g, () => { b++; return ' '; });
+    for (const t of s.split(/[\s>+~]+/)) if (/^[a-z][\w-]*$/i.test(t)) c++;
+    return [a, b, c];
+  };
+  // a reset or global rule: the rightmost compound names an element or `*` and no class, id or attribute
+  const isGlobal = (sel) => { const parts = sel.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '').split(/[\s>+~]+/).filter(Boolean); const last = (parts[parts.length - 1] || '').replace(/::?[\w-]+(?:\([^)]*\))?/g, ''); return /^([a-z][\w-]*|\*)$/i.test(last); };
+  const rules = [];
+  let order = 0;
+  const walk = (list, layered) => {
+    for (const r of list) {
+      if (r instanceof CSSStyleRule) rules.push({ r, order: order++, layered });
+      else if (typeof CSSMediaRule !== 'undefined' && r instanceof CSSMediaRule) { if (matchMedia(r.media.mediaText).matches) walk(r.cssRules, layered); }
+      else if (typeof CSSSupportsRule !== 'undefined' && r instanceof CSSSupportsRule) { if (CSS.supports(r.conditionText)) walk(r.cssRules, layered); }
+      else if (typeof CSSLayerBlockRule !== 'undefined' && r instanceof CSSLayerBlockRule) walk(r.cssRules, true);
+      else if (r.cssRules) walk(r.cssRules, layered);
+    }
+  };
+  for (const s of document.styleSheets) { try { walk(s.cssRules, false); } catch { /* a cross-origin sheet can't be read */ } }
+  const PROPS = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'background-color', 'background-image', 'border-top-width', 'border-top-color', 'color', 'top', 'right', 'bottom', 'left', 'height', 'min-height', 'width', 'border-top-left-radius', 'font-size'];
+  const cmp = (x, y) => {
+    if (x.important !== y.important) return x.important ? 1 : -1;
+    if (x.inline !== y.inline) return x.inline ? 1 : -1;
+    if (x.layered !== y.layered) return (x.important ? x.layered : !x.layered) ? 1 : -1;
+    for (let i = 0; i < 3; i++) if (x.spec[i] !== y.spec[i]) return x.spec[i] - y.spec[i];
+    return x.order - y.order;
+  };
+  const cascadeOf = (el) => {
+    const cands = {};
+    for (const { r, order: o, layered } of rules) {
+      let best = null;
+      for (const part of splitTop(r.selectorText)) { try { if (el.matches(part)) { const s = spec(part); if (!best || s[0] > best.spec[0] || (s[0] === best.spec[0] && (s[1] > best.spec[1] || (s[1] === best.spec[1] && s[2] > best.spec[2])))) best = { sel: part, spec: s }; } } catch { /* an unknown selector */ } }
+      if (!best) continue;
+      for (const p of PROPS) { const v = r.style.getPropertyValue(p); if (v) (cands[p] ||= []).push({ sel: best.sel, spec: best.spec, value: v.trim(), important: r.style.getPropertyPriority(p) === 'important', inline: false, layered, order: o, global: isGlobal(best.sel) }); }
+    }
+    for (const p of PROPS) { const v = el.style.getPropertyValue(p); if (v) (cands[p] ||= []).push({ sel: 'style', spec: [1, 0, 0], value: v.trim(), important: el.style.getPropertyPriority(p) === 'important', inline: true, layered: false, order: Infinity, global: false }); }
+    const out = {};
+    for (const [p, list] of Object.entries(cands)) {
+      if (list.length < 2) continue;
+      const sorted = [...list].sort(cmp), won = sorted[sorted.length - 1];
+      const lost = sorted.slice(0, -1).filter((c) => c.value !== won.value).map(({ sel, spec: s, value, important, global, inline }) => ({ sel, spec: s, value, important, global, inline }));
+      if (lost.length) out[p] = { value: won.value, won: won.sel, spec: won.spec, important: won.important, global: won.global, inline: won.inline, lost };
+    }
+    return out;
+  };
+
+  // ---- nodes ----
+  const ICON = 'svg, img, [class*="icon"], [class*="material-symbols"], [class*="material-icons"], i';
+  const iconFont = (el) => /material-(symbols|icons)/.test(String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className || ''));
+  const visible = (el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0; };
+  const label = (el) => { const id = el.id ? `#${el.id}` : ''; const cls = typeof el.className === 'string' && el.className.trim() ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : ''; return `${el.tagName.toLowerCase()}${id}${cls}`; };
+  const path = (el) => { const out = []; for (let e = el; e && e !== document.body && out.length < 3; e = e.parentElement) out.unshift(label(e)); return out.join(' > '); };
+  const interactiveSel = 'button, a[href], [role=button], [role=tab], [role=switch], [role=checkbox], [role=radio], [role=menuitem], [role=option], input:not([type=hidden]), select, textarea, summary, [onclick], [tabindex]:not([tabindex="-1"])';
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
+  const textOf = (el) => { let t = ''; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (n.parentElement && n.parentElement.closest('svg') ) continue; if (n.parentElement && iconFont(n.parentElement)) continue; t += n.textContent; } return t.replace(/\s+/g, ' ').trim(); };
+  const draws = (cs) => !transparent(cs.backgroundColor) || cs.backgroundImage !== 'none' || (px(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && !transparent(cs.borderTopColor)) || (cs.boxShadow !== 'none' && !/^rgba\([^)]*,\s*0\)/.test(cs.boxShadow));
+  const behindOf = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!transparent(c)) return c; } return 'rgb(255, 255, 255)'; };
+  // the edges of what the node draws inside: text glyph boxes and icons
+  const inkOf = (el) => {
+    const rs = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n && rs.length < 40; n = w.nextNode()) { if (!n.textContent.trim() || (n.parentElement && (n.parentElement.closest('svg') || iconFont(n.parentElement)))) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 0) rs.push(r); }
+    for (const i of el.querySelectorAll(ICON)) { if (rs.length > 60) break; const r = i.getBoundingClientRect(); if (r.width > 0 && r.height > 0) rs.push(r); }
+    if (!rs.length) return null;
+    const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top)), r2 = Math.max(...rs.map((r) => r.right)), b = Math.max(...rs.map((r) => r.bottom));
+    return { x: round(l), y: round(t), w: round(r2 - l), h: round(b - t) };
+  };
+  const roleOf = (el, cs, { interactive, iconOnly, drawsBox, text }) => {
+    for (const [sel, role] of Object.entries(roles)) { try { if (el.matches(sel)) return role; } catch { /* bad selector in the spec */ } }
+    const cls = typeof el.className === 'string' ? el.className : '';
+    const aria = el.getAttribute('role');
+    if (/\bfab\b|floating-action/i.test(cls)) return 'fab';
+    if (/chip|pill|topic|\btag\b/i.test(cls)) return 'chip';
+    if (/badge/i.test(cls)) return 'badge';
+    if (/toast|snack/i.test(cls) || aria === 'status' || aria === 'alert') return 'toast';
+    if (el.tagName === 'DIALOG' || aria === 'dialog') return /sheet/i.test(cls) ? 'sheet' : 'dialog';
+    if (/sheet/i.test(cls)) return 'sheet';
+    if (aria === 'tablist' || /tab-?bar|bottom-nav/i.test(cls)) return 'tab-bar';
+    if (aria === 'tab') return 'tab';
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return 'input';
+    if (el.tagName === 'A' && !drawsBox) return 'link';
+    if (interactive) return iconOnly ? 'icon-button' : 'button';
+    if (el.tagName === 'LI' || aria === 'listitem' || aria === 'option') return drawsBox ? 'list-row' : 'text';
+    if (/card|panel|tile/i.test(cls)) return 'card';
+    if (drawsBox) return 'box';
+    return text ? 'text' : 'box';
+  };
+  const sizeOf = (el) => el.getAttribute('data-size') || ((typeof el.className === 'string' && el.className.match(/(?:^|[-_\s])(xs|sm|small|md|medium|lg|large|xl)(?:$|[-_\s])/i)) || [])[1] || 'default';
+
+  const nodes = [], ids = new Map();
+  const all = [scope, ...scope.querySelectorAll('*')];
+  for (const el of all) {
+    if (nodes.length >= (opts.max || 1500)) break;
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+    if (el.closest('[aria-hidden=true]') && !el.matches(interactiveSel)) continue;
+    if (!visible(el)) continue;
+    const cs = getComputedStyle(el);
+    const interactive = el.matches(interactiveSel);
+    const drawsBox = draws(cs);
+    const own = ownText(el);
+    const floating = cs.position === 'fixed' || cs.position === 'sticky';
+    const roleHit = Object.keys(roles).some((s) => { try { return el.matches(s); } catch { return false; } });
+    if (!(interactive || drawsBox || own || floating || roleHit)) continue;
+    // an icon or a text run inside a control is part of the control, not a node of its own
+    if (!interactive && !drawsBox && !floating && !roleHit && el.parentElement && el.parentElement.closest(interactiveSel)) continue;
+    const text = interactive || drawsBox ? textOf(el) : own;
+    const hasIcon = !!el.querySelector(ICON) || iconFont(el);
+    const iconOnly = interactive && hasIcon && !text;
+    const r = el.getBoundingClientRect();
+    let hw = r.width, hh = r.height;
+    for (const pseudo of ['::before', '::after']) {
+      const ps = getComputedStyle(el, pseudo);
+      if (ps.content === 'none' || ps.position !== 'absolute') continue;
+      hw = Math.max(hw, r.width + Math.max(0, -px(ps.left)) + Math.max(0, -px(ps.right)), px(ps.width));
+      hh = Math.max(hh, r.height + Math.max(0, -px(ps.top)) + Math.max(0, -px(ps.bottom)), px(ps.height));
+    }
+    let iconSide = null;
+    if (hasIcon && text) {
+      const ic = el.querySelector(ICON); const ir = ic && ic.getBoundingClientRect();
+      const ink = inkOf(el);
+      if (ir && ink) { const left = ir.left - ink.x < ink.x + ink.w - ir.right; iconSide = (left !== (cs.direction === 'rtl')) ? 'start' : 'end'; }
+    }
+    const fs = px(cs.fontSize);
+    let p = null; for (let e = el.parentElement; e; e = e.parentElement) if (ids.has(e)) { p = ids.get(e); break; }
+    const scrollX = el.scrollWidth - el.clientWidth;
+    const n = {
+      id: nodes.length, parent: p, sel: path(el), tag: el.tagName.toLowerCase(), role: null, size: sizeOf(el),
+      name: el.getAttribute('aria-label') || (text || '').slice(0, 60), text: (text || '').slice(0, 80),
+      box: rect(r), ink: interactive || drawsBox ? inkOf(el) : null,
+      padding: ['Top', 'Right', 'Bottom', 'Left'].map((s) => round(px(cs[`padding${s}`]))),
+      border: ['Top', 'Right', 'Bottom', 'Left'].map((s) => round(cs[`border${s}Style`] === 'none' ? 0 : px(cs[`border${s}Width`]))),
+      borderColor: cs.borderTopColor, bg: cs.backgroundColor, behind: behindOf(el), color: cs.color,
+      font: { size: fs, weight: +cs.fontWeight || 400, lineHeight: cs.lineHeight === 'normal' ? round(fs * 1.2) : px(cs.lineHeight) },
+      radius: px(cs.borderTopLeftRadius), position: cs.position, z: cs.zIndex === 'auto' ? 0 : +cs.zIndex,
+      overflow: { by: scrollX > 1 && el.clientWidth ? scrollX : 0, clipped: /hidden|clip/.test(cs.overflowX), ellipsis: cs.textOverflow === 'ellipsis', scrolls: /auto|scroll/.test(cs.overflowX) },
+      interactive, disabled: !!(el.disabled || el.getAttribute('aria-disabled') === 'true'), hit: { w: round(hw), h: round(hh) },
+      icon: hasIcon, iconOnly, iconSide, drawsBox, floating,
+      inlineText: el.tagName === 'A' && !!el.parentElement && /^(P|LI|TD|DD|BLOCKQUOTE|SPAN)$/.test(el.parentElement.tagName) && (el.parentElement.textContent || '').trim().length > (el.textContent || '').trim().length + 20,
+      inline: [...el.style].filter((k) => PROPS.includes(k) || /^(padding|inset|position|z-index|margin)/.test(k)),
+      platform: (el.closest('[data-platform]') && el.closest('[data-platform]').dataset.platform.toLowerCase()) || null,
+      selected: el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true',
+      cascade: interactive || drawsBox || floating || roleHit ? cascadeOf(el) : {},
+    };
+    n.role = roleOf(el, cs, { interactive, iconOnly, drawsBox, text });
+    ids.set(el, n.id);
+    nodes.push(n);
+  }
+  // a box that overlaps an earlier sibling box is a stacked layer (a pile of cards, a sheet over content)
+  for (const n of nodes) {
+    if (!n.drawsBox) continue;
+    n.stacked = nodes.some((m) => m.id < n.id && m.parent === n.parent && m.drawsBox && m.box.x < n.box.x + n.box.w && n.box.x < m.box.x + m.box.w && m.box.y < n.box.y + n.box.h && n.box.y < m.box.y + m.box.h);
+  }
+  return {
+    page: location.pathname + location.search, viewport: { w: innerWidth, h: innerHeight },
+    scroll: { w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight },
+    platform: opts.platform || 'web', nodes,
+  };
+}

@@ -9,12 +9,26 @@ Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.desig
 ├── README.md            one paragraph: what this folder is; written on creation
 ├── memory.md            habits and taste
 ├── index.md             one table of every saved entry
-├── styles/<slug>.md     styles researched and confirmed (or rejected)
-├── trends/<YYYY-MM>.md  dated trend snapshots, newer than the skill's
-├── markets/<locale>.md  researched market notes
-├── icons/<slug>.md      icon sets chosen, with size and stroke notes
-└── references/<slug>.md references saved from mirror
+├── styles/
+│   ├── index.md         one row per file in this folder
+│   └── <slug>.md        styles researched and confirmed (or rejected)
+├── trends/
+│   ├── index.md
+│   └── <YYYY-MM>.md     dated trend snapshots, newer than the skill's
+├── markets/
+│   ├── index.md
+│   └── <locale>.md      researched market notes
+├── icons/
+│   ├── index.md
+│   └── <slug>.md        icon sets chosen, with size and stroke notes
+└── references/
+    ├── index.md
+    └── <slug>.md        references saved from mirror
 ```
+
+**Final results only.** The store keeps what was decided and confirmed: a picked style, a market note, an icon plan, a rule. Never raw data: no probe records, screenshots, captures, `measures.json`, scan output, logs or research dumps. Those stay in the project (`.design-engine/probes/<app>/` keeps only its `summary.md`) or in a temp folder deleted after the run.
+
+**An index in every folder.** Each subfolder, including any new one, has an `index.md`: one row per file in it (file, name, status, date), newest first. The top `index.md` lists every entry across folders. A new subfolder is created only together with its `index.md`.
 
 Slugs kebab-case. Locales lowercase BCP 47 (`vi-vn`).
 
@@ -57,7 +71,7 @@ Body shape: a style like a bundle (`_shared/direction/direction.md` → Build bu
 | styles/harbour-signal.md | style | Harbour signal board | application, mobile | dense, high-contrast | any | confirmed | 2026-12-12 |
 ```
 
-Index and files match. A mismatch is fixed on the next write.
+Index and files match, at the top and in each folder's `index.md`. A mismatch is fixed on the next write.
 
 ## memory.md
 
@@ -96,6 +110,7 @@ Line form: `- <rule in plain words> · <stated | seen N×> · <YYYY-MM> · <proj
 ## Write
 
 - Save directly: explicit standing rules, confirmed pilot entries, agreed mirror references.
+- Every write updates the folder's `index.md` and the top `index.md` in the same step. Raw data never goes in (Final results only above).
 - Propose inferred habits seen in two projects, on one line at the end: "Save to memory: 'compact density on dashboards' (seen 2×)? **Recommended: yes**, to reuse this preference." Write only after yes. Silence is not consent. Unattended: list proposals, never save inferences.
 
 | moment | write |
@@ -118,5 +133,6 @@ Saved to ~/.design-engine
 - memory.md · Always (approved): "Phosphor regular over Lucide"
 - styles/harbour-signal.md · new · confirmed (direction bundle 2)
 - index.md · 1 row added
+- styles/index.md · 1 row added
 Undo: tell me which line to drop.
 ```
