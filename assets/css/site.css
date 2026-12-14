@@ -391,10 +391,12 @@ pre .c { color: var(--label-2); }
 .codebox .copy {
   position: absolute; top: 6px; right: 6px;
   min-height: 36px; min-width: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 0;
-  background: var(--fill); color: var(--accent-text);
+  background: var(--accent-fill); color: var(--on-accent);
   font: 600 0.875rem/1 var(--font); cursor: pointer;
 }
-.codebox .copy:hover { background: var(--fill-hover); }
+@media (hover: hover) {
+  .codebox .copy:hover { background: var(--accent-fill-hover); }
+}
 .codebox pre { padding-right: 88px; }
 
 /* ---------- tabs drawn as a segmented control ---------- */
