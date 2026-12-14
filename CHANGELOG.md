@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased — version stays 3.1.1
+## 3.1.2 — script coverage and automated releases
+
+Installer and release scripts now have regression coverage. GitHub Actions tests changes and publishes a patch release after updates to main.
+
+**Added**
+- Script tests for installation, version increments, release commits and tags, and repeatable GitHub release publishing.
+- GitHub Actions test workflow on Node.js 20 and 22, an automatic version-tag workflow, and a reusable release workflow with manual publishing for an existing tag.
+- `scripts/test.sh`, `scripts/version.mjs`, `scripts/release.sh` and `scripts/publish-release.sh` for local checks and the release pipeline.
+
+**Changed**
+- Plugin manifests and the README version badge advance together in the release commit.
+- Demo images refreshed.
+
+## 3.1.1 — rendered checks and component sheet
 
 The screen is the truth: checks judge what the rendered screen shows, after the cascade, not what the source says. Found from icon buttons that touched their edge: `.app button{padding:0}` (0,1,1) beat `.btn, .topic, .fab` (0,1,0), so icon buttons and topic chips had no side padding, unselected iOS topics lost their background, and the FAB had none; centered `flex:1` text buttons hid it, and an inline `bottom` beat the stylesheet.
 
