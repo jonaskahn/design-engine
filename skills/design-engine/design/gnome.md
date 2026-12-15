@@ -1,6 +1,6 @@
 # GNOME — default look
 
-Verified as of 2026-12-14 · GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · next check 2027-03 (GNOME 52 due 2027-03-17)
+Verified as of 2026-12-15 · GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · next check 2027-03 (GNOME 52 due 2027-03-17)
 
 All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithmetic on verified values (min-size plus padding), not a measured render.
 
@@ -16,6 +16,10 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 - GNOME 51 developers: https://release.gnome.org/51/developers/
 - wm schema: https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/raw/master/schemas/org.gnome.desktop.wm.preferences.gschema.xml.in
 - Icon theme license: https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING
+- libadwaita source 1.10 (AdwClamp, `_colors.scss`, `_lists.scss`, NEWS): https://github.com/GNOME/libadwaita/tree/libadwaita-1-10/src
+- GtkSwitch measure: https://github.com/GNOME/gtk/blob/main/gtk/gtkswitch.c
+- Adwaita fonts license: https://raw.githubusercontent.com/GNOME/adwaita-fonts/main/LICENSE
+- Inter license: https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt
 
 ## When this is the default
 `settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). A KDE target uses `design/kde.md`; a Qt app on GNOME uses `design/qt.md` with this file for chrome. Flutter or web imitations of Adwaita are look-alikes: these numbers guide them, but they are not native. Does not cover GTK 3 or apps without libadwaita.
@@ -30,7 +34,7 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 7. The top bar is an AdwHeaderBar (46px inside AdwToolbarView): flat icon buttons, bold centred title, primary menu at the end, one close button at the trailing edge. No minimize, maximize or menubar.
 8. Surfaces come from libadwaita variables (Colour table). Text is rgb(0 0 6 / 80%) on light, #ffffff on dark.
 9. The user's accent (default blue #3584e4) colours only suggested actions, switches, checks, sliders, selection and focus. At most one suggested-action per view.
-10. Settings and forms are boxed lists: 12px-radius card, 50px rows, 12px side padding, 1px dividers, clamped column with 24px / 12px margins, 24px between groups.
+10. Settings and forms are boxed lists: 12px-radius card, 54px rows (50px header plus 2px padding top and bottom), 12px side padding, a 1px divider under every row but the last, AdwClamp column (600sp) with 24px / 12px margins, 24px between groups.
 11. Grouped content uses `.card` (12px radius, three-layer soft shadow), never a hand-drawn bordered box.
 12. Segmented choices use AdwToggleGroup (34px, 3px inset, white active segment), never a row of linked buttons.
 13. 3–5 peer views: view switcher in the header bar, moving to a bottom bar below 550sp. More: AdwSidebar (25%, 180–280sp, 36px rows, 9px radius), collapsing into a navigation stack below 400sp.
@@ -97,6 +101,7 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 
 - Accents (`--accent-<name>`, default blue): blue #3584e4 · teal #2190a4 · green #3a944a · yellow #c88800 · orange #ed5b00 · red #e62d42 · pink #d56199 · purple #9141ac · slate #6f8396. `--accent-fg-color` #ffffff. `--accent-color` (text, icon) is computed in oklab: blue gives #0461be light, #81d0ff dark ✓.
 - Fills are currentColor tints: buttons 10% / 15% hover / 30% active; boxed-list rows 3% hover / 8% active ✓.
+- Named stylesheet colours (`_colors.scss`) ✓: `$hover_color` currentColor 7% (active 16%) · `$selected_color` currentColor 10% (hover 13%, active 19%); in views accent bg 25% (32% / 39%) · `$trough_color` currentColor 15% (hover 20%, active 25%; HC 30 / 40 / 50%) · `$slider_color` white 80% mixed with the view bg (hover white) · `$toast_bg_color` #505053, text white · `$window_outline_color` rgb(255 255 255 / 7%) (HC 30%), drawn as a 1px inset outline on the window. Focus ring: `--accent-color` at 50% (HC 80%).
 - `--border-opacity` 15% (HC 50%), `--dim-opacity` 55% (HC 90%), `--disabled-opacity` 50% (HC 40%). High contrast adds 1px borders to buttons, entries, toggle groups, rows, popovers, cards ✓.
 - No materials or blur. Card shadow `0 0 0 1px rgb(0 0 6/3%), 0 1px 3px 1px rgb(0 0 6/7%), 0 2px 6px 2px rgb(0 0 6/3%)`; popover `0 0 0 1px rgb(0 0 0/5%), 0 1px 5px 1px rgb(0 0 0/9%), 0 2px 14px 3px rgb(0 0 0/5%)` ✓.
 
@@ -117,10 +122,10 @@ All from the `libadwaita-1-10` stylesheet unless noted.
 | OSD button | min 32×32 | - | 9px | - | 32 | ✓ _buttons.scss |
 | Entry | 34px | 0 9px, 6px icon gap | 9px | 16px at 70% | 34 | ✓ _entries.scss |
 | Checkbox / radio | 20px box (derived) | 3px (text 4px), 4px gap | 6px / 50% | 14px glyph | 26 (derived) | ✓ _checks.scss |
-| Switch | 26px tall (derived); width not in CSS | 3px | track 14px, knob 50% | - | 26 | ✓ height · ◌ width (about 46px) |
+| Switch | 46×26 (derived: GtkSwitch is 2 × the 20px slider wide, plus 3px padding) | 3px | track 14px, knob 50% | - | 26 | ✓ _switch.scss, gtkswitch.c `gtk_switch_measure` |
 | Slider | scale min 10px; knob 20px | 12px | trough 99px | - | 20 | ✓ _scale.scss |
 | Toggle group | 34px (3px inset + 28px toggles) (derived) | toggle 0 8px | group 9px, toggle 6px; `.round` 17 / 14px | 16px | 34 | ✓ _toggle-group.scss |
-| Boxed-list row (AdwActionRow) | 50px min | 12px sides, 6px title block, 3px title–subtitle | 12px on first/last | 16px | 50 | ✓ _lists.scss |
+| Boxed-list row (AdwActionRow) | 54px (derived: 50px min header + 2px row padding top and bottom); 1px divider below every row but the last | 12px sides, 6px title block, 3px title–subtitle | 12px on first/last | 16px | 54 | ✓ _lists.scss |
 | Button row (AdwButtonRow) | 40px min | 12px sides | 12px in list | 16px | 40 | ✓ _lists.scss |
 | Rich list row | 32px min | 8px 12px, 12px gap | - | - | 32 | ✓ _lists.scss |
 | Menu item | 32px min, 40px min width | 0 12px | 9px | 14px check, 16px arrow | 32 | ✓ _menus.scss |
@@ -141,7 +146,7 @@ All from the `libadwaita-1-10` stylesheet unless noted.
 | Status page | icon 128px (compact 96, spinner 64) | margin 36px 12px, 36px gap | - | 128px, weight 134 | - | ✓ _misc.scss |
 | Preferences group header | 34px min | 6px gap | - | - | - | ✓ _preferences.scss |
 
-Chips or tags: no libadwaita widget ✓. Look up AdwClamp defaults before relying on them (◌ max 600, tightening 400).
+Chips or tags: no libadwaita widget ✓. AdwClamp and AdwClampLayout: maximum-size 600, tightening-threshold 400, unit sp, so both follow text size ✓ adw-clamp.c, adw-clamp-layout.c.
 
 ## Frame
 
@@ -154,7 +159,8 @@ Chips or tags: no libadwaita widget ✓. Look up AdwClamp defaults before relyin
 | Title | system font, bold, centred, 12px side padding; subtitle smaller, dimmed | ✓ wm schema, _header-bar.scss |
 | Title-bar clicks | double: maximize; right: window menu; middle: nothing | ✓ wm schema |
 | Focused shadow | `0 0 14px 5px rgb(0 0 0/15%), 0 0 5px 2px rgb(0 0 0/10%), 0 0 0 1px rgb(0 0 0/5%)` | ✓ _window.scss |
-| Unfocused | lighter shadow; header bar takes the backdrop colour, contents at 50% opacity | ✓ _window.scss, _header-bar.scss |
+| Unfocused | `0 0 14px 5px transparent, 0 0 10px 5px rgb(0 0 0/8%), 0 0 0 1px rgb(0 0 0/5%)`; header bar takes the backdrop colour, contents at 50% opacity | ✓ _window.scss, _header-bar.scss |
+| Window outline | `1px solid $window_outline_color`, offset -1px | ✓ _window.scss |
 | Split views | window buttons hidden in the middle of a split view | ✓ NavigationSplitView docs |
 | Minimum size | desktop 1024×600px; phone-capable apps scale to 360×294px | ✓ HIG adaptive |
 | Breakpoints | view switcher → bottom bar `max-width: 550sp`; sidebars collapse `400sp`; triple pane `860sp` then `500sp`; tab bar `500px`; AdwMultiLayoutView `400sp` | ✓ adaptive-layouts |
@@ -166,8 +172,8 @@ Chips or tags: no libadwaita widget ✓. Look up AdwClamp defaults before relyin
 - adwaita-icon-theme license: LGPLv3 or CC BY-SA 3.0 US ✓. Credit line: "GNOME Project" is enough; link to www.gnome.org where available. Keep the icons under share-alike.
 - Icon Development Kit: CC0-1.0 (GitLab license detection) ✓. Prefer its glyphs where they exist: no attribution. Browse with the Icon Library app.
 - Where allowed: local mockups and public previews, with the credit above. No stand-in needed.
-- Fonts: Adwaita Sans and Adwaita Mono, SIL OFL 1.1 ✓. Load by name; OFL allows bundling them in a preview.
-- Font stack: `"Adwaita Sans", Inter, sans-serif`; mono `"Adwaita Mono", monospace`. Inter is the upstream family (◌ Inter is OFL).
+- Fonts: Adwaita Sans and Adwaita Mono, SIL OFL 1.1 ✓ adwaita-fonts LICENSE. Load by name; OFL allows bundling them in a preview.
+- Font stack: `"Adwaita Sans", Inter, sans-serif`; mono `"Adwaita Mono", monospace`. Inter is the upstream family, also SIL OFL 1.1 ✓ Inter LICENSE.txt.
 
 ## Native parts
 - Window and top bar: AdwApplicationWindow + AdwToolbarView + AdwHeaderBar. 3–5 peer views: AdwViewSwitcher, AdwViewSwitcherBar when narrow.
@@ -175,16 +181,13 @@ Chips or tags: no libadwaita widget ✓. Look up AdwClamp defaults before relyin
 - Drill-down: AdwNavigationView (back button, swipe).
 - Segmented choice: AdwToggleGroup; view switch inside content: AdwInlineViewSwitcher.
 - Settings: AdwPreferencesDialog with boxed lists of AdwActionRow, AdwSwitchRow, AdwButtonRow.
-- Confirmation: AdwAlertDialog. Other modal tasks: AdwDialog (bottom sheet when narrow), AdwBottomSheet.
+- Confirmation: AdwAlertDialog; responses go side by side or stacked by available space, and by default stack at medium sizes ✓ adw-alert-dialog.c. Other modal tasks: AdwDialog (bottom sheet when narrow), AdwBottomSheet.
 - Menus: primary menu button (`open-menu-symbolic`) with a GtkPopoverMenu.
 - Feedback: AdwToastOverlay, AdwSpinner, AdwBanner. Empty: AdwStatusPage.
-- Documents: AdwTabView, AdwTabBar, AdwTabOverview. About and shortcuts: AdwAboutDialog, AdwShortcutsDialog.
+- Documents: AdwTabView, AdwTabBar, AdwTabOverview. About and shortcuts: AdwAboutDialog, AdwShortcutsDialog (AdwApplication adds `app.shortcuts` on Ctrl+? when a `shortcuts-dialog.ui` resource defines it ✓ adw-application.c).
 
 ## Open items
-- ◌ GtkSwitch track width: the CSS sets none; about 46px. Measure in GTK Inspector.
-- ◌ AdwClamp defaults (maximum-size 600, tightening-threshold 400): property pages not read.
-- ◌ `$window_outline_color`, `$toast_bg_color`, `$trough_color`, `$slider_color`, `$selected_color`, `$hover_color`: in `_colors.scss` / `_drawing.scss`, not read.
-- Open: whether a boxed-list row is exactly 50px or 50px plus the `list > row` 2px padding. Measure before using it as a pixel-exact frame.
+- Rendered GtkSwitch and boxed-list row sizes: derived from source only. Confirm in GTK Inspector.
 - Open: pt-to-px (11pt ≈ 14.67px assumes 96 dpi at scale 1); Icon Development Kit COPYING.md text (only GitLab's detection read).
-- Not re-read this run: AdwAlertDialog response order, AdwShortcutsDialog on Ctrl+?, libadwaita 1.8 "lighter shadows".
+- Open: AdwAlertDialog left-to-right response order; the source docs only say buttons stack vertically at medium sizes.
 - Recheck libadwaita 1.11 (GNOME 52) after 52.alpha on 2027-01-09.

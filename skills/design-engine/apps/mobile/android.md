@@ -1,7 +1,7 @@
 # Android — Material 3 Expressive
 
-Verified as of: 2026-12-14. Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); Android 18 Beta 1 since 2026-12-04. M3 Expressive, stable in Compose Material3 1.5.0 (2026-11-18) with Jetpack Compose 1.13 (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1). Compose Material 2 deprecated. Android 17 is "Compose-first": new UI APIs only for Compose, Views in maintenance mode.
-Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3 · https://developer.android.com/blog/posts/jetpack-compose-november-2026-release · https://developer.android.com/blog/posts/android-17-is-here · https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes · https://m3.material.io/
+Verified as of: 2026-12-15. Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); Android 18 Beta 1 since 2026-12-04. M3 Expressive, stable in Compose Material3 1.5.0 (2026-11-18) with Jetpack Compose 1.13 (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1). Compose Material 2 deprecated. Android 17 is "Compose-first": new UI APIs only for Compose, Views in maintenance mode.
+Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3 · https://developer.android.com/blog/posts/jetpack-compose-november-2026-release · https://developer.android.com/blog/posts/android-17-is-here · https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes · https://github.com/androidx/androidx/blob/androidx-main/window/window-core/src/commonMain/kotlin/androidx/window/core/layout/WindowSizeClass.kt · https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MotionTokens.kt · https://m3.material.io/
 
 ## Default
 
@@ -40,6 +40,8 @@ Sizes, radii, type and frames: `design/android.md`. Native builds use the stock 
 | Expanded | 840–1199 dp | wide navigation rail (expanded rail replaces the drawer), list-detail |
 | Large / Extra-large | 1200–1599 / ≥ 1600 dp | wide rail + list-detail or supporting pane (needs `supportLargeAndXLargeWidth = true`) |
 
+Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Check each layout at 600, 840, 1200 and 1600 dp wide and on both sides of 480 and 900 dp tall (`design/android.md` rule 18).
+
 This is `NavigationSuiteScaffold`'s default choice. The older `NavigationBar`, `NavigationRail` and `NavigationDrawer` types remain, but the code steers to the short bar and wide rail.
 
 Adaptive scaffolds (`NavigationSuiteScaffold`, `ListDetailPaneScaffold`, `SupportingPaneScaffold`), Navigation3 integration, fold posture and hinge avoidance.
@@ -74,6 +76,7 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 - `MotionScheme.expressive()` (theme default, overshoot) or `MotionScheme.standard()` (higher damping). Per screen by level: standard on operating and reading screens, expressive on browsing and moment screens of brand-led apps.
 - Tune with `MaterialTheme.motionScheme.{fast|default|slow}{Spatial|Effects}Spec()`, not raw specs. Spatial springs for position, size, shape; effects springs for color and opacity.
 - Expressive spatial springs have lower damping and overshoot; effects springs are the same in both schemes. Values: `design/android.md` → Foundations.
+- Springs stay the default. Where they can't run (web previews, CSS, Views transitions), use the easing and duration tokens (`design/android.md` → Foundations → Easing and durations).
 - Views: the four Material patterns: container transform, shared axis, fade through, fade.
 - Switch: "Remove animations" sets the animator duration scale to 0; Compose animations jump to their end. Custom loops and Lottie must check `Settings.Global.ANIMATOR_DURATION_SCALE`.
 - Test: Developer options › Animator duration scale at 5× and off.

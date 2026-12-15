@@ -1,7 +1,7 @@
 # iOS / iPadOS
 
-Verified as of: 2026-12-14. Current: iOS 27.2.1 / iPadOS 27 (27 shipped 2026-09-14), Liquid Glass. App Store minimum since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. Apple has published no later date: check https://developer.apple.com/news/upcoming-requirements/ before naming one.
-Sources: https://developer.apple.com/design/human-interface-guidelines/ · https://developer.apple.com/videos/play/wwdc2026/269/ · https://developer.apple.com/videos/play/wwdc2025/356/ · https://developer.apple.com/videos/play/wwdc2025/284/
+Verified as of: 2026-12-15. Current: iOS 27.2.1 / iPadOS 27 (27 shipped 2026-09-14), Liquid Glass. App Store minimum since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. Apple has published no later date: check https://developer.apple.com/news/upcoming-requirements/ before naming one.
+Sources: https://developer.apple.com/design/human-interface-guidelines/ · https://developer.apple.com/videos/play/wwdc2026/269/ · https://developer.apple.com/videos/play/wwdc2025/356/ · https://developer.apple.com/videos/play/wwdc2025/284/ · https://developer.apple.com/videos/play/wwdc2026/278/ · https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes · https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 
 Facts marked *(press)* come from secondary reporting. Re-verify before encoding numbers.
 
@@ -16,8 +16,8 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 ## Recent changes
 
 - **iOS 26 (2025):** Liquid Glass, a material for the *functional layer* (controls and navigation floating above content) that refracts content behind it and morphs between states. Content stays on standard materials. 26.1 added a Clear / Tinted choice `[knowledge]`: not found on official pages.
-- **iOS 27 (2026):** the choice became a slider (Settings › Appearance › Liquid Glass, "ultraclear" to fully tinted); standard glass follows it. `UIDesignRequiresCompatibility` is ignored with the 27 SDK: no way back to pre-glass chrome. iPhone apps can be resized: layout by size class, never by device idiom. iPad apps get a distinct inactive appearance (`appearsActive` lets custom chrome dim). New `prominent` tab role; toolbar `visibilityPriority`, `ToolbarOverflowMenu`, `topBarPinnedTrailing`; `toolbarMinimizeBehavior(.onScrollDown)` for navigation bars. Sharper app icons.
-- **iPhone Duo (2026-10):** the first folding iPhone, outer and inner display. Bars, status bar and Dynamic Island move to the trailing side; camera and fold are reserved regions; iPhone gets Split View. Rules and frame: `design/ios.md` → Frame.
+- **iOS 27 (2026):** the choice became a slider (Settings › Appearance › Liquid Glass, "ultraclear" to fully tinted); standard glass follows it. `UIDesignRequiresCompatibility` is ignored with the 27 SDK `[knowledge]`: not found in the 27 release notes. iPhone apps can be resized: layout by size class, never by device idiom. iPad apps get a distinct inactive appearance (`appearsActive` lets custom chrome dim). On iPhone the bottom tab bar shows at every size by default; iPhone apps can opt into a sidebar; the `prominent` tab stays visible when the tab bar collapses (WWDC26 278). `visibilityPriority` on `ToolbarContent`, `ToolbarOverflowMenu`, `topBarPinnedTrailing`; `toolbarMinimizationBehavior(_:for:)` replaces `toolbarMinimizeBehavior`, UIKit `UINavigationItem.navigationBarMinimization` replaces `barMinimizeBehavior`. `TabsPickerStyle` for a segmented picker that switches views. `controlSize`, `buttonSizing` and `ButtonBorderShape` reset to defaults inside sheets and popovers. Sharper app icons.
+- **iPhone Duo (2026-10):** the first folding iPhone, outer and inner display. Bars, status bar and Dynamic Island move to the trailing side; camera and fold are reserved regions; iPhone gets Split View. Duo screenshots are required from April 2027 for apps built with the iOS 27.1 SDK or later (App Store Connect). Rules and frame: `design/ios.md` → Frame.
 - *(press)* 27 glass diffuses busy content more, adds a darkened edge and brighter highlights, dark-mode glass is lighter. Don't encode a "high-contrast glass mode" or `glassEffect` signature changes from blogs: unverified.
 
 ## Tokens
@@ -30,7 +30,7 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 
 ## Structure
 
-- **iPhone (compact):** floating tab bar (five or fewer is a heuristic, the HIG default for customizable tabs; avoid the More tab; can minimize on scroll), navigation stack with swipe-back, search as a dedicated tab (`Tab(role: .search)`) or in the toolbar, sheets that start inset and grow more opaque, `bottomAccessory` / `UITabAccessory` for a persistent mini-player-style element.
+- **iPhone (compact):** floating tab bar (five or fewer is a heuristic, the HIG default for customizable tabs; avoid the More tab; can minimize on scroll), navigation stack with swipe-back, search as a dedicated tab (`Tab(role: .search)`), in the toolbar (bottom when there is room) or inline, sheets that start inset and grow more opaque, `tabViewBottomAccessory` (UIKit `bottomAccessory` / `UITabAccessory`) for a persistent mini-player-style element.
 - **iPad (regular):** `TabView` with `.sidebarAdaptable`, `NavigationSplitView`, inspectors, menu bar commands (27 shows a minimal icon set; `labelStyle(.titleAndIcon)` keeps one), pointer and keyboard support.
 - **iPhone Duo:** compact on the outer display, regular on the inner; bars on the trailing side; arrangement views (split or overlay) for two panes; Split View puts each app's controls on its outer edge.
 - Content extends under bars; `backgroundExtensionEffect()` for imagery under sidebars and inspectors. Respect safe areas and the home indicator.
@@ -39,7 +39,7 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 
 ## Accessibility settings
 
-Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. On 27, Reduce Transparency or Increase Contrast may need to be off before the slider applies `[knowledge]`, not found on official pages: test all four states (slider fully clear, fully tinted, Reduce Transparency, Increase Contrast). Check `glassProminent` label contrast on warm accents (yellow, orange): weak on 26.
+Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. On 27, Reduce Transparency or Increase Contrast may need to be off before the slider applies `[knowledge]`, not found on official pages: test all four states (slider fully clear, fully tinted, Reduce Transparency, Increase Contrast). Check white labels on accent fills and accent-colored text: default Blue on white is 3.52:1, Orange 2.31:1 (computed, `design/ios.md` → Color). Previews use the increased-contrast value or a darker shade, noted in Build Notes.
 
 ## Motion
 
@@ -76,8 +76,8 @@ Layered icon from Icon Composer, rendered in Default, Dark, Clear and Tinted. Fo
 
 ## Implementation
 
-- **SwiftUI:** `glassEffect(_:in:)` (default `.regular` in a capsule; `.clear`, `.identity`, `.tint()`, `.interactive()`), `GlassEffectContainer(spacing:)` (glass can't sample glass: group neighbors), `glassEffectID`, `.tabBarMinimizeBehavior(.onScrollDown)`.
-- **UIKit:** `UIGlassEffect` / `UIGlassContainerEffect` in `UIVisualEffectView`, `cornerConfiguration`, `tabBarMinimizeBehavior`, `bottomAccessory`.
+- **SwiftUI:** `glassEffect(_:in:)` (default `.regular` in a capsule; `.clear`, `.identity`, `.tint()`, `.interactive()`), `GlassEffectContainer(spacing:)` (glass can't sample glass: group neighbors), `glassEffectID`, `.tabBarMinimizeBehavior(.onScrollDown)`, `.toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)`, `.tabViewBottomAccessory`.
+- **UIKit:** `UIGlassEffect` / `UIGlassContainerEffect` in `UIVisualEffectView`, `cornerConfiguration`, `tabBarMinimizeBehavior`, `UINavigationItem.navigationBarMinimization`, `bottomAccessory`.
 - **React Native / .NET MAUI:** native system bars get glass automatically; custom JS or XAML chrome doesn't.
 - **Flutter / Compose Multiplatform / web:** imitation only (`_shared/multi-target.md`).
 

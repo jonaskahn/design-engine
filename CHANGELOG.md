@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — sharper platform defaults
+
+Every platform file in `design/` was checked again on 2026-12-15 against first-party sources (Apple HIG Markdown pages, WinUI 3 source and the Windows docs repo, androidx Material 3 tokens, libadwaita, Breeze, Kirigami and Qt 6.12 source). Values that changed or were wrong are corrected, open items that the sources settle are closed, and what is still unconfirmed stays marked ◌.
+
+**Changed**
+- `design/ios.md`: iPhone Air, iPhone 17e and iPhone Duo inner screen sizes from Apple tech specs and App Store Connect; increased-contrast grays; computed contrast of every default accent on white (rule 22, only Indigo reaches 4.5:1); HIG rules for alerts, segmented controls, switches, sheets, font weights, 200% text and continuous corners; iOS 27 API renames for bar minimization, bottom accessories and toolbar priority.
+- `design/macos.md`: pointer targets 28 × 28 pt by default and 20 × 20 pt minimum (HIG Accessibility; 44 pt applies to touch); the nine increased-contrast colors; menu bar 24 pt, inspector 270 pt, sidebar share, Mac Catalyst 77% scale; menu order with Format; touch-input guidance from the 2026-10-28 HIG update.
+- `design/windows.md`: settled TeachingTip, CommandBar, Slider, NavigationView threshold (641), ContentDialog title, InfoBar title, Mica Alt fallback and Snap Layouts minimum width from WinUI source; added focus visual, 40 × 40 epx touch target, contrast-theme pairs, motion table, compact density, and ScrollBar, InfoBadge, AutoSuggestBox, date picker and TreeView rows.
+- `design/android.md`: 48 dp touch target confirmed; label styles, navigation indicator color, chip, snackbar, tooltip and menu padding from androidx tokens; easing and duration tokens as the fallback where springs cannot run; window size classes 600 / 840 / 1200 / 1600 wide and 480 / 900 tall. The `json metrics` block follows the table.
+- `design/gnome.md`: boxed-list rows, switch size, AdwClamp sizes and named stylesheet colors from libadwaita 1.10 source.
+- `design/kde.md`: Kirigami units and radii, Breeze metrics rows and the KDE dialog button order from source.
+- `design/qt.md`: Fusion, FluentWinUI3, Material and Basic radii and style selection per platform from Qt 6.12 source.
+- `apps/mobile/` and `apps/desktop/` profiles brought in step with the design files.
+
 ## 3.1.2 — script coverage and automated releases
 
 Installer and release scripts now have regression coverage. GitHub Actions tests changes and publishes a patch release after updates to main.

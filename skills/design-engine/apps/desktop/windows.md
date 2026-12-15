@@ -1,17 +1,17 @@
 # Windows — WinUI 3 / Windows App SDK / Fluent 2
 
-Verified as of: 2026-12-14. Current: Windows 11 26H2 (2026-09-29; 26H1 ships on new devices only). Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release; 2.7.2 latest stable at 2026-12-08; 2.0 serviced to 2027-04-29). WinUI 3 Gallery is the living reference.
-Sources: https://learn.microsoft.com/windows/apps/design/ · https://learn.microsoft.com/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 · https://fluent2.microsoft.design/ · https://github.com/microsoft/WinUI-Gallery
+Verified as of: 2026-12-15. Current: Windows 11 26H2 (build 26300, 2026-09-29; 26H1, build 28000, ships on new devices only). Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release; 2.7.2 latest stable at 2026-12-08; 2.0 serviced to 2027-04-29). WinUI 3 Gallery is the living reference.
+Sources: https://learn.microsoft.com/windows/apps/design/ · https://learn.microsoft.com/windows/apps/windows-app-sdk/release-channels · https://learn.microsoft.com/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 · https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information · https://learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs · https://learn.microsoft.com/windows/apps/design/motion/timing-and-easing · https://fluent2.microsoft.design/ · https://github.com/microsoft/WinUI-Gallery
 
 ## Default
 
 WinUI 3 controls, Mica window, theme resources only, Segoe UI Variable, standard title bar or the `TitleBar` control with `ExtendsContentIntoTitleBar`. Brand goes into the accent override (sparingly: the user's accent is the norm), iconography and content.
 
-Deviate for branded consumer apps that want a custom shell. Keep caption buttons, Snap Layouts, high contrast and keyboard behavior working.
+Deviate for branded consumer apps that want a custom shell. Keep caption buttons, Snap Layouts (min window width ≤ 500 epx), high contrast and keyboard behavior working.
 
 ## Recent changes
 
-Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button, custom content, caption buttons) and window min/max size. 2.1.3: only interactive TitleBar content is non-draggable (`IsDragRegion`, `RecomputeDragRegions()`). 2.x: XAML conditionals, modern storage pickers, popup and anchoring APIs (Microsoft.UI.Content), experimental CMake for C++, touchpad and mouse haptics, and **`SystemBackdropElement`**: Mica or Acrylic on selected regions inside a window.
+Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button, custom content, caption buttons; 48 high once it holds custom content) and window min/max size. 2.1.3: only interactive TitleBar content is non-draggable (`IsDragRegion`, `RecomputeDragRegions()`). 2.x: XAML conditionals, modern storage pickers, popup and anchoring APIs (Microsoft.UI.Content), experimental CMake for C++, touchpad and mouse haptics, and **`SystemBackdropElement`**: Mica or Acrylic on selected regions inside a window.
 
 ## Materials
 
@@ -26,7 +26,7 @@ Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button,
 Sizes, radii, type and frames: `design/windows.md`.
 
 - **Color:** theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`…) so Light, Dark, High Contrast and the user's accent work.
-- **Focus:** two-stroke focus visual (`FocusStrokeColorOuter` / `Inner`).
+- **Focus:** system two-stroke focus visual (`FocusStrokeColorOuter` 2 px, `Inner` 1 px, 3 px outside the control); keep `UseSystemFocusVisuals` on.
 
 ## Structure
 
@@ -36,7 +36,7 @@ NavigationView (left, top, or auto with compact or minimal on narrow windows) ·
 
 ## Accessibility settings
 
-Contrast themes, text scaling (`TextScaleFactor` 1 to 2.25; the title bar grows with it), transparency effects off, animation effects off, Narrator, keyboard and access keys, accent color.
+Contrast themes (only the `SystemColor*` pairs: WindowText on Window, Hotlight for links, GrayText for disabled only, HighlightText on Highlight, ButtonText on ButtonFace), text scaling (`TextScaleFactor` 1 to 2.25; the title bar grows with it), transparency effects off, animation effects off, Narrator, keyboard and access keys, accent color. Touch targets 7.5 mm, about 40 × 40 epx.
 
 ## Motion
 
@@ -55,7 +55,7 @@ Inherit `Frame` navigation (`NavigationThemeTransition` with page refresh by def
 | content arrival | `ProgressRing` → content |
 | gesture | manipulation + Composition springs |
 
-- Tune with `ControlFasterAnimationDuration` 83 ms · `ControlFastAnimationDuration` 167 ms · `ControlNormalAnimationDuration` 250 ms; enter on `cubic-bezier(0, 0, 0, 1)` (`ControlFastOutSlowInKeySpline`); exit on `cubic-bezier(1, 0, 1, 1)` `[knowledge]`. Theme transitions: `EntranceThemeTransition`, `RepositionThemeTransition`, `AddDeleteThemeTransition`, `ContentThemeTransition`.
+- Tune with `ControlFasterAnimationDuration` 83 ms · `ControlFastAnimationDuration` 167 ms · `ControlNormalAnimationDuration` 250 ms; enter on `cubic-bezier(0, 0, 0, 1)` (`ControlFastOutSlowInKeySpline`); exit on `cubic-bezier(1, 0, 1, 1)`; point to point on `cubic-bezier(0.55, 0.55, 0, 1)`; fades linear 83 ms. Purpose table: `design/windows.md` → Motion. Theme transitions: `EntranceThemeTransition`, `RepositionThemeTransition`, `AddDeleteThemeTransition`, `ContentThemeTransition`.
 - Fluent web content (Fluent UI React v9, Web Components): `durationUltraFast` … `durationUltraSlow` (50–500 ms), `curveDecelerateMax` `cubic-bezier(0.1, 0.9, 0.2, 1)`, `curveDecelerateMid` `(0, 0, 0, 1)`, `curveAccelerateMid` `(1, 0, 1, 1)`.
 - Switch: Settings › Accessibility › Visual effects › Animation effects (`UISettings.AnimationsEnabled`). XAML theme transitions honor it; custom Composition animations must check it.
 
@@ -84,7 +84,7 @@ Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** NavigationView selection and page header, BreadcrumbBar for hierarchy, app name in the title bar.
 - **Signifiers:** hover and pressed states from control templates; visible focus visuals.
-- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, CloseButton leading to trailing: affirmative first. `DefaultButton` on the primary only when safe; for a destructive confirmation, Close (Cancel) is default. `[knowledge]`, not re-checked 2026-12-14.
+- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, CloseButton leading to trailing: "do it" actions first, the required safe CloseButton last (Dialogs page). No default button unless set; `DefaultButton` gets the Accent style, Enter and initial focus. Set it on the primary only when safe; for a destructive confirmation, Close (Cancel) is default `[knowledge]`.
 - **Destructive:** a ContentDialog naming object and consequence, or the action with an InfoBar offering Undo.
 - **Undo:** Ctrl+Z for edits; an InfoBar with Undo for deletes.
 - **Settings apply model:** WinUI settings pages (SettingsCard rows) apply immediately. Classic OK, Cancel, Apply only where the app already uses them.

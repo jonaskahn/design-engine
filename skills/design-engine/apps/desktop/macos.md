@@ -1,7 +1,7 @@
 # macOS
 
-Verified as of: 2026-12-14. Current: macOS 27 Golden Gate (27.0 shipped 2026-09-14; latest 27.2.1, 2026-11-09; Apple Silicon only), Liquid Glass. macOS 26 Tahoe brought the material to the Mac.
-Sources: https://developer.apple.com/design/human-interface-guidelines/ · https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes.md · https://developer.apple.com/videos/play/wwdc2025/310/ · https://developer.apple.com/videos/play/wwdc2026/289/ · https://developer.apple.com/videos/play/wwdc2026/269/
+Verified as of: 2026-12-15. Current: macOS 27 Golden Gate (27.0 shipped 2026-09-14; latest 27.2.1, 2026-11-09; 27.3 in beta with release notes; Apple Silicon only *(press)*), Liquid Glass. macOS 26 Tahoe brought the material to the Mac.
+Sources: https://developer.apple.com/design/human-interface-guidelines/ · https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes.md · https://developer.apple.com/videos/play/wwdc2025/310/ · https://developer.apple.com/videos/play/wwdc2026/289/ · https://developer.apple.com/videos/play/wwdc2026/269/ · https://developer.apple.com/design/human-interface-guidelines/designing-for-macos.md · https://developer.apple.com/design/human-interface-guidelines/pointing-devices.md
 
 Facts marked *(press)* come from secondary reporting.
 
@@ -14,7 +14,8 @@ Deviate for immersive or creative tools that want a custom canvas shell. Keep th
 ## Recent changes
 
 - **Tahoe (26):** control sizes mini / small / medium / large / **extra large**; mini–medium keep rounded rectangles, large and extra large become capsules; controls slightly taller. `NSView.prefersCompactControlSizeMetrics` restores older density (inspectors, dense tools). `borderShape` overrides button shape; `tintProminence` / `NSTintProminence` set emphasis. Glass via `NSGlassEffectView` (`cornerRadius`, `tintColor`) and `NSGlassEffectContainerView`. Floating glass sidebars (26 only), edge-to-edge glass inspectors, transparent menu bar, window radius varies by style. A 26.1 Clear / Tinted option is unconfirmed.
-- **27:** a Liquid Glass slider lets people personalize glass, and standard glass follows it (location System Settings › Appearance is *(press)*). Uniform toolbar across the top; edge-to-edge sidebars again, content flowing behind them; colored (accent) sidebar icons; selected sidebar row in semibold. Interactive glass ("bounces when clicked") for controls and their containers only, tuned for the pointer. Inactive windows dim icons and text (`appearsActive`). The scroll edge effect under a free-floating window title resolves to hard edge. Concentric corners via `cornerConfiguration` / `.containerConcentric`. Menus hide symbol images by default except common items such as Settings, Share, Print (`NSMenuItem.preferredImageVisibility`, SwiftUI `labelStyle(.titleAndIcon)` keep one). `NSSegmentedControl` gains a `tabs` role; `NSToolbarItemGroup.role`. *(press)* All windows share one corner radius, less rounded than Tahoe; stronger active-window shadows. Never hard-code the radius. Touch-Mac reports are speculation: don't design for touch.
+- **27:** a Liquid Glass slider lets people personalize glass, and standard glass follows it (location System Settings › Appearance is *(press)*). Uniform toolbar across the top; edge-to-edge sidebars again, content flowing behind them; colored (accent) sidebar icons; selected sidebar row in semibold. Interactive glass ("bounces when clicked") for controls and their containers only, tuned for the pointer. Inactive windows dim icons and text (`appearsActive`). The scroll edge effect under a free-floating window title resolves to hard edge. Concentric corners via `cornerConfiguration` / `.containerConcentric`. Menus hide symbol images by default except common items such as Settings, Share, Print; apps linked on the 26 SDK keep non-symbol images (`NSMenuItem.preferredImageVisibility`, SwiftUI `labelStyle(.titleAndIcon)` keep one). `NSSegmentedControl` gains a `tabs` role; `NSToolbarItemGroup.role`. *(press)* All windows share one corner radius, less rounded than Tahoe; stronger active-window shadows. Never hard-code the radius.
+- **Touch input (HIG, 2026-10-28):** Macs with a touch display. Support the standard trackpad and touch-display gestures (double tap opens an item). Use larger tap targets and controls that expand on touch, while control size and density stay the same for keyboard and pointer. Touch is for brief, intentional actions, not sustained work. A control shown only on hover appears when people tap its area and hides again after a few seconds (sidebars and the tabbed-window close button are exceptions); keep the selection; put essential hidden controls in a context menu too. No touch support for static information such as tooltips. Apple gives no touch target number: 44 × 44 pt is the iOS touch default.
 
 ## Tokens
 
@@ -27,7 +28,7 @@ Sizes, radii, type and frames: `design/macos.md`.
 
 ## Structure
 
-Sidebar (source list) · content · optional inspector. Toolbar with unified title. Real menus (App, File, Edit, View, Window, Help): every command has a menu item and standard shortcut. Settings window (⌘,). Multiple windows and tabs. Document-based apps use `NSDocument` / `DocumentGroup`. Drag and drop, context menus, full keyboard navigation.
+Sidebar (source list) · content · optional inspector. Toolbar with unified title. Real menus (App, File, Edit, Format, View, app-specific menus, Window, Help; menu bar 24 pt): every command has a menu item and standard shortcut. Settings window (⌘,). Multiple windows and tabs. Document-based apps use `NSDocument` / `DocumentGroup`. Drag and drop, context menus, full keyboard navigation.
 
 ## Accessibility settings
 
@@ -70,8 +71,8 @@ Xcode Accessibility Inspector, XCUITest accessibility audit, snapshot tests at l
 Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** window title (under 15 characters, never the app name), sidebar selection, toolbar. Every command also lives in the menu bar.
-- **Signifiers:** pointer hover expected but never the only cue; visible keyboard focus.
-- **Dialog buttons:** default (Return) button trailing, Cancel just before it. A destructive button is never the default; it uses the destructive style.
+- **Signifiers:** pointer hover expected but never the only cue (touch displays reveal hover controls on tap); a tooltip on every symbol-only button and segment; visible keyboard focus. Targets 28 × 28 pt, minimum 20 × 20 (`design/macos.md` → rule 20).
+- **Dialog buttons:** default (Return) button trailing, Cancel just before it, titled "Cancel". A destructive button the person did not deliberately choose is never the default and uses the destructive style. A destructive action they chose (Empty Trash) keeps its confirming button as default, unstyled. An alert has up to three buttons.
 - **Destructive:** a sheet or alert naming the object, or an undoable action with a named Undo in the Edit menu.
 - **Undo:** Edit › Undo with ⌘Z for every reversible action, named ("Undo Delete Note"). Documents autosave.
 - **Settings apply model:** the Settings window applies instantly. No OK or Apply.

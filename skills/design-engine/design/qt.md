@@ -1,6 +1,6 @@
 # Qt — default look
 
-Verified as of 2026-12-14 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read on the qtdeclarative and qtbase 6.12 branches · next check 2027-03
+Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read on the qtdeclarative and qtbase 6.12 branches · next check 2027-03
 
 ## Sources
 - Qt Quick Controls styles: https://doc.qt.io/qt-6/qtquickcontrols-styles.html
@@ -14,6 +14,9 @@ Verified as of 2026-12-14 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 - Safe areas (6.9 blog): https://www.qt.io/blog/expanded-client-areas-and-safe-areas-in-qt-6.9
 - Qt on macOS 26: https://www.qt.io/blog/qt-on-macos-26-tahoe
 - Style source (qtdeclarative 6.12): https://raw.githubusercontent.com/qt/qtdeclarative/6.12/src/quickcontrols/
+- Style source (qtbase 6.12: windows11, platform fonts, dialog layouts): https://github.com/qt/qtbase/tree/6.12/src
+- KDE style choice (plasma-integration): https://github.com/KDE/plasma-integration
+- Apple typography (macOS default size): https://developer.apple.com/design/human-interface-guidelines/typography
 - Segoe Fluent Icons: https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-fluent-icons-font
 
 ## When this is the default
@@ -29,12 +32,12 @@ Verified as of 2026-12-14 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 4. Draw a FluentWinUI3 window on solid #F3F3F3 (light) or #202020 (dark), no Mica or Acrylic unless the app adds its own backdrop. Use the system accent; #005FB8 / #60CDFF is only the fallback.
 5. Qt Quick on macOS: the macOS style and a native menu bar. No Switch, TabBar or BusyIndicator there (they fall back to Fusion); use a CheckBox or a segmented ButtonGroup.
 6. Qt on macOS 26: label Liquid Glass surfaces as approximate; Qt's styles only partly support them.
-7. Qt Quick on Linux: Fusion on GNOME (buttons 24, radius 2, system palette); Kirigami with Breeze on KDE.
+7. Qt Quick on Linux: Fusion on GNOME (buttons 24, radius 2, square checkboxes, system palette); Kirigami with Breeze (`org.kde.desktop`) on KDE.
 8. Material style: always set `Material.accent` and `Material.primary` from the brand. Never ship the Pink accent and Indigo primary defaults.
 9. Material sizes: buttons 40 with full radius, list rows 48, toolbar 48, dialog radius 28. For desktop use the Dense variant: buttons 32, rows 40, dialog radius 16.
 10. Never draw Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS-style screen.
 11. Keep the OS window chrome. For content in the title area use `Qt.ExpandedClientAreaHint` and lay out by `SafeArea.margins`.
-12. Order dialog buttons with `DialogButtonBox.standardButtons` or `QDialogButtonBox`. Never hand-order them.
+12. Order dialog buttons with `DialogButtonBox.standardButtons` or `QDialogButtonBox`. Never hand-order them. On Linux with no theme layout Qt uses the KDE order (OK left of Cancel); the GNOME theme gives the GNOME order.
 13. Icons come from `QIcon::ThemeIcon` or `icon.name`, so previews show the target OS's set, at the style's size: 16 FluentWinUI3 and Fusion, 24 Material and Basic, 20 Universal.
 14. Brand theming goes through QPalette and the style's attached properties first, then StyleKit for one style across Widgets and Quick. Mark StyleKit as a tech preview.
 15. Honor `colorScheme`, `contrastPreference` and `motionPreference`. Previews show light, dark and high contrast.
@@ -52,11 +55,13 @@ Verified as of 2026-12-14 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 | macOS | macOS (drawn by native frameworks) | macOS |
 | iOS | iOS (image assets, an imitation) | n/a |
 | Android | Material | n/a |
-| Linux | Fusion | GNOME: Fusion, then windows. KDE: the style kdeglobals names (Breeze in practice ◌) |
+| Linux | Fusion | GNOME: Fusion, then windows. KDE: kdeglobals `widgetStyle` (default breeze), then breeze, oxygen, fusion, windows |
 | other | Basic | n/a |
 
 - Opt-in: FluentWinUI3 (6.8+, runs on all platforms, "not native"), Material, Universal, Fusion, Imagine, Basic. ✓
-- `import QtQuick.Controls.Native` (6.12) picks the best-suited style at compile time. ✓
+- `import QtQuick.Controls.Native` (6.12) picks the best-suited style at compile time: Windows on Windows, macOS on macOS, Fusion on Linux, Material on Android, iOS on iOS, else Basic ✓ native/CMakeLists.txt.
+- The Quick Windows style draws through its own copy of the XP visual-styles QStyle (uxtheme), or the plain Windows QStyle when themes are off; not windows11. Sizes come from uxtheme parts at run time, so there is no fixed px table ✓ qqc2qnativestyle.cpp, qquickwindowsxpstyle.cpp.
+- On KDE Plasma, Qt Quick apps get `org.kde.desktop` (QApplication; `org.kde.union` when `widgetStyle=union`) or `org.kde.breeze` (QGuiApplication) ✓ plasma-integration kdeplatformtheme.cpp.
 - Unsupported controls fall back: FluentWinUI3 and macOS to Fusion, iOS Tumbler to Basic. ✓
 
 **Type** (no named ramp in any style; headings are `Label` with a larger `font.pixelSize`; no line-height tokens)
@@ -65,7 +70,7 @@ Verified as of 2026-12-14 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 |---|---|---|---|
 | FluentWinUI3 | Segoe UI Variable when installed | body 14 px; ToolBar and ToolTip 12 px | ✓ qquickfluentwinui3theme.cpp |
 | Material Normal / Dense | Roboto, then Noto, then system | system 14/13 · Button, TabBar, ToolBar 14/13 Medium · ToolTip 14/10 Medium · ItemView 14/13 Medium · ListView, Menu, MenuBar, ComboBox, TextField, TextArea, SpinBox 16/13 · Dialog title 24/16 | ✓ qquickmaterialtheme.cpp |
-| Windows, macOS, Fusion, Basic | platform font from the platform theme | Segoe UI 9 pt on Windows, 13 pt system font on macOS | ◌ |
+| Windows, macOS, Fusion, Basic | platform font from the platform theme | Windows: message font, typically Segoe UI 9 pt (fixed: Courier New, same size); macOS: system UI font, 13 pt | ✓ qwindowsfontdatabasebase.cpp, qwindowstheme.cpp, qcoretextfontdatabase.mm, Apple HIG Typography |
 
 **Color** ✓ (QPalette, QStyleHints, style source)
 - `QPalette` roles: Window, WindowText, Base, AlternateBase, ToolTipBase, ToolTipText, PlaceholderText, Text, Button, ButtonText, BrightText, Light, Midlight, Dark, Mid, Shadow, Highlight, Accent (6.6, defaults to Highlight), HighlightedText, Link, LinkVisited.
@@ -76,9 +81,9 @@ Verified as of 2026-12-14 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 - macOS and iOS styles follow the system theme; iOS honors only the text palette roles.
 
 **Radius** ✓
-- FluentWinUI3: controls 4 (baked into 9-patch assets) · Dialog 8 · ToolTip 4 · Menu 8 ◌. Widgets windows11: top level (popups, menus) 8 · second level (hovered menu item) 4.
+- FluentWinUI3: controls 4 (baked into 9-patch assets) · Dialog 8 · Menu 8 (asset, high-contrast fallback 8) · Popup 4 · ToolTip 4 · MenuItem highlight 4 · CheckIndicator 4. Widgets windows11: top level (popups, menus) 8 · second level (push button, hovered menu item) 4.
 - Material `RoundedScale`: NotRounded 0 · ExtraSmall 4 · Small 8 · Medium 12 · Large 16 · ExtraLarge 28 · Full = height / 2. Button Full · Menu, Popup ExtraSmall · Drawer Large · Dialog ExtraLarge (Dense Large).
-- Fusion 2 · Basic square (Switch 16, slider handle circle) · Universal square (Switch 10) · iOS Button and TextField background 4.
+- Fusion 2 (CheckBox square, radio circle) · Basic square (Switch 16, slider handle circle) · Universal square (Switch 10) · iOS Button and TextField background 4.
 
 **Spacing:** no scale. Each control carries its own padding (tables below). Material uses multiples of 4 and 8. Layouts: RowLayout, ColumnLayout, GridLayout, FlexboxLayout (tech preview, 6.10). ✓
 
@@ -105,8 +110,8 @@ Sizes are implicit sizes in device-independent pixels. Height is the background'
 | TabBar / TabButton | bar 48; tab 40 | bar 4; tab 12 h · 10 v · spacing 8 | asset | 20 | - | ✓ Config `tabbar` |
 | ToolBar | 48 | 8 · spacing 2 | - | - | - | ✓ Config `toolbar` |
 | ItemDelegate (row) | 36 | 12 h · 8 v · spacing 12 | 4 asset | 16 | - | ✓ ItemDelegate.qml |
-| Menu / MenuItem | item area 30; width 200; item content + 3 + 3; MenuBarItem 30 | menu 5 · spacing 4; item 12 h · 3 v · spacing 6 | 8 ◌ | 16 | - | ✓ Menu.qml, MenuItem.qml, MenuBarItem.qml |
-| Popup | content | 16 | asset | - | - | ✓ Config `popup` |
+| Menu / MenuItem | item area 30; width 200; item content + 3 + 3; MenuBarItem 30 | menu 5 · spacing 4; item 12 h · 3 v · spacing 6 | menu 8, item highlight 4 | 16 | - | ✓ Menu.qml, MenuItem.qml, MenuBarItem.qml, popup-background asset |
+| Popup | content | 16 | 4 | - | - | ✓ Config `popup`, Popup.qml |
 | Dialog | content | 24 h · 12 t · 23 b | 8 | - | - | ✓ Dialog.qml |
 | DialogButtonBox | 81 (80 + 1 px top line) | 24 · spacing 8 | - | - | - | ✓ DialogButtonBox.qml |
 | ToolTip | 30 | 8 | 4 | - | - | ✓ ToolTip.qml |
@@ -121,7 +126,7 @@ Not in this style (Fusion fallback): Dial, Drawer, HeaderViews, SplitView, Stack
 | Button (`flat` = text) | 40 / 32, inset 6 v | text 24 / 12 h; icon 16 / 8 lead, 24 / 12 trail; flat 12 / 6; v 14 / 10; spacing 8 | Full | 24 | 48 / 44 | ✓ Button.qml |
 | RoundButton | 40 / 32, inset 6 | 12 | Full | 24 | 48 / 44 | ✓ RoundButton.qml |
 | ToolButton / TabButton | 48 / 44 | tool 6; tab 12 · spacing 6 | - | 24 | 48 / 44 | ✓ ToolButton.qml, TabButton.qml |
-| TextField | 56 / 44 | 16 / 12 h · 8 / 4 v | look up | - | - | ✓ TextField.qml |
+| TextField | 56 / 44 | 16 / 12 h · 8 / 4 v | 4; default Outlined (border 1, 2 focused); Filled rounds the top corners only | - | - | ✓ TextField.qml, qquickmaterialtextcontainer.cpp |
 | CheckBox / RadioButton | box 18 / indicator 20 | 8 · v 15 / 14 · spacing 8 | 2 / circle | - | - | ✓ CheckIndicator.qml, RadioIndicator.qml |
 | Switch | track 52×32 / 40×22; handle 16 off, 24 on, 28 max (Dense 10 / 16 / 18) | 8 · spacing 8 | Full | 16 | - | ✓ Switch.qml |
 | Slider | 48; handle 22 | 6 | full | - | - | ✓ Slider.qml |
@@ -138,8 +143,8 @@ Not in this style (Fusion fallback): Dial, Drawer, HeaderViews, SplitView, Stack
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
 | Button | 24, min width 80 | 4 · spacing 6 | 2 | 16 | - | ✓ ButtonPanel.qml |
-| TextField | content | 4 | 2 ◌ | - | - | ✓ TextField.qml |
-| CheckBox / RadioButton | indicator 14 | 6 · spacing 6 | 2 ◌ / circle | - | - | ✓ CheckIndicator.qml |
+| TextField | content | 4 | 2 | - | - | ✓ TextField.qml, TextFieldBackground.qml |
+| CheckBox / RadioButton | indicator 14 | 6 · spacing 6 | 0 (square) / circle | - | - | ✓ CheckIndicator.qml, RadioIndicator.qml |
 | Switch | 16; handle 20×16 | 6 · spacing 6 | 2 | - | - | ✓ SwitchIndicator.qml |
 | ItemDelegate / MenuItem | 20; Menu width 200 | 6 · spacing 6; Menu 1 | - | 16 | - | ✓ ItemDelegate.qml, Menu.qml |
 | TabButton | 21 | 4 h · 2 v | - | 16 | - | ✓ TabButton.qml |
@@ -164,7 +169,7 @@ Not in this style (Fusion fallback): Dial, Drawer, HeaderViews, SplitView, Stack
 
 | part | windows11 | macOS | status |
 |---|---|---|---|
-| Push button | content + 6 h margin each side; radius 4 ◌ | regular 20 · small 17 · mini 16 | ✓ |
+| Push button | content + 6 h margin each side; radius 4 (rect inset 1.5); default button: accent 1 px border on the normal fill | regular 20 · small 17 · mini 16 | ✓ |
 | Check / radio | 16×16; label spacing 8 | radio 18 · small 15 · mini 11 | ✓ |
 | Line edit | content + 4 v; radius 4 | bezel radius 4.0 (Liquid Glass) | ✓ |
 | Slider handle | 16 circle | 22 · small 15 · mini 12 | ✓ |
@@ -199,11 +204,7 @@ Qt Quick Controls has no NavigationView, sidebar or nav rail; build the OS patte
 - Input: SearchField (6.10), DoubleSpinBox (6.11). Dialogs: Dialog with DialogButtonBox `standardButtons`, or QDialogButtonBox.
 
 ## Open items
-- ◌ FluentWinUI3 Menu radius 8 (baked into the asset). Fusion TextField and CheckBox radius 2. windows11 push-button radius 4.
-- ◌ Platform fonts: Segoe UI 9 pt on Windows, 13 pt on macOS.
-- ◌ The Quick Windows style draws through the Widgets QStyle; its metrics were not read.
+- Rendered px of the Quick Windows style: taken from uxtheme at run time; measure on Windows 10 and 11.
 - ◌ Material and iOS styles look pre-Expressive and pre-Liquid-Glass; no Qt statement says they will change.
-- Open: Material TextField container radius.
 - Open: real macOS 26 heights of Qt-drawn controls.
-- Open: whether `QtQuick.Controls.Native` picks Windows or FluentWinUI3 on Windows (Windows is the documented default).
 - Open: Qt 6.13 schedule and any style roadmap.

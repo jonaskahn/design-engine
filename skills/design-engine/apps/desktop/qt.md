@@ -33,7 +33,7 @@ Deviate through QPalette and the style's attached properties, then StyleKit, so 
 | GNOME | **Fusion**, system palette | Fusion |
 | KDE | **Kirigami** with `org.kde.desktop` (Breeze); load `kde.md` | the style kdeglobals names (Breeze) |
 
-- Whether `Native` picks Windows or FluentWinUI3 on Windows is not documented: check before relying on it. The documented default is Windows.
+- `Native` picks the Windows style on Windows (Fusion on Linux, macOS on macOS, Material on Android, iOS on iOS), never FluentWinUI3. Values: `design/qt.md`.
 - Mark FluentWinUI3, Material and iOS as imitation in Build Notes; the Windows and macOS styles draw controls natively, but Qt's structure (no NavigationView, no native sidebar, no glass) is still imitation.
 
 ## Widgets or Quick

@@ -13,7 +13,7 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 
 ## Tokens
 
-- **Units** (`Kirigami.Units`, scale with the font): gridUnit, small/medium/largeSpacing, `cornerRadius` (KF 6.2+), `iconSizes`, durations. Never hard-code pixels or milliseconds. Values: `design/kde.md`.
+- **Units** (`Kirigami.Units`; on Plasma sizes stay fixed and only durations follow the animation-speed setting): gridUnit, small/medium/largeSpacing, `cornerRadius` (KF 6.2+), `iconSizes`, durations. Never hard-code pixels or milliseconds. Values: `design/kde.md`.
 - **Color roles** (`Kirigami.Theme`): backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive/neutral/negative text and background; color sets View, Window, Button, Selection, Tooltip, Complementary, Header. Breeze Light and Dark values: `design/kde.md`.
 - **Type:** the system font through QQC2 `Label` and `Kirigami.Heading`, never raw `Text{}`.
 
@@ -23,7 +23,7 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 
 ## Accessibility settings
 
-The user's color scheme (high-contrast schemes included), font size, animation speed (Units durations follow it), Orca, keyboard navigation and shortcuts.
+The user's color scheme (Breeze ships none for high contrast; a user can install one), font size, animation speed (Units durations follow it), Orca, keyboard navigation and shortcuts.
 
 ## Motion
 
@@ -57,7 +57,7 @@ Breeze through theme icon names (`Kirigami.Icon`). Follow the user's icon theme.
 
 ## Verification tools
 
-Accerciser (AT-SPI), Orca, GammaRay for QtQuick, screenshots across Breeze Light / Breeze Dark / a high-contrast scheme × font size × narrow/wide.
+Accerciser (AT-SPI), Orca, GammaRay for QtQuick, screenshots across Breeze Light / Breeze Dark / Breeze Classic, plus any high-contrast scheme the user installs × font size × narrow/wide.
 
 ## UX conventions
 
