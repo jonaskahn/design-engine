@@ -93,7 +93,7 @@ After the page review (`quality/gate.md` → Review), in parallel when possible.
 
 - Fix P0 and P1 at the source layer first (`core/build.md` → Screen is the truth).
 - Re-probe only affected units (`run.mjs --units <ids>`).
-- **Round 2 runs in verify mode** (`quality/review/prompts/component-verify.md`): same packet plus the unit's own open findings; closed or open for each, new P0 only.
+- **Round 2 runs in verify mode:** `quality/review/prompts/component-verify.md`.
 - **Two loops per unit,** then `quality/gate.md` → Fix loop. `review` mode: a report, no loop.
 
 ## Record
