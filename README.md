@@ -167,30 +167,24 @@ With no browser it renders nothing, exits 3, and says **Not checked on screen** 
 
 ```text
 skills/design-engine/
-├── SKILL.md                 # entry point
-├── kernel/                  # routing, rules, questions, existing-design detection
-├── modes/                   # sketch, tune, mirror, continue, reshape, review
-├── design/                  # default native looks: iOS, Android, macOS, Windows, GNOME, KDE, Qt
-├── _shared/                 # loaded on demand
-│   ├── craft/               # UX, copy, forms, comfort, components, anti-slop
-│   ├── direction/           # briefs, creativity, palettes, trends, intake
-│   ├── library/             # pilot, write, sync, user store
-│   ├── quality/             # gates, reviews, verification
-│   ├── markets/             # regional starter notes
-│   ├── references/          # design languages and brands
-│   ├── variants/            # event, donation, booking, onboarding, community
-│   └── motion.md · icons.md · multi-target.md · handoff.md
-├── apps/
-│   ├── web/                 # marketing, personal, app, commerce, content, AI chat; responsive device set
-│   ├── mobile/              # iOS, Android, device frames
-│   ├── desktop/             # macOS, Windows, GNOME, KDE, Qt
-│   ├── email/
-│   └── _template/           # new app-type contract
+├── SKILL.md                 # entry point: routes and per-stage load batches
+├── core/                    # rules, questions + existing-design detection, research
+├── modes/                   # sketch, tune, mirror, reshape, review
+├── platforms/               # one file per OS + .tokens.json; web and email default looks
+├── apps/                    # app kinds: web, mobile, desktop, email; tells, placeholders
+├── craft/                   # UX, copy, forms, comfort, components, motion, icons, anti-slop
+├── direction/               # briefs, creativity, palettes, trends, intake
+├── references/              # design languages and brands (tiered entries + tokens)
+├── markets/                 # regional starter notes
+├── variants/                # event, donation, booking, onboarding, community
+├── quality/                 # gate, verify, page and per-component review
+├── library/                 # pilot, write, sync, user store, handoff
 ├── templates/               # DESIGN.md, library files, probe spec, component sheet
 └── scripts/                 # source scanner, rendered measurements, probe kit (probe/), sheet-check
+docs/                        # style guide, sources, adding an app type
 evals/                       # release cases and scanner fixtures
 ```
 
-Each file in `design/` holds the verified sizes, frames, icons, and native parts for one platform, with its sources and the date it was checked. When a project sets no look, the skill asks whether to use the native default, follow a reference, or describe a custom look, and saves the answer as `look` in `DESIGN.md`.
+Each file in `platforms/` holds the verified sizes, frames, icons, and native parts for one platform (values also in its `.tokens.json`), with its sources and the date it was checked. When a project sets no look, the skill asks whether to use the native default, follow a reference, or describe a custom look, and saves the answer as `look` in `DESIGN.md`.
 
 [Release checks](evals/README.md) · [Changelog](CHANGELOG.md) · [GPL-3.0 license](LICENSE)
