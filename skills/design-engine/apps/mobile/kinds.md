@@ -7,7 +7,7 @@ How a kind works: `apps/web/kinds.md` → How a kind works. Base: `platforms/ios
 ## Messaging
 
 - **Ask:** One-to-one, groups, channels or all three? Which media (voice notes, photos, files, calls)? Is it end-to-end encrypted? Does it live alone or inside another product?
-- **Look up:** the platform pages on notifications, share sheets and keyboard handling; 3–5 messaging apps people use in the market (`markets/index.md` → What a market changes).
+- **Look up:** the platform pages on notifications, share sheets and keyboard handling; 3–5 messaging apps people use in the market (`markets/details.md` → What a market changes).
 - **Watch for:** sending, sent and failed states that don't rely on color (`UX-F2`) · reading position kept while new messages arrive (`craft/motion.md` → Eye comfort) · drafts kept (`UX-H8`) · block and report within reach.
 - **Borrow:** the community-social variant; ai-chat for the conversation view.
 

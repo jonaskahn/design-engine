@@ -1,6 +1,6 @@
 # Vietnam · vi-VN
 
-Verified as of: 2026-12-13 · Starter note (`markets/index.md` → Notes). All source links checked on this date. Refresh after ~3 months; check behavior against the actual audience before using it.
+Verified as of: 2026-12-13 · Starter note (`markets/details.md` → Notes). All source links checked on this date. Refresh after ~3 months; check behavior against the actual audience before using it.
 
 ## Script and type
 - Vietnamese uses Latin script, LTR. Stacked marks need room above and below: test `Nguyễn`, `Ắ`, `Ộ`, `Ỹ` in headings, fields and multiline buttons. Increase line height until accents clear both adjacent lines and clipping bounds. Ship the Vietnamese subset, not Latin alone. [Vietnamese Typography](https://vietnamesetypography.com/design-challenges/) · [Be Vietnam Pro](https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/METADATA.pb) · [Noto Sans](https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/METADATA.pb)
@@ -22,7 +22,7 @@ Verified as of: 2026-12-13 · Starter note (`markets/index.md` → Notes). All s
 - From 1 January 2026, use the [Personal Data Protection Law 91/2025/QH15](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/91-2025-qh15.pdf) and [Decree 356/2025/NĐ-CP](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/356-nd.signed.pdf), which replaced Decree 13/2023/NĐ-CP. Check applicable notice, consent and withdrawal requirements before designing data collection. [DLA Piper overview](https://www.dlapiperdataprotection.com/index.html?t=law&c=VN)
 
 ## Costume to avoid
-Don’t use flags, conical hats or lotus motifs as shortcuts for the market (`markets/index.md` → Costume).
+Don’t use flags, conical hats or lotus motifs as shortcuts for the market (`markets/details.md` → Costume).
 
 ## Observe
 Compare a delivery checkout, courier tracker and wallet handoff in the target category, not just the providers’ home pages.

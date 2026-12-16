@@ -1,6 +1,6 @@
 # Germany · de-DE
 
-Verified as of: 2026-12-12 · Starter note (`markets/index.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`markets/details.md` → Notes). Refresh when older than ~3 months and web tools are available.
 Sources: https://www.gesetze-im-internet.de/ddg/__5.html · https://www.taylorwessing.com/en/insights-and-events/insights/2026/06/the-eaa-and-bfsg-recap-and-update · https://www.levelaccess.com/blog/eaa-compliance-in-2026-how-enforcement-has-evolved-and-what-to-expect-next/
 
 ## Script and type
@@ -31,7 +31,7 @@ Sources: https://www.gesetze-im-internet.de/ddg/__5.html · https://www.taylorwe
 - The final order button names the payment duty unambiguously, for example "zahlungspflichtig bestellen". Prices shown to consumers include VAT.
 
 ## Costume to avoid
-Black-red-gold stripes, Fraktur or faux-Gothic type, beer-hall and Oktoberfest imagery as decoration (`markets/index.md` → Costume).
+Black-red-gold stripes, Fraktur or faux-Gothic type, beer-hall and Oktoberfest imagery as decoration (`markets/details.md` → Costume).
 
 ## Observe
 Shipped products in the same category, for example: a large retailer, a neobank, a public-transport app, a news site, and a government service.

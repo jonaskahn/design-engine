@@ -1,6 +1,6 @@
 # South Korea · ko-KR
 
-Verified as of: 2026-12-12 · Starter note (`markets/index.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`markets/details.md` → Notes). Refresh when older than ~3 months and web tools are available.
 Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republic-of-korea · https://www.deque.com/accessibility-compliance/apac/south-korea/
 
 ## Script and type
@@ -30,7 +30,7 @@ Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republi
 - Korean Web Content Accessibility Guidelines (KWCAG, based on WCAG) under the Act on the Prohibition of Discrimination against Persons with Disabilities; personal data under PIPA. Design to WCAG 2.2 AA, which covers it.
 
 ## Costume to avoid
-Taegeuk symbols, dancheong patterns, hanbok illustrations, and brush-style hangul as decoration (`markets/index.md` → Costume).
+Taegeuk symbols, dancheong patterns, hanbok illustrations, and brush-style hangul as decoration (`markets/details.md` → Costume).
 
 ## Observe
 Shipped products in the same category, for example: a portal, a messenger, a fintech app, a delivery app, and a commerce app.

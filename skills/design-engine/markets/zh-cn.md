@@ -1,6 +1,6 @@
 # China (mainland) · zh-CN
 
-Verified as of: 2026-12-12 · Starter note (`markets/index.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`markets/details.md` → Notes). Refresh when older than ~3 months and web tools are available.
 Sources: https://www.w3.org/TR/clreq/ · https://www.thoughtworks.com/en-us/insights/blog/why-do-chinese-websites-and-apps-look-so-busy · https://mfg.fhstp.ac.at/?p=11747 · https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan
 
 ## Script and type
@@ -8,7 +8,7 @@ Sources: https://www.w3.org/TR/clreq/ · https://www.thoughtworks.com/en-us/insi
 - Body line height: `SCRIPT.zh-cn` in the scanner tables. No true italics: emphasis is weight or color. Full-width punctuation; follow `clreq` for spacing between Chinese and Latin text.
 
 ## Density and layout
-- Super apps and commerce (marketplaces, delivery, travel) bundle many services and entry points per screen, with saturated color and many calls to action. Users read it as efficient, not cluttered. Busy layouts are also partly commercial competition, not only taste.
+- Super apps and commerce (marketplaces, delivery, travel) bundle many services and entry points per screen, with saturated color and many calls to action. Users read it as efficient, not cluttered. Busy layouts are also partly commercial competition, not only taste. Many calls to action lift `UX-S1` only as a reason in the brief (`markets/index.md` → Precedence).
 - Many large apps ship an elder-friendly mode (larger text, fewer entry points, simpler flows). Consider one when the audience includes older users.
 - Mini programs inside WeChat, Alipay, or Douyin follow their host's own design rules and components.
 
@@ -31,7 +31,7 @@ Sources: https://www.w3.org/TR/clreq/ · https://www.thoughtworks.com/en-us/insi
 - Personal Information Protection Law (PIPL): explicit, separate consent for sensitive data. National web accessibility standard GB/T 37668; design to WCAG 2.2 AA, which covers it.
 
 ## Costume to avoid
-Dragons, lanterns, pagodas, cloud motifs, red-and-gold "festival" skins, and faux brush type as decoration (`markets/index.md` → Costume). Seasonal festival skins are a real local practice: use one only when the user asks, for that season.
+Dragons, lanterns, pagodas, cloud motifs, red-and-gold "festival" skins, and faux brush type as decoration (`markets/details.md` → Costume). Seasonal festival skins are a real local practice: use one only when the user asks, for that season.
 
 ## Observe
 Shipped products in the same category, for example: a large marketplace, a delivery super app, a short-video app, a bank's app, and a mini program.

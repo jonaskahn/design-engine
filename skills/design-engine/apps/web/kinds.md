@@ -24,7 +24,7 @@ A kind adds open points to the routed surface or app file. It never picks a layo
 
 - **Ask:** Which service, and who uses it (citizens, businesses, staff)? Can it be done in one sitting, or does it need saving and returning? What proof or documents does it ask for? Is there an offline or assisted route?
 - **Look up:** the country's own service design system or standard first (for the UK, the GOV.UK patterns above); the legal accessibility floor of the market; 2–3 live services of the same kind.
-- **Watch for:** the market's legal floor (`markets/index.md` → What a market changes) · one thing per page versus long forms: an open question, decided by the service, not by taste · plain words, errors that say what and how (`UX-H5`) · never lose work (`UX-H8`) · no time limit without a way to extend.
+- **Watch for:** the market's legal floor (`markets/details.md` → What a market changes) · one thing per page versus long forms: an open question, decided by the service, not by taste · plain words, errors that say what and how (`UX-H5`) · never lose work (`UX-H8`) · no time limit without a way to extend.
 - **Borrow:** application, with `craft/forms.md`.
 
 ## Local business

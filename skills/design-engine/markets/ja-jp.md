@@ -1,6 +1,6 @@
 # Japan · ja-JP
 
-Verified as of: 2026-12-12 · Starter note (`markets/index.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`markets/details.md` → Notes). Refresh when older than ~3 months and web tools are available.
 Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan · https://www.boia.org/blog/japans-digital-accessibility-laws-an-overview · https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan · https://global.fujitsu/en-benelux/local/blog/2025/when-clutter-got-purpose-understanding-the-role-of-cultural-context-in-ux-ui
 
 ## Script and type
@@ -36,7 +36,7 @@ Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan �
 - E-commerce shows a disclosure page under the Act on Specified Commercial Transactions (特定商取引法に基づく表記). Personal data under APPI.
 
 ## Costume to avoid
-Cherry blossoms, torii, waves in the ukiyo-e style, red hanko seals, faux brush type, and "zen" stones as decoration (`markets/index.md` → Costume).
+Cherry blossoms, torii, waves in the ukiyo-e style, red hanko seals, faux brush type, and "zen" stones as decoration (`markets/details.md` → Costume).
 
 ## Observe
 Shipped products in the same category, for example: a major marketplace, a flea-market app, a news app, a transit app, and a bank's app.

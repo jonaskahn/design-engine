@@ -1,6 +1,6 @@
 # United Kingdom · en-GB
 
-Verified as of: 2026-12-12 · Starter note (`markets/index.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`markets/details.md` → Notes). Refresh when older than ~3 months and web tools are available.
 Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps · https://www.taylorwessing.com/fr/interface/2025/predictions-2026/2026-bridging-the-accessibility-gap-through-new-laws-and-old
 
 ## Script and type
@@ -30,7 +30,7 @@ Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/ac
 - Mandatory fees shown only at the end of checkout (drip pricing) are unlawful for consumers: show the full price early (`UX-F3`).
 
 ## Costume to avoid
-Union Jack overlays, red phone boxes, double-decker buses, Big Ben, and "Keep Calm" pastiche as decoration (`markets/index.md` → Costume).
+Union Jack overlays, red phone boxes, double-decker buses, Big Ben, and "Keep Calm" pastiche as decoration (`markets/details.md` → Costume).
 
 ## Observe
 Shipped products in the same category, for example: a GOV.UK service, a high-street bank, a challenger bank, a grocery retailer, and a rail app.

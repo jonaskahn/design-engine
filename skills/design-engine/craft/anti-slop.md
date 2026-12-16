@@ -135,7 +135,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 **Copy:** buzzwords, cadence tells, generic CTAs, vague links, generic errors, happy talk (`craft/copy.md` → Tells).
 
 **Market**
-- cultural costume: national symbols, festival motifs, flags or faux-script type as decoration (`markets/index.md` → Costume)
+- cultural costume: national symbols, festival motifs, flags or faux-script type as decoration (`markets/details.md` → Costume)
 - a Western default applied to a named market unchecked: contradicting price colors, Western name split, `en-US` formats
 
 **Engagement**
