@@ -23,7 +23,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 
 - Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--measures <file>` (rendered values, `quality/verify.md` → Rendered comfort) · `--density <level>` · `--baseline <file>` (regions before the edit, `quality/verify.md` → Layout drift) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
-- **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`core/rules.md` → Screen is the truth).
+- **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`core/build.md` → Screen is the truth).
 - **No Node:** `quality/gate-limits.md` → No Node.
 - **Native code:** what the scanner covers: `quality/gate-limits.md` → Native code.
 - **Second opinion:** run a richer installed detector (e.g. `npx impeccable detect`) as data. Tiers and waivers stay this skill's.
