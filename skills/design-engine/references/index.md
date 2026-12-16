@@ -1,11 +1,16 @@
 # References
 
-Reference design languages that ground a direction when nothing is locked. Each row points to `brands/<slug>.md` (condensed tokens). Load only rows whose app types match the route.
+Design languages that ground a direction when nothing is locked. Pick from the Index table alone. Open `brands/<slug>.md` only for offered or locked entries.
+
+- Choose
+- Index
+- Entry format
+- Lock-in
 
 ## Choose
 
 - In a new design, references ride inside the bundles (`direction/direction.md`): each bundle carries one reference, the platform system, or custom. Offer them standalone only when the reference is the only open slot, or the user asks.
-- Offer 2–3 whose app types match the route and suit the subject's world. None may carry a stub's rejected default as its signature move. One reason each, tied to audience or content. One **Recommended**. One of them a contrast from a different register. Never only dark minimal tech brands.
+- Offer 2–3 whose targets match the route and suit the subject's world. None may carry a stub's rejected default as its signature move. One reason each, tied to audience or content. One **Recommended**. One of them a contrast from another register. Never only `dark-tech` entries.
 - No row matches the route (email is the usual case): say so, offer 2–3 whose register suits the surface, mark one **Recommended**.
 - Native targets: the platform system is always one of the offers. It is **Recommended** with `settings.look: native`; with `reference` or `custom`, the bundle carrying the user's look is (`direction/direction.md` → Native targets). The others cover only the brand layer (`platforms/multi-target.md`).
 - **Lessons, not looks.** Offer each as the lesson it teaches ("Carbon: density and grid discipline", "Aesop: restraint and literary pacing"). Its signature moves belong to that brand. Some are tells on anyone else: Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay. A new product borrows the principle; the plan check runs on the result.
@@ -15,57 +20,76 @@ Reference design languages that ground a direction when nothing is locked. Each 
 
 ## Index
 
-App types: web surfaces (`application`, `marketing`, `personal`, `commerce`, `content`, `ai-chat`), `mobile`, `desktop`, `email`.
+Kind: `brand` (a company's look), `system` (a published design system), `style` (a themed look), `platform` (native default). Register: `quiet`, `dark-tech`, `warm`, `vivid`, `lux`, `dense`, `novelty`. Radius in px. Verified: the date values were checked against the owner's source, or `never`; `json` marks a tier-2 tokens file.
 
-| slug | name | character | app types |
-|---|---|---|---|
-| `ibm-carbon` | IBM Carbon | enterprise-serious, information-dense | application, content, ai-chat |
-| `atlassian` | Atlassian | productive, confident work-tool UI | application, ai-chat, commerce |
-| `github-primer` | GitHub Primer | technical, utilitarian, code-first | application, content, ai-chat |
-| `shopify-polaris` | Shopify Polaris | calm commerce, merchant-friendly | application, commerce, marketing |
-| `microsoft-fluent-2` | Microsoft Fluent 2 | professional enterprise, approachable | desktop (Windows), application, ai-chat, marketing |
-| `material-3` | Material 3 Expressive | tonal, springy, accessible by construction | mobile (Android), application, commerce |
-| `adobe-spectrum-2` | Adobe Spectrum 2 | dense creative-tool precision | application, content, ai-chat |
-| `linear` | Linear | precise, fast, low-chrome | application, ai-chat |
-| `airtable` | Airtable | friendly colorful productivity | application, commerce, marketing |
-| `notion` | Notion | quiet, document-first, warm | content, personal, marketing |
-| `aws-cloudscape` | AWS Cloudscape | console-grade density, density toggle | application |
-| `sap-horizon` | SAP Fiori Horizon | bold-friendly enterprise, object pages | application |
-| `twilio-paste` | Twilio Paste | token-only, two-weight developer UI | application, content |
-| `supabase` | Supabase | dark-native dev platform, border-step depth | application, marketing, content |
-| `apple` | Apple HIG (Liquid Glass) | restrained, physical, content-forward | mobile (iOS), desktop (macOS), marketing, personal |
-| `stripe` | Stripe | precise fintech polish | marketing, application, commerce |
-| `vercel-geist` | Vercel Geist | precise monochrome engineering | application, content, marketing |
-| `arc-dia` | Arc / Dia | playful personal browser UI | marketing, personal, mobile |
-| `figma` | Figma | confident creative-tool energy | application, marketing, content |
-| `raycast` | Raycast | fast dark developer tooling | application, ai-chat, desktop |
-| `airbnb` | Airbnb | warm human photographic | commerce, marketing, mobile |
-| `spotify-encore` | Spotify (Encore) | energetic audio-first | marketing, mobile, commerce |
-| `uber-base` | Uber Base | monochrome wayfinding, product-as-hero | marketing, application, mobile |
-| `google-expressive` | Google Sans Flex + M3 Expressive | rounded, springy, expressive type | marketing, mobile |
-| `duolingo` | Duolingo | gamified, character-led, loud | marketing, mobile |
-| `mailchimp` | Mailchimp | playful off-kilter small business | marketing, email |
-| `klarna` | Klarna | pink soft consumer fintech | marketing, commerce, mobile |
-| `anthropic` | Anthropic / Claude | warm paper research lab; wave-2 slop source | marketing, content (Anthropic-adjacent briefs only) |
-| `ikea-skapa` | IKEA Skapa | democratic retail, price as hero | commerce, marketing |
-| `pinterest-gestalt` | Pinterest Gestalt | image-first discovery, masonry | commerce, mobile |
-| `aesop` | Aesop | quiet-luxury apothecary, literary | commerce, marketing |
-| `bmw` | BMW | premium precision engineering | marketing, commerce, mobile |
-| `porsche-design-system` | Porsche Design System | engineered luxury | marketing, application, commerce |
-| `nothing` | Nothing | stark industrial monochrome | marketing, mobile |
-| `teenage-engineering` | Teenage Engineering | playful industrial | marketing, personal, mobile |
-| `braun` | Braun (Rams) | "less, but better" restraint | personal, marketing, commerce |
-| `polestar` | Polestar | one-weight Scandinavian automotive | marketing, commerce |
-| `gov-uk` | GOV.UK Design System | clear, plain, inclusive | application, content |
-| `the-verge` | The Verge | loud confident editorial | content, marketing, personal |
-| `wise` | Wise | bright plainspoken fintech | marketing, application, commerce |
-| `ft-origami` | Financial Times Origami | salmon-paper financial authority | content |
-| `guardian-source` | The Guardian Source | explicit editorial grid, slab serif | content |
-| `nyt` | The New York Times | serif editorial baseline | content, personal |
-| `adwaita` | GNOME Adwaita | plain, adaptive, header-bar | desktop (GNOME) |
-| `breeze` | KDE Breeze / Kirigami | configurable, convergent | desktop (KDE) |
+| slug | lesson | kind | targets | register | theme | radius | poor fit | verified |
+|---|---|---|---|---|---|---|---|---|
+| `ibm-carbon` | density and grid discipline | system | application, content, ai-chat | dense | both | 2 | marketing, personal | never |
+| `atlassian` | confident work-tool clarity | system | application, ai-chat, commerce | dense | both | 3–6 | luxury, editorial | never |
+| `github-primer` | content-first utilitarian records | system | application, content, ai-chat | dense | both | 3–6 | emotive marketing, hospitality | never |
+| `shopify-polaris` | calm dense merchant admin | system | application, commerce, marketing | quiet | both | 8–12 | developer docs, editorial | never |
+| `microsoft-fluent-2` | approachable enterprise on Windows | platform | desktop, application, ai-chat, marketing | quiet | both | 4–8 | boutique, editorial | never |
+| `material-3` | tonal roles, springy shape | platform | mobile, application, commerce | vivid | both | 0–28 | editorial, luxury | never |
+| `adobe-spectrum-2` | creative-tool precision | system | application, content, ai-chat | dense | both | 2–4 | emotive marketing, hospitality | never |
+| `linear` | speed through low chrome | brand | application, ai-chat | dark-tech | both | 4–8 | public sector, retail | never |
+| `airtable` | legible records, friendly colour | brand | application, commerce, marketing | vivid | light | 3–8 | developer docs, luxury | never |
+| `notion` | text is the interface | brand | content, personal, marketing | warm | both | 3–8 | dense dashboards, gaming | never |
+| `aws-cloudscape` | console density with a toggle | system | application | dense | both | tokens | consumer marketing, lifestyle | never |
+| `sap-horizon` | object pages for enterprise | system | application | dense | both | 4 | startup marketing, portfolios | never |
+| `twilio-paste` | token-only developer UI | system | application, content | quiet | both | 4–8 | expressive marketing, luxury | never |
+| `supabase` | depth from border steps | brand | application, marketing, content | dark-tech | both | 6 | consumer lifestyle, editorial | never |
+| `apple` | deference to content | platform | mobile, desktop, marketing, personal | quiet | both | system | dense web tools, playful social | never |
+| `stripe` | precise fintech polish | brand | marketing, application, commerce | quiet | light | 6–8 | playful consumer, government | never |
+| `vercel-geist` | monochrome engineering legibility | brand | application, content, marketing | quiet | both | 6–12 | playful consumer, hospitality | never |
+| `arc-dia` | personal, themeable browser chrome | brand | marketing, personal, mobile | vivid | both | 8–16 | enterprise admin, government | never |
+| `figma` | colour lives in content | brand | application, marketing, content | vivid | both | 3–6 | government, quiet luxury | never |
+| `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–10 | consumer retail, government | never |
+| `airbnb` | photography as interface | brand | commerce, marketing, mobile | warm | light | 8–12 | developer docs, industrial | never |
+| `spotify-encore` | content colour, achromatic chrome | brand | marketing, mobile, commerce | dark-tech | dark | 4–8; pill | enterprise, government | never |
+| `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 8; pill | playful consumer, editorial | never |
+| `google-expressive` | rounded expressive type and shape | brand | marketing, mobile | vivid | both | shape library | luxury, brutalist | never |
+| `duolingo` | gamified, character-led, pressable | brand | marketing, mobile | vivid | light | chunky | finance, health, legal | never |
+| `mailchimp` | off-kilter small-business warmth | brand | marketing, email | vivid | light | — | security, medical | never |
+| `klarna` | soft pink consumer fintech | brand | marketing, commerce, mobile | vivid | light | pill | B2B, government | never |
+| `anthropic` | paper research lab (wave-2 source) | brand | marketing, content | warm | light | — | anything not Anthropic-adjacent | never |
+| `ikea-skapa` | price as hero | system | commerce, marketing | vivid | light | 4; pill CTA | luxury, dev tools | never |
+| `pinterest-gestalt` | image-first discovery | system | commerce, mobile | vivid | both | 16, 32 | dashboards, text docs | never |
+| `aesop` | restraint and literary pacing | brand | commerce, marketing | lux | light | 0 | mass retail, high urgency | never |
+| `bmw` | engineered understatement | brand | marketing, commerce, mobile | lux | both | low | developer docs, community | never |
+| `porsche-design-system` | engineered luxury system | system | marketing, application, commerce | lux | both | 4 | playful, community | never |
+| `nothing` | stark industrial monochrome | brand | marketing, mobile | novelty | both | low | enterprise dashboards, docs | never |
+| `teenage-engineering` | playful industrial instruments | brand | marketing, personal, mobile | novelty | light | low | enterprise, fintech | never |
+| `braun` | less, but better | brand | personal, marketing, commerce | quiet | light | low | playful social | never |
+| `polestar` | one-weight Scandinavian calm | brand | marketing, commerce | lux | both | 0 | playful, content-dense | never |
+| `gov-uk` | plain, inclusive public service | system | application, content | quiet | light | 0 | luxury consumer | never |
+| `the-verge` | loud confident editorial | brand | content, marketing, personal | vivid | dark | low | enterprise, regulated | never |
+| `wise` | plainspoken money, big numbers | brand | marketing, application, commerce | vivid | both | 4–8 | luxury, editorial | never |
+| `ft-origami` | salmon-paper financial authority | system | content | warm | light | 0 | playful consumer, dev tools | never |
+| `guardian-source` | explicit editorial grid | system | content | warm | light | 0 | product UI, luxury | never |
+| `nyt` | serif editorial baseline | brand | content, personal | warm | light | 0 | SaaS, playful | never |
+| `adwaita` | plain adaptive header bars | platform | desktop | quiet | both | system | menubar pro tools, flashy marketing | never |
+| `breeze` | configurable convergent desktop | platform | desktop | quiet | both | system | branded consumer shells | never |
 
 Native system brands (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their numbers live in `platforms/<platform>.md` and their workflow and structure in the OS profile (`apps/*/<os>.md`); both win on a native target.
+
+## Entry format
+
+Tier 1 is `brands/<slug>.md`, 180–230 words, fields in this order. A value is `published` (the owner's tokens or docs) or `observed` (read off a live site or an extraction). Mark each unchecked observed value `(observed)`.
+
+- **Lesson** (≤ 8 words) · **Fit** (targets) · **Poor fit**
+- **Register** · **Theme**
+- **Source** (URL, published or observed) · **Verified** (date or `never`)
+- **Colour, light** and **Colour, dark**: canvas, surface, ink, muted, border, accent (hover, pressed), success, warning, danger, focus
+- **Type**: face and licence, open fallback, weights, tracking, OpenType features, numerals
+- **Shape**: radius scale, spacing base, density · **Depth**: shadow recipe or border steps · **Motion**: duration, easing, what moves
+- **Signature**: 3–5 moves
+- **Do** 3 · **Don't** 3
+- **Slop overlap**: moves that are tells when this entry is not locked
+- **Licensing** · **Conflicts**: values two sources disagree on, both kept until a check settles them
+
+Platform entries keep Lesson, Fit, Source, a numbers pointer and the brand layer. Entries not yet migrated keep the older fields: read Character as Lesson plus Fit, Palette roles as Colour.
+
+Tier 2 is `brands/<slug>.tokens.json`: W3C DTCG 2025.10, only values checked against the owner's source, with `source`, `status` and `verified` under `$extensions["design-engine"]`.
 
 ## Lock-in
 
