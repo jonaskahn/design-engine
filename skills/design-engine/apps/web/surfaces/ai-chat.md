@@ -1,5 +1,7 @@
 # AI chat surface
 
+Contents: Required context · Decisions · Required states · Emphasis · Archetypes
+
 Use for chat, assistant, and agent interfaces: conversational input, streaming responses, and tool or agent execution surfaces.
 
 ## Required context

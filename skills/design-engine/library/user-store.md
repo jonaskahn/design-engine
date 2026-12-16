@@ -1,5 +1,7 @@
 # User store
 
+Contents: How entries count · Entries · memory.md · Write
+
 The user's own design memory, outside any project and outside the skill folder, so reinstalling the skill never erases it. Works across every project. Reading it: `core/ask.md` → User store. Its weight: `core/rules.md` → Precedence.
 
 Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.design-engine\` on Windows). Created on the first save, never before. Plain Markdown: the user can read, edit or keep it in git.

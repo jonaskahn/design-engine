@@ -1,5 +1,7 @@
 # Library files
 
+Contents: Foundations · components/<name>.md · screens/<name>.md · Multi-target screens
+
 Skeletons for the files in `docs/designs/` (`library/library.md`). Every file opens with a small YAML header, so a later run reads status and source without parsing prose.
 
 Rules for every file:

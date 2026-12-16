@@ -1,5 +1,7 @@
 # Application surface
 
+Contents: Required context · Decisions · Required states · Emphasis · Archetypes
+
 Use for application screens, dashboards, admin panels, internal tools, and workflow-oriented interfaces.
 
 ## Required context

@@ -1,12 +1,12 @@
 # UX rules
 
+Contents: Layers · Principles · Rulings · Rules · Platform conventions
+
 Anti-slop makes a design specific. These rules make it usable: obvious at a glance, easy to scan, forgiving when things go wrong.
 
 Order of needs: functional, reliable, usable, then pleasurable. A screen with personality that fails P1–P11 has failed.
 
 Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
-
-Contents: Layers · Principles · Rulings · Rules (Floor, Hard, Soft) · Platform conventions
 
 ## Layers
 

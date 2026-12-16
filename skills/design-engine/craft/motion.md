@@ -1,5 +1,7 @@
 # Motion
 
+Contents: Stance: native first · Read the screen · Pick by relationship · Eye comfort · Elegance · Motion Map
+
 The single source for motion rules. Native APIs, tokens and switches live in each profile under `Motion`. Read whenever the result moves: a build, a fix to an interactive part, a mirror that captured motion, a request about animation.
 
 Verified as of: 2026-12-11. Sources: https://developer.apple.com/design/human-interface-guidelines/motion · https://m3.material.io/styles/motion/overview · https://learn.microsoft.com/windows/apps/design/motion/ · https://developer.mozilla.org/docs/Web/API/View_Transition_API · https://www.w3.org/TR/WCAG22/#seizures-and-physical-reactions

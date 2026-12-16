@@ -1,5 +1,7 @@
 # DESIGN.md template
 
+Contents: Rules · Skeleton
+
 The entry point of the project's library (`library/library.md`). Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
 
 CLI available: validate with `npx @google/design.md spec --rules-only`. Export W3C Design Tokens (DTCG 2025.10) with `npx @google/design.md export --format dtcg` when another tool needs `tokens.json`.

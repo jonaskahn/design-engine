@@ -1,5 +1,7 @@
 # Marketing surface
 
+Contents: Required context · Decisions · Emphasis · Archetypes
+
 ## Required context
 
 Collect only what is missing:

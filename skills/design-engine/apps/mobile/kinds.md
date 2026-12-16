@@ -1,5 +1,7 @@
 # Mobile kinds
 
+Contents: Messaging · Shopping · On-demand: delivery, rides, local services · Money: wallets, banking, payments · Health and fitness · Media player: audio, video, podcasts · Camera and photo · Maps, navigation and travel · News and reading · Learning · Productivity: notes, tasks, calendar · Smart home and devices · Games · AI assistant · Widgets, live updates and companion surfaces
+
 Verified as of: 2026-12-13. Sources: https://developer.apple.com/design/human-interface-guidelines/designing-for-games · https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
 
 How a kind works: `apps/web/kinds.md` → How a kind works. Base: `platforms/ios.md`, `platforms/android.md`.

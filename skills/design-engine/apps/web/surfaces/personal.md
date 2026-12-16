@@ -1,5 +1,7 @@
 # Personal surface
 
+Contents: Required context · Decisions · Archetypes
+
 ## Required context
 
 Collect only what is missing:

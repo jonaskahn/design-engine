@@ -1,5 +1,7 @@
 # Commerce surface
 
+Contents: Required context · Decisions · Required states · Archetypes
+
 Real estate listings, job boards, and general directory listings use this branch too: they share the same listing-and-facet decisions even when there is no cart.
 
 ## Required context

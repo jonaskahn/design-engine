@@ -1,5 +1,7 @@
 # Content surface
 
+Contents: Required context · Decisions · Required states · Emphasis · Archetypes
+
 ## Required context
 
 Collect only what is missing:

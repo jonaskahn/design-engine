@@ -1,5 +1,7 @@
 # Handoff
 
+Contents: 1. Selected direction · 2. Final Prompt · 3. DESIGN.md and library · 4. Build Notes · Tune handoff · Final check · Build
+
 Use once the direction is defined. The shape depends on the mode.
 
 | mode | sections |

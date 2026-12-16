@@ -1,5 +1,7 @@
 # Anti-slop
 
+Contents: Hard tells · Next defaults · Generations · Soft tells · Convention or cliché · Watch list · Plan check · Where the result goes
+
 A tell is a default nobody chose. Models regress to the median of their training data. Banning one look only moves the model to the next median, so a ban list alone never holds. Anti-slop is a loop:
 
 1. **Brief.** A stub before any option is offered, the full brief before the pilot (`direction/brief.md`).

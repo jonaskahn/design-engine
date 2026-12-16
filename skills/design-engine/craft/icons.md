@@ -1,5 +1,7 @@
 # Icons
 
+Contents: When an icon earns its place · Set · Size and alignment · Icon-only · States · Motion · Direction · Custom · Density · Plan · Checks
+
 One set, predictable placements across screens. Read when a bundle, screen or component places icons. The native set, sizes and rendering per OS: the profile's `Icons` section.
 
 Verified as of: 2026-12-12. Sources: https://developer.apple.com/sf-symbols/ · https://developers.google.com/fonts/docs/material_symbols · https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font · https://github.com/microsoft/fluentui-system-icons · https://developer.gnome.org/hig/guidelines/ui-icons.html · https://develop.kde.org/hig/ · https://www.w3.org/WAI/WCAG22/Understanding/non-text-content

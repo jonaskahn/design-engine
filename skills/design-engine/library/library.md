@@ -1,5 +1,7 @@
 # Design library
 
+Contents: Load · Reuse · Pilot · Write
+
 How a project's design is reused, confirmed and kept on disk. Two layers:
 
 - **`DESIGN.md`**: the entry point. Holds every token value and the project `settings:` (`templates/design-md.md`), and points to each library file.
