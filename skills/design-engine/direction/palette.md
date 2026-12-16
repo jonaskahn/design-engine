@@ -1,12 +1,12 @@
 # Palette
 
-Single source for color: settled from context, picked by the user, then locked. No fixed option list: every option comes from an existing design, research or the derivation below, built fresh for this app.
+Single source for color: settled from context, picked by the user, then locked. No fixed option list: options come from an existing design, research or the derivation below, fresh for this app.
 
 ## Existing
 
 A palette found by `core/ask.md` locks as-is: exact values, with sources. Only untouched framework defaults: treat as unset, go to Build.
 
-Uncertain: one question, detected roles shown, **Recommended** answer named (usually "keep the detected palette" or the passing fix). Uncertain means:
+Uncertain: one question, detected roles shown, **Recommended** answer (usually "keep the detected palette" or the passing fix), when:
 - estimated from a screenshot or image;
 - two or more conflicting palettes in the code;
 - brand colors found on the web, not supplied by the user;
@@ -51,11 +51,7 @@ Direction pick: bundle cards and sample pages carry the palette (`direction/dire
 
 Picked means locked (`core/ask.md` → Lock); no later step re-picks a color, only Change does. Unattended: `core/rules.md` → Unattended; stop before the pilot.
 
-Record:
-- DESIGN.md: `colors` in the front matter (`-dark` suffix for dark). Under `## Colors`, a `Source:` line (existing `file:line` · picked by user on <date>, option <n> from <source>) and the pointer to `color-palette.md`.
-- `docs/designs/color-palette.md` (`templates/library-files.md`): role table with contrast pairs, hue origin, research URLs, options shown, usage rules, platform mapping, derived roles, history.
-- Timing: `library/library.md` → Write.
-- Build Notes: research sources, options shown and the pick, contrast fixes.
+Record at `library/library.md` → Write: DESIGN.md `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`templates/design-md.md`); `docs/designs/color-palette.md` (`templates/library-files.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
 
 ## Change
 
