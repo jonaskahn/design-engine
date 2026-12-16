@@ -55,12 +55,12 @@ Deviate for immersive or creative tools that want a custom canvas shell. Keep th
 12. Set type in SF Pro on the macOS ramp below. Body 13 pt, never below 10 pt. No Dynamic Type on macOS.
 13. Color with dynamic `NSColor` roles. Give every custom color light, dark and increased-contrast values.
 14. Mini, small and medium push buttons are rounded rectangles; large and extra large are capsules.
-15. The default button is trailing and accent-filled, Cancel before it. A destructive button is not the default, with one exception: in an alert that confirms a destructive action the person chose (Empty Trash), the confirming button keeps the default role without the destructive style. To make people read an alert, make no button the default. A button that opens a window ends in "…".
+15. The default button is trailing and accent-filled, Cancel before it. A destructive button is not the default, with one exception: in an alert that confirms a destructive action the person chose (Empty Trash), the confirming button keeps the default role without the destructive style. This is the one exception UX-H7 allows (`craft/ux-rules.md` → Hard). To make people read an alert, make no button the default. A button that opens a window ends in "…".
 16. Checkboxes for settings and hierarchies; a switch only for an emphasized group setting; mini switches in grouped-form rows; radio buttons for 2 to 5 exclusive options. None of them in toolbars or status bars.
 17. Liquid Glass stays in the functional layer (toolbar, sidebar, inspector, popovers, menus, alerts). Content uses standard materials. Clear glass only over media, with a 35% dark dim over bright content.
 18. View switching in the main window area uses a tab view; in a toolbar or inspector, a segmented control with the `tabs` role (27). Never a bottom tab bar or a hamburger menu.
 19. A bottom bar, if any, holds only non-critical status text.
-20. Targets: 28 × 28 pt by default, 20 × 20 pt minimum (HIG Accessibility, macOS row). HIG Buttons still states 44 × 44 pt as a general rule; that size applies to touch. About 12 pt around bezeled controls, 24 pt around unbezeled ones.
+20. Targets: 28 × 28 pt by default, 20 × 20 pt minimum (HIG Accessibility, macOS row). HIG Buttons still states 44 × 44 pt as a general rule; that size is the touch floor (UX-F1, `craft/ux-rules.md` → Floor) and applies to touch input, not the pointer. About 12 pt around bezeled controls, 24 pt around unbezeled ones.
 
 ## Foundations
 
@@ -97,7 +97,7 @@ None published ✓. Concentric with the container (`cornerConfiguration`, `.cont
 ✓ HIG Color. Roles: `labelColor`, `secondaryLabelColor`, `tertiaryLabelColor`, `quaternaryLabelColor`, `textColor`, `placeholderTextColor`, `linkColor`, `windowBackgroundColor`, `controlBackgroundColor`, `textBackgroundColor`, `underPageBackgroundColor`, `alternatingContentBackgroundColors`, `controlColor`, `controlTextColor`, `disabledControlTextColor`, `controlAccentColor`, `selectedContentBackgroundColor`, `unemphasizedSelectedContentBackgroundColor`, `separatorColor`, `gridColor`, `keyboardFocusIndicatorColor`. Respect the user's accent and highlight color: the app accent applies only when the user's accent setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
 
 - System colors for previews only, never hard-coded in a build: HIG Color has one unified RGB table for all platforms, kept once in `platforms/ios.md` → Color (blue … brown, light / dark / IC light / IC dark).
-- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. Default accent fills under white text and accent text fail 4.5:1 in every hue but indigo (computed ratios: `platforms/ios.md` → Color); previews use the IC value or a darker shade and say so in Build Notes.
+- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. Where HIG's "or bold" is looser than the WCAG large-text size, the floor wins (`core/rules.md` → Floors). Default accent fills under white text and accent text fail 4.5:1 in every hue but indigo (computed ratios: `platforms/ios.md` → Color). The contrast floor wins (`core/rules.md` → Floors): previews use the IC value or a darker shade and say so in Build Notes.
 
 ### Materials
 
