@@ -9,9 +9,8 @@ Derived, never interviewed for. State it at Ground: `Range: Bold — [default] p
 | directions | 3; one may be close to the category | 3; none close | 3 distinct + a labelled outlier |
 | signatures | 1 | 1 | 2: one visual, one motion |
 | motion ceiling | by context | by context | browsing to 3 for one signature moment; operating and reading stay 1 (`craft/motion.md` → Read the screen) |
-| skeleton | conventional | conventional | conventional |
 
-Bold raises the stack threshold (`core/rules.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
+The skeleton stays conventional at every range. Bold raises the stack threshold (`core/rules.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
 
 ## Start from the surface
 
@@ -32,11 +31,11 @@ Bold raises the stack threshold (`core/rules.md` → Tiers): a failure signal, n
 - A matching `memory.md` line shifts it one more step at most.
 - Clamp to the scale. Name the reason, tag the source. An explicit choice wins over modifiers. Regulated: Safe stays **Recommended**; a named Bold applies with its cost stated once (trust, clarity, review effort).
 
-**Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. Baseline in DESIGN.md `settings.range`; each screen file's front matter holds its effective `range:`. Scan a screen against its own threshold with `--screen docs/designs/screens/<name>.md`, or `--range <level>` for one run.
+**Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`templates/design-md.md`). Scanner flags: `quality/gate.md`.
 
 ## Diverge
 
-At Ground, 8–12 readings of the subject's world, at least three from outside screens: print, signage, instruments, packaging, architecture, craft tools. Score fit, distinctness, buildability. Keep the three that differ most (plus the outlier on Bold). Record only the count and shortlist (the brief's `Readings considered` line). No extra question.
+At Ground, 8–12 readings of the subject's world, at least three from outside screens: print, signage, instruments, packaging, architecture, craft tools. Score fit, distinctness, buildability; keep the three that differ most (plus the outlier on Bold). Record only count and shortlist (brief line `Readings considered`). No extra question.
 
 ## Place the moves
 
