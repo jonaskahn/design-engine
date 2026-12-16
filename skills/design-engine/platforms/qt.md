@@ -1,6 +1,26 @@
-# Qt — default look
+# Qt — default look (Qt Quick Controls, Qt Widgets)
 
-Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read on the qtdeclarative and qtbase 6.12 branches · next check 2027-03
+Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style source read on the qtdeclarative and qtbase 6.12 branches · no Qt 6.13 schedule published · next check 2027-03
+
+## Contents
+
+- Sources
+- When this is the default
+- Default
+- Recent changes
+- Default rules
+- Foundations: Default style per OS, Type, Color, Radius, Spacing, Elevation, Density
+- Widgets or Quick
+- Theming path
+- Required states
+- Control metrics
+- Frame
+- Icons and fonts
+- Native parts
+- Detect
+- Verification tools
+- Tells
+- Open items
 
 ## Sources
 - Qt Quick Controls styles: https://doc.qt.io/qt-6/qtquickcontrols-styles.html
@@ -25,6 +45,20 @@ Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 - Qt has no design system of its own: each style borrows one (Fluent, Material, Apple, Universal) or draws with the OS.
 - KDE apps built on Kirigami take their look from `platforms/kde.md`; this file covers only the Qt base under it.
 
+## Default
+
+Qt's own default style per OS, never one style on every OS unless the user asks for a brand shell. Colors from `QPalette` and the system accent (`QPalette::Accent`). Icons by theme name. OS window chrome kept. Brand in the accent, icon and content.
+
+Deviate through QPalette and the style's attached properties, then StyleKit, so light, dark and high contrast keep working.
+
+## Recent changes
+
+- **6.9:** `Qt.ExpandedClientAreaHint`, `Qt.NoTitleBarBackgroundHint` (macOS) and the `SafeArea` attached property, for content under the title bar with native caption buttons and traffic lights.
+- **6.10:** SearchField; FlexboxLayout (tech preview); `QAccessibilityHints` with `contrastPreference`; increased contrast in the Fusion, macOS and windows11 Widgets styles; FluentWinUI3 contrast themes improved.
+- **6.11:** DoubleSpinBox; Qt Labs StyleKit (tech preview) for styling Qt Quick Controls; Wayland prefers server-side decorations.
+- **6.12:** `QtQuick.Controls.Native`; StyleKit for QWidget apps (`QStyleKitStyle`); `motionPreference`; macOS QMainWindow unified title and toolbar drawn with effect views.
+- **macOS 26:** Liquid Glass only partly handled by Qt's native styles; Qt is still investigating.
+
 ## Default rules
 1. Pick the style per OS from Qt's default table (Foundations). Never put one Qt style on every OS unless the user asks for a brand shell.
 2. Widgets desktop tools: the platform style (windows11, macOS, Fusion, or Breeze on KDE) with a full menu bar, a toolbar, dock panels and a status bar.
@@ -46,25 +80,32 @@ Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 
 ## Foundations
 
-**Default style per OS** ✓ (styles doc; qwindowstheme.cpp, qgnometheme.cpp, qcocoatheme.mm)
+### Default style per OS
+
+✓ styles doc; qwindowstheme.cpp, qgnometheme.cpp, qcocoatheme.mm
 
 | OS | Qt Quick Controls | Qt Widgets |
 |---|---|---|
-| Windows 11 | Windows (native, Windows only) | windows11, then WindowsVista, then Windows |
+| Windows 11 | Windows (native, Windows only). FluentWinUI3 is opt-in: image-based, runs everywhere, not native | windows11, then WindowsVista, then Windows |
 | Windows 10 | Windows | WindowsVista, then Windows |
-| macOS | macOS (drawn by native frameworks) | macOS |
-| iOS | iOS (image assets, an imitation) | n/a |
-| Android | Material | n/a |
-| Linux | Fusion | GNOME: Fusion, then windows. KDE: kdeglobals `widgetStyle` (default breeze), then breeze, oxygen, fusion, windows |
+| macOS | macOS (drawn by native frameworks). Lacks Switch, TabBar, BusyIndicator, RangeSlider, DelayButton, PageIndicator, Tumbler: they fall back to Fusion | macOS, through AppKit |
+| iOS | iOS (9-patch image imitation since 6.4, pre-Liquid-Glass) | n/a |
+| Android | Material: M3 geometry with M2 default colors (rule 8) | n/a |
+| Linux, GNOME | Fusion, system palette | Fusion, then windows |
+| Linux, KDE | Kirigami with `org.kde.desktop` (Breeze); load `platforms/kde.md` | kdeglobals `widgetStyle` (default breeze), then breeze, oxygen, fusion, windows |
 | other | Basic | n/a |
+| any, one build per OS | `import QtQuick.Controls.Native` (6.12), below | the `QApplication` default style |
 
 - Opt-in: FluentWinUI3 (6.8+, runs on all platforms, "not native"), Material, Universal, Fusion, Imagine, Basic. ✓
-- `import QtQuick.Controls.Native` (6.12) picks the best-suited style at compile time: Windows on Windows, macOS on macOS, Fusion on Linux, Material on Android, iOS on iOS, else Basic ✓ native/CMakeLists.txt.
+- `import QtQuick.Controls.Native` (6.12) picks the best-suited style at compile time: Windows on Windows, macOS on macOS, Fusion on Linux, Material on Android, iOS on iOS, else Basic; never FluentWinUI3 ✓ native/CMakeLists.txt.
 - The Quick Windows style draws through its own copy of the XP visual-styles QStyle (uxtheme), or the plain Windows QStyle when themes are off; not windows11. Sizes come from uxtheme parts at run time, so there is no fixed px table ✓ qqc2qnativestyle.cpp, qquickwindowsxpstyle.cpp.
 - On KDE Plasma, Qt Quick apps get `org.kde.desktop` (QApplication; `org.kde.union` when `widgetStyle=union`) or `org.kde.breeze` (QGuiApplication) ✓ plasma-integration kdeplatformtheme.cpp.
 - Unsupported controls fall back: FluentWinUI3 and macOS to Fusion, iOS Tumbler to Basic. ✓
+- In Build Notes, mark FluentWinUI3, Material and iOS as imitation. The Windows and macOS styles draw controls natively, but Qt's structure (no NavigationView, no native sidebar, no glass) is still imitation (rule 17).
 
-**Type** (no named ramp in any style; headings are `Label` with a larger `font.pixelSize`; no line-height tokens)
+### Type
+
+No named ramp in any style; headings are `Label` with a larger `font.pixelSize`; no line-height tokens.
 
 | style | font | sizes | status · source |
 |---|---|---|---|
@@ -72,7 +113,9 @@ Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 | Material Normal / Dense | Roboto, then Noto, then system | system 14/13 · Button, TabBar, ToolBar 14/13 Medium · ToolTip 14/10 Medium · ItemView 14/13 Medium · ListView, Menu, MenuBar, ComboBox, TextField, TextArea, SpinBox 16/13 · Dialog title 24/16 | ✓ qquickmaterialtheme.cpp |
 | Windows, macOS, Fusion, Basic | platform font from the platform theme | Windows: message font, typically Segoe UI 9 pt (fixed: Courier New, same size); macOS: system UI font, 13 pt | ✓ qwindowsfontdatabasebase.cpp, qwindowstheme.cpp, qcoretextfontdatabase.mm, Apple HIG Typography |
 
-**Color** ✓ (QPalette, QStyleHints, style source)
+### Color
+
+✓ QPalette, QStyleHints, style source
 - `QPalette` roles: Window, WindowText, Base, AlternateBase, ToolTipBase, ToolTipText, PlaceholderText, Text, Button, ButtonText, BrightText, Light, Midlight, Dark, Mid, Shadow, Highlight, Accent (6.6, defaults to Highlight), HighlightedText, Link, LinkVisited.
 - Scheme: `Qt.styleHints.colorScheme` (6.5), `setColorScheme` / `unsetColorScheme` (6.8). Contrast: `contrastPreference` (6.10).
 - FluentWinUI3 light / dark: Window #F3F3F3 / #202020 · Text rgba(0,0,0,0.89) / #FFFFFF · secondary rgba(0,0,0,0.62) / rgba(255,255,255,0.77) · ToolTipBase #FCFCFC / #2C2C2C · accent fallback #005FB8 / #60CDFF. High contrast uses system colors only.
@@ -80,16 +123,38 @@ Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24), style source read
 - Universal: Light by default; accent Cobalt #3E65FF, 19 more named colors on the doc page.
 - macOS and iOS styles follow the system theme; iOS honors only the text palette roles.
 
-**Radius** ✓
+### Radius
+
+✓
 - FluentWinUI3: controls 4 (baked into 9-patch assets) · Dialog 8 · Menu 8 (asset, high-contrast fallback 8) · Popup 4 · ToolTip 4 · MenuItem highlight 4 · CheckIndicator 4. Widgets windows11: top level (popups, menus) 8 · second level (push button, hovered menu item) 4.
 - Material `RoundedScale`: NotRounded 0 · ExtraSmall 4 · Small 8 · Medium 12 · Large 16 · ExtraLarge 28 · Full = height / 2. Button Full · Menu, Popup ExtraSmall · Drawer Large · Dialog ExtraLarge (Dense Large).
 - Fusion 2 (CheckBox square, radio circle) · Basic square (Switch 16, slider handle circle) · Universal square (Switch 10) · iOS Button and TextField background 4.
 
-**Spacing:** no scale. Each control carries its own padding (tables below). Material uses multiples of 4 and 8. Layouts: RowLayout, ColumnLayout, GridLayout, FlexboxLayout (tech preview, 6.10). ✓
+### Spacing
 
-**Elevation:** Material `Material.elevation`: Button 2 (8 pressed) · Menu, Popup 4 · Dialog 6 · ToolBar 0. FluentWinUI3 shadows are baked into images (popup shadow 16 left, 16 right, 8 top, 24 bottom). ✓
+No scale. Each control carries its own padding (tables below). Material uses multiples of 4 and 8. Layouts: RowLayout, ColumnLayout, GridLayout, FlexboxLayout (tech preview, 6.10). ✓
 
-**Density:** Material Normal by default; Dense via `QT_QUICK_CONTROLS_MATERIAL_VARIANT=Dense` or `Variant=Dense` in the conf. Other styles have one density. ✓
+### Elevation
+
+Material `Material.elevation`: Button 2 (8 pressed) · Menu, Popup 4 · Dialog 6 · ToolBar 0. FluentWinUI3 shadows are baked into images (popup shadow 16 left, 16 right, 8 top, 24 bottom). ✓
+
+### Density
+
+Material Normal by default; Dense via `QT_QUICK_CONTROLS_MATERIAL_VARIANT=Dense` or `Variant=Dense` in the conf. Other styles have one density. ✓
+
+## Widgets or Quick
+
+- **Widgets:** document-heavy desktop tools. QMainWindow with a full menu bar, toolbars, dock widgets, a central item view or editor, a status bar. QTreeView, QTableView, QDockWidget, QSplitter.
+- **Quick:** touch, mobile, animated or brand-led UIs. ApplicationWindow with `menuBar`, `header`, `footer`; ToolBar, TabBar, Drawer, StackView, SplitView, ListView with ItemDelegate, Dialog. No NavigationView or nav rail: imitate the OS pattern with Drawer (modal when narrow) or SplitView plus a ListView sidebar.
+- **Hybrid:** StyleKit (Labs) gives one style across both; mark it as a tech preview.
+
+## Theming path
+
+`QPalette` roles → the style's attached properties (`Material.*`, `Universal.*`) → `qtquickcontrols2.conf` → StyleKit → a custom style. Light and dark from `Qt.styleHints.colorScheme`; force only with `setColorScheme`.
+
+## Required states
+
+Light, dark and high contrast (`contrastPreference`; FluentWinUI3 switches to system colors) · reduced motion (`motionPreference`; styles hard-code durations, so gate custom animations on it) · keyboard focus · disabled · `Accessible.name` on every icon-only control · font scaling where the platform font applies · narrow and wide windows.
 
 ## Control metrics
 
@@ -187,8 +252,8 @@ The macOS table is Qt's size-hint table, not macOS 26 sizes: AppKit draws at run
 - macOS Widgets: `setUnifiedTitleAndToolBarOnMac` gives a unified bar, drawn with effect views since 6.12. ✓
 - Mobile: the same `SafeArea` covers the status bar and home indicator; device geometry from `apps/mobile/devices.md`. ✓
 
-## Icons and fonts in previews
-- Qt has no icon set. `QIcon::ThemeIcon` (6.7) resolves to Segoe Fluent Icons (Windows 11), Segoe MDL2 Assets (Windows 10), SF Symbols (Apple), Material Icons (Android, when the font is present) or the freedesktop theme (Linux). ✓
+## Icons and fonts
+- Qt has no icon set. `QIcon::ThemeIcon` (6.7) and `icon.name` resolve to Segoe Fluent Icons (Windows 11), Segoe MDL2 Assets (Windows 10), SF Symbols (Apple), Material Icons (Android, when the font is present) or the freedesktop theme (Linux). Previews use the target OS's set or its named stand-in. ✓
 - Segoe Fluent Icons: design and development use only, may not ship to another platform. Stand-in for Windows-targeted previews: Fluent UI System Icons (MIT). ✓
 - SF Symbols and Material Symbols: terms as in `craft/icons.md` (not re-checked here).
 - Qt's style PNGs are LGPL/GPL/commercial: redraw controls, don't copy the images. ✓
@@ -203,78 +268,9 @@ Qt Quick Controls has no NavigationView, sidebar or nav rail; build the OS patte
 - Pages: TabBar, StackView, SwipeView. Lists and data: ListView with ItemDelegate; Widgets QTreeView, QTableView.
 - Input: SearchField (6.10), DoubleSpinBox (6.11). Dialogs: Dialog with DialogButtonBox `standardButtons`, or QDialogButtonBox.
 
-## Open items
-- Rendered px of the Quick Windows style: taken from uxtheme at run time; measure on Windows 10 and 11.
-- ◌ Material and iOS styles look pre-Expressive and pre-Liquid-Glass; no Qt statement says they will change.
-- Open: real macOS 26 heights of Qt-drawn controls.
-- Open: Qt 6.13 schedule and any style roadmap.
-
-
-<!-- merged from platforms/qt.md -->
-
-# Qt — Qt Quick Controls / Qt Widgets
-
-Verified as of: 2026-12-14. Current: Qt 6.12 LTS (6.12.1 on 2026-11-24, 6.12.2 planned January 2027). No Qt 6.13 schedule published.
-Sources: https://doc.qt.io/qt-6/qtquickcontrols-styles.html · https://doc.qt.io/qt-6.12/whatsnew612.html · https://www.qt.io/blog/qt-on-macos-26-tahoe
-
-A framework profile: load it together with the OS profile of each target (`windows.md`, `macos.md`, `gnome.md`, `kde.md`, `../mobile/ios.md`, `../mobile/android.md`). Qt has no design system of its own; the OS profile decides structure and conventions, this file decides the Qt style and how far it is native.
-
-Sizes and style facts: `platforms/qt.md`; the OS look: `platforms/<os>.md`.
-
-## Default
-
-Qt's own default style per OS, never one style on every OS unless the user asks for a brand shell. Colors from `QPalette` and the system accent (`QPalette::Accent`). Icons by theme name. OS window chrome kept. Brand in the accent, icon and content.
-
-Deviate through QPalette and the style's attached properties, then StyleKit, so light, dark and high contrast keep working.
-
-## Recent changes
-
-- **6.9:** `Qt.ExpandedClientAreaHint`, `Qt.NoTitleBarBackgroundHint` (macOS) and the `SafeArea` attached property, for content under the title bar with native caption buttons and traffic lights.
-- **6.10:** SearchField; FlexboxLayout (tech preview); `QAccessibilityHints` with `contrastPreference`; increased contrast in the Fusion, macOS and windows11 Widgets styles; FluentWinUI3 contrast themes improved.
-- **6.11:** DoubleSpinBox; Qt Labs StyleKit (tech preview) for styling Qt Quick Controls; Wayland prefers server-side decorations.
-- **6.12:** `QtQuick.Controls.Native`; StyleKit for QWidget apps (`QStyleKitStyle`); `motionPreference`; macOS QMainWindow unified title and toolbar drawn with effect views.
-- **macOS 26:** Liquid Glass only partly handled by Qt's native styles; Qt is still investigating.
-
-## Style per target
-
-| target | Qt Quick Controls | Qt Widgets |
-|---|---|---|
-| any, one build per OS | `import QtQuick.Controls.Native` (6.12): picks the platform's style at compile time | `QApplication` default style |
-| Windows | **Windows** style, the default: native, Windows only. **FluentWinUI3** is opt-in, image-based, runs everywhere and is not native | windows11 on Windows 11, WindowsVista on Windows 10 |
-| macOS | **macOS** style: controls drawn by native frameworks. Lacks Switch, TabBar, BusyIndicator, RangeSlider, DelayButton, PageIndicator, Tumbler (they fall back to Fusion) | macOS style through AppKit |
-| iOS | **iOS** style: 9-patch image imitation (since 6.4), pre-Liquid-Glass | n/a |
-| Android | **Material**: M3 geometry with M2 default colors (Pink accent, Indigo primary). Always set `Material.accent` and `Material.primary` | n/a |
-| GNOME | **Fusion**, system palette | Fusion |
-| KDE | **Kirigami** with `org.kde.desktop` (Breeze); load `kde.md` | the style kdeglobals names (Breeze) |
-
-- `Native` picks the Windows style on Windows (Fusion on Linux, macOS on macOS, Material on Android, iOS on iOS), never FluentWinUI3. Values: `platforms/qt.md`.
-- Mark FluentWinUI3, Material and iOS as imitation in Build Notes; the Windows and macOS styles draw controls natively, but Qt's structure (no NavigationView, no native sidebar, no glass) is still imitation.
-
-## Widgets or Quick
-
-- **Widgets:** document-heavy desktop tools. QMainWindow with a full menu bar, toolbars, dock widgets, a central item view or editor, a status bar. QTreeView, QTableView, QDockWidget, QSplitter.
-- **Quick:** touch, mobile, animated or brand-led UIs. ApplicationWindow with `menuBar`, `header`, `footer`; ToolBar, TabBar, Drawer, StackView, SplitView, ListView with ItemDelegate, Dialog. No NavigationView or nav rail: imitate the OS pattern with Drawer (modal when narrow) or SplitView plus a ListView sidebar.
-- **Hybrid:** StyleKit (Labs) gives one style across both; mark it as a tech preview.
-
-## Theming path
-
-`QPalette` roles → the style's attached properties (`Material.*`, `Universal.*`) → `qtquickcontrols2.conf` → StyleKit → a custom style. Light and dark from `Qt.styleHints.colorScheme`; force only with `setColorScheme`.
-
-## Required states
-
-Light, dark and high contrast (`contrastPreference`; FluentWinUI3 switches to system colors) · reduced motion (`motionPreference`; styles hard-code durations, so gate custom animations on it) · keyboard focus · disabled · `Accessible.name` on every icon-only control · font scaling where the platform font applies · narrow and wide windows.
-
 ## Detect
 
 `qtquickcontrols2.conf`, `QQuickStyle::setStyle`, `QT_QUICK_CONTROLS_STYLE`, `import QtQuick.Controls.<Style>`, `QApplication::setStyle(...)`, Qt style sheets.
-
-## Icons
-
-`QIcon::ThemeIcon` (6.7) and `icon.name` resolve to the OS set: Segoe Fluent Icons on Windows 11, SF Symbols on Apple, Material Icons on Android when the font is present, the freedesktop theme on Linux. Previews use the target OS's set or its named stand-in. Redraw Qt's style images; don't copy the PNGs.
-
-## Dialogs
-
-`DialogButtonBox.standardButtons` or `QDialogButtonBox`: Qt orders buttons per platform. Never a hand-ordered row.
 
 ## Verification tools
 
@@ -283,3 +279,9 @@ GammaRay, Accerciser and Orca on Linux (AT-SPI Collection enables Orca browse mo
 ## Tells
 
 Add to Avoid when not chosen: one Qt style on every OS · Material with the default Pink accent · a Mica or Acrylic preview of a FluentWinUI3 window that adds no backdrop · Switch or TabBar on the Quick macOS style (Fusion fallback) · Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS screen · hand-ordered dialog buttons · a custom title bar that hides native caption buttons or traffic lights · hard-coded pixel fonts on Widgets · Qt's style PNGs pasted into previews · a Fluent NavigationView imitation presented as native.
+
+## Open items
+- Rendered px of the Quick Windows style: taken from uxtheme at run time; measure on Windows 10 and 11.
+- ◌ Material and iOS styles look pre-Expressive and pre-Liquid-Glass; no Qt statement says they will change.
+- Open: real macOS 26 heights of Qt-drawn controls.
+- Open: Qt 6.13 schedule and any style roadmap.
