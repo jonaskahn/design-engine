@@ -2,7 +2,7 @@
 
 Contents: Page · Probe spec
 
-The skeleton for `previews/components.html` (`apps/web/component-sheet.md`). Only the sheet's own frame is fixed here. Every component style comes from the product's stylesheet, and every value from DESIGN.md. Change the frame's look to sit quietly under the product's: it uses the product's tokens too.
+Skeleton for `previews/components.html`; rules: `apps/web/component-sheet.md`. Only the sheet's frame is fixed here. Component styles come from the product's stylesheet, values from DESIGN.md. The frame uses the product's tokens too and sits quietly under its look.
 
 ## Page
 
@@ -87,7 +87,7 @@ The skeleton for `previews/components.html` (`apps/web/component-sheet.md`). Onl
 </html>
 ```
 
-Forced states in the product's stylesheet, one selector list each:
+Forced states, in the product's stylesheet, one selector list each:
 
 ```css
 .btn-primary:is(:hover, [data-force~=hover]) { background: var(--color-primary-hover); }
@@ -97,7 +97,7 @@ Forced states in the product's stylesheet, one selector list each:
 
 ## Probe spec
 
-Saved as `.design-engine/probes/components.probe.mjs` (`templates/probe-spec.md`). Most states sit on the page at once, so one `default` run per theme and device covers them; the overlay states open the real ones. For component review run it with `--units`: each `<section data-component>` is a unit and each instance's `data-state` is its state label, so the sheet needs no `units` map. The phone device has `touch: true`, so targets there are checked at the coarse-pointer size.
+Saved as `.design-engine/probes/components.probe.mjs` (`templates/probe-spec.md`). Most states sit on the page at once: one `default` run per theme and device covers them; overlay states open the real ones. With `--units` (component review), each `<section data-component>` is a unit and each instance's `data-state` its state label: no `units` map needed. The phone has `touch: true`: targets checked at the coarse-pointer size.
 
 ```js
 export const spec = {
