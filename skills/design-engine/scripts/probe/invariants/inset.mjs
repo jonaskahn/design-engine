@@ -1,4 +1,4 @@
-// Inset and balance (plan §4, components.md → Comfort): every side of a drawn box keeps at least the COMFORT
+// Inset and balance (plan §4, craft/components.md → Every component, Comfort): every side of a drawn box keeps at least the COMFORT
 // floor; left and right stay roughly equal; the icon side may be smaller only by what the platform table allows.
 // Text-bearing boxes are judged by their guaranteed inset (padding + border), because a centred flex:1 label can
 // hide zero padding until the label grows; icon-only controls by their visual inset (box edge to icon edge),

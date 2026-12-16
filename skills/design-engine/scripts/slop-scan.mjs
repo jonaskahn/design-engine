@@ -1374,7 +1374,7 @@ const FILE_RULES = [
   },
   {
     id: 'nowrap-no-overflow', tier: 'cal', scope: 'web',
-    hint: 'Text kept on one line with no plan for a long label (components.md → Fit). Add an ellipsis (overflow hidden + text-overflow: ellipsis, or Tailwind `truncate`), let it wrap, or give the control room.',
+    hint: 'Text kept on one line with no plan for a long label (craft/components.md → Every component, Fit). Add an ellipsis (overflow hidden + text-overflow: ellipsis, or Tailwind `truncate`), let it wrap, or give the control room.',
     test: (lines, ext) => {
       const out = [];
       lines.forEach((l, i) => {
@@ -1717,8 +1717,8 @@ function main() {
 
   const CASCADE_HINT = {
     'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (core/rules.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
-    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (core/rules.md → Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
-    'inline-override': 'An inline style beats the component\'s own rule (core/rules.md → Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
+    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (core/rules.md → Screen is the truth, Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
+    'inline-override': 'An inline style beats the component\'s own rule (core/rules.md → Screen is the truth, Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
   };
   for (const f of cascadeFindings(sheets, elements, { level })) {
     findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file) || null, idx: f.at.line });
@@ -1750,7 +1750,7 @@ function main() {
         if (w !== null && h !== null && Math.min(w, h) < need) add('rendered-target', 'A control whose hit area is smaller than its platform\'s minimum (UX-F1). Grow the control to the profile\'s Control metric, or extend its hit area with padding or a positioned pseudo-element.', `rendered ${name} hit ${w}×${h} · ${plat} expects ≥ ${need}×${need}`);
       }
       const at = px(it.width) !== null ? ` at ${it.width}px` : '';
-      if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (components.md → Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
+      if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (craft/components.md → Every component, Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
       if (it.kind === 'page' && px(it.scrollWidth) !== null && px(it.width) !== null && it.scrollWidth > it.width + 1) add('page-overflow', 'The page scrolls sideways at this width (WCAG 1.4.10, apps/web/responsive.md → Device set). Find the wide element (fixed width, long word, table, image) and let it shrink, wrap or scroll inside its own box.', `page ${it.scrollWidth}px wide in a ${it.width}px viewport${it.widest ? ` · widest: ${it.widest}` : ''}`);
       if (it.kind === 'line' && px(it.chars) !== null && it.chars > MEASURE.maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S3, apps/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${MEASURE.maxCh}`);
       if (it.kind === 'layer') {

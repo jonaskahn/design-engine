@@ -1,4 +1,4 @@
-// Target size (core/rules.md → Accessibility floor, UX-F1): the TARGET table. 44 pt iOS, 48 dp Android, 24 CSS px web,
+// Target size (core/rules.md → Floors, UX-F1): the TARGET table. 44 pt iOS, 48 dp Android, 24 CSS px web,
 // and TARGET.coarse (44 CSS px) for a web page under a coarse pointer: a record with pointer 'coarse' (run.mjs sets it
 // for a device with touch: true). A floor. Links inside running text are exempt (WCAG 2.5.8 inline exception);
 // disabled controls are not targets.
