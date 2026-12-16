@@ -154,7 +154,7 @@ Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px 
 |---|---|---|
 | icon-only control with no accessible name | Floor `UX-F4` | `icon-no-name` + visual pass |
 | two icon sets on one target | Hard | `mixed-icon-sets` + visual pass |
-| one OS's glyphs on another OS's screen or system bar | Hard (idiom leakage) | visual pass decides (`quality/verify.md` → Preview frames); the scanner's ◐ `platform-icon-leak` is a hint, never the verdict |
+| one OS's glyphs on another OS's screen or system bar | Hard (idiom leakage) | `platform-icon-leak` + visual pass (`quality/verify.md` → Preview frames) |
 | icon-only navigation where labels are expected | Hard `UX-H13` | `icon-only-nav` (partial) + UX lens |
 | emoji as icons | Hard | `emoji-icon` |
 | a set by reflex (Lucide, no `icon-set:`) | Soft | `icon-reflex` |

@@ -22,7 +22,7 @@ App-type tells only. The generic catalog and every tier rule live in `craft/anti
 `apps/web/responsive.md`. Calibrating checks in brackets.
 - a design shown at one width only; a desktop layout squeezed onto a phone, or a phone column stretched across 1920 px
 - sideways scroll at a device-set width (◐ `page-overflow`); a fixed width wider than a phone (◐ `fixed-wide-width`)
-- running text wider than the `MEASURE` limit on large screens (◐ `long-line`, `node scripts/slop-scan.mjs --tables`); spare width filled with bigger cards
+- running text wider than `MEASURE.maxCh` on large screens (◐ `long-line`, `node scripts/slop-scan.mjs --tables`); spare width filled with bigger cards
 - actions or details shown only on hover (◐ `hover-only`); touch decided by width instead of `pointer` and `hover`
 - a full-height hero on `100vh` alone (◐ `vh-no-dvh`); sticky bars stacked on a phone
 - a data table shrunk to unreadable columns on phone instead of priority columns or cards
@@ -59,7 +59,7 @@ Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard tells 
 - a custom push or slide replacing the platform's navigation motion and breaking its back gesture
 - Android-style fade-through on iOS tabs; iOS-style springy pushes on Android
 - **a frame from memory:** device frames with guessed corner radius, island, status bar or safe areas (`apps/mobile/devices.md`). One OS's system parts on the other is idiom leakage.
-- **one control set for both OSes:** Material chips, text fields or icons on iOS screens; iOS segmented controls and checkmark lists copied onto Android. This is idiom leakage.
+- **one control set for both OSes:** Material chips, text fields or icons on iOS screens; iOS segmented controls and checkmark lists copied onto Android. This is idiom leakage; the scanner's Hard `platform-icon-leak` catches the icon case.
 - controls drawn smaller than the platform's metric, icons too large for their button, labels clipped or spilling out (`platforms/<platform>.md` → Control metrics)
 
 ## Desktop

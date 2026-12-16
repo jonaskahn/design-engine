@@ -44,15 +44,15 @@ Landmarks (`header`, `nav`, `main`, `aside`, `footer`, `search`), one `h1`, logi
 
 No OS motion. Rung 1: view transitions (same-document `startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, types via `:active-view-transition-type()` (Baseline 2026) for forwards and backwards, `view-transition-name: match-element` for lists), `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`, `<details>` via `::details-content`. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris). No reference: these defaults (Material's standard easing family):
 
-Durations come from the scanner table `MOTION` (`node scripts/slop-scan.mjs --tables`), never from this file: `xs` = `press`, `sm` = `peerFade`, `md` and `lg` inside `timing` for the surface, `xl` only for rare page-level spatial motion and never past the `timing` maximum.
+Durations come from the scanner table `MOTION.web` (`node scripts/slop-scan.mjs --tables`), never from this file. `xs` to `lg` stay inside `MOTION.timing` for the surface. `xl` is page-level spatial motion, full-screen only, never past `MOTION.fullScreen`.
 
 ```css
 :root {
-  --motion-duration-xs: /* press, hover color */;
-  --motion-duration-sm: /* menus, tooltips, small enters */;
-  --motion-duration-md: /* expand, toasts, crossfades */;
-  --motion-duration-lg: /* panels, sheets, view transitions */;
-  --motion-duration-xl: /* page-level spatial, rare */;
+  --motion-duration-xs: /* MOTION.web.xs: press, hover color */;
+  --motion-duration-sm: /* MOTION.web.sm: menus, tooltips, small enters */;
+  --motion-duration-md: /* MOTION.web.md: expand, toasts, crossfades */;
+  --motion-duration-lg: /* MOTION.web.lg: panels, sheets, view transitions */;
+  --motion-duration-xl: /* MOTION.web.xl: page-level spatial, full-screen only */;
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-enter: cubic-bezier(0, 0, 0, 1);
   --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);
@@ -67,7 +67,7 @@ Durations come from the scanner table `MOTION` (`node scripts/slop-scan.mjs --ta
 - Scroll animation driven by the subject (a product rotating, a chart building its story). Never every heading.
 - Content visible at rest. Scroll-driven effects only add motion, behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. No element depends on JS or a timeline to reach `opacity: 1`.
 - Spring feel via `linear()` only for spatial properties on brands that use springs. No overshoot on color or opacity.
-- Hover motion: color, background or elevation only, between `MOTION.press` and `MOTION.peerFade`.
+- Hover motion: color, background or elevation only, within `MOTION.web.hover`.
 - Test: DevTools › Rendering › emulate `prefers-reduced-motion`; Animations panel at 10%.
 
 ## Icons

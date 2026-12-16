@@ -70,4 +70,4 @@ Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
 
 ## Record
 
-Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. With a library, also write the result into the component file's `## Verification`, add new states to its `## States` table, and set `status: verified` only when every applicable row passed.
+Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. The isolated component review checks the same rows (`quality/review/component.md`). With a library, also write the result into the component file's `## Verification`, add new states to its `## States` table, and set `status: verified` only when every applicable row passed.
