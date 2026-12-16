@@ -1,124 +1,71 @@
 # Content surface
 
-Contents: Required context · Decisions · Required states · Emphasis · Archetypes
-
 ## Required context
 
-Collect only what is missing:
+Collect only what is missing: surface (index, article, category, search results, changelog) · content type (editorial, technical docs, reference, mixed) · reader and context (casual browsing vs. task-driven lookup) · primary action (read, subscribe, find a specific answer) · volume, categorization, versioning needs.
 
-- the surface being designed: index, article, category, search results, or changelog;
-- content type: editorial, technical documentation, reference, or mixed;
-- intended reader and their reading context (casual browsing vs. task-driven lookup);
-- primary action, such as reading, subscribing, or finding a specific answer;
-- available content volume, categorization, and versioning needs.
-
-Never invent: article content, authorship, publish dates, or version history.
+Never invent article content, authorship, publish dates or version history.
 
 ## Decisions
 
-Page structure open: pick an archetype first (Archetypes below, procedure in `apps/web/archetypes.md`). The decisions below fill it in.
+Structure open: pick an archetype first (below; `apps/web/archetypes.md`), then fill it in.
 
-### Index layout
-
-- Large featured post with a list below
-- Uniform card grid
-- Dense text-led list
-- Category-first landing with curated sections
-
-### Article layout
-
-- Narrow single-column reading measure
-- Wide measure with a persistent sidebar
-- Two-pane layout (navigation tree and content)
-
-### Sidebar model
-
-- No sidebar
-- Table of contents only
-- Full navigation tree
-- Both navigation tree and table of contents
-
-### Code and technical content
-
-- No code blocks expected
-- Inline code only
-- Full syntax-highlighted code blocks with copy action
-
-Only include code-block treatment when the content is genuinely technical.
-
-### Search and navigation
-
-- Inline search bar
-- Command-palette-style search
-- Dedicated search results page
-- No search needed at this scale
-
-### Versioning
-
-- No versioning needed
-- Version switcher in navigation
-- Per-page "applies to version X" notice
-
-### Reader affordances (optional)
-
-- Copy page as Markdown
-- `llms.txt` or other machine-readable export
-- Print-friendly view
-- None
-
-Offer only for documentation and reference content.
+- **Index layout:** featured post + list · uniform card grid · dense text list · category-first landing, curated sections
+- **Article layout:** narrow single column · wide measure + persistent sidebar · two-pane (nav tree, content)
+- **Sidebar:** none · table of contents only · full nav tree · tree and TOC
+- **Code:** none expected · inline only · syntax-highlighted blocks with copy action. Code-block treatment only for genuinely technical content.
+- **Search:** inline bar · command palette · dedicated results page · none needed at this scale
+- **Versioning:** none · version switcher in nav · per-page "applies to version X" notice
+- **Reader affordances (optional; docs and reference only):** copy page as Markdown · `llms.txt` or other machine-readable export · print-friendly view · none
 
 ## Required states
 
-- No search results
-- Empty category
-- Table of contents sync on long pages
-- Deprecated or outdated content notice
+No search results · empty category · TOC sync on long pages · deprecated or outdated content notice.
 
 ## Emphasis
 
-Reading comfort — measure, contrast, and heading hierarchy — is first-class.
+Reading comfort (measure, contrast, heading hierarchy) first.
 
 ## Archetypes
 
-### 1. Front-page container grid
-- **Use when:** real news volume with editorial ranking.
-- **Structure:** a column grid of "containers" (lead story, secondaries, lists), section color coding, headline size as the ranking signal.
-- **Seen at:** theguardian.com, ft.com, nytimes.com.
-- **Slop guard:** broadsheet styling (Soft tell, `craft/anti-slop.md` → Soft tells) applied to a blog with five posts.
+### Front-page container grid
+**Use when:** real news volume with editorial ranking.
+**Structure:** column grid of "containers" (lead story, secondaries, lists), section color coding, headline size as ranking signal.
+**Seen at:** theguardian.com, ft.com, nytimes.com.
+**Slop guard:** broadsheet styling (`craft/anti-slop.md` → Soft tells) on a five-post blog.
 
-### 2. Scrollytelling feature
-- **Use when:** data journalism, annual reports, explainers where a chart or map evolves with the argument.
-- **Structure:** a pinned graphic with text steps scrolling over or beside it; each step changes the graphic's state; a static fallback that tells the same story.
-- **Seen at:** NYT and Pudding interactives, the-pudding.com.
-- **Slop guard:** charts that animate in with no data story.
+### Scrollytelling feature
+**Use when:** data journalism, annual reports, explainers; a chart or map evolves with the argument.
+**Structure:** pinned graphic; text steps scroll over or beside it, each changing its state; static fallback tells the same story.
+**Seen at:** NYT and Pudding interactives, the-pudding.com.
+**Slop guard:** charts animating in without a data story.
 
-### 3. Long-form essay
-- **Use when:** single-author writing meant to be read start to finish.
-- **Structure:** one column at a real measure (`UX-S7`), generous leading, footnotes or sidenotes in the margin on wide screens, a progress cue only if the piece is long.
-- **Seen at:** gwern.net (sidenotes), Stripe Press, Craig Mod's essays.
-- **Slop guard:** the italic-serif-word headline and decorative drop caps by reflex.
+### Long-form essay
+**Use when:** single-author writing read start to finish.
+**Structure:** one column at a real measure (`UX-S7`), generous leading, margin sidenotes or footnotes on wide screens, progress cue only for long pieces.
+**Seen at:** gwern.net (sidenotes), Stripe Press, Craig Mod's essays.
+**Slop guard:** italic-serif-word headline and decorative drop caps by reflex.
 
-### 4. Three-pane docs
-- **Use when:** reference documentation.
-- **Structure:** nav tree, content, on-page TOC; search-first header (⌘K); code samples with language tabs; version switcher; "edit this page".
-- **Seen at:** docs.stripe.com, developer.mozilla.org, docs.github.com.
-- **Slop guard:** low. Watch for marketing heroes on doc landing pages.
+### Three-pane docs
+**Use when:** reference documentation.
+**Structure:** nav tree, content, on-page TOC; search-first header (⌘K); code samples with language tabs; version switcher; "edit this page".
+**Seen at:** docs.stripe.com, developer.mozilla.org, docs.github.com.
+**Slop guard:** low; watch for marketing heroes on doc landing pages.
 
-### 5. Task-first help center
-- **Use when:** support content for non-technical users.
-- **Structure:** one big search with suggested tasks, top tasks as plain links, articles that answer in the first line, a contact path that doesn't hide.
-- **Seen at:** gov.uk guidance pages, support.apple.com.
-- **Slop guard:** category tiles with icons instead of task links.
+### Task-first help center
+**Use when:** support content for non-technical users.
+**Structure:** big search with suggested tasks, top tasks as plain links, articles answering in line one, contact path never hidden.
+**Seen at:** gov.uk guidance pages, support.apple.com.
+**Slop guard:** icon category tiles instead of task links.
 
-### 6. Timeline changelog
-- **Use when:** product updates for users who scan for what changed.
-- **Structure:** dated entries with version, type labels (new, improved, fixed), media for visible changes, filters by area, an RSS/email subscribe.
-- **Seen at:** linear.app/changelog, github.blog/changelog.
-- **Slop guard:** invented entries; every item must be real.
+### Timeline changelog
+**Use when:** product updates; users scan for changes.
+**Structure:** dated entries: version, type labels (new, improved, fixed), media for visible changes; area filters; RSS/email subscribe.
+**Seen at:** linear.app/changelog, github.blog/changelog.
+**Slop guard:** invented entries; every item real.
 
-### 7. Magazine issue
-- **Use when:** periodical publishing with art direction per story.
-- **Structure:** an issue cover, a contents page, stories that each get their own layout within a shared grid and type system.
-- **Seen at:** Bloomberg Businessweek features, It's Nice That, Readymag-built magazines.
-- **Slop guard:** the same layout for every story. Per-story art direction is the point.
+### Magazine issue
+**Use when:** periodical publishing, art direction per story.
+**Structure:** issue cover, contents page, each story its own layout in a shared grid and type system.
+**Seen at:** Bloomberg Businessweek features, It's Nice That, Readymag-built magazines.
+**Slop guard:** one layout for every story; per-story art direction is the point.
