@@ -38,8 +38,8 @@ Rules:
 
 Device rows live with each platform's default look, one place per number:
 
-- iOS and iPadOS: `platforms/ios.md` → Frame (iPhone 18 Pro, 18 Pro Max, Duo, Air, 17, 17e, current iPads). There is no plain iPhone 18.
-- Android: `platforms/android.md` → Frame (Pixel 11 as the reference phone).
+- iOS and iPadOS: `platforms/ios.preview.md` → Frame (iPhone 18 Pro, 18 Pro Max, Duo, Air, 17, 17e, current iPads). There is no plain iPhone 18.
+- Android: `platforms/android.preview.md` → Frame (Pixel 11 as the reference phone).
 
 Fill or change a row there, only from a source, with its mark. *(secondary)* and ◌ rows are good for a draft frame; refresh them from the bezels, Simulator or emulator before a pilot is confirmed. A row that says "look up" is looked up before the frame is drawn, or the field is drawn plainly and marked ◌.
 
