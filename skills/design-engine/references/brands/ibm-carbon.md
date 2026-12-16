@@ -1,11 +1,16 @@
 # IBM Carbon Design System
-Source: https://carbondesignsystem.com/ (colors, type, components, GitHub carbon-design-system)
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Enterprise-serious and information-dense. Built for multi-product IBM software, so it favors clarity, systematic scale, and tabular data over decoration.
-Poor fit for: marketing landing pages, personal websites
-Palette roles: white `#FFFFFF`, layer `#F4F4F4`, text-primary `#161616`, text-secondary `#525252`, interactive `#0f62fe` (Blue 60), support-error `#da1e28`, support-success `#198038`, dark base `#161616` with `#262626` layers and `#4589ff` interactive
-Typography: IBM Plex Sans (OFL, open), IBM Plex Mono for code, IBM Plex Serif optional. Type scale in fixed steps; prefer tabular figures for data. Plex is open, so no fallback is normally needed; otherwise Source Sans 3.
-Shape & space: 2px radius on most controls (square, technical). 16px spacing base unit; two-column layout grid; dense table rows.
-Motion: 110ms `cubic-bezier(0.2, 0, 0.38, 0.9)` micro-transitions; motion is functional only
-Signature moves: thin hairline separators, a persistent left icon nav rail with flyouts, inline status tags, high-contrast table headers, the `0f62fe` interactive blue on grayscale
-Licensing: IBM Plex fonts are open, but the IBM Plex trademark restricts use beyond the font license.
+Lesson: density and grid discipline
+Fit: application, content, ai-chat · Poor fit: marketing landing pages, personal sites
+Register: dense · Theme: both, four themes
+Source: https://carbondesignsystem.com/ ; `@carbon/themes` 11.87.0, `@carbon/colors`, `@carbon/styles` 1.121.0, `@carbon/motion` on npm (published) · Verified: 2026-12-16
+Colour, light (White): background `#ffffff` · layer-01 `#f4f4f4` · text-primary `#161616` · text-secondary `#525252` · border-subtle `#c6c6c6` · interactive and focus `#0f62fe` (hover `#0050e6`, pressed `#002d9c`) · success `#24a148` · warning `#f1c21b` · error `#da1e28`
+Colour, dark (G100): background `#161616` · layer-01 `#262626` · text-primary `#f4f4f4` · text-secondary `#c6c6c6` · interactive `#4589ff` · link `#78a9ff` · focus `#ffffff` · error `#fa4d56` · success `#42be65`
+Type: IBM Plex Sans, Mono, Serif (OFL). Display often at Light 300; fixed productive scale. Fallback if Plex is unavailable: Source Sans 3.
+Shape: radius 0 on buttons, fields, tiles and modals in v11; tags are pills; the v12 flag moves fields to 4px and modals to 8px (published). 8px grid, 16px base unit, dense rows.
+Depth: layer tokens step the background; shadows only on floating menus
+Motion: fast-01 70ms, fast-02 110ms, moderate-01 150ms; productive standard `cubic-bezier(0.2, 0, 0.38, 0.9)` (published); functional only
+Signature: square controls; left icon rail with flyouts; inline status tags; high-contrast table headers; Blue 60 alone on grey
+Do: tabular figures · layer tokens for depth · one interactive blue
+Don't: round buttons · decorative motion · a second accent hue
+Slop overlap: hairline dividers and bottom-border fields
+Licensing: Plex is OFL, but the IBM Plex trademark limits use beyond the font licence.

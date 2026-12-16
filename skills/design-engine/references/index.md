@@ -24,7 +24,7 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 
 | slug | lesson | kind | targets | register | theme | radius | poor fit | verified |
 |---|---|---|---|---|---|---|---|---|
-| `ibm-carbon` | density and grid discipline | system | application, content, ai-chat | dense | both | 2 | marketing, personal | never |
+| `ibm-carbon` | density and grid discipline | system | application, content, ai-chat | dense | both | 0; tags pill | marketing, personal | 2026-12-16 |
 | `atlassian` | confident work-tool clarity | system | application, ai-chat, commerce | dense | both | 3–6 | luxury, editorial | never |
 | `github-primer` | content-first utilitarian records | system | application, content, ai-chat | dense | both | 3–6 | emotive marketing, hospitality | never |
 | `shopify-polaris` | calm dense merchant admin | system | application, commerce, marketing | quiet | both | 8–12 | developer docs, editorial | never |
