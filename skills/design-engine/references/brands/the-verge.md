@@ -1,12 +1,17 @@
 # The Verge
-Source: https://www.theverge.com/ (observable editorial site design)
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Loud, confident tech journalism. Big type, strong color blocking, and an unmistakable point of view.
-Poor fit for: enterprise tools, regulated services
-Palette roles: black `#000000`, white `#FFFFFF`, accent hot pink/magenta `#E2219B`-family, yellow highlights, bold border blacks
-Typography: a proprietary heavy display sans paired with a text face (Poly Sans / custom, licensing unclear). Open fallback: Archivo Black for display, Source Serif 4 or Public Sans for body.
-Shape & space: square/low-radius, thick black rules and borders, dense editorial grid
-Motion: bold hover treatments, minimal decorative animation
-Signature moves: thick black keylines, saturated accent blocks, oversized headline type, category chips
-Licensing: Proprietary font files.
-Slop overlap: none (though the type is bold in a way unrelated to AI slop defaults)
+Lesson: loud colour-block editorial
+Fit: content, marketing, personal · Poor fit: enterprise tools, regulated services
+Register: vivid · Theme: dark homepage, light article pages (observed)
+Source: https://www.theverge.com/ (observed), type per https://fontsinuse.com/uses/48536/the-verge-2022-rebranding · Verified: never
+Colour, dark: canvas `#131313` · ink `#ffffff` · accent mint `#3cffd0` · second accent ultraviolet `#5200ff` · tile fills in yellow, pink, orange and electric blue (observed)
+Colour, light: white article canvas with black ink (observed)
+Type: PolySans and PolySans Mono, Mānuka, FK Roman (2022 redesign). Display set huge (above 100px) and tight; mono uppercase for timestamps and kickers (observed). Open fallback: Archivo Black or Anton for display, Source Serif 4 for body, JetBrains Mono for stamps.
+Shape: large pill-cards, radius 20–40 (observed); dense river feed
+Depth: none; 1px white, mint or purple borders carry structure
+Motion: bold hover fills; little decorative animation
+Signature: acid-mint and ultraviolet on near-black; saturated story tiles; oversized display headlines; a timestamped story stream; category chips
+Do: one saturated tile per row · mono only for time and labels · let headline size carry rank
+Don't: wash whole pages in mint · mix more than two accents in one tile · soften the type to medium weights
+Slop overlap: neon on near-black is a soft tell (Colour) unless The Verge is locked
+Licensing: all three families are commercial.
+Conflicts: the older snapshot held magenta `#E2219B`, thick black keylines and square corners (pre-2022). open-design's token file gives `#ff00a8`; its prose gives the mint and ultraviolet above.

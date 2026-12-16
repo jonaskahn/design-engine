@@ -62,7 +62,7 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `braun` | less, but better | brand | personal, marketing, commerce | quiet | light | low | playful social | never |
 | `polestar` | one-weight Scandinavian calm | brand | marketing, commerce | lux | both | 0 | playful, content-dense | never |
 | `gov-uk` | plain, inclusive public service | system | application, content | quiet | light | 0 | luxury consumer | never |
-| `the-verge` | loud confident editorial | brand | content, marketing, personal | vivid | dark | low | enterprise, regulated | never |
+| `the-verge` | loud colour-block editorial | brand | content, marketing, personal | vivid | dark | 20–40 | enterprise, regulated | never |
 | `wise` | plainspoken money, big numbers | brand | marketing, application, commerce, mobile | vivid | both | 10–32; pill | luxury, editorial | 2026-12-16 |
 | `ft-origami` | salmon-paper financial authority | system | content | warm | light | 0 | playful consumer, dev tools | never |
 | `guardian-source` | explicit editorial grid | system | content | warm | light | 0 | product UI, luxury | never |
