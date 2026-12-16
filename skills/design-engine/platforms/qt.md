@@ -4,23 +4,7 @@ Verified as of: 2026-12-15. Sources: docs/sources/qt.md (maintainer notes, not i
 
 Current: Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style source read on the qtdeclarative and qtbase 6.12 branches · no Qt 6.13 schedule published · next check 2027-03
 
-## Contents
-
-- When this is the default
-- Default
-- Recent changes
-- Default rules
-- Foundations: Default style per OS, Type, Color, Radius, Spacing, Elevation, Density
-- Widgets or Quick
-- Theming path
-- Required states
-- Control metrics
-- Frame
-- Icons and fonts
-- Native parts
-- Detect
-- Verification tools
-- Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Widgets or Quick · Theming path · Required states · Control metrics · Frame · Icons and fonts · Native parts · Detect · Verification tools · Tells
 
 ## When this is the default
 - `settings.look: native` and the target is built with Qt Quick Controls or Qt Widgets, on any OS.
@@ -36,13 +20,10 @@ Deviate through QPalette and the style's attached properties, then StyleKit, so 
 
 ## Recent changes
 
-- **6.9:** `Qt.ExpandedClientAreaHint`, `Qt.NoTitleBarBackgroundHint` (macOS) and the `SafeArea` attached property, for content under the title bar with native caption buttons and traffic lights.
-- **6.10:** SearchField; FlexboxLayout (tech preview); `QAccessibilityHints` with `contrastPreference`; increased contrast in the Fusion, macOS and windows11 Widgets styles; FluentWinUI3 contrast themes improved.
-- **6.11:** DoubleSpinBox; Qt Labs StyleKit (tech preview) for styling Qt Quick Controls; Wayland prefers server-side decorations.
-- **6.12:** `QtQuick.Controls.Native`; StyleKit for QWidget apps (`QStyleKitStyle`); `motionPreference`; macOS QMainWindow unified title and toolbar drawn with effect views.
-- **macOS 26:** Liquid Glass only partly handled by Qt's native styles; Qt is still investigating.
+Qt 6.9 to 6.12 and macOS 26: `platforms/qt-changes.md`. Load only to refresh this file or check a release.
 
 ## Default rules
+
 1. Pick the style per OS from Qt's default table (Foundations). Never put one Qt style on every OS unless the user asks for a brand shell.
 2. Widgets desktop tools: the platform style (windows11, macOS, Fusion, or Breeze on KDE) with a full menu bar, a toolbar, dock panels and a status bar.
 3. Qt Quick on Windows 11 with a Fluent look: FluentWinUI3, buttons 32, text fields 30, control radius 4, dialog radius 8, Segoe UI Variable 14 px.
@@ -92,8 +73,6 @@ No named ramp in any style; headings are `Label` with a larger `font.pixelSize`;
 
 | style | font | sizes | status · source |
 |---|---|---|---|
-| FluentWinUI3 | Segoe UI Variable when installed | body 14 px; ToolBar and ToolTip 12 px | ✓ qquickfluentwinui3theme.cpp |
-| Material Normal / Dense | Roboto, then Noto, then system | system 14/13 · Button, TabBar, ToolBar 14/13 Medium · ToolTip 14/10 Medium · ItemView 14/13 Medium · ListView, Menu, MenuBar, ComboBox, TextField, TextArea, SpinBox 16/13 · Dialog title 24/16 | ✓ qquickmaterialtheme.cpp |
 | Windows, macOS, Fusion, Basic | platform font from the platform theme | Windows: message font, typically Segoe UI 9 pt (fixed: Courier New, same size); macOS: system UI font, 13 pt | ✓ qwindowsfontdatabasebase.cpp, qwindowstheme.cpp, qcoretextfontdatabase.mm, Apple HIG Typography |
 
 ### Color
@@ -101,16 +80,13 @@ No named ramp in any style; headings are `Label` with a larger `font.pixelSize`;
 ✓ QPalette, QStyleHints, style source
 - `QPalette` roles: Window, WindowText, Base, AlternateBase, ToolTipBase, ToolTipText, PlaceholderText, Text, Button, ButtonText, BrightText, Light, Midlight, Dark, Mid, Shadow, Highlight, Accent (6.6, defaults to Highlight), HighlightedText, Link, LinkVisited.
 - Scheme: `Qt.styleHints.colorScheme` (6.5), `setColorScheme` / `unsetColorScheme` (6.8). Contrast: `contrastPreference` (6.10).
-- FluentWinUI3 light / dark: Window #F3F3F3 / #202020 · Text rgba(0,0,0,0.89) / #FFFFFF · secondary rgba(0,0,0,0.62) / rgba(255,255,255,0.77) · ToolTipBase #FCFCFC / #2C2C2C · accent fallback #005FB8 / #60CDFF. High contrast uses system colors only.
-- Material: theme Light by default (Dark, System). Accent Pink #E91E63 / #F48FB1; primary Indigo #3F51B5 / #9FA8DA (the ToolBar background). M2 colors on M3 geometry.
-- Universal: Light by default; accent Cobalt #3E65FF, 19 more named colors on the doc page.
+- FluentWinUI3, Material and Universal colors: `platforms/qt-styles.md` → Foundations per style.
 - macOS and iOS styles follow the system theme; iOS honors only the text palette roles.
 
 ### Radius
 
 ✓
-- FluentWinUI3: controls 4 (baked into 9-patch assets) · Dialog 8 · Menu 8 (asset, high-contrast fallback 8) · Popup 4 · ToolTip 4 · MenuItem highlight 4 · CheckIndicator 4. Widgets windows11: top level (popups, menus) 8 · second level (push button, hovered menu item) 4.
-- Material `RoundedScale`: NotRounded 0 · ExtraSmall 4 · Small 8 · Medium 12 · Large 16 · ExtraLarge 28 · Full = height / 2. Button Full · Menu, Popup ExtraSmall · Drawer Large · Dialog ExtraLarge (Dense Large).
+- Widgets windows11: top level (popups, menus) 8 · second level (push button, hovered menu item) 4. FluentWinUI3 and Material radii: `platforms/qt-styles.md` → Foundations per style.
 - Fusion 2 (CheckBox square, radio circle) · Basic square (Switch 16, slider handle circle) · Universal square (Switch 10) · iOS Button and TextField background 4.
 
 ### Spacing
@@ -119,11 +95,11 @@ No scale. Each control carries its own padding (tables below). Material uses mul
 
 ### Elevation
 
-Material `Material.elevation`: Button 2 (8 pressed) · Menu, Popup 4 · Dialog 6 · ToolBar 0. FluentWinUI3 shadows are baked into images (popup shadow 16 left, 16 right, 8 top, 24 bottom). ✓
+Material and FluentWinUI3 only: `platforms/qt-styles.md` → Foundations per style.
 
 ### Density
 
-Material Normal by default; Dense via `QT_QUICK_CONTROLS_MATERIAL_VARIANT=Dense` or `Variant=Dense` in the conf. Other styles have one density. ✓
+One density per style, except Material Normal and Dense (`platforms/qt-styles.md` → Foundations per style).
 
 ## Widgets or Quick
 
@@ -143,48 +119,9 @@ Light, dark and high contrast (`contrastPreference`; FluentWinUI3 switches to sy
 
 Sizes are implicit sizes in device-independent pixels. Height is the background's implicit height; insets can make the control taller.
 
-### FluentWinUI3 (Quick) · source Config.qml and control QML, light, normal state
+### FluentWinUI3, Material, Universal, Basic, iOS (Quick)
 
-| part | size | padding | radius | icon | target | status · source |
-|---|---|---|---|---|---|---|
-| Button (flat: icon 20) | 32 | 12 h · 5 v · spacing 8 | 4 asset | 16 | - | ✓ Config `button`, `flatbutton` |
-| ToolButton | 32 | 11 h · 8 v · spacing 8 | 4 asset | 16 | - | ✓ Config `toolbutton` |
-| TextField | 30 (grows with text) | 12 h · 5 v | 4 asset | - | - | ✓ Config `textfield` |
-| ComboBox | 32 | 12 h · 5 v | 4 asset | 16 chevron | - | ✓ Config `combobox` |
-| SpinBox | 34; buttons 30×26 | 12 left · 5 right | asset | - | - | ✓ Config `spinbox` |
-| CheckBox / RadioButton | row 32 / 36; box 20 / indicator 24 | 4 l · 8 r · 5 t 7 b / 6 v · spacing 8 | asset / circle | - | - | ✓ Config `checkbox`, `radiobutton` |
-| Switch | row 32; track 40×20; knob 12 | 4 l · 10 r · 6 v · spacing 12 | full | - | - | ✓ Config `switch_` |
-| Slider | 20; groove 4; handle 22 | 8 h · 2 v | full | - | - | ✓ Config `slider` |
-| TabBar / TabButton | bar 48; tab 40 | bar 4; tab 12 h · 10 v · spacing 8 | asset | 20 | - | ✓ Config `tabbar` |
-| ToolBar | 48 | 8 · spacing 2 | - | - | - | ✓ Config `toolbar` |
-| ItemDelegate (row) | 36 | 12 h · 8 v · spacing 12 | 4 asset | 16 | - | ✓ ItemDelegate.qml |
-| Menu / MenuItem | item area 30; width 200; item content + 3 + 3; MenuBarItem 30 | menu 5 · spacing 4; item 12 h · 3 v · spacing 6 | menu 8, item highlight 4 | 16 | - | ✓ Menu.qml, MenuItem.qml, MenuBarItem.qml, popup-background asset |
-| Popup | content | 16 | 4 | - | - | ✓ Config `popup`, Popup.qml |
-| Dialog | content | 24 h · 12 t · 23 b | 8 | - | - | ✓ Dialog.qml |
-| DialogButtonBox | 81 (80 + 1 px top line) | 24 · spacing 8 | - | - | - | ✓ DialogButtonBox.qml |
-| ToolTip | 30 | 8 | 4 | - | - | ✓ ToolTip.qml |
-| ProgressBar | track 3; groove 1 | 0 | height / 2 | - | - | ✓ ProgressBar.qml |
-
-Not in this style (Fusion fallback): Dial, Drawer, HeaderViews, SplitView, StackView, SwipeDelegate, SwipeView, TreeViewDelegate, Tumbler. ✓
-
-### Material (Quick) · Normal / Dense · source qquickmaterialstyle.cpp and control QML
-
-| part | size | padding | radius | icon | target | status · source |
-|---|---|---|---|---|---|---|
-| Button (`flat` = text) | 40 / 32, inset 6 v | text 24 / 12 h; icon 16 / 8 lead, 24 / 12 trail; flat 12 / 6; v 14 / 10; spacing 8 | Full | 24 | 48 / 44 | ✓ Button.qml |
-| RoundButton | 40 / 32, inset 6 | 12 | Full | 24 | 48 / 44 | ✓ RoundButton.qml |
-| ToolButton / TabButton | 48 / 44 | tool 6; tab 12 · spacing 6 | - | 24 | 48 / 44 | ✓ ToolButton.qml, TabButton.qml |
-| TextField | 56 / 44 | 16 / 12 h · 8 / 4 v | 4; default Outlined (border 1, 2 focused); Filled rounds the top corners only | - | - | ✓ TextField.qml, qquickmaterialtextcontainer.cpp |
-| CheckBox / RadioButton | box 18 / indicator 20 | 8 · v 15 / 14 · spacing 8 | 2 / circle | - | - | ✓ CheckIndicator.qml, RadioIndicator.qml |
-| Switch | track 52×32 / 40×22; handle 16 off, 24 on, 28 max (Dense 10 / 16 / 18) | 8 · spacing 8 | Full | 16 | - | ✓ Switch.qml |
-| Slider | 48; handle 22 | 6 | full | - | - | ✓ Slider.qml |
-| ItemDelegate (row) | 48 / 40 | 16 h · 8 v · spacing 16 | - | 24 | - | ✓ ItemDelegate.qml |
-| Menu / MenuItem | item 48 / 32; width 200 | menu 8 v; item 16 h · 12 / 8 v · spacing 16 | 4 | 24 | - | ✓ Menu.qml |
-| ToolBar | 48 | spacing 16 | - | - | - | ✓ ToolBar.qml |
-| Drawer / Popup | Drawer width 360 | Popup 12 | Drawer 16 · Popup 4 | - | - | ✓ Drawer.qml, Popup.qml |
-| Dialog | button box 52 / 48 | 24 · top 16 | 28 (Dense 16) | - | - | ✓ Dialog.qml |
-| ToolTip | 32 / 22 | 16 h · 8 v | 2 | - | - | ✓ ToolTip.qml |
-| ProgressBar | 4 | - | - | - | - | ✓ ProgressBar.qml |
+Tables for these styles: `platforms/qt-styles.md`. Load only when a target uses one (Material on Android, iOS on iOS, or one chosen opt-in).
 
 ### Fusion (Quick, Linux default) · source fusion/*.qml
 
@@ -199,19 +136,6 @@ Not in this style (Fusion fallback): Dial, Drawer, HeaderViews, SplitView, Stack
 | ToolBar | 26 | 6 h | - | - | - | ✓ ToolBar.qml |
 | Dialog / ToolTip | - | 6 | 2 / - | - | - | ✓ Dialog.qml |
 | ProgressBar | 24 | - | 2 | - | - | ✓ ProgressBar.qml |
-
-### Universal, Basic, iOS (Quick) · all ✓, source `{universal,basic,ios}/*.qml`
-
-| part | Universal | Basic | iOS |
-|---|---|---|---|
-| Button | 32; 8 h · 4 v; icon 20 | 40, min width 100; 8 h · 6 v; icon 24 | padding 4; icon 17; radius 4 |
-| TextField | 28; 12 h · 5 top | 6 · left 10 | 34; 6 h · 7 v; radius 4 |
-| CheckBox / Radio | 20; border 2 | 28 | image |
-| Switch | 44×20, radius 10, knob 10 | 56×28 | image |
-| List row | padding 12 · spacing 12 · icon 20 | 40; padding 12; icon 24 | 44; 16 h · 7 v; spacing 14; icon 29 |
-| MenuItem | 40; padding 12; icon 20 | 40; padding 6; icon 24 | 44, width 250; 12 h · 11 v; icon 19 |
-| ToolBar / TabBar | ToolBar 48 | 40 / 40 | 49 / 49; tab icon 25 |
-| Dialog padding | 24 h · 18 v | 12 | 16 h · 23 v |
 
 ### Qt Widgets · windows11 (qwindows11style.cpp) and macOS (qmacstyle_mac.mm Aqua table)
 
@@ -230,7 +154,7 @@ The macOS table is Qt's size-hint table, not macOS 26 sizes: AppKit draws at run
 
 ## Frame
 
-The window chrome a preview draws: `platforms/qt.preview.md` → Frame. Load it only to draw or check a preview.
+`platforms/qt.preview.md` → Frame, only to draw or check a preview.
 
 ## Icons and fonts
 - Qt has no icon set. `QIcon::ThemeIcon` (6.7) and `icon.name` resolve to Segoe Fluent Icons (Windows 11), Segoe MDL2 Assets (Windows 10), SF Symbols (Apple), Material Icons (Android, when the font is present) or the freedesktop theme (Linux). Previews use the target OS's set or its named stand-in. ✓
