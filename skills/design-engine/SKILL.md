@@ -136,6 +136,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 ## Load batches
 
 - A stage is one batch: issue every read of the stage in one parallel tool call. Never read its files one by one.
+- Every stage 1 also loads `core/rules.md` and `core/ask.md`.
 - Read no skill file outside the route's batches. A file stays loaded once read: never read it twice.
 - A condition in brackets limits that file to the case named.
 - **Profile** is the profile files of every target (App type and targets), plus `platforms/multi-target.md` for multi-target. **Surface** is the routed surface file, **variant** the routed variant file, **kind** the routed `apps/<type>/kinds.md` heading.
@@ -148,7 +149,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 
 | stage | steps (`modes/sketch.md`) | batch |
 |---|---|---|
-| 1 Route | 1–3 | `core/rules.md` · `core/ask.md` · `modes/sketch.md` · profile · surface · variant · kind · `markets/index.md` (new design or unsettled market) · `apps/web/archetypes.md` (web, page structure open) · `library/library.md` (a library exists) |
+| 1 Route | 1–3 | `modes/sketch.md` · profile · surface · variant · kind · `markets/index.md` (new design or unsettled market) · `apps/web/archetypes.md` (web, page structure open) · `library/library.md` (a library exists) |
 | 2 Direction | 4–7 | `direction/brief.md` · `direction/creativity.md` · `direction/trends.md` · `direction/direction.md` · `direction/palette.md` · `direction/intake.md` · `references/index.md` · `references/styles.md` · `craft/anti-slop.md` · `craft/comfort.md` · market note. Once bundles name references: their `references/brands/<slug>.md` files, in one batch |
 | 3 Pilot | 8–11 | `craft/motion.md` · `craft/icons.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/components.md` · `craft/forms.md` (a pilot screen takes input) · `apps/tells.md` · `library/library.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · preview files. At confirmation, one more batch: `templates/design-md.md` · `templates/library-files.md` · `templates/probe-spec.md` (the probe runs) · `library/user-store.md` · `library/handoff.md` · web: `templates/component-sheet.md` · `apps/web/component-sheet.md` |
 | 4 Verify | 12–13 | `craft/forms.md` (a new screen takes input); everything else is loaded |
@@ -157,16 +158,16 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/ask.md` · `modes/tune.md` · profile · surface (Required states only) · `library/library.md` · `craft/components.md` (a part that adds to the shell) · scope file: `direction/palette.md` (color) · `craft/comfort.md` (density) · `craft/motion.md` (motion) · `craft/icons.md` (icons) · `markets/index.md` and the market note (market). Once DESIGN.md is read: the target's library files, in one batch (`library/library.md → Load`) |
+| 1 Route | `modes/tune.md` · profile · surface (Required states only) · `library/library.md` · `craft/components.md` (a part that adds to the shell) · scope file: `direction/palette.md` (color) · `craft/comfort.md` (density) · `craft/motion.md` (motion) · `craft/icons.md` (icons) · `markets/index.md` and the market note (market). Once DESIGN.md is read: the target's library files, in one batch (`library/library.md → Load`) |
 | 2 Direction | none: tune has no direction pick |
-| 3 Build | `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/comfort.md` · `craft/components.md` · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet) · preview files (a design-only preview of a native screen). Design-only: `library/handoff.md` and the preview files alone |
+| 3 Build | `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/components.md` · `craft/copy.md` (the change adds or edits text) · `craft/comfort.md` (spacing or type changes) · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet) · preview files (a design-only preview of a native screen). Design-only: `library/handoff.md` and the preview files alone |
 | 4 Verify | `quality/gate.md` · `quality/review/page.md` · `quality/review/component.md` |
 
 ### mirror
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/ask.md` · `modes/mirror.md` · `references/index.md` |
+| 1 Route | `modes/mirror.md` · `references/index.md` |
 | 2 Extract and report | `quality/verify.md` (Visual widths) · `craft/motion.md` (Motion Map) · `direction/palette.md` · `quality/gate.md` (report only) · `craft/anti-slop.md` · `craft/ux-rules.md` · `apps/tells.md` · profile (a native app screenshot) |
 | 3–4 | after both picks: the batches of the next mode from the stage it enters · `library/user-store.md` when saving the reference |
 
@@ -174,14 +175,14 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/ask.md` · `modes/reshape.md` · profile · surface · `library/library.md` · `craft/icons.md` (icon choice) · `markets/index.md` (unsettled market) |
+| 1 Route | `modes/reshape.md` · profile · surface · `library/library.md` · `craft/icons.md` (icon choice) · `markets/index.md` (unsettled market) |
 | 2–4 | the sketch batches of stages 2–4, for reopened slots only. Web structure reopened: `apps/web/archetypes.md` joins stage 2 |
 
 ### review
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/ask.md` · `modes/review.md` · profile |
+| 1 Route | `modes/review.md` · profile |
 | 4 Report | kind (Watch for only) · `apps/tells.md` · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/icons.md` · `craft/components.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · web with a component sheet: the project's `previews/components.html` |
 
 ## Market
