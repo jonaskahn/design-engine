@@ -1,8 +1,8 @@
 # Trends
 
-Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `core/ask.md` → User store) only sets which allowed option is **Recommended** (`core/rules.md` → Precedence); it never lifts a reject here or skips the Filter.
+Verified as of: 2026-12-12. Trends are evidence of **what is becoming default**, not a menu of looks.
 
-Trends are evidence of **what is becoming default**, not a menu of looks.
+Older than about 3 months, with web tools: refresh per `direction/trends-research.md`. A newer snapshot in the user store (`trends/`, `core/ask.md` → User store) only sets which allowed option is **Recommended** (`core/rules.md` → Precedence); it never lifts a reject here or skips the Filter.
 
 ## When
 
@@ -10,30 +10,19 @@ Trends are evidence of **what is becoming default**, not a menu of looks.
 - **A style named** by the user or a reference ("glass", "brutalist", "in the spirit of Stripe"): look up its **current form** (`references/styles.md`), never replace it. The style stays `[user]`.
 - **Reshape on a confirmed library:** reopened slots only.
 - Skip on: other confirmed-library work, `tune` without a new foundation, `continue`, a request not to research. A locked design outranks every trend.
-- **No web tools:** use this file and the store as they are. Build Notes: "trend snapshot from <date>, not refreshed".
-
-## Sources
-
-| tier | what | may change a decision? |
-|---|---|---|
-| A · standards | official platform docs and release notes, W3C and WHATWG specs, MDN and web.dev Baseline, design-system changelogs | yes, on one source |
-| B · shipped products | 3–5 shipped products in the same category and market, observed directly | yes, when two independent products agree |
-| C · trend articles | roundups, agency and vendor blogs, galleries | **never as a style source**; only as the default-look warning |
-
-- A finding needs two independent sources (one Tier A counts as both). Budget: `core/research.md` → Budget.
-- Build Notes per finding: `trend: <finding> · <URL> · <date> · <used as: rejected | current form | evidence>`.
+- **No web tools:** this file and the store as they are. Build Notes: "trend snapshot from <date>, not refreshed".
 
 ## Filter
 
-Every candidate trend passes this before it reaches a bundle:
+Every candidate trend passes all five before it reaches a bundle:
 
-1. **Wave check.** Matches a wave, the catalog, Next defaults or the Watch list (`craft/anti-slop.md`)? It is evidence the look is spreading, not a trend to follow: add it to Rejected.
-2. **Default-look warning.** A look most Tier C lists push is becoming the median: add it to Rejected, even if not in the catalog yet.
+1. **Wave check.** Matches a wave, the catalog, Next defaults or the Watch list (`craft/anti-slop.md`): evidence the look is spreading, not a trend to follow. Add it to Rejected.
+2. **Default-look warning.** A look most trend articles (Tier C) push is becoming the median: add it to Rejected, even if not in the catalog yet. Tier C is **never a style source**.
 3. **Standards pass.** A Tier A capability (CSS feature, platform material, API) is not a look: it changes *how* something is built, never *what* it looks like.
 4. **Subject pass.** A trend survives only when it serves a reading of the subject. "It's popular" is never a reason.
 5. **Floor pass.** Nothing that breaks a floor or Hard rule survives: scroll-jacking, low-contrast glass, motion on reading text.
 
-A Tier C trend passing all five is listed in the bundle's lesson with its source; the plan check runs on it like any choice.
+A Tier C trend passing all five goes in the bundle's lesson with its source; the plan check runs on it like any choice.
 
 ## Snapshot
 
@@ -50,8 +39,4 @@ Taken December 2026.
 - claymorphism, soft 3D blobs; chrome and liquid-metal type; neo-brutalism, sticker and scrapbook collage (wave 3); Y2K gloss and gradients (wave 1 returning); heavy web glassmorphism; grain overlays as "human touch"; long hero animations, cursor-following effects, scroll-jacked storytelling; decorative 3D on every section.
 - Sources (vendor lists, no data): https://trends.daisyui.com/ui-design-trends-2026/ · https://www.lovart.ai/blog/web-design-trends-2027
 
-## Where results live
-
-- Per run: Build Notes, plus Rejected items added to the stub.
-- User store: a new finding used in a confirmed direction goes to the store's `trends/<YYYY-MM>.md` (`library/user-store.md` → Write).
-- This file changes only on a release. Promoting a new wave into `craft/anti-slop.md` is the maintainer's call, never a run's.
+Per run: findings in Build Notes, Rejected items added to the stub. This file changes only on a release; promoting a wave into `craft/anti-slop.md` is the maintainer's call, never a run's.
