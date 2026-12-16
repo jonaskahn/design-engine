@@ -43,7 +43,7 @@ A design-only preview that draws a phone or tablet (`apps/mobile/devices.md`):
 - each OS shows only its own system parts and glyphs (`craft/icons.md` → Previews);
 - no control, label or tap target sits under the status bar, cutout, home indicator or gesture handle;
 - every part looks native on its platform unless the user chose otherwise (`platforms/multi-target.md` → Native by default);
-- controls match `platforms/<platform>.md` → Control metrics; facts tagged `[knowledge]` are listed in Build Notes.
+- controls match `platforms/<platform>.md` → Control metrics; facts marked ◌ are listed in Build Notes → Unchecked facts (`core/rules.md` → Origin tags).
 
 ## Layout drift
 
