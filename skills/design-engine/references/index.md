@@ -70,7 +70,7 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `adwaita` | plain adaptive header bars | platform | desktop | quiet | both | system | menubar pro tools, flashy marketing | never |
 | `breeze` | configurable convergent desktop | platform | desktop | quiet | both | system | branded consumer shells | never |
 
-Native system brands (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their numbers live in `platforms/<platform>.md` and their workflow and structure in the OS profile (`apps/*/<os>.md`); both win on a native target.
+Native platform entries (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their numbers, chrome, structure and workflow have one home: `platforms/<os>.md`, with its `platforms/<os>.tokens.json`. That file wins on a native target.
 
 ## Entry format
 
