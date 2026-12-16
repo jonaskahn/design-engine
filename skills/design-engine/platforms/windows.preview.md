@@ -4,7 +4,7 @@ Window chrome for Windows previews; load only to draw or check one. Rules, metri
 
 ## Frame
 
-- **Window corners and edge:** 8; 0 snapped or maximized; 1 px stroke, elevation 128. ✓ Geometry, Layering
+- **Corners and edge:** 8; 0 snapped or maximized; 1 px stroke, elevation 128. ✓ Geometry, Layering
 - **Min size:** no system value; set via window min/max API (WinAppSDK 1.7+); min width ≤ 500 for Snap Layouts, 330 or less recommended. ✓ 1.7 notes, Snap Layouts page
 - **Title bar height:** 32; `TitleBar` 48 (`TitleBarExpandedHeight`) when Content, LeftHeader or RightHeader is set; custom title bar: set `TitleBarHeightOption.Tall` so caption buttons match 48. ✓ Title bar design, Title bar customization, WinUI TitleBar
 - **Window icon:** 16×16, 16 from left edge (or 16 right of back button), centered. ✓ Title bar design
