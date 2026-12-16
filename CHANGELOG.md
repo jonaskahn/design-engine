@@ -1,6 +1,42 @@
 # Changelog
 
-## Unreleased — sharper platform defaults
+## 3.2.0 — one file per platform, fewer loads
+
+The skill loads in two read rounds: `SKILL.md`, then one batch per stage. Folders are flatter, each platform lives in one file with a token file beside it, and rule conflicts are settled in one place.
+
+Paths are from the skill root. Old to new paths: `docs/path-map.md`.
+
+**Structure**
+- `kernel/` is now `core/`; `core/router.md` folded into `SKILL.md` (route table and per-stage load batches); `core/questions.md` and `core/detect.md` merged into `core/ask.md` (detection heading: Detect; one Look question); `core/research.md` is lazy; `modes/continue.md` folded into `SKILL.md` → Continue and `modes/tune.md` → Next screen.
+- `_shared/*` lifted to the skill root (`craft/`, `direction/`, `references/`, `library/`, `markets/`, `variants/`, `quality/`); `quality/review-agents.md` is `quality/review/page.md` ("Page review").
+- `design/<os>.md` and `apps/<type>/<os>.md` merged into one `platforms/<os>.md` per OS, plus `platforms/<os>.tokens.json` (W3C DTCG 2025.10, read by the probe in place of the old `json metrics` block) and lazy `platforms/<os>.preview.md` (device and window frames). Cross-platform framework table: `platforms/frameworks.md`.
+- New default looks: `platforms/web.md` (web system default) and `platforms/email.md`, used when no style is named.
+- `apps/_template/` replaced by `apps/placeholders.md` and repo `docs/adding-an-app-type.md`. Three tells files merged into `apps/tells.md`.
+- New lazy files: `markets/details.md`, `craft/comfort-scanner.md`.
+
+**Rules (conflicts C1-C24 settled)**
+- One precedence ladder; market notes are level 6, references 7, catalog 8. The user store sets **Recommended** only.
+- Contrast floor beats the default accent: a label on an accent fill is text (4.5:1, or 3:1 large text); the system tint stays for icons and fills with no text (3:1).
+- Target floor: touch 44 pt iOS, 48 dp Android, 44 CSS px web under a coarse pointer, 24 CSS px under a fine pointer; pointer platforms use their own minimum; inline links exempt (`UX-F1`). `UX-H7` carries the macOS destructive-default exception.
+- Stack threshold has one home (`core/rules.md` → Tiers), including 0 unrecorded soft tells in the first viewport of the pilot or primary screen.
+- One fact notation (✓ · *(secondary)* · ◌); `[knowledge]` retired.
+- Palettes: always 2-3 options, one **Recommended**.
+
+**Quality**
+- Per-component review (`quality/review/component.md`, gate step 4b) beside the page review (4a), with prompt briefs in `quality/review/prompts/`.
+- `platform-icon-leak` promoted from ◐ to Hard (idiom leakage), evals updated; its hint says the visual pass decides.
+- Probe: web targets at 44 px under a coarse pointer (`TARGET.coarse`).
+- Probe `--units`: per-unit crops, slices, contact sheets and `units.json` fingerprints.
+- A `null` attr action now removes the attribute.
+- `MOTION.web` holds web durations; `MEASURE.maxChBy.kde` holds the KDE line length.
+- Email gets a gate section and a probe spec.
+- Seeded-defect evals for component review.
+
+**References**
+- Tier-1 entry format (180-230 words) and tier-2 `references/brands/<slug>.tokens.json` for checked brands; `references/styles.md` (style clusters with tell risk); new entries (OpenAI, Perplexity, Slack, Discord, Warp, Superhuman, Mintlify, Kami, WIRED, Kumo, trading terminal, Nike, Starbucks, RED, WeChat, Ant Design, shadcn/ui); stale brand values fixed against owner sources.
+- `docs/SOURCES.md` credits idea sources (open-design, VoltAgent, kami, tom-modern, Kumo, and the web and email default-look sources).
+
+**Platform defaults (checked 2026-12-15; paths below are from before the move)**
 
 Every platform file in `design/` was checked again on 2026-12-15 against first-party sources (Apple HIG Markdown pages, WinUI 3 source and the Windows docs repo, androidx Material 3 tokens, libadwaita, Breeze, Kirigami and Qt 6.12 source). Values that changed or were wrong are corrected, open items that the sources settle are closed, and what is still unconfirmed stays marked ◌.
 
