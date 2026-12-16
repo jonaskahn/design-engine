@@ -1,5 +1,7 @@
 # Component sheet template
 
+Contents: Page · Probe spec
+
 The skeleton for `previews/components.html` (`apps/web/component-sheet.md`). Only the sheet's own frame is fixed here. Every component style comes from the product's stylesheet, and every value from DESIGN.md. Change the frame's look to sit quietly under the product's: it uses the product's tokens too.
 
 ## Page
@@ -95,7 +97,7 @@ Forced states in the product's stylesheet, one selector list each:
 
 ## Probe spec
 
-Saved as `.design-engine/probes/components.probe.mjs` (`templates/probe-spec.md`). Most states sit on the page at once, so one `default` run per theme and device covers them; the overlay states open the real ones.
+Saved as `.design-engine/probes/components.probe.mjs` (`templates/probe-spec.md`). Most states sit on the page at once, so one `default` run per theme and device covers them; the overlay states open the real ones. For component review run it with `--units`: each `<section data-component>` is a unit and each instance's `data-state` is its state label, so the sheet needs no `units` map. The phone device has `touch: true`, so targets there are checked at the coarse-pointer size.
 
 ```js
 export const spec = {

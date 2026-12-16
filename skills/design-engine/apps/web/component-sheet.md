@@ -1,5 +1,7 @@
 # Component sheet
 
+Contents: When · What it shows · Catalog · Rules · Keep in step · Checks
+
 One page that shows every standard web component in the locked look, in every state it can reach, in every shipped theme. The user keeps it as the reference: "what does a disabled select look like here?" is answered by opening one file, not by reading tokens. Other names for it: kitchen sink, component gallery, UI style sheet. Not a mood board or pinboard: those collect inspiration before the look exists; this page shows the look after it is locked.
 
 Web targets only for now. A native target uses its platform's own gallery (`platforms/<platform>.md`) and gets no sheet.
@@ -17,6 +19,8 @@ Web targets only for now. A native target uses its platform's own gallery (`plat
 | user asks ("show me all the components", "make a style sheet") | built from the confirmed library; on a `draft` library, say that the look is not locked and offer the pilot first |
 | unattended | only on a confirmed library. Never on a draft |
 
+Review of the sheet is the isolation tier of component review (`quality/review/component.md`); its triggers are in `quality/review/page.md` → When.
+
 Saved as `previews/components.html` in the library folder (`settings.library`, else `docs/designs/`). No writable project: delivered as a file or artifact. It is a design file, never shipped in the product build.
 
 ## What it shows
@@ -32,7 +36,7 @@ Order on the page: header, index, foundations, then the groups below in this ord
 
 ## Catalog
 
-The standard set. `core` is on every sheet. `use` is on the sheet when a screen, the Components index or the brief uses it. A surface named in `core on` makes it core for that surface. `out` is left out by default, with the reason shown. A component the product has that is not in the catalog is added under its group.
+The standard set. Each component's role, keyboard behavior and native equivalent live in `craft/components.md` → Per component; this table holds only tier, states and what the sheet shows. `core` is on every sheet. `use` is on the sheet when a screen, the Components index or the brief uses it. A surface named in `core on` makes it core for that surface. `out` is left out by default, with the reason shown. A component the product has that is not in the catalog is added under its group.
 
 States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked` `mixed` `open` `current` `visited` `filled` `disabled` `readonly` `pending` `loading` `empty` `error` `success`. `scripts/sheet-check.mjs` reads this table.
 
@@ -143,7 +147,7 @@ States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked`
 - **The product's own CSS.** Component styles are the ones the screens use: the pilot's stylesheet, or the code's when built. The sheet adds only its own layout (`.sheet-*` classes). A component restyled only on the sheet is drift.
 - **Forced states.** A state that needs a pointer or focus (hover, focus, pressed) is shown with `data-force`, written in the same selector list as the real one: `.btn:is(:hover, [data-force~=hover])`. One rule, so the forced look can't drift from the real one. Every instance stays live too: it can be hovered, focused and used.
 - **Overlays.** One static open copy inside the page flow, labelled, plus a trigger that opens the real one (`<dialog>`, `popover`, the toast).
-- **Markup contract** (read by `scripts/sheet-check.mjs` and the probe): each component is `<section data-component="<id>">`; each instance carries `data-state="<state>"`; each left-out entry is `<li data-left-out="<id>">reason</li>`; a component added beyond the catalog uses its library file name as `id`.
+- **Markup contract** (read by `scripts/sheet-check.mjs` and the probe): each component is `<section data-component="<id>">`, one review unit each; each instance carries `data-state="<state>"`, which the probe records as `stateLabel`; each left-out entry is `<li data-left-out="<id>">reason</li>`; a component added beyond the catalog uses its library file name as `id`.
 - **Same rules as a screen.** Semantic elements, accessible names, visible focus, `UX-F1` targets, content visible at rest, both themes. The sheet is checked like a screen (Checks) with two exceptions: the stack threshold and the screen tests (five-second, swap, silhouette, trunk) don't apply, because it is not a screen.
 - **Copy.** Short labels from the product ("Dump hops", "Tank FV-3"), the market's formats. `[draft copy]` rules of `craft/copy.md` apply.
 
@@ -164,7 +168,8 @@ Run on the sheet after it is built or changed, before it is shown:
 1. `scripts/sheet-check.mjs` (above).
 2. `scripts/slop-scan.mjs` on the sheet: Floor and Hard 0. Its stack count and `multiple-primary` are ignored (the sheet shows every variant and state at once). A Hard finding on the sheet is a finding on the design: fix it in the product stylesheet, not only on the sheet.
 3. The probe (`quality/verify.md` → Probe) with the sheet's spec (`templates/component-sheet.md` → Probe spec): every theme, at phone and desktop small, plus the overlay open states. The sheet is the cheapest full run: `consistency` sees every button, field and chip on one page, `contrast` sees every state in every theme.
-4. The gate's look tests that apply to parts (`quality/gate.md` → Look: 1, 2, 8, 10, 12, 14).
-5. Nothing rendered: the sheet's report opens with **Not checked on screen**, like a screen's.
+4. The gate's look tests that apply to parts (`quality/gate.md` → Look: 1, 2 without the stack count, 8, 10, 12, 14).
+5. Component review, isolation tier (`quality/review/component.md`): every section is a unit. Run the probe with `--units` (`scripts/probe/README.md` → Units); the crops, slices and fingerprints come from it. The sheet gets no page reviewers.
+6. Nothing rendered: the sheet's report opens with **Not checked on screen**, like a screen's (`quality/verify.md` → Report).
 
-Score line, beside the pilot's: `Sheet: <n> components · <n> left out · sync ✓ · scan ✓ · probe ✓`.
+Score line, beside the pilot's: `Sheet: <n> components · <n> left out · sync ✓ · scan ✓ · probe ✓ · units: <n> reviewed · <n> skipped`.
