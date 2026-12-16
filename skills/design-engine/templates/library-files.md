@@ -2,12 +2,11 @@
 
 Contents: Foundations · components/<name>.md · screens/<name>.md · Multi-target screens
 
-Skeletons for the files in `docs/designs/` (`library/library.md`). Every file opens with a small YAML header, so a later run reads status and source without parsing prose.
+Skeletons for the files in `docs/designs/` (`library/library.md`). Each opens with a small YAML header, so a later run reads status and source without parsing prose.
 
-Rules for every file:
-- Token references, `TBD` and status values: `library/library.md` → Sync rules, Status values.
-- `source:` and `preview:` paths are relative to the repo root. Markdown links are relative to the file that contains them (`../screens/orders.md` from a component file; from DESIGN.md, whatever path reaches the library, such as `designs/…` when DESIGN.md lives in `docs/`).
-- Leave out any section that does not apply instead of writing "N/A".
+- Token references, `TBD`, status values: `library/library.md` → Sync rules, Status values.
+- `source:` and `preview:` paths are relative to the repo root. Markdown links are relative to their own file (`../screens/orders.md` from a component file; `designs/…` from a DESIGN.md in `docs/`).
+- Leave out a section that does not apply; never write "N/A".
 
 ## Foundations
 
@@ -110,9 +109,7 @@ Only templates two or more screens share. A one-off stays in its screen's Struct
 
 ### elevation.md · shapes.md · iconography.md
 
-Write each one only when its detail runs past ~10 lines; otherwise it stays in DESIGN.md prose (`Details: inline`). Shape: header, a one-line principle, then a table of token → where it applies. Iconography names the icon set, its license, sizes, stroke or fill style, and the imagery rules.
-
-Follows `craft/icons.md`:
+Written only past ~10 lines of detail (`library/library.md`). Elevation and shapes: header, a one-line principle, then a table: token, where it applies. Iconography follows `craft/icons.md`:
 
 ```markdown
 ---
@@ -167,7 +164,7 @@ Tokens: the `## Motion` table in DESIGN.md (durations, easings, springs, or plat
 <the replacements this product uses (`craft/motion.md` → Eye comfort)>
 ```
 
-Each screen's own Motion Map table lives in its screen file, not here.
+Each screen's Motion Map lives in its screen file, not here.
 
 ## components/<name>.md
 
@@ -279,4 +276,4 @@ Wayfinding: <title, place in the hierarchy, back or up path: what the trunk test
 
 ## Multi-target screens
 
-A screen that differs per target holds one `## Structure` and one `## Motion Map` block per target, headed `### <target>`. `platforms:` lists every target the screen ships on.
+A screen that differs per target holds one `## Structure` and one `## Motion Map` block per target, headed `### <target>`. `platforms:` lists every target it ships on.
