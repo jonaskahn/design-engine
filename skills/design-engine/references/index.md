@@ -44,6 +44,9 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `aws-cloudscape` | console density with a toggle | system | application | dense | both | tokens | consumer marketing, lifestyle | never |
 | `sap-horizon` | object pages for enterprise | system | application | dense | both | 4 | startup marketing, portfolios | never |
 | `twilio-paste` | token-only developer UI | system | application, content | quiet | both | 4–8 | expressive marketing, luxury | never |
+| `cloudflare-kumo` | compact semantic product UI | system | application | dense | both | 6–8; pill badges | marketing, editorial | 2026-12-16 |
+| `ant-design` | dense enterprise forms, one blue | system | application | dense | both | 4–8 | marketing, consumer mobile | 2026-12-16 |
+| `shadcn-ui` | copied components, semantic variables | system | application, content | quiet | both | 10 | native apps, brand-led consumer | 2026-12-16 |
 | `supabase` | depth from border steps | brand | application, marketing, content | dark-tech | both | 6; pill CTA | consumer lifestyle, editorial | 2026-12-16 |
 | `apple` | deference to content | platform | mobile, desktop, marketing, personal | quiet | both | system | dense web tools, playful social | never |
 | `stripe` | light-weight type, tinted depth | brand | marketing, application, commerce | quiet | light | 4–8 | playful consumer, government | never |
