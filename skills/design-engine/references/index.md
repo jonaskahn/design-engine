@@ -22,6 +22,8 @@ Design languages that ground a direction when nothing is locked. Pick from the I
 | bottom-border-only text fields (Carbon) | 1 | a full 1px field border |
 | emoji page icons (Notion) | 2 | emoji the user picks as page content; UI icons from the project set |
 | window blur (Raycast) | 6 | the system material on macOS and Windows (Mica, Acrylic); solid elsewhere |
+
+- **Named styles** ("glassy", "brutalist", "retro"): `references/styles.md`. It loads only when the user names a style or the range is Bold.
 - The user may decline references and go custom.
 - **From the store:** the user's saved styles and references (kinds `style`, `reference`) are offered alongside this index when their `app_types` match, under the same rules. `rejected` entries are never offered.
 
