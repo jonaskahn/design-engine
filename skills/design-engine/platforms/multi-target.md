@@ -1,49 +1,40 @@
 # Multi-target
 
-One product on several app types (web + mobile + desktop), several OS targets (iOS + Android), or a cross-platform framework. Verified as of: 2026-12-11.
+One product on several app types, OS targets (iOS and Android) or a cross-platform framework. Frameworks: `platforms/frameworks.md` → Frameworks, only when one is in play. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Say which and why. Verified as of: 2026-12-11.
 
 ## Brand layer vs platform layer
 
 Default: **native per platform, brand in content.**
 
-- **Brand layer (shared):** accent mapped to each platform's accent slot, logo and app icon art, illustration style, icon placement and meaning (glyphs come from each platform: `craft/icons.md` → Per target), voice and copy, content hierarchy, product-specific components (a chart style, a card for your domain object), brand type for display moments only (body, controls and system text keep the platform face), density among the platform's own options, motion *character* (calm or lively, which level each screen type gets) and the signature moment. This is the one definition; other files cite it.
-- **Platform layer (per target):** navigation structure, window chrome and title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
+- **Brand layer (shared):** accent in each platform's slot, logo and app icon art, illustration style, icon placement and meaning (glyphs per platform: `craft/icons.md` → Per target), voice and copy, content hierarchy, product components (chart style, domain-object card), brand type for display moments only (body, controls, system text keep the platform face), density within platform options, motion *character* (calm or lively, level per screen type), signature moment.
+- **Platform layer (per target):** navigation, window chrome, title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
 
-**One brand design everywhere** only for content-led consumer apps (media, games, marketing-heavy commerce), and only when the user asks. Even then keep platform idioms: back gesture, tab placement, menu bar on Mac, caption buttons and Snap on Windows, system text scaling, reduced motion and transparency. State the cost once: the app stops picking up platform design updates for free.
+**One brand design everywhere**: only content-led consumer apps (media, games, marketing-heavy commerce), only on user request. Still keep platform idioms: back gesture, tab placement, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates.
 
 ## Native by default
 
-Unless the user says how a part should look, each target draws it the way its platform does. Shared layout never means shared controls. Common pairs:
+Each part follows its platform unless the user says otherwise. Shared layout never means shared controls.
 
 | need | iOS | Android |
 |---|---|---|
-| pick one of a few, inline | segmented control | segmented button or button group |
-| pick one of many, in a sheet | list rows with a checkmark | radio list, or filter chips when several can stay on |
-| filter by tags | tokens in the search field, or a menu | filter chips |
-| primary action | toolbar button or prominent button | FAB (one per screen) or filled button |
-| back | back button with the parent's title, swipe back | top app bar `arrow_back`, predictive back |
+| one of few, inline | segmented control | segmented button or button group |
+| one of many, in sheet | list rows with checkmark | radio list; filter chips if several stay on |
+| filter by tags | tokens in search field, or menu | filter chips |
+| primary action | toolbar or prominent button | FAB (one per screen) or filled button |
+| back | back button with parent's title, swipe back | top app bar `arrow_back`, predictive back |
 | more actions | `Menu` from `ellipsis` | `DropdownMenu` from `more_vert` |
-| confirm a destructive act | confirmation dialog with Cancel | dialog with the verb, or act and offer Undo |
+| confirm destructive act | confirmation dialog with Cancel | verb dialog, or act then offer Undo |
 | brief notice with undo | in-app banner or inline undo | Snackbar |
-| text entry | plain text field in a list or form | filled or outlined text field |
+| text entry | plain field in list or form | filled or outlined field |
 | on/off | toggle | switch |
 | top-level sections | floating tab bar | navigation bar |
-| sheet | sheet with detents and grabber | modal bottom sheet with drag handle |
+| sheet | detents and grabber | modal bottom sheet, drag handle |
 
-A cell with no current platform answer: look it up (`core/research.md` → Missing facts), don't borrow the other column.
+Empty cell: look it up (`core/research.md` → Missing facts); never borrow the other column.
 
 ## Library
 
-- **One DESIGN.md** for every target. Brand tokens are shared. A `## Platform mapping` table under Colors and Typography maps each brand token to each target's slot (`accent` → iOS app tint, M3 seed, WinUI accent, `--accent-bg-color`, Kirigami highlight). Never invent per-platform tokens.
-- `settings.targets` lists the targets, lead target first.
-- Component and screen files carry `platforms:`. A screen that differs per target holds one Structure and Motion Map block per target.
-- **Pilot:** the lead target's key screen, plus one check screen on a second target that pulls the layout differently (phone vs desktop window). The check screen proves the brand layer travels. It is not a second direction, and it takes the place of the second screen, so the pilot stays at two (`library/library.md` → Which screens).
+- **One DESIGN.md** for all targets; brand tokens shared. A `## Platform mapping` table under Colors and Typography maps each brand token to each target slot (`templates/library-files.md` → Platform mapping). Never invent per-platform tokens.
+- `settings.targets` (lead first), file `platforms:` and per-target Structure and Motion Map blocks: `templates/library-files.md`.
+- **Pilot:** lead target's key screen plus one check screen on a second target with a different layout pull (phone vs desktop window): proves the brand layer travels. Not a second direction: it replaces the second screen; pilot stays at two (`library/library.md` → Which screens).
 - Bundles vary only the brand layer. Each sample page shows the lead target.
-
-## Frameworks
-
-Which platform looks each cross-platform framework draws natively, and what to do when it imitates: `platforms/frameworks.md` → Frameworks. Load it only when a framework is in play.
-
-## Desktop Linux
-
-Pick one: GTK/libadwaita for GNOME-first, Kirigami for KDE-first. Neither looks native on the other desktop. Say which and why.
