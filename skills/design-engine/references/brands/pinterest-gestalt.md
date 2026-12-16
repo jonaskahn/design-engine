@@ -1,12 +1,17 @@
 # Pinterest Gestalt
-Source: https://gestalt.pinterest.systems (official)
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Image-first discovery. Warm grays, one saturated red, masonry flow.
-Poor fit for: data dashboards, text-heavy docs, B2B tooling
-Palette roles: primary `#e60023`, ink `#211922`, muted `#62625b`, secondary button "sand" `#e5e5e0`, background `#ffffff` (observed); official 12-color categorical data-viz palette (e.g. `#003c96`, `#11a69c`, `#924af7`, `#d17711`)
-Typography: Pin Sans (proprietary). Open fallback: the system UI stack.
-Shape & space: two radii only — 16px (buttons, pin cards) and 32px (modals, large pins), no value in between; 8px masonry gutters; icons on a 24px grid, ≥2.5px stroke (official)
-Motion: quick, image-centric (save, zoom-to-closeup)
-Signature moves: column masonry with mixed aspect ratios, save button overlaid on hover/focus, sand-gray secondary buttons, closeup view transition from grid to pin
+Lesson: image-first discovery
+Fit: commerce, mobile · Poor fit: data dashboards, text-heavy docs, B2B tooling
+Register: vivid · Theme: both
+Source: https://gestalt.pinterest.systems ; `gestalt-design-tokens` 177.0.12 on npm, classic theme (published) · Verified: 2026-12-16
+Colour, light: canvas `#ffffff` · ink `#111111` · subtle text and default border `#767676` · secondary button `#e9e9e9` · primary `#e60023`; official 12-colour categorical data-viz palette (e.g. `#003c96`, `#11a69c`, `#924af7`, `#d17711`)
+Colour, dark: shipped as `variables-dark.css`; read it at lock-in
+Type: Pin Sans (proprietary) on pinterest.com; published tokens use the system stack. Open fallback: the system UI stack.
+Shape: rounding scale 0–32 in 4px steps (published); buttons and pin cards at 16, modals and large pins at 32 (official guidance); 8px masonry gutters; icons on a 24px grid, stroke ≥ 2.5px
+Depth: none on pins; image edges do the work
+Motion: quick, image-centric: save, zoom to close-up
+Signature: column masonry with mixed aspect ratios; save button over the image on hover and focus; grey secondary buttons; close-up transition from grid to pin
+Do: let images set the colour · one red action per view · keep gutters tight and even
+Don't: masonry for same-ratio content · red on large fills · text-heavy cards
+Slop overlap: masonry is the reflex "inspiration gallery"; use it only when aspect ratios truly vary
 Licensing: Pin Sans is proprietary.
-Slop overlap: masonry is now the reflex "inspiration gallery". Use it only when content truly varies in aspect ratio.
+Conflicts: the older snapshot held ink `#211922`, muted `#62625b`, sand button `#e5e5e0` (observed live, warmer than the tokens).

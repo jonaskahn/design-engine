@@ -46,14 +46,14 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–10 | consumer retail, government | never |
 | `airbnb` | photography as interface | brand | commerce, marketing, mobile | warm | light | 8–12 | developer docs, industrial | never |
 | `spotify-encore` | content colour, achromatic chrome | brand | marketing, mobile, commerce | dark-tech | dark | 4–8; pill | enterprise, government | never |
-| `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 8; pill | playful consumer, editorial | never |
+| `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 2–16; pill | playful consumer, editorial | 2026-12-16 |
 | `google-expressive` | rounded expressive type and shape | brand | marketing, mobile | vivid | both | shape library | luxury, brutalist | never |
 | `duolingo` | gamified, character-led, pressable | brand | marketing, mobile | vivid | light | chunky | finance, health, legal | never |
 | `mailchimp` | off-kilter small-business warmth | brand | marketing, email | vivid | light | — | security, medical | never |
 | `klarna` | soft pink consumer fintech | brand | marketing, commerce, mobile | vivid | light | pill | B2B, government | never |
 | `anthropic` | paper research lab (wave-2 source) | brand | marketing, content | warm | light | — | anything not Anthropic-adjacent | never |
 | `ikea-skapa` | price as hero | system | commerce, marketing | vivid | light | 4; pill CTA | luxury, dev tools | never |
-| `pinterest-gestalt` | image-first discovery | system | commerce, mobile | vivid | both | 16, 32 | dashboards, text docs | never |
+| `pinterest-gestalt` | image-first discovery | system | commerce, mobile | vivid | both | 16, 32 | dashboards, text docs | 2026-12-16 |
 | `aesop` | restraint and literary pacing | brand | commerce, marketing | lux | light | 0 | mass retail, high urgency | never |
 | `bmw` | engineered understatement | brand | marketing, commerce, mobile | lux | both | low | developer docs, community | never |
 | `porsche-design-system` | engineered luxury system | system | marketing, application, commerce | lux | both | 4 | playful, community | never |
