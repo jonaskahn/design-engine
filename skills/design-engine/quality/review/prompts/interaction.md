@@ -1,6 +1,6 @@
 # Interaction reviewer brief
 
-The second reviewer for a composite unit: form, table or data view, dialog, command palette, checkout step (`quality/review/component.md` → Fan-out). Same packet as the component reviewer, plus the unit's handlers and the states the probe reached. Placeholders in `{braces}`.
+The second reviewer for a composite unit: form, table or data view, dialog, command palette, checkout step (`quality/review/component.md` → Fan-out). Same packet as the component reviewer, plus the unit's handlers and the states the probe reached.
 
 ---
 
