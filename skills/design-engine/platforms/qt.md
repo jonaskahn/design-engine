@@ -246,11 +246,8 @@ Not in this style (Fusion fallback): Dial, Drawer, HeaderViews, SplitView, Stack
 The macOS table is Qt's size-hint table, not macOS 26 sizes: AppKit draws at runtime, so take heights from `platforms/macos.md`. Only Material sets a minimum target.
 
 ## Frame
-- Qt draws no window chrome. Title bar, caption buttons and their order, corners, minimum size and window materials come from the OS file: DWM on Windows, traffic lights on macOS, compositor decorations on Linux (Wayland prefers server-side decorations since 6.11). ✓
-- Content under the title bar: `Qt.ExpandedClientAreaHint`, plus `Qt.NoTitleBarBackgroundHint` on macOS; lay out with `SafeArea.margins`. System UI wins. ApplicationWindow content, ToolBar and MenuBar already respect the safe area. ✓
-- Window background: FluentWinUI3 solid `palette.window` (no Mica); Material the theme background; Fusion and Widgets `QPalette::Window`. ✓
-- macOS Widgets: `setUnifiedTitleAndToolBarOnMac` gives a unified bar, drawn with effect views since 6.12. ✓
-- Mobile: the same `SafeArea` covers the status bar and home indicator; device geometry from `apps/mobile/devices.md`. ✓
+
+The window chrome a preview draws: `platforms/qt.preview.md` → Frame. Load it only to draw or check a preview.
 
 ## Icons and fonts
 - Qt has no icon set. `QIcon::ThemeIcon` (6.7) and `icon.name` resolve to Segoe Fluent Icons (Windows 11), Segoe MDL2 Assets (Windows 10), SF Symbols (Apple), Material Icons (Android, when the font is present) or the freedesktop theme (Linux). Previews use the target OS's set or its named stand-in. ✓
