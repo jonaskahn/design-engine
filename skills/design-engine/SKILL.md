@@ -42,18 +42,18 @@ By detected state (`core/ask.md → State`); batches follow the resolved mode. A
 
 ## App type and targets
 
+One or more; several types or OS targets: multi-target.
+
 - **web**: browser page or app, PWA, any web framework: `apps/web/profile.md`, `apps/web/responsive.md`, `platforms/web.md`.
 - **mobile**: iPhone, iPad, Android phone, tablet or foldable, native or hybrid: `apps/mobile/app.md`, `platforms/ios.md` and/or `platforms/android.md`.
 - **desktop**: native window on macOS, Windows, GNOME or KDE: `apps/desktop/app.md`, per target `platforms/macos.md`, `platforms/windows.md`, `platforms/gnome.md` or `platforms/kde.md`, plus `platforms/qt.md` for Qt.
 - **email**: marketing, newsletter or transactional: `apps/email/app.md`, `platforms/email.md`.
 - **watch, TV**: not supported yet (`apps/placeholders.md`).
 
-`platforms/<os>.md` loads under `settings.look: reference` or `custom` too, for structure, targets, system parts.
-
+Guards:
 - Responsive web on a phone: web, mobile-first, not mobile. Browser dashboard: web (application), not desktop.
 - Electron or Tauri: desktop for window and chrome, web for content; both profiles.
 - Language and framework never change the type, only the API section. Flutter, React Native, Compose Multiplatform, MAUI: targets shipped decide.
-- One or more. Several types or OS targets: multi-target.
 
 ## Surface
 
@@ -80,7 +80,7 @@ Two surfaces: use the one governing the designed surface, say so; borrow only th
 
 ## Kind
 
-0 or 1, any type, for a product no surface or variant names (`apps/web/kinds.md → How a kind works`). Grep `apps/<type>/kinds.md` for `## ` headings with the project reads (email: none); load one match only, e.g. `apps/web/kinds.md → Status page`. No match: no kind. Two fit: name both in the routing question.
+0 or 1, any type, for a product no surface or variant names (`apps/web/kinds.md → How a kind works`). Grep `apps/<type>/kinds.md` for `## ` headings with the project reads (email: none); load one match only. No match: no kind, nothing else changes. Two fit: name both in the routing question.
 
 ## Route line
 
@@ -95,7 +95,7 @@ Route: sketch · web + ios · marketing + event-page · kind: Status page · new
 
 - A stage is one parallel call at its start, never file by file. Stage 1 always adds `core/rules.md`, `core/ask.md`.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
-- **Profile:** every target's profile files, plus `platforms/multi-target.md` if multi-target. **Surface**, **variant**, **kind:** the routed file or heading.
+- **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` if multi-target. **Surface**, **variant**, **kind:** the routed file or heading.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>.preview.md` per target; `apps/mobile/devices.md` for a device frame.
 - **Market note:** `markets/<locale>.md`, only when the task touches formats, script, type or color meaning.
 - **Lazy files**, only in the case named, with that stage: `markets/details.md` (market without starter note, note written or refreshed, Nastaliq script, place named as a mood); `craft/comfort-scanner.md` (comfort finding reported or waived); `core/research.md` (fact missing or file stale); `core/look.md` (native target with an open look, or `tune · color` or reshape reopening it); `core/detect.md` (DESIGN.md missing or leaving values open); `quality/gate-limits.md` (email or native target, or no Node).
