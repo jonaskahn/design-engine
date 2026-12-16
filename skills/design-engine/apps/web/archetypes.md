@@ -1,36 +1,34 @@
 # Web archetypes
 
-Page structures beyond the stock template. Each surface file lists its archetypes with **use when**, **structure**, **seen at** (observed sites, not endorsements; verify before citing) and **slop guard** (how the archetype itself becomes a tell). Mobile and desktop screens don't use these: their structure comes from the profile.
+Page structures beyond the stock template. Surface files give **use when**, **structure**, **seen at** (observed, not endorsed; verify first), **slop guard** (how it becomes a tell). Native structure comes from the profile.
 
 ## When
 
-- `sketch`: page structure is open (no locked layout, the user didn't describe the sections).
-- `reshape`: the silhouette test fails.
-- `tune`: skip, unless the part *is* the page structure.
+`sketch`: structure open (no locked layout or described sections). `reshape`: silhouette test fails. `tune`: only if the part *is* page structure.
 
 ## Choose
 
-Models pick their favorite layout every time. So the model proposes and the user picks.
+Model proposes, user picks: models repeat a favorite layout.
 
-1. **Propose.** From the surface file, shortlist 2–4 archetypes whose *use when* fits the real content and conversion goal. Drop any whose prerequisite is missing (no product photography → no cinematic storytelling; no release history → no changelog homepage).
+1. **Propose.** Shortlist 2–4 whose *use when* fits real content and conversion goal. Drop any lacking its prerequisite (no product photos → no cinematic storytelling; no release history → no changelog homepage).
 2. **Pick.**
-   - User present: the shortlist rides in the routing question, one line each, one **Recommended** with a reason. No routing question: it rides in the direction pick. Never a turn of its own.
-   - Unattended: deliver the shortlist as the open question, stop. Never pick by preference.
-   - An archetype that departs from the platform skeleton (command-palette-first, canvas workspace, OS metaphor) is offered with its cost (`UX-H12`) and must still pass `UX-H1` and `UX-H3`. Never **Recommended** for a standard task.
-3. **Bend it.** A skeleton, not a template. Change at least one thing for this subject (section order, grid, the hero's artifact). Record it in the brief's silhouette, or as the plan check's second distinctive choice.
+   - User present: in the routing question (else direction pick): one line each, one **Recommended** with reason. Never its own turn.
+   - Unattended: shortlist is the open question; stop. Never pick by preference.
+   - Departing from the platform skeleton (command-palette-first, canvas workspace, OS metaphor): offer with its cost (`UX-H12`); must pass `UX-H1` and `UX-H3`. Never **Recommended** for a standard task.
+3. **Bend it.** Skeleton, not template: change at least one thing for this subject (section order, grid, hero's artifact). Record it in the brief's silhouette or as plan check's second distinctive choice.
 
-Archetypes combine when they don't fight: product-as-hero + document-style body works; cinematic storytelling + bento doesn't. One primary archetype per page.
+Combine only when they don't fight (product-as-hero + document-style body: yes; cinematic storytelling + bento: no). One primary per page.
 
 ## Layout patterns
 
-Patterns that sit inside an archetype. They are neither archetypes nor styles: each one earns its place only under its condition.
+Inside an archetype; not styles. Each only under its condition.
 
 | pattern | use only when | a tell when |
 |---|---|---|
-| bento grid | the items really differ in size and weight, so tile size shows rank | used by reflex (`craft/anti-slop.md` → Soft tells → Layout) |
-| stepped conversion | the offer is a sequence the visitor walks through (choose, set up, launch), one band per step, each ending in the same action | steps invented to fill the page |
-| isometric perspective | the subject is spatial: a building, a floor plan, a network, a device stack | perspective laid over flat software as decoration |
+| bento grid | items differ in size and weight; tile size shows rank | by reflex (`craft/anti-slop.md` → Soft tells → Layout) |
+| stepped conversion | offer is a sequence (choose, set up, launch): one band per step, each ending in the same action | steps invented to fill the page |
+| isometric perspective | spatial subject: building, floor plan, network, device stack | decoration on flat software |
 
 ## Hero
 
-Whatever the archetype, the hero states a thesis from the subject's own world: its materials, instruments, artifacts, vernacular. Good openings: the product's real UI doing its job, a working input, the field's most characteristic object or document, a real number with its source. "Big number + small label + supporting stats + gradient accent" is the template answer: a tell unless the number is the product (a price, a live status, a score).
+Hero states a thesis from the subject's world (materials, instruments, artifacts, vernacular). Openings: real product UI at work, working input, the field's signature object or document, a real, sourced number. The hero metric layout (`craft/anti-slop.md` → Soft tells) is a tell unless the number is the product (price, live status, score).
