@@ -47,12 +47,12 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 11. One-line list rows: 22 px symbolic icon. Rows with subtitle: 32 px full-color icon. Selection is a 4.5 px rounded fill with a 1 px outline in the focus color.
 12. Window frame is the Breeze decoration (Frame): app icon left, centered title, minimize, maximize, close right, circular fill on hover only, red close hover, no side borders, 1 px outline, rounded corners top and bottom, Large shadow.
 13. Desktop placement: menubar between title bar and toolbar, toolbar above content, sidebar leading, context panel trailing, status bar below content. Phones: toolbar and tab bar below content, no status bar.
-14. Up to 5 destinations: `NavigationTabBar`. More: `GlobalDrawer`, pinned (`modal: false`) on wide windows, never wider than 80 % of the window. Linear flows: PageStack with breadcrumbs, 360 px columns, two columns from 720 px.
+14. 5 or fewer destinations: `NavigationTabBar`. More: `GlobalDrawer`, pinned (`modal: false`) on wide windows, never wider than 80 % of the window. Linear flows: PageStack with breadcrumbs, 360 px columns, two columns from 720 px.
 15. Hamburger (`application-menu`) only with about 15 items or fewer, else a menubar. No Quit or Minimize in a hamburger. Disable static menu items, don't hide them.
 16. Status with InlineMessage, empty views with PlaceholderMessage, deletes followed by a passive notification with Undo. Destructive delete uses red `edit-delete`.
 17. Animate only with Units durations; they follow the Animation speed slider. With animations off, every transition is instant or static.
 18. Shortcuts are modifier + alphanumeric, never a bare function key.
-19. Lines of text at most 85 characters; leave 50 % room for translated strings.
+19. Lines of text stay within the KDE measure in the scanner's MEASURE table (`MEASURE.maxChBy.kde`, `scripts/slop-scan.mjs --tables`); leave 50 % room for translated strings.
 20. Dialog buttons in the KDE order: Help and Reset at the left, then right-aligned Yes, No, actions, OK, Apply, destructive, Cancel last. Let `QDialogButtonBox` or `standardButtons` place them.
 
 ## Foundations
