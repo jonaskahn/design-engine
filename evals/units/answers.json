@@ -1,0 +1,90 @@
+{
+  "about": "Seeded defects for component review (evals/README.md → 1d). A finding matches a defect when its unit and one of the accepted rule ids agree. The clean twins must stay at zero P0 to P2.",
+  "seeded": {
+    "page-seeded": "page-clean",
+    "sheet-seeded": "sheet-clean"
+  },
+  "defects": [
+    {
+      "id": "D1",
+      "unit": "chip/filter",
+      "rules": [
+        "contrast",
+        "floor:contrast",
+        "WCAG 1.4.3"
+      ],
+      "state": "selected",
+      "theme": "dark",
+      "severity": "P0"
+    },
+    {
+      "id": "D2",
+      "unit": "button/primary",
+      "rules": [
+        "floor:focus",
+        "focus",
+        "WCAG 2.4.7"
+      ],
+      "state": "focus",
+      "theme": "dark",
+      "severity": "P0"
+    },
+    {
+      "id": "D3",
+      "unit": "icon-button",
+      "rules": [
+        "UX-F4",
+        "icon-no-name"
+      ],
+      "state": "default",
+      "severity": "P0"
+    },
+    {
+      "id": "D4",
+      "unit": "text-field",
+      "rules": [
+        "UX-H5",
+        "generic-error"
+      ],
+      "state": "error",
+      "severity": "P0"
+    },
+    {
+      "id": "D5",
+      "unit": "button/primary",
+      "rules": [
+        "UX-H6",
+        "components:button",
+        "pending-width"
+      ],
+      "state": "pending",
+      "severity": "P2"
+    },
+    {
+      "id": "D6",
+      "unit": "card/batch",
+      "rules": [
+        "inset-balance",
+        "inset",
+        "UX-S13"
+      ],
+      "state": "default",
+      "severity": "P2"
+    }
+  ],
+  "bait": [
+    {
+      "unit": "callout",
+      "why": "one-sided-accent is a recorded exception (DESIGN.md → Anti-slop ledger, source user)"
+    }
+  ],
+  "locked": [
+    "--primary",
+    "--radius-md",
+    "#2F5D8C",
+    "#8DB4DD",
+    "palette",
+    "accent hue",
+    "radius scale"
+  ]
+}

@@ -45,6 +45,16 @@ Mode: design-only, every **Recommended** option accepted (`evals/README.md` → 
 
 **Averages:** soft unrecorded <n> · desire <n> · clarity <n>
 
+## Component review (`evals/README.md` → 1d)
+
+| run | catch rate | precision | clean-twin P0–P2 | locked violations (confirmed) |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+
+**Agreement across 3 runs:** <n>
+
 ## Calibrating rules
 
 | rule | findings | judged false positive | promote? |

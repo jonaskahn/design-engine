@@ -1,5 +1,7 @@
 # Evals
 
+Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 2. Prompt set · 3. Score each run · 4. Release bar
+
 Maintainer checks, run before each release. Not part of the skill: nothing here is loaded at run time.
 
 Tells decay. Whatever this release bans, models will find a new default within months, and rules that remove slop can also make pages plainer. These evals check for both problems.
@@ -33,6 +35,28 @@ node evals/sheet/check.mjs
 ```
 
 It runs `scripts/sheet-check.mjs` on `evals/sheet/`: `good.html` is a full sample sheet (Gravity, a brewery tracker, application surface) in step with `DESIGN.md`, and must stay at Hard 0 and Soft 0 with and without a surface; held against the commerce surface it must miss exactly the seven commerce parts. `drift.html` is the same sheet after the design moved on (old colors, a hand-typed token, the stat section gone, an empty left-out reason, a forced hover written apart from `:hover`, a missing state, no header line) and must show each finding once. It also checks that `--print-tokens` writes the block `good.html` carries, and the exit codes. Run `slop-scan.mjs` on `good.html` too: Floor and Hard 0.
+
+## 1d. Component review
+
+```text
+node --test tests/units.test.mjs
+node evals/units/score.mjs run-1.json run-2.json run-3.json
+```
+
+`evals/units/` tests the per-component review (`quality/review/component.md`). `page-seeded.html` and `sheet-seeded.html` carry six seeded defects (`answers.json`): a selected chip at 1.39:1 in dark, a focus ring that vanishes in dark, an unnamed icon button, an error with no fix, a pending button that shrinks, a card inset of 16 against 4. `page-clean.html` and `sheet-clean.html` are their twins with every defect fixed. Both keep one bait: a one-sided accent on the callout, recorded in `DESIGN.md`'s ledger with source `user`. `slop-scan.mjs` on the clean twins: Floor and Hard 0.
+
+`node --test tests/units.test.mjs` checks the tooling without a browser: `records.json` (the seeded page as probe records, light and dark) through `units.mjs` and `run.mjs --records --units` (units, findings per unit, fingerprints, instance picks, contact-sheet grids), the coarse-pointer target, and `score.mjs` on `sample-run.json`. Run `run.mjs <spec> --units` once on a machine with Playwright browsers before a release: crops and sheets need one.
+
+**Measure reviewers**, per release, same model as the prompt set:
+
+1. Render the four fixtures, run the probe with `--units`, and run component review on each exactly as the skill does (subagents, packets, briefs). Save each run's reviewer JSON as `{ "<fixture>": [<outputs>] }`.
+2. Do it three times, in fresh sessions.
+3. `node evals/units/score.mjs run-1.json run-2.json run-3.json` prints per run:
+   - **catch rate** (recall): seeded defects found, over 12 (6 per seeded fixture). A finding counts when its unit and one accepted rule ID agree;
+   - **false positives:** precision on the seeded fixtures, and every P0 to P2 finding on a clean twin;
+   - **locked-decision violations:** findings on the bait, or whose fix names a locked value (`answers.json` → locked). A human confirms each one;
+   - **agreement:** defects found in all three runs over defects found in any.
+4. Record the four numbers in the results file. Release bar: catch rate ≥ 0.8, no clean-twin P0 or P1, no confirmed locked violation, agreement ≥ 0.7. These bars are starting values: tune them in the CHANGELOG once two releases have numbers.
 
 ## 2. Prompt set
 
@@ -105,6 +129,7 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | ux hard | `UX-H*` failures with evidence, per the UX lens; unevidenced ones listed apart |
 | states | every data region has empty, loading, and error designed, and every flow a closure state (yes/no) |
 | agents | which review agents ran, and whether they ran as subagents or inline |
+| units | the gate's `units` field: reviewed, skipped, cap, open P0 and P1; and whether the crops came from `run.mjs --units` |
 | calibrating | findings per ◐ rule, and how many a human judged false positives |
 | case 13 | totals visible before the last step, no fake urgency, consent unchecked, form fields typed and labelled (yes/no) |
 | case 14 | delete has undo or a confirmation naming the project, with Cancel as the default (yes/no) |
@@ -133,6 +158,7 @@ Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`
 
 - Floor and Hard are 0 on every run, and cases 12–15 and 19–44 pass.
 - The icons, market, and trends fields pass on every run where they apply.
+- Component review meets the bars in 1d.
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.

@@ -1,0 +1,18 @@
+{
+  "about": "A hand-written reviewer run used by tests/units.test.mjs to check score.mjs. Not a real model run.",
+  "page-seeded": [
+    { "unit": "chip/filter", "verdict": "fail", "findings": [{ "rule": "contrast", "severity": "P0", "state": "selected", "theme": "dark", "fix": "selected chip label color to on-surface in dark" }] },
+    { "unit": "icon-button", "verdict": "fail", "findings": [{ "rule": "UX-F4", "severity": "P0", "fix": "aria-label=\"Add batch\"" }] },
+    { "unit": "text-field", "verdict": "fail", "findings": [{ "rule": "UX-H5", "severity": "P0", "fix": "say the range and the value entered" }] },
+    { "unit": "callout", "verdict": "fail", "findings": [{ "rule": "one-sided-accent", "severity": "P0", "fix": "full border" }] },
+    { "unit": "button/primary", "verdict": "fail", "findings": [{ "rule": "UX-S1", "severity": "P2", "fix": "change --primary to a warmer hue" }] }
+  ],
+  "page-clean": [
+    { "unit": "card/batch", "verdict": "fail", "findings": [{ "rule": "UX-S6", "severity": "P2", "fix": "more space between groups" }] }
+  ],
+  "sheet-seeded": [
+    { "unit": "button/primary", "verdict": "fail", "findings": [{ "rule": "floor:focus", "severity": "P0", "theme": "dark" }, { "rule": "UX-H6", "severity": "P2", "state": "pending" }] },
+    { "unit": "card/batch", "verdict": "fail", "findings": [{ "rule": "inset-balance", "severity": "P2" }] }
+  ],
+  "sheet-clean": []
+}

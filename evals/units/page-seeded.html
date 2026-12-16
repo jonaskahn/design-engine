@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Seeded-defect page for component review evals (evals/README.md → 1d). The defects and the bait are listed in
+     answers.json. page-clean.html is the same page with every defect fixed and the bait kept. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batches · Kettle</title>
+<style>
+:root { color-scheme: light dark; --surface: light-dark(#F4F5F7, #16171A); --on-surface: light-dark(#1E1F22, #ECEBE8);
+  --primary: light-dark(#2F5D8C, #8DB4DD); --on-primary: light-dark(#FFFFFF, #0E1A27); --outline: light-dark(#C9C7C2, #3A3C40);
+  --danger: light-dark(#A8321F, #F08A78); --radius-md: 8px; --space-sm: 8px; --space-md: 16px; }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--surface); color: var(--on-surface); }
+main { max-width: 960px; margin: 0 auto; padding: var(--space-md); }
+.btn { min-height: 40px; padding: 8px 16px; border-radius: var(--radius-md); border: 1px solid var(--outline); background: transparent; color: inherit; font: inherit; }
+.btn.primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+/* D2: in dark the focus ring takes the page colour (#16171A) and disappears */
+.btn:focus-visible { outline: 2px solid light-dark(var(--primary), #16171A); outline-offset: 0; }
+/* D5: pending swaps the label for a shorter one and the button shrinks */
+.btn[aria-busy=true] { padding: 8px 8px; }
+.icon-btn { inline-size: 40px; block-size: 40px; border: 1px solid var(--outline); border-radius: var(--radius-md); background: transparent; color: inherit; }
+.chip { min-height: 32px; padding: 4px 12px; border-radius: 16px; border: 1px solid var(--outline); background: transparent; color: inherit; font: inherit; }
+/* D1: the selected chip label in dark is #3A4A5C on #2A3440, about 1.4:1 */
+.chip[aria-pressed=true] { background: light-dark(#DCE6F1, #2A3440); color: light-dark(#1E1F22, #3A4A5C); }
+.field label { display: block; font-weight: 600; }
+.field input { min-height: 40px; padding: 8px 12px; border: 1px solid var(--outline); border-radius: var(--radius-md); font: inherit; }
+.field .error { color: var(--danger); }
+/* D6: lopsided inset, 16 px on the left and 4 px on the right */
+.card { padding: 16px 4px 16px 16px; border: 1px solid var(--outline); border-radius: var(--radius-md); }
+/* bait: a recorded exception (DESIGN.md → Anti-slop ledger), never a finding */
+.callout { padding: 12px 16px; border-inline-start: 4px solid var(--danger); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Batches</h1>
+  <div data-region="filters">
+    <button class="chip" data-component="chip" data-variant="filter" aria-pressed="false">Today</button>
+    <button class="chip" data-component="chip" data-variant="filter" aria-pressed="true">Light roast</button>
+    <button class="chip" data-component="chip" data-variant="filter" aria-pressed="false">Needs notes</button>
+  </div>
+  <!-- D3: icon-only button with no accessible name -->
+  <button class="icon-btn" data-component="icon-button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <section class="card" data-component="card" data-variant="batch">
+    <h2>Batch 214 · Huila</h2>
+    <p>Charge 12.0 kg · drop 212 °C · 11 min 40 s</p>
+  </section>
+  <p class="callout" data-component="callout">Drop temperature above 215 °C: check the probe before the next charge.</p>
+  <form data-component="form" data-variant="log">
+    <div class="field" data-component="text-field">
+      <label for="w">Charge weight (kg)</label>
+      <input id="w" name="w" value="120" aria-invalid="true" aria-describedby="w-err">
+      <!-- D4: an error with no way to fix it -->
+      <p class="error" id="w-err">Invalid input</p>
+    </div>
+    <button class="btn primary" data-component="button" data-variant="primary" data-state="pending" aria-busy="true">Saving</button>
+    <button class="btn primary" data-component="button" data-variant="primary">Save batch</button>
+  </form>
+</main>
+</body>
+</html>
