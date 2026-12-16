@@ -34,7 +34,7 @@
 //     --baseline reads the regions measured before the edit and compares them with the --measures regions
 //     (◐ `layout-drift`, quality/verify.md → Layout drift).
 //     --platform names the platform an HTML preview stands for (default web): it sets the TARGET row for
-//     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on ◐ `platform-icon-leak`.
+//     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on Hard `platform-icon-leak`.
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
@@ -1387,8 +1387,8 @@ const FILE_RULES = [
     },
   },
   {
-    id: 'platform-icon-leak', tier: 'cal', scope: 'web',
-    hint: 'A preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (craft/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs.',
+    id: 'platform-icon-leak', tier: 'hard', scope: 'web',
+    hint: 'Idiom leakage (craft/anti-slop.md → Hard tells): a preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (craft/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs.',
     test: (lines, ext, ctx) => {
       // frames that say what they stand for (data-platform) win over --platform
       const text = lines.join('\n');

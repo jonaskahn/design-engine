@@ -33,18 +33,18 @@ const cases = [
     drift: ['header at 1280px: height 56→72', 'main at 1280px: width 960→1100', 'promo at 1280px is gone'] },
   // Native previews (apps/mobile/devices.md, craft/icons.md → Previews). With `icon-set: platform`, Phosphor as the iOS
   // stand-in beside Material Symbols on Android is one set per target, not a mix. ◐ nowrap-no-overflow: the iOS `.btn`
-  // keeps one line with no ellipsis (the Android one truncates). ◐ platform-icon-leak: a Material Symbols path
+  // keeps one line with no ellipsis (the Android one truncates). Hard platform-icon-leak (idiom leakage): a Material Symbols path
   // (viewBox 0 -960 960 960) inside the iOS frame. The measures add two targets under their platform's row (a 32 pt
   // iOS glass button, a 40 dp Android chip) and one label spilling 18px; a 36 pt button with a 44 pt ::after hit
   // area, a 48 dp icon button, a 24 px web link and a 1px rounding overflow pass.
-  { name: 'native preview', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 5, waived: 0, stacked: 0 },
+  { name: 'native preview', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 4, waived: 0, stacked: 0 },
     ids: ['content-overflow', 'nowrap-no-overflow', 'platform-icon-leak', 'rendered-target', 'rendered-target'] },
   // The same previews under a project with one set for the whole product: two sets is Hard again.
-  { name: 'native preview, one set', args: ['preview/ios.html', 'preview/android.html', '--platform', 'ios', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 2, waived: 0, stacked: 0 },
+  { name: 'native preview, one set', args: ['preview/ios.html', 'preview/android.html', '--platform', 'ios', '--json'], expected: { floor: 0, hard: 2, soft: 0, calibrating: 1, waived: 0, stacked: 0 },
     ids: ['mixed-icon-sets', 'nowrap-no-overflow', 'platform-icon-leak'] },
   // 3.1.1: under `icon-set: platform` the native previews are left out of the set count, but a web target still
   // keeps one set: Lucide beside Heroicons on the web page is Hard, and Lucide with no web set recorded is icon-reflex.
-  { name: 'platform sets, web target', args: ['preview/ios.html', 'preview/android.html', 'targets/web.html', '--design', 'preview/DESIGN.md', '--json'], expected: { floor: 0, hard: 1, soft: 1, calibrating: 2, waived: 0, stacked: 0 },
+  { name: 'platform sets, web target', args: ['preview/ios.html', 'preview/android.html', 'targets/web.html', '--design', 'preview/DESIGN.md', '--json'], expected: { floor: 0, hard: 2, soft: 1, calibrating: 1, waived: 0, stacked: 0 },
     ids: ['icon-reflex', 'mixed-icon-sets', 'nowrap-no-overflow', 'platform-icon-leak'] },
   // 3.1.1: a stack that starts with the platform's system face (GNOME's "Adwaita Sans", Inter, …) is not font-reflex;
   // Inter picked first on a web page still is.
