@@ -51,7 +51,7 @@ One ladder, highest first:
 | Floor | never shipped | nothing |
 | Hard | never shipped | an explicit user instruction naming the pattern |
 | Soft | off by default | a higher precedence level, or a subject reason in the brief; record the exception |
-| Stack | each fine alone | fails at 3 distinct unrecorded soft tells in one viewport (4 on Bold). The first viewport of the pilot or the primary screen allows none. This row is the only home of these thresholds; the scanner approximates a viewport by a file |
+| Stack | each fine alone | fails at 3 distinct unrecorded soft tells in one viewport (4 on Bold). The first viewport of the pilot or the primary screen allows 0 unrecorded soft tells. This row is the only home of these thresholds; the scanner approximates a viewport by a file |
 | ◐ Calibrating | reported, never counted | promoted only in a release note, after the evals agree |
 
 Rule IDs: `UX-F*` floor, `UX-H*` hard, `UX-S*` soft (`craft/ux-rules.md`). Other files cite the ID. They never repeat the rule.
