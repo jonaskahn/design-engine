@@ -12,11 +12,11 @@ An agent skill for designing web, mobile, desktop, and email interfaces. Get a p
 </div>
 
 <p align="center">
-  <a href="assets/demo/gallery.png"><img src="assets/demo/gallery.png" width="960" alt="All seven Design Engine demos across web, macOS, Windows, GNOME, iOS, Android, and tablets"></a>
+  <a href="assets/demo/gallery.png"><img src="assets/demo/gallery.png" width="960" alt="Design Engine demos across web, macOS, Windows, GNOME, iOS, Android, and tablets"></a>
   <br><sub>Web · Desktop · Mobile · Tablet</sub>
 </p>
 
-[View detailed screenshots](assets/demo/README.md) · [Download HTML demos and resources](https://github.com/user-attachments/files/36332488/demos.zip)
+[View detailed screenshots](assets/demo/README.md) · [Browse live HTML demos and sources](https://jonaskahn.github.io/design-engine/sources/)
 
 ## Install
 

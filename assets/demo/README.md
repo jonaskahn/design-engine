@@ -1,21 +1,26 @@
 # Demo screenshots
 
-[Back to Design Engine](../../README.md) · [Download full HTML demos and resources (demos.zip)](https://github.com/user-attachments/files/36332488/demos.zip)
+[Back to Design Engine](../../README.md) · [Browse live interactive demos and DESIGN.md](https://jonaskahn.github.io/design-engine/sources/)
 
-Seven fictional products, with full-size screenshots for every platform. Select a link to inspect the original render.
+Twelve fictional products, with full-size screenshots for every platform. Select a link to inspect the original render.
 
 ## Web
 
-- **Hivecount** — beekeeping co-op inspections: [Web](web-01-hivecount.png)
-- **Platen Press** — letterpress invitation order: [Web](web-02-platen.png)
-- **Gazetteer** — archive research chat, dark: [Web](web-03-gazetteer.png)
+- **Meridian Dispatch** — maritime freight berth & manifest dispatch: [Web](web-01-meridian-dispatch.png)
+- **Atelier Kuroda** — Kyoto hand-forged knife storefront: [Web](web-02-atelier-kuroda.png)
+- **Fieldnotes Biomes** — alpine ecology research monograph: [Web](web-03-fieldnotes-biomes.png)
+- **Socratic Workbench** — citation-linked AI legal contract review: [Web](web-04-socratic-workbench.png)
+- **Helio Grid** — residential solar microgrid launch & autonomy calc: [Web](web-05-helio-grid.png)
+- **Tomas Lindholm Acoustics** — architectural acoustics hall index & RT60: [Web](web-06-tomas-lindholm.png)
 
 ## Desktop
 
-- **Warpline** — weaving draft editor: [macOS](desktop-01-warpline-macos.png) · [Windows](desktop-01-warpline-windows.png) · [GNOME](desktop-01-warpline-gnome.png)
-- **Tidemark** — backup browser, dark: [macOS](desktop-02-tidemark-macos.png) · [Windows](desktop-02-tidemark-windows.png) · [GNOME](desktop-02-tidemark-gnome.png)
+- **Stratum Audio** — podcast mastering suite, dark: [macOS](desktop-01-stratum-audio-macos.png) · [Windows](desktop-01-stratum-audio-windows.png) · [GNOME](desktop-01-stratum-audio-gtk.png)
+- **Kiln Git** — commit DAG & hunk diff client: [macOS](desktop-02-kiln-git-macos.png) · [Windows](desktop-02-kiln-git-windows.png) · [GNOME](desktop-02-kiln-git-gtk.png)
+- **Vaultleaf Finance** — local-first double-entry ledger: [macOS](desktop-03-vaultleaf-finance-macos.png) · [Windows](desktop-03-vaultleaf-finance-windows.png) · [GNOME](desktop-03-vaultleaf-finance-gtk.png)
 
 ## Mobile and tablet
 
-- **Belay** — climbing session log, dark: [iPhone](mobile-01-belay-ios.png) · [Android](mobile-01-belay-android.png) · [iPad](mobile-01-belay-ipados.png) · [Android tablet](mobile-01-belay-android-tablet.png)
-- **Larder** — community fridge pickups: [iPhone](mobile-02-larder-ios.png) · [Android](mobile-02-larder-android.png) · [iPad](mobile-02-larder-ipados.png) · [Android tablet](mobile-02-larder-android-tablet.png)
+- **TrailPulse** — offline topo hiking & elevation companion: [iPhone](mobile-01-trailpulse-ios-phone.png) · [iPad](mobile-01-trailpulse-ios-tablet.png) · [Android](mobile-01-trailpulse-android-phone.png) · [Android tablet](mobile-01-trailpulse-android-tablet.png)
+- **Kinfolk Kitchen** — weekly meal planner & scalable prep: [iPhone](mobile-02-kinfolk-kitchen-ios-phone.png) · [iPad](mobile-02-kinfolk-kitchen-ios-tablet.png) · [Android](mobile-02-kinfolk-kitchen-android-phone.png) · [Android tablet](mobile-02-kinfolk-kitchen-android-tablet.png)
+- **Cadence Transit** — multimodal transit & NFC pass, dark: [iPhone](mobile-03-cadence-transit-ios-phone.png) · [iPad](mobile-03-cadence-transit-ios-tablet.png) · [Android](mobile-03-cadence-transit-android-phone.png) · [Android tablet](mobile-03-cadence-transit-android-tablet.png)
