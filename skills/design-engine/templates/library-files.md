@@ -3,8 +3,7 @@
 Skeletons for the files in `docs/designs/` (`library/library.md`). Every file opens with a small YAML header, so a later run reads status and source without parsing prose.
 
 Rules for every file:
-- Token values are referenced, never written out: `{colors.primary}`, `{typography.body}`, `{rounded.md}`, or a component key such as `button-primary-hover`. Motion tokens are referenced by their names in DESIGN.md's `## Motion` table. The one exception is the color role table, which may show hex values beside each token reference so contrast can be checked; DESIGN.md stays the source, and a mismatch is a sync error.
-- Write `TBD` for a decision that is still open. Never invent a value to fill it.
+- Token references, `TBD` and status values: `library/library.md` → Sync rules, Status values.
 - `source:` and `preview:` paths are relative to the repo root. Markdown links are relative to the file that contains them (`../screens/orders.md` from a component file; from DESIGN.md, whatever path reaches the library, such as `designs/…` when DESIGN.md lives in `docs/`).
 - Leave out any section that does not apply instead of writing "N/A".
 
@@ -173,9 +172,9 @@ Each screen's own Motion Map table lives in its screen file, not here.
 ```markdown
 ---
 name: <kebab-case>
-status: designed | built | verified
+status: designed | built | verified | removed
 source: <path in code, or none>
-platforms: [web | ios | android | macos | windows | gnome | kde | email]
+platforms: [web | ios | android | macos | windows | gnome | kde | qt | email]
 tokens: [<component keys in DESIGN.md, e.g. button-primary, button-primary-hover>]
 ---
 

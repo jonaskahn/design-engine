@@ -55,7 +55,9 @@ A new design, or a reshape, is shown as real screens before DESIGN.md and the li
 
 **Form:** asked to build → real code in the target stack; the pilot screens become the app's first screens. Design-only → one self-contained HTML preview per screen, saved to `previews/<screen>.html` when writable, else as a file or artifact. A web pilot is shown at phone, tablet, desktop small and desktop large in one preview sheet (`apps/web/responsive.md` → Previews).
 
-**Which screens:** one by default: the screen that carries the most decisions (main dashboard view, landing page through its first sections, a mobile app's main list). A second only for a screen of a different task mode that tests the system differently (an operating table plus an onboarding moment). Never more than two. Multi-target: `platforms/multi-target.md` → Library.
+### Which screens
+
+One by default: the screen that carries the most decisions (main dashboard view, landing page through its first sections, a mobile app's main list). A second only for a screen of a different task mode that tests the system differently (an operating table plus an onboarding moment). Never more than two. Multi-target: `platforms/multi-target.md` → Library.
 
 **Two picked bundles:** the same screen once per bundle, each with its own reference, palette and type. The confirmation pick locks one, or a mix (`direction/direction.md` → Lock).
 
@@ -93,14 +95,19 @@ Before confirmation the only writes are direction and palette previews (`preview
 
 Writing is part of a build or fix: no extra question. No writable files (a chat with no project): the handoff carries the DESIGN.md block; library files go in the response only when asked.
 
-**Status values:**
-- DESIGN.md `settings.status`: `draft` · `confirmed <date>`
-- screens: `planned` · `designed` (preview only) · `built` · `verified`
-- components: `designed` · `built` · `verified`
-- `verified` = passed `craft/components.md` or `quality/verify.md` on the date recorded in the file.
+### Status values
 
-**Sync rules:**
-- A library file never holds a raw token value. It references the token, so a DESIGN.md change reaches everywhere.
+- DESIGN.md `settings.status`: `draft` · `confirmed <date>`
+- screens: `planned` (index row, no file yet) · `designed` (preview only) · `built` · `verified` · `code only`
+- components: `designed` · `built` · `verified` · `code only` · `removed`
+- `verified` = passed `craft/components.md` or `quality/verify.md` on the date recorded in the file.
+- `code only` = in code, no library file yet (index row only, backfill).
+- `removed` = gone from code; the index row stays, and the file stays until the user asks to delete it.
+
+### Sync rules
+
+- DESIGN.md is the only place token values live. A library file never holds a raw token value. It references the token (`{colors.primary}`, `{typography.body}`, `{rounded.md}`, a component key such as `button-primary-hover`, motion tokens by their names in DESIGN.md's `## Motion` table), so a DESIGN.md change reaches everywhere. One exception: the color role table may show hex values beside each token reference so contrast can be checked. DESIGN.md stays the source, and a mismatch is a sync error.
+- A decision still open is `TBD`. Never invent a value, a hex or a typeface to fill it. In DESIGN.md, `TBD` goes in prose and the key stays out of the YAML.
 - Every component and screen file records its `source` path, or `none` while still a preview.
 - A screen's `template:` names a template in `layout.md` → Page templates, or `none`.
 - Indexes and files on disk match. A row without a file only as `planned` or `code only`. A file without a row is an error.

@@ -25,7 +25,7 @@ The widths every web screen is designed and checked at, in CSS px. A project can
 
 ## Plan each screen
 
-Every web screen file has a `## Responsive` table (`templates/library-files.md` → screens), one column per class, one row per region that changes:
+Every web screen file has a `## Responsive` table (`templates/library-files.md` → screens/<name>.md), one column per class, one row per region that changes:
 
 | region | phone | tablet | desktop S | desktop M / L |
 |---|---|---|---|---|

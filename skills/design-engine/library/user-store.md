@@ -34,8 +34,9 @@ Slugs kebab-case. Locales lowercase BCP 47 (`vi-vn`).
 
 ## How entries count
 
-- `memory.md` sets which option is **Recommended**. Entries add options the skill lacks (a researched style as a bundle lesson, a market note, an icon set). They never pick for the user: intent is still asked.
-- An entry outranks the skill's built-in snapshot of the same kind only when newer.
+- The store is not a precedence level (`core/rules.md` → Precedence). It sets which allowed option is **Recommended**, nothing more.
+- Entries add options the skill lacks (a researched style as a bundle lesson, a market note, an icon set). They never pick for the user: intent is still asked.
+- A newer entry (trend snapshot, market note) replaces the skill's older built-in data of the same kind as the source of options and of the Recommended pick. An older entry does not.
 - A memory line that would lower a floor or lift a Hard rule ("always use emoji icons") is ignored and reported once.
 - An entry older than about 3 months is research: re-run `direction/trends.md` → Filter on it when web tools exist.
 - Memory and the current request disagree: the request wins. Write decides whether memory changes.

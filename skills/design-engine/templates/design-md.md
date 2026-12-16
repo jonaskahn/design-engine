@@ -7,7 +7,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
 ## Rules
 
 - Front matter holds normative token values and project `settings:`. Prose explains how to apply them. Both agree.
-- DESIGN.md is the only place token values live. Library files reference them. Each section's prose stays short and ends with `Details:` pointing to its library file, or `Details: inline`.
+- Token values live only here (`library/library.md` → Sync rules). Each section's prose stays short and ends with `Details:` pointing to its library file, or `Details: inline`.
 - Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, then the three extra sections Motion, Screens, Anti-slop ledger, then Do's and Don'ts. Omit a section entirely or not at all. Never repeat a heading: a duplicate rejects the file.
 - **`settings:`** (the scanner reads it; unknown keys are preserved):
 
@@ -31,11 +31,11 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
 
   One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
 - Motion has no token group in the spec. `## Motion` holds the motion token table (durations, easings, springs, or platform token names), between Components and Screens. Keep motion out of the YAML. In `tokens.json` motion goes in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps live in screen files.
-- `## Screens` holds the Screens index. `## Components` opens with the Components index. Both match files on disk.
+- `## Screens` holds the Screens index. `## Components` opens with the Components index. Both match files on disk; status values: `library/library.md` → Status values.
 - Token groups: `colors` (define at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
 - Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys (`button-primary-hover`).
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
-- Locked values copied exactly. Undecided values: `TBD` in prose, left out of the YAML. Never invent a hex or a typeface.
+- Locked values copied exactly. Undecided values: `library/library.md` → Sync rules.
 - Token values match the Final Prompt exactly.
 - `## Anti-slop ledger` holds four labeled lists: **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Tasks, Posture, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
 - `Do's and Don'ts` is the same list as the Final Prompt's Avoid item.
@@ -136,7 +136,7 @@ Details: inline
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| button | [components/button.md](docs/designs/components/button.md) | <path> | <designed / built / verified> |
+| button | [components/button.md](docs/designs/components/button.md) | <path> | <designed / built / verified / removed> |
 | toast | — | <path> | code only |
 
 Sheet: [previews/components.html](docs/designs/previews/components.html) · synced <date> (web; `apps/web/component-sheet.md`)
@@ -151,7 +151,7 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| <name> | [screens/<name>.md](docs/designs/screens/<name>.md) | <route or path> | <planned / designed / built / verified> |
+| <name> | [screens/<name>.md](docs/designs/screens/<name>.md) | <route or path> | <planned / designed / built / verified / code only> |
 
 ## Anti-slop ledger
 **Signature:** <subject-specific visual move; add the motion counterpart on Bold>
