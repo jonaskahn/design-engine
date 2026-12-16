@@ -1,11 +1,24 @@
-# Palette change
+# Palette: standalone pick and change
 
-Lazy: load for `tune · color`, any color request on an existing design ("change the colors", "I don't like the blue", "make it warmer", "new accent", "darker dark mode"). Options and Show: `direction/palette.md`.
+Lazy: load when color is the only open slot, for `tune · color` (any color request on an existing design), or when mirror confirms a palette. Context, options and lock: `direction/palette.md`.
+
+## Show
+
+Every option two ways, one response:
+
+1. **Quick pick:** swatch strip of key roles (surface, on-surface, primary, accent, success, warning, error), one-line origin, contrast pass or fail.
+2. **Sample page:** one small self-contained HTML page per option, with this app's content: header or nav bar, primary and secondary action, card or list row, focused text field, status colors on real labels, both themes when both ship. Save and deliver per `direction/direction.md` → Show and ask step 2, at `previews/palette-<n>.html`.
+
+One question: pick, mix ("accent from 2, neutrals from 1"), or describe another direction. **Recommended** (`core/ask.md` → Options) in the quick pick and on its page. Never pick for the user. Theme question in the same turn when open. Re-check a mix for contrast before it locks.
+
+## Change
+
+Any color request on an existing design ("change the colors", "I don't like the blue", "make it warmer", "new accent", "darker dark mode").
 
 1. **Scope.** From the request, or options: whole palette · accent only · one role · one theme only. **Recommended:** the narrowest scope that covers the complaint. Name what stays.
 2. **Context.** Re-read DESIGN.md, `color-palette.md`, the subject, audience, platform, and what the user dislikes. A precise instruction ("primary to #0F766E") needs no options: apply it, move a failing pair to the nearest passing value, say so, go to step 5.
 3. **Options** per `direction/palette.md` → Build, limited to the scope, **keep current** last.
-4. **Show and pick** per `direction/palette.md` → Show, on the app's current screens and content.
+4. **Show and pick** per Show, on the app's current screens and content.
 5. **Re-lock and propagate.**
    - Replace the tokens in DESIGN.md; library files reference tokens, so they follow. Update `Source:`.
    - `color-palette.md`: update the role table, add a History row (date, scope, previous values, reason).

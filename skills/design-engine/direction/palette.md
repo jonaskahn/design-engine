@@ -16,7 +16,7 @@ Native target with system colors as-is: locked as "platform default". Only the a
 
 ## Build
 
-New design: each bundle carries one palette built here. Standalone flow (Show): color is the only open slot, or a change.
+New design: each bundle carries one palette built here. Standalone flow: Show.
 
 Read the context first: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
 
@@ -45,12 +45,7 @@ Options differ visibly in hue family, neutral temperature or contrast character.
 
 ## Show
 
-In a direction pick, bundle cards and sample pages carry the palette. Standalone, every option two ways, one response:
-
-1. **Quick pick:** swatch strip of key roles (surface, on-surface, primary, accent, success, warning, error), one-line origin, contrast pass or fail.
-2. **Sample page:** one small self-contained HTML page per option, with this app's content: header or nav bar, primary and secondary action, card or list row, focused text field, status colors on real labels, both themes when both ship. Save and deliver per `direction/direction.md` → Show and ask step 2, at `previews/palette-<n>.html`.
-
-One question: pick, mix ("accent from 2, neutrals from 1"), or describe another direction. **Recommended** (`core/ask.md` → Options) in the quick pick and on its page. Never pick for the user. Theme question in the same turn when open. Re-check a mix for contrast before it locks.
+Direction pick: bundle cards and sample pages carry the palette (`direction/direction.md` → Show and ask). Standalone (color the only open slot, `tune · color`, a mirror palette to confirm): `direction/palette-change.md` → Show.
 
 ## Lock
 
