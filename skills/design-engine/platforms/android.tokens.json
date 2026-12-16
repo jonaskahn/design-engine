@@ -1,0 +1,907 @@
+{
+  "$description": "Android default look (Material 3 Expressive): numbers for platforms/android.md.",
+  "$extensions": {
+    "design-engine": {
+      "platform": "android",
+      "unit": "dp",
+      "verified": "2026-12-15",
+      "probe": true,
+      "defaultStatus": "verified"
+    }
+  },
+  "type": {
+    "$type": "number",
+    "$description": "Material 3 type scale, sp. size / lineHeight / tracking (sp); emphasized styles change weight only.",
+    "displayLarge": {
+      "size": {
+        "$value": 57
+      },
+      "lineHeight": {
+        "$value": 64
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "tracking": {
+        "$value": -0.25
+      }
+    },
+    "displayMedium": {
+      "size": {
+        "$value": 45
+      },
+      "lineHeight": {
+        "$value": 52
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "displaySmall": {
+      "size": {
+        "$value": 36
+      },
+      "lineHeight": {
+        "$value": 44
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "headlineLarge": {
+      "size": {
+        "$value": 32
+      },
+      "lineHeight": {
+        "$value": 40
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "headlineMedium": {
+      "size": {
+        "$value": 28
+      },
+      "lineHeight": {
+        "$value": 36
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "headlineSmall": {
+      "size": {
+        "$value": 24
+      },
+      "lineHeight": {
+        "$value": 32
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "titleLarge": {
+      "size": {
+        "$value": 22
+      },
+      "lineHeight": {
+        "$value": 28
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "titleMedium": {
+      "size": {
+        "$value": 16
+      },
+      "lineHeight": {
+        "$value": 24
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "tracking": {
+        "$value": 0.15
+      }
+    },
+    "titleSmall": {
+      "size": {
+        "$value": 14
+      },
+      "lineHeight": {
+        "$value": 20
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "tracking": {
+        "$value": 0.1
+      }
+    },
+    "bodyLarge": {
+      "size": {
+        "$value": 16
+      },
+      "lineHeight": {
+        "$value": 24
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "tracking": {
+        "$value": 0.5
+      }
+    },
+    "bodyMedium": {
+      "size": {
+        "$value": 14
+      },
+      "lineHeight": {
+        "$value": 20
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "tracking": {
+        "$value": 0.25
+      }
+    },
+    "bodySmall": {
+      "size": {
+        "$value": 12
+      },
+      "lineHeight": {
+        "$value": 16
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "tracking": {
+        "$value": 0.4
+      }
+    },
+    "labelLarge": {
+      "size": {
+        "$value": 14
+      },
+      "lineHeight": {
+        "$value": 20
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "tracking": {
+        "$value": 0.1
+      }
+    },
+    "labelMedium": {
+      "size": {
+        "$value": 12
+      },
+      "lineHeight": {
+        "$value": 16
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "tracking": {
+        "$value": 0.5
+      }
+    },
+    "labelSmall": {
+      "size": {
+        "$value": 11
+      },
+      "lineHeight": {
+        "$value": 16
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "tracking": {
+        "$value": 0.5
+      }
+    }
+  },
+  "space": {
+    "$type": "number",
+    "$description": "MeasurementTokens, dp. Base unit 4.",
+    "0": {
+      "$value": 0
+    },
+    "2": {
+      "$value": 2
+    },
+    "4": {
+      "$value": 4
+    },
+    "6": {
+      "$value": 6
+    },
+    "8": {
+      "$value": 8
+    },
+    "10": {
+      "$value": 10
+    },
+    "12": {
+      "$value": 12
+    },
+    "14": {
+      "$value": 14
+    },
+    "16": {
+      "$value": 16
+    },
+    "20": {
+      "$value": 20
+    },
+    "24": {
+      "$value": 24
+    },
+    "32": {
+      "$value": 32
+    },
+    "36": {
+      "$value": 36
+    },
+    "40": {
+      "$value": 40
+    },
+    "48": {
+      "$value": 48
+    },
+    "56": {
+      "$value": 56
+    },
+    "64": {
+      "$value": 64
+    },
+    "72": {
+      "$value": 72
+    }
+  },
+  "radius": {
+    "$type": "number",
+    "$description": "ShapeTokens, dp. full = height / 2.",
+    "none": {
+      "$value": 0
+    },
+    "extraSmall": {
+      "$value": 4
+    },
+    "small": {
+      "$value": 8
+    },
+    "medium": {
+      "$value": 12
+    },
+    "large": {
+      "$value": 16
+    },
+    "largeIncreased": {
+      "$value": 20
+    },
+    "extraLarge": {
+      "$value": 28
+    },
+    "extraLargeIncreased": {
+      "$value": 32
+    },
+    "extraExtraLarge": {
+      "$value": 48
+    },
+    "full": {
+      "$type": "string",
+      "$value": "full",
+      "$extensions": {
+        "design-engine": {
+          "keyword": "full"
+        }
+      }
+    }
+  },
+  "elevation": {
+    "$type": "number",
+    "$description": "ElevationTokens, dp.",
+    "level0": {
+      "$value": 0
+    },
+    "level1": {
+      "$value": 1
+    },
+    "level2": {
+      "$value": 3
+    },
+    "level3": {
+      "$value": 6
+    },
+    "level4": {
+      "$value": 8
+    },
+    "level5": {
+      "$value": 12
+    }
+  },
+  "motion": {
+    "spring": {
+      "$type": "number",
+      "$description": "Damping ratio / stiffness.",
+      "standardSpatialFast": {
+        "damping": {
+          "$value": 0.9
+        },
+        "stiffness": {
+          "$value": 1400
+        }
+      },
+      "standardSpatialDefault": {
+        "damping": {
+          "$value": 0.9
+        },
+        "stiffness": {
+          "$value": 700
+        }
+      },
+      "standardSpatialSlow": {
+        "damping": {
+          "$value": 0.9
+        },
+        "stiffness": {
+          "$value": 300
+        }
+      },
+      "expressiveSpatialFast": {
+        "damping": {
+          "$value": 0.6
+        },
+        "stiffness": {
+          "$value": 800
+        }
+      },
+      "expressiveSpatialDefault": {
+        "damping": {
+          "$value": 0.8
+        },
+        "stiffness": {
+          "$value": 380
+        }
+      },
+      "expressiveSpatialSlow": {
+        "damping": {
+          "$value": 0.8
+        },
+        "stiffness": {
+          "$value": 200
+        }
+      },
+      "effectsFast": {
+        "damping": {
+          "$value": 1.0
+        },
+        "stiffness": {
+          "$value": 3800
+        }
+      },
+      "effectsDefault": {
+        "damping": {
+          "$value": 1.0
+        },
+        "stiffness": {
+          "$value": 1600
+        }
+      },
+      "effectsSlow": {
+        "damping": {
+          "$value": 1.0
+        },
+        "stiffness": {
+          "$value": 800
+        }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$description": "MotionTokens; fallback only.",
+      "emphasized": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "emphasizedDecelerate": {
+        "$value": [
+          0.05,
+          0.7,
+          0.1,
+          1
+        ]
+      },
+      "emphasizedAccelerate": {
+        "$value": [
+          0.3,
+          0,
+          0.8,
+          0.15
+        ]
+      },
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "standardDecelerate": {
+        "$value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "standardAccelerate": {
+        "$value": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      },
+      "legacy": {
+        "$value": [
+          0.4,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "linear": {
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "short1": {
+        "$value": {
+          "value": 50,
+          "unit": "ms"
+        }
+      },
+      "short2": {
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        }
+      },
+      "short3": {
+        "$value": {
+          "value": 150,
+          "unit": "ms"
+        }
+      },
+      "short4": {
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "medium1": {
+        "$value": {
+          "value": 250,
+          "unit": "ms"
+        }
+      },
+      "medium2": {
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        }
+      },
+      "medium3": {
+        "$value": {
+          "value": 350,
+          "unit": "ms"
+        }
+      },
+      "medium4": {
+        "$value": {
+          "value": 400,
+          "unit": "ms"
+        }
+      },
+      "long1": {
+        "$value": {
+          "value": 450,
+          "unit": "ms"
+        }
+      },
+      "long2": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        }
+      },
+      "long3": {
+        "$value": {
+          "value": 550,
+          "unit": "ms"
+        }
+      },
+      "long4": {
+        "$value": {
+          "value": 600,
+          "unit": "ms"
+        }
+      },
+      "extraLong1": {
+        "$value": {
+          "value": 700,
+          "unit": "ms"
+        }
+      },
+      "extraLong2": {
+        "$value": {
+          "value": 800,
+          "unit": "ms"
+        }
+      },
+      "extraLong3": {
+        "$value": {
+          "value": 900,
+          "unit": "ms"
+        }
+      },
+      "extraLong4": {
+        "$value": {
+          "value": 1000,
+          "unit": "ms"
+        }
+      }
+    }
+  },
+  "window": {
+    "$type": "number",
+    "$description": "WindowSizeClass lower bounds, dp.",
+    "widthMedium": {
+      "$value": 600
+    },
+    "widthExpanded": {
+      "$value": 840
+    },
+    "widthLarge": {
+      "$value": 1200
+    },
+    "widthExtraLarge": {
+      "$value": 1600
+    },
+    "heightMedium": {
+      "$value": 480
+    },
+    "heightExpanded": {
+      "$value": 900
+    }
+  },
+  "target": {
+    "$type": "number",
+    "$description": "Touch target floor, dp.",
+    "min": {
+      "$value": 48
+    }
+  },
+  "part": {
+    "$description": "Rows the rendered probe reads (scripts/probe).",
+    "button": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "T:BaselineButtonTokens, C:Button, C:InteractiveComponentSize"
+        }
+      },
+      "height": {
+        "$value": 40
+      },
+      "pad": {
+        "sides": {
+          "$value": 24
+        },
+        "iconSide": {
+          "$value": 16
+        },
+        "vertical": {
+          "$value": 8
+        }
+      },
+      "icon": {
+        "$value": 18
+      },
+      "iconGap": {
+        "$value": 8
+      },
+      "radius": {
+        "$type": "string",
+        "$value": "full",
+        "$extensions": {
+          "design-engine": {
+            "keyword": "full"
+          }
+        }
+      },
+      "target": {
+        "$value": 48
+      }
+    },
+    "chip": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "C:Chip, T:*ChipTokens, C:InteractiveComponentSize"
+        }
+      },
+      "height": {
+        "$value": 32
+      },
+      "pad": {
+        "sides": {
+          "$value": 16
+        },
+        "iconSide": {
+          "$value": 8
+        }
+      },
+      "icon": {
+        "$value": 18
+      },
+      "iconGap": {
+        "$value": 8
+      },
+      "radius": {
+        "$value": 8
+      },
+      "target": {
+        "$value": 48
+      }
+    },
+    "fab": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "T:Fab*Tokens"
+        }
+      },
+      "height": {
+        "$value": 56
+      },
+      "radius": {
+        "$value": 16
+      },
+      "icon": {
+        "$value": 24
+      },
+      "sizes": {
+        "S": {
+          "$value": 40
+        },
+        "baseline": {
+          "$value": 56
+        },
+        "M": {
+          "$value": 80
+        },
+        "L": {
+          "$value": 96
+        }
+      }
+    },
+    "sheet": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "C:SheetDefaults, T:SheetBottomTokens"
+        }
+      },
+      "radiusTop": {
+        "$value": 28
+      },
+      "handle": {
+        "$extensions": {
+          "design-engine": {
+            "pair": [
+              "width",
+              "height"
+            ]
+          }
+        },
+        "width": {
+          "$value": 32
+        },
+        "height": {
+          "$value": 4
+        }
+      },
+      "maxWidth": {
+        "$value": 640
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "C:Snackbar, T:SnackbarTokens"
+        }
+      },
+      "height": {
+        "$value": 48
+      },
+      "pad": {
+        "sides": {
+          "$value": 16
+        },
+        "actionSide": {
+          "$value": 8
+        },
+        "vertical": {
+          "$value": 14
+        }
+      },
+      "radius": {
+        "$value": 4
+      },
+      "maxWidth": {
+        "$value": 600
+      }
+    },
+    "dialog": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "C:AlertDialog, T:DialogTokens"
+        }
+      },
+      "pad": {
+        "sides": {
+          "$value": 24
+        },
+        "vertical": {
+          "$value": 24
+        }
+      },
+      "radius": {
+        "$value": 28
+      }
+    },
+    "icon-button": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "T:IconButtonSmallTokens"
+        }
+      },
+      "height": {
+        "$value": 40
+      },
+      "pad": {
+        "sides": {
+          "$value": 8
+        }
+      },
+      "icon": {
+        "$value": 24
+      },
+      "radius": {
+        "$type": "string",
+        "$value": "full",
+        "$extensions": {
+          "design-engine": {
+            "keyword": "full"
+          }
+        }
+      },
+      "target": {
+        "$value": 48
+      }
+    },
+    "fab-extended": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "T:ExtendedFab*Tokens"
+        }
+      },
+      "height": {
+        "$value": 56
+      },
+      "pad": {
+        "sides": {
+          "$value": 16
+        }
+      },
+      "icon": {
+        "$value": 24
+      },
+      "iconGap": {
+        "$value": 8
+      },
+      "radius": {
+        "$value": 16
+      }
+    },
+    "list-row": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "T:ListTokens, C:ListItem"
+        }
+      },
+      "height": {
+        "$value": 56
+      },
+      "pad": {
+        "sides": {
+          "$value": 16
+        },
+        "vertical": {
+          "$value": 8
+        }
+      },
+      "iconGap": {
+        "$value": 16
+      }
+    },
+    "tab-bar": {
+      "$type": "number",
+      "$extensions": {
+        "design-engine": {
+          "source": "T:NavigationBarTokens"
+        }
+      },
+      "height": {
+        "$value": 64
+      },
+      "indicator": {
+        "$extensions": {
+          "design-engine": {
+            "pair": [
+              "width",
+              "height"
+            ]
+          }
+        },
+        "width": {
+          "$value": 56
+        },
+        "height": {
+          "$value": 32
+        }
+      },
+      "icon": {
+        "$value": 24
+      }
+    }
+  }
+}

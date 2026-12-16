@@ -217,28 +217,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 
 ### Machine-readable metrics
 
-The rendered probe (`scripts/probe/`) reads this block; keep it in step with the table above. Values in dp. A field
-named in `unconfirmed` is ◌ in the table: the probe reports a miss against it as Soft with "unconfirmed value".
-
-```json metrics
-{
-  "platform": "android",
-  "unit": "dp",
-  "verified": "2026-12-15",
-  "parts": {
-    "button": { "height": 40, "pad": { "sides": 24, "iconSide": 16, "vertical": 8 }, "icon": 18, "iconGap": 8, "radius": "full", "target": 48, "source": "T:BaselineButtonTokens, C:Button, C:InteractiveComponentSize" },
-    "icon-button": { "height": 40, "pad": { "sides": 8 }, "icon": 24, "radius": "full", "target": 48, "source": "T:IconButtonSmallTokens" },
-    "chip": { "height": 32, "pad": { "sides": 16, "iconSide": 8 }, "icon": 18, "iconGap": 8, "radius": 8, "target": 48, "source": "C:Chip, T:*ChipTokens, C:InteractiveComponentSize" },
-    "fab": { "height": 56, "radius": 16, "icon": 24, "sizes": { "S": 40, "baseline": 56, "M": 80, "L": 96 }, "source": "T:Fab*Tokens" },
-    "fab-extended": { "height": 56, "pad": { "sides": 16 }, "icon": 24, "iconGap": 8, "radius": 16, "source": "T:ExtendedFab*Tokens" },
-    "list-row": { "height": 56, "pad": { "sides": 16, "vertical": 8 }, "iconGap": 16, "source": "T:ListTokens, C:ListItem" },
-    "tab-bar": { "height": 64, "indicator": [56, 32], "icon": 24, "source": "T:NavigationBarTokens" },
-    "sheet": { "radiusTop": 28, "handle": [32, 4], "maxWidth": 640, "source": "C:SheetDefaults, T:SheetBottomTokens" },
-    "toast": { "height": 48, "pad": { "sides": 16, "actionSide": 8, "vertical": 14 }, "radius": 4, "maxWidth": 600, "source": "C:Snackbar, T:SnackbarTokens" },
-    "dialog": { "pad": { "sides": 24, "vertical": 24 }, "radius": 28, "source": "C:AlertDialog, T:DialogTokens" }
-  }
-}
-```
+`platforms/android.tokens.json` holds these numbers as design tokens; its `part` group is what the rendered probe (`scripts/probe/`) reads. Values in dp. Change the table and the tokens together. A token with status secondary or unverified is ◌ in the table: the probe reports a miss against it as Soft with "unconfirmed value".
 
 ## Structure
 

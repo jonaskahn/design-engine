@@ -20,15 +20,42 @@ export function scannerTables() {
   return tables;
 }
 
-// the ```json metrics block of platforms/<platform>.md, or null (web has no platform table)
+// platforms/<platform>.tokens.json (W3C design tokens) as the plain metrics object the invariants read:
+// { platform, unit, verified, parts: { role: { field: value, unconfirmed?, source } } }, or null when the
+// file is missing or not marked for the probe. A field is unconfirmed when its status is secondary or unverified.
+const EXT = 'design-engine';
+const meta = (node) => (node && node.$extensions && node.$extensions[EXT]) || {};
+const children = (node) => Object.entries(node).filter(([k]) => !k.startsWith('$'));
+function plain(node) {
+  const x = meta(node);
+  if (x.keyword !== undefined) return x.keyword;
+  if ('$value' in node) return node.$value;
+  if (x.pair) return x.pair.map((k) => plain(node[k]));
+  return Object.fromEntries(children(node).map(([k, v]) => [k, plain(v)]));
+}
 const metricsCache = new Map();
 export function platformMetrics(platform) {
   if (metricsCache.has(platform)) return metricsCache.get(platform);
-  const file = join(SKILL_DIR, 'platforms', `${platform}.md`);
+  const file = join(SKILL_DIR, 'platforms', `${platform}.tokens.json`);
   let m = null;
   if (existsSync(file)) {
-    const block = readFileSync(file, 'utf8').match(/```json metrics\n([\s\S]*?)\n```/);
-    if (block) m = JSON.parse(block[1]);
+    const doc = JSON.parse(readFileSync(file, 'utf8'));
+    const root = meta(doc);
+    if (root.probe && doc.part) {
+      const parts = {};
+      for (const [role, group] of children(doc.part)) {
+        const row = {};
+        const unconfirmed = [];
+        for (const [field, node] of children(group)) {
+          row[field] = plain(node);
+          if (['secondary', 'unverified'].includes(meta(node).status)) unconfirmed.push(field);
+        }
+        if (unconfirmed.length) row.unconfirmed = unconfirmed;
+        if (meta(group).source) row.source = meta(group).source;
+        parts[role] = row;
+      }
+      m = { platform: root.platform, unit: root.unit, verified: root.verified, parts };
+    }
   }
   metricsCache.set(platform, m);
   return m;

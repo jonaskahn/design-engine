@@ -188,25 +188,7 @@ No native checkbox, radio, chip or tooltip on iOS: use switches, checkmark rows,
 
 ### Machine-readable metrics
 
-The rendered probe (`scripts/probe/`) reads this block; keep it in step with the table above. Values in pt.
-Apple's text gives the 44 × 44 hit area and the 28 × 28 minimum (✓ HIG Buttons, Accessibility) but no button
-padding or height: those fields are listed in `unconfirmed`, so the probe reports a miss against them as Soft with
-"unconfirmed value" and never as Hard. Confirm them from the iOS 27 UI Kit or a Simulator measure (Open items).
-
-```json metrics
-{
-  "platform": "ios",
-  "unit": "pt",
-  "verified": "2026-12-15",
-  "parts": {
-    "button": { "height": 44, "pad": { "sides": 12, "vertical": 7 }, "radius": "capsule", "target": 44, "minTarget": 28, "unconfirmed": ["height", "pad"], "source": "HIG Buttons (target ✓); padding *(secondary)* forum thread 733541; height ◌" },
-    "icon-button": { "target": 44, "minTarget": 28, "radius": "capsule", "source": "HIG Buttons (target ✓); size look up" },
-    "list-row": { "height": 44, "pad": { "sides": 16 }, "target": 44, "unconfirmed": ["pad"], "source": "HIG Layout (min height ✓); inset ◌" },
-    "tab-bar": { "target": 44, "source": "HIG Tab bars; height look up" },
-    "sheet": { "handle": [36, 5], "unconfirmed": ["handle"], "source": "HIG Sheets (placement ✓); size ◌" }
-  }
-}
-```
+`platforms/ios.tokens.json` holds these numbers as design tokens; its `part` group is what the rendered probe (`scripts/probe/`) reads. Values in pt. Change the table and the tokens together. Apple's text gives the 44 × 44 touch target (✓ HIG Buttons, Accessibility) but no button padding or height: those tokens carry status secondary or unverified, so the probe reports a miss against them as Soft with "unconfirmed value", never as Hard. Confirm them from the iOS 27 UI Kit or a Simulator measure (Open items).
 
 No `chip` or `fab` row: iOS has no native chip or floating action button. A preview that draws one takes the
 `button` row and COMFORT's floors, and records the departure (`core/rules.md` → Stance).
