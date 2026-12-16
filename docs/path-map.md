@@ -33,4 +33,6 @@ Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md
 
 ## New
 
-`core/research.md` · `platforms/web.md` · `platforms/email.md` · `platforms/frameworks.md` · `craft/comfort-scanner.md` · `quality/review/component.md` · `quality/review/prompts/` · `references/styles.md` · `references/entry-format.md` · `scripts/probe/units.mjs`
+`core/research.md` · `core/build.md` · `core/look.md` · `core/detect.md` · `platforms/web.md` · `platforms/email.md` · `platforms/frameworks.md` · `craft/comfort-scanner.md` · `quality/review/component.md` · `quality/review/prompts/` · `references/styles.md` · `references/entry-format.md` · `scripts/probe/units.mjs`
+
+Case files that load only in their case are listed in `CHANGELOG.md` → 3.2.0 → Lazy files.
