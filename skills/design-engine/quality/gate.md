@@ -62,17 +62,20 @@ Tests, on the images, not the code. This list is the one home of the screenshot 
 
 ## 4. Review
 
-Three isolated page reviewers on what was rendered: `quality/review/page.md`.
+Isolated, read-only reviewers on what was rendered. Triggers: `quality/review/page.md` → When.
+
+- **4a. Page review:** three reviewers on the whole screen (`quality/review/page.md`).
+- **4b. Component review:** one reviewer per unit (`quality/review/component.md`), with its own score field.
 
 ## 5. Score and loop
 
 One score line:
 
 ```text
-Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · agents: slop ✓ ux ✓ align —
+Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · agents: slop ✓ ux ✓ align — · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
 ```
 
-Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` pass done without a subagent · — not triggered.
+Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` pass done without a subagent · — not triggered. The `units` field: `quality/review/component.md` → Gate step 4b.
 
 Probe and visual fields: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing was rendered (`quality/verify.md` → Report). A `not checked on screen` field never becomes ✓ by default, and the score line then never reads as a pass.
 
@@ -104,7 +107,7 @@ One scale for every reviewer. Scanner and probe tiers map onto it.
 
 ### Fix loop
 
-Fails: fix and re-check, **at most two loops**. One loop covers the scanner, the probe, the screenshot tests and every page reviewer together. Per finding the options are: fix it · keep it as a recorded exception · try a different direction. One **Recommended**.
+Fails: fix and re-check, **at most two loops**. One loop covers the scanner, the probe, the screenshot tests and every page reviewer together. Component review counts two loops per unit (`quality/review/component.md` → Loop). Per finding the options are: fix it · keep it as a recorded exception · try a different direction. One **Recommended**.
 
 | finding | in the loop | still open after loop 2 |
 |---|---|---|
