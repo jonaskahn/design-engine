@@ -1393,7 +1393,7 @@ const FILE_RULES = [
   },
   {
     id: 'platform-icon-leak', tier: 'hard', scope: 'web',
-    hint: 'Idiom leakage (craft/anti-slop.md → Hard tells): a preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (craft/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs.',
+    hint: 'Idiom leakage (craft/anti-slop.md → Hard tells): a preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (craft/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs. The scan is a hint: the visual pass decides (craft/icons.md → Checks).',
     test: (lines, ext, ctx) => {
       // frames that say what they stand for (data-platform) win over --platform
       const text = lines.join('\n');
