@@ -108,8 +108,9 @@
       var maxW = sw * 0.62;
       var gap = Math.min(h * 0.14, sw * 0.05), step = Math.min(h * 0.2, sw * 0.06), angle = 48;
       function size(item) {
-        var w = Math.min(h * ratio(item), maxW);
-        return { w: w, h: w / ratio(item) };
+        var r = ratio(item);
+        var w = Math.round(Math.min(h * r, maxW));
+        return { w: w, h: Math.round(w / r) };
       }
       var cw = size(shown[active]).w;
       all.forEach(function (item) { item.hidden = shown.indexOf(item) === -1; });
@@ -118,13 +119,13 @@
         var card = item.querySelector('.cf-card');
         item.style.width = w + 'px';
         item.style.height = s.h + 'px';
-        item.style.top = (h - s.h) / 2 + 'px';
+        item.style.top = Math.round((h - s.h) / 2) + 'px';
         var t;
         if (d === 0) {
           item.style.transformOrigin = '50% 50%';
-          t = 'translateX(' + (-w / 2) + 'px) translateZ(0) rotateY(0deg)';
+          t = 'translateX(' + Math.round(-w / 2) + 'px) translateZ(0) rotateY(0deg)';
         } else {
-          var off = cw / 2 + gap + (ad - 1) * step;
+          var off = Math.round(cw / 2 + gap + (ad - 1) * step);
           var z = -80 - (ad - 1) * 40;
           if (d > 0) {
             item.style.transformOrigin = '0% 50%';
