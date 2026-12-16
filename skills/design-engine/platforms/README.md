@@ -11,8 +11,10 @@ One set of files per platform: the look a native screen gets when the project ha
 | GNOME (GTK 4, libadwaita) | `platforms/gnome.md` | `platforms/gnome.tokens.json` | `platforms/gnome.preview.md` |
 | KDE Plasma (Breeze, Kirigami) | `platforms/kde.md` | `platforms/kde.tokens.json` | `platforms/kde.preview.md` |
 | Qt (Qt Quick Controls, Widgets) | `platforms/qt.md`, with the OS file of each target | `platforms/qt.tokens.json` | `platforms/qt.preview.md` |
+| Web (no style named) | `platforms/web.md` | `platforms/web.tokens.json` | none |
+| Email (no style named) | `platforms/email.md` | none | none |
 
-Web has no default look: a web product's look is always an intent decision (`core/ask.md` → Look question).
+Web and email have no OS look. When the user names no style and the project has no rules, a web target takes `platforms/web.md` and an email takes `platforms/email.md`; say so in one line. Any named style or reference wins (`core/ask.md` → Look question).
 
 Load a `.preview.md` file only to draw or check a preview. Cross-platform frameworks: `platforms/frameworks.md`.
 
