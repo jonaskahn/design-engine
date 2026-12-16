@@ -84,13 +84,13 @@ function refs(file) {
 const files = walk(skill);
 const all = files.flatMap(refs);
 
-test('every skill path cited in a skill file resolves from the skill root', { todo: 'turn on once every worker branch is merged' }, () => {
+test('every skill path cited in a skill file resolves from the skill root', () => {
   const missing = all.filter((r) => !existsSync(join(skill, r.path)))
     .map((r) => `${r.where}  ${r.path}`);
   assert.deepEqual([...new Set(missing)], []);
 });
 
-test('every path → Heading anchor names a real heading in that file', { todo: 'turn on once every worker branch is merged' }, () => {
+test('every path → Heading anchor names a real heading in that file', () => {
   const bad = all
     .filter((r) => r.anchor && r.path.endsWith('.md') && existsSync(join(skill, r.path)))
     .filter((r) => !anchorOk(join(skill, r.path), r.anchor, r.exact))
@@ -123,7 +123,7 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
   assert.ok(batches.length > 0, 'SKILL.md has a Load batches section');
 });
 
-test('every file in the SKILL.md batch and profile tables exists', { todo: 'turn on once every worker branch is merged' }, () => {
+test('every file in the SKILL.md batch and profile tables exists', () => {
   const missing = [...new Set([...pathsIn(batches), ...pathsIn(profiles)])]
     .filter((p) => !existsSync(join(skill, p)));
   assert.deepEqual(missing, []);
