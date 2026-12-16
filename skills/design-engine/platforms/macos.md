@@ -1,6 +1,6 @@
 # macOS — default look
 
-Verified as of: 2026-12-15. Sources: docs/sources/macos.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/macos.md (maintainer notes, not installed).
 
 Current: macOS 27 Golden Gate (27.0, 2026-09-14; latest 27.2.1, 2026-11-09 ✓ Apple security notes; builds 26A428 and 26B131 *(secondary, Mr. Macintosh)*; 27.3 in beta ✓ release notes; Apple Silicon only *(press)*) · Liquid Glass (macOS 26 Tahoe brought it to the Mac) · SF Symbols 27 (27.3 beta) · macOS 27 UI Kit (Figma, Sketch) · next check 2027-03
 

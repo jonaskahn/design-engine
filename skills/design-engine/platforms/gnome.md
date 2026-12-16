@@ -1,6 +1,6 @@
 # GNOME — default look (GTK 4, libadwaita)
 
-Verified as of: 2026-12-15. Sources: docs/sources/gnome.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/gnome.md (maintainer notes, not installed).
 
 Current: GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · GNOME 50 / libadwaita 1.9 is oldstable; libadwaita `main` is 1.11.alpha · next check 2027-03 (GNOME 52 due 2027-03-17, alpha 2027-01-09)
 

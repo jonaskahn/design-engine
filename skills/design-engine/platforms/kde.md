@@ -1,6 +1,6 @@
 # KDE Plasma — default look (Plasma 6, Qt 6, Kirigami)
 
-Verified as of: 2026-12-15. Sources: docs/sources/kde.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/kde.md (maintainer notes, not installed).
 
 Current: Plasma 6.8 (6.8.4, 2026-12-01; 6.9 due 2027-02-23), Breeze style and decoration (master 6.8.80), Kirigami (Frameworks v6.33; master 6.34 read), qqc2-desktop-style 6.34, Qt 6 · next check 2027-03
 

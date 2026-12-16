@@ -1,6 +1,6 @@
 # iOS and iPadOS — default look
 
-Verified as of: 2026-12-15. Sources: docs/sources/ios.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/ios.md (maintainer notes, not installed).
 
 Current: iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Glass (27 refinements), iOS and iPadOS 27 UI Kit, SF Symbols 27 · next check 2027-03
 

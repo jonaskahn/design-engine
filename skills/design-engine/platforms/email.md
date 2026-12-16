@@ -2,7 +2,7 @@
 
 Use this look for an HTML email when the user names no style, no reference and no brand, and the project has no design rules. Say so in one line in the reply and in Build Notes: "No style named: email default (`platforms/email.md`)." A named style, a reference or project rules always win.
 
-Verified as of: 2026-12-15. Sources: docs/sources/email.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/email.md (maintainer notes, not installed).
 
 The hard constraints (tables, inline CSS, no JavaScript, Gmail clip, alt text) live in `apps/email/app.md` → Constraints. This file gives the look that fits inside them. It picks the Recommended answers of `apps/email/app.md` → Decisions, with numbers.
 

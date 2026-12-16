@@ -1,6 +1,6 @@
 # Windows — default look (WinUI 3, Fluent 2)
 
-Verified as of: 2026-12-15. Sources: docs/sources/windows.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/windows.md (maintainer notes, not installed).
 
 Current: Windows 11 26H2 (build 26300, GA 2026-09-29; 26H1, build 28000, ships on new devices only) · Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release, serviced to 2027-04-29; 2.7.2 latest stable, 2026-12-08) · WinUI 3 source `main` read 2026-12-15 · Fluent 2 (unversioned) · next check 2027-03
 

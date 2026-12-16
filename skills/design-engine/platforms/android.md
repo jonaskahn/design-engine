@@ -1,6 +1,6 @@
 # Android — default look (Material 3 Expressive)
 
-Verified as of: 2026-12-15. Sources: docs/sources/android.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/android.md (maintainer notes, not installed).
 
 Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); Android 18 Beta 1 since 2026-12-04 · Compose Material3 1.5.0 (M3 Expressive, stable 2026-11-18; latest 1.6.0-alpha02) with Jetpack Compose 1.13 (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1) · metrics read from androidx-main 4ff154fe (carries 1.6.0-alpha work) · next check 2027-03
 

@@ -1,6 +1,6 @@
 # Qt — default look (Qt Quick Controls, Qt Widgets)
 
-Verified as of: 2026-12-15. Sources: docs/sources/qt.md (maintainer notes in the source repository, not installed with the skill).
+Verified as of: 2026-12-15. Sources: docs/sources/qt.md (maintainer notes, not installed).
 
 Current: Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style source read on the qtdeclarative and qtbase 6.12 branches · no Qt 6.13 schedule published · next check 2027-03
 
