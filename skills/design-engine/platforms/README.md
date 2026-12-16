@@ -14,6 +14,8 @@ Default look per platform: what a native screen gets with no project rules and n
 | Web (no style named) | `platforms/web.md` | `platforms/web.tokens.json` | none |
 | Email (no style named) | `platforms/email.md` | none | none |
 
+Case files beside an OS file load only in their case (`SKILL.md` → Load batches): `<os>-parts.md` (extra parts), `<os>-build.md` (native build), `<os>-changes.md` (refresh or release check), `qt-styles.md` (non-native Qt styles).
+
 Web and email have no OS look; their files apply only when no style is named (`core/look.md` → Look question). Load a `.preview.md` only to draw or check a preview. Cross-platform frameworks: `platforms/frameworks.md`.
 
 ## When a file applies
