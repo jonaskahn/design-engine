@@ -24,9 +24,8 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 - Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--measures <file>` (rendered values, `quality/verify.md` → Rendered comfort) · `--density <level>` · `--baseline <file>` (regions before the edit, `quality/verify.md` → Layout drift) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`core/build.md` → Screen is the truth).
-- **No Node:** `quality/gate-limits.md` → No Node.
-- **Native code:** what the scanner covers: `quality/gate-limits.md` → Native code.
-- **Second opinion:** run a richer installed detector (e.g. `npx impeccable detect`) as data. Tiers and waivers stay this skill's.
+- **No Node**, or what the scanner covers in **native code:** `quality/gate-limits.md` → No Node, Native code.
+- **Second opinion:** a richer installed detector (e.g. `npx impeccable detect`) runs as data. Tiers and waivers stay this skill's.
 - **Waivers need reasons.** Never add `slop-ok` or an exception just to pass; an exception names who chose it and why.
 
 ## 2. Probe
@@ -47,7 +46,7 @@ Tests run on images, not code; reviewers cite them by number.
 4. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
 5. **Silhouette:** blurred full page matches the brief's silhouette, not the stock sequence. Skeleton exempt: it should look conventional.
 6. **Wave:** two or more traits from one wave.
-7. **Desire:** would this user want to look? One moment of craft at least: signature, real data rendered well, a type detail. Zero tells and no pull: the brief failed; revisit its signature and boldness.
+7. **Desire:** would this user want to look? At least one moment of craft: signature, real data rendered well, a type detail. Zero tells and no pull: the brief failed; revisit its signature and boldness.
 8. **Over-correction:** a cliché from de-slopping (grain or hairlines everywhere, hard brutal borders, all gray and left-aligned)? A broken convention (control no longer looks clickable, navigation moved)?
 9. **Trunk test** (`UX-H1`) on a non-home screen.
 10. **Clickability map** (`UX-H3`): what looks tappable against real handlers. A miss either way is a finding.
@@ -93,15 +92,9 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 
 Fails: fix and re-check, **at most two loops**. One loop covers scanner, probe, screenshot tests and all page reviewers; component review counts per unit (`quality/review/component.md` → Loop). Options per finding: fix · recorded exception · different direction; one **Recommended**.
 
-| finding | in the loop | still open after loop 2 |
-|---|---|---|
-| Floor, Hard, P0 | fixed | keep fixing past the limit. Fix needs the user (real data, a choice, an asset): show the result marked **blocked**, each finding with what it needs. Never shown as a pass |
-| P1 | fixed | shown with the result, each with options and one **Recommended**. Reviewer field stays ✗; gate does not pass until the user picks |
-| Soft unrecorded, visual findings at their tier | fixed until pass conditions hold | shown with the result, never hidden |
-| P2, P3 | listed | listed |
-| ◐ | listed apart | listed apart, never counted |
+In the loop: Floor, Hard, P0, P1 fixed · Soft unrecorded and visual findings (at their tier) fixed until pass conditions hold · P2, P3 listed · ◐ listed apart, never counted.
 
-The gate never blocks silently and never passes silently.
+Anything still open after loop 2: `quality/gate-open.md`. Floor, Hard and P0 keep being fixed past the limit; never shown as a pass. The gate never blocks silently and never passes silently.
 
 ## 6. Record
 
