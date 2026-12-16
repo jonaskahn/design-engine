@@ -48,6 +48,7 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `apple` | deference to content | platform | mobile, desktop, marketing, personal | quiet | both | system | dense web tools, playful social | never |
 | `stripe` | light-weight type, tinted depth | brand | marketing, application, commerce | quiet | light | 4–8 | playful consumer, government | never |
 | `vercel-geist` | monochrome engineering legibility | brand | application, content, marketing | quiet | both | 6–12 | playful consumer, hospitality | 2026-12-16 fonts |
+| `mintlify` | documentation built for reading | brand | content, marketing | quiet | both | 16–24; pill | dense dashboards, luxury | never |
 | `arc-dia` | personal, themeable browser chrome | brand | marketing, personal, mobile | vivid | both | 8–16 | enterprise admin, government | never |
 | `figma` | colour lives in content | brand | application, marketing, content | vivid | both | 3–6 | government, quiet luxury | never |
 | `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–12 | consumer retail, government | never |
@@ -80,6 +81,8 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `ft-origami` | salmon-paper financial authority | system | content | warm | light | 0 | playful consumer, dev tools | never |
 | `guardian-source` | explicit editorial grid | system | content | warm | light | 0 | product UI, luxury | never |
 | `nyt` | serif editorial baseline | brand | content, personal | warm | light | 0 | SaaS, playful | never |
+| `wired` | broadsheet density, lab-notebook labels | brand | content, marketing | warm | light | 0 | application UI, luxury | never |
+| `kami` | print-grade document typesetting | style | content, personal | warm | light | print | application UI, dashboards | 2026-12-16 |
 | `adwaita` | plain adaptive header bars | platform | desktop | quiet | both | system | menubar pro tools, flashy marketing | never |
 | `breeze` | configurable convergent desktop | platform | desktop | quiet | both | system | branded consumer shells | never |
 
