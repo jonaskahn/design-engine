@@ -4,28 +4,13 @@ Verified as of: 2026-12-15. Sources: docs/sources/kde.md (maintainer notes, not 
 
 Current: Plasma 6.8 (6.8.4, 2026-12-01; 6.9 due 2027-02-23), Breeze style and decoration (master 6.8.80), Kirigami (Frameworks v6.33; master 6.34 read), qqc2-desktop-style 6.34, Qt 6 · next check 2027-03
 
-Breeze is the default look. Union (a CSS-driven style engine for QtWidgets and Qt Quick) is beta in 6.8 and off by default; users pick it as "Breeze (Union)" under System Settings › Colors & Themes › Application Style. With Breeze it is meant to look the same, so draw Breeze. Qt Quick apps get Union only when kdeglobals `widgetStyle=union` and org.kde.union is installed; otherwise QApplication apps get `org.kde.desktop` and QGuiApplication apps `org.kde.breeze` ✓ plasma-integration kdeplatformtheme.cpp. Ocean is the VDG's public, in-progress design system built on Union, unshipped with no published values: never the default look.
+Breeze is the default look. Union (a CSS-driven style engine for QtWidgets and Qt Quick) is beta in 6.8 and off by default; users pick it as "Breeze (Union)" under System Settings › Colors & Themes › Application Style. With Breeze it is meant to look the same, so draw Breeze (style selection: `platforms/kde-build.md` → Qt Quick style). Ocean is the VDG's public, in-progress design system built on Union, unshipped with no published values: never the default look.
 
-## Contents
-
-- When this is the default
-- Default
-- Default rules
-- Foundations: Type, Spacing and grid, Radius, Color, Materials, Durations
-- Control metrics
-- Structure
-- Native parts
-- Accessibility settings
-- Motion
-- Icons and fonts
-- Frame
-- Implementation
-- Verification tools
-- UX conventions
-- Tells
+Contents: When this is the default · Default · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
 
 ## When this is the default
-`settings.look: native` for a KDE Plasma target: Kirigami (Qt Quick, qqc2-desktop-style) and QtWidgets apps under Breeze. A Qt app on other desktops takes its look from `platforms/qt.md` and that OS file. Does not cover Plasma shell parts (panels, widgets), phone-only Plasma Mobile layouts beyond the HIG placement rules, or Ocean.
+
+`settings.look: native` for a KDE Plasma target: Kirigami (Qt Quick, qqc2-desktop-style) and QtWidgets apps under Breeze. A Qt app on other desktops: `platforms/qt.md` and that OS file. Not covered: Plasma shell parts (panels, widgets), phone-only Plasma Mobile layouts beyond the HIG placement rules, Ocean.
 
 ## Default
 
@@ -34,6 +19,7 @@ Kirigami (QtQuick) for new apps, or QtWidgets with KXmlGui for document-heavy to
 Deviate (custom colors or style) only through Theme roles and Units, so color schemes and font scaling keep working. A KDE-first app won't look native on GNOME: say so if that matters.
 
 ## Default rules
+
 1. Target Plasma 6.8 with Breeze. Treat "Breeze (Union)" as the same look; never draw Ocean.
 2. Take every color from the user's scheme through `Kirigami.Theme` roles. Preview in Breeze Light and Breeze Dark with the values below. Breeze ships no high-contrast scheme.
 3. Lists and content on the View set; window chrome and forms on the Window set; toolbars and page headers on the Header set.
@@ -78,47 +64,23 @@ Secondary headings render at opacity 0.75 ✓. Point sizes in brackets are arith
 
 ### Spacing and grid
 
-Kirigami Units.
-
-| unit | value | use (HIG) | status · source |
-|---|---|---|---|
-| gridUnit | 18 | fixed sizes, default and minimum window sizes | ✓ Kirigami units.cpp, HIG Layout |
-| PageRow column | 360 (gridUnit × 20); two columns when width ≥ 720 and depth ≥ 2 | page columns | ✓ PageRow.qml |
-| smallSpacing | 4 | title group to content, items within a group | ✓ units.cpp, HIG Layout |
-| mediumSpacing | 6 | between toolbar items | ✓ units.cpp, HIG Layout |
-| largeSpacing | 8 | between groups, edge padding of non-frameless elements | ✓ units.cpp, HIG Layout |
-| QtWidgets layout | top-level margin 10, child margin 6, spacing 6 | | ✓ breezemetrics.h |
+Kirigami Units ✓ units.cpp, HIG Layout: gridUnit 18 (fixed sizes, default and minimum window sizes) · smallSpacing 4 (title group to content, items within a group) · mediumSpacing 6 (between toolbar items) · largeSpacing 8 (between groups, edge padding of non-frameless elements).
+- PageRow column 360 (gridUnit × 20); two columns when width ≥ 720 and depth ≥ 2 ✓ PageRow.qml.
+- QtWidgets layout: top-level margin 10, child margin 6, spacing 6 ✓ breezemetrics.h.
 
 Title to subtitle 0; frameless container edge padding 0 ✓ HIG Layout. On Plasma the Units plugin sets only durations: gridUnit 18, spacings 4 / 6 / 8 and cornerRadius 5 stay fixed whatever the font ✓ qqc2-desktop-style plasmadesktopunits.cpp.
 
 ### Radius
 
-`Units.cornerRadius` 5 (KF 6.2+) ✓ units.cpp · Breeze `Frame_FrameRadius` 5, checkbox 4, radio circle ✓ breezemetrics.h, breezehelper.cpp · list, tree and menu-item highlight 4.5 (5 − ½ px pen), 1 px outline in the focus color ✓ breezehelper.cpp `renderFocusRect` · menu and tooltip frames 5 with compositing, square without ✓ `renderMenuFrame` · slider and progress grooves 3, scrollbar handle 4 ✓ breezehelper.cpp · QQC2 ToolTip, Menu and MenuItem highlight 5 ✓ qqc2-desktop-style · window corners in Frame.
+Values: rule 9. Sources ✓: `Units.cornerRadius` 5 (KF 6.2+) units.cpp; Breeze `Frame_FrameRadius` 5, checkbox 4, radio breezemetrics.h, breezehelper.cpp; highlight 4.5 = 5 − ½ px pen, with its 1 px focus outline, `renderFocusRect`; grooves and scrollbar handle breezehelper.cpp. Menu and tooltip frames are square without compositing (`renderMenuFrame`). QQC2 ToolTip, Menu and MenuItem highlight 5 ✓ qqc2-desktop-style. Window corners in Frame.
 
 ### Color
 
 Roles (`Kirigami.Theme`): backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive / neutral / negative text and background. Color sets: View, Window, Button, Selection, Tooltip, Complementary, Header.
 
-Exact values, Breeze `.colors` ✓ breeze colors/BreezeLight.colors, BreezeDark.colors
+Exact Breeze Light / Dark values ✓ breeze colors/BreezeLight.colors, BreezeDark.colors: `platforms/kde.tokens.json` → `color`, for window, view, button, header, tooltip and complementary backgrounds with alternates, text, inactive text, highlight (focus and hover too), selected text, link, visited, negative, neutral, positive, and title bars active and inactive. Dark header inactive bg #202326. Read it only to draw a preview.
 
-| role | Breeze Light | Breeze Dark |
-|---|---|---|
-| Window bg (alt) | #eff0f1 (#e3e5e7) | #202326 (#292c30) |
-| View bg (alt) | #ffffff (#f7f7f7) | #141618 (#1d1f22) |
-| Button bg (alt) | #fcfcfc (#a3d4fa) | #292c30 (#1e5774) |
-| Header bg (alt) | #dee0e2 (#eff0f1) | #292c30 (#202326); inactive #202326 |
-| Tooltip bg | #f7f7f7 | #292c30 |
-| Complementary bg (alt) | #2a2e32 (#1b1e20) | #202326 |
-| Text | #232629 | #fcfcfc |
-| Inactive text | #707d8a | #a1a9b1 |
-| Highlight, focus, hover | #3daee9 | #3daee9 |
-| Selected text | #ffffff | #fcfcfc |
-| Link / visited | #2980b9 / #9b59b6 | #1d99f3 / #9b59b6 |
-| Negative / neutral / positive text | #da4453 / #f67400 / #27ae60 | #da4453 / #f67400 / #27ae60 |
-| Title bar active bg / fg | #e3e5e7 / #232629 | #272c31 / #fcfcfc |
-| Title bar inactive bg / fg | #eff0f1 / #707d8a | #202428 / #a1a9b1 |
-
-Selection-set text roles (both): link #fdbc4b, negative #b03745, neutral #c65c00, positive #176839 ✓. Accent: from scheme, from wallpaper, or custom; optional accent-colored title bars and headers ✓ Colors settings. Breeze ships three schemes: Breeze Classic, Breeze Light, Breeze Dark; no high-contrast scheme ✓ breeze colors/CMakeLists.txt.
+Selection-set text roles (both): `color.selectionSet` ✓. Accent: from scheme, from wallpaper, or custom; optional accent-colored title bars and headers ✓ Colors settings. Breeze ships three schemes: Breeze Classic, Breeze Light, Breeze Dark; no high-contrast scheme ✓ breeze colors/CMakeLists.txt.
 
 ### Materials
 
@@ -126,11 +88,7 @@ flat. Frames are 1 px outlines blended from text and background (`Blend_Value` 0
 
 ### Durations
 
-Kirigami Units, ms ✓ units.cpp
-
-| veryShort | short | long | veryLong | humanMoment | toolTipDelay |
-|---|---|---|---|---|---|
-| 50 | 100 | 200 | 400 | 2000 (a wait, never an animation) | 700 |
+Kirigami Units, ms ✓ units.cpp: veryShort 50 · short 100 · long 200 · veryLong 400 · humanMoment 2000 (a wait, never an animation) · toolTipDelay 700.
 
 veryShort: hint of smoothness; short: hover and accent; long: screen-covering dialogs ✓. On Plasma only durations rescale, by the Animation speed slider (kdeglobals `AnimationDurationFactor`, default 1.0): long = round(200 × factor), at least 1; veryShort long / 4, short long / 2, veryLong long × 2. At Instant: long 1, short and veryShort 0. humanMoment and toolTipDelay do not scale ✓ qqc2-desktop-style plasmadesktopunits.cpp, animationspeedprovider.cpp.
 
@@ -142,10 +100,8 @@ Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights
 | Push button (one size) | min width 80; height text + 16 (◌ derived from source, not rendered: about 34 to 36 at 10 pt) | margin 6, item spacing 4, frame 2 | 5 | 16 | none published | ✓ breezemetrics.h, breezestyle.cpp `pushButtonSizeFromContents`, HIG Layout |
 | Default button | same | 6 | 5 | 16 | none published | ✓ breezehelper.cpp `renderButtonFrame` (look below) |
 | Tool / flat button | content + margins | margin 6, item spacing 4, menu indicator 12 | 5 | 22 | none published | ✓ breezemetrics.h, HIG Layout |
-| Menu button indicator | width 20 | | 5 | | | ✓ breezemetrics.h |
 | Text field | font height + 14 (◌ derived from source, not rendered: about 32 to 34) | frame 6; QQC2 padding 6 | 5 | | | ✓ breezestyle.cpp `lineEditSizeFromContents`, qqc2 TextField.qml |
 | Combobox | max(text, 20) + 12 (◌ derived from source, not rendered) | frame 6, item margin 3 | 5 | | | ✓ breezemetrics.h, `comboBoxSizeFromContents` |
-| Spinbox | arrow button width 20 | frame 6 | 5 | | | ✓ breezemetrics.h |
 | Checkbox | indicator 20×20, row min 20 | focus margin 2, item spacing 4 | 4 | | | ✓ breezemetrics.h, breezestyle.cpp |
 | Radio | indicator 20×20 | focus margin 2, item spacing 4 | circle | | | ✓ breezemetrics.h, breezehelper.cpp |
 | Switch (QQC2) | indicator 36×18; track 36×12 (3 px inset top and bottom); handle 18 circle | control padding 1, label spacing 4 | track 6 | | | ✓ qqc2 SwitchIndicator.qml, Switch.qml |
@@ -154,22 +110,14 @@ Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights
 | List row | QtWidgets: content; QQC2 ItemDelegate: content | highlight margin 2 left and right, 1 top and bottom (2 on the first row); QQC2 padding 10, spacing 6, bottom 4 except the last row | highlight 4.5, 1 px outline | 22, or 32 with subtitle | | ✓ HIG Layout, breezehelper.cpp, qqc2 ItemDelegate.qml |
 | Menu | QQC2 min width 144 (gridUnit × 8) | | 5 (QtWidgets: square without compositing) | | | ✓ breezehelper.cpp `renderMenuFrame`, qqc2 Menu.qml |
 | Menu item | font height + 8 | margin 4 × 4, highlight gap 4, text left 8, accelerator space 16; QQC2 padding 4 | highlight 4.5 (QQC2 5) | 16 | | ✓ breezemetrics.h, breezehelper.cpp, qqc2 MenuItem.qml, HIG Layout |
-| Menubar item | font height + 12 | margin width 10, height 6 | | | | ✓ breezemetrics.h |
-| Toolbar (QtWidgets) | separator 8, extension 20 | item margin 6, item spacing 0 | | 22 | | ✓ breezemetrics.h |
 | Kirigami page header | 46 (40 + 6); Material style 64; standalone ToolBarPageHeader min 40 | 6 each side, items 6 apart | | 22 | | ✓ PageRowGlobalToolBarStyleGroup.qml, AbstractApplicationHeader.qml, HIG Layout |
 | Sidebar / GlobalDrawer | content width, capped at 80 % of the window; no fixed width | edges 8 | | 22 | | ✓ GlobalDrawer.qml, HIG Layout |
 | NavigationTabButton | 54 (gridUnit × 3) with icon over text; text beside icon: content + 8 | padding 4, spacing 4, insets 4 | highlight 5 | 22 (16 beside text) | | ✓ NavigationTabButton.qml, NavigationTabBar.qml |
 | Chip | label + padding (no fixed height) | 4 each side (8 on a side with no icon or close button), spacing 4 | 5, 1 px border | 16 | | ✓ Chip.qml, DefaultChipBackground.qml |
 | Card | content | 8 | 5, 1 px border | | | ✓ AbstractCard.qml, DefaultCardBackground.qml |
-| OverlaySheet | content width, capped at the parent; top at least 54 below the parent top | content 8, header 8 (close button + 4) | 5 (Card background); phone drag handle 54×5, fully rounded | | | ✓ OverlaySheet.qml |
 | InlineMessage | content | border margin + 4 | 5 inline, 0 as header or footer | | | ✓ InlineMessage.qml |
-| PlaceholderMessage | text width parent − 32 | spacing 8, action button 18 below | | | | ✓ PlaceholderMessage.qml |
 | Tooltip | delay 700 ms; QQC2 3 px above the anchor | frame 3; QQC2 padding 6 | 5 (QtWidgets: square without compositing) | | | ✓ breezemetrics.h, breezehelper.cpp, qqc2 ToolTip.qml, units.cpp |
 | Progress bar | thickness 6, busy indicator 14 | item spacing 4 | 3 | | | ✓ breezemetrics.h, breezehelper.cpp |
-| Scrollbar | extent 21, slider 8, min slider 20 | no-button end 3 | handle 4 (pill) | | | ✓ breezemetrics.h, breezehelper.cpp |
-| Group box | title margin 4 | | 5 | | | ✓ breezemetrics.h |
-| Column header | arrow 10 | margin 6, item spacing 4 | | | | ✓ breezemetrics.h |
-| Splitter | 1 | | | | | ✓ breezemetrics.h |
 | Dialog | Kirigami.Dialog: content, at most window − 8 each side; list dialogs 288 wide; PageRow dialog windows 900×540, min 360×270 | top-level margin 10 (QtWidgets) | Kirigami.Dialog 5 in window | | | ✓ breezemetrics.h, Dialog.qml, PageRow.qml |
 
 Default button look (active window, raised): fill = mix(button bg, highlight, 0.2), border = mix(highlight, frame, 0.5); hover and focus border = highlight; pressed fill = mix(button bg, highlight, 0.3). Flat default: highlight at 12.5 % ✓ breezehelper.cpp. Switch: handle on the Button set with a 1 px frame border, hover and focus border in the hover color; checked track border highlight and fill highlight at 50 % up to the handle; handle moves with shortDuration ✓. Chip: checked fill highlight 20 %, border 90 %; pressed 30 % / 70 % ✓. Card: shadow size 18, rgba(0,0,0,0.05), y-offset 2 ✓.
@@ -200,20 +148,7 @@ The user's color scheme (Breeze ships none for high contrast; a user can install
 
 Inherit `pageStack` column push and swipe on narrow windows, drawers, `Kirigami.Dialog`, QQC2 controls under Breeze.
 
-| relationship | API |
-|---|---|
-| hierarchy | `pageStack` column push / swipe |
-| peers | instant |
-| sequence | `SwipeView` |
-| temporary task | `Kirigami.Dialog` |
-| anchored transient | `Menu` |
-| in-place change | `Behavior on` with Units durations |
-| list change | `ListView` `add` / `remove` transitions |
-| content arrival | `BusyIndicator` → content |
-| gesture | `DragHandler` + `SpringAnimation` |
-
-- Tune only with `Kirigami.Units.veryShortDuration` / `shortDuration` / `longDuration` / `veryLongDuration` in `Behavior` and `NumberAnimation`. They follow the user's animation-speed setting. `humanMoment` is a waiting time, not an animation duration.
-- Switch: System Settings › Animation speed (Instant turns motion off). Test at both ends of the slider.
+Tune only with Units durations (Foundations → Durations) in `Behavior` and `NumberAnimation`; they follow the Animation speed slider (Instant turns motion off). `humanMoment` is a wait, not an animation. API per relationship and tests: `platforms/kde-build.md` → Motion APIs.
 
 ## Icons and fonts
 - Icons follow the user's icon theme through theme names; never bundle a replacement theme.
@@ -230,14 +165,11 @@ The window chrome a preview draws: `platforms/kde.preview.md` → Frame. Load it
 
 ## Implementation
 
-- **C++:** Qt 6 + KDE Frameworks, first-class.
-- **Python:** PySide6 or PyQt6 with `QT_QUICK_CONTROLS_STYLE=org.kde.desktop`; Kirigami and PySide built against the same Qt.
-- **Rust:** cxx-qt 0.8.x + cxx-kde-frameworks (official KDE tutorial).
-- **Slint / Flutter / web:** imitation only.
+`platforms/kde-build.md` → Implementation, only when a native build is asked.
 
 ## Verification tools
 
-Accerciser (AT-SPI), Orca, GammaRay for QtQuick, screenshots across Breeze Light / Breeze Dark / Breeze Classic, plus any high-contrast scheme the user installs × font size × narrow/wide.
+`platforms/kde-build.md` → Verification tools (native build).
 
 ## UX conventions
 
