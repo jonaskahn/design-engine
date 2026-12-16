@@ -2,7 +2,7 @@
 
 How a reference entry is written. Read it when adding or updating an entry, not to pick one (`references/index.md`).
 
-Tier 1 is `brands/<slug>.md`, 180–230 words, fields in this order. A value is `published` (the owner's tokens or docs) or `observed` (read off a live site or an extraction). Mark each unchecked observed value `(observed)`.
+Tier 1 is `references/brands/<slug>.md`, 180–230 words, fields in this order. A value is `published` (the owner's tokens or docs) or `observed` (read off a live site or an extraction). Mark each unchecked observed value `(observed)`.
 
 - **Lesson** (≤ 8 words) · **Fit** (targets) · **Poor fit**
 - **Register** · **Theme**
@@ -17,4 +17,4 @@ Tier 1 is `brands/<slug>.md`, 180–230 words, fields in this order. A value is 
 
 Platform entries keep Lesson, Fit, Source, a numbers pointer and the brand layer. Entries not yet migrated keep the older fields: read Character as Lesson plus Fit, Palette roles as Colour.
 
-Tier 2 (`brands/<slug>.tokens.json`): `references/index.md` → Entry format. Index rows: `references/index.md` → Index.
+Tier 2 (`references/brands/<slug>.tokens.json`): `references/index.md` → Entry format. Index rows: `references/index.md` → Index.

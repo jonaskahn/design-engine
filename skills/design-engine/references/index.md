@@ -1,6 +1,6 @@
 # References
 
-Design languages that ground a direction when nothing is locked. Pick from the Index table alone. Open `brands/<slug>.md` only for offered or locked entries.
+Design languages that ground a direction when nothing is locked. Pick from the Index table alone. Open `references/brands/<slug>.md` only for offered or locked entries.
 
 - Choose
 - Index
@@ -99,9 +99,9 @@ Native platform entries (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`,
 
 ## Entry format
 
-Tier 1 is `brands/<slug>.md`, 180–230 words: lesson, fit, colour roles for both themes, type with an open fallback, shape, depth, motion, signature, do and don't, slop overlap, licensing, conflicts. A value is `published` (the owner's tokens or docs) or `observed`. The full field list: `references/entry-format.md`.
+Tier 1 is `references/brands/<slug>.md`, 180–230 words: lesson, fit, colour roles for both themes, type with an open fallback, shape, depth, motion, signature, do and don't, slop overlap, licensing, conflicts. A value is `published` (the owner's tokens or docs) or `observed`. The full field list: `references/entry-format.md`.
 
-Tier 2 is `brands/<slug>.tokens.json`: W3C DTCG 2025.10, only values checked against the owner's source, with `source`, `status` and `verified` under `$extensions["design-engine"]`.
+Tier 2 is `references/brands/<slug>.tokens.json`: W3C DTCG 2025.10, only values checked against the owner's source, with `source`, `status` and `verified` under `$extensions["design-engine"]`.
 
 ## Lock-in
 
@@ -113,7 +113,7 @@ Stored brand tokens are model-knowledge snapshots. Record them as "stored tokens
 
 Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast, Polaris, Wise body text) and that reference is locked. Same for Geist with Vercel.
 
-1. Read `brands/<slug>.md`. When the row's verified cell says `json`, read `brands/<slug>.tokens.json` too. Tier 2 loads only here, at lock-in; it outranks the tier-1 file.
+1. Read `references/brands/<slug>.md`. When the row's verified cell says `json`, read `references/brands/<slug>.tokens.json` too. Tier 2 loads only here, at lock-in; it outranks the tier-1 file.
 2. When staleness calls for it: search `<system> design system changelog OR release notes <current year>`, fetch the official color, type and component pages under `Source:`.
 3. Diff live values against stored tokens. Live official values win. Build Notes: "verified against <URL> on <date>".
 4. A major reshape the stored tokens miss (a new material language, a renamed family): tell the user in one line.

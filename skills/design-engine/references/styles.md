@@ -15,7 +15,7 @@ Load it only when the user names a style, or the range is Bold and a bundle need
 - A style never lifts a Hard tell (`craft/anti-slop.md` → Hard tells) or a floor. The tell-risk column names the nearest one.
 - High risk: offer it only when the user named it or the range is Bold. Record it as a deliberate exception with its reason (`craft/anti-slop.md` → Where the result goes).
 - Ground it in the subject. The look carries the subject; it never replaces it.
-- A style with a real owner behind it (Kami for print documents) has its own entry: use `brands/<slug>.md`.
+- A style with a real owner behind it (Kami for print documents) has its own entry: use `references/brands/<slug>.md`.
 
 ## Styles
 

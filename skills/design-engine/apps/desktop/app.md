@@ -1,6 +1,6 @@
 # Desktop app
 
-Native desktop windows on macOS, Windows, GNOME or KDE, including Electron and Tauri for their window and chrome (content follows `apps/web/profile.md`). Always load the OS files too: `macos.md`, `windows.md`, `gnome.md`, `kde.md`. They settle chrome, controls, materials, type, motion and icons. Tells: `apps/tells.md`.
+Native desktop windows on macOS, Windows, GNOME or KDE, including Electron and Tauri for their window and chrome (content follows `apps/web/profile.md`). Always load the OS files too: `platforms/macos.md`, `platforms/windows.md`, `platforms/gnome.md`, `platforms/kde.md`. They settle chrome, controls, materials, type, motion and icons. Tells: `apps/tells.md`.
 
 A browser dashboard is not this type: it is web, application surface.
 

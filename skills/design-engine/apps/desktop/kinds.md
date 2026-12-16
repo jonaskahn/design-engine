@@ -9,35 +9,35 @@ How a kind works: `apps/web/kinds.md` → How a kind works. Base: `platforms/<os
 - **Ask:** Which documents (text, sheets, slides, forms)? Local files, cloud, or both? Alone or with others at the same time? Which file formats must open and save?
 - **Look up:** the OS pages on documents, file dialogs, autosave and versions; 3–5 editors for the same documents.
 - **Watch for:** never lose work (`UX-H8`) · undo and redo everywhere (`UX-H7`) · the OS's own save, print and share flows · keyboard access to every command.
-- **Borrow:** desktop `app.md`, sovereign posture.
+- **Borrow:** `apps/desktop/app.md`, sovereign posture.
 
 ## Code editor and IDE
 
 - **Ask:** Which languages and project sizes? Built-in terminal, debugger, version control? Extensions?
 - **Look up:** 3–5 editors people use for the same languages; the OS guidance on command menus and shortcuts.
 - **Watch for:** shortcuts that don't fight the OS · themes that keep syntax contrast (`core/rules.md` → Floors) · status and errors never by color alone (`UX-F2`).
-- **Borrow:** desktop `app.md`, sovereign posture.
+- **Borrow:** `apps/desktop/app.md`, sovereign posture.
 
 ## Creative canvas: design, photo, video, audio
 
 - **Ask:** Which medium? Pen, mouse, trackpad or keyboard first? Large files, layers, timelines? Which file formats in and out?
 - **Look up:** the OS pages on pen and pressure input, color management and drag and drop; 3–5 tools for the same medium.
 - **Watch for:** the canvas as the focus, with panels that can hide · undo history (`UX-H7`) · never lose work (`UX-H8`) · color meaning in the market for exported work.
-- **Borrow:** desktop `app.md`, sovereign posture.
+- **Borrow:** `apps/desktop/app.md`, sovereign posture.
 
 ## Media library and player
 
 - **Ask:** Music, video, photos, podcasts? Local files, a service, or both? Mini player, media keys?
 - **Look up:** the OS pages on media controls and the now-playing system; 3–5 players for the same media.
 - **Watch for:** media keys and system controls · captions · large libraries that stay fast to search.
-- **Borrow:** desktop `app.md`.
+- **Borrow:** `apps/desktop/app.md`.
 
 ## File manager and utilities
 
 - **Ask:** Which job (find, sync, clean, compress, back up)? Which OS features does it replace or extend?
 - **Look up:** the OS pages on file access, permissions and sandboxing; 3–5 utilities with the same job.
 - **Watch for:** destructive actions protected (`UX-H7`) · progress and cancel on long jobs (`UX-H6`) · permission prompts with a reason.
-- **Borrow:** desktop `app.md`.
+- **Borrow:** `apps/desktop/app.md`.
 
 ## Communication: chat, mail, meetings
 
@@ -51,21 +51,21 @@ How a kind works: `apps/web/kinds.md` → How a kind works. Base: `platforms/<os
 - **Ask:** What one thing does it show or do? Does it also have a window? Does it start at login?
 - **Look up:** the OS page for the menu bar or the notification area, and its rules on icons; 3–5 utilities that live there.
 - **Watch for:** an icon that follows the OS style and light or dark menus · a way to quit · start at login only when the user asks.
-- **Borrow:** desktop `app.md`, transient posture.
+- **Borrow:** `apps/desktop/app.md`, transient posture.
 
 ## Terminal and developer tools
 
 - **Ask:** Terminal, git client, database tool, API client? Who uses it, and how often?
 - **Look up:** 3–5 tools of the same kind; the OS guidance on tabs, split views and shortcuts.
 - **Watch for:** text the user can select and copy · shortcuts that don't fight the shell or the OS · destructive commands confirmed (`UX-H7`).
-- **Borrow:** desktop `app.md`, sovereign posture.
+- **Borrow:** `apps/desktop/app.md`, sovereign posture.
 
 ## Launcher and command palette
 
 - **Ask:** What does it search (apps, files, commands, the web)? Can others add commands? Which global shortcut?
 - **Look up:** the OS's own search and its shortcut rules; 3–5 launchers.
 - **Watch for:** a global shortcut that doesn't clash with the OS · results reachable by keyboard only · what is sent off the computer, said plainly.
-- **Borrow:** desktop `app.md`, transient posture.
+- **Borrow:** `apps/desktop/app.md`, transient posture.
 
 ## Monitoring dashboard
 
