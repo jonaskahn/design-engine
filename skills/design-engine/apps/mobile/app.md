@@ -35,4 +35,4 @@ Skeleton or loading · empty · offline · permission denied · pull-to-refresh 
 
 ## Emphasis
 
-Thumb reach, safe areas and insets (edge-to-edge), minimum targets (44 pt iOS, 48 dp Android), text scaling, the OS accessibility settings in each OS file. Motion: native transitions and gestures first, a profile per screen.
+Thumb reach, safe areas and insets (edge-to-edge), minimum targets (`UX-F1`), text scaling, the OS accessibility settings in each OS file. Motion: native transitions and gestures first, a profile per screen.

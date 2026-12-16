@@ -37,7 +37,7 @@ A product with several native targets uses one set per target, never one set on 
 ### Previews
 
 A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs, because a wrong set reads as the wrong platform:
-- **Apple:** SF Symbols 27 exported from the SF Symbols app, only in a local, design-only mockup of an Apple-platform app, never on a public web page (`platforms/ios.md`): check the current license text before it is used, and never ship them in the web build. Otherwise the nearest open glyph, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
+- **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts in previews allows them (check the current license text first; never in a web build). Otherwise that section's stand-in, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
 - **Android:** Material Symbols, the profile's style.
 - **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) are drawn as that OS draws them: never the other OS's glyphs, never the product's own set.
 
