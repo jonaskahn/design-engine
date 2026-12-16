@@ -12,7 +12,7 @@ One set of files per platform: the look a native screen gets when the project ha
 | KDE Plasma (Breeze, Kirigami) | `platforms/kde.md` | `platforms/kde.tokens.json` | `platforms/kde.preview.md` |
 | Qt (Qt Quick Controls, Widgets) | `platforms/qt.md`, with the OS file of each target | `platforms/qt.tokens.json` | `platforms/qt.preview.md` |
 
-Web has no default look: a web product's look is always an intent decision (`core/questions.md`).
+Web has no default look: a web product's look is always an intent decision (`core/ask.md` → Look question).
 
 Load a `.preview.md` file only to draw or check a preview.
 
@@ -24,15 +24,12 @@ Load a `.preview.md` file only to draw or check a preview.
 - `reference: <name or link>`: the user pointed to a look. Read it (`modes/mirror.md` → Extract) and record it as the brand layer. These files still give the platform's structure, targets and system parts, which the reference never overrides unless the user says so.
 - `custom`: the user described a look. Same as reference: their words are the brand layer.
 
-No `settings.look` and no design rules in the project (no confirmed DESIGN.md, no token files, no theme in code): ask the look question once (`core/questions.md` → Look). Existing rules in the project always win and need no question.
+No `settings.look` and no design rules in the project (no confirmed DESIGN.md, no token files, no theme in code): ask the look question once (`core/ask.md` → Look question). Existing rules in the project always win and need no question.
 
 ## How to read a file
 
 - **Verified as of** gives the date; **Current** gives the OS, SDK and kit versions checked. Older than about 3 months, with web tools: refresh the rows the result uses (`core/rules.md` → Research), and note it in Build Notes. Never edit a row to verified from memory.
-- **Status marks** on every number:
-  - ✓ read this check in an official doc, kit or first-party source code;
-  - *(secondary)* from a named third-party source;
-  - ◌ model knowledge, not checked. Use it as "approximate" and list it under Build Notes → Unchecked facts.
+- **Status marks** on every number: ✓, *(secondary)* and ◌, as `core/rules.md` → Origin tags defines them. Draw a ◌ number as "approximate" and list it under Build Notes → Unchecked facts.
 - **Default rules** are platform defaults, tagged `[platform]`. Craft defaults from `craft/` keep `[default]` (`core/rules.md` → Origin tags). The user can turn any rule off; record the departure in DESIGN.md with its date.
 - **Control metrics** give size, padding, radius, icon and target per part. A part not listed has no checked number: look it up (`core/rules.md` → Missing facts) before you draw it, or draw it as approximate.
 - **Tokens:** `platforms/<os>.tokens.json` holds the same numbers as W3C design tokens (DTCG 2025.10: `$value`, `$type`, groups). Status and source sit under `$extensions["design-engine"]`; a token with no status is verified. Its `part` group is what the probe (`scripts/probe/`) reads: one group per part (`button`, `icon-button`, `chip`, `fab`, `list-row`, `tab-bar`, `sheet`, …) with height, pad, radius, target and a source. The probe reports a miss against a secondary or unverified token as Soft, never Hard. iOS and Android have a `part` group now.
