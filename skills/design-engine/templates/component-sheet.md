@@ -2,7 +2,7 @@
 
 Contents: Page · Probe spec
 
-Skeleton for `previews/components.html`; rules: `apps/web/component-sheet.md`. Only the sheet's frame is fixed here. Component styles come from the product's stylesheet, values from DESIGN.md. The frame uses the product's tokens too and sits quietly under its look.
+Skeleton for `previews/components.html`; rules: `apps/web/component-sheet.md` → Rules. Only the frame is fixed here; it uses the product's tokens too and sits quietly under its look.
 
 ## Page
 
@@ -97,7 +97,7 @@ Forced states, in the product's stylesheet, one selector list each:
 
 ## Probe spec
 
-Saved as `.design-engine/probes/components.probe.mjs` (`templates/probe-spec.md`). Most states sit on the page at once: one `default` run per theme and device covers them; overlay states open the real ones. With `--units` (component review), each `<section data-component>` is a unit and each instance's `data-state` its state label: no `units` map needed. The phone has `touch: true`: targets checked at the coarse-pointer size.
+Saved as `.design-engine/probes/components.probe.mjs` (`templates/probe-spec.md`). Most states sit on the page at once: one `default` run per theme and device covers them; overlay states open the real ones. With `--units`, the markup contract gives units and state labels: no `units` map needed. The phone has `touch: true`: targets checked at the coarse-pointer size.
 
 ```js
 export const spec = {
