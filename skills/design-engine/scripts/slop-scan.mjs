@@ -126,8 +126,12 @@ const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
 // MOTION: durations in ms, travel in px. timing = [min, max] per surface; exitFaster = share shorter than the entry.
+// web: the default duration steps of the web look (apps/web/profile.md names them --motion-duration-<step>); hover is
+// the range for color, background or elevation on hover. A web page under a fine pointer keeps to timing.desktop;
+// xl (400) is for full-screen spatial motion only, inside fullScreen.
 const MOTION = {
   timing: { phone: [100, 400], desktop: [80, 300] }, fullScreen: 500, exitFaster: [0.2, 0.3],
+  web: { xs: 100, sm: 150, md: 200, lg: 300, xl: 400, hover: [100, 150] },
   travel: [4, 16], peerFade: 150, popoverScale: 0.96, press: 100,
   follow: 50, stagger: { items: 5, gap: 30, total: 200 },
 };
