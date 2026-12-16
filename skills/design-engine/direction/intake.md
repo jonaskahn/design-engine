@@ -1,6 +1,8 @@
 # Intake catalogs
 
-Option catalogs to draw from. How to ask: `core/questions.md`. A locked design answers its own slots. A chosen reference supplies type, shape and motion. Color always goes through `direction/palette.md`.
+Lazy. Load it when building the direction pick, whose bundle axes and same-turn questions come from here (`direction/direction.md`), or when one slot is asked directly. Never at session start.
+
+Option catalogs to draw from. How to ask: `core/ask.md`. A locked design answers its own slots. A chosen reference supplies type, shape and motion. Color always goes through `direction/palette.md`.
 
 In a new design the visual slots here (composition, density, cards, typography) are not asked one by one. They are the axes the bundles vary along, settled with one pick (`direction/direction.md`). Ask a catalog directly only for what the pick leaves open, in `tune`, or for a partial design with one open slot.
 
@@ -47,16 +49,12 @@ Never asked by default (`craft/motion.md` → Read the screen). Override vocabul
 - no animation → level 0
 - very subtle feedback only → level 1 everywhere
 - noticeable but restrained → the context default
-- strong sense of motion → browsing to 3, moments 3, operating and reading stay 1
+- strong sense of motion → browsing to 3 for one signature moment, moments 3; operating and reading stay 1 (`craft/motion.md` → Read the screen)
 - highly dynamic showcase → 3 where context and range allow; eye-comfort rules still hold
 
 ## Device priority
 
-Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows). Ask only which target leads when targets pull the layout in different directions. Device priority changes composition and interaction priorities. It never permits a broken secondary layout.
-
-## Platform deviation
-
-Ask only when the request hints at it ("same everywhere", "our own style"): native per platform (**Recommended**) · shared layout with native chrome · one custom brand shell. State the others' cost once (`platforms/multi-target.md`).
+Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows). How native targets look is asked once, in `core/ask.md` → Look. Ask only which target leads when targets pull the layout in different directions. Device priority changes composition and interaction priorities. It never permits a broken secondary layout.
 
 ## Accessibility target (gated)
 
