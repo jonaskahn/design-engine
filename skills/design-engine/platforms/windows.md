@@ -6,27 +6,11 @@ Current: Windows 11 26H2 (build 26300, GA 2026-09-29; 26H1, build 28000, ships o
 
 All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml` `controls/dev/`, short form "WinUI <file>". WinUI 3 Gallery is the living reference.
 
-## Contents
-
-- When this is the default
-- Default
-- Recent changes
-- Default rules
-- Foundations: Type ramp, Spacing, Radius, Color, Elevation, Materials, Timing and easing
-- Control metrics
-- Structure
-- Native parts
-- Accessibility settings
-- Motion
-- Icons and fonts
-- Frame
-- Implementation
-- Verification tools
-- UX conventions
-- Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
 
 ## When this is the default
-`settings.look: native` on a Windows target: WinUI 3 on Windows App SDK, and the Windows head of .NET MAUI or Uno. Electron, Tauri, Flutter `fluent_ui`, Avalonia and Qt imitate it with these numbers; HTML previews borrow the Fluent 2 web tokens below. It does not cover Win32/WPF classic chrome, Xbox or Windows on phones.
+
+`settings.look: native` on a Windows target: WinUI 3 on Windows App SDK, and the Windows head of .NET MAUI or Uno. Electron, Tauri, Flutter `fluent_ui`, Avalonia and Qt imitate it with these numbers; HTML previews borrow the Fluent 2 web tokens below. Not covered: Win32/WPF classic chrome, Xbox, Windows on phones.
 
 ## Default
 
@@ -36,9 +20,10 @@ Deviate for branded consumer apps that want a custom shell. Keep caption buttons
 
 ## Recent changes
 
-Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button, custom content, caption buttons; 48 high once it holds custom content) and window min/max size. 2.1.3: only interactive TitleBar content is non-draggable (`IsDragRegion`, `RecomputeDragRegions()`). 2.x: XAML conditionals, modern storage pickers, popup and anchoring APIs (Microsoft.UI.Content), experimental CMake for C++, touchpad and mouse haptics, and **`SystemBackdropElement`**: Mica or Acrylic on selected regions inside a window.
+Windows App SDK 1.7 to 2.x (`TitleBar` control, drag regions, `SystemBackdropElement`): `platforms/windows-changes.md`. Load only to refresh this file or check a release.
 
 ## Default rules
+
 1. Draw Windows 11 with WinUI 3 controls. Never draw macOS or GNOME chrome.
 2. Window: 8 px corners (0 when snapped or maximized), 1 px stroke, elevation 128 (HTML: Fluent `shadow64`).
 3. Background: Mica, extended into the title bar; content sits on a `LayerFillColorDefault` layer. Fallback solid `SolidBackgroundFillColorBase`.
@@ -50,8 +35,8 @@ Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button,
 9. Page title in Title (28/36 Semibold), 24 px content margin (12 in Minimal), 12 px between cards, 12 px between Title, Subtitle and Body text blocks, 16 px from surface edge to text.
 10. In-page controls: 32 high, `ControlCornerRadius` 4, Body 14/20.
 11. One Accent button per view; others Default; Subtle for toolbar-style buttons; 8 px between buttons.
-12. Overlays (Flyout, MenuFlyout, ContentDialog, TeachingTip, CommandBar overflow) use `OverlayCornerRadius` 8. ToolTip, InfoBar, SelectorBar, CommandBar and the TeachingTip close button use 4.
-13. Small parts use their source radii: 3 (item check boxes, ComboBoxItem, ScrollBar), 1.5 (selection pills, ProgressBar), 2 (Slider track, NavigationView pill). No single "2 px" tier. No 12 to 24 px rounding.
+12. Overlays use `OverlayCornerRadius` 8; ToolTip, InfoBar, SelectorBar, CommandBar and the TeachingTip close button use 4 (Foundations → Radius).
+13. Small parts use their source radii, 3, 2 or 1.5 (Foundations → Radius). No single "2 px" tier. No 12 to 24 px rounding.
 14. ContentDialog: 320 to 548 wide, 24 padding, title 20 Semibold, 8 between buttons, Smoke scrim #4D000000. "Do it" buttons leftmost, the safe Close button rightmost.
 15. Acrylic only on transient light-dismiss surfaces and on nav panes that open over content. Never on the main background or edge-to-edge panes; no accent text on acrylic.
 16. Colors only from theme resources (Light, Dark, HighContrast). Accent from the user, used sparingly. Status through InfoBar, `SystemFillColor*` and their `*Background` fills.
@@ -81,13 +66,12 @@ Segoe UI Variable; `wght` 100 to 700, `opsz` automatic 8 to 36 pt, also automati
 
 - Line heights are the Typography page's; the XAML styles set none (`LineStackingStrategy` MaxHeight) ✓. Optical variants per the page: Caption Small, Body and Body Large Text, Subtitle and larger Display ✓ Typography.
 - Control text `ControlContentThemeFontSize` 14 ✓ WinUI generic.xaml. Sentence case, left aligned, 50 to 60 characters a line ✓ Typography. Fluent web adds 10/14, 16/22, 24/32, 32/40, which Windows lacks ✓ fluentui fonts.ts.
-- `XamlAutoFontFamily` resolves to Segoe UI Variable only when the UI language's script is Latin; other scripts get Segoe UI with font fallback, Japanese and Korean their UI font ✓ WinUI PALFontAndScriptServices.cpp.
-- Non-Latin UI fonts: Yu Gothic UI, Malgun Gothic, Microsoft YaHei UI, Microsoft JhengHei UI, Nirmala UI, Leelawadee UI, Segoe UI (Arabic, Hebrew, Armenian, Georgian), Ebrima, Gadugi, Myanmar Text ✓ Typography.
+- Segoe UI Variable applies only to Latin-script UI languages. Other scripts: `platforms/windows-parts.md` → Non-Latin UI fonts.
 
 ### Spacing
 
 ✓ Spacing page: 8 between buttons, button and flyout, header and control · 12 between control and label, content areas or cards, and between Title, Subtitle and Body text blocks · 16 surface edge to text, control to right-aligned expander button · 32 icons in multi-line lists · 48 indent inside an expander. No base unit is named; a 4 px grid is ◌.
-- Touch target 7.5 mm square, 40 × 40 epx at 135 PPI and 1.0x; WinUI controls mostly align with it ✓ Targeting.
+- Touch target (rule 20) is measured at 135 PPI and 1.0x; WinUI controls mostly align with it ✓ Targeting.
 
 ### Radius
 
@@ -103,44 +87,23 @@ Segoe UI Variable; `wght` 100 to 700, `opsz` automatic 8 to 36 pt, also automati
 | pill | ToggleSwitch track 10 (knob 7), Slider thumb 10, RadioButton circle, InfoBadge |
 | 0 | snapped or maximized windows, touching halves (SplitButton), flyout attached to its invoker, NavigationView content in Top and Minimal |
 
-- The Geometry page's "4 px" for bar elements (ProgressBar, ScrollBar, Slider) is a radius claim, not a thickness. Source radii differ (1.5, 3, 2); draw the source.
+- The Geometry page's "4 px" for bar elements (ProgressBar, ScrollBar, Slider) is a radius, not a thickness, and differs from the source radii: draw the source.
 - Selected TabView item: 8 top corners plus 4 px outward curves at the bottom where it meets the content ✓ WinUI TabViewItem.cpp.
 
 Fluent web scale (HTML chrome only): 0 · 2 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 40 · circular ✓ fluentui borderRadius.ts.
 
 ### Color
 
-Theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`…), so Light, Dark, High Contrast and the user's accent work. Values, Light / Dark ✓ WinUI Common_themeresources_any:
+Theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`…), so Light, Dark, High Contrast and the user's accent work.
 
-| token | Light | Dark |
-|---|---|---|
-| TextFillColorPrimary / Secondary | #E4000000 / #9E000000 | #FFFFFF / #C5FFFFFF |
-| TextFillColorTertiary / Disabled | #72000000 / #5C000000 | #87FFFFFF / #5DFFFFFF |
-| ControlFillColorDefault / Secondary | #B3FFFFFF / #80F9F9F9 | #0FFFFFFF / #15FFFFFF |
-| ControlStrokeColorDefault / Secondary | #0F000000 / #29000000 | #12FFFFFF / #18FFFFFF |
-| ControlStrongStrokeColorDefault | #72000000 | #8BFFFFFF |
-| CardBackgroundFillColorDefault · CardStrokeColorDefault | #B3FFFFFF · #0F000000 | #0DFFFFFF · #19000000 |
-| DividerStrokeColorDefault | #0F000000 | #15FFFFFF |
-| SurfaceStrokeColorFlyout | #0F000000 | #33000000 |
-| LayerFillColorDefault · LayerOnMicaBaseAltFillColorDefault | #80FFFFFF · #B3FFFFFF | #4C3A3A3A · #733A3A3A |
-| LayerOnAcrylicFillColorDefault | #40FFFFFF | #09FFFFFF |
-| SolidBackgroundFillColorBase / Secondary / Tertiary | #F3F3F3 / #EEEEEE / #F9F9F9 | #202020 / #1C1C1C / #282828 |
-| SolidBackgroundFillColorBaseAlt (Mica Alt fallback) | #DADADA | #0A0A0A |
-| SmokeFillColorDefault (dialog scrim) | #4D000000 | #4D000000 |
-| SystemFillColorSuccess / Caution / Critical / Neutral | #0F7B0F / #9D5D00 / #C42B1C / #72000000 | #6CCB5F / #FCE100 / #FF99A4 / #8BFFFFFF |
-| SystemFillColorSuccess / Caution / Critical Background | #DFF6DD / #FFF4CE / #FDE7E9 | #393D1B / #433519 / #442726 |
-| SystemFillColorAttentionBackground · NeutralBackground | #80F6F6F6 · #06000000 | #08FFFFFF · #08FFFFFF |
-| TextOnAccentFillColorPrimary / Secondary / Disabled | #FFFFFF / #B3FFFFFF / #FFFFFF | #000000 / #80000000 / #87FFFFFF |
-| AccentFillColorDisabled · AccentTextFillColorDisabled | #37000000 · #5C000000 | #28FFFFFF · #5DFFFFFF |
-| FocusStrokeColorOuter / Inner | #E4000000 / #B3FFFFFF | #FFFFFF / #B3000000 |
-
+- Values, Light / Dark ✓ WinUI Common_themeresources_any: `platforms/windows.tokens.json` → `color`, for text, control fill and stroke, card, divider, flyout stroke, layer, solid background, smoke, system fill and background, text on accent, disabled accent and focus stroke. JSON hex is #RRGGBBAA; XAML writes #AARRGGBB. Read it only to draw a preview.
 - Accent: `AccentFillColorDefaultBrush` = `SystemAccentColorDark1` (Light), `SystemAccentColorLight2` (Dark), `SystemColorWindowColor` (HighContrast) ✓; Secondary and Tertiary are the same color at opacity 0.9 and 0.8 ✓. Accent text (`AccentTextFillColorPrimary` / `Secondary` / `Tertiary`): Light Dark2 / Dark3 / Dark1, Dark Light3 / Light3 / Light2, HighContrast WindowText ✓. Selected text on accent #FFFFFF ✓. Default Windows blue #0078D4, Dark1 #005FB8, Light2 #60CDFF ◌ (the OS generates the shades; no official hex).
 - HighContrast dictionaries map to `SystemColor*Color` keys ✓ XAML theme resources page. Pairs ✓ Contrast themes page: WindowText on Window (pages, panes, popups, windows, text, borders) · Hotlight on Window, hyperlinks only · GrayText on Window, disabled only, never secondary or hint text · HighlightText on Highlight for selected, hover, pressed and in-progress UI (ListView items too) · ButtonText on ButtonFace for interactive UI. Flyout border 2 in HighContrast, 1 otherwise ✓ WinUI FlyoutPresenter_themeresources; InfoBar and ContentDialog borders 2 too ✓ WinUI InfoBar, ContentDialog.
 - Fluent web (HTML chrome only): neutral background 1 #ffffff / dark #292929, foreground 1 #242424 / dark #ffffff, stroke 1 #d1d1d1, brand #0f6cbd ✓ fluentui tokens.
 
 ### Elevation
 
-Each level has a 1 px stroke ✓ Layering page: window 128 · dialog 128 · flyout 32 · tooltip 16 · card 8 · control 2 (pressed 1) · layer 1. No CSS given.
+✓ Layering page: levels by role in rule 17, plus control pressed 1, layer 1; each level has a 1 px stroke. No CSS given.
 - HTML shadows ✓ fluentui shadows.ts: `shadowN` = `0 0 2px ambient, 0 (N/2)px Npx key` for N = 2, 4, 8, 16; `shadow28` = `0 0 8px ambient, 0 14px 28px key`; `shadow64` = `0 0 8px ambient, 0 32px 64px key`. Light ambient rgba(0,0,0,.12), key .14; Dark ambient .24, key .28. Mapping 32 → shadow28 and 128 → shadow64 is ◌.
 
 ### Materials
@@ -149,8 +112,8 @@ Each level has a 1 px stroke ✓ Layering page: window 128 · dialog 128 · flyo
 - Mica: opaque, samples the wallpaper once and picks up its tint; base layer of long-lived app windows, extended into the title bar. Content layer `LayerFillColorDefault` as one surface (Standard) or cards (Card).
 - Mica Alt: stronger tint, for tabbed title bars (TabView in the title bar). Three layers: Mica Alt base, commanding layer `LayerOnMicaBaseAltFillColorDefault`, content `LayerFillColorDefault`.
 - One backdrop per app; keep layers between it and content transparent.
-- Mica falls back to `SolidBackgroundFillColorBase` (Mica Alt: `SolidBackgroundFillColorBaseAlt` #DADADA / #0A0A0A) when transparency is off, Battery Saver is on, on low-end hardware, when the window is inactive, or on builds below 22000. HighContrast shows the user's background. Built-in backdrops do this; custom effects must too.
-- Acrylic: background acrylic for transient light-dismiss surfaces (menus, flyouts, popups); in-app acrylic for NavigationView Compact and Minimal panes that open over content. Never on the main background or edge-to-edge panes. Same fallbacks, plus window deactivated for background acrylic.
+- Mica falls back to `SolidBackgroundFillColorBase` (Mica Alt: `SolidBackgroundFillColorBaseAlt` #DADADA / #0A0A0A) with transparency off, Battery Saver on, low-end hardware, an inactive window, or builds below 22000. HighContrast shows the user's background. Built-in backdrops do this; custom effects must too.
+- Acrylic (rule 15): background acrylic for transient light-dismiss surfaces (menus, flyouts, popups); in-app acrylic for NavigationView Compact and Minimal panes that open over content. Same fallbacks, plus window deactivated for background acrylic.
 
 ### Timing and easing
 
@@ -165,17 +128,15 @@ Each level has a 1 px stroke ✓ Layering page: window 128 · dialog 128 · flyo
 | Bare minimum | linear | 83 | opacity |
 | Strong entrance | 3 keyframes: (0.85,0,0,1) · (0.85,0,0.75,1) · (0.85,0,0,1) | 167 · 167 · 333 | position, scale |
 
-- Resources: `ControlFasterAnimationDuration` 83, `ControlFastAnimationDuration` 167, `ControlNormalAnimationDuration` 250, `ControlFastOutSlowInKeySpline` (0,0,0,1). Fast Out Slow In (0,0,0,1) for things entering; Slow Out Fast In (1,0,1,1) for things exiting.
+- Resources: `ControlFasterAnimationDuration` 83, `ControlFastAnimationDuration` 167, `ControlNormalAnimationDuration` 250, `ControlFastOutSlowInKeySpline` (0,0,0,1): Fast Out Slow In for entering, Slow Out Fast In (1,0,1,1) for exiting.
 
 ## Control metrics
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
 | Button, ToggleButton | 32 high (derived ◌) | 11,5,11,6 | 4 | 16 ◌ (no icon slot) | n/a | ✓ · WinUI Button, ToggleButton |
-| SplitButton, DropDownButton | parts 35 wide | 11,6,11,7 | 4, inner edges 0 | n/a | n/a | ✓ · WinUI SplitButton, Geometry |
 | AppBarButton | 68 wide; label 12 | inner margin 2,6,2,6 | 4 | 16 | n/a | ✓ · WinUI AppBarButton, generic.xaml |
 | TextBox, PasswordBox, NumberBox | min 32 high; min 64 wide (NumberBox 120) | 10,5,6,6; border 1, focused bottom 2 | 4 | inner glyph 12 | n/a | ✓ · WinUI TextBox, NumberBox, generic.xaml |
-| AutoSuggestBox | TextBox inside | inner buttons margin 1,3; query button 3,2; header 8 above | 4 | query glyph 12 | n/a | ✓ · WinUI AutoSuggestBox |
 | ComboBox (item) | min 32 high, min 64 wide; popup max 15 items | 12,5,0,7 (item 11,5,11,7) | 4 (item 3; pill 3×16 r1.5) | n/a | n/a | ✓ · WinUI ComboBox |
 | CheckBox | min 32 high, min 120 wide; box 20 | 8,5,0,0 | 4 | check E73E 12 | 32 high | ✓ · WinUI CheckBox |
 | RadioButton | min 32 high, min 120 wide; circle 20, dot 12 (hover 14, pressed 10) | 8,6,0,0 | circle | n/a | 32 high | ✓ · WinUI RadioButton |
@@ -183,38 +144,29 @@ Each level has a 1 px stroke ✓ Layering page: window 128 · dialog 128 · flyo
 | Slider | 32 high; track 4 (2 in HighContrast), tick bar 4; thumb 18, inner 12 | pre/post 14 | track 2, thumb 10 | n/a | 32 | ✓ · WinUI Slider |
 | SelectorBar item | pill 3 high; items 8 apart | 12,10,12,7; bar 0,4 | 4 | scale 0.8 | n/a | ✓ · WinUI SelectorBar |
 | ListView item (GridView) | min 40 high, min 88 wide | 16,0,12,0 | 4; check box 3; indicator 1.5 (GridView selected border 2) | n/a | 40 | ✓ · WinUI ListViewItem, GridViewItem |
-| TreeView item | min 28 high | n/a | 4 | n/a | n/a | ✓ · WinUI TreeView |
 | MenuFlyout item | min 32; icon column 28 (56 double) | 11,8,11,9 (narrow 11,4,11,5); margin 4,2 | 4; presenter 8 | 16 | 32 | ✓ · WinUI MenuFlyout |
 | TabView item | min 32 high, 100 to 240 wide; close and add 32×24, glyph 12; separator 1 (margin 0,8) | 8,3,4,3 (selected 9,3,5,4) | 8 top; selected adds 4 outward curves at the bottom | 16, 10 before label | n/a | ✓ · WinUI TabView, TabViewItem.cpp; label 12 |
 | CommandBar | 48 closed (Compact), 64 open; Minimal 24; overflow 160 (touch 240) to 480 wide | 4,0,0,0; overflow margin 0,4 | 4; overflow 8 | n/a | n/a | ✓ · WinUI CommandBar_themeresources, generic.xaml |
 | NavigationView item | min 36; icon box 40×16 | margin 4,2 | 4; pill 3×16 r2 | 16 | 36 | ✓ · WinUI NavigationView |
 | ContentDialog | min 320×184, max 548×756 | 24; title 20 Semibold, 12 below; buttons 8 apart | 8 | n/a | n/a | ✓ · WinUI ContentDialog |
 | Flyout | min 96×40, max 456×758 | 16,15,16,17 | 8 | n/a | n/a | ✓ · WinUI FlyoutPresenter |
-| TeachingTip | 320 to 336 wide, 40 to 520 high; tail 20 wide × 10 deep | content 12; buttons 12 below, 4 apart | 8; close button 4 | close E711 16 in 40×40 | n/a | ✓ · WinUI TeachingTip; title 14 Semibold, subtitle Regular |
 | ToolTip | max 320 wide; text 12 | 9,6,9,8 | 4 | n/a | n/a | ✓ · WinUI ToolTip |
 | InfoBar | min 48; close 38; border 1 | content left 16; icon margin 0,16,14,16; message 12 after title; action 16 after | 4 | 16 | n/a | ✓ · WinUI InfoBar; title 14 Semibold, message 14 Regular |
-| InfoBadge | dot min 4×4; max 16 high; value text 11 | value margin 4,0,4,2; icon margin 4 | pill | icon 12×8 (Light 12×9) | n/a | ✓ · WinUI InfoBadge |
 | Expander | header min 48; chevron button 32 | header 16,0,0,0; content 16 | 4 | chevron 12 | 48 | ✓ · WinUI Expander |
-| ScrollBar | 12 wide; thumb 8, min 30 long | arrow margins 4 | 3 | arrow glyph 8 | n/a | ✓ · WinUI ScrollBar |
-| CalendarDatePicker | as TextBox | header 8 above | 4; flyout 8 | glyph in TextFillColorSecondary | n/a | ✓ · WinUI CalendarDatePicker |
-| DatePicker, TimePicker | DatePicker 296 to 456 wide, TimePicker 242 to 456; flyout rows 40 | n/a | 4 | n/a | n/a | ✓ · WinUI DatePicker, TimePicker |
 | ProgressBar | min 3; track 1 | n/a | 1.5 (track 0.5) | n/a | n/a | ✓ · WinUI ProgressBar |
 | ProgressRing | 32×32, min 16; stroke 4 | n/a | n/a | n/a | n/a | ✓ · WinUI ProgressRing |
 
 - Control headers sit 8 above the box (ToggleSwitch and Slider: 4) ✓ WinUI TextBox, ToggleSwitch, Slider.
-- CommandBar is 48 closed because `XamlControlsResources` merges the WinUI theme resources (`AppBarThemeCompactHeight` 48, `AppBarThemeMinHeight` 64) at app scope over the framework generic.xaml (40, 56). Without `XamlControlsResources` it is 40 ✓ WinUI XamlControlsResources.cpp, CommandBar_themeresources.
+- CommandBar is 48 closed because `XamlControlsResources` merges WinUI theme resources (`AppBarThemeCompactHeight` 48, `AppBarThemeMinHeight` 64) over the framework generic.xaml (40, 56); without it, 40 ✓ WinUI XamlControlsResources.cpp, CommandBar_themeresources.
 - Focus visual: `FocusVisualPrimaryThickness` 2, `FocusVisualSecondaryThickness` 1, `UseSystemFocusVisuals` on; Button `FocusVisualMargin` -3 (3 px outside), SelectorBar item -2 ✓ WinUI DependencyProperty.cpp, Button_themeresources.
-- ScrollBar expands after 0.4 s of hover, contracts after 2 s; expand and contract 167 ms on (0,0,0,1), color 83 ms ✓ WinUI ScrollBar_themeresources. Rest-state (collapsed) indicator width ◌.
-- Compact density (`Microsoft.UI.Xaml/DensityStyles/Compact.xaml`): TextBox min 24 (padding 2,2,6,1), ComboBox min 24 (padding 12,1,0,3), ListView item 32, TreeView item 24, NavigationView left item 32, Date/TimePicker host padding 0,1,0,2; buttons and toggles unchanged ✓ WinUI Compact.xaml.
+- Less common parts (SplitButton, DropDownButton, AutoSuggestBox, TreeView, TeachingTip, InfoBadge, ScrollBar, date and time pickers) and compact density: `platforms/windows-parts.md`, only when drawn or used.
 - ContentDialog: `SolidBackgroundFillColorBase` background; content area `LayerFillColorAlt` with a 1 px `CardStrokeColorDefault` line above the command area ✓ WinUI ContentDialog_themeresources.
 - No WinUI control for icon button (Button or AppBarButton with a FontIcon, 32×32 ◌), chips or tags, status bar ◌.
 - Fluent web buttons (HTML only): small min 64 wide, 12/16; medium min 96, padding 5×12, 14/20; large 16/22; icon-only 24 / 32 / 40, icon 20 (24 large); radius 4 ✓ fluentui useButtonStyles.
 
 ## Structure
 
-NavigationView (left, top, or auto with compact or minimal on narrow windows; rules 5 to 7) · TabView for documents · CommandBar / CommandBarFlyout · settings page from card rows and Expanders · BreadcrumbBar for hierarchy. Respond to window width (narrow → compact pane), not device.
-
-**Signature controls:** TitleBar · TabView · SelectorBar · InfoBar · TeachingTip · ContentDialog · Expander · NumberBox · AutoSuggestBox · CalendarDatePicker · ToggleSwitch · ProgressRing · SplitButton · ItemsView / ListView / GridView with selection.
+NavigationView (left, top, or auto with compact or minimal on narrow windows; rules 5 to 7) · TabView for documents · CommandBar / CommandBarFlyout · settings page from card rows and Expanders · BreadcrumbBar for hierarchy. Respond to window width (narrow → compact pane), not device.Lists with selection: ItemsView / ListView / GridView.
 
 ## Native parts
 - App shell and title: `TitleBar` control (WinAppSDK 1.7+) with `ExtendsContentIntoTitleBar`.
@@ -226,7 +178,7 @@ NavigationView (left, top, or auto with compact or minimal on narrow windows; ru
 - Status and errors: InfoBar; counts and dots: InfoBadge. Waits: ProgressRing, ProgressBar.
 - Settings rows: Expander and card rows; SettingsCard and SettingsExpander are Windows Community Toolkit, not WinUI ◌.
 - Numbers: NumberBox. Search: AutoSuggestBox. Dates: CalendarDatePicker, DatePicker.
-- Backdrop on a region: `SystemBackdropElement` (WinAppSDK 2.0+). Experimental, not default: TableView, Chart.
+- Backdrop on a region: `SystemBackdropElement` (WinAppSDK 2.0+). Toggles: ToggleSwitch. Experimental, not default: TableView, Chart.
 
 ## Accessibility settings
 
@@ -234,24 +186,9 @@ Contrast themes (only the `SystemColor*` pairs: Foundations → Color), text sca
 
 ## Motion
 
-Inherit `Frame` navigation (`NavigationThemeTransition` with page refresh by default), theme transitions and control animations.
+Inherit `Frame` navigation, theme transitions and control animations. Tune with Foundations → Timing and easing. Settings › Accessibility › Visual effects › Animation effects turns motion off. API per relationship and the switch: `platforms/windows-build.md` → Motion APIs.
 
-| relationship | API |
-|---|---|
-| hierarchy | `DrillInNavigationTransitionInfo` |
-| object persists | `ConnectedAnimationService` (pass `SuppressNavigationTransitionInfo` to the frame) |
-| peers | `EntranceNavigationTransitionInfo` (page refresh) |
-| sequence | `SlideNavigationTransitionInfo` FromLeft / FromRight |
-| temporary task | `ContentDialog` |
-| anchored transient | `MenuFlyout`, `TeachingTip` |
-| in-place change | implicit and theme transitions (`RepositionThemeTransition`) |
-| list change | `AddDeleteThemeTransition` |
-| content arrival | `ProgressRing` → content |
-| gesture | manipulation + Composition springs |
-
-- Tune with the resources and curves in Foundations → Timing and easing. Theme transitions: `EntranceThemeTransition`, `RepositionThemeTransition`, `AddDeleteThemeTransition`, `ContentThemeTransition`.
 - Fluent web content (Fluent UI React v9, Web Components): `durationUltraFast` … `durationUltraSlow` (50–500 ms), `curveDecelerateMax` `cubic-bezier(0.1, 0.9, 0.2, 1)`, `curveDecelerateMid` `(0, 0, 0, 1)`, `curveAccelerateMid` `(1, 0, 1, 1)`.
-- Switch: Settings › Accessibility › Visual effects › Animation effects (`UISettings.AnimationsEnabled`). XAML theme transitions honor it; custom Composition animations must check it.
 
 ## Icons and fonts
 - Segoe Fluent Icons: system icon font (`SymbolThemeFontFamily` = "Segoe Fluent Icons, Segoe MDL2 Assets"); sizes 16, 20, 24, 32, 40, 48, 64 ✓. License: download for design and development only, never shipped to another platform ✓. Never host it or embed it on the web; name it in CSS only, and it renders only on Windows.
@@ -262,22 +199,15 @@ Inherit `Frame` navigation (`NavigationThemeTransition` with page refresh by def
 
 ## Frame
 
-The window chrome a preview draws: `platforms/windows.preview.md` → Frame. Load it only to draw or check a preview.
+`platforms/windows.preview.md` → Frame, only to draw or check a preview.
 
 ## Implementation
 
-- **C# / C++/WinRT:** first-class WinUI 3.
-- **.NET MAUI / Uno:** WinUI is the Windows head.
-- **React Native Windows:** native controls.
-- **Rust:** `windows-rs` covers Win32/WinRT (DWM Mica on a window); WinUI 3 XAML from Rust is community-only.
-- **Electron / Tauri:** Mica or Acrylic backdrop + Fluent UI Web Components or Fluent UI React v9: looks close, behaves web.
-- **Flutter:** `fluent_ui` (imitation; implements the type ramp).
-- **Qt:** the `Windows` style is the native default; `FluentWinUI3` is an opt-in imitation that paints a solid window, no Mica (`platforms/qt.md`).
-- **Avalonia:** Fluent-style theme (imitation).
+`platforms/windows-build.md` → Implementation: WinUI languages, MAUI, Uno, React Native, Rust, Electron, Tauri, Flutter, Qt, Avalonia. Only when a native build is asked.
 
 ## Verification tools
 
-Accessibility Insights for Windows (FastPass), UI Automation tree, WinAppDriver or Appium UI tests, screenshots at light/dark/high-contrast × 100%/200% text, Narrator pass, keyboard-only pass.
+`platforms/windows-build.md` → Verification tools (native build).
 
 ## UX conventions
 
@@ -285,7 +215,7 @@ Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** NavigationView selection and page header, BreadcrumbBar for hierarchy, app name in the title bar.
 - **Signifiers:** hover and pressed states from control templates; visible focus visuals.
-- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, CloseButton leading to trailing: "do it" actions first, the required safe CloseButton last (Dialogs page). No default button unless set; `DefaultButton` gets the Accent style, Enter and initial focus. Set it on the primary only when safe; for a destructive confirmation, Close (Cancel) is default ◌.
+- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, CloseButton leading to trailing (rule 14, Dialogs page). No default button unless set; `DefaultButton` gets the Accent style, Enter and initial focus. Set it on the primary only when safe; for a destructive confirmation, Close (Cancel) is default ◌.
 - **Destructive:** a ContentDialog naming object and consequence, or the action with an InfoBar offering Undo.
 - **Undo:** Ctrl+Z for edits; an InfoBar with Undo for deletes.
 - **Settings apply model:** WinUI settings pages (SettingsCard rows) apply immediately. Classic OK, Cancel, Apply only where the app already uses them.
