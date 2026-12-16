@@ -123,7 +123,7 @@ Every option set the skill proposes carries a recommendation: intent, scope, ref
 
 The one place the look and the platform approach are asked. Other files point here.
 
-**When:** once, on the first build of a project whose look is open: no `settings.look`, no confirmed DESIGN.md, no token files or theme in code, and no look in the request or attachments. Any of those settles it: use it and tag the source. Existing rules in the project always win and need no question.
+Ask once, on the first build of a project whose look is open: no `settings.look`, no confirmed DESIGN.md, no token files or theme in code, no look in the request or attachments. Any of those settles it: use it, tag the source, ask nothing. Existing rules in the project always win.
 
 **Native targets:** one line in the routing question.
 
@@ -131,13 +131,13 @@ The one place the look and the platform approach are asked. Other files point he
 2. **A look you point me to:** a link, Figma file, screenshots, an app or a brand. I read it and turn it into the brand layer; platform structure and system parts stay native unless you say otherwise.
 3. **Describe it:** your words become the brand layer.
 
-**Several native targets** add one conditional line, the platform approach: native per platform (**Recommended**) · shared layout with native chrome, menus and controls per platform · one custom brand shell. State the cost of the other two once (`platforms/multi-target.md → Brand layer vs platform layer`). Ask it only when the targets are several and the request hints at sameness ("same everywhere", "our own style") or picks option 2 or 3.
+**Several native targets**, when the request hints at sameness ("same everywhere", "our own style") or picks 2 or 3: add the platform approach as a conditional line. Native per platform (**Recommended**) · shared layout with native chrome, menus and controls per platform · one custom brand shell. State the cost of the other two once (`platforms/multi-target.md` → Brand layer vs platform layer).
 
-**Web and email:** no look line. The direction pick sets the look (`direction/direction.md`). When the user names no style and no pick runs, the default look applies (`platforms/web.md`, `platforms/email.md`): say so in one line.
+**Web and email:** no look line; the direction pick sets the look (`direction/direction.md`). No named style and no pick: the default look applies (`platforms/web.md`, `platforms/email.md`). Say so in one line.
 
 - Record the answer as `settings.look` (`native` · `reference: <name or link>` · `custom`). Tune and a resumed run never ask it again; `tune · color` or a reshape can reopen it.
-- Option 2 runs `modes/mirror.md → 2. Extract` and `modes/mirror.md → 3. Cluster` on the reference before the direction pick. Mirror's blocking question (palette and closeness, `modes/mirror.md → 4. Report`) rides in the direction-pick turn, so it adds no turn. The save offer (`modes/mirror.md → 5. Offer to save`) waits until the pilot is confirmed.
-- Unattended: apply native as `[suggested]` and list the look as open in Build Notes (`core/rules.md → Unattended`).
+- Option 2 runs `modes/mirror.md` → 2. Extract and → 3. Cluster on the reference before the direction pick. Mirror's blocking question (palette and closeness, `modes/mirror.md` → 4. Report) rides in the direction-pick turn: no extra turn. The save offer (`modes/mirror.md` → 5. Offer to save) waits until the pilot is confirmed.
+- Unattended: apply native as `[suggested]` and list the look as open in Build Notes (`core/rules.md` → Unattended).
 
 ## Voice
 
