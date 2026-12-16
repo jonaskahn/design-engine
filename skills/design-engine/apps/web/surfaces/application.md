@@ -110,7 +110,7 @@ Prioritize efficient completion over decorative presentation.
 - **Use when:** trading, monitoring, observability, logistics: experts watching live data.
 - **Structure:** tiled, resizable panes; tabular and monospace numerals; color only for state; density toggle; saved layouts.
 - **Seen at:** Bloomberg Terminal, Grafana, AWS consoles in compact density.
-- **Slop guard:** mono strings as decoration (already banned). Real density needs real data and real units.
+- **Slop guard:** mono strings as decoration (Soft tell, `craft/anti-slop.md` → Soft tells). Real density needs real data and real units.
 
 ### 5. Canvas / spatial workspace
 - **Use when:** creation, whiteboarding, diagramming, node-based workflows.
@@ -122,7 +122,7 @@ Prioritize efficient completion over decorative presentation.
 - **Use when:** the data is the product: records people sort, filter, and edit in bulk.
 - **Structure:** a full-width table with sticky header and first column, inline edit, saved views as tabs, a filter bar that shows active filters as editable tokens, bulk actions on selection.
 - **Seen at:** airtable.com, AWS Cloudscape tables, Notion databases.
-- **Slop guard:** a KPI-card row on top by reflex (already banned). Show counts in the view tabs instead.
+- **Slop guard:** a KPI-card row on top by reflex (Soft tell, `apps/tells.md` → Web). Show counts in the view tabs instead.
 
 ### 7. Inbox / queue
 - **Use when:** work arrives and has to be cleared: approvals, moderation, support.

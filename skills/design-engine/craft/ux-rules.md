@@ -44,7 +44,7 @@ Convention vs cliché: `craft/anti-slop.md` → Convention or cliché.
 ## Rulings
 
 - **Consistency vs clarity.** Keep platform and internal consistency. Break it only when a review finding or user test shows the convention confuses. Record the break as an exception with the evidence.
-- **Menu length.** Never cap navigation at 7 items. Visible menus are recognition. Check grouping and labels instead. Limit only what the user must remember.
+- **Menu length.** Never cap menus or sidebars at 7 items. Bars are the exception: a tab bar or bottom bar holds the platform's destination count (`craft/components.md` → Per component). Visible menus are recognition. Check grouping and labels instead. Limit only what the user must remember.
 - **Choice count** matters for unfamiliar choices, not for navigation people know. It never justifies hiding frequent options.
 - **Disclosure.** Primary comes from task frequency (the brief's Tasks line). Two levels at most. The disclosure control has a label with scent: "Advanced shipping options", not "More".
 - **Polish hides flaws.** The UX lens also reviews a grayscale and a blurred render, where polish can't hide a usability failure.

@@ -106,7 +106,7 @@ Make limitations and failures visible rather than silently hidden.
 - **Use when:** generative output that users edit or keep (documents, code, designs).
 - **Structure:** conversation on one side; a versioned artifact, canvas, or document on the other; the artifact has its own toolbar, history, and export; the conversation can collapse.
 - **Seen at:** Claude artifacts, ChatGPT canvas, Gemini Canvas.
-- **Slop guard:** a sparkle avatar and gradient "AI" borders (already banned).
+- **Slop guard:** a sparkle avatar and gradient "AI" borders (Soft tells, `craft/anti-slop.md` → Soft tells and `apps/tells.md` → Web).
 
 ### 2. Agent task queue / workspace
 - **Use when:** long-running agents doing multi-step work.

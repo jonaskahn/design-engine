@@ -2,17 +2,7 @@
 
 Verified as of: 2026-12-13. Sources: https://developer.apple.com/design/human-interface-guidelines/designing-for-games · https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
 
-A kind adds open points to the routed surface or app file: questions to ask, things to look up, risks to watch. It never picks a layout, a pattern or a look. Those come from the user's answers, the research and the direction pick, and the novelty budget still holds (`UX-H12`).
-
-Load only the matching heading (`core/router.md` → Kind). No heading matches: no kind, nothing else changes.
-
-Each kind has four parts:
-- **Ask:** questions that change the result. They join the routing or pick turn (`core/questions.md` → Turns). Skip what the request, code, library or market already answers.
-- **Look up:** research inside the shared budget (`core/rules.md` → Research). Official platform pages first, then 3–5 shipped products in the same category and market. A finding is an option with its source, never a rule. No web tools: ask instead, and Build Notes say "kind research not run".
-- **Watch for:** floors, laws and failure modes. Each points to the rule that owns it.
-- **Borrow:** whose Required context the kind reuses.
-
-The platform profile (`platforms/ios.md`, `platforms/android.md`) stays the base. A kind adds questions; it never overrides a platform convention.
+How a kind works: `apps/web/kinds.md` → How a kind works. Base: `platforms/ios.md`, `platforms/android.md`.
 
 ## Messaging
 
@@ -114,7 +104,7 @@ The platform profile (`platforms/ios.md`, `platforms/android.md`) stays the base
 
 ## Widgets, live updates and companion surfaces
 
-- **Ask:** Which surface: home screen widget, lock screen, live update, watch, car? What one thing must it show at a glance? How often does it change?
+- **Ask:** Which surface: home screen widget, lock screen, live update, car? Watch faces are not supported yet (`core/router.md` → App type and targets). What one thing must it show at a glance? How often does it change?
 - **Look up:** the platform pages for that surface and their size and update limits; 3–5 apps that use the same surface well.
 - **Watch for:** one task per surface · data age shown when it can go stale · tap targets that open the right place in the app.
 - **Borrow:** the host app's tokens; watch is a placeholder (`apps/_template/README.md` → Placeholders).

@@ -83,7 +83,7 @@ Reading comfort — measure, contrast, and heading hierarchy — is first-class.
 - **Use when:** real news volume with editorial ranking.
 - **Structure:** a column grid of "containers" (lead story, secondaries, lists), section color coding, headline size as the ranking signal.
 - **Seen at:** theguardian.com, ft.com, nytimes.com.
-- **Slop guard:** the banned broadsheet styling applied to a blog with five posts.
+- **Slop guard:** broadsheet styling (Soft tell, `craft/anti-slop.md` → Soft tells) applied to a blog with five posts.
 
 ### 2. Scrollytelling feature
 - **Use when:** data journalism, annual reports, explainers where a chart or map evolves with the argument.

@@ -23,7 +23,7 @@ Added to the generic catalog (`craft/anti-slop.md`). Soft unless marked. Add the
 `apps/web/responsive.md`. Calibrating checks in brackets.
 - a design shown at one width only; a desktop layout squeezed onto a phone, or a phone column stretched across 1920 px
 - sideways scroll at a device-set width (◐ `page-overflow`); a fixed width wider than a phone (◐ `fixed-wide-width`)
-- running text past 80 characters per line on large screens (◐ `long-line`); spare width filled with bigger cards
+- running text wider than the `MEASURE` limit on large screens (◐ `long-line`, `node scripts/slop-scan.mjs --tables`); spare width filled with bigger cards
 - actions or details shown only on hover (◐ `hover-only`); touch decided by width instead of `pointer` and `hover`
 - a full-height hero on `100vh` alone (◐ `vh-no-dvh`); sticky bars stacked on a phone
 - a data table shrunk to unreadable columns on phone instead of priority columns or cards

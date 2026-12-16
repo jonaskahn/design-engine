@@ -92,7 +92,7 @@ Protect private contact details when the prompt will be sent to an external tool
 - **Use when:** playful personal brands where exploration is the point.
 - **Structure:** windows, icons, and a dock that open projects; real keyboard and focus support; a plain-list fallback for screen readers and small screens.
 - **Seen at:** various creative coders' sites; poolsuite.net.
-- **Slop guard:** fake window dots (already banned) used as decoration on an otherwise normal site. Commit fully or not at all.
+- **Slop guard:** fake window dots (Soft tell, `craft/anti-slop.md` → Soft tells) used as decoration on an otherwise normal site. Commit fully or not at all.
 
 ### 6. Now page + writing hub
 - **Use when:** people who mostly write and want a home that changes.

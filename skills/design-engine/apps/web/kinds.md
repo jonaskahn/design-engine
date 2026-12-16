@@ -2,15 +2,16 @@
 
 Verified as of: 2026-12-13. Sources: https://design-system.service.gov.uk/patterns/ · https://www.w3.org/TR/WCAG22/
 
-A kind adds open points to the routed surface or app file: questions to ask, things to look up, risks to watch. It never picks a layout, a pattern or a look. Those come from the user's answers, the research and the direction pick, and the novelty budget still holds (`UX-H12`).
+## How a kind works
 
-Load only the matching heading (`core/router.md` → Kind). No heading matches: no kind, nothing else changes.
+A kind adds open points to the routed surface or app file. It never picks a layout, a pattern or a look: those come from the user's answers, the research and the direction pick. The novelty budget still holds (`UX-H12`). The platform profile stays the base: a kind never overrides a platform convention. Load only the matching heading (`core/router.md` → Kind). No heading matches: no kind, nothing else changes.
 
-Each kind has four parts:
-- **Ask:** questions that change the result. They join the routing or pick turn (`core/questions.md` → Turns). Skip what the request, code, library or market already answers.
-- **Look up:** research inside the shared budget (`core/rules.md` → Research). Official platform pages first, then 3–5 shipped products in the same category and market. A finding is an option with its source, never a rule. No web tools: ask instead, and Build Notes say "kind research not run".
-- **Watch for:** floors, laws and failure modes. Each points to the rule that owns it.
-- **Borrow:** whose Required context the kind reuses.
+| part | rule |
+|---|---|
+| **Ask** | Questions that change the result. They join the routing or pick turn (`core/questions.md` → Turns). Skip what the request, code, library or market already answers. |
+| **Look up** | Research inside the shared budget (`core/rules.md` → Research). Official platform pages first, then 3–5 shipped products in the same category and market. A finding is an option with its source, never a rule. No web tools: ask instead, and Build Notes say "kind research not run". |
+| **Watch for** | Floors, laws and failure modes. Each points to the rule that owns it. |
+| **Borrow** | Whose Required context the kind reuses. |
 
 ## Learning and courses
 

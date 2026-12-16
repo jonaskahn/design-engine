@@ -126,7 +126,7 @@ Visual prominence must support the primary conversion action.
 - **Use when:** buyers arrive deciding between known options (plans, models, competitors).
 - **Structure:** opens with the comparison: a sticky-header table or side-by-side columns with honest differences; explanation after.
 - **Seen at:** apple.com/iphone/compare, Tesla model compare pages.
-- **Slop guard:** the three-tier pricing card with a "most popular" ring (already banned). A real comparison table has rows that matter and admits trade-offs.
+- **Slop guard:** the three-tier pricing card with a "most popular" ring (Soft tell, `craft/anti-slop.md` → Soft tells). A real comparison table has rows that matter and admits trade-offs.
 
 ### 10. Campaign / poster page
 - **Use when:** a short-lived launch, event, drop, or announcement with one message.
