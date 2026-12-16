@@ -1,32 +1,41 @@
-# Review agents
+# Page review
 
-The builder rationalizes its own choices. A reviewer that never saw the reasoning catches what the builder explains away. Three isolated reviewers, one job each, own inputs:
+Contents: Reviewers · When · Shared rules · Anti-slop reviewer · UX lens · Alignment · Record
 
-| agent | asks | rubric |
-|---|---|---|
-| **Anti-slop** | Specific to this product, or a default nobody chose? | `craft/anti-slop.md`, the ledger, `apps/tells.md` |
-| **UX lens** | Self-evident, scannable, forgiving? | `craft/ux-rules.md`, the profile's UX conventions |
-| **Alignment** | Does it fit what already exists, as far as the request says it should? | DESIGN.md, the library files the task touches |
+The builder rationalizes its own choices. A reviewer that never saw the reasoning catches what the builder explains away. Page reviewers judge only what needs the whole screen: composition, hierarchy, flow, and fit with sibling screens. Each component's anatomy, states, tokens and accessibility go to `quality/review/component.md`. Cross-component consistency (every button one height and radius) is the probe's `consistency` check, not a reviewer's.
+
+## Reviewers
+
+| agent | asks | rubric | brief |
+|---|---|---|---|
+| **Anti-slop** | Specific to this product, or a default nobody chose? | `craft/anti-slop.md`, the ledger, `apps/tells.md` | `quality/review/prompts/page-anti-slop.md` |
+| **UX lens** | Self-evident, scannable, forgiving? | `craft/ux-rules.md`, the profile's UX conventions | `quality/review/prompts/page-ux.md` |
+| **Alignment** | Does it fit what already exists, as far as the request says it should? | DESIGN.md, the library files the task touches | `quality/review/prompts/page-alignment.md` |
 
 Separate agents because rubrics in one head compete: the reviewer hunting gradients misses the missing undo.
 
 ## When
 
-| moment | anti-slop | UX lens | alignment |
-|---|---|---|---|
-| pilot of a new design | ✓ | ✓ | only when it must fit something existing (partial or code-only design, a product the request names) |
-| pilot of a reshape | ✓ | ✓ | ✓, checking what the user asked to keep |
-| mirror turned into a new design | ✓ | ✓ | — |
-| mirror as a report | — (scan and sweep only) | — | — |
-| `review` | ✓ | ✓ | when a library or locked design exists |
-| `tune`, incl. `continue` and new screens on a library | when a foundation changes (palette, type, shape, grid) or a new component appears | when a flow, form, interaction, navigation or state changes; not for a pure restyle | whenever a locked design or library exists |
-| building the remaining screens | per screen, by the `tune` row | per screen, by the `tune` row | per screen |
+| moment | anti-slop | UX lens | alignment | component review |
+|---|---|---|---|---|
+| pilot of a new design | ✓ | ✓ | only when it must fit something existing (partial or code-only design, a product the request names) | context tier, every unit |
+| pilot of a reshape | ✓ | ✓ | ✓, checking what the user asked to keep | context tier, every unit |
+| mirror turned into a new design | ✓ | ✓ | — | context tier, every unit |
+| mirror as a report | — (scan and sweep only) | — | — | — |
+| `review` | ✓ | ✓ | when a library or locked design exists | report only: the sheet first when it exists, then the screens |
+| `tune`, incl. `continue` and new screens on a library | when a foundation changes (palette, type, shape, grid) or a new component appears | when a flow, form, interaction, navigation or state changes; not for a pure restyle | whenever a locked design or library exists | touched units, units that read a changed token or global rule, new units |
+| building the remaining screens | per screen, by the `tune` row | per screen, by the `tune` row | per screen | per screen: new and changed units; an unchanged fingerprint skips |
+| component sheet built or changed (pilot confirmed, library write, token change) | — | — | — | isolation tier: the sections the change touches; every section on a token or `settings` change |
+| a new component, in any mode | by the row above | by the row above | by the row above | isolation tier on its sheet section when a sheet exists, context tier on each screen that uses it |
 
-Run in parallel when the environment allows. They never see each other's findings.
+Run in parallel when the environment allows. They never see each other's findings, nor the component reviewers'.
 
 ## Shared rules
 
-- **Isolation.** Only the listed inputs. Not the conversation, not the build reasoning, not other agents' findings. The role line says it sees this for the first time.
+- **Read-only.** A page reviewer gets no edit tools and no Agent tool. It reads its inputs and returns findings; the builder fixes.
+- **Fixed brief.** Each reviewer is started from its brief file (Reviewers above), with the placeholders filled from the inputs below and nothing else.
+- **Isolation.** Only the listed inputs. Not the conversation, not the build reasoning, not other reviewers' findings. The role line says it sees this for the first time.
+- **Whole screen only.** A defect inside one component goes to its unit reviewer. A page reviewer reports it only when no component review ran on that unit, and says so.
 - **Severity, evidence, rank, cap and targeted fixes:** `quality/gate.md` → Severity.
 - **Merge.** The builder merges outputs. One element flagged twice: one finding at the higher severity, both rule IDs.
 - **Fix loop:** `quality/gate.md` → Fix loop. Its two-loop limit covers all page reviewers together.
@@ -34,29 +43,29 @@ Run in parallel when the environment allows. They never see each other's finding
 
 ## Anti-slop reviewer
 
-**Inputs:** the styled captures, DESIGN.md with its ledger, the brief (with Market line), the icon level, exceptions and slots, `craft/anti-slop.md`, the app type's `tells.md`.
+**Inputs:** the styled captures, DESIGN.md with its ledger, the brief (with Market line), the icon level, exceptions and slots, `craft/anti-slop.md`, `apps/tells.md`.
 
 **Role:** a design director seeing this for the first time.
 
-**Procedure:** Hard tells drawn any way (incl. two icon sets) → catalog sweep and stack per viewport, incl. icons by reflex and cultural costume → five-second → swap → silhouette (composition only) → wave → desire → over-correction.
+**Procedure,** on the whole screen, by the screenshot tests of `quality/gate.md` → Look: Hard tells drawn any way, incl. two icon sets (test 1) → catalog sweep and stack per viewport, incl. icons by reflex and cultural costume (test 2) → five-second (3) → swap (4) → silhouette, composition only (5) → wave (6) → desire (7) → over-correction (8).
 
 **Output:** ranked findings, its five-second answer, the one change that would make the screen more memorable.
 
 ## UX lens
 
-**Inputs:** the brief's Job, Tasks, Posture and Conventions lines and the platform (not the signature, rejected defaults or boldness); styled, blurred and grayscale captures plus an error and an empty capture; the screen's and components' code; `craft/ux-rules.md`; the profile's UX conventions.
+**Inputs:** the brief's Job, Tasks, Posture and Conventions lines and the platform (not the signature, rejected defaults or boldness); styled, blurred and grayscale captures plus an error and an empty capture; the screen's code; `craft/ux-rules.md`; the profile's UX conventions.
 
 **Role:** a usability evaluator meeting this screen the way its user will.
 
 **Procedure,** in order:
-1. **Five-second pass:** what is this, for whom, the one thing to do here?
-2. **Trunk test** on a non-home screen (`UX-H1`).
-3. **Clickability map:** everything that looks tappable vs the real handlers (`UX-H3`). Icon-only controls conventional and named (`UX-F4`). Navigation labels kept (`UX-H13`).
+1. **Five-second pass** (`quality/gate.md` → Look, test 3): what is this, for whom, the one thing to do here?
+2. **Trunk test** on a non-home screen (test 9).
+3. **Clickability map** across the screen (test 10).
 4. **Primary-path walk:** for each top task, rate every step self-evident, needs a moment, needs explanation (`UX-H2`). Note any step that isn't a mindless choice.
 5. **Gulf check** per action: can the user tell what it will do, and that it worked? (`UX-H6`, `UX-S10`)
-6. **Failure walk:** one error, one destructive action, one back navigation mid-task. In the build when one runs, else in the states shown (`UX-H5`, `UX-H7`, `UX-H8`).
+6. **Failure walk** (`quality/verify.md` → Failure walk): one error, one destructive action, one back navigation mid-task. In the build when one runs, else in the states shown.
 7. **Ethics sweep:** pricing, consent, cancellation, notifications, engagement mechanics (`UX-F3`, `UX-H9`, `UX-S12`).
-8. **Hierarchy and density:** blurred and grayscale focal points (`UX-S2`), primary action count (`UX-S1`), density against posture (`UX-S11` ◐), the scanner's comfort findings read against the screenshots. A ◐ finding the capture contradicts: note it as a false positive for the evals.
+8. **Hierarchy and density:** blurred and grayscale focal points and the primary action count (test 11), density against posture (`UX-S11` ◐).
 
 **Output:** pass or fail per Hard and floor rule in scope, each failure with evidence and the smallest fix; then the ranked Soft list, each with an "accept with reason" slot the user can fill to record an exception.
 
