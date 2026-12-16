@@ -12,5 +12,5 @@ Motion: fast-01 70ms, fast-02 110ms, moderate-01 150ms; productive standard `cub
 Signature: square controls; left icon rail with flyouts; inline status tags; high-contrast table headers; Blue 60 alone on grey
 Do: tabular figures · layer tokens for depth · one interactive blue
 Don't: round buttons · decorative motion · a second accent hue
-Slop overlap: hairline dividers and bottom-border fields
+Slop overlap: one-sided hairline dividers and bottom-border fields are Hard tells, even here: build spacing, tonal steps and full field borders (`references/index.md` → Choose)
 Licensing: Plex is OFL, but the IBM Plex trademark limits use beyond the font licence.

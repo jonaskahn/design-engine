@@ -14,7 +14,14 @@ Design languages that ground a direction when nothing is locked. Pick from the I
 - No row matches the route (email is the usual case): say so, offer 2–3 whose register suits the surface, mark one **Recommended**.
 - Native targets: the platform system is always one of the offers. It is **Recommended** with `settings.look: native`; with `reference` or `custom`, the bundle carrying the user's look is (`direction/direction.md` → Native targets). The others cover only the brand layer (`platforms/multi-target.md`).
 - **Lessons, not looks.** Offer each as the lesson it teaches ("Carbon: density and grid discipline", "Aesop: restraint and literary pacing"). Its signature moves belong to that brand. Some are tells on anyone else: Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay. A new product borrows the principle; the plan check runs on the result.
-- A reference never lifts a Hard tell. A signature move that is one (Carbon's and Notion's one-sided hairline dividers) is taken as its compliant equivalent: spacing, a tonal step, a full-border container.
+- **A reference never lifts a Hard tell** (`craft/anti-slop.md` → Hard tells), even when locked. Its entry names the compliant equivalent; build that:
+
+| signature move | Hard tell | build instead |
+|---|---|---|
+| one-sided hairline dividers (Carbon, Notion, broadsheets) | 1 | spacing, a tonal step, a full-border container |
+| bottom-border-only text fields (Carbon) | 1 | a full 1px field border |
+| emoji page icons (Notion) | 2 | emoji the user picks as page content; UI icons from the project set |
+| window blur (Raycast) | 6 | the system material on macOS and Windows (Mica, Acrylic); solid elsewhere |
 - The user may decline references and go custom.
 - **From the store:** the user's saved styles and references (kinds `style`, `reference`) are offered alongside this index when their `app_types` match, under the same rules. `rejected` entries are never offered.
 
