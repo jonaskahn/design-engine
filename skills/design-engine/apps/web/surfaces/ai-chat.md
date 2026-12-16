@@ -47,7 +47,7 @@ Requirement, not a choice: a visible stop control that stays reachable at all ti
 
 ### Streaming presentation
 
-- Token-by-token streaming text
+- Streaming in whole words or lines (`craft/motion.md` → Eye comfort)
 - Chunked streaming with visible progress
 - Non-streaming, full response on completion
 

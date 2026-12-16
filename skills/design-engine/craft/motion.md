@@ -35,7 +35,7 @@ Classify each screen. The result is a **motion profile** you state, not a questi
 | moment | 3 — expressive | the one thing the moment is about | expressive allowed, once | confetti or loops blocking the next action; replay on every visit |
 
 - Page types: marketing page = browsing, its hero or conversion confirmation = moment; dashboard or settings = operating; docs and articles = reading.
-- Bold lifts browsing to 3 for a signature moment only. Operating and reading stay 1.
+- **Bold ceiling.** Bold lifts browsing to 3 for a signature moment only. Moments stay 3. Operating and reading stay 1. This line is the one home for the Bold motion ceiling.
 - Levels set how much may move, not who authors it. Level 3 still uses rung 1 and 2. Rung-3 choreography stays one moment per product.
 - Level 0 when the user or brand asks, or for kiosk and accessibility-first products.
 - Brand character moves a screen one level at most. A dense screen in a playful brand stays at 1.

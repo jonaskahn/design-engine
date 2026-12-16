@@ -28,7 +28,7 @@ Deviate when the target browser matrix forbids a feature. Name the fallback.
 
 ## Accessibility bar
 
-WCAG 2.2 AA, component-relevant: 2.5.8 target size ≥ 24 × 24 CSS px (or spacing) · 2.4.11 focus not obscured by sticky headers, cookie banners, FABs · 2.5.7 single-pointer alternative to every drag · 3.3.7 redundant entry · 3.3.8 accessible authentication (paste and password managers allowed, no cognitive tests) · 3.2.6 consistent help · 1.4.3 text contrast 4.5:1 / 3:1 large · 1.4.11 non-text contrast 3:1 · 1.4.10 reflow at 320 CSS px · 2.4.7 focus visible.
+WCAG 2.2 AA, component-relevant: 2.5.8 target size (`craft/ux-rules.md` → Floor, UX-F1) · 2.4.11 focus not obscured by sticky headers, cookie banners, FABs · 2.5.7 single-pointer alternative to every drag · 3.3.7 redundant entry · 3.3.8 accessible authentication (paste and password managers allowed, no cognitive tests) · 3.2.6 consistent help · 1.4.3 text contrast 4.5:1 / 3:1 large · 1.4.11 non-text contrast 3:1 · 1.4.10 reflow at 320 CSS px · 2.4.7 focus visible.
 
 The European Accessibility Act applies since 2025-06-28 to covered products and services (e-commerce, banking, e-books, transport ticketing, communications), assessed against EN 301 549 (WCAG AA). Never ship APCA-only contrast checks as compliance.
 
@@ -44,13 +44,15 @@ Landmarks (`header`, `nav`, `main`, `aside`, `footer`, `search`), one `h1`, logi
 
 No OS motion. Rung 1: view transitions (same-document `startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, types via `:active-view-transition-type()` (Baseline 2026) for forwards and backwards, `view-transition-name: match-element` for lists), `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`, `<details>` via `::details-content`. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris). No reference: these defaults (Material's standard easing family):
 
+Durations come from the scanner table `MOTION` (`node scripts/slop-scan.mjs --tables`), never from this file: `xs` = `press`, `sm` = `peerFade`, `md` and `lg` inside `timing` for the surface, `xl` only for rare page-level spatial motion and never past the `timing` maximum.
+
 ```css
 :root {
-  --motion-duration-xs: 100ms;  /* press, hover color */
-  --motion-duration-sm: 150ms;  /* menus, tooltips, small enters */
-  --motion-duration-md: 200ms;  /* expand, toasts, crossfades */
-  --motion-duration-lg: 300ms;  /* panels, sheets, view transitions */
-  --motion-duration-xl: 400ms;  /* page-level spatial, rare */
+  --motion-duration-xs: /* press, hover color */;
+  --motion-duration-sm: /* menus, tooltips, small enters */;
+  --motion-duration-md: /* expand, toasts, crossfades */;
+  --motion-duration-lg: /* panels, sheets, view transitions */;
+  --motion-duration-xl: /* page-level spatial, rare */;
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-enter: cubic-bezier(0, 0, 0, 1);
   --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);
@@ -65,7 +67,7 @@ No OS motion. Rung 1: view transitions (same-document `startViewTransition()`, c
 - Scroll animation driven by the subject (a product rotating, a chart building its story). Never every heading.
 - Content visible at rest. Scroll-driven effects only add motion, behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. No element depends on JS or a timeline to reach `opacity: 1`.
 - Spring feel via `linear()` only for spatial properties on brands that use springs. No overshoot on color or opacity.
-- Hover motion: color, background or elevation only, within 100–150 ms.
+- Hover motion: color, background or elevation only, between `MOTION.press` and `MOTION.peerFade`.
 - Test: DevTools › Rendering › emulate `prefers-reduced-motion`; Animations panel at 10%.
 
 ## Icons
