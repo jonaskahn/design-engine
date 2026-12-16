@@ -1,31 +1,33 @@
 # Frameworks
 
-Load this only when the target is built with a cross-platform framework. It says which platform looks each framework draws natively and how to work when it can only imitate. Verified as of: 2026-12-11.
+Load only for a cross-platform framework: native looks per framework, and how to work when it imitates. Verified as of: 2026-12-11.
 
 ## Frameworks
 
-| framework | Apple Liquid Glass | M3 Expressive | Fluent / WinUI | libadwaita | Breeze |
-|---|---|---|---|---|---|
-| SwiftUI / UIKit / AppKit | native | — | — | — | — |
-| Jetpack Compose | — | native (1.5.0) | — | — | — |
-| Compose Multiplatform | imitation on iOS (can embed UIKit views) | Material3, lags Android | imitation | no | no |
-| Flutter | imitation (Cupertino is pre-glass) | not official; `material_ui` in progress | `fluent_ui` (imitation) | community packages (imitation) | no |
-| React Native | native system bars on iOS get glass | partial via libraries | RN Windows native | no | no |
-| .NET MAUI / Uno | native on iOS / Mac Catalyst | imitation | native (WinUI head) | no | no |
-| Avalonia | imitation | imitation | Fluent theme (imitation) | no | no |
-| Tauri / Electron | window vibrancy only | web imitation | Mica/Acrylic backdrop + Fluent web | no | no |
-| Qt | macOS: Quick `macOS` style draws natively (no Switch, TabBar: Fusion fallback); iOS style is an image imitation | Material style: M3 baseline, M2 default colours (set the accent) | native `Windows` style by default; `FluentWinUI3` opt-in imitation, no Mica | Fusion (look-alike) | native via Breeze / `org.kde.desktop`; Union in beta |
-| Slint | imitation | imitation | Fluent-style (imitation) | no | no |
-| GTK 4 (any binding) | no | no | no | native | no |
+| framework | Apple Liquid Glass | M3 Expressive | Fluent, WinUI |
+|---|---|---|---|
+| SwiftUI, UIKit, AppKit | native | — | — |
+| Jetpack Compose | — | native (1.5.0) | — |
+| Compose Multiplatform | imitation on iOS (can embed UIKit views) | Material3, lags Android | imitation |
+| Flutter | imitation (Cupertino is pre-glass) | not official; `material_ui` in progress | `fluent_ui` (imitation) |
+| React Native | native system bars on iOS get glass | partial via libraries | RN Windows native |
+| .NET MAUI, Uno | native on iOS, Mac Catalyst | imitation | native (WinUI head) |
+| Avalonia | imitation | imitation | Fluent theme (imitation) |
+| Tauri, Electron | window vibrancy only | web imitation | Mica/Acrylic backdrop + Fluent web |
+| Slint | imitation | imitation | Fluent-style (imitation) |
 
-When the framework can only imitate, say so once in Build Notes, then:
-- imitate structure and behavior first (navigation placement, back, sheets, menus), materials last;
-- never fake Liquid Glass with blur + white border on non-Apple targets; on Apple targets prefer embedding native bars over painting glass;
-- map tokens per platform from one source (DESIGN.md + DTCG tokens with per-platform resolver sets), not one hard-coded theme;
-- honor each OS's accessibility settings through the framework's APIs;
-- use each platform's transitions, never one custom route animation everywhere:
+**Qt:** `Windows` and `macOS` styles are native; `FluentWinUI3`, iOS and Material imitate. Details: `platforms/qt.md` → Default style per OS.
+
+Linux: **GTK 4** (any binding) draws libadwaita natively and nothing else. Flutter community packages imitate libadwaita; Qt Fusion is a look-alike. **Breeze** is native only in Qt (`org.kde.desktop`; Union in beta, `platforms/kde.md`). No other framework draws either.
+
+Imitation only: say so once in Build Notes, then:
+- structure and behavior first (navigation placement, back, sheets, menus), materials last;
+- never fake Liquid Glass with blur + white border on non-Apple targets; on Apple targets prefer embedded native bars to painted glass;
+- map tokens per platform from one source (DESIGN.md + DTCG tokens, per-platform resolver sets), never one hard-coded theme;
+- honor each OS's accessibility settings via framework APIs;
+- each platform's transitions, never one custom route animation everywhere:
   - **Flutter:** platform-adaptive page transitions (`CupertinoPageRoute` on Apple, `PageTransitionsTheme` with the predictive-back builder on Android);
-  - **React Native:** a native stack (react-native-screens) gives native push, sheets and back gestures; a JS-drawn stack only imitates;
-  - **Compose Multiplatform, MAUI, Avalonia:** each platform's transition style where the framework allows; say where it can't;
-  - **Electron, Tauri:** OS window animations untouched; content follows the web rules.
-- A framework that can't render a platform's dialog or button box natively imitates its order and roles. Build Notes say so.
+  - **React Native:** native stack (react-native-screens) for push, sheets, back gestures; a JS-drawn stack only imitates;
+  - **Compose Multiplatform, MAUI, Avalonia:** platform transition style where allowed; say where not;
+  - **Electron, Tauri:** OS window animations untouched; content follows web rules.
+- No native dialog or button box: imitate its order and roles; say so in Build Notes.
