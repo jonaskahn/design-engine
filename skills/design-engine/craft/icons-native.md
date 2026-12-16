@@ -1,0 +1,43 @@
+# Icons: native targets
+
+Load when a target is native, or a design-only HTML preview shows a native screen. Everything else: `craft/icons.md`.
+
+Verified as of: 2026-12-12. Sources: https://developer.apple.com/sf-symbols/ · https://developers.google.com/fonts/docs/material_symbols · https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font · https://github.com/microsoft/fluentui-system-icons · https://developer.gnome.org/hig/guidelines/ui-icons.html · https://develop.kde.org/hig/ · https://www.w3.org/WAI/WCAG22/Understanding/non-text-content
+
+## Per target
+
+A native target uses its platform set, fixed and **Recommended** (profile → Icons). Several native targets: one set per target, never one set on all:
+
+| target | set |
+|---|---|
+| Apple | SF Symbols |
+| Android | Material Symbols |
+| Windows | Segoe Fluent Icons or Fluent UI System Icons |
+| GNOME | Adwaita symbolic icons |
+| KDE | Breeze Icons |
+
+- License and preview stand-in: `platforms/<platform>.md` → Icons and fonts.
+- Qt resolves icons per target via `QIcon::fromTheme` and `QIcon::ThemeIcon`. Keep that; never one bundled set on every OS (`platforms/qt.md`).
+- Record `settings.icon-set: platform`. Placement and meaning are shared (brand layer); glyphs are each platform's.
+- A web target in same product picks one open set as usual (`craft/icons.md` → Set) and records it after keyword: `platform · web <set, style, license — reason>`. No colon after `web`, so YAML stays one value.
+
+## Previews
+
+A design-only HTML preview of native screen (direction pick, mockup, sample page) shows each target's own glyphs; wrong set reads as wrong platform:
+
+- **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts allows (check current license text first; never in web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in caption and Build Notes.
+- **Android:** Material Symbols, profile's style.
+- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never other OS's glyphs, never product's set.
+
+| meaning | iOS (SF Symbols) | Android (Material Symbols) |
+|---|---|---|
+| back | `chevron.left` with parent title | `arrow_back` |
+| share | `square.and.arrow.up` | `share` |
+| more | `ellipsis` or `ellipsis.circle` | `more_vert` |
+| close | `xmark` | `close` |
+| add | `plus` | `add` |
+| search | `magnifyingglass` | `search` |
+| settings | `gearshape` | `settings` |
+| delete | `trash` | `delete` |
+
+Names are set IDs; confirm them in current set.
