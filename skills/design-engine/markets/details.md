@@ -19,6 +19,17 @@ Loaded on demand from `markets/index.md`: a market with no starter note, a note 
 
 Tendencies to check, never stereotypes. Each behavior finding needs two independent, dated sources for that audience; otherwise it stays a question to test. Inside a market, posture and product type still decide: density follows the task first.
 
+### Nastaliq script (Urdu)
+
+Verified as of: 2026-12-16. Sources: https://www.w3.org/TR/arab-ur-lreq/ · https://www.w3.org/TR/arab-ur-gap · https://fonts.googleblog.com/2023/03/why-are-there-so-few-digital-nastaliq.html · https://fontsource.org/fonts/noto-nastaliq-urdu/about (both W3C Urdu documents are retired notes; the facts used here still hold)
+
+Not a starter note: script facts only, for any Urdu or other Nastaliq product. Market facts still come from Notes, below.
+- Direction: right to left, and the page layout mirrors when Urdu is the main script. Numbers run left to right inside it. Mirror directional icons (`craft/icons.md` → Direction).
+- Face: Nastaliq, not Naskh. A Naskh fallback distorts Urdu letterforms. Browsers have no generic Nastaliq fallback yet (CSS Fonts 4 `generic(nastaliq)` is unsupported), so name the face in the stack. Open face: Noto Nastaliq Urdu (OFL-1.1, variable weight 400–700).
+- Vertical space: Nastaliq cascades diagonally and needs more height than Naskh or Latin. No source gives one number: set line height on rendered text and check that marks are not clipped in inputs, buttons and single-line rows.
+- Emphasis: changing weight, size or style mid-word can break the cursive joins in some engines. Emphasize whole words, or use color or underline.
+- Latin is the secondary script: check baselines where the two scripts share a line.
+
 ## Notes
 
 For a market with no starter note:

@@ -2,7 +2,7 @@
 
 Who the product is for changes more than its language: how dense a screen may be, what type and line height a script needs, what a color means, how people sign in and pay, which laws set the floor. This file settles the **target market** and turns it into visible decisions, without turning it into a costume.
 
-Starter notes: `markets/ja-jp.md`, `markets/zh-cn.md`, `markets/ko-kr.md`, `markets/de-de.md`, `markets/en-gb.md`, `markets/vi-vn.md`. Load `markets/details.md` only when a market has no starter note, when a note is written or refreshed, or when a place is named as a mood (Costume).
+Starter notes: `markets/ja-jp.md`, `markets/zh-cn.md`, `markets/ko-kr.md`, `markets/de-de.md`, `markets/en-gb.md`, `markets/vi-vn.md`. load `markets/details.md` only when a market has no starter note, when a note is written or refreshed, when the product uses a Nastaliq script (Urdu), or when a place is named as a mood (Costume).
 
 ## Choose
 
