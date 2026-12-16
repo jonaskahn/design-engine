@@ -19,7 +19,7 @@ Posture leans sovereign; confirm it by task frequency. Density follows the platf
 
 ## Decisions
 
-**Look and platform approach (several desktops):** one question, `core/ask.md` → Look. Cost of one custom brand shell on desktop: no automatic OS design updates; title bar, menus and accessibility rebuilt per OS.
+**Look and platform approach (several desktops):** one question, `core/ask.md` → Look question. Cost of one custom brand shell on desktop: no automatic OS design updates; title bar, menus and accessibility rebuilt per OS.
 
 **Window structure:** sidebar + content · sidebar + content + inspector · content + toolbar (single-purpose utility) · tabbed documents · multi-pane workspace (editor, panels, console) · menu-bar or tray utility with a small popover.
 

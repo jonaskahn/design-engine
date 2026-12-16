@@ -25,8 +25,8 @@ Every frame takes these fields for its device, in points (Apple) or dp (Android)
 | display corner radius | from the bezel art | from the device skin or the bezel art |
 
 Rules:
-- **Look up, never recall.** Each field comes from `core/rules.md` → Research → Missing facts. Order for frames: Apple Design Resources product bezels (Photoshop and PNG; scale to points) and the Simulator (`safeAreaInsets` on the window, the status bar frame) · Android Studio's device definition and emulator skin for the device, `WindowInsets` (`statusBars`, `navigationBars`, `displayCutout`), `adb shell wm size` and `wm density` · then the known rows below · then secondary pages, marked *(secondary)*. A field with no source is drawn plainly and tagged `[knowledge]`.
-- **Unchecked frame:** when any field is `[knowledge]`, the preview caption says "approximate frame" and Build Notes list the fields. Never present a guessed radius or inset as the device's.
+- **Look up, never recall.** Each field comes from `core/research.md` → Missing facts. Order for frames: Apple Design Resources product bezels (Photoshop and PNG; scale to points) and the Simulator (`safeAreaInsets` on the window, the status bar frame) · Android Studio's device definition and emulator skin for the device, `WindowInsets` (`statusBars`, `navigationBars`, `displayCutout`), `adb shell wm size` and `wm density` · then the known rows below · then secondary pages, marked *(secondary)*. A field with no source is drawn plainly and marked ◌.
+- **Unchecked frame:** when any field is ◌, the preview caption says "approximate frame" and Build Notes list the fields. Never present a guessed radius or inset as the device's.
 - **Each OS draws only its own system parts.** iOS: status bar, Dynamic Island, home indicator. Android: status bar, cutout, gesture handle or three-button bar, taskbar on large screens when it shows. Never copy one OS's part to the other: no iPad home indicator on an Android tablet, no Dynamic Island on a Pixel.
 - **Content respects the insets.** Top bars start at the safe-area top, not at the status bar's bottom when the two differ. Bottom bars and floating controls sit above the home indicator or gesture handle. Imagery may run under the bars (edge-to-edge), text and controls may not.
 - **Screen corners** follow the device's display radius. The bezel adds its own width outside the screen. Content corners inside the screen nest concentrically (`platforms/ios.md` → Foundations).
@@ -41,9 +41,9 @@ Device rows live with each platform's default look, one place per number:
 - iOS and iPadOS: `platforms/ios.md` → Frame (iPhone 18 Pro, 18 Pro Max, Duo, Air, 17, 17e, current iPads). There is no plain iPhone 18.
 - Android: `platforms/android.md` → Frame (Pixel 11 as the reference phone).
 
-Fill or change a row there, only from a source, with its mark. *(secondary)* and ◌ rows are good for a draft frame; refresh them from the bezels, Simulator or emulator before a pilot is confirmed. A row that says "look up" is looked up before the frame is drawn, or the field is drawn plainly and tagged `[knowledge]`.
+Fill or change a row there, only from a source, with its mark. *(secondary)* and ◌ rows are good for a draft frame; refresh them from the bezels, Simulator or emulator before a pilot is confirmed. A row that says "look up" is looked up before the frame is drawn, or the field is drawn plainly and marked ◌.
 
-Display corner radius, Dynamic Island size and punch-hole position are rarely published in text: read them from the bezel art or the device skin, or tag them `[knowledge]`.
+Display corner radius, Dynamic Island size and punch-hole position are rarely published in text: read them from the bezel art or the device skin, or mark them ◌.
 
 ## Checks
 

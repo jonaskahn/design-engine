@@ -11,11 +11,11 @@ The market is detected, suggested and confirmed by the user. It never locks: the
 1. **Detect.** `core/ask.md` → Market signals. Product signals outrank environment signals. A designer in Hanoi may build for Germany. The request's language isn't product copy. "Japanese calm" is a mood (Costume).
 2. **Suggest one**, marked **Recommended**:
    - product signals point to one market: that market;
-   - product signals conflict: the one with the most evidence; the others become localization scope (`direction/intake.md` → Localization);
+   - product signals conflict: the one with the most evidence; the others become localization scope (`direction/intake.md` → Localization and direction (gated));
    - only an environment signal: that country for local delivery, booking, payments, clinics, government, local commerce and community services; global for SaaS, developer tools and B2B platforms, with the country as the next option;
    - no signal: global (`en-US`, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings).
    A confirmed market habit in memory can break a tie, never decide the audience.
-3. **Show one Market line in routing, every time**, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global is always a listed option, never applied in silence. The basis names the signal, never a claim about where the user lives. It takes a line of the routing question. A reply that skips the line keeps the suggestion as `[suggested]`, and Build Notes list it as open.
+3. **Show one Market line in routing, every time**, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global is always a listed option, never applied in silence. The basis names the signal, never a claim about where the user lives. It takes a line of the routing question. A reply that skips the line keeps the suggestion as `[suggested]` (`core/rules.md` → Origin tags), and Build Notes list it as open.
 4. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`. A rejected market is not suggested again from the same signal. A new product signal may bring it back once, named.
 5. **Until answered** the suggestion is `[detected: <basis>]`: options and previews may show it, nothing market-bound is built on it.
 6. **Unattended:** apply the suggestion as `[suggested]`, build on it, and list it in Build Notes as open with the alternatives. The market never stops a run.

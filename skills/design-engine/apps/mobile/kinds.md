@@ -106,7 +106,7 @@ How a kind works: `apps/web/kinds.md` → How a kind works. Base: `platforms/ios
 
 ## Widgets, live updates and companion surfaces
 
-- **Ask:** Which surface: home screen widget, lock screen, live update, car? Watch faces are not supported yet (`core/router.md` → App type and targets). What one thing must it show at a glance? How often does it change?
+- **Ask:** Which surface: home screen widget, lock screen, live update, car? Watch is not supported yet (`apps/placeholders.md`). What one thing must it show at a glance? How often does it change?
 - **Look up:** the platform pages for that surface and their size and update limits; 3–5 apps that use the same surface well.
 - **Watch for:** one task per surface · data age shown when it can go stale · tap targets that open the right place in the app.
-- **Borrow:** the host app's tokens; watch is a placeholder (`apps/_template/README.md` → Placeholders).
+- **Borrow:** the host app's tokens.
