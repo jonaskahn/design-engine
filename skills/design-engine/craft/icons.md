@@ -124,14 +124,13 @@ Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px 
 
 ## Checks
 
-| rule | tier | detect |
-|---|---|---|
-| icon-only control, no accessible name | Floor `UX-F4` | `icon-no-name` + visual pass |
-| two sets on one target | Hard | `mixed-icon-sets` + visual pass |
-| one OS's glyphs on another OS's screen or system bar | Hard (idiom leakage) | `platform-icon-leak` + visual pass (`quality/verify.md` → Preview frames) |
-| icon-only navigation where labels are expected | Hard `UX-H13` | `icon-only-nav` (partial) + UX lens |
-| emoji as icons | Hard | `emoji-icon` |
-| set by reflex (Lucide, no `icon-set:`) | Soft | `icon-reflex` |
-| stock feature icons, sparkle for AI, icons in tiles | Soft | `lucide-five`, `sparkle-ai`, visual pass |
-| outside level or slots without exception | P1 alignment | `quality/review/page.md` → Alignment |
-| missing expected glyph | Soft, P2 | `icon-missing` + visual pass |
+Visual pass backs every scanner id.
+
+| tier | rule (scanner id) |
+|---|---|
+| Floor `UX-F4` | icon-only control, no accessible name (`icon-no-name`) |
+| Hard | two sets on one target (`mixed-icon-sets`); emoji as icons (`emoji-icon`); one OS's glyphs on another OS's screen or system bar, idiom leakage (`platform-icon-leak`; `quality/verify.md` → Preview frames) |
+| Hard `UX-H13` | icon-only navigation where labels are expected (`icon-only-nav`, partial, + UX lens) |
+| Soft | set by reflex, Lucide with no `icon-set:` (`icon-reflex`); stock feature icons, sparkle for AI, icons in tiles (`lucide-five`, `sparkle-ai`) |
+| Soft, P2 | missing expected glyph (`icon-missing`) |
+| P1 alignment | outside level or slots without exception (`quality/review/page.md` → Alignment) |
