@@ -2,48 +2,44 @@
 
 Contents: Rules · Skeleton
 
-The entry point of the project's library (`library/library.md`). Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
-
-CLI available: validate with `npx @google/design.md spec --rules-only`. Export W3C Design Tokens (DTCG 2025.10) with `npx @google/design.md export --format dtcg` when another tool needs `tokens.json`.
+Entry point of the project's library (`library/library.md`). Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details). Validate: `npx @google/design.md spec --rules-only`. Export W3C Design Tokens (DTCG 2025.10) when another tool needs `tokens.json`: `npx @google/design.md export --format dtcg`.
 
 ## Rules
 
-- Front matter holds normative token values and project `settings:`. Prose explains how to apply them. Both agree.
-- Token values live only here (`library/library.md` → Sync rules). Each section's prose stays short and ends with `Details:` pointing to its library file, or `Details: inline`.
-- Section order is fixed: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, then the three extra sections Motion, Screens, Anti-slop ledger, then Do's and Don'ts. Omit a section entirely or not at all. Never repeat a heading: a duplicate rejects the file.
-- **`settings:`** (the scanner reads it; unknown keys are preserved):
+- Front matter holds normative token values and project `settings:`; prose explains how to apply them. Both agree.
+- Token values live only here (`library/library.md` → Sync rules); locked values copied exactly, undecided ones per that section. Each section's prose is short and ends with `Details:` pointing to its library file, or `Details: inline`.
+- Fixed section order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, then the extra sections Motion, Screens, Anti-slop ledger, then Do's and Don'ts. Omit a section entirely or not at all. Never repeat a heading: a duplicate rejects the file.
+- **`settings:`**, one `key: value` per line indented under it. The scanner reads it; unknown keys are preserved. A screen file's own `range:` overrides `range` for that screen.
 
   | key | values | read by |
   |---|---|---|
   | `status` | `draft` · `confirmed <date>` | detection (`core/ask.md` → Detect) |
   | `library` | folder, default `docs/designs/` | detection |
   | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | routing (`SKILL.md`) |
-  | `market` | locale or `global`, then `· rejected <locale>` for each market the user turned down | everything market-bound |
+  | `market` | locale or `global`, then `· rejected <locale>` per market the user turned down | everything market-bound |
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
-  | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner (no `icon-reflex` for the named set; with `platform`, native previews are left out of `mixed-icon-sets`, web files are still checked) |
+  | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner: no `icon-reflex` for the named set; with `platform`, `mixed-icon-sets` skips native previews, still checks web files |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
-  | `range` | `safe` · `distinct` · `bold` (project baseline, derived from the kind: `direction/creativity.md`; the scanner reads distinct when unset) | scanner (stack threshold) |
+  | `range` | `safe` · `distinct` · `bold`: project baseline, from the kind (`direction/creativity.md`); unset reads distinct | scanner (stack threshold) |
   | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
-  | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
-  | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default: `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
+  | `breakpoints` | px widths, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
+  | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
-  | `look` | `native` · `reference: <name or link>` · `custom` (set by the look question, `core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction |
+  | `look` | `native` · `reference: <name or link>` · `custom`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
 
-  One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
-- Motion has no token group in the spec. `## Motion` holds the motion token table (durations, easings, springs, or platform token names), between Components and Screens. Keep motion out of the YAML. In `tokens.json` motion goes in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps live in screen files.
-- `## Screens` holds the Screens index. `## Components` opens with the Components index. Both match files on disk; status values: `library/library.md` → Status values.
 - Token groups: `colors` (define at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
 - Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys (`button-primary-hover`).
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
-- Locked values copied exactly. Undecided values: `library/library.md` → Sync rules.
-- Token values match the Final Prompt exactly.
-- `## Anti-slop ledger` holds four labeled lists: **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Tasks, Posture, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
-- `Do's and Don'ts` is the same list as the Final Prompt's Avoid item.
+- Motion has no token group in the spec: keep it out of the YAML. `## Motion` holds the motion token table (durations, easings, springs, or platform token names); `tokens.json` puts it in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps live in screen files.
+- `## Components` opens with the Components index, `## Screens` holds the Screens index. Both match files on disk; statuses: `library/library.md` → Status values.
+- `## Anti-slop ledger`: four labeled lists, **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Tasks, Posture, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
+- `Do's and Don'ts` is the Final Prompt's Avoid list (`craft/anti-slop.md` → Where the result goes).
 - Existing DESIGN.md: output the merged file. Keep every token unless a higher precedence level overrides it. Mark additions `# added`, overrides `# overridden by user instruction`.
 - Both themes ship: `-dark` color keys (`surface-dark`), mapping described under Colors.
 - Several targets: a `## Platform mapping` table under Colors and Typography (`platforms/multi-target.md` → Library).
+- Markdown links are relative to DESIGN.md's own location (`designs/…` when DESIGN.md lives in `docs/`).
 
 ## Skeleton
 
@@ -174,5 +170,3 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 - Do: <rules that keep the design consistent>
 - Don't: <the Avoid list, plus brand-specific prohibitions>
 ```
-
-Markdown links are relative to DESIGN.md's own location (`designs/…` when DESIGN.md lives in `docs/`).
