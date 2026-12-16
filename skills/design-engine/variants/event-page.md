@@ -43,6 +43,10 @@ Never invent: speakers, agenda items, sponsors, prices, capacity, or deadlines.
 - Handoff to an external ticketing platform
 - Waitlist only (sold out or capacity-limited)
 
+## Theme from the event
+
+Draw the page's look from the event's own phenomenon, not from a festival template. Example: an eclipse festival takes its forms from circles and arcs, and spends one bright accent once per screen, the way the corona flashes once. The easy recipe for such a page is a stack of tells to avoid: web glass panels, a reflex display face, glow shadows, neon on near-black (`craft/anti-slop.md` → Soft tells).
+
 ## Required states
 
 - Past-event mode (recap instead of registration CTA)
