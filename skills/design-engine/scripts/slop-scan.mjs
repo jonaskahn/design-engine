@@ -122,7 +122,8 @@ const LEVELS = Object.keys(COMFORT);
 const TARGET = { web: 24, coarse: 44, ios: 44, android: 48 };
 const PLATFORMS = Object.keys(TARGET).filter((k) => k !== 'coarse');
 // blockWords / blockLines: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
-const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5 };
+// maxCh: characters per line on the web and by default; maxChBy: a platform that sets its own (KDE: platforms/kde.md).
+const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5, maxChBy: { kde: 85 } };
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
 // MOTION: durations in ms, travel in px. timing = [min, max] per surface; exitFaster = share shorter than the entry.
