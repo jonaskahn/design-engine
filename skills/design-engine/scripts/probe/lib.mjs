@@ -1,6 +1,6 @@
 // design-engine · probe · shared helpers
 // Numbers come from two places only: the COMFORT and TARGET tables in ../slop-scan.mjs (taste and floors) and the
-// ```json metrics block in platforms/<platform>.md (platform measurements). Nothing here holds a number of its own
+// part group of platforms/<platform>.tokens.json (platform measurements). Nothing here holds a number of its own
 // except the WCAG ratios, which are standards.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';

@@ -102,7 +102,7 @@ With a library:
 The probe checks the rendered screen, not the source (`core/rules.md` → Screen is the truth). Write one spec per app from `templates/probe-spec.md` and keep it at `.design-engine/probes/<app>.probe.mjs`, next to its summary.
 
 - **What it covers:** every changed screen, in every state it can reach (default, pressed, selected, disabled, empty, loading, error, toast open, sheet open, menu open), every shipped theme (light, dark, high contrast where offered) and every device frame in the spec. A state the screen can't show goes under `noStates` with a reason, so the summary says it was skipped on purpose.
-- **Checks:** inset and balance, fit and overflow, target, contrast, consistency, floating items, cascade (`scripts/probe/README.md` → Checks). Numbers come from the scanner tables and the `json metrics` block of `platforms/<platform>.md`; an unconfirmed value is reported Soft with that note, never Hard.
+- **Checks:** inset and balance, fit and overflow, target, contrast, consistency, floating items, cascade (`scripts/probe/README.md` → Checks). Numbers come from the scanner tables and `platforms/<platform>.tokens.json` (its `part` group); an unconfirmed value is reported Soft with that note, never Hard.
 - **Run:**
 
 ```text
