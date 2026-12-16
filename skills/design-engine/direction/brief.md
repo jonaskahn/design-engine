@@ -6,13 +6,13 @@ One template, two stages. **Stub** at Ground (`modes/sketch.md` step 4), before 
 Brief — <product> · <screen, full stage only>
 Subject world   <materials, instruments, artifacts, vernacular>
 Job             <the one thing the primary screen must get done, for whom>
-Tasks           <user goal; top 3 tasks ranked by frequency>
+Tasks           <user goal; top 3 tasks by frequency>
 Posture         <sovereign | transient | occasional · novice | intermediate | expert> — <origin>
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Market          <Market line, markets/index.md → Market line>
-Rejected        <3–6 defaults refused, each with its next default: "centered hero (and split-screenshot hero)"; plus what the trend check found becoming default>
+Rejected        <3–6 defaults refused, each with its next default: "centered hero (and split-screenshot hero)"; plus trend-check defaults>
 Range: <level> — <origin and reason, creativity.md → Range>
-Readings considered: <8–12 → kept 3 (4 on Bold), and why>       (stub only)
+Readings considered: <count → kept, and why (creativity.md → Diverge)>   (stub only)
 Readings        <one per bundle: "the chart table", "the harbour signal board">  (stub only)
 Signature       <subject move visible in the first viewport; Bold adds a motion move>   (full only)
 Silhouette      <5–10 line block outline of the screen, top to bottom>              (full only)
