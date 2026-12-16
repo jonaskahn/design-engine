@@ -134,7 +134,7 @@ States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked`
 
 ## Rules
 
-- **Tokens only.** The `:root` block between `/* tokens:begin */` and `/* tokens:end */` is generated from DESIGN.md front matter, names one to one: `colors.primary` → `--color-primary`, `colors.surface-dark` → dark value of `--color-surface`, `rounded.md` → `--radius-md`, `spacing.lg` → `--space-lg`, `typography.body.fontSize` → `--type-body-size`. Paste in the output of `node <skill-dir>/scripts/sheet-check.mjs --print-tokens --design <DESIGN.md>`; never hand-type a value.
+- **Tokens only.** The `:root` block between `/* tokens:begin */` and `/* tokens:end */` is the pasted output of `node <skill-dir>/scripts/sheet-check.mjs --print-tokens --design <DESIGN.md>`: DESIGN.md front matter, names one to one (`colors.surface-dark` → dark value of `--color-surface`, `rounded.md` → `--radius-md`, `spacing.lg` → `--space-lg`). Never hand-type a value.
 - **Product CSS:** the screens' own styles (pilot stylesheet, then the code's); the sheet adds only `.sheet-*` layout. Restyling only on the sheet is drift.
 - **Forced states.** Hover, focus, pressed show via `data-force` in the real rule's selector list (`.btn:is(:hover, [data-force~=hover])`), so they can't drift. Every instance stays live.
 - **Overlays.** A static labelled open copy in the flow, plus a trigger for the real one (`<dialog>`, `popover`, toast).
