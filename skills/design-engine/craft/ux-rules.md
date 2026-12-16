@@ -6,6 +6,8 @@ Order of needs: functional, reliable, usable, then pleasurable. A screen with pe
 
 Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
 
+Contents: Layers · Principles · Rulings · Rules (Floor, Hard, Soft) · Platform conventions
+
 ## Layers
 
 | layer | covers | rule |
@@ -60,7 +62,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`quality/gate.md` �
 
 | ID | rule | detect | scanner id |
 |---|---|---|---|
-| UX-F1 | **Target size.** 24 × 24 CSS px on the web everywhere; touch size (44 px) on a coarse pointer; 44 × 44 pt Apple; 48 × 48 dp Android; platform control metrics on desktop. Spacing that meets WCAG 2.5.8's offset rule counts. | S (partial) + V | `small-target`, ◐ `rendered-target` |
+| UX-F1 | **Target size.** Web: 24 × 24 CSS px under a fine pointer, 44 × 44 CSS px under a coarse pointer, on every OS. iOS, iPadOS and visionOS touch: 44 × 44 pt. Android: 48 × 48 dp. Pointer platforms (macOS, Windows, Linux desktops, Qt): the minimum in `platforms/<os>.md` (macOS: `platforms/macos.md` → Default rules, rule 20). Spacing that meets WCAG 2.5.8's offset rule counts for the 24 px web size. Exempt: a link inside a sentence of running text (WCAG 2.5.8 Inline). | S (partial) + V | `small-target`, ◐ `rendered-target` |
 | UX-F2 | **Color is never the only carrier** of state or meaning: errors, required fields, status, chart series, links in text. Every state survives the grayscale capture. | S (partial) + V | `color-only-state` |
 | UX-F3 | **No false persuasion.** No fake or reset-on-reload countdowns. No scarcity, stock or activity claims without a real data source. No costs revealed only at the last step. No pre-checked marketing or consent boxes. No ads disguised as content. A real deadline or live stock count is fine with its source recorded. | S (partial) + A | `fake-urgency`, `preticked-consent` |
 | UX-F4 | **Every control has an accessible name.** Icon-only buttons, links and toggles carry a programmatic name. Tooltips: `craft/icons.md` → Icon-only. | S (partial) + V | `icon-no-name` |
@@ -75,7 +77,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`quality/gate.md` �
 | UX-H4 | **Persistent visible input labels.** No placeholder as label. Programmatic and visible label. Required or optional marked on the label in text. | S |
 | UX-H5 | **Errors say what and how.** Next to the field or region, plain words, how to fix, never color alone, input kept. "Invalid input" with no next step fails. | S (`generic-error`) + A |
 | UX-H6 | **Feedback within limits.** Pressed or selected under 0.1 s. Pending state when a response can take over 1 s. Progress and cancel past 10 s. Every async action has pending and failure states. | A (S partial) |
-| UX-H7 | **Destructive actions are protected.** Undo (preferred), or a confirmation naming object and consequence ("Delete 3 invoices?"). The destructive button is never default-focused and uses the platform's destructive style. | A |
+| UX-H7 | **Destructive actions are protected.** Undo (preferred), or a confirmation naming object and consequence ("Delete 3 invoices?"). The destructive button is never default-focused and uses the platform's destructive style. Exception: when the person chose the destructive action and the platform's own confirm makes it the default (macOS Empty Trash), the confirming button keeps the default role without the destructive style (`platforms/macos.md` → Default rules, rule 15). | A |
 | UX-H8 | **Never lose work.** Long forms and editors keep a draft or warn before leaving. An error never clears valid fields. Back mid-flow keeps the input. | A |
 | UX-H9 | **No manipulative patterns.** No confirmshaming. Cancellation no harder than sign-up. No trick wording or double negatives. No nag that can't be dismissed for good. | S (`confirmshaming`) + A |
 | UX-H12 | **Novelty budget.** No unconventional skeleton for a standard task unless the user picked it. The skill may offer one with its cost, never introduce one. A picked departure still passes UX-H1 and UX-H3. | A |

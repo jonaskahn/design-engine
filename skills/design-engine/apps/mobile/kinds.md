@@ -46,7 +46,7 @@ The platform profile (`platforms/ios.md`, `platforms/android.md`) stays the base
 
 - **Ask:** Tracking, coaching, care or records? Which data sources (sensors, watch, manual entry, a clinic)? Is it a medical device in the market?
 - **Look up:** the platform health data and permission pages; the market's rules on health data and medical claims; 3–5 apps with the same purpose.
-- **Watch for:** health data permissions with a clear reason · no medical claims the product can't back · body, weight and food content handled with care · goals and streaks that don't shame (`UX-H9`).
+- **Watch for:** health data permissions with a clear reason · no medical claims the product can't back · body, weight and food content handled with care · goals and streaks that never shame (`UX-S12`; shaming copy is `UX-H9`).
 - **Borrow:** the app's Required context only.
 
 ## Media player: audio, video, podcasts
@@ -81,7 +81,7 @@ The platform profile (`platforms/ios.md`, `platforms/android.md`) stays the base
 
 - **Ask:** Language, school subjects, skills? Short daily sessions or long ones? Children?
 - **Look up:** 3–5 learning apps in the same subject and market; the platform rules for apps for children.
-- **Watch for:** streaks and reminders that pressure (`UX-H9`) · audio with text · children's data and ads rules in the market.
+- **Watch for:** streaks and reminders that pressure (`UX-S12`) · audio with text · children's data and ads rules in the market.
 - **Borrow:** the web kinds file → Learning and courses, its Ask part.
 
 ## Productivity: notes, tasks, calendar

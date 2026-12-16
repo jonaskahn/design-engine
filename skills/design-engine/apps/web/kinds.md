@@ -16,7 +16,7 @@ Each kind has four parts:
 
 - **Ask:** Who learns: self-paced, cohort or assigned by a school or employer? What does one session hold (video, reading, exercise, quiz, live class)? How is progress shown, and do certificates exist? Is the teacher or admin side in scope?
 - **Look up:** 3–5 course products in the same subject and market; caption and transcript needs (WCAG 2.2, 1.2); any school standard the product must plug into (LTI, SCORM) when the user names one.
-- **Watch for:** captions and transcripts for media · progress and completion from real data only (`UX-F3`) · streaks and reminders that pressure (`UX-H9`) · learners under 18: the market's consent and data rules.
+- **Watch for:** captions and transcripts for media · progress and completion from real data only (`UX-F3`) · streaks and reminders that pressure (`UX-S12`) · learners under 18: the market's consent and data rules.
 - **Borrow:** content (lessons) and application (learner dashboard).
 
 ## Public service and government forms
