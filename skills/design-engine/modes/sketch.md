@@ -2,12 +2,12 @@
 
 New page, screen or app. Also runs the reopened slots of `reshape`. Files load in one batch per stage (`SKILL.md → Load batches`); each step names the file it uses. Skip a step whose decisions are already settled.
 
-Question turns: routing, direction pick, pilot confirmation. One more only for overflow (`core/questions.md` → Turns).
+Question turns: routing, direction pick, pilot confirmation. One more only for overflow (`core/ask.md` → Turns).
 
 ## Steps
 
 1. **Retain** every decision already in the request. Unclear screens, features or top tasks: offer options in the routing question.
-2. **Detect** (`core/detect.md`). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the library files the task needs (`library/library.md` → Load).
+2. **Detect** (`core/ask.md` → Look). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the library files the task needs (`library/library.md` → Load).
 3. **Route.** Profile, surface and variant come from `SKILL.md`, in the stage 1 batch. Collect only the missing items of their Required context. A kind heading adds its Ask lines to the routing question and its Look up list to the research plan. The Market line from detection goes in the routing question. Web with open page structure: read `apps/web/archetypes.md` and the surface's archetypes, put the shortlist in the routing question.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
    - market: record the answer to the routing Market line (`markets/index.md` → Choose);

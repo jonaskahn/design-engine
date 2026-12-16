@@ -14,9 +14,9 @@ Contents: Start · Mode · Continue · App type and targets · Surface · Varian
 
 ## Start
 
-1. Classify the request with the tables below, Mode to Scope. Anything still unclear goes into the routing question (`core/questions.md → Turns`).
-2. Read the mode's stage 1 batch (Load batches) in one parallel tool call. Put the project reads in the same call: `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, the library folder `docs/designs/`, token and theme files. The full detection list is `core/detect.md → Look`; read what it adds in one more batch.
-3. Report the inventory with the route line first (`core/detect.md → Inventory`), then ask the routing question.
+1. Classify the request with the tables below, Mode to Scope. Anything still unclear goes into the routing question (`core/ask.md → Turns`).
+2. Read the mode's stage 1 batch (Load batches) in one parallel tool call. Put the project reads in the same call: `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, the library folder `docs/designs/`, token and theme files. The full detection list is `core/ask.md → Look`; read what it adds in one more batch.
+3. Report the inventory with the route line first (`core/ask.md → Inventory`), then ask the routing question.
 4. Each later stage is one more batch, read when the stage starts.
 
 Paths are from this skill's folder. `file.md → Heading` means that heading in that file. Checks judge the rendered screen, not the source (`core/rules.md → Screen is the truth`).
@@ -42,7 +42,7 @@ Classify each item from the request, attachments, codebase and the detection inv
 
 ## Continue
 
-Starts from the detected state (`core/detect.md → State`).
+Starts from the detected state (`core/ask.md → State`).
 
 | state or request | route |
 |---|---|
@@ -110,7 +110,7 @@ Web only, exactly one.
 
 ## Kind
 
-0 or 1, all types. A kind adds open points for a product the surfaces and variants don't name: questions, research, risks. It never sets a layout. Match the request to one heading in `apps/<type>/kinds.md` and use that heading only, e.g. `apps/web/kinds.md → Status page`. No match: no kind. A kind and a variant can both apply. Unsure between two: name both in the routing question. Its Ask lines count toward the routing question's cap (`core/questions.md → Turns`).
+0 or 1, all types. A kind adds open points for a product the surfaces and variants don't name: questions, research, risks. It never sets a layout. Match the request to one heading in `apps/<type>/kinds.md` and use that heading only, e.g. `apps/web/kinds.md → Status page`. No match: no kind. A kind and a variant can both apply. Unsure between two: name both in the routing question. Its Ask lines count toward the routing question's cap (`core/ask.md → Turns`).
 
 | type | headings |
 |---|---|
@@ -121,16 +121,16 @@ Web only, exactly one.
 
 ## Scope
 
-Screens, features, the part and its boundary. Take them from the request, codebase or library. Otherwise offer options (`core/questions.md → Options`).
+Screens, features, the part and its boundary. Take them from the request, codebase or library. Otherwise offer options (`core/ask.md → Options`).
 
 ## Route line
 
-First line of the inventory (`core/detect.md → Inventory`). A statement, not a question. `load N files` counts the stage 1 batch, SKILL.md and project files excluded.
+First line of the inventory (`core/ask.md → Inventory`). A statement, not a question. `load N files` counts the stage 1 batch, SKILL.md and project files excluded.
 
 ```text
-Route: tune · color · web · application · confirmed library · load 10 files
-Route: sketch · web + ios · marketing + event-page · new design · load 14 files
-Route: sketch · web · content · kind: Status page · new design · load 11 files
+Route: tune · color · web · application · confirmed library · load 9 files
+Route: sketch · web + ios · marketing + event-page · new design · load 13 files
+Route: sketch · web · content · kind: Status page · new design · load 10 files
 ```
 
 ## Load batches
@@ -148,7 +148,7 @@ Route: sketch · web · content · kind: Status page · new design · load 11 fi
 
 | stage | steps (`modes/sketch.md`) | batch |
 |---|---|---|
-| 1 Route | 1–3 | `core/rules.md` · `core/questions.md` · `core/detect.md` · `modes/sketch.md` · profile · surface · variant · kind · `markets/index.md` (new design or unsettled market) · `apps/web/archetypes.md` (web, page structure open) · `library/library.md` (a library exists) |
+| 1 Route | 1–3 | `core/rules.md` · `core/ask.md` · `modes/sketch.md` · profile · surface · variant · kind · `markets/index.md` (new design or unsettled market) · `apps/web/archetypes.md` (web, page structure open) · `library/library.md` (a library exists) |
 | 2 Direction | 4–7 | `direction/brief.md` · `direction/creativity.md` · `direction/trends.md` · `direction/direction.md` · `direction/palette.md` · `direction/intake.md` · `references/index.md` · `references/styles.md` · `craft/anti-slop.md` · `craft/comfort.md` · market note. Once bundles name references: their `references/brands/<slug>.md` files, in one batch |
 | 3 Pilot | 8–11 | `craft/motion.md` · `craft/icons.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/components.md` · `craft/forms.md` (a pilot screen takes input) · `apps/tells.md` · `library/library.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · preview files. At confirmation, one more batch: `templates/design-md.md` · `templates/library-files.md` · `templates/probe-spec.md` (the probe runs) · `library/user-store.md` · `library/handoff.md` · web: `templates/component-sheet.md` · `apps/web/component-sheet.md` |
 | 4 Verify | 12–13 | `craft/forms.md` (a new screen takes input); everything else is loaded |
@@ -157,7 +157,7 @@ Route: sketch · web · content · kind: Status page · new design · load 11 fi
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/questions.md` · `core/detect.md` · `modes/tune.md` · profile · surface (Required states only) · `library/library.md` · `craft/components.md` (a part that adds to the shell) · scope file: `direction/palette.md` (color) · `craft/comfort.md` (density) · `craft/motion.md` (motion) · `craft/icons.md` (icons) · `markets/index.md` and the market note (market). Once DESIGN.md is read: the target's library files, in one batch (`library/library.md → Load`) |
+| 1 Route | `core/rules.md` · `core/ask.md` · `modes/tune.md` · profile · surface (Required states only) · `library/library.md` · `craft/components.md` (a part that adds to the shell) · scope file: `direction/palette.md` (color) · `craft/comfort.md` (density) · `craft/motion.md` (motion) · `craft/icons.md` (icons) · `markets/index.md` and the market note (market). Once DESIGN.md is read: the target's library files, in one batch (`library/library.md → Load`) |
 | 2 Direction | none: tune has no direction pick |
 | 3 Build | `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/comfort.md` · `craft/components.md` · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet). Design-only: `library/handoff.md` alone |
 | 4 Verify | `quality/gate.md` · `quality/review/page.md` · `quality/review/component.md` |
@@ -166,7 +166,7 @@ Route: sketch · web · content · kind: Status page · new design · load 11 fi
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/questions.md` · `core/detect.md` · `modes/mirror.md` · `references/index.md` |
+| 1 Route | `core/rules.md` · `core/ask.md` · `modes/mirror.md` · `references/index.md` |
 | 2 Extract and report | `quality/verify.md` (Visual widths) · `craft/motion.md` (Motion Map) · `direction/palette.md` · `quality/gate.md` (report only) · `craft/anti-slop.md` · `craft/ux-rules.md` · `apps/tells.md` · profile (a native app screenshot) |
 | 3–4 | after both picks: the batches of the next mode from the stage it enters · `library/user-store.md` when saving the reference |
 
@@ -174,16 +174,16 @@ Route: sketch · web · content · kind: Status page · new design · load 11 fi
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/questions.md` · `core/detect.md` · `modes/reshape.md` · profile · surface · `library/library.md` · `craft/icons.md` (icon choice) · `markets/index.md` (unsettled market) |
+| 1 Route | `core/rules.md` · `core/ask.md` · `modes/reshape.md` · profile · surface · `library/library.md` · `craft/icons.md` (icon choice) · `markets/index.md` (unsettled market) |
 | 2–4 | the sketch batches of stages 2–4, for reopened slots only. Web structure reopened: `apps/web/archetypes.md` joins stage 2 |
 
 ### review
 
 | stage | batch |
 |---|---|
-| 1 Route | `core/rules.md` · `core/questions.md` · `core/detect.md` · `modes/review.md` · profile |
+| 1 Route | `core/rules.md` · `core/ask.md` · `modes/review.md` · profile |
 | 4 Report | kind (Watch for only) · `apps/tells.md` · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/icons.md` · `craft/components.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · web with a component sheet: the project's `previews/components.html` |
 
 ## Market
 
-Detection runs every time (`core/detect.md → Market signals`). A new design or an unsettled market loads `markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`.
+Detection runs every time (`core/ask.md → Market signals`). A new design or an unsettled market loads `markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`.

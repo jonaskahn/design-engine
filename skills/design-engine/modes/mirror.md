@@ -55,7 +55,7 @@ Omit any option that would confuse users about origin. Unattended: deliver repor
 Source not already a built-in or saved reference: ask once, non-blocking, **Recommended: yes**. Skip when unattended. "Save this as reference design `<slug>` so it can be offered next time?"
 
 On yes:
-1. Write `references/<slug>.md` in the user store (`core/detect.md` → User store) in the brand-file format (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap). Add `kind: reference` front matter and a `Provenance:` line: source URL or image name, date, method, confidence.
+1. Write `references/<slug>.md` in the user store (`core/ask.md` → User store) in the brand-file format (Source, Character, Poor fit for, Palette roles, Typography with open fallback, Shape & space, Motion, Signature moves, Slop overlap). Add `kind: reference` front matter and a `Provenance:` line: source URL or image name, date, method, confidence.
 2. Add its row to the store's `index.md`, with the surfaces it fits as `app_types`.
 3. List the write at the end of the response. Home folder not writable: give the file content and the row, and say so.
 

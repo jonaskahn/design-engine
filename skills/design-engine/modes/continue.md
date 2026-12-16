@@ -1,6 +1,6 @@
 # Mode: continue
 
-"Continue", "next screen", "pick up where we left off", "add the X screen". Starts from the detect state (`core/detect.md` → State).
+"Continue", "next screen", "pick up where we left off", "add the X screen". Starts from the detect state (`core/ask.md` → State).
 
 | state or request | route |
 |---|---|

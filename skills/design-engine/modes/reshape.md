@@ -4,7 +4,7 @@ Full overhaul of an existing experience. One bounded change is `tune`.
 
 ## Inspect before asking
 
-Source supplied (URL, screenshot, design file, codebase): inspect it first. Lock it with `core/detect.md`. Also record:
+Source supplied (URL, screenshot, design file, codebase): inspect it first. Lock it with `core/ask.md` → Lock. Also record:
 - current structure and hierarchy;
 - recognizable brand elements;
 - content and functions that already work;

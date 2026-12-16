@@ -4,7 +4,7 @@ Critique, audit or score an existing interface. No build, no direction pick, no 
 
 ## 1. Inputs
 
-- What is judged: files, a running build, a URL or screenshots. Run `core/detect.md` on a project.
+- What is judged: files, a running build, a URL or screenshots. Run detection on a project (`core/ask.md` → Look).
 - The intent it must serve: the DESIGN.md ledger (Tasks, Posture, Conventions) when it exists. Otherwise take the job and top tasks from the request. Still unclear: state your reading as one line, tagged `[assumed]`, and invite a correction. Don't block on it.
 - The profile of each target, and its `tells.md`.
 - Web, with a library: its component sheet (`previews/components.html`) when it exists. Read it first: one page shows component drift faster than every screen. Run `scripts/sheet-check.mjs` on it and report its findings with the scan's.
