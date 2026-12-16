@@ -39,7 +39,7 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `twilio-paste` | token-only developer UI | system | application, content | quiet | both | 4–8 | expressive marketing, luxury | never |
 | `supabase` | depth from border steps | brand | application, marketing, content | dark-tech | both | 6 | consumer lifestyle, editorial | never |
 | `apple` | deference to content | platform | mobile, desktop, marketing, personal | quiet | both | system | dense web tools, playful social | never |
-| `stripe` | precise fintech polish | brand | marketing, application, commerce | quiet | light | 6–8 | playful consumer, government | never |
+| `stripe` | light-weight type, tinted depth | brand | marketing, application, commerce | quiet | light | 4–8 | playful consumer, government | never |
 | `vercel-geist` | monochrome engineering legibility | brand | application, content, marketing | quiet | both | 6–12 | playful consumer, hospitality | never |
 | `arc-dia` | personal, themeable browser chrome | brand | marketing, personal, mobile | vivid | both | 8–16 | enterprise admin, government | never |
 | `figma` | colour lives in content | brand | application, marketing, content | vivid | both | 3–6 | government, quiet luxury | never |
