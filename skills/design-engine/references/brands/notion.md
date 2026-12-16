@@ -1,12 +1,18 @@
 # Notion
-Source: https://www.notion.com/ (observable product/marketing design; no full public token spec — record "observed from https://www.notion.com/")
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Quiet, document-first, and warm. Text is the interface; chrome recedes.
-Poor fit for: dense data dashboards, gaming
-Palette roles: canvas `#FFFFFF`, sidebar `#F7F7F5`, text `#37352F`, muted `#787774`, border `#E9E9E7`, accent blue `#2383E2`; dark `#191919`
-Typography: Inter (product), serif options in docs (Lyon/Tiempos style). Inter is Notion's own product face, so it is legitimate when Notion is locked. Open fallback: Source Serif 4 for long-form body, Public Sans for UI. Friendly, high-legibility body type.
-Shape & space: 3px small radius, 8px cards; 4px spacing base; generous whitespace for reading
-Motion: very restrained; hover reveals and smooth page transitions
-Signature moves: gray sidebar on white content canvas, emoji page icons, toggle and callout blocks, hairline dividers, text-first layout
-Licensing: Trademarked block icons.
+Lesson: text is the interface
+Fit: content, personal, marketing · Poor fit: dense data dashboards, gaming
+Register: warm · Theme: both
+Source: https://www.notion.com/ (observed; no public tokens) · Verified: never
+Colour, light, product app: canvas `#ffffff` · sidebar `#f7f7f5` · ink `#37352f` · muted `#787774` · border `#e9e9e7` · accent `#2383e2`
+Colour, light, marketing site: warm white `#f6f5f4` · ink `rgba(0,0,0,0.95)` · warm dark `#31302e` · accent `#0075de` · border `rgba(0,0,0,0.1)` (observed)
+Colour, dark, product: canvas `#191919`
+Type: Inter in the product, a modified Inter ("NotionInter") on marketing; serif options in pages (Lyon, Tiempos style). Inter is Notion's own face, so it is legitimate when Notion is locked. Display tracking tight, about −2px at 64px (observed). Open fallback: Source Serif 4 for long-form, Public Sans for UI.
+Shape: radius 3 small, 8 cards; status badges as pills on marketing; 4px base in product, 8px on marketing
+Depth: shadow stacks below 0.05 alpha; mostly whitespace
+Motion: very restrained; hover reveals, smooth page transitions
+Signature: grey sidebar beside a white canvas; emoji page icons; toggle and callout blocks; hairline dividers; text-first layout
+Do: warm greys, never cool · one blue for action · generous line length for reading
+Don't: heavy shadows · saturated surfaces · chrome that competes with text
 Slop overlap: Inter, emoji in UI (deliberate here)
+Licensing: block icons are trademarked.
+Conflicts: product accent `#2383e2` vs marketing `#0075de`; use the surface that matches the target.
