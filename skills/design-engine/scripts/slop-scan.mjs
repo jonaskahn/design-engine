@@ -127,7 +127,7 @@ const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
 // MOTION: durations in ms, travel in px. timing = [min, max] per surface; exitFaster = share shorter than the entry.
-// web: the default duration steps of the web look (apps/web/profile.md names them --motion-duration-<step>); hover is
+// web: the default duration steps of the web look (apps/web/motion.md names them --motion-duration-<step>); hover is
 // the range for color, background or elevation on hover. A web page under a fine pointer keeps to timing.desktop;
 // xl (400) is for full-screen spatial motion only, inside fullScreen.
 const MOTION = {

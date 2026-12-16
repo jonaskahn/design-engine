@@ -14,7 +14,7 @@ Suggested per screen, never one fixed style. Stop at first rung that does job:
 2. **Tune.** Something custom must move: drive it with platform's motion tokens.
 3. **Compose.** Custom choreography only for one product-specific moment, built from rung-2 tokens, justified in Build Notes. Safe and Distinct may spend their one signature on motion. Bold pairs one visual signature with one motion moment.
 
-Web has no OS motion. Rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`). Rung 2 is reference's tokens, else `apps/web/profile.md` → Motion.
+Web has no OS motion. Rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`). Rung 2 is reference's tokens, else `apps/web/motion.md`.
 
 A locked design's motion (durations and easings in code) outranks this file.
 
