@@ -5,7 +5,9 @@
 // which stylesheet rule won each layout and paint property (the cascade, read from the CSSOM).
 // The function is self-contained on purpose: Playwright sends its source to the page.
 //
-// Use: const rec = await page.evaluate(collectInPage, { roles, scope, platform });
+// Use: const rec = await page.evaluate(collectInPage, { roles, scope, platform, units });
+// Each node also carries `unit` (the review unit it belongs to, quality/review/component.md → Units) and `stateLabel`
+// (the nearest [data-state], as on the component sheet).
 
 export function collectInPage(opts = {}) {
   const roles = opts.roles || {};
@@ -111,6 +113,17 @@ export function collectInPage(opts = {}) {
     if (drawsBox) return 'box';
     return text ? 'text' : 'box';
   };
+  // review units: the nearest [data-component] (id/variant), else the spec's units map, else the nearest [data-region]
+  const unitSel = Object.entries(opts.units || {}).map(([id, v]) => [id, typeof v === 'string' ? v : v && v.sel]).filter(([, sel]) => sel);
+  const unitOf = (el) => {
+    const c = el.closest('[data-component]');
+    if (c) { const v = c.getAttribute('data-variant'); return { unit: c.getAttribute('data-component') + (v ? `/${v}` : ''), root: c === el }; }
+    for (const [id, sel] of unitSel) { try { const m = el.closest(sel); if (m) return { unit: id, root: m === el }; } catch { /* bad selector in the spec */ } }
+    const r = el.closest('[data-region]');
+    if (r) return { unit: `section/${r.getAttribute('data-region')}`, root: r === el };
+    return { unit: null, root: false };
+  };
+  const stateOf = (el) => { const s = el.closest('[data-state]'); return s ? s.getAttribute('data-state') : null; };
   const sizeOf = (el) => el.getAttribute('data-size') || ((typeof el.className === 'string' && el.className.match(/(?:^|[-_\s])(xs|sm|small|md|medium|lg|large|xl)(?:$|[-_\s])/i)) || [])[1] || 'default';
 
   const nodes = [], ids = new Map();
@@ -167,6 +180,8 @@ export function collectInPage(opts = {}) {
       selected: el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true',
       cascade: interactive || drawsBox || floating || roleHit ? cascadeOf(el) : {},
     };
+    const u = unitOf(el);
+    n.unit = u.unit; n.unitRoot = u.root; n.stateLabel = stateOf(el);
     n.role = roleOf(el, cs, { interactive, iconOnly, drawsBox, text });
     ids.set(el, n.id);
     nodes.push(n);

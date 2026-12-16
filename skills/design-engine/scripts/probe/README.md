@@ -85,6 +85,8 @@ One record per page × device × theme × state. `collect.mjs` writes it; a nati
 | `drawsBox`, `floating`, `stacked`, `inlineText` | paints a fill, border or shadow; fixed or sticky; overlaps an earlier sibling box; a link inside running text |
 | `inline` | properties set in its `style=""` |
 | `platform` | from the nearest `[data-platform]`, else the record's |
+| `unit`, `unitRoot` | the review unit: the nearest `[data-component]` as `<id>/<variant>`, else the spec's `units` map, else the nearest `[data-region]` as `section/<name>`; null when none. `unitRoot`: the node is that unit's root element (a root that draws nothing is not collected; `units.mjs` then takes the unit's topmost nodes) |
+| `stateLabel` | the nearest `[data-state]` (the component sheet labels each instance this way), else null |
 | `cascade` | per property where rules disagree: `{ value, won, spec, important, global, inline, lost: [{ sel, spec, value, important, global, inline }] }`; `global` = the subject is a bare element or `*` |
 
 Properties read for `cascade`: the four paddings, background colour and image, top border width and colour,
