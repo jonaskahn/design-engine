@@ -30,7 +30,7 @@ Unless the user says how a part should look, each target draws it the way its pl
 | top-level sections | floating tab bar | navigation bar |
 | sheet | sheet with detents and grabber | modal bottom sheet with drag handle |
 
-A cell with no current platform answer: look it up (`core/rules.md` → Research → Missing facts), don't borrow the other column.
+A cell with no current platform answer: look it up (`core/research.md` → Missing facts), don't borrow the other column.
 
 ## Library
 

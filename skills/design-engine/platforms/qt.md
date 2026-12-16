@@ -24,7 +24,7 @@ Current: Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style so
 
 ## When this is the default
 - `settings.look: native` and the target is built with Qt Quick Controls or Qt Widgets, on any OS.
-- Load it together with the OS file of each target (`platforms/windows.md`, `macos.md`, `gnome.md`, `kde.md`, `ios.md`, `android.md`). This file gives the style; the OS file gives the window, chrome and platform conventions.
+- Load it together with the OS file of each target (`platforms/windows.md`, `platforms/macos.md`, `platforms/gnome.md`, `platforms/kde.md`, `platforms/ios.md`, `platforms/android.md`). This file gives the style; the OS file gives the window, chrome and platform conventions.
 - Qt has no design system of its own: each style borrows one (Fluent, Material, Apple, Universal) or draws with the OS.
 - KDE apps built on Kirigami take their look from `platforms/kde.md`; this file covers only the Qt base under it.
 
