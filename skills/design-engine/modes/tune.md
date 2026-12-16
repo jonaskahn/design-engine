@@ -54,6 +54,14 @@ A screen the product doesn't have yet.
 
 The screen file records `template:` and its Entry line.
 
+## Next screen
+
+A resumed run ("next screen", "continue") routes here from `SKILL.md → Continue`.
+
+- No screen named: offer the `planned` screens of the Screens index as options in one question (`core/ask.md` → Options). **Recommended:** the one the others depend on, or the next in the primary flow. Unattended: deliver the question, stop.
+- The picked screen runs as New screen, above.
+- On a confirmed library: reuse its tokens, icon level and component slots. Ask only for out-of-level icon exceptions, in the scope question. No direction pick, no pilot.
+
 ## Decide only what is open
 
 Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file read only the Required states that apply to the part.

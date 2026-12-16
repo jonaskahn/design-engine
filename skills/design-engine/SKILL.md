@@ -30,7 +30,7 @@ Classify each item from the request, attachments, codebase and the detection inv
 | new page, screen or app, with no design yet | `sketch` | `modes/sketch.md` |
 | change, fix, restyle, or add one component, section or screen inside something that exists | `tune` | `modes/tune.md` |
 | "make it look like <URL / screenshot / app>", "extract this design" | `mirror` | `modes/mirror.md` |
-| "continue", "next screen", "pick up where we left off", resume a pilot | `continue`: resolves to `sketch` or `tune` (Continue) | `modes/continue.md` |
+| "continue", "next screen", "pick up where we left off", "add the X screen", resume a pilot | `continue`: resolves to `sketch` or `tune` | Continue, below |
 | full visual overhaul of an existing experience | `reshape` | `modes/reshape.md` |
 | critique, audit, "what's wrong with this", score it; no build | `review` | `modes/review.md` |
 
@@ -52,7 +52,7 @@ Starts from the detected state (`core/ask.md → State`).
 | pilot pending, no direction picked | `sketch` at the direction pick |
 | named screen, `planned` in the Screens index | `tune` scoped to that screen (`modes/tune.md → New screen`); build it when asked. Unclear content: feature options first |
 | named screen, `designed`, `built` or `verified` | `tune` to finish or change it |
-| no screen named | `tune`, asking which planned screen first (`modes/continue.md`) |
+| no screen named | `tune`, asking which planned screen first (`modes/tune.md → Next screen`) |
 | a screen not in the index | a new screen inside the confirmed design: `tune` (`modes/tune.md → New screen`) |
 
 The route line names the resolved mode. From here on, `continue` follows that mode's batches.
