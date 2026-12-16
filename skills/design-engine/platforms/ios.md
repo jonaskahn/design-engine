@@ -53,7 +53,7 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 7. Top-level screens start with a Large Title (34/41) that collapses to an inline title on scroll.
 8. Text in SF Pro text styles at the Large size. Never below 11 pt; never Ultralight, Thin or Light. Text must enlarge to at least 200%. Apply the HIG tracking values in mockups.
 9. HIG system colors with their dark and increased-contrast values; semantic backgrounds, grouped set for inset lists.
-10. Every tappable element gets a 44 × 44 pt hit area, never below 28 × 28. About 12 pt between bezeled controls, 24 pt around unbezeled ones.
+10. Every tappable element gets a 44 × 44 pt hit area: the touch floor (UX-F1, `craft/ux-rules.md` → Floor). A control may draw smaller, down to 28 × 28 pt, only inside that 44 pt hit area. About 12 pt between bezeled controls, 24 pt around unbezeled ones.
 11. Controls are capsules or concentric (inner radius = outer radius − inset). Never hard-code a radius that should nest. Rounded rectangles use the continuous curve (`RoundedCornerStyle.continuous`, `CALayerCornerCurve.continuous`), never a plain circular arc in a native build.
 12. Content runs edge to edge under bars. Lift bars with a scroll edge effect, not an opaque or semi-opaque fill. On 27 the system may draw a uniform toolbar across the top when content scrolls under floating bars, tuned with the scroll edge effect APIs ◌ *(press, MacRumors 2026-06-10; no first-party wording found)*.
 13. Sub-tasks go in sheets with a grabber and medium/large detents: Cancel leading, Done trailing, never Cancel, Done and Back together. One sheet at a time.
@@ -65,7 +65,7 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 19. Alerts: title at most two lines, up to three buttons, the cancel button titled "Cancel", "OK" only for a purely informational alert.
 20. Segmented controls: about five segments at most on iPhone, equal widths, text or symbols, not mixed. Not for top-level sections (tab bar).
 21. Switches only in list rows. Outside a list, a button that toggles.
-22. Accent fills under white text and accent-colored text fail 4.5:1 for every default system color but Indigo (Foundations → Color). Check both; in previews use the increased-contrast value or a darker shade and say so in Build Notes.
+22. Accent fills under white text and accent-colored text fail 4.5:1 for every default system color but Indigo (Foundations → Color). The contrast floor wins (`core/rules.md` → Floors): check both, and in previews use the increased-contrast value or a darker shade and say so in Build Notes.
 
 ## Foundations
 
@@ -113,8 +113,8 @@ Deviate when the app is content-led (media, games, immersive brand) and the user
 - Grays (UIKit `systemGray`…`systemGray6`; SwiftUI `Color.gray` = `systemGray`), light / dark / IC light / IC dark ✓: Gray 142,142,147 / 142,142,147 / 108,108,112 / 174,174,178 · Gray2 174,174,178 / 99,99,102 / 142,142,147 / 124,124,128 · Gray3 199,199,204 / 72,72,74 / 174,174,178 / 84,84,86 · Gray4 209,209,214 / 58,58,60 / 188,188,192 / 68,68,70 · Gray5 229,229,234 / 44,44,46 / 216,216,220 / 54,54,56 · Gray6 242,242,247 / 28,28,30 / 235,235,240 / 36,36,38.
 - Semantic ✓: `systemBackground` and secondary/tertiary, grouped set for grouped tables; `label`, `secondaryLabel`, `tertiaryLabel`, `quaternaryLabel`, `placeholderText`, `separator`, `opaqueSeparator`, `link`. Their RGB values are not on the page: white background and black label in light mode ◌.
 - Custom colors need all four variants, light and dark even for a single-appearance app ✓.
-- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold, in light and dark. Custom foreground and background colors: aim for 7:1, especially small text (HIG Dark Mode).
-- Accent contrast, computed (WCAG 2 formula from the ✓ RGB above): on white, Blue 3.52, Red 3.57, Green 2.22, Orange 2.31, Yellow 1.51, Teal 2.16, Mint 2.12, Cyan 2.16, Pink 3.65, Brown 3.53, Purple 4.17, Indigo 5.09. White text on these fills gives the same ratios. Every IC light value reaches 4.54 to 6.12 on white (IC Blue 4.57). Dark Blue on black 6.49. So a `.glassProminent` or `.borderedProminent` fill with a white label, or accent text under 18 pt, fails 4.5:1 in every hue but Indigo: preview with the IC value or a darker shade and record it in Build Notes.
+- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold, in light and dark. Where HIG's "or bold" is looser than the WCAG large-text size, the floor wins (`core/rules.md` → Floors). Custom foreground and background colors: aim for 7:1, especially small text (HIG Dark Mode).
+- Accent contrast, computed (WCAG 2 formula from the ✓ RGB above): on white, Blue 3.52, Red 3.57, Green 2.22, Orange 2.31, Yellow 1.51, Teal 2.16, Mint 2.12, Cyan 2.16, Pink 3.65, Brown 3.53, Purple 4.17, Indigo 5.09. White text on these fills gives the same ratios. Every IC light value reaches 4.54 to 6.12 on white (IC Blue 4.57). Dark Blue on black 6.49. So a `.glassProminent` or `.borderedProminent` fill with a white label, or accent text under 18 pt, fails 4.5:1 in every hue but Indigo (rule 22).
 - Don't hard-code system color values in a build: they change between releases ✓. Glass has no color of its own: color the background of one primary action, never several controls ✓ HIG Color.
 
 ### Materials
@@ -143,9 +143,9 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
-| any tappable control | hit area 44 × 44 pt, absolute min 28 × 28 | 12 bezeled, 24 unbezeled | n/a | n/a | 44 | ✓ HIG Accessibility, Buttons |
+| any tappable control | hit area 44 × 44 pt (touch floor); drawn size may be as small as 28 × 28 inside it | 12 bezeled, 24 unbezeled | n/a | n/a | 44 | ✓ HIG Accessibility, Buttons |
 | button sizes | mini, small, regular, large, extraLarge (extra large for the most prominent actions) | look up | n/a | n/a | 44 | ✓ ControlSize (sizes only), WWDC25 323 |
-| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1–2 per view; regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets, per the developer forum thread in docs/sources/ios.md; Apple's text gives none. Check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
+| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1 per view (rule 4); regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets, per the developer forum thread in docs/sources/ios.md; Apple's text gives none. Check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
 | secondary button | `.glass` / `.bordered`; height ◌ (pre-26 regular ≈ 34, large ≈ 50) | as primary *(secondary)* | capsule ✓ | n/a | 44 | ✓ style, shape · WWDC25 323; height ◌; padding *(secondary)* |
 | bar item | symbol, no border ring; glass groups; title kept for overflow | look up | capsule group | bar size ◌ | 44 | ✓ HIG Toolbars, Duo page |
 | text / search field | ≈ 34–36 tall ◌ | look up | concentric in bars | n/a | 44 | ✓ shape · HIG Toolbars; height ◌ |
@@ -170,7 +170,7 @@ No `chip` or `fab` row: iOS has no native chip or floating action button. A prev
 
 ## Structure
 
-- **iPhone (compact):** floating tab bar (five or fewer is a heuristic, the HIG default for customizable tabs; avoid the More tab; can minimize on scroll), navigation stack with swipe-back, search as a dedicated tab, in the toolbar (bottom when there is room) or inline, sheets that start inset and grow more opaque, a bottom accessory for a persistent mini-player-style element.
+- **iPhone (compact):** floating tab bar (5 or fewer is a heuristic, the HIG default for customizable tabs; avoid the More tab; can minimize on scroll), navigation stack with swipe-back, search as a dedicated tab, in the toolbar (bottom when there is room) or inline, sheets that start inset and grow more opaque, a bottom accessory for a persistent mini-player-style element.
 - **iPad (regular):** sidebar-adaptable tab view, split view, inspectors, menu bar commands (27 shows a minimal icon set; `labelStyle(.titleAndIcon)` keeps one), pointer and keyboard support.
 - **iPhone Duo:** compact on the outer display, regular on the inner; bars on the trailing side; two panes through arrangement views (rule 15, Frame).
 - Content extends under bars; respect safe areas and the home indicator.
