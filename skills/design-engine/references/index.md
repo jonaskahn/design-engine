@@ -40,10 +40,10 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `supabase` | depth from border steps | brand | application, marketing, content | dark-tech | both | 6; pill CTA | consumer lifestyle, editorial | 2026-12-16 |
 | `apple` | deference to content | platform | mobile, desktop, marketing, personal | quiet | both | system | dense web tools, playful social | never |
 | `stripe` | light-weight type, tinted depth | brand | marketing, application, commerce | quiet | light | 4–8 | playful consumer, government | never |
-| `vercel-geist` | monochrome engineering legibility | brand | application, content, marketing | quiet | both | 6–12 | playful consumer, hospitality | never |
+| `vercel-geist` | monochrome engineering legibility | brand | application, content, marketing | quiet | both | 6–12 | playful consumer, hospitality | 2026-12-16 fonts |
 | `arc-dia` | personal, themeable browser chrome | brand | marketing, personal, mobile | vivid | both | 8–16 | enterprise admin, government | never |
 | `figma` | colour lives in content | brand | application, marketing, content | vivid | both | 3–6 | government, quiet luxury | never |
-| `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–10 | consumer retail, government | never |
+| `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–12 | consumer retail, government | never |
 | `airbnb` | photography as interface | brand | commerce, marketing, mobile | warm | light | 8–12 | developer docs, industrial | never |
 | `spotify-encore` | content colour, achromatic chrome | brand | marketing, mobile, commerce | dark-tech | dark | 4–8; pill | enterprise, government | never |
 | `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 2–16; pill | playful consumer, editorial | 2026-12-16 |

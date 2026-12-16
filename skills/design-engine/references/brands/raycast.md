@@ -1,11 +1,15 @@
 # Raycast
-Source: https://www.raycast.com/ (observable brand/product design)
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Fast, confident developer tooling. Dense, dark, keyboard-driven, with sharp typographic polish.
-Poor fit for: public/consumer retail, government
-Palette roles: background `#1C1C1C`-family, elevated panel `#242424`, text `#FFFFFF`, muted `#98989E`, accent red/orange `#FF6363`-family, focus ring blue
-Typography: Inter (custom cut for Raycast), tight display. Inter is Raycast's own face, so it is legitimate when Raycast is locked. Open fallback: IBM Plex Sans, JetBrains Mono for shortcut hints. Compact command-list type with shortcut hints in monospace.
-Shape & space: 6–10px radius on panels; compact 4px spacing; centered floating command window
-Motion: very fast transitions; search-as-you-type responsiveness is the primary feedback
-Signature moves: centered command palette window, keyboard shortcut chips in every row, dark elevated panels, red accent, blurred background behind the window
+Lesson: keyboard-first command speed
+Fit: application, ai-chat, desktop · Poor fit: consumer retail, government
+Register: dark-tech · Theme: dark
+Source: https://www.raycast.com/ (observed) · Verified: never
+Colour, dark: app panels `#1c1c1c` family, raised `#242424` · marketing canvas `#07080a` · ink `#ffffff` · muted `#98989e` · border white at 6–10% · accent red `#ff6363` family, used as punctuation · focus ring blue (observed)
+Type: Inter (Raycast's own choice), slight positive tracking (0.2px) on dark; tight display. Inter is legitimate only when Raycast is locked. Open fallback: IBM Plex Sans, JetBrains Mono for shortcut hints.
+Shape: radius 6–12 on panels; compact 4px spacing; a centred floating command window
+Depth: macOS-style layered shadows with inset top highlights; key caps drawn with gradient faces and heavy shadows (observed)
+Motion: very fast; search-as-you-type is the main feedback
+Signature: centred command palette; shortcut chips on every row; dark raised panels; red accent; blurred background behind the window
+Do: a shortcut for every row · results update per keystroke · one accent, sparingly
+Don't: red on large fills · slow transitions · mouse-only actions
 Slop overlap: dark-only, Inter, glass blur (deliberate here)
+Conflicts: the older snapshot held app panels `#1c1c1c` and radius 6–10; open-design reports marketing `#07080a` and radius 12. Both kept: app vs site.
