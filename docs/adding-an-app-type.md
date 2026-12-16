@@ -1,0 +1,27 @@
+# Adding an app type
+
+Maintainer contract for a new app type. A type ships only when every file below exists and `SKILL.md` routes it. Paths are from the skill root, `skills/design-engine/`.
+
+## Files
+
+| file | holds |
+|---|---|
+| `apps/<type>/app.md` | scope and guards (what is *not* this type), Required context, Decisions (option catalogs), Required states, Emphasis |
+| `apps/tells.md` | a `## <Type>` section: tells added to the generic catalog for this type |
+| `apps/<type>/kinds.md` (optional) | product kinds as open points: one heading each with Ask, Look up, Watch for, Borrow. Never a layout (`SKILL.md` → Kind) |
+| `platforms/<os>.md` per platform | the OS profile and default look: Verified as of + sources · Default and when to deviate · Recent changes · Tokens · Structure · Accessibility settings · Motion (inherit list, relationship → API table, tuning tokens, reduce-motion switch, test) · Icons (set, sizes, selected state, mirroring, license) · Implementation by framework · Verification tools · UX conventions (wayfinding, signifiers, dialog buttons, destructive, undo, settings apply model, shortcuts, feedback) · Control metrics · Tells |
+| `platforms/<os>.tokens.json` per platform | the Control metrics numbers, for the probe |
+| `platforms/<os>.preview.md` per platform (when previews draw a frame) | preview metrics and the device or window frame, loaded only for previews |
+
+A type with one platform may fold its tells into `apps/<type>/app.md` under `## Tells` (as `apps/email/app.md` does). The load batches then skip `apps/tells.md` for it.
+
+## Wiring
+
+1. Add a row to `SKILL.md` → App type and targets, with its signals and guards.
+2. Add its batches to `SKILL.md` → Load batches, when they differ from `sketch`. A `kinds.md` adds a row to `SKILL.md` → Kind.
+3. Add its starting range to `direction/creativity.md` → Start from the surface.
+4. Add its platform system to `references/index.md`, when it has one.
+5. Add its framework column to `platforms/multi-target.md` → Frameworks, when frameworks imitate it.
+6. Add scanner rules only with eval fixtures and expected counts (`evals/README.md`).
+7. Move its row out of `apps/placeholders.md`, if it was there.
+8. Run `bash scripts/test.sh`: `tests/skill-refs.test.mjs` checks every path, anchor and batch entry.

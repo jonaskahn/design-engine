@@ -67,7 +67,7 @@ One or more.
 | iPhone, iPad, Android phone, tablet or foldable; native or hybrid | mobile | `apps/mobile/app.md` · `platforms/ios.md` and/or `platforms/android.md` |
 | native window on macOS, Windows, GNOME or KDE | desktop | `apps/desktop/app.md` · per target one of `platforms/macos.md`, `platforms/windows.md`, `platforms/gnome.md`, `platforms/kde.md` · `platforms/qt.md` when the framework is Qt |
 | marketing, newsletter or transactional email | email | `apps/email/app.md` · `platforms/email.md` |
-| watch, TV | placeholder | not supported yet: say so in one line, use the mobile type, list the gap in Build Notes (`apps/_template/README.md → Placeholders`) |
+| watch, TV | placeholder | not supported yet: say so in one line, use the mobile type, list the gap in Build Notes (`apps/placeholders.md`) |
 
 Each `platforms/<os>.md` is that OS's profile and default look. Under `settings.look: reference` or `custom` it still loads, for structure, targets and system parts.
 
