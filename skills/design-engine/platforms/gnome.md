@@ -6,27 +6,11 @@ Current: GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `
 
 All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithmetic on verified values (min-size plus padding), not a measured render.
 
-## Contents
-
-- When this is the default
-- Default
-- Recent changes
-- Default rules
-- Foundations: Type ramp, Spacing, Radius scale, Colour, Style classes and copy, Density, Timing
-- Control metrics
-- Structure
-- Native parts
-- Accessibility settings
-- Motion
-- Icons and fonts
-- Frame
-- Implementation
-- Verification tools
-- UX conventions
-- Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
 
 ## When this is the default
-`settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). A KDE target uses `platforms/kde.md`; a Qt app on GNOME uses `platforms/qt.md` with this file for chrome. Flutter or web imitations of Adwaita are look-alikes: these numbers guide them, but they are not native. Does not cover GTK 3 or apps without libadwaita.
+
+`settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). KDE target: `platforms/kde.md`. Qt app on GNOME: `platforms/qt.md`, with this file for chrome. Flutter or web imitations of Adwaita are look-alikes: these numbers guide them, but they are not native. Not covered: GTK 3, apps without libadwaita.
 
 ## Default
 
@@ -36,13 +20,10 @@ Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so
 
 ## Recent changes
 
-- **1.8 (GNOME 49):** AdwShortcutsDialog / AdwShortcutLabel, CSS media queries, `.document` style class, optimized window and dialog shadows (NEWS wording; values in Frame).
-- **1.9 (GNOME 50):** AdwSidebar (sections, tooltips, context menus, drop targets) and AdwViewSwitcherSidebar (replaces GtkStackSidebar); most widgets honor the system reduced-motion preference; autoloaded `style-dark.css` / `style-hc.css` / `style-hc-dark.css` deprecated: use `style.css` with media queries.
-- **1.10 (GNOME 51):** AdwCssClassBinding; `:prefix` / `:suffix` on AdwSidebar and AdwViewSwitcherSidebar; AdwOverlaySplitView's overlay sidebar gets its own style class; AdwEnumListModel deprecated (use GtkEnumList); AdwSpinnerPaintable supports icon weight.
-- **GTK 4.23 (GNOME 51):** GtkSvg renders all SVG icons, GtkSpinner is an animated SVG; GtkSpinner, GtkStack and GtkRevealer respect reduced motion; CSS `font-width`; the stylesheet sets `-gtk-icon-weight`.
-- **GNOME 48:** Adwaita Sans (custom Inter) and Adwaita Mono (custom Iosevka) became the system fonts; buttons and entries slightly more rounded. That they replaced Cantarell and Source Code Pro is ◌.
+libadwaita 1.8 to 1.10, GTK 4.23 and GNOME 48 fonts: `platforms/gnome-changes.md`. Load only to refresh this file or check a release.
 
 ## Default rules
+
 1. Draw libadwaita 1.10 on GNOME 51. Recheck when GNOME 52 ships.
 2. UI text is Adwaita Sans 11pt, code is Adwaita Mono 11pt. No other UI font.
 3. Use only the libadwaita type ramp (table below). No all caps.
@@ -52,7 +33,7 @@ Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so
 7. The top bar is an AdwHeaderBar (46px inside AdwToolbarView): flat icon buttons, bold centred title, primary menu at the end, one close button at the trailing edge. No minimize, maximize or menubar.
 8. Surfaces come from libadwaita variables (Colour table). Text is rgb(0 0 6 / 80%) on light, #ffffff on dark.
 9. The user's accent (default blue #3584e4) colours only suggested actions, switches, checks, sliders, selection and focus. At most one suggested-action per view.
-10. Settings and forms are boxed lists: 12px-radius card, 54px rows (50px header plus 2px padding top and bottom), 12px side padding, a 1px divider under every row but the last, AdwClamp column (600sp) with 24px / 12px margins, 24px between groups.
+10. Settings and forms are boxed lists: 12px-radius card, 54px rows with a 1px divider under every row but the last (Control metrics), AdwClamp column (600sp) with 24px / 12px margins, 24px between groups.
 11. Grouped content uses `.card` (12px radius, three-layer soft shadow), never a hand-drawn bordered box.
 12. Segmented choices use AdwToggleGroup (34px, 3px inset, white active segment), never a row of linked buttons.
 13. 3–5 peer views: view switcher in the header bar, moving to a bottom bar below 550sp. More: AdwSidebar (25%, 180–280sp, 36px rows, 9px radius), collapsing into a navigation stack below 400sp.
@@ -112,20 +93,9 @@ Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so
 
 ### Colour
 
-✓ css-variables page; light / dark
+✓ css-variables page. Light / dark hex for window, view, header bar and its backdrop, sidebar and its backdrop, secondary sidebar, card, dialog, popover, destructive, success, warning and text: `platforms/gnome.tokens.json` → `color`. Read it only to draw a preview.
 
-| role | light | dark |
-|---|---|---|
-| window | #fafafb | #222226 |
-| view | #ffffff | #1d1d20 |
-| header bar (backdrop) | #ffffff (#fafafb) | #2e2e32 (#222226) |
-| sidebar (backdrop) | #ebebed (#f2f2f4) | #2e2e32 (#28282c) |
-| secondary sidebar | #f3f3f5 | #28282c |
-| card | #ffffff | rgb(255 255 255 / 8%) |
-| dialog / popover | #fafafb / #ffffff | #36363a / #36363a |
-| destructive / success / warning bg | #e01b24 / #2ec27e / #e5a50a | #c01c28 / #26a269 / #cd9309 |
-
-- Accents (`--accent-<name>`, default blue): blue #3584e4 · teal #2190a4 · green #3a944a · yellow #c88800 · orange #ed5b00 · red #e62d42 · pink #d56199 · purple #9141ac · slate #6f8396. `--accent-fg-color` #ffffff. `--accent-color` (text, icon) is computed in oklab: blue gives #0461be light, #81d0ff dark ✓.
+- Accents (`--accent-<name>`, default blue #3584e4): blue, teal, green, yellow, orange, red, pink, purple, slate; hex in `color.accent`. `--accent-fg-color` #ffffff. `--accent-color` (text, icon) is computed in oklab: blue gives #0461be light, #81d0ff dark ✓.
 - Fills are currentColor tints: buttons 10% / 15% hover / 30% active; boxed-list rows 3% hover / 8% active ✓.
 - Named stylesheet colours (`_colors.scss`) ✓: `$hover_color` currentColor 7% (active 16%) · `$selected_color` currentColor 10% (hover 13%, active 19%); in views accent bg 25% (32% / 39%) · `$trough_color` currentColor 15% (hover 20%, active 25%; HC 30 / 40 / 50%) · `$slider_color` white 80% mixed with the view bg (hover white) · `$toast_bg_color` #505053, text white · `$window_outline_color` rgb(255 255 255 / 7%) (HC 30%), drawn as a 1px inset outline on the window. Focus ring: `--accent-color` at 50% (HC 80%).
 - `--border-opacity` 15% (HC 50%), `--dim-opacity` 55% (HC 90%), `--disabled-opacity` 50% (HC 40%). High contrast adds 1px borders to buttons, entries, toggle groups, rows, popovers, cards ✓.
@@ -135,7 +105,7 @@ Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so
 
 - **Accent:** follows the system by default (nine accents, Colour). Use `--accent-bg-color`, `--accent-fg-color`, `--accent-color` (standalone text or icon variant). Override: `:root { --accent-bg-color: var(--accent-green); }`.
 - **Fonts:** Adwaita Sans (UI), Adwaita Mono, through `--document-font-family` and `--monospace-font-family`.
-- **Style classes:** `.suggested-action`, `.destructive-action`, `.flat`, `.raised`, `.pill`, `.circular`, `.title-1`…`.title-4`, `.heading`, `.body`, `.caption`, `.caption-heading`, `.document`, `.monospace`, `.numeric`, `.dimmed`, `.boxed-list`, `.boxed-list-separate`, `.card`, `.activatable`, `.frame`, `.property`, `.navigation-sidebar`, `.toolbar`, `.spacer`, `.osd`, `.linked`, `.inline`, `.round` (toggle group), `.compact` (status page), `.selection-mode`, `.icon-dropshadow` / `.lowres-icon`, `.accent` / `.success` / `.warning` / `.error`.
+- **Style classes:** `.suggested-action`, `.destructive-action`, `.card`, `.boxed-list`, `.dimmed` and the type classes; full list: `platforms/gnome-build.md` → Style classes.
 - **Copy:** header capitalization for titles and header buttons, sentence case elsewhere.
 
 ### Density
@@ -156,7 +126,6 @@ All from the `libadwaita-1-10` stylesheet unless noted.
 | Pill button | 44px (derived) | 10px 32px | 9999px | - | 44 | ✓ _buttons.scss |
 | Icon button / circular | 34×34 (derived) | 5px / 0 | 9px / 9999px | 16px | 34 | ✓ _buttons.scss |
 | Icon + text button | 34px | 5px 9px, 4px gap | 9px | 16px | 34 | ✓ _buttons.scss |
-| OSD button | min 32×32 | - | 9px | - | 32 | ✓ _buttons.scss |
 | Entry | 34px | 0 9px, 6px icon gap | 9px | 16px at 70% | 34 | ✓ _entries.scss |
 | Checkbox / radio | 20px box (derived) | 3px (text 4px), 4px gap | 6px / 50% | 14px glyph | 26 (derived) | ✓ _checks.scss |
 | Switch | 46×26 (derived: GtkSwitch is 2 × the 20px slider wide, plus 3px padding) | 3px | track 14px, knob 50% | - | 26 | ✓ _switch.scss, gtkswitch.c `gtk_switch_measure` |
@@ -164,37 +133,31 @@ All from the `libadwaita-1-10` stylesheet unless noted.
 | Toggle group | 34px (3px inset + 28px toggles) (derived) | toggle 0 8px | group 9px, toggle 6px; `.round` 17 / 14px | 16px | 34 | ✓ _toggle-group.scss |
 | Boxed-list row (AdwActionRow) | 54px (derived: 50px min header + 2px row padding top and bottom); 1px divider below every row but the last | 12px sides, 6px title block, 3px title–subtitle | 12px on first/last | 16px | 54 | ✓ _lists.scss |
 | Button row (AdwButtonRow) | 40px min | 12px sides | 12px in list | 16px | 40 | ✓ _lists.scss |
-| Rich list row | 32px min | 8px 12px, 12px gap | - | - | 32 | ✓ _lists.scss |
 | Menu item | 32px min, 40px min width | 0 12px | 9px | 14px check, 16px arrow | 32 | ✓ _menus.scss |
 | Popover / menu popover | content / 120px min width | 8px / 6px | 15px | - | - | ✓ _popovers.scss, _menus.scss |
 | Tooltip | content | 6px 10px | 9px | - | - | ✓ _tooltip.scss |
-| Tab (AdwTabBar) | 34px (derived) | 4px | 9px | close 24px circle | 34 | ✓ _tab-view.scss |
 | View switcher, wide | 34px | 2px 12px, 6px gap | 9px | 16px | 34 | ✓ _view-switcher.scss |
 | View switcher bar, narrow | label 18px min | 4px top | - | 16px | - | ✓ _view-switcher.scss |
 | Header bar | 46px in AdwToolbarView or as titlebar; 47px standalone; 40px `.collapse-spacing` | 6px 7px 7px 7px, 6px gap | 0 | 16px | 34 | ✓ _header-bar.scss |
-| Toolbar / action bar | - | 6px / 7px 6px 6px 6px, 6px gap | OSD 15px | 16px | 34 | ✓ _toolbars.scss |
 | Sidebar row: `.navigation-sidebar` / AdwSidebar | 36px min | 0 8px, margin 0 6px 2px / 3px 14px, 12px icon gap | 9px | 16px | 36 | ✓ _sidebars.scss |
 | Split-view sidebar | 25%, 180–280sp | - | - | - | - | ✓ NavigationSplitView docs |
 | AdwDialog floating | content | - | 15px | - | - | ✓ _dialogs.scss |
-| Bottom sheet | full width; 30px side margins when not narrow | - | - | - | - | ✓ _dialogs.scss |
 | Alert dialog | buttons 44px (derived), 60px min width | message 32px top, 24px sides; responses 24px (12px top), 12px gap | sheet 18px, buttons 12px | - | 44 | ✓ _message-dialog.scss |
-| Progress bar | trough 8px, 150px min width; `.osd` 2px | - | 99px | - | - | ✓ _progress-bar.scss |
 | Toast | content; margin 12px, 24px bottom | 6px (12px start), 6px gap | 150px | - | - | ✓ _misc.scss |
 | Status page | icon 128px (compact 96, spinner 64) | margin 36px 12px, 36px gap | - | 128px, weight 134 | - | ✓ _misc.scss |
-| Preferences group header | 34px min | 6px gap | - | - | - | ✓ _preferences.scss |
 
-Chips or tags: no libadwaita widget ✓. AdwClamp and AdwClampLayout: maximum-size 600, tightening-threshold 400, unit sp, so both follow text size ✓ adw-clamp.c, adw-clamp-layout.c.
+Less common parts (OSD button, rich list row, tab, toolbar and action bar, bottom sheet, progress bar, preferences group header): `platforms/gnome-parts.md`, only when drawn. Chips or tags: no libadwaita widget ✓. AdwClamp and AdwClampLayout: maximum-size 600, tightening-threshold 400, unit sp, so both follow text size ✓ adw-clamp.c, adw-clamp-layout.c.
 
 ## Structure
 
-AdwApplicationWindow + AdwToolbarView + AdwHeaderBar: no menubar, a primary menu plus header actions; window controls: close only, at the trailing end (`appmenu:close`); never draw minimize or maximize by default (rule 7). Segmented choices, view switching, settings, empty states, documents, feedback and confirmation use the widgets in Native parts.
+AdwApplicationWindow + AdwToolbarView + AdwHeaderBar: no menubar, a primary menu plus header actions; window controls: close only, at the trailing end (`appmenu:close`); never draw minimize or maximize by default (rule 7). Other parts: Native parts.
 
-**Adaptive:** AdwBreakpoint restructures by available size; AdwNavigationSplitView collapses into AdwNavigationView; AdwOverlaySplitView turns the sidebar into an overlay; AdwBottomSheet; AdwMultiLayoutView; AdwDialog becomes a bottom sheet when narrow. Target phone sizes as well as desktop sizes; express breakpoints in sp so they follow text size (minimums and breakpoints in Frame).
+**Adaptive:** AdwBreakpoint restructures by available size; AdwNavigationSplitView collapses into AdwNavigationView; AdwOverlaySplitView turns the sidebar into an overlay; AdwBottomSheet; AdwMultiLayoutView; AdwDialog becomes a bottom sheet when narrow. Sizes and sp breakpoints: rule 14, Frame.
 
 **Header bar:** start = main actions (new, add, open, back); centre = title or view switcher; end = menus. Few controls, flat, each with a tooltip. No label-only, suggested or linked buttons in the main header bar; group with `.spacer` separators, not `.linked`. Leave blank space for dragging.
 
 ## Native parts
-- Window and top bar: AdwApplicationWindow + AdwToolbarView + AdwHeaderBar. 3–5 peer views: AdwViewSwitcher, AdwViewSwitcherBar when narrow.
+- 3–5 peer views: AdwViewSwitcher, AdwViewSwitcherBar when narrow.
 - Many sections: AdwSidebar or AdwViewSwitcherSidebar in AdwNavigationSplitView; AdwOverlaySplitView for an overlay sidebar.
 - Drill-down: AdwNavigationView (back button, swipe).
 - Segmented choice: AdwToggleGroup; view switch inside content: AdwInlineViewSwitcher.
@@ -210,23 +173,7 @@ High contrast, large text, reduced motion, system dark style, Orca, keyboard nav
 
 ## Motion
 
-Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` collapse, `AdwDialog` (bottom sheet when narrow), `AdwToast`, `AdwTabOverview`, `AdwCarousel`, `AdwBottomSheet`.
-
-| relationship | API |
-|---|---|
-| hierarchy | `AdwNavigationView` (swipe-back) |
-| peers | `AdwViewStack` (crossfade only with `enable-transitions`) |
-| sequence | `AdwCarousel` |
-| temporary task | `AdwDialog` |
-| anchored transient | `GtkPopover` |
-| in-place change | `AdwTimedAnimation` |
-| list change | `GtkListView` model changes |
-| content arrival | `AdwSpinner` → content |
-| gesture | `AdwSwipeTracker` + `AdwSpringAnimation` |
-
-- Tune with `AdwTimedAnimation` (duration + `AdwEasing` such as `ADW_EASE_OUT_CUBIC`) for system-triggered changes; `AdwSpringAnimation` with `AdwSpringParams` (damping ratio, mass, stiffness; `clamp` forbids overshoot) for gestures.
-- Switch: Settings › Accessibility › Reduce Animation (`gtk-enable-animations`). Adwaita animations skip themselves; libadwaita 1.9 widgets honor reduced motion.
-- Test: the switch on, and GTK Inspector.
+Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` collapse, `AdwDialog` (bottom sheet when narrow), `AdwToast`, `AdwTabOverview`, `AdwCarousel`, `AdwBottomSheet`. Timed animations for system-triggered changes, springs for gestures; timing in Foundations → Timing. Reduce Animation (`gtk-enable-animations`) skips Adwaita animations. API per relationship and tests: `platforms/gnome-build.md` → Motion APIs.
 
 ## Icons and fonts
 - Icons: Adwaita symbolic set (`*-symbolic`), recoloured by the toolkit; 16×16px (also 32, 64, 128), 2px main strokes, pixel-aligned ✓. Full colour only for app icons and large content items. App-specific symbolics are drawn in the same style, from Icon Development Kit glyphs where they exist.
@@ -238,15 +185,15 @@ Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` co
 
 ## Frame
 
-The window chrome a preview draws: `platforms/gnome.preview.md` → Frame. Load it only to draw or check a preview.
+`platforms/gnome.preview.md` → Frame, only to draw or check a preview.
 
 ## Implementation
 
-C · Rust (gtk4-rs, libadwaita-rs, Relm4) · Python (PyGObject) · Vala · JavaScript (GJS) · Go (gotk4) · Blueprint for UI definitions. Flutter libadwaita packages and web imitations are look-alikes only.
+`platforms/gnome-build.md` → Implementation, only when a native build is asked.
 
 ## Verification tools
 
-Accerciser (AT-SPI tree), Orca smoke test, GTK Inspector (Ctrl+Shift+D) for CSS and widget tree, screenshots in light / dark / high contrast × narrow / wide.
+`platforms/gnome-build.md` → Verification tools (native build).
 
 ## UX conventions
 
@@ -254,7 +201,7 @@ Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** header bar title or view switcher, sidebar for many sections, back button from AdwNavigationView.
 - **Signifiers:** flat buttons only in header bars and toolbars; buttons in content keep their frame.
-- **Dialog buttons** (not re-verified 2026-12-14): AdwAlertDialog puts the affirmative trailing (Cancel, then the action). Destructive responses use the destructive appearance; the safe response is default and close response.
+- **Dialog buttons** (not re-verified 2026-12-14): AdwAlertDialog puts the affirmative trailing (Cancel, then the action). Destructive responses look destructive; the safe response is default and close response.
 - **Destructive:** prefer acting at once with an AdwToast Undo; an alert naming the object for anything irreversible.
 - **Undo:** AdwToast with "Undo" for deletes; Ctrl+Z in editors.
 - **Settings apply model:** AdwPreferencesDialog applies instantly. No OK or Apply.
