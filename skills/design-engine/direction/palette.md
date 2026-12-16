@@ -4,7 +4,7 @@ The single source for color. Settled early, from context, picked by the user, th
 
 ## Existing
 
-A palette found by `core/detect.md` is locked as-is: exact values, with sources.
+A palette found by `core/ask.md` is locked as-is: exact values, with sources.
 
 Ask the user to confirm (one question, detected roles shown, recommended answer named, usually "keep the detected palette" or the passing fix) when it is uncertain:
 - estimated from a screenshot or image;

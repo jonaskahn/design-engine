@@ -1,6 +1,6 @@
 # Trends
 
-Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `core/detect.md` → User store) only sets which allowed option is **Recommended** (`core/rules.md` → Precedence). It never lifts a reject here or skips the Filter.
+Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `core/ask.md` → User store) only sets which allowed option is **Recommended** (`core/rules.md` → Precedence). It never lifts a reject here or skips the Filter.
 
 Trends are evidence of **what is becoming default**. Not a menu of looks.
 
@@ -36,7 +36,9 @@ Every candidate trend passes this before it reaches a bundle:
 
 A Tier C trend that passes all five is listed in the bundle's lesson with its source. The plan check runs on it like any choice.
 
-## Snapshot — December 2026
+## Snapshot
+
+Taken December 2026.
 
 **Holding up (Tier A, changes how things are built):**
 - Web: view transitions (same- and cross-document), scroll-driven animations, container queries, `:has()`, anchor positioning, `popover` and `<dialog>`, customizable `<select>`, OKLCH and `color-mix()` tokens, `light-dark()`, `text-wrap: balance | pretty`, variable fonts. Support: `apps/web/profile.md`.

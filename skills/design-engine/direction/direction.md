@@ -10,7 +10,7 @@ A **bundle** is one coherent answer to all open slots: a reference lesson, a pal
 - A code-only or partial design: bundles vary only the open slots.
 - Never on a confirmed library (except reshape slots). Never in `tune` or `continue`. Color-only change: `direction/palette.md` → Change.
 - **One open slot:** the bundles are that slot's options. Palette only: `direction/palette.md` → Build. Reference only: `references/index.md`. Still one turn, sample pages, a recommendation, mixing.
-- **Native targets:** the platform system is fixed and **Recommended**. Bundles vary only the brand layer (`platforms/multi-target.md` → Brand layer). Bundle 1 is the platform system with a brand accent, or, when `settings.look` is `reference` or `custom`, the platform system carrying that brand layer; that bundle is the Recommended one.
+- **Native targets:** the platform system is fixed and **Recommended**. Bundles vary only the brand layer (`platforms/multi-target.md` → Brand layer vs platform layer). Bundle 1 is the platform system with a brand accent, or, when `settings.look` is `reference` or `custom`, the platform system carrying that brand layer; that bundle is the Recommended one.
 
 ## Slots
 
@@ -79,7 +79,7 @@ A mix is re-checked before it locks: contrast, a type pairing that holds, no sof
 - **User store:** nothing saved at the pick. Saved at pilot confirmation.
 - **Two picked:** nothing locks yet. Both go to the pilot. The pilot pick locks one, or a mix.
 
-Once locked, no later step re-picks a slot on its own. The user can change one at the pilot (`library/library.md` → Pilot) or later through `tune` (`core/detect.md` → Lock).
+Once locked, no later step re-picks a slot on its own. The user can change one at the pilot (`library/library.md` → Pilot) or later through `tune` (`core/ask.md` → Lock).
 
 Unattended: nothing locks. Deliver the cards, sample pages and same-turn questions, stop.
 

@@ -22,7 +22,7 @@ Load a `.preview.md` file only to draw or check a preview. Cross-platform framew
 
 `settings.look` in DESIGN.md decides (`templates/design-md.md`):
 
-- `native`: these files are the look. The brand layer on top is the one `platforms/multi-target.md` → Brand layer defines; everything in its platform layer comes from these files.
+- `native`: these files are the look. The brand layer on top is the one `platforms/multi-target.md` → Brand layer vs platform layer defines; everything in its platform layer comes from these files.
 - `reference: <name or link>`: the user pointed to a look. Read it (`modes/mirror.md` → Extract) and record it as the brand layer. These files still give the platform's structure, targets and system parts, which the reference never overrides unless the user says so.
 - `custom`: the user described a look. Same as reference: their words are the brand layer.
 

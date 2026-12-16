@@ -63,7 +63,7 @@ Run in parallel when the environment allows. They never see each other's finding
 3. **Clickability map** across the screen (test 10).
 4. **Primary-path walk:** for each top task, rate every step self-evident, needs a moment, needs explanation (`UX-H2`). Note any step that isn't a mindless choice.
 5. **Gulf check** per action: can the user tell what it will do, and that it worked? (`UX-H6`, `UX-S10`)
-6. **Failure walk** (`quality/verify.md` → Failure walk): one error, one destructive action, one back navigation mid-task. In the build when one runs, else in the states shown.
+6. **Failure walk** (`quality/verify.md` → Failure walk and manual passes): one error, one destructive action, one back navigation mid-task. In the build when one runs, else in the states shown.
 7. **Ethics sweep:** pricing, consent, cancellation, notifications, engagement mechanics (`UX-F3`, `UX-H9`, `UX-S12`).
 8. **Hierarchy and density:** blurred and grayscale focal points and the primary action count (test 11), density against posture (`UX-S11` ◐).
 

@@ -42,7 +42,7 @@ Risk: low (no tell on its own), medium (a Soft tell or Watch-list item when done
 | trading terminal | dense dark grid of prices and orders; see Trading terminal | trading, market data, pro finance tools | low for its audience; high on marketing |
 | terminal-mono | one monospace face, a character grid, a prompt and keyboard-first actions | developer tools, CLIs on the web, hacker zines | medium: fake terminal mockups and blinking cursors are Soft tells |
 | hand-drawn | real drawings by a person, used for spot illustration; UI stays clean | children's, education, personal, food | high: marker-font notes and scribbled arrows are Soft tells and wave 3 |
-| fantasy | ornament and type from one tradition (a map, a codex, a game world), drawn for this product | games, fiction, tabletop tools | medium: faux-script costume (`markets/index.md` → Costume) |
+| fantasy | ornament and type from one tradition (a map, a codex, a game world), drawn for this product | games, fiction, tabletop tools | medium: faux-script costume (`markets/details.md` → Costume) |
 | luxury-dark | deep neutral canvas, one metal or warm accent, slow pacing, large photography | fashion, hospitality, automotive, spirits | medium: dark-only as a reflex (Soft tells) |
 | friendly | rounded shapes, warm saturated colours, a character or mascot with a job, pressable buttons | consumer apps, learning, health habits | medium: shape-assembled mascots are Soft tells |
 | collage | layered cut-paper images, mixed type, visible tape and grain, made from real material | art, culture, music, small editorial | high: sticker collage is wave 3 and a Tier C reject |
