@@ -106,19 +106,19 @@ Route: sketch · web + ios · marketing + event-page · kind: Status page · new
 
 - **1 Route** (steps 1–3): `modes/sketch.md`, profile, surface, variant, kind, `markets/index.md` (new design or unsettled market), `apps/web/archetypes.md` (web, page structure open), `library/library.md` (library exists)
 - **2 Direction** (steps 4–7): `direction/brief.md`, `direction/creativity.md`, `direction/trends.md`, `direction/direction.md`, `direction/palette.md`, `direction/intake.md`, `references/index.md`, `references/styles.md`, `craft/anti-slop.md`, `craft/comfort.md`, market note. Once bundles name references: their `references/brands/<slug>.md`, one batch
-- **3 Pilot** (steps 8–11): `core/build.md`, `craft/motion.md`, `craft/icons.md`, `craft/ux-rules.md`, `craft/copy.md`, `craft/components.md`, `craft/forms.md` (pilot screen takes input), `apps/tells.md`, `library/library.md`, `quality/gate.md`, `quality/verify.md`, `quality/review/page.md`, `quality/review/component.md`, preview files. At confirmation, one more batch: `templates/design-md.md`, `templates/library-files.md`, `templates/probe-spec.md` (probe runs), `library/user-store.md`, `library/handoff.md`, `templates/component-sheet.md` and `apps/web/component-sheet.md` (web)
-- **4 Verify** (steps 12–13): `craft/forms.md` (new screen takes input); rest loaded
+- **3 Pilot** (steps 8–11): `core/build.md`, `craft/motion.md`, `apps/web/motion.md` (web), `craft/icons.md`, `craft/ux-rules.md`, `craft/copy.md`, `craft/components.md`, `craft/forms.md` (pilot screen takes input), `apps/tells.md`, `library/library.md`, `library/pilot.md`, `quality/gate.md`, `quality/verify.md`, `quality/review/page.md`, `quality/review/component.md`, preview files. At confirmation, one more batch: `templates/design-md.md`, `templates/library-files.md`, `templates/probe-spec.md` (probe runs), `library/user-store.md`, `library/handoff.md`, `templates/component-sheet.md` and `apps/web/component-sheet.md` (web)
+- **4 Verify** (steps 12–13): `craft/forms.md` (new screen takes input), `library/build.md` (build asked); rest loaded
 
 ### tune
 
-- **1 Route**: `modes/tune.md`, profile, surface (Required states only), `library/library.md`, `craft/components.md` (part adds to the shell), the scope's file: `direction/palette.md` (color), `craft/comfort.md` (density), `craft/motion.md` (motion), `craft/icons.md` (icons), `markets/index.md` and the market note (market). After DESIGN.md: the target's library files, one batch (`library/library.md → Load`)
-- **3 Build**: `core/build.md`, `craft/anti-slop.md`, `craft/ux-rules.md`, `craft/components.md`, `craft/copy.md` (text added or edited), `craft/comfort.md` (spacing or type changes), `craft/forms.md` (part takes input), `apps/tells.md`, `quality/verify.md` (Baseline before any edit), `library/handoff.md`, `apps/web/component-sheet.md` (web library with component sheet), preview files (design-only native preview). Design-only: `library/handoff.md` and preview files alone
+- **1 Route**: `modes/tune.md`, profile, surface (Required states only), `library/library.md`, `craft/components.md` (part adds to the shell), the scope's file: `direction/palette.md` (color), `craft/comfort.md` (density), `craft/motion.md` and `apps/web/motion.md` (motion), `craft/icons.md` (icons), `markets/index.md` and the market note (market). After DESIGN.md: the target's library files, one batch (`library/library.md → Load`)
+- **3 Build**: `core/build.md`, `craft/anti-slop.md`, `craft/ux-rules.md`, `craft/components.md`, `craft/copy.md` (text added or edited), `craft/comfort.md` (spacing or type changes), `craft/forms.md` (part takes input), `apps/tells.md`, `quality/verify.md` (Baseline before any edit), `library/handoff.md`, `library/build.md`, `apps/web/component-sheet.md` (web library with component sheet), preview files (design-only native preview). Design-only: `library/handoff.md` and preview files alone
 - **4 Verify**: `quality/gate.md`, `quality/review/page.md`, `quality/review/component.md`
 
 ### mirror
 
 - **1 Route**: `modes/mirror.md`, `references/index.md`
-- **2 Extract and report**: `quality/verify.md` (Visual widths), `craft/motion.md` (Motion Map), `direction/palette.md`, `quality/gate.md` (report only), `craft/anti-slop.md`, `craft/ux-rules.md`, `apps/tells.md`, profile (native app screenshot)
+- **2 Extract and report**: `quality/verify.md` (Visual widths), `craft/motion.md` (Motion Map), `apps/web/motion.md` (web), `direction/palette.md`, `quality/gate.md` (report only), `craft/anti-slop.md`, `craft/ux-rules.md`, `apps/tells.md`, profile (native app screenshot)
 - **3–4**: after both picks: next mode's batches from its entry stage; `library/user-store.md` when saving the reference
 
 ### reshape
