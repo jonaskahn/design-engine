@@ -2,9 +2,9 @@
 
 Detect first, then ask. Detection runs on every run with a project, attachment, URL or screenshot in reach, before any question. Nothing is built on a guess.
 
-Contents: Look · Market signals · State · Lock · User store · Inventory · Intent or craft · Options · Turns · Look question · Voice · Coherence check
+Contents: Detect · Market signals · State · Lock · User store · Inventory · Intent or craft · Options · Turns · Look question · Voice · Coherence check
 
-## Look
+## Detect
 
 Read only design-bearing files. Never open `.env`, credentials or secrets.
 

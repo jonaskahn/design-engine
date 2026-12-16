@@ -15,7 +15,7 @@ Contents: Start · Mode · Continue · App type and targets · Surface · Varian
 ## Start
 
 1. Classify the request with the tables below, Mode to Scope. Anything still unclear goes into the routing question (`core/ask.md → Turns`).
-2. Read the mode's stage 1 batch (Load batches) in one parallel tool call. Put the project reads in the same call: `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, the library folder `docs/designs/`, token and theme files. The full detection list is `core/ask.md → Look`; read what it adds in one more batch.
+2. Read the mode's stage 1 batch (Load batches) in one parallel tool call. Put the project reads in the same call: `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, the library folder `docs/designs/`, token and theme files. The full detection list is `core/ask.md → Detect`; read what it adds in one more batch.
 3. Report the inventory with the route line first (`core/ask.md → Inventory`), then ask the routing question.
 4. Each later stage is one more batch, read when the stage starts.
 
