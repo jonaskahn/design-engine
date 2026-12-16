@@ -14,13 +14,18 @@ Paths are from the skill root. Old to new paths: `docs/path-map.md`.
 - `apps/_template/` replaced by `apps/placeholders.md` and repo `docs/adding-an-app-type.md`. Three tells files merged into `apps/tells.md`.
 - New lazy files: `markets/details.md`, `craft/comfort-scanner.md`.
 
-**Rules (conflicts C1-C24 settled)**
+**Rules (conflicts C1-C24 settled; list in `docs/conflicts.md`)**
 - One precedence ladder; market notes are level 6, references 7, catalog 8. The user store sets **Recommended** only.
 - Contrast floor beats the default accent: a label on an accent fill is text (4.5:1, or 3:1 large text); the system tint stays for icons and fills with no text (3:1).
 - Target floor: touch 44 pt iOS, 48 dp Android, 44 CSS px web under a coarse pointer, 24 CSS px under a fine pointer; pointer platforms use their own minimum; inline links exempt (`UX-F1`). `UX-H7` carries the macOS destructive-default exception.
 - Stack threshold has one home (`core/rules.md` → Tiers), including 0 unrecorded soft tells in the first viewport of the pilot or primary screen.
 - One fact notation (✓ · *(secondary)* · ◌); `[knowledge]` retired.
 - Palettes: always 2-3 options, one **Recommended**.
+
+**Lazy files**
+- Build-time rules are in `core/build.md`; the look question is in `core/look.md` and the code scan list in `core/detect.md`.
+- Case files load only in their case (`SKILL.md` → Load batches): `platforms/<os>-parts.md`, `-build.md`, `-changes.md`, `qt-styles.md`; `craft/icons-native.md`, `craft/components-native.md`, `craft/anti-slop-plan.md`, `craft/ux-principles.md`; `direction/palette-change.md`, `intake-gated.md`, `trends-research.md`; `references/lock-in.md`; `library/pilot.md`, `library/build.md`; `apps/web/motion.md`; `quality/gate-limits.md`, `gate-open.md`, `verify-drift.md`, `verify-native.md`, `review/page-later.md`, `review/fallbacks.md`; `templates/library-files-extra.md`; `apps/web/component-sheet-sync.md`.
+- Wording follows `docs/STYLE.md`. Words loaded by a web sketch fell from about 46k to about 38k; the always-loaded core from 5.4k to 3.9k.
 
 **Quality**
 - Per-component review (`quality/review/component.md`, gate step 4b) beside the page review (4a), with prompt briefs in `quality/review/prompts/`.
