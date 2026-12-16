@@ -37,7 +37,7 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 
 ## Fix the source first
 
-A part that looks wrong (no side padding, a lost background, a button that floats in the wrong place) is fixed where the wrong value comes from, not with one more rule on top (`core/rules.md` → Screen is the truth).
+A part that looks wrong (no side padding, a lost background, a button that floats in the wrong place) is fixed where the wrong value comes from, not with one more rule on top (`core/build.md` → Screen is the truth).
 
 1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope: one line saying so.
 2. **Override budget.** `!important`, a longer selector added only to win, or more than one override for one problem means the base layer is wrong: stop and fix it there. An override that stays gets a one-line comment beside it with the reason.

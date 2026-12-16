@@ -134,7 +134,7 @@ Or `units: inline`, or `units: not checked on screen`. An open P0 or P1 fails th
 
 ## Loop
 
-- Fix P0 and P1 at the source layer first (`core/rules.md` → Screen is the truth).
+- Fix P0 and P1 at the source layer first (`core/build.md` → Screen is the truth).
 - Re-probe only the affected units (`run.mjs --units <ids>`). A token, reset or global fix re-queues every unit that reads it.
 - **Round 2 runs in verify mode** (`quality/review/prompts/component-verify.md`): the same packet plus that unit's own open findings. The reviewer answers closed or open for each and reports new P0 only. It never sees other units' or page reviewers' findings.
 - **Two loops per unit.** After that, `quality/gate.md` → Fix loop decides what is blocked, shown with options or listed.

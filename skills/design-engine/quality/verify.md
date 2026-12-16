@@ -99,7 +99,7 @@ With a library:
 
 ## Probe
 
-The probe checks the rendered screen, not the source (`core/rules.md` → Screen is the truth). Write one spec per app from `templates/probe-spec.md` and keep it at `.design-engine/probes/<app>.probe.mjs`, next to its summary.
+The probe checks the rendered screen, not the source (`core/build.md` → Screen is the truth). Write one spec per app from `templates/probe-spec.md` and keep it at `.design-engine/probes/<app>.probe.mjs`, next to its summary.
 
 - **What it covers:** every changed screen, in every state it can reach (default, pressed, selected, disabled, empty, loading, error, toast open, sheet open, menu open), every shipped theme (light, dark, high contrast where offered) and every device frame in the spec. A state the screen can't show goes under `noStates` with a reason, so the summary says it was skipped on purpose.
 - **Checks:** inset and balance, fit and overflow, target, contrast, consistency, floating items, cascade (`scripts/probe/README.md` → Checks). Numbers come from the scanner tables and `platforms/<platform>.tokens.json` (its `part` group); an unconfirmed value is reported Soft with that note, never Hard.
@@ -136,4 +136,4 @@ node <skill-dir>/scripts/slop-scan.mjs preview.html --measures measures.json --p
 
 What was verified, with which tool; what failed and was fixed; what remains unverified, and why.
 
-**Not checked on screen** is the one wording for work nobody saw rendered (`core/rules.md` → Screen is the truth). No browser, simulator or preview that loads: run the scan, then open the report with **Not checked on screen** and say why. List what did not run as manual steps: the probe's checks, with the states, themes and devices it would have covered, and the screenshot tests. Never write "passes" or "done" for a screen nobody saw rendered. Never report a visual pass that didn't happen.
+**Not checked on screen** is the one wording for work nobody saw rendered (`core/build.md` → Screen is the truth). No browser, simulator or preview that loads: run the scan, then open the report with **Not checked on screen** and say why. List what did not run as manual steps: the probe's checks, with the states, themes and devices it would have covered, and the screenshot tests. Never write "passes" or "done" for a screen nobody saw rendered. Never report a visual pass that didn't happen.

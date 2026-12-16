@@ -55,7 +55,7 @@ const cases = [
   // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label
   // spilling at 360px; the page at 1280px and the 72-character line at 1280px pass. icon-missing: the search input.
   { name: 'responsive web', args: ['responsive/page.html', '--measures', 'responsive/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 7, waived: 0, stacked: 0 },
-    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },  // Cascade (core/rules.md → Screen is the truth). The reset `.app button { padding: 0; background: none }` is (0,1,1)
+    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },  // Cascade (core/build.md → Screen is the truth). The reset `.app button { padding: 0; background: none }` is (0,1,1)
   // and beats every one-class component: .btn, .icon-btn, .topic, .fab and the centred flex:1 .cta (whose equal empty
   // sides hide the zero padding on screen) each lose their padding (Hard cascade-floor) and their background
   // (◐ cascade-override). The FAB's inline `bottom` beats its own rule (◐ inline-override). `.ok` sits outside `.app`

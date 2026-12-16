@@ -45,7 +45,7 @@ A starter note older than about 3 months: same steps, preferring a fresher store
 - Title `# <Country> · <locale>`, then `Verified as of: <date>` and a `Sources:` line.
 - Sections in this order: Script and type · Density and layout · Color and symbols · Sign-in, payment, messaging · Behavior · Formats and forms · Tone · Legal floor · Costume to avoid · Observe.
 - Leave out a section with nothing sourced. Add one only for what the order has no place for, after Formats and forms (as `markets/zh-cn.md` → Hosting and services).
-- Reading values a scanner table already holds are cited, never restated (`core/rules.md` → Limits).
+- Reading values a scanner table already holds are cited, never restated (`core/build.md` → Limits).
 
 ## Costume
 

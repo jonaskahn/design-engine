@@ -2,7 +2,7 @@
 
 Contents: Per app, at run time · Checks · Units · Record format (v1)
 
-The rendered check. The screen is the truth (`core/rules.md` → Screen is the truth): every check here reads
+The rendered check. The screen is the truth (`core/build.md` → Screen is the truth): every check here reads
 computed values from the rendered page, in every state, theme and device the probe spec names. `slop-scan.mjs`
 stays the fast static pre-check before it.
 

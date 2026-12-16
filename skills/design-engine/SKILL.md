@@ -19,7 +19,7 @@ Contents: Start · Mode · Continue · App type and targets · Surface · Varian
 3. Report the inventory with the route line first (`core/ask.md → Inventory`), then ask the routing question.
 4. Each later stage is one more batch, read when the stage starts.
 
-Paths are from this skill's folder. `file.md → Heading` means that heading in that file. Checks judge the rendered screen, not the source (`core/rules.md → Screen is the truth`).
+Paths are from this skill's folder. `file.md → Heading` means that heading in that file. Checks judge the rendered screen, not the source (`core/build.md → Screen is the truth`).
 
 ## Mode
 
@@ -142,7 +142,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 - **Profile** is the profile files of every target (App type and targets), plus `platforms/multi-target.md` for multi-target. **Surface** is the routed surface file, **variant** the routed variant file, **kind** the routed `apps/<type>/kinds.md` heading.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>.preview.md` per target, plus `apps/mobile/devices.md` for a device frame.
 - **Market note:** `markets/<locale>.md`, only when the task touches formats, script, type or color meaning.
-- **Lazy files**, read only in the case named, in the batch of the stage that meets it: `markets/details.md` (a market with no starter note, a note written or refreshed, a Nastaliq script, a place named as a mood) · `craft/comfort-scanner.md` (a comfort finding reported or waived).
+- **Lazy files**, read only in the case named, in the batch of the stage that meets it: `markets/details.md` (a market with no starter note, a note written or refreshed, a Nastaliq script, a place named as a mood) · `craft/comfort-scanner.md` (a comfort finding reported or waived) · `core/research.md` (a fact missing or a file stale).
 - Not read by the agent: `platforms/<os>.tokens.json` (the probe reads it). `references/brands/<slug>.tokens.json` is read only at lock-in of that reference (`references/index.md → Lock-in`). The prompts in `quality/review/prompts/` go to review subagents: read only the one being sent, when it is sent.
 - Email drops `craft/motion.md`, `apps/web/archetypes.md` and `apps/tells.md` everywhere: its tells live in `apps/email/app.md`.
 
@@ -152,7 +152,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 |---|---|---|
 | 1 Route | 1–3 | `modes/sketch.md` · profile · surface · variant · kind · `markets/index.md` (new design or unsettled market) · `apps/web/archetypes.md` (web, page structure open) · `library/library.md` (a library exists) |
 | 2 Direction | 4–7 | `direction/brief.md` · `direction/creativity.md` · `direction/trends.md` · `direction/direction.md` · `direction/palette.md` · `direction/intake.md` · `references/index.md` · `references/styles.md` · `craft/anti-slop.md` · `craft/comfort.md` · market note. Once bundles name references: their `references/brands/<slug>.md` files, in one batch |
-| 3 Pilot | 8–11 | `craft/motion.md` · `craft/icons.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/components.md` · `craft/forms.md` (a pilot screen takes input) · `apps/tells.md` · `library/library.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · preview files. At confirmation, one more batch: `templates/design-md.md` · `templates/library-files.md` · `templates/probe-spec.md` (the probe runs) · `library/user-store.md` · `library/handoff.md` · web: `templates/component-sheet.md` · `apps/web/component-sheet.md` |
+| 3 Pilot | 8–11 | `core/build.md` · `craft/motion.md` · `craft/icons.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/components.md` · `craft/forms.md` (a pilot screen takes input) · `apps/tells.md` · `library/library.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · preview files. At confirmation, one more batch: `templates/design-md.md` · `templates/library-files.md` · `templates/probe-spec.md` (the probe runs) · `library/user-store.md` · `library/handoff.md` · web: `templates/component-sheet.md` · `apps/web/component-sheet.md` |
 | 4 Verify | 12–13 | `craft/forms.md` (a new screen takes input); everything else is loaded |
 
 ### tune
@@ -161,7 +161,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 |---|---|
 | 1 Route | `modes/tune.md` · profile · surface (Required states only) · `library/library.md` · `craft/components.md` (a part that adds to the shell) · scope file: `direction/palette.md` (color) · `craft/comfort.md` (density) · `craft/motion.md` (motion) · `craft/icons.md` (icons) · `markets/index.md` and the market note (market). Once DESIGN.md is read: the target's library files, in one batch (`library/library.md → Load`) |
 | 2 Direction | none: tune has no direction pick |
-| 3 Build | `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/components.md` · `craft/copy.md` (the change adds or edits text) · `craft/comfort.md` (spacing or type changes) · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet) · preview files (a design-only preview of a native screen). Design-only: `library/handoff.md` and the preview files alone |
+| 3 Build | `core/build.md` · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/components.md` · `craft/copy.md` (the change adds or edits text) · `craft/comfort.md` (spacing or type changes) · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet) · preview files (a design-only preview of a native screen). Design-only: `library/handoff.md` and the preview files alone |
 | 4 Verify | `quality/gate.md` · `quality/review/page.md` · `quality/review/component.md` |
 
 ### mirror
@@ -184,7 +184,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 | stage | batch |
 |---|---|
 | 1 Route | `modes/review.md` · profile |
-| 4 Report | kind (Watch for only) · `apps/tells.md` · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/icons.md` · `craft/components.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · web with a component sheet: the project's `previews/components.html` |
+| 4 Report | `core/build.md` · kind (Watch for only) · `apps/tells.md` · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/icons.md` · `craft/components.md` · `quality/gate.md` · `quality/verify.md` · `quality/review/page.md` · `quality/review/component.md` · web with a component sheet: the project's `previews/components.html` |
 
 ## Market
 

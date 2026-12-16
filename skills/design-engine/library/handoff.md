@@ -38,7 +38,7 @@ One self-contained prompt another design or coding agent can use without the int
 2. **Content and function:** real sections, data, tasks and states. Labeled placeholders for missing facts or assets. Copy per `craft/copy.md`.
 3. **Structure and hierarchy:** composition, order, information architecture, navigation, emphasis; the signature and where it sits.
 4. **Visual system:** palette, theme strategy (both token sets when both ship), type, icon set with sizes, level and exceptions, component icon slots, imagery, spacing, controls, cards. Exact values when locked or referenced.
-5. **Responsive and accessible behavior:** the defaults (`core/rules.md`), device priority, the accessibility target (market legal floor included), text direction and expansion when in scope, the market's formats.
+5. **Responsive and accessible behavior:** the defaults (`core/build.md` → Defaults on every result), device priority, the accessibility target (market legal floor included), text direction and expansion when in scope, the market's formats.
 6. **Interaction and motion:** feedback timing, undo and confirmation, error and empty states, forms (`craft/forms.md`), task-specific behavior; the Motion Map.
 7. **Constraints and preservation:** brand rules, existing content and functions, technical limits, privacy placeholders, prohibited invention.
 8. **Acceptance criteria:** observable qualities, including the trunk test and the top tasks done without explanation.
