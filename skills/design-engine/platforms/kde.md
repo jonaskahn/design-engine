@@ -54,7 +54,7 @@ Defaults; users override.
 | General, toolbar, menu, window title, taskbar | Noto Sans | 10 pt | Regular | ✓ plasma-integration kfontsettingsdata.cpp |
 | Fixed width | Hack | 10 pt | Regular | ✓ kfontsettingsdata.cpp |
 | Smallest readable | Noto Sans | 8 pt | Regular | ✓ kfontsettingsdata.cpp |
-| Heading level 1 / 2 / 3 / 4 / 5+ | Noto Sans | × 1.35 / 1.20 / 1.15 / 1.10 / 1.0 (13.5 / 12 / 11.5 / 11 / 10 pt at 10) | DemiBold if Primary, else Normal | ✓ Kirigami Heading.qml |
+| Heading level 1 / 2 / 3 / 4 / 5+ | Noto Sans | × 1.35 / 1.20 / 1.15 / 1.10 / 1.0 (13.5 pt / 12 pt / 11.5 pt / 11 pt / 10 pt at 10) | DemiBold if Primary, else Normal | ✓ Kirigami Heading.qml |
 
 Secondary headings render at opacity 0.75 ✓. Point sizes in brackets are arithmetic, not a published ramp. No published line height (Qt font metrics). Default Heading: level 1, type Normal ✓ Heading.qml.
 
