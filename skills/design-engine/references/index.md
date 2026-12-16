@@ -53,6 +53,10 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–12 | consumer retail, government | never |
 | `openai` | quiet chat that defers to answers | brand | ai-chat, marketing | quiet | both | 8–12; pill chips | playful consumer, loud retail | 2026-12-16 type |
 | `perplexity` | answers with visible sources | brand | ai-chat, content, marketing | quiet | both | soft; pill chips | playful consumer, luxury | 2026-12-16 |
+| `slack` | warm workplace chat, one dark rail | brand | application, desktop, mobile | vivid | both | 4–8 | luxury, editorial | never |
+| `discord` | dark community rooms, one blurple | brand | application, desktop, mobile, marketing | dark-tech | both | 4–16; pill | compliance, finance, government | 2026-12-16 brand |
+| `warp` | blocks make the terminal legible | brand | desktop, application, marketing | dark-tech | dark | panels; pill | consumer retail, editorial | never |
+| `superhuman` | keyboard-first speed, premium calm | brand | desktop, application, mobile, marketing | lux | both | 8, 16 | public sector, dense analytics | never |
 | `airbnb` | photography as interface | brand | commerce, marketing, mobile | warm | light | 8–20 | developer docs, industrial | never |
 | `spotify-encore` | content colour, achromatic chrome | brand | marketing, mobile, commerce | dark-tech | dark | 4–8; pill | enterprise, government | never |
 | `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 2–16; pill | playful consumer, editorial | 2026-12-16 |
