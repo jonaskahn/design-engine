@@ -14,4 +14,4 @@ Do: one saturated tile per row · mono only for time and labels · let headline 
 Don't: wash whole pages in mint · mix more than two accents in one tile · soften the type to medium weights
 Slop overlap: neon on near-black is a soft tell (Colour) unless The Verge is locked
 Licensing: all three families are commercial.
-Conflicts: the older snapshot held magenta `#E2219B`, thick black keylines and square corners (pre-2022). open-design's token file gives `#ff00a8`; its prose gives the mint and ultraviolet above.
+Conflicts: the older snapshot held magenta `#E2219B`, thick black keylines and square corners (pre-2022). One extraction's token file gives `#ff00a8`.

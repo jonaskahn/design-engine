@@ -1,6 +1,6 @@
 # Kami
 Lesson: print-grade document typesetting
-Fit: content, personal (resumes, one-pagers, reports, decks, PDF) · Poor fit: application UI, dashboards, playful consumer
+Fit: content, personal (resumes, reports, decks, PDF) · Poor fit: application UI, dashboards, playful consumer
 Register: warm · Theme: light, with a white-paper print variant
 Source: https://github.com/tw93/kami, an open-source document skill (published, MIT) · Verified: 2026-12-16
 Colour, light: canvas parchment `#f5f4ed`, never pure white · one accent, ink blue `#1b365d`, on no more than about 5% of a page · warm greys only (observed in the skill) · tag fills as solid hex, never alpha, so print does not double-paint (observed)
@@ -13,4 +13,4 @@ Signature: parchment page; one ink-blue accent; serif hierarchy by size and spac
 Do: one typeface per language per page · fix line breaks by layout, never by rewording · check every page for orphans
 Don't: synthetic bold · a second accent · alpha tag fills
 Slop overlap: parchment plus serif is wave 2 (`craft/anti-slop.md` → Generations) on screen UI; it fits printed documents only
-Licensing: kami is MIT; TsangerJinKai02 is free for personal use only, commercial use needs a licence.
+Licensing: kami is MIT; TsangerJinKai02 is free for personal use only.

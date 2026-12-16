@@ -12,6 +12,6 @@ Motion: quick; save, zoom to close-up
 Signature: column masonry with mixed aspect ratios; save button over the image on hover and focus; grey secondary buttons; close-up transition from grid to pin
 Do: let images set the colour · one red action per view · keep gutters tight and even
 Don't: masonry for same-ratio content · red on large fills · text-heavy cards
-Slop overlap: masonry is the reflex "inspiration gallery"; use it only when aspect ratios truly vary
+Slop overlap: reflex masonry; use it only when aspect ratios vary
 Licensing: Pin Sans is proprietary.
 Conflicts: the older snapshot held ink `#211922`, muted `#62625b`, sand button `#e5e5e0` (observed live, warmer than the tokens).

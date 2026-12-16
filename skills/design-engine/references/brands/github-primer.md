@@ -9,9 +9,9 @@ Type: Mona Sans VF first, then the system stack (published); Hubot Sans for disp
 Shape: radius 3 / 6 / 12, default 6, full pill (published); 8px spacing base; dense list rows
 Depth: borders over shadows; muted borders at 70% alpha
 Motion: 100–400ms steps (published); opacity and colour only
-Signature: border-driven panes; monospace code blocks; grey pill labels; subtle zebra tables; green and red diff semantics
+Signature: border-driven panes; mono code blocks; grey pill labels; subtle zebra tables; green and red diff semantics
 Do: one blue for links · green only for the primary and merge actions · tabular figures in counts
 Don't: shadows on panes · decorative colour · custom faces for code
 Slop overlap: dark-only (GitHub Dark is deliberate), pill-shaped labels
-Licensing: the Octocat is a protected asset.
+Licensing: the Octocat is protected.
 Conflicts: the older snapshot held muted `#656d76`, success `#1a7f37` as emphasis and dark border `#30363d` (stale).

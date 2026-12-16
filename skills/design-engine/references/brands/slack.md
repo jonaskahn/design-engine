@@ -14,4 +14,4 @@ Signature: aubergine sidebar beside a white message column; four-colour logo hue
 Do: one dark rail, light content · status hues only for state · user-picked themes for the rail
 Don't: logo colours as decoration · aubergine on content surfaces · emoji as UI icons
 Slop overlap: multi-colour accents; emoji are content here, never icons (Hard tell 2)
-Licensing: the Slack mark and logo colours follow Slack's brand terms.
+Licensing: the mark and logo colours follow Slack's brand terms.

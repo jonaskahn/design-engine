@@ -9,7 +9,7 @@ Type: Matter (proprietary) at regular weight on marketing; uppercase category la
 Shape: pill buttons (50px) on marketing; blocks as rounded panels grouping each command with its output (observed)
 Depth: a block is one tonal step above the canvas; the selected block gains an outline
 Motion: quick; the input stays put while output streams above it
-Signature: each command and its output as one selectable block; an editor-style input at the bottom with cursor, selection and completions; command palette; warm greys instead of cold black
+Signature: each command and its output as one selectable block; an editor-style input at the bottom; command palette; warm greys instead of cold black
 Do: group output by command · keep the input fixed and editable · warm neutrals for long sessions
 Don't: neon on black · animate output text · hide the raw text behind decoration
 Slop overlap: fake terminal mockups are a soft tell on marketing pages; show the real product

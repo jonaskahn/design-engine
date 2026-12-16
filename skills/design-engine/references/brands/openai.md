@@ -9,7 +9,7 @@ Type: OpenAI Sans in five weights with italics (published, proprietary); a serif
 Shape: radius 8–12, pills for chips and tags (observed); apps follow system corner rounds (published)
 Depth: whitespace instead of dividers; few shadows
 Motion: quiet; streaming text is the main movement
-Signature: a centred composer on a blank canvas; monochrome chrome; colour only in content and imagery; generous whitespace
+Signature: a centred composer on a blank canvas; monochrome chrome; colour only in content and imagery
 Do: system colours for text, icons and dividers · at most two primary actions per card · monochrome outlined icons
 Don't: custom gradients or patterns · coloured backgrounds behind text · nested scrolling in inline cards
 Slop overlap: a centred composer on white is the default chat skeleton; give it a reason
