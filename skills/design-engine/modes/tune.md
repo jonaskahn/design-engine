@@ -66,15 +66,18 @@ A resumed run ("next screen", "continue") routes here from `SKILL.md → Continu
 
 Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file read only the Required states that apply to the part.
 
+## Baseline
+
+Before any edit, capture the containing screen and every screen under the touched components' `Used in`, at the widths and themes of `quality/verify.md` → Visual. Web: measure their regions too (`quality/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
+
 ## Handoff and build
 
 - Handoff: `library/handoff.md` → Tune handoff. The prompt covers only the part, names the files and components to reuse, the slot it goes into, and states what must not change: the shell, the template, the neighbours.
 - Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`apps/mobile/devices.md`).
-- **Baseline**, before any edit: capture the containing screen and every screen under the touched components' `Used in`, at the widths and themes of `quality/verify.md` → Visual. Web: measure their regions too (`quality/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
 - Update the library (`library/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
 - Component sheet, when the library has one (`apps/web/component-sheet.md` → Keep in step): the sections of the components touched; `tune · color`, `tune · density`, `tune · icons` and any token change re-render the whole sheet. Run `scripts/sheet-check.mjs` on it.
-- Verify: `craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `quality/verify.md` on the containing screen, the gate's scan on the changed files, the probe on the touched parts and their states, and the review agents the change triggers (`quality/review/page.md` → When). Compare with the Baseline (`quality/verify.md` → Layout drift): nothing outside the boundary moved.
+- Verify: `craft/components.md` on every component touched, including states the change needs (a loading state on a button made async). Then `quality/verify.md` on the containing screen, the gate's scan on the changed files, the probe on the touched parts and their states, the review agents the change triggers (`quality/review/page.md` → When) and the component review (`quality/review/component.md`). Compare with the Baseline (`quality/verify.md` → Layout drift): nothing outside the boundary moved.
 
 ## Breaking on purpose
 

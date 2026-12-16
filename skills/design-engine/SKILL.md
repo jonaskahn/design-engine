@@ -159,7 +159,7 @@ Route: sketch · web · content · kind: Status page · new design · load 10 fi
 |---|---|
 | 1 Route | `core/rules.md` · `core/ask.md` · `modes/tune.md` · profile · surface (Required states only) · `library/library.md` · `craft/components.md` (a part that adds to the shell) · scope file: `direction/palette.md` (color) · `craft/comfort.md` (density) · `craft/motion.md` (motion) · `craft/icons.md` (icons) · `markets/index.md` and the market note (market). Once DESIGN.md is read: the target's library files, in one batch (`library/library.md → Load`) |
 | 2 Direction | none: tune has no direction pick |
-| 3 Build | `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/comfort.md` · `craft/components.md` · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet). Design-only: `library/handoff.md` alone |
+| 3 Build | `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/comfort.md` · `craft/components.md` · `craft/forms.md` (the part takes input) · `apps/tells.md` · `quality/verify.md` (Baseline comes before any edit) · `library/handoff.md` · `apps/web/component-sheet.md` (web library with a component sheet) · preview files (a design-only preview of a native screen). Design-only: `library/handoff.md` and the preview files alone |
 | 4 Verify | `quality/gate.md` · `quality/review/page.md` · `quality/review/component.md` |
 
 ### mirror
