@@ -68,9 +68,13 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `duolingo` | gamified, character-led, pressable | brand | marketing, mobile | vivid | light | chunky | finance, health, legal | never |
 | `mailchimp` | off-kilter small-business warmth | brand | marketing, email | vivid | light | — | security, medical | never |
 | `klarna` | soft pink consumer fintech | brand | marketing, commerce, mobile | vivid | light | pill | B2B, government | never |
+| `nike` | product photography, shouting type | brand | commerce, marketing, mobile | lux | light | 0; pill | enterprise, documentation | never |
+| `starbucks` | warm retail greens, loyalty first | brand | commerce, mobile, marketing | warm | light | 12; pill | developer tools, enterprise | 2026-12-16 names |
 | `anthropic` | paper research lab (wave-2 source) | brand | marketing, content | warm | light | 12–32 | anything not Anthropic-adjacent | never |
 | `ikea-skapa` | price as hero | system | commerce, marketing | vivid | light | 4; pill CTA | luxury, dev tools | never |
 | `pinterest-gestalt` | image-first discovery | system | commerce, mobile | vivid | both | 16, 32 | dashboards, text docs | 2026-12-16 |
+| `xiaohongshu` | user photos lead, one red | brand | mobile, content, commerce | vivid | both | 12–16; pill | enterprise, finance tools | never |
+| `wechat` | native-feeling mini programs | system | mobile, application | quiet | both | 8 | marketing sites, luxury | 2026-12-16 |
 | `aesop` | restraint and literary pacing | brand | commerce, marketing | lux | light | 0 | mass retail, high urgency | never |
 | `bmw` | engineered understatement | brand | marketing, commerce, mobile | lux | both | 0 | developer docs, community | never |
 | `porsche-design-system` | engineered luxury system | system | marketing, application, commerce | lux | both | 4 | playful, community | never |
