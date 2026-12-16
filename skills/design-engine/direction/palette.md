@@ -28,13 +28,13 @@ Read the context first: the subject's world and the brief stub, audience, market
 4. Audience and market: color meanings for the locale, sector conventions that carry meaning (finance, health, safety).
 5. A chosen reference: its official tokens, per lock-in.
 
-**Options:** 3–5 standalone, or one per bundle. Each a complete role set.
-- **From the web** (2–3): one per same-logic product or reference, **adapted, not copied**. Keep the hue family and role logic. Re-tune every value to this app's roles, the contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
-- **Built-in** (1–2): derived from the subject's world. No web access: 2–3 built-in options from different hue origins.
-- **Stand-apart** (optional, 1): set against the crowd, with one line on what it differs from.
-- **Keep current:** on a change, always last.
+**Options:** always 2–3 standalone, or one per bundle. Each a complete role set. One **Recommended** (Show).
+- **From the web** (1–2): one per same-logic product or reference, **adapted, not copied**. Keep the hue family and role logic. Re-tune every value to this app's roles, the contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
+- **Built-in** (1–2): derived from the subject's world. No web access: all 2–3 are built-in, from different hue origins.
+- **Stand-apart** (optional, counts toward the 2–3): set against the crowd, with one line on what it differs from.
+- **Keep current:** on a change, always last. It does not count toward the 2–3.
 
-Options differ visibly: hue family, neutral temperature or contrast character. Never three shades of one idea.
+Options differ visibly: hue family, neutral temperature or contrast character. Never two shades of one idea.
 
 **Derivation** (every option):
 - Hue from the subject's world or the source product's logic: materials, artifacts, signage, existing marks. Never from habit.
