@@ -2,7 +2,7 @@
 
 Contents: When · What it shows · Catalog · Rules · Keep in step · Checks
 
-One page: every standard web component in the locked look, in every reachable state and shipped theme. It answers "what does a disabled select look like here?" Also called kitchen sink, component gallery, UI style sheet; not a mood board. Web only: native targets use the platform's gallery (`platforms/<platform>.md`).
+One page: every standard web component in the locked look, every reachable state, every shipped theme. Answers "what does a disabled select look like here?" Also called kitchen sink, component gallery, UI style sheet; not a mood board. Web only: native targets use the platform's gallery (`platforms/<platform>.md`).
 
 ## When
 
@@ -10,21 +10,16 @@ One page: every standard web component in the locked look, in every reachable st
 |---|---|
 | direction pick, pilot | none: look not locked |
 | pilot confirmed (`sketch`, `reshape` with a new direction) | with the library, same response (`library/library.md` → Write) |
-| backfill: first write into a code-only design | from the locked inventory, only if asked or the run builds over one new component |
-| `tune` on a library with a sheet | touched sections; `tune · color`, `tune · density`, `tune · icons`, token changes: all (Keep in step) |
-| `continue`, build | a section per new component, when built |
-| `review` | read it first: drift shows fastest |
-| user asks ("show me all the components", "make a style sheet") | from the confirmed library; on a `draft` one, say the look is not locked, offer the pilot first |
-| unattended | only on a confirmed library, never a draft |
+
+Backfill, `tune`, `continue`, `review`, a user's ask, unattended runs: `apps/web/component-sheet-sync.md` → When.
 
 Saved as `previews/components.html` in the library folder (`settings.library`, else `docs/designs/`); no writable project: a file or artifact. Never in the product build.
 
 ## What it shows
 
-In this order:
+In this order (frame: `templates/component-sheet.md`):
 
-- **Header:** product name, `Generated from DESIGN.md <status>`, density, market, icon set and level, theme switch (light, dark, high contrast if shipped); also follows `prefers-color-scheme` and `data-theme` on `<html>`.
-- **Index:** jump links, one per group.
+- **Header and index** as in the frame; the theme switch also follows `prefers-color-scheme` and `data-theme` on `<html>`.
 - **Foundations:** color roles with contrast pair and ratio, both themes side by side; type ramp with token names; spacing and radius scales to size; elevation; icon set at each ramp size; focus ring on a plain control.
 - **Each component**, by group: name, one-line "use for", variants, a state row of labelled instances. Real product copy, never lorem ipsum; placeholders labelled.
 - **Responsive:** width-dependent components (navigation, dialog, table, filters; `apps/web/responsive.md` → Patterns) add their phone form in a labelled 360 px frame.
@@ -149,19 +144,13 @@ States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked`
 
 ## Keep in step
 
-Library file: `library/library.md` → Sync rules.
-
-- DESIGN.md tokens or `settings` change: regenerate the token block, re-render, run Checks.
-- A component file gains a variant or state: update its section the same run.
-- Components index adds one: add a section; removes one: move it to **Not on this sheet** with `removed`.
-- The header's `Generated from DESIGN.md <status>` line carries the sync date.
-- Proof: `node <skill-dir>/scripts/sheet-check.mjs <sheet> --design <DESIGN.md> --surface <surface>` checks each required catalog id has a section or left-out reason, each Components index row (web) a section, each section its catalog states, the token block against DESIGN.md, and each forced state shares a selector with its real pseudo-class. Exit 1 on a Hard finding.
+Tokens, `settings`, a component file or the Components index changed after the sheet exists: `apps/web/component-sheet-sync.md` → Keep in step.
 
 ## Checks
 
 Before showing, after each change:
 
-1. `scripts/sheet-check.mjs` (above).
+1. `node <skill-dir>/scripts/sheet-check.mjs <sheet> --design <DESIGN.md> --surface <surface>` checks each required catalog id has a section or left-out reason, each Components index row (web) a section, each section its catalog states, the token block against DESIGN.md, and each forced state shares a selector with its real pseudo-class. Exit 1 on a Hard finding.
 2. `scripts/slop-scan.mjs`: Floor and Hard 0; ignore stack count and `multiple-primary`. Fix a Hard finding in the product stylesheet, not only the sheet.
 3. Probe (`quality/verify.md` → Probe), spec `templates/component-sheet.md` → Probe spec: every theme, phone and desktop small, overlay open states. `consistency` and `contrast` see every part and state at once.
 4. Gate look tests for parts (`quality/gate.md` → Look: 1, 2 without the stack count, 8, 10, 12, 14).
