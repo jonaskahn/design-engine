@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Dispatch — Port of Rotterdam · Europort Sector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F5F7F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF1F5;
+      --bg-hover: #E6ECF2;
+      --ink: #141A21;
+      --muted: #52606D;
+      --cobalt: #0B5CAD;
+      --cobalt-tint: #EBF3FC;
+      --amber: #9A5B13;
+      --amber-tint: #FDF4E7;
+      --green: #157347;
+      --green-tint: #EAF6F0;
+      --red: #B42318;
+      --red-tint: #FCECEB;
+      --hairline: #D8E0E8;
+      --font-ui: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd) {
+      margin: 0;
+    }
+
+    html {
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-canvas);
+      color: var(--ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 100;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sep {
+      height: 1px;
+      width: 100%;
+      background: var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-shell > *,
+    .workspace-grid > *,
+    .center-pane > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Operational Top Header */
+    .op-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .port-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .port-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: var(--cobalt-tint);
+      border: 1px solid #C6DCF4;
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .port-titles h1 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .port-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .utc-readout {
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .utc-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .utc-clock {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .search-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 4px 8px;
+      min-height: 36px;
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      padding: 4px 8px;
+      min-width: 0;
+      width: 100%;
+      max-width: 240px;
+      outline: none;
+    }
+
+    .status-filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--cobalt-tint);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .count-tag {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+    }
+
+    .filter-btn[aria-pressed="true"] .count-tag {
+      background: #FFFFFF;
+      color: var(--cobalt);
+    }
+
+    /* Main 3-Pane Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr) 360px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Left Port-Zone Rail */
+    .zone-rail {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .zone-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .zone-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      min-height: 34px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .zone-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .zone-btn[aria-pressed="true"] {
+      background: var(--cobalt-tint);
+      border-color: #C6DCF4;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .zone-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .zone-label-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hydro-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hydro-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .hydro-key {
+      color: var(--muted);
+    }
+
+    .hydro-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Center Operational Column */
+    .center-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ops-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Berth Gantt Timeline */
+    .gantt-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--bg-surface);
+    }
+
+    .gantt-board {
+      min-width: 580px;
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .gantt-scale-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      background: var(--bg-subtle);
+      padding: 6px 8px;
+      align-items: center;
+    }
+
+    .gantt-scale-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .gantt-hours {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .gantt-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 8px;
+      background: var(--bg-surface);
+    }
+
+    .gantt-row.is-alt {
+      background: #FAFBFC;
+    }
+
+    .gantt-berth-id {
+      display: flex;
+      flex-direction: column;
+      padding-right: 8px;
+    }
+
+    .berth-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .berth-cranes {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .gantt-track {
+      position: relative;
+      height: 34px;
+      background: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(16.666% - 1px),
+        #EDF1F5 calc(16.666% - 1px),
+        #EDF1F5 16.666%
+      );
+      border-radius: 3px;
+    }
+
+    .now-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--cobalt);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      border-radius: 3px;
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt-tint);
+      color: var(--ink);
+      padding: 4px 8px;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .gantt-bar.status-anchored {
+      background: var(--amber-tint);
+      border-color: #D49E5A;
+    }
+
+    .gantt-bar.status-cleared {
+      background: var(--green-tint);
+      border-color: #82C2A0;
+    }
+
+    .gantt-bar.status-hold {
+      background: var(--red-tint);
+      border-color: #E29B95;
+    }
+
+    .gantt-bar[aria-pressed="true"] {
+      outline: 2px solid var(--ink);
+      outline-offset: -1px;
+      z-index: 3;
+    }
+
+    .gantt-bar-name {
+      font-size: 12px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gantt-bar-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Vessel Manifest Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--bg-surface);
+    }
+
+    th {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.is-selected td {
+      background: var(--cobalt-tint);
+    }
+
+    .vessel-select-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 4px 8px;
+      min-height: 28px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      color: var(--ink);
+    }
+
+    .vessel-select-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--hairline);
+    }
+
+    tr.is-selected .vessel-select-btn {
+      color: var(--cobalt);
+    }
+
+    .vessel-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .vessel-carrier {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Status Pill (icon + text, never color alone) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-berthed {
+      background: var(--cobalt-tint);
+      border-color: #B8D4F1;
+      color: var(--cobalt);
+    }
+
+    .badge-anchored {
+      background: var(--amber-tint);
+      border-color: #E7C89C;
+      color: var(--amber);
+    }
+
+    .badge-cleared {
+      background: var(--green-tint);
+      border-color: #A6D7BE;
+      color: var(--green);
+    }
+
+    .badge-hold {
+      background: var(--red-tint);
+      border-color: #E9B0AB;
+      color: var(--red);
+    }
+
+    /* Right Inspector Card */
+    .inspector-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-head h2 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .tel-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tel-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tel-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .crane-assign-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .crane-assign-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .crane-select {
+      width: 100%;
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--bg-surface);
+      font-size: 13px;
+    }
+
+    .checklist-heading {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .manifest-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--bg-surface);
+    }
+
+    .manifest-checklist li {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .manifest-checklist li:last-child {
+      border-bottom: 0;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      min-height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .check-btn[aria-pressed="true"] {
+      background: var(--green-tint);
+      border-color: #A6D7BE;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-clear {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .action-clear:hover {
+      background: #094B8E;
+    }
+
+    .action-clear:disabled {
+      background: var(--bg-subtle);
+      border-color: var(--hairline);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .filter-btn-compact {
+      min-height: 28px;
+      padding: 4px 10px;
+    }
+
+    .btn-auto {
+      flex: 0 0 auto;
+    }
+
+    .btn-secondary {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-flag {
+      color: var(--red);
+      border-color: #E9B0AB;
+      background: var(--red-tint);
+    }
+
+    .btn-flag:hover {
+      background: #F9DFDD;
+    }
+
+    .dispatch-log {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .dispatch-log li {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      border-radius: 4px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .sr-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    @media (max-width: 1280px) {
+      .workspace-grid {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+      .inspector-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .zone-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 8px 10px 20px;
+      }
+      .op-header {
+        padding: 12px;
+      }
+      .header-controls {
+        width: 100%;
+      }
+      .search-field {
+        width: 100%;
+      }
+      .search-box input {
+        max-width: none;
+      }
+      .zone-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (pointer: coarse) {
+      .filter-btn, .zone-btn, .action-clear, .btn-secondary, .check-btn {
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-console" class="skip-link">Skip to dispatch workspace</a>
+
+  <div class="app-shell">
+    <header class="op-header">
+      <div class="port-brand">
+        <div class="port-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 9v12m-8-8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2" />
+            <circle cx="12" cy="6" r="3" />
+          </svg>
+        </div>
+        <div class="port-titles">
+          <h1>Port of Rotterdam · Europort Sector</h1>
+          <div class="port-subtitle">
+            <span>Berth Allocation &amp; Manifest Control</span>
+            <span class="mono">UN/LOCODE: NLRTM</span>
+            <span>VTS Channel 11</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="utc-readout" aria-label="Current UTC time">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 15" />
+          </svg>
+          <span class="utc-label">UTC</span>
+          <span id="utc-clock" class="utc-clock">2026-12-16 14:25:00</span>
+        </div>
+
+        <div class="search-field">
+          <label for="vessel-search">Find vessel or IMO</label>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <line x1="21" y1="21" x2="15" y2="15" />
+            </svg>
+            <input id="vessel-search" type="search" placeholder="MV, IMO, carrier..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="status-filter-group">
+          <span class="filter-group-label" id="status-filter-label">Vessel status filter</span>
+          <div class="filter-buttons" role="group" aria-labelledby="status-filter-label">
+            <button type="button" class="filter-btn" data-status="all" aria-pressed="true">
+              <span>All</span>
+              <span class="count-tag" id="cnt-all">8</span>
+            </button>
+            <button type="button" class="filter-btn" data-status="berthed" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1" />
+                <path d="M4 18l-1-5h18l-2 4" />
+                <path d="M5 13v-6h8l4 6" />
+              </svg>
+              <span>Berthed</span>
+              <span class="count-tag" id="cnt-berthed">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-status="anchored" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 15" />
+              </svg>
+              <span>Anchored</span>
+              <span class="count-tag" id="cnt-anchored">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-status="hold" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 9v4" />
+                <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87l-8.106-13.536a1.914 1.914 0 0 0-3.274 0z" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span>Hold</span>
+              <span class="count-tag" id="cnt-hold">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <aside class="zone-rail" aria-label="Port zones">
+        <div class="panel-title">
+          <span>Port Zones</span>
+          <span class="mono" style="font-size: 12px; color: var(--muted);">01–06</span>
+        </div>
+        <ul class="zone-list" id="zone-list"></ul>
+
+        <div class="sep" role="separator"></div>
+
+        <div class="hydro-card" aria-label="Sector telemetry">
+          <div class="panel-title">
+            <span>Hydrographic &amp; Crane Ops</span>
+          </div>
+          <div class="hydro-row">
+            <span class="hydro-key">Tide (NAP)</span>
+            <span class="hydro-val">+1.42 m HW</span>
+          </div>
+          <div class="hydro-row">
+            <span class="hydro-key">Wind</span>
+            <span class="hydro-val">WNW 14 kt</span>
+          </div>
+          <div class="hydro-row">
+            <span class="hydro-key">STS Cranes Active</span>
+            <span class="hydro-val" id="cranes-active">14 / 18</span>
+          </div>
+          <div class="hydro-row">
+            <span class="hydro-key">Pilots Dispatched</span>
+            <span class="hydro-val">4 Vessels</span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-console" class="center-pane">
+        <section class="ops-panel" aria-labelledby="timeline-heading">
+          <div class="panel-header">
+            <h2 id="timeline-heading" style="font-size: 15px; font-weight: 600;">Berth 01–06 Allocation Schedule (00:00–24:00 UTC)</h2>
+            <div class="panel-meta">
+              <span>Window: 2026-12-16</span>
+              <span class="mono">Current Line: 14:25 UTC</span>
+            </div>
+          </div>
+
+          <div class="gantt-scroll">
+            <div class="gantt-board">
+              <div class="gantt-scale-row">
+                <div class="gantt-scale-label">Berth / STS</div>
+                <div class="gantt-hours">
+                  <span>00:00</span>
+                  <span>04:00</span>
+                  <span>08:00</span>
+                  <span>12:00</span>
+                  <span>16:00</span>
+                  <span>20:00</span>
+                </div>
+              </div>
+              <div class="sep" role="separator"></div>
+              <div class="gantt-rows" id="gantt-rows"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ops-panel" aria-labelledby="manifest-heading">
+          <div class="panel-header">
+            <h2 id="manifest-heading" style="font-size: 15px; font-weight: 600;">Vessel Arrival &amp; Clearance Manifest</h2>
+            <div class="panel-meta">
+              <span id="manifest-summary">Showing 8 vessels</span>
+              <button type="button" class="filter-btn filter-btn-compact" id="reset-filters-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+                  <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+                </svg>
+                <span>Reset view</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Vessel / Carrier</th>
+                  <th scope="col">IMO</th>
+                  <th scope="col">Zone / Berth</th>
+                  <th scope="col">ETA / ETD UTC</th>
+                  <th scope="col">TEU Load</th>
+                  <th scope="col">Customs Status</th>
+                </tr>
+              </thead>
+              <tbody id="manifest-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside class="inspector-card" id="inspector-panel" aria-label="Vessel telemetry and customs clearance">
+        <div class="inspector-head">
+          <div>
+            <div style="font-size: 12px; color: var(--muted);" class="mono" id="insp-imo">IMO 9841205</div>
+            <h2 id="insp-name">MV Noordzee Horizon</h2>
+            <div style="font-size: 12px; color: var(--muted);" id="insp-carrier">Maersk North Europe · Flag NL</div>
+          </div>
+          <div id="insp-status-pill"></div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="tel-item">
+            <span class="tel-label">Assigned Zone</span>
+            <span class="tel-value" id="insp-berth">Berth 01</span>
+          </div>
+          <div class="tel-item">
+            <span class="tel-label">Schedule Window</span>
+            <span class="tel-value" id="insp-window">04:00–16:30</span>
+          </div>
+          <div class="tel-item">
+            <span class="tel-label">TEU Load</span>
+            <span class="tel-value" id="insp-teu">6,420 TEU</span>
+          </div>
+          <div class="tel-item">
+            <span class="tel-label">Draft / LOA</span>
+            <span class="tel-value" id="insp-dims">14.6 m / 336 m</span>
+          </div>
+          <div class="tel-item">
+            <span class="tel-label">Reefer / IMDG</span>
+            <span class="tel-value" id="insp-cargo">412 RF / 28 DG</span>
+          </div>
+          <div class="tel-item">
+            <span class="tel-label">Pilot &amp; Tugs</span>
+            <span class="tel-value" id="insp-pilot">2 Tugs · Moored</span>
+          </div>
+        </div>
+
+        <div class="crane-assign-row">
+          <label for="crane-select">STS Crane Assignment</label>
+          <select id="crane-select" class="crane-select">
+            <option value="STS-01 + STS-02 + STS-03">STS-01 + STS-02 + STS-03 (Active)</option>
+            <option value="STS-04 + STS-05">STS-04 + STS-05 (Active)</option>
+            <option value="STS-06 + STS-07">STS-06 + STS-07 (Standby)</option>
+            <option value="STS-08 (Feeder Gantry)">STS-08 (Feeder Gantry)</option>
+            <option value="Unassigned (Anchorage)">Unassigned (Anchorage)</option>
+          </select>
+        </div>
+
+        <div class="sep" role="separator"></div>
+
+        <div class="checklist-heading">Customs Manifest Checklist</div>
+        <ul class="manifest-checklist" id="insp-checklist"></ul>
+
+        <div class="inspector-actions">
+          <button type="button" class="action-clear" id="clear-hold-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2l4 -4" />
+            </svg>
+            <span>Clear Hold</span>
+          </button>
+          <button type="button" class="btn-secondary btn-flag" id="flag-inspection-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z" />
+              <path d="M5 21v-7" />
+            </svg>
+            <span>Flag Inspection</span>
+          </button>
+        </div>
+
+        <div class="sep" role="separator"></div>
+
+        <div class="checklist-heading">Sector Dispatch Log</div>
+        <ul class="dispatch-log" id="dispatch-log"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <div id="live-status" class="sr-live" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const BERTHS = [
+        { id: 'Berth 01', code: 'B-01', sub: 'Deep-Sea N', cranes: 'STS 01–03' },
+        { id: 'Berth 02', code: 'B-02', sub: 'Deep-Sea S', cranes: 'STS 04–06' },
+        { id: 'Berth 03', code: 'B-03', sub: 'Container E', cranes: 'STS 07–09' },
+        { id: 'Berth 04', code: 'B-04', sub: 'Feeder W', cranes: 'STS 10–11' },
+        { id: 'Berth 05', code: 'B-05', sub: 'Ro-Ro / Break', cranes: 'Ramp + 12' },
+        { id: 'Berth 06', code: 'B-06', sub: 'Bulk Terminal', cranes: 'Unloader 1–2' }
+      ];
+
+      const VESSELS = [
+        {
+          id: 'v1',
+          name: 'MV Noordzee Horizon',
+          carrier: 'Maersk North Europe',
+          flag: 'NL',
+          imo: '9841205',
+          berth: 'Berth 01',
+          zone: 'Berth 01',
+          startHr: 2.0,
+          endHr: 15.5,
+          eta: '02:00',
+          etd: '15:30',
+          teu: 6420,
+          draft: '14.6 m',
+          loa: '336 m',
+          reefer: 412,
+          imdg: 28,
+          pilot: '2 Tugs · Moored',
+          crane: 'STS-01 + STS-02 + STS-03',
+          opStatus: 'berthed',
+          customsStatus: 'cleared',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'IMDG Dangerous Goods Manifest', done: true },
+            { label: 'Phytosanitary / Reefer Seal Check', done: true }
+          ]
+        },
+        {
+          id: 'v2',
+          name: 'MV Elbe Mariner',
+          carrier: 'Hapag-Lloyd Express',
+          flag: 'DE',
+          imo: '9729410',
+          berth: 'Berth 02',
+          zone: 'Berth 02',
+          startHr: 6.5,
+          endHr: 20.0,
+          eta: '06:30',
+          etd: '20:00',
+          teu: 5180,
+          draft: '13.8 m',
+          loa: '299 m',
+          reefer: 260,
+          imdg: 14,
+          pilot: '2 Tugs · Moored',
+          crane: 'STS-04 + STS-05',
+          opStatus: 'berthed',
+          customsStatus: 'hold',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'IMDG Dangerous Goods Manifest', done: false },
+            { label: 'Phytosanitary / Reefer Seal Check', done: true }
+          ]
+        },
+        {
+          id: 'v3',
+          name: 'MV Antwerp Carrier',
+          carrier: 'MSC Benelux',
+          flag: 'BE',
+          imo: '9618832',
+          berth: 'Berth 03',
+          zone: 'Berth 03',
+          startHr: 1.0,
+          endHr: 11.5,
+          eta: '01:00',
+          etd: '11:30',
+          teu: 3890,
+          draft: '12.4 m',
+          loa: '268 m',
+          reefer: 145,
+          imdg: 6,
+          pilot: '1 Tug · Departing',
+          crane: 'STS-06 + STS-07',
+          opStatus: 'berthed',
+          customsStatus: 'cleared',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'IMDG Dangerous Goods Manifest', done: true },
+            { label: 'Phytosanitary / Reefer Seal Check', done: true }
+          ]
+        },
+        {
+          id: 'v4',
+          name: 'MV Skagerrak Feeder',
+          carrier: 'Unifeeder Shortsea',
+          flag: 'DK',
+          imo: '9554308',
+          berth: 'Berth 04',
+          zone: 'Berth 04',
+          startHr: 10.0,
+          endHr: 21.5,
+          eta: '10:00',
+          etd: '21:30',
+          teu: 1420,
+          draft: '8.9 m',
+          loa: '168 m',
+          reefer: 88,
+          imdg: 4,
+          pilot: 'Pilot Exempt · Moored',
+          crane: 'STS-08 (Feeder Gantry)',
+          opStatus: 'berthed',
+          customsStatus: 'cleared',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'IMDG Dangerous Goods Manifest', done: true },
+            { label: 'Phytosanitary / Reefer Seal Check', done: true }
+          ]
+        },
+        {
+          id: 'v5',
+          name: 'MV Thames Vanguard',
+          carrier: 'CLdN Ro-Ro Lines',
+          flag: 'LU',
+          imo: '9802174',
+          berth: 'Berth 05',
+          zone: 'Berth 05',
+          startHr: 13.5,
+          endHr: 23.0,
+          eta: '13:30',
+          etd: '23:00',
+          teu: 2150,
+          draft: '7.4 m',
+          loa: '234 m',
+          reefer: 64,
+          imdg: 12,
+          pilot: '1 Tug · Moored',
+          crane: 'STS-06 + STS-07',
+          opStatus: 'berthed',
+          customsStatus: 'hold',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: false },
+            { label: 'IMDG Dangerous Goods Manifest', done: false },
+            { label: 'Phytosanitary / Reefer Seal Check', done: true }
+          ]
+        },
+        {
+          id: 'v6',
+          name: 'MV Baltic Ore',
+          carrier: 'Rijnmond Bulk NV',
+          flag: 'NL',
+          imo: '9490112',
+          berth: 'Berth 06',
+          zone: 'Berth 06',
+          startHr: 4.0,
+          endHr: 18.0,
+          eta: '04:00',
+          etd: '18:00',
+          teu: 0,
+          draft: '16.1 m',
+          loa: '288 m',
+          reefer: 0,
+          imdg: 0,
+          pilot: '2 Tugs · Moored',
+          crane: 'STS-04 + STS-05',
+          opStatus: 'berthed',
+          customsStatus: 'cleared',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'Bulk Draft Survey Certificate', done: true },
+            { label: 'Harbor Dues & Pilotage Settlement', done: true }
+          ]
+        },
+        {
+          id: 'v7',
+          name: 'MV Celtic Resolve',
+          carrier: 'CMA CGM Atlantic',
+          flag: 'FR',
+          imo: '9863041',
+          berth: 'Berth 03',
+          zone: 'Anchorage',
+          startHr: 15.0,
+          endHr: 23.5,
+          eta: '15:00',
+          etd: '23:30',
+          teu: 4740,
+          draft: '13.2 m',
+          loa: '294 m',
+          reefer: 310,
+          imdg: 19,
+          pilot: 'Pilot Boarding 14:40',
+          crane: 'Unassigned (Anchorage)',
+          opStatus: 'anchored',
+          customsStatus: 'hold',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'IMDG Dangerous Goods Manifest', done: false },
+            { label: 'Phytosanitary / Reefer Seal Check', done: false }
+          ]
+        },
+        {
+          id: 'v8',
+          name: 'MV Bergen Jade',
+          carrier: 'ONE Northern Loop',
+          flag: 'SG',
+          imo: '9912480',
+          berth: 'Berth 01',
+          zone: 'Anchorage',
+          startHr: 16.5,
+          endHr: 24.0,
+          eta: '16:30',
+          etd: '24:00',
+          teu: 7110,
+          draft: '15.0 m',
+          loa: '352 m',
+          reefer: 495,
+          imdg: 22,
+          pilot: 'Waiting Berth 01 Clear',
+          crane: 'Unassigned (Anchorage)',
+          opStatus: 'anchored',
+          customsStatus: 'cleared',
+          checklist: [
+            { label: 'FAL Form 1 — General Declaration', done: true },
+            { label: 'ENS Entry Summary (EU ICS2)', done: true },
+            { label: 'IMDG Dangerous Goods Manifest', done: true },
+            { label: 'Phytosanitary / Reefer Seal Check', done: true }
+          ]
+        }
+      ];
+
+      let state = {
+        selectedId: 'v2',
+        statusFilter: 'all',
+        zoneFilter: 'all',
+        search: '',
+        logs: [
+          { time: '14:21', text: 'MV Elbe Mariner flagged for IMDG manifest seal verification (Berth 02).' },
+          { time: '14:08', text: 'MV Noordzee Horizon customs hold cleared; STS-01..03 discharge active.' },
+          { time: '13:45', text: 'MV Thames Vanguard arrived Berth 05; ICS2 ENS pending inspection.' }
+        ]
+      };
+
+      const elClock = document.getElementById('utc-clock');
+      const elSearch = document.getElementById('vessel-search');
+      const elZoneList = document.getElementById('zone-list');
+      const elGanttRows = document.getElementById('gantt-rows');
+      const elTbody = document.getElementById('manifest-tbody');
+      const elSummary = document.getElementById('manifest-summary');
+      const elLive = document.getElementById('live-status');
+      const elCraneSelect = document.getElementById('crane-select');
+      const elClearBtn = document.getElementById('clear-hold-btn');
+      const elFlagBtn = document.getElementById('flag-inspection-btn');
+
+      function tickClock() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const datePart = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`;
+        const timePart = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
+        elClock.textContent = `${datePart} ${timePart}`;
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      function statusBadgeHtml(vessel) {
+        if (vessel.customsStatus === 'hold') {
+          return `<span class="status-badge badge-hold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87l-8.106-13.536a1.914 1.914 0 0 0-3.274 0z"/><path d="M12 16h.01"/></svg>
+            <span>Customs Hold</span>
+          </span>`;
+        }
+        if (vessel.opStatus === 'anchored') {
+          return `<span class="status-badge badge-anchored">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span>Anchored · Cleared</span>
+          </span>`;
+        }
+        return `<span class="status-badge badge-cleared">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/></svg>
+          <span>Cleared</span>
+        </span>`;
+      }
+
+      function matchesFilters(v) {
+        if (state.statusFilter === 'berthed' && v.opStatus !== 'berthed') return false;
+        if (state.statusFilter === 'anchored' && v.opStatus !== 'anchored') return false;
+        if (state.statusFilter === 'hold' && v.customsStatus !== 'hold') return false;
+
+        if (state.zoneFilter === 'anchorage' && v.zone !== 'Anchorage') return false;
+        else if (state.zoneFilter === 'customs' && v.checklist.every((c) => c.done)) return false;
+        else if (state.zoneFilter === 'exceptions' && v.customsStatus !== 'hold') return false;
+        else if (state.zoneFilter.startsWith('Berth') && v.berth !== state.zoneFilter) return false;
+
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = `${v.name} ${v.imo} ${v.carrier} ${v.berth}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function renderCounts() {
+        document.getElementById('cnt-all').textContent = VESSELS.length;
+        document.getElementById('cnt-berthed').textContent = VESSELS.filter((v) => v.opStatus === 'berthed').length;
+        document.getElementById('cnt-anchored').textContent = VESSELS.filter((v) => v.opStatus === 'anchored').length;
+        document.getElementById('cnt-hold').textContent = VESSELS.filter((v) => v.customsStatus === 'hold').length;
+      }
+
+      function renderZones() {
+        const zones = [
+          { id: 'all', label: 'All Berths (01–06)', count: VESSELS.length },
+          ...BERTHS.map((b) => ({
+            id: b.id,
+            label: `${b.id} · ${b.sub}`,
+            count: VESSELS.filter((v) => v.berth === b.id).length
+          })),
+          { id: 'anchorage', label: 'Anchorage · Maasvlakte', count: VESSELS.filter((v) => v.zone === 'Anchorage').length },
+          { id: 'customs', label: 'Customs Queue', count: VESSELS.filter((v) => !v.checklist.every((c) => c.done)).length },
+          { id: 'exceptions', label: 'Manifest Exceptions', count: VESSELS.filter((v) => v.customsStatus === 'hold').length }
+        ];
+
+        elZoneList.innerHTML = zones.map((z) => `
+          <li>
+            <button type="button" class="zone-btn" data-zone="${z.id}" aria-pressed="${state.zoneFilter === z.id}">
+              <span class="zone-name-wrap">
+                <span class="zone-label-text">${z.label}</span>
+              </span>
+              <span class="count-tag">${z.count}</span>
+            </button>
+          </li>
+        `).join('');
+
+        elZoneList.querySelectorAll('.zone-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.zoneFilter = btn.dataset.zone;
+            renderAll();
+          });
+        });
+      }
+
+      function renderGantt(filtered) {
+        const filteredIds = new Set(filtered.map((v) => v.id));
+        const nowPct = ((14 + 25 / 60) / 24) * 100;
+
+        elGanttRows.innerHTML = BERTHS.map((b, idx) => {
+          const berthVessels = VESSELS.filter((v) => v.berth === b.id);
+          const barsHtml = berthVessels.map((v) => {
+            const left = (v.startHr / 24) * 100;
+            const width = Math.max(((v.endHr - v.startHr) / 24) * 100, 14);
+            const cls = v.customsStatus === 'hold'
+              ? 'status-hold'
+              : (v.opStatus === 'anchored' ? 'status-anchored' : 'status-cleared');
+            const dimmed = filteredIds.has(v.id) ? '' : 'style="opacity: 0.45;"';
+            const selected = state.selectedId === v.id;
+            return `
+              <button
+                type="button"
+                class="gantt-bar ${cls}"
+                data-id="${v.id}"
+                aria-pressed="${selected}"
+                aria-label="${v.name}, ${v.berth}, ${v.eta} to ${v.etd} UTC, ${v.customsStatus === 'hold' ? 'Customs Hold' : 'Cleared'}"
+                style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; ${filteredIds.has(v.id) ? '' : 'opacity: 0.45;'}"
+              >
+                <span class="gantt-bar-name">${v.name.replace('MV ', '')}</span>
+                <span class="gantt-bar-time">${v.eta}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="gantt-row ${idx % 2 === 1 ? 'is-alt' : ''}">
+              <div class="gantt-berth-id">
+                <span class="berth-code">${b.code}</span>
+                <span class="berth-cranes">${b.cranes}</span>
+              </div>
+              <div class="gantt-track">
+                <div class="now-marker" style="left: ${nowPct.toFixed(2)}%;" aria-hidden="true"></div>
+                ${barsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        elGanttRows.querySelectorAll('.gantt-bar').forEach((bar) => {
+          bar.addEventListener('click', () => {
+            state.selectedId = bar.dataset.id;
+            renderAll();
+          });
+        });
+      }
+
+      function renderTable(filtered) {
+        elSummary.textContent = `Showing ${filtered.length} of ${VESSELS.length} vessels`;
+
+        if (!filtered.length) {
+          elTbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <p>No vessels match the current sector filter or search query.</p>
+                  <button type="button" class="btn-secondary btn-auto" id="empty-reset-btn">Clear filters</button>
+                </div>
+              </td>
+            </tr>
+          `;
+          document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+          return;
+        }
+
+        elTbody.innerHTML = filtered.map((v) => {
+          const selected = v.id === state.selectedId;
+          return `
+            <tr class="${selected ? 'is-selected' : ''}">
+              <td>
+                <button type="button" class="vessel-select-btn" data-id="${v.id}" aria-pressed="${selected}">
+                  <span class="vessel-name">${v.name}</span>
+                  <span class="vessel-carrier">${v.carrier} (${v.flag})</span>
+                </button>
+              </td>
+              <td class="mono">${v.imo}</td>
+              <td>${v.zone === 'Anchorage' ? `Anchorage (Req ${v.berth})` : v.berth}</td>
+              <td class="mono">${v.eta}–${v.etd}</td>
+              <td class="mono">${v.teu > 0 ? v.teu.toLocaleString() : 'Bulk'}</td>
+              <td>${statusBadgeHtml(v)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        elTbody.querySelectorAll('.vessel-select-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedId = btn.dataset.id;
+            renderAll();
+          });
+        });
+      }
+
+      function renderInspector() {
+        const v = VESSELS.find((x) => x.id === state.selectedId) || VESSELS[0];
+        if (!v) return;
+
+        document.getElementById('insp-imo').textContent = `IMO ${v.imo}`;
+        document.getElementById('insp-name').textContent = v.name;
+        document.getElementById('insp-carrier').textContent = `${v.carrier} · Flag ${v.flag}`;
+        document.getElementById('insp-status-pill').innerHTML = statusBadgeHtml(v);
+        document.getElementById('insp-berth').textContent = v.zone === 'Anchorage' ? `Anchorage (${v.berth})` : v.berth;
+        document.getElementById('insp-window').textContent = `${v.eta}–${v.etd} UTC`;
+        document.getElementById('insp-teu').textContent = v.teu > 0 ? `${v.teu.toLocaleString()} TEU` : 'Dry Bulk 64k DWT';
+        document.getElementById('insp-dims').textContent = `${v.draft} / ${v.loa}`;
+        document.getElementById('insp-cargo').textContent = `${v.reefer} RF / ${v.imdg} DG`;
+        document.getElementById('insp-pilot').textContent = v.pilot;
+
+        elCraneSelect.value = v.crane;
+
+        const elChecklist = document.getElementById('insp-checklist');
+        elChecklist.innerHTML = v.checklist.map((item, idx) => `
+          <li>
+            <span>${item.label}</span>
+            <button type="button" class="check-btn" data-idx="${idx}" aria-pressed="${item.done}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                ${item.done
+                  ? '<path d="M5 12l5 5l10 -10"/>'
+                  : '<circle cx="12" cy="12" r="9"/>'}
+              </svg>
+              <span>${item.done ? 'Verified' : 'Pending'}</span>
+            </button>
+          </li>
+        `).join('');
+
+        elChecklist.querySelectorAll('.check-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            v.checklist[idx].done = !v.checklist[idx].done;
+            const stateWord = v.checklist[idx].done ? 'verified' : 'reopened';
+            addLog(`${v.name}: ${v.checklist[idx].label} ${stateWord}.`);
+            announce(`${v.checklist[idx].label} marked ${stateWord}`);
+            renderAll();
+          });
+        });
+
+        elClearBtn.disabled = v.customsStatus === 'cleared' && v.checklist.every((c) => c.done);
+
+        document.getElementById('dispatch-log').innerHTML = state.logs.map((entry) => `
+          <li>
+            <span class="mono" style="color: var(--ink); flex-shrink: 0;">${entry.time}</span>
+            <span>${entry.text}</span>
+          </li>
+        `).join('');
+      }
+
+      function addLog(text) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const time = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}`;
+        state.logs.unshift({ time, text });
+        if (state.logs.length > 10) state.logs.pop();
+      }
+
+      function announce(msg) {
+        elLive.textContent = msg;
+      }
+
+      function resetFilters() {
+        state.statusFilter = 'all';
+        state.zoneFilter = 'all';
+        state.search = '';
+        elSearch.value = '';
+        document.querySelectorAll('.filter-btn[data-status]').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.status === 'all' ? 'true' : 'false');
+        });
+        renderAll();
+      }
+
+      document.querySelectorAll('.filter-btn[data-status]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.dataset.status;
+          document.querySelectorAll('.filter-btn[data-status]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderAll();
+        });
+      });
+
+      elSearch.addEventListener('input', () => {
+        state.search = elSearch.value;
+        renderAll();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+      elCraneSelect.addEventListener('change', () => {
+        const v = VESSELS.find((x) => x.id === state.selectedId);
+        if (!v) return;
+        v.crane = elCraneSelect.value;
+        addLog(`${v.name}: crane assignment updated to ${v.crane}.`);
+        announce(`Crane assignment updated for ${v.name}`);
+        renderAll();
+      });
+
+      elClearBtn.addEventListener('click', () => {
+        const v = VESSELS.find((x) => x.id === state.selectedId);
+        if (!v) return;
+        v.customsStatus = 'cleared';
+        v.checklist.forEach((c) => { c.done = true; });
+        addLog(`${v.name} (${v.berth}): customs hold cleared by Duty Officer.`);
+        announce(`${v.name} customs hold cleared`);
+        renderAll();
+      });
+
+      elFlagBtn.addEventListener('click', () => {
+        const v = VESSELS.find((x) => x.id === state.selectedId);
+        if (!v) return;
+        v.customsStatus = 'hold';
+        if (v.checklist.length > 2) v.checklist[2].done = false;
+        addLog(`${v.name} (${v.berth}): flagged for customs cargo inspection.`);
+        announce(`${v.name} flagged for customs inspection`);
+        renderAll();
+      });
+
+      function renderAll() {
+        const filtered = VESSELS.filter(matchesFilters);
+        renderCounts();
+        renderZones();
+        renderGantt(filtered);
+        renderTable(filtered);
+        renderInspector();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinfolk Kitchen — iOS Phone (iPhone 18 Pro)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #EAE4DD;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color: #1D181A;
+    font-size: 15px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen {
+    position: relative;
+    width: 402px;
+    max-width: 100%;
+    height: 874px;
+    background: #FAF8F5;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  /* iOS Status Bar */
+  .ios-statusbar {
+    position: relative;
+    height: 54px;
+    padding: 12px 24px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    z-index: 20;
+    background: rgba(250, 248, 245, 0.88);
+    backdrop-filter: blur(20px) saturate(1.8);
+  }
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1D181A;
+  }
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 34px;
+    border-radius: 999px;
+    background: #141112;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 10px;
+  }
+  .island-lens {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #241F21;
+    border: 1px solid #352E31;
+  }
+  .ios-status-glyphs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #1D181A;
+  }
+  /* Scroll Content */
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 16px 96px 16px;
+  }
+  .scroll-area::-webkit-scrollbar { display: none; }
+  .nav-header {
+    padding: 6px 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .large-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #1D181A;
+  }
+  .week-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #F6DCE2;
+    color: #3B0B1B;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  /* Weekly Day Selector Strip */
+  .day-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 14px 0;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-btn {
+    min-width: 48px;
+    min-height: 56px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(29, 24, 26, 0.08);
+    background: #FFFFFF;
+    color: #5A4F53;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .day-btn.active {
+    background: #8C2D48;
+    border-color: #8C2D48;
+    color: #FFFFFF;
+  }
+  .day-abbr { font-size: 12px; font-weight: 500; }
+  .day-num { font-size: 16px; font-weight: 700; }
+  button:focus-visible {
+    outline: 2px solid #8C2D48;
+    outline-offset: 2px;
+  }
+  /* Featured Recipe Card */
+  .grouped-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid rgba(29, 24, 26, 0.08);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .recipe-hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .recipe-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .recipe-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8C2D48;
+    margin-bottom: 4px;
+  }
+  .recipe-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1D181A;
+  }
+  .recipe-meta {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: #5A4F53;
+  }
+  .culinary-art {
+    width: 88px;
+    height: 88px;
+    border-radius: 16px;
+    background: #F3EFEA;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Serving Scaler (iOS Segmented Control) */
+  .scaler-bar {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .scaler-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1D181A;
+  }
+  .ios-segmented {
+    display: inline-flex;
+    background: #EFEAE4;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .seg-opt {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #5A4F53;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-opt.active {
+    background: #FFFFFF;
+    color: #8C2D48;
+    box-shadow: 0 1px 4px rgba(29, 24, 26, 0.12);
+  }
+  /* Interactive Step Timer Card */
+  .timer-card {
+    background: #F6DCE2;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .timer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .timer-step {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3B0B1B;
+  }
+  .timer-clock {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #3B0B1B;
+  }
+  .timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ios-btn-prominent {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: none;
+    background: #8C2D48;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .ios-btn-glass {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(59, 11, 27, 0.16);
+    background: rgba(255, 255, 255, 0.72);
+    color: #3B0B1B;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  /* Ingredient Checklist (iOS Inset Grouped List) */
+  .list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 8px 8px 8px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1D181A;
+  }
+  .prep-counter {
+    font-size: 13px;
+    font-weight: 600;
+    color: #355E43;
+  }
+  .inset-list {
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid rgba(29, 24, 26, 0.08);
+    overflow: hidden;
+  }
+  .ing-row {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    color: #1D181A;
+  }
+  .ing-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.8px solid #8C2D48;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #FFFFFF;
+    background: transparent;
+  }
+  .ing-row.checked .check-circle {
+    background: #355E43;
+    border-color: #355E43;
+  }
+  .ing-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1D181A;
+  }
+  .ing-row.checked .ing-name {
+    text-decoration: line-through;
+    color: #5A4F53;
+  }
+  .ing-qty {
+    font-size: 15px;
+    font-weight: 600;
+    color: #8C2D48;
+    flex-shrink: 0;
+  }
+  .ing-row.checked .ing-qty {
+    color: #5A4F53;
+  }
+  .sep {
+    height: 1px;
+    background: rgba(29, 24, 26, 0.08);
+    margin: 0 16px 0 48px;
+  }
+  /* Floating Liquid Glass Bottom Tab Bar */
+  .glass-tabbar-wrap {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .glass-tabbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: rgba(250, 248, 245, 0.8);
+    backdrop-filter: blur(22px) saturate(1.8);
+    border: 1px solid rgba(29, 24, 26, 0.1);
+    box-shadow: 0 8px 24px rgba(29, 24, 26, 0.12);
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 44px;
+    min-height: 48px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #5A4F53;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: rgba(140, 45, 72, 0.12);
+    color: #8C2D48;
+    font-weight: 600;
+  }
+  .home-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 999px;
+    background: #1D181A;
+    opacity: 0.85;
+    z-index: 40;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="screen" data-platform="ios" data-device="iPhone 18 Pro">
+  <header class="ios-statusbar" aria-label="iOS status bar">
+    <span class="ios-time">9:41</span>
+    <div class="dynamic-island" aria-hidden="true"><span class="island-lens"></span></div>
+    <div class="ios-status-glyphs" aria-hidden="true">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="1"/>
+        <rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/>
+        <rect x="9" y="3" width="3" height="9" rx="1"/>
+        <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+      </svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2"/>
+        <path d="M4.2 7C6.3 5.1 9.7 5.1 11.8 7"/>
+        <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+        <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.6" fill="currentColor"/>
+        <path d="M23 4.2V7.8C23.8 7.5 24.2 6.8 24.2 6C24.2 5.2 23.8 4.5 23 4.2Z" fill="currentColor" opacity="0.5"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="scroll-area">
+    <div class="nav-header">
+      <h1 class="large-title">Kinfolk Kitchen</h1>
+      <span class="week-pill">Dec 16–22</span>
+    </div>
+
+    <!-- Weekly Menu Day Selector -->
+    <div class="day-strip" role="group" aria-label="Weekly menu days">
+      <button type="button" class="day-btn active" data-day="0">
+        <span class="day-abbr">Mon</span>
+        <span class="day-num">16</span>
+      </button>
+      <button type="button" class="day-btn" data-day="1">
+        <span class="day-abbr">Tue</span>
+        <span class="day-num">17</span>
+      </button>
+      <button type="button" class="day-btn" data-day="2">
+        <span class="day-abbr">Wed</span>
+        <span class="day-num">18</span>
+      </button>
+      <button type="button" class="day-btn" data-day="3">
+        <span class="day-abbr">Thu</span>
+        <span class="day-num">19</span>
+      </button>
+      <button type="button" class="day-btn" data-day="4">
+        <span class="day-abbr">Fri</span>
+        <span class="day-num">20</span>
+      </button>
+      <button type="button" class="day-btn" data-day="5">
+        <span class="day-abbr">Sat</span>
+        <span class="day-num">21</span>
+      </button>
+      <button type="button" class="day-btn" data-day="6">
+        <span class="day-abbr">Sun</span>
+        <span class="day-num">22</span>
+      </button>
+    </div>
+
+    <!-- Featured Recipe Header + Geometric Culinary SVG -->
+    <section class="grouped-card" aria-label="Featured recipe">
+      <div class="recipe-hero-row">
+        <div class="recipe-info">
+          <span class="recipe-kicker" id="recipeDayLabel">Monday Dinner</span>
+          <h2 class="recipe-title" id="recipeTitle">Charred Leek &amp; White Bean Braise</h2>
+          <p class="recipe-meta" id="recipeMeta">35 min · One-pan Dutch oven · Winter Pantry</p>
+        </div>
+        <div class="culinary-art" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+            <!-- Geometric Dutch Oven & Leeks -->
+            <circle cx="36" cy="38" r="24" fill="#F6DCE2"/>
+            <rect x="14" y="34" width="44" height="20" rx="8" fill="#8C2D48"/>
+            <rect x="10" y="37" width="6" height="4" rx="2" fill="#74223A"/>
+            <rect x="56" y="37" width="6" height="4" rx="2" fill="#74223A"/>
+            <ellipse cx="28" cy="34" rx="5" ry="3.5" fill="#FAF8F5"/>
+            <ellipse cx="42" cy="34" rx="5.5" ry="3.5" fill="#FAF8F5"/>
+            <!-- Leek stalks -->
+            <path d="M24 31 L18 16 L24 14 L30 31 Z" fill="#355E43"/>
+            <path d="M36 30 L39 14 L45 16 L40 31 Z" fill="#4C7A5C"/>
+            <circle cx="34" cy="24" r="3" fill="#B08B4F"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="scaler-bar">
+        <span class="scaler-label">Servings</span>
+        <div class="ios-segmented" role="group" aria-label="Serving count scaler">
+          <button type="button" class="seg-opt" data-servings="2">2</button>
+          <button type="button" class="seg-opt active" data-servings="4">4</button>
+          <button type="button" class="seg-opt" data-servings="6">6</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Step Timer -->
+    <section class="timer-card" aria-label="Active cooking step timer">
+      <div class="timer-left">
+        <span class="timer-step">Step 3 · Covered Simmer</span>
+        <span class="timer-clock" id="timerDisplay">12:00</span>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="ios-btn-prominent" id="timerToggleBtn" aria-label="Start simmering timer" title="Start timer">
+          <svg id="timerPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6,4 20,12 6,20"/>
+          </svg>
+          <span id="timerBtnLabel">Start</span>
+        </button>
+        <button type="button" class="ios-btn-glass" id="timerResetBtn" aria-label="Reset timer to 12 minutes" title="Reset timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Scalable Ingredient Checklist -->
+    <div class="list-head">
+      <h2 class="section-title">Ingredients</h2>
+      <span class="prep-counter" id="prepCounter">1 of 6 prepped</span>
+    </div>
+    <div class="inset-list" id="ingredientList">
+      <button type="button" class="ing-row checked" data-base="4" data-unit="large">
+        <span class="ing-left">
+          <span class="check-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span class="ing-name">Leeks, halved &amp; rinsed</span>
+        </span>
+        <span class="ing-qty">4 large</span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="ing-row" data-base="2" data-unit="cans">
+        <span class="ing-left">
+          <span class="check-circle" aria-hidden="true"></span>
+          <span class="ing-name">Cannellini beans</span>
+        </span>
+        <span class="ing-qty">2 cans</span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="ing-row" data-base="360" data-unit="ml">
+        <span class="ing-left">
+          <span class="check-circle" aria-hidden="true"></span>
+          <span class="ing-name">Vegetable stock</span>
+        </span>
+        <span class="ing-qty">360 ml</span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="ing-row" data-base="4" data-unit="cloves">
+        <span class="ing-left">
+          <span class="check-circle" aria-hidden="true"></span>
+          <span class="ing-name">Garlic, thinly sliced</span>
+        </span>
+        <span class="ing-qty">4 cloves</span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="ing-row" data-base="2" data-unit="tbsp">
+        <span class="ing-left">
+          <span class="check-circle" aria-hidden="true"></span>
+          <span class="ing-name">Extra-virgin olive oil</span>
+        </span>
+        <span class="ing-qty">2 tbsp</span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="ing-row" data-base="4" data-unit="sprigs">
+        <span class="ing-left">
+          <span class="check-circle" aria-hidden="true"></span>
+          <span class="ing-name">Fresh thyme &amp; lemon zest</span>
+        </span>
+        <span class="ing-qty">4 sprigs</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Liquid Glass Bottom Tab Bar -->
+  <nav class="glass-tabbar-wrap" aria-label="Main navigation">
+    <div class="glass-tabbar">
+      <button type="button" class="tab-btn active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="3"/>
+          <rect x="6" y="9" width="12" height="2" rx="1" fill="#FAF8F5"/>
+          <rect x="6" y="13" width="8" height="2" rx="1" fill="#FAF8F5"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+      <button type="button" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>Prep</span>
+      </button>
+      <button type="button" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="13" r="8"/>
+          <path d="M12 9v4l2.5 2"/>
+          <path d="M9 3h6"/>
+        </svg>
+        <span>Timers</span>
+      </button>
+      <button type="button" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l1 13H5L6 7z"/>
+          <path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+        <span>Pantry</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="home-indicator" aria-hidden="true"></div>
+</div>
+
+<script>
+(function() {
+  const days = [
+    { label: 'Monday Dinner', title: 'Charred Leek & White Bean Braise', meta: '35 min · One-pan Dutch oven · Winter Pantry' },
+    { label: 'Tuesday Dinner', title: 'Roasted Delicata & Farro Bowl', meta: '40 min · Sheet pan · Maple tahini' },
+    { label: 'Wednesday Dinner', title: 'Miso Mushroom Broth Udon', meta: '25 min · Simmered kombu · Scallions' },
+    { label: 'Thursday Dinner', title: 'Crispy Polenta & Braised Greens', meta: '30 min · Cast iron · Pecorino' },
+    { label: 'Friday Dinner', title: 'Fennel & Citrus Baked Trout', meta: '35 min · Roasted shallots · Capers' },
+    { label: 'Saturday Dinner', title: 'Heirloom Tomato & Lentil Ragù', meta: '50 min · Slow simmer · Pappardelle' },
+    { label: 'Sunday Supper', title: 'Herbed Roast Chicken & Roots', meta: '65 min · Cast iron · Pan jus' }
+  ];
+
+  const dayBtns = document.querySelectorAll('.day-btn');
+  dayBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dayBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = days[Number(btn.dataset.day)];
+      if (d) {
+        document.getElementById('recipeDayLabel').textContent = d.label;
+        document.getElementById('recipeTitle').textContent = d.title;
+        document.getElementById('recipeMeta').textContent = d.meta;
+      }
+    });
+  });
+
+  // Serving scaler (2, 4, 6)
+  const scaleBtns = document.querySelectorAll('.seg-opt');
+  const ingRows = document.querySelectorAll('.ing-row');
+  function formatQty(val) {
+    return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(/\.0$/, '');
+  }
+  scaleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      scaleBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const factor = Number(btn.dataset.servings) / 4;
+      ingRows.forEach((row) => {
+        const base = Number(row.dataset.base);
+        const unit = row.dataset.unit;
+        row.querySelector('.ing-qty').textContent = formatQty(base * factor) + ' ' + unit;
+      });
+    });
+  });
+
+  // Ingredient checkable rows
+  const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  function updateCount() {
+    const checked = document.querySelectorAll('.ing-row.checked').length;
+    document.getElementById('prepCounter').textContent = checked + ' of ' + ingRows.length + ' prepped';
+  }
+  ingRows.forEach((row) => {
+    row.addEventListener('click', () => {
+      row.classList.toggle('checked');
+      row.querySelector('.check-circle').innerHTML = row.classList.contains('checked') ? checkSvg : '';
+      updateCount();
+    });
+  });
+
+  // Step Timer
+  let remaining = 720;
+  let intervalId = null;
+  const display = document.getElementById('timerDisplay');
+  const toggleBtn = document.getElementById('timerToggleBtn');
+  const btnLabel = document.getElementById('timerBtnLabel');
+  function renderTime() {
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    display.textContent = m + ':' + s;
+  }
+  toggleBtn.addEventListener('click', () => {
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+      btnLabel.textContent = 'Start';
+      toggleBtn.setAttribute('aria-label', 'Start simmering timer');
+    } else {
+      btnLabel.textContent = 'Pause';
+      toggleBtn.setAttribute('aria-label', 'Pause simmering timer');
+      intervalId = setInterval(() => {
+        if (remaining > 0) { remaining -= 1; renderTime(); }
+        else { clearInterval(intervalId); intervalId = null; btnLabel.textContent = 'Done'; }
+      }, 1000);
+    }
+  });
+  document.getElementById('timerResetBtn').addEventListener('click', () => {
+    if (intervalId) { clearInterval(intervalId); intervalId = null; }
+    remaining = 720;
+    renderTime();
+    btnLabel.textContent = 'Start';
+  });
+
+  // Tab bar
+  document.querySelectorAll('.tab-btn').forEach((t) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>

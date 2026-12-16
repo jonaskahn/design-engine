@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Vaultleaf Finance — Windows 11 Fluent 2</title>
+<style>
+  :root {
+    --mica-base: #F3F5F4;
+    --layer-default: rgba(255, 255, 255, 0.74);
+    --card-bg: #FFFFFF;
+    --card-stroke: rgba(0, 0, 0, 0.08);
+    --control-fill: rgba(255, 255, 255, 0.80);
+    --control-hover: #F9FAF9;
+    --control-stroke: rgba(0, 0, 0, 0.12);
+    --sep: rgba(0, 0, 0, 0.08);
+    --text-primary: #1A1D1B;
+    --text-secondary: rgba(0, 0, 0, 0.62);
+    --text-tertiary: rgba(0, 0, 0, 0.45);
+    --accent: #157347;
+    --accent-soft: rgba(21, 115, 71, 0.12);
+    --on-accent: #FAFAFC;
+    --slate: #64748B;
+    --close-hover: #C42B1C;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-primary);
+    background-color: #DBE4DE;
+    user-select: none;
+  }
+
+  .desktop-backdrop {
+    width: 1280px;
+    height: 800px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(860px 520px at 66% 38%, rgba(21, 115, 71, 0.18), transparent 62%),
+      radial-gradient(640px 460px at 28% 70%, rgba(100, 116, 139, 0.14), transparent 60%),
+      linear-gradient(155deg, #E8EFEA 0%, #DAE4DE 55%, #E3EBE6 100%);
+  }
+
+  .win-window {
+    width: 1240px;
+    height: 760px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.28);
+    background:
+      radial-gradient(840px 460px at 14% 0%, rgba(21, 115, 71, 0.05), transparent 65%),
+      var(--mica-base);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sep-v {
+    width: 1px;
+    align-self: stretch;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  .sep-h {
+    height: 1px;
+    width: 100%;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  /* 48px WinUI 3 TitleBar */
+  .titlebar {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .tb-left {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding-left: 8px;
+    gap: 8px;
+  }
+
+  .pane-toggle {
+    width: 40px;
+    height: 36px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .pane-toggle:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 4px;
+  }
+
+  .tb-title-txt {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-primary);
+  }
+
+  .tb-sub-txt {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-secondary);
+  }
+
+  .autosuggest {
+    width: 340px;
+    height: 32px;
+    border-radius: 4px;
+    background: #FFFFFF;
+    border: 1px solid var(--control-stroke);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .autosuggest:focus-within {
+    border-color: var(--accent);
+  }
+
+  .autosuggest input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .caption-buttons {
+    display: flex;
+    height: 48px;
+  }
+
+  .cap-btn {
+    width: 46px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 83ms linear;
+  }
+
+  .cap-btn:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .cap-btn.close:hover {
+    background: var(--close-hover);
+    color: #FAFAFC;
+  }
+
+  .win-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .nav-pane {
+    width: 248px;
+    flex-shrink: 0;
+    padding: 6px 8px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .nav-pane.collapsed {
+    width: 48px;
+  }
+
+  .nav-pane.collapsed .nav-text,
+  .nav-pane.collapsed .nav-section-header,
+  .nav-pane.collapsed .nav-amt,
+  .nav-pane.collapsed .env-nav {
+    display: none;
+  }
+
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-section-header {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 10px 12px 4px 12px;
+  }
+
+  .nav-item {
+    height: 36px;
+    width: 100%;
+    padding: 0 10px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .nav-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .nav-item.selected {
+    background: rgba(0, 0, 0, 0.06);
+    font-weight: 600;
+  }
+
+  .nav-pill {
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: transparent;
+    flex-shrink: 0;
+    margin-left: -6px;
+  }
+
+  .nav-item.selected .nav-pill {
+    background: var(--accent);
+  }
+
+  .nav-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-amt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .env-nav {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-ui);
+    color: var(--text-primary);
+  }
+
+  .env-nav:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .env-nav.selected {
+    background: var(--accent-soft);
+  }
+
+  .env-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .env-nums {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .env-track {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.09);
+    overflow: hidden;
+  }
+
+  .env-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  /* Main Content Grid */
+  .content-layer {
+    flex: 1;
+    min-width: 0;
+    background: var(--layer-default);
+    border-top-left-radius: 8px;
+    border: 1px solid var(--card-stroke);
+    padding: 16px 24px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .command-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .win-btn {
+    height: 32px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--control-stroke);
+    background: var(--control-fill);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .win-btn:hover {
+    background: var(--control-hover);
+  }
+
+  .win-btn.subtle {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .win-btn.subtle:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .win-accent-action {
+    height: 32px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .win-accent-action:hover {
+    filter: brightness(1.08);
+  }
+
+  /* Split: Main Analytics/Table + Right Inspector */
+  .main-split {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 12px;
+  }
+
+  .ledger-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .summary-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .chart-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chart-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chart-heading {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .leg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .kpi-col {
+    width: 196px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kpi-box {
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #F8FAF9;
+    border: 1px solid var(--card-stroke);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kpi-lbl {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-val.pine {
+    color: var(--accent);
+  }
+
+  .ledger-card {
+    flex: 1;
+    min-height: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ledger-bar {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ledger-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ledger-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  table.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  table.ledger-table th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: #FAFAFC;
+    border-bottom: 1px solid var(--sep);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  table.ledger-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--sep);
+    vertical-align: middle;
+  }
+
+  table.ledger-table tr.selected td {
+    background: var(--accent-soft);
+  }
+
+  .rec-chk {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .payee-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .payee-btn:hover {
+    color: var(--accent);
+  }
+
+  .acct-pair {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .amt-cell {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .amt-pos { color: var(--accent); }
+  .amt-neg { color: var(--text-primary); }
+
+  .status-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .st-rec { background: #DFF6DD; color: #0F530F; }
+  .st-clr { background: #F1F5F9; color: #334155; }
+
+  /* Right Split-Entry Inspector Card */
+  .inspector-col {
+    width: 276px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .insp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .insp-hdr {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+
+  .insp-payee {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .insp-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+  }
+
+  .split-leg {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: #F6F8F7;
+  }
+
+  .leg-acct {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .leg-amt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .balance-pill {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #DFF6DD;
+    color: #0F530F;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .memo-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .win-input {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--control-stroke);
+    background: #FFFFFF;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+  }
+
+  .infobar {
+    margin-top: auto;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #DFF6DD;
+    border: 1px solid rgba(15, 123, 15, 0.25);
+    color: #0F530F;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="desktop-backdrop">
+  <div class="win-window" role="application" aria-label="Vaultleaf Finance">
+    <!-- 48px WinUI 3 TitleBar -->
+    <header class="titlebar">
+      <div class="tb-left">
+        <button type="button" class="pane-toggle" id="paneToggleBtn" aria-label="Toggle Navigation Pane" title="Toggle Navigation">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
+          </svg>
+        </button>
+        <div class="app-brand">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="14" height="14" rx="3" fill="#157347"/>
+            <path d="M4.5 10.5C4.5 6.8 7.5 4.5 11.5 4.5c0 4-2.3 7-6 7-.4 0-.7-.1-1-.3z" stroke="#FAFAFC" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span class="tb-title-txt">Vaultleaf Finance</span>
+          <span class="tb-sub-txt">Local Vault · Double-Entry Ledger</span>
+        </div>
+      </div>
+
+      <div class="autosuggest">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+        </svg>
+        <input type="search" id="txSearch" aria-label="Search payees, accounts, or memos" placeholder="Search payees, accounts, memos...">
+      </div>
+
+      <div class="caption-buttons" aria-label="Window Controls">
+        <button type="button" class="cap-btn" aria-label="Minimize" title="Minimize">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5"/></svg>
+        </button>
+        <button type="button" class="cap-btn" aria-label="Maximize" title="Maximize">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7"/></svg>
+        </button>
+        <button type="button" class="cap-btn close" aria-label="Close" title="Close">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="win-body">
+      <nav class="nav-pane" id="navPane" aria-label="Accounts and Budget Envelopes">
+        <div class="nav-group">
+          <div class="nav-section-header">Accounts</div>
+          <button type="button" class="nav-item selected" data-filter="all">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2 6l6-3.5L14 6H2zM3.5 6v6M8 6v6M12.5 6v6M2 13.5h12"/>
+            </svg>
+            <span class="nav-text">All Accounts</span>
+            <span class="nav-amt">€27,170</span>
+          </button>
+          <button type="button" class="nav-item" data-filter="Checking">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2 6.5h12"/>
+            </svg>
+            <span class="nav-text">Checking</span>
+            <span class="nav-amt">€4,820</span>
+          </button>
+          <button type="button" class="nav-item" data-filter="Treasury Savings">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M6 7h4"/>
+            </svg>
+            <span class="nav-text">Treasury Savings</span>
+            <span class="nav-amt">€18,400</span>
+          </button>
+          <button type="button" class="nav-item" data-filter="Tax Reserve">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 2.5h8v11H4zM6 5.5h4M6 8h4M6 10.5h2"/>
+            </svg>
+            <span class="nav-text">Tax Reserve</span>
+            <span class="nav-amt">€3,950</span>
+          </button>
+
+          <div class="nav-section-header">Budget Envelopes</div>
+          <button type="button" class="env-nav" data-filter="Housing">
+            <div class="env-top"><span>Housing</span><span class="env-nums">€1,450 / €1,450</span></div>
+            <div class="env-track"><div class="env-fill" style="width:100%;"></div></div>
+          </button>
+          <button type="button" class="env-nav" data-filter="Groceries">
+            <div class="env-top"><span>Groceries</span><span class="env-nums">€412 / €650</span></div>
+            <div class="env-track"><div class="env-fill" style="width:63%;"></div></div>
+          </button>
+          <button type="button" class="env-nav" data-filter="Studio Equipment">
+            <div class="env-top"><span>Studio Equipment</span><span class="env-nums">€680 / €900</span></div>
+            <div class="env-track"><div class="env-fill" style="width:76%;"></div></div>
+          </button>
+          <button type="button" class="env-nav" data-filter="Utilities">
+            <div class="env-top"><span>Utilities &amp; Fiber</span><span class="env-nums">€148 / €220</span></div>
+            <div class="env-track"><div class="env-fill" style="width:67%;"></div></div>
+          </button>
+        </div>
+
+        <button type="button" class="nav-item">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.2"/>
+            <path d="M8 2.2v1.4M8 12.4v1.4M2.2 8h1.4M12.4 8h1.4M3.9 3.9l1 1M11.1 11.1l1 1M12.1 3.9l-1 1M4.9 11.1l-1 1"/>
+          </svg>
+          <span class="nav-text">Settings</span>
+        </button>
+      </nav>
+
+      <main class="content-layer">
+        <div class="page-header">
+          <h1 class="page-title" id="pageTitle">Personal Ledger</h1>
+          <div class="command-row">
+            <button type="button" class="win-btn subtle" id="reconcileAllBtn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5"/><path d="M5.5 8.2l1.8 1.8 3.2-3.5"/>
+              </svg>
+              <span>Reconcile All</span>
+            </button>
+            <button type="button" class="win-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 11v2.5h10V11M8 2.5v8M5 7.5L8 10.5l3-3"/>
+              </svg>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" class="win-accent-action" id="newEntryBtn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M8 3v10M3 8h10"/>
+              </svg>
+              <span>New Entry</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="main-split">
+          <div class="ledger-col">
+            <div class="summary-card">
+              <div class="chart-wrap">
+                <div class="chart-top">
+                  <span class="chart-heading">6-Month Cash Flow (Jul – Dec 2026)</span>
+                  <div class="legend-row">
+                    <span class="leg-item"><span class="leg-dot" style="background:#157347;"></span>Income</span>
+                    <span class="leg-item"><span class="leg-dot" style="background:#64748B;"></span>Expense</span>
+                    <span id="monthReadout">Dec: +€5,420 / -€3,580</span>
+                  </div>
+                </div>
+                <svg id="cashChart" viewBox="0 0 540 120" width="100%" height="114" role="img" aria-label="6-month Income vs Expense grouped bar chart">
+                  <line x1="28" y1="18" x2="528" y2="18" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+                  <line x1="28" y1="54" x2="528" y2="54" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+                  <line x1="28" y1="90" x2="528" y2="90" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+                  <text x="4" y="22" font-size="10" fill="#64748B" font-family="monospace">€6k</text>
+                  <text x="4" y="58" font-size="10" fill="#64748B" font-family="monospace">€3k</text>
+                  <text x="4" y="94" font-size="10" fill="#64748B" font-family="monospace">€0</text>
+                </svg>
+              </div>
+              <div class="kpi-col">
+                <div class="kpi-box">
+                  <span class="kpi-lbl">Net Cash Flow (Dec)</span>
+                  <span class="kpi-val pine">+€1,840.00</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-lbl">Reconciled Entries</span>
+                  <span class="kpi-val" id="recRatio">5 / 6 (83%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-card">
+              <div class="ledger-bar">
+                <span class="ledger-title" id="ledgerScope">All Accounts · Double-Entry Journal</span>
+                <span class="acct-pair" id="txCountLabel">6 entries</span>
+              </div>
+              <div class="sep-h" role="separator"></div>
+              <div class="ledger-scroll">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th style="width:36px;">Rec</th>
+                      <th style="width:74px;">Date</th>
+                      <th>Payee &amp; Memo</th>
+                      <th>Posting Accounts</th>
+                      <th style="text-align:right; width:108px;">Amount</th>
+                      <th style="width:94px;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledgerBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector-col" aria-label="Split-Entry Transaction Inspector">
+            <div class="insp-hdr">Split-Entry Inspector</div>
+            <div class="insp-card">
+              <div>
+                <div class="insp-payee" id="inspPayee">Studio Acoustics &amp; Stand</div>
+                <div class="insp-sub" id="inspMeta">Dec 14 · Ref #VL-2042</div>
+              </div>
+              <div class="sep-h" role="separator"></div>
+              <div id="splitLegs"></div>
+              <div class="balance-pill">
+                <span>Net Imbalance</span>
+                <span>€0.00</span>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <label class="memo-label" for="memoInput">Journal Memo</label>
+              <input type="text" class="win-input" id="memoInput" value="Acoustic panels + desk clamp, 19% VAT split">
+              <button type="button" class="win-btn" id="saveMemoBtn">Update Memo</button>
+            </div>
+
+            <div class="infobar" role="status">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0F530F" stroke-width="1.6" aria-hidden="true">
+                <circle cx="8" cy="8" r="6"/><path d="M5.5 8.2l1.8 1.8 3.4-3.6"/>
+              </svg>
+              <span id="recDetail">Double-entry balanced · Statement matched</span>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+  const months = [
+    { m: 'Jul', inc: 4800, exp: 3120 },
+    { m: 'Aug', inc: 4950, exp: 3410 },
+    { m: 'Sep', inc: 5100, exp: 2980 },
+    { m: 'Oct', inc: 5250, exp: 3640 },
+    { m: 'Nov', inc: 5080, exp: 3290 },
+    { m: 'Dec', inc: 5420, exp: 3580 }
+  ];
+
+  const entries = [
+    {
+      id: 1, rec: true, date: 'Dec 15', payee: 'Client Retainer · Nordisk Sound', memo: 'Monthly audio consulting invoice #412',
+      acct: 'Checking', env: 'Income', pair: 'Income:Consulting → Checking', amt: 2850.00,
+      splits: [
+        { acct: 'Assets:Checking', val: '+€2,850.00' },
+        { acct: 'Income:Consulting', val: '-€2,394.96' },
+        { acct: 'Liabilities:VAT Output', val: '-€455.04' }
+      ]
+    },
+    {
+      id: 2, rec: true, date: 'Dec 14', payee: 'Studio Acoustics & Stand', memo: 'Acoustic panels + desk clamp, 19% VAT split',
+      acct: 'Checking', env: 'Studio Equipment', pair: 'Checking → Studio Equipment', amt: -340.00,
+      splits: [
+        { acct: 'Expenses:Studio Equipment', val: '+€285.71' },
+        { acct: 'Expenses:VAT Recoverable', val: '+€54.29' },
+        { acct: 'Assets:Checking', val: '-€340.00' }
+      ]
+    },
+    {
+      id: 3, rec: true, date: 'Dec 12', payee: 'BioMarkt Co-op', memo: 'Weekly household groceries & pantry',
+      acct: 'Checking', env: 'Groceries', pair: 'Checking → Groceries', amt: -118.40,
+      splits: [
+        { acct: 'Expenses:Groceries', val: '+€118.40' },
+        { acct: 'Assets:Checking', val: '-€118.40' }
+      ]
+    },
+    {
+      id: 4, rec: true, date: 'Dec 10', payee: 'Q4 Treasury Sweep', memo: 'Automated reserve allocation',
+      acct: 'Treasury Savings', env: 'Savings', pair: 'Checking → Treasury Savings', amt: 1200.00,
+      splits: [
+        { acct: 'Assets:Treasury Savings', val: '+€1,200.00' },
+        { acct: 'Assets:Checking', val: '-€1,200.00' }
+      ]
+    },
+    {
+      id: 5, rec: true, date: 'Dec 05', payee: 'Wohnungsbau Rent & Heating', memo: 'December apartment lease',
+      acct: 'Checking', env: 'Housing', pair: 'Checking → Housing', amt: -1450.00,
+      splits: [
+        { acct: 'Expenses:Housing:Rent', val: '+€1,290.00' },
+        { acct: 'Expenses:Housing:Heating', val: '+€160.00' },
+        { acct: 'Assets:Checking', val: '-€1,450.00' }
+      ]
+    },
+    {
+      id: 6, rec: false, date: 'Dec 03', payee: 'Stadtwerke Fiber & Power', memo: 'Symmetric fiber + studio electricity',
+      acct: 'Checking', env: 'Utilities', pair: 'Checking → Utilities', amt: -148.00,
+      splits: [
+        { acct: 'Expenses:Utilities:Fiber', val: '+€59.00' },
+        { acct: 'Expenses:Utilities:Power', val: '+€89.00' },
+        { acct: 'Assets:Checking', val: '-€148.00' }
+      ]
+    }
+  ];
+
+  let activeFilter = 'all';
+  let selectedId = 2;
+
+  function renderChart() {
+    const svg = document.getElementById('cashChart');
+    svg.querySelectorAll('.bar-grp').forEach(n => n.remove());
+    const maxV = 6000, baseY = 90, chartH = 72;
+
+    months.forEach((d, idx) => {
+      const gx = 54 + idx * 80;
+      const incH = (d.inc / maxV) * chartH;
+      const expH = (d.exp / maxV) * chartH;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'bar-grp');
+      g.style.cursor = 'pointer';
+      g.innerHTML = `
+        <rect x="${gx}" y="${(baseY - incH).toFixed(1)}" width="22" height="${incH.toFixed(1)}" rx="2" fill="#157347"/>
+        <rect x="${gx + 26}" y="${(baseY - expH).toFixed(1)}" width="22" height="${expH.toFixed(1)}" rx="2" fill="#64748B"/>
+        <text x="${gx + 24}" y="108" text-anchor="middle" font-size="11" fill="#4D5752" font-family="sans-serif">${d.m}</text>
+      `;
+      g.addEventListener('click', () => {
+        document.getElementById('monthReadout').textContent = `${d.m}: +€${d.inc.toLocaleString()} / -€${d.exp.toLocaleString()}`;
+      });
+      svg.appendChild(g);
+    });
+  }
+
+  function renderLedger() {
+    const tbody = document.getElementById('ledgerBody');
+    const q = document.getElementById('txSearch').value.trim().toLowerCase();
+    const filtered = entries.filter(e => {
+      const matchScope = activeFilter === 'all' || e.acct === activeFilter || e.env === activeFilter;
+      const matchQ = !q || e.payee.toLowerCase().includes(q) || e.memo.toLowerCase().includes(q);
+      return matchScope && matchQ;
+    });
+
+    tbody.innerHTML = '';
+    filtered.forEach(e => {
+      const tr = document.createElement('tr');
+      if (e.id === selectedId) tr.className = 'selected';
+      const amtStr = (e.amt >= 0 ? '+€' : '-€') + Math.abs(e.amt).toFixed(2);
+      tr.innerHTML = `
+        <td><input type="checkbox" class="rec-chk" data-id="${e.id}" aria-label="Reconcile ${e.payee}" ${e.rec ? 'checked' : ''}></td>
+        <td class="acct-pair">${e.date}</td>
+        <td><button type="button" class="payee-btn" data-select="${e.id}">${e.payee}</button></td>
+        <td class="acct-pair">${e.pair}</td>
+        <td class="amt-cell ${e.amt >= 0 ? 'amt-pos' : 'amt-neg'}">${amtStr}</td>
+        <td><span class="status-chip ${e.rec ? 'st-rec' : 'st-clr'}">${e.rec ? 'Reconciled' : 'Cleared'}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const recCount = entries.filter(x => x.rec).length;
+    const pct = Math.round((recCount / entries.length) * 100);
+    document.getElementById('recRatio').textContent = `${recCount} / ${entries.length} (${pct}%)`;
+    document.getElementById('txCountLabel').textContent = `${filtered.length} entries`;
+    renderInspector();
+  }
+
+  function renderInspector() {
+    const e = entries.find(x => x.id === selectedId) || entries[0];
+    document.getElementById('inspPayee').textContent = e.payee;
+    document.getElementById('inspMeta').textContent = `${e.date} · Ref #VL-204${e.id}`;
+    document.getElementById('memoInput').value = e.memo;
+    document.getElementById('recDetail').textContent = e.rec ? 'Statement Matched · Dec 2026' : 'Cleared · Pending Reconciliation';
+    document.getElementById('splitLegs').innerHTML = e.splits.map(s =>
+      `<div class="split-leg"><span class="leg-acct">${s.acct}</span><span class="leg-amt">${s.val}</span></div>`
+    ).join('');
+  }
+
+  document.getElementById('ledgerBody').addEventListener('change', (e) => {
+    if (e.target.classList.contains('rec-chk')) {
+      const item = entries.find(x => x.id === Number(e.target.dataset.id));
+      if (item) item.rec = e.target.checked;
+      renderLedger();
+    }
+  });
+
+  document.getElementById('ledgerBody').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-select]');
+    if (!btn) return;
+    selectedId = Number(btn.dataset.select);
+    renderLedger();
+  });
+
+  document.getElementById('txSearch').addEventListener('input', renderLedger);
+
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      activeFilter = btn.dataset.filter;
+      document.getElementById('ledgerScope').textContent = `${activeFilter === 'all' ? 'All Accounts' : activeFilter} · Double-Entry Journal`;
+      renderLedger();
+    });
+  });
+
+  document.getElementById('saveMemoBtn').addEventListener('click', () => {
+    const item = entries.find(x => x.id === selectedId);
+    if (item) item.memo = document.getElementById('memoInput').value;
+  });
+
+  document.getElementById('reconcileAllBtn').addEventListener('click', () => {
+    entries.forEach(x => { x.rec = true; });
+    renderLedger();
+  });
+
+  document.getElementById('newEntryBtn').addEventListener('click', () => {
+    const id = entries.length + 1;
+    entries.unshift({
+      id, rec: false, date: 'Dec 16', payee: 'Local Coffee Roasters', memo: 'Team studio beans',
+      acct: 'Checking', env: 'Groceries', pair: 'Checking → Groceries', amt: -24.50,
+      splits: [
+        { acct: 'Expenses:Groceries', val: '+€24.50' },
+        { acct: 'Assets:Checking', val: '-€24.50' }
+      ]
+    });
+    selectedId = id;
+    renderLedger();
+  });
+
+  document.getElementById('paneToggleBtn').addEventListener('click', () => {
+    document.getElementById('navPane').classList.toggle('collapsed');
+  });
+
+  renderChart();
+  renderLedger();
+</script>
+</body>
+</html>

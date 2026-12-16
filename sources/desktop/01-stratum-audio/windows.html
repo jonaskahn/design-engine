@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Stratum Audio — Windows 11 Fluent 2</title>
+<style>
+  :root {
+    --mica-base: #202022;
+    --mica-tint: rgba(234, 88, 12, 0.04);
+    --layer-default: rgba(58, 58, 60, 0.30);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-stroke: rgba(255, 255, 255, 0.08);
+    --control-fill: rgba(255, 255, 255, 0.06);
+    --control-hover: rgba(255, 255, 255, 0.09);
+    --control-stroke: rgba(255, 255, 255, 0.08);
+    --divider: rgba(255, 255, 255, 0.08);
+    --text-primary: #F8F8FA;
+    --text-secondary: rgba(255, 255, 255, 0.76);
+    --text-tertiary: rgba(255, 255, 255, 0.52);
+    --accent: #FB923C;
+    --accent-solid: #F97316;
+    --on-accent: #161618;
+    --green: #6CCB5F;
+    --yellow: #FCE100;
+    --red: #FF99A4;
+    --close-hover: #C42B1C;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-primary);
+    background-color: #141416;
+    user-select: none;
+  }
+
+  .desktop-backdrop {
+    width: 1280px;
+    height: 800px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(840px 520px at 65% 42%, rgba(234, 88, 12, 0.18), transparent 62%),
+      radial-gradient(640px 440px at 30% 62%, rgba(56, 189, 248, 0.12), transparent 60%),
+      linear-gradient(155deg, #101216 0%, #171619 52%, #131112 100%);
+  }
+
+  /* Windows 11 Window: 8px corners, 1px stroke, Fluent shadow64 */
+  .win-window {
+    width: 1240px;
+    height: 760px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.28);
+    background:
+      radial-gradient(900px 480px at 18% 0%, var(--mica-tint), transparent 65%),
+      var(--mica-base);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 48px WinUI 3 TitleBar */
+  .titlebar {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .tb-left {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding-left: 8px;
+    gap: 8px;
+  }
+
+  .pane-toggle {
+    width: 40px;
+    height: 36px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .pane-toggle:hover {
+    background: var(--control-hover);
+  }
+
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 4px;
+  }
+
+  .tb-title-txt {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  .tb-sub-txt {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-secondary);
+  }
+
+  /* Centered 32px AutoSuggestBox */
+  .autosuggest {
+    width: 340px;
+    height: 32px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--control-stroke);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .autosuggest:focus-within {
+    background: #1C1C1E;
+    border-color: var(--accent);
+  }
+
+  .autosuggest input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .autosuggest input::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  /* Windows 11 Caption Buttons (46x48 each) */
+  .caption-buttons {
+    display: flex;
+    height: 48px;
+  }
+
+  .cap-btn {
+    width: 46px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 83ms linear;
+  }
+
+  .cap-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .cap-btn.close:hover {
+    background: var(--close-hover);
+    color: #FBFBFD;
+  }
+
+  /* Body: NavigationView + LayerFillColorDefault Content */
+  .win-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .nav-pane {
+    width: 248px;
+    flex-shrink: 0;
+    padding: 6px 8px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .nav-pane.collapsed {
+    width: 48px;
+  }
+
+  .nav-pane.collapsed .nav-text,
+  .nav-pane.collapsed .nav-section-header,
+  .nav-pane.collapsed .nav-badge {
+    display: none;
+  }
+
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-section-header {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 10px 12px 4px 12px;
+  }
+
+  .nav-item {
+    height: 36px;
+    width: 100%;
+    padding: 0 10px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-item.selected {
+    background: rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+  }
+
+  .nav-pill {
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: transparent;
+    flex-shrink: 0;
+    margin-left: -6px;
+  }
+
+  .nav-item.selected .nav-pill {
+    background: var(--accent);
+  }
+
+  .nav-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* Main Content Grid: 8px top-left corner on LayerFillColorDefault */
+  .content-layer {
+    flex: 1;
+    min-width: 0;
+    background: var(--layer-default);
+    border-top-left-radius: 8px;
+    border: 1px solid var(--card-stroke);
+    padding: 16px 24px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .command-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .win-btn {
+    height: 32px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--control-stroke);
+    background: var(--control-fill);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .win-btn:hover {
+    background: var(--control-hover);
+  }
+
+  .win-btn.subtle {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .win-btn.subtle:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .win-btn.is-active {
+    background: rgba(251, 146, 60, 0.16);
+    border-color: rgba(251, 146, 60, 0.55);
+    color: #FFDAB8;
+  }
+
+  .win-accent-action {
+    height: 32px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .win-accent-action:hover {
+    filter: brightness(1.06);
+  }
+
+  .tc-chip {
+    height: 32px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    background: #18181A;
+    border: 1px solid var(--control-stroke);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Split: Timeline Cards + Mastering Chain Card */
+  .studio-grid {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 12px;
+  }
+
+  .timeline-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ruler-card {
+    min-height: 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .ruler-meta {
+    width: 152px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .ruler-bar {
+    flex: 1;
+    height: 28px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .loop-span {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 20%;
+    width: 37.5%;
+    background: rgba(251, 146, 60, 0.14);
+    border: 1px solid rgba(251, 146, 60, 0.48);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .loop-span.off {
+    opacity: 0.25;
+  }
+
+  .ruler-labels {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    pointer-events: none;
+  }
+
+  .flag-btn {
+    position: absolute;
+    top: 2px;
+    height: 24px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #28282B;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    cursor: pointer;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  .flag-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .tracks-stack {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stem-card {
+    flex: 1;
+    min-height: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    padding: 8px 10px;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .stem-card.dimmed {
+    opacity: 0.42;
+  }
+
+  .stem-info {
+    width: 154px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stem-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .stem-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .dot-tag {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .stem-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .stem-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ms-group {
+    display: flex;
+    gap: 4px;
+  }
+
+  .ms-btn {
+    min-width: 28px;
+    height: 24px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--control-stroke);
+    background: var(--control-fill);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ms-btn.mute-on {
+    background: rgba(196, 43, 28, 0.35);
+    border-color: var(--red);
+    color: #FFD6DA;
+  }
+
+  .ms-btn.solo-on {
+    background: rgba(251, 146, 60, 0.25);
+    border-color: var(--accent);
+    color: #FFDAB8;
+  }
+
+  .mono-db {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wave-box {
+    flex: 1;
+    background: #171719;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .wave-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* Bottom Metering Bar */
+  .meter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .bars-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bar-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ch-tag {
+    width: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 2px;
+    background: #121214;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green) 72%, var(--yellow) 88%, var(--red) 100%);
+    transition: width 83ms linear;
+  }
+
+  .kpi-row {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .kpi-tile {
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-stroke);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kpi-lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .kpi-num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-num.pass {
+    color: var(--green);
+  }
+
+  /* Right Mastering Chain Column */
+  .chain-col {
+    width: 288px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+  }
+
+  .chain-header {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dsp-module {
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 4px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dsp-module.bypassed {
+    opacity: 0.52;
+  }
+
+  .mod-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mod-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mod-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .switch-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .win-check {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .range-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .range-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  input[type="range"].win-slider {
+    width: 100%;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* WinUI InfoBar */
+  .infobar {
+    margin-top: auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #393D1B;
+    border: 1px solid rgba(108, 203, 95, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-primary);
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="desktop-backdrop">
+  <div class="win-window" role="application" aria-label="Stratum Audio">
+    <!-- 48px WinUI 3 TitleBar -->
+    <header class="titlebar">
+      <div class="tb-left">
+        <button type="button" class="pane-toggle" id="paneToggleBtn" aria-label="Toggle Navigation Pane" title="Toggle Navigation">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
+          </svg>
+        </button>
+        <div class="app-brand">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="14" height="14" rx="3" fill="#EA580C"/>
+            <path d="M3.5 8h1.8l1.2-3.5L8.2 12l1.6-5.2 1.2 1.2h1.5" stroke="#161618" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="tb-title-txt">Stratum Audio</span>
+          <span class="tb-sub-txt" id="titlebarSub">Ep 42: Urban Acoustic Ecology</span>
+        </div>
+      </div>
+
+      <!-- Centered 32px AutoSuggestBox -->
+      <div class="autosuggest">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/>
+          <path d="M10.5 10.5L14 14"/>
+        </svg>
+        <input type="search" id="cueSearch" aria-label="Search tracks, markers, and presets" placeholder="Search tracks, markers, presets...">
+      </div>
+
+      <!-- Right-anchored 46x48 Windows Caption Buttons -->
+      <div class="caption-buttons" aria-label="Window Controls">
+        <button type="button" class="cap-btn" aria-label="Minimize" title="Minimize">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <line x1="1" y1="5" x2="9" y2="5"/>
+          </svg>
+        </button>
+        <button type="button" class="cap-btn" aria-label="Maximize" title="Maximize">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="7" height="7"/>
+          </svg>
+        </button>
+        <button type="button" class="cap-btn close" aria-label="Close" title="Close">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+            <line x1="1.5" y1="1.5" x2="8.5" y2="8.5"/>
+            <line x1="8.5" y1="1.5" x2="1.5" y2="8.5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="win-body">
+      <!-- Left NavigationView (248px) -->
+      <nav class="nav-pane" id="navPane" aria-label="Episode Bins and Stems">
+        <div class="nav-group">
+          <div class="nav-section-header">Episode Bins</div>
+          <button type="button" class="nav-item selected" data-ep="Ep 42: Urban Acoustic Ecology">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+            </svg>
+            <span class="nav-text">Ep 42: Acoustic Ecology</span>
+          </button>
+          <button type="button" class="nav-item" data-ep="Ep 41: Harbor Foghorns">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+            </svg>
+            <span class="nav-text">Ep 41: Harbor Foghorns</span>
+          </button>
+          <button type="button" class="nav-item" data-ep="Ep 40: Subway Acoustics">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+            </svg>
+            <span class="nav-text">Ep 40: Subway Acoustics</span>
+          </button>
+
+          <div class="nav-section-header">Buses &amp; Takes</div>
+          <button type="button" class="nav-item">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M3 4h10M3 8h10M3 12h10"/>
+            </svg>
+            <span class="nav-text">Raw Stems</span>
+            <span class="nav-badge">4</span>
+          </button>
+          <button type="button" class="nav-item">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2.5" y="3" width="11" height="10" rx="1.5"/>
+              <path d="M6 6.5v3M10 5.5v5"/>
+            </svg>
+            <span class="nav-text">Master Bus</span>
+            <span class="nav-badge">ST</span>
+          </button>
+          <button type="button" class="nav-item">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5"/>
+              <circle cx="8" cy="8" r="1.5"/>
+            </svg>
+            <span class="nav-text">Print Takes</span>
+            <span class="nav-badge">v3</span>
+          </button>
+
+          <div class="nav-section-header">Cue Markers</div>
+          <button type="button" class="nav-item" data-jump="0.06">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+            </svg>
+            <span class="nav-text">Intro Duck</span>
+            <span class="nav-badge">00:14</span>
+          </button>
+          <button type="button" class="nav-item" data-jump="0.42">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+            </svg>
+            <span class="nav-text">Streetcar Pass</span>
+            <span class="nav-badge">01:42</span>
+          </button>
+        </div>
+
+        <button type="button" class="nav-item">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.2"/>
+            <path d="M8 2.2v1.4M8 12.4v1.4M2.2 8h1.4M12.4 8h1.4M3.9 3.9l1 1M11.1 11.1l1 1M12.1 3.9l-1 1M4.9 11.1l-1 1"/>
+          </svg>
+          <span class="nav-text">Settings</span>
+        </button>
+      </nav>
+
+      <!-- LayerFillColorDefault Content Surface -->
+      <main class="content-layer">
+        <div class="page-header">
+          <h1 class="page-title" id="pageTitle">Ep 42: Urban Acoustic Ecology</h1>
+          <div class="command-row">
+            <div class="tc-chip" id="timecode">01:24.380</div>
+            <button type="button" class="win-btn subtle" id="rewindBtn" aria-label="Rewind to start" title="Return to Start">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="2.5" y="3" width="2" height="10"/>
+                <path d="M13 3L6 8l7 5V3z"/>
+              </svg>
+              <span>Start</span>
+            </button>
+            <button type="button" class="win-btn is-active" id="playBtn">
+              <svg id="playGlyph" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5l9 5.5-9 5.5V2.5z"/>
+              </svg>
+              <span id="playLabel">Play</span>
+            </button>
+            <button type="button" class="win-btn is-active" id="loopBtn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M11 2.5l2 2-2 2M2.5 7.5v-2a1 1 0 011-1h9.5M5 13.5l-2-2 2-2M13.5 8.5v2a1 1 0 01-1 1H3"/>
+              </svg>
+              <span>Loop</span>
+            </button>
+            <button type="button" class="win-accent-action" id="exportBtn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M8 10V2.5M5 5.5L8 2.5l3 3M3 11v2.5h10V11"/>
+              </svg>
+              <span>Export Master</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <section class="timeline-col" aria-label="Multi-track Waveform Timeline">
+            <div class="ruler-card">
+              <span class="ruler-meta">48 kHz · 24-bit · 4 Stems</span>
+              <div class="ruler-bar" id="rulerBar" title="Click to scrub playhead">
+                <div class="loop-span" id="loopSpan"></div>
+                <button type="button" class="flag-btn" data-pos="0.06" style="left: 6%;">Intro Duck</button>
+                <button type="button" class="flag-btn" data-pos="0.42" style="left: 42%;">Streetcar</button>
+                <button type="button" class="flag-btn" data-pos="0.78" style="left: 78%;">Outro</button>
+                <div class="ruler-labels">
+                  <span>00:00</span>
+                  <span>00:48</span>
+                  <span>01:36</span>
+                  <span>02:24</span>
+                  <span>03:12</span>
+                  <span>04:00</span>
+                </div>
+                <div class="playhead" id="rulerHead" style="left: 35.1%;"></div>
+              </div>
+            </div>
+
+            <div class="tracks-stack" id="tracksStack"></div>
+
+            <div class="meter-card" aria-label="Loudness and Stereo Peak Meters">
+              <div class="bars-col">
+                <div class="bar-line">
+                  <span class="ch-tag">L</span>
+                  <div class="bar-track"><div class="bar-fill" id="barL" style="width: 78%;"></div></div>
+                  <span class="mono-db" id="dbL">-1.4 dB</span>
+                </div>
+                <div class="bar-line">
+                  <span class="ch-tag">R</span>
+                  <div class="bar-track"><div class="bar-fill" id="barR" style="width: 76%;"></div></div>
+                  <span class="mono-db" id="dbR">-1.6 dB</span>
+                </div>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-tile">
+                  <span class="kpi-lbl">Integrated</span>
+                  <span class="kpi-num pass" id="winLufs">-16.0 LUFS</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-lbl">Short-Term</span>
+                  <span class="kpi-num" id="winShort">-15.4 LUFS</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-lbl">True Peak</span>
+                  <span class="kpi-num pass" id="winPeak">-1.2 dBTP</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="chain-col" aria-label="Mastering Chain Controls">
+            <div class="chain-header">
+              <span>Mastering Chain</span>
+              <span class="mono-db">4 Modules</span>
+            </div>
+
+            <div class="dsp-module">
+              <div class="mod-top">
+                <div>
+                  <div class="mod-name">High-Pass Filter</div>
+                  <div class="mod-desc">18 dB/oct Butterworth</div>
+                </div>
+                <label class="switch-wrap">
+                  <input type="checkbox" class="win-check" id="chkHpf" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="range-block">
+                <div class="range-meta">
+                  <label for="rngHpf">Cutoff Frequency</label>
+                  <span class="mono-db" id="valHpf">80 Hz</span>
+                </div>
+                <input type="range" class="win-slider" id="rngHpf" min="40" max="160" value="80">
+              </div>
+            </div>
+
+            <div class="dsp-module">
+              <div class="mod-top">
+                <div>
+                  <div class="mod-name">De-Esser</div>
+                  <div class="mod-desc">Split-Band 6.2 kHz</div>
+                </div>
+                <label class="switch-wrap">
+                  <input type="checkbox" class="win-check" id="chkDeess" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="range-block">
+                <div class="range-meta">
+                  <label for="rngDeess">Max Reduction</label>
+                  <span class="mono-db" id="valDeess">-4.5 dB</span>
+                </div>
+                <input type="range" class="win-slider" id="rngDeess" min="0" max="12" step="0.5" value="4.5">
+              </div>
+            </div>
+
+            <div class="dsp-module">
+              <div class="mod-top">
+                <div>
+                  <div class="mod-name">Bus Compressor</div>
+                  <div class="mod-desc">2.5:1 · Auto Release</div>
+                </div>
+                <label class="switch-wrap">
+                  <input type="checkbox" class="win-check" id="chkComp" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="range-block">
+                <div class="range-meta">
+                  <label for="rngComp">Threshold</label>
+                  <span class="mono-db" id="valComp">-18.0 dB</span>
+                </div>
+                <input type="range" class="win-slider" id="rngComp" min="-30" max="-6" step="0.5" value="-18">
+              </div>
+            </div>
+
+            <div class="dsp-module">
+              <div class="mod-top">
+                <div>
+                  <div class="mod-name">True Peak Limiter</div>
+                  <div class="mod-desc">4x Oversampled ISP</div>
+                </div>
+                <label class="switch-wrap">
+                  <input type="checkbox" class="win-check" id="chkLim" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="range-block">
+                <div class="range-meta">
+                  <label for="rngLim">Ceiling</label>
+                  <span class="mono-db" id="valLim">-1.2 dBTP</span>
+                </div>
+                <input type="range" class="win-slider" id="rngLim" min="-3.0" max="-0.3" step="0.1" value="-1.2">
+              </div>
+            </div>
+
+            <div class="infobar" role="status">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#6CCB5F" stroke-width="1.6" aria-hidden="true">
+                <circle cx="8" cy="8" r="6"/>
+                <path d="M5.5 8.2l1.8 1.8 3.4-3.6"/>
+              </svg>
+              <span id="infoMsg">Broadcast ready: -16.0 LUFS / -1.2 dBTP</span>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tracks = [
+    { id: 'host', name: 'Host Mic', sub: 'Clara Vance · Dynamic', color: '#F97316', gain: '-1.5 dB', muted: false, solo: false, seed: 11 },
+    { id: 'guest', name: 'Guest Remote', sub: 'Dr. Kenji Sato · Studio', color: '#38BDF8', gain: '-3.0 dB', muted: false, solo: false, seed: 29 },
+    { id: 'field', name: 'Field Ambience', sub: 'Binaural XY · Streetcar', color: '#34D399', gain: '-14.2 dB', muted: false, solo: false, seed: 47 },
+    { id: 'music', name: 'Music Bed', sub: 'Modular Pad · Duck -6 dB', color: '#EAB308', gain: '-18.5 dB', muted: false, solo: false, seed: 73 }
+  ];
+
+  let playhead = 0.351;
+  let playing = false;
+  let loopOn = true;
+  let timer = null;
+
+  function buildWavePath(seed, density) {
+    let topPts = [], botPts = [];
+    const n = 160;
+    for (let i = 0; i <= n; i++) {
+      const x = (i / n) * 1000;
+      const env = Math.sin((i / n) * Math.PI * 3.2 + seed) * 0.35 + 0.65;
+      const burst = Math.abs(Math.sin(i * 0.43 + seed * 1.7) * Math.cos(i * 0.19 - seed));
+      const amp = Math.max(3, (burst * 34 + ((i * seed) % 9)) * env * density);
+      topPts.push(`${x.toFixed(1)},${(50 - amp).toFixed(1)}`);
+      botPts.unshift(`${x.toFixed(1)},${(50 + amp).toFixed(1)}`);
+    }
+    return `M0,50 L${topPts.join(' L')} L${botPts.join(' L')} Z`;
+  }
+
+  function renderTracks() {
+    const stack = document.getElementById('tracksStack');
+    const anySolo = tracks.some(t => t.solo);
+    stack.innerHTML = '';
+    tracks.forEach((t, idx) => {
+      const active = !t.muted && (!anySolo || t.solo);
+      const card = document.createElement('div');
+      card.className = 'stem-card' + (active ? '' : ' dimmed');
+      const density = t.id === 'field' ? 0.65 : t.id === 'music' ? 0.52 : 0.95;
+      card.innerHTML = `
+        <div class="stem-info">
+          <div>
+            <div class="stem-top">
+              <span class="stem-title"><span class="dot-tag" style="background:${t.color};"></span>${t.name}</span>
+              <span class="mono-db">${t.gain}</span>
+            </div>
+            <div class="stem-sub">${t.sub}</div>
+          </div>
+          <div class="stem-actions">
+            <div class="ms-group">
+              <button type="button" class="ms-btn ${t.muted ? 'mute-on' : ''}" data-act="mute" data-idx="${idx}" aria-label="Mute ${t.name}" title="Mute ${t.name}">M</button>
+              <button type="button" class="ms-btn ${t.solo ? 'solo-on' : ''}" data-act="solo" data-idx="${idx}" aria-label="Solo ${t.name}" title="Solo ${t.name}">S</button>
+            </div>
+            <span class="mono-db">${active ? 'Active' : 'Muted'}</span>
+          </div>
+        </div>
+        <div class="wave-box" title="Click to scrub playhead">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <path d="${buildWavePath(t.seed, density)}" fill="${t.color}" fill-opacity="0.32" stroke="${t.color}" stroke-width="1.2"/>
+          </svg>
+          <div class="playhead" style="left:${(playhead * 100).toFixed(2)}%;"></div>
+        </div>
+      `;
+      stack.appendChild(card);
+    });
+  }
+
+  function formatTime(frac) {
+    const totalSec = frac * 240;
+    const m = Math.floor(totalSec / 60);
+    const s = Math.floor(totalSec % 60);
+    const ms = Math.floor((totalSec - Math.floor(totalSec)) * 1000);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+  }
+
+  function updatePlayheadDOM() {
+    document.getElementById('timecode').textContent = formatTime(playhead);
+    document.getElementById('rulerHead').style.left = `${(playhead * 100).toFixed(2)}%`;
+    document.querySelectorAll('.wave-box .playhead').forEach(el => {
+      el.style.left = `${(playhead * 100).toFixed(2)}%`;
+    });
+  }
+
+  function updateMeters() {
+    const anySolo = tracks.some(t => t.solo);
+    const activeCount = tracks.filter(t => !t.muted && (!anySolo || t.solo)).length;
+    const compOn = document.getElementById('chkComp').checked;
+    const limOn = document.getElementById('chkLim').checked;
+    const compThresh = parseFloat(document.getElementById('rngComp').value);
+    const limCeil = parseFloat(document.getElementById('rngLim').value);
+
+    let baseLufs = activeCount === 0 ? -60.0 : -16.0 - (4 - activeCount) * 1.4;
+    if (compOn) baseLufs += (-18 - compThresh) * 0.14;
+    if (!limOn) baseLufs -= 1.1;
+
+    const jitter = playing ? (Math.sin(playhead * 90) * 0.7) : 0;
+    const intLufs = Math.min(-9.0, Math.max(-60.0, baseLufs));
+    const shortLufs = Math.min(-8.0, Math.max(-60.0, intLufs + 0.6 + jitter));
+    const tp = activeCount === 0 ? -60.0 : (limOn ? limCeil : Math.min(-0.2, limCeil + 1.4));
+
+    document.getElementById('winLufs').textContent = activeCount === 0 ? '-∞ LUFS' : `${intLufs.toFixed(1)} LUFS`;
+    document.getElementById('winShort').textContent = activeCount === 0 ? '-∞ LUFS' : `${shortLufs.toFixed(1)} LUFS`;
+    document.getElementById('winPeak').textContent = activeCount === 0 ? '-∞ dBTP' : `${tp.toFixed(1)} dBTP`;
+
+    const pctL = activeCount === 0 ? 4 : Math.min(96, Math.max(12, 82 + jitter * 6 + (intLufs + 16) * 2));
+    const pctR = activeCount === 0 ? 4 : Math.min(95, Math.max(12, pctL - 2));
+    document.getElementById('barL').style.width = `${pctL.toFixed(0)}%`;
+    document.getElementById('barR').style.width = `${pctR.toFixed(0)}%`;
+    document.getElementById('dbL').textContent = activeCount === 0 ? '-∞ dB' : `${(tp - 0.2).toFixed(1)} dB`;
+    document.getElementById('dbR').textContent = activeCount === 0 ? '-∞ dB' : `${(tp - 0.4).toFixed(1)} dB`;
+  }
+
+  document.getElementById('tracksStack').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (btn) {
+      const idx = Number(btn.dataset.idx);
+      const act = btn.dataset.act;
+      tracks[idx][act === 'mute' ? 'muted' : 'solo'] = !tracks[idx][act === 'mute' ? 'muted' : 'solo'];
+      renderTracks();
+      updateMeters();
+      return;
+    }
+    const box = e.target.closest('.wave-box');
+    if (box) {
+      const rect = box.getBoundingClientRect();
+      playhead = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      updatePlayheadDOM();
+      updateMeters();
+    }
+  });
+
+  document.getElementById('rulerBar').addEventListener('click', (e) => {
+    const fg = e.target.closest('.flag-btn');
+    if (fg) playhead = parseFloat(fg.dataset.pos);
+    else {
+      const rect = e.currentTarget.getBoundingClientRect();
+      playhead = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    }
+    updatePlayheadDOM();
+    updateMeters();
+  });
+
+  document.getElementById('playBtn').addEventListener('click', () => {
+    playing = !playing;
+    document.getElementById('playLabel').textContent = playing ? 'Pause' : 'Play';
+    document.getElementById('playGlyph').innerHTML = playing
+      ? '<rect x="3.5" y="2.5" width="3" height="11"/><rect x="9.5" y="2.5" width="3" height="11"/>'
+      : '<path d="M4 2.5l9 5.5-9 5.5V2.5z"/>';
+    if (playing) {
+      timer = setInterval(() => {
+        playhead += 0.0025;
+        if (loopOn && playhead > 0.575) playhead = 0.20;
+        if (playhead > 1) playhead = 0;
+        updatePlayheadDOM();
+        updateMeters();
+      }, 60);
+    } else {
+      clearInterval(timer);
+      updateMeters();
+    }
+  });
+
+  document.getElementById('rewindBtn').addEventListener('click', () => {
+    playhead = 0;
+    updatePlayheadDOM();
+    updateMeters();
+  });
+
+  document.getElementById('loopBtn').addEventListener('click', (e) => {
+    loopOn = !loopOn;
+    e.currentTarget.classList.toggle('is-active', loopOn);
+    document.getElementById('loopSpan').classList.toggle('off', !loopOn);
+  });
+
+  document.getElementById('paneToggleBtn').addEventListener('click', () => {
+    document.getElementById('navPane').classList.toggle('collapsed');
+  });
+
+  document.querySelectorAll('.nav-item[data-ep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item[data-ep]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('pageTitle').textContent = btn.dataset.ep;
+      document.getElementById('titlebarSub').textContent = btn.dataset.ep;
+    });
+  });
+
+  document.querySelectorAll('.nav-item[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playhead = parseFloat(btn.dataset.jump);
+      updatePlayheadDOM();
+      updateMeters();
+    });
+  });
+
+  [
+    ['chkHpf', 'rngHpf', 'valHpf', v => `${v} Hz`],
+    ['chkDeess', 'rngDeess', 'valDeess', v => `-${Number(v).toFixed(1)} dB`],
+    ['chkComp', 'rngComp', 'valComp', v => `${Number(v).toFixed(1)} dB`],
+    ['chkLim', 'rngLim', 'valLim', v => `${Number(v).toFixed(1)} dBTP`]
+  ].forEach(([chkId, rngId, valId, fmt]) => {
+    const chk = document.getElementById(chkId);
+    const rng = document.getElementById(rngId);
+    const val = document.getElementById(valId);
+    chk.addEventListener('change', () => {
+      chk.closest('.dsp-module').classList.toggle('bypassed', !chk.checked);
+      updateMeters();
+    });
+    rng.addEventListener('input', () => {
+      val.textContent = fmt(rng.value);
+      updateMeters();
+    });
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    document.getElementById('infoMsg').textContent = 'Exported Ep42_Master_16LUFS.wav to Masters/';
+  });
+
+  renderTracks();
+  updatePlayheadDOM();
+  updateMeters();
+</script>
+</body>
+</html>

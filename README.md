@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies.
 ```text
 index.html          landing page
 docs/               usage guide: getting started, modes, platforms, output, checks
+sources/            interactive HTML demos, separated Cover Flow previews, and DESIGN.md specs
 assets/css/site.css one stylesheet, light and dark
 assets/js/site.js   menu, copy buttons, tabs, demo coverflow, screenshot viewer, docs contents
 assets/img/         logo, favicon, demo screenshots (WebP, resized from assets/demo on main)

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadence Transit — iOS Phone (iPhone 18 Pro)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #090C11;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color: #EBF1F8;
+    font-size: 15px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen {
+    position: relative;
+    width: 402px;
+    max-width: 100%;
+    height: 874px;
+    background: #0F141C;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  /* iOS Dark Status Bar */
+  .ios-statusbar {
+    position: relative;
+    height: 54px;
+    padding: 12px 24px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    z-index: 20;
+    background: rgba(15, 20, 28, 0.88);
+    backdrop-filter: blur(20px) saturate(1.8);
+  }
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #EBF1F8;
+  }
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 34px;
+    border-radius: 999px;
+    background: #050709;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 10px;
+  }
+  .island-lens {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #141A24;
+    border: 1px solid #263142;
+  }
+  .ios-status-glyphs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #EBF1F8;
+  }
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 16px 96px 16px;
+  }
+  .scroll-area::-webkit-scrollbar { display: none; }
+  .nav-header {
+    padding: 6px 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .large-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #EBF1F8;
+  }
+  .station-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #1E3A5F;
+    color: #D0E4FF;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  button:focus-visible {
+    outline: 2px solid #60A5FA;
+    outline-offset: 2px;
+  }
+  /* NFC Transit Pass Card */
+  .pass-card {
+    background: #1B222E;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pass-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pass-brand {
+    font-size: 13px;
+    font-weight: 600;
+    color: #A8B6C9;
+    display: block;
+  }
+  .pass-title {
+    margin: 2px 0 0 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #EBF1F8;
+  }
+  .nfc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #123524;
+    color: #9FE2BF;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pass-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pass-balance {
+    font-size: 24px;
+    font-weight: 700;
+    color: #EBF1F8;
+  }
+  .ios-btn-prominent {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  /* Multimodal Route Schematic Card */
+  .grouped-card {
+    background: #1B222E;
+    border-radius: 20px;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #EBF1F8;
+  }
+  .card-meta {
+    font-size: 13px;
+    color: #A8B6C9;
+  }
+  .schematic-wrap {
+    border-radius: 14px;
+    background: #131822;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    padding: 8px;
+  }
+  .stop-node { cursor: pointer; }
+  /* iOS Segmented Line Filter */
+  .ios-segmented {
+    display: flex;
+    background: #151B24;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #A8B6C9;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: #1E3A5F;
+    color: #D0E4FF;
+  }
+  /* Live Departures Inset Grouped List */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 8px 8px 8px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #EBF1F8;
+  }
+  .live-note {
+    font-size: 12px;
+    font-weight: 600;
+    color: #60A5FA;
+  }
+  .inset-list {
+    background: #1B222E;
+    border-radius: 20px;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    overflow: hidden;
+  }
+  .dep-row {
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: #EBF1F8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .dep-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .line-tag {
+    min-width: 42px;
+    height: 30px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .line-m2 { background: #1E3A5F; color: #D0E4FF; }
+  .line-t14 { background: #3A270B; color: #FCD38D; }
+  .line-f3 { background: #0E3735; color: #99F6E4; }
+  .dep-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .dep-dest {
+    font-size: 15px;
+    font-weight: 600;
+    color: #EBF1F8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .crowd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .crowd-seats { background: #123524; color: #9FE2BF; }
+  .crowd-standing { background: #3A270B; color: #FCD38D; }
+  .dep-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .dep-min {
+    font-size: 17px;
+    font-weight: 700;
+    color: #60A5FA;
+  }
+  .dep-plat {
+    font-size: 12px;
+    color: #A8B6C9;
+  }
+  .sep {
+    height: 1px;
+    background: rgba(235, 241, 248, 0.08);
+    margin: 0 16px 0 64px;
+  }
+  /* Dark Liquid Glass Floating Tab Bar */
+  .glass-tabbar-wrap {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .glass-tabbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: rgba(24, 32, 44, 0.78);
+    backdrop-filter: blur(22px) saturate(1.8);
+    border: 1px solid rgba(235, 241, 248, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 44px;
+    min-height: 48px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #A8B6C9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: rgba(96, 165, 250, 0.18);
+    color: #60A5FA;
+    font-weight: 600;
+  }
+  .home-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 999px;
+    background: #EBF1F8;
+    opacity: 0.75;
+    z-index: 40;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="screen" data-platform="ios" data-device="iPhone 18 Pro">
+  <header class="ios-statusbar" aria-label="iOS status bar">
+    <span class="ios-time">9:41</span>
+    <div class="dynamic-island" aria-hidden="true"><span class="island-lens"></span></div>
+    <div class="ios-status-glyphs" aria-hidden="true">
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="1"/>
+        <rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/>
+        <rect x="9" y="3" width="3" height="9" rx="1"/>
+        <rect x="13.5" y="0" width="3" height="12" rx="1"/>
+      </svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2"/>
+        <path d="M4.2 7C6.3 5.1 9.7 5.1 11.8 7"/>
+        <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+        <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="scroll-area">
+    <div class="nav-header">
+      <h1 class="large-title">Cadence</h1>
+      <span class="station-pill" id="activeStopPill">Central Pier</span>
+    </div>
+
+    <!-- Active NFC Transit Pass Card -->
+    <section class="pass-card" aria-label="Active NFC transit pass">
+      <div class="pass-top">
+        <div>
+          <span class="pass-brand">MetroCard · Zone 1–3</span>
+          <h2 class="pass-title">Express NFC Pass</h2>
+        </div>
+        <span class="nfc-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 8.5a6.5 6.5 0 0 1 0 7"/>
+            <path d="M10 6a10 10 0 0 1 0 12"/>
+            <path d="M14 3.5a13.5 13.5 0 0 1 0 17"/>
+          </svg>
+          <span id="nfcStateText">Tap Ready</span>
+        </span>
+      </div>
+      <div class="pass-bottom">
+        <span class="pass-balance" id="passBalance">€34.50</span>
+        <button type="button" class="ios-btn-prominent" id="tapPassBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="13" rx="2"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Tap to Ride</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Multimodal Route Schematic SVG -->
+    <section class="grouped-card" aria-label="Multimodal transit route schematic">
+      <div class="card-head">
+        <h2 class="card-title">Corridor Schematic</h2>
+        <span class="card-meta">M2 · Tram 14 · Ferry F3</span>
+      </div>
+      <div class="schematic-wrap">
+        <svg width="100%" viewBox="0 0 320 128" role="img" aria-label="Multimodal interchange schematic connecting Central Pier, Museum Plaza, Harbor Gate, and North Terminal">
+          <!-- Metro M2 (Cobalt) -->
+          <path d="M24 38 L138 38 L216 38 L294 38" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+          <!-- Tram 14 (Amber) -->
+          <path d="M24 88 L98 88 L138 38 L216 92 L294 92" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Ferry F3 (Teal dashed river link) -->
+          <path d="M98 88 C135 114, 215 114, 294 92" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+          <!-- Interchange Nodes -->
+          <g class="stop-node" data-stop="Central Pier" tabindex="0" role="button" aria-label="Central Pier interchange">
+            <circle cx="138" cy="38" r="14" fill="transparent"/>
+            <circle cx="138" cy="38" r="7" fill="#0F141C" stroke="#EBF1F8" stroke-width="2.5"/>
+            <text x="138" y="20" text-anchor="middle" font-size="10.5" font-weight="600" fill="#EBF1F8">Central Pier</text>
+          </g>
+          <g class="stop-node" data-stop="Museum Plaza" tabindex="0" role="button" aria-label="Museum Plaza stop">
+            <circle cx="216" cy="38" r="14" fill="transparent"/>
+            <circle cx="216" cy="38" r="5.5" fill="#0F141C" stroke="#60A5FA" stroke-width="2.5"/>
+            <text x="216" y="20" text-anchor="middle" font-size="10.5" font-weight="500" fill="#A8B6C9">Museum</text>
+          </g>
+          <g class="stop-node" data-stop="Harbor Gate" tabindex="0" role="button" aria-label="Harbor Gate stop">
+            <circle cx="98" cy="88" r="14" fill="transparent"/>
+            <circle cx="98" cy="88" r="6" fill="#0F141C" stroke="#2DD4BF" stroke-width="2.5"/>
+            <text x="86" y="74" text-anchor="middle" font-size="10.5" font-weight="500" fill="#A8B6C9">Harbor</text>
+          </g>
+          <g class="stop-node" data-stop="North Terminal" tabindex="0" role="button" aria-label="North Terminal stop">
+            <circle cx="294" cy="38" r="14" fill="transparent"/>
+            <circle cx="294" cy="38" r="5.5" fill="#0F141C" stroke="#60A5FA" stroke-width="2.5"/>
+            <text x="284" y="20" text-anchor="middle" font-size="10.5" font-weight="500" fill="#A8B6C9">North</text>
+          </g>
+
+          <!-- Line Legend Badges inside SVG -->
+          <rect x="16" y="29" width="26" height="16" rx="4" fill="#1E3A5F"/>
+          <text x="29" y="40.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D0E4FF">M2</text>
+          <rect x="16" y="80" width="26" height="16" rx="4" fill="#3A270B"/>
+          <text x="29" y="91.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FCD38D">14</text>
+          <rect x="174" y="103" width="26" height="16" rx="4" fill="#0E3735"/>
+          <text x="187" y="114.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99F6E4">F3</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- iOS Segmented Line Filter -->
+    <div class="ios-segmented" role="group" aria-label="Filter departures by line">
+      <button type="button" class="seg-btn active" data-line="all">All</button>
+      <button type="button" class="seg-btn" data-line="m2">Metro M2</button>
+      <button type="button" class="seg-btn" data-line="t14">Tram 14</button>
+      <button type="button" class="seg-btn" data-line="f3">Ferry F3</button>
+    </div>
+
+    <!-- Live Departures Board -->
+    <div class="section-head">
+      <h2 class="section-title">Live Departures</h2>
+      <span class="live-note">Real-time · Central Pier</span>
+    </div>
+    <div class="inset-list" id="departuresList">
+      <button type="button" class="dep-row" data-line="m2">
+        <span class="dep-left">
+          <span class="line-tag line-m2">M2</span>
+          <span class="dep-info">
+            <span class="dep-dest">North Terminal</span>
+            <span class="crowd-badge crowd-seats">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Seats available</span>
+            </span>
+          </span>
+        </span>
+        <span class="dep-right">
+          <span class="dep-min">2 min</span>
+          <span class="dep-plat">Platform 1</span>
+        </span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="dep-row" data-line="t14">
+        <span class="dep-left">
+          <span class="line-tag line-t14">14</span>
+          <span class="dep-info">
+            <span class="dep-dest">Museum Plaza · West</span>
+            <span class="crowd-badge crowd-standing">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+              <span>Standing room</span>
+            </span>
+          </span>
+        </span>
+        <span class="dep-right">
+          <span class="dep-min">6 min</span>
+          <span class="dep-plat">Stop B</span>
+        </span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="dep-row" data-line="f3">
+        <span class="dep-left">
+          <span class="line-tag line-f3">F3</span>
+          <span class="dep-info">
+            <span class="dep-dest">Harbor Gate · River Pier</span>
+            <span class="crowd-badge crowd-seats">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Seats available</span>
+            </span>
+          </span>
+        </span>
+        <span class="dep-right">
+          <span class="dep-min">11 min</span>
+          <span class="dep-plat">Berth 3</span>
+        </span>
+      </button>
+      <div class="sep" role="separator"></div>
+      <button type="button" class="dep-row" data-line="m2">
+        <span class="dep-left">
+          <span class="line-tag line-m2">M2</span>
+          <span class="dep-info">
+            <span class="dep-dest">South Station Express</span>
+            <span class="crowd-badge crowd-standing">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+              <span>Standing room</span>
+            </span>
+          </span>
+        </span>
+        <span class="dep-right">
+          <span class="dep-min">15 min</span>
+          <span class="dep-plat">Platform 2</span>
+        </span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Dark Liquid Glass Tab Bar -->
+  <nav class="glass-tabbar-wrap" aria-label="Main navigation">
+    <div class="glass-tabbar">
+      <button type="button" class="tab-btn active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3.5 2" stroke="#0F141C" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span>Board</span>
+      </button>
+      <button type="button" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="6" cy="18" r="2.5"/>
+          <circle cx="18" cy="6" r="2.5"/>
+          <path d="M8.5 18h4a3.5 3.5 0 0 0 3.5-3.5v-5A3.5 3.5 0 0 1 19.5 6"/>
+        </svg>
+        <span>Lines</span>
+      </button>
+      <button type="button" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="3"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Pass</span>
+      </button>
+      <button type="button" class="tab-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span>Alerts</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="home-indicator" aria-hidden="true"></div>
+</div>
+
+<script>
+(function() {
+  const rows = document.querySelectorAll('.dep-row');
+  const seps = document.querySelectorAll('.sep');
+  document.querySelectorAll('.seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const line = btn.dataset.line;
+      rows.forEach((r) => {
+        r.style.display = (line === 'all' || r.dataset.line === line) ? 'flex' : 'none';
+      });
+      seps.forEach((s) => { s.style.display = line === 'all' ? 'block' : 'none'; });
+    });
+  });
+
+  document.querySelectorAll('.stop-node').forEach((node) => {
+    node.addEventListener('click', () => {
+      document.getElementById('activeStopPill').textContent = node.dataset.stop;
+    });
+  });
+
+  let tapped = false;
+  document.getElementById('tapPassBtn').addEventListener('click', () => {
+    tapped = !tapped;
+    document.getElementById('nfcStateText').textContent = tapped ? 'Gate Validated' : 'Tap Ready';
+    document.getElementById('passBalance').textContent = tapped ? '€32.10' : '€34.50';
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((t) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>

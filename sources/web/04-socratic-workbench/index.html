@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Socratic Workbench — MSA-2026-NordicLogistics Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #F6F6F3;
+      --surface-elevated: #FFFFFF;
+      --surface-tonal: #EDECE6;
+      --surface-active: #EEF3F8;
+      --ink: #181A1F;
+      --muted: #555963;
+      --primary: #1F4E79;
+      --primary-hover: #173B5C;
+      --risk: #9B2C2C;
+      --risk-bg: #FDF2F2;
+      --risk-border: #E8BDBD;
+      --review: #9A5B13;
+      --review-bg: #FEF7EC;
+      --review-border: #E8CFA8;
+      --cleared: #1B6535;
+      --cleared-bg: #EFF8F2;
+      --cleared-border: #B6DEC4;
+      --hairline: #D9D8D0;
+      --font-serif: "Source Serif 4", Georgia, serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    :where(*, *::before, *::after) {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(button, input, textarea, select) {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 24px 24px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Workspace Bar */
+    .workspace-bar {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .doc-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background-color: var(--primary);
+      color: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-meta-wrap {
+      min-width: 0;
+    }
+
+    .app-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .doc-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      background-color: var(--surface-tonal);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background-color: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-elevated);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .filter-btn:hover {
+      background-color: var(--surface-tonal);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--surface-elevated);
+    }
+
+    /* Mobile Pane Switcher (hidden on desktop >= 1024px) */
+    .mobile-pane-bar {
+      display: none;
+    }
+
+    /* Split Workspace */
+    .split-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .pane {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pane-header {
+      padding: 16px 20px;
+      background-color: var(--surface-tonal);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .pane-header-sep {
+      height: 1px;
+      background-color: var(--hairline);
+      width: 100%;
+    }
+
+    .pane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pane-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pane-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Left Pane: Contract Clauses */
+    .clauses-scroll {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: calc(100dvh - 180px);
+      overflow-y: auto;
+    }
+
+    .clause-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+    }
+
+    .clause-card[data-active="true"] {
+      border: 2px solid var(--primary);
+      background-color: var(--surface-active);
+    }
+
+    .clause-card.hidden-clause {
+      display: none;
+    }
+
+    .clause-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .clause-id-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--surface-tonal);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      flex-shrink: 0;
+    }
+
+    .clause-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .risk-badge--high {
+      background-color: var(--risk-bg);
+      color: var(--risk);
+      border: 1px solid var(--risk-border);
+    }
+
+    .risk-badge--review {
+      background-color: var(--review-bg);
+      color: var(--review);
+      border: 1px solid var(--review-border);
+    }
+
+    .risk-badge--cleared {
+      background-color: var(--cleared-bg);
+      color: var(--cleared);
+      border: 1px solid var(--cleared-border);
+    }
+
+    .clause-body {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .clause-body del {
+      background-color: var(--risk-bg);
+      color: var(--risk);
+      text-decoration: line-through;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--risk-border);
+    }
+
+    .clause-body ins {
+      background-color: var(--cleared-bg);
+      color: var(--cleared);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cleared-border);
+    }
+
+    .diff-marker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .clause-comparison {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .comp-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comp-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .comp-value {
+      font-size: 13px;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .clause-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .clause-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-elevated);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-tonal);
+      border-color: var(--primary);
+    }
+
+    /* Right Pane: Legal Assistant */
+    .assistant-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: calc(100dvh - 180px);
+    }
+
+    .risk-summary-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .summary-heading {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .posture-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--risk-bg);
+      color: var(--risk);
+      border: 1px solid var(--risk-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-box {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 200px;
+      padding-right: 4px;
+    }
+
+    .msg-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-card--assistant {
+      background-color: var(--surface-elevated);
+    }
+
+    .msg-card--user {
+      background-color: var(--surface-tonal);
+    }
+
+    .msg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .msg-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .msg-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .msg-content {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .msg-list {
+      margin: 4px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-list li {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .cite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-tonal);
+      border: 1px solid var(--hairline);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      vertical-align: baseline;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .cite-pill:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--surface-elevated);
+    }
+
+    .prompt-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .prompt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .prompt-chip:hover {
+      background-color: var(--surface-tonal);
+      border-color: var(--primary);
+    }
+
+    .composer-form {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .composer-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .composer-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .composer-textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      padding: 8px 12px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-line {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .submit-query-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 8px 16px;
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-md);
+      background-color: var(--primary);
+      color: var(--surface-elevated);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .submit-query-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .submit-query-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-stop {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border: 1px solid var(--risk);
+      border-radius: var(--radius-md);
+      background-color: var(--risk-bg);
+      color: var(--risk);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-stop[hidden] {
+      display: none;
+    }
+
+    .empty-filter-box {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-filter-box.visible {
+      display: flex;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .app-shell {
+        padding: 12px 16px 20px;
+      }
+
+      .mobile-pane-bar {
+        display: flex;
+        gap: 8px;
+      }
+
+      .mobile-pane-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        background-color: var(--surface-elevated);
+        color: var(--muted);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .mobile-pane-btn[aria-pressed="true"] {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: var(--surface-elevated);
+      }
+
+      .split-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .pane[data-mobile-hidden="true"] {
+        display: none;
+      }
+
+      .clauses-scroll,
+      .assistant-body {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .workspace-bar {
+        padding: 12px 16px;
+      }
+
+      .clause-card {
+        padding: 16px;
+      }
+
+      .clause-comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .seg-btn,
+      .filter-btn,
+      .btn-secondary,
+      .prompt-chip,
+      .cite-pill {
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="workspace-bar">
+      <div class="doc-identity">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7z"/>
+            <path d="M19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>
+            <path d="M8 21h8"/>
+          </svg>
+        </div>
+        <div class="doc-meta-wrap">
+          <p class="app-kicker">Socratic Workbench · Playbook v2026.2</p>
+          <h1 class="doc-title">MSA-2026-NordicLogistics · Counterparty Draft v3</h1>
+        </div>
+      </div>
+
+      <div class="toolbar-controls" role="toolbar" aria-label="Document view and risk filters">
+        <div class="segmented-group" role="group" aria-label="Document view mode">
+          <button type="button" class="seg-btn" id="mode-redline" data-view-mode="redline" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"/>
+              <circle cx="18" cy="18" r="3"/>
+              <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+              <path d="M6 9v12"/>
+            </svg>
+            <span>Redline Diff</span>
+          </button>
+          <button type="button" class="seg-btn" id="mode-clean" data-view-mode="clean" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M8 13h8"/>
+              <path d="M8 17h6"/>
+            </svg>
+            <span>Clean Draft</span>
+          </button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter clauses by risk">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            <span>All (4)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>High Risk (2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="review" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>Review (1)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="cleared" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span>Cleared (1)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-pane-bar" role="tablist" aria-label="Mobile workspace view">
+      <button type="button" class="mobile-pane-btn" id="mobile-tab-clauses" data-pane="clauses" aria-pressed="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6"/>
+        </svg>
+        <span>Contract Clauses (4)</span>
+      </button>
+      <button type="button" class="mobile-pane-btn" id="mobile-tab-assistant" data-pane="assistant" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Review Assistant</span>
+      </button>
+    </div>
+
+    <main class="split-workspace">
+      <!-- LEFT PANE: Live Contract Clause Viewer -->
+      <section class="pane" id="pane-clauses" aria-label="Contract Clause Viewer" data-mobile-hidden="false">
+        <div class="pane-header">
+          <div class="pane-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+            <h2 class="pane-title">Master Services Agreement — Operative Clauses</h2>
+          </div>
+          <span class="pane-subtitle" id="clause-count-label">Showing 4 of 4 clauses</span>
+        </div>
+        <div class="pane-header-sep" role="separator"></div>
+
+        <div class="clauses-scroll" id="clauses-container">
+          <!-- Clause 7.4 -->
+          <article class="clause-card" id="clause-7-4" data-clause-id="7.4" data-risk="high" data-active="false">
+            <div class="clause-head">
+              <div class="clause-id-title">
+                <span class="section-tag">§ 7.4</span>
+                <h3 class="clause-name">Mutual Indemnification</h3>
+              </div>
+              <span class="risk-badge risk-badge--high">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>High Risk · Uncapped Indemnity</span>
+              </span>
+            </div>
+
+            <p class="clause-body" data-redline>
+              Each Party shall indemnify, defend, and hold harmless the other Party from third-party claims arising from <del><span class="diff-marker">[-]</span>gross negligence or willful misconduct, or</del> <ins><span class="diff-marker">[+]</span>any breach of representation, data handling obligation, or</ins> bodily injury or tangible property damage. Indemnifying Party's obligations under this Section 7.4 <del><span class="diff-marker">[-]</span>shall be subject to the aggregate liability cap in Section 8.2</del> <ins><span class="diff-marker">[+]</span>shall be uncapped and include indirect and consequential damages awarded to third parties</ins>.
+            </p>
+            <p class="clause-body" data-clean hidden>
+              Each Party shall indemnify, defend, and hold harmless the other Party from third-party claims arising from any breach of representation, data handling obligation, or bodily injury or tangible property damage. Indemnifying Party's obligations under this Section 7.4 shall be uncapped and include indirect and consequential damages awarded to third parties.
+            </p>
+
+            <div class="clause-comparison">
+              <div class="comp-col">
+                <span class="comp-label">Company Playbook Baseline</span>
+                <p class="comp-value">Indemnity limited to IP infringement, bodily injury, and gross negligence; subject to Section 8.2 cap.</p>
+              </div>
+              <div class="comp-col">
+                <span class="comp-label">Counterparty Draft v3 Delta</span>
+                <p class="comp-value">Expands scope to any data breach or rep breach and removes Section 8.2 cap entirely.</p>
+              </div>
+            </div>
+
+            <div class="clause-actions">
+              <p class="clause-note">Playbook rule: General breach indemnity requires 2× annual fee super-cap.</p>
+              <button type="button" class="btn-secondary" data-ask-clause="7.4">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Inspect § 7.4 in Thread</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Clause 8.2 -->
+          <article class="clause-card" id="clause-8-2" data-clause-id="8.2" data-risk="high" data-active="true">
+            <div class="clause-head">
+              <div class="clause-id-title">
+                <span class="section-tag">§ 8.2</span>
+                <h3 class="clause-name">Limitation of Liability</h3>
+              </div>
+              <span class="risk-badge risk-badge--high">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>High Risk · Asymmetric Cap</span>
+              </span>
+            </div>
+
+            <p class="clause-body" data-redline>
+              Except for Customer's payment obligations <del><span class="diff-marker">[-]</span>and Vendor's confidentiality and data security breaches</del>, neither Party's aggregate cumulative liability arising out of this Agreement shall exceed the total fees paid or payable by Customer during the <del><span class="diff-marker">[-]</span>twelve (12) months</del> <ins><span class="diff-marker">[+]</span>three (3) months</ins> immediately preceding the event giving rise to the claim<ins><span class="diff-marker">[+]</span>, provided that Vendor's liability for service-level credits shall be Customer's sole and exclusive monetary remedy</ins>.
+            </p>
+            <p class="clause-body" data-clean hidden>
+              Except for Customer's payment obligations, neither Party's aggregate cumulative liability arising out of this Agreement shall exceed the total fees paid or payable by Customer during the three (3) months immediately preceding the event giving rise to the claim, provided that Vendor's liability for service-level credits shall be Customer's sole and exclusive monetary remedy.
+            </p>
+
+            <div class="clause-comparison">
+              <div class="comp-col">
+                <span class="comp-label">Company Playbook Baseline</span>
+                <p class="comp-value">12 months fees standard cap; 24 months super-cap for data security and confidentiality breaches.</p>
+              </div>
+              <div class="comp-col">
+                <span class="comp-label">Counterparty Draft v3 Delta</span>
+                <p class="comp-value">Cuts cap by 75% to 3 months fees and deletes Vendor security breach carve-out.</p>
+              </div>
+            </div>
+
+            <div class="clause-actions">
+              <p class="clause-note">Exposure: Estimated EUR 145,000 cap reduction on EUR 193k ACV contract.</p>
+              <button type="button" class="btn-secondary" data-ask-clause="8.2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Inspect § 8.2 in Thread</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Clause 11.2 -->
+          <article class="clause-card" id="clause-11-2" data-clause-id="11.2" data-risk="review" data-active="false">
+            <div class="clause-head">
+              <div class="clause-id-title">
+                <span class="section-tag">§ 11.2</span>
+                <h3 class="clause-name">Termination for Convenience</h3>
+              </div>
+              <span class="risk-badge risk-badge--review">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>Needs Review · Exit Fee</span>
+              </span>
+            </div>
+
+            <p class="clause-body" data-redline>
+              Customer may terminate any Statement of Work for convenience upon <del><span class="diff-marker">[-]</span>thirty (30) days'</del> <ins><span class="diff-marker">[+]</span>ninety (90) days'</ins> prior written notice to Vendor<ins><span class="diff-marker">[+]</span>, subject to payment of an early-termination fee equal to twenty-five percent (25%) of remaining committed quarterly minimums</ins>. Vendor shall refund any pre-paid, unused subscription fees within thirty (30) days of the effective termination date.
+            </p>
+            <p class="clause-body" data-clean hidden>
+              Customer may terminate any Statement of Work for convenience upon ninety (90) days' prior written notice to Vendor, subject to payment of an early-termination fee equal to twenty-five percent (25%) of remaining committed quarterly minimums. Vendor shall refund any pre-paid, unused subscription fees within thirty (30) days of the effective termination date.
+            </p>
+
+            <div class="clause-comparison">
+              <div class="comp-col">
+                <span class="comp-label">Company Playbook Baseline</span>
+                <p class="comp-value">30 days' notice for convenience; pro-rata refund of prepaid fees without exit penalty.</p>
+              </div>
+              <div class="comp-col">
+                <span class="comp-label">Counterparty Draft v3 Delta</span>
+                <p class="comp-value">90 days' notice plus 25% fee on remaining committed quarterly minimums.</p>
+              </div>
+            </div>
+
+            <div class="clause-actions">
+              <p class="clause-note">Commercial sign-off needed if 90-day notice or 25% exit fee remains.</p>
+              <button type="button" class="btn-secondary" data-ask-clause="11.2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Inspect § 11.2 in Thread</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Clause 14.1 -->
+          <article class="clause-card" id="clause-14-1" data-clause-id="14.1" data-risk="cleared" data-active="false">
+            <div class="clause-head">
+              <div class="clause-id-title">
+                <span class="section-tag">§ 14.1</span>
+                <h3 class="clause-name">Governing Law &amp; Venue</h3>
+              </div>
+              <span class="risk-badge risk-badge--cleared">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Cleared · Playbook Aligned</span>
+              </span>
+            </div>
+
+            <p class="clause-body" data-redline>
+              This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the substantive laws of <del><span class="diff-marker">[-]</span>England and Wales</del> <ins><span class="diff-marker">[+]</span>Sweden</ins>, without regard to conflict-of-law principles. Any dispute shall be finally settled by arbitration administered by the Arbitration Institute of the Stockholm Chamber of Commerce (SCC) seated in Stockholm, conducted in English.
+            </p>
+            <p class="clause-body" data-clean hidden>
+              This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the substantive laws of Sweden, without regard to conflict-of-law principles. Any dispute shall be finally settled by arbitration administered by the Arbitration Institute of the Stockholm Chamber of Commerce (SCC) seated in Stockholm, conducted in English.
+            </p>
+
+            <div class="clause-comparison">
+              <div class="comp-col">
+                <span class="comp-label">Company Playbook Baseline</span>
+                <p class="comp-value">Nordic counterparties: Laws of Sweden with SCC Stockholm English-language arbitration.</p>
+              </div>
+              <div class="comp-col">
+                <span class="comp-label">Counterparty Draft v3 Delta</span>
+                <p class="comp-value">Counterparty accepted Swedish governing law and SCC Stockholm seat.</p>
+              </div>
+            </div>
+
+            <div class="clause-actions">
+              <p class="clause-note">Verified against Nordic Region Schedule B — no further action required.</p>
+              <button type="button" class="btn-secondary" data-ask-clause="14.1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Inspect § 14.1 in Thread</span>
+              </button>
+            </div>
+          </article>
+
+          <div class="empty-filter-box" id="empty-filter-box">
+            <p class="clause-note">No clauses match this filter selection.</p>
+            <button type="button" class="btn-secondary" id="reset-filters-btn">Show All 4 Clauses</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: Citation-Linked Assistant Thread -->
+      <aside class="pane" id="pane-assistant" aria-label="Legal Review Assistant" data-mobile-hidden="true">
+        <div class="pane-header">
+          <div class="pane-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"/>
+              <path d="M5 7h14"/>
+              <path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7z"/>
+              <path d="M19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>
+            </svg>
+            <h2 class="pane-title">Counsel Review Thread</h2>
+          </div>
+          <span class="pane-subtitle">Citation-linked · Grounded to Draft v3</span>
+        </div>
+        <div class="pane-header-sep" role="separator"></div>
+
+        <div class="assistant-body">
+          <div class="risk-summary-card" aria-label="Contract risk summary">
+            <div class="summary-top">
+              <h3 class="summary-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <path d="M9 15l2 2 4-4"/>
+                </svg>
+                <span>Redline Risk Triage</span>
+              </h3>
+              <span class="posture-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                </svg>
+                <span>Escalation Required</span>
+              </span>
+            </div>
+
+            <div class="metric-strip">
+              <div class="metric-box">
+                <span class="metric-num">2</span>
+                <span class="metric-label">High Risk Clauses</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-num">1</span>
+                <span class="metric-label">Commercial Review</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-num">1</span>
+                <span class="metric-label">Playbook Cleared</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thread-list" id="thread-list" role="log" aria-live="polite" aria-label="Assistant review conversation">
+            <article class="msg-card msg-card--assistant">
+              <div class="msg-header">
+                <span class="msg-author">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"/>
+                    <path d="M5 7h14"/>
+                    <path d="M8 21h8"/>
+                  </svg>
+                  <span>Counsel Review Assistant</span>
+                </span>
+                <span class="msg-time">Draft v3 Scan</span>
+              </div>
+              <p class="msg-content">
+                Counterparty Draft v3 introduces two material playbook deviations that cannot be auto-approved:
+              </p>
+              <ul class="msg-list">
+                <li>
+                  <button type="button" class="cite-pill" data-cite="8.2">[§ 8.2]</button>
+                  Reduces the general liability cap from 12 months to <strong>3 months of fees</strong> while deleting Vendor's data security carve-out and locking monetary recovery to SLA credits.
+                </li>
+                <li>
+                  <button type="button" class="cite-pill" data-cite="7.4">[§ 7.4]</button>
+                  Removes the Section 8.2 cap cross-reference and makes indemnification <strong>uncapped for consequential damages</strong> across any representation or data breach.
+                </li>
+                <li>
+                  <button type="button" class="cite-pill" data-cite="11.2">[§ 11.2]</button>
+                  Extends termination notice to 90 days with a 25% remaining minimum fee — requires VP Finance sign-off.
+                </li>
+                <li>
+                  <button type="button" class="cite-pill" data-cite="14.1">[§ 14.1]</button>
+                  Swedish law and SCC Stockholm arbitration match the Nordic regional schedule.
+                </li>
+              </ul>
+            </article>
+
+            <article class="msg-card msg-card--user">
+              <div class="msg-header">
+                <span class="msg-author">Senior Counsel</span>
+                <span class="msg-time">14:08</span>
+              </div>
+              <p class="msg-content">
+                Explain the combined exposure if we accept § 7.4 and § 8.2 as drafted in v3.
+              </p>
+            </article>
+
+            <article class="msg-card msg-card--assistant">
+              <div class="msg-header">
+                <span class="msg-author">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"/>
+                    <path d="M5 7h14"/>
+                    <path d="M8 21h8"/>
+                  </svg>
+                  <span>Counsel Review Assistant</span>
+                </span>
+                <span class="msg-time">14:08</span>
+              </div>
+              <p class="msg-content">
+                Accepting both clauses creates an asymmetric liability trap: under <button type="button" class="cite-pill" data-cite="8.2">[§ 8.2]</button>, direct claims against NordicLogistics are capped at ~EUR 48,250 (3 months on a EUR 193,000 ACV) with SLA credits as sole remedy. Meanwhile, <button type="button" class="cite-pill" data-cite="7.4">[§ 7.4]</button> exposes our side to uncapped third-party consequential damages for any ordinary representation breach.
+              </p>
+            </article>
+          </div>
+
+          <div class="prompt-suggestions" aria-label="Suggested legal prompts">
+            <button type="button" class="prompt-chip" data-prompt="Draft a balanced fallback redline for § 8.2 restoring the 12-month cap and 24-month data super-cap.">
+              Draft § 8.2 fallback redline (12m / 24m super-cap)
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="Propose narrow § 7.4 mutual indemnity language tied back to Section 8.2.">
+              Narrow § 7.4 indemnity back to cap
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="Quantify exit fee cost under § 11.2 if we terminate in Quarter 2.">
+              Model § 11.2 Q2 exit fee exposure
+            </button>
+          </div>
+
+          <form class="composer-form" id="composer-form">
+            <label for="counsel-prompt" class="composer-label">
+              <span>Ask Counsel Assistant</span>
+              <span class="composer-hint">Grounded to §§ 7.4, 8.2, 11.2, 14.1</span>
+            </label>
+            <textarea
+              id="counsel-prompt"
+              name="counsel-prompt"
+              class="composer-textarea"
+              placeholder="Ask about a clause deviation, fallback wording, or commercial risk..."
+              rows="2"
+            ></textarea>
+            <div class="composer-footer">
+              <span class="status-line" id="composer-status" aria-live="polite">
+                Ready · Click any [§] citation to jump to clause
+              </span>
+              <div class="composer-actions">
+                <button type="button" class="btn-stop" id="stop-stream-btn" hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                  </svg>
+                  <span>Stop</span>
+                </button>
+                <button type="submit" class="submit-query-btn" id="send-prompt-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                  <span>Send Analysis Query</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const clauseCards = Array.from(document.querySelectorAll('.clause-card'));
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const viewModeBtns = Array.from(document.querySelectorAll('[data-view-mode]'));
+      const countLabel = document.getElementById('clause-count-label');
+      const emptyBox = document.getElementById('empty-filter-box');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const threadList = document.getElementById('thread-list');
+      const composerForm = document.getElementById('composer-form');
+      const promptInput = document.getElementById('counsel-prompt');
+      const sendBtn = document.getElementById('send-prompt-btn');
+      const stopBtn = document.getElementById('stop-stream-btn');
+      const statusLine = document.getElementById('composer-status');
+
+      const mobileTabs = Array.from(document.querySelectorAll('.mobile-pane-btn'));
+      const paneClauses = document.getElementById('pane-clauses');
+      const paneAssistant = document.getElementById('pane-assistant');
+
+      let activeFilter = 'all';
+      let streamTimer = null;
+
+      function setMobilePane(paneName) {
+        const showClauses = paneName === 'clauses';
+        paneClauses.setAttribute('data-mobile-hidden', showClauses ? 'false' : 'true');
+        paneAssistant.setAttribute('data-mobile-hidden', showClauses ? 'true' : 'false');
+        mobileTabs.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.pane === paneName ? 'true' : 'false');
+        });
+      }
+
+      mobileTabs.forEach((btn) => {
+        btn.addEventListener('click', () => setMobilePane(btn.dataset.pane));
+      });
+
+      function setViewMode(mode) {
+        viewModeBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.viewMode === mode ? 'true' : 'false');
+        });
+        clauseCards.forEach((card) => {
+          const redlineEl = card.querySelector('[data-redline]');
+          const cleanEl = card.querySelector('[data-clean]');
+          if (mode === 'redline') {
+            redlineEl.hidden = false;
+            cleanEl.hidden = true;
+          } else {
+            redlineEl.hidden = true;
+            cleanEl.hidden = false;
+          }
+        });
+      }
+
+      viewModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode));
+      });
+
+      function applyFilter(filter) {
+        activeFilter = filter;
+        filterBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === filter ? 'true' : 'false');
+        });
+        let visibleCount = 0;
+        clauseCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.risk === filter;
+          card.classList.toggle('hidden-clause', !match);
+          if (match) visibleCount += 1;
+        });
+        countLabel.textContent = `Showing ${visibleCount} of ${clauseCards.length} clauses`;
+        emptyBox.classList.toggle('visible', visibleCount === 0);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      });
+
+      resetFiltersBtn.addEventListener('click', () => applyFilter('all'));
+
+      function focusClause(clauseId) {
+        if (window.matchMedia('(max-width: 1024px)').matches) {
+          setMobilePane('clauses');
+        }
+        if (activeFilter !== 'all') {
+          const targetCard = clauseCards.find((c) => c.dataset.clauseId === clauseId);
+          if (targetCard && targetCard.dataset.risk !== activeFilter) {
+            applyFilter('all');
+          }
+        }
+        clauseCards.forEach((card) => {
+          const isTarget = card.dataset.clauseId === clauseId;
+          card.setAttribute('data-active', isTarget ? 'true' : 'false');
+          if (isTarget) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        const citeBtn = event.target.closest('[data-cite]');
+        if (citeBtn) {
+          focusClause(citeBtn.dataset.cite);
+          statusLine.textContent = `Focused § ${citeBtn.dataset.cite} in clause viewer`;
+          return;
+        }
+        const askBtn = event.target.closest('[data-ask-clause]');
+        if (askBtn) {
+          const cid = askBtn.dataset.askClause;
+          focusClause(cid);
+          if (window.matchMedia('(max-width: 1024px)').matches) {
+            setMobilePane('assistant');
+          }
+          promptInput.value = `Review counterparty changes in § ${cid} and suggest a playbook-compliant redline.`;
+          promptInput.focus();
+        }
+      });
+
+      clauseCards.forEach((card) => {
+        card.addEventListener('click', (event) => {
+          if (event.target.closest('button')) return;
+          focusClause(card.dataset.clauseId);
+        });
+      });
+
+      function buildGroundedReply(query) {
+        const q = query.toLowerCase();
+        if (q.includes('7.4') || q.includes('indemn')) {
+          return {
+            cite: '7.4',
+            html: 'Fallback recommendation for <button type="button" class="cite-pill" data-cite="7.4">[§ 7.4]</button>: Strike "any breach of representation, data handling obligation" and restore "gross negligence, willful misconduct, or third-party IP infringement." Re-anchor obligations to a 2× annual fee super-cap in <button type="button" class="cite-pill" data-cite="8.2">[§ 8.2]</button> so consequential damages remain excluded.'
+          };
+        }
+        if (q.includes('11.2') || q.includes('terminat') || q.includes('exit') || q.includes('q2')) {
+          return {
+            cite: '11.2',
+            html: 'Under <button type="button" class="cite-pill" data-cite="11.2">[§ 11.2]</button>, terminating in Q2 on a EUR 193,000 ACV leaves ~EUR 96,500 in remaining quarterly minimums, triggering a <strong>EUR 24,125</strong> early-exit fee plus 90 days of notice run-off (~EUR 48,250). Counter with 45 days notice and zero exit fee after Month 6.'
+          };
+        }
+        if (q.includes('14.1') || q.includes('law') || q.includes('venue') || q.includes('sweden')) {
+          return {
+            cite: '14.1',
+            html: '<button type="button" class="cite-pill" data-cite="14.1">[§ 14.1]</button> is fully cleared: Swedish substantive law and SCC Stockholm arbitration in English align with our Nordic Region Schedule B without further redlines.'
+          };
+        }
+        return {
+          cite: '8.2',
+          html: 'Recommended counter-redline for <button type="button" class="cite-pill" data-cite="8.2">[§ 8.2]</button>: Restore the 12-month fee cap (~EUR 193,000) for general claims, add a 24-month super-cap for data security/confidentiality breaches, and strike the "sole and exclusive remedy" restriction on SLA credits. Keep <button type="button" class="cite-pill" data-cite="7.4">[§ 7.4]</button> subject to this cap.'
+        };
+      }
+
+      function appendMessage(author, timeLabel, contentHtml, isUser) {
+        const card = document.createElement('article');
+        card.className = `msg-card ${isUser ? 'msg-card--user' : 'msg-card--assistant'}`;
+        card.innerHTML = `
+          <div class="msg-header">
+            <span class="msg-author">${author}</span>
+            <span class="msg-time">${timeLabel}</span>
+          </div>
+          <p class="msg-content">${contentHtml}</p>
+        `;
+        threadList.appendChild(card);
+        threadList.scrollTop = threadList.scrollHeight;
+        return card;
+      }
+
+      function stopStreaming() {
+        if (streamTimer) {
+          clearTimeout(streamTimer);
+          streamTimer = null;
+        }
+        stopBtn.hidden = true;
+        sendBtn.disabled = false;
+        statusLine.textContent = 'Response stopped · Ready for follow-up';
+      }
+
+      stopBtn.addEventListener('click', stopStreaming);
+
+      function submitQuery(rawText) {
+        const text = rawText.trim();
+        if (!text) {
+          statusLine.textContent = 'Enter a question or select a suggested legal prompt first.';
+          promptInput.focus();
+          return;
+        }
+        if (streamTimer) clearTimeout(streamTimer);
+
+        const now = new Date();
+        const ts = now.toTimeString().slice(0, 5);
+        const safeText = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendMessage('Senior Counsel', ts, safeText, true);
+
+        promptInput.value = '';
+        sendBtn.disabled = true;
+        stopBtn.hidden = false;
+        statusLine.textContent = 'Checking clause redlines and playbook rules...';
+
+        const reply = buildGroundedReply(text);
+        streamTimer = setTimeout(() => {
+          streamTimer = null;
+          appendMessage('Counsel Review Assistant', ts, reply.html, false);
+          focusClause(reply.cite);
+          stopBtn.hidden = true;
+          sendBtn.disabled = false;
+          statusLine.textContent = `Grounded to § ${reply.cite} · Ready`;
+        }, 420);
+      }
+
+      composerForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitQuery(promptInput.value);
+      });
+
+      document.querySelectorAll('.prompt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          submitQuery(chip.dataset.prompt);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

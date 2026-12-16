@@ -1,0 +1,1 @@
+Create a portfolio web app for an architectural acoustics designer featuring a commissioned hall index, acoustic room metrics, and interactive RT60 decay curves.

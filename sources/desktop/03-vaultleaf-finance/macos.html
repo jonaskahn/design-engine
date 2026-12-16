@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Vaultleaf Finance — macOS 27</title>
+<style>
+  :root {
+    --glass-sidebar: rgba(241, 244, 242, 0.80);
+    --glass-toolbar: rgba(250, 251, 250, 0.84);
+    --glass-inspector: rgba(245, 247, 246, 0.82);
+    --surface-canvas: #FFFFFF;
+    --surface-muted: #F5F6F5;
+    --sep: rgba(0, 0, 0, 0.08);
+    --stroke-card: rgba(0, 0, 0, 0.09);
+    --text-primary: #1B1F1D;
+    --text-secondary: #4D5752;
+    --text-tertiary: #6C7671;
+    --accent: #157347;
+    --accent-soft: rgba(21, 115, 71, 0.12);
+    --on-accent: #FAFAFC;
+    --slate: #64748B;
+    --danger: #991B1B;
+    --danger-bg: #FEF2F2;
+    --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-primary);
+    background-color: #DCE5DF;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .desktop-backdrop {
+    width: 1280px;
+    height: 800px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      radial-gradient(920px 560px at 80% 18%, rgba(21, 115, 71, 0.18), transparent 62%),
+      radial-gradient(760px 520px at 18% 82%, rgba(100, 116, 139, 0.14), transparent 60%),
+      linear-gradient(155deg, #E8EFEA 0%, #DAE4DD 58%, #E5ECE7 100%);
+  }
+
+  /* macOS 24px System Menu Bar */
+  .menubar {
+    height: 24px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 251, 250, 0.72);
+    backdrop-filter: blur(20px) saturate(1.5);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .menubar-left, .menubar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .menu-btn {
+    height: 24px;
+    padding: 2px 6px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .menu-btn.app-bold {
+    font-weight: 700;
+  }
+
+  .menu-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .menubar-extras {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .stage {
+    flex: 1;
+    padding: 12px 20px 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .mac-window {
+    width: 1240px;
+    height: 744px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow:
+      0 28px 68px rgba(15, 28, 22, 0.22),
+      0 10px 24px rgba(15, 28, 22, 0.12);
+    overflow: hidden;
+    display: flex;
+    background: var(--surface-canvas);
+  }
+
+  .sep-v {
+    width: 1px;
+    align-self: stretch;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  .sep-h {
+    height: 1px;
+    width: 100%;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  /* Leading Liquid Glass Sidebar (220px) */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--glass-sidebar);
+    backdrop-filter: blur(24px) saturate(1.6);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+  }
+
+  .sidebar-top {
+    height: 52px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .traffic-lights {
+    display: flex;
+    align-items: center;
+  }
+
+  .tl-hit {
+    width: 24px;
+    height: 24px;
+    margin: 0 -2px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 9999px;
+  }
+
+  .tl-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    display: block;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  }
+
+  .tl-close { background: #FF5F57; }
+  .tl-min { background: #FEBC2E; }
+  .tl-zoom { background: #28C840; }
+
+  .sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 10px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sb-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sb-heading {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    padding: 4px 8px;
+  }
+
+  .sb-row {
+    width: 100%;
+    min-height: 28px;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sb-row:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .sb-row.active {
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  .sb-row svg {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .sb-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sb-amt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .env-row {
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-ui);
+    color: var(--text-primary);
+  }
+
+  .env-row:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .env-row.active {
+    background: var(--accent-soft);
+  }
+
+  .env-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .env-nums {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .env-track {
+    height: 5px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.09);
+    overflow: hidden;
+  }
+
+  .env-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+
+  /* Main Area */
+  .main-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-canvas);
+  }
+
+  .toolbar {
+    height: 52px;
+    padding: 0 14px;
+    background: var(--glass-toolbar);
+    backdrop-filter: blur(24px) saturate(1.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .tb-title-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tb-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .tb-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tb-center {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tb-icon-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .tb-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.07);
+  }
+
+  .tb-trailing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-box {
+    height: 28px;
+    width: 184px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .search-box input {
+    border: none;
+    background: transparent;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--text-primary);
+    width: 100%;
+    outline: none;
+  }
+
+  .prominent-cta {
+    height: 28px;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    border: none;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .prominent-cta:hover {
+    filter: brightness(1.08);
+  }
+
+  /* Workspace + Inspector Split */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .center-pane {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+
+  /* Cash-Flow Chart + KPIs Card */
+  .summary-card {
+    background: var(--surface-canvas);
+    border: 1px solid var(--stroke-card);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .chart-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chart-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chart-heading {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .leg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .kpi-col {
+    width: 204px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kpi-box {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--stroke-card);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kpi-lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-val.pine {
+    color: var(--accent);
+  }
+
+  /* Double-Entry Ledger Table Card */
+  .ledger-card {
+    flex: 1;
+    min-height: 0;
+    background: var(--surface-canvas);
+    border: 1px solid var(--stroke-card);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ledger-bar {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ledger-title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .ledger-scroll {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  table.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  table.ledger-table th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--sep);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  table.ledger-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--sep);
+    vertical-align: middle;
+  }
+
+  table.ledger-table tr.selected td {
+    background: var(--accent-soft);
+  }
+
+  .rec-chk {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .payee-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .payee-btn:hover {
+    color: var(--accent);
+  }
+
+  .acct-pair {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .amt-cell {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .amt-pos { color: var(--accent); }
+  .amt-neg { color: var(--text-primary); }
+
+  .status-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .st-rec { background: rgba(21, 115, 71, 0.14); color: #0F5A36; }
+  .st-clr { background: rgba(100, 116, 139, 0.14); color: #334155; }
+
+  /* Trailing 270px Split-Entry Inspector */
+  .inspector {
+    width: 270px;
+    flex-shrink: 0;
+    background: var(--glass-inspector);
+    backdrop-filter: blur(24px) saturate(1.6);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .inspector.collapsed {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .insp-title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .insp-card {
+    background: var(--surface-canvas);
+    border: 1px solid var(--stroke-card);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .insp-payee {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .insp-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+  }
+
+  .split-leg {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--surface-muted);
+  }
+
+  .leg-acct {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .leg-amt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .balance-pill {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(21, 115, 71, 0.12);
+    color: #0F5A36;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .memo-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .memo-input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background: #FFFFFF;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 12px;
+  }
+
+  .mac-btn-sec {
+    height: 28px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background: #FFFFFF;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="desktop-backdrop">
+  <header class="menubar" aria-label="macOS Menu Bar">
+    <div class="menubar-left">
+      <button type="button" class="menu-btn" aria-label="Apple menu" title="Apple menu">
+        <svg width="13" height="15" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true">
+          <path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.4-1.9.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM9.6 3.1c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.8 2.6.9.1 1.8-.5 2.4-1.2z"/>
+        </svg>
+      </button>
+      <button type="button" class="menu-btn app-bold">Vaultleaf</button>
+      <button type="button" class="menu-btn">File</button>
+      <button type="button" class="menu-btn">Edit</button>
+      <button type="button" class="menu-btn">View</button>
+      <button type="button" class="menu-btn">Ledger</button>
+      <button type="button" class="menu-btn">Window</button>
+      <button type="button" class="menu-btn">Help</button>
+    </div>
+    <div class="menubar-right">
+      <span class="menubar-extras">
+        <svg width="14" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M1.5 4.2C5.2 1.1 10.8 1.1 14.5 4.2"/>
+          <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7"/>
+          <circle cx="8" cy="10" r="1" fill="currentColor"/>
+        </svg>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+        </svg>
+        <span>Tue Dec 16 &nbsp; 9:41 AM</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="stage">
+    <main class="mac-window" aria-label="Vaultleaf Finance Window">
+      <!-- Leading Liquid Glass Sidebar (220px) -->
+      <aside class="sidebar" id="sidebar" aria-label="Accounts and Budget Envelopes">
+        <div class="sidebar-top">
+          <div class="traffic-lights">
+            <button type="button" class="tl-hit" aria-label="Close window" title="Close">
+              <span class="tl-dot tl-close"></span>
+            </button>
+            <button type="button" class="tl-hit" aria-label="Minimize window" title="Minimize">
+              <span class="tl-dot tl-min"></span>
+            </button>
+            <button type="button" class="tl-hit" aria-label="Zoom window" title="Zoom">
+              <span class="tl-dot tl-zoom"></span>
+            </button>
+          </div>
+          <button type="button" class="tb-icon-btn" id="toggleSidebarBtn" aria-label="Toggle Sidebar" title="Show or Hide Sidebar">
+            <svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="15" height="11" rx="2.5"/><path d="M6.5 1.5V12.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div class="sb-group">
+            <div class="sb-heading">Accounts</div>
+            <button type="button" class="sb-row active" data-filter="all">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M2 6l6-3.5L14 6H2zM3.5 6v6M8 6v6M12.5 6v6M2 13.5h12"/>
+              </svg>
+              <span class="sb-name">All Accounts</span>
+              <span class="sb-amt">€27,170</span>
+            </button>
+            <button type="button" class="sb-row" data-filter="Checking">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="3.5" width="12" height="9" rx="1.8"/><path d="M2 6.5h12"/>
+              </svg>
+              <span class="sb-name">Checking</span>
+              <span class="sb-amt">€4,820.50</span>
+            </button>
+            <button type="button" class="sb-row" data-filter="Treasury Savings">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M6 7h4"/>
+              </svg>
+              <span class="sb-name">Treasury Savings</span>
+              <span class="sb-amt">€18,400</span>
+            </button>
+            <button type="button" class="sb-row" data-filter="Tax Reserve">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M4 2.5h8v11H4zM6 5.5h4M6 8h4M6 10.5h2"/>
+              </svg>
+              <span class="sb-name">Tax Reserve</span>
+              <span class="sb-amt">€3,950</span>
+            </button>
+          </div>
+
+          <div class="sb-group">
+            <div class="sb-heading">Budget Envelopes</div>
+            <button type="button" class="env-row" data-filter="Housing">
+              <div class="env-top"><span>Housing</span><span class="env-nums">€1,450 / €1,450</span></div>
+              <div class="env-track"><div class="env-fill" style="width:100%;"></div></div>
+            </button>
+            <button type="button" class="env-row" data-filter="Groceries">
+              <div class="env-top"><span>Groceries</span><span class="env-nums">€412 / €650</span></div>
+              <div class="env-track"><div class="env-fill" style="width:63%;"></div></div>
+            </button>
+            <button type="button" class="env-row" data-filter="Studio Equipment">
+              <div class="env-top"><span>Studio Equipment</span><span class="env-nums">€680 / €900</span></div>
+              <div class="env-track"><div class="env-fill" style="width:76%;"></div></div>
+            </button>
+            <button type="button" class="env-row" data-filter="Utilities">
+              <div class="env-top"><span>Utilities &amp; Fiber</span><span class="env-nums">€148 / €220</span></div>
+              <div class="env-track"><div class="env-fill" style="width:67%;"></div></div>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sep-v" role="separator"></div>
+
+      <!-- Main Column -->
+      <div class="main-col">
+        <header class="toolbar" aria-label="Ledger Toolbar">
+          <div class="tb-title-wrap">
+            <span class="tb-title" id="winTitle">Personal Ledger</span>
+            <span class="tb-sub" id="winSub">Local Vault · Double-Entry Balanced</span>
+          </div>
+
+          <div class="tb-center">
+            <button type="button" class="tb-icon-btn" id="reconcileAllBtn" aria-label="Reconcile Cleared Entries" title="Reconcile Cleared">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5"/><path d="M5.5 8.2l1.8 1.8 3.2-3.5"/>
+              </svg>
+              <span>Reconcile</span>
+            </button>
+            <button type="button" class="tb-icon-btn" id="toggleInspBtn" aria-label="Toggle Inspector" title="Toggle Split-Entry Inspector">
+              <svg width="15" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="15" height="11" rx="2.5"/><path d="M11.5 1.5V12.5"/>
+              </svg>
+              <span>Inspector</span>
+            </button>
+          </div>
+
+          <div class="tb-trailing">
+            <div class="search-box">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#6C7671" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+              </svg>
+              <input type="search" id="txSearch" aria-label="Filter transactions" placeholder="Filter payee or memo…">
+            </div>
+            <button type="button" class="prominent-cta" id="newEntryBtn">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 3v10M3 8h10"/>
+              </svg>
+              <span>New Entry</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="sep-h" role="separator"></div>
+
+        <div class="workspace">
+          <section class="center-pane" aria-label="Cash Flow and Transaction Ledger">
+            <!-- 6-Month Income vs Expense SVG Bar Chart -->
+            <div class="summary-card">
+              <div class="chart-wrap">
+                <div class="chart-top">
+                  <span class="chart-heading">6-Month Cash Flow (Jul – Dec 2026)</span>
+                  <div class="legend-row">
+                    <span class="leg-item"><span class="leg-dot" style="background:#157347;"></span>Income</span>
+                    <span class="leg-item"><span class="leg-dot" style="background:#64748B;"></span>Expense</span>
+                    <span id="monthReadout">Dec: +€5,420 / -€3,580</span>
+                  </div>
+                </div>
+                <svg id="cashChart" viewBox="0 0 540 120" width="100%" height="116" role="img" aria-label="6-month Income vs Expense grouped bar chart">
+                  <line x1="28" y1="18" x2="528" y2="18" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+                  <line x1="28" y1="54" x2="528" y2="54" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+                  <line x1="28" y1="90" x2="528" y2="90" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+                  <text x="4" y="22" font-size="10" fill="#6C7671" font-family="monospace">€6k</text>
+                  <text x="4" y="58" font-size="10" fill="#6C7671" font-family="monospace">€3k</text>
+                  <text x="4" y="94" font-size="10" fill="#6C7671" font-family="monospace">€0</text>
+                </svg>
+              </div>
+
+              <div class="kpi-col">
+                <div class="kpi-box">
+                  <span class="kpi-lbl">Net Cash Flow (Dec)</span>
+                  <span class="kpi-val pine">+€1,840.00</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-lbl">Reconciled Entries</span>
+                  <span class="kpi-val" id="recRatio">5 / 6 (83%)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Double-Entry Ledger Table -->
+            <div class="ledger-card">
+              <div class="ledger-bar">
+                <span class="ledger-title" id="ledgerScope">All Accounts · Double-Entry Journal</span>
+                <span class="acct-pair" id="txCountLabel">6 entries</span>
+              </div>
+              <div class="sep-h" role="separator"></div>
+              <div class="ledger-scroll">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th style="width:36px;">Rec</th>
+                      <th style="width:74px;">Date</th>
+                      <th>Payee &amp; Memo</th>
+                      <th>Posting Accounts</th>
+                      <th style="text-align:right; width:108px;">Amount</th>
+                      <th style="width:94px;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledgerBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <div class="sep-v" role="separator"></div>
+
+          <!-- Trailing 270px Split-Entry Inspector -->
+          <aside class="inspector" id="inspector" aria-label="Split-Entry Transaction Inspector">
+            <span class="insp-title">Split-Entry Inspector</span>
+
+            <div class="insp-card">
+              <div>
+                <div class="insp-payee" id="inspPayee">Studio Acoustics &amp; Stand</div>
+                <div class="insp-sub" id="inspMeta">Dec 14 · Ref #VL-2048</div>
+              </div>
+
+              <div class="sep-h" role="separator"></div>
+
+              <div id="splitLegs"></div>
+
+              <div class="balance-pill">
+                <span>Net Imbalance</span>
+                <span>€0.00</span>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <label class="memo-label" for="memoInput">Journal Memo</label>
+              <input type="text" class="memo-input" id="memoInput" value="Acoustic panels + desk clamp, 19% VAT split">
+              <button type="button" class="mac-btn-sec" id="saveMemoBtn">Update Memo</button>
+            </div>
+
+            <div class="insp-card">
+              <span class="memo-label">Reconciliation Status</span>
+              <div class="insp-sub" id="recDetail">Statement Matched · Dec 2026</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const months = [
+    { m: 'Jul', inc: 4800, exp: 3120 },
+    { m: 'Aug', inc: 4950, exp: 3410 },
+    { m: 'Sep', inc: 5100, exp: 2980 },
+    { m: 'Oct', inc: 5250, exp: 3640 },
+    { m: 'Nov', inc: 5080, exp: 3290 },
+    { m: 'Dec', inc: 5420, exp: 3580 }
+  ];
+
+  const entries = [
+    {
+      id: 1, rec: true, date: 'Dec 15', payee: 'Client Retainer · Nordisk Sound', memo: 'Monthly audio consulting invoice #412',
+      acct: 'Checking', env: 'Income', pair: 'Income:Consulting → Checking', amt: 2850.00,
+      splits: [
+        { acct: 'Assets:Checking', val: '+€2,850.00' },
+        { acct: 'Income:Consulting', val: '-€2,394.96' },
+        { acct: 'Liabilities:VAT Output', val: '-€455.04' }
+      ]
+    },
+    {
+      id: 2, rec: true, date: 'Dec 14', payee: 'Studio Acoustics & Stand', memo: 'Acoustic panels + desk clamp, 19% VAT split',
+      acct: 'Checking', env: 'Studio Equipment', pair: 'Checking → Studio Equipment', amt: -340.00,
+      splits: [
+        { acct: 'Expenses:Studio Equipment', val: '+€285.71' },
+        { acct: 'Expenses:VAT Recoverable', val: '+€54.29' },
+        { acct: 'Assets:Checking', val: '-€340.00' }
+      ]
+    },
+    {
+      id: 3, rec: true, date: 'Dec 12', payee: 'BioMarkt Co-op', memo: 'Weekly household groceries & pantry',
+      acct: 'Checking', env: 'Groceries', pair: 'Checking → Groceries', amt: -118.40,
+      splits: [
+        { acct: 'Expenses:Groceries', val: '+€118.40' },
+        { acct: 'Assets:Checking', val: '-€118.40' }
+      ]
+    },
+    {
+      id: 4, rec: true, date: 'Dec 10', payee: 'Q4 Treasury Sweep', memo: 'Automated reserve allocation',
+      acct: 'Treasury Savings', env: 'Savings', pair: 'Checking → Treasury Savings', amt: 1200.00,
+      splits: [
+        { acct: 'Assets:Treasury Savings', val: '+€1,200.00' },
+        { acct: 'Assets:Checking', val: '-€1,200.00' }
+      ]
+    },
+    {
+      id: 5, rec: true, date: 'Dec 05', payee: 'Wohnungsbau Rent & Heating', memo: 'December apartment lease',
+      acct: 'Checking', env: 'Housing', pair: 'Checking → Housing', amt: -1450.00,
+      splits: [
+        { acct: 'Expenses:Housing:Rent', val: '+€1,290.00' },
+        { acct: 'Expenses:Housing:Heating', val: '+€160.00' },
+        { acct: 'Assets:Checking', val: '-€1,450.00' }
+      ]
+    },
+    {
+      id: 6, rec: false, date: 'Dec 03', payee: 'Stadtwerke Fiber & Power', memo: 'Symmetric fiber + studio electricity',
+      acct: 'Checking', env: 'Utilities', pair: 'Checking → Utilities', amt: -148.00,
+      splits: [
+        { acct: 'Expenses:Utilities:Fiber', val: '+€59.00' },
+        { acct: 'Expenses:Utilities:Power', val: '+€89.00' },
+        { acct: 'Assets:Checking', val: '-€148.00' }
+      ]
+    }
+  ];
+
+  let activeFilter = 'all';
+  let selectedId = 2;
+
+  function renderChart() {
+    const svg = document.getElementById('cashChart');
+    const existing = svg.querySelectorAll('.bar-grp');
+    existing.forEach(n => n.remove());
+
+    const maxV = 6000;
+    const baseY = 90;
+    const chartH = 72;
+
+    months.forEach((d, idx) => {
+      const gx = 54 + idx * 80;
+      const incH = (d.inc / maxV) * chartH;
+      const expH = (d.exp / maxV) * chartH;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'bar-grp');
+      g.style.cursor = 'pointer';
+      g.innerHTML = `
+        <rect x="${gx}" y="${(baseY - incH).toFixed(1)}" width="22" height="${incH.toFixed(1)}" rx="3" fill="#157347"/>
+        <rect x="${gx + 26}" y="${(baseY - expH).toFixed(1)}" width="22" height="${expH.toFixed(1)}" rx="3" fill="#64748B"/>
+        <text x="${gx + 24}" y="108" text-anchor="middle" font-size="11" fill="#4D5752" font-family="sans-serif">${d.m}</text>
+      `;
+      g.addEventListener('click', () => {
+        document.getElementById('monthReadout').textContent = `${d.m}: +€${d.inc.toLocaleString()} / -€${d.exp.toLocaleString()}`;
+      });
+      svg.appendChild(g);
+    });
+  }
+
+  function renderLedger() {
+    const tbody = document.getElementById('ledgerBody');
+    const q = document.getElementById('txSearch').value.trim().toLowerCase();
+    const filtered = entries.filter(e => {
+      const matchScope = activeFilter === 'all' || e.acct === activeFilter || e.env === activeFilter;
+      const matchQ = !q || e.payee.toLowerCase().includes(q) || e.memo.toLowerCase().includes(q);
+      return matchScope && matchQ;
+    });
+
+    tbody.innerHTML = '';
+    filtered.forEach(e => {
+      const tr = document.createElement('tr');
+      if (e.id === selectedId) tr.className = 'selected';
+      const amtStr = (e.amt >= 0 ? '+€' : '-€') + Math.abs(e.amt).toFixed(2);
+      tr.innerHTML = `
+        <td><input type="checkbox" class="rec-chk" data-id="${e.id}" aria-label="Reconcile ${e.payee}" ${e.rec ? 'checked' : ''}></td>
+        <td class="acct-pair">${e.date}</td>
+        <td>
+          <button type="button" class="payee-btn" data-select="${e.id}">${e.payee}</button>
+        </td>
+        <td class="acct-pair">${e.pair}</td>
+        <td class="amt-cell ${e.amt >= 0 ? 'amt-pos' : 'amt-neg'}">${amtStr}</td>
+        <td><span class="status-chip ${e.rec ? 'st-rec' : 'st-clr'}">${e.rec ? 'Reconciled' : 'Cleared'}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const recCount = entries.filter(x => x.rec).length;
+    const pct = Math.round((recCount / entries.length) * 100);
+    document.getElementById('recRatio').textContent = `${recCount} / ${entries.length} (${pct}%)`;
+    document.getElementById('txCountLabel').textContent = `${filtered.length} entries`;
+    renderInspector();
+  }
+
+  function renderInspector() {
+    const e = entries.find(x => x.id === selectedId) || entries[0];
+    document.getElementById('inspPayee').textContent = e.payee;
+    document.getElementById('inspMeta').textContent = `${e.date} · Ref #VL-204${e.id}`;
+    document.getElementById('memoInput').value = e.memo;
+    document.getElementById('recDetail').textContent = e.rec ? 'Statement Matched · Dec 2026' : 'Cleared · Pending Reconciliation';
+    document.getElementById('splitLegs').innerHTML = e.splits.map(s =>
+      `<div class="split-leg"><span class="leg-acct">${s.acct}</span><span class="leg-amt">${s.val}</span></div>`
+    ).join('');
+  }
+
+  document.getElementById('ledgerBody').addEventListener('change', (e) => {
+    if (e.target.classList.contains('rec-chk')) {
+      const item = entries.find(x => x.id === Number(e.target.dataset.id));
+      if (item) item.rec = e.target.checked;
+      renderLedger();
+    }
+  });
+
+  document.getElementById('ledgerBody').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-select]');
+    if (!btn) return;
+    selectedId = Number(btn.dataset.select);
+    renderLedger();
+  });
+
+  document.getElementById('txSearch').addEventListener('input', renderLedger);
+
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      document.getElementById('ledgerScope').textContent = `${activeFilter === 'all' ? 'All Accounts' : activeFilter} · Double-Entry Journal`;
+      renderLedger();
+    });
+  });
+
+  document.getElementById('saveMemoBtn').addEventListener('click', () => {
+    const item = entries.find(x => x.id === selectedId);
+    if (item) item.memo = document.getElementById('memoInput').value;
+  });
+
+  document.getElementById('reconcileAllBtn').addEventListener('click', () => {
+    entries.forEach(x => { x.rec = true; });
+    renderLedger();
+  });
+
+  document.getElementById('newEntryBtn').addEventListener('click', () => {
+    const id = entries.length + 1;
+    entries.unshift({
+      id, rec: false, date: 'Dec 16', payee: 'Local Coffee Roasters', memo: 'Team studio beans',
+      acct: 'Checking', env: 'Groceries', pair: 'Checking → Groceries', amt: -24.50,
+      splits: [
+        { acct: 'Expenses:Groceries', val: '+€24.50' },
+        { acct: 'Assets:Checking', val: '-€24.50' }
+      ]
+    });
+    selectedId = id;
+    renderLedger();
+  });
+
+  document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('collapsed');
+  });
+
+  document.getElementById('toggleInspBtn').addEventListener('click', () => {
+    document.getElementById('inspector').classList.toggle('collapsed');
+  });
+
+  renderChart();
+  renderLedger();
+</script>
+</body>
+</html>

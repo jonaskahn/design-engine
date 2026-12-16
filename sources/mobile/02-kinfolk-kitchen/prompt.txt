@@ -1,0 +1,1 @@
+Build a mobile meal planning and cooking app with a weekly menu, scalable ingredient checklists, and step timers natively designed for iPhone, iPad, Android phone, and Android tablet.

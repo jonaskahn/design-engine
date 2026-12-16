@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Kiln Git — GNOME 51 / libadwaita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --window-bg: #FAFAFB;
+    --view-bg: #FFFFFF;
+    --headerbar-bg: #FFFFFF;
+    --sidebar-bg: #EBEBED;
+    --card-bg: #FFFFFF;
+    --text-primary: rgba(0, 0, 6, 0.80);
+    --text-dimmed: rgba(0, 0, 6, 0.55);
+    --sep: rgba(0, 0, 6, 0.10);
+    --window-outline: rgba(0, 0, 0, 0.08);
+    --hover-fill: rgba(0, 0, 6, 0.06);
+    --selected-fill: rgba(0, 0, 6, 0.10);
+    --btn-fill: rgba(0, 0, 6, 0.08);
+    --btn-hover: rgba(0, 0, 6, 0.13);
+    --accent-bg: #3584E4;
+    --accent-text: #0461BE;
+    --accent-fg: #FAFAFC;
+    --teal: #0D9488;
+    --amber: #B45309;
+    --diff-add-bg: #ECFDF5;
+    --diff-add-fg: #166534;
+    --diff-del-bg: #FEF2F2;
+    --diff-del-fg: #991B1B;
+    --diff-hunk-bg: #EFF6FF;
+    --diff-hunk-fg: #1E40AF;
+    --toast-bg: #505053;
+    --font-ui: "Adwaita Sans", Inter, sans-serif;
+    --font-mono: "Adwaita Mono", ui-monospace, monospace;
+    --adw-shadow: 0 0 0 1px rgba(0, 0, 6, 0.05), 0 1px 3px 1px rgba(0, 0, 6, 0.07), 0 2px 6px 2px rgba(0, 0, 6, 0.03);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 14.67px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background-color: #DCE2EC;
+    user-select: none;
+  }
+
+  .gnome-desktop {
+    width: 1280px;
+    height: 800px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(880px 540px at 72% 24%, rgba(53, 132, 228, 0.18), transparent 62%),
+      radial-gradient(640px 460px at 22% 76%, rgba(13, 148, 136, 0.12), transparent 60%),
+      linear-gradient(180deg, #E3E8F0 0%, #D5DCE8 100%);
+  }
+
+  .adw-window {
+    width: 1240px;
+    height: 760px;
+    border-radius: 15px;
+    border: 1px solid var(--window-outline);
+    box-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.15), 0 0 5px 2px rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    background: var(--window-bg);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .sep-v {
+    width: 1px;
+    align-self: stretch;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  .sep-h {
+    height: 1px;
+    width: 100%;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  /* Sidebar (240px, #EBEBED) */
+  .adw-sidebar-pane {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .adw-sidebar-pane.collapsed {
+    width: 0;
+    overflow: hidden;
+  }
+
+  .adw-headerbar {
+    height: 46px;
+    padding: 6px;
+    background: var(--headerbar-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .adw-sidebar-pane .adw-headerbar {
+    background: var(--sidebar-bg);
+  }
+
+  .hb-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hb-title-center {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .hb-title {
+    font-size: 14.67px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  .hb-subtitle {
+    font-size: 12px;
+    color: var(--text-dimmed);
+    line-height: 1.15;
+  }
+
+  .adw-flat-icon {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .adw-flat-icon:hover {
+    background: var(--hover-fill);
+  }
+
+  .adw-close-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 9999px;
+  }
+
+  .adw-close-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--btn-fill);
+    display: grid;
+    place-items: center;
+  }
+
+  .adw-close-btn:hover .adw-close-circle {
+    background: var(--btn-hover);
+  }
+
+  .adw-sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sb-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sb-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dimmed);
+    padding: 6px 12px;
+  }
+
+  .adw-sb-row {
+    min-height: 36px;
+    width: 100%;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .adw-sb-row:hover {
+    background: var(--hover-fill);
+  }
+
+  .adw-sb-row.selected {
+    background: var(--selected-fill);
+    font-weight: 700;
+  }
+
+  .sb-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sb-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dimmed);
+  }
+
+  /* Main Pane */
+  .adw-content-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--window-bg);
+    position: relative;
+  }
+
+  .adw-entry-wrap {
+    height: 34px;
+    width: 210px;
+    padding: 0 9px;
+    border-radius: 9px;
+    background: var(--btn-fill);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .adw-entry-wrap input {
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+  }
+
+  .adw-workspace {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .adw-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--adw-shadow);
+    overflow: hidden;
+  }
+
+  /* Commit DAG Card */
+  .dag-card {
+    height: 256px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .dag-head {
+    height: 36px;
+    padding: 0 12px;
+    background: #F7F7F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dimmed);
+    flex-shrink: 0;
+  }
+
+  .dag-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+  }
+
+  .dag-svg-col {
+    width: 96px;
+    flex-shrink: 0;
+  }
+
+  .commit-rows-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .commit-row {
+    height: 36px;
+    width: 100%;
+    padding: 0 12px 0 4px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .commit-row:hover {
+    background: rgba(53, 132, 228, 0.06);
+  }
+
+  .commit-row.selected {
+    background: rgba(53, 132, 228, 0.13);
+    font-weight: 700;
+  }
+
+  .commit-msg-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .ref-pill {
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ref-main { background: rgba(53, 132, 228, 0.14); color: #0461BE; }
+  .ref-feat { background: rgba(13, 148, 136, 0.14); color: #0F766E; }
+  .ref-fix { background: rgba(180, 83, 9, 0.14); color: #92400E; }
+  .ref-wip { background: rgba(217, 119, 6, 0.16); color: #92400E; }
+
+  .commit-msg {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .commit-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-dimmed);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sha-code {
+    font-family: var(--font-mono);
+  }
+
+  /* Bottom Diff + Composer */
+  .bottom-split {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 12px;
+  }
+
+  .diff-card {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* AdwToggleGroup: 34px tall, 3px inset, 9px radius */
+  .adw-toggle-group {
+    height: 34px;
+    padding: 3px;
+    border-radius: 9px;
+    background: rgba(0, 0, 6, 0.08);
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .adw-toggle-seg {
+    flex: 1;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-dimmed);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 8px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .adw-toggle-seg.active {
+    background: #FFFFFF;
+    color: var(--text-primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+
+  .diff-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hunk-card {
+    border-radius: 9px;
+    border: 1px solid var(--sep);
+    overflow: hidden;
+  }
+
+  .hunk-top {
+    padding: 6px 10px;
+    background: var(--diff-hunk-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hunk-hdr {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--diff-hunk-fg);
+  }
+
+  .hunk-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .adw-sm-btn {
+    height: 26px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: none;
+    background: #FFFFFF;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+  }
+
+  .adw-sm-btn.staged {
+    background: #DCFCE7;
+    color: #166534;
+  }
+
+  .adw-sm-btn.discard {
+    color: #C01C28;
+  }
+
+  .diff-code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 4px 0;
+  }
+
+  .d-line {
+    display: flex;
+    padding: 0 10px;
+    white-space: pre;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .d-line.add { background: var(--diff-add-bg); color: var(--diff-add-fg); }
+  .d-line.del { background: var(--diff-del-bg); color: var(--diff-del-fg); }
+
+  .ln {
+    width: 34px;
+    color: var(--text-dimmed);
+    flex-shrink: 0;
+  }
+
+  .code-s {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Composer Card (286px) */
+  .composer-card {
+    width: 286px;
+    flex-shrink: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .comp-hdr {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stage-pill {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgba(53, 132, 228, 0.14);
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dimmed);
+  }
+
+  .adw-entry, .adw-textview {
+    width: 100%;
+    padding: 6px 9px;
+    border-radius: 9px;
+    border: none;
+    background: var(--btn-fill);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+  }
+
+  .adw-textview {
+    resize: none;
+    height: 76px;
+  }
+
+  .staged-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .staged-row {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #F4F4F6;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .adw-suggested {
+    height: 34px;
+    width: 100%;
+    padding: 5px 17px;
+    border-radius: 9px;
+    border: none;
+    background: var(--accent-bg);
+    color: var(--accent-fg);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .adw-suggested:hover {
+    filter: brightness(1.06);
+  }
+
+  .adw-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    background: var(--toast-bg);
+    color: #FAFAFC;
+    border-radius: 150px;
+    padding: 6px 12px 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+  }
+
+  .adw-toast-btn {
+    height: 26px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FAFAFC;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid rgba(53, 132, 228, 0.65);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="gnome-desktop">
+  <div class="adw-window" role="application" aria-label="Kiln Git">
+    <aside class="adw-sidebar-pane" id="adwSidebar" aria-label="Repository Branches, Tags, and Stashes">
+      <header class="adw-headerbar">
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" id="fetchBtn" aria-label="Fetch Origin" title="Fetch Origin">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13h10"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hb-title-center">
+          <span class="hb-title">Kiln</span>
+        </div>
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" aria-label="New Branch" title="New Branch">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 3v10M3 8h10"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="adw-sidebar-list">
+        <div class="sb-section">
+          <div class="sb-heading">Branches</div>
+          <button type="button" class="adw-sb-row" data-ref="main">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="5" cy="4" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/>
+              <path d="M5 5.8v4.4M5 8.5c3 0 6-.2 6-2"/>
+            </svg>
+            <span class="sb-name">main</span>
+            <span class="sb-meta">8f3a1c2</span>
+          </button>
+          <button type="button" class="adw-sb-row selected" data-ref="feat/wire-protocol">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="5" cy="4" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/>
+              <path d="M5 5.8v4.4M5 8.5c3 0 6-.2 6-2"/>
+            </svg>
+            <span class="sb-name">feat/wire-protocol</span>
+            <span class="sb-meta">HEAD</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-ref="fix/wal-fsync">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="5" cy="4" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/>
+              <path d="M5 5.8v4.4M5 8.5c3 0 6-.2 6-2"/>
+            </svg>
+            <span class="sb-name">fix/wal-fsync</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-ref="chore/bench-harness">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="5" cy="4" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/>
+              <path d="M5 5.8v4.4M5 8.5c3 0 6-.2 6-2"/>
+            </svg>
+            <span class="sb-name">chore/bench-harness</span>
+          </button>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-heading">Tags</div>
+          <button type="button" class="adw-sb-row" data-ref="v2.4.0">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 8.5V3.5a1 1 0 011-1h5l5.5 5.5-5 5-5.5-5.5z"/>
+              <circle cx="5.8" cy="5.8" r="0.8" fill="currentColor"/>
+            </svg>
+            <span class="sb-name">v2.4.0</span>
+            <span class="sb-meta">9a20f31</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-ref="v2.3.2">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 8.5V3.5a1 1 0 011-1h5l5.5 5.5-5 5-5.5-5.5z"/>
+              <circle cx="5.8" cy="5.8" r="0.8" fill="currentColor"/>
+            </svg>
+            <span class="sb-name">v2.3.2</span>
+          </button>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-heading">Stashes</div>
+          <button type="button" class="adw-sb-row" data-ref="stash@{0}">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4" width="11" height="8.5" rx="1.5"/>
+              <path d="M2.5 8h3.5l1 1.5h2l1-1.5h3.5"/>
+            </svg>
+            <span class="sb-name">stash@{0}: crc32c</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sep-v" role="separator"></div>
+
+    <div class="adw-content-pane">
+      <header class="adw-headerbar">
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" id="toggleSidebarBtn" aria-label="Toggle Sidebar" title="Toggle Sidebar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M6 2.5v11"/>
+            </svg>
+          </button>
+          <div class="adw-entry-wrap">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4"/><path d="M10.5 10.5L13.5 13.5"/>
+            </svg>
+            <input type="search" id="commitFilter" aria-label="Filter commits" placeholder="Filter commits…">
+          </div>
+        </div>
+
+        <div class="hb-title-center">
+          <span class="hb-title">kiln-storage</span>
+          <span class="hb-subtitle" id="adwSub">feat/wire-protocol · 2 ahead</span>
+        </div>
+
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" aria-label="Primary Menu" title="Main Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 4h10M3 8h10M3 12h10"/>
+            </svg>
+          </button>
+          <button type="button" class="adw-close-btn" aria-label="Close Window" title="Close">
+            <span class="adw-close-circle">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <div class="sep-h" role="separator"></div>
+
+      <main class="adw-workspace">
+        <section class="adw-card dag-card" aria-label="Commit Graph">
+          <div class="dag-head">
+            <span>Commit Graph · 3 Lanes</span>
+            <span id="selectedCommitHint">Viewing: Working Tree (3 modified files)</span>
+          </div>
+          <div class="sep-h" role="separator"></div>
+          <div class="dag-body">
+            <div class="dag-svg-col">
+              <svg id="dagSvg" width="96" height="252" viewBox="0 0 96 252" aria-hidden="true"></svg>
+            </div>
+            <div class="commit-rows-col" id="commitList"></div>
+          </div>
+        </section>
+
+        <div class="bottom-split">
+          <section class="adw-card diff-card" aria-label="Unified Diff Viewer">
+            <div class="adw-toggle-group" id="fileTabs" role="tablist" aria-label="Modified Files">
+              <button type="button" class="adw-toggle-seg active" data-file="src/engine/wal_writer.rs" role="tab" aria-selected="true">src/engine/wal_writer.rs</button>
+              <button type="button" class="adw-toggle-seg" data-file="src/wire/frame.rs" role="tab" aria-selected="false">src/wire/frame.rs</button>
+              <button type="button" class="adw-toggle-seg" data-file="tests/wal_recovery.rs" role="tab" aria-selected="false">tests/wal_recovery.rs</button>
+            </div>
+            <div class="diff-scroll" id="diffScroll"></div>
+          </section>
+
+          <aside class="adw-card composer-card" aria-label="Commit Composer">
+            <div class="comp-hdr">
+              <span>Commit</span>
+              <span class="stage-pill" id="stagedBadge">1 hunk staged</span>
+            </div>
+
+            <div class="field-wrap">
+              <label class="field-lbl" for="commitSummary">Summary</label>
+              <input type="text" class="adw-entry" id="commitSummary" value="wal: batch fdatasync across frame flush">
+            </div>
+
+            <div class="field-wrap">
+              <label class="field-lbl" for="commitBody">Description</label>
+              <textarea class="adw-textview" id="commitBody" placeholder="Optional commit description…">Group pending wire frames before invoking sync_data() to cut tail latency.</textarea>
+            </div>
+
+            <div class="field-wrap" style="flex:1; min-height:0;">
+              <span class="field-lbl">Staged Hunks</span>
+              <div class="staged-list" id="stagedList"></div>
+            </div>
+
+            <button type="button" class="adw-suggested" id="commitCtaBtn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8.5l3 3 6-6.5"/>
+              </svg>
+              <span id="commitBtnLabel">Commit (1)</span>
+            </button>
+          </aside>
+        </div>
+      </main>
+
+      <div class="adw-toast" id="adwToast" hidden role="status">
+        <span id="toastText">Committed changes to feat/wire-protocol</span>
+        <button type="button" class="adw-toast-btn" id="dismissToastBtn">Dismiss</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const commits = [
+    { id: 'wip', sha: 'Working', msg: 'Uncommitted changes (3 modified files)', author: 'M. Lindqvist', time: 'Now', lane: 1, ref: 'WIP', refCls: 'ref-wip', parents: [1] },
+    { id: 'c1', sha: '8f3a1c2', msg: 'wire: zero-copy frame header decoder', author: 'M. Lindqvist', time: '14m ago', lane: 1, ref: 'feat/wire-protocol', refCls: 'ref-feat', parents: [2] },
+    { id: 'c2', sha: '4d9b0e7', msg: 'Merge branch fix/wal-fsync into main', author: 'T. Okafor', time: '2h ago', lane: 0, ref: 'main', refCls: 'ref-main', parents: [3, 4] },
+    { id: 'c3', sha: 'c17e5a4', msg: 'wal: guard partial page write on ENOSPC', author: 'S. Petrov', time: '5h ago', lane: 2, ref: 'fix/wal-fsync', refCls: 'ref-fix', parents: [5] },
+    { id: 'c4', sha: '9a20f31', msg: 'release: bump crate version to 2.4.0', author: 'M. Lindqvist', time: 'Yesterday', lane: 0, ref: 'v2.4.0', refCls: 'ref-main', parents: [5] },
+    { id: 'c5', sha: 'e5b812d', msg: 'crc32c: hardware dispatch on aarch64', author: 'T. Okafor', time: '2d ago', lane: 0, ref: '', refCls: '', parents: [6] },
+    { id: 'c6', sha: '3f04c9a', msg: 'bench: add fsync latency histogram', author: 'S. Petrov', time: '4d ago', lane: 0, ref: 'v2.3.2', refCls: 'ref-main', parents: [] }
+  ];
+
+  const hunksByFile = {
+    'src/engine/wal_writer.rs': [
+      {
+        id: 'wal-h1',
+        header: '@@ -142,8 +142,11 @@ impl WalWriter {',
+        staged: true,
+        discarded: false,
+        lines: [
+          { t: 'ctx', o: 142, n: 142, s: '    pub fn append_batch(&mut self, frames: &[WireFrame]) -> io::Result<u64> {' },
+          { t: 'del', o: 143, n: '', s: '-       for frame in frames {' },
+          { t: 'del', o: 144, n: '', s: '-           self.write_frame(frame)?;' },
+          { t: 'del', o: 145, n: '', s: '-           self.file.sync_data()?;' },
+          { t: 'del', o: 146, n: '', s: '-       }' },
+          { t: 'add', o: '', n: 143, s: '+       let mut bytes_written = 0usize;' },
+          { t: 'add', o: '', n: 144, s: '+       for frame in frames {' },
+          { t: 'add', o: '', n: 145, s: '+           bytes_written += self.write_frame(frame)?;' },
+          { t: 'add', o: '', n: 146, s: '+       }' },
+          { t: 'add', o: '', n: 147, s: '+       if bytes_written > 0 { self.file.sync_data()?; }' },
+          { t: 'ctx', o: 147, n: 148, s: '        Ok(self.lsn)' }
+        ]
+      },
+      {
+        id: 'wal-h2',
+        header: '@@ -204,6 +207,8 @@ impl WalWriter {',
+        staged: false,
+        discarded: false,
+        lines: [
+          { t: 'ctx', o: 204, n: 207, s: '    fn write_frame(&mut self, frame: &WireFrame) -> io::Result<usize> {' },
+          { t: 'del', o: 205, n: '', s: '-       let crc = crc32c::compute(&frame.payload);' },
+          { t: 'add', o: '', n: 208, s: '+       let crc = self.hasher.checksum_aligned(&frame.payload);' },
+          { t: 'add', o: '', n: 209, s: '+       self.metrics.record_frame_bytes(frame.payload.len());' },
+          { t: 'ctx', o: 206, n: 210, s: '        self.buf.write_all(&crc.to_le_bytes())?;' }
+        ]
+      }
+    ],
+    'src/wire/frame.rs': [
+      {
+        id: 'wire-h1',
+        header: '@@ -64,5 +64,7 @@ pub struct WireFrame {',
+        staged: false,
+        discarded: false,
+        lines: [
+          { t: 'ctx', o: 64, n: 64, s: '    pub opcode: OpCode,' },
+          { t: 'del', o: 65, n: '', s: '-   pub payload: Vec<u8>,' },
+          { t: 'add', o: '', n: 65, s: '+   pub flags: FrameFlags,' },
+          { t: 'add', o: '', n: 66, s: '+   pub payload: Bytes,' },
+          { t: 'ctx', o: 66, n: 67, s: '}' }
+        ]
+      }
+    ],
+    'tests/wal_recovery.rs': [
+      {
+        id: 'test-h1',
+        header: '@@ -88,4 +88,7 @@ fn recover_torn_tail_frame() {',
+        staged: false,
+        discarded: false,
+        lines: [
+          { t: 'ctx', o: 88, n: 88, s: '    let mut wal = WalWriter::open(dir.path()).unwrap();' },
+          { t: 'add', o: '', n: 89, s: '+   wal.append_batch(&sample_frames(4)).unwrap();' },
+          { t: 'add', o: '', n: 90, s: '+   assert_eq!(wal.pending_syncs(), 0);' },
+          { t: 'ctx', o: 89, n: 91, s: '}' }
+        ]
+      }
+    ]
+  };
+
+  let selectedCommit = 'wip';
+  let activeFile = 'src/engine/wal_writer.rs';
+  const laneColors = ['#3584E4', '#0D9488', '#D97706'];
+
+  function renderGraph() {
+    const rowH = 36;
+    const svg = document.getElementById('dagSvg');
+    const list = document.getElementById('commitList');
+    const q = document.getElementById('commitFilter').value.trim().toLowerCase();
+    const visible = commits.filter(c => !q || c.msg.toLowerCase().includes(q) || c.sha.toLowerCase().includes(q));
+    const totalH = Math.max(216, visible.length * rowH);
+    svg.setAttribute('height', totalH);
+    svg.setAttribute('viewBox', `0 0 96 ${totalH}`);
+
+    let paths = '';
+    const laneX = l => 22 + l * 24;
+
+    visible.forEach((c, idx) => {
+      const y1 = idx * rowH + 18;
+      const x1 = laneX(c.lane);
+      c.parents.forEach(pIdx => {
+        const target = commits[pIdx];
+        const vIdx = visible.indexOf(target);
+        if (vIdx < 0) return;
+        const y2 = vIdx * rowH + 18;
+        const x2 = laneX(target.lane);
+        const col = laneColors[c.lane] || laneColors[0];
+        if (x1 === x2) {
+          paths += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.2"/>`;
+        } else {
+          const midY = (y1 + y2) / 2;
+          paths += `<path d="M${x1},${y1} C${x1},${midY} ${x2},${midY} ${x2},${y2}" fill="none" stroke="${col}" stroke-width="2.2"/>`;
+        }
+      });
+    });
+
+    visible.forEach((c, idx) => {
+      const cy = idx * rowH + 18;
+      const cx = laneX(c.lane);
+      const col = laneColors[c.lane] || laneColors[0];
+      if (c.id === 'wip') {
+        paths += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2" stroke-dasharray="2.5 2"/>`;
+      } else {
+        paths += `<circle cx="${cx}" cy="${cy}" r="5" fill="${c.id === selectedCommit ? col : '#FFFFFF'}" stroke="${col}" stroke-width="2.4"/>`;
+      }
+    });
+
+    svg.innerHTML = paths;
+    list.innerHTML = '';
+
+    visible.forEach(c => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'commit-row' + (c.id === selectedCommit ? ' selected' : '');
+      btn.innerHTML = `
+        <span class="commit-msg-wrap">
+          ${c.ref ? `<span class="ref-pill ${c.refCls}">${c.ref}</span>` : ''}
+          <span class="commit-msg">${c.msg}</span>
+        </span>
+        <span class="commit-meta">
+          <span>${c.author}</span>
+          <span>${c.time}</span>
+          <span class="sha-code">${c.sha}</span>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        selectedCommit = c.id;
+        document.getElementById('selectedCommitHint').textContent = `Viewing: ${c.sha} · ${c.msg}`;
+        renderGraph();
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function renderDiff() {
+    const scroll = document.getElementById('diffScroll');
+    const hunks = hunksByFile[activeFile] || [];
+    scroll.innerHTML = '';
+
+    hunks.forEach(h => {
+      if (h.discarded) return;
+      const box = document.createElement('div');
+      box.className = 'hunk-card';
+      const linesHtml = h.lines.map(l => {
+        const cls = l.t === 'add' ? 'add' : l.t === 'del' ? 'del' : '';
+        return `<div class="d-line ${cls}"><span class="ln">${l.o}</span><span class="ln">${l.n}</span><span class="code-s">${l.s}</span></div>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="hunk-top">
+          <span class="hunk-hdr">${h.header}</span>
+          <div class="hunk-btns">
+            <button type="button" class="adw-sm-btn ${h.staged ? 'staged' : ''}" data-hunk="${h.id}" data-act="stage">${h.staged ? 'Staged ✓' : 'Stage Hunk'}</button>
+            <button type="button" class="adw-sm-btn discard" data-hunk="${h.id}" data-act="discard">Discard</button>
+          </div>
+        </div>
+        <div class="diff-code">${linesHtml}</div>
+      `;
+      scroll.appendChild(box);
+    });
+    updateStagedUI();
+  }
+
+  function updateStagedUI() {
+    const staged = [];
+    Object.entries(hunksByFile).forEach(([file, list]) => {
+      list.forEach(h => {
+        if (h.staged && !h.discarded) staged.push({ file, id: h.id, header: h.header.split('@@')[1].trim() });
+      });
+    });
+    document.getElementById('stagedBadge').textContent = `${staged.length} hunk${staged.length === 1 ? '' : 's'} staged`;
+    document.getElementById('commitBtnLabel').textContent = `Commit (${staged.length})`;
+    const listEl = document.getElementById('stagedList');
+    listEl.innerHTML = staged.length
+      ? staged.map(s => `<div class="staged-row"><span>${s.file.split('/').pop()}</span><span>${s.header.split(' ')[0]}</span></div>`).join('')
+      : '<div class="staged-row"><span>No hunks staged</span></div>';
+  }
+
+  document.getElementById('diffScroll').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-hunk]');
+    if (!btn) return;
+    const h = (hunksByFile[activeFile] || []).find(x => x.id === btn.dataset.hunk);
+    if (!h) return;
+    if (btn.dataset.act === 'stage') h.staged = !h.staged;
+    if (btn.dataset.act === 'discard') h.discarded = true;
+    renderDiff();
+  });
+
+  document.getElementById('fileTabs').addEventListener('click', (e) => {
+    const tab = e.target.closest('.adw-toggle-seg');
+    if (!tab) return;
+    activeFile = tab.dataset.file;
+    document.querySelectorAll('.adw-toggle-seg').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    renderDiff();
+  });
+
+  document.getElementById('commitFilter').addEventListener('input', renderGraph);
+  document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+    document.getElementById('adwSidebar').classList.toggle('collapsed');
+  });
+
+  document.querySelectorAll('.adw-sb-row[data-ref]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.adw-sb-row[data-ref]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('adwSub').textContent = `${btn.dataset.ref} · synced`;
+    });
+  });
+
+  document.getElementById('commitCtaBtn').addEventListener('click', () => {
+    const msg = document.getElementById('commitSummary').value.trim() || 'wal: update frame flush';
+    const sha = Math.random().toString(16).slice(2, 9);
+    commits.splice(1, 0, {
+      id: sha, sha, msg, author: 'M. Lindqvist', time: 'Just now', lane: 1, ref: 'feat/wire-protocol', refCls: 'ref-feat', parents: [2]
+    });
+    commits[2].ref = '';
+    commits[0].parents = [1];
+    for (let i = 2; i < commits.length; i++) commits[i].parents = commits[i].parents.map(p => p + 1);
+    Object.values(hunksByFile).flat().forEach(h => { if (h.staged) h.staged = false; });
+    selectedCommit = sha;
+    document.getElementById('toastText').textContent = `Committed ${sha}: ${msg}`;
+    document.getElementById('adwToast').hidden = false;
+    renderGraph();
+    renderDiff();
+  });
+
+  document.getElementById('fetchBtn').addEventListener('click', () => {
+    document.getElementById('toastText').textContent = 'Fetched origin/main · up to date';
+    document.getElementById('adwToast').hidden = false;
+  });
+
+  document.getElementById('dismissToastBtn').addEventListener('click', () => {
+    document.getElementById('adwToast').hidden = true;
+  });
+
+  renderGraph();
+  renderDiff();
+</script>
+</body>
+</html>

@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Stratum Audio — macOS 27</title>
+<style>
+  :root {
+    --bg-desktop: #121110;
+    --glass-sidebar: rgba(34, 34, 38, 0.74);
+    --glass-toolbar: rgba(30, 30, 34, 0.78);
+    --glass-inspector: rgba(32, 32, 36, 0.76);
+    --surface-canvas: #161618;
+    --surface-lane: #1C1C1F;
+    --surface-lane-alt: #19191C;
+    --surface-card: #242428;
+    --surface-control: rgba(255, 255, 255, 0.08);
+    --surface-control-hover: rgba(255, 255, 255, 0.14);
+    --sep: rgba(255, 255, 255, 0.11);
+    --stroke-window: rgba(255, 255, 255, 0.16);
+    --text-primary: #F4F4F6;
+    --text-secondary: #A1A1AA;
+    --text-tertiary: #71717A;
+    --accent: #F97316;
+    --accent-deep: #EA580C;
+    --accent-tint: rgba(249, 115, 22, 0.18);
+    --on-accent: #161618;
+    --green: #30D158;
+    --yellow: #FFD60A;
+    --red: #FF453A;
+    --sky: #38BDF8;
+    --mint: #34D399;
+    --gold: #EAB308;
+    --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background-color: var(--bg-desktop);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .desktop-backdrop {
+    width: 1280px;
+    height: 800px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(920px 560px at 78% 18%, rgba(234, 88, 12, 0.22), transparent 64%),
+      radial-gradient(760px 540px at 18% 82%, rgba(56, 189, 248, 0.10), transparent 60%),
+      linear-gradient(160deg, #1A1715 0%, #111113 55%, #171412 100%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* macOS 24px System Menu Bar */
+  .menubar {
+    height: 24px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(22, 22, 24, 0.72);
+    backdrop-filter: blur(20px) saturate(1.5);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+
+  .menubar-left, .menubar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .menu-item {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 400;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .menu-item.app-name {
+    font-weight: 700;
+  }
+
+  .menu-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .menubar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* Desktop Stage & Active macOS Window */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px 16px 20px;
+    min-height: 0;
+  }
+
+  .mac-window {
+    width: 1240px;
+    height: 744px;
+    border-radius: 14px;
+    border: 1px solid var(--stroke-window);
+    box-shadow:
+      0 32px 72px rgba(0, 0, 0, 0.65),
+      0 12px 28px rgba(0, 0, 0, 0.42),
+      0 0 0 1px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    display: flex;
+    background: var(--surface-canvas);
+  }
+
+  .sep-v {
+    width: 1px;
+    align-self: stretch;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  .sep-h {
+    height: 1px;
+    width: 100%;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  /* Edge-to-edge Liquid Glass Sidebar */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--glass-sidebar);
+    backdrop-filter: blur(24px) saturate(1.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+  }
+
+  .sidebar-top {
+    height: 52px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .traffic-lights {
+    display: flex;
+    align-items: center;
+  }
+
+  .tl-hit {
+    width: 24px;
+    height: 24px;
+    margin: 0 -2px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 9999px;
+  }
+
+  .tl-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    display: block;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+
+  .tl-close { background: #FF5F57; }
+  .tl-min { background: #FEBC2E; }
+  .tl-zoom { background: #28C840; }
+
+  .sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 10px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sb-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sb-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    padding: 4px 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .sb-row {
+    width: 100%;
+    min-height: 28px;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 120ms ease;
+  }
+
+  .sb-row:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .sb-row.active {
+    background: rgba(255, 255, 255, 0.13);
+    font-weight: 600;
+  }
+
+  .sb-row svg {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .sb-row-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sb-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Main Window Column */
+  .main-shell {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-canvas);
+  }
+
+  /* Integrated 52px Liquid Glass Toolbar */
+  .toolbar {
+    height: 52px;
+    padding: 0 14px;
+    background: var(--glass-toolbar);
+    backdrop-filter: blur(24px) saturate(1.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .tb-leading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .tb-title-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tb-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .tb-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .tb-center {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tb-icon-btn {
+    width: 30px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+
+  .tb-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .tb-icon-btn.is-on {
+    background: var(--accent-tint);
+    color: var(--accent);
+  }
+
+  .timecode-readout {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--text-tertiary);
+  }
+
+  .live-dot.playing {
+    background: var(--accent);
+  }
+
+  .tb-trailing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prominent-cta {
+    height: 28px;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    border: none;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: filter 120ms ease;
+  }
+
+  .prominent-cta:hover {
+    filter: brightness(1.08);
+  }
+
+  /* Content + Inspector Split */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .timeline-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-canvas);
+    padding: 12px 14px;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  /* Ruler & Marker Strip */
+  .ruler-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ruler-corner {
+    width: 176px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .ruler-track {
+    flex: 1;
+    height: 36px;
+    background: var(--surface-lane);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .loop-region {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 20%;
+    width: 37.5%;
+    background: rgba(249, 115, 22, 0.14);
+    border: 1px solid rgba(249, 115, 22, 0.45);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .loop-region.off {
+    opacity: 0.28;
+  }
+
+  .ruler-ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .marker-btn {
+    position: absolute;
+    top: 3px;
+    min-height: 24px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(28, 28, 31, 0.92);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  .marker-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* 4-Track Waveform Grid */
+  .tracks-container {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .track-row {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    transition: opacity 150ms ease;
+  }
+
+  .track-row.dimmed {
+    opacity: 0.42;
+  }
+
+  .track-header {
+    width: 176px;
+    flex-shrink: 0;
+    background: var(--surface-lane);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .track-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .track-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .track-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .track-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track-gain {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track-sub {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .sm-group {
+    display: flex;
+    gap: 4px;
+  }
+
+  .sm-btn {
+    min-width: 26px;
+    height: 24px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--surface-control);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sm-btn:hover {
+    background: var(--surface-control-hover);
+    color: var(--text-primary);
+  }
+
+  .sm-btn.mute-on {
+    background: rgba(255, 69, 58, 0.24);
+    border-color: var(--red);
+    color: #FFD2CF;
+  }
+
+  .sm-btn.solo-on {
+    background: rgba(249, 115, 22, 0.26);
+    border-color: var(--accent);
+    color: #FFDAB8;
+  }
+
+  .wave-lane {
+    flex: 1;
+    background: var(--surface-lane);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .wave-lane svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .playhead-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.55);
+  }
+
+  /* Stereo Peak & LUFS Loudness Strip */
+  .metering-card {
+    background: var(--surface-lane);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .stereo-meters {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .meter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meter-ch {
+    width: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .meter-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 3px;
+    background: #101012;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green) 72%, var(--yellow) 88%, var(--red) 100%);
+    transition: width 83ms linear;
+  }
+
+  .meter-db {
+    width: 52px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lufs-stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .lufs-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--surface-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .lufs-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .lufs-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lufs-val.ok {
+    color: var(--green);
+  }
+
+  .lufs-val.hot {
+    color: var(--yellow);
+  }
+
+  /* Trailing 270px Inspector */
+  .inspector {
+    width: 270px;
+    flex-shrink: 0;
+    background: var(--glass-inspector);
+    backdrop-filter: blur(24px) saturate(1.6);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .inspector.collapsed {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .insp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .insp-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .seg-control {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    gap: 2px;
+  }
+
+  .seg-btn {
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .seg-btn.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .dsp-card {
+    background: var(--surface-card);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: opacity 150ms ease;
+  }
+
+  .dsp-card.bypassed {
+    opacity: 0.55;
+  }
+
+  .dsp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dsp-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .dsp-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .dsp-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .dsp-toggle {
+    accent-color: var(--accent);
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .slider-val {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"].mac-slider {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .status-banner {
+    margin-top: auto;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(48, 209, 88, 0.14);
+    border: 1px solid rgba(48, 209, 88, 0.35);
+    font-size: 11px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="desktop-backdrop">
+  <!-- macOS 24px System Menu Bar -->
+  <header class="menubar" aria-label="macOS Menu Bar">
+    <div class="menubar-left">
+      <button type="button" class="menu-item" aria-label="Apple menu" title="Apple menu">
+        <svg width="13" height="15" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true">
+          <path d="M11.6 9.1c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.4-1.9.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM9.6 3.1c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.8 2.6.9.1 1.8-.5 2.4-1.2z"/>
+        </svg>
+      </button>
+      <button type="button" class="menu-item app-name">Stratum</button>
+      <button type="button" class="menu-item">File</button>
+      <button type="button" class="menu-item">Edit</button>
+      <button type="button" class="menu-item">View</button>
+      <button type="button" class="menu-item">Master</button>
+      <button type="button" class="menu-item">Window</button>
+      <button type="button" class="menu-item">Help</button>
+    </div>
+    <div class="menubar-right">
+      <span class="menubar-status">
+        <svg width="14" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M1.5 4.2C5.2 1.1 10.8 1.1 14.5 4.2"/>
+          <path d="M4.2 7C6.4 5.1 9.6 5.1 11.8 7"/>
+          <circle cx="8" cy="10" r="1" fill="currentColor"/>
+        </svg>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/>
+          <path d="M10.5 10.5L14 14"/>
+        </svg>
+        <span>Tue Dec 16 &nbsp; 9:41 AM</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Active macOS 27 Window -->
+  <div class="stage">
+    <main class="mac-window" aria-label="Stratum Audio Mastering Window">
+      <!-- Leading Edge-to-Edge Liquid Glass Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Episode Bins and Stems">
+        <div class="sidebar-top">
+          <div class="traffic-lights">
+            <button type="button" class="tl-hit" aria-label="Close window" title="Close">
+              <span class="tl-dot tl-close"></span>
+            </button>
+            <button type="button" class="tl-hit" aria-label="Minimize window" title="Minimize">
+              <span class="tl-dot tl-min"></span>
+            </button>
+            <button type="button" class="tl-hit" aria-label="Zoom window" title="Zoom">
+              <span class="tl-dot tl-zoom"></span>
+            </button>
+          </div>
+          <button type="button" class="tb-icon-btn" id="toggleSidebarBtn" aria-label="Show or Hide Sidebar" title="Hide Sidebar">
+            <svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="15" height="11" rx="2.5"/>
+              <path d="M6.5 1.5V12.5"/>
+              <path d="M3.5 4.5H4.5M3.5 7H4.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div class="sb-group">
+            <div class="sb-label">Episode Bins</div>
+            <button type="button" class="sb-row active" data-episode="Ep 42 · Ecology">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+              </svg>
+              <span class="sb-row-text">Ep 42: Urban Acoustic Ecology</span>
+            </button>
+            <button type="button" class="sb-row" data-episode="Ep 41 · Harbor">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+              </svg>
+              <span class="sb-row-text">Ep 41: Harbor Foghorns</span>
+            </button>
+            <button type="button" class="sb-row" data-episode="Ep 40 · Subway">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+              </svg>
+              <span class="sb-row-text">Ep 40: Subway Acoustics</span>
+            </button>
+          </div>
+
+          <div class="sb-group">
+            <div class="sb-label">Takes &amp; Buses</div>
+            <button type="button" class="sb-row active" data-bus="stems">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 4h10M3 8h10M3 12h10"/>
+              </svg>
+              <span class="sb-row-text">Raw Stems</span>
+              <span class="sb-badge">4</span>
+            </button>
+            <button type="button" class="sb-row" data-bus="master">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <rect x="2.5" y="3" width="11" height="10" rx="2"/>
+                <path d="M6 6.5v3M10 5.5v5"/>
+              </svg>
+              <span class="sb-row-text">Master Bus</span>
+              <span class="sb-badge">ST</span>
+            </button>
+            <button type="button" class="sb-row" data-bus="prints">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5"/>
+                <circle cx="8" cy="8" r="1.5"/>
+              </svg>
+              <span class="sb-row-text">Print Takes</span>
+              <span class="sb-badge">v3</span>
+            </button>
+          </div>
+
+          <div class="sb-group">
+            <div class="sb-label">Cue Markers</div>
+            <button type="button" class="sb-row" data-jump="0.06">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+              </svg>
+              <span class="sb-row-text">Intro Duck</span>
+              <span class="sb-badge">00:14</span>
+            </button>
+            <button type="button" class="sb-row" data-jump="0.42">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+              </svg>
+              <span class="sb-row-text">Streetcar Pass</span>
+              <span class="sb-badge">01:42</span>
+            </button>
+            <button type="button" class="sb-row" data-jump="0.78">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+              </svg>
+              <span class="sb-row-text">Outro Fade</span>
+              <span class="sb-badge">03:08</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sep-v" role="separator"></div>
+
+      <!-- Main Column -->
+      <div class="main-shell">
+        <!-- Integrated Liquid Glass Toolbar (52px) -->
+        <header class="toolbar" aria-label="Mastering Toolbar">
+          <div class="tb-leading">
+            <div class="tb-title-group">
+              <div class="tb-title" id="windowTitle">Ep 42 · Ecology</div>
+              <div class="tb-sub">48 kHz · 24-bit · Stereo Master</div>
+            </div>
+          </div>
+
+          <div class="tb-center">
+            <button type="button" class="tb-icon-btn" id="rewindBtn" aria-label="Return to start" title="Return to Start">
+              <svg width="15" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="2" width="2" height="10" rx="1"/>
+                <path d="M13 2.5L5.5 7 13 11.5V2.5z"/>
+              </svg>
+            </button>
+            <button type="button" class="tb-icon-btn is-on" id="playBtn" aria-label="Play or Pause" title="Play / Pause (Space)">
+              <svg id="playIcon" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                <path d="M3 2l9 5-9 5V2z"/>
+              </svg>
+            </button>
+            <button type="button" class="tb-icon-btn is-on" id="loopBtn" aria-label="Toggle Loop Region" title="Loop Region 00:48–02:18">
+              <svg width="15" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11.5 2l2 2-2 2"/>
+                <path d="M2.5 7V5a1 1 0 011-1h10"/>
+                <path d="M4.5 12l-2-2 2-2"/>
+                <path d="M13.5 7v2a1 1 0 01-1 1h-10"/>
+              </svg>
+            </button>
+            <div class="timecode-readout" aria-label="Playhead Timecode">
+              <span class="live-dot" id="liveDot"></span>
+              <span id="timecode">01:24.380</span>
+            </div>
+          </div>
+
+          <div class="tb-trailing">
+            <button type="button" class="tb-icon-btn" id="toggleInspectorBtn" aria-label="Show or Hide Inspector" title="Toggle Mastering Chain Inspector">
+              <svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="15" height="11" rx="2.5"/>
+                <path d="M11.5 1.5V12.5"/>
+                <path d="M13.5 4.5H14.5M13.5 7H14.5"/>
+              </svg>
+            </button>
+            <button type="button" class="prominent-cta" id="exportBtn">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 10V2.5M5 5.5L8 2.5l3 3"/>
+                <path d="M3 10.5v2a1 1 0 001 1h8a1 1 0 001-1v-2"/>
+              </svg>
+              <span>Export Master</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="sep-h" role="separator"></div>
+
+        <!-- Multi-track Timeline + Trailing Inspector -->
+        <div class="workspace">
+          <section class="timeline-pane" aria-label="Multi-track Waveform Timeline">
+            <!-- Ruler & Loop Region -->
+            <div class="ruler-wrap">
+              <div class="ruler-corner">
+                <span>4 Stems</span>
+                <span>04:00.0</span>
+              </div>
+              <div class="ruler-track" id="rulerTrack" title="Click anywhere to scrub playhead">
+                <div class="loop-region" id="loopRegion"></div>
+                <button type="button" class="marker-btn" data-pos="0.06" style="left: 6%;">Intro Duck</button>
+                <button type="button" class="marker-btn" data-pos="0.42" style="left: 42%;">Streetcar</button>
+                <button type="button" class="marker-btn" data-pos="0.78" style="left: 78%;">Outro</button>
+                <div class="ruler-ticks">
+                  <span>00:00</span>
+                  <span>00:48</span>
+                  <span>01:36</span>
+                  <span>02:24</span>
+                  <span>03:12</span>
+                  <span>04:00</span>
+                </div>
+                <div class="playhead-line" id="rulerPlayhead" style="left: 35.1%;"></div>
+              </div>
+            </div>
+
+            <!-- 4 Audio Track Lanes -->
+            <div class="tracks-container" id="tracksContainer">
+              <!-- Generated dynamically with deterministic crisp acoustic SVG waveforms -->
+            </div>
+
+            <!-- Stereo Peak & LUFS Loudness Strip -->
+            <div class="metering-card" aria-label="Loudness and Stereo Peak Meters">
+              <div class="stereo-meters">
+                <div class="meter-row">
+                  <span class="meter-ch">L</span>
+                  <div class="meter-track"><div class="meter-fill" id="meterL" style="width: 78%;"></div></div>
+                  <span class="meter-db" id="peakL">-1.4 dB</span>
+                </div>
+                <div class="meter-row">
+                  <span class="meter-ch">R</span>
+                  <div class="meter-track"><div class="meter-fill" id="meterR" style="width: 76%;"></div></div>
+                  <span class="meter-db" id="peakR">-1.6 dB</span>
+                </div>
+              </div>
+
+              <div class="lufs-stats">
+                <div class="lufs-box">
+                  <span class="lufs-label">Integrated</span>
+                  <span class="lufs-val ok" id="lufsInt">-16.0 LUFS</span>
+                </div>
+                <div class="lufs-box">
+                  <span class="lufs-label">Short-Term</span>
+                  <span class="lufs-val" id="lufsShort">-15.4 LUFS</span>
+                </div>
+                <div class="lufs-box">
+                  <span class="lufs-label">True Peak</span>
+                  <span class="lufs-val ok" id="truePeak">-1.2 dBTP</span>
+                </div>
+                <div class="lufs-box">
+                  <span class="lufs-label">LRA</span>
+                  <span class="lufs-val" id="lraVal">4.8 LU</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="sep-v" role="separator"></div>
+
+          <!-- Trailing 270px Liquid Glass Inspector -->
+          <aside class="inspector" id="inspector" aria-label="Mastering Chain Inspector">
+            <div class="insp-head">
+              <span class="insp-title">Mastering Chain</span>
+              <div class="seg-control" role="tablist" aria-label="Inspector Mode">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true">Chain</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false">Targets</button>
+              </div>
+            </div>
+
+            <div class="dsp-card" data-dsp="hpf">
+              <div class="dsp-top">
+                <div>
+                  <div class="dsp-name">High-Pass Filter</div>
+                  <div class="dsp-sub">18 dB/oct Butterworth</div>
+                </div>
+                <label class="dsp-toggle-label">
+                  <input type="checkbox" class="dsp-toggle" id="chkHpf" checked>
+                  <span>Active</span>
+                </label>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="rngHpf">Cutoff Frequency</label>
+                  <span class="slider-val" id="valHpf">80 Hz</span>
+                </div>
+                <input type="range" class="mac-slider" id="rngHpf" min="40" max="160" value="80">
+              </div>
+            </div>
+
+            <div class="dsp-card" data-dsp="deess">
+              <div class="dsp-top">
+                <div>
+                  <div class="dsp-name">De-Esser</div>
+                  <div class="dsp-sub">Split-Band 6.2 kHz</div>
+                </div>
+                <label class="dsp-toggle-label">
+                  <input type="checkbox" class="dsp-toggle" id="chkDeess" checked>
+                  <span>Active</span>
+                </label>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="rngDeess">Max Reduction</label>
+                  <span class="slider-val" id="valDeess">-4.5 dB</span>
+                </div>
+                <input type="range" class="mac-slider" id="rngDeess" min="0" max="12" step="0.5" value="4.5">
+              </div>
+            </div>
+
+            <div class="dsp-card" data-dsp="comp">
+              <div class="dsp-top">
+                <div>
+                  <div class="dsp-name">Bus Compressor</div>
+                  <div class="dsp-sub">2.5:1 · Auto Release</div>
+                </div>
+                <label class="dsp-toggle-label">
+                  <input type="checkbox" class="dsp-toggle" id="chkComp" checked>
+                  <span>Active</span>
+                </label>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="rngComp">Threshold</label>
+                  <span class="slider-val" id="valComp">-18.0 dB</span>
+                </div>
+                <input type="range" class="mac-slider" id="rngComp" min="-30" max="-6" step="0.5" value="-18">
+              </div>
+            </div>
+
+            <div class="dsp-card" data-dsp="lim">
+              <div class="dsp-top">
+                <div>
+                  <div class="dsp-name">True Peak Limiter</div>
+                  <div class="dsp-sub">4x Oversampled ISP</div>
+                </div>
+                <label class="dsp-toggle-label">
+                  <input type="checkbox" class="dsp-toggle" id="chkLim" checked>
+                  <span>Active</span>
+                </label>
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="rngLim">Ceiling</label>
+                  <span class="slider-val" id="valLim">-1.2 dBTP</span>
+                </div>
+                <input type="range" class="mac-slider" id="rngLim" min="-3.0" max="-0.3" step="0.1" value="-1.2">
+              </div>
+            </div>
+
+            <div class="status-banner" id="exportStatus">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#30D158" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="6"/>
+                <path d="M5.5 8.2l1.8 1.8 3.4-3.6"/>
+              </svg>
+              <span id="exportMsg">Apple Podcasts -16.0 LUFS compliant</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const tracks = [
+    { id: 'host', name: 'Host Mic', sub: 'Clara Vance · Dynamic', color: '#F97316', gain: '-1.5 dB', lufs: -17.8, muted: false, solo: false, seed: 11 },
+    { id: 'guest', name: 'Guest Remote', sub: 'Dr. Kenji Sato · Studio', color: '#38BDF8', gain: '-3.0 dB', lufs: -18.5, muted: false, solo: false, seed: 29 },
+    { id: 'field', name: 'Field Ambience', sub: 'Binaural XY · Streetcar', color: '#34D399', gain: '-14.2 dB', lufs: -26.4, muted: false, solo: false, seed: 47 },
+    { id: 'music', name: 'Music Bed', sub: 'Modular Pad · Duck -6 dB', color: '#EAB308', gain: '-18.5 dB', lufs: -29.0, muted: false, solo: false, seed: 73 }
+  ];
+
+  let playhead = 0.351;
+  let playing = false;
+  let loopOn = true;
+  let timer = null;
+
+  function buildWavePath(seed, density) {
+    let topPts = [];
+    let botPts = [];
+    const n = 160;
+    for (let i = 0; i <= n; i++) {
+      const x = (i / n) * 1000;
+      const env = Math.sin((i / n) * Math.PI * 3.2 + seed) * 0.35 + 0.65;
+      const burst = Math.abs(Math.sin(i * 0.43 + seed * 1.7) * Math.cos(i * 0.19 - seed));
+      const amp = Math.max(3, (burst * 34 + ((i * seed) % 9)) * env * density);
+      topPts.push(`${x.toFixed(1)},${(50 - amp).toFixed(1)}`);
+      botPts.unshift(`${x.toFixed(1)},${(50 + amp).toFixed(1)}`);
+    }
+    return `M0,50 L${topPts.join(' L')} L${botPts.join(' L')} Z`;
+  }
+
+  function renderTracks() {
+    const container = document.getElementById('tracksContainer');
+    const anySolo = tracks.some(t => t.solo);
+    container.innerHTML = '';
+
+    tracks.forEach((t, idx) => {
+      const active = !t.muted && (!anySolo || t.solo);
+      const row = document.createElement('div');
+      row.className = 'track-row' + (active ? '' : ' dimmed');
+
+      const density = t.id === 'field' ? 0.65 : t.id === 'music' ? 0.52 : 0.95;
+      const pathD = buildWavePath(t.seed, density);
+
+      row.innerHTML = `
+        <div class="track-header">
+          <div>
+            <div class="track-title-row">
+              <div class="track-name-wrap">
+                <span class="track-swatch" style="background: ${t.color};"></span>
+                <span class="track-name">${t.name}</span>
+              </div>
+              <span class="track-gain">${t.gain}</span>
+            </div>
+            <div class="track-sub">${t.sub}</div>
+          </div>
+          <div class="track-controls">
+            <div class="sm-group">
+              <button type="button" class="sm-btn ${t.muted ? 'mute-on' : ''}" data-action="mute" data-idx="${idx}" aria-label="Mute ${t.name}" title="Mute ${t.name}">M</button>
+              <button type="button" class="sm-btn ${t.solo ? 'solo-on' : ''}" data-action="solo" data-idx="${idx}" aria-label="Solo ${t.name}" title="Solo ${t.name}">S</button>
+            </div>
+            <span class="track-gain">${t.lufs.toFixed(1)} LU</span>
+          </div>
+        </div>
+        <div class="wave-lane" data-scrub="1" title="Click to scrub timeline">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <path d="${pathD}" fill="${t.color}" fill-opacity="0.34" stroke="${t.color}" stroke-width="1.2"/>
+          </svg>
+          <div class="playhead-line" style="left: ${(playhead * 100).toFixed(2)}%;"></div>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function formatTime(frac) {
+    const totalSec = frac * 240;
+    const m = Math.floor(totalSec / 60);
+    const s = Math.floor(totalSec % 60);
+    const ms = Math.floor((totalSec - Math.floor(totalSec)) * 1000);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+  }
+
+  function updatePlayheadDOM() {
+    document.getElementById('timecode').textContent = formatTime(playhead);
+    document.getElementById('rulerPlayhead').style.left = `${(playhead * 100).toFixed(2)}%`;
+    document.querySelectorAll('.wave-lane .playhead-line').forEach(el => {
+      el.style.left = `${(playhead * 100).toFixed(2)}%`;
+    });
+  }
+
+  function updateMeters() {
+    const anySolo = tracks.some(t => t.solo);
+    const activeCount = tracks.filter(t => !t.muted && (!anySolo || t.solo)).length;
+    const compOn = document.getElementById('chkComp').checked;
+    const limOn = document.getElementById('chkLim').checked;
+    const compThresh = parseFloat(document.getElementById('rngComp').value);
+    const limCeil = parseFloat(document.getElementById('rngLim').value);
+
+    let baseLufs = activeCount === 0 ? -60.0 : -16.0 - (4 - activeCount) * 1.4;
+    if (compOn) baseLufs += (-18 - compThresh) * 0.14;
+    if (!limOn) baseLufs -= 1.1;
+
+    const jitter = playing ? (Math.sin(playhead * 90) * 0.7) : 0;
+    const intLufs = Math.min(-9.0, Math.max(-60.0, baseLufs));
+    const shortLufs = Math.min(-8.0, Math.max(-60.0, intLufs + 0.6 + jitter));
+    const tp = activeCount === 0 ? -60.0 : (limOn ? limCeil : Math.min(-0.2, limCeil + 1.4));
+
+    document.getElementById('lufsInt').textContent = activeCount === 0 ? '-∞ LUFS' : `${intLufs.toFixed(1)} LUFS`;
+    document.getElementById('lufsShort').textContent = activeCount === 0 ? '-∞ LUFS' : `${shortLufs.toFixed(1)} LUFS`;
+    document.getElementById('truePeak').textContent = activeCount === 0 ? '-∞ dBTP' : `${tp.toFixed(1)} dBTP`;
+
+    const pctL = activeCount === 0 ? 4 : Math.min(96, Math.max(12, 82 + jitter * 6 + (intLufs + 16) * 2));
+    const pctR = activeCount === 0 ? 4 : Math.min(95, Math.max(12, pctL - 2));
+    document.getElementById('meterL').style.width = `${pctL.toFixed(0)}%`;
+    document.getElementById('meterR').style.width = `${pctR.toFixed(0)}%`;
+    document.getElementById('peakL').textContent = activeCount === 0 ? '-∞ dB' : `${(tp - 0.2).toFixed(1)} dB`;
+    document.getElementById('peakR').textContent = activeCount === 0 ? '-∞ dB' : `${(tp - 0.4).toFixed(1)} dB`;
+  }
+
+  document.getElementById('tracksContainer').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (btn) {
+      const idx = Number(btn.dataset.idx);
+      const act = btn.dataset.action;
+      tracks[idx][act === 'mute' ? 'muted' : 'solo'] = !tracks[idx][act === 'mute' ? 'muted' : 'solo'];
+      renderTracks();
+      updateMeters();
+      return;
+    }
+    const lane = e.target.closest('.wave-lane');
+    if (lane) {
+      const rect = lane.getBoundingClientRect();
+      playhead = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      updatePlayheadDOM();
+      updateMeters();
+    }
+  });
+
+  document.getElementById('rulerTrack').addEventListener('click', (e) => {
+    const mk = e.target.closest('.marker-btn');
+    if (mk) {
+      playhead = parseFloat(mk.dataset.pos);
+    } else {
+      const rect = e.currentTarget.getBoundingClientRect();
+      playhead = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    }
+    updatePlayheadDOM();
+    updateMeters();
+  });
+
+  document.getElementById('playBtn').addEventListener('click', () => {
+    playing = !playing;
+    const dot = document.getElementById('liveDot');
+    const icon = document.getElementById('playIcon');
+    dot.classList.toggle('playing', playing);
+    icon.innerHTML = playing
+      ? '<rect x="2.5" y="2" width="3" height="10" rx="0.8"/><rect x="8.5" y="2" width="3" height="10" rx="0.8"/>'
+      : '<path d="M3 2l9 5-9 5V2z"/>';
+    if (playing) {
+      timer = setInterval(() => {
+        playhead += 0.0025;
+        if (loopOn && playhead > 0.575) playhead = 0.20;
+        if (playhead > 1) playhead = 0;
+        updatePlayheadDOM();
+        updateMeters();
+      }, 60);
+    } else {
+      clearInterval(timer);
+      updateMeters();
+    }
+  });
+
+  document.getElementById('rewindBtn').addEventListener('click', () => {
+    playhead = 0;
+    updatePlayheadDOM();
+    updateMeters();
+  });
+
+  document.getElementById('loopBtn').addEventListener('click', (e) => {
+    loopOn = !loopOn;
+    e.currentTarget.classList.toggle('is-on', loopOn);
+    document.getElementById('loopRegion').classList.toggle('off', !loopOn);
+  });
+
+  document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('collapsed');
+  });
+
+  document.getElementById('toggleInspectorBtn').addEventListener('click', () => {
+    document.getElementById('inspector').classList.toggle('collapsed');
+  });
+
+  document.querySelectorAll('.sb-row[data-episode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sb-row[data-episode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('windowTitle').textContent = btn.dataset.episode;
+    });
+  });
+
+  document.querySelectorAll('.sb-row[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playhead = parseFloat(btn.dataset.jump);
+      updatePlayheadDOM();
+      updateMeters();
+    });
+  });
+
+  [
+    ['chkHpf', 'rngHpf', 'valHpf', v => `${v} Hz`],
+    ['chkDeess', 'rngDeess', 'valDeess', v => `-${Number(v).toFixed(1)} dB`],
+    ['chkComp', 'rngComp', 'valComp', v => `${Number(v).toFixed(1)} dB`],
+    ['chkLim', 'rngLim', 'valLim', v => `${Number(v).toFixed(1)} dBTP`]
+  ].forEach(([chkId, rngId, valId, fmt]) => {
+    const chk = document.getElementById(chkId);
+    const rng = document.getElementById(rngId);
+    const val = document.getElementById(valId);
+    chk.addEventListener('change', () => {
+      chk.closest('.dsp-card').classList.toggle('bypassed', !chk.checked);
+      updateMeters();
+    });
+    rng.addEventListener('input', () => {
+      val.textContent = fmt(rng.value);
+      updateMeters();
+    });
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    document.getElementById('exportMsg').textContent = 'Exported Ep42_Master_16LUFS.wav';
+  });
+
+  renderTracks();
+  updatePlayheadDOM();
+  updateMeters();
+</script>
+</body>
+</html>

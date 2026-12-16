@@ -1,0 +1,1 @@
+Create a local-first desktop personal finance and double-entry ledger app with account envelopes, transaction reconciliation, and cash-flow summaries for macOS, Windows, and GNOME GTK.

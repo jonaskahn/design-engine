@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadence Transit — Android Tablet (Pixel Tablet)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #090C11;
+    font-family: Roboto, "Roboto Flex", system-ui, sans-serif;
+    color: #EBF1F8;
+    font-size: 15px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen {
+    position: relative;
+    width: 1280px;
+    max-width: 100%;
+    height: 800px;
+    background: #13161C;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .ms-15 { font-size: 15px; }
+  .ms-16 { font-size: 16px; }
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  }
+  .android-statusbar {
+    height: 28px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #13161C;
+    font-size: 13px;
+    font-weight: 500;
+    color: #EBF1F8;
+    flex-shrink: 0;
+  }
+  .status-right { display: flex; align-items: center; gap: 8px; }
+  .tablet-body { flex: 1; display: flex; min-height: 0; }
+  /* 96dp Wide Navigation Rail */
+  .wide-rail {
+    width: 96px;
+    flex-shrink: 0;
+    padding: 16px 8px 24px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: #13161C;
+  }
+  .rail-fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    border: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+  .rail-items { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .rail-btn {
+    width: 100%;
+    min-height: 64px;
+    padding: 6px 8px;
+    border: none;
+    background: transparent;
+    color: #A8B6C9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .rail-pill {
+    width: 56px;
+    height: 32px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn.active .rail-pill { background: #1E3A5F; color: #D0E4FF; }
+  .rail-btn.active { color: #D0E4FF; font-weight: 700; }
+  button:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
+  /* ListDetailPaneScaffold */
+  .scaffold-panes {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 16px 24px 8px;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 16px;
+  }
+  /* Left Pane: Pass & Live Departures */
+  .list-pane {
+    background: #151B24;
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+  .pane-head { display: flex; align-items: center; justify-content: space-between; }
+  .pane-title { margin: 0; font-size: 22px; font-weight: 500; color: #EBF1F8; }
+  .live-pill {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #1E3A5F;
+    color: #D0E4FF;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .pass-card {
+    background: #1B222E;
+    border: 1px solid #2A3A52;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pass-kicker { display: block; font-size: 12px; color: #A8B6C9; }
+  .pass-bal { font-size: 22px; font-weight: 700; color: #EBF1F8; }
+  .nfc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #123524;
+    color: #9FE2BF;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .chips-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip-hit {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .chip-pill {
+    height: 32px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid #38465B;
+    background: #0F141C;
+    color: #A8B6C9;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-hit.selected .chip-pill { background: #1E3A5F; border-color: #1E3A5F; color: #D0E4FF; }
+  .seg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+  }
+  .dep-item {
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 16px;
+    border: none;
+    background: #1B222E;
+    color: #EBF1F8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .dep-item:first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+  .dep-item:last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+  .dep-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .line-tag {
+    min-width: 42px;
+    height: 30px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .line-m2 { background: #1E3A5F; color: #D0E4FF; }
+  .line-t14 { background: #3A270B; color: #FCD38D; }
+  .line-f3 { background: #0E3735; color: #99F6E4; }
+  .dep-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .dep-dest { font-size: 15px; font-weight: 500; color: #EBF1F8; }
+  .crowd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    width: fit-content;
+  }
+  .crowd-seats { background: #123524; color: #9FE2BF; }
+  .crowd-standing { background: #3A270B; color: #FCD38D; }
+  .dep-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .dep-min { font-size: 17px; font-weight: 700; color: #60A5FA; }
+  .dep-plat { font-size: 12px; color: #A8B6C9; }
+  /* Right Detail Pane: Interactive Line Schematic */
+  .detail-pane {
+    background: #1B222E;
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+  .detail-top { display: flex; align-items: center; justify-content: space-between; }
+  .detail-title { margin: 0; font-size: 22px; font-weight: 500; color: #EBF1F8; }
+  .detail-meta { font-size: 14px; color: #A8B6C9; }
+  .schematic-stage {
+    flex: 1;
+    min-height: 0;
+    border-radius: 16px;
+    background: #0F141C;
+    border: 1px solid #242E3D;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stop-node { cursor: pointer; }
+  .legend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #151B24;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .legend-group { display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend-item { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #EBF1F8; }
+  .line-dot { width: 10px; height: 10px; border-radius: 999px; }
+  .gesture-handle {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 108px;
+    height: 4px;
+    border-radius: 999px;
+    background: #EBF1F8;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="screen" data-platform="android" data-device="Pixel Tablet">
+  <header class="android-statusbar" aria-label="Android status bar">
+    <span>9:41 &nbsp; Tue Dec 16</span>
+    <div class="status-right" aria-hidden="true">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <path d="M8 10.5l6.5-7.5C12.8 1.6 10.5 1 8 1S3.2 1.6 1.5 3L8 10.5z"/>
+      </svg>
+      <span>89%</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+        <rect x="4" y="1" width="6" height="1.5" rx="0.5"/>
+        <rect x="2.5" y="2.5" width="9" height="10.5" rx="1.5"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="tablet-body">
+    <nav class="wide-rail" aria-label="Primary navigation rail">
+      <button type="button" class="rail-fab" id="railNfc" aria-label="Validate NFC transit pass" title="Tap NFC pass">
+        <span class="material-symbols-outlined" aria-hidden="true">contactless</span>
+      </button>
+      <div class="rail-items">
+        <button type="button" class="rail-btn active">
+          <span class="rail-pill"><span class="material-symbols-outlined filled" aria-hidden="true">departure_board</span></span>
+          <span>Board</span>
+        </button>
+        <button type="button" class="rail-btn">
+          <span class="rail-pill"><span class="material-symbols-outlined" aria-hidden="true">route</span></span>
+          <span>Lines</span>
+        </button>
+        <button type="button" class="rail-btn">
+          <span class="rail-pill"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></span>
+          <span>Pass</span>
+        </button>
+        <button type="button" class="rail-btn">
+          <span class="rail-pill"><span class="material-symbols-outlined" aria-hidden="true">notifications</span></span>
+          <span>Alerts</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="scaffold-panes">
+      <aside class="list-pane" aria-label="Live departures and transit pass">
+        <div class="pane-head">
+          <h1 class="pane-title">Cadence Transit</h1>
+          <span class="live-pill" id="tabStopPill">Central Pier</span>
+        </div>
+
+        <div class="pass-card">
+          <div>
+            <span class="pass-kicker">MetroCard · Zone 1–3</span>
+            <span class="pass-bal" id="tabBalance">€34.50</span>
+          </div>
+          <span class="nfc-badge">
+            <span class="material-symbols-outlined ms-16" aria-hidden="true">contactless</span>
+            <span id="tabNfcText">Tap Ready</span>
+          </span>
+        </div>
+
+        <div class="chips-row" role="group" aria-label="Filter departures by line">
+          <button type="button" class="chip-hit selected" data-line="all">
+            <span class="chip-pill">
+              <span class="material-symbols-outlined filled ms-16" aria-hidden="true">check</span>
+              <span>All</span>
+            </span>
+          </button>
+          <button type="button" class="chip-hit" data-line="m2"><span class="chip-pill">Metro M2</span></button>
+          <button type="button" class="chip-hit" data-line="t14"><span class="chip-pill">Tram 14</span></button>
+          <button type="button" class="chip-hit" data-line="f3"><span class="chip-pill">Ferry F3</span></button>
+        </div>
+
+        <div class="seg-list">
+          <button type="button" class="dep-item" data-line="m2">
+            <span class="dep-left">
+              <span class="line-tag line-m2">M2</span>
+              <span class="dep-info">
+                <span class="dep-dest">North Terminal</span>
+                <span class="crowd-badge crowd-seats">
+                  <span class="material-symbols-outlined ms-15" aria-hidden="true">airline_seat_recline_normal</span>
+                  <span>Seats available</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">2 min</span>
+              <span class="dep-plat">Platform 1</span>
+            </span>
+          </button>
+          <button type="button" class="dep-item" data-line="t14">
+            <span class="dep-left">
+              <span class="line-tag line-t14">14</span>
+              <span class="dep-info">
+                <span class="dep-dest">Museum Plaza · West</span>
+                <span class="crowd-badge crowd-standing">
+                  <span class="material-symbols-outlined ms-15" aria-hidden="true">accessibility_new</span>
+                  <span>Standing room</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">6 min</span>
+              <span class="dep-plat">Stop B</span>
+            </span>
+          </button>
+          <button type="button" class="dep-item" data-line="f3">
+            <span class="dep-left">
+              <span class="line-tag line-f3">F3</span>
+              <span class="dep-info">
+                <span class="dep-dest">Harbor Gate · River Pier</span>
+                <span class="crowd-badge crowd-seats">
+                  <span class="material-symbols-outlined ms-15" aria-hidden="true">airline_seat_recline_normal</span>
+                  <span>Seats available</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">11 min</span>
+              <span class="dep-plat">Berth 3</span>
+            </span>
+          </button>
+          <button type="button" class="dep-item" data-line="m2">
+            <span class="dep-left">
+              <span class="line-tag line-m2">M2</span>
+              <span class="dep-info">
+                <span class="dep-dest">South Station Express</span>
+                <span class="crowd-badge crowd-standing">
+                  <span class="material-symbols-outlined ms-15" aria-hidden="true">accessibility_new</span>
+                  <span>Standing room</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">15 min</span>
+              <span class="dep-plat">Platform 2</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="detail-pane" aria-label="Interactive multimodal line schematic">
+        <div class="detail-top">
+          <div>
+            <h2 class="detail-title">Multimodal Route Schematic</h2>
+            <span class="detail-meta" id="tabFocusMeta">Selected Interchange: Central Pier</span>
+          </div>
+          <span class="detail-meta">Zone 1–3 Network</span>
+        </div>
+
+        <div class="schematic-stage">
+          <svg width="100%" viewBox="0 0 640 380" role="img" aria-label="Multimodal transit network schematic">
+            <path d="M56 116 L248 116 L418 116 L584 116" fill="none" stroke="#60A5FA" stroke-width="7" stroke-linecap="round"/>
+            <path d="M56 254 L182 254 L248 116 L418 262 L584 262" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M182 254 C272 332, 428 332, 584 262" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+            <g class="stop-node" data-stop="Central Pier" tabindex="0" role="button" aria-label="Central Pier interchange">
+              <circle cx="248" cy="116" r="22" fill="transparent"/>
+              <circle cx="248" cy="116" r="18" fill="#60A5FA" opacity="0.22"/>
+              <circle cx="248" cy="116" r="11" fill="#0F141C" stroke="#EBF1F8" stroke-width="3.5"/>
+              <text x="248" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#EBF1F8">Central Pier</text>
+            </g>
+            <g class="stop-node" data-stop="Museum Plaza" tabindex="0" role="button" aria-label="Museum Plaza">
+              <circle cx="418" cy="116" r="22" fill="transparent"/>
+              <circle cx="418" cy="116" r="9" fill="#0F141C" stroke="#60A5FA" stroke-width="3.5"/>
+              <text x="418" y="82" text-anchor="middle" font-size="14" font-weight="500" fill="#A8B6C9">Museum Plaza</text>
+            </g>
+            <g class="stop-node" data-stop="Harbor Gate" tabindex="0" role="button" aria-label="Harbor Gate">
+              <circle cx="182" cy="254" r="22" fill="transparent"/>
+              <circle cx="182" cy="254" r="10" fill="#0F141C" stroke="#2DD4BF" stroke-width="3.5"/>
+              <text x="150" y="226" text-anchor="middle" font-size="14" font-weight="500" fill="#A8B6C9">Harbor Gate</text>
+            </g>
+            <g class="stop-node" data-stop="North Terminal" tabindex="0" role="button" aria-label="North Terminal">
+              <circle cx="584" cy="116" r="22" fill="transparent"/>
+              <circle cx="584" cy="116" r="9" fill="#0F141C" stroke="#60A5FA" stroke-width="3.5"/>
+              <text x="568" y="82" text-anchor="middle" font-size="14" font-weight="500" fill="#A8B6C9">North Terminal</text>
+            </g>
+
+            <rect x="28" y="102" width="42" height="26" rx="6" fill="#1E3A5F"/>
+            <text x="49" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#D0E4FF">M2</text>
+            <rect x="28" y="241" width="42" height="26" rx="6" fill="#3A270B"/>
+            <text x="49" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#FCD38D">14</text>
+            <rect x="352" y="308" width="42" height="26" rx="6" fill="#0E3735"/>
+            <text x="373" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#99F6E4">F3</text>
+          </svg>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-group">
+            <span class="legend-item"><span class="line-dot" style="background:#60A5FA;"></span>Metro M2 · Every 4 min</span>
+            <span class="legend-item"><span class="line-dot" style="background:#FBBF24;"></span>Tram 14 · Every 8 min</span>
+            <span class="legend-item"><span class="line-dot" style="background:#2DD4BF;"></span>Ferry F3 · Every 15 min</span>
+          </div>
+          <span class="detail-meta">All lines normal service</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="gesture-handle" aria-hidden="true"></div>
+</div>
+
+<script>
+(function() {
+  const rows = document.querySelectorAll('.dep-item');
+  const chips = document.querySelectorAll('.chip-hit');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      const line = chip.dataset.line;
+      rows.forEach((r) => { r.style.display = (line === 'all' || r.dataset.line === line) ? 'flex' : 'none'; });
+    });
+  });
+
+  document.querySelectorAll('.stop-node').forEach((n) => {
+    n.addEventListener('click', () => {
+      document.getElementById('tabStopPill').textContent = n.dataset.stop;
+      document.getElementById('tabFocusMeta').textContent = 'Selected Interchange: ' + n.dataset.stop;
+    });
+  });
+
+  let tapped = false;
+  document.getElementById('railNfc').addEventListener('click', () => {
+    tapped = !tapped;
+    document.getElementById('tabNfcText').textContent = tapped ? 'Gate Validated' : 'Tap Ready';
+    document.getElementById('tabBalance').textContent = tapped ? '€32.10' : '€34.50';
+  });
+
+  document.querySelectorAll('.rail-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rail-btn').forEach((b) => {
+        b.classList.remove('active');
+        b.querySelector('.material-symbols-outlined').classList.remove('filled');
+      });
+      btn.classList.add('active');
+      btn.querySelector('.material-symbols-outlined').classList.add('filled');
+    });
+  });
+})();
+</script>
+</body>
+</html>

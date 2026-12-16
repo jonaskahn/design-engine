@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldnotes · Alpine Biomes Monograph &amp; Specimen Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #FAF9F5;
+      --bg-stone: #F0EFE9;
+      --bg-surface: #FDFCF9;
+      --ink: #1B241E;
+      --muted: #4E5A52;
+      --moss: #25593B;
+      --moss-tint: #E5EEE8;
+      --ochre: #8C5A1E;
+      --ochre-tint: #F4ECE1;
+      --hairline: #DCD9CE;
+      --font-editorial: 'Lora', Georgia, serif;
+      --font-ui: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+      margin: 0;
+    }
+
+    html {
+      background: var(--bg-parchment);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-parchment);
+      color: var(--ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 100;
+      background: var(--moss);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--moss);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sep {
+      height: 1px;
+      width: 100%;
+      background: var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .journal-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .journal-shell > *,
+    .journal-grid > *,
+    .monograph-column > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Minimal Journal Masthead */
+    .masthead {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .journal-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .journal-wordmark {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .station-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .masthead-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .masthead-links a {
+      color: var(--moss);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    /* 3-Column Academic Layout */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: 288px minmax(0, 62ch) 272px;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Archive Rail */
+    .archive-rail {
+      background: var(--bg-stone);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rail-heading {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-stack label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 0 0 0 12px;
+      min-height: 42px;
+    }
+
+    .search-field svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-field input {
+      border: 0;
+      background: transparent;
+      padding: 10px 16px;
+      min-width: 0;
+      font-size: 15px;
+      width: 100%;
+      outline: none;
+    }
+
+    .index-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .index-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .index-btn:hover {
+      background: var(--bg-parchment);
+    }
+
+    .index-btn[aria-pressed="true"] {
+      background: var(--moss-tint);
+      border-color: var(--moss);
+    }
+
+    .index-btn.is-band-match {
+      border-color: var(--ochre);
+      background: var(--ochre-tint);
+    }
+
+    .index-btn[aria-pressed="true"].is-band-match {
+      background: var(--moss-tint);
+      border-color: var(--moss);
+    }
+
+    .idx-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .idx-title {
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* Center 62ch Monograph Column */
+    .monograph-column {
+      max-width: 62ch;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .monograph-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalog-tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 2px;
+      background: var(--moss-tint);
+      border: 1px solid #BBD2C3;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--moss);
+    }
+
+    .monograph-header h1 {
+      font-family: var(--font-editorial);
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .author-byline {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Interactive Transect Card */
+    .transect-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .transect-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .transect-head h2 {
+      font-family: var(--font-editorial);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .transect-svg-wrap {
+      background: var(--bg-parchment);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .transect-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .band-selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .band-btn {
+      flex: 1 1 160px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-stone);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .band-btn:hover {
+      background: var(--bg-parchment);
+    }
+
+    .band-btn[aria-pressed="true"] {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: var(--bg-surface);
+    }
+
+    .band-elev {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .band-name {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* Specimen Detail Card */
+    .specimen-card {
+      background: var(--bg-stone);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .specimen-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .specimen-latin {
+      font-family: var(--font-editorial);
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .specimen-common {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .voucher-badge {
+      padding: 4px 10px;
+      border-radius: 2px;
+      background: var(--ochre-tint);
+      border: 1px solid #DEC8AD;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ochre);
+    }
+
+    .specimen-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-k {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-v {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Prose & Table */
+    .monograph-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .monograph-prose h2 {
+      font-family: var(--font-editorial);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .monograph-prose p {
+      font-family: var(--font-editorial);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .monograph-prose a {
+      color: var(--moss);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    th {
+      background: var(--bg-stone);
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.is-active-zone td {
+      background: var(--moss-tint);
+    }
+
+    /* Right Margin Notes Column */
+    .margin-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .note-card {
+      background: var(--bg-stone);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-card.is-highlighted {
+      background: var(--ochre-tint);
+      border-color: var(--ochre);
+    }
+
+    .note-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ochre);
+    }
+
+    .note-card p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .note-jump-btn {
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 10px 16px;
+      min-height: 40px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      color: var(--moss);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sr-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    @media (max-width: 1280px) {
+      .journal-grid {
+        grid-template-columns: 260px minmax(0, 1fr);
+      }
+      .margin-notes {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .journal-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .monograph-column {
+        max-width: 100%;
+      }
+      .index-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .journal-shell {
+        padding: 12px 16px 32px;
+      }
+      .index-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .specimen-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#monograph-main" class="skip-link">Skip to monograph</a>
+
+  <div class="journal-shell">
+    <header class="masthead">
+      <a href="#monograph-main" class="journal-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 20h18L14 6l-4 7-3-4-4 11Z" />
+        </svg>
+        <span class="journal-wordmark">FIELDNOTES · ALPINE BIOMES ARCHIVE</span>
+      </a>
+
+      <div class="station-meta">
+        <span>Vol. XIV · Jungfraujoch–Aletsch Station</span>
+        <span>46.5475° N, 7.9851° E</span>
+      </div>
+
+      <nav class="masthead-links" aria-label="Journal sections">
+        <a href="#transect-section">Elevation Transect</a>
+        <a href="#microclimate-table">Microclimate Regime</a>
+        <a href="#archive-rail">Specimen Index</a>
+      </nav>
+    </header>
+
+    <div class="journal-grid">
+      <aside class="archive-rail" id="archive-rail" aria-label="Monograph and specimen archive">
+        <div class="search-stack">
+          <label for="archive-search">Filter specimen archive</label>
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 17l4 4" />
+              <circle cx="11" cy="11" r="7" />
+            </svg>
+            <input id="archive-search" type="search" placeholder="Taxon or ID..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="sep" role="separator"></div>
+
+        <h2 class="rail-heading">Published Monographs</h2>
+        <ul class="index-list" id="monograph-list"></ul>
+
+        <div class="sep" role="separator"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <h2 class="rail-heading">Indexed Specimens</h2>
+          <span class="mono" id="specimen-count" style="font-size: 12px; color: var(--muted);">8 vouchers</span>
+        </div>
+        <ul class="index-list" id="specimen-list"></ul>
+      </aside>
+
+      <main id="monograph-main" class="monograph-column">
+        <header class="monograph-header">
+          <span class="catalog-tag" id="mono-tag">Monograph FN-014 · Field Season 2026</span>
+          <h1 id="mono-title">High-Altitude Krummholz &amp; Cushion Flora of the Bernese Oberland</h1>
+          <div class="author-byline" id="mono-byline">
+            <span>Dr. M. Haldimann · Alpine Ecology Unit</span>
+            <span class="mono">Transect: 1800 m – 3200 m a.s.l.</span>
+          </div>
+        </header>
+
+        <section class="transect-panel" id="transect-section" aria-labelledby="transect-title">
+          <div class="transect-head">
+            <h2 id="transect-title">Alpine Elevation Transect (1800 m – 3200 m)</h2>
+            <span class="mono" style="font-size: 12px; color: var(--muted);" id="active-band-readout">Band 3 · 2450–2750 m</span>
+          </div>
+
+          <div class="transect-svg-wrap">
+            <svg id="transect-svg" class="transect-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive alpine elevation profile from 1800 meters subalpine conifer to 3200 meters nival lichen zone"></svg>
+          </div>
+
+          <div class="band-selector-row" id="band-buttons" role="group" aria-label="Select elevation zone"></div>
+        </section>
+
+        <section class="specimen-card" id="specimen-detail" aria-labelledby="spec-latin">
+          <div class="specimen-top">
+            <div>
+              <h2 class="specimen-latin" id="spec-latin">Silene acaulis (L.) Jacq.</h2>
+              <div class="specimen-common" id="spec-common">Moss Campion · Caryophyllaceae</div>
+            </div>
+            <span class="voucher-badge" id="spec-voucher">Voucher BO-2740</span>
+          </div>
+
+          <div class="specimen-meta-grid">
+            <div class="meta-cell">
+              <span class="meta-k">Elevation</span>
+              <span class="meta-v" id="spec-elev">2,680 m a.s.l.</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-k">Coordinates</span>
+              <span class="meta-v" id="spec-coords">46.549° N, 7.981° E</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-k">Substrate pH</span>
+              <span class="meta-v" id="spec-ph">6.4 · Calcareous</span>
+            </div>
+          </div>
+
+          <p id="spec-note" style="font-family: var(--font-editorial); font-size: 16px; line-height: 1.6;">Compact hemispherical cushions decouple internal leaf temperatures by up to +11.4 °C above ambient ridge air during clear July insolation.</p>
+        </section>
+
+        <article class="monograph-prose" id="monograph-body"></article>
+      </main>
+
+      <aside class="margin-notes" id="margin-notes" aria-label="Field margin notes"></aside>
+    </div>
+  </div>
+
+  <div id="live-status" class="sr-live" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const BANDS = [
+        { id: 'b1', range: '1800–2100 m', short: '1800 m', name: 'Subalpine Conifer', dominant: 'Pinus mugo · Larix decidua', tempAir: '11.8 °C', tempCanopy: '14.2 °C', snowFree: '142 d', ph: '5.3', form: 'Erect Krummholz' },
+        { id: 'b2', range: '2100–2450 m', short: '2100 m', name: 'Krummholz Heath', dominant: 'Rhododendron · Loiseleuria', tempAir: '9.4 °C', tempCanopy: '15.6 °C', snowFree: '116 d', ph: '4.9', form: 'Prostrate Shrub' },
+        { id: 'b3', range: '2450–2750 m', short: '2450 m', name: 'Alpine Cushion', dominant: 'Carex curvula · Silene acaulis', tempAir: '6.9 °C', tempCanopy: '18.3 °C', snowFree: '91 d', ph: '6.2', form: 'Hemispherical Cushion' },
+        { id: 'b4', range: '2750–3000 m', short: '2750 m', name: 'Subnival Scree', dominant: 'Saxifraga oppositifolia', tempAir: '4.1 °C', tempCanopy: '14.9 °C', snowFree: '64 d', ph: '6.8', form: 'Mat & Rosette' },
+        { id: 'b5', range: '3000–3200 m', short: '3200 m', name: 'Nival Lichen Zone', dominant: 'Ranunculus · Umbilicaria', tempAir: '1.8 °C', tempCanopy: '10.4 °C', snowFree: '41 d', ph: '7.1', form: 'Crustose & Foliose' }
+      ];
+
+      const SPECIMENS = [
+        { id: 'BO-1840', bandId: 'b1', latin: 'Pinus mugo Turra', common: 'Dwarf Mountain Pine · Pinaceae', elev: '1,920 m a.s.l.', coords: '46.532° N, 7.954° E', ph: '5.4 · Limestone', note: 'Flagged leader shoots align leeward of prevailing northwest winter föhn gusts, forming dense snow-trapping thickets.' },
+        { id: 'BO-2120', bandId: 'b2', latin: 'Rhododendron ferrugineum L.', common: 'Alpenrose · Ericaceae', elev: '2,180 m a.s.l.', coords: '46.538° N, 7.963° E', ph: '4.8 · Siliceous', note: 'Evergreen coriaceous leaves retain winter anthocyanin shielding to prevent photoinhibition under high spring UV flux.' },
+        { id: 'BO-2380', bandId: 'b2', latin: 'Loiseleuria procumbens (L.) Desv.', common: 'Alpine Azalea · Ericaceae', elev: '2,380 m a.s.l.', coords: '46.541° N, 7.970° E', ph: '4.7 · Wind Ridge', note: 'Appressed woody mats hug wind-scoured crystalline crests where winter snow depth rarely exceeds 8 cm.' },
+        { id: 'BO-2590', bandId: 'b3', latin: 'Carex curvula All.', common: 'Curved Sedge · Cyperaceae', elev: '2,590 m a.s.l.', coords: '46.545° N, 7.977° E', ph: '5.8 · Alpine Turf', note: 'Clonal tillers form persistent tussock collars that stabilize frost-heaved gelisol horizons across mid-altitude slopes.' },
+        { id: 'BO-2740', bandId: 'b3', latin: 'Silene acaulis (L.) Jacq.', common: 'Moss Campion · Caryophyllaceae', elev: '2,680 m a.s.l.', coords: '46.549° N, 7.981° E', ph: '6.4 · Calcareous', note: 'Compact hemispherical cushions decouple internal leaf temperatures by up to +11.4 °C above ambient ridge air during clear July insolation.' },
+        { id: 'BO-2890', bandId: 'b4', latin: 'Saxifraga oppositifolia L.', common: 'Purple Mountain Saxifrage · Saxifragaceae', elev: '2,890 m a.s.l.', coords: '46.553° N, 7.989° E', ph: '6.9 · Dolomite Scree', note: 'Calcite-secreting leaf hydathodes and tight imbricate shoots permit floral emergence within six days of snowmelt.' },
+        { id: 'BO-3050', bandId: 'b5', latin: 'Ranunculus glacialis L.', common: 'Glacier Crowfoot · Ranunculaceae', elev: '3,050 m a.s.l.', coords: '46.557° N, 7.994° E', ph: '7.0 · Nival Moraine', note: 'Fleshy palmately divided leaves store soluble carbohydrates over multi-year preformation cycles in permafrost-adjacent talus.' },
+        { id: 'BO-3180', bandId: 'b5', latin: 'Umbilicaria cylindrica (L.) Delise', common: 'Fringed Rock Tripe · Umbilicariaceae', elev: '3,180 m a.s.l.', coords: '46.561° N, 7.998° E', ph: '7.1 · Gneiss Face', note: 'Melanin-rich upper cortex absorbs brief meltwater pulses, sustaining positive net carbon fixation near 0 °C.' }
+      ];
+
+      const MONOGRAPHS = [
+        {
+          id: 'FN-014',
+          tag: 'Monograph FN-014 · Field Season 2026',
+          title: 'High-Altitude Krummholz & Cushion Flora of the Bernese Oberland',
+          byline: 'Dr. M. Haldimann · Alpine Ecology Unit · Transect 1800 m – 3200 m a.s.l.',
+          sections: [
+            {
+              heading: '1. Physiographic Setting & Wind-Exposure Gradient',
+              paras: [
+                'Along the south-southeast spur above Kleine Scheidegg toward the Jungfraujoch saddle, vascular plant cover shifts abruptly across 1,400 vertical meters. Mechanical ice abrasion and nocturnal radiative cooling replace simple air-temperature lapse rates as the primary filter on shoot architecture.',
+                'Between 1800 m and 2450 m, prostrate <a href="#specimen-detail">krummholz thickets</a> intercept drifting snowpack, creating localized lee-slope thermal buffers. Above 2450 m, upright woody stems vanish and aerodynamic boundary-layer coupling governs survival.'
+              ]
+            },
+            {
+              heading: '2. Measured Microclimate & Soil Regime',
+              table: true,
+              paras: [
+                'Tinyloggers mounted 2 cm inside canopy surfaces recorded a consistent decoupling peak in the alpine cushion band (2450–2750 m), where dense foliage traps solar radiation well above free-air sensors.'
+              ]
+            },
+            {
+              heading: '3. Cushion-Plant Thermal Buffering & Nurse Effects',
+              paras: [
+                'Hemispherical cushions of Silene acaulis and Carex curvula turf collars act as thermal islands and moisture reservoirs for secondary colonizers. Seedling survival inside mature cushion interiors measured 3.4 times higher than adjacent bare mineral scree.',
+                'Voucher specimens indexed in the left herbarium rail retain calibrated substrate pH and GPS coordinates so multi-year resurveys can verify upward migration rates across the nival boundary.'
+              ]
+            }
+          ],
+          notes: [
+            { num: 'Note 01', bandId: 'b1', text: 'Krummholz timberline ecotone sits 110 m lower on windward crests than sheltered gullies due to winter desiccation.' },
+            { num: 'Note 02', bandId: 'b3', text: 'Peak canopy-to-air thermal decoupling (+11.4 °C) occurs at 2,680 m under calm solar noon irradiance (> 890 W/m²).' },
+            { num: 'Note 03', bandId: 'b4', text: 'Subnival scree plots show frost-heave displacement up to 4.2 cm per freeze-thaw cycle in late September.' },
+            { num: 'Note 04', bandId: 'b5', text: 'Above 3,050 m, Ranunculus glacialis requires three consecutive growing seasons to mature a single floral primordium.' }
+          ]
+        },
+        {
+          id: 'FN-013',
+          tag: 'Monograph FN-013 · Archive 2025',
+          title: 'Glacial Forefield Bryophyte Succession (Rhonegletscher)',
+          byline: 'Dr. L. Bärtschi · Bryology & Pedogenesis Group · 2150 m – 2600 m a.s.l.',
+          sections: [
+            {
+              heading: '1. Chronosequence & Substrate Stabilization',
+              paras: [
+                'Freshly deglaciated granitic till remains nitrogen-poor and hydrologically unstable for the first twelve years after ice retreat. Pioneer bryophyte mats establish micro-crusts that retain fine silt and cyanobacterial nitrogen fixers.',
+                'Within twenty-five years, Polytrichum piliferum carpets permit <a href="#specimen-detail">Loiseleuria procumbens</a> and dwarf willows to anchor shallow root networks without seasonal washout.'
+              ]
+            },
+            {
+              heading: '2. Measured Microclimate & Soil Regime',
+              table: true,
+              paras: [
+                'Surface temperature profiles across the 1800–3200 m regional reference transect provide baseline thermal boundaries for interpreting forefield moisture evaporation.'
+              ]
+            }
+          ],
+          notes: [
+            { num: 'Note 01', bandId: 'b2', text: 'Early bryophyte biological crusts raise upper 5 mm soil organic carbon from 0.12% to 1.4% within two decades.' },
+            { num: 'Note 02', bandId: 'b4', text: 'Saxifraga oppositifolia colonizes carbonate-veined moraine ridges three years earlier than pure gneiss blocks.' }
+          ]
+        },
+        {
+          id: 'FN-012',
+          tag: 'Monograph FN-012 · Archive 2024',
+          title: 'Snowbed Micro-topography & Nival Lichen Colonization',
+          byline: 'Dr. M. Haldimann & K. Zumstein · 2700 m – 3200 m a.s.l.',
+          sections: [
+            {
+              heading: '1. Melt-Out Timing & Growing Season Compression',
+              paras: [
+                'Concave snowbed hollows retain seasonal drifts up to nine weeks longer than neighboring wind-swept ridges only four meters away. This spatial gradient creates sharp phenological boundaries.',
+                'At the upper nival boundary above 3000 m, crustose and foliose lichens such as <a href="#specimen-detail">Umbilicaria cylindrica</a> dominate vertical rock faces stripped clean of winter snow.'
+              ]
+            },
+            {
+              heading: '2. Measured Microclimate & Soil Regime',
+              table: true,
+              paras: [
+                'Snow-free duration drops from 142 days in the subalpine conifer zone to just 41 days on exposed 3200 m nival ridges.'
+              ]
+            }
+          ],
+          notes: [
+            { num: 'Note 01', bandId: 'b5', text: 'Thallus hydration from morning rime melt sustains photosynthetic electron transport for 2–4 hours post-sunrise.' },
+            { num: 'Note 02', bandId: 'b3', text: 'Snowbed margins accumulate wind-blown organic detritus that feeds saprophytic soil fungi.' }
+          ]
+        }
+      ];
+
+      let state = {
+        monographId: 'FN-014',
+        bandId: 'b3',
+        specimenId: 'BO-2740',
+        search: ''
+      };
+
+      function announce(msg) {
+        document.getElementById('live-status').textContent = msg;
+      }
+
+      function renderMonographList() {
+        const el = document.getElementById('monograph-list');
+        el.innerHTML = MONOGRAPHS.map((m) => `
+          <li>
+            <button type="button" class="index-btn" data-mono="${m.id}" aria-pressed="${state.monographId === m.id}">
+              <span class="idx-code"><span>${m.id}</span><span>${m.id === 'FN-014' ? 'Active Issue' : 'Archive'}</span></span>
+              <span class="idx-title">${m.title}</span>
+            </button>
+          </li>
+        `).join('');
+
+        el.querySelectorAll('[data-mono]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.monographId = btn.dataset.mono;
+            renderAll();
+            announce(`Loaded monograph ${state.monographId}`);
+          });
+        });
+      }
+
+      function renderSpecimens() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = SPECIMENS.filter((s) => {
+          if (!q) return true;
+          return `${s.id} ${s.latin} ${s.common} ${s.elev}`.toLowerCase().includes(q);
+        });
+
+        document.getElementById('specimen-count').textContent = `${filtered.length} vouchers`;
+        const el = document.getElementById('specimen-list');
+
+        if (!filtered.length) {
+          el.innerHTML = `<li style="padding: 12px; color: var(--muted); font-size: 14px;">No archived specimens match "${state.search}".</li>`;
+          return;
+        }
+
+        el.innerHTML = filtered.map((s) => {
+          const active = s.id === state.specimenId;
+          const inBand = s.bandId === state.bandId;
+          return `
+            <li>
+              <button type="button" class="index-btn ${inBand ? 'is-band-match' : ''}" data-spec="${s.id}" aria-pressed="${active}">
+                <span class="idx-code"><span>${s.id}</span><span>${s.elev.replace(' a.s.l.', '')}</span></span>
+                <span class="idx-title" style="font-style: italic;">${s.latin}</span>
+              </button>
+            </li>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-spec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const spec = SPECIMENS.find((x) => x.id === btn.dataset.spec);
+            if (!spec) return;
+            state.specimenId = spec.id;
+            state.bandId = spec.bandId;
+            renderAll();
+            announce(`Selected specimen ${spec.latin} in ${spec.elev}`);
+          });
+        });
+      }
+
+      function renderTransect() {
+        const activeBand = BANDS.find((b) => b.id === state.bandId) || BANDS[2];
+        document.getElementById('active-band-readout').textContent = `${activeBand.name} · ${activeBand.range}`;
+
+        const svg = document.getElementById('transect-svg');
+        const zones = [
+          { id: 'b1', x: 20, w: 112, yTop: 158, yNext: 134, label: '1800 m', sub: 'Conifer' },
+          { id: 'b2', x: 132, w: 112, yTop: 134, yNext: 106, label: '2100 m', sub: 'Krummholz' },
+          { id: 'b3', x: 244, w: 112, yTop: 106, yNext: 78, label: '2450 m', sub: 'Cushion' },
+          { id: 'b4', x: 356, w: 112, yTop: 78, yNext: 50, label: '2750 m', sub: 'Scree' },
+          { id: 'b5', x: 468, w: 112, yTop: 50, yNext: 28, label: '3200 m', sub: 'Nival' }
+        ];
+
+        const gridLines = [40, 80, 120, 160].map((y) =>
+          `<line x1="20" y1="${y}" x2="580" y2="${y}" stroke="#DCD9CE" stroke-width="1" stroke-dasharray="3 3"/>`
+        ).join('');
+
+        const zoneShapes = zones.map((z) => {
+          const isSel = z.id === state.bandId;
+          const fill = isSel ? '#C8DEC9' : '#EAE7DD';
+          const stroke = isSel ? '#25593B' : '#8C887B';
+          const sw = isSel ? '2' : '1.25';
+          const textCol = isSel ? '#1B241E' : '#4E5A52';
+          return `
+            <g data-svg-band="${z.id}" style="cursor: pointer;">
+              <rect x="${z.x}" y="18" width="${z.w}" height="172" fill="${isSel ? 'rgba(37, 89, 59, 0.08)' : 'transparent'}" />
+              <polygon points="${z.x},${z.yTop} ${z.x + z.w},${z.yNext} ${z.x + z.w},188 ${z.x},188" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+              <line x1="${z.x}" y1="18" x2="${z.x}" y2="188" stroke="#DCD9CE" stroke-width="1" />
+              <text x="${z.x + 8}" y="206" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${isSel ? '600' : '400'}" fill="${textCol}">${z.label}</text>
+              <text x="${z.x + 8}" y="${Math.min(z.yTop, z.yNext) - 8}" font-family="Work Sans, sans-serif" font-size="11" font-weight="600" fill="${isSel ? '#25593B' : '#4E5A52'}">${z.sub}</text>
+            </g>
+          `;
+        }).join('');
+
+        svg.innerHTML = `
+          ${gridLines}
+          ${zoneShapes}
+          <line x1="20" y1="188" x2="580" y2="188" stroke="#4E5A52" stroke-width="1.25" />
+          <path d="M510 38 L535 28 L556 36 L580 28" fill="none" stroke="#8C5A1E" stroke-width="1.5" />
+        `;
+
+        svg.querySelectorAll('[data-svg-band]').forEach((g) => {
+          g.addEventListener('click', () => selectBand(g.dataset.svgBand));
+        });
+
+        const btnWrap = document.getElementById('band-buttons');
+        btnWrap.innerHTML = BANDS.map((b) => `
+          <button type="button" class="band-btn" data-band="${b.id}" aria-pressed="${b.id === state.bandId}">
+            <span class="band-elev">${b.range}</span>
+            <span class="band-name">${b.name}</span>
+          </button>
+        `).join('');
+
+        btnWrap.querySelectorAll('[data-band]').forEach((btn) => {
+          btn.addEventListener('click', () => selectBand(btn.dataset.band));
+        });
+      }
+
+      function selectBand(bandId) {
+        state.bandId = bandId;
+        const firstSpec = SPECIMENS.find((s) => s.bandId === bandId);
+        if (firstSpec) state.specimenId = firstSpec.id;
+        renderAll();
+        const b = BANDS.find((x) => x.id === bandId);
+        if (b) announce(`Highlighted ${b.name} (${b.range})`);
+      }
+
+      function renderSpecimenDetail() {
+        const s = SPECIMENS.find((x) => x.id === state.specimenId) || SPECIMENS[0];
+        document.getElementById('spec-latin').textContent = s.latin;
+        document.getElementById('spec-common').textContent = s.common;
+        document.getElementById('spec-voucher').textContent = `Voucher ${s.id}`;
+        document.getElementById('spec-elev').textContent = s.elev;
+        document.getElementById('spec-coords').textContent = s.coords;
+        document.getElementById('spec-ph').textContent = s.ph;
+        document.getElementById('spec-note').textContent = s.note;
+      }
+
+      function renderMonograph() {
+        const m = MONOGRAPHS.find((x) => x.id === state.monographId) || MONOGRAPHS[0];
+        document.getElementById('mono-tag').textContent = m.tag;
+        document.getElementById('mono-title').textContent = m.title;
+        document.getElementById('mono-byline').innerHTML = `<span>${m.byline}</span>`;
+
+        const body = document.getElementById('monograph-body');
+        body.innerHTML = m.sections.map((sec) => {
+          const parasHtml = sec.paras.map((p) => `<p>${p}</p>`).join('');
+          const tableHtml = sec.table ? `
+            <div class="table-box" id="microclimate-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Zone</th>
+                    <th scope="col">Elevation</th>
+                    <th scope="col">July Air T</th>
+                    <th scope="col">Canopy T</th>
+                    <th scope="col">Snow-Free</th>
+                    <th scope="col">Soil pH</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${BANDS.map((b) => `
+                    <tr class="${b.id === state.bandId ? 'is-active-zone' : ''}">
+                      <td>${b.name}</td>
+                      <td class="mono">${b.range}</td>
+                      <td class="mono">${b.tempAir}</td>
+                      <td class="mono">${b.tempCanopy}</td>
+                      <td class="mono">${b.snowFree}</td>
+                      <td class="mono">${b.ph}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : '';
+          return `<h2>${sec.heading}</h2>${parasHtml}${tableHtml}`;
+        }).join('');
+
+        const notesEl = document.getElementById('margin-notes');
+        notesEl.innerHTML = m.notes.map((n) => {
+          const active = n.bandId === state.bandId;
+          const b = BANDS.find((x) => x.id === n.bandId);
+          return `
+            <div class="note-card ${active ? 'is-highlighted' : ''}">
+              <span class="note-num">${n.num} · ${b ? b.range : ''}</span>
+              <p>${n.text}</p>
+              <button type="button" class="note-jump-btn" data-jump-band="${n.bandId}">Inspect ${b ? b.short : 'band'}</button>
+            </div>
+          `;
+        }).join('');
+
+        notesEl.querySelectorAll('[data-jump-band]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectBand(btn.dataset.jumpBand);
+            document.getElementById('transect-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+      }
+
+      document.getElementById('archive-search').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderSpecimens();
+      });
+
+      function renderAll() {
+        renderMonographList();
+        renderSpecimens();
+        renderTransect();
+        renderSpecimenDetail();
+        renderMonograph();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

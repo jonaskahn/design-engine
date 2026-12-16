@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helio Grid — Helio Core 14.4 kWh Residential Microgrid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --aluminum: #EFECE6;
+      --surface: #F9F8F5;
+      --carbon: #16191D;
+      --carbon-elevated: #21252B;
+      --ink: #17191C;
+      --muted: #52565E;
+      --on-carbon: #F2F0EB;
+      --on-carbon-muted: #B8BEC8;
+      --orange-light: #A64200;
+      --orange-light-hover: #873500;
+      --amber-dark: #F59E0B;
+      --hairline: #D5D1C8;
+      --hairline-dark: #343A43;
+      --font-display: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --r-sm: 2px;
+      --r-md: 4px;
+      --r-lg: 6px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    :where(*, *::before, *::after) {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--aluminum);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(button, input, select) {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--orange-light);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .site-header {
+      padding: 16px 0;
+      background-color: var(--aluminum);
+    }
+
+    .nav-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .wordmark-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 36px;
+    }
+
+    .wordmark-text {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .wordmark-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 4px 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--r-md);
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 14px;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .nav-link:hover {
+      background-color: var(--aluminum);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 16px;
+      background-color: var(--orange-light);
+      color: var(--surface);
+      border: 1px solid var(--orange-light);
+      border-radius: var(--r-md);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .nav-cta:hover {
+      background-color: var(--orange-light-hover);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 12px;
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 24px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .hero-copy-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .model-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange-light);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 8px 0 0;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 16px 0 0;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .cta-configure {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 20px;
+      background-color: var(--orange-light);
+      color: var(--surface);
+      border: 1px solid var(--orange-light);
+      border-radius: var(--r-md);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .cta-configure:hover {
+      background-color: var(--orange-light-hover);
+    }
+
+    .submit-reserve-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 20px;
+      background-color: var(--orange-light);
+      color: var(--surface);
+      border: 1px solid var(--orange-light);
+      border-radius: var(--r-md);
+      font-weight: 600;
+      font-size: 15px;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .submit-reserve-btn:hover {
+      background-color: var(--orange-light-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 20px;
+      background-color: var(--aluminum);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: border-color 120ms var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .hero-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .telemetry-cell {
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .telemetry-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Hardware Blueprint Frame */
+    .blueprint-frame {
+      background-color: var(--carbon);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      color: var(--on-carbon);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .blueprint-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .blueprint-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .blueprint-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber-dark);
+    }
+
+    .blueprint-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-carbon);
+    }
+
+    .reserve-heading {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .elevation-switch {
+      display: inline-flex;
+      background-color: var(--carbon-elevated);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--r-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .elev-btn {
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      background-color: transparent;
+      color: var(--on-carbon-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .elev-btn[aria-pressed="true"] {
+      background-color: var(--carbon);
+      border-color: var(--amber-dark);
+      color: var(--amber-dark);
+    }
+
+    .blueprint-canvas {
+      background-color: var(--carbon-elevated);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blueprint-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .blueprint-footer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .bp-callout {
+      background-color: var(--carbon-elevated);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bp-callout-k {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--on-carbon-muted);
+    }
+
+    .bp-callout-v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-carbon);
+    }
+
+    /* Autonomy Calculator Section */
+    .calc-section {
+      padding: 32px 0 48px;
+    }
+
+    .section-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 4px 0 0;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0;
+      max-width: 54ch;
+      font-size: 15px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-controls-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .control-readout {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orange-light);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange-light);
+      min-height: 24px;
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .calc-output-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .autonomy-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-card--highlight {
+      background-color: var(--carbon);
+      border-color: var(--carbon);
+      color: var(--on-carbon);
+    }
+
+    .metric-card--highlight .metric-label {
+      color: var(--on-carbon-muted);
+    }
+
+    .metric-card--highlight .metric-value {
+      color: var(--amber-dark);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .metric-card--highlight .metric-note {
+      color: var(--on-carbon-muted);
+    }
+
+    .curve-panel {
+      background-color: var(--carbon);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--r-md);
+      padding: 20px;
+      color: var(--on-carbon);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .curve-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .curve-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-carbon);
+    }
+
+    .curve-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--on-carbon-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .curve-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Engineering Specification Band (Matte Carbon) */
+    .spec-band {
+      background-color: var(--carbon);
+      color: var(--on-carbon);
+      padding: 48px 0;
+    }
+
+    .spec-band .section-heading {
+      color: var(--on-carbon);
+    }
+
+    .spec-band .section-sub {
+      color: var(--on-carbon-muted);
+    }
+
+    .spec-band .model-tag {
+      color: var(--amber-dark);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .spec-card {
+      background-color: var(--carbon-elevated);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--r-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-carbon);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table tr {
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    .spec-table th {
+      color: var(--on-carbon-muted);
+      font-weight: 500;
+      width: 46%;
+    }
+
+    .spec-table td {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--on-carbon);
+    }
+
+    /* Reservation Section */
+    .reserve-section {
+      padding: 48px 0 64px;
+    }
+
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .reserve-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .pricing-table thead th {
+      border-top: none;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pricing-table td:last-child {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .reserve-status {
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      background-color: var(--aluminum);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .reserve-status[data-state="confirmed"] {
+      background-color: var(--carbon);
+      border-color: var(--amber-dark);
+      color: var(--on-carbon);
+    }
+
+    .site-footer {
+      padding: 24px 0 32px;
+      background-color: var(--carbon);
+      color: var(--on-carbon-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .footer-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Responsive Breakpoints: [640, 1024, 1280] */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .calc-grid,
+      .spec-grid,
+      .reserve-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-copy-panel,
+      .blueprint-frame,
+      .calc-controls-card,
+      .calc-output-card,
+      .reserve-card {
+        padding: 16px;
+      }
+
+      .hero-telemetry-grid,
+      .blueprint-footer,
+      .autonomy-metrics,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a href="#top" class="wordmark-link">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3" width="22" height="22" rx="3"/>
+            <line x1="10" y1="3" x2="10" y2="25"/>
+            <line x1="18" y1="3" x2="18" y2="25"/>
+            <line x1="3" y1="14" x2="25" y2="14"/>
+          </svg>
+          <span class="wordmark-text">HELIO GRID</span>
+          <span class="wordmark-code">HC-14.4</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <div class="nav-links" id="primary-nav-links">
+          <a href="#architecture" class="nav-link">Architecture</a>
+          <a href="#autonomy-calc" class="nav-link">Autonomy Calc</a>
+          <a href="#specifications" class="nav-link">Specifications</a>
+          <a href="#reserve" class="nav-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span>Reserve Unit</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Architectural Hardware Blueprint -->
+    <section class="hero-section" id="architecture">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy-panel">
+            <div>
+              <p class="model-tag">SERIES 01 · RESIDENTIAL LFP MICROGRID</p>
+              <h1 class="hero-title">Whole-Home Microgrid Storage. Engineered for Multi-Day Outages.</h1>
+              <p class="hero-lead">
+                Helio Core pairs a 14.4 kWh lithium iron phosphate battery bank with an integrated 11.4 kW hybrid inverter inside a 162 mm anodized aluminum enclosure.
+              </p>
+              <div class="hero-actions">
+                <a href="#reserve" class="cta-configure">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <line x1="8" y1="10" x2="16" y2="10"/>
+                    <line x1="8" y1="14" x2="13" y2="14"/>
+                  </svg>
+                  <span>Configure &amp; Reserve</span>
+                </a>
+                <a href="#autonomy-calc" class="btn-secondary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <polyline points="3 17 9 11 13 15 21 7"/>
+                    <polyline points="16 7 21 7 21 12"/>
+                  </svg>
+                  <span>Model Home Autonomy</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-telemetry-grid" aria-label="Core rated performance">
+              <div class="telemetry-cell">
+                <span class="telemetry-val">14.4 kWh</span>
+                <span class="telemetry-lbl">Usable LFP per module</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-val">11.4 kW</span>
+                <span class="telemetry-lbl">Continuous AC output</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-val">12 ms</span>
+                <span class="telemetry-lbl">Grid-island transfer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="blueprint-frame">
+            <div class="blueprint-header">
+              <div class="blueprint-title-group">
+                <span class="blueprint-code">DWG // HC-144-REV4</span>
+                <h2 class="blueprint-name">Helio Core Wall Module — Architectural Elevation</h2>
+              </div>
+              <div class="elevation-switch" role="group" aria-label="Hardware blueprint elevation">
+                <button type="button" class="elev-btn" data-elev="front" aria-pressed="true">Front Elevation</button>
+                <button type="button" class="elev-btn" data-elev="side" aria-pressed="false">Side Section</button>
+              </div>
+            </div>
+
+            <div class="blueprint-canvas">
+              <!-- Front Elevation Blueprint -->
+              <svg id="svg-elev-front" viewBox="0 0 600 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front architectural elevation of Helio Core 14.4 kWh battery wall unit showing 640 mm width and 1180 mm height">
+                <!-- Technical Grid Axes -->
+                <line x1="36" y1="32" x2="564" y2="32" stroke="#343A43" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="36" y1="328" x2="564" y2="328" stroke="#343A43" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="160" y1="16" x2="160" y2="344" stroke="#343A43" stroke-width="1"/>
+                <line x1="440" y1="16" x2="440" y2="344" stroke="#343A43" stroke-width="1"/>
+
+                <!-- Width Dimension Line -->
+                <line x1="184" y1="28" x2="416" y2="28" stroke="#F59E0B" stroke-width="1.25"/>
+                <line x1="184" y1="22" x2="184" y2="36" stroke="#F59E0B" stroke-width="1.25"/>
+                <line x1="416" y1="22" x2="416" y2="36" stroke="#F59E0B" stroke-width="1.25"/>
+                <rect x="256" y="16" width="88" height="20" fill="#21252B"/>
+                <text x="300" y="30" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">640 mm</text>
+
+                <!-- Height Dimension Line -->
+                <line x1="146" y1="54" x2="146" y2="306" stroke="#F59E0B" stroke-width="1.25"/>
+                <line x1="140" y1="54" x2="154" y2="54" stroke="#F59E0B" stroke-width="1.25"/>
+                <line x1="140" y1="306" x2="154" y2="306" stroke="#F59E0B" stroke-width="1.25"/>
+                <rect x="82" y="168" width="60" height="22" fill="#21252B"/>
+                <text x="112" y="183" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">1180 mm</text>
+
+                <!-- Main Chassis Outer Frame -->
+                <rect x="184" y="54" width="232" height="252" rx="4" fill="#16191D" stroke="#F2F0EB" stroke-width="1.75"/>
+                <!-- Chamfered Inner Aluminum Faceplate -->
+                <rect x="196" y="66" width="208" height="228" rx="2" fill="#21252B" stroke="#7A8290" stroke-width="1"/>
+                <!-- Upper Inverter Thermal Louvers -->
+                <line x1="212" y1="84" x2="388" y2="84" stroke="#7A8290" stroke-width="1.5"/>
+                <line x1="212" y1="92" x2="388" y2="92" stroke="#7A8290" stroke-width="1.5"/>
+                <line x1="212" y1="100" x2="388" y2="100" stroke="#7A8290" stroke-width="1.5"/>
+                <line x1="212" y1="108" x2="388" y2="108" stroke="#7A8290" stroke-width="1.5"/>
+
+                <!-- Inverter Bay Divider & Status Telemetry Bar -->
+                <rect x="212" y="126" width="176" height="36" rx="2" fill="#16191D" stroke="#525A66" stroke-width="1"/>
+                <rect x="224" y="138" width="84" height="12" rx="1" fill="#F59E0B"/>
+                <text x="376" y="148" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">SOC 94%</text>
+
+                <!-- 4 Modular LFP Cell Sub-packs -->
+                <rect x="212" y="176" width="82" height="48" rx="2" fill="#16191D" stroke="#7A8290" stroke-width="1.25"/>
+                <rect x="306" y="176" width="82" height="48" rx="2" fill="#16191D" stroke="#7A8290" stroke-width="1.25"/>
+                <rect x="212" y="232" width="82" height="48" rx="2" fill="#16191D" stroke="#7A8290" stroke-width="1.25"/>
+                <rect x="306" y="232" width="82" height="48" rx="2" fill="#16191D" stroke="#7A8290" stroke-width="1.25"/>
+                <text x="253" y="204" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">PACK A · 3.6</text>
+                <text x="347" y="204" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">PACK B · 3.6</text>
+                <text x="253" y="260" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">PACK C · 3.6</text>
+                <text x="347" y="260" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">PACK D · 3.6</text>
+
+                <!-- Leader Callouts Right Side -->
+                <polyline points="388,96 456,96" stroke="#B8BEC8" stroke-width="1"/>
+                <circle cx="388" cy="96" r="3" fill="#F59E0B"/>
+                <text x="464" y="99" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11">11.4 kW Hybrid Inverter</text>
+
+                <polyline points="388,144 456,144" stroke="#B8BEC8" stroke-width="1"/>
+                <circle cx="388" cy="144" r="3" fill="#F59E0B"/>
+                <text x="464" y="147" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11">12 ms Transfer Bus</text>
+
+                <polyline points="388,200 456,200" stroke="#B8BEC8" stroke-width="1"/>
+                <circle cx="388" cy="200" r="3" fill="#F59E0B"/>
+                <text x="464" y="203" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11">LFP Blade Modules (4×)</text>
+
+                <!-- Bottom Conduit Knockouts -->
+                <rect x="236" y="306" width="18" height="10" fill="#7A8290"/>
+                <rect x="291" y="306" width="18" height="10" fill="#7A8290"/>
+                <rect x="346" y="306" width="18" height="10" fill="#7A8290"/>
+                <text x="464" y="314" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="11">Bottom Conduit Entry</text>
+                <line x1="364" y1="311" x2="456" y2="311" stroke="#B8BEC8" stroke-width="1"/>
+              </svg>
+
+              <!-- Side Section Blueprint (toggled) -->
+              <svg id="svg-elev-side" viewBox="0 0 600 360" fill="none" xmlns="http://www.w3.org/2000/svg" hidden role="img" aria-label="Side section architectural elevation of Helio Core showing 162 mm wall profile and anodized heat-sink channel">
+                <!-- Structural Wall Line -->
+                <rect x="148" y="36" width="24" height="288" fill="#16191D" stroke="#525A66" stroke-width="1"/>
+                <line x1="148" y1="60" x2="172" y2="84" stroke="#343A43" stroke-width="1"/>
+                <line x1="148" y1="100" x2="172" y2="124" stroke="#343A43" stroke-width="1"/>
+                <line x1="148" y1="140" x2="172" y2="164" stroke="#343A43" stroke-width="1"/>
+                <line x1="148" y1="180" x2="172" y2="204" stroke="#343A43" stroke-width="1"/>
+                <line x1="148" y1="220" x2="172" y2="244" stroke="#343A43" stroke-width="1"/>
+                <line x1="148" y1="260" x2="172" y2="284" stroke="#343A43" stroke-width="1"/>
+                <text x="136" y="180" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">STRUCTURAL WALL</text>
+
+                <!-- French Cleat Mounting Rail -->
+                <rect x="172" y="72" width="12" height="216" fill="#525A66"/>
+                <!-- Main Side Chassis (162 mm scaled) -->
+                <rect x="184" y="54" width="84" height="252" rx="3" fill="#16191D" stroke="#F2F0EB" stroke-width="1.75"/>
+                <!-- Rear Thermal Chimney -->
+                <rect x="184" y="66" width="18" height="228" fill="#2A3039" stroke="#7A8290" stroke-width="1"/>
+                <!-- DC Isolator Switch Handle -->
+                <rect x="268" y="128" width="14" height="34" rx="2" fill="#F59E0B"/>
+
+                <!-- Depth Dimension -->
+                <line x1="172" y1="30" x2="268" y2="30" stroke="#F59E0B" stroke-width="1.25"/>
+                <line x1="172" y1="24" x2="172" y2="38" stroke="#F59E0B" stroke-width="1.25"/>
+                <line x1="268" y1="24" x2="268" y2="38" stroke="#F59E0B" stroke-width="1.25"/>
+                <text x="220" y="22" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">162 mm</text>
+
+                <!-- Callout Leaders -->
+                <line x1="193" y1="90" x2="340" y2="90" stroke="#B8BEC8" stroke-width="1"/>
+                <circle cx="193" cy="90" r="3" fill="#F59E0B"/>
+                <text x="348" y="94" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11">Passive Convection Channel</text>
+
+                <line x1="282" y1="145" x2="340" y2="145" stroke="#B8BEC8" stroke-width="1"/>
+                <circle cx="282" cy="145" r="3" fill="#F59E0B"/>
+                <text x="348" y="149" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11">Lockable Rapid-Shutdown Switch</text>
+
+                <line x1="226" y1="236" x2="340" y2="236" stroke="#B8BEC8" stroke-width="1"/>
+                <circle cx="226" cy="236" r="3" fill="#F59E0B"/>
+                <text x="348" y="240" fill="#F2F0EB" font-family="JetBrains Mono, monospace" font-size="11">IP66 Die-Cast Aluminum Shell</text>
+              </svg>
+            </div>
+
+            <div class="blueprint-footer">
+              <div class="bp-callout">
+                <span class="bp-callout-k">ENCLOSURE PROFILE</span>
+                <span class="bp-callout-v">640 × 1180 × 162 mm</span>
+              </div>
+              <div class="bp-callout">
+                <span class="bp-callout-k">CELL CHEMISTRY</span>
+                <span class="bp-callout-v">Prismatic LiFePO4 (6,000 cyc)</span>
+              </div>
+              <div class="bp-callout">
+                <span class="bp-callout-k">INGRESS RATING</span>
+                <span class="bp-callout-v">IP66 Indoor / Outdoor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Load-Autonomy Calculator -->
+    <section class="calc-section" id="autonomy-calc">
+      <div class="container">
+        <div class="section-intro">
+          <div>
+            <p class="model-tag">LOAD-AUTONOMY SIMULATOR</p>
+            <h2 class="section-heading">Model Your 24-Hour Off-Grid Balance</h2>
+          </div>
+          <p class="section-sub">
+            Adjust rooftop solar capacity, Helio Core module count, and critical daily load to evaluate backup duration and overnight battery reserve.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="calc-controls-card" id="autonomy-form" onsubmit="return false;">
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="solar-kwp" class="control-label">Solar Array Size (kWp)</label>
+                <span class="control-readout" id="solar-kwp-out">8.0 kWp</span>
+              </div>
+              <input type="range" id="solar-kwp" name="solar-kwp" min="4" max="16" step="0.5" value="8">
+              <div class="range-bounds">
+                <span>4.0 kWp</span>
+                <span>10.0 kWp</span>
+                <span>16.0 kWp</span>
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label for="battery-modules" class="control-label">Helio Core Modules (14.4 kWh each)</label>
+              <select id="battery-modules" name="battery-modules" class="select-input">
+                <option value="1">1 Module — 14.4 kWh / 11.4 kW</option>
+                <option value="2" selected>2 Modules — 28.8 kWh / 22.8 kW</option>
+                <option value="3">3 Modules — 43.2 kWh / 34.2 kW</option>
+              </select>
+            </div>
+
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="daily-load" class="control-label">Daily Critical Load (kWh / 24h)</label>
+                <span class="control-readout" id="daily-load-out">24 kWh</span>
+              </div>
+              <input type="range" id="daily-load" name="daily-load" min="12" max="48" step="1" value="24">
+              <div class="range-bounds">
+                <span>12 kWh</span>
+                <span>30 kWh</span>
+                <span>48 kWh</span>
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label for="season-profile" class="control-label">Seasonal Solar Irradiance Profile</label>
+              <select id="season-profile" name="season-profile" class="select-input">
+                <option value="5.2">Summer Clear (5.2 kWh/kWp/day)</option>
+                <option value="3.6" selected>Equinox Mixed (3.6 kWh/kWp/day)</option>
+                <option value="1.9">Winter Low-Sun (1.9 kWh/kWp/day)</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="calc-output-card">
+            <div class="autonomy-metrics">
+              <div class="metric-card metric-card--highlight">
+                <span class="metric-label">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="2" y="7" width="18" height="10" rx="2"/>
+                    <line x1="22" y1="10" x2="22" y2="14"/>
+                  </svg>
+                  <span>Autonomy Duration</span>
+                </span>
+                <span class="metric-value" id="out-autonomy">72.0 hrs</span>
+                <span class="metric-note" id="out-autonomy-sub">3.0 days off-grid margin</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <line x1="12" y1="2" x2="12" y2="5"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                    <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/>
+                    <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+                  </svg>
+                  <span>Solar Replenishment</span>
+                </span>
+                <span class="metric-value" id="out-recharge">120%</span>
+                <span class="metric-note" id="out-solar-kwh">28.8 kWh daily PV yield</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                  </svg>
+                  <span>06:00 Dawn Reserve</span>
+                </span>
+                <span class="metric-value" id="out-dawn-soc">68%</span>
+                <span class="metric-note" id="out-dawn-kwh">19.6 kWh before sunrise</span>
+              </div>
+            </div>
+
+            <div class="curve-panel">
+              <div class="curve-header">
+                <h3 class="curve-title">24-Hour Charge &amp; Discharge Curve (00:00 – 24:00)</h3>
+                <div class="curve-legend">
+                  <span class="legend-item">
+                    <svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#F59E0B" stroke-width="2.5"/></svg>
+                    <span>Battery SOC (kWh)</span>
+                  </span>
+                  <span class="legend-item">
+                    <svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#F2F0EB" stroke-width="2" stroke-dasharray="4 3"/></svg>
+                    <span>PV Output (kW)</span>
+                  </span>
+                  <span class="legend-item">
+                    <svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="#B8BEC8" stroke-width="1.5" stroke-dasharray="2 2"/></svg>
+                    <span>Home Load (kW)</span>
+                  </span>
+                </div>
+              </div>
+
+              <svg class="curve-svg" id="autonomy-svg" viewBox="0 0 680 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24-hour battery state of charge, solar generation, and household load chart">
+                <!-- Horizontal Grid Lines -->
+                <line x1="48" y1="24" x2="656" y2="24" stroke="#343A43" stroke-width="1"/>
+                <line x1="48" y1="68" x2="656" y2="68" stroke="#343A43" stroke-width="1"/>
+                <line x1="48" y1="112" x2="656" y2="112" stroke="#343A43" stroke-width="1"/>
+                <line x1="48" y1="156" x2="656" y2="156" stroke="#343A43" stroke-width="1"/>
+                <line x1="48" y1="200" x2="656" y2="200" stroke="#525A66" stroke-width="1.25"/>
+
+                <!-- Y-Axis Labels -->
+                <text x="40" y="28" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end" id="y-max">28.8</text>
+                <text x="40" y="116" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end" id="y-mid">14.4</text>
+                <text x="40" y="204" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">0 kWh</text>
+
+                <!-- X-Axis Hour Labels -->
+                <text x="48" y="222" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="start">00:00</text>
+                <text x="200" y="222" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">06:00</text>
+                <text x="352" y="222" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">12:00</text>
+                <text x="504" y="222" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">18:00</text>
+                <text x="656" y="222" fill="#B8BEC8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">24:00</text>
+
+                <!-- Dynamic Paths -->
+                <path id="path-soc-area" d="" fill="#F59E0B" fill-opacity="0.14"/>
+                <path id="path-load" d="" stroke="#B8BEC8" stroke-width="1.5" stroke-dasharray="2 3" fill="none"/>
+                <path id="path-pv" d="" stroke="#F2F0EB" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+                <path id="path-soc" d="" stroke="#F59E0B" stroke-width="2.75" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matte-Carbon Engineering Specifications -->
+    <section class="spec-band" id="specifications">
+      <div class="container">
+        <div class="section-intro">
+          <div>
+            <p class="model-tag">ENGINEERING SPECIFICATIONS</p>
+            <h2 class="section-heading">Built to Utility &amp; Architectural Standards</h2>
+          </div>
+          <p class="section-sub">
+            Certified for grid-tied export and whole-home islanded backup with zero external ATS cabinet required up to 200 A service.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card">
+            <h3 class="spec-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.75" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Power Electronics &amp; Inverter</span>
+            </h3>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Continuous AC Output</th><td>11.4 kW (47.5 A @ 240 V)</td></tr>
+                <tr><th>Peak Surge (10 sec)</th><td>18.2 kW LRA Motor Start</td></tr>
+                <tr><th>Grid Islanding Transfer</th><td>12 ms Automatic</td></tr>
+                <tr><th>PV MPPT Inputs</th><td>3 Independent Strings (600 V DC)</td></tr>
+                <tr><th>Round-Trip Efficiency</th><td>93.4% DC-to-AC</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="spec-card">
+            <h3 class="spec-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2"/>
+                <line x1="7" y1="10" x2="7" y2="14"/>
+                <line x1="12" y1="10" x2="12" y2="14"/>
+                <line x1="17" y1="10" x2="17" y2="14"/>
+              </svg>
+              <span>Battery Architecture &amp; Enclosure</span>
+            </h3>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Usable Capacity</th><td>14.4 kWh per module (up to 43.2 kWh)</td></tr>
+                <tr><th>Cell Chemistry</th><td>Cobalt-Free Prismatic LiFePO4</td></tr>
+                <tr><th>Cycle Life Warranty</th><td>10 Years / 6,000 Cycles (80% SOH)</td></tr>
+                <tr><th>Operating Temperature</th><td>-20 °C to +50 °C (Active Heating)</td></tr>
+                <tr><th>Dimensions &amp; Mass</th><td>640 × 1180 × 162 mm · 118 kg</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unit Reservation Configurator -->
+    <section class="reserve-section" id="reserve">
+      <div class="container">
+        <div class="section-intro">
+          <div>
+            <p class="model-tag">ARCHITECTURAL HARDWARE ALLOCATION</p>
+            <h2 class="section-heading">Configure System Pricing &amp; Site Assessment</h2>
+          </div>
+          <p class="section-sub">
+            Transparent hardware pricing before tax incentives. Request a site engineering review with zero upfront charge.
+          </p>
+        </div>
+
+        <div class="reserve-grid">
+          <div class="reserve-card">
+            <h3 class="reserve-heading">System Hardware Schedule</h3>
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th>Usable Energy</th>
+                  <th>Hardware MSRP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1× Helio Core Module</td>
+                  <td>14.4 kWh / 11.4 kW</td>
+                  <td>USD 9,800</td>
+                </tr>
+                <tr>
+                  <td>2× Helio Core Stack</td>
+                  <td>28.8 kWh / 22.8 kW</td>
+                  <td>USD 18,400</td>
+                </tr>
+                <tr>
+                  <td>3× Helio Core Stack</td>
+                  <td>43.2 kWh / 34.2 kW</td>
+                  <td>USD 26,900</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="reserve-status" id="reserve-summary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="reserve-summary-text">Selected from simulator: 2× Helio Core Modules (28.8 kWh) — Estimated Hardware Total USD 18,400 before installation.</span>
+            </div>
+          </div>
+
+          <form class="reserve-card" id="reserve-form">
+            <h3 class="reserve-heading">Request Site Engineering Review</h3>
+            <div class="form-row">
+              <div class="control-field">
+                <label for="res-name" class="control-label">Contact Name (Required)</label>
+                <input type="text" id="res-name" name="name" class="text-input" autocomplete="name" required placeholder="Elena Rostova">
+              </div>
+              <div class="control-field">
+                <label for="res-email" class="control-label">Email Address (Required)</label>
+                <input type="email" id="res-email" name="email" class="text-input" autocomplete="email" required placeholder="elena@example.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="control-field">
+                <label for="res-zip" class="control-label">Postal / ZIP Code (Required)</label>
+                <input type="text" id="res-zip" name="postal-code" class="text-input" autocomplete="postal-code" inputmode="numeric" required placeholder="94107">
+              </div>
+              <div class="control-field">
+                <label for="res-modules" class="control-label">Module Count</label>
+                <select id="res-modules" name="modules" class="select-input">
+                  <option value="1">1 Module (14.4 kWh — USD 9,800)</option>
+                  <option value="2" selected>2 Modules (28.8 kWh — USD 18,400)</option>
+                  <option value="3">3 Modules (43.2 kWh — USD 26,900)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="submit-reserve-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M12 5l7 7-7 7"/>
+              </svg>
+              <span>Submit Engineering Request</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>Helio Grid Energy Systems — UL 9540 &amp; UL 1741 SB Certified Residential Microgrid</span>
+        <span class="footer-mono">HC-14.4 // DOC-2026-R4</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const navLinks = document.getElementById('primary-nav-links');
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      // Elevation Switcher
+      const elevBtns = Array.from(document.querySelectorAll('.elev-btn'));
+      const svgFront = document.getElementById('svg-elev-front');
+      const svgSide = document.getElementById('svg-elev-side');
+      elevBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isFront = btn.dataset.elev === 'front';
+          elevBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          svgFront.hidden = !isFront;
+          svgSide.hidden = isFront;
+        });
+      });
+
+      // Autonomy Calculator & 24-Hour Curve Simulator
+      const solarSlider = document.getElementById('solar-kwp');
+      const modulesSelect = document.getElementById('battery-modules');
+      const loadSlider = document.getElementById('daily-load');
+      const seasonSelect = document.getElementById('season-profile');
+      const resModulesSelect = document.getElementById('res-modules');
+
+      const solarOut = document.getElementById('solar-kwp-out');
+      const loadOut = document.getElementById('daily-load-out');
+      const outAutonomy = document.getElementById('out-autonomy');
+      const outAutonomySub = document.getElementById('out-autonomy-sub');
+      const outRecharge = document.getElementById('out-recharge');
+      const outSolarKwh = document.getElementById('out-solar-kwh');
+      const outDawnSoc = document.getElementById('out-dawn-soc');
+      const outDawnKwh = document.getElementById('out-dawn-kwh');
+      const reserveSummaryText = document.getElementById('reserve-summary-text');
+
+      const yMaxLabel = document.getElementById('y-max');
+      const yMidLabel = document.getElementById('y-mid');
+      const pathSoc = document.getElementById('path-soc');
+      const pathSocArea = document.getElementById('path-soc-area');
+      const pathPv = document.getElementById('path-pv');
+      const pathLoad = document.getElementById('path-load');
+
+      const MODULE_PRICES = {
+        1: { kwh: 14.4, kw: 11.4, price: 'USD 9,800' },
+        2: { kwh: 28.8, kw: 22.8, price: 'USD 18,400' },
+        3: { kwh: 43.2, kw: 34.2, price: 'USD 26,900' },
+      };
+
+      function updateSimulation() {
+        const kwp = parseFloat(solarSlider.value);
+        const modCount = parseInt(modulesSelect.value, 10);
+        const dailyLoad = parseFloat(loadSlider.value);
+        const yieldFactor = parseFloat(seasonSelect.value);
+
+        const capKwh = modCount * 14.4;
+        const dailyPvKwh = kwp * yieldFactor;
+        const rechargePct = Math.round((dailyPvKwh / dailyLoad) * 100);
+
+        solarOut.textContent = `${kwp.toFixed(1)} kWp`;
+        loadOut.textContent = `${dailyLoad.toFixed(0)} kWh`;
+
+        // Sync reserve module selector
+        resModulesSelect.value = String(modCount);
+        const spec = MODULE_PRICES[modCount];
+        reserveSummaryText.textContent = `Selected from simulator: ${modCount}× Helio Core Module${modCount > 1 ? 's' : ''} (${spec.kwh.toFixed(1)} kWh) — Estimated Hardware Total ${spec.price} before installation.`;
+
+        // Hourly 24h profile (0..24)
+        const pvShape = [0, 0, 0, 0, 0, 0.02, 0.08, 0.22, 0.45, 0.68, 0.86, 0.96, 1.0, 0.94, 0.82, 0.62, 0.38, 0.16, 0.04, 0, 0, 0, 0, 0, 0];
+        const pvSum = pvShape.reduce((a, b) => a + b, 0);
+        const loadShape = [0.65, 0.58, 0.55, 0.52, 0.55, 0.68, 0.88, 1.05, 1.0, 0.9, 0.85, 0.85, 0.9, 0.88, 0.92, 1.02, 1.25, 1.48, 1.62, 1.55, 1.38, 1.15, 0.92, 0.75, 0.65];
+        const loadSum = loadShape.slice(0, 24).reduce((a, b) => a + b, 0);
+
+        let soc = capKwh * 0.72; // Start midnight at 72% SOC
+        const socSeries = [];
+        const pvSeries = [];
+        const loadSeries = [];
+
+        for (let h = 0; h <= 24; h++) {
+          const pvKw = (pvShape[h] / pvSum) * dailyPvKwh;
+          const ldKw = (loadShape[h] / loadSum) * dailyLoad;
+          pvSeries.push(pvKw);
+          loadSeries.push(ldKw);
+          socSeries.push(soc);
+          if (h < 24) {
+            soc = Math.max(0, Math.min(capKwh, soc + pvKw * 0.95 - ldKw));
+          }
+        }
+
+        const dawnKwh = socSeries[6];
+        const dawnPct = Math.round((dawnKwh / capKwh) * 100);
+        outDawnSoc.textContent = `${dawnPct}%`;
+        outDawnKwh.textContent = `${dawnKwh.toFixed(1)} kWh before sunrise`;
+
+        // Effective autonomy hours considering solar offset
+        const netDailyDraw = Math.max(0.15 * dailyLoad, dailyLoad - dailyPvKwh * 0.85);
+        const autonomyHours = dailyPvKwh >= dailyLoad * 1.05
+          ? (capKwh / (dailyLoad / 24)) * 1.65
+          : (capKwh / netDailyDraw) * 24;
+        const clampedHours = Math.min(240, Math.max(8, autonomyHours));
+        outAutonomy.textContent = `${clampedHours.toFixed(1)} hrs`;
+        outAutonomySub.textContent = `${(clampedHours / 24).toFixed(1)} days off-grid margin`;
+
+        outRecharge.textContent = `${rechargePct}%`;
+        outSolarKwh.textContent = `${dailyPvKwh.toFixed(1)} kWh daily PV yield`;
+
+        // Plot SVG coordinates (x: 48..656, y: 200..24)
+        yMaxLabel.textContent = `${capKwh.toFixed(1)}`;
+        yMidLabel.textContent = `${(capKwh / 2).toFixed(1)}`;
+
+        const xFor = (h) => 48 + (h / 24) * 608;
+        const ySocFor = (v) => 200 - (v / capKwh) * 176;
+        const maxPowerScale = Math.max(6, kwp);
+        const yKwFor = (kw) => 200 - Math.min(1, kw / maxPowerScale) * 168;
+
+        const socPts = socSeries.map((v, h) => `${h === 0 ? 'M' : 'L'}${xFor(h).toFixed(1)} ${ySocFor(v).toFixed(1)}`);
+        pathSoc.setAttribute('d', socPts.join(' '));
+        pathSocArea.setAttribute('d', `${socPts.join(' ')} L656 200 L48 200 Z`);
+
+        const pvPts = pvSeries.map((kw, h) => `${h === 0 ? 'M' : 'L'}${xFor(h).toFixed(1)} ${yKwFor(kw).toFixed(1)}`);
+        pathPv.setAttribute('d', pvPts.join(' '));
+
+        const ldPts = loadSeries.map((kw, h) => `${h === 0 ? 'M' : 'L'}${xFor(h).toFixed(1)} ${yKwFor(kw).toFixed(1)}`);
+        pathLoad.setAttribute('d', ldPts.join(' '));
+      }
+
+      [solarSlider, modulesSelect, loadSlider, seasonSelect].forEach((el) => {
+        el.addEventListener('input', updateSimulation);
+        el.addEventListener('change', updateSimulation);
+      });
+
+      resModulesSelect.addEventListener('change', () => {
+        modulesSelect.value = resModulesSelect.value;
+        updateSimulation();
+      });
+
+      const reserveForm = document.getElementById('reserve-form');
+      const reserveSummaryBox = document.getElementById('reserve-summary');
+      reserveForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.getElementById('res-name').value.trim();
+        const modCount = parseInt(resModulesSelect.value, 10);
+        const spec = MODULE_PRICES[modCount];
+        reserveSummaryBox.setAttribute('data-state', 'confirmed');
+        reserveSummaryText.textContent = `Engineering review logged for ${name}: ${modCount}× Helio Core (${spec.kwh.toFixed(1)} kWh, ${spec.price}). Load-study packet queued; no payment collected.`;
+      });
+
+      updateSimulation();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Build a cross-platform desktop audio mastering app for podcasters with multi-track waveforms, LUFS loudness metering, and mastering chain controls, native to macOS, Windows, and GNOME GTK.

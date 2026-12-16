@@ -1,0 +1,1 @@
+Design a maritime freight dispatch web app for port operators to monitor vessel arrivals, berth allocation timelines, and container manifest clearance.

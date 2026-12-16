@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrailPulse — Android Phone (Pixel 11)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #DFE3DC;
+    font-family: Roboto, "Roboto Flex", system-ui, sans-serif;
+    color: #161B17;
+    font-size: 15px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen {
+    position: relative;
+    width: 412px;
+    max-width: 100%;
+    height: 924px;
+    background: #F6F7F4;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .ms-16 { font-size: 16px; }
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  }
+  /* Android Status Bar */
+  .android-statusbar {
+    position: relative;
+    height: 40px;
+    padding: 8px 20px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F6F7F4;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .android-time {
+    font-size: 14px;
+    font-weight: 500;
+    color: #161B17;
+  }
+  .punch-hole {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #111312;
+  }
+  .android-status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #161B17;
+  }
+  /* M3 TopAppBar */
+  .m3-topappbar {
+    height: 64px;
+    padding: 0 8px 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #F6F7F4;
+    flex-shrink: 0;
+  }
+  .topappbar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .m3-icon-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #161B17;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .m3-icon-btn:focus-visible, button:focus-visible {
+    outline: 2px solid #165A38;
+    outline-offset: 2px;
+  }
+  .m3-title-large {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.27;
+    color: #161B17;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topappbar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .offline-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #D7EAD9;
+    color: #0B3820;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  /* Scroll Content */
+  .scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 16px 96px 16px;
+  }
+  .scroll-content::-webkit-scrollbar { display: none; }
+  /* M3 Map Surface Card */
+  .m3-map-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 16px;
+    border: 1px solid #CFD6CE;
+    margin-bottom: 12px;
+  }
+  .card-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .m3-title-med {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #161B17;
+  }
+  .m3-supporting {
+    font-size: 13px;
+    color: #4A544C;
+  }
+  .topo-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #EDF0E9;
+    border: 1px solid #DCE2DA;
+  }
+  .topo-svg { display: block; width: 100%; height: auto; }
+  .topo-pin { cursor: pointer; }
+  .wp-banner {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #EEF1EC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .wp-banner-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #161B17;
+  }
+  .wp-banner-sub {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: #4A544C;
+  }
+  .wp-banner-elev {
+    font-size: 15px;
+    font-weight: 700;
+    color: #165A38;
+  }
+  /* Filter Chips Row (48dp touch wrappers around 32dp chips) */
+  .chips-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  .chips-row::-webkit-scrollbar { display: none; }
+  .chip-hit {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .chip-pill {
+    height: 32px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid #C2C9C1;
+    background: #F6F7F4;
+    color: #4A544C;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-hit.selected .chip-pill {
+    background: #D7EAD9;
+    border-color: #D7EAD9;
+    color: #0B3820;
+  }
+  .chip-pill .material-symbols-outlined {
+    font-size: 18px;
+  }
+  /* Elevation Card */
+  .m3-elev-card {
+    background: #EEF1EC;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  /* M3 Expressive Segmented List */
+  .section-heading {
+    margin: 0 0 8px 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4A544C;
+  }
+  .seg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+  .seg-item {
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 16px;
+    border: none;
+    background: #FFFFFF;
+    color: #161B17;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .seg-item:first-child {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+  .seg-item:last-child {
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+  .seg-item.active {
+    background: #D7EAD9;
+    border-radius: 16px;
+  }
+  .seg-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .seg-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #EEF1EC;
+    color: #165A38;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .seg-item.active .seg-avatar {
+    background: #165A38;
+    color: #FFFFFF;
+  }
+  .seg-headline {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #161B17;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .seg-sub {
+    display: block;
+    font-size: 14px;
+    color: #4A544C;
+  }
+  .seg-trailing {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #EEF1EC;
+    color: #2B3B30;
+    flex-shrink: 0;
+  }
+  .seg-item.active .seg-trailing {
+    background: #FFFFFF;
+    color: #0B3820;
+  }
+  /* Single 56px M3 FAB */
+  .m3-fab {
+    position: absolute;
+    right: 16px;
+    bottom: 104px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    border: none;
+    background: #165A38;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(22, 27, 23, 0.22);
+    cursor: pointer;
+    z-index: 25;
+  }
+  /* M3 Expressive Short Navigation Bar (64px) + Gesture Handle (24px) */
+  .m3-bottom-chrome {
+    position: relative;
+    background: #E8EDE6;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .m3-short-navbar {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+  .nav-dest {
+    flex: 1;
+    min-width: 48px;
+    min-height: 56px;
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    color: #4A544C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .nav-indicator {
+    width: 56px;
+    height: 32px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-dest.active .nav-indicator {
+    background: #D7EAD9;
+    color: #0B3820;
+  }
+  .nav-dest.active {
+    color: #0B3820;
+    font-weight: 700;
+  }
+  .gesture-area {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gesture-handle {
+    width: 108px;
+    height: 4px;
+    border-radius: 999px;
+    background: #161B17;
+    opacity: 0.72;
+  }
+  /* Snackbar */
+  .snackbar {
+    position: absolute;
+    left: 16px;
+    right: 84px;
+    bottom: 104px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    background: #2B312C;
+    color: #F6F7F4;
+    font-size: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 35;
+  }
+  .snackbar.show { display: flex; }
+  .snackbar-btn {
+    border: none;
+    background: transparent;
+    color: #A7DFB2;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 48px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="screen" data-platform="android" data-device="Pixel 11">
+  <!-- Android Status Bar -->
+  <header class="android-statusbar" aria-label="Android status bar">
+    <span class="android-time">9:41</span>
+    <div class="punch-hole" aria-hidden="true"></div>
+    <div class="android-status-icons" aria-hidden="true">
+      <span>5G</span>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <path d="M8 10.5l6.5-7.5C12.8 1.6 10.5 1 8 1S3.2 1.6 1.5 3L8 10.5z"/>
+      </svg>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+        <rect x="4" y="1" width="6" height="1.5" rx="0.5"/>
+        <rect x="2.5" y="2.5" width="9" height="10.5" rx="1.5"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- M3 TopAppBar -->
+  <div class="m3-topappbar">
+    <div class="topappbar-left">
+      <button type="button" class="m3-icon-btn" aria-label="Navigate back" title="Back">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="m3-title-large">Aletsch Ridge</h1>
+    </div>
+    <div class="topappbar-right">
+      <span class="offline-chip" aria-label="Offline Ready 42 megabytes">
+        <span class="material-symbols-outlined ms-16" aria-hidden="true">download_done</span>
+        <span>Offline · 42 MB</span>
+      </span>
+      <button type="button" class="m3-icon-btn" aria-label="More route options" title="More options">
+        <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scrollable Content -->
+  <main class="scroll-content">
+    <section class="m3-map-card" id="secMap" aria-label="Offline topographic map">
+      <div class="card-row-head">
+        <h2 class="m3-title-med">Aletsch Ridge Loop · 18.4 km</h2>
+        <span class="m3-supporting">+1,140 m</span>
+      </div>
+      <div class="topo-wrap">
+        <svg class="topo-svg" viewBox="0 0 348 210" role="img" aria-label="Multi-contour topographic map">
+          <rect width="348" height="210" fill="#EDF0E9"/>
+          <g stroke="#D9DFD4" stroke-width="0.8">
+            <line x1="70" y1="0" x2="70" y2="210"/>
+            <line x1="174" y1="0" x2="174" y2="210"/>
+            <line x1="278" y1="0" x2="278" y2="210"/>
+            <line x1="0" y1="52" x2="348" y2="52"/>
+            <line x1="0" y1="105" x2="348" y2="105"/>
+            <line x1="0" y1="158" x2="348" y2="158"/>
+          </g>
+          <path d="M0 148 C65 135, 125 168, 200 155 C260 144, 305 172, 348 166 L348 210 L0 210 Z" fill="#DDE7DA" opacity="0.65"/>
+          <g fill="none" stroke="#9AA898" stroke-width="1">
+            <path d="M-10 182 C68 162, 130 196, 200 176 C262 158, 308 188, 358 176"/>
+            <path d="M-10 156 C62 134, 126 164, 198 144 C256 128, 300 152, 358 138"/>
+            <path d="M12 128 C74 102, 132 128, 198 106 C248 90, 294 114, 352 104"/>
+          </g>
+          <g fill="none" stroke="#6E8271" stroke-width="1.4">
+            <path d="M100 80 C138 48, 194 40, 250 50 C292 58, 314 84, 298 104 C278 130, 214 124, 158 118 C114 112, 84 98, 100 80 Z"/>
+            <path d="M154 64 C182 42, 236 42, 264 62 C284 76, 272 98, 236 100 C192 102, 138 82, 154 64 Z"/>
+          </g>
+          <g font-size="10" font-weight="500" fill="#4A544C">
+            <rect x="24" y="142" width="36" height="14" rx="4" fill="#EDF0E9"/>
+            <text x="27" y="152">2100m</text>
+            <rect x="74" y="96" width="36" height="14" rx="4" fill="#EDF0E9"/>
+            <text x="77" y="106">2350m</text>
+            <rect x="136" y="48" width="36" height="14" rx="4" fill="#EDF0E9"/>
+            <text x="139" y="58">2600m</text>
+            <rect x="206" y="38" width="36" height="14" rx="4" fill="#EDF0E9"/>
+            <text x="209" y="48">2840m</text>
+          </g>
+          <path d="M54 174 C76 144, 100 130, 118 118 C142 102, 160 98, 174 82 C188 64, 212 62, 230 68 C258 78, 274 106, 256 138 C238 166, 178 176, 122 180 C90 182, 66 180, 54 174 Z"
+                fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <path d="M54 174 C76 144, 100 130, 118 118 C142 102, 160 98, 174 82 C188 64, 212 62, 230 68 C258 78, 274 106, 256 138 C238 166, 178 176, 122 180 C90 182, 66 180, 54 174 Z"
+                fill="none" stroke="#1D6A43" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+          <g class="topo-pin" data-wp="0" tabindex="0" role="button" aria-label="Trailhead Parking">
+            <circle cx="54" cy="174" r="14" fill="transparent"/>
+            <circle cx="54" cy="174" r="9" fill="#165A38" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="54" y="177.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+          </g>
+          <g class="topo-pin" data-wp="1" tabindex="0" role="button" aria-label="Larch Timberline">
+            <circle cx="118" cy="118" r="14" fill="transparent"/>
+            <circle cx="118" cy="118" r="9" fill="#165A38" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="118" y="121.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+          </g>
+          <g class="topo-pin" data-wp="2" tabindex="0" role="button" aria-label="Moraine Saddle">
+            <circle cx="174" cy="82" r="14" fill="transparent"/>
+            <circle cx="174" cy="82" r="9" fill="#165A38" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="174" y="85.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+          </g>
+          <g class="topo-pin" data-wp="3" tabindex="0" role="button" aria-label="Summit Cairn">
+            <circle cx="230" cy="68" r="14" fill="transparent"/>
+            <circle cx="230" cy="68" r="14" fill="#9A5B13" opacity="0.22"/>
+            <circle cx="230" cy="68" r="10" fill="#9A5B13" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="230" y="71.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+          </g>
+        </svg>
+      </div>
+      <div class="wp-banner" aria-live="polite">
+        <div>
+          <p class="wp-banner-title" id="wpBannerTitle">4 · Summit Cairn</p>
+          <p class="wp-banner-sub" id="wpBannerSub">11.6 km · Exposed ridge · Next target</p>
+        </div>
+        <span class="wp-banner-elev" id="wpBannerElev">2,840 m</span>
+      </div>
+    </section>
+
+    <!-- M3 Filter Chips -->
+    <div class="chips-row" role="group" aria-label="Filter waypoints">
+      <button type="button" class="chip-hit selected" data-chip="all">
+        <span class="chip-pill">
+          <span class="material-symbols-outlined filled" aria-hidden="true">check</span>
+          <span>All (4)</span>
+        </span>
+      </button>
+      <button type="button" class="chip-hit" data-chip="logged">
+        <span class="chip-pill">
+          <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+          <span>Logged</span>
+        </span>
+      </button>
+      <button type="button" class="chip-hit" data-chip="water">
+        <span class="chip-pill">
+          <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
+          <span>Water</span>
+        </span>
+      </button>
+      <button type="button" class="chip-hit" data-chip="summit">
+        <span class="chip-pill">
+          <span class="material-symbols-outlined" aria-hidden="true">landscape</span>
+          <span>Peaks</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Elevation Profile Card -->
+    <section class="m3-elev-card" id="secElev" aria-label="Elevation profile">
+      <div class="card-row-head">
+        <h2 class="m3-title-med">Elevation Profile</h2>
+        <span class="m3-supporting" id="m3ElevTag">Peak 2,840 m · +14% max</span>
+      </div>
+      <svg width="100%" viewBox="0 0 348 112" role="img" aria-label="Elevation curve from 2110m to 2840m">
+        <defs>
+          <linearGradient id="m3ElevGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1D6A43" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#1D6A43" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#CFD6CE" stroke-width="1" stroke-dasharray="3 3">
+          <line x1="38" y1="18" x2="340" y2="18"/>
+          <line x1="38" y1="52" x2="340" y2="52"/>
+          <line x1="38" y1="86" x2="340" y2="86"/>
+        </g>
+        <g font-size="10" fill="#4A544C" font-weight="500">
+          <text x="0" y="22">2840m</text>
+          <text x="0" y="56">2475m</text>
+          <text x="0" y="90">2110m</text>
+          <text x="38" y="106">0 km</text>
+          <text x="176" y="106">9.2 km</text>
+          <text x="310" y="106">18.4 km</text>
+        </g>
+        <path d="M38 86 C72 76, 92 66, 108 62 C136 57, 160 42, 186 38 C206 34, 218 18, 230 18 C252 18, 276 46, 302 66 C320 78, 332 83, 340 86 L340 86 L38 86 Z" fill="url(#m3ElevGrad)"/>
+        <path d="M38 86 C72 76, 92 66, 108 62 C136 57, 160 42, 186 38 C206 34, 218 18, 230 18 C252 18, 276 46, 302 66 C320 78, 332 83, 340 86" fill="none" stroke="#1D6A43" stroke-width="2.5" stroke-linecap="round"/>
+        <line id="m3CursorLine" x1="230" y1="12" x2="230" y2="86" stroke="#9A5B13" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <circle cx="38" cy="86" r="5" fill="#FFFFFF" stroke="#165A38" stroke-width="2.5"/>
+        <circle cx="108" cy="62" r="5" fill="#FFFFFF" stroke="#165A38" stroke-width="2.5"/>
+        <circle cx="186" cy="38" r="5" fill="#FFFFFF" stroke="#165A38" stroke-width="2.5"/>
+        <circle id="m3ActiveDot" cx="230" cy="18" r="6.5" fill="#9A5B13" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+    </section>
+
+    <!-- Expressive Segmented Waypoint Log -->
+    <h2 class="section-heading" id="secLog">Waypoint Log</h2>
+    <div class="seg-list" id="segList">
+      <button type="button" class="seg-item" data-wp="0" data-cat="logged">
+        <span class="seg-left">
+          <span class="seg-avatar">1</span>
+          <span>
+            <span class="seg-headline">Trailhead Parking</span>
+            <span class="seg-sub">0.0 km · 2,110 m · 07:15</span>
+          </span>
+        </span>
+        <span class="seg-trailing">Checked in</span>
+      </button>
+      <button type="button" class="seg-item" data-wp="1" data-cat="logged water">
+        <span class="seg-left">
+          <span class="seg-avatar">2</span>
+          <span>
+            <span class="seg-headline">Larch Timberline</span>
+            <span class="seg-sub">4.2 km · 2,340 m · 08:40</span>
+          </span>
+        </span>
+        <span class="seg-trailing">Water source</span>
+      </button>
+      <button type="button" class="seg-item" data-wp="2" data-cat="logged">
+        <span class="seg-left">
+          <span class="seg-avatar">3</span>
+          <span>
+            <span class="seg-headline">Moraine Saddle</span>
+            <span class="seg-sub">8.9 km · 2,615 m · 10:25</span>
+          </span>
+        </span>
+        <span class="seg-trailing">Wind exposed</span>
+      </button>
+      <button type="button" class="seg-item active" data-wp="3" data-cat="summit">
+        <span class="seg-left">
+          <span class="seg-avatar">4</span>
+          <span>
+            <span class="seg-headline">Summit Cairn</span>
+            <span class="seg-sub">11.6 km · 2,840 m · Next</span>
+          </span>
+        </span>
+        <span class="seg-trailing">Summit</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Single 56dp M3 FAB -->
+  <button type="button" class="m3-fab" id="fabAddWp" aria-label="Log current waypoint" title="Log current waypoint">
+    <span class="material-symbols-outlined" aria-hidden="true">add_location_alt</span>
+  </button>
+
+  <!-- Snackbar -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span>Waypoint logged at 2,720 m</span>
+    <button type="button" class="snackbar-btn" id="undoSnackBtn">Undo</button>
+  </div>
+
+  <!-- 64dp M3 Expressive Short Navigation Bar + Gesture Handle -->
+  <nav class="m3-bottom-chrome" aria-label="Primary navigation">
+    <div class="m3-short-navbar">
+      <button type="button" class="nav-dest active" data-target="secMap">
+        <span class="nav-indicator">
+          <span class="material-symbols-outlined filled" aria-hidden="true">map</span>
+        </span>
+        <span>Map</span>
+      </button>
+      <button type="button" class="nav-dest" data-target="secElev">
+        <span class="nav-indicator">
+          <span class="material-symbols-outlined" aria-hidden="true">show_chart</span>
+        </span>
+        <span>Elevation</span>
+      </button>
+      <button type="button" class="nav-dest" data-target="secLog">
+        <span class="nav-indicator">
+          <span class="material-symbols-outlined" aria-hidden="true">checklist</span>
+        </span>
+        <span>Log</span>
+      </button>
+      <button type="button" class="nav-dest" data-target="secMap">
+        <span class="nav-indicator">
+          <span class="material-symbols-outlined" aria-hidden="true">download_done</span>
+        </span>
+        <span>Offline</span>
+      </button>
+    </div>
+    <div class="gesture-area" aria-hidden="true">
+      <div class="gesture-handle"></div>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function() {
+  const wps = [
+    { name: 'Trailhead Parking', sub: '0.0 km · Logged 07:15 · Checked in', elev: '2,110 m', cx: 38, cy: 86, tag: 'Start 2,110 m · Flat' },
+    { name: 'Larch Timberline', sub: '4.2 km · Logged 08:40 · Water source', elev: '2,340 m', cx: 108, cy: 62, tag: 'Km 4.2 · 2,340 m · +7%' },
+    { name: 'Moraine Saddle', sub: '8.9 km · Logged 10:25 · Wind exposed', elev: '2,615 m', cx: 186, cy: 38, tag: 'Km 8.9 · 2,615 m · +11%' },
+    { name: 'Summit Cairn', sub: '11.6 km · Exposed ridge · Next target', elev: '2,840 m', cx: 230, cy: 18, tag: 'Peak 2,840 m · +14% max' }
+  ];
+  const items = document.querySelectorAll('.seg-item');
+  const pins = document.querySelectorAll('.topo-pin');
+  const titleEl = document.getElementById('wpBannerTitle');
+  const subEl = document.getElementById('wpBannerSub');
+  const elevEl = document.getElementById('wpBannerElev');
+  const tagEl = document.getElementById('m3ElevTag');
+  const cursorLine = document.getElementById('m3CursorLine');
+  const activeDot = document.getElementById('m3ActiveDot');
+
+  function select(idx) {
+    const w = wps[idx];
+    if (!w) return;
+    items.forEach((it, i) => it.classList.toggle('active', i === idx));
+    titleEl.textContent = (idx + 1) + ' · ' + w.name;
+    subEl.textContent = w.sub;
+    elevEl.textContent = w.elev;
+    tagEl.textContent = w.tag;
+    cursorLine.setAttribute('x1', w.cx);
+    cursorLine.setAttribute('x2', w.cx);
+    activeDot.setAttribute('cx', w.cx);
+    activeDot.setAttribute('cy', w.cy);
+  }
+  items.forEach((it) => it.addEventListener('click', () => select(Number(it.dataset.wp))));
+  pins.forEach((p) => p.addEventListener('click', () => select(Number(p.dataset.wp))));
+
+  // Filter chips
+  const chips = document.querySelectorAll('.chip-hit');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      const f = chip.dataset.chip;
+      items.forEach((it) => {
+        it.style.display = (f === 'all' || it.dataset.cat.includes(f)) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Nav bar
+  const navs = document.querySelectorAll('.nav-dest');
+  navs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navs.forEach((n) => {
+        n.classList.remove('active');
+        const ic = n.querySelector('.material-symbols-outlined');
+        if (ic) ic.classList.remove('filled');
+      });
+      btn.classList.add('active');
+      const ic = btn.querySelector('.material-symbols-outlined');
+      if (ic) ic.classList.add('filled');
+      const target = document.getElementById(btn.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // FAB snackbar feedback
+  const snackbar = document.getElementById('snackbar');
+  document.getElementById('fabAddWp').addEventListener('click', () => {
+    snackbar.classList.add('show');
+  });
+  document.getElementById('undoSnackBtn').addEventListener('click', () => {
+    snackbar.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>

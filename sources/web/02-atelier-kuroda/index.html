@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Kuroda · Kyoto Hand-Forged Kitchen Blades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #F5F4F0;
+      --bg-surface: #FCFBFA;
+      --bg-tonal: #EBE8E0;
+      --bg-hover: #E3DFD5;
+      --ink: #1A1918;
+      --secondary: #57534E;
+      --indigo-iron: #2B3E50;
+      --indigo-tint: #E7ECF1;
+      --patina: #2F5241;
+      --patina-tint: #E6EFEA;
+      --hairline: #DDD9D0;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd) {
+      margin: 0;
+    }
+
+    html {
+      background: var(--bg-alabaster);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-alabaster);
+      color: var(--ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 100;
+      background: var(--indigo-iron);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--indigo-iron);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sep {
+      height: 1px;
+      width: 100%;
+      background: var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .page-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .page-container > *,
+    .intro-strip > *,
+    .catalog-grid > *,
+    .steel-guide-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .masthead-nav a {
+      text-decoration: none;
+      color: var(--secondary);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px 4px;
+      transition: color 140ms var(--ease);
+    }
+
+    .masthead-nav a:hover {
+      color: var(--ink);
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--indigo-iron);
+      background: var(--indigo-iron);
+      color: var(--bg-surface);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .bag-trigger:hover {
+      background: #1F2E3D;
+    }
+
+    /* Editorial Intro Strip */
+    .intro-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .intro-essay {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .intro-essay h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.2vw, 40px);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
+      max-width: 24ch;
+    }
+
+    .intro-essay p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--secondary);
+      max-width: 58ch;
+      text-wrap: pretty;
+    }
+
+    .workshop-panel {
+      background: var(--bg-tonal);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+
+    .workshop-panel h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .workshop-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .workshop-facts li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .fact-label {
+      color: var(--secondary);
+    }
+
+    .fact-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .profile-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .profile-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .profile-btn {
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-alabaster);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .profile-btn:hover {
+      background: var(--bg-tonal);
+    }
+
+    .profile-btn[aria-pressed="true"] {
+      background: var(--indigo-iron);
+      border-color: var(--indigo-iron);
+      color: var(--bg-surface);
+      font-weight: 600;
+    }
+
+    .filter-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-stack label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .steel-select {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--bg-surface);
+      font-size: 15px;
+      min-width: 190px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--bg-surface);
+      padding: 0 12px;
+      min-height: 44px;
+    }
+
+    .search-wrap svg {
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .search-wrap input {
+      border: 0;
+      background: transparent;
+      padding: 10px 16px;
+      min-width: 0;
+      font-size: 15px;
+      width: 100%;
+      max-width: 220px;
+      outline: none;
+    }
+
+    .filter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--secondary);
+    }
+
+    .clear-filter-btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-alabaster);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Catalog 3-Column Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .silhouette-frame {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 128px;
+    }
+
+    .silhouette-frame svg {
+      width: 100%;
+      height: auto;
+      max-width: 280px;
+      display: block;
+    }
+
+    .card-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .steel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      background: var(--bg-tonal);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hrc-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .product-desc {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--secondary);
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--bg-alabaster);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .spec-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .spec-k {
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .spec-v {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-usd {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .price-jpy {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-compare {
+      flex: 1 1 110px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .btn-compare:hover {
+      background: var(--bg-tonal);
+    }
+
+    .btn-compare[aria-pressed="true"] {
+      background: var(--patina-tint);
+      border-color: var(--patina);
+      color: var(--patina);
+      font-weight: 600;
+    }
+
+    .btn-add-bag {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--indigo-iron);
+      background: var(--indigo-iron);
+      color: var(--bg-surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .btn-add-bag:hover {
+      background: #1F2E3D;
+    }
+
+    /* Comparison Ledger Panel */
+    .comparison-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--secondary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-surface);
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 15px;
+      line-height: 1.5;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--bg-alabaster);
+      color: var(--secondary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    tr:last-child th,
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-remove-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      min-height: 40px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-alabaster);
+      color: var(--secondary);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Slide-over Bag Dialog */
+    dialog.bag-dialog {
+      margin: 0;
+      margin-left: auto;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--hairline);
+      border-radius: 0;
+      background: var(--bg-surface);
+      color: var(--ink);
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    dialog.bag-dialog[open] {
+      display: flex;
+    }
+
+    dialog.bag-dialog::backdrop {
+      background: rgba(26, 25, 24, 0.42);
+    }
+
+    .bag-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bag-header h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .bag-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-alabaster);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .bag-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bag-item-row {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bag-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .bag-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      min-height: 40px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      cursor: pointer;
+    }
+
+    .bag-summary {
+      background: var(--bg-tonal);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+    }
+
+    .summary-line-muted {
+      color: var(--secondary);
+      font-size: 15px;
+    }
+
+    .checkout-confirm-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      min-height: 46px;
+      border-radius: 4px;
+      border: 1px solid var(--indigo-iron);
+      background: var(--indigo-iron);
+      color: var(--bg-surface);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkout-confirm-btn:disabled {
+      background: var(--bg-tonal);
+      border-color: var(--hairline);
+      color: var(--secondary);
+      cursor: not-allowed;
+    }
+
+    .steel-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .steel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steel-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .steel-card p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--secondary);
+    }
+
+    .sr-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    @media (max-width: 1024px) {
+      .intro-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .catalog-grid,
+      .steel-guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-container {
+        padding: 12px 16px 32px;
+        gap: 20px;
+      }
+      .catalog-grid,
+      .steel-guide-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .filter-inputs {
+        width: 100%;
+      }
+      .field-stack {
+        width: 100%;
+      }
+      .search-wrap input {
+        max-width: none;
+      }
+      .steel-select {
+        min-width: 0;
+        width: 100%;
+      }
+      .workshop-facts li {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .fact-val {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#catalog" class="skip-link">Skip to blade catalog</a>
+
+  <div class="page-container">
+    <header class="masthead">
+      <a href="#top" class="brand-link" id="top">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 18L19 3L21 5L9 17H4Z" />
+          <path d="M4 21H12" />
+        </svg>
+        <span class="brand-wordmark">ATELIER KURODA · KYOTO</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Workshop sections">
+        <a href="#catalog">Blades &amp; Stones</a>
+        <a href="#comparison">Specification Comparison</a>
+        <a href="#metallurgy">Steel Metallurgy</a>
+      </nav>
+
+      <button type="button" class="bag-trigger" id="open-bag-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+        </svg>
+        <span>Bag (<span id="bag-count" class="mono">0</span>)</span>
+      </button>
+    </header>
+
+    <section class="intro-strip" aria-labelledby="workshop-heading">
+      <div class="intro-essay">
+        <span class="intro-kicker">Sanjo-dori Forge · Kyoto, Japan</span>
+        <h1 id="workshop-heading">Hand-forged Kyoto culinary blades, tempered for daily kitchen geometry.</h1>
+        <p>Every Kuroda blade begins as a laminated billet of high-carbon Hitachi Yasugi core steel forged-welded to soft iron cladding over pine charcoal. Distal spine taper and hand-finished stone bevels balance edge retention with calm board feel.</p>
+        <p>Filter the current forge bench by blade profile or steel family, inspect millimeter-level spine geometry side-by-side, and assemble your roll before Kyoto dispatch.</p>
+      </div>
+
+      <aside class="workshop-panel" aria-label="Workshop dispatch note">
+        <h2>Atelier Dispatch Notes</h2>
+        <ul class="workshop-facts">
+          <li>
+            <span class="fact-label">Workshop Location</span>
+            <span class="fact-val">Nakagyo-ku, Kyoto</span>
+          </li>
+          <li>
+            <span class="fact-label">Core Steels</span>
+            <span class="fact-val">Aogami Super / Shirogami #2 / Ginsan</span>
+          </li>
+          <li>
+            <span class="fact-label">Edge Geometry</span>
+            <span class="fact-val">Honbazuke 50/50 · 14° per side</span>
+          </li>
+          <li>
+            <span class="fact-label">Handle Fitting</span>
+            <span class="fact-val">Octagonal Ho-wood &amp; Burnt Chestnut</span>
+          </li>
+          <li>
+            <span class="fact-label">Care Service</span>
+            <span class="fact-val">First natural stone thinning included</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="filter-panel" aria-label="Catalog filters">
+      <div class="filter-row">
+        <div class="profile-group">
+          <span class="control-label" id="profile-group-label">Blade Profile &amp; Care</span>
+          <div class="profile-buttons" role="group" aria-labelledby="profile-group-label">
+            <button type="button" class="profile-btn" data-profile="All" aria-pressed="true">All</button>
+            <button type="button" class="profile-btn" data-profile="Gyuto" aria-pressed="false">Gyuto</button>
+            <button type="button" class="profile-btn" data-profile="Santoku" aria-pressed="false">Santoku</button>
+            <button type="button" class="profile-btn" data-profile="Nakiri" aria-pressed="false">Nakiri</button>
+            <button type="button" class="profile-btn" data-profile="Petty" aria-pressed="false">Petty</button>
+            <button type="button" class="profile-btn" data-profile="Whetstones" aria-pressed="false">Whetstones</button>
+          </div>
+        </div>
+
+        <div class="filter-inputs">
+          <div class="field-stack">
+            <label for="steel-filter">Blade Steel</label>
+            <select id="steel-filter" class="steel-select">
+              <option value="All">All Steels</option>
+              <option value="Aogami Super">Aogami Super (Blue Paper)</option>
+              <option value="Shirogami #2">Shirogami #2 (White Paper)</option>
+              <option value="Ginsan">Ginsan (Silver #3 Stainless)</option>
+            </select>
+          </div>
+
+          <div class="field-stack">
+            <label for="blade-search">Search Catalog</label>
+            <div class="search-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+              </svg>
+              <input id="blade-search" type="search" placeholder="210mm, Kurouchi, grit..." autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sep" role="separator"></div>
+
+      <div class="filter-meta">
+        <span id="catalog-count">Showing 9 forge pieces</span>
+        <button type="button" class="clear-filter-btn" id="reset-catalog-btn">Reset filters</button>
+      </div>
+    </section>
+
+    <main id="catalog">
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </main>
+
+    <section class="comparison-panel" id="comparison" aria-labelledby="comparison-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="comparison-heading">Specification Comparison Ledger</h2>
+          <p class="section-sub">Compare up to three blades side-by-side across hardness, spine taper, heel height, and weight.</p>
+        </div>
+        <span class="mono" id="compare-count-label" style="font-size: 13px; color: var(--secondary);">2 of 3 slots active</span>
+      </div>
+
+      <div class="table-scroll" id="comparison-table-wrap"></div>
+    </section>
+
+    <section id="metallurgy" aria-labelledby="metallurgy-heading" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="section-head">
+        <h2 id="metallurgy-heading">Hitachi Yasugi Steel Families</h2>
+        <p class="section-sub">Three carbon and stainless tool steels forged in small Kyoto batches.</p>
+      </div>
+      <div class="steel-guide-grid">
+        <article class="steel-card">
+          <span class="steel-tag" style="align-self: flex-start;">Aogami Super · 63–64 HRC</span>
+          <h3>Blue Paper Super Carbon</h3>
+          <p>Alloyed with tungsten and molybdenum for prolonged edge stability across dense root vegetables and boneless proteins. Develops a slate-blue patina over weeks of use.</p>
+        </article>
+        <article class="steel-card">
+          <span class="steel-tag" style="align-self: flex-start;">Shirogami #2 · 61–62 HRC</span>
+          <h3>White Paper #2 Carbon</h3>
+          <p>Nearly pure iron-carbon steel prized for immediate feedback on Kyoto natural stones. Takes a keen, glassy edge in minutes and wipes dry cleanly after prep.</p>
+        </article>
+        <article class="steel-card">
+          <span class="steel-tag" style="align-self: flex-start;">Ginsan (Silver #3) · 60–61 HRC</span>
+          <h3>Stainless High-Carbon</h3>
+          <p>Fine-grained chromium alloy offering carbon-like sharpening response without reactive oxidation. Suited to citrus, shallots, and fast-paced service stations.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="bag-dialog" class="bag-dialog" aria-labelledby="bag-heading">
+    <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0; flex: 1 1 auto;">
+      <div class="bag-header">
+        <h2 id="bag-heading">Atelier Bag</h2>
+        <button type="button" class="bag-close-btn" id="close-bag-btn" aria-label="Close bag" title="Close bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="sep" role="separator"></div>
+      <ul class="bag-items" id="bag-items-list"></ul>
+    </div>
+
+    <div class="bag-summary">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span class="mono" id="bag-subtotal">$0</span>
+      </div>
+      <div class="summary-line summary-line-muted">
+        <span>Insured Kyoto Courier</span>
+        <span class="mono" id="bag-shipping">$0</span>
+      </div>
+      <div class="sep" role="separator"></div>
+      <div class="summary-line" style="font-weight: 600;">
+        <span>Estimated Total</span>
+        <span class="mono" id="bag-total">$0</span>
+      </div>
+      <button type="button" class="checkout-confirm-btn" id="checkout-btn" disabled>Proceed to Workshop Order</button>
+      <div id="order-notice" style="font-size: 14px; color: var(--patina); font-weight: 500;"></div>
+    </div>
+  </dialog>
+
+  <div id="live-announce" class="sr-live" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 'kuroda-gyuto-210',
+          name: 'Kuroda Kurouchi Gyuto 210',
+          profile: 'Gyuto',
+          steel: 'Aogami Super',
+          cladding: 'Soft Iron (Kurouchi)',
+          hrc: '63–64 HRC',
+          length: '210 mm',
+          spine: '3.1 mm → 0.9 mm',
+          heel: '48 mm',
+          weight: '174 g',
+          bevel: '50/50 Convex',
+          handle: 'Burnt Chestnut & Horn',
+          priceUsd: 340,
+          priceJpy: '¥51,000',
+          desc: 'Primary chef knife forged with forge-blackened kurouchi flats and a fine convex grind for clean push cuts.'
+        },
+        {
+          id: 'sanjo-gyuto-240',
+          name: 'Sanjo Migaki Gyuto 240',
+          profile: 'Gyuto',
+          steel: 'Ginsan',
+          cladding: 'Stainless Clad (Migaki)',
+          hrc: '60–61 HRC',
+          length: '240 mm',
+          spine: '2.8 mm → 0.8 mm',
+          heel: '51 mm',
+          weight: '198 g',
+          bevel: '50/50 Laser',
+          handle: 'Octagonal Magnolia & Walnut',
+          priceUsd: 385,
+          priceJpy: '¥57,800',
+          desc: 'Long-edge stainless prep blade with mirror-brushed bevels suited to continuous protein slicing and mirepoix.'
+        },
+        {
+          id: 'kamogawa-santoku-170',
+          name: 'Kamogawa Tsushima Santoku 170',
+          profile: 'Santoku',
+          steel: 'Shirogami #2',
+          cladding: 'Soft Iron (Nashiji)',
+          hrc: '61–62 HRC',
+          length: '170 mm',
+          spine: '2.6 mm → 1.0 mm',
+          heel: '47 mm',
+          weight: '152 g',
+          bevel: '50/50 Thin',
+          handle: 'Charred Oak Octagonal',
+          priceUsd: 265,
+          priceJpy: '¥39,800',
+          desc: 'Compact three-virtue daily knife with sheep-foot tip geometry and pear-skin nashiji food release.'
+        },
+        {
+          id: 'arashiyama-santoku-180',
+          name: 'Arashiyama Ginsan Santoku 180',
+          profile: 'Santoku',
+          steel: 'Ginsan',
+          cladding: 'Stainless Clad (Kasumi)',
+          hrc: '60–61 HRC',
+          length: '180 mm',
+          spine: '2.4 mm → 0.9 mm',
+          heel: '49 mm',
+          weight: '160 g',
+          bevel: '50/50 Micro-bevel',
+          handle: 'Enju Locust & Black Buffalo',
+          priceUsd: 290,
+          priceJpy: '¥43,500',
+          desc: 'Balanced everyday Santoku with mist-finished kasumi bevels and low-maintenance stainless cladding.'
+        },
+        {
+          id: 'takase-nakiri-165',
+          name: 'Takase Tall Nakiri 165',
+          profile: 'Nakiri',
+          steel: 'Shirogami #2',
+          cladding: 'Soft Iron (Kurouchi)',
+          hrc: '61–62 HRC',
+          length: '165 mm',
+          spine: '3.0 mm → 1.5 mm',
+          heel: '54 mm',
+          weight: '178 g',
+          bevel: '50/50 Flat Profile',
+          handle: 'Burnt Chestnut Octagonal',
+          priceUsd: 255,
+          priceJpy: '¥38,200',
+          desc: 'Dead-flat vegetable profile with tall knuckle clearance for clean katsuramuki peeling and scallion work.'
+        },
+        {
+          id: 'kamo-nakiri-170',
+          name: 'Kamo Aogami Nakiri 170',
+          profile: 'Nakiri',
+          steel: 'Aogami Super',
+          cladding: 'Stainless Clad (Kurouchi)',
+          hrc: '63–64 HRC',
+          length: '170 mm',
+          spine: '2.7 mm → 1.2 mm',
+          heel: '53 mm',
+          weight: '170 g',
+          bevel: '50/50 Zero Grind',
+          handle: 'Smoked Walnut & Ferrule',
+          priceUsd: 310,
+          priceJpy: '¥46,500',
+          desc: 'High-hardness Aogami Super core enclosed in stainless jackets for crisp vegetable slicing without rust anxiety.'
+        },
+        {
+          id: 'fushimi-petty-150',
+          name: 'Fushimi Utility Petty 150',
+          profile: 'Petty',
+          steel: 'Aogami Super',
+          cladding: 'Soft Iron (Kasumi)',
+          hrc: '63–64 HRC',
+          length: '150 mm',
+          spine: '2.1 mm → 0.6 mm',
+          heel: '31 mm',
+          weight: '84 g',
+          bevel: '50/50 Tapered Tip',
+          handle: 'Octagonal Ho-wood',
+          priceUsd: 195,
+          priceJpy: '¥29,200',
+          desc: 'Nimble silver-skin trimming and shallot brunoise knife tapering to a needle point.'
+        },
+        {
+          id: 'teramachi-petty-135',
+          name: 'Teramachi Ginsan Petty 135',
+          profile: 'Petty',
+          steel: 'Ginsan',
+          cladding: 'Stainless Clad',
+          hrc: '60–61 HRC',
+          length: '135 mm',
+          spine: '1.9 mm → 0.7 mm',
+          heel: '29 mm',
+          weight: '76 g',
+          bevel: '50/50 Fine Edge',
+          handle: 'Keyaki Zelkova Octagonal',
+          priceUsd: 185,
+          priceJpy: '¥27,800',
+          desc: 'Corrosion-resistant paring and citrus utility blade calibrated for in-hand work and small boards.'
+        },
+        {
+          id: 'umegahata-stone-1000-4000',
+          name: 'Kyoto Dual Ceramic Whetstone #1000 / #4000',
+          profile: 'Whetstones',
+          steel: 'All',
+          cladding: 'Vitrified Alumina + Cedar Base',
+          hrc: 'Splash & Go',
+          length: '210 × 70 × 28 mm',
+          spine: '28 mm Block',
+          heel: '70 mm Width',
+          weight: '920 g',
+          bevel: 'Medium + Finish',
+          handle: 'Hinoki Storage Base',
+          priceUsd: 130,
+          priceJpy: '¥19,500',
+          desc: 'Splash-and-go double-sided whetstone pairing #1000 bevel setting with #4000 kasumi polishing.'
+        }
+      ];
+
+      let state = {
+        profile: 'All',
+        steel: 'All',
+        search: '',
+        compareIds: ['kuroda-gyuto-210', 'takase-nakiri-165'],
+        bag: []
+      };
+
+      function bladeSvg(profile) {
+        if (profile === 'Gyuto') {
+          return `<svg viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <path d="M22 44 C78 44, 152 44, 212 46 C188 64, 138 72, 42 70 C36 62, 30 58, 22 58 Z" fill="#E6E4DD" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M44 66 C115 68, 172 60, 208 46" stroke="#2B3E50" stroke-width="1.25" stroke-dasharray="4 3"/>
+            <rect x="212" y="42" width="22" height="12" rx="1" fill="#2B3E50" stroke="#1A1918" stroke-width="1.5"/>
+            <path d="M234 41 L302 39 L302 56 L234 55 Z" fill="#6D5846" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (profile === 'Santoku') {
+          return `<svg viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <path d="M36 48 C82 38, 146 38, 212 43 L212 58 C206 58, 200 66, 194 70 C128 73, 66 71, 36 48 Z" fill="#E6E4DD" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M42 52 C88 66, 146 68, 194 67" stroke="#2B3E50" stroke-width="1.25" stroke-dasharray="4 3"/>
+            <rect x="212" y="41" width="22" height="13" rx="1" fill="#2B3E50" stroke="#1A1918" stroke-width="1.5"/>
+            <path d="M234 40 L298 39 L298 56 L234 55 Z" fill="#7D6854" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (profile === 'Nakiri') {
+          return `<svg viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <path d="M46 36 C96 36, 158 37, 212 38 L212 58 L200 58 L200 72 C142 73, 86 73, 48 70 C43 60, 43 44, 46 36 Z" fill="#E6E4DD" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M52 67 L196 68" stroke="#2B3E50" stroke-width="1.25" stroke-dasharray="4 3"/>
+            <rect x="212" y="38" width="22" height="13" rx="1" fill="#2B3E50" stroke="#1A1918" stroke-width="1.5"/>
+            <path d="M234 37 L298 36 L298 53 L234 52 Z" fill="#6D5846" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (profile === 'Petty') {
+          return `<svg viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <path d="M48 48 C100 45, 160 45, 214 46 L214 55 L204 55 L196 63 C144 63, 92 60, 48 48 Z" fill="#E6E4DD" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M56 50 C108 58, 156 60, 195 60" stroke="#2B3E50" stroke-width="1.25" stroke-dasharray="4 3"/>
+            <rect x="214" y="44" width="20" height="11" rx="1" fill="#2B3E50" stroke="#1A1918" stroke-width="1.5"/>
+            <path d="M234 43 L294 42 L294 56 L234 55 Z" fill="#9E8970" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 320 90" fill="none" aria-hidden="true">
+          <polygon points="74,34 226,22 252,38 100,52" fill="#FCFBFA" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="74,34 100,52 100,66 74,48" fill="#DDD9D0" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="100,52 252,38 252,52 100,66" fill="#EBE8E0" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="100,66 252,52 252,60 100,74" fill="#8C735B" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      function filteredProducts() {
+        return PRODUCTS.filter((p) => {
+          if (state.profile !== 'All' && p.profile !== state.profile) return false;
+          if (state.steel !== 'All' && p.steel !== state.steel) return false;
+          if (state.search.trim()) {
+            const q = state.search.trim().toLowerCase();
+            const hay = `${p.name} ${p.profile} ${p.steel} ${p.cladding} ${p.desc} ${p.length}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function announce(msg) {
+        document.getElementById('live-announce').textContent = msg;
+      }
+
+      function renderCatalog() {
+        const items = filteredProducts();
+        document.getElementById('catalog-count').textContent = `Showing ${items.length} of ${PRODUCTS.length} forge pieces`;
+        const grid = document.getElementById('catalog-grid');
+
+        if (!items.length) {
+          grid.innerHTML = `
+            <div class="product-card" style="grid-column: 1 / -1; align-items: center; text-align: center;">
+              <p>No blades or whetstones match the current steel and profile selection.</p>
+              <button type="button" class="clear-filter-btn" id="empty-clear-btn">Reset catalog filters</button>
+            </div>
+          `;
+          document.getElementById('empty-clear-btn').addEventListener('click', resetFilters);
+          return;
+        }
+
+        grid.innerHTML = items.map((p) => {
+          const isCompared = state.compareIds.includes(p.id);
+          return `
+            <article class="product-card">
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="silhouette-frame">${bladeSvg(p.profile)}</div>
+                <div class="card-top-meta">
+                  <span class="steel-tag">${p.steel === 'All' ? p.profile : p.steel}</span>
+                  <span class="hrc-readout">${p.hrc}</span>
+                </div>
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-desc">${p.desc}</p>
+              </div>
+
+              <div class="card-footer">
+                <div class="spec-strip">
+                  <div class="spec-cell">
+                    <span class="spec-k">Length</span>
+                    <span class="spec-v">${p.length}</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Spine</span>
+                    <span class="spec-v">${p.spine.split(' → ')[0]}</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Weight</span>
+                    <span class="spec-v">${p.weight}</span>
+                  </div>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-usd">$${p.priceUsd}</span>
+                  <span class="price-jpy">${p.priceJpy} Kyoto Bench</span>
+                </div>
+
+                <div class="card-actions">
+                  <button type="button" class="btn-compare" data-compare-id="${p.id}" aria-pressed="${isCompared}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      ${isCompared
+                        ? '<path d="m4.5 12.75 6 6 9-13.5"/>'
+                        : '<path d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z"/>'}
+                    </svg>
+                    <span>${isCompared ? 'Compared' : 'Compare'}</span>
+                  </button>
+                  <button type="button" class="btn-add-bag" data-add-id="${p.id}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <span>Add to Bag</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-compare-id]').forEach((btn) => {
+          btn.addEventListener('click', () => toggleCompare(btn.dataset.compareId));
+        });
+        grid.querySelectorAll('[data-add-id]').forEach((btn) => {
+          btn.addEventListener('click', () => addToBag(btn.dataset.addId));
+        });
+      }
+
+      function toggleCompare(id) {
+        const idx = state.compareIds.indexOf(id);
+        if (idx >= 0) {
+          state.compareIds.splice(idx, 1);
+          announce('Removed blade from comparison ledger');
+        } else {
+          if (state.compareIds.length >= 3) {
+            state.compareIds.shift();
+          }
+          state.compareIds.push(id);
+          const item = PRODUCTS.find((x) => x.id === id);
+          announce(`Added ${item ? item.name : 'blade'} to comparison ledger`);
+        }
+        renderCatalog();
+        renderComparison();
+      }
+
+      function renderComparison() {
+        const selected = state.compareIds.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+        document.getElementById('compare-count-label').textContent = `${selected.length} of 3 slots active`;
+        const wrap = document.getElementById('comparison-table-wrap');
+
+        if (!selected.length) {
+          wrap.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--secondary);">Select up to three blades above using Compare to inspect spine taper, steel hardness, and heel clearance side-by-side.</div>`;
+          return;
+        }
+
+        const rows = [
+          { label: 'Profile', fn: (p) => p.profile },
+          { label: 'Core Steel', fn: (p) => p.steel === 'All' ? 'Ceramic Matrix' : p.steel },
+          { label: 'Cladding / Finish', fn: (p) => p.cladding },
+          { label: 'Hardness', fn: (p) => p.hrc },
+          { label: 'Edge Length', fn: (p) => p.length },
+          { label: 'Distal Spine Taper', fn: (p) => p.spine },
+          { label: 'Heel Height', fn: (p) => p.heel },
+          { label: 'Mass', fn: (p) => p.weight },
+          { label: 'Bevel Geometry', fn: (p) => p.bevel },
+          { label: 'Handle', fn: (p) => p.handle },
+          { label: 'Price', fn: (p) => `$${p.priceUsd} (${p.priceJpy})` }
+        ];
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Specification</th>
+                ${selected.map((p) => `
+                  <th scope="col">
+                    <div style="color: var(--ink); font-family: var(--font-display); font-size: 17px; font-weight: 500;">${p.name}</div>
+                    <button type="button" class="compare-remove-btn" data-remove-compare="${p.id}" aria-label="Remove ${p.name} from comparison" title="Remove ${p.name} from comparison">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg>
+                      <span>Remove</span>
+                    </button>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  <th scope="row">${r.label}</th>
+                  ${selected.map((p) => `<td class="mono" style="font-size: 14px;">${r.fn(p)}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        wrap.querySelectorAll('[data-remove-compare]').forEach((btn) => {
+          btn.addEventListener('click', () => toggleCompare(btn.dataset.removeCompare));
+        });
+      }
+
+      function addToBag(id) {
+        const prod = PRODUCTS.find((p) => p.id === id);
+        if (!prod) return;
+        const existing = state.bag.find((b) => b.id === id);
+        if (existing) existing.qty += 1;
+        else state.bag.push({ id, qty: 1 });
+        document.getElementById('order-notice').textContent = '';
+        renderBag();
+        announce(`Added ${prod.name} to bag`);
+        document.getElementById('bag-dialog').showModal();
+      }
+
+      function updateQty(id, delta) {
+        const item = state.bag.find((b) => b.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) state.bag = state.bag.filter((b) => b.id !== id);
+        renderBag();
+      }
+
+      function renderBag() {
+        const totalQty = state.bag.reduce((s, x) => s + x.qty, 0);
+        document.getElementById('bag-count').textContent = totalQty;
+
+        const list = document.getElementById('bag-items-list');
+        const checkoutBtn = document.getElementById('checkout-btn');
+
+        if (!state.bag.length) {
+          list.innerHTML = `
+            <li style="padding: 24px; text-align: center; color: var(--secondary); border: 1px solid var(--hairline); border-radius: 4px;">
+              Your atelier bag is empty. Add a forged blade or Kyoto whetstone from the catalog.
+            </li>
+          `;
+          document.getElementById('bag-subtotal').textContent = '$0';
+          document.getElementById('bag-shipping').textContent = '$0';
+          document.getElementById('bag-total').textContent = '$0';
+          checkoutBtn.disabled = true;
+          return;
+        }
+
+        let subtotal = 0;
+        list.innerHTML = state.bag.map((entry) => {
+          const p = PRODUCTS.find((x) => x.id === entry.id);
+          const lineTotal = p.priceUsd * entry.qty;
+          subtotal += lineTotal;
+          return `
+            <li class="bag-item-row">
+              <div class="bag-item-top">
+                <div>
+                  <div style="font-family: var(--font-display); font-size: 18px; font-weight: 500;">${p.name}</div>
+                  <div class="mono" style="font-size: 12px; color: var(--secondary);">${p.steel === 'All' ? p.cladding : p.steel} · ${p.length}</div>
+                </div>
+                <span class="mono" style="font-weight: 600;">$${lineTotal}</span>
+              </div>
+              <div class="bag-item-controls">
+                <div class="qty-group">
+                  <button type="button" class="qty-btn" data-qty-id="${p.id}" data-delta="-1" aria-label="Decrease quantity of ${p.name}" title="Decrease quantity">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/></svg>
+                  </button>
+                  <span class="mono" style="min-width: 24px; text-align: center;">${entry.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-id="${p.id}" data-delta="1" aria-label="Increase quantity of ${p.name}" title="Increase quantity">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                  </button>
+                </div>
+                <button type="button" class="qty-btn" data-remove-bag="${p.id}" aria-label="Remove ${p.name} from bag" title="Remove item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+                </button>
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        const shipping = subtotal >= 450 ? 0 : 28;
+        document.getElementById('bag-subtotal').textContent = `$${subtotal}`;
+        document.getElementById('bag-shipping').textContent = shipping === 0 ? 'Complimentary' : `$${shipping}`;
+        document.getElementById('bag-total').textContent = `$${subtotal + shipping}`;
+        checkoutBtn.disabled = false;
+
+        list.querySelectorAll('[data-qty-id]').forEach((btn) => {
+          btn.addEventListener('click', () => updateQty(btn.dataset.qtyId, Number(btn.dataset.delta)));
+        });
+        list.querySelectorAll('[data-remove-bag]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.bag = state.bag.filter((b) => b.id !== btn.dataset.removeBag);
+            renderBag();
+          });
+        });
+      }
+
+      function resetFilters() {
+        state.profile = 'All';
+        state.steel = 'All';
+        state.search = '';
+        document.getElementById('steel-filter').value = 'All';
+        document.getElementById('blade-search').value = '';
+        document.querySelectorAll('.profile-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.profile === 'All' ? 'true' : 'false');
+        });
+        renderCatalog();
+      }
+
+      document.querySelectorAll('.profile-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.profile = btn.dataset.profile;
+          document.querySelectorAll('.profile-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('steel-filter').addEventListener('change', (e) => {
+        state.steel = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('blade-search').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('reset-catalog-btn').addEventListener('click', resetFilters);
+
+      const bagDialog = document.getElementById('bag-dialog');
+      document.getElementById('open-bag-btn').addEventListener('click', () => {
+        renderBag();
+        bagDialog.showModal();
+      });
+      document.getElementById('close-bag-btn').addEventListener('click', () => bagDialog.close());
+      bagDialog.addEventListener('click', (e) => {
+        if (e.target === bagDialog) bagDialog.close();
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        document.getElementById('order-notice').textContent = 'Workshop reservation logged for Kyoto dispatch confirmation.';
+        announce('Workshop reservation logged');
+      });
+
+      renderCatalog();
+      renderComparison();
+      renderBag();
+    })();
+  </script>
+</body>
+</html>

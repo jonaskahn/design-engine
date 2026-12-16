@@ -1,0 +1,1 @@
+Design an AI legal review web app pairing a live contract clause viewer with a citation-linked assistant thread and redline risk comparison.

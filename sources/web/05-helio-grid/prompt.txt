@@ -1,0 +1,1 @@
+Design a product launch web app for a residential solar microgrid battery system with an architectural hardware showcase and interactive load-autonomy calculator.

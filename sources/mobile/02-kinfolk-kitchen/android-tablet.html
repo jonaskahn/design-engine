@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinfolk Kitchen — Android Tablet (Pixel Tablet)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #E5DFD8;
+    font-family: Roboto, "Roboto Flex", system-ui, sans-serif;
+    color: #1D181A;
+    font-size: 15px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen {
+    position: relative;
+    width: 1280px;
+    max-width: 100%;
+    height: 800px;
+    background: #ECE6E0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .ms-16 { font-size: 16px; }
+  .ms-20 { font-size: 20px; }
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  }
+  .android-statusbar {
+    height: 28px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ECE6E0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1D181A;
+    flex-shrink: 0;
+  }
+  .status-right { display: flex; align-items: center; gap: 8px; }
+  .tablet-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+  /* 96dp Wide Navigation Rail */
+  .wide-rail {
+    width: 96px;
+    flex-shrink: 0;
+    padding: 16px 8px 24px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: #ECE6E0;
+  }
+  .rail-fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    border: none;
+    background: #8C2D48;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(29, 24, 26, 0.22);
+    cursor: pointer;
+  }
+  .rail-items { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .rail-btn {
+    width: 100%;
+    min-height: 64px;
+    padding: 6px 8px;
+    border: none;
+    background: transparent;
+    color: #5A4F53;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .rail-pill {
+    width: 56px;
+    height: 32px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn.active .rail-pill { background: #F6DCE2; color: #3B0B1B; }
+  .rail-btn.active { color: #3B0B1B; font-weight: 700; }
+  button:focus-visible { outline: 2px solid #8C2D48; outline-offset: 2px; }
+  /* ListDetailPaneScaffold */
+  .scaffold-panes {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 16px 24px 8px;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+  }
+  /* Left Weekly Menu List Pane */
+  .list-pane {
+    background: #F3EFEA;
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+  .pane-title { margin: 0; font-size: 22px; font-weight: 500; color: #1D181A; }
+  .pane-sub { margin: 2px 0 0 0; font-size: 13px; color: #5A4F53; }
+  .seg-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+  }
+  .day-row {
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 16px;
+    border: none;
+    background: #FFFFFF;
+    color: #1D181A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .day-row:first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+  .day-row:last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+  .day-row.active { background: #F6DCE2; border-radius: 16px; color: #3B0B1B; }
+  .day-badge {
+    width: 48px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8C2D48;
+    flex-shrink: 0;
+  }
+  .day-row.active .day-badge { color: #3B0B1B; }
+  .day-dish {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .day-dur { font-size: 12px; color: #5A4F53; flex-shrink: 0; }
+  /* Right Active Recipe Detail Pane */
+  .detail-pane {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+  .detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .detail-kicker { font-size: 13px; font-weight: 500; color: #8C2D48; display: block; margin-bottom: 4px; }
+  .detail-title { margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2; color: #1D181A; }
+  .detail-sub { margin: 6px 0 0 0; font-size: 14px; color: #5A4F53; }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .culinary-art {
+    width: 88px;
+    height: 88px;
+    border-radius: 16px;
+    background: #F3EFEA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .m3-seg-group {
+    display: inline-flex;
+    border: 1px solid #8C7E82;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .m3-seg-btn {
+    min-width: 64px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: none;
+    background: transparent;
+    color: #1D181A;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .m3-seg-btn.active { background: #F6DCE2; color: #3B0B1B; font-weight: 700; }
+  .prep-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+  }
+  .checklist-pane {
+    background: #FAF8F5;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .pane-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .subhead-title { margin: 0; font-size: 16px; font-weight: 500; color: #1D181A; }
+  .prep-count { font-size: 13px; font-weight: 500; color: #355E43; }
+  .ing-seg { display: flex; flex-direction: column; gap: 2px; }
+  .ing-item {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 16px;
+    border: none;
+    background: #FFFFFF;
+    color: #1D181A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .ing-item:first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+  .ing-item:last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+  .ing-item.checked { background: #F3EFEA; }
+  .ing-left { display: flex; align-items: center; gap: 12px; }
+  .m3-checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid #8C2D48;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .ing-item.checked .m3-checkbox { background: #355E43; border-color: #355E43; }
+  .ing-name { font-size: 15px; font-weight: 400; }
+  .ing-item.checked .ing-name { text-decoration: line-through; color: #5A4F53; }
+  .ing-qty { font-size: 14px; font-weight: 700; color: #8C2D48; }
+  .ing-item.checked .ing-qty { color: #5A4F53; }
+  .right-col { display: flex; flex-direction: column; gap: 16px; }
+  .timer-card {
+    background: #F6DCE2;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .timer-label { display: block; font-size: 13px; font-weight: 500; color: #3B0B1B; }
+  .timer-val { font-size: 32px; font-weight: 700; color: #3B0B1B; line-height: 1.15; }
+  .timer-btns { display: flex; gap: 8px; }
+  .m3-filled-btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: none;
+    background: #8C2D48;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .m3-tonal-icon {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    background: #FFFFFF;
+    color: #3B0B1B;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .steps-pane {
+    flex: 1;
+    background: #FAF8F5;
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+  .step-row { display: flex; gap: 12px; align-items: flex-start; }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #F6DCE2;
+    color: #3B0B1B;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-p { margin: 0; font-size: 14px; line-height: 1.48; color: #1D181A; }
+  .gesture-handle {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 108px;
+    height: 4px;
+    border-radius: 999px;
+    background: #1D181A;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="screen" data-platform="android" data-device="Pixel Tablet">
+  <header class="android-statusbar" aria-label="Android status bar">
+    <span>9:41 &nbsp; Tue Dec 16</span>
+    <div class="status-right" aria-hidden="true">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <path d="M8 10.5l6.5-7.5C12.8 1.6 10.5 1 8 1S3.2 1.6 1.5 3L8 10.5z"/>
+      </svg>
+      <span>90%</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+        <rect x="4" y="1" width="6" height="1.5" rx="0.5"/>
+        <rect x="2.5" y="2.5" width="9" height="10.5" rx="1.5"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="tablet-body">
+    <nav class="wide-rail" aria-label="Primary navigation rail">
+      <button type="button" class="rail-fab" id="railFab" aria-label="Toggle simmering timer" title="Toggle timer">
+        <span class="material-symbols-outlined" aria-hidden="true">timer</span>
+      </button>
+      <div class="rail-items">
+        <button type="button" class="rail-btn active">
+          <span class="rail-pill"><span class="material-symbols-outlined filled" aria-hidden="true">calendar_month</span></span>
+          <span>Menu</span>
+        </button>
+        <button type="button" class="rail-btn">
+          <span class="rail-pill"><span class="material-symbols-outlined" aria-hidden="true">checklist</span></span>
+          <span>Prep</span>
+        </button>
+        <button type="button" class="rail-btn">
+          <span class="rail-pill"><span class="material-symbols-outlined" aria-hidden="true">timer</span></span>
+          <span>Timers</span>
+        </button>
+        <button type="button" class="rail-btn">
+          <span class="rail-pill"><span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span></span>
+          <span>Pantry</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="scaffold-panes">
+      <aside class="list-pane" aria-label="Weekly menu list">
+        <div>
+          <h1 class="pane-title">Kinfolk Kitchen</h1>
+          <p class="pane-sub">Weekly Menu · Dec 16–22</p>
+        </div>
+        <div class="seg-menu">
+          <button type="button" class="day-row active" data-day="0">
+            <span class="day-badge">Mon 16</span>
+            <span class="day-dish">Charred Leek &amp; Bean Braise</span>
+            <span class="day-dur">35m</span>
+          </button>
+          <button type="button" class="day-row" data-day="1">
+            <span class="day-badge">Tue 17</span>
+            <span class="day-dish">Delicata &amp; Farro Bowl</span>
+            <span class="day-dur">40m</span>
+          </button>
+          <button type="button" class="day-row" data-day="2">
+            <span class="day-badge">Wed 18</span>
+            <span class="day-dish">Miso Mushroom Udon</span>
+            <span class="day-dur">25m</span>
+          </button>
+          <button type="button" class="day-row" data-day="3">
+            <span class="day-badge">Thu 19</span>
+            <span class="day-dish">Crispy Polenta &amp; Greens</span>
+            <span class="day-dur">30m</span>
+          </button>
+          <button type="button" class="day-row" data-day="4">
+            <span class="day-badge">Fri 20</span>
+            <span class="day-dish">Fennel Baked Trout</span>
+            <span class="day-dur">35m</span>
+          </button>
+          <button type="button" class="day-row" data-day="5">
+            <span class="day-badge">Sat 21</span>
+            <span class="day-dish">Tomato &amp; Lentil Ragù</span>
+            <span class="day-dur">50m</span>
+          </button>
+          <button type="button" class="day-row" data-day="6">
+            <span class="day-badge">Sun 22</span>
+            <span class="day-dish">Herbed Roast Chicken</span>
+            <span class="day-dur">65m</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="detail-pane" aria-label="Active recipe prep and checklist">
+        <div class="detail-header">
+          <div>
+            <span class="detail-kicker" id="tabDayKicker">Monday, Dec 16 · Dinner</span>
+            <h2 class="detail-title" id="tabRecipeTitle">Charred Leek &amp; White Bean Braise</h2>
+            <p class="detail-sub" id="tabRecipeSub">35 min total · 12 min simmer · Dutch oven</p>
+          </div>
+          <div class="header-right">
+            <div class="m3-seg-group" role="group" aria-label="Serving count scaler">
+              <button type="button" class="m3-seg-btn" data-servings="2">2</button>
+              <button type="button" class="m3-seg-btn active" data-servings="4">
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">check</span>
+                <span>4</span>
+              </button>
+              <button type="button" class="m3-seg-btn" data-servings="6">6</button>
+            </div>
+            <div class="culinary-art" aria-hidden="true">
+              <svg width="74" height="74" viewBox="0 0 72 72" fill="none">
+                <circle cx="36" cy="38" r="24" fill="#F6DCE2"/>
+                <rect x="14" y="34" width="44" height="20" rx="8" fill="#8C2D48"/>
+                <rect x="10" y="37" width="6" height="4" rx="2" fill="#74223A"/>
+                <rect x="56" y="37" width="6" height="4" rx="2" fill="#74223A"/>
+                <ellipse cx="28" cy="34" rx="5" ry="3.5" fill="#FAF8F5"/>
+                <ellipse cx="42" cy="34" rx="5.5" ry="3.5" fill="#FAF8F5"/>
+                <path d="M24 31 L18 16 L24 14 L30 31 Z" fill="#355E43"/>
+                <path d="M36 30 L39 14 L45 16 L40 31 Z" fill="#4C7A5C"/>
+                <circle cx="34" cy="24" r="3" fill="#B08B4F"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="prep-grid">
+          <section class="checklist-pane" aria-label="Ingredient checklist">
+            <div class="pane-subhead">
+              <h3 class="subhead-title">Scalable Ingredients</h3>
+              <span class="prep-count" id="prepCounter">1 of 6 prepped</span>
+            </div>
+            <div class="ing-seg">
+              <button type="button" class="ing-item checked" data-base="4" data-unit="large">
+                <span class="ing-left">
+                  <span class="m3-checkbox" aria-hidden="true">
+                    <span class="material-symbols-outlined ms-16" aria-hidden="true">check</span>
+                  </span>
+                  <span class="ing-name">Leeks, halved &amp; rinsed</span>
+                </span>
+                <span class="ing-qty">4 large</span>
+              </button>
+              <button type="button" class="ing-item" data-base="2" data-unit="cans">
+                <span class="ing-left">
+                  <span class="m3-checkbox" aria-hidden="true"></span>
+                  <span class="ing-name">Cannellini beans</span>
+                </span>
+                <span class="ing-qty">2 cans</span>
+              </button>
+              <button type="button" class="ing-item" data-base="360" data-unit="ml">
+                <span class="ing-left">
+                  <span class="m3-checkbox" aria-hidden="true"></span>
+                  <span class="ing-name">Vegetable stock</span>
+                </span>
+                <span class="ing-qty">360 ml</span>
+              </button>
+              <button type="button" class="ing-item" data-base="4" data-unit="cloves">
+                <span class="ing-left">
+                  <span class="m3-checkbox" aria-hidden="true"></span>
+                  <span class="ing-name">Garlic, thinly sliced</span>
+                </span>
+                <span class="ing-qty">4 cloves</span>
+              </button>
+              <button type="button" class="ing-item" data-base="2" data-unit="tbsp">
+                <span class="ing-left">
+                  <span class="m3-checkbox" aria-hidden="true"></span>
+                  <span class="ing-name">Extra-virgin olive oil</span>
+                </span>
+                <span class="ing-qty">2 tbsp</span>
+              </button>
+              <button type="button" class="ing-item" data-base="4" data-unit="sprigs">
+                <span class="ing-left">
+                  <span class="m3-checkbox" aria-hidden="true"></span>
+                  <span class="ing-name">Fresh thyme &amp; lemon zest</span>
+                </span>
+                <span class="ing-qty">4 sprigs</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="right-col">
+            <section class="timer-card" aria-label="Step countdown timer">
+              <div>
+                <span class="timer-label">Step 3 · Covered Simmer</span>
+                <span class="timer-val" id="timerDisplay">12:00</span>
+              </div>
+              <div class="timer-btns">
+                <button type="button" class="m3-filled-btn" id="timerToggleBtn" aria-label="Start simmering timer" title="Start timer">
+                  <span class="material-symbols-outlined ms-20" id="timerIcon" aria-hidden="true">play_arrow</span>
+                  <span id="timerBtnLabel">Start</span>
+                </button>
+                <button type="button" class="m3-tonal-icon" id="timerResetBtn" aria-label="Reset timer" title="Reset timer">
+                  <span class="material-symbols-outlined ms-20" aria-hidden="true">refresh</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="steps-pane" aria-label="Preparation steps">
+              <h3 class="subhead-title">Preparation Steps</h3>
+              <div class="step-row">
+                <span class="step-num">1</span>
+                <p class="step-p">Sear halved leeks cut-side down in olive oil for 5 minutes until caramelized.</p>
+              </div>
+              <div class="step-row">
+                <span class="step-num">2</span>
+                <p class="step-p">Stir in sliced garlic, thyme sprigs, drained cannellini beans, and stock.</p>
+              </div>
+              <div class="step-row">
+                <span class="step-num">3</span>
+                <p class="step-p">Cover partly and simmer gently for 12 minutes until silky; finish with lemon zest.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="gesture-handle" aria-hidden="true"></div>
+</div>
+
+<script>
+(function() {
+  const days = [
+    { kicker: 'Monday, Dec 16 · Dinner', title: 'Charred Leek & White Bean Braise', sub: '35 min total · 12 min simmer · Dutch oven' },
+    { kicker: 'Tuesday, Dec 17 · Dinner', title: 'Roasted Delicata & Farro Bowl', sub: '40 min total · Sheet pan · Maple tahini' },
+    { kicker: 'Wednesday, Dec 18 · Dinner', title: 'Miso Mushroom Broth Udon', sub: '25 min total · Kombu dashi · Scallions' },
+    { kicker: 'Thursday, Dec 19 · Dinner', title: 'Crispy Polenta & Braised Greens', sub: '30 min total · Cast iron · Aged pecorino' },
+    { kicker: 'Friday, Dec 20 · Dinner', title: 'Fennel & Citrus Baked Trout', sub: '35 min total · Roasted shallots · Capers' },
+    { kicker: 'Saturday, Dec 21 · Dinner', title: 'Heirloom Tomato & Lentil Ragù', sub: '50 min total · Slow simmer · Pappardelle' },
+    { kicker: 'Sunday, Dec 22 · Supper', title: 'Herbed Roast Chicken & Roots', sub: '65 min total · Cast iron · Pan jus' }
+  ];
+  document.querySelectorAll('.day-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('.day-row').forEach((r) => r.classList.remove('active'));
+      row.classList.add('active');
+      const d = days[Number(row.dataset.day)];
+      if (d) {
+        document.getElementById('tabDayKicker').textContent = d.kicker;
+        document.getElementById('tabRecipeTitle').textContent = d.title;
+        document.getElementById('tabRecipeSub').textContent = d.sub;
+      }
+    });
+  });
+
+  const ingRows = document.querySelectorAll('.ing-item');
+  function formatQty(val) {
+    return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(/\.0$/, '');
+  }
+  const segBtns = document.querySelectorAll('.m3-seg-btn');
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      segBtns.forEach((b) => { b.classList.remove('active'); b.innerHTML = b.dataset.servings; });
+      btn.classList.add('active');
+      btn.innerHTML = '<span class="material-symbols-outlined ms-16" aria-hidden="true">check</span><span>' + btn.dataset.servings + '</span>';
+      const factor = Number(btn.dataset.servings) / 4;
+      ingRows.forEach((row) => {
+        row.querySelector('.ing-qty').textContent = formatQty(Number(row.dataset.base) * factor) + ' ' + row.dataset.unit;
+      });
+    });
+  });
+
+  ingRows.forEach((row) => {
+    row.addEventListener('click', () => {
+      row.classList.toggle('checked');
+      row.querySelector('.m3-checkbox').innerHTML = row.classList.contains('checked')
+        ? '<span class="material-symbols-outlined ms-16" aria-hidden="true">check</span>' : '';
+      const count = document.querySelectorAll('.ing-item.checked').length;
+      document.getElementById('prepCounter').textContent = count + ' of ' + ingRows.length + ' prepped';
+    });
+  });
+
+  let remaining = 720, intervalId = null;
+  const display = document.getElementById('timerDisplay');
+  const btnLabel = document.getElementById('timerBtnLabel');
+  const iconEl = document.getElementById('timerIcon');
+  function render() {
+    display.textContent = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0');
+  }
+  function toggle() {
+    if (intervalId) {
+      clearInterval(intervalId); intervalId = null;
+      btnLabel.textContent = 'Start'; iconEl.textContent = 'play_arrow';
+    } else {
+      btnLabel.textContent = 'Pause'; iconEl.textContent = 'pause';
+      intervalId = setInterval(() => {
+        if (remaining > 0) { remaining -= 1; render(); }
+        else { clearInterval(intervalId); intervalId = null; btnLabel.textContent = 'Done'; iconEl.textContent = 'check'; }
+      }, 1000);
+    }
+  }
+  document.getElementById('timerToggleBtn').addEventListener('click', toggle);
+  document.getElementById('railFab').addEventListener('click', toggle);
+  document.getElementById('timerResetBtn').addEventListener('click', () => {
+    if (intervalId) { clearInterval(intervalId); intervalId = null; }
+    remaining = 720; render(); btnLabel.textContent = 'Start'; iconEl.textContent = 'play_arrow';
+  });
+
+  document.querySelectorAll('.rail-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rail-btn').forEach((b) => {
+        b.classList.remove('active');
+        b.querySelector('.material-symbols-outlined').classList.remove('filled');
+      });
+      btn.classList.add('active');
+      btn.querySelector('.material-symbols-outlined').classList.add('filled');
+    });
+  });
+})();
+</script>
+</body>
+</html>

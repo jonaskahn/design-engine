@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Stratum Audio — GNOME 51 / libadwaita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --window-bg: #222226;
+    --view-bg: #1D1D20;
+    --headerbar-bg: #2E2E32;
+    --sidebar-bg: #2E2E32;
+    --card-bg: rgba(255, 255, 255, 0.078);
+    --card-bg-solid: #2C2C31;
+    --text-primary: #FAFAFC;
+    --text-dimmed: rgba(255, 255, 255, 0.55);
+    --sep: rgba(255, 255, 255, 0.11);
+    --window-outline: rgba(255, 255, 255, 0.08);
+    --hover-fill: rgba(255, 255, 255, 0.07);
+    --selected-fill: rgba(255, 255, 255, 0.11);
+    --btn-fill: rgba(255, 255, 255, 0.10);
+    --btn-hover: rgba(255, 255, 255, 0.15);
+    --trough: rgba(255, 255, 255, 0.15);
+    --accent-bg: #EA580C;
+    --accent-fg: #FAFAFC;
+    --accent-text: #FB923C;
+    --green: #26A269;
+    --green-bright: #57E389;
+    --yellow: #F6D32D;
+    --red: #E01B24;
+    --toast-bg: #505053;
+    --font-ui: "Adwaita Sans", Inter, sans-serif;
+    --font-mono: "Adwaita Mono", ui-monospace, monospace;
+    --adw-shadow: 0 0 0 1px rgba(0, 0, 6, 0.22), 0 1px 3px 1px rgba(0, 0, 6, 0.28), 0 2px 6px 2px rgba(0, 0, 6, 0.18);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 14.67px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background-color: #161619;
+    user-select: none;
+  }
+
+  .gnome-desktop {
+    width: 1280px;
+    height: 800px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(880px 540px at 70% 25%, rgba(234, 88, 12, 0.14), transparent 62%),
+      radial-gradient(640px 440px at 20% 78%, rgba(38, 162, 105, 0.10), transparent 60%),
+      linear-gradient(180deg, #19191D 0%, #141417 100%);
+  }
+
+  /* AdwApplicationWindow: 15px CSD window corners + Adwaita CSD shadow */
+  .adw-window {
+    width: 1240px;
+    height: 760px;
+    border-radius: 15px;
+    border: 1px solid var(--window-outline);
+    box-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.15), 0 0 5px 2px rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    background: var(--window-bg);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .sep-v {
+    width: 1px;
+    align-self: stretch;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  .sep-h {
+    height: 1px;
+    width: 100%;
+    background: var(--sep);
+    flex-shrink: 0;
+  }
+
+  /* AdwNavigationSplitView Sidebar (240px) */
+  .adw-sidebar-pane {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .adw-sidebar-pane.collapsed {
+    width: 0;
+    overflow: hidden;
+  }
+
+  .adw-headerbar {
+    height: 46px;
+    padding: 6px;
+    background: var(--headerbar-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .hb-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hb-title-center {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .hb-title {
+    font-size: 14.67px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hb-subtitle {
+    font-size: 12px;
+    color: var(--text-dimmed);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 34x34 flat header bar icon button (9px radius) */
+  .adw-flat-icon {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .adw-flat-icon:hover {
+    background: var(--hover-fill);
+  }
+
+  .adw-flat-icon.toggled {
+    background: var(--selected-fill);
+    color: var(--accent-text);
+  }
+
+  /* Adwaita Close Button: 34px hit area, 24px circular 10% fill */
+  .adw-close-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 9999px;
+  }
+
+  .adw-close-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--btn-fill);
+    display: grid;
+    place-items: center;
+    transition: background 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .adw-close-btn:hover .adw-close-circle {
+    background: var(--btn-hover);
+  }
+
+  /* Sidebar List (36px rows, 9px radius) */
+  .adw-sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sb-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sb-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dimmed);
+    padding: 6px 12px;
+  }
+
+  .adw-sb-row {
+    min-height: 36px;
+    width: 100%;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14.67px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .adw-sb-row:hover {
+    background: var(--hover-fill);
+  }
+
+  .adw-sb-row.selected {
+    background: var(--selected-fill);
+    font-weight: 700;
+  }
+
+  .sb-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sb-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dimmed);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Main AdwToolbarView Content */
+  .adw-content-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--view-bg);
+    position: relative;
+  }
+
+  .adw-workspace {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .timeline-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* .card: 12px radius, three-layer Adwaita shadow */
+  .adw-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--adw-shadow);
+  }
+
+  .transport-card {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .adw-btn {
+    height: 34px;
+    padding: 5px 17px;
+    border-radius: 9px;
+    border: none;
+    background: var(--btn-fill);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14.67px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .adw-btn:hover {
+    background: var(--btn-hover);
+  }
+
+  .adw-btn.active {
+    background: rgba(234, 88, 12, 0.25);
+    color: #FFD8BE;
+  }
+
+  .adw-suggested {
+    height: 34px;
+    padding: 5px 17px;
+    border-radius: 9px;
+    border: none;
+    background: var(--accent-bg);
+    color: var(--accent-fg);
+    font-family: var(--font-ui);
+    font-size: 14.67px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .adw-suggested:hover {
+    filter: brightness(1.08);
+  }
+
+  .tc-pill {
+    height: 34px;
+    padding: 4px 12px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.28);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Ruler & Tracks inside .card */
+  .ruler-strip {
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .ruler-label {
+    width: 158px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dimmed);
+    flex-shrink: 0;
+  }
+
+  .ruler-canvas {
+    flex: 1;
+    height: 30px;
+    border-radius: 6px;
+    background: #161619;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .adw-loop-band {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 20%;
+    width: 37.5%;
+    background: rgba(234, 88, 12, 0.16);
+    border: 1px solid rgba(234, 88, 12, 0.50);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .adw-loop-band.off {
+    opacity: 0.25;
+  }
+
+  .cue-flag {
+    position: absolute;
+    top: 3px;
+    height: 24px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: none;
+    background: #36363A;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  .cue-flag:hover {
+    background: var(--accent-bg);
+  }
+
+  .ruler-num {
+    position: absolute;
+    inset: 0;
+    padding: 2px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dimmed);
+    pointer-events: none;
+  }
+
+  .lanes-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lane-card {
+    flex: 1;
+    min-height: 0;
+    padding: 8px 12px;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .lane-card.dimmed {
+    opacity: 0.42;
+  }
+
+  .lane-meta {
+    width: 158px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .lane-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .lane-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .lane-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .lane-sub {
+    font-size: 12px;
+    color: var(--text-dimmed);
+  }
+
+  .lane-btns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ms-pair {
+    display: flex;
+    gap: 4px;
+  }
+
+  .adw-chip-btn {
+    min-width: 28px;
+    height: 26px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: none;
+    background: var(--btn-fill);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .adw-chip-btn.mute-on {
+    background: var(--red);
+    color: #FAFAFC;
+  }
+
+  .adw-chip-btn.solo-on {
+    background: var(--accent-bg);
+    color: #FAFAFC;
+  }
+
+  .mono-readout {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dimmed);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wave-area {
+    flex: 1;
+    border-radius: 9px;
+    background: #151518;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .wave-area svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .playhead-pin {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent-text);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* Metering Card */
+  .meters-card {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .stereo-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stereo-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ch-id {
+    width: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dimmed);
+  }
+
+  .trough {
+    flex: 1;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--trough);
+    overflow: hidden;
+  }
+
+  .trough-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--green-bright) 0%, var(--green-bright) 72%, var(--yellow) 88%, var(--red) 100%);
+    transition: width 83ms linear;
+  }
+
+  .lufs-group {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .lufs-pill {
+    padding: 4px 12px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lufs-k {
+    font-size: 11px;
+    color: var(--text-dimmed);
+  }
+
+  .lufs-v {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lufs-v.ok {
+    color: var(--green-bright);
+  }
+
+  /* Right Mastering Chain Column (Boxed List + AdwToggleGroup) */
+  .chain-pane {
+    width: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  /* AdwToggleGroup: 34px tall, 3px inset, 9px radius */
+  .adw-toggle-group {
+    height: 34px;
+    padding: 3px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .adw-toggle-seg {
+    flex: 1;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-dimmed);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 8px;
+    cursor: pointer;
+  }
+
+  .adw-toggle-seg.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--text-primary);
+  }
+
+  /* .boxed-list: 12px radius, rows separated by 1px flex divider */
+  .boxed-list {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--adw-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .action-row {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .action-row.bypassed {
+    opacity: 0.52;
+  }
+
+  .ar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ar-title {
+    font-size: 14.67px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .ar-sub {
+    font-size: 12px;
+    color: var(--text-dimmed);
+  }
+
+  /* GtkSwitch-inspired toggle (46x26) */
+  .adw-switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-dimmed);
+    cursor: pointer;
+  }
+
+  .adw-switch {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-bg);
+    cursor: pointer;
+  }
+
+  .scale-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .scale-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-dimmed);
+  }
+
+  input[type="range"].adw-scale {
+    width: 100%;
+    height: 20px;
+    accent-color: var(--accent-bg);
+    cursor: pointer;
+  }
+
+  /* AdwToast bottom pill */
+  .adw-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    background: var(--toast-bg);
+    color: #FAFAFC;
+    border-radius: 150px;
+    padding: 6px 12px 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    z-index: 10;
+  }
+
+  .adw-toast-btn {
+    height: 26px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FAFAFC;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid rgba(251, 146, 60, 0.85);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="gnome-desktop">
+  <div class="adw-window" role="application" aria-label="Stratum Audio">
+    <!-- AdwNavigationSplitView Sidebar (240px) -->
+    <aside class="adw-sidebar-pane" id="adwSidebar" aria-label="Episode Bins">
+      <header class="adw-headerbar">
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" aria-label="Search episodes" title="Search Episodes">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4"/>
+              <path d="M10.5 10.5L13.5 13.5"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hb-title-center">
+          <span class="hb-title">Stratum</span>
+        </div>
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" aria-label="New mastering session" title="New Session">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 3v10M3 8h10"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="adw-sidebar-list">
+        <div class="sb-section">
+          <div class="sb-heading">Episodes</div>
+          <button type="button" class="adw-sb-row selected" data-ep="Ep 42: Urban Acoustic Ecology">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+            </svg>
+            <span class="sb-name">Ep 42: Ecology</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-ep="Ep 41: Harbor Foghorns">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+            </svg>
+            <span class="sb-name">Ep 41: Harbor</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-ep="Ep 40: Subway Acoustics">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 8h2l1.5-4 2.5 8 2-6 1.5 2H14"/>
+            </svg>
+            <span class="sb-name">Ep 40: Subway</span>
+          </button>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-heading">Buses &amp; Takes</div>
+          <button type="button" class="adw-sb-row selected">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 4h10M3 8h10M3 12h10"/>
+            </svg>
+            <span class="sb-name">Raw Stems</span>
+            <span class="sb-meta">4</span>
+          </button>
+          <button type="button" class="adw-sb-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="2.5" y="3" width="11" height="10" rx="2"/>
+              <path d="M6 6.5v3M10 5.5v5"/>
+            </svg>
+            <span class="sb-name">Master Bus</span>
+            <span class="sb-meta">ST</span>
+          </button>
+          <button type="button" class="adw-sb-row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="5"/>
+              <circle cx="8" cy="8" r="1.5"/>
+            </svg>
+            <span class="sb-name">Print Takes</span>
+            <span class="sb-meta">v3</span>
+          </button>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-heading">Cue Markers</div>
+          <button type="button" class="adw-sb-row" data-jump="0.06">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+            </svg>
+            <span class="sb-name">Intro Duck</span>
+            <span class="sb-meta">00:14</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-jump="0.42">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+            </svg>
+            <span class="sb-name">Streetcar Pass</span>
+            <span class="sb-meta">01:42</span>
+          </button>
+          <button type="button" class="adw-sb-row" data-jump="0.78">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 2.5v11M4 3h8l-1.5 2.5L12 8H4"/>
+            </svg>
+            <span class="sb-name">Outro Fade</span>
+            <span class="sb-meta">03:08</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sep-v" role="separator"></div>
+
+    <!-- AdwToolbarView Content -->
+    <div class="adw-content-pane">
+      <!-- 46px AdwHeaderBar: NO menubar, NO minimize/maximize, close-only trailing -->
+      <header class="adw-headerbar">
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" id="toggleSidebarBtn" aria-label="Toggle Sidebar" title="Toggle Sidebar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="2"/>
+              <path d="M6 2.5v11"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hb-title-center">
+          <span class="hb-title" id="adwTitle">Ep 42: Urban Acoustic Ecology</span>
+          <span class="hb-subtitle">48 kHz · 24-bit · Target -16.0 LUFS</span>
+        </div>
+
+        <div class="hb-group">
+          <button type="button" class="adw-flat-icon" aria-label="Primary Menu" title="Main Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 4h10M3 8h10M3 12h10"/>
+            </svg>
+          </button>
+          <button type="button" class="adw-close-btn" aria-label="Close Window" title="Close">
+            <span class="adw-close-circle">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <div class="sep-h" role="separator"></div>
+
+      <main class="adw-workspace">
+        <section class="timeline-area" aria-label="Waveform Timeline and Loudness Meters">
+          <div class="adw-card transport-card">
+            <div class="hb-group">
+              <button type="button" class="adw-btn" id="rewindBtn" aria-label="Return to Start" title="Return to Start">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <rect x="2.5" y="3" width="2" height="10" rx="1"/>
+                  <path d="M13 3L6 8l7 5V3z"/>
+                </svg>
+                <span>Start</span>
+              </button>
+              <button type="button" class="adw-btn active" id="playBtn">
+                <svg id="playIcon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5l9 5.5-9 5.5V2.5z"/>
+                </svg>
+                <span id="playText">Play</span>
+              </button>
+              <button type="button" class="adw-btn active" id="loopBtn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 2.5l2 2-2 2M2.5 7.5v-2a1 1 0 011-1h9.5M5 13.5l-2-2 2-2M13.5 8.5v2a1 1 0 01-1 1H3"/>
+                </svg>
+                <span>Loop</span>
+              </button>
+            </div>
+
+            <div class="tc-pill" id="timecode">01:24.380</div>
+
+            <button type="button" class="adw-suggested" id="exportBtn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 10V2.5M5 5.5L8 2.5l3 3M3 11v2.5h10V11"/>
+              </svg>
+              <span>Export Master</span>
+            </button>
+          </div>
+
+          <div class="adw-card ruler-strip">
+            <span class="ruler-label">Timeline · 04:00.0</span>
+            <div class="ruler-canvas" id="rulerCanvas" title="Click to scrub playhead">
+              <div class="adw-loop-band" id="loopBand"></div>
+              <button type="button" class="cue-flag" data-pos="0.06" style="left: 6%;">Intro Duck</button>
+              <button type="button" class="cue-flag" data-pos="0.42" style="left: 42%;">Streetcar</button>
+              <button type="button" class="cue-flag" data-pos="0.78" style="left: 78%;">Outro</button>
+              <div class="ruler-num">
+                <span>00:00</span>
+                <span>00:48</span>
+                <span>01:36</span>
+                <span>02:24</span>
+                <span>03:12</span>
+                <span>04:00</span>
+              </div>
+              <div class="playhead-pin" id="rulerPin" style="left: 35.1%;"></div>
+            </div>
+          </div>
+
+          <div class="lanes-list" id="lanesList"></div>
+
+          <div class="adw-card meters-card" aria-label="Loudness and Stereo Peak Meters">
+            <div class="stereo-stack">
+              <div class="stereo-line">
+                <span class="ch-id">L</span>
+                <div class="trough"><div class="trough-fill" id="fillL" style="width: 78%;"></div></div>
+                <span class="mono-readout" id="peakL">-1.4 dB</span>
+              </div>
+              <div class="stereo-line">
+                <span class="ch-id">R</span>
+                <div class="trough"><div class="trough-fill" id="fillR" style="width: 76%;"></div></div>
+                <span class="mono-readout" id="peakR">-1.6 dB</span>
+              </div>
+            </div>
+            <div class="lufs-group">
+              <div class="lufs-pill">
+                <span class="lufs-k">Integrated</span>
+                <span class="lufs-v ok" id="lufsInt">-16.0 LUFS</span>
+              </div>
+              <div class="lufs-pill">
+                <span class="lufs-k">Short-Term</span>
+                <span class="lufs-v" id="lufsShort">-15.4 LUFS</span>
+              </div>
+              <div class="lufs-pill">
+                <span class="lufs-k">True Peak</span>
+                <span class="lufs-v ok" id="truePeak">-1.2 dBTP</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Mastering Chain Panel (AdwToggleGroup + .boxed-list) -->
+        <aside class="chain-pane" aria-label="Mastering Chain Controls">
+          <div class="adw-toggle-group" role="tablist" aria-label="Inspector Mode">
+            <button type="button" class="adw-toggle-seg active" role="tab" aria-selected="true">Mastering Chain</button>
+            <button type="button" class="adw-toggle-seg" role="tab" aria-selected="false">Targets</button>
+          </div>
+
+          <div class="boxed-list">
+            <div class="action-row">
+              <div class="ar-head">
+                <div>
+                  <div class="ar-title">High-Pass Filter</div>
+                  <div class="ar-sub">18 dB/oct Butterworth</div>
+                </div>
+                <label class="adw-switch-label">
+                  <input type="checkbox" class="adw-switch" id="chkHpf" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="scale-wrap">
+                <div class="scale-head">
+                  <label for="rngHpf">Cutoff Frequency</label>
+                  <span class="mono-readout" id="valHpf">80 Hz</span>
+                </div>
+                <input type="range" class="adw-scale" id="rngHpf" min="40" max="160" value="80">
+              </div>
+            </div>
+
+            <div class="sep-h" role="separator"></div>
+
+            <div class="action-row">
+              <div class="ar-head">
+                <div>
+                  <div class="ar-title">De-Esser</div>
+                  <div class="ar-sub">Split-Band 6.2 kHz</div>
+                </div>
+                <label class="adw-switch-label">
+                  <input type="checkbox" class="adw-switch" id="chkDeess" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="scale-wrap">
+                <div class="scale-head">
+                  <label for="rngDeess">Max Reduction</label>
+                  <span class="mono-readout" id="valDeess">-4.5 dB</span>
+                </div>
+                <input type="range" class="adw-scale" id="rngDeess" min="0" max="12" step="0.5" value="4.5">
+              </div>
+            </div>
+
+            <div class="sep-h" role="separator"></div>
+
+            <div class="action-row">
+              <div class="ar-head">
+                <div>
+                  <div class="ar-title">Bus Compressor</div>
+                  <div class="ar-sub">2.5:1 · Auto Release</div>
+                </div>
+                <label class="adw-switch-label">
+                  <input type="checkbox" class="adw-switch" id="chkComp" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="scale-wrap">
+                <div class="scale-head">
+                  <label for="rngComp">Threshold</label>
+                  <span class="mono-readout" id="valComp">-18.0 dB</span>
+                </div>
+                <input type="range" class="adw-scale" id="rngComp" min="-30" max="-6" step="0.5" value="-18">
+              </div>
+            </div>
+
+            <div class="sep-h" role="separator"></div>
+
+            <div class="action-row">
+              <div class="ar-head">
+                <div>
+                  <div class="ar-title">True Peak Limiter</div>
+                  <div class="ar-sub">4x Oversampled ISP</div>
+                </div>
+                <label class="adw-switch-label">
+                  <input type="checkbox" class="adw-switch" id="chkLim" checked>
+                  <span>On</span>
+                </label>
+              </div>
+              <div class="scale-wrap">
+                <div class="scale-head">
+                  <label for="rngLim">Ceiling</label>
+                  <span class="mono-readout" id="valLim">-1.2 dBTP</span>
+                </div>
+                <input type="range" class="adw-scale" id="rngLim" min="-3.0" max="-0.3" step="0.1" value="-1.2">
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <div class="adw-toast" id="adwToast" hidden role="status">
+        <span id="toastText">Exported Ep42_Master_16LUFS.wav</span>
+        <button type="button" class="adw-toast-btn" id="dismissToastBtn">Dismiss</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tracks = [
+    { id: 'host', name: 'Host Mic', sub: 'Clara Vance · Dynamic', color: '#F97316', gain: '-1.5 dB', muted: false, solo: false, seed: 11 },
+    { id: 'guest', name: 'Guest Remote', sub: 'Dr. Kenji Sato · Studio', color: '#38BDF8', gain: '-3.0 dB', muted: false, solo: false, seed: 29 },
+    { id: 'field', name: 'Field Ambience', sub: 'Binaural XY · Streetcar', color: '#34D399', gain: '-14.2 dB', muted: false, solo: false, seed: 47 },
+    { id: 'music', name: 'Music Bed', sub: 'Modular Pad · Duck -6 dB', color: '#EAB308', gain: '-18.5 dB', muted: false, solo: false, seed: 73 }
+  ];
+
+  let playhead = 0.351;
+  let playing = false;
+  let loopOn = true;
+  let timer = null;
+
+  function buildWavePath(seed, density) {
+    let topPts = [], botPts = [];
+    const n = 160;
+    for (let i = 0; i <= n; i++) {
+      const x = (i / n) * 1000;
+      const env = Math.sin((i / n) * Math.PI * 3.2 + seed) * 0.35 + 0.65;
+      const burst = Math.abs(Math.sin(i * 0.43 + seed * 1.7) * Math.cos(i * 0.19 - seed));
+      const amp = Math.max(3, (burst * 34 + ((i * seed) % 9)) * env * density);
+      topPts.push(`${x.toFixed(1)},${(50 - amp).toFixed(1)}`);
+      botPts.unshift(`${x.toFixed(1)},${(50 + amp).toFixed(1)}`);
+    }
+    return `M0,50 L${topPts.join(' L')} L${botPts.join(' L')} Z`;
+  }
+
+  function renderTracks() {
+    const list = document.getElementById('lanesList');
+    const anySolo = tracks.some(t => t.solo);
+    list.innerHTML = '';
+    tracks.forEach((t, idx) => {
+      const active = !t.muted && (!anySolo || t.solo);
+      const card = document.createElement('div');
+      card.className = 'adw-card lane-card' + (active ? '' : ' dimmed');
+      const density = t.id === 'field' ? 0.65 : t.id === 'music' ? 0.52 : 0.95;
+      card.innerHTML = `
+        <div class="lane-meta">
+          <div>
+            <div class="lane-top">
+              <span class="lane-title"><span class="lane-dot" style="background:${t.color};"></span>${t.name}</span>
+              <span class="mono-readout">${t.gain}</span>
+            </div>
+            <div class="lane-sub">${t.sub}</div>
+          </div>
+          <div class="lane-btns">
+            <div class="ms-pair">
+              <button type="button" class="adw-chip-btn ${t.muted ? 'mute-on' : ''}" data-act="mute" data-idx="${idx}" aria-label="Mute ${t.name}" title="Mute ${t.name}">M</button>
+              <button type="button" class="adw-chip-btn ${t.solo ? 'solo-on' : ''}" data-act="solo" data-idx="${idx}" aria-label="Solo ${t.name}" title="Solo ${t.name}">S</button>
+            </div>
+            <span class="mono-readout">${active ? 'Active' : 'Muted'}</span>
+          </div>
+        </div>
+        <div class="wave-area" title="Click to scrub playhead">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <path d="${buildWavePath(t.seed, density)}" fill="${t.color}" fill-opacity="0.34" stroke="${t.color}" stroke-width="1.2"/>
+          </svg>
+          <div class="playhead-pin" style="left:${(playhead * 100).toFixed(2)}%;"></div>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function formatTime(frac) {
+    const totalSec = frac * 240;
+    const m = Math.floor(totalSec / 60);
+    const s = Math.floor(totalSec % 60);
+    const ms = Math.floor((totalSec - Math.floor(totalSec)) * 1000);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+  }
+
+  function updatePlayheadDOM() {
+    document.getElementById('timecode').textContent = formatTime(playhead);
+    document.getElementById('rulerPin').style.left = `${(playhead * 100).toFixed(2)}%`;
+    document.querySelectorAll('.wave-area .playhead-pin').forEach(el => {
+      el.style.left = `${(playhead * 100).toFixed(2)}%`;
+    });
+  }
+
+  function updateMeters() {
+    const anySolo = tracks.some(t => t.solo);
+    const activeCount = tracks.filter(t => !t.muted && (!anySolo || t.solo)).length;
+    const compOn = document.getElementById('chkComp').checked;
+    const limOn = document.getElementById('chkLim').checked;
+    const compThresh = parseFloat(document.getElementById('rngComp').value);
+    const limCeil = parseFloat(document.getElementById('rngLim').value);
+
+    let baseLufs = activeCount === 0 ? -60.0 : -16.0 - (4 - activeCount) * 1.4;
+    if (compOn) baseLufs += (-18 - compThresh) * 0.14;
+    if (!limOn) baseLufs -= 1.1;
+
+    const jitter = playing ? (Math.sin(playhead * 90) * 0.7) : 0;
+    const intLufs = Math.min(-9.0, Math.max(-60.0, baseLufs));
+    const shortLufs = Math.min(-8.0, Math.max(-60.0, intLufs + 0.6 + jitter));
+    const tp = activeCount === 0 ? -60.0 : (limOn ? limCeil : Math.min(-0.2, limCeil + 1.4));
+
+    document.getElementById('lufsInt').textContent = activeCount === 0 ? '-∞ LUFS' : `${intLufs.toFixed(1)} LUFS`;
+    document.getElementById('lufsShort').textContent = activeCount === 0 ? '-∞ LUFS' : `${shortLufs.toFixed(1)} LUFS`;
+    document.getElementById('truePeak').textContent = activeCount === 0 ? '-∞ dBTP' : `${tp.toFixed(1)} dBTP`;
+
+    const pctL = activeCount === 0 ? 4 : Math.min(96, Math.max(12, 82 + jitter * 6 + (intLufs + 16) * 2));
+    const pctR = activeCount === 0 ? 4 : Math.min(95, Math.max(12, pctL - 2));
+    document.getElementById('fillL').style.width = `${pctL.toFixed(0)}%`;
+    document.getElementById('fillR').style.width = `${pctR.toFixed(0)}%`;
+    document.getElementById('peakL').textContent = activeCount === 0 ? '-∞ dB' : `${(tp - 0.2).toFixed(1)} dB`;
+    document.getElementById('peakR').textContent = activeCount === 0 ? '-∞ dB' : `${(tp - 0.4).toFixed(1)} dB`;
+  }
+
+  document.getElementById('lanesList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (btn) {
+      const idx = Number(btn.dataset.idx);
+      const act = btn.dataset.act;
+      tracks[idx][act === 'mute' ? 'muted' : 'solo'] = !tracks[idx][act === 'mute' ? 'muted' : 'solo'];
+      renderTracks();
+      updateMeters();
+      return;
+    }
+    const area = e.target.closest('.wave-area');
+    if (area) {
+      const rect = area.getBoundingClientRect();
+      playhead = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      updatePlayheadDOM();
+      updateMeters();
+    }
+  });
+
+  document.getElementById('rulerCanvas').addEventListener('click', (e) => {
+    const fg = e.target.closest('.cue-flag');
+    if (fg) playhead = parseFloat(fg.dataset.pos);
+    else {
+      const rect = e.currentTarget.getBoundingClientRect();
+      playhead = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    }
+    updatePlayheadDOM();
+    updateMeters();
+  });
+
+  document.getElementById('playBtn').addEventListener('click', () => {
+    playing = !playing;
+    document.getElementById('playText').textContent = playing ? 'Pause' : 'Play';
+    document.getElementById('playIcon').innerHTML = playing
+      ? '<rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/>'
+      : '<path d="M4 2.5l9 5.5-9 5.5V2.5z"/>';
+    if (playing) {
+      timer = setInterval(() => {
+        playhead += 0.0025;
+        if (loopOn && playhead > 0.575) playhead = 0.20;
+        if (playhead > 1) playhead = 0;
+        updatePlayheadDOM();
+        updateMeters();
+      }, 60);
+    } else {
+      clearInterval(timer);
+      updateMeters();
+    }
+  });
+
+  document.getElementById('rewindBtn').addEventListener('click', () => {
+    playhead = 0;
+    updatePlayheadDOM();
+    updateMeters();
+  });
+
+  document.getElementById('loopBtn').addEventListener('click', (e) => {
+    loopOn = !loopOn;
+    e.currentTarget.classList.toggle('active', loopOn);
+    document.getElementById('loopBand').classList.toggle('off', !loopOn);
+  });
+
+  document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+    document.getElementById('adwSidebar').classList.toggle('collapsed');
+  });
+
+  document.querySelectorAll('.adw-sb-row[data-ep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.adw-sb-row[data-ep]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('adwTitle').textContent = btn.dataset.ep;
+    });
+  });
+
+  document.querySelectorAll('.adw-sb-row[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playhead = parseFloat(btn.dataset.jump);
+      updatePlayheadDOM();
+      updateMeters();
+    });
+  });
+
+  [
+    ['chkHpf', 'rngHpf', 'valHpf', v => `${v} Hz`],
+    ['chkDeess', 'rngDeess', 'valDeess', v => `-${Number(v).toFixed(1)} dB`],
+    ['chkComp', 'rngComp', 'valComp', v => `${Number(v).toFixed(1)} dB`],
+    ['chkLim', 'rngLim', 'valLim', v => `${Number(v).toFixed(1)} dBTP`]
+  ].forEach(([chkId, rngId, valId, fmt]) => {
+    const chk = document.getElementById(chkId);
+    const rng = document.getElementById(rngId);
+    const val = document.getElementById(valId);
+    chk.addEventListener('change', () => {
+      chk.closest('.action-row').classList.toggle('bypassed', !chk.checked);
+      updateMeters();
+    });
+    rng.addEventListener('input', () => {
+      val.textContent = fmt(rng.value);
+      updateMeters();
+    });
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    document.getElementById('adwToast').hidden = false;
+  });
+
+  document.getElementById('dismissToastBtn').addEventListener('click', () => {
+    document.getElementById('adwToast').hidden = true;
+  });
+
+  renderTracks();
+  updatePlayheadDOM();
+  updateMeters();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Design a native desktop Git client with a visual commit graph, branch sidebar, and hunk-level diff viewer tailored natively for macOS, Windows 11, and GNOME GTK.

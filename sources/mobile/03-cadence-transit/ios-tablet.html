@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadence Transit — iPadOS (iPad Air 11 M4)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #090C11;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color: #EBF1F8;
+    font-size: 15px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen {
+    position: relative;
+    width: 1180px;
+    max-width: 100%;
+    height: 820px;
+    background: #0F141C;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  .ipad-statusbar {
+    height: 24px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 20, 28, 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    color: #EBF1F8;
+    flex-shrink: 0;
+  }
+  .ipad-status-right { display: flex; align-items: center; gap: 8px; }
+  .split-view {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+  /* Dark Liquid Glass Sidebar */
+  .glass-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: rgba(22, 29, 40, 0.84);
+    backdrop-filter: blur(22px) saturate(1.8);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+  }
+  .sep-v { width: 1px; background: rgba(235, 241, 248, 0.1); flex-shrink: 0; }
+  .sep-h { height: 1px; background: rgba(235, 241, 248, 0.08); margin: 0 16px 0 64px; }
+  .sidebar-title { margin: 4px 0 0 4px; font-size: 22px; font-weight: 700; color: #EBF1F8; }
+  .pass-card {
+    background: #1B222E;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pass-brand { font-size: 12px; font-weight: 600; color: #A8B6C9; }
+  .pass-bal { font-size: 24px; font-weight: 700; color: #EBF1F8; }
+  .nfc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #123524;
+    color: #9FE2BF;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .sidebar-label { margin: 0 0 8px 6px; font-size: 12px; font-weight: 600; color: #A8B6C9; }
+  .sidebar-list { display: flex; flex-direction: column; gap: 4px; }
+  .side-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: #EBF1F8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+  }
+  .side-btn.active { background: #1E3A5F; color: #D0E4FF; font-weight: 600; }
+  button:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
+  /* Detail Canvas */
+  .detail-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #0F141C;
+  }
+  .ipad-top-bar {
+    height: 60px;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .top-bar-title { margin: 0; font-size: 20px; font-weight: 700; color: #EBF1F8; }
+  .top-bar-sub { font-size: 13px; color: #A8B6C9; }
+  .top-bar-right { display: flex; align-items: center; gap: 12px; }
+  .ios-seg {
+    display: inline-flex;
+    background: #151B24;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .seg-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #A8B6C9;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn.active { background: #1E3A5F; color: #D0E4FF; }
+  .ios-btn-prominent {
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  /* Split Workspace */
+  .workspace-grid {
+    flex: 1;
+    min-height: 0;
+    padding: 8px 24px 28px 24px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+  }
+  .schematic-card {
+    background: #1B222E;
+    border-radius: 20px;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; }
+  .dep-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px; }
+  .live-updated { font-size: 13px; color: #60A5FA; font-weight: 600; }
+  .card-title { margin: 0; font-size: 17px; font-weight: 600; color: #EBF1F8; }
+  .card-meta { font-size: 13px; color: #A8B6C9; }
+  .svg-stage {
+    flex: 1;
+    border-radius: 16px;
+    background: #131822;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stop-node { cursor: pointer; }
+  .legend-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #151B24;
+    font-size: 13px;
+    color: #EBF1F8;
+  }
+  .line-dot { width: 10px; height: 10px; border-radius: 999px; }
+  /* Departures List */
+  .departures-card {
+    background: #1B222E;
+    border-radius: 20px;
+    border: 1px solid rgba(235, 241, 248, 0.08);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .dep-row {
+    width: 100%;
+    min-height: 72px;
+    padding: 12px 12px;
+    border: none;
+    background: transparent;
+    color: #EBF1F8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .dep-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .line-tag {
+    min-width: 44px;
+    height: 32px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .line-m2 { background: #1E3A5F; color: #D0E4FF; }
+  .line-t14 { background: #3A270B; color: #FCD38D; }
+  .line-f3 { background: #0E3735; color: #99F6E4; }
+  .dep-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .dep-dest { font-size: 15px; font-weight: 600; color: #EBF1F8; }
+  .crowd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .crowd-seats { background: #123524; color: #9FE2BF; }
+  .crowd-standing { background: #3A270B; color: #FCD38D; }
+  .dep-right { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .dep-min { font-size: 18px; font-weight: 700; color: #60A5FA; }
+  .dep-plat { font-size: 12px; color: #A8B6C9; }
+  .home-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 5px;
+    border-radius: 999px;
+    background: #EBF1F8;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="screen" data-platform="ios" data-device="iPad Air 11 (M4)">
+  <header class="ipad-statusbar" aria-label="iPadOS status bar">
+    <span>9:41 &nbsp; Tue Dec 16</span>
+    <div class="ipad-status-right" aria-hidden="true">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1.5 4.2C5.1 1 10.9 1 14.5 4.2"/>
+        <path d="M4.2 7C6.3 5.1 9.7 5.1 11.8 7"/>
+        <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>88%</span>
+      <svg width="24" height="12" viewBox="0 0 25 12" fill="none">
+        <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        <rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="split-view">
+    <aside class="glass-sidebar" aria-label="Transit pass and hubs sidebar">
+      <h1 class="sidebar-title">Cadence</h1>
+
+      <div class="pass-card">
+        <span class="pass-brand">MetroCard · Zone 1–3</span>
+        <span class="pass-bal" id="ipadBalance">€34.50</span>
+        <span class="nfc-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 8.5a6.5 6.5 0 0 1 0 7"/>
+            <path d="M10 6a10 10 0 0 1 0 12"/>
+          </svg>
+          <span>NFC Active · Tap Ready</span>
+        </span>
+      </div>
+
+      <div>
+        <h2 class="sidebar-label">Saved Interchanges</h2>
+        <div class="sidebar-list">
+          <button type="button" class="side-btn active" data-hub="Central Pier">
+            <span>Central Pier</span>
+            <span>M2 · 14 · F3</span>
+          </button>
+          <button type="button" class="side-btn" data-hub="Museum Plaza">
+            <span>Museum Plaza</span>
+            <span>M2 · 14</span>
+          </button>
+          <button type="button" class="side-btn" data-hub="Harbor Gate">
+            <span>Harbor Gate</span>
+            <span>14 · F3</span>
+          </button>
+          <button type="button" class="side-btn" data-hub="North Terminal">
+            <span>North Terminal</span>
+            <span>M2 · Rail</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sep-v" role="separator"></div>
+
+    <main class="detail-pane">
+      <div class="ipad-top-bar">
+        <div>
+          <h2 class="top-bar-title" id="ipadHubTitle">Central Pier Interchange</h2>
+          <span class="top-bar-sub">Multimodal Corridor · Real-time telemetry</span>
+        </div>
+        <div class="top-bar-right">
+          <div class="ios-seg" role="group" aria-label="Filter transit lines">
+            <button type="button" class="seg-btn active" data-line="all">All</button>
+            <button type="button" class="seg-btn" data-line="m2">M2</button>
+            <button type="button" class="seg-btn" data-line="t14">14</button>
+            <button type="button" class="seg-btn" data-line="f3">F3</button>
+          </div>
+          <button type="button" class="ios-btn-prominent" id="topUpBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Add €10.00</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Schematic -->
+        <section class="schematic-card" aria-label="Interactive line schematic">
+          <div class="card-head">
+            <h3 class="card-title">Multimodal Route Schematic</h3>
+            <span class="card-meta" id="ipadStopReadout">Focused: Central Pier</span>
+          </div>
+          <div class="svg-stage">
+            <svg width="100%" viewBox="0 0 460 300" role="img" aria-label="Interactive multimodal schematic">
+              <path d="M40 90 L190 90 L310 90 L420 90" fill="none" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/>
+              <path d="M40 200 L140 200 L190 90 L310 206 L420 206" fill="none" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M140 200 C205 262, 315 262, 420 206" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+              <g class="stop-node" data-stop="Central Pier" tabindex="0" role="button" aria-label="Central Pier">
+                <circle cx="190" cy="90" r="18" fill="transparent"/>
+                <circle cx="190" cy="90" r="14" fill="#60A5FA" opacity="0.22"/>
+                <circle cx="190" cy="90" r="9" fill="#0F141C" stroke="#EBF1F8" stroke-width="3"/>
+                <text x="190" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#EBF1F8">Central Pier</text>
+              </g>
+              <g class="stop-node" data-stop="Museum Plaza" tabindex="0" role="button" aria-label="Museum Plaza">
+                <circle cx="310" cy="90" r="18" fill="transparent"/>
+                <circle cx="310" cy="90" r="7.5" fill="#0F141C" stroke="#60A5FA" stroke-width="3"/>
+                <text x="310" y="64" text-anchor="middle" font-size="12" font-weight="500" fill="#A8B6C9">Museum Plaza</text>
+              </g>
+              <g class="stop-node" data-stop="Harbor Gate" tabindex="0" role="button" aria-label="Harbor Gate">
+                <circle cx="140" cy="200" r="18" fill="transparent"/>
+                <circle cx="140" cy="200" r="8" fill="#0F141C" stroke="#2DD4BF" stroke-width="3"/>
+                <text x="118" y="176" text-anchor="middle" font-size="12" font-weight="500" fill="#A8B6C9">Harbor Gate</text>
+              </g>
+              <g class="stop-node" data-stop="North Terminal" tabindex="0" role="button" aria-label="North Terminal">
+                <circle cx="420" cy="90" r="18" fill="transparent"/>
+                <circle cx="420" cy="90" r="7.5" fill="#0F141C" stroke="#60A5FA" stroke-width="3"/>
+                <text x="410" y="64" text-anchor="middle" font-size="12" font-weight="500" fill="#A8B6C9">North Terminal</text>
+              </g>
+
+              <rect x="24" y="79" width="34" height="22" rx="6" fill="#1E3A5F"/>
+              <text x="41" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#D0E4FF">M2</text>
+              <rect x="24" y="189" width="34" height="22" rx="6" fill="#3A270B"/>
+              <text x="41" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#FCD38D">14</text>
+              <rect x="255" y="246" width="34" height="22" rx="6" fill="#0E3735"/>
+              <text x="272" y="261" text-anchor="middle" font-size="11" font-weight="700" fill="#99F6E4">F3</text>
+            </svg>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="line-dot" style="background:#60A5FA;"></span>Metro M2 · Every 4 min</span>
+            <span class="legend-item"><span class="line-dot" style="background:#FBBF24;"></span>Tram 14 · Every 8 min</span>
+            <span class="legend-item"><span class="line-dot" style="background:#2DD4BF;"></span>Ferry F3 · Every 15 min</span>
+          </div>
+        </section>
+
+        <!-- Right Live Departures -->
+        <section class="departures-card" aria-label="Live departures board">
+          <div class="dep-card-head">
+            <h3 class="card-title">Live Departures</h3>
+            <span class="live-updated">Updated now</span>
+          </div>
+          <button type="button" class="dep-row" data-line="m2">
+            <span class="dep-left">
+              <span class="line-tag line-m2">M2</span>
+              <span class="dep-info">
+                <span class="dep-dest">North Terminal</span>
+                <span class="crowd-badge crowd-seats">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Seats available</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">2 min</span>
+              <span class="dep-plat">Platform 1</span>
+            </span>
+          </button>
+          <div class="sep-h" role="separator"></div>
+          <button type="button" class="dep-row" data-line="t14">
+            <span class="dep-left">
+              <span class="line-tag line-t14">14</span>
+              <span class="dep-info">
+                <span class="dep-dest">Museum Plaza · West</span>
+                <span class="crowd-badge crowd-standing">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                  <span>Standing room</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">6 min</span>
+              <span class="dep-plat">Stop B</span>
+            </span>
+          </button>
+          <div class="sep-h" role="separator"></div>
+          <button type="button" class="dep-row" data-line="f3">
+            <span class="dep-left">
+              <span class="line-tag line-f3">F3</span>
+              <span class="dep-info">
+                <span class="dep-dest">Harbor Gate · River Pier</span>
+                <span class="crowd-badge crowd-seats">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Seats available</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">11 min</span>
+              <span class="dep-plat">Berth 3</span>
+            </span>
+          </button>
+          <div class="sep-h" role="separator"></div>
+          <button type="button" class="dep-row" data-line="m2">
+            <span class="dep-left">
+              <span class="line-tag line-m2">M2</span>
+              <span class="dep-info">
+                <span class="dep-dest">South Station Express</span>
+                <span class="crowd-badge crowd-standing">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                  <span>Standing room</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">15 min</span>
+              <span class="dep-plat">Platform 2</span>
+            </span>
+          </button>
+          <div class="sep-h" role="separator"></div>
+          <button type="button" class="dep-row" data-line="t14">
+            <span class="dep-left">
+              <span class="line-tag line-t14">14</span>
+              <span class="dep-info">
+                <span class="dep-dest">Old Town Loop</span>
+                <span class="crowd-badge crowd-seats">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Seats available</span>
+                </span>
+              </span>
+            </span>
+            <span class="dep-right">
+              <span class="dep-min">19 min</span>
+              <span class="dep-plat">Stop A</span>
+            </span>
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="home-indicator" aria-hidden="true"></div>
+</div>
+
+<script>
+(function() {
+  const rows = document.querySelectorAll('.dep-row');
+  const seps = document.querySelectorAll('.sep-h');
+  document.querySelectorAll('.seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const line = btn.dataset.line;
+      rows.forEach((r) => { r.style.display = (line === 'all' || r.dataset.line === line) ? 'flex' : 'none'; });
+      seps.forEach((s) => { s.style.display = line === 'all' ? 'block' : 'none'; });
+    });
+  });
+
+  function setHub(name) {
+    document.getElementById('ipadHubTitle').textContent = name + ' Interchange';
+    document.getElementById('ipadStopReadout').textContent = 'Focused: ' + name;
+    document.querySelectorAll('.side-btn').forEach((b) => b.classList.toggle('active', b.dataset.hub === name));
+  }
+  document.querySelectorAll('.side-btn').forEach((b) => b.addEventListener('click', () => setHub(b.dataset.hub)));
+  document.querySelectorAll('.stop-node').forEach((n) => n.addEventListener('click', () => setHub(n.dataset.stop)));
+
+  let bal = 34.50;
+  document.getElementById('topUpBtn').addEventListener('click', () => {
+    bal += 10;
+    document.getElementById('ipadBalance').textContent = '€' + bal.toFixed(2);
+  });
+})();
+</script>
+</body>
+</html>

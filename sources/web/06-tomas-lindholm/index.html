@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomas Lindholm — Architectural Acoustics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F3F2EE;
+      --tonal: #EAE8E1;
+      --surface: #FAF9F6;
+      --ink: #171717;
+      --muted: #57554E;
+      --copper: #8A4B1C;
+      --copper-hover: #6E3A13;
+      --slate: #2F4858;
+      --hairline: #D6D3C9;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Commissioner", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --r-sm: 2px;
+      --r-md: 4px;
+      --r-lg: 6px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    :where(*, *::before, *::after) {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(button, input, textarea, select) {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Quiet Typographic Masthead */
+    .masthead {
+      padding: 20px 0;
+    }
+
+    .masthead-box {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .masthead-brand {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--r-md);
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .nav-item:hover {
+      background-color: var(--tonal);
+      color: var(--ink);
+    }
+
+    .mobile-toggle {
+      display: none;
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Asymmetric Lead Introduction */
+    .intro-section {
+      padding: 16px 0 32px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--copper);
+      margin: 0 0 8px;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.5vw, 52px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .intro-aside {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .intro-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 56ch;
+    }
+
+    .practice-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fact-cell {
+      background-color: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .fact-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Commissioned Halls + Acoustic Analysis Workspace */
+    .commissions-section {
+      padding: 24px 0 48px;
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 500;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .typology-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      min-height: 36px;
+      padding: 6px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .filter-pill:hover {
+      background-color: var(--tonal);
+      color: var(--ink);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--copper);
+      border-color: var(--copper);
+      color: var(--surface);
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Commissioned Halls Index Table */
+    .index-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .index-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .index-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .hall-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hall-table thead tr {
+      background-color: var(--tonal);
+    }
+
+    .hall-table th {
+      padding: 12px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hall-table tbody tr {
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 120ms var(--ease);
+    }
+
+    .hall-table tbody tr[data-selected="true"] {
+      background-color: var(--tonal);
+    }
+
+    .hall-table tbody tr[hidden] {
+      display: none;
+    }
+
+    .hall-table td {
+      padding: 12px;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    .hall-select-btn {
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      padding: 8px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .hall-select-btn:hover {
+      background-color: var(--paper);
+      border-color: var(--hairline);
+    }
+
+    tr[data-selected="true"] .hall-select-btn {
+      border-color: var(--copper);
+      background-color: var(--surface);
+    }
+
+    .hall-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hall-loc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hall-table td.mono-cell {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* Interactive Acoustic Analysis Panel */
+    .analysis-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--copper);
+      margin: 0 0 4px;
+    }
+
+    .panel-hall-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .panel-hall-desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 58ch;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background-color: var(--tonal);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      background-color: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background-color: var(--surface);
+      border-color: var(--hairline);
+      color: var(--ink);
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-tile {
+      background-color: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-k {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .metric-v {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* RT60 Chart Box */
+    .chart-box {
+      background-color: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rt60-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .band-inspector {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .band-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+    }
+
+    .band-btn:hover {
+      background-color: var(--tonal);
+    }
+
+    .band-btn[aria-pressed="true"] {
+      background-color: var(--copper);
+      border-color: var(--copper);
+      color: var(--surface);
+    }
+
+    .band-val {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .band-readout {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 12px;
+    }
+
+    /* Surface Absorption Table */
+    .absorption-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    .absorption-heading {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .abs-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .abs-table th,
+    .abs-table td {
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .abs-table thead th {
+      border-top: none;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+      background-color: var(--tonal);
+    }
+
+    .abs-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--tonal);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .abs-bar-fill {
+      height: 100%;
+      background-color: var(--copper);
+      transition: width 200ms var(--ease);
+    }
+
+    /* Acoustic Notes Section */
+    .notes-section {
+      padding: 32px 0 48px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .note-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--copper);
+    }
+
+    .note-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .note-excerpt {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 24px 0 64px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 24px;
+    }
+
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .field-input {
+      min-height: 44px;
+    }
+
+    .btn-copper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 20px;
+      background-color: var(--copper);
+      border: 1px solid var(--copper);
+      border-radius: var(--r-md);
+      color: var(--surface);
+      font-weight: 500;
+      font-size: 15px;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .btn-copper:hover {
+      background-color: var(--copper-hover);
+    }
+
+    .inquiry-feedback {
+      font-size: 14px;
+      color: var(--ink);
+      background-color: var(--tonal);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
+    }
+
+    .site-footer {
+      padding: 24px 0 32px;
+    }
+
+    .footer-card {
+      background-color: var(--tonal);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Responsive Breakpoints: [640, 1024, 1280] */
+    @media (max-width: 1024px) {
+      .intro-grid,
+      .workbench-grid,
+      .notes-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .band-inspector {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .masthead-box {
+        padding: 12px 16px;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .masthead-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .masthead-nav.is-open {
+        display: flex;
+      }
+
+      .practice-facts,
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+
+      .index-card,
+      .analysis-panel,
+      .note-card,
+      .contact-card,
+      .intro-aside {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-box">
+        <a href="#practice" class="masthead-brand">TOMAS LINDHOLM · ARCHITECTURAL ACOUSTICS</a>
+
+        <button type="button" class="mobile-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="masthead-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <nav class="masthead-nav" id="masthead-nav" aria-label="Studio navigation">
+          <a href="#practice" class="nav-item">Practice</a>
+          <a href="#commissions" class="nav-item">Commissions</a>
+          <a href="#notes" class="nav-item">Acoustic Notes</a>
+          <a href="#contact" class="nav-item">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Lead Introduction -->
+    <section class="intro-section" id="practice">
+      <div class="container">
+        <div class="intro-grid">
+          <div>
+            <p class="intro-kicker">STOCKHOLM · ZURICH · ISO 3382-1 CONSULTANCY</p>
+            <h1 class="intro-title">Rooms Tuned for Decay, Timber Mass, and Quiet Resolution.</h1>
+          </div>
+
+          <div class="intro-aside">
+            <p class="intro-copy">
+              Independent architectural acoustics practice collaborating with structural architects on chamber halls, mastering rooms, and timber pavilions from early volume studies through impulse-response commissioning.
+            </p>
+            <div class="practice-facts">
+              <div class="fact-cell">
+                <span class="fact-num">48 Halls</span>
+                <span class="fact-lbl">Commissioned since 2012</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-num">0.42–1.64 s</span>
+                <span class="fact-lbl">Verified RT60 envelope</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-num">NC-15</span>
+                <span class="fact-lbl">HVAC noise ceiling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commissioned Halls Index + Interactive RT60 Analyzer -->
+    <section class="commissions-section" id="commissions">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Commissioned Halls Index</h2>
+          <div class="typology-filters" role="group" aria-label="Filter commissions by typology">
+            <button type="button" class="filter-pill" data-typology="all" aria-pressed="true">All Typologies (4)</button>
+            <button type="button" class="filter-pill" data-typology="chamber" aria-pressed="false">Concert &amp; Chamber</button>
+            <button type="button" class="filter-pill" data-typology="studio" aria-pressed="false">Mastering Studio</button>
+            <button type="button" class="filter-pill" data-typology="timber" aria-pressed="false">Timber Pavilion</button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- Left: Commissioned Halls Table -->
+          <div class="index-card">
+            <div class="index-header">
+              <span class="index-subtitle">SELECT A COMMISSION TO INSPECT OCTAVE-BAND DECAY</span>
+              <span class="index-subtitle" id="index-count">4 Spaces</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="hall-table">
+                <thead>
+                  <tr>
+                    <th>Commission</th>
+                    <th>Year</th>
+                    <th>Volume</th>
+                    <th>Mid RT60</th>
+                  </tr>
+                </thead>
+                <tbody id="hall-tbody">
+                  <tr data-hall="norrmalm" data-typology="chamber" data-selected="true">
+                    <td>
+                      <button type="button" class="hall-select-btn" data-select-hall="norrmalm" aria-pressed="true">
+                        <span class="hall-name">
+                          <span>Norrmalm Chamber Hall</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"/>
+                            <polyline points="7 7 17 7 17 17"/>
+                          </svg>
+                        </span>
+                        <span class="hall-loc">Stockholm, Sweden · 380 Seats</span>
+                      </button>
+                    </td>
+                    <td class="mono-cell">2025</td>
+                    <td class="mono-cell">3,420 m³</td>
+                    <td class="mono-cell">1.38 s</td>
+                  </tr>
+
+                  <tr data-hall="kunsthalle" data-typology="studio" data-selected="false">
+                    <td>
+                      <button type="button" class="hall-select-btn" data-select-hall="kunsthalle" aria-pressed="false">
+                        <span class="hall-name">
+                          <span>Kunsthalle Tonstudio</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"/>
+                            <polyline points="7 7 17 7 17 17"/>
+                          </svg>
+                        </span>
+                        <span class="hall-loc">Zurich, Switzerland · Control &amp; Live</span>
+                      </button>
+                    </td>
+                    <td class="mono-cell">2024</td>
+                    <td class="mono-cell">680 m³</td>
+                    <td class="mono-cell">0.42 s</td>
+                  </tr>
+
+                  <tr data-hall="kamigamo" data-typology="timber" data-selected="false">
+                    <td>
+                      <button type="button" class="hall-select-btn" data-select-hall="kamigamo" aria-pressed="false">
+                        <span class="hall-name">
+                          <span>Kamigamo Timber Pavilion</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"/>
+                            <polyline points="7 7 17 7 17 17"/>
+                          </svg>
+                        </span>
+                        <span class="hall-loc">Kyoto, Japan · Choral &amp; Gagaku</span>
+                      </button>
+                    </td>
+                    <td class="mono-cell">2024</td>
+                    <td class="mono-cell">1,940 m³</td>
+                    <td class="mono-cell">1.64 s</td>
+                  </tr>
+
+                  <tr data-hall="bjorvika" data-typology="chamber" data-selected="false">
+                    <td>
+                      <button type="button" class="hall-select-btn" data-select-hall="bjorvika" aria-pressed="false">
+                        <span class="hall-name">
+                          <span>Bjørvika Listening Room</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"/>
+                            <polyline points="7 7 17 7 17 17"/>
+                          </svg>
+                        </span>
+                        <span class="hall-loc">Oslo, Norway · 140 Seats</span>
+                      </button>
+                    </td>
+                    <td class="mono-cell">2023</td>
+                    <td class="mono-cell">1,180 m³</td>
+                    <td class="mono-cell">0.86 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Acoustic Analysis Panel -->
+          <div class="analysis-panel" id="analysis-panel" aria-live="polite">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker" id="panel-kicker">STOCKHOLM · COMMISSION 01 · CHAMBER HALL</p>
+                <h3 class="panel-hall-title" id="panel-title">Norrmalm Chamber Hall</h3>
+                <p class="panel-hall-desc" id="panel-desc">
+                  Shoebox timber-lined hall tuned for unamplified string quartets and solo piano, using variable mineral-wool banners concealed behind birch battens.
+                </p>
+              </div>
+              <div class="mode-switch" role="group" aria-label="Curve display mode">
+                <button type="button" class="mode-btn" data-curve-mode="both" aria-pressed="true">Both Curves</button>
+                <button type="button" class="mode-btn" data-curve-mode="unoccupied" aria-pressed="false">Unoccupied Only</button>
+                <button type="button" class="mode-btn" data-curve-mode="occupied" aria-pressed="false">Occupied Only</button>
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-tile">
+                <span class="metric-k">Room Volume</span>
+                <span class="metric-v" id="m-volume">3,420 m³</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-k">Mid RT60 (1 kHz)</span>
+                <span class="metric-v" id="m-rt60">1.38 s</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-k">Early Decay (EDT)</span>
+                <span class="metric-v" id="m-edt">1.29 s</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-k">Speech STI</span>
+                <span class="metric-v" id="m-sti">0.64</span>
+              </div>
+            </div>
+
+            <!-- Interactive SVG RT60 Decay Curve -->
+            <div class="chart-box">
+              <div class="chart-head">
+                <h4 class="chart-title">RT60 Reverberation Time by Octave Band (63 Hz – 8 kHz)</h4>
+                <div class="chart-legend">
+                  <span class="legend-entry">
+                    <svg width="24" height="10" aria-hidden="true">
+                      <line x1="0" y1="5" x2="24" y2="5" stroke="#8A4B1C" stroke-width="2.25"/>
+                      <circle cx="12" cy="5" r="3" fill="#8A4B1C"/>
+                    </svg>
+                    <span>Unoccupied (Measured)</span>
+                  </span>
+                  <span class="legend-entry">
+                    <svg width="24" height="10" aria-hidden="true">
+                      <line x1="0" y1="5" x2="24" y2="5" stroke="#2F4858" stroke-width="2" stroke-dasharray="5 3"/>
+                      <rect x="9.5" y="2.5" width="5" height="5" fill="#2F4858"/>
+                    </svg>
+                    <span>Occupied (Target)</span>
+                  </span>
+                </div>
+              </div>
+
+              <svg class="rt60-svg" id="rt60-svg" viewBox="0 0 640 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive RT60 octave-band decay curve comparing unoccupied and occupied reverberation time">
+                <!-- Y Gridlines (0.0s to 2.2s) -->
+                <line x1="52" y1="22" x2="612" y2="22" stroke="#D6D3C9" stroke-width="1"/>
+                <line x1="52" y1="62" x2="612" y2="62" stroke="#D6D3C9" stroke-width="1"/>
+                <line x1="52" y1="102" x2="612" y2="102" stroke="#D6D3C9" stroke-width="1"/>
+                <line x1="52" y1="142" x2="612" y2="142" stroke="#D6D3C9" stroke-width="1"/>
+                <line x1="52" y1="182" x2="612" y2="182" stroke="#57554E" stroke-width="1.25"/>
+
+                <text x="44" y="26" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">2.2 s</text>
+                <text x="44" y="66" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">1.65 s</text>
+                <text x="44" y="106" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">1.10 s</text>
+                <text x="44" y="146" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">0.55 s</text>
+                <text x="44" y="186" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">0.0 s</text>
+
+                <!-- Active Band Guide Line -->
+                <line id="active-band-guide" x1="372" y1="18" x2="372" y2="182" stroke="#8A4B1C" stroke-width="1" stroke-dasharray="3 3"/>
+
+                <!-- Curves -->
+                <path id="curve-occupied" d="" stroke="#2F4858" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+                <path id="curve-unoccupied" d="" stroke="#8A4B1C" stroke-width="2.5" fill="none"/>
+                <g id="curve-nodes"></g>
+
+                <!-- X Axis Octave Labels -->
+                <g id="x-axis-labels"></g>
+              </svg>
+
+              <div class="band-inspector" id="band-buttons" role="group" aria-label="Select octave band to inspect"></div>
+              <div class="band-readout" id="band-readout">
+                1 kHz Octave Band · Unoccupied: 1.38 s · Occupied Target: 1.24 s (Δ -0.14 s)
+              </div>
+            </div>
+
+            <!-- Surface Material Absorption Breakdown -->
+            <div class="absorption-box">
+              <h4 class="absorption-heading">Surface Material Absorption Breakdown (500 Hz Sabine α)</h4>
+              <table class="abs-table">
+                <thead>
+                  <tr>
+                    <th>Surface Assembly</th>
+                    <th>Area Share</th>
+                    <th>α (500 Hz)</th>
+                    <th>Absorption Profile</th>
+                  </tr>
+                </thead>
+                <tbody id="abs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acoustic Notes -->
+    <section class="notes-section" id="notes">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Acoustic Notes</h2>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <span class="note-meta">NOTE 01 · TIMBER SHELLS</span>
+            <h3 class="note-title">Low-Frequency Damping in Cross-Laminated Timber</h3>
+            <p class="note-excerpt">
+              Thick CLT wall diaphragms absorb naturally between 63 Hz and 125 Hz when mounted over resilient air cavities, preventing modal boom without heavy fiberglass liners.
+            </p>
+          </article>
+          <article class="note-card">
+            <span class="note-meta">NOTE 02 · CHAMBER GEOMETRY</span>
+            <h3 class="note-title">Early Lateral Energy Fraction in 350-Seat Halls</h3>
+            <p class="note-excerpt">
+              Keeping parallel side walls within 16.5 m preserves strong early lateral reflections (LF80 &gt; 0.24), lending small ensembles warmth without smearing articulation.
+            </p>
+          </article>
+          <article class="note-card">
+            <span class="note-meta">NOTE 03 · FIELD VERIFICATION</span>
+            <h3 class="note-title">ISO 3382-1 Dodecahedron Sweep Protocol</h3>
+            <p class="note-excerpt">
+              Every hall is commissioned across 12 source-receiver pairs with logarithmic sine sweeps prior to seat upholstery handover and after full audience occupancy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Contact & Inquiry -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p class="intro-kicker">STUDIO COMMISSIONS</p>
+            <h2 class="section-title">Consult on a Room Brief</h2>
+            <p class="intro-copy">
+              Accepting 2026–2027 architectural acoustic commissions for concert halls, cultural pavilions, and critical listening facilities across Europe and Japan.
+            </p>
+            <div class="practice-facts">
+              <div class="fact-cell">
+                <span class="fact-num">Stockholm</span>
+                <span class="fact-lbl">Sibyllegatan 44</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-num">Zurich</span>
+                <span class="fact-lbl">Limmatquai 92</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-num">Direct</span>
+                <span class="fact-lbl">studio@lindholm-acoustics.se</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-card" id="inquiry-form">
+            <div class="field-stack">
+              <label for="inq-name" class="field-label">Architect / Institution Name (Required)</label>
+              <input type="text" id="inq-name" name="name" class="field-input" autocomplete="name" required placeholder="Kengo Architectural Studio">
+            </div>
+            <div class="field-stack">
+              <label for="inq-email" class="field-label">Email Address (Required)</label>
+              <input type="email" id="inq-email" name="email" class="field-input" autocomplete="email" required placeholder="briefs@studio.example">
+            </div>
+            <div class="field-stack">
+              <label for="inq-brief" class="field-label">Room Volume &amp; Target RT60 Envelope (Required)</label>
+              <textarea id="inq-brief" name="brief" class="field-textarea" rows="3" required placeholder="Approx. 2,200 m³ timber recital room, target 1.4 s RT60 at 1 kHz..."></textarea>
+            </div>
+            <button type="submit" class="btn-copper">
+              <span>Send Commission Brief</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+            <div class="inquiry-feedback" id="inquiry-feedback" hidden aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <span>Tomas Lindholm Architectural Acoustics AB · Stockholm &amp; Zurich</span>
+        <span class="index-subtitle">ISO 3382-1 · DIN 18041 · 2026 Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const BANDS = ['63 Hz', '125 Hz', '250 Hz', '500 Hz', '1 kHz', '2 kHz', '4 kHz', '8 kHz'];
+
+      const HALLS = {
+        norrmalm: {
+          kicker: 'STOCKHOLM · COMMISSION 01 · CHAMBER HALL',
+          title: 'Norrmalm Chamber Hall',
+          desc: 'Shoebox timber-lined hall tuned for unamplified string quartets and solo piano, using variable mineral-wool banners concealed behind birch battens.',
+          volume: '3,420 m³',
+          rt60: '1.38 s',
+          edt: '1.29 s',
+          sti: '0.64',
+          unoccupied: [1.62, 1.54, 1.46, 1.41, 1.38, 1.31, 1.14, 0.92],
+          occupied:   [1.56, 1.45, 1.35, 1.28, 1.24, 1.18, 1.02, 0.84],
+          materials: [
+            { name: 'Quarter-sawn Birch Acoustic Battens (28% open)', share: '42%', alpha: 0.28 },
+            { name: 'Lime Plaster Ceiling Reflector Cloud', share: '24%', alpha: 0.06 },
+            { name: 'Upholstered Beech Seating (Occupied equiv.)', share: '22%', alpha: 0.68 },
+            { name: 'Stage Spruce Sprung Floor', share: '12%', alpha: 0.14 }
+          ]
+        },
+        kunsthalle: {
+          kicker: 'ZURICH · COMMISSION 02 · MASTERING STUDIO',
+          title: 'Kunsthalle Tonstudio',
+          desc: 'Reflection-free control room with non-environment front baffle and quadratic residue cedar diffusers tuned for wide-band stereo mastering.',
+          volume: '680 m³',
+          rt60: '0.42 s',
+          edt: '0.36 s',
+          sti: '0.86',
+          unoccupied: [0.58, 0.49, 0.44, 0.43, 0.42, 0.40, 0.36, 0.31],
+          occupied:   [0.56, 0.47, 0.42, 0.41, 0.39, 0.38, 0.34, 0.29],
+          materials: [
+            { name: 'Deep Broadband Membrane Bass Traps (Rear)', share: '36%', alpha: 0.82 },
+            { name: 'QRD-17 Oiled Cedar Diffuser Array', share: '26%', alpha: 0.22 },
+            { name: 'Flush Mineral Concrete Monitor Wall', share: '22%', alpha: 0.04 },
+            { name: 'Acoustic Felt Cloud & Wool Carpet', share: '16%', alpha: 0.56 }
+          ]
+        },
+        kamigamo: {
+          kicker: 'KYOTO · COMMISSION 03 · TIMBER PAVILION',
+          title: 'Kamigamo Timber Pavilion',
+          desc: 'Sugi cedar and hinoki structural pavilion balanced for unaccompanied choral resonance and traditional wind ensembles without electronic reinforcement.',
+          volume: '1,940 m³',
+          rt60: '1.64 s',
+          edt: '1.58 s',
+          sti: '0.57',
+          unoccupied: [1.44, 1.56, 1.68, 1.69, 1.64, 1.51, 1.28, 1.02],
+          occupied:   [1.38, 1.46, 1.52, 1.49, 1.44, 1.32, 1.12, 0.89],
+          materials: [
+            { name: '45 mm Hinoki Shiplap Coffered Ceiling', share: '34%', alpha: 0.12 },
+            { name: 'Ram-Earth Perimeter Acoustic Base', share: '28%', alpha: 0.16 },
+            { name: 'Slatted Sugi Side Diffusion Screens', share: '22%', alpha: 0.24 },
+            { name: 'Woven Tatami & Floor Bench Seating', share: '16%', alpha: 0.44 }
+          ]
+        },
+        bjorvika: {
+          kicker: 'OSLO · COMMISSION 04 · LISTENING ROOM',
+          title: 'Bjørvika Listening Room',
+          desc: 'Intimate 140-seat electro-acoustic and contemporary recital room featuring micro-perforated Nordic ash panels and Helmholtz slot resonators.',
+          volume: '1,180 m³',
+          rt60: '0.86 s',
+          edt: '0.81 s',
+          sti: '0.74',
+          unoccupied: [1.04, 0.96, 0.91, 0.88, 0.86, 0.82, 0.72, 0.61],
+          occupied:   [0.98, 0.89, 0.83, 0.79, 0.77, 0.73, 0.65, 0.55],
+          materials: [
+            { name: 'Micro-perforated Nordic Ash Wall Panels', share: '38%', alpha: 0.46 },
+            { name: 'Helmholtz Corner Slot Absorbers', share: '18%', alpha: 0.72 },
+            { name: 'Cast Terrazzo Parterre Floor', share: '24%', alpha: 0.03 },
+            { name: 'Wool-Draped Removable Side Curtains', share: '20%', alpha: 0.58 }
+          ]
+        }
+      };
+
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mastheadNav = document.getElementById('masthead-nav');
+      mobileToggle.addEventListener('click', () => {
+        const open = mastheadNav.classList.toggle('is-open');
+        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      const hallRows = Array.from(document.querySelectorAll('#hall-tbody tr'));
+      const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+      const indexCount = document.getElementById('index-count');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+
+      const panelKicker = document.getElementById('panel-kicker');
+      const panelTitle = document.getElementById('panel-title');
+      const panelDesc = document.getElementById('panel-desc');
+      const mVolume = document.getElementById('m-volume');
+      const mRt60 = document.getElementById('m-rt60');
+      const mEdt = document.getElementById('m-edt');
+      const mSti = document.getElementById('m-sti');
+
+      const curveUnocc = document.getElementById('curve-unoccupied');
+      const curveOcc = document.getElementById('curve-occupied');
+      const curveNodes = document.getElementById('curve-nodes');
+      const xLabelsGroup = document.getElementById('x-axis-labels');
+      const activeGuide = document.getElementById('active-band-guide');
+      const bandButtonsWrap = document.getElementById('band-buttons');
+      const bandReadout = document.getElementById('band-readout');
+      const absTbody = document.getElementById('abs-tbody');
+
+      let currentHallKey = 'norrmalm';
+      let currentBandIdx = 4; // 1 kHz default
+      let curveMode = 'both';
+
+      const xPos = (i) => 64 + (i / 7) * 532;
+      const yPos = (s) => 182 - Math.min(1, s / 2.2) * 160;
+
+      // Render static X axis labels once
+      BANDS.forEach((b, i) => {
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', xPos(i));
+        t.setAttribute('y', '206');
+        t.setAttribute('fill', '#57554E');
+        t.setAttribute('font-family', 'IBM Plex Mono, monospace');
+        t.setAttribute('font-size', '10');
+        t.setAttribute('text-anchor', 'middle');
+        t.textContent = b;
+        xLabelsGroup.appendChild(t);
+      });
+
+      function renderAnalysis() {
+        const h = HALLS[currentHallKey];
+        panelKicker.textContent = h.kicker;
+        panelTitle.textContent = h.title;
+        panelDesc.textContent = h.desc;
+        mVolume.textContent = h.volume;
+        mRt60.textContent = h.rt60;
+        mEdt.textContent = h.edt;
+        mSti.textContent = h.sti;
+
+        const unoccD = h.unoccupied.map((v, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)} ${yPos(v).toFixed(1)}`).join(' ');
+        const occD = h.occupied.map((v, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)} ${yPos(v).toFixed(1)}`).join(' ');
+
+        curveUnocc.setAttribute('d', curveMode === 'occupied' ? '' : unoccD);
+        curveOcc.setAttribute('d', curveMode === 'unoccupied' ? '' : occD);
+
+        curveNodes.innerHTML = '';
+        BANDS.forEach((_, i) => {
+          const cx = xPos(i);
+          if (curveMode !== 'occupied') {
+            const cyU = yPos(h.unoccupied[i]);
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', cx);
+            c.setAttribute('cy', cyU);
+            c.setAttribute('r', i === currentBandIdx ? '5.5' : '3.5');
+            c.setAttribute('fill', i === currentBandIdx ? '#FAF9F6' : '#8A4B1C');
+            c.setAttribute('stroke', '#8A4B1C');
+            c.setAttribute('stroke-width', '2');
+            curveNodes.appendChild(c);
+          }
+          if (curveMode !== 'unoccupied') {
+            const cyO = yPos(h.occupied[i]);
+            const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            const sz = i === currentBandIdx ? 8 : 6;
+            r.setAttribute('x', cx - sz / 2);
+            r.setAttribute('y', cyO - sz / 2);
+            r.setAttribute('width', sz);
+            r.setAttribute('height', sz);
+            r.setAttribute('fill', i === currentBandIdx ? '#FAF9F6' : '#2F4858');
+            r.setAttribute('stroke', '#2F4858');
+            r.setAttribute('stroke-width', '1.75');
+            curveNodes.appendChild(r);
+          }
+        });
+
+        activeGuide.setAttribute('x1', xPos(currentBandIdx));
+        activeGuide.setAttribute('x2', xPos(currentBandIdx));
+
+        // Render interactive octave band buttons
+        bandButtonsWrap.innerHTML = '';
+        BANDS.forEach((b, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'band-btn';
+          btn.setAttribute('aria-pressed', i === currentBandIdx ? 'true' : 'false');
+          btn.innerHTML = `<span>${b}</span><span class="band-val">${h.unoccupied[i].toFixed(2)}s</span>`;
+          btn.addEventListener('click', () => {
+            currentBandIdx = i;
+            renderAnalysis();
+          });
+          bandButtonsWrap.appendChild(btn);
+        });
+
+        const uVal = h.unoccupied[currentBandIdx];
+        const oVal = h.occupied[currentBandIdx];
+        const delta = (oVal - uVal).toFixed(2);
+        bandReadout.textContent = `${BANDS[currentBandIdx]} Octave Band · Unoccupied: ${uVal.toFixed(2)} s · Occupied Target: ${oVal.toFixed(2)} s (Δ ${delta} s)`;
+
+        // Render surface absorption table
+        absTbody.innerHTML = '';
+        h.materials.forEach((mat) => {
+          const tr = document.createElement('tr');
+          const pct = Math.round(mat.alpha * 100);
+          tr.innerHTML = `
+            <td>${mat.name}</td>
+            <td class="mono-cell">${mat.share}</td>
+            <td class="mono-cell">${mat.alpha.toFixed(2)}</td>
+            <td>
+              <div class="abs-bar-track" aria-label="Absorption coefficient ${mat.alpha.toFixed(2)}">
+                <div class="abs-bar-fill" style="width: ${pct}%;"></div>
+              </div>
+            </td>
+          `;
+          absTbody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll('[data-select-hall]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentHallKey = btn.dataset.selectHall;
+          hallRows.forEach((row) => {
+            const selected = row.dataset.hall === currentHallKey;
+            row.setAttribute('data-selected', selected ? 'true' : 'false');
+            const rowBtn = row.querySelector('.hall-select-btn');
+            if (rowBtn) rowBtn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          });
+          renderAnalysis();
+        });
+      });
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const typ = pill.dataset.typology;
+          filterPills.forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
+          let shown = 0;
+          let firstVisibleHall = null;
+          let currentStillVisible = false;
+          hallRows.forEach((row) => {
+            const match = typ === 'all' || row.dataset.typology === typ;
+            row.hidden = !match;
+            if (match) {
+              shown += 1;
+              if (!firstVisibleHall) firstVisibleHall = row.dataset.hall;
+              if (row.dataset.hall === currentHallKey) currentStillVisible = true;
+            }
+          });
+          indexCount.textContent = `${shown} Space${shown === 1 ? '' : 's'}`;
+          if (!currentStillVisible && firstVisibleHall) {
+            currentHallKey = firstVisibleHall;
+            hallRows.forEach((row) => {
+              const selected = row.dataset.hall === currentHallKey;
+              row.setAttribute('data-selected', selected ? 'true' : 'false');
+              const rowBtn = row.querySelector('.hall-select-btn');
+              if (rowBtn) rowBtn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
+            renderAnalysis();
+          }
+        });
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curveMode = btn.dataset.curveMode;
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderAnalysis();
+        });
+      });
+
+      const inquiryForm = document.getElementById('inquiry-form');
+      const inquiryFeedback = document.getElementById('inquiry-feedback');
+      inquiryForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.getElementById('inq-name').value.trim();
+        inquiryFeedback.hidden = false;
+        inquiryFeedback.textContent = `Commission brief recorded for ${name}. Preliminary acoustic geometry review notes will be sent from studio@lindholm-acoustics.se within three working days.`;
+      });
+
+      renderAnalysis();
+    })();
+  </script>
+</body>
+</html>

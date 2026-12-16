@@ -1,0 +1,1 @@
+Design a cross-platform mobile hiking companion app with offline topographic maps, elevation profiles, and waypoint logs across iOS and Android for both phone and tablet.
