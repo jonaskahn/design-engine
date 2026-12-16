@@ -12,28 +12,26 @@ Uncertain: one question, detected roles shown, **Recommended** answer (usually "
 - brand colors found on the web, not supplied by the user;
 - a locked pair fails contrast: keep the hue, propose the nearest passing value.
 
-Native target with system colors as-is: locked as "platform default". Only the accent is open (app tint, M3 seed, WinUI accent, Adwaita or Breeze accent); run Build and Show for it alone.
+Native target with system colors as-is: locked as "platform default"; only the accent is open (app tint, M3 seed, WinUI accent, Adwaita or Breeze accent): Build and Show for it alone.
 
 ## Build
 
-New design: each bundle carries one palette built here. Standalone flow: Show.
-
-Read the context first: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
+New design: each bundle carries one palette built here. First read the context: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
 
 **Research** with web tools, inside the shared budget (`core/research.md` → Budget); reuse findings first.
-1. Brand's own colors: official site, brand guide, press kit, app icon. Found: "found on the web" (Existing), confirm.
-2. **Same-logic products:** 3–5 real products with the same category, task and audience (a pantry app looks at food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, where the action color sits, how status shows, how dark mode is tuned.
+1. Brand's own colors: official site, brand guide, press kit, app icon. Found: Existing, "found on the web".
+2. **Same-logic products:** 3–5 real products with the same category, task and audience (a pantry app looks at food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, action color placement, status, dark mode tuning.
 3. **Category crowd:** competitors' dominant colors, so one option can stand apart on purpose.
 4. Audience and market: locale color meanings, sector conventions that carry meaning (finance, health, safety).
 5. A chosen reference: its official tokens, per lock-in.
 
 **Options:** 2–3 standalone, or one per bundle; each a complete role set.
-- **From the web** (1–2): one per same-logic product or reference, **adapted, not copied**. Keep hue family and role logic; re-tune every value to this app's roles, the contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
+- **From the web** (1–2): one per same-logic product or reference, **adapted, not copied**: keep hue family and role logic, re-tune every value to this app's roles, the contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
 - **Built-in** (1–2): from the subject's world. No web access: all 2–3 built-in, from different hue origins.
 - **Stand-apart** (optional, counts toward the 2–3): set against the crowd, one line on what it differs from.
 - **Keep current:** on a change, always last; not counted in the 2–3.
 
-Options differ visibly in hue family, neutral temperature or contrast character. Never two shades of one idea.
+Options differ visibly in hue family, neutral temperature or contrast character; never two shades of one idea.
 
 **Derivation** (every option):
 - Hue from the subject's world or the source product's logic (materials, artifacts, signage, existing marks), never from habit.
@@ -41,7 +39,7 @@ Options differ visibly in hue family, neutral temperature or contrast character.
 - Build in OKLCH. Tint neutrals slightly toward the brand hue. Semantic colors stay distinct from the action color.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the higher target.
 - Dark theme, when it ships: own neutral ramp, elevation by lighter tone, accent re-tuned; never a mechanical inversion.
-- Check against the Color tells (`craft/anti-slop.md`) and the stub. Never a rejected default or its next default. Any other color tell needs a reason from the stub, or it changes.
+- Check against the Color tells (`craft/anti-slop.md`) and the stub: never a rejected default or its next default; any other color tell needs a reason from the stub, or it changes.
 
 ## Show
 
