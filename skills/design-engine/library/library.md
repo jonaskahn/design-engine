@@ -1,7 +1,5 @@
 # Design library
 
-Contents: Load · Reuse · Pilot · Write
-
 How a project's design is reused, confirmed and kept on disk.
 
 - **`DESIGN.md`**: entry point. Every token value, project `settings:` (`templates/design-md.md`), a pointer to each library file.
@@ -47,7 +45,7 @@ Read only what the task touches.
 - **Reuse before create.** A variant (new size, icon-only form) goes in the existing component's file, not a new component; add a `components` key when it needs tokens.
 - **Code is the truth for what ships; DESIGN.md for token values.** File disagrees with code (state only in code, path moved): update the file, list the drift in Build Notes. Code value differs from the token: token conflict, one question; unattended, list it open and leave parts using that token unbuilt.
 - A screen built from library components inherits their motion rows. Its Motion Map adds only its own moments.
-- **Ledger is locked.** Signature, rejected defaults and Conventions bind every new screen and component. A new exception needs a reason and a source, never a quiet tell. Any subagent building part of the design gets the ledger and Avoid list.
+- **Ledger is locked.** Signature, rejected defaults and Conventions bind every new screen and component. A new exception needs a reason and a source, never a quiet tell. Any subagent or later session that builds a part gets the ledger (with Conventions) and Avoid list in its instructions.
 
 ## Pilot
 
