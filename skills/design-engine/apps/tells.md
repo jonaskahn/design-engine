@@ -1,11 +1,10 @@
 # Tells
 
-Per app type. Read only your type's section.
+Contents: Web · Native (mobile and desktop) · Mobile · Desktop
+
+App-type tells only. The generic catalog and every tier rule live in `craft/anti-slop.md`. Read your type's section; mobile and desktop also read Native. Soft unless marked. Add the ones relevant to the surface to the Avoid list.
 
 ## Web
-
-
-Added to the generic catalog (`craft/anti-slop.md`). Soft unless marked. Add the ones relevant to the surface to the Avoid list.
 
 ### Platform
 
@@ -36,41 +35,34 @@ Added to the generic catalog (`craft/anti-slop.md`). Soft unless marked. Add the
 
 ### AI chat
 
-- a purple sparkle assistant avatar
+- a purple sparkle assistant avatar (the generic `sparkle-ai` tell, on the assistant)
 - gradient "AI" borders
 - generic suggestion chips
 
 ### Marketing and content
 
-- the stock section sequence and the hero metric layout (generic catalog → Layout)
-- archetype slop guards (each archetype's own line in its surface file)
+Layout tells are generic (`craft/anti-slop.md` → Soft tells). Each archetype's slop guard sits on its own line in its surface file.
+
+## Native (mobile and desktop)
+
+Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard tells (`craft/anti-slop.md` → Hard tells).
+
+- hand-painted glass where system bars or chrome supply the real material
+- hard-coded colors that ignore the system accent, dynamic color or the user's color scheme
+- web fonts (Inter, Roboto) replacing the system face. The platform's own face is not this tell: Roboto on Android (`platforms/android.md`), or a name that is only a fallback in the platform's stack, such as Inter after Adwaita Sans on GNOME (`platforms/gnome.md`).
+- one radius for every platform instead of each platform's shape scale
+- **a web template in a native shell:** gradient hero headers on a settings screen, `rounded-2xl` shadow cards in a list, Lucide icons instead of the platform set, marketing layouts inside a tool
+- custom transitions replacing the platform's own; one transition style on every OS
 
 ## Mobile
 
-
-Added to the generic catalog (`craft/anti-slop.md`). Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard (generic catalog).
-
-- hand-painted glass where system bars would supply the real material
-- hard-coded colors that ignore the system accent, dynamic color or the user's color scheme
-- web fonts (Inter, Roboto) replacing the system face in a native app; Roboto on Android is the system face, not this tell (`platforms/android.md`)
-- one radius for every platform instead of each platform's shape scale
-- **a web template in a native shell:** gradient hero headers on a settings screen, `rounded-2xl` shadow cards in a list, Lucide icons instead of the platform set, marketing layouts inside a tool
-- custom push or slide transitions replacing the platform's navigation motion and breaking its back gesture; one transition style on every OS
+- a custom push or slide replacing the platform's navigation motion and breaking its back gesture
 - Android-style fade-through on iOS tabs; iOS-style springy pushes on Android
-- **a frame from memory:** device frames with guessed corner radius, island, status bar or safe areas, or one OS's system parts on the other (`apps/mobile/devices.md`); the system-parts swap is idiom leakage, Hard
-- **one control set for both OSes:** Material chips, text fields or icons on iOS screens; iOS segmented controls and checkmark lists copied onto Android. Idiom leakage, so Hard; the scanner's ◐ `platform-icon-leak` only helps find the icon case
+- **a frame from memory:** device frames with guessed corner radius, island, status bar or safe areas (`apps/mobile/devices.md`). One OS's system parts on the other is idiom leakage.
+- **one control set for both OSes:** Material chips, text fields or icons on iOS screens; iOS segmented controls and checkmark lists copied onto Android. This is idiom leakage.
 - controls drawn smaller than the platform's metric, icons too large for their button, labels clipped or spilling out (`platforms/<platform>.md` → Control metrics)
 
 ## Desktop
 
-
-Added to the generic catalog (`craft/anti-slop.md`). Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard (generic catalog).
-
-- hand-painted glass on macOS where system chrome supplies the real material
-- hard-coded colors that ignore the system accent or the user's color scheme
 - custom title bars or window chrome that break caption buttons, Snap Layouts, tiling or full screen
-- web fonts (Inter, Roboto) replacing the system face; a name that is only a fallback in the platform's own stack (Inter after Adwaita Sans on GNOME) is not this tell (`platforms/<platform>.md`)
-- one radius for every platform instead of each platform's shape scale
-- **a web template in a native shell:** gradient hero headers on a settings screen, `rounded-2xl` shadow cards in a list, Lucide icons instead of the platform set, marketing layouts inside a tool
-- custom transitions replacing the platform's own; one transition style on every OS
 - iOS-style springy pushes on Windows or GNOME; bounce on macOS window content
