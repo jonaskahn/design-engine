@@ -9,8 +9,8 @@ Type: inherits the project font; the docs use Geist. Open fallback: Inter or Gei
 Shape: one `--radius` of 0.625rem (10px); smaller and larger radii derive from it
 Depth: 1px borders, light shadows on popovers only
 Motion: short fades and zooms on overlays; respects reduced motion
-Signature: a background and foreground pair per role; untinted greys; components copied into the project's own code
+Signature: a background and foreground pair per role; untinted greys; components copied into the project
 Do: rebrand through the variables · keep every foreground pair · pick the base grey for the product
 Don't: ship the neutral defaults · add a second radius system · colour with raw Tailwind classes
-Slop overlap: untouched shadcn palettes are a tell (`craft/anti-slop.md` → Soft tells); trace the palette to a source
+Slop overlap: untouched shadcn palettes are a tell (`craft/anti-slop.md` → Soft tells); trace it to a source
 Licensing: MIT.

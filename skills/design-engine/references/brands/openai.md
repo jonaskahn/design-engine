@@ -12,5 +12,5 @@ Motion: quiet; streaming text is the main movement
 Signature: a centred composer on a blank canvas; monochrome chrome; colour only in content and imagery
 Do: system colours for text, icons and dividers · at most two primary actions per card · monochrome outlined icons
 Don't: custom gradients or patterns · coloured backgrounds behind text · nested scrolling in inline cards
-Slop overlap: a centred composer on white is the default chat skeleton; give it a reason
+Slop overlap: a centred composer on white is the default chat skeleton; justify it
 Licensing: OpenAI Sans and the Blossom mark are proprietary.
