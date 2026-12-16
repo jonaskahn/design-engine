@@ -118,8 +118,9 @@ const COMFORT = {
 };
 const LEVELS = Object.keys(COMFORT);
 // TARGET: minimum hit area per platform (UX-F1): CSS px on the web, pt on Apple, dp on Android. Standards, not taste.
-const TARGET = { web: 24, ios: 44, android: 48 };
-const PLATFORMS = Object.keys(TARGET);
+// coarse: CSS px for a web page under a coarse pointer (a touch device), read by scripts/probe/invariants/target.mjs.
+const TARGET = { web: 24, coarse: 44, ios: 44, android: 48 };
+const PLATFORMS = Object.keys(TARGET).filter((k) => k !== 'coarse');
 // blockWords / blockLines: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
 const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5 };
 

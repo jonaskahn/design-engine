@@ -46,7 +46,7 @@ Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 n
 | `inset` | Hard under the floor; Soft under the platform table | every side of a drawn box ≥ the COMFORT floor for its kind. Text-bearing boxes: the **guaranteed** inset (padding + border), because a centred `flex: 1` label hides zero padding. Icon-only controls: the **visual** inset (box edge to glyph edge) against COMFORT's `icon` row |
 | `inset-balance` | Soft | left and right within max(4px, 25%) of each other; the icon side may be smaller only by the platform table's difference (Android button: 24 sides, 16 icon side) |
 | `fit` | Hard | no clipped text without an ellipsis, no child sticking out of its control or box, no sideways page scroll |
-| `target` | Floor | hit area ≥ 44 pt iOS, 48 dp Android, 24 px web; inline links in running text exempt |
+| `target` | Floor | hit area ≥ the `TARGET` row: 44 pt iOS, 48 dp Android, 24 px web, 44 px web under a coarse pointer (`TARGET.coarse`; a device with `touch: true`, or a record with `pointer: "coarse"`); inline links in running text exempt (WCAG 2.5.8) |
 | `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt |
 | `contrast-layer` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
 | `consistency` | Soft | grouped by role, size, platform and icon/label shape; groups under 3 skipped; a group whose usual padding is under the floor is left to `inset` |
@@ -63,7 +63,7 @@ One record per page × device × theme × state. `collect.mjs` writes it; a nati
 ```json
 {
   "page": "/preview/ios.html", "device": "iPhone 18 Pro", "platform": "ios", "theme": "dark", "state": "sheet open",
-  "viewport": { "w": 402, "h": 874 }, "scroll": { "w": 402, "h": 874 }, "safeArea": { "top": 62, "bottom": 34 },
+  "viewport": { "w": 402, "h": 874 }, "scroll": { "w": 402, "h": 874 }, "safeArea": { "top": 62, "bottom": 34 }, "pointer": "coarse",
   "nodes": [ { "id": 3, "parent": 0, "sel": "main.app > button.icon-btn", "...": "see below" } ]
 }
 ```

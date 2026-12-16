@@ -127,6 +127,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         for (const a of state.actions || []) await act(page, a);
         const rec = await page.evaluate(collectInPage, { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web' });
         Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
+        if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
         runs++;

@@ -179,6 +179,6 @@ export function collectInPage(opts = {}) {
   return {
     page: location.pathname + location.search, viewport: { w: innerWidth, h: innerHeight },
     scroll: { w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight },
-    platform: opts.platform || 'web', nodes,
+    platform: opts.platform || 'web', pointer: matchMedia('(pointer: coarse)').matches ? 'coarse' : 'fine', nodes,
   };
 }
