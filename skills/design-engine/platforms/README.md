@@ -1,18 +1,20 @@
 # Default looks
 
-One file per platform. Each is the look a native screen gets when the project has no design rules and the user has not pointed to another look. The OS profiles (`apps/*/<os>.md`) keep the workflow: structure, required states, tells. The numbers live here, once.
+One set of files per platform: the look a native screen gets when the project has no design rules and the user has not pointed to another look. Platform numbers live here once, in `platforms/<os>.md` and its `platforms/<os>.tokens.json`. The OS profiles (`apps/*/`) keep the workflow and cite these files.
 
-| platform | file | profile that loads it |
-|---|---|---|
-| iOS, iPadOS | `platforms/ios.md` | `platforms/ios.md` |
-| Android (Material 3 Expressive) | `platforms/android.md` | `platforms/android.md` |
-| macOS | `platforms/macos.md` | `platforms/macos.md` |
-| Windows (WinUI 3, Fluent 2) | `platforms/windows.md` | `platforms/windows.md` |
-| GNOME (GTK 4, libadwaita) | `platforms/gnome.md` | `platforms/gnome.md` |
-| KDE Plasma (Breeze, Kirigami) | `platforms/kde.md` | `platforms/kde.md` |
-| Qt (Qt Quick Controls, Widgets) | `platforms/qt.md` | `platforms/qt.md`, with the OS file of each target |
+| platform | rules and values | tokens | preview frame |
+|---|---|---|---|
+| iOS, iPadOS | `platforms/ios.md` | `platforms/ios.tokens.json` | `platforms/ios.preview.md` |
+| Android (Material 3 Expressive) | `platforms/android.md` | `platforms/android.tokens.json` | `platforms/android.preview.md` |
+| macOS | `platforms/macos.md` | `platforms/macos.tokens.json` | `platforms/macos.preview.md` |
+| Windows (WinUI 3, Fluent 2) | `platforms/windows.md` | `platforms/windows.tokens.json` | `platforms/windows.preview.md` |
+| GNOME (GTK 4, libadwaita) | `platforms/gnome.md` | `platforms/gnome.tokens.json` | `platforms/gnome.preview.md` |
+| KDE Plasma (Breeze, Kirigami) | `platforms/kde.md` | `platforms/kde.tokens.json` | `platforms/kde.preview.md` |
+| Qt (Qt Quick Controls, Widgets) | `platforms/qt.md`, with the OS file of each target | `platforms/qt.tokens.json` | `platforms/qt.preview.md` |
 
 Web has no default look: a web product's look is always an intent decision (`core/questions.md`).
+
+Load a `.preview.md` file only to draw or check a preview.
 
 ## When a file applies
 
@@ -26,15 +28,15 @@ No `settings.look` and no design rules in the project (no confirmed DESIGN.md, n
 
 ## How to read a file
 
-- **Verified as of** gives the date and the OS, SDK and kit versions checked. Older than about 3 months, with web tools: refresh the rows the result uses (`core/rules.md` → Research), and note it in Build Notes. Never edit a row to verified from memory.
+- **Verified as of** gives the date; **Current** gives the OS, SDK and kit versions checked. Older than about 3 months, with web tools: refresh the rows the result uses (`core/rules.md` → Research), and note it in Build Notes. Never edit a row to verified from memory.
 - **Status marks** on every number:
   - ✓ read this check in an official doc, kit or first-party source code;
   - *(secondary)* from a named third-party source;
   - ◌ model knowledge, not checked. Use it as "approximate" and list it under Build Notes → Unchecked facts.
-- **Default rules** are platform defaults, tagged `[platform]` (craft defaults from `_shared/` keep `[default]`). The user can turn any of them off; record the departure in DESIGN.md with its date.
+- **Default rules** are platform defaults, tagged `[platform]`. Craft defaults from `craft/` keep `[default]` (`core/rules.md` → Origin tags). The user can turn any rule off; record the departure in DESIGN.md with its date.
 - **Control metrics** give size, padding, radius, icon and target per part. A part not listed has no checked number: look it up (`core/rules.md` → Missing facts) before you draw it, or draw it as approximate.
-- **Tokens:** `platforms/<os>.tokens.json` holds the same numbers as W3C design tokens (DTCG 2025.10: `$value`, `$type`, groups); status and source sit under `$extensions["design-engine"]`. Its `part` group is what the probe (`scripts/probe/`) reads: one group per part (`button`, `icon-button`, `chip`, `fab`, `list-row`, `tab-bar`, `sheet`, …) with height, pad, radius, target and a source. The probe reports a miss against a token whose status is secondary or unverified as Soft, never Hard. iOS and Android have a `part` group now; the others add one when their numbers are re-checked. Change the table and the tokens together.
-- **Frame** gives the device or window chrome a preview draws. Mobile frames load `apps/mobile/devices.md` for the rules.
+- **Tokens:** `platforms/<os>.tokens.json` holds the same numbers as W3C design tokens (DTCG 2025.10: `$value`, `$type`, groups). Status and source sit under `$extensions["design-engine"]`; a token with no status is verified. Its `part` group is what the probe (`scripts/probe/`) reads: one group per part (`button`, `icon-button`, `chip`, `fab`, `list-row`, `tab-bar`, `sheet`, …) with height, pad, radius, target and a source. The probe reports a miss against a secondary or unverified token as Soft, never Hard. iOS and Android have a `part` group now.
+- **Frame** points to the device or window chrome in the `.preview.md` file. Mobile frames also load `apps/mobile/devices.md` for the rules.
 
 ## Icons and fonts in previews
 
@@ -43,9 +45,3 @@ Each file names the platform's icon set and system font, their license, and a st
 - A system font loads only by name in a font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`, `"Adwaita Sans"`, `"Noto Sans"`). Never embed or host a font whose license forbids it.
 - An icon set's license decides where it may appear. Local design-only mockups can use more than a public web page can. When unsure, use the named stand-in and label it.
 - One icon set per target (`craft/icons.md`).
-
-## Keeping these files true
-
-- Change a number only with a source of the level the row claims. Write the source in the row.
-- Bump **Verified as of** when you re-check, and the next-check date.
-- Keep rules short and testable. A rule that only repeats a number belongs in the table.
