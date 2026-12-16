@@ -40,7 +40,7 @@ Read only what the task touches.
 
 ## Reuse
 
-- Library files are locked like DESIGN.md (`core/detect.md` → Lock). Values come from DESIGN.md tokens. Behavior, states and usage from the component file.
+- Library files are locked like DESIGN.md (`core/ask.md` → Lock). Values come from DESIGN.md tokens. Behavior, states and usage from the component file.
 - **Shell and templates are reused.** A new screen sits in the existing shell and an existing template. A template shared by two or more screens is written in `layout.md` → Page templates. A one-off stays in its screen's Structure.
 - **Reuse before create.** A variant (a new size, an icon-only form) goes into the existing component's file, with a new `components` key when it needs tokens. Not a new component.
 - **Code is the truth for what ships; DESIGN.md for token values.** A component file disagrees with its code (a state exists only in code, the path moved): update the file, list the drift in Build Notes. Code uses a value that differs from the token: a token conflict. One question. Unattended: list it as open, leave the parts that use that token unbuilt.

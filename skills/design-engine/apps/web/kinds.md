@@ -8,7 +8,7 @@ A kind adds open points to the routed surface or app file. It never picks a layo
 
 | part | rule |
 |---|---|
-| **Ask** | Questions that change the result. They join the routing or pick turn (`core/questions.md` → Turns). Skip what the request, code, library or market already answers. |
+| **Ask** | Questions that change the result. They join the routing or pick turn (`core/ask.md` → Turns). Skip what the request, code, library or market already answers. |
 | **Look up** | Research inside the shared budget (`core/rules.md` → Research). Official platform pages first, then 3–5 shipped products in the same category and market. A finding is an option with its source, never a rule. No web tools: ask instead, and Build Notes say "kind research not run". |
 | **Watch for** | Floors, laws and failure modes. Each points to the rule that owns it. |
 | **Borrow** | Whose Required context the kind reuses. |
