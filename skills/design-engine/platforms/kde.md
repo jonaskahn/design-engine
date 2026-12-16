@@ -1,10 +1,32 @@
-# KDE Plasma — default look
+# KDE Plasma — default look (Plasma 6, Qt 6, Kirigami)
 
-Verified as of 2026-12-15 · Plasma 6.8 (6.8.4, 2026-12-01), Breeze style and decoration (master 6.8.80), Kirigami (Frameworks v6.33; master 6.34 read), qqc2-desktop-style 6.34, Qt 6 · next check 2027-03
+Verified as of 2026-12-15 · Plasma 6.8 (6.8.4, 2026-12-01; 6.9 due 2027-02-23), Breeze style and decoration (master 6.8.80), Kirigami (Frameworks v6.33; master 6.34 read), qqc2-desktop-style 6.34, Qt 6 · next check 2027-03
 
-Breeze is the default look. Union ("Breeze (Union)" under Application Style) is beta in 6.8 and off by default; with Breeze it is meant to look the same, so draw Breeze. Qt Quick apps get Union only when kdeglobals `widgetStyle=union` and org.kde.union is installed; otherwise QApplication apps get `org.kde.desktop` and QGuiApplication apps `org.kde.breeze` ✓ plasma-integration kdeplatformtheme.cpp. Ocean is the VDG's public, in-progress design system built on Union, unshipped with no published values: never the default look.
+Breeze is the default look. Union (a CSS-driven style engine for QtWidgets and Qt Quick) is beta in 6.8 and off by default; users pick it as "Breeze (Union)" under System Settings › Colors & Themes › Application Style. With Breeze it is meant to look the same, so draw Breeze. Qt Quick apps get Union only when kdeglobals `widgetStyle=union` and org.kde.union is installed; otherwise QApplication apps get `org.kde.desktop` and QGuiApplication apps `org.kde.breeze` ✓ plasma-integration kdeplatformtheme.cpp. Ocean is the VDG's public, in-progress design system built on Union, unshipped with no published values: never the default look.
+
+## Contents
+
+- Sources
+- When this is the default
+- Default
+- Default rules
+- Foundations: Type, Spacing and grid, Radius, Color, Materials, Durations
+- Control metrics
+- Structure
+- Native parts
+- Accessibility settings
+- Motion
+- Icons and fonts
+- Frame
+- Implementation
+- Verification tools
+- UX conventions
+- Tells
+- Open items
 
 ## Sources
+- KDE HIG: https://develop.kde.org/hig/
+- Kirigami tutorial: https://develop.kde.org/docs/getting-started/kirigami/
 - Plasma 6.8 notes: https://kde.org/announcements/plasma/6/6.8.0/
 - Plasma 6.7 notes: https://kde.org/announcements/plasma/6/6.7.0/
 - Plasma schedule: https://community.kde.org/Schedules/Plasma_6
@@ -26,6 +48,12 @@ Breeze is the default look. Union ("Breeze (Union)" under Application Style) is 
 
 ## When this is the default
 `settings.look: native` for a KDE Plasma target: Kirigami (Qt Quick, qqc2-desktop-style) and QtWidgets apps under Breeze. A Qt app on other desktops takes its look from `platforms/qt.md` and that OS file. Does not cover Plasma shell parts (panels, widgets), phone-only Plasma Mobile layouts beyond the HIG placement rules, or Ocean.
+
+## Default
+
+Kirigami (QtQuick) for new apps, or QtWidgets with KXmlGui for document-heavy tools. Breeze style. Colors from the user's scheme via `Kirigami.Theme`. Spacing from `Kirigami.Units`. Brand in the icon, content and illustration.
+
+Deviate (custom colors or style) only through Theme roles and Units, so color schemes and font scaling keep working. A KDE-first app won't look native on GNOME: say so if that matters.
 
 ## Default rules
 1. Target Plasma 6.8 with Breeze. Treat "Breeze (Union)" as the same look; never draw Ocean.
@@ -51,7 +79,11 @@ Breeze is the default look. Union ("Breeze (Union)" under Application Style) is 
 
 ## Foundations
 
-**Type** (defaults; users override)
+On Plasma, take these through `Kirigami.Units` and `Kirigami.Theme`; never hard-code pixels, milliseconds or colors. Units: gridUnit, small / medium / largeSpacing, `cornerRadius` (KF 6.2+), `iconSizes`, durations.
+
+### Type
+
+Defaults; users override.
 
 | role | font | size | weight | status · source |
 |---|---|---|---|---|
@@ -66,7 +98,9 @@ Breeze is the default look. Union ("Breeze (Union)" under Application Style) is 
 
 Secondary headings render at opacity 0.75 ✓. Point sizes in brackets are arithmetic, not a published ramp. No published line height (Qt font metrics). Default Heading: level 1, type Normal ✓ Heading.qml.
 
-**Spacing and grid** (Kirigami Units)
+### Spacing and grid
+
+Kirigami Units.
 
 | unit | value | use (HIG) | status · source |
 |---|---|---|---|
@@ -79,9 +113,15 @@ Secondary headings render at opacity 0.75 ✓. Point sizes in brackets are arith
 
 Title to subtitle 0; frameless container edge padding 0 ✓ HIG Layout. On Plasma the Units plugin sets only durations: gridUnit 18, spacings 4 / 6 / 8 and cornerRadius 5 stay fixed whatever the font ✓ qqc2-desktop-style plasmadesktopunits.cpp.
 
-**Radius**: `Units.cornerRadius` 5 (KF 6.2+) ✓ units.cpp · Breeze `Frame_FrameRadius` 5, checkbox 4, radio circle ✓ breezemetrics.h, breezehelper.cpp · list, tree and menu-item highlight 4.5 (5 − ½ px pen), 1 px outline in the focus color ✓ breezehelper.cpp `renderFocusRect` · menu and tooltip frames 5 with compositing, square without ✓ `renderMenuFrame` · slider and progress grooves 3, scrollbar handle 4 ✓ breezehelper.cpp · QQC2 ToolTip, Menu and MenuItem highlight 5 ✓ qqc2-desktop-style · window corners in Frame.
+### Radius
 
-**Color** (exact values, Breeze `.colors`) ✓ breeze colors/BreezeLight.colors, BreezeDark.colors
+`Units.cornerRadius` 5 (KF 6.2+) ✓ units.cpp · Breeze `Frame_FrameRadius` 5, checkbox 4, radio circle ✓ breezemetrics.h, breezehelper.cpp · list, tree and menu-item highlight 4.5 (5 − ½ px pen), 1 px outline in the focus color ✓ breezehelper.cpp `renderFocusRect` · menu and tooltip frames 5 with compositing, square without ✓ `renderMenuFrame` · slider and progress grooves 3, scrollbar handle 4 ✓ breezehelper.cpp · QQC2 ToolTip, Menu and MenuItem highlight 5 ✓ qqc2-desktop-style · window corners in Frame.
+
+### Color
+
+Roles (`Kirigami.Theme`): backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive / neutral / negative text and background. Color sets: View, Window, Button, Selection, Tooltip, Complementary, Header.
+
+Exact values, Breeze `.colors` ✓ breeze colors/BreezeLight.colors, BreezeDark.colors
 
 | role | Breeze Light | Breeze Dark |
 |---|---|---|
@@ -102,9 +142,13 @@ Title to subtitle 0; frameless container edge padding 0 ✓ HIG Layout. On Plasm
 
 Selection-set text roles (both): link #fdbc4b, negative #b03745, neutral #c65c00, positive #176839 ✓. Accent: from scheme, from wallpaper, or custom; optional accent-colored title bars and headers ✓ Colors settings. Breeze ships three schemes: Breeze Classic, Breeze Light, Breeze Dark; no high-contrast scheme ✓ breeze colors/CMakeLists.txt.
 
-**Materials**: flat. Frames are 1 px outlines blended from text and background (`Blend_Value` 0.3) ✓ breezemetrics.h. Menus, tooltips, popups: shadow overlap 2 ✓ breezemetrics.h. Raised buttons get a small shadow; flat, pressed and checked do not ✓ breezehelper.cpp. Panel blur is a shell feature, not an app material ◌.
+### Materials
 
-**Motion** (Kirigami Units, ms) ✓ units.cpp
+flat. Frames are 1 px outlines blended from text and background (`Blend_Value` 0.3) ✓ breezemetrics.h. Menus, tooltips, popups: shadow overlap 2 ✓ breezemetrics.h. Raised buttons get a small shadow; flat, pressed and checked do not ✓ breezehelper.cpp. Panel blur is a shell feature, not an app material ◌.
+
+### Durations
+
+Kirigami Units, ms ✓ units.cpp
 
 | veryShort | short | long | veryLong | humanMoment | toolTipDelay |
 |---|---|---|---|---|---|
@@ -154,29 +198,9 @@ Default button look (active window, raised): fill = mix(button bg, highlight, 0.
 
 Segmented group: no checked metrics. Look up before drawing.
 
-## Frame
-Breeze decoration drawn by KWin; Breeze is the default decoration ✓ docs.kde.org kwindecoration.
+## Structure
 
-- Decoration units: gridUnit = height of the title font's 'M' box, rounded up to even; smallSpacing = max(2, gridUnit / 4) ✓ kdecoration decorationsettings.cpp. Title font: Noto Sans 10 pt Regular ✓ kwin settings.cpp.
-- Corner radius: 2.5 × smallSpacing, snapped to pixels; rounded corners on by default (`RoundedCorners` true) ✓ breeze.h, kcfg. Since Plasma 6.5 KWin also rounds the bottom corners of Breeze-decorated windows, on by default ✓ blogs.kde.org 6.5 post.
-- Title bar: top, bottom and side margins 2 × smallSpacing each; button spacing 2 × smallSpacing; height = max(title font height, button size) + 4 × smallSpacing ✓ breeze.h, breezedecoration.cpp.
-- Caption buttons: square, gridUnit × 2 (Default; Tiny 1, Small 1.5, Large 2.5, Very large 3.5). Glyph only; filled circle on hover and press, in text color; close hover red (Negative role), press darker red ✓ breezebutton.cpp, kcfg.
-- Button order (KWin default): left Menu (app icon), On all desktops, Exclude from capture; right Context help, Minimize, Maximize, Close ✓ kwin settings.cpp. Visible by default: app icon left; minimize, maximize, close right. On all desktops shows only with more than one virtual desktop (default 1), Context help only when the window offers it, Exclude from capture only when set ✓ kdecoration decorationbutton.cpp, kwin settings.cpp, virtualdesktops.cpp.
-- Title centered on the full title bar width ✓ kcfg.
-- Borders: none at sides and bottom; no gradient; none when maximized ✓ kcfg. Title bar color = WM background (table above); the Kirigami header on the Header set sits below it (visual merge ◌).
-- Outline on by default: Frame color mixed with text by `frameContrast`; not drawn when maximized ✓ kcfg, breezedecoration.cpp.
-- Shadow Large (default), black, strength 255: offset (0, 12) blur 48 at 0.8, plus offset (0, −6) blur 24 at 0.2; overlap 3 px ✓ breezedecoration.cpp. Small, Medium and Very large exist; see the research file.
-- Pixels at defaults, derived from the formulas with decoration gridUnit 10 (◌ the 'M' box height is not rendered): smallSpacing 2, window radius 5, caption buttons 20, title bar 28. Label frames drawn from these "approximate frame".
-- Minimum window size: multiples of gridUnit; no number published ✓ HIG Layout.
-- Wayland-first: X11 Plasma sessions are being retired in 6.8 ✓ 6.8 notes. CSD windows can get outlines, shadows and rounded corners through window rules since 6.8 ✓.
-
-## Icons and fonts in previews
-- Set: Breeze Icons (Breeze Dark variant on dark schemes), theme names via `Kirigami.Icon` ✓ breeze-icons README.
-- Sizes: small 16, smallMedium 22, medium 32, large 48, huge 64, enormous 128 ✓ units.cpp. 16 and 22 symbolic (`-symbolic` suffix), 32 and up full color ✓ HIG Icons. Directional icons have `-rtl` variants ✓ HIG Layout.
-- License: LGPL-3.0 (policy: LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL) ✓ Breeze Icons page, kde-devel list.
-- Where allowed: previews and web pages, with the credit "copyright KDE and licenced under the GNU LGPL version 3 or later" in the preview notes ✓.
-- Webfont: KDE's official `https://cdn.kde.org/breeze-icons/icons.css` (Actions category), or Breeze SVGs ✓. No stand-in needed. Offline only: a monochrome 1.5 to 2 px stroke set ◌, labelled "stand-in for Breeze".
-- Font stack: `"Noto Sans", sans-serif`; code `Hack, monospace`. Load by name only.
+`Kirigami.ApplicationWindow` with `pageStack` (PageRow: columns on wide windows, swipe on narrow) · GlobalDrawer for app-wide navigation and actions · ContextDrawer · `Kirigami.Page.actions` (toolbar or bottom actions by form factor) · ScrollablePage · FormLayout or Kirigami Addons FormCard for settings and About · Cards / CardsListView · InlineMessage · PlaceholderMessage for empty states · NavigationTabBar for 5 or fewer destinations (above content on desktop, below on phones), GlobalDrawer for more. QtWidgets apps: menubar plus toolbars via KXmlGui (users can hide the menubar; a hamburger menu is the fallback only with about 15 items or fewer).
 
 ## Native parts
 - App-wide navigation, more than 5 destinations: `Kirigami.GlobalDrawer` (pinned on wide windows); QtWidgets: QDockWidget sidebar.
@@ -189,41 +213,6 @@ Breeze decoration drawn by KWin; Breeze is the default decoration ✓ docs.kde.o
 - Status and empty states: InlineMessage, PlaceholderMessage ✓; passive notification with Undo.
 - Collections: Card, CardsListView, CardsLayout ✓; ListView with Breeze rounded highlight. Tags and filters: `Kirigami.Chip` ✓.
 - Text: QQC2 `Label`, `Kirigami.Heading`.
-
-## Open items
-- Union may become the default for Qt Quick in 6.9: nothing announced; check the 6.9 beta notes (2027-01-19).
-- Ocean: no ship target or values published.
-- Rendered push button, text field and combobox heights: only derived from source (no Qt runtime here). Measure on Plasma 6.8 at 10 pt.
-- Decoration 'M' box height, so the title bar and caption button pixels: derived only. Measure a Plasma 6.8 screenshot.
-- Segmented group metrics.
-- Panel blur: a shell feature, not checked.
-- Plasma 6.4 and 6.6 notes not read (kde.org refused by the proxy this run).
-
-
-<!-- merged from platforms/kde.md -->
-
-# KDE — Plasma 6 / Qt 6 / Kirigami
-
-Verified as of: 2026-12-14. Current: Plasma 6.8 (6.8.4 on 2026-12-01); 6.9 due 2027-02-23. Breeze is the default style. Union (CSS-driven style engine for QtWidgets and QtQuick) is beta since 6.8, off by default, picked as "Breeze (Union)" under System Settings › Colors & Themes › Application Style; with Breeze it should look the same. Ocean is the VDG's public, in-progress design system built on Union, with no ship date or published values: don't target it.
-Sources: https://develop.kde.org/hig/ · https://develop.kde.org/docs/getting-started/kirigami/ · https://kde.org/announcements/plasma/6/6.8.0/
-
-Sizes, radii, type and frames: `platforms/kde.md`.
-
-## Default
-
-Kirigami (QtQuick) for new apps, or QtWidgets with KXmlGui for document-heavy tools. Breeze style. Colors from the user's scheme via `Kirigami.Theme`. Spacing from `Kirigami.Units`. Brand in the icon, content and illustration.
-
-Deviate (custom colors or style) only through Theme roles and Units, so color schemes and font scaling keep working. A KDE-first app won't look native on GNOME: say so if that matters.
-
-## Tokens
-
-- **Units** (`Kirigami.Units`; on Plasma sizes stay fixed and only durations follow the animation-speed setting): gridUnit, small/medium/largeSpacing, `cornerRadius` (KF 6.2+), `iconSizes`, durations. Never hard-code pixels or milliseconds. Values: `platforms/kde.md`.
-- **Color roles** (`Kirigami.Theme`): backgroundColor, textColor, highlightColor, hoverColor, focusColor, linkColor, positive/neutral/negative text and background; color sets View, Window, Button, Selection, Tooltip, Complementary, Header. Breeze Light and Dark values: `platforms/kde.md`.
-- **Type:** the system font through QQC2 `Label` and `Kirigami.Heading`, never raw `Text{}`.
-
-## Structure
-
-`Kirigami.ApplicationWindow` with `pageStack` (PageRow: columns on wide windows, swipe on narrow) · GlobalDrawer for app-wide navigation and actions · ContextDrawer · `Kirigami.Page.actions` (toolbar or bottom actions by form factor) · ScrollablePage · FormLayout or Kirigami Addons FormCard for settings and About · Cards / CardsListView · InlineMessage · PlaceholderMessage for empty states · NavigationTabBar for 5 or fewer destinations (above content on desktop, below on phones), GlobalDrawer for more. QtWidgets apps: menubar plus toolbars via KXmlGui (users can hide the menubar; a hamburger menu is the fallback only with about 15 items or fewer).
 
 ## Accessibility settings
 
@@ -248,9 +237,30 @@ Inherit `pageStack` column push and swipe on narrow windows, drawers, `Kirigami.
 - Tune only with `Kirigami.Units.veryShortDuration` / `shortDuration` / `longDuration` / `veryLongDuration` in `Behavior` and `NumberAnimation`. They follow the user's animation-speed setting. `humanMoment` is a waiting time, not an animation duration.
 - Switch: System Settings › Animation speed (Instant turns motion off). Test at both ends of the slider.
 
-## Icons
+## Icons and fonts
+- Icons follow the user's icon theme through theme names; never bundle a replacement theme.
+- Set: Breeze Icons (Breeze Dark variant on dark schemes), theme names via `Kirigami.Icon` ✓ breeze-icons README.
+- Sizes: small 16, smallMedium 22, medium 32, large 48, huge 64, enormous 128 ✓ units.cpp. 16 and 22 symbolic (`-symbolic` suffix), 32 and up full color ✓ HIG Icons. Directional icons have `-rtl` variants ✓ HIG Layout.
+- License: LGPL-3.0 (policy: LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL) ✓ Breeze Icons page, kde-devel list.
+- Where allowed: previews and web pages, with the credit "copyright KDE and licenced under the GNU LGPL version 3 or later" in the preview notes ✓.
+- Webfont: KDE's official `https://cdn.kde.org/breeze-icons/icons.css` (Actions category), or Breeze SVGs ✓. No stand-in needed. Offline only: a monochrome 1.5 to 2 px stroke set ◌, labelled "stand-in for Breeze".
+- Font stack: `"Noto Sans", sans-serif`; code `Hack, monospace`. Load by name only.
 
-Breeze through theme icon names (`Kirigami.Icon`). Follow the user's icon theme. Never bundle a replacement theme. License (LGPL-3) and preview webfont: `platforms/kde.md`.
+## Frame
+Breeze decoration drawn by KWin; Breeze is the default decoration ✓ docs.kde.org kwindecoration.
+
+- Decoration units: gridUnit = height of the title font's 'M' box, rounded up to even; smallSpacing = max(2, gridUnit / 4) ✓ kdecoration decorationsettings.cpp. Title font: Noto Sans 10 pt Regular ✓ kwin settings.cpp.
+- Corner radius: 2.5 × smallSpacing, snapped to pixels; rounded corners on by default (`RoundedCorners` true) ✓ breeze.h, kcfg. Since Plasma 6.5 KWin also rounds the bottom corners of Breeze-decorated windows, on by default ✓ blogs.kde.org 6.5 post.
+- Title bar: top, bottom and side margins 2 × smallSpacing each; button spacing 2 × smallSpacing; height = max(title font height, button size) + 4 × smallSpacing ✓ breeze.h, breezedecoration.cpp.
+- Caption buttons: square, gridUnit × 2 (Default; Tiny 1, Small 1.5, Large 2.5, Very large 3.5). Glyph only; filled circle on hover and press, in text color; close hover red (Negative role), press darker red ✓ breezebutton.cpp, kcfg.
+- Button order (KWin default): left Menu (app icon), On all desktops, Exclude from capture; right Context help, Minimize, Maximize, Close ✓ kwin settings.cpp. Visible by default: app icon left; minimize, maximize, close right. On all desktops shows only with more than one virtual desktop (default 1), Context help only when the window offers it, Exclude from capture only when set ✓ kdecoration decorationbutton.cpp, kwin settings.cpp, virtualdesktops.cpp.
+- Title centered on the full title bar width ✓ kcfg.
+- Borders: none at sides and bottom; no gradient; none when maximized ✓ kcfg. Title bar color = WM background (table above); the Kirigami header on the Header set sits below it (visual merge ◌).
+- Outline on by default: Frame color mixed with text by `frameContrast`; not drawn when maximized ✓ kcfg, breezedecoration.cpp.
+- Shadow Large (default), black, strength 255: offset (0, 12) blur 48 at 0.8, plus offset (0, −6) blur 24 at 0.2; overlap 3 px ✓ breezedecoration.cpp. Small, Medium and Very large exist; see the research file.
+- Pixels at defaults, derived from the formulas with decoration gridUnit 10 (◌ the 'M' box height is not rendered): smallSpacing 2, window radius 5, caption buttons 20, title bar 28. Label frames drawn from these "approximate frame".
+- Minimum window size: multiples of gridUnit; no number published ✓ HIG Layout.
+- Wayland-first: X11 Plasma sessions are being retired in 6.8 ✓ 6.8 notes. CSD windows can get outlines, shadows and rounded corners through window rules since 6.8 ✓.
 
 ## Implementation
 
@@ -269,7 +279,7 @@ Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** page title in the page row or breadcrumb, GlobalDrawer for app-wide navigation, ContextDrawer for local actions.
 - **Signifiers:** Breeze button frames; hover highlight plus visible keyboard focus.
-- **Dialog buttons:** affirmative first: OK, Apply, Cancel [knowledge], not re-verified 2026-12-14. Qt sets this per platform: always `QDialogButtonBox` or a Kirigami dialog's `standardButtons`, never hand-ordered. The same app shows the GNOME order on GNOME.
+- **Dialog buttons:** the KDE order in rule 20. Qt sets the order per platform: always `QDialogButtonBox` or a Kirigami dialog's `standardButtons`, never hand-ordered. The same app shows the GNOME order on GNOME.
 - **Destructive:** Kirigami.PromptDialog naming the object, destructive action styled as such; or act at once with a passive notification offering Undo.
 - **Undo:** Ctrl+Z through the standard undo action; a passive notification with Undo for deletes.
 - **Settings apply model:** explicit. System Settings modules use Apply, Reset, Defaults; app configuration dialogs use OK, Apply, Cancel.
@@ -279,3 +289,12 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: hard-coded colors or pixel spacing instead of Theme and Units · raw `Text{}` ignoring the system font · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.
+
+## Open items
+- Union may become the default for Qt Quick in 6.9: nothing announced; check the 6.9 beta notes (2027-01-19).
+- Ocean: no ship target or values published.
+- Rendered push button, text field and combobox heights: only derived from source (no Qt runtime here). Measure on Plasma 6.8 at 10 pt.
+- Decoration 'M' box height, so the title bar and caption button pixels: derived only. Measure a Plasma 6.8 screenshot.
+- Segmented group metrics.
+- Panel blur: a shell feature, not checked.
+- Plasma 6.4 and 6.6 notes not read (kde.org refused by the proxy this run).
