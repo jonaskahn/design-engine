@@ -32,3 +32,7 @@ A design choice is done when the rendered screen shows it, not when the source s
 - Taste numbers live only in the scanner tables: spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion, layout drift, consistency tolerance. Tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT`, `DRIFT`, `CONSIST` (`node scripts/slop-scan.mjs --tables`, or read the top of that file without Node).
 - Platform measurements live in `platforms/<platform>.md` → Control metrics, with the same numbers in `platforms/<platform>.tokens.json` for the probe. The scanner's `TARGET` table mirrors `UX-F1` for the tools.
 - Rule text cites the table. Standards keep their own numbers (target size, contrast, text spacing, flashes, timing limits). A tell may quote the default it describes.
+
+## Coherence check
+
+Before the handoff, the choices must form one system. Reconcile the theme with the palette, the accessibility target with the theme's contrast, and everything with the locked design and the chosen reference. A conflict that would force the prompt to guess becomes one targeted question.
