@@ -1,0 +1,21 @@
+# Slop gate: limits
+
+Loaded with `quality/gate.md` only when its case applies: email target, native target, no Node.
+
+## Email
+
+An email (`apps/email/app.md`) runs the same gate with these limits:
+
+- **Scan** the HTML as sent. Floor and Hard 0.
+- **Probe**, own spec (`templates/probe-spec.md`): devices 600 px and 360 px with `touch: true`; themes light and dark; states `default` and `images off` (`{ attr: ['img', 'src', null] }`, so alt text shows). All other states in `noStates`: no pressed, menu or sheet state exists. Dark run shows only the email's own dark styles, never a client's forced inversion.
+- **Look** (`quality/gate.md` → Look): tests 1–8 and 11–15. Trunk (9) does not apply; clickability (10) covers links and buttons only.
+- **Review:** page reviewers by `quality/review/page.md` → When; component review in context tier only (no sheet).
+- **Clients:** the probe renders in one browser, not Gmail, Apple Mail or Outlook. Client renders, forced dark inversion, plain-text part and clip size: `apps/email/app.md` → Verification tools. Not run: list under **Not checked on screen** (`quality/verify.md` → Report).
+
+## No Node
+
+Search the changed files for the scanner's patterns (`--rules`, Hard tells, catalog, `craft/ux-rules.md` → Rules): single-side borders, inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent, countdowns from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, two icon libraries imported, physical left/right with RTL in scope, media queries outside `settings.breakpoints`.
+
+## Native code
+
+The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: visual pass.
