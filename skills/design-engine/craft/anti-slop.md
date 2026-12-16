@@ -74,13 +74,15 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 
 Floor breaches are never tells: low text contrast, missing focus, ignored reduced motion, scroll-jacking and wheel-hijacking (`core/rules.md` → Floors).
 
-**Color**
+### Color
+
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
 - neon cyan or violet on near-black with glowing card borders; dark-only as a reflex
 - second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); near-black with one acid-green or vermilion accent; an emerald fallback accent; a teal or cyan default accent
 - untouched shadcn or Tailwind palettes, or any palette not traced to a source
 
-**Typography**
+### Typography
+
 - one family for everything with no pairing (Inter or the system stack)
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins
 - Inter as stand-in for every proprietary brand face (use the reference's own open fallback)
@@ -92,7 +94,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
-**Layout**
+### Layout
+
 - centered hero with a pill badge above and two buttons below
 - the stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include a section only when the product has that content.
 - bento grids by reflex; decorative "01 / 02 / 03"; everything centered
@@ -102,7 +105,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - grid-line or graph-paper backgrounds on non-canvas pages (*Codex*)
 - reflex masonry for content that shares one aspect ratio
 
-**Components**
+### Components
+
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
 - icons in rounded-square tiles; pill buttons with a permanent trailing arrow
 - fake window dots and terminal mockups; stock spotlight, beam, marquee or meteor effects
@@ -114,7 +118,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - shape-assembled placeholder illustrations; rough hand-coded SVG mascots
 - a pulsing "all systems operational" dot or blinking cursor as decoration
 
-**Motion**
+### Motion
+
 - the same fade-up on every section (`fade-up-everywhere`); bounce easing; count-up stats
 - lift and scale on every card hover
 - a transform on every image hover (*Gemini*)
@@ -126,7 +131,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - one slide transition for every navigation
 - skeletons with a bright sweeping shimmer, worst in dark themes
 
-**Icons and imagery**
+### Icons and imagery
+
 - a sparkle for "AI" (`sparkle-ai`); one stock set with no size or stroke system
 - a missing convention, speed or status glyph the level calls for (`icon-missing`)
 - Lucide with no `icon-set:` record (`icon-reflex`)
@@ -134,13 +140,17 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers (`lucide-five`)
 - grayscale logo walls; decorative avatar stacks (Hard with invented people)
 
-**Copy:** buzzwords, cadence tells, generic CTAs, vague links, generic errors, happy talk (`craft/copy.md` → Tells).
+### Copy
 
-**Market**
+Buzzwords, cadence tells, generic CTAs, vague links, generic errors, happy talk (`craft/copy.md` → Tells).
+
+### Market
+
 - cultural costume: national symbols, festival motifs, flags or faux-script type as decoration (`markets/details.md` → Costume)
 - a Western default applied to a named market unchecked: contradicting price colors, Western name split, `en-US` formats
 
-**Engagement**
+### Engagement
+
 - streaks, variable rewards, badges, autoplay, infinite feeds or notification prompts with no Manipulation Matrix note in the brief and no visible way to limit them (`UX-S12`)
 
 ## Convention or cliché
