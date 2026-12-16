@@ -9,7 +9,7 @@ Contents: Choose · Fonts · Index · Entry format · Lock-in
 - New design: references ride in the bundles (`direction/direction.md`). Standalone only when the reference is the only open slot, or asked.
 - Offer 2–3 fitting the route's targets and the subject's world, one reason each (audience or content). One **Recommended**, one from a contrasting register, never only `dark-tech`. None may carry a stub's rejected default as its signature move.
 - No row matches the route (usually email): say so; offer 2–3 whose register suits the surface, one **Recommended**.
-- Native targets: the platform entry (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) is always offered; which bundle is **Recommended**: `direction/direction.md` → When. Others cover only the brand layer (`platforms/multi-target.md`). Platform entries hold only lesson and brand layer; `platforms/<os>.md` and `platforms/<os>.tokens.json` own the rest and win.
+- Native targets: the platform entry (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) is always offered; **Recommended** per `direction/direction.md` → When. Others cover only the brand layer (`platforms/multi-target.md`). Platform entries hold only lesson and brand layer; `platforms/<os>.md` and `platforms/<os>.tokens.json` own the rest and win.
 - **Lessons, not looks.** Offer each as its lesson ("Carbon: density and grid discipline"). Signature moves stay with their brand; some are tells elsewhere (Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay). Borrow the principle; the plan check runs on the result.
 - **A reference never lifts a Hard tell** (`craft/anti-slop.md` → Hard tells), even when locked. Build the equivalent:
 
@@ -20,8 +20,7 @@ bottom-border-only text fields (Carbon) | 1 | full 1px field border
 emoji page icons (Notion) | 2 | user-picked emoji as page content; UI icons from the project set
 window blur (Raycast) | 6 | system material on macOS and Windows (Mica, Acrylic); solid elsewhere
 
-- **Named styles** ("glassy", "brutalist", "retro"): `references/styles.md`, only when the user names a style or the range is Bold.
-- The user may decline references and go custom.
+- **Named styles** ("glassy", "brutalist", "retro"): `references/styles.md`, only when the user names a style or the range is Bold. The user may decline references and go custom.
 - **Store:** saved entries of kind `style` or `reference` join this index when their `app_types` match. Never offer `rejected` ones.
 
 ## Fonts
