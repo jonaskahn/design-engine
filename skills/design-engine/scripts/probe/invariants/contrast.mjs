@@ -1,4 +1,4 @@
-// Contrast (kernel/rules.md → Accessibility floor, WCAG 2.2 AA): text 4.5:1, large text 3:1, the icon of an
+// Contrast (core/rules.md → Accessibility floor, WCAG 2.2 AA): text 4.5:1, large text 3:1, the icon of an
 // icon-only control 3:1 (1.4.11). Those are floors. A stacked layer (a pile of cards, a sheet, a toast) that can't
 // be told from what is behind it, by its fill or its edge, is Soft at 3:1. Disabled controls are exempt.
 import { contrast, largeText, over, finding, excepted } from '../lib.mjs';

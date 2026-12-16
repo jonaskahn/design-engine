@@ -1,6 +1,6 @@
 # User store
 
-The user's own design memory, outside any project and outside the skill folder, so reinstalling the skill never erases it. Works across every project. Reading it: `kernel/detect.md` → User store. Its weight: `kernel/rules.md` → Precedence.
+The user's own design memory, outside any project and outside the skill folder, so reinstalling the skill never erases it. Works across every project. Reading it: `core/detect.md` → User store. Its weight: `core/rules.md` → Precedence.
 
 Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.design-engine\` on Windows). Created on the first save, never before. Plain Markdown: the user can read, edit or keep it in git.
 
@@ -103,7 +103,7 @@ Line form: `- <rule in plain words> · <stated | seen N×> · <YYYY-MM> · <proj
 
 - Standing rules ("always", "never", "from now on") save directly. Repeated choices are evidence for a proposal, not permission.
 - A saved "you usually build for vi-VN" sets **Recommended** among open market options. It never overrides product evidence. A Never line against one-sided borders including row dividers recommends `borders: strict`.
-- Rules are design choices only: themes, density, type voice, icon habits, refused palettes, liked references, market defaults, question style. Never secrets, client names, private URLs, people, or anything `kernel/rules.md` → Privacy and accuracy keeps out of prompts.
+- Rules are design choices only: themes, density, type voice, icon habits, refused palettes, liked references, market defaults, question style. Never secrets, client names, private URLs, people, or anything `core/rules.md` → Privacy and accuracy keeps out of prompts.
 - Keep it under ~150 lines. Past that, merge overlapping lines.
 - A rule contradicted twice: propose removing it. Change it only on consent.
 
@@ -122,7 +122,7 @@ Line form: `- <rule in plain words> · <stated | seen N×> · <YYYY-MM> · <proj
 | a standing rule stated, or a habit proposal accepted | `memory.md` |
 | the user agrees to save a mirror reference | `references/<slug>.md` |
 
-- Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions, except a researched market note marked `draft` (table above, `kernel/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
+- Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions, except a researched market note marked `draft` (table above, `core/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
 - Read-only or missing home folder: say so in one line, give the lines to add by hand.
 - "Don't remember this": skip that write, record nothing about it. "Forget <x>": delete the line or entry. "Stop saving": no writes for the rest of the session. Hand edits are fine; the next read takes them as they are.
 

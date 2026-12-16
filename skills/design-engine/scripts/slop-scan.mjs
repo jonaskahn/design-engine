@@ -10,14 +10,14 @@
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android]
 //
-// Tiers: floor (kernel/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
+// Tiers: floor (core/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
 //   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` on the same or previous line
 //     (a family prefix works too: `one-sided` covers every one-sided rule)
 //   - DESIGN.md: items under "Deliberate exceptions" in `## Anti-slop ledger`, written as
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
-//     A Hard finding is waived only when <source> is `user` or `locked` (kernel/rules.md → Precedence).
+//     A Hard finding is waived only when <source> is `user` or `locked` (core/rules.md → Precedence).
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - project switches come only from the DESIGN.md front matter `settings:` block:
@@ -38,7 +38,7 @@
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
-// Cascade (kernel/rules.md → Screen is the truth): one project-wide pass pairs each reset or global rule (a bare
+// Cascade (core/rules.md → Screen is the truth): one project-wide pass pairs each reset or global rule (a bare
 //   element or `*` subject) with the component rules it can land on, from the markup when there is markup, and
 //   decides the winner by !important, specificity and order in one file. A reset that takes a box's padding under
 //   its floor is Hard `cascade-floor`; other lost values are ◐ `cascade-override`; inline style="" over a
@@ -510,7 +510,7 @@ const decls = (body) => body.split(';').map((d) => d.trim()).filter(Boolean).map
 
 const toPx = (n, unit) => (unit === 'rem' || unit === 'em' ? n * 16 : n);
 
-// ---------- cascade (project-level: kernel/rules.md → Screen is the truth → Cascade) ----------
+// ---------- cascade (project-level: core/rules.md → Screen is the truth → Cascade) ----------
 // A reset or global rule (its subject is a bare element or `*`, e.g. `.app button`, `button`, `*`) that beats a
 // component rule (its subject carries a class) takes the component's value away. Specificity first, then
 // `!important`, then source order; across two files the order is unknown and the pair is skipped. Inline
@@ -1710,9 +1710,9 @@ function main() {
   }
 
   const CASCADE_HINT = {
-    'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (kernel/rules.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
-    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (kernel/rules.md → Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
-    'inline-override': 'An inline style beats the component\'s own rule (kernel/rules.md → Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
+    'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (core/rules.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
+    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (core/rules.md → Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
+    'inline-override': 'An inline style beats the component\'s own rule (core/rules.md → Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
   };
   for (const f of cascadeFindings(sheets, elements, { level })) {
     findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file) || null, idx: f.at.line });
@@ -1750,7 +1750,7 @@ function main() {
       if (it.kind === 'layer') {
         const c1 = contrastOf(it.color, it.behind), c2 = it.border ? contrastOf(it.border, it.behind) : null;
         const best = Math.max(c1 ?? 0, c2 ?? 0);
-        if (c1 !== null && best < 3) add('layer-contrast', 'A layer that sits on another (stacked cards, a sheet, a pile) is hard to tell from what is behind it (WCAG 1.4.11, kernel/rules.md → Screen is the truth). Give the layer or its edge at least 3:1 against what is behind it, or separate the layers with space.', `rendered ${name} ${it.color}${it.border ? ` (edge ${it.border})` : ''} on ${it.behind} · ${best.toFixed(2)}:1 · expected ≥ 3:1`);
+        if (c1 !== null && best < 3) add('layer-contrast', 'A layer that sits on another (stacked cards, a sheet, a pile) is hard to tell from what is behind it (WCAG 1.4.11, core/rules.md → Screen is the truth). Give the layer or its edge at least 3:1 against what is behind it, or separate the layers with space.', `rendered ${name} ${it.color}${it.border ? ` (edge ${it.border})` : ''} on ${it.behind} · ${best.toFixed(2)}:1 · expected ≥ 3:1`);
       }
       if (it.kind === 'group' && px(it.within) !== null && px(it.between) !== null && it.within > 0 && it.between < it.within * lv.group) add('group-gap', 'Space between groups is not clearly larger than space inside a group (UX-S6, UX-S13). Raise the between-group space or lower the in-group space, from the spacing scale.', `rendered ${name} between ${it.between}px vs within ${it.within}px · expected ≥ ${(it.within * lv.group).toFixed(0)}px at ${level}`);
     }
@@ -1787,7 +1787,7 @@ function main() {
     } else {
       if (inline) why.push('inline slop-ok');
       if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
-      // a Hard rule lifts only on an explicit user instruction or a locked design (kernel/rules.md → Precedence)
+      // a Hard rule lifts only on an explicit user instruction or a locked design (core/rules.md → Precedence)
       const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value))
         && (f.tier !== 'hard' || /^(user|locked)\b/.test(x.source)));
       if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);

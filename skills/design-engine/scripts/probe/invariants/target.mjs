@@ -1,4 +1,4 @@
-// Target size (kernel/rules.md → Accessibility floor, UX-F1): 44 pt iOS, 48 dp Android, 24 CSS px web. A floor.
+// Target size (core/rules.md → Accessibility floor, UX-F1): 44 pt iOS, 48 dp Android, 24 CSS px web. A floor.
 // Links inside running text are exempt (WCAG 2.5.8 inline exception); disabled controls are not targets.
 import { finding } from '../lib.mjs';
 

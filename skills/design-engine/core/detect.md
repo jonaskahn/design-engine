@@ -19,7 +19,7 @@ Every run with a project, attachment, URL or screenshot in reach. Before any que
 4. Components and screens in code that the indexes don't list.
 5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
 6. Market signals, below.
-7. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look question (`kernel/questions.md` → Look). None, on a native target: the look is open.
+7. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look question (`core/questions.md` → Look). None, on a native target: the look is open.
 
 ### Market signals
 
@@ -48,7 +48,7 @@ A found design is locked: suggestions extend it and never replace it. No value i
 - Exact values, never "close to".
 - A missing role derives from the locked set (a dark neutral from the brand hue). Label it *derived*.
 - A gap the locked set can't settle becomes one question with a **Recommended** answer.
-- A conflict follows `kernel/rules.md` → Precedence.
+- A conflict follows `core/rules.md` → Precedence.
 - Skip every question the lock answers. State "locked from <source>".
 - Locked means not re-asked, never closed. The user can reopen any locked value at any time: `tune` for one slot, `reshape` for many. State the cost once. Nothing reopens a lock on its own.
 - Partial design: lock what exists. The direction pick runs only for the open slots.
@@ -62,7 +62,7 @@ After the project. Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%
 - No folder: say nothing, continue.
 - Read `memory.md` and `index.md` only.
 - Open an entry only when its index row matches the task on kind, app type and market.
-- What the store may change: `kernel/rules.md` → Precedence. Writing: `_shared/library/user-store.md`.
+- What the store may change: `core/rules.md` → Precedence. Writing: `_shared/library/user-store.md`.
 
 ## Inventory
 

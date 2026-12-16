@@ -2,7 +2,7 @@
 // design-engine · probe · run
 // Renders an app screen in every device, theme and state its probe spec names, collects one record per run
 // (collect.mjs), runs every check in invariants/, and writes a short summary. The screen is the truth: the checks
-// read computed values, not source (kernel/rules.md → Screen is the truth).
+// read computed values, not source (core/rules.md → Screen is the truth).
 //
 // Usage:
 //   node run.mjs <app>.probe.mjs | <spec>.json [--out <dir>] [--keep-raw] [--json] [--density compact|regular|comfortable]

@@ -28,7 +28,7 @@ Every option set the skill proposes carries a recommendation: intent, scope, ref
 - **Overflow** intent goes on extra lines in the direction pick (in mirror: the report question). With no pick (tune, continue), or when an answer is needed to build previews, use one short second turn for the overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.
-- No pilot, final prompt or build while an intent decision is open. Unattended: `kernel/rules.md` → Unattended.
+- No pilot, final prompt or build while an intent decision is open. Unattended: `core/rules.md` → Unattended.
 
 ## Look
 

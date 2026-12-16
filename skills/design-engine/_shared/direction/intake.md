@@ -1,6 +1,6 @@
 # Intake catalogs
 
-Option catalogs to draw from. How to ask: `kernel/questions.md`. A locked design answers its own slots. A chosen reference supplies type, shape and motion. Color always goes through `_shared/direction/palette.md`.
+Option catalogs to draw from. How to ask: `core/questions.md`. A locked design answers its own slots. A chosen reference supplies type, shape and motion. Color always goes through `_shared/direction/palette.md`.
 
 In a new design the visual slots here (composition, density, cards, typography) are not asked one by one. They are the axes the bundles vary along, settled with one pick (`_shared/direction/direction.md`). Ask a catalog directly only for what the pick leaves open, in `tune`, or for a partial design with one open slot.
 

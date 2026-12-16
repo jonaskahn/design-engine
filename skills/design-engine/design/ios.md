@@ -157,7 +157,7 @@ padding or height: those fields are listed in `unconfirmed`, so the probe report
 ```
 
 No `chip` or `fab` row: iOS has no native chip or floating action button. A preview that draws one takes the
-`button` row and COMFORT's floors, and records the departure (`kernel/rules.md` → Stance).
+`button` row and COMFORT's floors, and records the departure (`core/rules.md` → Stance).
 
 ## Frame
 

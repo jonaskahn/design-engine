@@ -56,7 +56,7 @@ One comfort rule is Hard, not ◐, because it is a bug, not taste:
 
 | id | reads | flags |
 |---|---|---|
-| `cascade-floor` | source (CSS and markup) | a reset or global rule (`button{padding:0}`, `.app button{…}`) or an inline `style` that wins over a component rule and leaves a box under its padding floor. Fix the reset, not the component (`kernel/rules.md` → Screen is the truth) |
+| `cascade-floor` | source (CSS and markup) | a reset or global rule (`button{padding:0}`, `.app button{…}`) or an inline `style` that wins over a component rule and leaves a box under its padding floor. Fix the reset, not the component (`core/rules.md` → Screen is the truth) |
 
 - **Waive** a deliberate value under Deliberate exceptions (`` - `tight-padding`: card — dense log viewer · locked · 2026-12-12 ``) or inline with `slop-ok`.
 - **Rendered values** (computed padding, inherited leading, group gaps) need the page rendered: `_shared/quality/verify.md` → Rendered comfort. Without the file the source rules run and `group-gap` is skipped.

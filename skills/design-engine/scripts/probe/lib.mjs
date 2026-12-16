@@ -77,7 +77,7 @@ export const largeText = (font) => !!font && (font.size >= 24 || (font.size >= 1
 export const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
 export const label = (n) => n.sel || `${n.tag}#${n.id}`;
 // an exception recorded in the probe spec: { check, sel | match, reason, source }. Without a reason it lifts
-// nothing. A Hard or floor finding lifts only with source `user` or `locked` (kernel/rules.md → Precedence); a
+// nothing. A Hard or floor finding lifts only with source `user` or `locked` (core/rules.md → Precedence); a
 // floor check never asks, so target and text contrast take no exceptions at all.
 export const excepted = (ctx, check, n, { hard = false } = {}) => (ctx.exceptions || []).find((e) => e.check === check && e.reason
   && (!hard || e.source === 'user' || e.source === 'locked')

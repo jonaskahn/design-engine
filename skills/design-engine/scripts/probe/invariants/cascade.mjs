@@ -1,4 +1,4 @@
-// Cascade (kernel/rules.md → Screen is the truth → Cascade), read from the rendered page: which rule won each
+// Cascade (core/rules.md → Screen is the truth → Cascade), read from the rendered page: which rule won each
 // property. A reset or global rule that beats a component rule and leaves a drawn box under its padding floor is
 // Hard. Any other value a global rule takes from a component, and an inline style over a component's own rule, is
 // Soft (a kept inline override needs a one-line reason in the spec's exceptions). An override won with !important

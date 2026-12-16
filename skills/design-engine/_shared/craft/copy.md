@@ -6,7 +6,7 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 
 - No copy supplied: write specific, realistic text from the brief and the user's own description. Mark `[draft copy]` once per block: a small tag in previews, a comment in code. Never lorem ipsum or "Feature title here".
 - Facts stay placeholders: numbers, prices, names, quotes, customer names, logos, capability or performance claims. Write `[needs real data: <what>]`. Draft copy never adds a capability the user did not describe.
-- Confidential context stays generalized (`kernel/rules.md` → Privacy and accuracy).
+- Confidential context stays generalized (`core/rules.md` → Privacy and accuracy).
 
 ## Voice
 

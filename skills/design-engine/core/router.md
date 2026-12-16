@@ -1,10 +1,10 @@
 # Router
 
-Runs first, after `kernel/detect.md` → Look. Output: one route line and a load list. Read no file outside the list.
+Runs first, after `core/detect.md` → Look. Output: one route line and a load list. Read no file outside the list.
 
 ## Intent
 
-Classify each item below from the request, attachments, codebase and detect inventory. Anything still unclear goes into the routing question (`kernel/questions.md` → Turns).
+Classify each item below from the request, attachments, codebase and detect inventory. Anything still unclear goes into the routing question (`core/questions.md` → Turns).
 
 ### Action → mode
 
@@ -82,11 +82,11 @@ A kind adds open points for a product the surfaces and variants don't name: ques
 
 ### Scope
 
-Screens, features, the part and its boundary. Take them from the request, codebase or library. Otherwise offer options (`kernel/questions.md` → Options).
+Screens, features, the part and its boundary. Take them from the request, codebase or library. Otherwise offer options (`core/questions.md` → Options).
 
 ## Route line
 
-First line of the inventory (`kernel/detect.md` → Inventory). A statement, not a question.
+First line of the inventory (`core/detect.md` → Inventory). A statement, not a question.
 
 ```text
 Route: tune · color · web · application · confirmed library · load 6 files
@@ -111,4 +111,4 @@ The kernel is always loaded. "Profile" means the profile files of every target (
 
 Load at build or verify time only: `_shared/craft/copy.md`, `_shared/craft/forms.md` (a screen that takes input), `_shared/craft/comfort.md`, `_shared/craft/components.md`.
 
-Market: detection runs every time (`kernel/detect.md` → Market signals). A new design or an unsettled market loads `_shared/markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`. Load its note only when the task touches formats, script, type or color meaning.
+Market: detection runs every time (`core/detect.md` → Market signals). A new design or an unsettled market loads `_shared/markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`. Load its note only when the task touches formats, script, type or color meaning.

@@ -10,18 +10,18 @@ metadata:
 
 Product intent in, interface direction out: specific to this product, correct for its platform, free of AI defaults, usable at a glance. Conventional skeleton, specific skin (`_shared/craft/ux-rules.md → Layers`).
 
-Every run starts with the four kernel files, listed in reading order. Running order: `kernel/detect.md` → Look runs first, then the router.
+Every run starts with the four kernel files, listed in reading order. Running order: `core/detect.md` → Look runs first, then the router.
 
-1. `kernel/router.md`: read intent, pick the route and the files to load.
-2. `kernel/rules.md`: floors, precedence, tiers, defaults, unattended runs.
-3. `kernel/questions.md`: what to ask, how to offer options.
-4. `kernel/detect.md`: find the existing design and the user store.
+1. `core/router.md`: read intent, pick the route and the files to load.
+2. `core/rules.md`: floors, precedence, tiers, defaults, unattended runs.
+3. `core/questions.md`: what to ask, how to offer options.
+4. `core/detect.md`: find the existing design and the user store.
 
 Load nothing else up front. The router names every other file. The mode file says at which step each one loads.
 
 `design/` holds the default look of each native platform, with sizes and sources (`design/README.md`). The router loads it with the OS profile.
 
-Checks judge the rendered screen, not the source (`kernel/rules.md` → Screen is the truth): `scripts/slop-scan.mjs` scans the source, `scripts/probe/` checks the rendered screen in every state, theme and device. What was not rendered is reported as **not checked on screen**.
+Checks judge the rendered screen, not the source (`core/rules.md` → Screen is the truth): `scripts/slop-scan.mjs` scans the source, `scripts/probe/` checks the rendered screen in every state, theme and device. What was not rendered is reported as **not checked on screen**.
 
 Web: once the look is locked, the library gets a component sheet, one page with every standard component in every state (`apps/web/component-sheet.md`); `scripts/sheet-check.mjs` keeps it in step with DESIGN.md.
 

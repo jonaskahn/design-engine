@@ -4,7 +4,7 @@ Anti-slop makes a design specific. These rules make it usable: obvious at a glan
 
 Order of needs: functional, reliable, usable, then pleasurable. A screen with personality that fails P1–P11 has failed.
 
-Tiers and ◐ calibrating rules: `kernel/rules.md` → Tiers.
+Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
 
 ## Layers
 
@@ -91,7 +91,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`_shared/quality/gat
 | UX-S4 | **Key word first, outcome-named actions, meaningful links.** Verb + object buttons. Links that make sense out of context. | S | `generic-cta`, `vague-link` |
 | UX-S5 | ◐ **No happy talk or instructions** on the primary path. Needed instructions mean UX-H2 failed. | S + A | ◐ `happy-talk` |
 | UX-S6 | **Spacing encodes grouping.** Space between groups exceeds space within. All spacing from the token scale. | S + A | `off-scale-spacing`, ◐ `group-gap` |
-| UX-S7 | ◐ **Readable measure and size.** Running text keeps a readable measure and a size and leading fit for the density level. Text scaling is a floor (`kernel/rules.md` → Floors). No light weights for body on tinted or translucent surfaces. | S | ◐ `measure`, ◐ `small-text`, ◐ `tight-leading` |
+| UX-S7 | ◐ **Readable measure and size.** Running text keeps a readable measure and a size and leading fit for the density level. Text scaling is a floor (`core/rules.md` → Floors). No light weights for body on tinted or translucent surfaces. | S | ◐ `measure`, ◐ `small-text`, ◐ `tight-leading` |
 | UX-S8 | ◐ **Disclosure bounded.** None of the top three tasks needs a disclosure. Depth at most 2. The control named with scent. | A | — |
 | UX-S9 | **Forms ask less and forgive more.** Only fields the tasks justify. Right input types, `autocomplete`, `inputmode`. Tolerant formats. Inline validation only for high-error fields, after blur. | S | `input-type-missing`, `keystroke-validation` |
 | UX-S10 | **State coverage.** Every data view designs empty (with a next action), loading, error (with retry), partial and success. Every flow ends in closure. A missing error state on async data is Hard (UX-H6). | A | — |

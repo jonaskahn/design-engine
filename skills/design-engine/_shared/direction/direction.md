@@ -79,7 +79,7 @@ A mix is re-checked before it locks: contrast, a type pairing that holds, no sof
 - **User store:** nothing saved at the pick. Saved at pilot confirmation.
 - **Two picked:** nothing locks yet. Both go to the pilot. The pilot pick locks one, or a mix.
 
-Once locked, no later step re-picks a slot on its own. The user can change one at the pilot (`_shared/library/library.md` → Pilot) or later through `tune` (`kernel/detect.md` → Lock).
+Once locked, no later step re-picks a slot on its own. The user can change one at the pilot (`_shared/library/library.md` → Pilot) or later through `tune` (`core/detect.md` → Lock).
 
 Unattended: nothing locks. Deliver the cards, sample pages and same-turn questions, stop.
 

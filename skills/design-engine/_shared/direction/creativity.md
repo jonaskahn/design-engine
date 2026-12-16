@@ -11,7 +11,7 @@ Derived, never interviewed for. State it at Ground: `Range: Bold — [default] p
 | motion ceiling | by context | by context | level 3 on browsing and moment screens |
 | skeleton | conventional | conventional | conventional |
 
-Bold raises the stack threshold (`kernel/rules.md` → Tiers). The threshold is a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
+Bold raises the stack threshold (`core/rules.md` → Tiers). The threshold is a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
 
 ## Start from the surface
 

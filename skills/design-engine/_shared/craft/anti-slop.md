@@ -8,7 +8,7 @@ A tell is a default nobody chose. Models regress to the median of their training
 4. **Ledger.** Signature, rejected defaults and every deliberate exception go into DESIGN.md, so later sessions don't slide back.
 5. **Copy.** Words meet the same bar as pixels (`_shared/craft/copy.md`).
 
-Tell-free is half the job. Usability is checked by `_shared/craft/ux-rules.md`, with the same tiers (`kernel/rules.md` → Tiers) and the same gate. They never fight over one layer: the skeleton follows convention; composition and skin carry the product.
+Tell-free is half the job. Usability is checked by `_shared/craft/ux-rules.md`, with the same tiers (`core/rules.md` → Tiers) and the same gate. They never fight over one layer: the skeleton follows convention; composition and skin carry the product.
 
 App-specific tells live in `apps/<type>/tells.md` and in each OS file. Scanner ids in code: a ledger exception names the id.
 
@@ -27,7 +27,7 @@ Platform components that draw their own separators or indicators (Apple inset-gr
 
 **2. Emoji as icons or bullets.** Use the platform or project icon set. Emoji that are user content (messages, reactions, user labels) are not icons.
 
-**3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. A floor (`kernel/rules.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
+**3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. A floor (`core/rules.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
 
 **4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when the reveal script, timeline or observer fails.
 
@@ -70,7 +70,7 @@ Jumping from one wave to another is not a fix. Ground the direction in the subje
 
 ## Soft tells
 
-Floor breaches are never tells: low text contrast, missing focus, ignored reduced motion, scroll-jacking and wheel-hijacking (`kernel/rules.md` → Floors).
+Floor breaches are never tells: low text contrast, missing focus, ignored reduced motion, scroll-jacking and wheel-hijacking (`core/rules.md` → Floors).
 
 **Color**
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
@@ -159,10 +159,10 @@ Not tells yet, heading there. Use only when chosen, and say why: Google Sans Fle
 Runs twice. A light pass on each bundle before it is offered (`_shared/direction/direction.md` → Pre-check). The full pass on the picked direction and the full brief, before the pilot or any build. Repeat until it passes.
 
 1. **Hard tells.** Any Hard tell the user did not explicitly ask for is replaced now.
-2. **Tag origins.** Tag every visual decision (`kernel/rules.md` → Origin tags). A decision from the active platform profile is not a tell, even when it looks like one (capsule buttons on iOS, tonal surfaces on Android).
+2. **Tag origins.** Tag every visual decision (`core/rules.md` → Origin tags). A decision from the active platform profile is not a tell, even when it looks like one (capsule buttons on iOS, tonal surfaces on Android).
 3. **Count soft tells** among catalog defaults.
    - 0: pass.
-   - Below the stack threshold (`kernel/rules.md` → Tiers, counted across the direction at plan time): replace each with a choice tied to this audience, content or brand. Give the reason. The replacement is not its next default.
+   - Below the stack threshold (`core/rules.md` → Tiers, counted across the direction at plan time): replace each with a choice tied to this audience, content or brand. Give the reason. The replacement is not its next default.
    - At the threshold or above: the direction is generic. Reopen the direction pick with fresh bundles for the generic slots. Unattended: deliver them, stop.
 4. **Wave test.** Two or more traits from one wave: replace them with subject-grounded choices.
 5. **Silhouette test.** Could the brief's silhouette belong to any product in the category? Change one composition decision: section order, grid or hero. Never change the skeleton to pass it.

@@ -1,6 +1,6 @@
 # Trends
 
-Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `kernel/detect.md` → User store) outranks this file.
+Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `core/detect.md` → User store) outranks this file.
 
 Trends are evidence of **what is becoming default**. Not a menu of looks.
 
@@ -21,7 +21,7 @@ Trends are evidence of **what is becoming default**. Not a menu of looks.
 | C · trend articles | roundups, agency and vendor blogs, galleries | **never as a style source**; only as the default-look warning |
 
 - A finding needs two independent sources (one Tier A counts as both).
-- Budget: `kernel/rules.md` → Research.
+- Budget: `core/rules.md` → Research.
 - Record each finding in Build Notes: `trend: <finding> · <URL> · <date> · <used as: rejected | current form | evidence>`.
 
 ## Filter

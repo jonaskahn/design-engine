@@ -73,7 +73,7 @@ Run this exact sequence when a reference is locked. Low-freedom on purpose.
 
 Stored brand tokens are model-knowledge snapshots. Record them as "stored tokens, unverified" unless step 3 succeeds.
 
-**Staleness.** Every brand file has a `Verified as of:` line. `never` or a date older than about 3 months triggers steps 2–3 only when the brand is the **Recommended** bundle lesson or the chosen one, with web tools and budget left (`kernel/rules.md` → Research). Reuse a check made this run. A successful check goes in Build Notes with its date. Skill files change only on a release; verified values live in the project's DESIGN.md and Build Notes.
+**Staleness.** Every brand file has a `Verified as of:` line. `never` or a date older than about 3 months triggers steps 2–3 only when the brand is the **Recommended** bundle lesson or the chosen one, with web tools and budget left (`core/rules.md` → Research). Reuse a check made this run. A successful check goes in Build Notes with its date. Skill files change only on a release; verified values live in the project's DESIGN.md and Build Notes.
 
 Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast) and that reference is locked. Same for Geist with Vercel.
 

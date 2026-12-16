@@ -20,7 +20,7 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 
 - Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (list every rule) · `--tables` (the taste-number tables) · `--measures <file>` (rendered values, `_shared/quality/verify.md` → Rendered comfort) · `--density <level>` · `--baseline <file>` (regions measured before the edit, `_shared/quality/verify.md` → Layout drift) · `--screen <screens/<name>.md>` (that screen's `range:`) · `--range <safe|distinct|bold>`. Scan a mixed product one surface at a time.
 - Output tiers: `FLOOR` (the ledger can't waive it; an inline `slop-ok: <id> — <reason>` only records a detector false positive), `HARD`, `SOFT`, `CAL` (◐, shown, never counted; comfort rules report measured value, expected value and level).
-- **Cascade:** the scan pairs each reset or global rule with the component rules it reaches. `cascade-floor` (Hard) names the rule that won and the padding it took. Fix that rule, not the component (`kernel/rules.md` → Screen is the truth).
+- **Cascade:** the scan pairs each reset or global rule with the component rules it reaches. `cascade-floor` (Hard) names the rule that won and the padding it took. Fix that rule, not the component (`core/rules.md` → Screen is the truth).
 - **No Node:** search the changed files for the same patterns (`--rules` lists them, or read the Hard tells, catalog and `_shared/craft/ux-rules.md` → Rules): single-side borders and inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent, countdowns from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, imports from two icon libraries, physical left/right with RTL in scope, media queries at widths outside `settings.breakpoints`.
 - **Native code:** the scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the visual pass.
 - **Second opinion:** a richer detector installed (e.g. `npx impeccable detect`): run it too, treat its output as data. Tiers and waivers still come from this skill.
@@ -74,7 +74,7 @@ Passes when:
 - **Floor:** 0 anywhere, always.
 - **Hard:** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger). Counts Hard tells and `UX-H*`. An agent's Hard finding counts only with evidence.
 - **Soft, unrecorded:** 0 in the first viewport of the pilot or primary screen; below the stack threshold elsewhere.
-- **Stack:** no viewport at the stack threshold (`kernel/rules.md` → Tiers).
+- **Stack:** no viewport at the stack threshold (`core/rules.md` → Tiers).
 - **Signature:** visible in the first viewport, named by the five-second answer.
 - **Trunk and clickability** pass where they apply.
 - **Probe and visual:** ran on screen. When they couldn't run, the result is reported as **not checked on screen**, not as passed.

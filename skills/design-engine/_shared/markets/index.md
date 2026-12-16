@@ -8,7 +8,7 @@ Starter notes: `ja-jp.md`, `zh-cn.md`, `ko-kr.md`, `de-de.md`, `en-gb.md`, `vi-v
 
 The market is detected, suggested and confirmed by the user. It never locks: the user can reject the suggestion now and change the market at any time.
 
-1. **Detect.** `kernel/detect.md` → Market signals. Product signals outrank environment signals. A designer in Hanoi may build for Germany. The request's language isn't product copy. "Japanese calm" is a mood (Costume).
+1. **Detect.** `core/detect.md` → Market signals. Product signals outrank environment signals. A designer in Hanoi may build for Germany. The request's language isn't product copy. "Japanese calm" is a mood (Costume).
 2. **Suggest one**, marked **Recommended**:
    - product signals point to one market: that market;
    - product signals conflict: the one with the most evidence; the others become localization scope (`_shared/direction/intake.md` → Localization);
@@ -19,7 +19,7 @@ The market is detected, suggested and confirmed by the user. It never locks: the
 4. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`. A rejected market is not suggested again from the same signal. A new product signal may bring it back once, named.
 5. **Until answered** the suggestion is `[detected: <basis>]`: options and previews may show it, nothing market-bound is built on it.
 6. **Unattended:** apply the suggestion as `[suggested]`, build on it, and list it in Build Notes as open with the alternatives. The market never stops a run.
-7. **Never locked.** A confirmed library states its market with its origin. The user changes it with `tune · market` (`modes/tune.md`). Detection that disagrees with the library is mentioned once in the inventory (`kernel/detect.md` → Inventory), never applied on its own.
+7. **Never locked.** A confirmed library states its market with its origin. The user changes it with `tune · market` (`modes/tune.md`). Detection that disagrees with the library is mentioned once in the inventory (`core/detect.md` → Inventory), never applied on its own.
 
 ## Market line
 
@@ -65,7 +65,7 @@ A starter note older than about 3 months: same steps, preferring a fresher store
 - Title `# <Country> · <locale>`, then `Verified as of: <date>` and a `Sources:` line.
 - Sections in this order: Script and type · Density and layout · Color and symbols · Sign-in, payment, messaging · Behavior · Formats and forms · Tone · Legal floor · Costume to avoid · Observe.
 - Leave out a section with nothing sourced. Add one only for what the order has no place for, after Formats and forms (as `_shared/markets/zh-cn.md` → Hosting and services).
-- Reading values a scanner table already holds are cited, never restated (`kernel/rules.md` → Limits).
+- Reading values a scanner table already holds are cited, never restated (`core/rules.md` → Limits).
 
 ## Costume
 

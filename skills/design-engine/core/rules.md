@@ -58,7 +58,7 @@ Craft defaults, not questions. Override with a stated cost.
 
 - Responsive or adaptive layout for the platform and device priority. Web: designed and checked at every width of the device set (`apps/web/responsive.md`).
 - Semantic structure, readable hierarchy, native controls before custom ones.
-- Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. The default look of each platform, with its sizes and sources, is `design/<platform>.md`; `settings.look` decides whether it applies (`kernel/questions.md` → Look). A preview of a native screen follows the same rule (`_shared/multi-target.md` → Native by default, `apps/mobile/devices.md`).
+- Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. The default look of each platform, with its sizes and sources, is `design/<platform>.md`; `settings.look` decides whether it applies (`core/questions.md` → Look). A preview of a native screen follows the same rule (`_shared/multi-target.md` → Native by default, `apps/mobile/devices.md`).
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
 - Native-first motion fitted to the screen (`_shared/motion.md`).
@@ -87,7 +87,7 @@ A design choice is done when the rendered screen shows it, not when the source s
 
 Tag every decision: `[user]`, `[locked: <source>]`, `[platform]`, `[reference: <name>]`, `[brief]`, `[default]`. `[default]` is for craft only, never for an intent decision.
 
-Open intent carries a provisional tag until the user answers: `[detected: <basis>]` (read from signals, `kernel/detect.md` → Market signals) · `[suggested]` (applied for now in an unattended run, listed as open in Build Notes) · `[assumed]` (review only, `modes/review.md`) · `[pending icon level]` (`_shared/icons.md` → Plan). None of them is a decision.
+Open intent carries a provisional tag until the user answers: `[detected: <basis>]` (read from signals, `core/detect.md` → Market signals) · `[suggested]` (applied for now in an unattended run, listed as open in Build Notes) · `[assumed]` (review only, `modes/review.md`) · `[pending icon level]` (`_shared/icons.md` → Plan). None of them is a decision.
 
 Facts carry a source, not a decision tag: a platform fact checked this run cites its source in Build Notes; one that could not be checked is tagged `[knowledge]` (Research → Missing facts). `[knowledge]` is never shown as verified.
 
@@ -99,7 +99,7 @@ A scheduled run, or no answer coming:
 - Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`_shared/library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
 - Work with every decision settled continues. Build Notes list the craft defaults applied.
 - An unconfirmed icon level alone does not block (`_shared/icons.md` → Plan).
-- An open look on a native target does not block: native applies as `[suggested]` and Build Notes list the look as open (`kernel/questions.md` → Look). A web look stays open intent.
+- An open look on a native target does not block: native applies as `[suggested]` and Build Notes list the look as open (`core/questions.md` → Look). A web look stays open intent.
 - The market never blocks: the suggestion applies as `[suggested]` and Build Notes list it as open (`_shared/markets/index.md` → Choose).
 
 ## Research

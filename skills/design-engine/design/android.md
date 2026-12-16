@@ -148,7 +148,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | Search bar | input and supporting Body Large |
 | Tooltip | plain Body Small; rich subhead Title Small · text Body Medium · action Label Large |
 
-- A part not listed: look it up (`kernel/rules.md` → Missing facts) or draw it as approximate.
+- A part not listed: look it up (`core/rules.md` → Missing facts) or draw it as approximate.
 
 ### Machine-readable metrics
 

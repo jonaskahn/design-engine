@@ -9,7 +9,7 @@ Change, fix, restyle or add one component, section or screen inside something th
 - Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None of them moves.
 - Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
 - A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`_shared/craft/components.md`, Navigation row). Over capacity: the platform's overflow pattern is **Recommended**.
-- The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`kernel/questions.md` → Options).
+- The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`core/questions.md` → Options).
 - Inherit the icon level and component slots. Only placements outside the level go into the scope question.
 
 Scoped tunes:
@@ -25,7 +25,7 @@ Scoped tunes:
 ## Harvest and lock
 
 1. Start from the library (`_shared/library/library.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches a page template first, then its parts against the Components index.
-2. Run `kernel/detect.md` → Look for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
+2. Run `core/detect.md` → Look for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
 3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`.
 
 The codebase breaks its own system (three button radii, raw hex beside tokens)? Don't silently fix the rest.
@@ -37,7 +37,7 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 
 ## Fix the source first
 
-A part that looks wrong (no side padding, a lost background, a button that floats in the wrong place) is fixed where the wrong value comes from, not with one more rule on top (`kernel/rules.md` → Screen is the truth).
+A part that looks wrong (no side padding, a lost background, a button that floats in the wrong place) is fixed where the wrong value comes from, not with one more rule on top (`core/rules.md` → Screen is the truth).
 
 1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope: one line saying so.
 2. **Override budget.** `!important`, a longer selector added only to win, or more than one override for one problem means the base layer is wrong: stop and fix it there. An override that stays gets a one-line comment beside it with the reason.
@@ -49,7 +49,7 @@ A screen the product doesn't have yet.
 
 1. **Template.** Match the screen to a page template (`_shared/library/library.md` → Load → New screen). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
-3. **Content.** Unclear: 2–4 options first (`kernel/questions.md` → Options).
+3. **Content.** Unclear: 2–4 options first (`core/questions.md` → Options).
 4. **States:** the Required states of the surface or `app.md`.
 
 The screen file records `template:` and its Entry line.

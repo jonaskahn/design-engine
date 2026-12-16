@@ -68,7 +68,7 @@ Defaults. A surface file or the product's own pattern wins.
 
 - Touch is not a width. Use `@media (pointer: coarse)` and `(hover: none)` for target sizes and hover behavior; a tablet with a mouse and a small laptop with touch both exist.
 - Nothing only on hover: every hover reveal also shows on focus (`:focus-within`) and stays visible or reachable by tap on touch.
-- Touch targets: 24 × 24 CSS px everywhere (WCAG 2.5.8), and 44 × 44 on coarse pointers. Both are floors here (`kernel/rules.md` → Floors, `UX-F1`), even though WCAG lists 44 only at AAA (2.5.5).
+- Touch targets: 24 × 24 CSS px everywhere (WCAG 2.5.8), and 44 × 44 on coarse pointers. Both are floors here (`core/rules.md` → Floors, `UX-F1`), even though WCAG lists 44 only at AAA (2.5.5).
 - Full-height blocks use `dvh` or `svh` (with `vh` as the fallback before it): `100vh` hides the bottom under a phone browser's bar.
 - Sticky and fixed bars respect `env(safe-area-inset-*)` with `viewport-fit=cover`, and never cover focused fields (WCAG 2.4.11). On phone, at most one sticky bar at the top and one at the bottom.
 - Inputs use the right `type` and `inputmode`, with text at least 16 px so iOS Safari doesn't zoom on focus ◌.

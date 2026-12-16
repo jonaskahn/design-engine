@@ -1,6 +1,6 @@
 # Probe kit
 
-The rendered check. The screen is the truth (`kernel/rules.md` → Screen is the truth): every check here reads
+The rendered check. The screen is the truth (`core/rules.md` → Screen is the truth): every check here reads
 computed values from the rendered page, in every state, theme and device the probe spec names. `slop-scan.mjs`
 stays the fast static pre-check before it.
 
@@ -54,7 +54,7 @@ Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 n
 | `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-override`), Soft: fix the base layer |
 
 Exceptions live in the spec, each with a reason: `{ check, sel | match, reason, source }`. Without a reason it lifts
-nothing. A Hard finding lifts only with `source: user` or `locked` (`kernel/rules.md` → Precedence). Floors take none.
+nothing. A Hard finding lifts only with `source: user` or `locked` (`core/rules.md` → Precedence). Floors take none.
 
 ## Record format (v1)
 

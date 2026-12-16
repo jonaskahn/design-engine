@@ -4,7 +4,7 @@ The single source for color. Settled early, from context, picked by the user, th
 
 ## Existing
 
-A palette found by `kernel/detect.md` is locked as-is: exact values, with sources.
+A palette found by `core/detect.md` is locked as-is: exact values, with sources.
 
 Ask the user to confirm (one question, detected roles shown, recommended answer named, usually "keep the detected palette" or the passing fix) when it is uncertain:
 - estimated from a screenshot or image;
@@ -21,7 +21,7 @@ In a new design each bundle carries one palette built here. The standalone flow 
 
 Read the context first: the subject's world and the brief stub, audience, market, platform, theme strategy, brand marks.
 
-**Research** with web tools, inside the shared budget (`kernel/rules.md` → Research). Reuse findings first.
+**Research** with web tools, inside the shared budget (`core/rules.md` → Research). Reuse findings first.
 1. The brand's own colors: official site, brand guide, press kit, app icon. Found → treat as "found on the web" (Existing) and confirm.
 2. **Same-logic products:** 3–5 real products with the same category, task and audience (a pantry app looks at food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, where the action color sits, how status shows, how dark mode is tuned.
 3. **The category's crowd:** competitors' dominant colors, so one option can stand apart on purpose.
