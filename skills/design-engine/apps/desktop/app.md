@@ -1,38 +1,31 @@
 # Desktop app
 
-Native desktop windows on macOS, Windows, GNOME or KDE, including Electron and Tauri for their window and chrome (content follows `apps/web/profile.md`). Always load the OS files too: `platforms/macos.md`, `platforms/windows.md`, `platforms/gnome.md`, `platforms/kde.md`. They settle chrome, controls, materials, type, motion and icons. Tells: `apps/tells.md`.
+Desktop windows on macOS, Windows, GNOME, KDE; Electron and Tauri chrome too (content: `apps/web/profile.md`). Always load the OS files (`platforms/<os>.md`): they settle chrome, controls, materials, type, motion, icons. Tells: `apps/tells.md`.
 
-A browser dashboard is not this type: it is web, application surface.
+Browser dashboards are web, application surface.
 
 ## Required context
 
-Collect only what is missing:
-- target desktops and the toolkit or framework, if decided;
-- the window or workflow being designed, and the app's main objects (documents, projects, items);
-- user role and session length (glance vs all-day tool);
-- primary and secondary commands; which need keyboard shortcuts;
-- single-window, multi-window or document-based;
-- states, permissions, destructive actions;
-- an existing design system or codebase.
+Collect only what is missing: target desktops, toolkit or framework if decided · window or workflow, main objects (documents, projects, items) · role, session length (glance or all-day) · primary and secondary commands, which need shortcuts · single-window, multi-window or document-based · states, permissions, destructive actions · design system or codebase.
 
-Posture leans sovereign; confirm it by task frequency. Density follows the platform metrics (Density, below). Menu or accelerator shortcuts for every frequent action, the OS file's UX conventions for dialogs, undo and settings.
+Posture leans sovereign; confirm by task frequency. Every frequent action gets a menu or accelerator shortcut; dialogs, undo, settings per the OS file's UX conventions.
 
 ## Decisions
 
-**Look and platform approach (several desktops):** one question, `core/look.md` → Look question. Cost of one custom brand shell on desktop: no automatic OS design updates; title bar, menus and accessibility rebuilt per OS.
+**Look and platform approach (several desktops):** one question, `core/look.md` → Look question. A custom brand shell loses automatic OS design updates and rebuilds title bar, menus, accessibility per OS.
 
-**Window structure:** sidebar + content · sidebar + content + inspector · content + toolbar (single-purpose utility) · tabbed documents · multi-pane workspace (editor, panels, console) · menu-bar or tray utility with a small popover.
+**Window structure:** sidebar + content · sidebar + content + inspector · content + toolbar (single-purpose utility) · tabbed documents · multi-pane workspace (editor, panels, console) · menu-bar or tray popover.
 
-**Command surfaces:** menu bar with the full command set (expected on macOS and KDE QtWidgets) · toolbar or header bar with primary commands, overflow for the rest · command palette for power users (in addition to menus, never instead) · context menus on objects.
+**Command surfaces:** menu bar with full command set (expected on macOS, KDE QtWidgets) · toolbar or header bar with primary commands, rest in overflow · power-user command palette (besides menus, never instead) · object context menus.
 
-**Settings and secondary windows:** separate settings window (macOS ⌘,; GNOME AdwPreferencesDialog) · in-app settings page (WinUI NavigationView settings item; Kirigami FormCard pages) · inspector for per-object properties.
+**Settings and secondary windows:** separate settings window (macOS ⌘,; GNOME AdwPreferencesDialog) · in-app page (WinUI NavigationView settings item; Kirigami FormCard pages) · per-object inspector.
 
-**Density:** follows the platform metrics: comfortable for consumer tools; compact for pro tools (macOS compact control metrics, WinUI compact density, on GNOME the standard Adwaita metrics, since its `.compact` class is for status pages only: `platforms/gnome.md`).
+**Density:** platform metrics; comfortable for consumer, compact for pro tools (macOS compact control metrics, WinUI compact density; GNOME keeps standard Adwaita metrics: `.compact` is for status pages only, `platforms/gnome.md`).
 
 ## Required states
 
-First run or empty window · loading and long operations with progress and cancel · offline or service unavailable · unsaved changes on close or quit · error with recovery · narrow window (adaptive collapse) and full screen · several windows of the same document or app · permission or sandbox prompts (file access, notifications) · destructive confirmation.
+First run or empty window · loading, long operations with progress, cancel · offline, service unavailable · unsaved changes on close or quit · error with recovery · narrow window (adaptive collapse), full screen · several windows of one document or app · permission, sandbox prompts (file access, notifications) · destructive confirmation.
 
 ## Emphasis
 
-Keyboard first: every command by menu or shortcut, visible focus, standard shortcuts never overridden. Window resizing never breaks the layout. Chrome belongs to the OS: caption buttons, traffic lights, Snap Layouts, tiling and full screen keep working. Desktop motion is faster and quieter than mobile: tools seen all day get feedback-level motion only.
+Keyboard first: every command by menu or shortcut, visible focus, standard shortcuts never overridden. Resizing never breaks layout. Chrome is the OS's: caption buttons, traffic lights, Snap Layouts, tiling, full screen keep working. Motion faster, quieter than mobile; all-day tools get feedback-level motion only.
