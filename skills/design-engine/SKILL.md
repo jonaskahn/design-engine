@@ -110,7 +110,7 @@ Web only, exactly one.
 
 ## Kind
 
-0 or 1, all types. A kind adds open points for a product the surfaces and variants don't name: questions, research, risks. It never sets a layout. Match the request to one heading in `apps/<type>/kinds.md` and use that heading only, e.g. `apps/web/kinds.md → Status page`. No match: no kind. A kind and a variant can both apply. Unsure between two: name both in the routing question. Its Ask lines count toward the routing question's cap (`core/ask.md → Turns`).
+0 or 1, all types. A kind adds open points for a product the surfaces and variants don't name: questions, research, risks. It never sets a layout (`apps/web/kinds.md → How a kind works`, for every type). Match the request to one heading in `apps/<type>/kinds.md` and use that heading only, e.g. `apps/web/kinds.md → Status page`. No match: no kind. A kind and a variant can both apply. Unsure between two: name both in the routing question. Its Ask lines count toward the routing question's cap (`core/ask.md → Turns`).
 
 | type | headings |
 |---|---|
