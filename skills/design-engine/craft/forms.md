@@ -12,7 +12,7 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 
 ## Labels
 
-- A persistent visible label plus programmatic one (`<label for>`, or native accessibility label). A placeholder is example at most (`UX-H4`, scanner `placeholder-label`).
+- Persistent visible label plus programmatic one (`<label for>`, or native accessibility label). Placeholder is example at most (`UX-H4`, scanner `placeholder-label`).
 - Labels top-aligned by default. Follow platform form layout where it differs: macOS trailing-aligned labels, Kirigami `FormLayout`, GNOME `AdwEntryRow` titles, WinUI `Header`.
 - Help text sits between label and field, tied with `aria-describedby`. Format hints ("DD/MM/YYYY") show before typing, not only in error.
 
@@ -27,12 +27,12 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 - On blur for fields that often go wrong (passwords, usernames, formatted IDs). All else on submit.
 - Never validate on every keystroke before field was left once (scanner `keystroke-validation`). Once error shows, re-check on input so it clears when fixed.
 - Password rules visible before typing; each ticks off when met.
-- Disabled-until-valid submit: only with missing requirement stated next to button (`craft/ux-rules.md` → Rulings).
+- Disabled-until-valid submit: `craft/ux-rules.md` → Rulings.
 
 ## Errors
 
 - Next to field, text plus icon, never border color alone (`UX-H5`, `UX-F2`). Set `aria-invalid`; tie message with `aria-describedby`. Native: platform's error API (`TextField` supporting text, `InfoBar`, `AdwEntryRow` error style).
-- What happened and how to fix it, in field's terms (`craft/copy.md` → States).
+- Wording: `craft/copy.md` → States.
 - Submit with errors: focus moves to first invalid field. Long forms add top summary linking each field.
 - Never clear valid fields. Never clear invalid one either: user fixes it in place (`UX-H8`).
 
@@ -40,7 +40,7 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 
 - One primary action named by outcome ("Create account", "Pay €42.00"). Secondary actions quieter (`UX-S1`).
 - No Reset button. Cancel never styled destructive. A destructive action is never primary button of data-entry form.
-- Submit shows pending state and blocks double submission. A slow submit names what is happening (`UX-H6`, wording: `craft/copy.md` → States).
+- Submit shows pending state and blocks double submission (`UX-H6`). A slow submit names what is happening (`craft/copy.md` → States).
 - After success: closure state naming what was created or changed, and next step.
 
 ## Long forms and flows
