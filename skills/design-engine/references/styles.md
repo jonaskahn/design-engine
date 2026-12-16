@@ -59,7 +59,7 @@ The one themed look here with enough moves to build from. Values come from one o
 
 ## Not styles
 
-- Layout patterns (bento, conversion "levels", isometric perspective) belong to `apps/web/archetypes.md`. Bento by reflex is a Soft tell.
+- Layout patterns (bento, conversion "levels", isometric perspective) belong to `apps/web/archetypes.md` → Layout patterns. Bento by reflex is a Soft tell.
 - Product UI kits (dashboard, enterprise, admin) are surfaces, not looks. Use a system entry: `ant-design`, `cloudflare-kumo`, `shadcn-ui`, `ibm-carbon`.
-- Script and market styles (Urdu, Arabic, CJK) live in `markets/`.
-- Event themes (a festival, an eclipse) belong to `variants/event-page.md`.
+- Script and market styles (Urdu, Arabic, CJK) live in `markets/`: `markets/index.md`, and for Nastaliq `markets/details.md` → Nastaliq script (Urdu).
+- Event themes (a festival, an eclipse) belong to `variants/event-page.md` → Theme from the event.
