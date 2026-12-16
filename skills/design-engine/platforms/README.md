@@ -30,7 +30,7 @@ No `settings.look` and no design rules in the project (no confirmed DESIGN.md, n
 
 ## How to read a file
 
-- **Verified as of** gives the date; **Current** gives the OS, SDK and kit versions checked. Older than about 3 months, with web tools: refresh the rows the result uses (`core/rules.md` → Research), and note it in Build Notes. Never edit a row to verified from memory.
+- **Verified as of** gives the date; **Current** gives the OS, SDK and kit versions checked. Older than about 3 months, with web tools: refresh the rows the result uses (`core/research.md` → Stale files), and note it in Build Notes. Never edit a row to verified from memory.
 - **Status marks** on every number: ✓, *(secondary)* and ◌, as `core/rules.md` → Origin tags defines them. Draw a ◌ number as "approximate" and list it under Build Notes → Unchecked facts.
 - **Default rules** are platform defaults, tagged `[platform]`. Craft defaults from `craft/` keep `[default]` (`core/rules.md` → Origin tags). The user can turn any rule off; record the departure in DESIGN.md with its date.
 - **Control metrics** give size, padding, radius, icon and target per part. A part not listed has no checked number: look it up (`core/research.md` → Missing facts) before you draw it, or draw it as approximate.

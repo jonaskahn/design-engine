@@ -21,7 +21,7 @@ Trends are evidence of **what is becoming default**. Not a menu of looks.
 | C · trend articles | roundups, agency and vendor blogs, galleries | **never as a style source**; only as the default-look warning |
 
 - A finding needs two independent sources (one Tier A counts as both).
-- Budget: `core/rules.md` → Research.
+- Budget: `core/research.md` → Budget.
 - Record each finding in Build Notes: `trend: <finding> · <URL> · <date> · <used as: rejected | current form | evidence>`.
 
 ## Filter
