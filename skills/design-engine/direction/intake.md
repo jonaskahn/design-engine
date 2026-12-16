@@ -50,7 +50,7 @@ Never asked by default (`craft/motion.md` → Read the screen). Override vocabul
 
 ## Device priority
 
-Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows); their look is asked once (`core/ask.md` → Look question). Ask only which target leads when targets pull the layout apart. Device priority changes composition and interaction priorities; it never permits a broken secondary layout.
+Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows); their look is asked once (`core/look.md` → Look question). Ask only which target leads when targets pull the layout apart. Device priority changes composition and interaction priorities; it never permits a broken secondary layout.
 
 ## Accessibility target (gated)
 

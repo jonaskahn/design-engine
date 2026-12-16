@@ -14,7 +14,7 @@ Default look per platform: what a native screen gets with no project rules and n
 | Web (no style named) | `platforms/web.md` | `platforms/web.tokens.json` | none |
 | Email (no style named) | `platforms/email.md` | none | none |
 
-Web and email have no OS look; their files apply only when no style is named (`core/ask.md` → Look question). Load a `.preview.md` only to draw or check a preview. Cross-platform frameworks: `platforms/frameworks.md`.
+Web and email have no OS look; their files apply only when no style is named (`core/look.md` → Look question). Load a `.preview.md` only to draw or check a preview. Cross-platform frameworks: `platforms/frameworks.md`.
 
 ## When a file applies
 
@@ -24,7 +24,7 @@ Web and email have no OS look; their files apply only when no style is named (`c
 - `reference: <name or link>`: read the look the user pointed to (`modes/mirror.md` → Extract); record it as the brand layer. Platform structure, targets and system parts still come from these files unless the user says otherwise.
 - `custom`: the user's description is the brand layer; otherwise as reference.
 
-No `settings.look` and no project design rules: `core/ask.md` → Look question (existing project rules always win).
+No `settings.look` and no project design rules: `core/look.md` → Look question (existing project rules always win).
 
 ## How to read a file
 
