@@ -1,8 +1,29 @@
-# Windows — default look
+# Windows — default look (WinUI 3, Fluent 2)
 
-Verified as of 2026-12-15 · Windows 11 26H2 (build 26300, GA 2026-09-29) · Windows App SDK 2.7.2 stable (2026-12-08) · WinUI 3 source `main` read 2026-12-15 · Fluent 2 (unversioned) · next check 2027-03
+Verified as of 2026-12-15 · Windows 11 26H2 (build 26300, GA 2026-09-29; 26H1, build 28000, ships on new devices only) · Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release, serviced to 2027-04-29; 2.7.2 latest stable, 2026-12-08) · WinUI 3 source `main` read 2026-12-15 · Fluent 2 (unversioned) · next check 2027-03
 
-All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml` `controls/dev/`, short form "WinUI <file>".
+All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml` `controls/dev/`, short form "WinUI <file>". WinUI 3 Gallery is the living reference.
+
+## Contents
+
+- Sources
+- When this is the default
+- Default
+- Recent changes
+- Default rules
+- Foundations: Type ramp, Spacing, Radius, Color, Elevation, Materials, Timing and easing
+- Control metrics
+- Structure
+- Native parts
+- Accessibility settings
+- Motion
+- Icons and fonts
+- Frame
+- Implementation
+- Verification tools
+- UX conventions
+- Tells
+- Open items
 
 ## Sources
 - WinAppSDK release channels: https://learn.microsoft.com/windows/apps/windows-app-sdk/release-channels
@@ -23,9 +44,23 @@ All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml
 - Segoe Fluent Icons: https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font
 - Font FAQ (licensing): https://learn.microsoft.com/typography/fonts/font-faq
 - WinUI source (MIT): https://github.com/microsoft/microsoft-ui-xaml · Fluent UI tokens (MIT): https://github.com/microsoft/fluentui · Fluent UI System Icons (MIT): https://github.com/microsoft/fluentui-system-icons
+- Windows App SDK 2.0 release notes: https://learn.microsoft.com/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0
+- Windows app design: https://learn.microsoft.com/windows/apps/design/
+- Fluent 2: https://fluent2.microsoft.design/
+- WinUI 3 Gallery: https://github.com/microsoft/WinUI-Gallery
 
 ## When this is the default
 `settings.look: native` on a Windows target: WinUI 3 on Windows App SDK, and the Windows head of .NET MAUI or Uno. Electron, Tauri, Flutter `fluent_ui`, Avalonia and Qt imitate it with these numbers; HTML previews borrow the Fluent 2 web tokens below. It does not cover Win32/WPF classic chrome, Xbox or Windows on phones.
+
+## Default
+
+WinUI 3 controls, Mica window, theme resources only, Segoe UI Variable, standard title bar or the `TitleBar` control with `ExtendsContentIntoTitleBar`. Brand goes into the accent override (sparingly: the user's accent is the norm), iconography and content.
+
+Deviate for branded consumer apps that want a custom shell. Keep caption buttons, Snap Layouts (rule 20), high contrast and keyboard behavior working.
+
+## Recent changes
+
+Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button, custom content, caption buttons; 48 high once it holds custom content) and window min/max size. 2.1.3: only interactive TitleBar content is non-draggable (`IsDragRegion`, `RecomputeDragRegions()`). 2.x: XAML conditionals, modern storage pickers, popup and anchoring APIs (Microsoft.UI.Content), experimental CMake for C++, touchpad and mouse haptics, and **`SystemBackdropElement`**: Mica or Acrylic on selected regions inside a window.
 
 ## Default rules
 1. Draw Windows 11 with WinUI 3 controls. Never draw macOS or GNOME chrome.
@@ -52,7 +87,9 @@ All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml
 
 ## Foundations
 
-**Type ramp** (Segoe UI Variable; `wght` 100 to 700, `opsz` automatic 8 to 36 pt, also automatic in HTML once named in CSS) ✓ Typography, WinUI TextBlock_themeresources
+### Type ramp
+
+Segoe UI Variable; `wght` 100 to 700, `opsz` automatic 8 to 36 pt, also automatic in HTML once named in CSS ✓ Typography, WinUI TextBlock_themeresources
 
 | style | size/line | weight | XAML style |
 |---|---|---|---|
@@ -71,10 +108,14 @@ All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml
 - `XamlAutoFontFamily` resolves to Segoe UI Variable only when the UI language's script is Latin; other scripts get Segoe UI with font fallback, Japanese and Korean their UI font ✓ WinUI PALFontAndScriptServices.cpp.
 - Non-Latin UI fonts: Yu Gothic UI, Malgun Gothic, Microsoft YaHei UI, Microsoft JhengHei UI, Nirmala UI, Leelawadee UI, Segoe UI (Arabic, Hebrew, Armenian, Georgian), Ebrima, Gadugi, Myanmar Text ✓ Typography.
 
-**Spacing** ✓ Spacing page: 8 between buttons, button and flyout, header and control · 12 between control and label, content areas or cards, and between Title, Subtitle and Body text blocks · 16 surface edge to text, control to right-aligned expander button · 32 icons in multi-line lists · 48 indent inside an expander. No base unit is named; a 4 px grid is ◌.
+### Spacing
+
+✓ Spacing page: 8 between buttons, button and flyout, header and control · 12 between control and label, content areas or cards, and between Title, Subtitle and Body text blocks · 16 surface edge to text, control to right-aligned expander button · 32 icons in multi-line lists · 48 indent inside an expander. No base unit is named; a 4 px grid is ◌.
 - Touch target 7.5 mm square, 40 × 40 epx at 135 PPI and 1.0x; WinUI controls mostly align with it ✓ Targeting.
 
-**Radius** ✓ WinUI CornerRadius_themeresources, Geometry page
+### Radius
+
+✓ WinUI CornerRadius_themeresources, Geometry page
 
 | radius | where |
 |---|---|
@@ -91,7 +132,9 @@ All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml
 
 Fluent web scale (HTML chrome only): 0 · 2 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 40 · circular ✓ fluentui borderRadius.ts.
 
-**Color** (theme resources, Light / Dark) ✓ WinUI Common_themeresources_any
+### Color
+
+Theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`…), so Light, Dark, High Contrast and the user's accent work. Values, Light / Dark ✓ WinUI Common_themeresources_any:
 
 | token | Light | Dark |
 |---|---|---|
@@ -119,17 +162,23 @@ Fluent web scale (HTML chrome only): 0 · 2 · 4 · 6 · 8 · 12 · 16 · 24 · 
 - HighContrast dictionaries map to `SystemColor*Color` keys ✓ XAML theme resources page. Pairs ✓ Contrast themes page: WindowText on Window (pages, panes, popups, windows, text, borders) · Hotlight on Window, hyperlinks only · GrayText on Window, disabled only, never secondary or hint text · HighlightText on Highlight for selected, hover, pressed and in-progress UI (ListView items too) · ButtonText on ButtonFace for interactive UI. Flyout border 2 in HighContrast, 1 otherwise ✓ WinUI FlyoutPresenter_themeresources; InfoBar and ContentDialog borders 2 too ✓ WinUI InfoBar, ContentDialog.
 - Fluent web (HTML chrome only): neutral background 1 #ffffff / dark #292929, foreground 1 #242424 / dark #ffffff, stroke 1 #d1d1d1, brand #0f6cbd ✓ fluentui tokens.
 
-**Elevation** (each with a 1 px stroke) ✓ Layering page: window 128 · dialog 128 · flyout 32 · tooltip 16 · card 8 · control 2 (pressed 1) · layer 1. No CSS given.
+### Elevation
+
+Each level has a 1 px stroke ✓ Layering page: window 128 · dialog 128 · flyout 32 · tooltip 16 · card 8 · control 2 (pressed 1) · layer 1. No CSS given.
 - HTML shadows ✓ fluentui shadows.ts: `shadowN` = `0 0 2px ambient, 0 (N/2)px Npx key` for N = 2, 4, 8, 16; `shadow28` = `0 0 8px ambient, 0 14px 28px key`; `shadow64` = `0 0 8px ambient, 0 32px 64px key`. Light ambient rgba(0,0,0,.12), key .14; Dark ambient .24, key .28. Mapping 32 → shadow28 and 128 → shadow64 is ◌.
 
-**Materials** ✓ Mica and Acrylic pages
-- Mica: opaque, samples the wallpaper once; base layer of long-lived windows, extended into the title bar. Content layer `LayerFillColorDefault` as one surface (Standard) or cards (Card).
-- Mica Alt: stronger tint, for tabbed title bars. Three layers: Mica Alt base, commanding layer `LayerOnMicaBaseAltFillColorDefault`, content `LayerFillColorDefault`.
-- One backdrop per app; keep layers between it and content transparent.
-- Mica falls back to `SolidBackgroundFillColorBase` (Mica Alt: `SolidBackgroundFillColorBaseAlt` #DADADA / #0A0A0A) when transparency is off, Battery Saver is on, on low-end hardware, when the window is inactive, or on builds below 22000. HighContrast shows the user's background.
-- Acrylic: background acrylic for menus, flyouts, popups; in-app acrylic for NavigationView Compact and Minimal panes over content. Same fallbacks, plus window deactivated for background acrylic.
+### Materials
 
-**Motion** ✓ Motion page, Timing and easing page, WinUI Common_themeresources_any
+✓ Mica and Acrylic pages
+- Mica: opaque, samples the wallpaper once and picks up its tint; base layer of long-lived app windows, extended into the title bar. Content layer `LayerFillColorDefault` as one surface (Standard) or cards (Card).
+- Mica Alt: stronger tint, for tabbed title bars (TabView in the title bar). Three layers: Mica Alt base, commanding layer `LayerOnMicaBaseAltFillColorDefault`, content `LayerFillColorDefault`.
+- One backdrop per app; keep layers between it and content transparent.
+- Mica falls back to `SolidBackgroundFillColorBase` (Mica Alt: `SolidBackgroundFillColorBaseAlt` #DADADA / #0A0A0A) when transparency is off, Battery Saver is on, on low-end hardware, when the window is inactive, or on builds below 22000. HighContrast shows the user's background. Built-in backdrops do this; custom effects must too.
+- Acrylic: background acrylic for transient light-dismiss surfaces (menus, flyouts, popups); in-app acrylic for NavigationView Compact and Minimal panes that open over content. Never on the main background or edge-to-edge panes. Same fallbacks, plus window deactivated for background acrylic.
+
+### Timing and easing
+
+✓ Motion page, Timing and easing page, WinUI Common_themeresources_any
 
 | purpose | easing | ms | for |
 |---|---|---|---|
@@ -185,6 +234,56 @@ Fluent web scale (HTML chrome only): 0 · 2 · 4 · 6 · 8 · 12 · 16 · 24 · 
 - No WinUI control for icon button (Button or AppBarButton with a FontIcon, 32×32 ◌), chips or tags, status bar ◌.
 - Fluent web buttons (HTML only): small min 64 wide, 12/16; medium min 96, padding 5×12, 14/20; large 16/22; icon-only 24 / 32 / 40, icon 20 (24 large); radius 4 ✓ fluentui useButtonStyles.
 
+## Structure
+
+NavigationView (left, top, or auto with compact or minimal on narrow windows; rules 5 to 7) · TabView for documents · CommandBar / CommandBarFlyout · settings page from card rows and Expanders · BreadcrumbBar for hierarchy. Respond to window width (narrow → compact pane), not device.
+
+**Signature controls:** TitleBar · TabView · SelectorBar · InfoBar · TeachingTip · ContentDialog · Expander · NumberBox · AutoSuggestBox · CalendarDatePicker · ToggleSwitch · ProgressRing · SplitButton · ItemsView / ListView / GridView with selection.
+
+## Native parts
+- App shell and title: `TitleBar` control (WinAppSDK 1.7+) with `ExtendsContentIntoTitleBar`.
+- Top-level navigation: NavigationView (Left, LeftCompact, LeftMinimal, Top, Auto). Hierarchy ideally 2 levels or fewer.
+- Documents: TabView; tabs in the title bar on Mica Alt.
+- Commands: CommandBar, AppBarButton, CommandBarFlyout; SplitButton and DropDownButton for a default plus options.
+- Segmented choice: SelectorBar.
+- Menus: MenuFlyout. Anchored transient content: Flyout. Coach marks: TeachingTip. Temporary task or confirmation: ContentDialog.
+- Status and errors: InfoBar; counts and dots: InfoBadge. Waits: ProgressRing, ProgressBar.
+- Settings rows: Expander and card rows; SettingsCard and SettingsExpander are Windows Community Toolkit, not WinUI ◌.
+- Numbers: NumberBox. Search: AutoSuggestBox. Dates: CalendarDatePicker, DatePicker.
+- Backdrop on a region: `SystemBackdropElement` (WinAppSDK 2.0+). Experimental, not default: TableView, Chart.
+
+## Accessibility settings
+
+Contrast themes (only the `SystemColor*` pairs: Foundations → Color), text scaling (`TextScaleFactor` 1 to 2.25; the title bar grows with it), transparency effects off, animation effects off, Narrator, keyboard and access keys, accent color. Touch targets: rule 20.
+
+## Motion
+
+Inherit `Frame` navigation (`NavigationThemeTransition` with page refresh by default), theme transitions and control animations.
+
+| relationship | API |
+|---|---|
+| hierarchy | `DrillInNavigationTransitionInfo` |
+| object persists | `ConnectedAnimationService` (pass `SuppressNavigationTransitionInfo` to the frame) |
+| peers | `EntranceNavigationTransitionInfo` (page refresh) |
+| sequence | `SlideNavigationTransitionInfo` FromLeft / FromRight |
+| temporary task | `ContentDialog` |
+| anchored transient | `MenuFlyout`, `TeachingTip` |
+| in-place change | implicit and theme transitions (`RepositionThemeTransition`) |
+| list change | `AddDeleteThemeTransition` |
+| content arrival | `ProgressRing` → content |
+| gesture | manipulation + Composition springs |
+
+- Tune with the resources and curves in Foundations → Timing and easing. Theme transitions: `EntranceThemeTransition`, `RepositionThemeTransition`, `AddDeleteThemeTransition`, `ContentThemeTransition`.
+- Fluent web content (Fluent UI React v9, Web Components): `durationUltraFast` … `durationUltraSlow` (50–500 ms), `curveDecelerateMax` `cubic-bezier(0.1, 0.9, 0.2, 1)`, `curveDecelerateMid` `(0, 0, 0, 1)`, `curveAccelerateMid` `(1, 0, 1, 1)`.
+- Switch: Settings › Accessibility › Visual effects › Animation effects (`UISettings.AnimationsEnabled`). XAML theme transitions honor it; custom Composition animations must check it.
+
+## Icons and fonts
+- Segoe Fluent Icons: system icon font (`SymbolThemeFontFamily` = "Segoe Fluent Icons, Segoe MDL2 Assets"); sizes 16, 20, 24, 32, 40, 48, 64 ✓. License: download for design and development only, never shipped to another platform ✓. Never host it or embed it on the web; name it in CSS only, and it renders only on Windows.
+- Segoe UI Variable: not licensable or usable outside Microsoft products or off Windows ✓ Font FAQ. Web pages may name Windows fonts in a font stack ✓; never self-host or convert to WOFF ✓. Stack: `"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif`. The Typography page names Small, Text and Display variants ✓; the CSS family-name strings are ◌.
+- Fluent web stack: `'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif` ✓.
+- Stand-in: Fluent UI System Icons, MIT ✓. `@fluentui/svg-icons`, files `{name}_{size}_{style}.svg`; sizes 10, 12, 16, 20, 24, 28, 32, 48; styles regular, filled, light (some icons); `color` deprecated; not every size and style exists; recolor with `fill: currentColor` ✓. Off Windows, label it "Fluent System Icons, stand-in for Segoe Fluent Icons".
+- Glyphs 16 in menu items, AppBarButton, tabs, NavigationView and InfoBar ✓ WinUI; in a plain Button 16 ◌. Regular at rest, Filled for the selected state ◌.
+
 ## Frame
 
 | part | value | status · source |
@@ -205,101 +304,6 @@ Fluent web scale (HTML chrome only): 0 · 2 · 4 · 6 · 8 · 12 · 16 · 24 · 
 | Snap Layouts | open on hover over Maximize or Win+Z; must keep working with a custom title bar: let WinAppSDK windowing draw the caption buttons (Win32: return `HTMAXBUTTON` from `WM_NCHITTEST`) | ✓ Snap Layouts page |
 | NavigationView pane | open 320, compact 48; top pane 48; pane toggle 40×36; auto-suggest area 40 | ✓ WinUI NavigationView |
 | NavigationView page | header 52 high (page title); content margin 24, 12 in Minimal; content grid top-left 8 in Left modes | ✓ NavigationView page, WinUI NavigationView |
-
-## Icons and fonts in previews
-- Segoe Fluent Icons: system icon font (`SymbolThemeFontFamily` = "Segoe Fluent Icons, Segoe MDL2 Assets"); sizes 16, 20, 24, 32, 40, 48, 64 ✓. License: download for design and development only, never shipped to another platform ✓. Never host it or embed it on the web; name it in CSS only, and it renders only on Windows.
-- Segoe UI Variable: not licensable or usable outside Microsoft products or off Windows ✓ Font FAQ. Web pages may name Windows fonts in a font stack ✓; never self-host or convert to WOFF ✓. Stack: `"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif`. The Typography page names Small, Text and Display variants ✓; the CSS family-name strings are ◌.
-- Fluent web stack: `'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif` ✓.
-- Stand-in: Fluent UI System Icons, MIT ✓. `@fluentui/svg-icons`, files `{name}_{size}_{style}.svg`; sizes 10, 12, 16, 20, 24, 28, 32, 48; styles regular, filled, light (some icons); `color` deprecated; not every size and style exists; recolor with `fill: currentColor` ✓. Off Windows, label it "Fluent System Icons, stand-in for Segoe Fluent Icons".
-- Glyphs 16 in menu items, AppBarButton, tabs, NavigationView and InfoBar ✓ WinUI; in a plain Button 16 ◌. Regular at rest, Filled for the selected state ◌.
-
-## Native parts
-- App shell and title: `TitleBar` control (WinAppSDK 1.7+) with `ExtendsContentIntoTitleBar`.
-- Top-level navigation: NavigationView (Left, LeftCompact, LeftMinimal, Top, Auto). Hierarchy ideally 2 levels or fewer.
-- Documents: TabView; tabs in the title bar on Mica Alt.
-- Commands: CommandBar, AppBarButton, CommandBarFlyout; SplitButton and DropDownButton for a default plus options.
-- Segmented choice: SelectorBar.
-- Menus: MenuFlyout. Anchored transient content: Flyout. Coach marks: TeachingTip. Temporary task or confirmation: ContentDialog.
-- Status and errors: InfoBar; counts and dots: InfoBadge. Waits: ProgressRing, ProgressBar.
-- Settings rows: Expander and card rows; SettingsCard and SettingsExpander are Windows Community Toolkit, not WinUI ◌.
-- Numbers: NumberBox. Search: AutoSuggestBox. Dates: CalendarDatePicker, DatePicker.
-- Backdrop on a region: `SystemBackdropElement` (WinAppSDK 2.0+). Experimental, not default: TableView, Chart.
-
-## Open items
-- Caption buttons: 46 wide, glyph 10 and Close hover #C42B1C are system-drawn; no first-party number found (docs say only "system-defined color").
-- Default accent hexes (#0078D4, #005FB8, #60CDFF): the OS generates them; no official listing.
-- Button rendered height 32 is derived (1 + 5 + text line + 6 + 1), no MinHeight setter; plain Button icon size 16.
-- ScrollBar rest-state indicator width; 4 px grid (not named on the Spacing page); 2 px contrast-theme borders on cards (only flyout, InfoBar and ContentDialog checked).
-- Compact density is a resource dictionary; `XamlControlsResources.UseCompactResources` throws outside experimental builds.
-- Not found or not read: 26H2 visible UI changes (official article body unreadable), Figma Windows UI Kit version and date; Fluent web rows not re-checked 2026-12-15.
-
-
-<!-- merged from platforms/windows.md -->
-
-# Windows — WinUI 3 / Windows App SDK / Fluent 2
-
-Verified as of: 2026-12-15. Current: Windows 11 26H2 (build 26300, 2026-09-29; 26H1, build 28000, ships on new devices only). Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release; 2.7.2 latest stable at 2026-12-08; 2.0 serviced to 2027-04-29). WinUI 3 Gallery is the living reference.
-Sources: https://learn.microsoft.com/windows/apps/design/ · https://learn.microsoft.com/windows/apps/windows-app-sdk/release-channels · https://learn.microsoft.com/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 · https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information · https://learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs · https://learn.microsoft.com/windows/apps/design/motion/timing-and-easing · https://fluent2.microsoft.design/ · https://github.com/microsoft/WinUI-Gallery
-
-## Default
-
-WinUI 3 controls, Mica window, theme resources only, Segoe UI Variable, standard title bar or the `TitleBar` control with `ExtendsContentIntoTitleBar`. Brand goes into the accent override (sparingly: the user's accent is the norm), iconography and content.
-
-Deviate for branded consumer apps that want a custom shell. Keep caption buttons, Snap Layouts (min window width ≤ 500 epx), high contrast and keyboard behavior working.
-
-## Recent changes
-
-Windows App SDK 1.7: the `TitleBar` control (icon, title, subtitle, back button, custom content, caption buttons; 48 high once it holds custom content) and window min/max size. 2.1.3: only interactive TitleBar content is non-draggable (`IsDragRegion`, `RecomputeDragRegions()`). 2.x: XAML conditionals, modern storage pickers, popup and anchoring APIs (Microsoft.UI.Content), experimental CMake for C++, touchpad and mouse haptics, and **`SystemBackdropElement`**: Mica or Acrylic on selected regions inside a window.
-
-## Materials
-
-- **Mica:** base for long-lived app windows; picks up the wallpaper tint.
-- **Mica Alt:** tabbed title bars (TabView in the title bar).
-- **Mica Alt layers:** Mica Alt base, then `LayerOnMicaBaseAltFillColorDefault` for commanding, then `LayerFillColorDefault` for content. One backdrop per app; layers between stay transparent.
-- **Acrylic:** background acrylic for transient light-dismiss surfaces (flyouts, menus, popups); in-app acrylic for NavigationView Compact or Minimal panes that open over content. Never on the main background or edge-to-edge panes.
-- Fall back to solid colors when transparency is off, on Battery Saver, on low-end hardware, when the window is inactive, or on builds below 22000; high contrast shows the user's background. Built-in backdrops do this; custom effects must too.
-
-## Tokens
-
-Sizes, radii, type and frames: `platforms/windows.md`.
-
-- **Color:** theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`…) so Light, Dark, High Contrast and the user's accent work.
-- **Focus:** system two-stroke focus visual (`FocusStrokeColorOuter` 2 px, `Inner` 1 px, 3 px outside the control); keep `UseSystemFocusVisuals` on.
-
-## Structure
-
-NavigationView (left, top, or auto with compact or minimal on narrow windows) · TabView for documents · CommandBar / CommandBarFlyout · settings page from SettingsCard rows (Windows Community Toolkit, not WinUI `[knowledge]`) and Expanders · BreadcrumbBar for hierarchy. Respond to window width (narrow → compact pane), not device.
-
-**Signature controls:** TitleBar · TabView · SelectorBar · InfoBar · TeachingTip · ContentDialog · Expander · NumberBox · AutoSuggestBox · CalendarDatePicker · ToggleSwitch · ProgressRing · SplitButton · ItemsView / ListView / GridView with selection.
-
-## Accessibility settings
-
-Contrast themes (only the `SystemColor*` pairs: WindowText on Window, Hotlight for links, GrayText for disabled only, HighlightText on Highlight, ButtonText on ButtonFace), text scaling (`TextScaleFactor` 1 to 2.25; the title bar grows with it), transparency effects off, animation effects off, Narrator, keyboard and access keys, accent color. Touch targets 7.5 mm, about 40 × 40 epx.
-
-## Motion
-
-Inherit `Frame` navigation (`NavigationThemeTransition` with page refresh by default), theme transitions and control animations.
-
-| relationship | API |
-|---|---|
-| hierarchy | `DrillInNavigationTransitionInfo` |
-| object persists | `ConnectedAnimationService` (pass `SuppressNavigationTransitionInfo` to the frame) |
-| peers | `EntranceNavigationTransitionInfo` (page refresh) |
-| sequence | `SlideNavigationTransitionInfo` FromLeft / FromRight |
-| temporary task | `ContentDialog` |
-| anchored transient | `MenuFlyout`, `TeachingTip` |
-| in-place change | implicit and theme transitions (`RepositionThemeTransition`) |
-| list change | `AddDeleteThemeTransition` |
-| content arrival | `ProgressRing` → content |
-| gesture | manipulation + Composition springs |
-
-- Tune with `ControlFasterAnimationDuration` 83 ms · `ControlFastAnimationDuration` 167 ms · `ControlNormalAnimationDuration` 250 ms; enter on `cubic-bezier(0, 0, 0, 1)` (`ControlFastOutSlowInKeySpline`); exit on `cubic-bezier(1, 0, 1, 1)`; point to point on `cubic-bezier(0.55, 0.55, 0, 1)`; fades linear 83 ms. Purpose table: `platforms/windows.md` → Motion. Theme transitions: `EntranceThemeTransition`, `RepositionThemeTransition`, `AddDeleteThemeTransition`, `ContentThemeTransition`.
-- Fluent web content (Fluent UI React v9, Web Components): `durationUltraFast` … `durationUltraSlow` (50–500 ms), `curveDecelerateMax` `cubic-bezier(0.1, 0.9, 0.2, 1)`, `curveDecelerateMid` `(0, 0, 0, 1)`, `curveAccelerateMid` `(1, 0, 1, 1)`.
-- Switch: Settings › Accessibility › Visual effects › Animation effects (`UISettings.AnimationsEnabled`). XAML theme transitions honor it; custom Composition animations must check it.
-
-## Icons
-
-Segoe Fluent Icons is the system icon font: use it for design and development only. It may not be shipped to another platform or hosted on the web; name it in CSS and it renders only on Windows. Fluent UI System Icons (MIT) is the stand-in when bundling or off Windows (`color` style deprecated). Segoe UI Variable is not hostable: font stack only. Regular at rest, Filled when selected `[knowledge]`. Sizes and stack: `platforms/windows.md`.
 
 ## Implementation
 
@@ -322,7 +326,7 @@ Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** NavigationView selection and page header, BreadcrumbBar for hierarchy, app name in the title bar.
 - **Signifiers:** hover and pressed states from control templates; visible focus visuals.
-- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, CloseButton leading to trailing: "do it" actions first, the required safe CloseButton last (Dialogs page). No default button unless set; `DefaultButton` gets the Accent style, Enter and initial focus. Set it on the primary only when safe; for a destructive confirmation, Close (Cancel) is default `[knowledge]`.
+- **Dialog buttons:** ContentDialog lays out PrimaryButton, SecondaryButton, CloseButton leading to trailing: "do it" actions first, the required safe CloseButton last (Dialogs page). No default button unless set; `DefaultButton` gets the Accent style, Enter and initial focus. Set it on the primary only when safe; for a destructive confirmation, Close (Cancel) is default ◌.
 - **Destructive:** a ContentDialog naming object and consequence, or the action with an InfoBar offering Undo.
 - **Undo:** Ctrl+Z for edits; an InfoBar with Undo for deletes.
 - **Settings apply model:** WinUI settings pages (SettingsCard rows) apply immediately. Classic OK, Cancel, Apply only where the app already uses them.
@@ -332,3 +336,11 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: macOS traffic lights or centered window titles · custom title bar breaking Snap Layouts or caption buttons · Acrylic on everything · 16–24 px radii · one 2 px radius for every small part (source uses 3, 2 and 1.5) · Inter or Roboto instead of Segoe UI Variable · bundling Segoe fonts (license violation) · hamburger-only nav on wide windows · ignoring high contrast · raw hex instead of theme resources.
+
+## Open items
+- Caption buttons: 46 wide, glyph 10 and Close hover #C42B1C are system-drawn; no first-party number found (docs say only "system-defined color").
+- Default accent hexes (#0078D4, #005FB8, #60CDFF): the OS generates them; no official listing.
+- Button rendered height 32 is derived (1 + 5 + text line + 6 + 1), no MinHeight setter; plain Button icon size 16.
+- ScrollBar rest-state indicator width; 4 px grid (not named on the Spacing page); 2 px contrast-theme borders on cards (only flyout, InfoBar and ContentDialog checked).
+- Compact density is a resource dictionary; `XamlControlsResources.UseCompactResources` throws outside experimental builds.
+- Not found or not read: 26H2 visible UI changes (official article body unreadable), Figma Windows UI Kit version and date; Fluent web rows not re-checked 2026-12-15.
