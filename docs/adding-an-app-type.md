@@ -17,8 +17,8 @@ A type with one platform may fold its tells into `apps/<type>/app.md` under `## 
 
 ## Wiring
 
-1. Add a row to `SKILL.md` → App type and targets, with its signals and guards.
-2. Add its batches to `SKILL.md` → Load batches, when they differ from `sketch`. A `kinds.md` adds a row to `SKILL.md` → Kind.
+1. Add an item to `SKILL.md` → App type and targets, with its signals and guards.
+2. Add its batches to `SKILL.md` → Load batches, when they differ from `sketch`. A `kinds.md` needs no router change: `SKILL.md` → Kind reads its `
 3. Add its starting range to `direction/creativity.md` → Start from the surface.
 4. Add its platform system to `references/index.md`, when it has one.
 5. Add its framework column to `platforms/frameworks.md` → Frameworks, when frameworks imitate it.
