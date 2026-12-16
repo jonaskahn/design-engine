@@ -1,8 +1,29 @@
-# GNOME — default look
+# GNOME — default look (GTK 4, libadwaita)
 
-Verified as of 2026-12-15 · GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · next check 2027-03 (GNOME 52 due 2027-03-17)
+Verified as of 2026-12-15 · GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · GNOME 50 / libadwaita 1.9 is oldstable; libadwaita `main` is 1.11.alpha · next check 2027-03 (GNOME 52 due 2027-03-17, alpha 2027-01-09)
 
 All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithmetic on verified values (min-size plus padding), not a measured render.
+
+## Contents
+
+- Sources
+- When this is the default
+- Default
+- Recent changes
+- Default rules
+- Foundations: Type ramp, Spacing, Radius scale, Colour, Style classes and copy, Density, Timing
+- Control metrics
+- Structure
+- Native parts
+- Accessibility settings
+- Motion
+- Icons and fonts
+- Frame
+- Implementation
+- Verification tools
+- UX conventions
+- Tells
+- Open items
 
 ## Sources
 - HIG: https://developer.gnome.org/hig/
@@ -23,6 +44,20 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 
 ## When this is the default
 `settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). A KDE target uses `platforms/kde.md`; a Qt app on GNOME uses `platforms/qt.md` with this file for chrome. Flutter or web imitations of Adwaita are look-alikes: these numbers guide them, but they are not native. Does not cover GTK 3 or apps without libadwaita.
+
+## Default
+
+libadwaita widgets, header bar, system accent, Adwaita Sans, adaptive layouts. Brand belongs in the app icon, illustration, content and, optionally, a fixed accent override.
+
+Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so dark and high contrast still work. A GNOME-first app won't look native on KDE: say so if KDE users matter.
+
+## Recent changes
+
+- **1.8 (GNOME 49):** AdwShortcutsDialog / AdwShortcutLabel, CSS media queries, `.document` style class, optimized window and dialog shadows (NEWS wording; values in Frame).
+- **1.9 (GNOME 50):** AdwSidebar (sections, tooltips, context menus, drop targets) and AdwViewSwitcherSidebar (replaces GtkStackSidebar); most widgets honor the system reduced-motion preference; autoloaded `style-dark.css` / `style-hc.css` / `style-hc-dark.css` deprecated: use `style.css` with media queries.
+- **1.10 (GNOME 51):** AdwCssClassBinding; `:prefix` / `:suffix` on AdwSidebar and AdwViewSwitcherSidebar; AdwOverlaySplitView's overlay sidebar gets its own style class; AdwEnumListModel deprecated (use GtkEnumList); AdwSpinnerPaintable supports icon weight.
+- **GTK 4.23 (GNOME 51):** GtkSvg renders all SVG icons, GtkSpinner is an animated SVG; GtkSpinner, GtkStack and GtkRevealer respect reduced motion; CSS `font-width`; the stylesheet sets `-gtk-icon-weight`.
+- **GNOME 48:** Adwaita Sans (custom Inter) and Adwaita Mono (custom Iosevka) became the system fonts; buttons and entries slightly more rounded. That they replaced Cantarell and Source Code Pro is ◌.
 
 ## Default rules
 1. Draw libadwaita 1.10 on GNOME 51. Recheck when GNOME 52 ships.
@@ -48,7 +83,9 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 
 ## Foundations
 
-**Type ramp** (`_labels.scss`; base 11pt, ≈14.67px at 96 dpi, px derived) ✓
+### Type ramp
+
+`_labels.scss`; base 11pt, ≈14.67px at 96 dpi, px derived ✓
 
 | class | size | weight | line-height | ≈px |
 |---|---|---|---|---|
@@ -68,9 +105,13 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 - Subtitles: `font-size: smaller` plus `.dimmed` ✓.
 - Typographic characters (HIG): curly quotes, × U+00D7, … U+2026, ’ U+2019, • U+2022, en dash for ranges, narrow no-break space before units ✓.
 
-**Spacing** ✓: base 6px, 3px half-steps, 12px blocks. Menu margin 6px, menu padding 12px, toolbar and header-bar spacing 6px, AdwPreferencesPage margin 24px 12px with 24px between groups, group spacing 6px, status page margin 36px 12px (compact 24px). Separator 1px; `.spacer` 12px.
+### Spacing
 
-**Radius scale** ✓ (`_common.scss`)
+✓ base 6px, 3px half-steps, 12px blocks. Menu margin 6px, menu padding 12px, toolbar and header-bar spacing 6px, AdwPreferencesPage margin 24px 12px with 24px between groups, group spacing 6px, status page margin 36px 12px (compact 24px). Separator 1px; `.spacer` 12px.
+
+### Radius scale
+
+✓ `_common.scss`
 
 | token | value | used by |
 |---|---|---|
@@ -86,7 +127,9 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 | pill, circular / toast | 9999px / 150px | |
 | switch track / trough | 14px / 99px | switch; scale, progress |
 
-**Colour** ✓ (css-variables page; light / dark)
+### Colour
+
+✓ css-variables page; light / dark
 
 | role | light | dark |
 |---|---|---|
@@ -105,9 +148,20 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 - `--border-opacity` 15% (HC 50%), `--dim-opacity` 55% (HC 90%), `--disabled-opacity` 50% (HC 40%). High contrast adds 1px borders to buttons, entries, toggle groups, rows, popovers, cards ✓.
 - No materials or blur. Card shadow `0 0 0 1px rgb(0 0 6/3%), 0 1px 3px 1px rgb(0 0 6/7%), 0 2px 6px 2px rgb(0 0 6/3%)`; popover `0 0 0 1px rgb(0 0 0/5%), 0 1px 5px 1px rgb(0 0 0/9%), 0 2px 14px 3px rgb(0 0 0/5%)` ✓.
 
-**Density** ✓: one density. Controls 34px; menus 32px and sidebar rows 36px; `.collapse-spacing` header bar 40px.
+### Style classes and copy
 
-**Motion** ✓: button, row and toggle transitions 200ms `cubic-bezier(0.25, 0.46, 0.45, 0.94)`; backdrop 200ms ease-out; tab separators 150ms ease-in-out; expander arrow 200ms. Reduced motion: most libadwaita widgets (1.9), GtkSpinner, GtkStack, GtkRevealer (GTK 4.23), the shell (GNOME 51). `enable-animations` default true.
+- **Accent:** follows the system by default (nine accents, Colour). Use `--accent-bg-color`, `--accent-fg-color`, `--accent-color` (standalone text or icon variant). Override: `:root { --accent-bg-color: var(--accent-green); }`.
+- **Fonts:** Adwaita Sans (UI), Adwaita Mono, through `--document-font-family` and `--monospace-font-family`.
+- **Style classes:** `.suggested-action`, `.destructive-action`, `.flat`, `.raised`, `.pill`, `.circular`, `.title-1`…`.title-4`, `.heading`, `.body`, `.caption`, `.caption-heading`, `.document`, `.monospace`, `.numeric`, `.dimmed`, `.boxed-list`, `.boxed-list-separate`, `.card`, `.activatable`, `.frame`, `.property`, `.navigation-sidebar`, `.toolbar`, `.spacer`, `.osd`, `.linked`, `.inline`, `.round` (toggle group), `.compact` (status page), `.selection-mode`, `.icon-dropshadow` / `.lowres-icon`, `.accent` / `.success` / `.warning` / `.error`.
+- **Copy:** header capitalization for titles and header buttons, sentence case elsewhere.
+
+### Density
+
+✓ one density. Controls 34px; menus 32px and sidebar rows 36px; `.collapse-spacing` header bar 40px.
+
+### Timing
+
+✓ button, row and toggle transitions 200ms `cubic-bezier(0.25, 0.46, 0.45, 0.94)`; backdrop 200ms ease-out; tab separators 150ms ease-in-out; expander arrow 200ms. Reduced motion: most libadwaita widgets (1.9), GtkSpinner, GtkStack, GtkRevealer (GTK 4.23), the shell (GNOME 51). `enable-animations` default true.
 
 ## Control metrics
 
@@ -148,32 +202,13 @@ All from the `libadwaita-1-10` stylesheet unless noted.
 
 Chips or tags: no libadwaita widget ✓. AdwClamp and AdwClampLayout: maximum-size 600, tightening-threshold 400, unit sp, so both follow text size ✓ adw-clamp.c, adw-clamp-layout.c.
 
-## Frame
+## Structure
 
-| item | value | status · source |
-|---|---|---|
-| Decorations | client-side; the header bar is the title bar | ✓ _window.scss |
-| Window corners | 15px; 0 when maximized, fullscreen or tiled | ✓ css-variables, _window.scss |
-| Button layout | `appmenu:close`: close only, at the trailing (right) end. No minimize, maximize | ✓ wm schema |
-| Close button | 24px visible circle (16px icon + 4px) in a 34px hit area (derived); fill currentColor 10% / 15% hover / 30% active; 3px between buttons | ✓ _header-bar.scss |
-| Title | system font, bold, centred, 12px side padding; subtitle smaller, dimmed | ✓ wm schema, _header-bar.scss |
-| Title-bar clicks | double: maximize; right: window menu; middle: nothing | ✓ wm schema |
-| Focused shadow | `0 0 14px 5px rgb(0 0 0/15%), 0 0 5px 2px rgb(0 0 0/10%), 0 0 0 1px rgb(0 0 0/5%)` | ✓ _window.scss |
-| Unfocused | `0 0 14px 5px transparent, 0 0 10px 5px rgb(0 0 0/8%), 0 0 0 1px rgb(0 0 0/5%)`; header bar takes the backdrop colour, contents at 50% opacity | ✓ _window.scss, _header-bar.scss |
-| Window outline | `1px solid $window_outline_color`, offset -1px | ✓ _window.scss |
-| Split views | window buttons hidden in the middle of a split view | ✓ NavigationSplitView docs |
-| Minimum size | desktop 1024×600px; phone-capable apps scale to 360×294px | ✓ HIG adaptive |
-| Breakpoints | view switcher → bottom bar `max-width: 550sp`; sidebars collapse `400sp`; triple pane `860sp` then `500sp`; tab bar `500px`; AdwMultiLayoutView `400sp` | ✓ adaptive-layouts |
-| Triple pane | outer min 470 / max 780 / fraction 0.47; inner max 260 / fraction 0.38 | ✓ adaptive-layouts |
-| Materials | none: flat fills and shadows, no blur | ✓ stylesheet |
+AdwApplicationWindow + AdwToolbarView + AdwHeaderBar: no menubar, a primary menu plus header actions; window controls: close only, at the trailing end (`appmenu:close`); never draw minimize or maximize by default (rule 7). Segmented choices, view switching, settings, empty states, documents, feedback and confirmation use the widgets in Native parts.
 
-## Icons and fonts in previews
-- Icons: Adwaita symbolic set, 16×16px (also 32, 64, 128), 2px main strokes, pixel-aligned, recoloured by the toolkit ✓. Full colour only for app icons and large content items.
-- adwaita-icon-theme license: LGPLv3 or CC BY-SA 3.0 US ✓. Credit line: "GNOME Project" is enough; link to www.gnome.org where available. Keep the icons under share-alike.
-- Icon Development Kit: CC0-1.0 (GitLab license detection) ✓. Prefer its glyphs where they exist: no attribution. Browse with the Icon Library app.
-- Where allowed: local mockups and public previews, with the credit above. No stand-in needed.
-- Fonts: Adwaita Sans and Adwaita Mono, SIL OFL 1.1 ✓ adwaita-fonts LICENSE. Load by name; OFL allows bundling them in a preview.
-- Font stack: `"Adwaita Sans", Inter, sans-serif`; mono `"Adwaita Mono", monospace`. Inter is the upstream family, also SIL OFL 1.1 ✓ Inter LICENSE.txt.
+**Adaptive:** AdwBreakpoint restructures by available size; AdwNavigationSplitView collapses into AdwNavigationView; AdwOverlaySplitView turns the sidebar into an overlay; AdwBottomSheet; AdwMultiLayoutView; AdwDialog becomes a bottom sheet when narrow. Target phone sizes as well as desktop sizes; express breakpoints in sp so they follow text size (minimums and breakpoints in Frame).
+
+**Header bar:** start = main actions (new, add, open, back); centre = title or view switcher; end = menus. Few controls, flat, each with a tooltip. No label-only, suggested or linked buttons in the main header bar; group with `.spacer` separators, not `.linked`. Leave blank space for dragging.
 
 ## Native parts
 - Window and top bar: AdwApplicationWindow + AdwToolbarView + AdwHeaderBar. 3–5 peer views: AdwViewSwitcher, AdwViewSwitcherBar when narrow.
@@ -185,51 +220,6 @@ Chips or tags: no libadwaita widget ✓. AdwClamp and AdwClampLayout: maximum-si
 - Menus: primary menu button (`open-menu-symbolic`) with a GtkPopoverMenu.
 - Feedback: AdwToastOverlay, AdwSpinner, AdwBanner. Empty: AdwStatusPage.
 - Documents: AdwTabView, AdwTabBar, AdwTabOverview. About and shortcuts: AdwAboutDialog, AdwShortcutsDialog (AdwApplication adds `app.shortcuts` on Ctrl+? when a `shortcuts-dialog.ui` resource defines it ✓ adw-application.c).
-
-## Open items
-- Rendered GtkSwitch and boxed-list row sizes: derived from source only. Confirm in GTK Inspector.
-- Open: pt-to-px (11pt ≈ 14.67px assumes 96 dpi at scale 1); Icon Development Kit COPYING.md text (only GitLab's detection read).
-- Open: AdwAlertDialog left-to-right response order; the source docs only say buttons stack vertically at medium sizes.
-- Recheck libadwaita 1.11 (GNOME 52) after 52.alpha on 2027-01-09.
-
-
-<!-- merged from platforms/gnome.md -->
-
-# GNOME — GTK 4 / libadwaita
-
-Verified as of: 2026-12-14. Current: GNOME 51 (2026-09-16) with libadwaita 1.10.0 and GTK 4.23. GNOME 50 / libadwaita 1.9 is oldstable. libadwaita `main` is 1.11.alpha; GNOME 52 is due 2027-03-17 (alpha 2027-01-09).
-Sources: https://developer.gnome.org/hig/ · https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/ · https://release.gnome.org/51/developers/
-
-Sizes, radii, type and frames: `platforms/gnome.md`.
-
-## Default
-
-libadwaita widgets, header bar, system accent, Adwaita Sans, adaptive layouts. Brand belongs in the app icon, illustration, content and, optionally, a fixed accent override.
-
-Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so dark and high contrast still work. A GNOME-first app won't look native on KDE: say so if KDE users matter.
-
-## Recent changes
-
-- **1.8 (GNOME 49):** AdwShortcutsDialog / AdwShortcutLabel, CSS media queries, `.document` style class, optimized window and dialog shadows (NEWS wording; values in `platforms/gnome.md`).
-- **1.9 (GNOME 50):** AdwSidebar (sections, tooltips, context menus, drop targets) and AdwViewSwitcherSidebar (replaces GtkStackSidebar); most widgets honor the system reduced-motion preference; autoloaded `style-dark.css` / `style-hc.css` / `style-hc-dark.css` deprecated: use `style.css` with media queries.
-- **1.10 (GNOME 51):** AdwCssClassBinding; `:prefix` / `:suffix` on AdwSidebar and AdwViewSwitcherSidebar; AdwOverlaySplitView's overlay sidebar gets its own style class; AdwEnumListModel deprecated (use GtkEnumList); AdwSpinnerPaintable supports icon weight.
-- **GTK 4.23 (GNOME 51):** GtkSvg renders all SVG icons, GtkSpinner is an animated SVG; GtkSpinner, GtkStack and GtkRevealer respect reduced motion; CSS `font-width`; the stylesheet sets `-gtk-icon-weight`.
-- **GNOME 48:** Adwaita Sans (custom Inter) and Adwaita Mono (custom Iosevka) became the system fonts; buttons and entries slightly more rounded. That they replaced Cantarell and Source Code Pro is `[knowledge]`.
-
-## Tokens
-
-- **Accent:** follows the system by default (nine accents, values in `platforms/gnome.md`). Use `--accent-bg-color`, `--accent-fg-color`, `--accent-color` (standalone text or icon variant). Override: `:root { --accent-bg-color: var(--accent-green); }`.
-- **Fonts:** Adwaita Sans (UI), Adwaita Mono, through `--document-font-family` and `--monospace-font-family`.
-- **Style classes:** `.suggested-action`, `.destructive-action`, `.flat`, `.raised`, `.pill`, `.circular`, `.title-1`…`.title-4`, `.heading`, `.body`, `.caption`, `.caption-heading`, `.document`, `.monospace`, `.numeric`, `.dimmed`, `.boxed-list`, `.boxed-list-separate`, `.card`, `.activatable`, `.frame`, `.property`, `.navigation-sidebar`, `.toolbar`, `.spacer`, `.osd`, `.linked`, `.inline`, `.round` (toggle group), `.compact` (status page), `.selection-mode`, `.icon-dropshadow` / `.lowres-icon`, `.accent` / `.success` / `.warning` / `.error`.
-- **Copy:** header capitalization for titles and header buttons, sentence case elsewhere.
-
-## Structure
-
-AdwApplicationWindow + AdwToolbarView + AdwHeaderBar (no menubar: a primary menu plus header actions). Window controls: close only, at the trailing end (`appmenu:close`); never draw minimize or maximize by default. AdwToggleGroup for segmented choices, AdwInlineViewSwitcher for view switching inside content. AdwViewSwitcher / AdwViewSwitcherBar for 3–5 top-level views, AdwSidebar for more. AdwPreferencesDialog with boxed lists for settings. AdwStatusPage for empty states. AdwTabView / AdwTabOverview for documents. AdwToastOverlay for transient feedback; AdwAlertDialog for confirmation. AdwAboutDialog.
-
-**Adaptive:** AdwBreakpoint restructures by available size; AdwNavigationSplitView collapses into AdwNavigationView; AdwOverlaySplitView turns the sidebar into an overlay; AdwBottomSheet; AdwMultiLayoutView; AdwDialog becomes a bottom sheet when narrow. Target phone sizes as well as desktop sizes; express breakpoints in sp so they follow text size (minimums and breakpoints in `platforms/gnome.md`).
-
-**Header bar:** start = main actions (new, add, open, back); centre = title or view switcher; end = menus. Few controls, flat, each with a tooltip. No label-only, suggested or linked buttons in the main header bar; group with `.spacer` separators, not `.linked`. Leave blank space for dragging.
 
 ## Accessibility settings
 
@@ -255,9 +245,32 @@ Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` co
 - Switch: Settings › Accessibility › Reduce Animation (`gtk-enable-animations`). Adwaita animations skip themselves; libadwaita 1.9 widgets honor reduced motion.
 - Test: the switch on, and GTK Inspector.
 
-## Icons
+## Icons and fonts
+- Icons: Adwaita symbolic set (`*-symbolic`), recoloured by the toolkit; 16×16px (also 32, 64, 128), 2px main strokes, pixel-aligned ✓. Full colour only for app icons and large content items. App-specific symbolics are drawn in the same style, from Icon Development Kit glyphs where they exist.
+- adwaita-icon-theme license: LGPLv3 or CC BY-SA 3.0 US ✓. Credit line: "GNOME Project" is enough; link to www.gnome.org where available. Keep the icons under share-alike.
+- Icon Development Kit: CC0-1.0 (GitLab license detection) ✓. Prefer its glyphs where they exist: no attribution. Browse with the Icon Library app.
+- Where allowed: local mockups and public previews, with the credit above. No stand-in needed.
+- Fonts: Adwaita Sans and Adwaita Mono, SIL OFL 1.1 ✓ adwaita-fonts LICENSE. Load by name; OFL allows bundling them in a preview.
+- Font stack: `"Adwaita Sans", Inter, sans-serif`; mono `"Adwaita Mono", monospace`. Inter is the upstream family, also SIL OFL 1.1 ✓ Inter LICENSE.txt.
 
-Adwaita symbolic icons (`*-symbolic`), recolored by the theme. App-specific symbolics drawn in the same style; copy glyphs from the Icon Development Kit and browse them with the Icon Library app. Full-colour icons only for the app icon and large content items. Sizes and licenses: `platforms/gnome.md`.
+## Frame
+
+| item | value | status · source |
+|---|---|---|
+| Decorations | client-side; the header bar is the title bar | ✓ _window.scss |
+| Window corners | 15px; 0 when maximized, fullscreen or tiled | ✓ css-variables, _window.scss |
+| Button layout | `appmenu:close`: close only, at the trailing (right) end. No minimize, maximize | ✓ wm schema |
+| Close button | 24px visible circle (16px icon + 4px) in a 34px hit area (derived); fill currentColor 10% / 15% hover / 30% active; 3px between buttons | ✓ _header-bar.scss |
+| Title | system font, bold, centred, 12px side padding; subtitle smaller, dimmed | ✓ wm schema, _header-bar.scss |
+| Title-bar clicks | double: maximize; right: window menu; middle: nothing | ✓ wm schema |
+| Focused shadow | `0 0 14px 5px rgb(0 0 0/15%), 0 0 5px 2px rgb(0 0 0/10%), 0 0 0 1px rgb(0 0 0/5%)` | ✓ _window.scss |
+| Unfocused | `0 0 14px 5px transparent, 0 0 10px 5px rgb(0 0 0/8%), 0 0 0 1px rgb(0 0 0/5%)`; header bar takes the backdrop colour, contents at 50% opacity | ✓ _window.scss, _header-bar.scss |
+| Window outline | `1px solid $window_outline_color`, offset -1px | ✓ _window.scss |
+| Split views | window buttons hidden in the middle of a split view | ✓ NavigationSplitView docs |
+| Minimum size | desktop 1024×600px; phone-capable apps scale to 360×294px | ✓ HIG adaptive |
+| Breakpoints | view switcher → bottom bar `max-width: 550sp`; sidebars collapse `400sp`; triple pane `860sp` then `500sp`; tab bar `500px`; AdwMultiLayoutView `400sp` | ✓ adaptive-layouts |
+| Triple pane | outer min 470 / max 780 / fraction 0.47; inner max 260 / fraction 0.38 | ✓ adaptive-layouts |
+| Materials | none: flat fills and shadows, no blur | ✓ stylesheet |
 
 ## Implementation
 
@@ -283,3 +296,9 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: a menubar · hard-coded colors instead of accent variables · custom CSS breaking dark or high contrast · more than one suggested-action per view · title case everywhere · hand-made 1 px bordered cards instead of `.card` or boxed lists · fixed-width windows that don't adapt · GtkStackSidebar in new code · bundled fonts replacing Adwaita Sans · minimize and maximize buttons in the default chrome · a row of linked buttons instead of AdwToggleGroup · round window corners when maximized or tiled · deprecated classes: `.flat` on header bars (1.4, use AdwToolbarView), `.dim-label` (1.7, use `.dimmed`), `.opaque` (1.6), `.large-title` (1.2), `.content`, `.sidebar`, `.app-notification` · AdwEnumListModel in new code (1.10, use GtkEnumList).
+
+## Open items
+- Rendered GtkSwitch and boxed-list row sizes: derived from source only. Confirm in GTK Inspector.
+- Open: pt-to-px (11pt ≈ 14.67px assumes 96 dpi at scale 1); Icon Development Kit COPYING.md text (only GitLab's detection read).
+- Open: AdwAlertDialog left-to-right response order; the source docs only say buttons stack vertically at medium sizes.
+- Recheck libadwaita 1.11 (GNOME 52) after 52.alpha on 2027-01-09.
