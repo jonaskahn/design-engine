@@ -97,7 +97,7 @@ Every decision is one of two kinds.
 
 ## Options
 
-- Offer 2–4 concrete options built from the request and the detected app. Never from a fixed list. Palettes keep their own count (`direction/palette.md → Build`).
+- Offer 2–4 concrete options built from the request and the detected app. Never from a fixed list. Palettes: always 2–3, one **Recommended** (`direction/palette.md → Build`).
 - Each option is one line naming what the user gets: screens, features or the visible direction.
 - An option that adds a capability the product lacks says so: "adds: usage meter, new feature".
 - Mark one **Recommended**, with a one-line reason tied to this app. Never "it depends". A yes/no question names its recommended answer too.
