@@ -63,7 +63,7 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `polestar` | one-weight Scandinavian calm | brand | marketing, commerce | lux | both | 0 | playful, content-dense | never |
 | `gov-uk` | plain, inclusive public service | system | application, content | quiet | light | 0 | luxury consumer | never |
 | `the-verge` | loud confident editorial | brand | content, marketing, personal | vivid | dark | low | enterprise, regulated | never |
-| `wise` | plainspoken money, big numbers | brand | marketing, application, commerce | vivid | both | 4–8 | luxury, editorial | never |
+| `wise` | plainspoken money, big numbers | brand | marketing, application, commerce, mobile | vivid | both | 10–32; pill | luxury, editorial | 2026-12-16 |
 | `ft-origami` | salmon-paper financial authority | system | content | warm | light | 0 | playful consumer, dev tools | never |
 | `guardian-source` | explicit editorial grid | system | content | warm | light | 0 | product UI, luxury | never |
 | `nyt` | serif editorial baseline | brand | content, personal | warm | light | 0 | SaaS, playful | never |
@@ -99,7 +99,7 @@ Stored brand tokens are model-knowledge snapshots. Record them as "stored tokens
 
 **Staleness.** Every brand file has a `Verified as of:` line. `never` or a date older than about 3 months triggers steps 2–3 only when the brand is the **Recommended** bundle lesson or the chosen one, with web tools and budget left (`core/rules.md` → Research). Reuse a check made this run. A successful check goes in Build Notes with its date. Skill files change only on a release; verified values live in the project's DESIGN.md and Build Notes.
 
-Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast) and that reference is locked. Same for Geist with Vercel.
+Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast, Wise body text) and that reference is locked. Same for Geist with Vercel.
 
 1. Read `brands/<slug>.md`.
 2. When staleness calls for it: search `<system> design system changelog OR release notes <current year>`, fetch the official color, type and component pages under `Source:`.
