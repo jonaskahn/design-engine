@@ -1,6 +1,6 @@
 # Trends
 
-Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `core/detect.md` → User store) outranks this file.
+Verified as of: 2026-12-12. Refresh when older than about 3 months and web tools are available. A newer snapshot in the user store (`trends/`, `core/detect.md` → User store) only sets which allowed option is **Recommended** (`core/rules.md` → Precedence). It never lifts a reject here or skips the Filter.
 
 Trends are evidence of **what is becoming default**. Not a menu of looks.
 
