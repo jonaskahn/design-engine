@@ -10,7 +10,7 @@ A tell is a default nobody chose. Models regress to the median of their training
 
 Tell-free is half the job. Usability is checked by `craft/ux-rules.md`, with the same tiers (`core/rules.md` → Tiers) and the same gate. They never fight over one layer: the skeleton follows convention; composition and skin carry the product.
 
-App-specific tells live in `apps/<type>/tells.md` and in each OS file. Scanner ids in code: a ledger exception names the id.
+App-specific tells live in `apps/tells.md` and in each OS file. Scanner ids in code: a ledger exception names the id.
 
 ## Hard tells
 

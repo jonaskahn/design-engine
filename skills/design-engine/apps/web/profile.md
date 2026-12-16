@@ -3,7 +3,7 @@
 Verified as of: 2026-12-11. Standards: WCAG 2.2 AA operative; WCAG 3 is a Working Draft (2026-09-10), not a compliance target; W3C Design Tokens 2025.10 stable; Google Labs DESIGN.md open-sourced 2026-04-21 (alpha).
 Sources: https://www.w3.org/TR/WCAG22/ · https://www.w3.org/WAI/ARIA/apg/ · https://web.dev/baseline · https://developer.mozilla.org/ · https://www.designtokens.org/ · https://github.com/google-labs-code/design.md
 
-Surfaces: `apps/web/surfaces/<surface>.md`. Page structure: `apps/web/archetypes.md`. Device set, per-screen responsive plan, patterns and checks: `apps/web/responsive.md`. Tells: `apps/web/tells.md`. The reference page of every component in the locked look: `apps/web/component-sheet.md`.
+Surfaces: `apps/web/surfaces/<surface>.md`. Page structure: `apps/web/archetypes.md`. Device set, per-screen responsive plan, patterns and checks: `apps/web/responsive.md`. Tells: `apps/tells.md`. The reference page of every component in the locked look: `apps/web/component-sheet.md`.
 
 ## Default
 

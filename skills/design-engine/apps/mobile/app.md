@@ -1,6 +1,6 @@
 # Mobile app
 
-Native or hybrid mobile screens. Always load the OS files too: `platforms/ios.md` and/or `platforms/android.md`. They settle chrome, controls, materials, type, motion and icons. This file covers the product's screens and flows. Tells: `apps/mobile/tells.md`. Any preview, mockup or sample that draws a phone or tablet frame also loads `apps/mobile/devices.md`.
+Native or hybrid mobile screens. Always load the OS files too: `platforms/ios.md` and/or `platforms/android.md`. They settle chrome, controls, materials, type, motion and icons. This file covers the product's screens and flows. Tells: `apps/tells.md`. Any preview, mockup or sample that draws a phone or tablet frame also loads `apps/mobile/devices.md`.
 
 A responsive web page on a phone is not this type: it is web, mobile-first.
 

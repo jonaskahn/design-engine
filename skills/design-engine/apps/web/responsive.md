@@ -85,4 +85,4 @@ Defaults. A surface file or the product's own pattern wins.
 - `measure.mjs <page> --viewports` loads the page at every width of the device set and records sideways scroll, line length and overflow; `slop-scan.mjs --measures` reports ◐ `page-overflow`, ◐ `long-line` and ◐ `content-overflow` with the width.
 - Static checks: ◐ `vh-no-dvh`, ◐ `hover-only`, ◐ `fixed-wide-width`, `off-scale-breakpoint`.
 - Visual pass (`quality/verify.md` → Responsive).
-- Tells (`apps/web/tells.md`).
+- Tells (`apps/tells.md`).

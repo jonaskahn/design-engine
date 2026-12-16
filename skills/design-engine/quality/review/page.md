@@ -4,7 +4,7 @@ The builder rationalizes its own choices. A reviewer that never saw the reasonin
 
 | agent | asks | rubric |
 |---|---|---|
-| **Anti-slop** | Specific to this product, or a default nobody chose? | `craft/anti-slop.md`, the ledger, `apps/<type>/tells.md` |
+| **Anti-slop** | Specific to this product, or a default nobody chose? | `craft/anti-slop.md`, the ledger, `apps/tells.md` |
 | **UX lens** | Self-evident, scannable, forgiving? | `craft/ux-rules.md`, the profile's UX conventions |
 | **Alignment** | Does it fit what already exists, as far as the request says it should? | DESIGN.md, the library files the task touches |
 

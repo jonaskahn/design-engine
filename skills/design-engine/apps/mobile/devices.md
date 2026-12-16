@@ -48,4 +48,4 @@ Display corner radius, Dynamic Island size and punch-hole position are rarely pu
 ## Checks
 
 - Visual pass (`quality/verify.md` → Visual → Preview frames): fields match the device row, each OS shows only its own parts, nothing interactive sits under a cutout or the home indicator.
-- A frame drawn from memory, or one OS's system part on the other, is a mobile tell (`apps/mobile/tells.md`).
+- A frame drawn from memory, or one OS's system part on the other, is a mobile tell (`apps/tells.md`).
