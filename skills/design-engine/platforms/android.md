@@ -1,10 +1,34 @@
-# Android — default look
+# Android — default look (Material 3 Expressive)
 
-Verified as of 2026-12-15 · Android 17 (API 37), QPR2 = SDK 37.2 · Compose Material3 1.5.0 (M3 Expressive; latest 1.6.0-alpha02) · Compose 1.13, BOM 2026.11.01 · metrics read from androidx-main 4ff154fe (carries 1.6.0-alpha work) · next check 2027-03
+Verified as of 2026-12-15 · Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); Android 18 Beta 1 since 2026-12-04 · Compose Material3 1.5.0 (M3 Expressive, stable 2026-11-18; latest 1.6.0-alpha02) with Jetpack Compose 1.13 (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1) · metrics read from androidx-main 4ff154fe (carries 1.6.0-alpha work) · next check 2027-03
+
+Compose Material 2 is deprecated. Android 17 is "Compose-first": new UI APIs only for Compose, Views in maintenance mode.
+
+## Contents
+
+- Sources
+- When this is the default
+- Default
+- What changed vs baseline M3
+- Default rules
+- Foundations: Type, Spacing, Shape, Elevation, Color, Pointer sizing, Motion, Easing and durations, Window size classes
+- Control metrics
+- Structure
+- Native parts
+- Accessibility settings
+- Motion
+- Icons and fonts
+- Frame
+- Implementation
+- Verification tools
+- UX conventions
+- Tells
+- Open items
 
 ## Sources
 - Compose Material3 releases: https://developer.android.com/jetpack/androidx/releases/compose-material3
 - Compose Nov 2026 release: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
+- Android 17 is here: https://developer.android.com/blog/posts/android-17-is-here
 - Material 3 in Compose: https://developer.android.com/develop/ui/compose/designsystems/material3
 - Window size classes: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
 - `W:WindowSizeClass`: https://github.com/androidx/androidx/blob/androidx-main/window/window-core/src/commonMain/kotlin/androidx/window/core/layout/WindowSizeClass.kt
@@ -13,13 +37,31 @@ Verified as of 2026-12-15 · Android 17 (API 37), QPR2 = SDK 37.2 · Compose Mat
 - Android 16 behavior changes: https://developer.android.com/about/versions/16/behavior-changes-16
 - Android 17 release notes: https://developer.android.com/about/versions/17/release-notes
 - Android 18 Beta 1: https://developer.android.com/blog/posts/the-first-beta-of-android-18
-- androidx tokens (`T:` below): https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens
+- androidx tokens (`T:` below, `MotionTokens.kt` among them): https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens
 - androidx components (`C:` below): https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3
+- Material 3 site (JavaScript only): https://m3.material.io/
 - Pixel 11 specs: https://store.google.com/product/pixel_11_specs?hl=en-US
 - Material Symbols: https://developers.google.com/fonts/docs/material_symbols
 
 ## When this is the default
-`settings.look: native` on an Android target: Jetpack Compose with Material3, or a Views, Flutter, Compose Multiplatform or web preview drawn to look like it. Phone first, with the window-class rules for tablets and foldables. It does not cover Wear OS, TV, Auto, or a brand look layered on Material (`brands/material-3.md`, `brands/google-expressive.md`).
+`settings.look: native` on an Android target: Jetpack Compose with Material3, or a Views, Flutter, Compose Multiplatform or web preview drawn to look like it. Phone first, with the window-class rules for tablets and foldables. It does not cover Wear OS, TV, Auto, or a brand look layered on Material (`references/brands/material-3.md`, `references/brands/google-expressive.md`).
+
+## Default
+
+`MaterialExpressiveTheme` with dynamic color, the expressive motion scheme and stock components. Brand enters through a seed color (dynamic color on, brand fallback when unavailable), type choice, shape emphasis and content.
+
+Deviate:
+- Dense productivity or data screens: `MotionScheme.standard()` and baseline (non-emphasized) type. Expressive overshoot hurts scanning.
+- A brand that must not shift with wallpaper: disable dynamic color, generate a fixed scheme from the brand seed. Cost: the app stops matching the user's system palette.
+
+## What changed vs baseline M3
+
+- **Shape:** 35-shape library with built-in morphing; components morph (buttons square up when pressed, the loading indicator morphs continuously). The corner scale gains three `Shapes()` slots: largeIncreased, extraLargeIncreased, extraExtraLarge (Foundations → Shape).
+- **Motion:** spring physics replaces duration + easing (Motion, below).
+- **Type:** an emphasized variant of every baseline style; it changes weight only, never size or line height.
+- **Color:** dynamic color (HCT tonal palettes) and the `surfaceContainer*` hierarchy stay; `expressiveLightColorScheme()` is the Expressive default. Expressive containers are more vibrant, and QPR2's wallpaper styles widen dynamic palettes (Foundations → Color).
+- **Components:** ButtonGroup, SplitButton, FAB menu, LoadingIndicator, docked and floating toolbars, wavy progress, toggle buttons, expressive TimePicker, updated TopAppBar/BottomAppBar, expressive lists (segmented, rounded, highlighted selection), updated nav bar and rail.
+- Google reports 46 studies, 18,000+ participants, up to 4× faster element finding: vendor evidence, cite as such.
 
 ## Default rules
 1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme, `MotionScheme.expressive()`; `standard()` on dense data screens.
@@ -38,12 +80,16 @@ Verified as of 2026-12-15 · Android 17 (API 37), QPR2 = SDK 37.2 · Compose Mat
 14. One FAB at most per screen: 56 dp, corner 16, end side above the nav bar. A floating toolbar (64 dp, full corners) where several actions belong together.
 15. Draw edge-to-edge: transparent status bar and gesture area, content padded by the insets, nothing tappable in the gesture inset. Inset sizes come from the device, never memory.
 16. Icons: Material Symbols, one style per product, 24 dp, FILL 1 for selected.
-17. Motion: springs, not durations. Where springs can't run (web previews, Views transitions, CSS), use the easing and duration tokens in Foundations → Motion. Under "remove animations" everything jumps to its end.
+17. Motion: springs, not durations. Where springs can't run (web previews, Views transitions, CSS), use the easing and duration tokens in Foundations → Easing and durations. Under "remove animations" everything jumps to its end.
 18. Never lock orientation or resizability; check layouts at 600, 840, 1200 and 1600 dp wide and on both sides of 480 and 900 dp tall. Predictive back is on: back gestures preview the destination.
 
 ## Foundations
 
-**Type** (sp, size/line height; weights R 400 · M 500 · B 700) ✓ `T:TypeScaleTokens`, `T:TypefaceTokens`
+Components take color roles, type and shape from the theme, never raw values.
+
+### Type
+
+sp, size/line height; weights R 400 · M 500 · B 700 ✓ `T:TypeScaleTokens`, `T:TypefaceTokens`
 
 | style | L | M | S | weight | emphasized |
 |---|---|---|---|---|---|
@@ -55,28 +101,47 @@ Verified as of 2026-12-15 · Android 17 (API 37), QPR2 = SDK 37.2 · Compose Mat
 
 Emphasized styles change weight only. `WeightSemibold` 600 exists but the ramp doesn't use it. Family tokens `Brand` and `Plain` = `FontFamily.SansSerif` (Roboto on Pixel); variable family "Roboto Flex".
 
-**Spacing** ✓ `T:MeasurementTokens`: 0 · 2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 20 · 24 · 32 · 36 · 40 · 48 · 56 · 64 · 72 dp. Base unit 4.
+### Spacing
 
-**Shape** ✓ `T:ShapeTokens`, `C:Shapes`: none 0 · extraSmall 4 · small 8 · medium 12 · large 16 · largeIncreased 20 · extraLarge 28 · extraLargeIncreased 32 · extraExtraLarge 48 · full. All are `Shapes()` slots.
+✓ `T:MeasurementTokens`: 0 · 2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 20 · 24 · 32 · 36 · 40 · 48 · 56 · 64 · 72 dp. Base unit 4.
 
-**Elevation** ✓ `T:ElevationTokens`: Level0 0 · 1 = 1 · 2 = 3 · 3 = 6 · 4 = 8 · 5 = 12 dp. Shown mainly as a tonal overlay; shadow only on components that have one.
+### Shape
 
-**Color** ✓ `C:ColorScheme`, `C:MaterialTheme`, Material 3 in Compose
+✓ `T:ShapeTokens`, `C:Shapes`: none 0 · extraSmall 4 · small 8 · medium 12 · large 16 · largeIncreased 20 · extraLarge 28 · extraLargeIncreased 32 · extraExtraLarge 48 · full. All are `Shapes()` slots.
+
+### Elevation
+
+✓ `T:ElevationTokens`: Level0 0 · 1 = 1 · 2 = 3 · 3 = 6 · 4 = 8 · 5 = 12 dp. Shown mainly as a tonal overlay; shadow only on components whose spec has one.
+
+### Color
+
+✓ `C:ColorScheme`, `C:MaterialTheme`, Material 3 in Compose. Roles only in components (`primary`, `onPrimary`, `primaryContainer`, `surface`, `surfaceContainerLow…Highest`, `*Fixed` roles, `outline`, `error`…), never raw hex.
 - Roles: primary/secondary/tertiary with on-, container and on-container; inversePrimary; background; surface, surfaceVariant, surfaceTint, inverseSurface, inverseOnSurface; surfaceBright, surfaceDim, surfaceContainerLowest / Low / default / High / Highest; error set; outline, outlineVariant, scrim; primaryFixed, primaryFixedDim, onPrimaryFixed, onPrimaryFixedVariant (same for secondary, tertiary).
 - Five key colors, each a 13-tone palette. Dynamic color on Android 12+ (`dynamicLight/DarkColorScheme(context)`) with a fallback. Expressive default scheme: `expressiveLightColorScheme()`.
 - QPR2 adds wallpaper styles Neutral, Soft, Bright, Bold and a hue slider: dynamic palettes vary more. Check contrast on all four.
 
-**Pointer sizing** ✓ `C:PrecisionPointer`: flag `isPrecisionPointerComponentSizingEnabled` is off by default. When on with a mouse: button min height 36, dialog padding 20, menu icon-text gap 12. Phones use touch sizing.
+### Pointer sizing
 
-**Motion** ✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens` (damping / stiffness): standard spatial 0.9 / 1400 · 700 · 300 (fast · default · slow); expressive spatial 0.6 / 800 · 0.8 / 380 · 0.8 / 200; effects (both) 1.0 / 3800 · 1600 · 800.
+✓ `C:PrecisionPointer`: flag `isPrecisionPointerComponentSizingEnabled` is off by default. When on with a mouse: button min height 36, dialog padding 20, menu icon-text gap 12. Phones use touch sizing.
 
-**Easing and durations** ✓ `T:MotionTokens`, fallback only (rule 17): emphasized cubic-bezier(0.2, 0, 0, 1) · emphasized decelerate (0.05, 0.7, 0.1, 1) · emphasized accelerate (0.3, 0, 0.8, 0.15) · standard (0.2, 0, 0, 1) · standard decelerate (0, 0, 0, 1) · standard accelerate (0.3, 0, 1, 1) · legacy (0.4, 0, 0.2, 1) · linear. Durations ms: short 50 · 100 · 150 · 200; medium 250 · 300 · 350 · 400; long 450 · 500 · 550 · 600; extra long 700 · 800 · 900 · 1000.
+### Motion
 
-**Window size classes** ✓ `W:WindowSizeClass`: width 600 (medium) · 840 (expanded) · 1200 (large) · 1600 (extra large); height 480 (medium) · 900 (expanded) dp, lower bounds.
+✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens` (damping / stiffness): standard spatial 0.9 / 1400 · 700 · 300 (fast · default · slow); expressive spatial 0.6 / 800 · 0.8 / 380 · 0.8 / 200; effects (both) 1.0 / 3800 · 1600 · 800.
+
+### Easing and durations
+
+✓ `T:MotionTokens`, fallback only (rule 17): emphasized cubic-bezier(0.2, 0, 0, 1) · emphasized decelerate (0.05, 0.7, 0.1, 1) · emphasized accelerate (0.3, 0, 0.8, 0.15) · standard (0.2, 0, 0, 1) · standard decelerate (0, 0, 0, 1) · standard accelerate (0.3, 0, 1, 1) · legacy (0.4, 0, 0.2, 1) · linear. Durations ms: short 50 · 100 · 150 · 200; medium 250 · 300 · 350 · 400; long 450 · 500 · 550 · 600; extra long 700 · 800 · 900 · 1000.
+
+### Window size classes
+
+✓ `W:WindowSizeClass`: width 600 (medium) · 840 (expanded) · 1200 (large) · 1600 (extra large); height 480 (medium) · 900 (expanded) dp, lower bounds.
 
 ## Control metrics
 
 dp. Native builds use the stock components; previews copy these. ✓ = androidx source; ◌ = model knowledge.
+
+- Padding follows the control, not the frame: icon and label are vertically centered on one line; never shrink side padding to fit a longer label.
+- Text in a control never runs past its edges. Buttons and chips truncate with an ellipsis or the layout gives them room; list items wrap to their two- or three-line size (`craft/components.md` → Every component, Fit).
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
@@ -175,91 +240,6 @@ named in `unconfirmed` is ◌ in the table: the probe reports a miss against it 
 }
 ```
 
-## Frame
-
-| device | dp | safe area / insets | screen corner | status |
-|---|---|---|---|---|
-| Pixel 11 (reference) | 412 × 924 (derived from Pixel 10 preset, same 1080 × 2424 px panel at DPR 2.625) | look up: `WindowInsets` on emulator or device | look up | px ✓ Google Store; dp *(secondary)*, derived |
-| Pixel 11 Pro | look up (6.3″, 1280 × 2856 px, 495 ppi) | look up | look up | px ✓ Google Store |
-| Pixel 11 Pro XL | look up (6.8″, 1344 × 2992 px, 486 ppi) | look up | look up | px ✓ Google Store |
-| Pixel 10, Pixel 9 | 412 × 924, DPR 2.625 | look up | look up | *(secondary)* Chromium DevTools presets |
-| Pixel Tablet, Pixel 11 Pro Fold | look up | look up | look up | ◌ |
-
-What Android draws ✓ System bars, Android 16 behavior changes:
-- Edge-to-edge is mandatory: enforced from target 35; at target 36 on Android 16+ the opt-out is disabled. Content runs under both bars.
-- Status bar: transparent over still content or an image, translucent when content scrolls under it. Dark or light icons for contrast. Punch-hole cutout varies by device.
-- Gesture navigation (default): transparent bar, a handle that adapts dark or light. No touch targets in the gesture inset.
-- 3-button navigation: a translucent system scrim; set it transparent under a bottom bar and pad the bar to draw beneath.
-- Large screens: taskbar when shown; caption bar in desktop windowing.
-- Predictive back: at target 36 on Android 16+, back-to-home, cross-task and cross-activity animations are on by default and `onBackPressed` is not called.
-- Android 17 at target 37 on sw ≥ 600 dp ignores orientation, resizability and aspect-ratio opt-outs (games exempt).
-- No official dp for status bar, nav bar, cutout or display corners was found: tag them ◌ until read from the emulator. Frame rules: `apps/mobile/devices.md`.
-
-## Icons and fonts in previews
-- Icons: Material Symbols, Outlined, Rounded or Sharp (no separate Filled font: FILL 1). Material Icons classic is no longer updated ✓.
-- Axes ✓: FILL 0–1 · wght 100–700 · GRAD −50 to 200 · opsz 20–48. Preferred size 24.
-- License ✓: Apache 2.0. Fine in HTML previews and mockups; keep the NOTICE when redistributing files. No stand-in needed.
-- Web loading: Google Fonts css2 `family=Material+Symbols+Outlined`, ligature names, `icon_names` subsetting, `display=block` to hide ligature text.
-- Font stack: `Roboto, "Roboto Flex", sans-serif`, by name only. Roboto's license was not checked in this run.
-
-## Native parts
-- Top-level navigation → `NavigationSuiteScaffold` (short bar, or wide rail by window class).
-- Screen title and actions → `TopAppBar`, `MediumFlexibleTopAppBar`, `LargeFlexibleTopAppBar`.
-- Primary action → `FloatingActionButton` / `ExtendedFloatingActionButton`; grouped actions → `HorizontalFloatingToolbar` or docked toolbar.
-- Related buttons → `ButtonGroup`, connected button group; action plus options → `SplitButton`; on/off button → toggle buttons.
-- Choice → `SegmentedButton`, chips, `Switch`, `Checkbox`, `RadioButton`.
-- Temporary task → `ModalBottomSheet`, `AlertDialog` / `BasicAlertDialog`.
-- Anchored transient → `DropdownMenu` (selectable and checkable items), tooltips.
-- Search → slot `SearchBar` (`AppBarWithSearch` is experimental).
-- Progress → wavy linear and circular indicators; `LoadingIndicator` (experimental).
-- Time → `VibrantTimePickerDialog`. Lists → expressive and segmented `ListItem`. Media rows → `Carousel`.
-- Multi-pane → `ListDetailPaneScaffold`, `SupportingPaneScaffold`.
-
-## Open items
-- ◌ Status bar height, cutout size and position, display corner radius for Pixel 11 family: read from the Android Studio device definition or emulator.
-- Pixel 11 dp viewport is derived; Pixel 11 Pro and Pro XL default densities unknown.
-- Conflicts (Compose renders the Defaults): outlined field focused border 2 (Defaults) vs 3 (token); plain tooltip max width 200 (Defaults) vs 320 (token); default button icon 18 (`ButtonDefaults.IconSize`, still marked TODO) vs 20 (`BaselineButtonTokens.IconSize`); chip icon-label gap 8 (`ChipContent`) vs 4 (`ChipsTokens` Expressive draft).
-- Trunk (`androidx-main`) values may differ from the 1.5.0 tag. m3.material.io spec pages were unreadable (JavaScript only).
-- High-contrast schemes: Compose Material3 has no contrast-level API or medium / high static schemes ✓ `DynamicTonalPalette.android.kt`. On API 34+ dynamic schemes read the system role colors; ◌ whether those follow the user's contrast setting is unchecked.
-- ◌ Font scale to 200%: not checked.
-- ◌ The I/O 2026 "8 dp spacing system" claim could not be read (m3.material.io is JavaScript only). `T:MeasurementTokens` is still a 4 dp scale with 2 / 6 / 10 / 14 steps: keep it.
-
-
-<!-- merged from platforms/android.md -->
-
-# Android — Material 3 Expressive
-
-Verified as of: 2026-12-15. Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); Android 18 Beta 1 since 2026-12-04. M3 Expressive, stable in Compose Material3 1.5.0 (2026-11-18) with Jetpack Compose 1.13 (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1). Compose Material 2 deprecated. Android 17 is "Compose-first": new UI APIs only for Compose, Views in maintenance mode.
-Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3 · https://developer.android.com/blog/posts/jetpack-compose-november-2026-release · https://developer.android.com/blog/posts/android-17-is-here · https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes · https://github.com/androidx/androidx/blob/androidx-main/window/window-core/src/commonMain/kotlin/androidx/window/core/layout/WindowSizeClass.kt · https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MotionTokens.kt · https://m3.material.io/
-
-## Default
-
-`MaterialExpressiveTheme` with dynamic color, the expressive motion scheme and stock components. Brand enters through a seed color (dynamic color on, brand fallback when unavailable), type choice, shape emphasis and content.
-
-Deviate:
-- Dense productivity or data screens → `MotionScheme.standard()` and baseline (non-emphasized) type. Expressive overshoot hurts scanning.
-- A brand that must not shift with wallpaper → disable dynamic color, generate a fixed scheme from the brand seed. Cost: the app stops matching the user's system palette.
-
-## What changed vs baseline M3
-
-- **Shape:** 35-shape library with built-in morphing; components morph (buttons square up when pressed, the loading indicator morphs continuously). The corner scale gains three `Shapes()` slots: largeIncreased, extraLargeIncreased, extraExtraLarge (`platforms/android.md` → Foundations).
-- **Motion:** spring physics replaces duration + easing (Motion, below).
-- **Type:** an emphasized variant of every baseline style; it changes weight only, never size or line height.
-- **Color:** dynamic color (HCT tonal palettes) and the `surfaceContainer*` hierarchy stay; `expressiveLightColorScheme()` is the Expressive default. Expressive containers are more vibrant, and QPR2's wallpaper styles (Neutral, Soft, Bright, Bold) widen dynamic palettes: re-check contrast.
-- **Components:** ButtonGroup, SplitButton, FAB menu, LoadingIndicator, docked and floating toolbars, wavy progress, toggle buttons, expressive TimePicker, updated TopAppBar/BottomAppBar, expressive lists (segmented, rounded, highlighted selection), updated nav bar and rail.
-- Google reports 46 studies, 18,000+ participants, up to 4× faster element finding: vendor evidence, cite as such.
-
-## Tokens
-
-Color roles only (`primary`, `onPrimary`, `primaryContainer`, `surface`, `surfaceContainerLow…Highest`, `*Fixed` roles, `outline`, `error`…), never raw hex in components. Type and shape from the theme. Spacing on the 4 dp scale. Touch targets ≥ 48 × 48 dp. Elevation is tonal; shadows only where the component spec has them. Never fix a height or line count to Roboto metrics: from Android 18 the OEM can change the system sans.
-
-## Control metrics
-
-Sizes, radii, type and frames: `platforms/android.md`. Native builds use the stock components.
-
-- Padding follows the control, not the frame: icon and label are vertically centered on one line; never shrink side padding to fit a longer label.
-- Text in a control never runs past its edges. Buttons and chips truncate with an ellipsis or the layout gives them room; list items wrap to their two- or three-line size (`components.md` → Fit).
-
 ## Structure
 
 | window class | width | navigation |
@@ -269,15 +249,26 @@ Sizes, radii, type and frames: `platforms/android.md`. Native builds use the sto
 | Expanded | 840–1199 dp | wide navigation rail (expanded rail replaces the drawer), list-detail |
 | Large / Extra-large | 1200–1599 / ≥ 1600 dp | wide rail + list-detail or supporting pane (needs `supportLargeAndXLargeWidth = true`) |
 
-Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Check each layout at 600, 840, 1200 and 1600 dp wide and on both sides of 480 and 900 dp tall (`platforms/android.md` rule 18).
+Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Check each layout at the widths and heights in rule 18.
 
-This is `NavigationSuiteScaffold`'s default choice. The older `NavigationBar`, `NavigationRail` and `NavigationDrawer` types remain, but the code steers to the short bar and wide rail.
-
-Adaptive scaffolds (`NavigationSuiteScaffold`, `ListDetailPaneScaffold`, `SupportingPaneScaffold`), Navigation3 integration, fold posture and hinge avoidance.
+This is `NavigationSuiteScaffold`'s default choice. The older `NavigationBar`, `NavigationRail` and `NavigationDrawer` types remain, but the code steers to the short bar and wide rail. Adaptive scaffolds (`NavigationSuiteScaffold`, `ListDetailPaneScaffold`, `SupportingPaneScaffold`), Navigation3 integration, fold posture and hinge avoidance.
 
 - **Adaptive is mandatory:** at target 37 on sw ≥ 600 dp, Android 17 ignores orientation, resizability and aspect-ratio opt-outs (games exempt). Layouts must adapt.
-- **Edge-to-edge is mandatory:** enforced from target 35, and at target 36 on Android 16+ the opt-out is disabled. Handle insets.
+- **Edge-to-edge is mandatory:** enforced from target 35, and at target 36 on Android 16+ the opt-out is disabled. Content runs under both bars. Handle insets.
 - **Predictive back is on:** at target 36 on Android 16+ the system back-to-home, cross-task and cross-activity animations run by default and `onBackPressed` is not called.
+
+## Native parts
+- Top-level navigation: `NavigationSuiteScaffold` (short bar, or wide rail by window class).
+- Screen title and actions: `TopAppBar`, `MediumFlexibleTopAppBar`, `LargeFlexibleTopAppBar`.
+- Primary action: `FloatingActionButton` / `ExtendedFloatingActionButton`; grouped actions: `HorizontalFloatingToolbar` or docked toolbar.
+- Related buttons: `ButtonGroup`, connected button group; action plus options: `SplitButton`; on/off button: toggle buttons.
+- Choice: `SegmentedButton`, chips, `Switch`, `Checkbox`, `RadioButton`.
+- Temporary task: `ModalBottomSheet`, `AlertDialog` / `BasicAlertDialog`.
+- Anchored transient: `DropdownMenu` (selectable and checkable items), tooltips.
+- Search: slot `SearchBar` (`AppBarWithSearch` is experimental).
+- Progress: wavy linear and circular indicators; `LoadingIndicator` (experimental).
+- Time: `VibrantTimePickerDialog`. Lists: expressive and segmented `ListItem`. Media rows: `Carousel`.
+- Multi-pane: `ListDetailPaneScaffold`, `SupportingPaneScaffold`.
 
 ## Accessibility settings
 
@@ -304,15 +295,36 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 
 - `MotionScheme.expressive()` (theme default, overshoot) or `MotionScheme.standard()` (higher damping). Per screen by level: standard on operating and reading screens, expressive on browsing and moment screens of brand-led apps.
 - Tune with `MaterialTheme.motionScheme.{fast|default|slow}{Spatial|Effects}Spec()`, not raw specs. Spatial springs for position, size, shape; effects springs for color and opacity.
-- Expressive spatial springs have lower damping and overshoot; effects springs are the same in both schemes. Values: `platforms/android.md` → Foundations.
-- Springs stay the default. Where they can't run (web previews, CSS, Views transitions), use the easing and duration tokens (`platforms/android.md` → Foundations → Easing and durations).
+- Expressive spatial springs have lower damping and overshoot; effects springs are the same in both schemes. Values: Foundations → Motion.
+- Springs stay the default. Where they can't run, use Foundations → Easing and durations (rule 17).
 - Views: the four Material patterns: container transform, shared axis, fade through, fade.
 - Switch: "Remove animations" sets the animator duration scale to 0; Compose animations jump to their end. Custom loops and Lottie must check `Settings.Global.ANIMATOR_DURATION_SCALE`.
 - Test: Developer options › Animator duration scale at 5× and off.
 
-## Icons
+## Icons and fonts
+- Icons: Material Symbols, Outlined, Rounded or Sharp (no separate Filled font: FILL 1). One style for the whole product. Material Icons classic is no longer updated ✓.
+- Axes ✓: FILL 0–1 · wght 100–700 · GRAD −50 to 200 · opsz 20–48. Preferred size 24 dp. Selected: `FILL 1`, with the selection indicator. Mirroring: follow the RTL flag.
+- Android screens use Material Symbols even when the iOS target in the same project uses SF Symbols (`craft/icons.md` → Set).
+- License ✓: Apache 2.0. Fine in HTML previews and mockups; keep the NOTICE when redistributing files. No stand-in needed.
+- Web loading: Google Fonts css2 `family=Material+Symbols+Outlined`, ligature names, `icon_names` subsetting, `display=block` to hide ligature text.
+- Font stack: `Roboto, "Roboto Flex", sans-serif`, by name only. Roboto's license was not checked in this run.
 
-Material Symbols, variable axes fill, weight, grade, optical size (ranges and license: `platforms/android.md`). No separate Filled font. One style (outlined, rounded or sharp) for the whole product. 24 dp by default. Selected: `FILL 1`, with the selection indicator. Mirroring: follow the RTL flag. Android screens use Material Symbols even when the iOS target in the same project uses SF Symbols (`craft/icons.md` → Per target).
+## Frame
+
+| device | dp | safe area / insets | screen corner | status |
+|---|---|---|---|---|
+| Pixel 11 (reference) | 412 × 924 (derived from Pixel 10 preset, same 1080 × 2424 px panel at DPR 2.625) | look up: `WindowInsets` on emulator or device | look up | px ✓ Google Store; dp *(secondary)*, derived |
+| Pixel 11 Pro | look up (6.3″, 1280 × 2856 px, 495 ppi) | look up | look up | px ✓ Google Store |
+| Pixel 11 Pro XL | look up (6.8″, 1344 × 2992 px, 486 ppi) | look up | look up | px ✓ Google Store |
+| Pixel 10, Pixel 9 | 412 × 924, DPR 2.625 | look up | look up | *(secondary)* Chromium DevTools presets |
+| Pixel Tablet, Pixel 11 Pro Fold | look up | look up | look up | ◌ |
+
+What Android draws ✓ System bars, Android 16 behavior changes (edge-to-edge, predictive back and adaptive rules: Structure):
+- Status bar: transparent over still content or an image, translucent when content scrolls under it. Dark or light icons for contrast. Punch-hole cutout varies by device.
+- Gesture navigation (default): transparent bar, a handle that adapts dark or light. No touch targets in the gesture inset.
+- 3-button navigation: a translucent system scrim; set it transparent under a bottom bar and pad the bar to draw beneath.
+- Large screens: taskbar when shown; caption bar in desktop windowing.
+- No official dp for status bar, nav bar, cutout or display corners was found: tag them ◌ until read from the emulator. Frame rules: `apps/mobile/devices.md`.
 
 ## Implementation
 
@@ -342,3 +354,12 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · ignored insets, no edge-to-edge · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from remembered numbers · button icons that don't match the button size's token (default 18, XS and S 20, M 24, L 32, XL 40) · the 80 dp baseline navigation bar drawn as the Expressive default · layouts fixed to Roboto glyph metrics · labels clipped or spilling out of buttons and chips.
+
+## Open items
+- ◌ Status bar height, cutout size and position, display corner radius for Pixel 11 family: read from the Android Studio device definition or emulator.
+- Pixel 11 dp viewport is derived; Pixel 11 Pro and Pro XL default densities unknown.
+- Conflicts (Compose renders the Defaults): outlined field focused border 2 (Defaults) vs 3 (token); plain tooltip max width 200 (Defaults) vs 320 (token); default button icon 18 (`ButtonDefaults.IconSize`, still marked TODO) vs 20 (`BaselineButtonTokens.IconSize`); chip icon-label gap 8 (`ChipContent`) vs 4 (`ChipsTokens` Expressive draft).
+- Trunk (`androidx-main`) values may differ from the 1.5.0 tag. m3.material.io spec pages were unreadable (JavaScript only).
+- High-contrast schemes: Compose Material3 has no contrast-level API or medium / high static schemes ✓ `DynamicTonalPalette.android.kt`. On API 34+ dynamic schemes read the system role colors; ◌ whether those follow the user's contrast setting is unchecked.
+- ◌ Font scale to 200%: not checked.
+- ◌ The I/O 2026 "8 dp spacing system" claim could not be read (m3.material.io is JavaScript only). `T:MeasurementTokens` is still a 4 dp scale with 2 / 6 / 10 / 14 steps: keep it.
