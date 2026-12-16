@@ -1,6 +1,6 @@
 # Brief
 
-One template, two stages. **Stub** at Ground (`modes/sketch.md` step 4), before any reference, palette or bundle is offered. **Full** after the pick, palette and motion are settled, before the pilot. Without the stub, options are checked against a brief that doesn't exist yet: a reflex palette or face can lock at the pick.
+One template, two stages. **Stub** at Ground (`modes/sketch.md` step 4), before any reference, palette or bundle is offered; without it a reflex palette or face can lock at the pick. **Full** after the pick, palette and motion settle, before the pilot.
 
 ```text
 Brief — <product> · <screen, full stage only>
@@ -21,22 +21,21 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 
 ## Line sources
 
-- **Tasks** are intent: from the request or the routing question. Never assumed.
-- **Posture** is stated from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app that could be daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. A leaning is confirmed by task frequency, never assumed.
-- **Conventions** come from the profile. Never asked. A departure the user picked (`UX-H12`) is recorded here.
-- **Market** is detected, suggested and answered by the user (`markets/index.md` → Choose). Product signals outrank location. Never locked.
+- **Tasks:** intent, from the request or the routing question. Never assumed.
+- **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning; never assumed.
+- **Conventions:** from the profile, never asked. A departure the user picked (`UX-H12`) is recorded here.
+- **Market:** `markets/index.md` → Choose. Never locked.
 - The stub reaches the user only as bundle names (its readings) and one line on what the direction refuses.
 
 ## Rules
 
-- **Readings, not styles.** "The logbook" is a reading of the subject. "Editorial" is a style label and doesn't count. Each reading must carry a signature in the first viewport.
+- **Readings, not styles.** "The logbook" is a reading of the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
 - **Signature from the subject.** "The hero *is* a tide table" counts. "Brutalist", "bold typography", fonts or hex codes alone don't.
 - **Signatures per range** (`direction/creativity.md` → Range). Remove the decoration that adds least.
-- **Every option is checked against the stub:** references, palettes, bundles. An option never uses a rejected default or its next default.
-- The full brief may add rejected defaults. It drops one only when the user chooses it; then it becomes a deliberate exception.
+- **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default or its next default.
+- The full brief may add rejected defaults. It drops one only when the user chooses it; then it is a deliberate exception.
 - **Self-test.** "Would I make this for any similar product?" Yes: the signature or the silhouette is generic. Change one, ask again.
 - **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids.
-- Confirmed library: the ledger is the brief. Only reshape reopens it, for its reopened slots.
-- `tune` writes no new brief. The part follows the existing brief or the locked design.
+- Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or the locked design.
 
-The full brief goes into the pilot response and, on confirmation, into the DESIGN.md ledger.
+The full brief goes into the pilot response and, on confirmation, the DESIGN.md ledger.
