@@ -26,6 +26,8 @@ Maintainer notes for `skills/design-engine/platforms/ios.md` and `ios.tokens.jso
 - WebKit form controls (first-party source, web controls, not UIKit): https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebCore/rendering/cocoa/RenderThemeCocoa.mm
 - *(secondary, BDEfvox)* CSS fit of the continuous corner, measured against Core Animation renders: https://github.com/BDEfvox/apple-design-skill (shape.md)
 - *(secondary)* Developer forum, UIButton.Configuration default content insets (a user's answer, not Apple staff): https://developer.apple.com/forums/thread/733541
+- MDN browser-compat-data (`corner-shape` support): https://github.com/mdn/browser-compat-data
+- *(press)* MacRumors, 2026-06-10: iOS 27 uniform top toolbar when content scrolls under bars (no first-party wording found)
 
 ## Open items
 - Button and icon-button padding and height under iOS 27: the metrics block above holds 12 / 7 pt *(secondary)* and 44 pt ◌. Measure a `.bordered` and a `.glassProminent` button at the default Dynamic Type size in the Simulator or read the iOS 27 UI Kit, then mark them ✓.
@@ -37,3 +39,4 @@ Maintainer notes for `skills/design-engine/platforms/ios.md` and `ios.tokens.jso
 - SF Symbols app license text; HIG still names SF Symbols 7 as the latest feature set while the download says 27.
 - 26.1 Clear/Tinted toggle and how the 27 slider interacts with Reduce Transparency and Increase Contrast: not found on official pages.
 - iOS 27.1 and 27.2 release dates: the release notes pages give none. iOS 27.3 is in beta (27.3 release notes, SDK with Xcode 27.3 beta).
+- iOS 27 uniform top toolbar on scroll: press only. Find first-party wording (HIG Toolbars, WWDC26) before treating it as a rule.
