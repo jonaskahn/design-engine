@@ -1,6 +1,6 @@
 # Slop gate
 
-Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and loop (Severity, Fix loop) · 6. Record
+Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and loop (Severity, Fix loop) · 6. Record · Email
 
 The plan check judges a direction. The gate judges what was rendered: did it slide back into defaults, does it still work for its user. A plan can pass while the build slides back: a component from another session, a library default nobody overrode, a reveal added "for polish".
 
@@ -8,7 +8,8 @@ The plan check judges a direction. The gate judges what was rendered: did it sli
 - on the pilot, after it is built, before it is shown;
 - on every page or screen after a build or fix, scoped to what changed;
 - on the web component sheet after it is built or changed, with its own limits (`apps/web/component-sheet.md` → Checks): no stack count, no `multiple-primary`, no screen tests;
-- on a mirrored source or in `review`, as a report only, no fix loop.
+- on a mirrored source or in `review`, as a report only, no fix loop;
+- on an email, with the limits under Email below.
 
 ## 1. Scan
 
@@ -125,3 +126,13 @@ The gate never blocks silently and never passes silently.
 - **Screen file** `## Verification`: date, score line, which reviewers ran (or inline).
 - **Build Notes:** open, *unevidenced* and ◐ findings, exceptions added this run, what the environment couldn't check, and the think-aloud recommendation when the work ships to real users (`core/rules.md` → Limits).
 - **Nothing rendered:** the report follows `quality/verify.md` → Report.
+
+## Email
+
+An email (`apps/email/app.md`) runs the same gate with these limits:
+
+- **Scan** the HTML as sent. Floor and Hard 0.
+- **Probe** with its own spec (`templates/probe-spec.md`): devices at 600 px and at 360 px with `touch: true`; themes light and dark; states `default` and `images off` (`{ attr: ['img', 'src', null] }`, so alt text shows). Every other state goes in `noStates`: an email has no pressed, menu or sheet state to reach. The dark run shows only the email's own dark styles, never a client's forced inversion.
+- **Look:** tests 1–8 and 11–15. Trunk (9) does not apply; the clickability map (10) covers links and buttons only.
+- **Review:** page reviewers by the When table; component review in the context tier only (no sheet).
+- **Clients:** the probe renders in one browser, not in Gmail, Apple Mail or Outlook. Client renders, forced dark inversion, the plain-text part and the clip size come from `apps/email/app.md` → Verification tools. Not run: list them under **Not checked on screen** (`quality/verify.md` → Report).
