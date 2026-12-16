@@ -36,7 +36,7 @@ Native targets only (web has no default look). Ask once, on the first build of a
 
 One line in the routing question:
 
-1. **Native default (Recommended):** each platform's own look (`design/<platform>.md`), your accent and content on top.
+1. **Native default (Recommended):** each platform's own look (`platforms/<platform>.md`), your accent and content on top.
 2. **A look you point me to:** a link, Figma file, screenshots, an app or a brand. I read it and turn it into the brand layer; platform structure and system parts stay native unless you say otherwise.
 3. **Describe it:** your words become the brand layer.
 

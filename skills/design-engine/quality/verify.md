@@ -41,7 +41,7 @@ A design-only preview that draws a phone or tablet (`apps/mobile/devices.md`):
 - each OS shows only its own system parts and glyphs (`craft/icons.md` → Previews);
 - no control, label or tap target sits under the status bar, cutout, home indicator or gesture handle;
 - every part looks native on its platform unless the user chose otherwise (`platforms/multi-target.md` → Native by default);
-- controls match `design/<platform>.md` → Control metrics; facts tagged `[knowledge]` are listed in Build Notes.
+- controls match `platforms/<platform>.md` → Control metrics; facts tagged `[knowledge]` are listed in Build Notes.
 
 ## Layout drift
 
@@ -100,7 +100,7 @@ With a library:
 The probe checks the rendered screen, not the source (`core/rules.md` → Screen is the truth). Write one spec per app from `templates/probe-spec.md` and keep it at `.design-engine/probes/<app>.probe.mjs`, next to its summary.
 
 - **What it covers:** every changed screen, in every state it can reach (default, pressed, selected, disabled, empty, loading, error, toast open, sheet open, menu open), every shipped theme (light, dark, high contrast where offered) and every device frame in the spec. A state the screen can't show goes under `noStates` with a reason, so the summary says it was skipped on purpose.
-- **Checks:** inset and balance, fit and overflow, target, contrast, consistency, floating items, cascade (`scripts/probe/README.md` → Checks). Numbers come from the scanner tables and the `json metrics` block of `design/<platform>.md`; an unconfirmed value is reported Soft with that note, never Hard.
+- **Checks:** inset and balance, fit and overflow, target, contrast, consistency, floating items, cascade (`scripts/probe/README.md` → Checks). Numbers come from the scanner tables and the `json metrics` block of `platforms/<platform>.md`; an unconfirmed value is reported Soft with that note, never Hard.
 - **Run:**
 
 ```text

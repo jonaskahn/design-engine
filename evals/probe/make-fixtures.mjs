@@ -72,7 +72,7 @@ function after() {
   return r;
 }
 
-// Android (M3 table in design/android.md): a filled button at 16dp sides is above the COMFORT floor but under the
+// Android (M3 table in platforms/android.md): a filled button at 16dp sides is above the COMFORT floor but under the
 // platform's 24dp (Soft); a button with a leading icon at 16 / 24 is the table's own icon side (no balance finding);
 // a button at 12 / 28 is lopsided (Soft); an icon button at 40dp with a 48dp hit area passes.
 function android() {

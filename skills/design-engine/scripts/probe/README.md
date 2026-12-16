@@ -12,7 +12,7 @@ stays the fast static pre-check before it.
 | `invariants/*.mjs` | one check each, pure functions of a record: `inset`, `fit`, `target`, `contrast`, `consistency`, `floating`, `cascade` |
 
 Numbers come from two places only: `COMFORT` and `TARGET` in `slop-scan.mjs` (read with `--tables`), and the
-```` ```json metrics ```` block in `design/<platform>.md`. The consistency tolerance is `CONSIST` in the same tables (a part
+```` ```json metrics ```` block in `platforms/<platform>.md`. The consistency tolerance is `CONSIST` in the same tables (a part
 is flagged when it is more than `px` **and** more than `share` off its group's median). The checks hold no numbers of
 their own except WCAG ratios.
 

@@ -4,7 +4,7 @@ Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-
 Verify at lock-in: Liquid Glass state for the current OS (26 → 27 added a user transparency slider; 27 SDK ignores the compatibility opt-out).
 Character: Restrained, physical, and content-forward. A functional layer of Liquid Glass controls floats over content; precise typography; deference to the user's task.
 Poor fit for: dense data tools on the web, playful social
-Profile: `apps/mobile/ios.md`, `apps/desktop/macos.md` hold tokens, type ramp, shapes and chrome, and win on Apple targets.
+Profile: `platforms/ios.md`, `platforms/macos.md` hold tokens, type ramp, shapes and chrome, and win on Apple targets.
 Brand layer (web, marketing): apple.com pacing, one product per viewport, large restrained type; never SF fonts off Apple platforms. Open fallback: Hanken Grotesk, Public Sans.
 Signature moves: Liquid Glass bars and controls over content, floating tab bar that minimizes on scroll, search tab, sheets with detents, sidebar-adaptable tabs on iPad, concentric corners, layered app icons (Default / Dark / Clear / Tinted)
 Licensing: SF font files are licensed for Apple platforms only; system chrome and icons are Apple's.

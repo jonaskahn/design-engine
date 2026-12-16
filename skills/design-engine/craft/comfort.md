@@ -22,7 +22,7 @@ One scale for the whole skill: **compact**, **regular**, **comfortable**.
 
   A novice audience drops compact. Accessibility-first products add comfortable to any posture. The Market line can narrow the range, never widen it.
 - Compact and comfortable are opt-in on the web: a bundle may carry one, the user may ask, or memory may make one **Recommended**. Memory never moves a product outside its range.
-- Native targets follow the platform's own density metrics (`design/<platform>.md` → Control metrics). This file never overrides a platform control metric. An HTML preview of a native screen is checked against those metrics, not this file's web numbers (`quality/verify.md` → Rendered comfort).
+- Native targets follow the platform's own density metrics (`platforms/<platform>.md` → Control metrics). This file never overrides a platform control metric. An HTML preview of a native screen is checked against those metrics, not this file's web numbers (`quality/verify.md` → Rendered comfort).
 - Recorded as `settings.density` in DESIGN.md. The scanner reads it. No value means `regular`.
 - Changing it later is `tune · density` (`modes/tune.md` → Scope).
 - Intake vocabulary maps here: "very spacious" and "light but sufficient" → comfortable; "complete but clean" → regular; "compact" and "information-dense" → compact.

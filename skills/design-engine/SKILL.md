@@ -19,7 +19,7 @@ Every run starts with the four kernel files, listed in reading order. Running or
 
 Load nothing else up front. The router names every other file. The mode file says at which step each one loads.
 
-`design/` holds the default look of each native platform, with sizes and sources (`design/README.md`). The router loads it with the OS profile.
+`design/` holds the default look of each native platform, with sizes and sources (`platforms/README.md`). The router loads it with the OS profile.
 
 Checks judge the rendered screen, not the source (`core/rules.md` → Screen is the truth): `scripts/slop-scan.mjs` scans the source, `scripts/probe/` checks the rendered screen in every state, theme and device. What was not rendered is reported as **not checked on screen**.
 

@@ -1,6 +1,6 @@
 // design-engine · probe · shared helpers
 // Numbers come from two places only: the COMFORT and TARGET tables in ../slop-scan.mjs (taste and floors) and the
-// ```json metrics block in design/<platform>.md (platform measurements). Nothing here holds a number of its own
+// ```json metrics block in platforms/<platform>.md (platform measurements). Nothing here holds a number of its own
 // except the WCAG ratios, which are standards.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
@@ -20,11 +20,11 @@ export function scannerTables() {
   return tables;
 }
 
-// the ```json metrics block of design/<platform>.md, or null (web has no platform table)
+// the ```json metrics block of platforms/<platform>.md, or null (web has no platform table)
 const metricsCache = new Map();
 export function platformMetrics(platform) {
   if (metricsCache.has(platform)) return metricsCache.get(platform);
-  const file = join(SKILL_DIR, 'design', `${platform}.md`);
+  const file = join(SKILL_DIR, 'platforms', `${platform}.md`);
   let m = null;
   if (existsSync(file)) {
     const block = readFileSync(file, 'utf8').match(/```json metrics\n([\s\S]*?)\n```/);

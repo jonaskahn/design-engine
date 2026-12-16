@@ -4,13 +4,13 @@ One file per platform. Each is the look a native screen gets when the project ha
 
 | platform | file | profile that loads it |
 |---|---|---|
-| iOS, iPadOS | `design/ios.md` | `apps/mobile/ios.md` |
-| Android (Material 3 Expressive) | `design/android.md` | `apps/mobile/android.md` |
-| macOS | `design/macos.md` | `apps/desktop/macos.md` |
-| Windows (WinUI 3, Fluent 2) | `design/windows.md` | `apps/desktop/windows.md` |
-| GNOME (GTK 4, libadwaita) | `design/gnome.md` | `apps/desktop/gnome.md` |
-| KDE Plasma (Breeze, Kirigami) | `design/kde.md` | `apps/desktop/kde.md` |
-| Qt (Qt Quick Controls, Widgets) | `design/qt.md` | `apps/desktop/qt.md`, with the OS file of each target |
+| iOS, iPadOS | `platforms/ios.md` | `platforms/ios.md` |
+| Android (Material 3 Expressive) | `platforms/android.md` | `platforms/android.md` |
+| macOS | `platforms/macos.md` | `platforms/macos.md` |
+| Windows (WinUI 3, Fluent 2) | `platforms/windows.md` | `platforms/windows.md` |
+| GNOME (GTK 4, libadwaita) | `platforms/gnome.md` | `platforms/gnome.md` |
+| KDE Plasma (Breeze, Kirigami) | `platforms/kde.md` | `platforms/kde.md` |
+| Qt (Qt Quick Controls, Widgets) | `platforms/qt.md` | `platforms/qt.md`, with the OS file of each target |
 
 Web has no default look: a web product's look is always an intent decision (`core/questions.md`).
 

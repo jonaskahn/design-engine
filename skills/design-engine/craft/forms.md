@@ -47,7 +47,7 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 
 - Split by topic, not field count. A multi-step flow shows where the user is and how many steps remain, allows going back without losing input, and keeps a draft or warns before leaving (`UX-H8`).
 - Review step before an irreversible multi-step submit (payment, legal submission).
-- Settings follow the platform's apply model (profile → UX conventions): instant apply on iOS, Android, macOS, GNOME and WinUI settings pages on Windows, no Save button; KDE uses explicit Apply (`apps/desktop/kde.md`). Explicit Save or Apply where the platform or a web form expects it, with unsaved changes protected. Web: grouped fields share one Save; a single toggle applies at once with a visible saved state.
+- Settings follow the platform's apply model (profile → UX conventions): instant apply on iOS, Android, macOS, GNOME and WinUI settings pages on Windows, no Save button; KDE uses explicit Apply (`platforms/kde.md`). Explicit Save or Apply where the platform or a web form expects it, with unsaved changes protected. Web: grouped fields share one Save; a single toggle applies at once with a visible saved state.
 
 ## Checks
 

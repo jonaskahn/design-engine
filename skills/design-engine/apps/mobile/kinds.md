@@ -12,7 +12,7 @@ Each kind has four parts:
 - **Watch for:** floors, laws and failure modes. Each points to the rule that owns it.
 - **Borrow:** whose Required context the kind reuses.
 
-The platform profile (`apps/mobile/ios.md`, `apps/mobile/android.md`) stays the base. A kind adds questions; it never overrides a platform convention.
+The platform profile (`platforms/ios.md`, `platforms/android.md`) stays the base. A kind adds questions; it never overrides a platform convention.
 
 ## Messaging
 

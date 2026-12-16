@@ -2,7 +2,7 @@
 
 One page that shows every standard web component in the locked look, in every state it can reach, in every shipped theme. The user keeps it as the reference: "what does a disabled select look like here?" is answered by opening one file, not by reading tokens. Other names for it: kitchen sink, component gallery, UI style sheet. Not a mood board or pinboard: those collect inspiration before the look exists; this page shows the look after it is locked.
 
-Web targets only for now. A native target uses its platform's own gallery (`design/<platform>.md`) and gets no sheet.
+Web targets only for now. A native target uses its platform's own gallery (`platforms/<platform>.md`) and gets no sheet.
 
 ## When
 

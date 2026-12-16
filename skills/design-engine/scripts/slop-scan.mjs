@@ -348,7 +348,7 @@ const LINE_RULES = [
     hint: 'A reflex face. Fine when chosen for this brief or locked: record it under Deliberate exceptions with the reason.',
     test: (line) => {
       if (!/font|family/i.test(line)) return [];
-      // a stack that starts with a platform system face only lists the reflex name as a fallback (design/<platform>.md)
+      // a stack that starts with a platform system face only lists the reflex name as a fallback (platforms/<platform>.md)
       const stack = line.match(/font-family\s*:\s*([^;}]+)|fontFamily\s*:\s*["'`]([^"'`]+)/i);
       if (stack && SYSTEM_FACE.test((stack[1] || stack[2]).trim())) return [];
       return FONTS.filter(([, re]) => re.test(line)).map(([name]) => ({ match: name, value: name }));
@@ -428,7 +428,7 @@ const LINE_RULES = [
   },
   {
     id: 'idiom-leakage', tier: 'hard', scope: 'native',
-    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (apps/desktop/gnome.md).',
+    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (platforms/gnome.md).',
     test: (line, ext) => {
       if (!['.ui', '.blp', '.vala'].includes(ext)) return [];
       const m = line.match(/\b(?:GtkPopoverMenuBar|Gtk\.PopoverMenuBar|PopoverMenuBar|GtkMenuBar|Gtk\.MenuBar)\b/);

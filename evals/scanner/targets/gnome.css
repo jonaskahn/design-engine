@@ -1,4 +1,4 @@
-/* GNOME default stack (design/gnome.md): Inter is only a fallback after the system face */
+/* GNOME default stack (platforms/gnome.md): Inter is only a fallback after the system face */
 .window { font-family: "Adwaita Sans", Inter, sans-serif; }
 /* a web page that picks Inter by reflex */
 .page { font-family: Inter, sans-serif; }

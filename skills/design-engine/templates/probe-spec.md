@@ -13,7 +13,7 @@ Rules:
 - **Themes**: every shipped theme (light and dark at least, high contrast where the product has it).
 - **Devices**: the device set the profile names (`apps/web/responsive.md` → Device set; `apps/mobile/devices.md`).
   For an HTML preview of native screens, one device per frame, with `frame` (the `[data-device]` selector),
-  `platform` and `safeArea` from `design/<platform>.md` → Frame.
+  `platform` and `safeArea` from `platforms/<platform>.md` → Frame.
 - **Roles**: map the app's own class names to probe roles when the inference would miss them (`.sug` → `chip`).
 - **Exceptions**: a deliberate outlier with a one-line reason. A Hard finding needs `source: 'user'` or `'locked'`.
 - **bottomLine**: items that must share one bottom edge (a FAB and the toast that replaces it).

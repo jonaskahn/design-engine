@@ -65,7 +65,7 @@ App types: web surfaces (`application`, `marketing`, `personal`, `commerce`, `co
 | `adwaita` | GNOME Adwaita | plain, adaptive, header-bar | desktop (GNOME) |
 | `breeze` | KDE Breeze / Kirigami | configurable, convergent | desktop (KDE) |
 
-Native system brands (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their numbers live in `design/<platform>.md` and their workflow and structure in the OS profile (`apps/*/<os>.md`); both win on a native target.
+Native system brands (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) hold only the lesson and brand-layer notes. Their numbers live in `platforms/<platform>.md` and their workflow and structure in the OS profile (`apps/*/<os>.md`); both win on a native target.
 
 ## Lock-in
 

@@ -26,7 +26,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default: `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
-  | `look` | `native` · `reference: <name or link>` · `custom` (set by the look question, `core/questions.md` → Look) | router (`design/<platform>.md`), direction |
+  | `look` | `native` · `reference: <name or link>` · `custom` (set by the look question, `core/questions.md` → Look) | router (`platforms/<platform>.md`), direction |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
 
   One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
@@ -54,7 +54,7 @@ settings:
   status: draft
   library: docs/designs/
   targets: [web]
-  look: native        # native targets only; leave out on a web-only product (design/README.md)
+  look: native        # native targets only; leave out on a web-only product (platforms/README.md)
   market: global
   density: regular
   icon-set: <set, style, license — reason>
