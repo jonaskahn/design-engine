@@ -14,7 +14,7 @@ One set of files per platform: the look a native screen gets when the project ha
 
 Web has no default look: a web product's look is always an intent decision (`core/ask.md` → Look question).
 
-Load a `.preview.md` file only to draw or check a preview.
+Load a `.preview.md` file only to draw or check a preview. Cross-platform frameworks: `platforms/frameworks.md`.
 
 ## When a file applies
 
