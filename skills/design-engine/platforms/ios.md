@@ -1,12 +1,13 @@
 # iOS and iPadOS — default look
 
-Verified as of 2026-12-15 · iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Glass (27 refinements), iOS and iPadOS 27 UI Kit, SF Symbols 27 · next check 2027-03
+Verified as of: 2026-12-15. Sources: docs/sources/ios.md (maintainer notes in the source repository, not installed with the skill).
+
+Current: iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Glass (27 refinements), iOS and iPadOS 27 UI Kit, SF Symbols 27 · next check 2027-03
 
 App Store minimum since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. Apple has published no later date: check https://developer.apple.com/news/upcoming-requirements/ before naming one. Facts marked *(press)* come from secondary reporting: re-verify before encoding numbers.
 
 ## Contents
 
-- Sources
 - When this is the default
 - Default
 - Recent changes
@@ -23,32 +24,6 @@ App Store minimum since 2026-04-28: built with Xcode 26 or later and the iOS 26 
 - Verification tools
 - UX conventions
 - Tells
-- Open items
-
-## Sources
-- HIG: https://developer.apple.com/design/human-interface-guidelines/
-- HIG Designing for iPhone Duo: https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
-- HIG SF Symbols: https://developer.apple.com/design/human-interface-guidelines/sf-symbols
-- HIG change log: https://developer.apple.com/design/whats-new/
-- Apple Design Resources (UI kits, bezels, fonts): https://developer.apple.com/design/resources/
-- SF Symbols: https://developer.apple.com/sf-symbols/
-- Design Resources License (2023-06-21): https://developer.apple.com/support/downloads/terms/apple-design-resources/Apple-Design-Resources-License-20230621-English.pdf
-- Adopting Liquid Glass: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
-- WWDC26 269 What's new in SwiftUI: https://developer.apple.com/videos/play/wwdc2026/269/
-- iPhone compare: https://www.apple.com/iphone/compare/
-- iPhone Duo specs: https://www.apple.com/iphone-duo/specs/
-- iPad compare: https://www.apple.com/ipad/compare/
-- HIG Buttons (Markdown, read 2026-12-14): https://developer.apple.com/design/human-interface-guidelines/buttons.md
-- HIG Accessibility (Markdown, read 2026-12-14): https://developer.apple.com/design/human-interface-guidelines/accessibility.md
-- HIG pages read as Markdown 2026-12-15: color.md, typography.md, dark-mode.md, alerts.md, segmented-controls.md, toggles.md, sheets.md, search-fields.md, tab-bars.md (all under https://developer.apple.com/design/human-interface-guidelines/)
-- App Store Connect screenshot specifications (device px, Duo inner and outer): https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
-- Tech specs: iPhone 18 Pro https://support.apple.com/en-us/148590 · iPhone Air https://support.apple.com/en-us/125092 · iPhone 17e https://support.apple.com/en-us/126470 · iPad mini (A20 Pro) https://support.apple.com/en-us/149482
-- iOS 27 release notes: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes
-- WWDC25 356 (capsules), WWDC25 323 (buttons, sheets), WWDC25 284, WWDC26 278 (tab bars): https://developer.apple.com/videos/play/wwdc2025/356/ · https://developer.apple.com/videos/play/wwdc2025/323/ · https://developer.apple.com/videos/play/wwdc2025/284/ · https://developer.apple.com/videos/play/wwdc2026/278/
-- Continuous corners: https://developer.apple.com/documentation/swiftui/roundedcornerstyle/continuous · https://developer.apple.com/documentation/quartzcore/calayercornercurve/continuous
-- WebKit form controls (first-party source, web controls, not UIKit): https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebCore/rendering/cocoa/RenderThemeCocoa.mm
-- *(secondary, BDEfvox)* CSS fit of the continuous corner, measured against Core Animation renders: https://github.com/BDEfvox/apple-design-skill (shape.md)
-- *(secondary)* Developer forum, UIButton.Configuration default content insets (a user's answer, not Apple staff): https://developer.apple.com/forums/thread/733541
 
 ## When this is the default
 - `settings.look: native` for iPhone and iPad targets: SwiftUI, UIKit, and imitation previews for React Native, MAUI, Flutter or web shells of an iOS app.
@@ -170,7 +145,7 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 |---|---|---|---|---|---|---|
 | any tappable control | hit area 44 × 44 pt, absolute min 28 × 28 | 12 bezeled, 24 unbezeled | n/a | n/a | 44 | ✓ HIG Accessibility, Buttons |
 | button sizes | mini, small, regular, large, extraLarge (extra large for the most prominent actions) | look up | n/a | n/a | 44 | ✓ ControlSize (sizes only), WWDC25 323 |
-| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1–2 per view; regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets, per the developer forum thread in Sources; Apple's text gives none. Check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
+| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1–2 per view; regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets, per the developer forum thread in docs/sources/ios.md; Apple's text gives none. Check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
 | secondary button | `.glass` / `.bordered`; height ◌ (pre-26 regular ≈ 34, large ≈ 50) | as primary *(secondary)* | capsule ✓ | n/a | 44 | ✓ style, shape · WWDC25 323; height ◌; padding *(secondary)* |
 | bar item | symbol, no border ring; glass groups; title kept for overflow | look up | capsule group | bar size ◌ | 44 | ✓ HIG Toolbars, Duo page |
 | text / search field | ≈ 34–36 tall ◌ | look up | concentric in bars | n/a | 44 | ✓ shape · HIG Toolbars; height ◌ |
@@ -188,7 +163,7 @@ No native checkbox, radio, chip or tooltip on iOS: use switches, checkmark rows,
 
 ### Machine-readable metrics
 
-`platforms/ios.tokens.json` holds these numbers as design tokens; its `part` group is what the rendered probe (`scripts/probe/`) reads. Values in pt. Change the table and the tokens together. Apple's text gives the 44 × 44 touch target (✓ HIG Buttons, Accessibility) but no button padding or height: those tokens carry status secondary or unverified, so the probe reports a miss against them as Soft with "unconfirmed value", never as Hard. Confirm them from the iOS 27 UI Kit or a Simulator measure (Open items).
+`platforms/ios.tokens.json` holds these numbers as design tokens; its `part` group is what the rendered probe (`scripts/probe/`) reads. Values in pt. Change the table and the tokens together. Apple's text gives the 44 × 44 touch target (✓ HIG Buttons, Accessibility) but no button padding or height: those tokens carry status secondary or unverified, so the probe reports a miss against them as Soft with "unconfirmed value", never as Hard. Confirm them from the iOS 27 UI Kit or a Simulator measure (open item in docs/sources/ios.md).
 
 No `chip` or `fab` row: iOS has no native chip or floating action button. A preview that draws one takes the
 `button` row and COMFORT's floors, and records the departure (`core/rules.md` → Stance).
@@ -288,14 +263,3 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · hard-coded 17 pt fonts instead of text styles · Android-style centered top bar plus left drawer · FAB · ignoring the home-indicator safe area · custom back buttons that break swipe-back · baked-in icon gloss or mask · layout keyed on "iPhone vs iPad" instead of size class · Material chips, outlined text fields or Material Symbols on an iOS screen · Android status bar glyphs or punch-hole on an iPhone frame · a device frame drawn from remembered numbers · controls under 44 pt with no larger hit area · labels clipped or spilling out of buttons.
-
-## Open items
-- Button and icon-button padding and height under iOS 27: the metrics block above holds 12 / 7 pt *(secondary)* and 44 pt ◌. Measure a `.bordered` and a `.glassProminent` button at the default Dynamic Type size in the Simulator or read the iOS 27 UI Kit, then mark them ✓.
-- iOS 27 point heights for nav bar, tab bar, fields, switch, slider, segmented control, row, grabber, status bar, home indicator: read from the iOS 27 Figma kit or the Simulator.
-- @3x / @2x scale factors behind every derived pt size: no Apple text states them. Duo inner 669 × 951 is derived from the ASC screenshot size: confirm in the Simulator.
-- 18 Pro and Duo safe areas, status bar, Dynamic Island size, screen corner radius: only in bezel art or the Simulator.
-- Air, 17e and Duo safe areas and corners; the 17e notch shape: bezels or Simulator.
-- UIKit switch size under 27: WebKit's web form switch is 64 × 28; UIKit not measured.
-- SF Symbols app license text; HIG still names SF Symbols 7 as the latest feature set while the download says 27.
-- 26.1 Clear/Tinted toggle and how the 27 slider interacts with Reduce Transparency and Increase Contrast: not found on official pages.
-- iOS 27.1 and 27.2 release dates: the release notes pages give none. iOS 27.3 is in beta (27.3 release notes, SDK with Xcode 27.3 beta).

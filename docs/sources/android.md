@@ -1,0 +1,30 @@
+# Android default look — sources and open items
+
+Maintainer notes for `skills/design-engine/platforms/android.md` and `android.tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
+
+## Sources
+- Compose Material3 releases: https://developer.android.com/jetpack/androidx/releases/compose-material3
+- Compose Nov 2026 release: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
+- Android 17 is here: https://developer.android.com/blog/posts/android-17-is-here
+- Material 3 in Compose: https://developer.android.com/develop/ui/compose/designsystems/material3
+- Window size classes: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+- `W:WindowSizeClass`: https://github.com/androidx/androidx/blob/androidx-main/window/window-core/src/commonMain/kotlin/androidx/window/core/layout/WindowSizeClass.kt
+- Accessibility, touch target: https://developer.android.com/guide/topics/ui/accessibility/apps
+- System bars: https://developer.android.com/design/ui/mobile/guides/foundations/system-bars
+- Android 16 behavior changes: https://developer.android.com/about/versions/16/behavior-changes-16
+- Android 17 release notes: https://developer.android.com/about/versions/17/release-notes
+- Android 18 Beta 1: https://developer.android.com/blog/posts/the-first-beta-of-android-18
+- androidx tokens (`T:` below, `MotionTokens.kt` among them): https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens
+- androidx components (`C:` below): https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3
+- Material 3 site (JavaScript only): https://m3.material.io/
+- Pixel 11 specs: https://store.google.com/product/pixel_11_specs?hl=en-US
+- Material Symbols: https://developers.google.com/fonts/docs/material_symbols
+
+## Open items
+- ◌ Status bar height, cutout size and position, display corner radius for Pixel 11 family: read from the Android Studio device definition or emulator.
+- Pixel 11 dp viewport is derived; Pixel 11 Pro and Pro XL default densities unknown.
+- Conflicts (Compose renders the Defaults): outlined field focused border 2 (Defaults) vs 3 (token); plain tooltip max width 200 (Defaults) vs 320 (token); default button icon 18 (`ButtonDefaults.IconSize`, still marked TODO) vs 20 (`BaselineButtonTokens.IconSize`); chip icon-label gap 8 (`ChipContent`) vs 4 (`ChipsTokens` Expressive draft).
+- Trunk (`androidx-main`) values may differ from the 1.5.0 tag. m3.material.io spec pages were unreadable (JavaScript only).
+- High-contrast schemes: Compose Material3 has no contrast-level API or medium / high static schemes ✓ `DynamicTonalPalette.android.kt`. On API 34+ dynamic schemes read the system role colors; ◌ whether those follow the user's contrast setting is unchecked.
+- ◌ Font scale to 200%: not checked.
+- ◌ The I/O 2026 "8 dp spacing system" claim could not be read (m3.material.io is JavaScript only). `T:MeasurementTokens` is still a 4 dp scale with 2 / 6 / 10 / 14 steps: keep it.

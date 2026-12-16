@@ -1,12 +1,13 @@
 # KDE Plasma — default look (Plasma 6, Qt 6, Kirigami)
 
-Verified as of 2026-12-15 · Plasma 6.8 (6.8.4, 2026-12-01; 6.9 due 2027-02-23), Breeze style and decoration (master 6.8.80), Kirigami (Frameworks v6.33; master 6.34 read), qqc2-desktop-style 6.34, Qt 6 · next check 2027-03
+Verified as of: 2026-12-15. Sources: docs/sources/kde.md (maintainer notes in the source repository, not installed with the skill).
+
+Current: Plasma 6.8 (6.8.4, 2026-12-01; 6.9 due 2027-02-23), Breeze style and decoration (master 6.8.80), Kirigami (Frameworks v6.33; master 6.34 read), qqc2-desktop-style 6.34, Qt 6 · next check 2027-03
 
 Breeze is the default look. Union (a CSS-driven style engine for QtWidgets and Qt Quick) is beta in 6.8 and off by default; users pick it as "Breeze (Union)" under System Settings › Colors & Themes › Application Style. With Breeze it is meant to look the same, so draw Breeze. Qt Quick apps get Union only when kdeglobals `widgetStyle=union` and org.kde.union is installed; otherwise QApplication apps get `org.kde.desktop` and QGuiApplication apps `org.kde.breeze` ✓ plasma-integration kdeplatformtheme.cpp. Ocean is the VDG's public, in-progress design system built on Union, unshipped with no published values: never the default look.
 
 ## Contents
 
-- Sources
 - When this is the default
 - Default
 - Default rules
@@ -22,29 +23,6 @@ Breeze is the default look. Union (a CSS-driven style engine for QtWidgets and Q
 - Verification tools
 - UX conventions
 - Tells
-- Open items
-
-## Sources
-- KDE HIG: https://develop.kde.org/hig/
-- Kirigami tutorial: https://develop.kde.org/docs/getting-started/kirigami/
-- Plasma 6.8 notes: https://kde.org/announcements/plasma/6/6.8.0/
-- Plasma 6.7 notes: https://kde.org/announcements/plasma/6/6.7.0/
-- Plasma schedule: https://community.kde.org/Schedules/Plasma_6
-- HIG Layout: https://develop.kde.org/hig/layout_and_nav/
-- HIG Text: https://develop.kde.org/hig/text_and_labels/
-- HIG Icons: https://develop.kde.org/hig/icons/
-- HIG Accessibility: https://develop.kde.org/hig/accessibility/
-- Kirigami PlatformTheme: https://api.kde.org/kirigami-platform-platformtheme.html
-- Breeze source (metrics, colors, decoration): https://github.com/KDE/breeze
-- Kirigami source (Units, Heading, header, Chip, Card, OverlaySheet, PageRow, GlobalDrawer): https://github.com/KDE/kirigami
-- qqc2-desktop-style source (Plasma Units plugin, Switch, ToolTip, Menu, ItemDelegate): https://github.com/KDE/qqc2-desktop-style
-- plasma-integration source (style choice): https://github.com/KDE/plasma-integration
-- kdecoration and KWin source (caption buttons, defaults): https://github.com/KDE/kdecoration · https://github.com/KDE/kwin
-- Qt dialog button layouts: https://github.com/qt/qtbase/blob/6.12/src/gui/kernel/qplatformdialoghelper.cpp
-- Rounded bottom corners (6.5): https://blogs.kde.org/2025/07/19/this-week-in-plasma-rounded-bottom-corners/
-- Kirigami Addons (FormCard): https://github.com/KDE/kirigami-addons
-- Breeze Icons: https://develop.kde.org/frameworks/breeze-icons/
-- Colors settings: https://docs.kde.org/trunk_kf6/en/plasma-workspace/kcontrol/colors/index.html
 
 ## When this is the default
 `settings.look: native` for a KDE Plasma target: Kirigami (Qt Quick, qqc2-desktop-style) and QtWidgets apps under Breeze. A Qt app on other desktops takes its look from `platforms/qt.md` and that OS file. Does not cover Plasma shell parts (panels, widgets), phone-only Plasma Mobile layouts beyond the HIG placement rules, or Ocean.
@@ -277,12 +255,3 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: hard-coded colors or pixel spacing instead of Theme and Units · raw `Text{}` ignoring the system font · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.
-
-## Open items
-- Union may become the default for Qt Quick in 6.9: nothing announced; check the 6.9 beta notes (2027-01-19).
-- Ocean: no ship target or values published.
-- Rendered push button, text field and combobox heights: only derived from source (no Qt runtime here). Measure on Plasma 6.8 at 10 pt.
-- Decoration 'M' box height, so the title bar and caption button pixels: derived only. Measure a Plasma 6.8 screenshot.
-- Segmented group metrics.
-- Panel blur: a shell feature, not checked.
-- Plasma 6.4 and 6.6 notes not read (kde.org refused by the proxy this run).

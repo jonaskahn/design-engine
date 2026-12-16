@@ -1,12 +1,13 @@
 # GNOME — default look (GTK 4, libadwaita)
 
-Verified as of 2026-12-15 · GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · GNOME 50 / libadwaita 1.9 is oldstable; libadwaita `main` is 1.11.alpha · next check 2027-03 (GNOME 52 due 2027-03-17, alpha 2027-01-09)
+Verified as of: 2026-12-15. Sources: docs/sources/gnome.md (maintainer notes in the source repository, not installed with the skill).
+
+Current: GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · GNOME 50 / libadwaita 1.9 is oldstable; libadwaita `main` is 1.11.alpha · next check 2027-03 (GNOME 52 due 2027-03-17, alpha 2027-01-09)
 
 All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithmetic on verified values (min-size plus padding), not a measured render.
 
 ## Contents
 
-- Sources
 - When this is the default
 - Default
 - Recent changes
@@ -23,24 +24,6 @@ All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithm
 - Verification tools
 - UX conventions
 - Tells
-- Open items
-
-## Sources
-- HIG: https://developer.gnome.org/hig/
-- HIG adaptive: https://developer.gnome.org/hig/guidelines/adaptive.html
-- HIG UI icons: https://developer.gnome.org/hig/guidelines/ui-icons.html
-- HIG header bars: https://developer.gnome.org/hig/patterns/containers/header-bars.html
-- libadwaita docs: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/
-- libadwaita CSS variables: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html
-- libadwaita adaptive layouts: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/adaptive-layouts.html
-- libadwaita stylesheet 1.10: https://gitlab.gnome.org/GNOME/libadwaita/-/tree/libadwaita-1-10/src/stylesheet
-- GNOME 51 developers: https://release.gnome.org/51/developers/
-- wm schema: https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/raw/master/schemas/org.gnome.desktop.wm.preferences.gschema.xml.in
-- Icon theme license: https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING
-- libadwaita source 1.10 (AdwClamp, `_colors.scss`, `_lists.scss`, NEWS): https://github.com/GNOME/libadwaita/tree/libadwaita-1-10/src
-- GtkSwitch measure: https://github.com/GNOME/gtk/blob/main/gtk/gtkswitch.c
-- Adwaita fonts license: https://raw.githubusercontent.com/GNOME/adwaita-fonts/main/LICENSE
-- Inter license: https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt
 
 ## When this is the default
 `settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). A KDE target uses `platforms/kde.md`; a Qt app on GNOME uses `platforms/qt.md` with this file for chrome. Flutter or web imitations of Adwaita are look-alikes: these numbers guide them, but they are not native. Does not cover GTK 3 or apps without libadwaita.
@@ -281,9 +264,3 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: a menubar · hard-coded colors instead of accent variables · custom CSS breaking dark or high contrast · more than one suggested-action per view · title case everywhere · hand-made 1 px bordered cards instead of `.card` or boxed lists · fixed-width windows that don't adapt · GtkStackSidebar in new code · bundled fonts replacing Adwaita Sans · minimize and maximize buttons in the default chrome · a row of linked buttons instead of AdwToggleGroup · round window corners when maximized or tiled · deprecated classes: `.flat` on header bars (1.4, use AdwToolbarView), `.dim-label` (1.7, use `.dimmed`), `.opaque` (1.6), `.large-title` (1.2), `.content`, `.sidebar`, `.app-notification` · AdwEnumListModel in new code (1.10, use GtkEnumList).
-
-## Open items
-- Rendered GtkSwitch and boxed-list row sizes: derived from source only. Confirm in GTK Inspector.
-- Open: pt-to-px (11pt ≈ 14.67px assumes 96 dpi at scale 1); Icon Development Kit COPYING.md text (only GitLab's detection read).
-- Open: AdwAlertDialog left-to-right response order; the source docs only say buttons stack vertically at medium sizes.
-- Recheck libadwaita 1.11 (GNOME 52) after 52.alpha on 2027-01-09.

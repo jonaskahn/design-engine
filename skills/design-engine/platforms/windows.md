@@ -1,12 +1,13 @@
 # Windows — default look (WinUI 3, Fluent 2)
 
-Verified as of 2026-12-15 · Windows 11 26H2 (build 26300, GA 2026-09-29; 26H1, build 28000, ships on new devices only) · Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release, serviced to 2027-04-29; 2.7.2 latest stable, 2026-12-08) · WinUI 3 source `main` read 2026-12-15 · Fluent 2 (unversioned) · next check 2027-03
+Verified as of: 2026-12-15. Sources: docs/sources/windows.md (maintainer notes in the source repository, not installed with the skill).
+
+Current: Windows 11 26H2 (build 26300, GA 2026-09-29; 26H1, build 28000, ships on new devices only) · Windows App SDK 2.x (2.0 shipped 2026-04-29, first SemVer release, serviced to 2027-04-29; 2.7.2 latest stable, 2026-12-08) · WinUI 3 source `main` read 2026-12-15 · Fluent 2 (unversioned) · next check 2027-03
 
 All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml` `controls/dev/`, short form "WinUI <file>". WinUI 3 Gallery is the living reference.
 
 ## Contents
 
-- Sources
 - When this is the default
 - Default
 - Recent changes
@@ -23,31 +24,6 @@ All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml
 - Verification tools
 - UX conventions
 - Tells
-- Open items
-
-## Sources
-- WinAppSDK release channels: https://learn.microsoft.com/windows/apps/windows-app-sdk/release-channels
-- Windows 11 release info: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
-- Typography: https://learn.microsoft.com/windows/apps/design/signature-experiences/typography
-- Geometry: https://learn.microsoft.com/windows/apps/design/signature-experiences/geometry
-- Layering: https://learn.microsoft.com/windows/apps/design/signature-experiences/layering
-- Spacing: https://learn.microsoft.com/windows/apps/design/style/spacing
-- Mica / Acrylic: https://learn.microsoft.com/windows/apps/design/style/mica · https://learn.microsoft.com/windows/apps/design/style/acrylic
-- Title bar design: https://learn.microsoft.com/windows/apps/design/basics/titlebar-design · Title bar customization: https://learn.microsoft.com/windows/apps/develop/title-bar
-- NavigationView: https://learn.microsoft.com/windows/apps/design/controls/navigationview
-- Dialogs: https://learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts/dialogs
-- Motion: https://learn.microsoft.com/windows/apps/design/signature-experiences/motion · Timing and easing: https://learn.microsoft.com/windows/apps/design/motion/timing-and-easing
-- Targeting (touch): https://learn.microsoft.com/windows/apps/develop/input/guidelines-for-targeting
-- Contrast themes: https://learn.microsoft.com/windows/apps/design/accessibility/high-contrast-themes
-- Snap Layouts: https://learn.microsoft.com/windows/apps/desktop/modernize/ui/apply-snap-layout-menu
-- Docs source (Markdown of the Learn pages above): https://github.com/MicrosoftDocs/windows-dev-docs, branch `docs`, `hub/apps/`
-- Segoe Fluent Icons: https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font
-- Font FAQ (licensing): https://learn.microsoft.com/typography/fonts/font-faq
-- WinUI source (MIT): https://github.com/microsoft/microsoft-ui-xaml · Fluent UI tokens (MIT): https://github.com/microsoft/fluentui · Fluent UI System Icons (MIT): https://github.com/microsoft/fluentui-system-icons
-- Windows App SDK 2.0 release notes: https://learn.microsoft.com/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0
-- Windows app design: https://learn.microsoft.com/windows/apps/design/
-- Fluent 2: https://fluent2.microsoft.design/
-- WinUI 3 Gallery: https://github.com/microsoft/WinUI-Gallery
 
 ## When this is the default
 `settings.look: native` on a Windows target: WinUI 3 on Windows App SDK, and the Windows head of .NET MAUI or Uno. Electron, Tauri, Flutter `fluent_ui`, Avalonia and Qt imitate it with these numbers; HTML previews borrow the Fluent 2 web tokens below. It does not cover Win32/WPF classic chrome, Xbox or Windows on phones.
@@ -319,11 +295,3 @@ Defaults to verify, refreshed with this file's date.
 ## Tells
 
 Add to Avoid when not chosen: macOS traffic lights or centered window titles · custom title bar breaking Snap Layouts or caption buttons · Acrylic on everything · 16–24 px radii · one 2 px radius for every small part (source uses 3, 2 and 1.5) · Inter or Roboto instead of Segoe UI Variable · bundling Segoe fonts (license violation) · hamburger-only nav on wide windows · ignoring high contrast · raw hex instead of theme resources.
-
-## Open items
-- Caption buttons: 46 wide, glyph 10 and Close hover #C42B1C are system-drawn; no first-party number found (docs say only "system-defined color").
-- Default accent hexes (#0078D4, #005FB8, #60CDFF): the OS generates them; no official listing.
-- Button rendered height 32 is derived (1 + 5 + text line + 6 + 1), no MinHeight setter; plain Button icon size 16.
-- ScrollBar rest-state indicator width; 4 px grid (not named on the Spacing page); 2 px contrast-theme borders on cards (only flyout, InfoBar and ContentDialog checked).
-- Compact density is a resource dictionary; `XamlControlsResources.UseCompactResources` throws outside experimental builds.
-- Not found or not read: 26H2 visible UI changes (official article body unreadable), Figma Windows UI Kit version and date; Fluent web rows not re-checked 2026-12-15.

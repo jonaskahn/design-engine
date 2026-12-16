@@ -1,10 +1,11 @@
 # Qt — default look (Qt Quick Controls, Qt Widgets)
 
-Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style source read on the qtdeclarative and qtbase 6.12 branches · no Qt 6.13 schedule published · next check 2027-03
+Verified as of: 2026-12-15. Sources: docs/sources/qt.md (maintainer notes in the source repository, not installed with the skill).
+
+Current: Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style source read on the qtdeclarative and qtbase 6.12 branches · no Qt 6.13 schedule published · next check 2027-03
 
 ## Contents
 
-- Sources
 - When this is the default
 - Default
 - Recent changes
@@ -20,24 +21,6 @@ Verified as of 2026-12-15 · Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned Jan
 - Detect
 - Verification tools
 - Tells
-- Open items
-
-## Sources
-- Qt Quick Controls styles: https://doc.qt.io/qt-6/qtquickcontrols-styles.html
-- FluentWinUI3 style: https://doc.qt.io/qt-6/qtquickcontrols-fluentwinui3.html
-- macOS style: https://doc.qt.io/qt-6/qtquickcontrols-macos.html
-- iOS style: https://doc.qt.io/qt-6/qtquickcontrols-ios.html
-- Material style: https://doc.qt.io/qt-6/qtquickcontrols-material.html
-- Universal style: https://doc.qt.io/qt-6/qtquickcontrols-universal.html
-- What's new in 6.12: https://doc.qt.io/qt-6.12/whatsnew612.html
-- QIcon: https://doc.qt.io/qt-6/qicon.html
-- Safe areas (6.9 blog): https://www.qt.io/blog/expanded-client-areas-and-safe-areas-in-qt-6.9
-- Qt on macOS 26: https://www.qt.io/blog/qt-on-macos-26-tahoe
-- Style source (qtdeclarative 6.12): https://raw.githubusercontent.com/qt/qtdeclarative/6.12/src/quickcontrols/
-- Style source (qtbase 6.12: windows11, platform fonts, dialog layouts): https://github.com/qt/qtbase/tree/6.12/src
-- KDE style choice (plasma-integration): https://github.com/KDE/plasma-integration
-- Apple typography (macOS default size): https://developer.apple.com/design/human-interface-guidelines/typography
-- Segoe Fluent Icons: https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-fluent-icons-font
 
 ## When this is the default
 - `settings.look: native` and the target is built with Qt Quick Controls or Qt Widgets, on any OS.
@@ -276,9 +259,3 @@ GammaRay, Accerciser and Orca on Linux (AT-SPI Collection enables Orca browse mo
 ## Tells
 
 Add to Avoid when not chosen: one Qt style on every OS · Material with the default Pink accent · a Mica or Acrylic preview of a FluentWinUI3 window that adds no backdrop · Switch or TabBar on the Quick macOS style (Fusion fallback) · Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS screen · hand-ordered dialog buttons · a custom title bar that hides native caption buttons or traffic lights · hard-coded pixel fonts on Widgets · Qt's style PNGs pasted into previews · a Fluent NavigationView imitation presented as native.
-
-## Open items
-- Rendered px of the Quick Windows style: taken from uxtheme at run time; measure on Windows 10 and 11.
-- ◌ Material and iOS styles look pre-Expressive and pre-Liquid-Glass; no Qt statement says they will change.
-- Open: real macOS 26 heights of Qt-drawn controls.
-- Open: Qt 6.13 schedule and any style roadmap.
