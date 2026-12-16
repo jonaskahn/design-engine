@@ -6,8 +6,12 @@
 //
 // Usage:
 //   node run.mjs <app>.probe.mjs | <spec>.json [--out <dir>] [--keep-raw] [--json] [--density compact|regular|comfortable]
-//   node run.mjs --records <records.json> [--spec <spec>] [--out <dir>] [--json]
+//                [--units [id,id]]
+//   node run.mjs --records <records.json> [--spec <spec>] [--out <dir>] [--json] [--units [id,id]]
 //     checks records someone else collected (a native runner, a hand-written fixture); nothing is rendered.
+//   --units: per review unit (quality/review/component.md), writes <out>/units.json (fingerprints) and
+//     <out>/units/<unit>/ with nodes.json, findings.json, element crops and contact sheets (rendered runs only).
+//     Ids limit it to those units. Crops are temp files: delete units/ after the gate, keep units.json.
 //
 // Output: <out>/summary.json and <out>/summary.md, where <out> defaults to .design-engine/probes/<name>/ in the
 // project. Raw records go to a temp folder and are deleted after the run unless --keep-raw. Only the summary stays.
@@ -20,6 +24,7 @@ import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { collectInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
+import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
 import * as fit from './invariants/fit.mjs';
 import * as target from './invariants/target.mjs';
@@ -50,6 +55,9 @@ export function checkRecord(rec, spec = {}, { density } = {}) {
   return CHECKS.flatMap((c) => c.check(rec, ctx)).map((f) => ({ ...f, where }));
 }
 
+// one line per unit for the summary: its finding counts
+const byUnit = (built) => built.manifest.map((m) => ({ id: m.id, fingerprint: m.fingerprint, ...m.findings }));
+
 // merge findings from many runs: one line per finding, with every run it showed in
 function summarize(findings, meta) {
   const merged = new Map();
@@ -77,6 +85,10 @@ function markdown(s) {
   if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}`, '');
   for (const f of s.findings) out.push(`- ${f.tier.toUpperCase()} ${f.check} · ${f.el}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`);
   if (!s.findings.length && s.checkedOnScreen) out.push('No findings in the runs above. This covers only the devices, themes and states listed.');
+  if (s.byUnit && s.byUnit.length) {
+    out.push('', 'By unit (units.json):');
+    for (const u of s.byUnit) out.push(`- ${u.id}: Floor ${u.floor} · Hard ${u.hard} · Soft ${u.soft} · fingerprint ${u.fingerprint}`);
+  }
   return out.join('\n') + '\n';
 }
 
@@ -101,10 +113,84 @@ async function act(page, a) {
   if (a.wait) await page.waitForTimeout(a.wait);
 }
 
+// crop up to three instances of each unit in this run (page coordinates; the page is at its top when collected)
+async function cropUnits(page, rec, outDir, only, crops) {
+  const page_ = { w: rec.scroll ? rec.scroll.w : rec.viewport.w, h: rec.scroll ? rec.scroll.h : rec.viewport.h };
+  for (const [id, nodes] of unitNodes(rec)) {
+    if (only.length && !only.includes(id)) continue;
+    const dir = join(outDir, 'units', slug(id));
+    mkdirSync(dir, { recursive: true });
+    const picks = pickInstances(rootsOf(nodes));
+    for (let i = 0; i < picks.length; i++) {
+      const file = `${slug(rec.device)}-${slug(rec.theme)}-${slug(rec.state)}-${i}.png`;
+      await page.screenshot({ path: join(dir, file), clip: padded(picks[i].box, 16, page_), fullPage: true, animations: 'disabled', caret: 'hide' });
+      crops.push({ id, file, state: rec.state, theme: rec.theme, device: rec.device });
+    }
+  }
+}
+
+// reach each unit's own interaction states (spec.units[id].states) on its first instance, collect and crop
+async function unitStates(page, spec, ctx, only, outDir, crops) {
+  const recs = [];
+  for (const [id, v] of Object.entries(spec.units || {})) {
+    if (typeof v !== 'object' || !v.states || (only.length && !only.includes(id))) continue;
+    const loc = page.locator(unitSelector(id, spec)).first();
+    for (const st of v.states) {
+      if ((spec.noStates || {})[`${id} ${st}`]) continue;
+      try {
+        if (st === 'hover') await loc.hover();
+        else if (st === 'focus') await loc.focus();
+        else if (st === 'pressed') { await loc.hover(); await page.mouse.down(); }
+        const rec = await page.evaluate(collectInPage, ctx.collect);
+        Object.assign(rec, ctx.meta, { state: `${id} ${st}` });
+        recs.push(rec);
+        const box = await loc.boundingBox();
+        if (box) {
+          const dir = join(outDir, 'units', slug(id));
+          mkdirSync(dir, { recursive: true });
+          const file = `${slug(rec.device)}-${slug(rec.theme)}-${slug(st)}-0.png`;
+          await page.screenshot({ path: join(dir, file), clip: padded({ x: box.x, y: box.y, w: box.width, h: box.height }), animations: 'disabled', caret: 'hide' });
+          crops.push({ id, file, state: st, theme: rec.theme, device: rec.device });
+        }
+      } catch (e) {
+        recs.push({ error: `could not reach ${id} ${st}: ${String(e.message).split('\n')[0]}`, ...ctx.meta, state: `${id} ${st}`, nodes: [] });
+      } finally {
+        await page.mouse.up().catch(() => {});
+        await page.mouse.move(0, 0).catch(() => {});
+        await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur()).catch(() => {});
+      }
+    }
+  }
+  return recs;
+}
+
+// contact sheets from the crops: a local HTML grid, screenshotted in the same browser (no new dependency)
+async function sheets(browser, outDir, crops) {
+  const byUnit = new Map();
+  for (const c of crops) { if (!byUnit.has(c.id)) byUnit.set(c.id, []); byUnit.get(c.id).push(c); }
+  const made = {};
+  for (const [id, list] of byUnit) {
+    const dir = join(outDir, 'units', slug(id));
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    made[id] = [];
+    try {
+      for (const [i, html] of contactSheets(id, list).entries()) {
+        const file = join(dir, `sheet-${i + 1}.html`);
+        writeFileSync(file, html);
+        await page.goto(pathToFileURL(file).href);
+        await page.screenshot({ path: join(dir, `sheet-${i + 1}.png`), fullPage: true });
+        rmSync(file, { force: true });
+        made[id].push(`sheet-${i + 1}.png`);
+      }
+    } finally { await page.close(); }
+  }
+  return made;
+}
+
 const toUrl = (u, base) => (/^[a-z]+:\/\//i.test(u) ? u : pathToFileURL(isAbsolute(u) ? u : resolve(base, u)).href);
 
 // render and check; `spec` is the object a generated <app>.probe.mjs exports
-export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd() } = {}) {
+export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd(), units = null } = {}) {
   const d = defaults(spec);
   const outDir = resolve(out || join(process.cwd(), '.design-engine', 'probes', d.name));
   const planned = `${d.devices.length} device(s) × ${d.themes.length} theme(s) × ${d.states.length} state(s)`;
@@ -115,7 +201,8 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   let browser;
   try { browser = await chromium.launch(); } catch (e) { return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `No browser could start (${String(e.message).split('\n')[0]}), so no page was rendered.` }), outDir, json); }
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
-  const findings = [];
+  const findings = [], records = [], crops = [];
+  const only = Array.isArray(units) ? units : [];
   let runs = 0;
   try {
     for (const dev of d.devices) for (const theme of d.themes) for (const state of d.states) {
@@ -131,9 +218,29 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
         runs++;
+        if (units) {
+          records.push(rec);
+          await cropUnits(page, rec, outDir, only, crops);
+          if (state.name === 'default') {
+            const ctx = { collect: { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {} },
+              meta: { device: dev.name, theme: theme.name, safeArea: dev.safeArea || null, ...(rec.pointer === 'coarse' ? { pointer: 'coarse' } : {}) } };
+            for (const r of await unitStates(page, spec, ctx, only, outDir, crops)) {
+              if (r.error) { findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: r.error, where: [dev.name, theme.name, r.state].join(' · ') }); continue; }
+              findings.push(...checkRecord(r, spec, { density }));
+              records.push(r);
+            }
+          }
+        }
       } catch (e) {
         findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach this state: ${String(e.message).split('\n')[0]}`, where: [dev.name, theme.name, state.name].join(' · ') });
       } finally { await context.close(); }
+    }
+    if (units && runs) {
+      const made = await sheets(browser, outDir, crops);
+      const built = buildUnits(records, findings, spec, { only });
+      for (const m of built.manifest) { m.crops = crops.filter((c) => c.id === m.id).map((c) => c.file); m.sheets = made[m.id] || []; }
+      writeUnits(outDir, built, { name: d.name, when: meta.when, checkedOnScreen: true, source: 'rendered' });
+      meta.byUnit = byUnit(built);
     }
   } finally {
     await browser.close();
@@ -143,25 +250,41 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
 }
 
 // check records collected elsewhere; the summary says plainly that the probe did not render them
-export function checkRecords(records, spec = {}, { out, json = false, density } = {}) {
+export function checkRecords(records, spec = {}, { out, json = false, density, units = null } = {}) {
   const list = Array.isArray(records) ? records : [records];
   const d = defaults(spec);
   const outDir = resolve(out || join(process.cwd(), '.design-engine', 'probes', d.name));
   const findings = list.flatMap((r) => checkRecord(r, spec, { density }));
-  return write(summarize(findings, { name: d.name, planned: `${list.length} given record(s)`, notCovered: [], checkedOnScreen: false, source: 'records', reason: 'These records were given to the probe; it did not render the page itself.', runs: list.length, when: new Date().toISOString() }), outDir, json);
+  // no crops: nothing was rendered here; units.json says so
+  let units_ = null;
+  if (units) {
+    const built = buildUnits(list, findings, spec, { only: Array.isArray(units) ? units : [] });
+    writeUnits(outDir, built, { name: d.name, when: new Date().toISOString(), checkedOnScreen: false, source: 'records' });
+    units_ = byUnit(built);
+  }
+  return write(summarize(findings, { ...(units_ ? { byUnit: units_ } : {}), name: d.name, planned: `${list.length} given record(s)`, notCovered: [], checkedOnScreen: false, source: 'records', reason: 'These records were given to the probe; it did not render the page itself.', runs: list.length, when: new Date().toISOString() }), outDir, json);
 }
 
 async function main(argv) {
   const flag = (n) => { const i = argv.indexOf(n); return i < 0 ? null : argv.splice(i, 2)[1]; };
   const has = (n) => { const i = argv.indexOf(n); if (i < 0) return false; argv.splice(i, 1); return true; };
-  if (has('-h') || has('--help')) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+  if (has('-h') || has('--help')) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 21).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
   const out = flag('--out'), records = flag('--records'), specPath = flag('--spec'), density = flag('--density');
   const keepRaw = has('--keep-raw'), json = has('--json');
+  // --units alone means every unit; --units a,b limits it
+  let units = null;
+  const ui = argv.indexOf('--units');
+  if (ui >= 0) {
+    const next = argv[ui + 1];
+    const ids = next && !next.startsWith('--') && !/\.(mjs|js|json)$/.test(next) ? next : null;
+    argv.splice(ui, ids ? 2 : 1);
+    units = ids ? ids.split(',').map((x) => x.trim()).filter(Boolean) : true;
+  }
   const loadSpec = async (p) => (p.endsWith('.json') ? JSON.parse(readFileSync(p, 'utf8')) : (await import(pathToFileURL(resolve(p)).href)).default);
-  if (records) return checkRecords(JSON.parse(readFileSync(records, 'utf8')), specPath ? await loadSpec(specPath) : {}, { out, json, density });
+  if (records) return checkRecords(JSON.parse(readFileSync(records, 'utf8')), specPath ? await loadSpec(specPath) : {}, { out, json, density, units });
   const p = argv[0];
   if (!p || !existsSync(p)) { console.error('usage: node run.mjs <app>.probe.mjs | <spec>.json  (or --records <records.json>)'); return 2; }
-  return runProbe(await loadSpec(p), { out, keepRaw, json, density, base: dirname(resolve(p)) });
+  return runProbe(await loadSpec(p), { out, keepRaw, json, density, base: dirname(resolve(p)), units });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2)).then((c) => process.exit(c));

@@ -1,5 +1,7 @@
 # Probe kit
 
+Contents: Per app, at run time · Checks · Units · Record format (v1)
+
 The rendered check. The screen is the truth (`core/rules.md` → Screen is the truth): every check here reads
 computed values from the rendered page, in every state, theme and device the probe spec names. `slop-scan.mjs`
 stays the fast static pre-check before it.
@@ -9,6 +11,7 @@ stays the fast static pre-check before it.
 | `collect.mjs` | runs in the page; returns one **record**: every visible node that is interactive, draws a box, holds its own text, floats, or matches a role in the spec, with the rule that won each property |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
+| `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
 | `invariants/*.mjs` | one check each, pure functions of a record: `inset`, `fit`, `target`, `contrast`, `consistency`, `floating`, `cascade` |
 
 Numbers come from two places only: `COMFORT` and `TARGET` in `slop-scan.mjs` (read with `--tables`), and the
@@ -55,6 +58,29 @@ Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 n
 
 Exceptions live in the spec, each with a reason: `{ check, sel | match, reason, source }`. Without a reason it lifts
 nothing. A Hard finding lifts only with `source: user` or `locked` (`core/rules.md` → Precedence). Floors take none.
+
+## Units
+
+For component review (`quality/review/component.md`). `--units` runs the same matrix and also writes, under the
+output folder:
+
+| file | holds |
+|---|---|
+| `units.json` | per unit: `id`, `kind` (component or section), `selector`, `instances`, `states` seen, `bbox` per run, `fingerprint`, finding counts, `crops`, `sheets`. Stays after the gate |
+| `units/<unit>/nodes.json` | the unit's probe slice: its nodes in every run, with `run`, box, ink, padding, border, colours, font, radius, hit, overflow, disabled, selected, cascade, state label |
+| `units/<unit>/findings.json` | the probe findings on those nodes |
+| `units/<unit>/<device>-<theme>-<state>-<n>.png` | up to 3 instances per run (first, longest text, one in a non-default state), padded 16 px, animations off, caret hidden |
+| `units/<unit>/sheet-<n>.png` | contact sheets: rows = state, columns = theme × device, at most 3, rendered from a local HTML grid in the same browser |
+
+- A unit is the nearest `[data-component]` (`<id>/<variant>`), else an entry of the spec's `units` map, else the
+  nearest `[data-region]` (`section/<name>`).
+- A unit's own `states` in the spec (`hover`, `focus`, `pressed`) are reached on its first instance in each
+  default-state run, collected and checked like any state (`<unit> <state>` in the summary).
+- **Fingerprint:** a hash of the unit's computed look in every run (box size, padding, border, colours, font,
+  radius, hit, state flags; not its position or live text), plus `spec.unitSources[<id>]` when the builder passes
+  the unit's source excerpt and token slice. Equal fingerprints mean nothing the probe reads changed.
+- With `--records` there are no crops: `units.json` says `checkedOnScreen: false`.
+- The crops and sheets are temp files. Delete `units/` after the gate; keep `units.json`.
 
 ## Record format (v1)
 
