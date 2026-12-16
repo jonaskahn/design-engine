@@ -14,7 +14,16 @@ Lazy: load when a trend check researches on the web: the `direction/trends.md` s
 - Build Notes per finding: `trend: <finding> · <URL> · <date> · <used as: rejected | current form | evidence>`.
 - Every finding then passes `direction/trends.md` → Filter.
 
+## Tier A snapshot
+
+Taken December 2026, with `direction/trends.md` → Snapshot. Changes how things are built, never the look.
+
+- Web: view transitions (same- and cross-document), scroll-driven animations, container queries, `:has()`, anchor positioning, `popover` and `<dialog>`, customizable `<select>`, OKLCH and `color-mix()` tokens, `light-dark()`, `text-wrap: balance | pretty`, variable fonts. Support: `apps/web/profile.md`.
+- Apple 27: Liquid Glass with the user's transparency slider; SF Symbols 27 (draw animations, variable rendering, gradients).
+- Material Symbols variable axes; M3 Expressive shape and motion.
+- Accessibility baseline: WCAG 2.2 AA. EU: EN 301 549 v4.1.1 (published 2026-09-02, includes WCAG 2.2 AA) expected to become the EAA's presumed standard. Source: https://www.levelaccess.com/blog/eaa-compliance-in-2026-how-enforcement-has-evolved-and-what-to-expect-next/
+
 ## Where results live
 
-- Per run: Build Notes, plus Rejected items added to the stub.
+- Per run: `direction/trends.md` → Snapshot, last line.
 - User store: a new finding used in a confirmed direction goes to the store's `trends/<YYYY-MM>.md` (`library/user-store.md` → Write).

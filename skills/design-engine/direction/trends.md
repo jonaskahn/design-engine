@@ -28,12 +28,7 @@ A Tier C trend passing all five goes in the bundle's lesson with its source; the
 
 Taken December 2026.
 
-**Holding up (Tier A, changes how things are built):**
-- Web: view transitions (same- and cross-document), scroll-driven animations, container queries, `:has()`, anchor positioning, `popover` and `<dialog>`, customizable `<select>`, OKLCH and `color-mix()` tokens, `light-dark()`, `text-wrap: balance | pretty`, variable fonts. Support: `apps/web/profile.md`.
-- Apple 27: Liquid Glass with the user's transparency slider; SF Symbols 27 (draw animations, variable rendering, gradients).
-- Material Symbols variable axes; M3 Expressive shape and motion.
-- Accessibility baseline: WCAG 2.2 AA. EU: EN 301 549 v4.1.1 (published 2026-09-02, includes WCAG 2.2 AA) expected to become the EAA's presumed standard. Source: https://www.levelaccess.com/blog/eaa-compliance-in-2026-how-enforcement-has-evolved-and-what-to-expect-next/
-- Compact, information-dense tool screens return for sovereign work.
+**Holding up (Tier A):** compact, information-dense tool screens return for sovereign work. Tier A capabilities change how things are built, not the look: list in `direction/trends-research.md` → Tier A snapshot; support in the profiles.
 
 **Becoming the default look (Tier C, Rejected evidence only):**
 - claymorphism, soft 3D blobs; chrome and liquid-metal type; neo-brutalism, sticker and scrapbook collage (wave 3); Y2K gloss and gradients (wave 1 returning); heavy web glassmorphism; grain overlays as "human touch"; long hero animations, cursor-following effects, scroll-jacked storytelling; decorative 3D on every section.
