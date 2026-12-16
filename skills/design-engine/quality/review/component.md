@@ -9,7 +9,7 @@ Isolated, read-only reviewers (`quality/review/page.md` → Shared rules) judge 
 Triggers: `quality/review/page.md` → When.
 
 - **Isolation:** one `<section data-component>` of the component sheet (`apps/web/component-sheet.md`), every catalog state. Judges anatomy, states, tokens, accessibility, themes.
-- **Context:** one component cluster or section on a screen. Judges use in place: role, hierarchy in its region, real content fit, responsive form per width, the states this screen reaches. Cites the sheet verdict, never re-judging what it verified unchanged. No sheet yet: context only, card from DESIGN.md, catalog and platform defaults.
+- **Context:** one component cluster or section on a screen. Judges use in place: role, hierarchy in its region, real content fit, responsive form per width, states this screen reaches. Cites the sheet verdict; never re-judges what it verified unchanged. No sheet yet: context only, card from DESIGN.md, catalog and platform defaults.
 
 ## Units
 
@@ -63,7 +63,7 @@ prior: { verified: 2026-12-10, fingerprint: 9f3c1a2b7d04 }
 
 ## Packet
 
-About 6k tokens of text, at most 3 contact sheets and 1 locator thumbnail; atom batches too. Only:
+About 6k tokens of text, at most 3 contact sheets and 1 locator thumbnail, atom batches too. Only:
 
 1. `quality/review/prompts/component.md`, placeholders filled.
 2. The target card.
@@ -102,5 +102,4 @@ Each component's `## Verification` (`templates/library-files.md` → components/
 
 ## Fallbacks
 
-- **No subagent:** inline, one unit at a time: crops and probe slice, then the card; findings before reading the code. Cap: new and changed units plus the top 5 by risk; the rest `not reviewed (inline cap)`.
-- **Nothing rendered:** code and tokens only; verdict `not-checked-on-screen`; never a pass (`quality/verify.md` → Report).
+No subagent, or nothing rendered (never a pass): `quality/review/fallbacks.md`.
