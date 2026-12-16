@@ -1,12 +1,17 @@
 # Airbnb
-Source: https://www.airbnb.com/ (observable brand/product design; brand resources)
-Verified as of: never — stored snapshot, last edited 2026-10-06; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Warm, human, photographic. Emphasizes real places and people over graphic decoration.
-Poor fit for: developer documentation, industrial tools
-Palette roles: surface `#FFFFFF`, text `#222222`, muted `#717171`, accent rausch/pink-red `#FF385C`, dark `#222222`, soft highlight `#FFF0EC`
-Typography: Airbnb Cereal (proprietary). Open fallback: Nunito Sans, Public Sans. Friendly humanist sans with generous body size.
-Shape & space: 8–12px rounded cards/images; 4px spacing base; photography-first large imagery with soft corners
-Motion: gentle; subtle scale on hover for cards, smooth image crossfades
-Signature moves: photo-forward rounded cards, pill-shaped search/booking bar, warm red accent, large friendly headings
-Licensing: Airbnb Cereal font files are proprietary.
-Slop overlap: pill-shaped controls (deliberate here), rounded cards
+Lesson: photography as interface
+Fit: commerce, marketing, mobile · Poor fit: developer documentation, industrial tools
+Register: warm · Theme: light
+Source: https://www.airbnb.com/ (observed; brand resources) · Verified: never
+Colour, light: canvas `#ffffff` · ink `#222222` · focused text `#3f3f3f` · muted `#717171`, secondary labels `#6a6a6a` · accent Rausch `#ff385c` (pressed `#e00b41`) · soft highlight `#fff0ec` · error pressed `#b32505` (observed); tier colours Plus `#92174d`, Luxe `#460479` (observed)
+Colour, dark: ink `#222222` used as the dark surface
+Type: Airbnb Cereal VF (proprietary), one family from 8px legal text to 28px headings. Open fallback: Nunito Sans, Public Sans. Friendly humanist sans, generous body size.
+Shape: photos 4:3 with 14px corners (observed); cards and images 8–20; circular icon buttons; pill search bar; 4px base
+Depth: photos carry no shadow; whitespace separates. Focus and active: a 2px `#222222` ring (observed)
+Motion: gentle; buttons press to `scale(0.92)` (observed); card hover lift; smooth image crossfades
+Signature: photo-forward rounded cards; pill-shaped search and booking bar; Rausch only on the main action; sticky booking panel that becomes a bottom bar on mobile; a large rating between laurels
+Do: real photography at hero scale · one coral action per view · price, dates, guests in that order
+Don't: stock or generated photos · coral on large fills · shadows on images
+Slop overlap: pill controls (deliberate here), rounded cards
+Licensing: Airbnb Cereal is proprietary.
+Conflicts: the older snapshot held radius 8–12; open-design reports 14–20 for photos.

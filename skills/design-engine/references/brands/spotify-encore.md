@@ -1,12 +1,16 @@
 # Spotify (Encore Design System)
-Source: https://developer.spotify.com/ (Encore design system / brand guidelines; observable consumer app)
-Verified as of: never — stored snapshot, last edited 2026-10-06; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Character: Energetic and audio-first. Bold color, high contrast, dense media browsing.
-Poor fit for: enterprise dashboards, government
-Palette roles: base black `#000000`/`#121212`, elevated `#242424`, text `#FFFFFF`, muted `#B3B3B3`, accent green `#1DB954`/`#1ED760`, bright accent set used in editorial cards
-Typography: Circular / Spotify Mix (proprietary). Open fallback: Figtree, Public Sans. Bold display, high-x-height body.
-Shape & space: 4–8px radius, rounded pill CTAs; 4px spacing base; dense media grids
+Lesson: content colour, achromatic chrome
+Fit: marketing, mobile, commerce · Poor fit: enterprise dashboards, government
+Register: dark-tech · Theme: dark
+Source: https://developer.spotify.com/ (Encore, brand guidelines; observed in the consumer app) · Verified: never
+Colour, dark: canvas `#000000` / `#121212` · raised `#1f1f1f`–`#242424` · ink `#ffffff` · muted `#b3b3b3` · accent green `#1db954` / `#1ed760` · negative `#f3727f` · warning `#ffa42b` · announcement `#539df5` (last three observed)
+Colour, light: none in the app; editorial cards use a bright accent set
+Type: Circular (Spotify Mix, SpotifyMixUI) (proprietary). Open fallback: Figtree, Public Sans. Bold display, high-x-height body; sidebar items 700 when active, 400 otherwise; uppercase button labels tracked 1.4–2px (observed).
+Shape: radius 4–8; pill CTAs and search; circular play buttons; 4px base; dense media grids
+Depth: heavy shadows on raised layers, `rgba(0,0,0,0.5) 0 8px 24px` for dialogs and menus, `rgba(0,0,0,0.3) 0 8px 8px` for cards (observed)
 Motion: energetic but contained; scroll-driven hero image changes, subtle hover lifts
-Signature moves: green pill CTA on black, full-bleed editorial color cards, large album-art grid, circular icon buttons
-Licensing: Circular and Spotify Mix font files are proprietary.
+Signature: green pill CTA on black; full-bleed editorial colour cards; large album-art grid; circular icon buttons
+Do: let album art supply the colour · green only for play and the main action · tracked caps on buttons only
+Don't: green as decoration · colour in the chrome · light theme by reflex
 Slop overlap: dark-only, pill buttons, neon-green accent (deliberate here)
+Licensing: Circular and Spotify Mix are proprietary.
