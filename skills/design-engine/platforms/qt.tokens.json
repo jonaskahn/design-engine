@@ -1,0 +1,421 @@
+{
+  "$description": "Qt default look per style (Qt Quick Controls, Qt Widgets): numbers for platforms/qt.md.",
+  "$extensions": {
+    "design-engine": {
+      "platform": "qt",
+      "unit": "px",
+      "verified": "2026-12-15",
+      "probe": false,
+      "defaultStatus": "verified"
+    }
+  },
+  "fluentWinUI3": {
+    "type": {
+      "$type": "number",
+      "body": {
+        "size": {
+          "$value": 14
+        }
+      },
+      "toolBar": {
+        "size": {
+          "$value": 12
+        }
+      },
+      "toolTip": {
+        "size": {
+          "$value": 12
+        }
+      }
+    },
+    "radius": {
+      "$type": "number",
+      "control": {
+        "$value": 4
+      },
+      "dialog": {
+        "$value": 8
+      },
+      "menu": {
+        "$value": 8
+      },
+      "popup": {
+        "$value": 4
+      },
+      "toolTip": {
+        "$value": 4
+      },
+      "menuItem": {
+        "$value": 4
+      },
+      "checkIndicator": {
+        "$value": 4
+      }
+    },
+    "size": {
+      "$type": "number",
+      "button": {
+        "$value": 32
+      },
+      "textField": {
+        "$value": 30
+      },
+      "icon": {
+        "$value": 16
+      }
+    },
+    "color": {
+      "$type": "color",
+      "window": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.9529,
+              0.9529
+            ],
+            "hex": "#f3f3f3"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1255,
+              0.1255,
+              0.1255
+            ],
+            "hex": "#202020"
+          }
+        }
+      },
+      "text": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": 0.8902,
+            "hex": "#000000e3"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#ffffff"
+          }
+        }
+      },
+      "textSecondary": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "alpha": 0.6196,
+            "hex": "#0000009e"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "alpha": 0.7686,
+            "hex": "#ffffffc4"
+          }
+        }
+      },
+      "toolTipBase": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9882,
+              0.9882,
+              0.9882
+            ],
+            "hex": "#fcfcfc"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1725,
+              0.1725,
+              0.1725
+            ],
+            "hex": "#2c2c2c"
+          }
+        }
+      },
+      "accentFallback": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.3725,
+              0.7216
+            ],
+            "hex": "#005fb8"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3765,
+              0.8039,
+              1.0
+            ],
+            "hex": "#60cdff"
+          }
+        }
+      }
+    }
+  },
+  "material": {
+    "type": {
+      "$type": "number",
+      "$description": "Normal / Dense, px.",
+      "system": {
+        "size": {
+          "$value": 14
+        },
+        "dense": {
+          "$value": 13
+        }
+      },
+      "button": {
+        "size": {
+          "$value": 14
+        },
+        "dense": {
+          "$value": 13
+        }
+      },
+      "listView": {
+        "size": {
+          "$value": 16
+        },
+        "dense": {
+          "$value": 13
+        }
+      },
+      "dialogTitle": {
+        "size": {
+          "$value": 24
+        },
+        "dense": {
+          "$value": 16
+        }
+      }
+    },
+    "radius": {
+      "$type": "number",
+      "$description": "RoundedScale.",
+      "notRounded": {
+        "$value": 0
+      },
+      "extraSmall": {
+        "$value": 4
+      },
+      "small": {
+        "$value": 8
+      },
+      "medium": {
+        "$value": 12
+      },
+      "large": {
+        "$value": 16
+      },
+      "extraLarge": {
+        "$value": 28
+      },
+      "full": {
+        "$type": "string",
+        "$value": "full",
+        "$extensions": {
+          "design-engine": {
+            "keyword": "full"
+          }
+        }
+      }
+    },
+    "size": {
+      "$type": "number",
+      "$description": "Normal / Dense.",
+      "button": {
+        "normal": {
+          "$value": 40
+        },
+        "dense": {
+          "$value": 32
+        }
+      },
+      "listRow": {
+        "normal": {
+          "$value": 48
+        },
+        "dense": {
+          "$value": 40
+        }
+      },
+      "toolBar": {
+        "$value": 48
+      },
+      "dialogRadius": {
+        "normal": {
+          "$value": 28
+        },
+        "dense": {
+          "$value": 16
+        }
+      },
+      "icon": {
+        "$value": 24
+      }
+    },
+    "elevation": {
+      "$type": "number",
+      "button": {
+        "$value": 2
+      },
+      "buttonPressed": {
+        "$value": 8
+      },
+      "menu": {
+        "$value": 4
+      },
+      "popup": {
+        "$value": 4
+      },
+      "dialog": {
+        "$value": 6
+      },
+      "toolBar": {
+        "$value": 0
+      }
+    },
+    "color": {
+      "$type": "color",
+      "$description": "Defaults to replace (rule 8).",
+      "accentPink": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9137,
+              0.1176,
+              0.3882
+            ],
+            "hex": "#e91e63"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9569,
+              0.5608,
+              0.6941
+            ],
+            "hex": "#f48fb1"
+          }
+        }
+      },
+      "primaryIndigo": {
+        "light": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2471,
+              0.3176,
+              0.7098
+            ],
+            "hex": "#3f51b5"
+          }
+        },
+        "dark": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6235,
+              0.6588,
+              0.8549
+            ],
+            "hex": "#9fa8da"
+          }
+        }
+      }
+    }
+  },
+  "fusion": {
+    "$type": "number",
+    "button": {
+      "$value": 24
+    },
+    "radius": {
+      "$value": 2
+    },
+    "icon": {
+      "$value": 16
+    }
+  },
+  "universal": {
+    "color": {
+      "$type": "color",
+      "accentCobalt": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2431,
+            0.3961,
+            1.0
+          ],
+          "hex": "#3e65ff"
+        }
+      }
+    },
+    "icon": {
+      "$type": "number",
+      "$value": 20
+    },
+    "switchRadius": {
+      "$type": "number",
+      "$value": 10
+    }
+  },
+  "basic": {
+    "$type": "number",
+    "icon": {
+      "$value": 24
+    },
+    "switchRadius": {
+      "$value": 16
+    }
+  },
+  "ios": {
+    "$type": "number",
+    "controlRadius": {
+      "$value": 4
+    }
+  }
+}
