@@ -26,8 +26,8 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 |---|---|---|---|---|---|---|---|---|
 | `ibm-carbon` | density and grid discipline | system | application, content, ai-chat | dense | both | 0; tags pill | marketing, personal | 2026-12-16 |
 | `atlassian` | confident work-tool clarity | system | application, ai-chat, commerce | dense | both | 3–6 | luxury, editorial | never |
-| `github-primer` | content-first utilitarian records | system | application, content, ai-chat | dense | both | 3–6 | emotive marketing, hospitality | never |
-| `shopify-polaris` | calm dense merchant admin | system | application, commerce, marketing | quiet | both | 8–12 | developer docs, editorial | never |
+| `github-primer` | content-first utilitarian records | system | application, content, ai-chat | dense | both | 3–12 | emotive marketing, hospitality | 2026-12-16 |
+| `shopify-polaris` | calm dense merchant admin | system | application, commerce, marketing | quiet | both | 2–30 | developer docs, editorial | 2026-12-16 |
 | `microsoft-fluent-2` | approachable enterprise on Windows | platform | desktop, application, ai-chat, marketing | quiet | both | 4–8 | boutique, editorial | never |
 | `material-3` | tonal roles, springy shape | platform | mobile, application, commerce | vivid | both | 0–28 | editorial, luxury | never |
 | `adobe-spectrum-2` | creative-tool precision | system | application, content, ai-chat | dense | both | 2–4 | emotive marketing, hospitality | never |
@@ -99,7 +99,7 @@ Stored brand tokens are model-knowledge snapshots. Record them as "stored tokens
 
 **Staleness.** Every brand file has a `Verified as of:` line. `never` or a date older than about 3 months triggers steps 2–3 only when the brand is the **Recommended** bundle lesson or the chosen one, with web tools and budget left (`core/rules.md` → Research). Reuse a check made this run. A successful check goes in Build Notes with its date. Skill files change only on a release; verified values live in the project's DESIGN.md and Build Notes.
 
-Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast, Wise body text) and that reference is locked. Same for Geist with Vercel.
+Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast, Polaris, Wise body text) and that reference is locked. Same for Geist with Vercel.
 
 1. Read `brands/<slug>.md`.
 2. When staleness calls for it: search `<system> design system changelog OR release notes <current year>`, fetch the official color, type and component pages under `Source:`.
