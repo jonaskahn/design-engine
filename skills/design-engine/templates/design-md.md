@@ -15,9 +15,9 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
 
   | key | values | read by |
   |---|---|---|
-  | `status` | `draft` · `confirmed <date>` | detect |
-  | `library` | folder, default `docs/designs/` | detect |
-  | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | router |
+  | `status` | `draft` · `confirmed <date>` | detection (`core/ask.md` → Detect) |
+  | `library` | folder, default `docs/designs/` | detection |
+  | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | routing (`SKILL.md`) |
   | `market` | locale or `global`, then `· rejected <locale>` for each market the user turned down | everything market-bound |
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
   | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner (no `icon-reflex` for the named set; with `platform`, native previews are left out of `mixed-icon-sets`, web files are still checked) |
@@ -28,7 +28,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default: `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
-  | `look` | `native` · `reference: <name or link>` · `custom` (set by the look question, `core/ask.md` → Look question) | router (`platforms/<platform>.md`), direction |
+  | `look` | `native` · `reference: <name or link>` · `custom` (set by the look question, `core/ask.md` → Look question) | routing (`platforms/<platform>.md`), direction |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
 
   One `key: value` per line, indented under `settings:`. A screen file's own `range:` overrides `range` for that screen.
