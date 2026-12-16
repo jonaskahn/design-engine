@@ -17,7 +17,7 @@ No instruction lowers a floor. A request that would break one gets the closest c
 
 **Accessibility floor** (may be raised, never lowered):
 - contrast meets the target (WCAG 2.2 AA by default) in every shipped theme;
-- the contrast floor wins over a platform's default accent. Accent used as text, or behind a text label, takes a darker shade or the platform's increased-contrast value until it passes; a label on an accent fill is text use. The system tint stays for fills with no text and other non-text parts, which need 3:1 against what is next to them;
+- the contrast floor wins over a platform's default accent. A label on an accent fill is text. Accent used as text, or behind a text label, takes a darker shade or the platform's increased-contrast value until it passes 4.5:1, or 3:1 for large text (WCAG: 18 pt, or 14 pt bold; 24 or 18.66 CSS px). The system tint stays for fills with no text and other non-text parts (icons, borders, focus rings), which need 3:1 against what is next to them;
 - color is never the only carrier of state or meaning (`UX-F2`);
 - visible focus and keyboard access on interactive controls; an accessible name on every control, icon-only ones included (`UX-F4`);
 - the platform's settings honored: text scaling and Dynamic Type, reduced motion (replaced by a calmer equivalent, `craft/motion.md`), reduced transparency, increased or high contrast;
