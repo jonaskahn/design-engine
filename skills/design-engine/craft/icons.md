@@ -32,12 +32,12 @@ Native targets use the platform set, fixed and **Recommended** (profile → Icon
 
 ### Per target
 
-A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `platforms/<platform>.md` → Icons and fonts in previews. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`platforms/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>` (no colon after `web`, so the YAML stays one value).
+A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `platforms/<platform>.md` → Icons and fonts. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`platforms/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>` (no colon after `web`, so the YAML stays one value).
 
 ### Previews
 
 A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs, because a wrong set reads as the wrong platform:
-- **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts in previews allows them (check the current license text first; never in a web build). Otherwise that section's stand-in, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
+- **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts allows them (check the current license text first; never in a web build). Otherwise that section's stand-in, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
 - **Android:** Material Symbols, the profile's style.
 - **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) are drawn as that OS draws them: never the other OS's glyphs, never the product's own set.
 
