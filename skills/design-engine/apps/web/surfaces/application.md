@@ -1,145 +1,85 @@
 # Application surface
 
-Contents: Required context · Decisions · Required states · Emphasis · Archetypes
-
-Use for application screens, dashboards, admin panels, internal tools, and workflow-oriented interfaces.
+App screens, dashboards, admin panels, internal tools, workflow interfaces.
 
 ## Required context
 
-Collect only what is missing:
+Collect only what is missing: screen or workflow · user role, task frequency · primary and secondary actions · key data, entities, relationships · required states, permissions, destructive actions · target platform, viewport, design system or component library.
 
-- the screen or workflow being designed;
-- user role and task frequency;
-- primary and secondary actions;
-- important data, entities, and relationships;
-- required states, permissions, or destructive actions;
-- target platform, viewport, and available design system or component library.
+Codebase present: inspect its navigation, components, tokens, interactions before proposing replacements.
 
-If a codebase is available, inspect its existing navigation, components, tokens, and interaction patterns before proposing replacements.
-
-The top three tasks and the posture go on the brief's Tasks and Posture lines (`direction/brief.md` → Line sources). Application UI usually leans sovereign: compact density allowed (`UX-S11`, regular stays the default), keyboard paths, and frequent actions never behind a disclosure.
+Top three tasks and posture: brief's Tasks and Posture lines (`direction/brief.md` → Line sources). Usually sovereign: compact density allowed (`UX-S11`; regular stays default), keyboard paths, frequent actions never behind a disclosure.
 
 ## Decisions
 
-Page structure open: pick an archetype first (Archetypes below, procedure in `apps/web/archetypes.md`). The decisions below fill it in.
+Structure open: pick an archetype first (below; `apps/web/archetypes.md`), then fill it in.
 
-### Layout structure
-
-- Left navigation with main content
-- Top navigation with main content
-- Left navigation with a right-side detail panel
-- Content-led layout with minimal global navigation
-- Custom workspace structure
-
-### Navigation style
-
-- Simple top navigation
-- Dark sidebar
-- Light sidebar
-- Compact icon-led navigation
-- Custom navigation model
-
-Choose navigation from information architecture and task frequency, not visual preference alone. Icon-led navigation follows `UX-H13`.
-
-### Workspace emphasis
-
-- Metrics and charts lead
-- Tables and lists lead
-- Balanced charts and tables
-- Summary cards with a detail panel
-- Forms and workflow lead, data secondary
-
-Do not add charts when values, trends, or comparisons are not meaningful. Define table sorting, selection, pagination, and bulk actions only when relevant.
-
-### Search and filters
-
-- Top-row search and filters
-- Left-side filter rail
-- Drawer-based filters
-- Minimal filter presence
-- Custom search or filtering model
-
-Keep search and filters separate from record-detail presentation. Specify active-filter visibility, clearing behavior, and empty results when filtering is important.
-
-### Detail presentation
-
-- No separate detail surface
-- Fixed detail panel
-- Expandable side panel
-- Modal detail view
-- Drawer detail view
-- Dedicated detail page
-
-Choose a modal only for bounded work that does not require deep navigation or extensive comparison.
+- **Layout structure:** left nav + main · top nav + main · left nav + right detail panel · content-led, minimal global nav · custom workspace
+- **Navigation style:** simple top nav · dark sidebar · light sidebar · compact icon-led (`UX-H13`) · custom model. Choose by information architecture and task frequency, not visual preference alone.
+- **Workspace emphasis:** metrics and charts · tables and lists · balanced charts and tables · summary cards + detail panel · forms and workflow, data secondary. No charts unless values, trends or comparisons mean something. Table sorting, selection, pagination, bulk actions only when relevant.
+- **Search and filters:** top row · left rail · drawer · minimal · custom model. Separate from record detail. When filtering matters, specify active-filter visibility, clearing, empty results.
+- **Detail presentation:** none · fixed panel · expandable side panel · modal · drawer · dedicated page. Modal only for bounded work without deep navigation or heavy comparison.
 
 ## Required states
 
-Include only states relevant to the workflow, but do not omit obvious operational needs:
-
-- loading or progressive loading;
-- empty and filtered-empty;
-- error and recovery;
-- validation and success;
-- disabled and permission-limited;
-- destructive-action confirmation;
-- selection, hover, focus, and keyboard behavior.
+Only workflow-relevant states, but never omit obvious operational needs: loading or progressive loading · empty and filtered-empty · error and recovery · validation and success · disabled and permission-limited · destructive-action confirmation · selection, hover, focus, keyboard behavior.
 
 ## Emphasis
 
-Prioritize efficient completion over decorative presentation.
+Efficient completion over decorative presentation.
 
 ## Archetypes
 
-### 1. List + detail (master–detail)
-- **Use when:** triaging many items of one type: issues, tickets, messages, orders.
-- **Structure:** a resizable list pane with keyboard navigation (j/k, arrows), a detail pane, and an optional third inspector pane; the detail opens in place, not as a modal; URL reflects the selection.
-- **Seen at:** linear.app, Gmail, GitHub notifications.
-- **Slop guard:** cards in the list. Rows are rows: dense, aligned, scannable.
+### List + detail (master–detail)
+**Use when:** triaging many items of one type: issues, tickets, messages, orders.
+**Structure:** resizable list pane with keyboard navigation (j/k, arrows), detail pane, optional inspector pane; detail opens in place, not as a modal; URL reflects selection.
+**Seen at:** linear.app, Gmail, GitHub notifications.
+**Slop guard:** cards in the list. Rows stay rows: dense, aligned, scannable.
 
-### 2. Command-palette-first app
-- **Use when:** power users and keyboard workflows, where actions outnumber screens.
-- **Structure:** minimal chrome; ⌘K is the primary navigation and action surface; every command shows its shortcut; menus mirror the palette.
-- **Seen at:** linear.app, raycast.com, superhuman.com.
-- **Slop guard:** a ⌘K pill on a product without a command system. The palette must reach real actions, not just pages.
+### Command-palette-first app
+**Use when:** power users, keyboard workflows; actions outnumber screens.
+**Structure:** minimal chrome; ⌘K is primary navigation and action surface; every command shows its shortcut; menus mirror the palette.
+**Seen at:** linear.app, raycast.com, superhuman.com.
+**Slop guard:** ⌘K pill with no command system. The palette reaches real actions, not just pages.
 
-### 3. Record / object page
-- **Use when:** CRM, ERP, case management, admin of one entity with many relations.
-- **Structure:** a header with identity and key fields that snaps to a compact title on scroll; tabs or anchored sections; related lists inline; a primary-actions group in the header.
-- **Seen at:** SAP Fiori object page, Salesforce record page, Stripe dashboard customer page.
-- **Slop guard:** nested cards (a card inside a card inside a card). Use sections separated by spacing or a tonal step (not one-sided rules); one surface level per region.
+### Record / object page
+**Use when:** CRM, ERP, case management, admin of one entity with many relations.
+**Structure:** header with identity and key fields, snapping to a compact title on scroll; tabs or anchored sections; related lists inline; primary actions in header.
+**Seen at:** SAP Fiori object page, Salesforce record page, Stripe dashboard customer page.
+**Slop guard:** nested cards. Separate sections by spacing or a tonal step (not one-sided rules); one surface level per region.
 
-### 4. Dense terminal / ops console
-- **Use when:** trading, monitoring, observability, logistics: experts watching live data.
-- **Structure:** tiled, resizable panes; tabular and monospace numerals; color only for state; density toggle; saved layouts.
-- **Seen at:** Bloomberg Terminal, Grafana, AWS consoles in compact density.
-- **Slop guard:** mono strings as decoration (Soft tell, `craft/anti-slop.md` → Soft tells). Real density needs real data and real units.
+### Dense terminal / ops console
+**Use when:** experts watching live data: trading, monitoring, observability, logistics.
+**Structure:** tiled resizable panes; tabular, monospace numerals; color only for state; density toggle; saved layouts.
+**Seen at:** Bloomberg Terminal, Grafana, AWS consoles in compact density.
+**Slop guard:** mono strings as decoration (`craft/anti-slop.md` → Soft tells). Real density needs real data and units.
 
-### 5. Canvas / spatial workspace
-- **Use when:** creation, whiteboarding, diagramming, node-based workflows.
-- **Structure:** an infinite canvas; floating tool palette; a contextual inspector that appears with selection; minimap and zoom controls; multiplayer cursors if collaborative.
-- **Seen at:** figma.com, tldraw.com, miro.com, n8n.io editor.
-- **Slop guard:** a decorative grid background on pages that aren't canvases (a third-wave tell).
+### Canvas / spatial workspace
+**Use when:** creation, whiteboarding, diagramming, node-based workflows.
+**Structure:** infinite canvas; floating tool palette; inspector on selection; minimap and zoom; multiplayer cursors if collaborative.
+**Seen at:** figma.com, tldraw.com, miro.com, n8n.io editor.
+**Slop guard:** decorative grid background on non-canvas pages (a third-wave tell).
 
-### 6. Table-first workspace
-- **Use when:** the data is the product: records people sort, filter, and edit in bulk.
-- **Structure:** a full-width table with sticky header and first column, inline edit, saved views as tabs, a filter bar that shows active filters as editable tokens, bulk actions on selection.
-- **Seen at:** airtable.com, AWS Cloudscape tables, Notion databases.
-- **Slop guard:** a KPI-card row on top by reflex (Soft tell, `apps/tells.md` → Web). Show counts in the view tabs instead.
+### Table-first workspace
+**Use when:** data is the product: records sorted, filtered, edited in bulk.
+**Structure:** full-width table, sticky header and first column, inline edit, saved views as tabs, active filters as editable tokens in a filter bar, bulk actions on selection.
+**Seen at:** airtable.com, AWS Cloudscape tables, Notion databases.
+**Slop guard:** KPI-card row on top by reflex (`apps/tells.md` → Web); show counts in view tabs.
 
-### 7. Inbox / queue
-- **Use when:** work arrives and has to be cleared: approvals, moderation, support.
-- **Structure:** a prioritized queue with clear states, one-key actions (approve, reject, snooze), undo toast, a zero-state that says what is done and offers the next action, in a quiet tone (`craft/copy.md`).
-- **Seen at:** Superhuman, Front, GitHub pull request review queues.
-- **Slop guard:** a decorative empty-state illustration standing in for a real next action.
+### Inbox / queue
+**Use when:** arriving work must be cleared: approvals, moderation, support.
+**Structure:** prioritized queue, clear states; one-key actions (approve, reject, snooze); undo toast; quiet zero-state saying what is done and offering the next action (`craft/copy.md`).
+**Seen at:** Superhuman, Front, GitHub pull request review queue.
+**Slop guard:** decorative empty-state illustration instead of a real next action.
 
-### 8. Settings as a document
-- **Use when:** many settings across areas.
-- **Structure:** a left index plus one long scrolling page of grouped settings with anchored headings and search; a single toggle applies at once with a visible saved state, while grouped fields share one Save bar that stays in view and protects unsaved changes (`craft/forms.md`).
-- **Seen at:** GitHub settings, macOS System Settings (web analogue), Vercel project settings.
-- **Slop guard:** every setting in its own bordered card.
+### Settings as a document
+**Use when:** many settings across areas.
+**Structure:** left index plus one long page of grouped settings, anchored headings, search. Apply model: `apps/web/profile.md` → UX conventions; grouped fields share one Save bar that stays in view (`craft/forms.md`).
+**Seen at:** GitHub settings, macOS System Settings (web analogue), Vercel project settings.
+**Slop guard:** each setting in its own bordered card.
 
-### 9. Home as a briefing
-- **Use when:** a dashboard's real job is "what needs me today".
-- **Structure:** a short ordered list of items needing action, then recent activity, then shortcuts. Charts only where a trend changes a decision.
-- **Seen at:** GitHub home feed, Linear's "My issues", Stripe dashboard home.
-- **Slop guard:** the invented-metrics KPI row with green arrows and a sparkline on every card.
+### Home as a briefing
+**Use when:** the dashboard's job is "what needs me today".
+**Structure:** short ordered list of items needing action, then recent activity, shortcuts. Charts only where a trend changes a decision.
+**Seen at:** GitHub home feed, Linear's "My issues", Stripe dashboard home.
+**Slop guard:** invented-metrics KPI row (`apps/tells.md` → Web).
