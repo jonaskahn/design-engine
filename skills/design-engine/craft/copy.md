@@ -4,7 +4,7 @@ Template copy gives page away faster than gradient. These rules cover every stri
 
 ## Draft copy and facts
 
-- No copy supplied: write specific, realistic text from brief and user's description. Mark `[draft copy]` once per block: small tag in previews, comment in code. Never lorem ipsum or "Feature title here".
+- No copy supplied: write specific, realistic text from brief and user's description. Mark `[draft copy]` once per block (small tag in previews, comment in code), state strings included. Never lorem ipsum or "Feature title here".
 - Facts stay placeholders: numbers, prices, names, quotes, customer names, logos, capability or performance claims. Write `[needs real data: <what>]`. Draft copy never adds capability user did not describe.
 - Confidential context stays generalized (`core/rules.md` → Privacy and accuracy).
 
@@ -18,10 +18,9 @@ Template copy gives page away faster than gradient. These rules cover every stri
 
 ## Headings and labels
 
-- Headings are statements, questions or verb phrases, key word first: "Pay an invoice", "When will my order ship?". Not "Invoice management" (`UX-S3`). Noun-only headings only on reference lists.
-- At most three heading levels in content area. Siblings parallel.
+- Headings are statements, questions or verb phrases, key word first: "Pay an invoice", "When will my order ship?", not "Invoice management" (`UX-S3`: depth, form). Noun-only headings only on reference lists. Siblings parallel.
 - Labels, menu items and rows differ by first word: "Invoices · overdue", "Invoices · paid".
-- No happy talk or instructions on primary path ("Welcome to…", "Use the form below…", "Simply click…"). A screen that needs instructions failed `UX-H2`: fix design, not copy.
+- No happy talk or instructions on primary path (`UX-S5`). A screen that needs instructions failed `UX-H2`: fix design, not copy.
 
 ## Actions
 
@@ -38,7 +37,6 @@ Template copy gives page away faster than gradient. These rules cover every stri
 - **Empty:** why it's empty, plus first action. First run, no results and cleared list each get their own copy.
 - **Loading:** once pending state shows (`UX-H6`), name what is loading.
 - **Success:** name object and what changed. No celebration for routine actions. A flow's end says what happens next.
-- Drafted state strings carry `[draft copy]` too.
 
 ## Tells
 
@@ -55,4 +53,4 @@ Soft unless marked. Scanner ids in brackets.
 
 ## Check
 
-Before pilot or handoff, read every visible string once: swap test, tells, front-loaded headings and labels, outcome-named actions, meaningful links, errors with fix, states covered, every fact real or labeled.
+Before pilot or handoff, read every visible string once against this file: swap test, tells, headings and labels, actions, links, errors, states, every fact real or labeled.
