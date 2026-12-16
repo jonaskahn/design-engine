@@ -33,10 +33,10 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 
 | slug | lesson | kind | targets | register | theme | radius | poor fit | verified |
 |---|---|---|---|---|---|---|---|---|
-| `ibm-carbon` | density and grid discipline | system | application, content, ai-chat | dense | both | 0; tags pill | marketing, personal | 2026-12-16 |
+| `ibm-carbon` | density and grid discipline | system | application, content, ai-chat | dense | both | 0; tags pill | marketing, personal | 2026-12-16; json |
 | `atlassian` | confident work-tool clarity | system | application, ai-chat, commerce | dense | both | 3–6 | luxury, editorial | never |
-| `github-primer` | content-first utilitarian records | system | application, content, ai-chat | dense | both | 3–12 | emotive marketing, hospitality | 2026-12-16 |
-| `shopify-polaris` | calm dense merchant admin | system | application, commerce, marketing | quiet | both | 2–30 | developer docs, editorial | 2026-12-16 |
+| `github-primer` | content-first utilitarian records | system | application, content, ai-chat | dense | both | 3–12 | emotive marketing, hospitality | 2026-12-16; json |
+| `shopify-polaris` | calm dense merchant admin | system | application, commerce, marketing | quiet | both | 2–30 | developer docs, editorial | 2026-12-16; json |
 | `microsoft-fluent-2` | approachable enterprise on Windows | platform | desktop, application, ai-chat, marketing | quiet | both | 4–8 | boutique, editorial | never |
 | `material-3` | tonal roles, springy shape | platform | mobile, application, commerce | vivid | both | 0–28 | editorial, luxury | never |
 | `adobe-spectrum-2` | creative-tool precision | system | application, content, ai-chat | dense | both | 2–4 | emotive marketing, hospitality | never |
@@ -46,10 +46,10 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `aws-cloudscape` | console density with a toggle | system | application | dense | both | tokens | consumer marketing, lifestyle | never |
 | `sap-horizon` | object pages for enterprise | system | application | dense | both | 4 | startup marketing, portfolios | never |
 | `twilio-paste` | token-only developer UI | system | application, content | quiet | both | 4–8 | expressive marketing, luxury | never |
-| `cloudflare-kumo` | compact semantic product UI | system | application | dense | both | 6–8; pill badges | marketing, editorial | 2026-12-16 |
-| `ant-design` | dense enterprise forms, one blue | system | application | dense | both | 4–8 | marketing, consumer mobile | 2026-12-16 |
-| `shadcn-ui` | copied components, semantic variables | system | application, content | quiet | both | 10 | native apps, brand-led consumer | 2026-12-16 |
-| `supabase` | depth from border steps | brand | application, marketing, content | dark-tech | both | 6; pill CTA | consumer lifestyle, editorial | 2026-12-16 |
+| `cloudflare-kumo` | compact semantic product UI | system | application | dense | both | 6–8; pill badges | marketing, editorial | 2026-12-16; json |
+| `ant-design` | dense enterprise forms, one blue | system | application | dense | both | 4–8 | marketing, consumer mobile | 2026-12-16; json |
+| `shadcn-ui` | copied components, semantic variables | system | application, content | quiet | both | 10 | native apps, brand-led consumer | 2026-12-16; json |
+| `supabase` | depth from border steps | brand | application, marketing, content | dark-tech | both | 6; pill CTA | consumer lifestyle, editorial | 2026-12-16; json |
 | `apple` | deference to content | platform | mobile, desktop, marketing, personal | quiet | both | system | dense web tools, playful social | never |
 | `stripe` | light-weight type, tinted depth | brand | marketing, application, commerce | quiet | light | 4–8 | playful consumer, government | never |
 | `vercel-geist` | monochrome engineering legibility | brand | application, content, marketing | quiet | both | 6–12 | playful consumer, hospitality | 2026-12-16 fonts |
@@ -58,14 +58,14 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `figma` | colour lives in content | brand | application, marketing, content | vivid | both | 3–6 | government, quiet luxury | never |
 | `raycast` | keyboard-first command speed | brand | application, ai-chat, desktop | dark-tech | dark | 6–12 | consumer retail, government | never |
 | `openai` | quiet chat that defers to answers | brand | ai-chat, marketing | quiet | both | 8–12; pill chips | playful consumer, loud retail | 2026-12-16 type |
-| `perplexity` | answers with visible sources | brand | ai-chat, content, marketing | quiet | both | soft; pill chips | playful consumer, luxury | 2026-12-16 |
+| `perplexity` | answers with visible sources | brand | ai-chat, content, marketing | quiet | both | soft; pill chips | playful consumer, luxury | 2026-12-16; json |
 | `slack` | warm workplace chat, one dark rail | brand | application, desktop, mobile | vivid | both | 4–8 | luxury, editorial | never |
-| `discord` | dark community rooms, one blurple | brand | application, desktop, mobile, marketing | dark-tech | both | 4–16; pill | compliance, finance, government | 2026-12-16 brand |
+| `discord` | dark community rooms, one blurple | brand | application, desktop, mobile, marketing | dark-tech | both | 4–16; pill | compliance, finance, government | 2026-12-16 brand; json |
 | `warp` | blocks make the terminal legible | brand | desktop, application, marketing | dark-tech | dark | panels; pill | consumer retail, editorial | never |
 | `superhuman` | keyboard-first speed, premium calm | brand | desktop, application, mobile, marketing | lux | both | 8, 16 | public sector, dense analytics | never |
 | `airbnb` | photography as interface | brand | commerce, marketing, mobile | warm | light | 8–20 | developer docs, industrial | never |
 | `spotify-encore` | content colour, achromatic chrome | brand | marketing, mobile, commerce | dark-tech | dark | 4–8; pill | enterprise, government | never |
-| `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 2–16; pill | playful consumer, editorial | 2026-12-16 |
+| `uber-base` | the product input as hero | system | marketing, application, mobile | quiet | both | 2–16; pill | playful consumer, editorial | 2026-12-16; json |
 | `google-expressive` | rounded expressive type and shape | brand | marketing, mobile | vivid | both | shape library | luxury, brutalist | never |
 | `duolingo` | gamified, character-led, pressable | brand | marketing, mobile | vivid | light | chunky | finance, health, legal | never |
 | `mailchimp` | off-kilter small-business warmth | brand | marketing, email | vivid | light | — | security, medical | never |
@@ -74,9 +74,9 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `starbucks` | warm retail greens, loyalty first | brand | commerce, mobile, marketing | warm | light | 12; pill | developer tools, enterprise | 2026-12-16 names |
 | `anthropic` | paper research lab (wave-2 source) | brand | marketing, content | warm | light | 12–32 | anything not Anthropic-adjacent | never |
 | `ikea-skapa` | price as hero | system | commerce, marketing | vivid | light | 4; pill CTA | luxury, dev tools | never |
-| `pinterest-gestalt` | image-first discovery | system | commerce, mobile | vivid | both | 16, 32 | dashboards, text docs | 2026-12-16 |
+| `pinterest-gestalt` | image-first discovery | system | commerce, mobile | vivid | both | 16, 32 | dashboards, text docs | 2026-12-16; json |
 | `xiaohongshu` | user photos lead, one red | brand | mobile, content, commerce | vivid | both | 12–16; pill | enterprise, finance tools | never |
-| `wechat` | native-feeling mini programs | system | mobile, application | quiet | both | 8 | marketing sites, luxury | 2026-12-16 |
+| `wechat` | native-feeling mini programs | system | mobile, application | quiet | both | 8 | marketing sites, luxury | 2026-12-16; json |
 | `aesop` | restraint and literary pacing | brand | commerce, marketing | lux | light | 0 | mass retail, high urgency | never |
 | `bmw` | engineered understatement | brand | marketing, commerce, mobile | lux | both | 0 | developer docs, community | never |
 | `porsche-design-system` | engineered luxury system | system | marketing, application, commerce | lux | both | 4 | playful, community | never |
@@ -86,12 +86,12 @@ Kind: `brand` (a company's look), `system` (a published design system), `style` 
 | `polestar` | one-weight Scandinavian calm | brand | marketing, commerce | lux | both | 0 | playful, content-dense | never |
 | `gov-uk` | plain, inclusive public service | system | application, content | quiet | light | 0 | luxury consumer | never |
 | `the-verge` | loud colour-block editorial | brand | content, marketing, personal | vivid | dark | 20–40 | enterprise, regulated | never |
-| `wise` | plainspoken money, big numbers | brand | marketing, application, commerce, mobile | vivid | both | 10–32; pill | luxury, editorial | 2026-12-16 |
+| `wise` | plainspoken money, big numbers | brand | marketing, application, commerce, mobile | vivid | both | 10–32; pill | luxury, editorial | 2026-12-16; json |
 | `ft-origami` | salmon-paper financial authority | system | content | warm | light | 0 | playful consumer, dev tools | never |
 | `guardian-source` | explicit editorial grid | system | content | warm | light | 0 | product UI, luxury | never |
 | `nyt` | serif editorial baseline | brand | content, personal | warm | light | 0 | SaaS, playful | never |
 | `wired` | broadsheet density, lab-notebook labels | brand | content, marketing | warm | light | 0 | application UI, luxury | never |
-| `kami` | print-grade document typesetting | style | content, personal | warm | light | print | application UI, dashboards | 2026-12-16 |
+| `kami` | print-grade document typesetting | style | content, personal | warm | light | print | application UI, dashboards | 2026-12-16; json |
 | `adwaita` | plain adaptive header bars | platform | desktop | quiet | both | system | menubar pro tools, flashy marketing | never |
 | `breeze` | configurable convergent desktop | platform | desktop | quiet | both | system | branded consumer shells | never |
 
@@ -122,11 +122,11 @@ Run this exact sequence when a reference is locked. Low-freedom on purpose.
 
 Stored brand tokens are model-knowledge snapshots. Record them as "stored tokens, unverified" unless step 3 succeeds.
 
-**Staleness.** Every brand file has a `Verified as of:` line. `never` or a date older than about 3 months triggers steps 2–3 only when the brand is the **Recommended** bundle lesson or the chosen one, with web tools and budget left (`core/rules.md` → Research). Reuse a check made this run. A successful check goes in Build Notes with its date. Skill files change only on a release; verified values live in the project's DESIGN.md and Build Notes.
+**Staleness.** Every brand file has a `Verified:` field (older files: `Verified as of:`). `never` or a date older than about 3 months triggers steps 2–3 only when the brand is the **Recommended** bundle lesson or the chosen one, with web tools and budget left (`core/rules.md` → Research). Reuse a check made this run. A successful check goes in Build Notes with its date. Skill files change only on a release; verified values live in the project's DESIGN.md and Build Notes.
 
 Proprietary or unlicensed typeface: use the open fallback named in the brand file, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast, Polaris, Wise body text) and that reference is locked. Same for Geist with Vercel.
 
-1. Read `brands/<slug>.md`.
+1. Read `brands/<slug>.md`. When the row's verified cell says `json`, read `brands/<slug>.tokens.json` too. Tier 2 loads only here, at lock-in; it outranks the tier-1 file.
 2. When staleness calls for it: search `<system> design system changelog OR release notes <current year>`, fetch the official color, type and component pages under `Source:`.
 3. Diff live values against stored tokens. Live official values win. Build Notes: "verified against <URL> on <date>".
 4. A major reshape the stored tokens miss (a new material language, a renamed family): tell the user in one line.

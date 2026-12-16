@@ -1,0 +1,294 @@
+{
+  "$description": "Perplexity brand palette: values checked against the owner's published source. Tier 2 of references/brands/perplexity.md; load only at lock-in.",
+  "color": {
+    "brand": {
+      "off-black": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0824,
+            0.0863
+          ],
+          "hex": "#121516"
+        }
+      },
+      "off-white": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9725,
+            0.9608
+          ],
+          "hex": "#faf8f5"
+        }
+      },
+      "yellow": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6078,
+            0.4235,
+            0.1333
+          ],
+          "hex": "#9b6c22"
+        }
+      },
+      "orange": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.698,
+            0.3451,
+            0.1765
+          ],
+          "hex": "#b2582d"
+        }
+      }
+    },
+    "turquoise": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8706,
+            0.9686,
+            0.9765
+          ],
+          "hex": "#def7f9"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5725,
+            0.8627,
+            0.8863
+          ],
+          "hex": "#92dce2"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2078,
+            0.7412,
+            0.7843
+          ],
+          "hex": "#35bdc8"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1725,
+            0.6275,
+            0.6706
+          ],
+          "hex": "#2ca0ab"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1255,
+            0.502,
+            0.5529
+          ],
+          "hex": "#20808d"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.4078,
+            0.4471
+          ],
+          "hex": "#1a6872"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0667,
+            0.3098,
+            0.3373
+          ],
+          "hex": "#114f56"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.2118,
+            0.2353
+          ],
+          "hex": "#0b363c"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0314,
+            0.1216,
+            0.1333
+          ],
+          "hex": "#081f22"
+        }
+      }
+    },
+    "teammate": {
+      "teal": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2157,
+            0.6118,
+            0.651
+          ],
+          "hex": "#379ca6"
+        }
+      },
+      "violet": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6314,
+            0.4235,
+            0.8588
+          ],
+          "hex": "#a16cdb"
+        }
+      },
+      "amber": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8431,
+            0.5725,
+            0.1333
+          ],
+          "hex": "#d79222"
+        }
+      },
+      "magenta": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0.3373,
+            0.4902
+          ],
+          "hex": "#db567d"
+        }
+      },
+      "citron": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5529,
+            0.6745,
+            0.2275
+          ],
+          "hex": "#8dac3a"
+        }
+      },
+      "red": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.3765,
+            0.2078
+          ],
+          "hex": "#dc6035"
+        }
+      },
+      "blue": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2902,
+            0.5216,
+            0.7804
+          ],
+          "hex": "#4a85c7"
+        }
+      },
+      "green": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2118,
+            0.7098,
+            0.3922
+          ],
+          "hex": "#36b564"
+        }
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Curious Sans",
+        "sans-serif"
+      ]
+    },
+    "serif": {
+      "$type": "fontFamily",
+      "$value": [
+        "Curious Serif",
+        "serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "Curious Mono",
+        "monospace"
+      ]
+    }
+  },
+  "$extensions": {
+    "design-engine": {
+      "source": "https://www.perplexity.ai/hub/brand",
+      "status": "published",
+      "verified": "2026-12-16",
+      "note": "Curious faces are internal; use the open fallback named in perplexity.md."
+    }
+  }
+}
