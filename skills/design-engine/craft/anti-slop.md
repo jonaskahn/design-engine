@@ -31,7 +31,7 @@ Platform components that draw their own separators or indicators (Apple inset-gr
 
 **4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when the reveal script, timeline or observer fails.
 
-**5. Idiom leakage** (`idiom-leakage`). A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME, dialog buttons hand-ordered against the platform. Inside one platform: an unconventional skeleton for a standard task the user did not pick (`UX-H12`). The skill may offer a departure as an option, never introduce one.
+**5. Idiom leakage** (`idiom-leakage`). A FAB or Android top bar on iOS, a hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, a menubar on GNOME, dialog buttons hand-ordered against the platform. One OS's glyphs or system bar on another OS's screen is idiom leakage too: the scanner's ◐ `platform-icon-leak` only hints, the visual pass decides, the tier stays Hard (`craft/icons.md` → Checks). Inside one platform: an unconventional skeleton for a standard task the user did not pick (`UX-H12`). The skill may offer a departure as an option, never introduce one.
 
 **6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus a white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is a Soft tell (Components, below).
 

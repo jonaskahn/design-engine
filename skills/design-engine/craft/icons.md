@@ -24,11 +24,17 @@ Leaving out an icon that items 1–3 call for at the project level is a gap, not
 
 ## Set
 
-**Native targets** use the platform set, fixed and **Recommended** (profile → Icons).
+### Native targets
 
-**Per target.** A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `platforms/<platform>.md` → Icons and fonts in previews. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`platforms/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>` (no colon after `web`, so the YAML stays one value).
+Native targets use the platform set, fixed and **Recommended** (profile → Icons).
 
-**Previews.** A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs, because a wrong set reads as the wrong platform:
+### Per target
+
+A product with several native targets uses one set per target, never one set on all of them: SF Symbols on Apple targets, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows, Adwaita symbolic icons on GNOME, Breeze Icons on KDE. Each set's license and preview stand-in: `platforms/<platform>.md` → Icons and fonts in previews. Qt resolves icons per target through `QIcon::fromTheme` and `QIcon::ThemeIcon`: keep that, never one bundled set on every OS (`platforms/qt.md`). Record it as `settings.icon-set: platform`. Placement and meaning are shared (the brand layer); the glyphs are each platform's. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>` (no colon after `web`, so the YAML stays one value).
+
+### Previews
+
+A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs, because a wrong set reads as the wrong platform:
 - **Apple:** SF Symbols 27 exported from the SF Symbols app, only in a local, design-only mockup of an Apple-platform app, never on a public web page (`platforms/ios.md`): check the current license text before it is used, and never ship them in the web build. Otherwise the nearest open glyph, labelled "stand-in for SF Symbols" in the preview caption and Build Notes.
 - **Android:** Material Symbols, the profile's style.
 - **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) are drawn as that OS draws them: never the other OS's glyphs, never the product's own set.
@@ -46,7 +52,9 @@ Leaving out an icon that items 1–3 call for at the project level is a gap, not
 
 Names are each set's IDs; confirm them in the current set before use.
 
-**Web, no set yet:** each bundle names one, matched to its type and shape:
+### Web, no set yet
+
+Each bundle names one, matched to its type and shape:
 - **stroke** near the body text's stem weight at the icon size: the scanner table `ICONS` gives the pairing (`node scripts/slop-scan.mjs --tables`); heavier type wants a heavier stroke or a filled style;
 - **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
 - **a filled companion** exists when selected states need one.
@@ -61,14 +69,16 @@ Open sets (confirm license before shipping):
 
 A lock, or a reference with its own set (Carbon, Polaris, Primer Octicons, Spectrum, Atlassian, Gestalt), uses that set. A brand's proprietary set is never copied into another product.
 
-**One set per project, per target.** Two sets on one target is Hard (`mixed-icon-sets`); different sets on different native targets is the rule above, not a mix. Not a second set: icons native controls draw themselves, third-party logos per their guidelines (sign-in, payment marks), flags, file-type artwork. A second set only on an explicit user instruction, recorded in the ledger.
+### One set per target
+
+Two sets on one target is Hard (`mixed-icon-sets`); different sets on different native targets is the rule above, not a mix. Not a second set: icons native controls draw themselves, third-party logos per their guidelines (sign-in, payment marks), flags, file-type artwork. A second set only on an explicit user instruction, recorded in the ledger.
 
 ## Size and alignment
 
 - Sizes come from the type ramp: one icon size per text size (`ICONS.ramp`). Native: platform sizes.
 - One stroke per size. Never scale a 24 px drawing to 14 px with its stroke: use the smaller size or the optical-size axis.
 - Center on the text's cap height, not the line box. Gap from spacing tokens.
-- An icon takes its label's color. Status icons use the status role and keep their text. Accent on every icon is decoration.
+- An icon takes its label's color. Status icons use the status role and keep their text. Accent on every icon is decoration, except a platform's native sidebar tint (`platforms/macos.md` → Default rules).
 - Icon size is not target size: icon buttons reach `UX-F1` with padding.
 
 ## Icon-only
@@ -142,7 +152,7 @@ Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px 
 |---|---|---|
 | icon-only control with no accessible name | Floor `UX-F4` | `icon-no-name` + visual pass |
 | two icon sets on one target | Hard | `mixed-icon-sets` + visual pass |
-| one OS's glyphs on another OS's screen or system bar | Hard (idiom leakage) | visual pass (`quality/verify.md` → Preview frames) |
+| one OS's glyphs on another OS's screen or system bar | Hard (idiom leakage) | visual pass decides (`quality/verify.md` → Preview frames); the scanner's ◐ `platform-icon-leak` is a hint, never the verdict |
 | icon-only navigation where labels are expected | Hard `UX-H13` | `icon-only-nav` (partial) + UX lens |
 | emoji as icons | Hard | `emoji-icon` |
 | a set by reflex (Lucide, no `icon-set:`) | Soft | `icon-reflex` |
