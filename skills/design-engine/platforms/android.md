@@ -11,7 +11,7 @@ Compose Material 2 is deprecated. Android 17 is "Compose-first": new UI APIs onl
 - Default
 - What changed vs baseline M3
 - Default rules
-- Foundations: Type, Spacing, Shape, Elevation, Color, Pointer sizing, Motion, Easing and durations, Window size classes
+- Foundations: Type, Spacing, Shape, Elevation, Color, Pointer sizing, Springs, Easing and durations, Window size classes
 - Control metrics
 - Structure
 - Native parts
@@ -124,7 +124,7 @@ Emphasized styles change weight only. `WeightSemibold` 600 exists but the ramp d
 
 ✓ `C:PrecisionPointer`: flag `isPrecisionPointerComponentSizingEnabled` is off by default. When on with a mouse: button min height 36, dialog padding 20, menu icon-text gap 12. Phones use touch sizing.
 
-### Motion
+### Springs
 
 ✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens` (damping / stiffness): standard spatial 0.9 / 1400 · 700 · 300 (fast · default · slow); expressive spatial 0.6 / 800 · 0.8 / 380 · 0.8 / 200; effects (both) 1.0 / 3800 · 1600 · 800.
 
@@ -295,7 +295,7 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 
 - `MotionScheme.expressive()` (theme default, overshoot) or `MotionScheme.standard()` (higher damping). Per screen by level: standard on operating and reading screens, expressive on browsing and moment screens of brand-led apps.
 - Tune with `MaterialTheme.motionScheme.{fast|default|slow}{Spatial|Effects}Spec()`, not raw specs. Spatial springs for position, size, shape; effects springs for color and opacity.
-- Expressive spatial springs have lower damping and overshoot; effects springs are the same in both schemes. Values: Foundations → Motion.
+- Expressive spatial springs have lower damping and overshoot; effects springs are the same in both schemes. Values: Foundations → Springs.
 - Springs stay the default. Where they can't run, use Foundations → Easing and durations (rule 17).
 - Views: the four Material patterns: container transform, shared axis, fade through, fade.
 - Switch: "Remove animations" sets the animator duration scale to 0; Compose animations jump to their end. Custom loops and Lottie must check `Settings.Global.ANIMATOR_DURATION_SCALE`.
