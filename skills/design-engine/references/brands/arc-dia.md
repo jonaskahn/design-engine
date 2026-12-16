@@ -1,13 +1,18 @@
 # Arc / Dia (The Browser Company)
-Source: https://arc.net/ , https://diabrowser.com/ (observable brand/product design)
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
-Verify at lock-in: Arc is in maintenance and Dia is the successor browser from The Browser Company — confirm current status and which to reference.
-Character: Playful, personal, and colorful. Expresses browser UI as something warm and customized rather than utilitarian.
-Poor fit for: enterprise admin, government
-Palette roles: soft off-white and deep charcoal backgrounds; a rotating accent palette (coral, lavender, sky) used for space/sidebar theming; rich gradient card surfaces
-Typography: custom playful type (proprietary/unknown licensing). Open fallback: Bricolage Grotesque for display, Public Sans for body.
-Shape & space: generous 8–16px rounding; wide margins; portrait/rounded card surfaces
-Motion: bouncy spring motion, fluid transitions between spaces
-Signature moves: colored space theming, rounded floating sidebar, playful onboarding, gradient-tinted hero cards
-Licensing: Custom typefaces, licensing unknown.
-Slop overlap: gradient surfaces, pill shapes (deliberate here — unlocked use would be a tell)
+Lesson: personal, themeable browser chrome
+Fit: marketing, personal, mobile · Poor fit: enterprise admin, government
+Register: vivid · Theme: both, themed by the user
+Source: https://arc.net/ , https://diabrowser.com/ (observed) · Verified: never
+Verify at lock-in: Arc is in maintenance and Dia is the successor browser; confirm which to reference.
+Colour, light: soft off-white canvas; a user-picked space colour tints the sidebar; gradient card surfaces from peach-coral (`#ff7e5f` to `#feb47b`), violet-fuchsia and mint-cyan (observed)
+Colour, dark: deep charcoal canvas with the same user-picked tints
+Type: Inter for product chrome; Argent CF (proprietary serif) for marketing display (observed). Open fallback: Bricolage Grotesque or a soft serif for display, Public Sans for body.
+Shape: generous 8–16 radius, squircle-soft; wide margins; portrait cards
+Depth: frosted translucent panels over a gradient backdrop; soft lift `0 8px 32px rgba(0,0,0,0.08)` (observed)
+Motion: bouncy springs; fluid transitions between spaces
+Signature: colour themes the user chooses; a rounded floating sidebar holding tabs, spaces and bookmarks; playful onboarding; gradient-tinted hero cards
+Do: hand colour choice to the user · sidebar-first navigation · warm, personal copy
+Don't: fixed brand gradients the user cannot change · springs on dense data · glass over text
+Slop overlap: gradient surfaces, pill shapes and glass are tells when Arc is not locked
+Licensing: custom typefaces; licensing unknown.
+Conflicts: the older snapshot named custom playful type of unknown licence; open-design names Inter and Argent CF.
