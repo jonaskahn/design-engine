@@ -5,7 +5,7 @@ Every run with a project, attachment, URL or screenshot in reach. Before any que
 ## Look
 
 1. **DESIGN.md**: repo root, then `docs/`, then `design/`. Read its front matter (`settings:` and tokens), the Components index and the Screens index.
-2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files. Don't read them (`_shared/library/library.md` → Load).
+2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files. Don't read them (`library/library.md` → Load).
 3. **Code**, for what DESIGN.md leaves open:
    - token files (`*.tokens.json`, Style Dictionary configs);
    - Tailwind `@theme` blocks, `tailwind.config.*`;
@@ -23,7 +23,7 @@ Every run with a project, attachment, URL or screenshot in reach. Before any que
 
 ### Market signals
 
-Read to suggest a market, never to decide one (`_shared/markets/index.md` → Choose). Each signal keeps its basis.
+Read to suggest a market, never to decide one (`markets/index.md` → Choose). Each signal keeps its basis.
 
 - **Product** first: `settings.market`, the audience the request names, i18n config and locale files, strings and content, currency, payment methods, tax and legal terms, address and phone formats, the domain, store listings.
 - **Environment** second: the time zone, the OS locale, a location the user states. A language alone, or a UTC offset shared by several countries, points nowhere.
@@ -36,7 +36,7 @@ Untouched framework defaults are not a design: stock shadcn, Tailwind indigo, th
 | found | state | next |
 |---|---|---|
 | DESIGN.md with `status: confirmed <date>` | confirmed library | locked; no direction pick or pilot unless reshape reopens slots |
-| design in code, no DESIGN.md | code-only design | lock it; backfill when the run writes files (`_shared/library/library.md` → Write) |
+| design in code, no DESIGN.md | code-only design | lock it; backfill when the run writes files (`library/library.md` → Write) |
 | `status: draft`, or previews without DESIGN.md | pilot pending | resume at the pilot with the recorded direction |
 | nothing | new design | full `sketch` with a pilot |
 
@@ -62,7 +62,7 @@ After the project. Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%
 - No folder: say nothing, continue.
 - Read `memory.md` and `index.md` only.
 - Open an entry only when its index row matches the task on kind, app type and market.
-- What the store may change: `core/rules.md` → Precedence. Writing: `_shared/library/user-store.md`.
+- What the store may change: `core/rules.md` → Precedence. Writing: `library/user-store.md`.
 
 ## Inventory
 

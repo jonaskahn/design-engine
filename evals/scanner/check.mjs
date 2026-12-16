@@ -31,7 +31,7 @@ const cases = [
   // region inside the change, the footer pushed down below it, and the nav beside it are not drift.
   { name: 'layout drift', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/after.json', '--baseline', 'layout/before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 3, waived: 0, stacked: 0 },
     drift: ['header at 1280px: height 56→72', 'main at 1280px: width 960→1100', 'promo at 1280px is gone'] },
-  // Native previews (apps/mobile/devices.md, _shared/icons.md → Previews). With `icon-set: platform`, Phosphor as the iOS
+  // Native previews (apps/mobile/devices.md, craft/icons.md → Previews). With `icon-set: platform`, Phosphor as the iOS
   // stand-in beside Material Symbols on Android is one set per target, not a mix. ◐ nowrap-no-overflow: the iOS `.btn`
   // keeps one line with no ellipsis (the Android one truncates). ◐ platform-icon-leak: a Material Symbols path
   // (viewBox 0 -960 960 960) inside the iOS frame. The measures add two targets under their platform's row (a 32 pt

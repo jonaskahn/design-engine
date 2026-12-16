@@ -70,7 +70,7 @@ No OS motion. Rung 1: view transitions (same-document `startViewTransition()`, c
 
 ## Icons
 
-One set per project, carried by the direction bundle (`_shared/icons.md` → Set). Never SF Symbols on the web (Apple platforms only).
+One set per project, carried by the direction bundle (`craft/icons.md` → Set). Never SF Symbols on the web (Apple platforms only).
 
 ## Implementation
 
@@ -78,7 +78,7 @@ React, Vue, Svelte, Solid, Angular and plain HTML follow the same rules. Prefer 
 
 ## Verification tools
 
-axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across the matrix in `_shared/quality/verify.md` → Visual, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
+axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across the matrix in `quality/verify.md` → Visual, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
 
 ## UX conventions
 

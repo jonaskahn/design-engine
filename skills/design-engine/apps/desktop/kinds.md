@@ -81,7 +81,7 @@ The OS profile (`apps/desktop/<os>.md`) stays the base: menus, window controls, 
 
 - **Ask:** What is watched, and what does someone do when it goes wrong? Live data or snapshots? A wall screen or a working window?
 - **Look up:** 3–5 tools that watch the same systems; the OS pages on notifications.
-- **Watch for:** status never by color alone (`UX-F2`) · data age shown · no motion on live ticks (`_shared/motion.md`) · alerts that can be acknowledged.
+- **Watch for:** status never by color alone (`UX-F2`) · data age shown · no motion on live ticks (`craft/motion.md`) · alerts that can be acknowledged.
 - **Borrow:** web application Required context.
 
 ## Installer and setup

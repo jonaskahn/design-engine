@@ -4,7 +4,7 @@ Marketing, newsletter or transactional email. Rendering is fundamentally differe
 
 ## Intake carve-out
 
-From `_shared/direction/intake.md` use only: composition character, density, typography, imagery. Theme: Dark mode, below. Palette through `_shared/direction/palette.md`. Skip motion, device priority and control shapes: email clients don't support animation, viewport layout or arbitrary CSS control shapes. No motion file, no archetypes.
+From `direction/intake.md` use only: composition character, density, typography, imagery. Theme: Dark mode, below. Palette through `direction/palette.md`. Skip motion, device priority and control shapes: email clients don't support animation, viewport layout or arbitrary CSS control shapes. No motion file, no archetypes.
 
 ## Constraints
 

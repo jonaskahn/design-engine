@@ -9,7 +9,7 @@ Nothing is built on a guess. Every decision is one of two kinds.
 
 ## Options
 
-- Offer 2–4 concrete options built from the request and the detected app. Never from a fixed list. One named exception: palettes offer 3–5 (`_shared/direction/palette.md` → Build).
+- Offer 2–4 concrete options built from the request and the detected app. Never from a fixed list. One named exception: palettes offer 3–5 (`direction/palette.md` → Build).
 - Each option is one line naming what the user gets: screens, features or the visible direction.
 - An option that adds a capability the product lacks says so: "adds: usage meter, new feature".
 - Mark one **Recommended**, with a one-line reason tied to this app. Never "it depends". A yes/no question names its recommended answer too.
@@ -24,7 +24,7 @@ Every option set the skill proposes carries a recommendation: intent, scope, ref
 
 - Ask only what changes the result. Never run a fixed questionnaire.
 - Never ask what the request, an attachment, the codebase, the locked design or the profile already answers.
-- **Routing question:** one turn, at most four open decisions, most consequential first. Candidates: scope and top tasks, mode, targets, surface, posture, market, the look on a native target whose look is open (Look below), the web archetype shortlist when structure is open. Reserve a line for the Market line (`_shared/markets/index.md` → Choose) on every new design and every unsettled market.
+- **Routing question:** one turn, at most four open decisions, most consequential first. Candidates: scope and top tasks, mode, targets, surface, posture, market, the look on a native target whose look is open (Look below), the web archetype shortlist when structure is open. Reserve a line for the Market line (`markets/index.md` → Choose) on every new design and every unsettled market.
 - **Overflow** intent goes on extra lines in the direction pick (in mirror: the report question). With no pick (tune, continue), or when an answer is needed to build previews, use one short second turn for the overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.
@@ -48,7 +48,7 @@ One line in the routing question:
 
 - Mirror the user's language. Bilingual only when asked or clearly useful.
 - Concrete interface terms, not mood labels.
-- Option catalogs (`_shared/direction/intake.md`) are decision support, not a checklist. Options combine; skip the irrelevant ones.
+- Option catalogs (`direction/intake.md`) are decision support, not a checklist. Options combine; skip the irrelevant ones.
 - Text shown to the user (questions, confirmations, option lines) is in full sentences.
 
 ## Coherence check

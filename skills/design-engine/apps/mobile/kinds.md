@@ -17,8 +17,8 @@ The platform profile (`apps/mobile/ios.md`, `apps/mobile/android.md`) stays the 
 ## Messaging
 
 - **Ask:** One-to-one, groups, channels or all three? Which media (voice notes, photos, files, calls)? Is it end-to-end encrypted? Does it live alone or inside another product?
-- **Look up:** the platform pages on notifications, share sheets and keyboard handling; 3–5 messaging apps people use in the market (`_shared/markets/index.md` → What a market changes).
-- **Watch for:** sending, sent and failed states that don't rely on color (`UX-F2`) · reading position kept while new messages arrive (`_shared/motion.md` → Eye comfort) · drafts kept (`UX-H8`) · block and report within reach.
+- **Look up:** the platform pages on notifications, share sheets and keyboard handling; 3–5 messaging apps people use in the market (`markets/index.md` → What a market changes).
+- **Watch for:** sending, sent and failed states that don't rely on color (`UX-F2`) · reading position kept while new messages arrive (`craft/motion.md` → Eye comfort) · drafts kept (`UX-H8`) · block and report within reach.
 - **Borrow:** the community-social variant; ai-chat for the conversation view.
 
 ## Shopping
@@ -40,7 +40,7 @@ The platform profile (`apps/mobile/ios.md`, `apps/mobile/android.md`) stays the 
 - **Ask:** Which accounts, cards or currencies? Which actions need a second check (sending, changing limits, adding a payee)? Who regulates it in the market?
 - **Look up:** the platform pages on biometrics, secure text fields and screen capture; the market's payment and banking rules; 3–5 apps from the same kind of provider.
 - **Watch for:** amounts and recipients shown in full before sending (`UX-H7`) · sessions that time out with warning · balances hidden on request in public · color meanings for gains and losses in the market.
-- **Borrow:** web application Required context, with `_shared/craft/forms.md`.
+- **Borrow:** web application Required context, with `craft/forms.md`.
 
 ## Health and fitness
 
@@ -53,7 +53,7 @@ The platform profile (`apps/mobile/ios.md`, `apps/mobile/android.md`) stays the 
 
 - **Ask:** Which media, and how long is a typical session? Downloads and offline? Background audio, casting, car?
 - **Look up:** the platform pages on media controls, lock screen, background audio and picture in picture; 3–5 players in the same medium.
-- **Watch for:** controls on the lock screen and with assistive tech · captions and transcripts · position kept across devices · autoplay rules (`_shared/motion.md` → Eye comfort).
+- **Watch for:** controls on the lock screen and with assistive tech · captions and transcripts · position kept across devices · autoplay rules (`craft/motion.md` → Eye comfort).
 - **Borrow:** web content for detail pages.
 
 ## Camera and photo
@@ -74,7 +74,7 @@ The platform profile (`apps/mobile/ios.md`, `apps/mobile/android.md`) stays the 
 
 - **Ask:** Articles, feeds, newsletters, long reads? Paywall or ads? Saved for later and offline?
 - **Look up:** the platform text size and reader guidance; 3–5 readers in the same market and language.
-- **Watch for:** text scaling (`core/rules.md` → Floors) · reading position kept · the script's reading values (`_shared/markets/index.md`) · ads that never look like content.
+- **Watch for:** text scaling (`core/rules.md` → Floors) · reading position kept · the script's reading values (`markets/index.md`) · ads that never look like content.
 - **Borrow:** web content.
 
 ## Learning

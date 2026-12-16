@@ -68,7 +68,7 @@ Inherit `NavigationStack` push and swipe-back, sheets with detents, tab bar mini
 
 SF Symbols 27 (27.3 beta as of 2026-12-14). Check the current version at https://developer.apple.com/sf-symbols/ before naming it. Follow the text weight and style (`.font`, `.imageScale`). Rendering modes: monochrome, hierarchical, palette, multicolor, optional gradient; Variable Color and Variable Draw for levels. Selected: the `.fill` variant. Motion: `symbolEffect` (bounce on tap, replace for a state change, draw on and off for appear). Mirroring: follow the localized symbol variants. Custom glyphs from the SF Symbols custom symbol template.
 
-License: Apple Design Resources License §2A allows mockups of UIs for software that runs only on Apple OSes; §2B forbids website content and embedding in software. The HIG bans symbols in app icons, logos or any trademarked use. So SF Symbols appear only in local, design-only mockups of Apple-platform apps, never on a public web page, in a web build, or on Android or Windows. Anywhere else a design-only preview of an iOS screen follows `_shared/icons.md` → Previews with the stand-in named in `design/ios.md` → Icons and fonts in previews, labelled as a stand-in, never Material Symbols drawn as if they were the iOS set. The SF Symbols app's own license was not read: treat its terms as `[knowledge]`.
+License: Apple Design Resources License §2A allows mockups of UIs for software that runs only on Apple OSes; §2B forbids website content and embedding in software. The HIG bans symbols in app icons, logos or any trademarked use. So SF Symbols appear only in local, design-only mockups of Apple-platform apps, never on a public web page, in a web build, or on Android or Windows. Anywhere else a design-only preview of an iOS screen follows `craft/icons.md` → Previews with the stand-in named in `design/ios.md` → Icons and fonts in previews, labelled as a stand-in, never Material Symbols drawn as if they were the iOS set. The SF Symbols app's own license was not read: treat its terms as `[knowledge]`.
 
 ## App icons
 
@@ -79,7 +79,7 @@ Layered icon from Icon Composer, rendered in Default, Dark, Clear and Tinted. Fo
 - **SwiftUI:** `glassEffect(_:in:)` (default `.regular` in a capsule; `.clear`, `.identity`, `.tint()`, `.interactive()`), `GlassEffectContainer(spacing:)` (glass can't sample glass: group neighbors), `glassEffectID`, `.tabBarMinimizeBehavior(.onScrollDown)`, `.toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)`, `.tabViewBottomAccessory`.
 - **UIKit:** `UIGlassEffect` / `UIGlassContainerEffect` in `UIVisualEffectView`, `cornerConfiguration`, `tabBarMinimizeBehavior`, `UINavigationItem.navigationBarMinimization`, `bottomAccessory`.
 - **React Native / .NET MAUI:** native system bars get glass automatically; custom JS or XAML chrome doesn't.
-- **Flutter / Compose Multiplatform / web:** imitation only (`_shared/multi-target.md`).
+- **Flutter / Compose Multiplatform / web:** imitation only (`platforms/multi-target.md`).
 
 ## Verification tools
 

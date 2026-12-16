@@ -9,7 +9,7 @@ Web targets only for now. A native target uses its platform's own gallery (`desi
 | moment | sheet |
 |---|---|
 | direction pick, pilot | none: the look is not locked yet. Sample pages and the pilot do this job |
-| pilot confirmed (`sketch`, `reshape` with a new direction) | built with the library, in the same response (`_shared/library/library.md` → Write) |
+| pilot confirmed (`sketch`, `reshape` with a new direction) | built with the library, in the same response (`library/library.md` → Write) |
 | first write into a code-only design (backfill) | built from the locked inventory only when the user asks, or when the run builds more than one new component |
 | `tune` on a library that has a sheet | the sections the change touches are updated; `tune · color`, `tune · density`, `tune · icons` and token changes re-render the whole sheet (Keep in step) |
 | `continue`, build | each new component gets its section when it is built |
@@ -145,11 +145,11 @@ States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked`
 - **Overlays.** One static open copy inside the page flow, labelled, plus a trigger that opens the real one (`<dialog>`, `popover`, the toast).
 - **Markup contract** (read by `scripts/sheet-check.mjs` and the probe): each component is `<section data-component="<id>">`; each instance carries `data-state="<state>"`; each left-out entry is `<li data-left-out="<id>">reason</li>`; a component added beyond the catalog uses its library file name as `id`.
 - **Same rules as a screen.** Semantic elements, accessible names, visible focus, `UX-F1` targets, content visible at rest, both themes. The sheet is checked like a screen (Checks) with two exceptions: the stack threshold and the screen tests (five-second, swap, silhouette, trunk) don't apply, because it is not a screen.
-- **Copy.** Short labels from the product ("Dump hops", "Tank FV-3"), the market's formats. `[draft copy]` rules of `_shared/craft/copy.md` apply.
+- **Copy.** Short labels from the product ("Dump hops", "Tank FV-3"), the market's formats. `[draft copy]` rules of `craft/copy.md` apply.
 
 ## Keep in step
 
-The sheet is a library file and follows `_shared/library/library.md` → Sync rules.
+The sheet is a library file and follows `library/library.md` → Sync rules.
 
 - DESIGN.md tokens or `settings` change: regenerate the token block, re-render, run Checks.
 - A component file changes (new variant, new state): update its section in the same run.
@@ -163,8 +163,8 @@ Run on the sheet after it is built or changed, before it is shown:
 
 1. `scripts/sheet-check.mjs` (above).
 2. `scripts/slop-scan.mjs` on the sheet: Floor and Hard 0. Its stack count and `multiple-primary` are ignored (the sheet shows every variant and state at once). A Hard finding on the sheet is a finding on the design: fix it in the product stylesheet, not only on the sheet.
-3. The probe (`_shared/quality/verify.md` → Probe) with the sheet's spec (`templates/component-sheet.md` → Probe spec): every theme, at phone and desktop small, plus the overlay open states. The sheet is the cheapest full run: `consistency` sees every button, field and chip on one page, `contrast` sees every state in every theme.
-4. The gate's look tests that apply to parts (`_shared/quality/gate.md` → Look: 1, 2, 8, 10, 12, 14).
+3. The probe (`quality/verify.md` → Probe) with the sheet's spec (`templates/component-sheet.md` → Probe spec): every theme, at phone and desktop small, plus the overlay open states. The sheet is the cheapest full run: `consistency` sees every button, field and chip on one page, `contrast` sees every state in every theme.
+4. The gate's look tests that apply to parts (`quality/gate.md` → Look: 1, 2, 8, 10, 12, 14).
 5. Nothing rendered: the sheet's report opens with **Not checked on screen**, like a screen's.
 
 Score line, beside the pilot's: `Sheet: <n> components · <n> left out · sync ✓ · scan ✓ · probe ✓`.

@@ -18,7 +18,7 @@ Web has no default look: a web product's look is always an intent decision (`cor
 
 `settings.look` in DESIGN.md decides (`templates/design-md.md`):
 
-- `native`: these files are the look. The brand layer on top is the one `_shared/multi-target.md` → Brand layer defines; everything in its platform layer comes from these files.
+- `native`: these files are the look. The brand layer on top is the one `platforms/multi-target.md` → Brand layer defines; everything in its platform layer comes from these files.
 - `reference: <name or link>`: the user pointed to a look. Read it (`modes/mirror.md` → Extract) and record it as the brand layer. These files still give the platform's structure, targets and system parts, which the reference never overrides unless the user says so.
 - `custom`: the user described a look. Same as reference: their words are the brand layer.
 
@@ -42,7 +42,7 @@ Each file names the platform's icon set and system font, their license, and a st
 
 - A system font loads only by name in a font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`, `"Adwaita Sans"`, `"Noto Sans"`). Never embed or host a font whose license forbids it.
 - An icon set's license decides where it may appear. Local design-only mockups can use more than a public web page can. When unsure, use the named stand-in and label it.
-- One icon set per target (`_shared/icons.md`).
+- One icon set per target (`craft/icons.md`).
 
 ## Keeping these files true
 

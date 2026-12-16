@@ -15,7 +15,7 @@ Collect only what is missing:
 
 Never invent: prices, stock levels, shipping times, return windows, review counts, ratings, or payment methods.
 
-The top three tasks go on the brief's Tasks line (`_shared/direction/brief.md` → Line sources). Pricing, stock, and urgency are where false persuasion hides: totals shown before the last step, stock and deadlines only from real data, consent never pre-checked (`UX-F3`), and cancellation as easy as sign-up (`UX-H9`). Checkout forms follow `_shared/craft/forms.md`.
+The top three tasks go on the brief's Tasks line (`direction/brief.md` → Line sources). Pricing, stock, and urgency are where false persuasion hides: totals shown before the last step, stock and deadlines only from real data, consent never pre-checked (`UX-F3`), and cancellation as easy as sign-up (`UX-H9`). Checkout forms follow `craft/forms.md`.
 
 ## Decisions
 

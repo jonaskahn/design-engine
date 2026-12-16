@@ -1,6 +1,6 @@
 # Library files
 
-Skeletons for the files in `docs/designs/` (`_shared/library/library.md`). Every file opens with a small YAML header, so a later run reads status and source without parsing prose.
+Skeletons for the files in `docs/designs/` (`library/library.md`). Every file opens with a small YAML header, so a later run reads status and source without parsing prose.
 
 Rules for every file:
 - Token values are referenced, never written out: `{colors.primary}`, `{typography.body}`, `{rounded.md}`, or a component key such as `button-primary-hover`. Motion tokens are referenced by their names in DESIGN.md's `## Motion` table. The one exception is the color role table, which may show hex values beside each token reference so contrast can be checked; DESIGN.md stays the source, and a mismatch is a sync error.
@@ -111,7 +111,7 @@ Only templates two or more screens share. A one-off stays in its screen's Struct
 
 Write each one only when its detail runs past ~10 lines; otherwise it stays in DESIGN.md prose (`Details: inline`). Shape: header, a one-line principle, then a table of token → where it applies. Iconography names the icon set, its license, sizes, stroke or fill style, and the imagery rules.
 
-Follows `_shared/icons.md`:
+Follows `craft/icons.md`:
 
 ```markdown
 ---
@@ -163,7 +163,7 @@ Tokens: the `## Motion` table in DESIGN.md (durations, easings, springs, or plat
 <the one product-specific moment and the source of its movement in the subject's world, or "none">
 
 ## Reduced motion
-<the replacements this product uses (`_shared/motion.md` → Eye comfort)>
+<the replacements this product uses (`craft/motion.md` → Eye comfort)>
 ```
 
 Each screen's own Motion Map table lives in its screen file, not here.

@@ -190,7 +190,7 @@ The macOS table is Qt's size-hint table, not macOS 26 sizes: AppKit draws at run
 ## Icons and fonts in previews
 - Qt has no icon set. `QIcon::ThemeIcon` (6.7) resolves to Segoe Fluent Icons (Windows 11), Segoe MDL2 Assets (Windows 10), SF Symbols (Apple), Material Icons (Android, when the font is present) or the freedesktop theme (Linux). ✓
 - Segoe Fluent Icons: design and development use only, may not ship to another platform. Stand-in for Windows-targeted previews: Fluent UI System Icons (MIT). ✓
-- SF Symbols and Material Symbols: terms as in `_shared/icons.md` (not re-checked here).
+- SF Symbols and Material Symbols: terms as in `craft/icons.md` (not re-checked here).
 - Qt's style PNGs are LGPL/GPL/commercial: redraw controls, don't copy the images. ✓
 - Font stack: Windows `"Segoe UI Variable", "Segoe UI"`; Material `Roboto, "Noto Sans"`; macOS `-apple-system`; Linux the OS file's stack.
 

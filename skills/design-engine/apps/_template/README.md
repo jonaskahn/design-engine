@@ -17,9 +17,9 @@ A type with one platform may fold the OS file and its tells into `app.md`, tells
 
 1. Add a row to `core/router.md` → App type and targets, with its signals and guards.
 2. Add its load list in `core/router.md` → Load lists, when it differs from `sketch`. A `kinds.md` adds a row to `core/router.md` → Kind.
-3. Add its starting range to `_shared/direction/creativity.md` → Start from the surface.
-4. Add its platform system to `_shared/references/index.md`, when it has one.
-5. Add its framework column to `_shared/multi-target.md` → Frameworks, when frameworks imitate it.
+3. Add its starting range to `direction/creativity.md` → Start from the surface.
+4. Add its platform system to `references/index.md`, when it has one.
+5. Add its framework column to `platforms/multi-target.md` → Frameworks, when frameworks imitate it.
 6. Add scanner rules only with eval fixtures and expected counts (`evals/README.md`).
 
 ## Placeholders

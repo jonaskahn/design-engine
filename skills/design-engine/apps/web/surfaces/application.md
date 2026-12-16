@@ -15,7 +15,7 @@ Collect only what is missing:
 
 If a codebase is available, inspect its existing navigation, components, tokens, and interaction patterns before proposing replacements.
 
-The top three tasks and the posture go on the brief's Tasks and Posture lines (`_shared/direction/brief.md` → Line sources). Application UI usually leans sovereign: compact density allowed (`UX-S11`, regular stays the default), keyboard paths, and frequent actions never behind a disclosure.
+The top three tasks and the posture go on the brief's Tasks and Posture lines (`direction/brief.md` → Line sources). Application UI usually leans sovereign: compact density allowed (`UX-S11`, regular stays the default), keyboard paths, and frequent actions never behind a disclosure.
 
 ## Decisions
 
@@ -126,13 +126,13 @@ Prioritize efficient completion over decorative presentation.
 
 ### 7. Inbox / queue
 - **Use when:** work arrives and has to be cleared: approvals, moderation, support.
-- **Structure:** a prioritized queue with clear states, one-key actions (approve, reject, snooze), undo toast, a zero-state that says what is done and offers the next action, in a quiet tone (`_shared/craft/copy.md`).
+- **Structure:** a prioritized queue with clear states, one-key actions (approve, reject, snooze), undo toast, a zero-state that says what is done and offers the next action, in a quiet tone (`craft/copy.md`).
 - **Seen at:** Superhuman, Front, GitHub pull request review queues.
 - **Slop guard:** a decorative empty-state illustration standing in for a real next action.
 
 ### 8. Settings as a document
 - **Use when:** many settings across areas.
-- **Structure:** a left index plus one long scrolling page of grouped settings with anchored headings and search; a single toggle applies at once with a visible saved state, while grouped fields share one Save bar that stays in view and protects unsaved changes (`_shared/craft/forms.md`).
+- **Structure:** a left index plus one long scrolling page of grouped settings with anchored headings and search; a single toggle applies at once with a visible saved state, while grouped fields share one Save bar that stays in view and protects unsaved changes (`craft/forms.md`).
 - **Seen at:** GitHub settings, macOS System Settings (web analogue), Vercel project settings.
 - **Slop guard:** every setting in its own bordered card.
 

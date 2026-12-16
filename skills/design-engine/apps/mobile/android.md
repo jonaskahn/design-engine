@@ -83,7 +83,7 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 
 ## Icons
 
-Material Symbols, variable axes fill, weight, grade, optical size (ranges and license: `design/android.md`). No separate Filled font. One style (outlined, rounded or sharp) for the whole product. 24 dp by default. Selected: `FILL 1`, with the selection indicator. Mirroring: follow the RTL flag. Android screens use Material Symbols even when the iOS target in the same project uses SF Symbols (`_shared/icons.md` → Per target).
+Material Symbols, variable axes fill, weight, grade, optical size (ranges and license: `design/android.md`). No separate Filled font. One style (outlined, rounded or sharp) for the whole product. 24 dp by default. Selected: `FILL 1`, with the selection indicator. Mirroring: follow the RTL flag. Android screens use Material Symbols even when the iOS target in the same project uses SF Symbols (`craft/icons.md` → Per target).
 
 ## Implementation
 

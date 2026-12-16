@@ -30,8 +30,8 @@ Rules:
 - **Each OS draws only its own system parts.** iOS: status bar, Dynamic Island, home indicator. Android: status bar, cutout, gesture handle or three-button bar, taskbar on large screens when it shows. Never copy one OS's part to the other: no iPad home indicator on an Android tablet, no Dynamic Island on a Pixel.
 - **Content respects the insets.** Top bars start at the safe-area top, not at the status bar's bottom when the two differ. Bottom bars and floating controls sit above the home indicator or gesture handle. Imagery may run under the bars (edge-to-edge), text and controls may not.
 - **Screen corners** follow the device's display radius. The bezel adds its own width outside the screen. Content corners inside the screen nest concentrically (`design/ios.md` → Foundations).
-- **System glyphs** in the status bar follow the OS's set (`_shared/icons.md` → Previews). Time `9:41` on iOS.
-- **Mark the frame:** the element that holds a device's screen carries `data-platform="ios|android"` and `data-device="<name>"`, so `measure.mjs` and the scanner judge what is inside it by that platform's numbers (`_shared/quality/verify.md` → Rendered comfort).
+- **System glyphs** in the status bar follow the OS's set (`craft/icons.md` → Previews). Time `9:41` on iOS.
+- **Mark the frame:** the element that holds a device's screen carries `data-platform="ios|android"` and `data-device="<name>"`, so `measure.mjs` and the scanner judge what is inside it by that platform's numbers (`quality/verify.md` → Rendered comfort).
 - **Bezel art:** prefer the official bezel when it is on disk; it shows only device chrome, never the app. Using Apple's product bezels in marketing follows Apple's marketing guidelines: check before a preview leaves the project. Without art, draw a plain neutral frame, no fake reflections.
 
 ## Known rows
@@ -47,5 +47,5 @@ Display corner radius, Dynamic Island size and punch-hole position are rarely pu
 
 ## Checks
 
-- Visual pass (`_shared/quality/verify.md` → Visual → Preview frames): fields match the device row, each OS shows only its own parts, nothing interactive sits under a cutout or the home indicator.
+- Visual pass (`quality/verify.md` → Visual → Preview frames): fields match the device row, each OS shows only its own parts, nothing interactive sits under a cutout or the home indicator.
 - A frame drawn from memory, or one OS's system part on the other, is a mobile tell (`apps/mobile/tells.md`).

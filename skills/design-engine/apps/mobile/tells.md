@@ -1,6 +1,6 @@
 # Mobile tells
 
-Added to the generic catalog (`_shared/craft/anti-slop.md`). Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard (generic catalog).
+Added to the generic catalog (`craft/anti-slop.md`). Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard (generic catalog).
 
 - hand-painted glass where system bars would supply the real material
 - hard-coded colors that ignore the system accent, dynamic color or the user's color scheme

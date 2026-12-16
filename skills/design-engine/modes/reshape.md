@@ -21,7 +21,7 @@ Carry forward explicit answers. Ask only for what is missing:
 - **Depth**: light refine · clear redesign · strong reset · near-complete rebuild. **Recommended:** the depth that fixes the stated reason.
 - **Primary improvement**: from the request, else one line of concrete alternatives from the inspection.
 
-Icons: "keep" locks placements and infers the level from them. "Upgrade" offers the posture's Recommended level (`_shared/icons.md` → Density). "None" sets `icons: none`. An unrecorded Lucide import: offer "keep Lucide (record it)" or "switch to <bundle set>" inside the icon choice. Never drop it silently. Native requirements and status cues stay at every level.
+Icons: "keep" locks placements and infers the level from them. "Upgrade" offers the posture's Recommended level (`craft/icons.md` → Density). "None" sets `icons: none`. An unrecorded Lucide import: offer "keep Lucide (record it)" or "switch to <bundle set>" inside the icon choice. Never drop it silently. Native requirements and status cues stay at every level.
 
 ## Reopen only what the answer permits
 
@@ -35,6 +35,6 @@ Icons: "keep" locks placements and infers the level from them. "Upgrade" offers 
 
 ## Pilot and library
 
-Pilot the key screen against the preserve list and the primary improvement (`_shared/library/library.md` → Pilot). Alignment review checks what the user asked to keep.
+Pilot the key screen against the preserve list and the primary improvement (`library/library.md` → Pilot). Alignment review checks what the user asked to keep.
 
 On confirmation: update DESIGN.md, the affected foundations, slots and screen files. Mark user overrides `# overridden by user instruction`. Screens waiting for the new direction keep their files, but their index status resets to `planned` for `continue`.

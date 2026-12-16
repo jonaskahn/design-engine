@@ -19,7 +19,7 @@ Posture leans transient: the primary task one step from launch, every gesture wi
 
 ## Decisions
 
-**Default:** every part looks native on its platform unless the user says otherwise (`_shared/multi-target.md` → Native by default).
+**Default:** every part looks native on its platform unless the user says otherwise (`platforms/multi-target.md` → Native by default).
 
 **Platform approach:** native on each platform (**Recommended**: Liquid Glass on iOS, M3 Expressive on Android) · shared product layout, native chrome and controls per platform · one custom brand experience (state the cost: loses automatic glass, slider, dynamic color, OS design updates).
 

@@ -8,7 +8,7 @@ metadata:
 
 # Design Engine
 
-Product intent in, interface direction out: specific to this product, correct for its platform, free of AI defaults, usable at a glance. Conventional skeleton, specific skin (`_shared/craft/ux-rules.md → Layers`).
+Product intent in, interface direction out: specific to this product, correct for its platform, free of AI defaults, usable at a glance. Conventional skeleton, specific skin (`craft/ux-rules.md → Layers`).
 
 Every run starts with the four kernel files, listed in reading order. Running order: `core/detect.md` → Look runs first, then the router.
 

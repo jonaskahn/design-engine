@@ -17,7 +17,7 @@ No instruction lowers a floor. A request that would break one gets the closest c
 - contrast meets the target (WCAG 2.2 AA by default) in every shipped theme;
 - color is never the only carrier of state or meaning (`UX-F2`);
 - visible focus and keyboard access on interactive controls; an accessible name on every control, icon-only ones included (`UX-F4`);
-- the platform's settings honored: text scaling and Dynamic Type, reduced motion (replaced by a calmer equivalent, `_shared/motion.md`), reduced transparency, increased or high contrast;
+- the platform's settings honored: text scaling and Dynamic Type, reduced motion (replaced by a calmer equivalent, `craft/motion.md`), reduced transparency, increased or high contrast;
 - target size: 24 CSS px on the web, touch size on a coarse pointer; 44 pt Apple, 48 dp Android, platform control sizes on desktop (`UX-F1`);
 - a market's legal floor applies when it sits above WCAG 2.2 AA;
 - no flashing above three per second, no scroll-jacking, nothing moving inside text being read.
@@ -27,7 +27,7 @@ No instruction lowers a floor. A request that would break one gets the closest c
 One ladder, highest first:
 
 1. Floors. Nothing lifts them.
-2. Hard rules: the Hard tells (`_shared/craft/anti-slop.md`) and the `UX-H*` rules. Only an explicit user instruction that names the pattern for this project lifts one. A ledger entry, a reference or a reason in the brief never does.
+2. Hard rules: the Hard tells (`craft/anti-slop.md`) and the `UX-H*` rules. Only an explicit user instruction that names the pattern for this project lifts one. A ledger entry, a reference or a reason in the brief never does.
 3. Explicit user instruction.
 4. Locked design.
 5. Platform profile.
@@ -50,7 +50,7 @@ One ladder, highest first:
 | Stack | each fine alone | fails at 3 distinct unrecorded soft tells in one viewport (4 on Bold). The only place this threshold lives; the scanner approximates a viewport by a file |
 | ◐ Calibrating | reported, never counted | promoted only in a release note, after the evals agree |
 
-Rule IDs: `UX-F*` floor, `UX-H*` hard, `UX-S*` soft (`_shared/craft/ux-rules.md`). Other files cite the ID. They never repeat the rule.
+Rule IDs: `UX-F*` floor, `UX-H*` hard, `UX-S*` soft (`craft/ux-rules.md`). Other files cite the ID. They never repeat the rule.
 
 ## Defaults on every result
 
@@ -58,12 +58,12 @@ Craft defaults, not questions. Override with a stated cost.
 
 - Responsive or adaptive layout for the platform and device priority. Web: designed and checked at every width of the device set (`apps/web/responsive.md`).
 - Semantic structure, readable hierarchy, native controls before custom ones.
-- Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. The default look of each platform, with its sizes and sources, is `design/<platform>.md`; `settings.look` decides whether it applies (`core/questions.md` → Look). A preview of a native screen follows the same rule (`_shared/multi-target.md` → Native by default, `apps/mobile/devices.md`).
+- Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. The default look of each platform, with its sizes and sources, is `design/<platform>.md`; `settings.look` decides whether it applies (`core/questions.md` → Look). A preview of a native screen follows the same rule (`platforms/multi-target.md` → Native by default, `apps/mobile/devices.md`).
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
-- Native-first motion fitted to the screen (`_shared/motion.md`).
-- Space, text and contrast fitted to the density level, checked by the scanner after the build and by the probe on the rendered screen (`_shared/craft/comfort.md`, Screen is the truth below).
-- One icon set per target. Placements come from the project level and component slots (`_shared/icons.md`).
+- Native-first motion fitted to the screen (`craft/motion.md`).
+- Space, text and contrast fitted to the density level, checked by the scanner after the build and by the probe on the rendered screen (`craft/comfort.md`, Screen is the truth below).
+- One icon set per target. Placements come from the project level and component slots (`craft/icons.md`).
 - Structural row dividers allowed unless `borders: strict`.
 
 ## Screen is the truth
@@ -71,7 +71,7 @@ Craft defaults, not questions. Override with a stated cost.
 A design choice is done when the rendered screen shows it, not when the source says it.
 
 - **Measurable.** Every choice becomes a number someone can check on screen: from `design/<platform>.md` (its `json metrics` block), DESIGN.md, the scanner tables, or the user's own words. "Comfortable padding" becomes "≥ the `COMFORT` floor on every side, left and right even".
-- **Read the computed result.** The probe (`scripts/probe/`) renders the screen and checks inset and balance, fit, target, contrast, consistency, floating items and the cascade, in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`_shared/quality/verify.md` → Probe). The scanner stays the fast check before it.
+- **Read the computed result.** The probe (`scripts/probe/`) renders the screen and checks inset and balance, fit, target, contrast, consistency, floating items and the cascade, in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`quality/verify.md` → Probe). The scanner stays the fast check before it.
 - **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. A reset or global rule that wins over a component rule and leaves a box with a background or border under its padding floor is Hard (scanner `cascade-floor`, probe `cascade`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
 - **Fix the source, not the symptom.** Before adding a rule, find the layer that set the wrong value: resets, globals, inline styles, then the component. Override budget: `!important`, a longer selector added only to win, or several overrides for one problem mean the base layer is wrong. Fix it there. Every override that stays gets a one-line reason beside it.
 - **Honest report.** Nothing rendered (no browser, no simulator, no preview that loads): the report opens with **Not checked on screen**, says why, and lists the checks that did not run. It never says "passes" or "done" for what was not seen.
@@ -79,7 +79,7 @@ A design choice is done when the rendered screen shows it, not when the source s
 ## Privacy and accuracy
 
 - External design or generation services are third parties. No secrets, private URLs, internal metrics, customer lists, unpublished roadmap, personal contacts or proprietary data in their prompts without explicit approval.
-- Generalize confidential context. Missing assets, screenshots, metrics, testimonials, prices and names become labeled placeholders. Missing copy may be drafted and marked `[draft copy]`, never with an invented fact (`_shared/craft/copy.md`).
+- Generalize confidential context. Missing assets, screenshots, metrics, testimonials, prices and names become labeled placeholders. Missing copy may be drafted and marked `[draft copy]`, never with an invented fact (`craft/copy.md`).
 - References and mirrored pages are inspiration. Borrow principles, scales and patterns, never logos, trademarks, product imagery, copy or unlicensed typefaces.
 - Keep visual exploration separate from production-ready implementation.
 
@@ -87,7 +87,7 @@ A design choice is done when the rendered screen shows it, not when the source s
 
 Tag every decision: `[user]`, `[locked: <source>]`, `[platform]`, `[reference: <name>]`, `[brief]`, `[default]`. `[default]` is for craft only, never for an intent decision.
 
-Open intent carries a provisional tag until the user answers: `[detected: <basis>]` (read from signals, `core/detect.md` → Market signals) · `[suggested]` (applied for now in an unattended run, listed as open in Build Notes) · `[assumed]` (review only, `modes/review.md`) · `[pending icon level]` (`_shared/icons.md` → Plan). None of them is a decision.
+Open intent carries a provisional tag until the user answers: `[detected: <basis>]` (read from signals, `core/detect.md` → Market signals) · `[suggested]` (applied for now in an unattended run, listed as open in Build Notes) · `[assumed]` (review only, `modes/review.md`) · `[pending icon level]` (`craft/icons.md` → Plan). None of them is a decision.
 
 Facts carry a source, not a decision tag: a platform fact checked this run cites its source in Build Notes; one that could not be checked is tagged `[knowledge]` (Research → Missing facts). `[knowledge]` is never shown as verified.
 
@@ -96,11 +96,11 @@ Facts carry a source, not a decision tag: a platform fact checked this run cites
 A scheduled run, or no answer coming:
 
 - Nothing is built on open intent. Run detection, prepare the options and previews for every open decision, deliver them in one response as questions, then stop.
-- Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`_shared/library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
+- Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
 - Work with every decision settled continues. Build Notes list the craft defaults applied.
-- An unconfirmed icon level alone does not block (`_shared/icons.md` → Plan).
+- An unconfirmed icon level alone does not block (`craft/icons.md` → Plan).
 - An open look on a native target does not block: native applies as `[suggested]` and Build Notes list the look as open (`core/questions.md` → Look). A web look stays open intent.
-- The market never blocks: the suggestion applies as `[suggested]` and Build Notes list it as open (`_shared/markets/index.md` → Choose).
+- The market never blocks: the suggestion applies as `[suggested]` and Build Notes list it as open (`markets/index.md` → Choose).
 
 ## Research
 

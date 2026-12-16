@@ -14,7 +14,7 @@ Collect only what is missing:
 
 Never invent: claims, outcomes, customers, testimonials, prices, guarantees, or integrations.
 
-The top three visitor tasks go on the brief's Tasks line (`_shared/direction/brief.md` → Line sources). Pricing pages show the real total and terms up front; no fake countdowns or invented demand (`UX-F3`).
+The top three visitor tasks go on the brief's Tasks line (`direction/brief.md` → Line sources). Pricing pages show the real total and terms up front; no fake countdowns or invented demand (`UX-F3`).
 
 ## Decisions
 

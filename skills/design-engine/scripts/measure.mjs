@@ -2,7 +2,7 @@
 // design-engine · measure
 // Collects the rendered values the comfort rules need (computed padding, font size, line height,
 // text and background colors, group gaps) from a running page and writes measures.json for
-// `slop-scan.mjs --measures measures.json` (_shared/craft/comfort.md, _shared/quality/verify.md → Rendered comfort).
+// `slop-scan.mjs --measures measures.json` (craft/comfort.md, quality/verify.md → Rendered comfort).
 //
 // Usage: node measure.mjs <url|file.html> [out.json] [--width 1280] [--viewports [320,360,...]] [--regions] [--widths 320,768,1280] [--scope <css selector>]
 //   --width    the viewport width for the comfort, target and overflow measures (a preview of a native screen:
@@ -17,7 +17,7 @@
 //     line     characters per line of running text (◐ long-line on large screens);
 //     overflow text wider than its box, as above, tagged with the width.
 //   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
-//              [data-region]) at each width, for `slop-scan.mjs --baseline` (_shared/quality/verify.md → Layout drift).
+//              [data-region]) at each width, for `slop-scan.mjs --baseline` (quality/verify.md → Layout drift).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
 // Needs Playwright (the web check in verify.md already uses it). The scanner itself needs nothing.
 import { chromium } from 'playwright';

@@ -41,7 +41,7 @@ Guards:
 - A browser dashboard is web (application surface). Not desktop.
 - Electron or Tauri: desktop for window and chrome, web for content. Both profiles.
 - Language and framework never change the type. They pick only the API section, except Qt, which adds its framework profile (style per target). Flutter, React Native, Compose Multiplatform, MAUI: the type follows the targets shipped.
-- Several types, or several OS targets in one type: multi-target. Add `_shared/multi-target.md`. One DESIGN.md for all targets.
+- Several types, or several OS targets in one type: multi-target. Add `platforms/multi-target.md`. One DESIGN.md for all targets.
 
 ### Surface (web only, exactly one)
 
@@ -63,11 +63,11 @@ Guards:
 
 | variant | hosts | file |
 |---|---|---|
-| event or conference page | marketing | `_shared/variants/event-page.md` |
-| nonprofit or donation page | marketing | `_shared/variants/nonprofit-donation.md` |
-| booking or reservation flow | marketing, application, mobile | `_shared/variants/booking.md` |
-| SaaS onboarding and empty states | application, marketing, mobile, desktop | `_shared/variants/saas-onboarding.md` |
-| community, social, forum | application, mobile | `_shared/variants/community-social.md` |
+| event or conference page | marketing | `variants/event-page.md` |
+| nonprofit or donation page | marketing | `variants/nonprofit-donation.md` |
+| booking or reservation flow | marketing, application, mobile | `variants/booking.md` |
+| SaaS onboarding and empty states | application, marketing, mobile, desktop | `variants/saas-onboarding.md` |
+| community, social, forum | application, mobile | `variants/community-social.md` |
 
 ### Kind (0 or 1, all types)
 
@@ -100,15 +100,15 @@ The kernel is always loaded. "Profile" means the profile files of every target (
 
 | route | files |
 |---|---|
-| `sketch` | `modes/sketch.md` · profile · surface · variant · kind heading · `apps/<type>/tells.md` · `_shared/direction/*` · `_shared/markets/index.md` (+ one note) · `_shared/references/index.md` (+ picked brands) · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/motion.md` · `_shared/icons.md` · `_shared/library/library.md` · `_shared/library/user-store.md` at confirmation · `templates/*` when writing · web: `apps/web/component-sheet.md` at confirmation · `_shared/quality/*` · `_shared/handoff.md` · `apps/web/archetypes.md` when web structure is open |
-| `sketch` · email | as `sketch`, without `_shared/motion.md`, archetypes and `tells.md` (email tells live in its `app.md`; same for every route below) |
-| `tune` | `modes/tune.md` · profile · the surface or `app.md`, Required states only · the scope file only (`_shared/direction/palette.md`, `_shared/motion.md`, `_shared/craft/comfort.md`, `_shared/icons.md` or `_shared/markets/index.md` + one note) · `_shared/library/library.md` · when building: `_shared/craft/components.md`, `_shared/craft/anti-slop.md`, `_shared/craft/ux-rules.md`, `apps/<type>/tells.md`, `_shared/quality/verify.md`, `_shared/quality/gate.md`, `_shared/quality/review-agents.md` · `_shared/handoff.md` · web library with a component sheet: `apps/web/component-sheet.md` → Keep in step |
-| `mirror` | `modes/mirror.md` · `_shared/references/index.md` · `_shared/direction/palette.md` · `_shared/motion.md` → Motion Map · `_shared/quality/gate.md` (report only) · `_shared/library/user-store.md` when saving the reference, then the next mode's list |
+| `sketch` | `modes/sketch.md` · profile · surface · variant · kind heading · `apps/<type>/tells.md` · `direction/*` · `markets/index.md` (+ one note) · `references/index.md` (+ picked brands) · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/motion.md` · `craft/icons.md` · `library/library.md` · `library/user-store.md` at confirmation · `templates/*` when writing · web: `apps/web/component-sheet.md` at confirmation · `quality/*` · `library/handoff.md` · `apps/web/archetypes.md` when web structure is open |
+| `sketch` · email | as `sketch`, without `craft/motion.md`, archetypes and `tells.md` (email tells live in its `app.md`; same for every route below) |
+| `tune` | `modes/tune.md` · profile · the surface or `app.md`, Required states only · the scope file only (`direction/palette.md`, `craft/motion.md`, `craft/comfort.md`, `craft/icons.md` or `markets/index.md` + one note) · `library/library.md` · when building: `craft/components.md`, `craft/anti-slop.md`, `craft/ux-rules.md`, `apps/<type>/tells.md`, `quality/verify.md`, `quality/gate.md`, `quality/review/page.md` · `library/handoff.md` · web library with a component sheet: `apps/web/component-sheet.md` → Keep in step |
+| `mirror` | `modes/mirror.md` · `references/index.md` · `direction/palette.md` · `craft/motion.md` → Motion Map · `quality/gate.md` (report only) · `library/user-store.md` when saving the reference, then the next mode's list |
 | `continue` | `modes/continue.md`, then the `tune` or `sketch` list |
 | `reshape` | `modes/reshape.md` · the `sketch` files for reopened slots only |
-| `review` | `modes/review.md` · profile · web: the component sheet when the library has one · kind heading (Watch for only) · `apps/<type>/tells.md` · `_shared/craft/anti-slop.md` · `_shared/craft/ux-rules.md` · `_shared/craft/copy.md` · `_shared/icons.md` · `_shared/quality/gate.md` · `_shared/quality/review-agents.md` |
-| multi-target | + `_shared/multi-target.md` |
+| `review` | `modes/review.md` · profile · web: the component sheet when the library has one · kind heading (Watch for only) · `apps/<type>/tells.md` · `craft/anti-slop.md` · `craft/ux-rules.md` · `craft/copy.md` · `craft/icons.md` · `quality/gate.md` · `quality/review/page.md` |
+| multi-target | + `platforms/multi-target.md` |
 
-Load at build or verify time only: `_shared/craft/copy.md`, `_shared/craft/forms.md` (a screen that takes input), `_shared/craft/comfort.md`, `_shared/craft/components.md`.
+Load at build or verify time only: `craft/copy.md`, `craft/forms.md` (a screen that takes input), `craft/comfort.md`, `craft/components.md`.
 
-Market: detection runs every time (`core/detect.md` → Market signals). A new design or an unsettled market loads `_shared/markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`. Load its note only when the task touches formats, script, type or color meaning.
+Market: detection runs every time (`core/detect.md` → Market signals). A new design or an unsettled market loads `markets/index.md` for the routing Market line. A settled market uses its recorded line and stays open to `tune · market`. Load its note only when the task touches formats, script, type or color meaning.

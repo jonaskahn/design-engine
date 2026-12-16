@@ -1,6 +1,6 @@
 # Web tells
 
-Added to the generic catalog (`_shared/craft/anti-slop.md`). Soft unless marked. Add the ones relevant to the surface to the Avoid list.
+Added to the generic catalog (`craft/anti-slop.md`). Soft unless marked. Add the ones relevant to the surface to the Avoid list.
 
 ## Platform
 

@@ -1,6 +1,6 @@
 # Desktop tells
 
-Added to the generic catalog (`_shared/craft/anti-slop.md`). Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard (generic catalog).
+Added to the generic catalog (`craft/anti-slop.md`). Each OS file adds its own `Tells`. Idiom leakage and wrong glass are Hard (generic catalog).
 
 - hand-painted glass on macOS where system chrome supplies the real material
 - hard-coded colors that ignore the system accent or the user's color scheme

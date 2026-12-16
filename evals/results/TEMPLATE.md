@@ -63,4 +63,4 @@ Mode: design-only, every **Recommended** option accepted (`evals/README.md` → 
 
 ## New defaults seen in 3+ runs
 
-<pattern → added to Watch list or Next defaults in `_shared/craft/anti-slop.md`>
+<pattern → added to Watch list or Next defaults in `craft/anti-slop.md`>

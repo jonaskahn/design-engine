@@ -43,7 +43,7 @@ Page structure open: pick an archetype first (Archetypes below, procedure in `ap
 - Multiline input with keyboard-shortcut send
 - Attachment and voice input support
 
-Requirement, not a choice: a visible stop control that stays reachable at all times during generation. Streaming is this surface's answer to the response-time limits (`_shared/craft/ux-rules.md` P8): acknowledge the send at once, show that work started within 1 s, and keep visible progress plus the stop control for anything longer.
+Requirement, not a choice: a visible stop control that stays reachable at all times during generation. Streaming is this surface's answer to the response-time limits (`craft/ux-rules.md` P8): acknowledge the send at once, show that work started within 1 s, and keep visible progress plus the stop control for anything longer.
 
 ### Streaming presentation
 

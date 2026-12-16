@@ -1,6 +1,6 @@
 # DESIGN.md template
 
-The entry point of the project's library (`_shared/library/library.md`). Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
+The entry point of the project's library (`library/library.md`). Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details).
 
 CLI available: validate with `npx @google/design.md spec --rules-only`. Export W3C Design Tokens (DTCG 2025.10) with `npx @google/design.md export --format dtcg` when another tool needs `tokens.json`.
 
@@ -20,7 +20,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
   | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner (no `icon-reflex` for the named set; with `platform`, native previews are left out of `mixed-icon-sets`, web files are still checked) |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
-  | `range` | `safe` · `distinct` · `bold` (project baseline, derived from the kind: `_shared/direction/creativity.md`; the scanner reads distinct when unset) | scanner (stack threshold) |
+  | `range` | `safe` · `distinct` · `bold` (project baseline, derived from the kind: `direction/creativity.md`; the scanner reads distinct when unset) | scanner (stack threshold) |
   | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
   | `breakpoints` | widths in px, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
@@ -41,7 +41,7 @@ CLI available: validate with `npx @google/design.md spec --rules-only`. Export W
 - `Do's and Don'ts` is the same list as the Final Prompt's Avoid item.
 - Existing DESIGN.md: output the merged file. Keep every token unless a higher precedence level overrides it. Mark additions `# added`, overrides `# overridden by user instruction`.
 - Both themes ship: `-dark` color keys (`surface-dark`), mapping described under Colors.
-- Several targets: a `## Platform mapping` table under Colors and Typography (`_shared/multi-target.md` → Library).
+- Several targets: a `## Platform mapping` table under Colors and Typography (`platforms/multi-target.md` → Library).
 
 ## Skeleton
 
@@ -59,7 +59,7 @@ settings:
   density: regular
   icon-set: <set, style, license — reason>
   icons: balanced
-  range: distinct     # derived from the kind (_shared/direction/creativity.md)
+  range: distinct     # derived from the kind (direction/creativity.md)
   borders: structural
   text-direction: ltr
   breakpoints: [640, 1024, 1280]

@@ -12,12 +12,12 @@ Critique, audit or score an existing interface. No build, no direction pick, no 
 
 ## 2. Run the gate as a report
 
-`_shared/quality/gate.md`, without the fix loop:
+`quality/gate.md`, without the fix loop:
 - scan the code, when there is code;
-- run the probe on the rendered screens, in their states and themes (`_shared/quality/verify.md` → Probe), when the app or a preview can be rendered;
+- run the probe on the rendered screens, in their states and themes (`quality/verify.md` → Probe), when the app or a preview can be rendered;
 - capture or use the screenshots, and derive the blurred and grayscale copies;
 - run the visual tests;
-- run the review agents (`_shared/quality/review-agents.md`): anti-slop and UX lens always, context alignment when a library or locked design exists.
+- run the review agents (`quality/review/page.md`): anti-slop and UX lens always, context alignment when a library or locked design exists.
 
 No screenshots and no way to render: open the report with **Not checked on screen**, say why, and review the code only. The scan's cascade findings still count: they come from the source.
 

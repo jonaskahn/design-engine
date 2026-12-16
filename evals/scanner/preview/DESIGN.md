@@ -8,4 +8,4 @@ settings:
 
 # Preview fixture
 
-Two native targets, one icon set per target (`_shared/icons.md` → Per target).
+Two native targets, one icon set per target (`craft/icons.md` → Per target).

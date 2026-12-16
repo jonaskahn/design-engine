@@ -1,6 +1,6 @@
 # Web responsive
 
-Every web screen works on every device: phone, tablet, desktop small, medium and large. Device priority (`_shared/direction/intake.md` → Device priority) decides which layout leads, never which layouts may break. Read this with `apps/web/profile.md` for every web route.
+Every web screen works on every device: phone, tablet, desktop small, medium and large. Device priority (`direction/intake.md` → Device priority) decides which layout leads, never which layouts may break. Read this with `apps/web/profile.md` for every web route.
 
 Verified as of: 2026-12-14. Sources: https://gs.statcounter.com/screen-resolution-stats/mobile/worldwide · https://gs.statcounter.com/screen-resolution-stats/tablet/worldwide · https://gs.statcounter.com/screen-resolution-stats/desktop-ww/worldwide *(secondary, usage data)* · https://www.w3.org/TR/WCAG22/#reflow · https://tailwindcss.com/docs/responsive-design · https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes
 
@@ -77,12 +77,12 @@ Defaults. A surface file or the product's own pattern wins.
 ## Previews
 
 - A web pilot or preview shows the screen at phone, tablet, desktop small and desktop large in one preview sheet: one page with each width in a labelled frame of that width (an `<iframe>` per width, or the screen built to resize inside a container). Desktop medium and the reflow floor are checked, not shown, unless they look different.
-- The sheet is the default for every web pilot (`_shared/library/library.md` → Pilot). One width only when the user asks.
+- The sheet is the default for every web pilot (`library/library.md` → Pilot). One width only when the user asks.
 - Each frame is labelled with its device set name and width, so a reader knows what they look at.
 
 ## Checks
 
 - `measure.mjs <page> --viewports` loads the page at every width of the device set and records sideways scroll, line length and overflow; `slop-scan.mjs --measures` reports ◐ `page-overflow`, ◐ `long-line` and ◐ `content-overflow` with the width.
 - Static checks: ◐ `vh-no-dvh`, ◐ `hover-only`, ◐ `fixed-wide-width`, `off-scale-breakpoint`.
-- Visual pass (`_shared/quality/verify.md` → Responsive).
+- Visual pass (`quality/verify.md` → Responsive).
 - Tells (`apps/web/tells.md`).
