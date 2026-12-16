@@ -57,7 +57,7 @@ Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so
 12. Segmented choices use AdwToggleGroup (34px, 3px inset, white active segment), never a row of linked buttons.
 13. 3–5 peer views: view switcher in the header bar, moving to a bottom bar below 550sp. More: AdwSidebar (25%, 180–280sp, 36px rows, 9px radius), collapsing into a navigation stack below 400sp.
 14. Layouts work from 360×294px (phone) to 1024×600px and up (desktop). Breakpoints are in sp so they follow text size.
-15. Popovers have 15px radius with 32px menu items; tooltips 9px radius, white on rgb(0 0 6 / 80%); alert dialogs 18px radius with 44px buttons. Dialogs become bottom sheets when narrow.
+15. Popovers have 15px radius with 32px menu items; tooltips 9px radius, white on rgb(0 0 6 / 80%); alert dialogs (AdwAlertDialog) 18px radius with 44px buttons; other floating dialogs (AdwDialog) 15px. Dialogs become bottom sheets when narrow.
 16. Transient feedback is a bottom pill toast with Undo. Empty states are AdwStatusPage: 128px dimmed icon, `.title-1`.
 17. Icons are 16px Adwaita symbolics; 32, 64 or 128 only when large. No other sizes.
 18. Spacing stays on the 6px grid: 3px half-steps, 12px and 24px blocks.
