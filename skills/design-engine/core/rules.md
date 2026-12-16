@@ -87,4 +87,4 @@ A scheduled run, or no answer coming:
 - Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
 - Fully decided work continues. Build Notes list the craft defaults applied.
 - An unconfirmed icon level alone does not block (`craft/icons.md` → Plan).
-- An open look on a native target and the market never block: native look and the suggested market apply as `[suggested]`; Build Notes list them as open (`core/ask.md` → Look question, `markets/index.md` → Choose). A web look stays open intent.
+- An open look on a native target and the market never block: native look and the suggested market apply as `[suggested]`; Build Notes list them as open (`core/look.md` → Look question, `markets/index.md` → Choose). A web look stays open intent.

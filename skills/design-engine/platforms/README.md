@@ -14,7 +14,7 @@ One set of files per platform: the look a native screen gets when the project ha
 | Web (no style named) | `platforms/web.md` | `platforms/web.tokens.json` | none |
 | Email (no style named) | `platforms/email.md` | none | none |
 
-Web and email have no OS look. When the user names no style and the project has no rules, a web target takes `platforms/web.md` and an email takes `platforms/email.md`; say so in one line. Any named style or reference wins (`core/ask.md` → Look question).
+Web and email have no OS look. When the user names no style and the project has no rules, a web target takes `platforms/web.md` and an email takes `platforms/email.md`; say so in one line. Any named style or reference wins (`core/look.md` → Look question).
 
 Load a `.preview.md` file only to draw or check a preview. Cross-platform frameworks: `platforms/frameworks.md`.
 
@@ -26,7 +26,7 @@ Load a `.preview.md` file only to draw or check a preview. Cross-platform framew
 - `reference: <name or link>`: the user pointed to a look. Read it (`modes/mirror.md` → Extract) and record it as the brand layer. These files still give the platform's structure, targets and system parts, which the reference never overrides unless the user says so.
 - `custom`: the user described a look. Same as reference: their words are the brand layer.
 
-No `settings.look` and no design rules in the project (no confirmed DESIGN.md, no token files, no theme in code): ask the look question once (`core/ask.md` → Look question). Existing rules in the project always win and need no question.
+No `settings.look` and no design rules in the project (no confirmed DESIGN.md, no token files, no theme in code): ask the look question once (`core/look.md` → Look question). Existing rules in the project always win and need no question.
 
 ## How to read a file
 

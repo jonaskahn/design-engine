@@ -8,7 +8,7 @@ Craft defaults, not questions. Override with a stated cost.
 
 - Responsive or adaptive layout for the platform and device priority. Web: designed and checked at every width of the device set (`apps/web/responsive.md`).
 - Semantic structure, readable hierarchy, native controls before custom ones.
-- Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. Each platform's default look, with sizes and sources: `platforms/<platform>.md`. `settings.look` decides whether it applies (`core/ask.md` → Look question). Web and email with no named style use `platforms/web.md` and `platforms/email.md`. A preview of a native screen follows the same rule (`platforms/multi-target.md` → Native by default, `apps/mobile/devices.md`).
+- Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. Each platform's default look, with sizes and sources: `platforms/<platform>.md`. `settings.look` decides whether it applies (`core/look.md` → Look question). Web and email with no named style use `platforms/web.md` and `platforms/email.md`. A preview of a native screen follows the same rule (`platforms/multi-target.md` → Native by default, `apps/mobile/devices.md`).
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
 - Native-first motion fitted to the screen (`craft/motion.md`).

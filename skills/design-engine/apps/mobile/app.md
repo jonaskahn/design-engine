@@ -19,7 +19,7 @@ Posture leans transient: the primary task one step from launch, every gesture wi
 
 ## Decisions
 
-**Look and platform approach:** one question, `core/ask.md` → Look question. Native here means Liquid Glass on iOS and M3 Expressive on Android. Cost of one custom brand experience on mobile: it loses automatic glass, the glass slider, dynamic color and OS design updates.
+**Look and platform approach:** one question, `core/look.md` → Look question. Native here means Liquid Glass on iOS and M3 Expressive on Android. Cost of one custom brand experience on mobile: it loses automatic glass, the glass slider, dynamic color and OS design updates.
 
 **Navigation model:** defaults come from the OS file (iOS floating tab bar or the iOS 27 sidebar opt-in, `platforms/ios.md` → Default rules, rule 5; iPad sidebar-adaptable tabs; Android navigation bar → rail by window size class). Decide only what is product-specific: tab-based top level (3–5 destinations) · single stack with a home screen · hub with search as main entry · modal task flows on top.
 
