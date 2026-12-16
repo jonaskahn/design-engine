@@ -22,9 +22,9 @@ source: <file:line of the theme / tokens in code, or "none">
 # Color palette
 
 Source: <existing file:line · picked by user on <date>, option <n> from <source>>
-Hue origin: <one line: where each hue came from — the subject's world, the brand's marks, a same-logic product>
+Hue origin: <one line per hue: the subject's world, the brand's marks, a same-logic product>
 Research: <URLs, or "none — built-in derivation">
-Options shown: <n: one-line origin each; the pick marked>
+Options shown: <n: one-line origin each; pick marked>
 
 ## Roles
 
@@ -34,13 +34,13 @@ Options shown: <n: one-line origin each; the pick marked>
 | primary | {colors.primary} | #… | #… | … | on-primary | 4.9:1 |
 
 ## Usage
-<which role goes where; what the accent is never used for; how semantic colors stay distinct from the action color>
+<which role goes where; what the accent is never for; how semantic colors stay distinct from the action color>
 
 ## Platform mapping
 <accent → iOS app tint / M3 seed / WinUI accent / --accent-bg-color / Kirigami highlight, when native targets ship>
 
 ## Derived roles
-<roles added after the lock, each labeled *derived* with the token it came from>
+<roles added after the lock, each labeled *derived* with its source token>
 
 ## History
 | date | scope | previous values | reason |
@@ -57,7 +57,7 @@ source: <font loading file:line>
 
 # Typography
 
-Families: <family → role; license; open fallback when proprietary>
+Families: <family → role; license; open fallback if proprietary>
 
 ## Ramp usage
 
@@ -82,10 +82,10 @@ name: layout
 # Layout
 
 Grid: <columns, gutters, or the platform's adaptive layout>
-Containers: <content max width (`settings.container`) and any narrower one, such as prose>
-Spacing: <how {spacing.*} steps are used: inside components vs between groups vs between sections>
-Breakpoints / size classes: <what changes at each; the widths live in `settings.breakpoints`>
-Density: <compact | regular | comfortable, and where each applies; the project level is `settings.density`>
+Containers: <content max width (`settings.container`), any narrower one (prose)>
+Spacing: <{spacing.*} steps inside components, between groups, between sections>
+Breakpoints / size classes: <what changes at each; widths in `settings.breakpoints`>
+Density: <compact | regular | comfortable, where each applies; project level `settings.density`>
 Archetype: <web archetype from the surface file, when one was chosen>
 
 ## Shell
@@ -96,7 +96,7 @@ Source: <file:line of the shell in code, or none>
 |---|---|---|---|---|
 | top bar | product, search, account | {spacing.xl} tall | sticky | collapses below the first breakpoint |
 
-Navigation: <model (sidebar, tab bar, rail, header bar); destinations now; capacity and the overflow pattern past it>
+Navigation: <model (sidebar, tab bar, rail, header bar); destinations now; capacity, overflow pattern past it>
 
 ## Page templates
 
@@ -109,32 +109,7 @@ Only templates two or more screens share. A one-off stays in its screen's Struct
 
 ### elevation.md · shapes.md · iconography.md
 
-Written only past ~10 lines of detail (`library/library.md`). Elevation and shapes: header, a one-line principle, then a table: token, where it applies. Iconography follows `craft/icons.md`:
-
-```markdown
----
-name: iconography
----
-
-# Iconography
-
-Set: <name, style, license> — <why it fits the type and shape, or "platform set">
-Sizes: <icon size ↔ text size pairs from the type ramp>
-Stroke / fill: <stroke per size; filled variant for selected states>
-Mirroring: <RTL rules, when RTL is in scope>
-
-Level: `settings.icons` · Exceptions: <where and why, or none>
-
-## Exceptions (confirmed <date>)
-| # | where | icon | why | label |
-|---|---|---|---|---|
-
-Already approved: <platform-required glyphs and locked placements, one line>
-Custom glyphs: <file, grid, and who asked for it; or none>
-
-## Imagery
-<imagery rules>
-```
+Optional files: `templates/library-files-extra.md`.
 
 ### motion.md (the project's, not the skill's)
 
@@ -145,11 +120,11 @@ name: motion
 
 # Motion
 
-Character: <calm / lively; the brand's level shift, ±1 at most>
+Character: <calm / lively; brand's level shift, ±1 at most>
 Tokens: the `## Motion` table in DESIGN.md (durations, easings, springs, or platform token names)
 
 ## Vocabulary
-<the ~5 patterns this product uses, each with its trigger and token, e.g. "drill in → push, inherit NavigationStack">
+<the ~5 patterns, each with trigger and token, e.g. "drill in → push, inherit NavigationStack">
 
 ## Screen profiles
 
@@ -158,7 +133,7 @@ Tokens: the `## Motion` table in DESIGN.md (durations, easings, springs, or plat
 | tables, settings | operating | 1 | standard, fast tokens |
 
 ## Signature moment
-<the one product-specific moment and the source of its movement in the subject's world, or "none">
+<the one product-specific moment and where its movement comes from in the subject's world, or "none">
 
 ## Reduced motion
 <the replacements this product uses (`craft/motion.md` → Eye comfort)>
@@ -179,10 +154,10 @@ tokens: [<component keys in DESIGN.md, e.g. button-primary, button-primary-hover
 
 # <Component name>
 
-<one line: what it is for. When to use it instead of a similar component, and when not to use it.>
+<one line: what it is for; when to use it over a similar component, and when not to.>
 
 ## Anatomy
-<named parts: container, label, icon, supporting text, indicator; which are optional>
+<named parts (container, label, icon, supporting text, indicator); which are optional>
 
 ## Icon slots
 | slot | glyph | shown at | label rule |
@@ -191,7 +166,7 @@ tokens: [<component keys in DESIGN.md, e.g. button-primary, button-primary-hover
 | trailing | `{icons.expand}` | essential+ | keeps label |
 | icon-only variant | `{icons.filter}` | rich | accessible name and pointer tooltip; replaces leading when space is tight |
 
-Keep only applicable rows, with each slot's minimum density; write “none” for a component without icons.
+Keep applicable rows only, with each slot's minimum density; “none” for a component without icons.
 
 ## Variants
 
@@ -209,10 +184,10 @@ Keep only applicable rows, with each slot's minimum density; write “none” fo
 | error | message next to it with the fix; never color alone | — |
 
 ## Behavior
-<keyboard, semantics / role and accessible name, focus, what happens on long or localized text; signifier without hover; destructive variant: undo or named confirmation, never default-focused>
+<keyboard, role and accessible name, focus, long or localized text; signifier without hover; destructive variant: undo or named confirmation, never default-focused>
 
 ## Motion
-<rows from the Motion Map: moment, pattern, inherit / tune, token or API, reduced-motion replacement>
+<Motion Map rows: moment, pattern, inherit / tune, token or API, reduced-motion replacement>
 
 ## Native equivalent
 <per target: SwiftUI `Button`, Compose `Button`, WinUI `Button`, … or "custom: <reason>">
@@ -241,13 +216,13 @@ range: <safe | distinct | bold>   # this screen's effective range; the scanner r
 # <Screen name>
 
 Range origin: <surface and reason>
-Purpose: <who uses it and the one primary action>
+Purpose: <who uses it; the one primary action>
 Tasks: <which of the brief's top tasks this screen serves>
-Entry: <how the user arrives (route, tab, deep link), and where they go next>
-Wayfinding: <title, place in the hierarchy, back or up path: what the trunk test reads>
+Entry: <how the user arrives (route, tab, deep link); where they go next>
+Wayfinding: <title, place in hierarchy, back or up path: what the trunk test reads>
 
 ## Structure
-<regions in order: top to bottom, or leading to trailing; navigation; emphasis>
+<regions in order (top to bottom, or leading to trailing); navigation; emphasis>
 
 ## Components
 
@@ -260,10 +235,10 @@ Wayfinding: <title, place in the hierarchy, back or up path: what the trunk test
 <real fields and sections; labeled placeholders for anything not supplied>
 
 ## States
-<empty, loading, error, partial, success, and closure when the screen ends a flow: what each one shows>
+<what empty, loading, error, partial, success show, and closure when the screen ends a flow>
 
 ## Responsive
-<web: the table of `apps/web/responsive.md` → Plan each screen, one column per device class (phone, tablet, desktop S, desktop M / L), one row per region that changes; native: what changes per size class or window width>
+<web: table per `apps/web/responsive.md` → Plan each screen, one column per device class (phone, tablet, desktop S, desktop M / L), one row per changing region; native: what changes per size class or window width>
 
 ## Motion Map
 
@@ -276,4 +251,4 @@ Wayfinding: <title, place in the hierarchy, back or up path: what the trunk test
 
 ## Multi-target screens
 
-A screen that differs per target holds one `## Structure` and one `## Motion Map` block per target, headed `### <target>`. `platforms:` lists every target it ships on.
+A screen that differs per target: `templates/library-files-extra.md` → Multi-target screens.
