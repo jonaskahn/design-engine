@@ -21,6 +21,16 @@ Models pick their favorite layout every time. So the model proposes and the user
 
 Archetypes combine when they don't fight: product-as-hero + document-style body works; cinematic storytelling + bento doesn't. One primary archetype per page.
 
+## Layout patterns
+
+Patterns that sit inside an archetype. They are neither archetypes nor styles: each one earns its place only under its condition.
+
+| pattern | use only when | a tell when |
+|---|---|---|
+| bento grid | the items really differ in size and weight, so tile size shows rank | used by reflex (`craft/anti-slop.md` → Soft tells → Layout) |
+| stepped conversion | the offer is a sequence the visitor walks through (choose, set up, launch), one band per step, each ending in the same action | steps invented to fill the page |
+| isometric perspective | the subject is spatial: a building, a floor plan, a network, a device stack | perspective laid over flat software as decoration |
+
 ## Hero
 
 Whatever the archetype, the hero states a thesis from the subject's own world: its materials, instruments, artifacts, vernacular. Good openings: the product's real UI doing its job, a working input, the field's most characteristic object or document, a real number with its source. "Big number + small label + supporting stats + gradient accent" is the template answer: a tell unless the number is the product (a price, a live status, a score).
