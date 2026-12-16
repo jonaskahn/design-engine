@@ -27,12 +27,9 @@ Run in parallel when the environment allows. They never see each other's finding
 ## Shared rules
 
 - **Isolation.** Only the listed inputs. Not the conversation, not the build reasoning, not other agents' findings. The role line says it sees this for the first time.
-- **Severity.** P0: floor or Hard rule broken, with evidence · P1: blocked or confusing task, stacked or generic structure, conflict with existing logic · P2: one Soft issue · P3: polish.
-- **Evidence.** A Hard or floor finding names the rule ID, the element (component, selector or visible label), and the screenshot region (capture file and area). Missing any: recorded as P2, marked *unevidenced*. Scanner findings already carry `file:line`.
-- **Targeted fixes only.** Every finding gets the smallest fix. Agents never propose a reshape and never re-pick a locked decision (direction, palette, type, a recorded exception). A recorded exception is never a finding.
-- **Rank and cap.** P0 and P1 in full. P2 and P3: at most five per agent, worst first. ◐ findings in a separate list that never fails the gate.
+- **Severity, evidence, rank, cap and targeted fixes:** `quality/gate.md` → Severity.
 - **Merge.** The builder merges outputs. One element flagged twice: one finding at the higher severity, both rule IDs.
-- **Fix loop:** the gate's two-loop limit covers all agents together. P0 and P1 are fixed; P2 and P3 listed. Still failing: show with options, one **Recommended**.
+- **Fix loop:** `quality/gate.md` → Fix loop. Its two-loop limit covers all page reviewers together.
 - **No subagent available:** do each pass inline, one rubric at a time. Start from the screenshots alone, write the findings, only then re-read the brief or library. Build Notes say the passes were inline.
 
 ## Anti-slop reviewer
@@ -79,10 +76,8 @@ Run in parallel when the environment allows. They never see each other's finding
 7. **Layout fit:** the same shell, template, container width, column count, section rhythm and breakpoint behavior as the sibling screen. A new navigation destination fits the navigation's capacity. A new layout pattern the request didn't ask for: P1. Read the drift findings against the captures.
 8. **Icons and market:** the one set, sizes from its ramp; nothing outside the level or slots without an exception (P1); no missing icon where the level places one (P2); formats, script and color meanings match the Market line (P1 when a meaning is contradicted).
 
-**Output:** ranked findings, each naming the existing file or screen it conflicts with. P0 when the new part breaks existing logic (wrong status, contradicting duplicate flow, a locked token overridden) or changes the shell outside the request. P1 for an inconsistent pattern for the same task.
+**Output:** ranked findings, each naming the existing file or screen it conflicts with. A break of existing logic (wrong status, contradicting duplicate flow, a locked token overridden) or a shell change outside the request is P1, like an inconsistent pattern for the same task (`quality/gate.md` → Severity).
 
 ## Record
 
-- **Pilot response:** the score line with one field per agent, findings fixed and still open.
-- **Screen file** `## Verification`: date, score line, which agents ran (or inline).
-- **Build Notes:** open, *unevidenced* and ◐ findings, and the think-aloud recommendation when the work ships to real users.
+`quality/gate.md` → Record: the score line carries one field per agent.

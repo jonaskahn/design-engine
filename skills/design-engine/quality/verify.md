@@ -1,5 +1,7 @@
 # Verify
 
+Contents: Tokens · Accessibility · Visual (Responsive, Preview frames) · Layout drift · Motion · Failure walk and manual passes · Gate · Library sync · Probe · Rendered comfort · Report
+
 After every build or fix, on each page or screen created or changed. Use the tools the environment has. List what needs a device, OS or person you don't have. Never skip silently.
 
 ## Tokens
@@ -83,7 +85,7 @@ A real drift is fixed, or the boundary is widened with the user's yes. A drift t
 
 ## Gate
 
-Run `quality/gate.md` on what was built: the scanner on changed files, the screenshot tests on the captures above, the agents their triggers call for. Then compare the result with the prompt's acceptance criteria. Fix and re-check within the two-loop limit. Report what remains, with options.
+Run `quality/gate.md` on what was built: the scanner on changed files, the screenshot tests on the captures above, the reviewers their triggers call for. Then compare the result with the prompt's acceptance criteria. Fix and re-check by `quality/gate.md` → Fix loop.
 
 ## Library sync
 
@@ -110,7 +112,7 @@ node <skill-dir>/scripts/probe/run.mjs --records records.json
 
 - **Native:** the probe renders the HTML preview of a native screen at its device frame. A native runner (XCUITest, Compose test) may write records in the probe's format, and `--records` checks them; say they are only as true as the runner that wrote them.
 - **Output:** `summary.md` and `summary.json` stay in `.design-engine/probes/<app>/`; raw records are deleted unless `--keep-raw`. Only the summary goes into `~/.design-engine` (`library/user-store.md`).
-- **Nothing rendered** (no Playwright, no browser, no preview that loads): exit 3, and the summary opens with **Not checked on screen**. Carry that line into the gate score and the report as it is.
+- **Nothing rendered** (no Playwright, no browser, no preview that loads): exit 3, and the summary opens with **Not checked on screen**. Carry that line into the gate score and the report as it is (Report below).
 
 ## Rendered comfort
 
@@ -132,4 +134,6 @@ node <skill-dir>/scripts/slop-scan.mjs preview.html --measures measures.json --p
 
 ## Report
 
-What was verified, with which tool; what failed and was fixed; what remains unverified, and why. When the probe or the screenshots could not run, the report opens with **Not checked on screen**, says why, and lists those checks as manual steps. It never says the screen passes.
+What was verified, with which tool; what failed and was fixed; what remains unverified, and why.
+
+**Not checked on screen** is the one wording for work nobody saw rendered (`core/rules.md` → Screen is the truth). No browser, simulator or preview that loads: run the scan, then open the report with **Not checked on screen** and say why. List what did not run as manual steps: the probe's checks, with the states, themes and devices it would have covered, and the screenshot tests. Never write "passes" or "done" for a screen nobody saw rendered. Never report a visual pass that didn't happen.

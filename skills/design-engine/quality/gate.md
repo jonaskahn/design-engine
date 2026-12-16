@@ -1,5 +1,7 @@
 # Slop gate
 
+Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and loop (Severity, Fix loop) · 6. Record
+
 The plan check judges a direction. The gate judges what was rendered: did it slide back into defaults, does it still work for its user. A plan can pass while the build slides back: a component from another session, a library default nobody overrode, a reveal added "for polish".
 
 **Runs:**
@@ -28,7 +30,7 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 
 ## 2. Probe
 
-Render the changed screens and run the probe (`quality/verify.md` → Probe): inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists. A Floor or Hard finding there counts like one from the scan. Nothing rendered: the probe exits 3 and its summary opens with **Not checked on screen**; carry that line into the score and the report.
+Render the changed screens and run the probe (`quality/verify.md` → Probe). A Floor or Hard finding there counts like one from the scan.
 
 ## 3. Look
 
@@ -40,7 +42,7 @@ Capture screenshots:
 
 **Derived images** from the first-viewport captures: a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms of existing captures, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
 
-Tests, on the images, not the code:
+Tests, on the images, not the code. This list is the one home of the screenshot tests; reviewers cite them by number.
 
 1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage; wrong glass.
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
@@ -58,7 +60,11 @@ Tests, on the images, not the code:
 14. **Icons:** missing and extra glyphs against level, slots and exceptions (proposed values at the pilot); one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); in RTL, directional glyphs mirrored, media glyphs not.
 15. **Market:** captures use the Market line's formats, script and color meanings. No cultural costume.
 
-## 4. Score and loop
+## 4. Review
+
+Three isolated page reviewers on what was rendered: `quality/review/page.md`.
+
+## 5. Score and loop
 
 One score line:
 
@@ -68,28 +74,51 @@ Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature v
 
 Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` pass done without a subagent · — not triggered.
 
-Probe and visual fields: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing was rendered. A `not checked on screen` field never becomes ✓ by default, and the score line then never reads as a pass.
+Probe and visual fields: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing was rendered (`quality/verify.md` → Report). A `not checked on screen` field never becomes ✓ by default, and the score line then never reads as a pass.
 
 Passes when:
 - **Floor:** 0 anywhere, always.
-- **Hard:** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger). Counts Hard tells and `UX-H*`. An agent's Hard finding counts only with evidence.
-- **Soft, unrecorded:** 0 in the first viewport of the pilot or primary screen; below the stack threshold elsewhere.
-- **Stack:** no viewport at the stack threshold (`core/rules.md` → Tiers).
+- **Hard:** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger). Counts Hard tells and `UX-H*`. An agent's Hard finding counts only with evidence (Severity below).
+- **Soft and stack:** inside the stack rule of `core/rules.md` → Tiers, the one home of the threshold.
 - **Signature:** visible in the first viewport, named by the five-second answer.
 - **Trunk and clickability** pass where they apply.
-- **Probe and visual:** ran on screen. When they couldn't run, the result is reported as **not checked on screen**, not as passed.
+- **Probe and visual:** ran on screen.
+- **Reviewers:** no open P0 or P1.
 - ◐ rules are listed, never counted.
 
-Fails: fix and re-shoot, **at most two loops**, covering scanner, screenshot tests and every agent together. The two-loop limit covers Soft, ◐ and visual findings: still failing after two loops, show them with the result, never hidden. Floor and Hard findings are never shown as a pass: keep fixing them past the limit, or, when a fix needs the user (real data, a choice, an asset), show the result marked **blocked**, with each finding and what it needs. Per finding: fix it · keep it as a recorded exception · try a different direction. One **Recommended**. The gate never blocks silently and never passes silently.
+### Severity
 
-## 5. Review agents
+One scale for every reviewer. Scanner and probe tiers map onto it.
 
-Three isolated reviewers on what was rendered: `quality/review/page.md`.
+| level | means | scanner and probe tier |
+|---|---|---|
+| P0 | a Floor or Hard rule broken, with evidence | Floor, Hard |
+| P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic | — |
+| P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced* | Soft |
+| P3 | polish | — |
+
+- **Existing logic.** A conflict with existing logic is P1 in every reviewer: a wrong status name, a contradicting duplicate flow, a locked token overridden, the shell changed outside the request. It is P0 only when it also breaks a Floor or Hard rule.
+- **Evidence.** A P0 names the rule ID, the element (component, selector or visible label) and where it shows: a screenshot region (capture file and area) or a probe node with its measured value. Missing any: P2, marked *unevidenced*. Scanner findings already carry `file:line`.
+- **Rank and cap.** P0 and P1 in full. P2 and P3: at most five per reviewer, worst first. ◐ findings in a separate list that never fails the gate.
+- **Targeted fixes only.** Every finding gets the smallest fix. Reviewers never propose a reshape and never re-pick a locked decision (direction, palette, type, a recorded exception). A recorded exception is never a finding.
+
+### Fix loop
+
+Fails: fix and re-check, **at most two loops**. One loop covers the scanner, the probe, the screenshot tests and every page reviewer together. Per finding the options are: fix it · keep it as a recorded exception · try a different direction. One **Recommended**.
+
+| finding | in the loop | still open after loop 2 |
+|---|---|---|
+| Floor, Hard, P0 | fixed | keep fixing past the limit. When a fix needs the user (real data, a choice, an asset), show the result marked **blocked**, with each finding and what it needs. Never shown as a pass |
+| P1 | fixed | shown with the result, each with its options and one **Recommended**. The reviewer field stays ✗; the gate does not pass until the user picks |
+| Soft unrecorded, visual findings at their tier | fixed until the pass conditions hold | shown with the result, never hidden |
+| P2, P3 | listed | listed |
+| ◐ | listed apart | listed apart, never counted |
+
+The gate never blocks silently and never passes silently.
 
 ## 6. Record
 
-- **Pilot response:** the score line, agent findings fixed and still open.
-- **Screen file** `## Verification`: date and score line.
-- **Build Notes:** open findings, exceptions added this run, what the environment couldn't check.
-
-No browser or simulator: run the scan, then open the report with **Not checked on screen**, say why, and list what did not run: the probe's checks (with the states, themes and devices it would have covered) and the screenshot tests, as manual steps. Never write "passes" or "done" for a screen nobody saw rendered. Never report a visual pass that didn't happen.
+- **Pilot response:** the score line, reviewer findings fixed and still open.
+- **Screen file** `## Verification`: date, score line, which reviewers ran (or inline).
+- **Build Notes:** open, *unevidenced* and ◐ findings, exceptions added this run, what the environment couldn't check, and the think-aloud recommendation when the work ships to real users (`core/rules.md` → Limits).
+- **Nothing rendered:** the report follows `quality/verify.md` → Report.
