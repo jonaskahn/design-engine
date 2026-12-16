@@ -178,12 +178,12 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | Expanded | 840–1199 dp | wide navigation rail (expanded rail replaces the drawer), list-detail |
 | Large / Extra-large | 1200–1599 / ≥ 1600 dp | wide rail + list-detail or supporting pane (needs `supportLargeAndXLargeWidth = true`) |
 
-Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Check each layout at the widths and heights in rule 18.
+Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Checks: rule 18.
 
 `NavigationSuiteScaffold` picks this by default. Older `NavigationBar`, `NavigationRail` and `NavigationDrawer` remain, but the code steers to the short bar and wide rail. Handle fold posture and avoid the hinge.
 
-- **Adaptive is mandatory:** at target 37 on sw ≥ 600 dp, Android 17 ignores orientation, resizability and aspect-ratio opt-outs (games exempt). Layouts must adapt.
-- **Edge-to-edge is mandatory:** enforced from target 35; at target 36 on Android 16+ the opt-out is disabled. Content runs under both bars. Handle insets.
+- **Adaptive is mandatory:** at target 37 on sw ≥ 600 dp, Android 17 ignores orientation, resizability and aspect-ratio opt-outs (games exempt).
+- **Edge-to-edge is mandatory:** enforced from target 35; at target 36 on Android 16+ the opt-out is disabled (rule 15).
 - **Predictive back is on:** at target 36 on Android 16+ the system back-to-home, cross-task and cross-activity animations run by default and `onBackPressed` is not called.
 
 ## Native parts
