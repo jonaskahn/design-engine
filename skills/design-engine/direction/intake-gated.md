@@ -1,6 +1,6 @@
 # Intake: gated topics
 
-Lazy: load when a gate in `direction/intake.md` opens: a motion override, an accessibility signal, or a localization signal. Asked as same-turn lines of the direction pick, or in `tune`.
+Lazy: load when a gate in `direction/intake.md` opens (motion override, accessibility or localization signal) or controls are asked directly. Asked as same-turn lines of the direction pick, or in `tune`.
 
 ## Motion
 
@@ -11,6 +11,10 @@ Override vocabulary, when the brand, a lock or the user's words point away from 
 - noticeable but restrained: the context default
 - strong sense of motion: the Bold ceiling (`direction/creativity.md` → Range), moments 3
 - highly dynamic showcase: 3 where context and range allow; eye-comfort rules still hold
+
+## Controls
+
+Primary action style: rounded solid · rounded outline · square solid · square outline · text-only · solid primary with outline secondary · one oversized primary with quiet secondaries · custom. Application UI: this is the control language, not one style for every action. Radius comes from the locked or referenced shape scale.
 
 ## Accessibility target
 

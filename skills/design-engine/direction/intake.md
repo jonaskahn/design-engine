@@ -1,19 +1,19 @@
 # Intake catalogs
 
-Lazy: load when building the direction pick (bundle axes, same-turn questions) or when one slot is asked directly. Never at session start.
+Load for the direction pick (bundle axes, same-turn questions) or a slot asked directly; never at session start. How to ask: `core/ask.md`.
 
-How to ask: `core/ask.md`. A locked design answers its own slots; a chosen reference supplies type, shape and motion; color always goes through `direction/palette.md`. New design: composition, density, cards and typography are bundle axes settled by one pick (`direction/direction.md`), never asked one by one. Ask a catalog directly only for what the pick leaves open, in `tune`, or for a partial design with one open slot.
+A locked design answers its own slots; a chosen reference supplies type, shape and motion; color always goes through `direction/palette.md`. New design: composition, density, cards and typography are bundle axes of one pick (`direction/direction.md`), never asked one by one. Ask a catalog directly only for what the pick leaves open, in `tune`, or for a partial design with one open slot.
 
 ## Composition
 
-- **Character:** restrained and minimal · content-led · product-led · showcase-led · custom. Translate it into visible decisions on hierarchy, whitespace, imagery and emphasis; never leave an adjective unexplained in the prompt.
+- **Character:** restrained and minimal · content-led · product-led · showcase-led · custom. Turn it into visible decisions on hierarchy, whitespace, imagery and emphasis; never an unexplained adjective in the prompt.
 - **Organization:** a few high-priority modules · section-by-section explanation · card-based modules · alternating editorial sections · timeline or process narrative · dense information structure · custom.
 - **Density:** very spacious · light but sufficient · complete but clean · compact · information-dense; maps to `craft/comfort.md` → Levels. A dense card grid with a very spacious look needs an explicit priority.
 - **Cards:** avoid where possible · one content type only · most modules · custom.
 
 ## Theme
 
-Ask in web intake when open: it changes every later palette decision. Skip when a locked design settles it ("locked from <source>") or on a native target (both themes, following the system). Email: its own Dark mode decision (`apps/email/app.md`).
+Web, when open: it changes every later palette decision. Skip when a lock settles it ("locked from <source>") or on a native target (both themes, following the system). Email: its own Dark mode decision (`apps/email/app.md`).
 
 - Light only · dark only · **both (Recommended)**.
 - Both: follow system `prefers-color-scheme` with a manual override (**Recommended**) · default light with toggle · default dark with toggle · force one mode.
@@ -29,23 +29,23 @@ Name a typeface only when the user supplied it, a lock or reference uses it, or 
 
 Real people or photography · product screenshots or interface visuals · pattern or texture from the brand's own assets · illustration-led · 3D with a stated purpose only · video-led · mixed photography and product · minimal, layout-led · custom.
 
-Record whether assets exist. Use explicit placeholders. Never invent photography, screenshots or brand art.
+Record whether assets exist; use explicit placeholders. Never invent photography, screenshots or brand art.
 
 ## Controls
 
-Primary action style: rounded solid · rounded outline · square solid · square outline · text-only · solid primary with outline secondary · one oversized primary with quiet secondaries · custom. Application UI: this is the control language, not one style for every action. Radius comes from the locked or referenced shape scale.
+Primary action style, asked only directly: `direction/intake-gated.md` → Controls.
 
 ## Motion
 
-Never asked by default (`craft/motion.md` → Read the screen). The brand, a lock or the user's words point elsewhere: vocabulary in `direction/intake-gated.md` → Motion.
+Never asked by default (`craft/motion.md` → Read the screen). Brand, lock or the user's words point elsewhere: `direction/intake-gated.md` → Motion.
 
 ## Device priority
 
-Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows); their look is asked once (`core/look.md` → Look question). Ask only which target leads when targets pull the layout apart. Device priority changes composition and interaction priorities; it never permits a broken secondary layout.
+Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows); look asked once (`core/look.md` → Look question). Ask which target leads only when targets pull the layout apart. Priority changes composition and interaction priorities; it never permits a broken secondary layout.
 
 ## Accessibility target (gated)
 
-A market legal floor applies without asking. Otherwise ask only on signals: regulated, public-sector or enterprise context; EU consumer product under the EAA (e-commerce, banking, transport, e-books, communications); EU procurement; a named standard. Signal: options in `direction/intake-gated.md`. Else state WCAG 2.2 AA as `[default]`.
+A market legal floor applies without asking. Otherwise ask only on signals (options: `direction/intake-gated.md`): regulated, public-sector or enterprise context; EU consumer product under the EAA (e-commerce, banking, transport, e-books, communications); EU procurement; a named standard. Else state WCAG 2.2 AA as `[default]`.
 
 ## Localization and direction (gated)
 
