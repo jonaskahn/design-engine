@@ -99,20 +99,7 @@ Native platform entries (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`,
 
 ## Entry format
 
-Tier 1 is `brands/<slug>.md`, 180–230 words, fields in this order. A value is `published` (the owner's tokens or docs) or `observed` (read off a live site or an extraction). Mark each unchecked observed value `(observed)`.
-
-- **Lesson** (≤ 8 words) · **Fit** (targets) · **Poor fit**
-- **Register** · **Theme**
-- **Source** (URL, published or observed) · **Verified** (date or `never`)
-- **Colour, light** and **Colour, dark**: canvas, surface, ink, muted, border, accent (hover, pressed), success, warning, danger, focus
-- **Type**: face and licence, open fallback, weights, tracking, OpenType features, numerals
-- **Shape**: radius scale, spacing base, density · **Depth**: shadow recipe or border steps · **Motion**: duration, easing, what moves
-- **Signature**: 3–5 moves
-- **Do** 3 · **Don't** 3
-- **Slop overlap**: moves that are tells when this entry is not locked
-- **Licensing** · **Conflicts**: values two sources disagree on, both kept until a check settles them
-
-Platform entries keep Lesson, Fit, Source, a numbers pointer and the brand layer. Entries not yet migrated keep the older fields: read Character as Lesson plus Fit, Palette roles as Colour.
+Tier 1 is `brands/<slug>.md`, 180–230 words: lesson, fit, colour roles for both themes, type with an open fallback, shape, depth, motion, signature, do and don't, slop overlap, licensing, conflicts. A value is `published` (the owner's tokens or docs) or `observed`. The full field list: `references/entry-format.md`.
 
 Tier 2 is `brands/<slug>.tokens.json`: W3C DTCG 2025.10, only values checked against the owner's source, with `source`, `status` and `verified` under `$extensions["design-engine"]`.
 
