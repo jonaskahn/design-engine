@@ -107,7 +107,7 @@ async function act(page, a) {
   else if (a.press) { await page.hover(a.press); await page.mouse.down(); }
   else if (a.key) await page.keyboard.press(a.key);
   else if (a.fill) await page.fill(a.fill[0], a.fill[1]);
-  else if (a.attr) await page.$$eval(a.attr[0], (els, [n, v]) => els.forEach((e) => (v === null ? e.removeAttribute(n) : e.setAttribute(n, v))), [a.attr[1], a.attr[2] ?? '']);
+  else if (a.attr) await page.$$eval(a.attr[0], (els, [n, v]) => els.forEach((e) => (v === null ? e.removeAttribute(n) : e.setAttribute(n, v))), [a.attr[1], a.attr.length > 2 ? a.attr[2] : '']);
   else if (a.class) await page.$$eval(a.class[0], (els, c) => els.forEach((e) => e.classList.add(c)), a.class[1]);
   else if (a.url) await page.goto(a.url);
   if (a.wait) await page.waitForTimeout(a.wait);
