@@ -39,6 +39,10 @@ const cases = [
   // area, a 48 dp icon button, a 24 px web link and a 1px rounding overflow pass.
   { name: 'native preview', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 4, waived: 0, stacked: 0 },
     ids: ['content-overflow', 'nowrap-no-overflow', 'platform-icon-leak', 'rendered-target', 'rendered-target'] },
+  // 3.3.0: the same previews under `look: custom`. Idiom is judged only under a native look, so the Material path in
+  // the iOS frame is reported, not counted (quality/review/native.md → Layers).
+  { name: 'native preview, own system', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/custom/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 4, waived: 1, stacked: 0 },
+    ids: ['content-overflow', 'nowrap-no-overflow', 'rendered-target', 'rendered-target'] },
   // The same previews under a project with one set for the whole product: two sets is Hard again.
   { name: 'native preview, one set', args: ['preview/ios.html', 'preview/android.html', '--platform', 'ios', '--json'], expected: { floor: 0, hard: 2, soft: 0, calibrating: 1, waived: 0, stacked: 0 },
     ids: ['mixed-icon-sets', 'nowrap-no-overflow', 'platform-icon-leak'] },

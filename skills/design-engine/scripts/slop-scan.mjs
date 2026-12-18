@@ -29,6 +29,10 @@
 //       text-direction: ltr + rtl              rtl turns on `rtl-physical`
 //       density: compact|regular|comfortable   picks the COMFORT row below (default regular)
 //       breakpoints: [640, 1024, 1280]         the project's widths in px; turns on `off-scale-breakpoint`
+//       look: native|reference|custom|mixed     idiom rules (`idiom-leakage`, `fake-glass-native`,
+//       look-scope: [controls, chrome]          `platform-icon-leak`) are reported, not counted, under a custom
+//                                              look or a mixed look whose custom layers they touch
+//                                              (quality/review/native.md → Layers)
 //     Range precedence: --range > `range:` in the --screen file's front matter > settings > distinct.
 //     --density overrides density for one run. --measures reads rendered values (quality/verify.md).
 //     --baseline reads the regions measured before the edit and compares them with the --measures regions
@@ -433,7 +437,7 @@ const LINE_RULES = [
     },
   },
   {
-    id: 'idiom-leakage', tier: 'hard', scope: 'native',
+    id: 'idiom-leakage', tier: 'hard', scope: 'native', idiom: ['controls', 'navigation', 'chrome'],
     hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (platforms/gnome.md).',
     test: (line, ext) => {
       if (!['.ui', '.blp', '.vala'].includes(ext)) return [];
@@ -1075,7 +1079,7 @@ const FILE_RULES = [
     },
   },
   {
-    id: 'fake-glass-native', tier: 'hard', scope: 'native',
+    id: 'fake-glass-native', tier: 'hard', scope: 'native', idiom: ['chrome', 'controls'],
     hint: 'Blur plus a light translucent edge: fake glass on a non-Apple target. Use the platform material (Mica, Acrylic) or a solid tonal surface.',
     test: (lines, ext) => {
       if (['.swift'].includes(ext)) return [];
@@ -1392,7 +1396,7 @@ const FILE_RULES = [
     },
   },
   {
-    id: 'platform-icon-leak', tier: 'hard', scope: 'web',
+    id: 'platform-icon-leak', tier: 'hard', scope: 'web', idiom: ['controls', 'chrome'],
     hint: 'Idiom leakage (craft/anti-slop.md → Hard tells): a preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (craft/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs. The scan is a hint: the visual pass decides (craft/icons.md → Checks).',
     test: (lines, ext, ctx) => {
       // frames that say what they stand for (data-platform) win over --platform
@@ -1534,6 +1538,8 @@ function readLedger(path) {
   const iconSet = s['icon-set'] ? s['icon-set'].toLowerCase() : null;
   const rtl = /\brtl\b/i.test(s['text-direction'] || '');
   const level = pick(s.density, ['compact', 'regular', 'comfortable']);
+  const look = pick(s.look, ['native', 'reference', 'custom', 'mixed']);
+  const lookScope = new Set(String(s['look-scope'] || '').toLowerCase().match(/[a-z]+/g) || []);
   const breakpoints = new Set([...String(s.breakpoints || '').matchAll(/(\d*\.?\d+)(px|em|rem)?/g)].map((m) => toPx(+m[1], m[2] || 'px')));
   if (fm) {
     for (const m of fm[1].matchAll(/fontFamily:\s*["']?([^"'\n#,]+)/g)) fonts.add(m[1].trim().toLowerCase());
@@ -1553,7 +1559,7 @@ function readLedger(path) {
       waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason, source: source.toLowerCase() });
     }
   }
-  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level, breakpoints };
+  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level, breakpoints, look, lookScope };
 }
 
 // ---------- icon sets (project-level) ----------
@@ -1662,7 +1668,9 @@ function main() {
   if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints } = readLedger(designPath);
+  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope } = readLedger(designPath);
+  // idiom is judged only where the look is native (quality/review/native.md → Layers)
+  const ownLayers = (layers) => look === 'custom' || (look === 'mixed' && layers.some((l) => lookScope.has(l)));
   const platformSets = !!iconSet && /^platform\b/.test(iconSet);
   if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
   if (opt.screen && !existsSync(opt.screen)) { console.error(`--screen: cannot read ${opt.screen}`); return 2; }
@@ -1689,7 +1697,7 @@ function main() {
     const text = readFileSync(file, 'utf8');
     const lines = text.split('\n');
     const rel = relative(process.cwd(), file) || file;
-    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: hit.match, value: hit.value || null, hint: rule.hint, lines, idx: i });
+    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: hit.match, value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines, idx: i });
     if (isWeb) {
       fileLines.set(rel, lines);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
@@ -1792,6 +1800,7 @@ function main() {
       if (inline && inline.reason) why.push(`detector false positive: ${inline.reason}`);
     } else {
       if (inline) why.push('inline slop-ok');
+      if (f.idiom && ownLayers(f.idiom)) why.push(`look: ${look}, the product's own system`);
       if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
       // a Hard rule lifts only on an explicit user instruction or a locked design (core/rules.md → Precedence)
       const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value))
@@ -1799,7 +1808,7 @@ function main() {
       if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
     }
     f.waived = why.length ? why.join('; ') : null;
-    delete f.lines; delete f.idx;
+    delete f.lines; delete f.idx; delete f.idiom;
   }
 
   const live = findings.filter((f) => !f.waived);
