@@ -9,7 +9,7 @@ Default: **native per platform, brand in content.**
 - **Brand layer (shared):** accent in each platform's slot, logo and app icon art, illustration style, icon placement and meaning (glyphs per platform: `craft/icons.md` → Per target), voice and copy, content hierarchy, product components (chart style, domain-object card), brand type for display moments only (body, controls, system text keep the platform face), density within platform options, motion *character* (calm or lively, level per screen type), signature moment.
 - **Platform layer (per target):** navigation, window chrome, title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
 
-**One brand design everywhere**: only content-led consumer apps (media, games, marketing-heavy commerce), only on user request. Still keep platform idioms: back gesture, tab placement, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates.
+**One brand design everywhere** (`look: custom`): only on user request; native per platform stays **Recommended** for new builds. Fits best in content-led apps (media, games, marketing-heavy commerce). Still keep the platform contract (`platforms/contract.md`): back gesture, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates. Tab placement and other idioms are the app's own choice.
 
 ## Native by default
 

@@ -31,3 +31,8 @@ Imitation only: say so once in Build Notes, then:
   - **Compose Multiplatform, MAUI, Avalonia:** platform transition style where allowed; say where not;
   - **Electron, Tauri:** OS window animations untouched; content follows web rules.
 - No native dialog or button box: imitate its order and roles; say so in Build Notes.
+
+Own design system (`look: custom`, user's choice): not an imitation, so the list above does not apply. Then:
+- one token source for every target is fine; one brand transition is fine while Reduce Motion and system back survive;
+- keep every row of `platforms/contract.md` per target, through framework APIs;
+- name the system in `settings.design-system`; review judges it against itself (`quality/review/native.md` → Layers).
