@@ -36,4 +36,4 @@ APIs and test tools for a Compose or Views build. Load only when a native build 
 
 ## Verification tools
 
-Compose UI tests with accessibility checks, Espresso `AccessibilityChecks`, Accessibility Scanner, Compose Preview screenshot tests, Paparazzi or Roborazzi across font scale × light/dark × dynamic color on/off × size classes, TalkBack pass.
+Compose UI tests with accessibility checks, Espresso `AccessibilityChecks`, Accessibility Scanner, Compose Preview screenshot tests, Paparazzi or Roborazzi across font scale × light/dark × dynamic color on/off × size classes, TalkBack pass. Commands, settings matrix and tree dumps: `quality/capture-native.md`.

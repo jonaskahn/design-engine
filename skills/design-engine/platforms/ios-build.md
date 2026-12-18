@@ -36,7 +36,7 @@ Since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. A
 
 ## Verification tools
 
-XCUITest `XCUIApplication().performAccessibilityAudit()`, Xcode Accessibility Inspector, swift-snapshot-testing across Dynamic Type sizes × light/dark × the four glass states, VoiceOver pass on device.
+XCUITest `XCUIApplication().performAccessibilityAudit()`, Xcode Accessibility Inspector, swift-snapshot-testing across Dynamic Type sizes × light/dark × the four glass states, VoiceOver pass on device. Commands, settings matrix and tree dumps: `quality/capture-native.md`.
 
 ## Toolbar and minimize APIs
 

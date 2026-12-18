@@ -36,4 +36,4 @@ APIs and test tools for a SwiftUI or AppKit build. Load only when a native build
 
 ## Verification tools
 
-Xcode Accessibility Inspector, XCUITest accessibility audit, snapshot tests at light/dark × glass states, keyboard-only pass, VoiceOver pass.
+Xcode Accessibility Inspector, XCUITest accessibility audit, snapshot tests at light/dark × glass states, keyboard-only pass, VoiceOver pass. Commands, settings matrix and tree dumps: `quality/capture-native.md`.

@@ -35,4 +35,4 @@ Inherit `Frame` navigation (`NavigationThemeTransition` with page refresh by def
 
 ## Verification tools
 
-Accessibility Insights for Windows (FastPass), UI Automation tree, WinAppDriver or Appium UI tests, screenshots at light/dark/high-contrast × 100%/200% text, Narrator pass, keyboard-only pass.
+Accessibility Insights for Windows (FastPass), UI Automation tree, Appium UI tests where already set up, screenshots at light/dark/high-contrast × 100%/225% text, Narrator pass, keyboard-only pass. Commands, settings matrix and tree dumps: `quality/capture-native.md`.

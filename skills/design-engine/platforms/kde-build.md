@@ -34,4 +34,4 @@ Inherited motion: `platforms/kde.md` → Motion.
 
 ## Verification tools
 
-Accerciser (AT-SPI), Orca, GammaRay for QtQuick, screenshots across Breeze Light / Breeze Dark / Breeze Classic, plus any high-contrast scheme the user installs × font size × narrow/wide.
+Accerciser (AT-SPI), Orca, GammaRay for QtQuick, screenshots across Breeze Light / Breeze Dark / Breeze Classic, plus any high-contrast scheme the user installs × font size × narrow/wide. Commands, settings matrix and tree dumps: `quality/capture-native.md`.
