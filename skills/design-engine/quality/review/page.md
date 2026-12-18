@@ -11,6 +11,12 @@ Separate agents, because rubrics in one head compete: the reviewer hunting gradi
 | **Anti-slop** | Specific to this product, or a default nobody chose? | `craft/anti-slop.md`, the ledger, `apps/tells.md` | `quality/review/prompts/page-anti-slop.md` |
 | **UX lens** | Self-evident, scannable, forgiving? | `craft/ux-rules.md`, the profile's UX conventions | `quality/review/prompts/page-ux.md` |
 | **Alignment** | Does it fit what exists, as far as the request says it should? | DESIGN.md, the library files the task touches | `quality/review/prompts/page-alignment.md` |
+| **Usability test** | Can this user finish the top tasks, thinking aloud? | the packet's User and Purpose lines | `quality/review/prompts/page-usability.md` |
+| **Laws of UX** | Where does known psychology predict this user slips? | `craft/ux-laws.md` | `quality/review/prompts/page-laws.md` |
+| **Perception** | What will this user miss, misread or forget? | `craft/ux-people.md` | `quality/review/prompts/page-perception.md` |
+| **Research check** | Which choices rest on guesses about the user? | the packet's origin tags | `quality/review/prompts/page-research.md` |
+
+Every reviewer gets the context packet (`quality/review/context.md`). The research check never blocks: its table goes to the report and Build Notes, never into the merge.
 
 ### Alignment
 
@@ -28,7 +34,15 @@ The maintainer's check that a new part belongs: `quality/review/prompts/page-ali
 | component sheet built or changed (pilot confirmed, library write, token change) | — | — | — | isolation tier: the sections the change touches; every section on a token or `settings` change |
 | a new component, in any mode | by its mode's row | by its mode's row | by its mode's row | isolation tier on its sheet section when a sheet exists, context tier on each screen that uses it |
 
-Run in parallel when the environment allows. Reviewers never see each other's findings, nor the component reviewers'.
+Wherever the UX lens runs, its companions join by the screen's strictness (`quality/review/context.md` → Strictness):
+
+| level | usability test | Laws of UX | perception | research check | cross-check |
+|---|---|---|---|---|---|
+| standard | ✓ | — | — | pilot of a new design or reshape, `review` | — |
+| strict | ✓ | ✓ | ✓ | pilot of a new design or reshape, `review` | ✓ |
+| critical | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+Run in parallel when the environment allows. Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
 
 ## Shared rules
 

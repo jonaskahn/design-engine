@@ -1,6 +1,6 @@
 # Page review: later moments
 
-Loaded with `quality/review/page.md` only for `tune` (incl. `continue` and new screens on a library), building the remaining screens, `review`, or a mirror reported as is. Columns and rules: `quality/review/page.md` → When.
+Loaded with `quality/review/page.md` only for `tune` (incl. `continue` and new screens on a library), building the remaining screens, `review`, or a mirror reported as is. Columns and rules: `quality/review/page.md` → When. The UX lens's companions and the cross-check run wherever it runs, by strictness.
 
 | moment | anti-slop | UX lens | alignment | component review |
 |---|---|---|---|---|
