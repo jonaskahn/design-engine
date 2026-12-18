@@ -24,6 +24,8 @@ Windows App SDK 1.7 to 2.x (`TitleBar` control, drag regions, `SystemBackdropEle
 
 ## Default rules
 
+Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19, 20, 21. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Draw Windows 11 with WinUI 3 controls. Never draw macOS or GNOME chrome.
 2. Window: 8 px corners (0 when snapped or maximized), 1 px stroke, elevation 128 (HTML: Fluent `shadow64`).
 3. Background: Mica, extended into the title bar; content sits on a `LayerFillColorDefault` layer. Fallback solid `SolidBackgroundFillColorBase`.
@@ -184,6 +186,8 @@ NavigationView (left, top, or auto with compact or minimal on narrow windows; ru
 
 Contrast themes (only the `SystemColor*` pairs: Foundations → Color), text scaling (`TextScaleFactor` 1 to 2.25; the title bar grows with it), transparency effects off, animation effects off, Narrator, keyboard and access keys, accent color. Touch targets: rule 20.
 
+Review: FastPass on each key window; a move between monitors of different DPI; Snap flyout from the maximize button. Store policy 10.1 (accurate screenshots) and 10.4 (starts promptly, stays responsive) are the readiness table ✓.
+
 ## Motion
 
 Inherit `Frame` navigation, theme transitions and control animations. Tune with Foundations → Timing and easing. Settings › Accessibility › Visual effects › Animation effects turns motion off. API per relationship and the switch: `platforms/windows-build.md` → Motion APIs.
@@ -224,4 +228,7 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: macOS traffic lights or centered window titles · custom title bar breaking Snap Layouts or caption buttons · Acrylic on everything · 16–24 px radii · one 2 px radius for every small part (source uses 3, 2 and 1.5) · Inter or Roboto instead of Segoe UI Variable · bundling Segoe fonts (license violation) · hamburger-only nav on wide windows · ignoring high contrast · raw hex instead of theme resources.
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): custom title bar breaking Snap Layouts or caption buttons · bundling Segoe fonts (license violation) · ignoring high contrast.
+- **Look** (native look only): macOS traffic lights or centered window titles · Acrylic on everything · 16–24 px radii · one 2 px radius for every small part (source uses 3, 2 and 1.5) · Inter or Roboto instead of Segoe UI Variable · hamburger-only nav on wide windows · raw hex instead of theme resources.
