@@ -34,7 +34,7 @@ Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or
 
 ## 3. Look
 
-Capture: web, first viewport at every device-set width (`apps/web/responsive.md`), full page at phone and desktop large; native, simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen.
+Capture: web, first viewport at every device-set width (`apps/web/responsive.md`), full page at phone and desktop large; native, simulator or preview at compact and expanded, plus the settings matrix when the app runs (`quality/capture-native.md` → Settings matrix); neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen.
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
 

@@ -5,7 +5,7 @@ Loaded with `quality/verify.md` only for a native target or a design-only native
 ## Visual
 
 - Extra states from the profile (Apple 27: glass slider fully clear and fully tinted, Reduce Transparency, Increase Contrast).
-- Tools: Compose Preview screenshot tests, Paparazzi or Roborazzi, swift-snapshot-testing.
+- Tools, settings matrix and tree dumps per platform: `quality/capture-native.md`.
 
 ## Preview frames
 
@@ -13,7 +13,7 @@ A design-only phone or tablet preview meets `apps/mobile/devices.md` → Geometr
 
 ## Probe and comfort
 
-- Probe: the HTML preview at its device frame, or a native runner's records (XCUITest, Compose test) via `run.mjs --records`, only as true as that runner.
+- Probe: the HTML preview at its device frame, or a native runner's records (XCUITest, Compose test) via `run.mjs --records`, only as true as that runner. Records come from tree dumps (`quality/capture-native.md`); pixels never give target size.
 - Comfort on the HTML preview, at device width and platform, so targets and overflow use its numbers:
 
 ```text
