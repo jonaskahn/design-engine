@@ -37,10 +37,19 @@ Generic layout tells (`craft/anti-slop.md` → Soft tells); slop guard per arche
 
 ## Native
 
-OS files add their own `Tells`. Idiom leakage and wrong glass are Hard (`craft/anti-slop.md` → Hard tells).
+OS files add their own `Tells`. **Behavior tells** count under every look: each breaks a platform contract duty (`platforms/contract.md`). **Look tells** count only under `look: native`, `reference` or the native layers of `mixed` (`quality/review/native.md` → Layers). Idiom leakage and wrong glass are Hard there (`craft/anti-slop.md` → Hard tells).
+
+### Behavior tells
+
+- colors that ignore dark mode, contrast themes or Increase Contrast
+- a custom face that ignores Dynamic Type, font scale or Bold Text
+- custom transitions that ignore Reduce Motion or Remove animations
+- painted blur with no solid fallback when transparency is off
+
+### Look tells
 
 - hand-painted glass where system bars or chrome give real material
-- hard-coded colors ignoring accent, dynamic color or color scheme
+- hard-coded colors ignoring accent or dynamic color
 - web fonts (Inter, Roboto) replacing the system face. Exempt: the platform's own face (Roboto on Android, `platforms/android.md`), a fallback-only name in its stack (Inter after Adwaita Sans, `platforms/gnome.md`).
 - one radius everywhere, not each platform's shape scale
 - **web template in native shell:** gradient hero on settings, `rounded-2xl` shadow cards in lists, Lucide not platform icons, marketing layout in a tool
@@ -48,13 +57,26 @@ OS files add their own `Tells`. Idiom leakage and wrong glass are Hard (`craft/a
 
 ## Mobile
 
-- custom push or slide replacing platform navigation and its back gesture
-- Android fade-through on iOS tabs; iOS springy pushes on Android
+### Behavior tells
+
+- custom push or slide that kills the platform back gesture or system back
 - **frame from memory:** guessed radius, island, status bar or safe areas (`apps/mobile/devices.md`)
+- targets under the contract floor; labels clipped or spilling at large text
+
+### Look tells
+
+- custom push or slide replacing platform navigation
+- Android fade-through on iOS tabs; iOS springy pushes on Android
 - **one control set for both OSes** (idiom leakage): Material chips, fields or icons on iOS; iOS segmented controls and checkmark lists on Android
-- controls under platform metric, icons too big for their button, labels clipped or spilling (`platforms/<platform>.md` → Control metrics)
+- controls under platform metric, icons too big for their button (`platforms/<platform>.md` → Control metrics)
 
 ## Desktop
 
-- custom title bars or chrome breaking caption buttons, Snap Layouts, tiling, full screen
+### Behavior tells
+
+- custom title bars or chrome breaking caption buttons, Snap Layouts, tiling, full screen, drag or the system menu
+- Mac app with no menu bar commands; a shortcut that changes a standard meaning
+
+### Look tells
+
 - iOS springy pushes on Windows or GNOME; bounce on macOS window content
