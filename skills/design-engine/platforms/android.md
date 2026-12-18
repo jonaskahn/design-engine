@@ -26,6 +26,8 @@ Expressive changes and vendor evidence: `platforms/android-changes.md`. Load onl
 
 ## Default rules
 
+Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme, `MotionScheme.expressive()`; `standard()` on dense data screens.
 2. Color only through roles. Separate layers with `surface` and `surfaceContainerLowest…Highest`, not drop shadows. Shadows only where the component has one (FAB, menu, nav bar Level2).
 3. Type on the M3 ramp in the system sans. Emphasized weights only for hero or selected moments. No height or line count tied to Roboto metrics: from Android 18 the OEM can change the system sans.
@@ -204,6 +206,8 @@ Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded 
 
 Font scale (to 200%, non-linear), OEM system font (Android 18), display size, TalkBack, Switch Access, color correction and high-contrast text, remove animations (motion schemes must collapse), dark theme.
 
+Review: Core app quality and Adaptive app quality test IDs are the readiness table ✓. Enforced by target SDK, whatever the look: 35 draws edge-to-edge; 36 removes the opt-out and stops calling `onBackPressed`; 37 ignores orientation and resize locks at sw ≥ 600 dp, games exempt ✓.
+
 ## Motion
 
 Inherit Navigation transitions, predictive back (system back-to-home and cross-activity animations) and Material components, which read the theme's `MotionScheme`.
@@ -249,4 +253,7 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · ignored insets, no edge-to-edge · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from remembered numbers · button icons that don't match the button size's token (rule 8) · the 80 dp baseline navigation bar drawn as the Expressive default · layouts fixed to Roboto glyph metrics · labels clipped or spilling out of buttons and chips.
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): ignored insets, no edge-to-edge · layouts fixed to Roboto glyph metrics · labels clipped or spilling out of buttons and chips.
+- **Look** (native look only): iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from remembered numbers · button icons that don't match the button size's token (rule 8) · the 80 dp baseline navigation bar drawn as the Expressive default.
