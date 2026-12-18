@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — stricter page review
+
+Page reviewers judge the screen against its user, purpose and system, and review effort follows what failure costs.
+
+- **Context packet** (`quality/review/context.md`): user, purpose, system and design for every page reviewer; each is a fresh agent per round. Missing intent is `[assumed]`, and a finding resting only on it is at most P2.
+- **Strictness** standard, strict, critical, picked from stakes; `settings.review` in DESIGN.md sets a minimum. Critical: argue against first, no pass without evidence, a P2 on a top-task step counts as P1. Strict and critical raise the P2 and P3 cap to 8.
+- **New reviewers** beside anti-slop, UX lens and alignment: usability test (Rocket Surgery Made Easy), Laws of UX (`craft/ux-laws.md`), perception and memory (`craft/ux-people.md`, from 100 Things Every Designer Needs to Know About People), research check (Just Enough Research; never blocks). They join the UX lens by strictness (`quality/review/page.md` → When).
+- **Anti-slop is also a UI critic:** hierarchy, rhythm, type, color and fit, judged against the brand and the user.
+- **Cross-check:** a fresh auditor after the merge, at strict and critical, keeps, drops or raises findings on evidence and names gaps; no taste.
+- Gate score line gains `strictness`, `test`, `laws`, `people`, `check` and `research`. Inline fallbacks, review-mode report and Build Notes list assumed context and research steps.
+- Evals: `evals/review/` seeded-defect screen and clean twin (`evals/README.md` → 1e), `tests/review.test.mjs`; books credited in `docs/SOURCES.md`.
+
 ## 3.2.0 — one file per platform, fewer loads
 
 The skill loads in two read rounds: `SKILL.md`, then one batch per stage. Folders are flatter, each platform lives in one file with a token file beside it, and rule conflicts are settled in one place.
