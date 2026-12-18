@@ -19,7 +19,7 @@ Nothing renders: review the code only, reported as **Not checked on screen** (`c
 ## 3. Report
 
 1. The gate's score line.
-2. Findings, P0 to P3. Each: rule ID, element, evidence (file:line or capture region), smallest fix. P2 and P3: at most five per agent. Base-layer findings (reset, global rule or inline `style` beating a component) lead among equals and name the winning rule: one fix there clears many symptoms.
+2. Findings, P0 to P3. Each: rule ID, element, evidence (file:line or capture region), smallest fix. P2 and P3 capped per agent (`quality/gate.md` → Severity). Base-layer findings (reset, global rule or inline `style` beating a component) lead among equals and name the winning rule: one fix there clears many symptoms.
 3. Assumed context: every `[assumed]` packet line, so the user can correct it; then the research check's three research steps.
 4. What works and should stay: at most three lines.
 5. The three changes that matter most; one **Recommended** first move.
