@@ -17,7 +17,7 @@ INPUTS
 - DESIGN.md and its ledger: {design_md}
 - Brief with its Market line: {brief}
 - Icon level, slots and exceptions: {icons}
-- Rubric: {anti_slop_md} and {tells_md}
+- Rubric: {anti_slop_md} and {tells_md}; native screens: only the tells its look allows (`quality/review/native.md` → Layers)
 - Strictness: {strictness}
 
 TASK, in order:

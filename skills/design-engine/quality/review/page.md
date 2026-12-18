@@ -15,6 +15,7 @@ Separate agents, because rubrics in one head compete: the reviewer hunting gradi
 | **Laws of UX** | Where does known psychology predict this user slips? | `craft/ux-laws.md` | `quality/review/prompts/page-laws.md` |
 | **Perception** | What will this user miss, misread or forget? | `craft/ux-people.md` | `quality/review/prompts/page-perception.md` |
 | **Research check** | Which choices rest on guesses about the user? | the packet's origin tags | `quality/review/prompts/page-research.md` |
+| **Platform contract** | Does it keep its OS duties, whatever its look? | `platforms/contract.md` | `quality/review/prompts/page-contract.md` |
 
 Every reviewer gets the context packet (`quality/review/context.md`). The research check never blocks: its table goes to the report and Build Notes, never into the merge.
 
@@ -41,6 +42,8 @@ Wherever the UX lens runs, its companions join by the screen's strictness (`qual
 | standard | ✓ | — | — | pilot of a new design or reshape, `review` | — |
 | strict | ✓ | ✓ | ✓ | pilot of a new design or reshape, `review` | ✓ |
 | critical | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+On a native screen, the platform contract reviewer joins wherever the anti-slop or UX lens runs, at every strictness. The anti-slop reviewer then gets only the tells the look allows (`quality/review/native.md` → Layers). Under `custom` or `mixed`, alignment judges the own system against `settings.design-system` or the app's repeated components, and the UX lens walks each custom control on a top task.
 
 Run in parallel when the environment allows. Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
 

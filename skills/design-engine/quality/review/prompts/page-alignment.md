@@ -12,6 +12,7 @@ Report only fit with what exists, not component anatomy or states.
 INPUTS
 - Context (user, purpose, system, design): {context}
 - Request (extend, fix, reshape): {request}; DESIGN.md, ledger: {design_md}
+- Own system under a custom or mixed look: {design_system}
 - Library: indexes, layout.md, touched files, files in their Used in: {library_files}
 - Sibling screen (same template or navigation section), narrowest, widest: {sibling_captures}
 - New captures, same widths: {captures}; drift, if run: {drift}; code: {code}
@@ -20,7 +21,7 @@ INPUTS
 TASK:
 0. Critical only: argue against first, as {strictness} says.
 1. Scope: nothing outside the request changed. Reshape: kept stays kept, changes landed.
-2. Reuse: existing components, tokens; no near-duplicate; no raw value a token covers.
+2. Reuse: existing components, tokens; no near-duplicate; no raw value a token covers. Under a custom look: one component, one look and behavior across screens and targets.
 3. Logic: names, statuses, units, fields, states match exactly; flows enter, exit, confirm alike; visible business rules hold.
 4. Interaction and navigation: same task, same way, feedback, confirmation, undo; entry, exit, place match the Screens index.
 5. Words and motion: one name per action; existing motion vocabulary.

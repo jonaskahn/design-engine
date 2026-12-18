@@ -24,6 +24,7 @@ TASK:
 3. Clickability map (UX-H3).
 4. Primary path: rate each top-task step self-evident, needs a moment, or needs explanation (UX-H2); note steps that aren't mindless choices.
 5. Gulf check per action: can the user tell what it does and that it worked? (UX-H6, UX-S10)
+5b. Custom control on a top task: will the user notice it, know what it does, and see that it worked? A no is P1.
 6. Failure walk: one error, one destructive action, one back navigation mid-task (UX-H5, UX-H7, UX-H8); in the running build, else the states shown.
 7. Ethics: pricing, consent, cancellation, notifications, engagement mechanics (UX-F3, UX-H9, UX-S12).
 8. Hierarchy and density: blurred and grayscale focal points, primary action count (UX-S2, UX-S1), density against posture (UX-S11, calibrating).
