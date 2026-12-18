@@ -24,6 +24,8 @@ Tahoe (26) and 27 release notes, and touch-display Macs: `platforms/macos-change
 
 ## Default rules
 
+Contract rules (every look): 10, 12 (10 pt floor), 13, 20. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Draw one standard window: traffic lights top-leading, colored only in the key window, gray in main-not-key and inactive windows.
 2. Integrate the toolbar with the title bar. Title the window in under 15 characters and never with the app name.
 3. Never cite a window, sidebar or control radius as Apple's. Make inner corners concentric with their container.
@@ -127,6 +129,8 @@ Sidebar (source list) · content · optional inspector. Toolbar with unified tit
 
 Reduce Transparency, Increase Contrast, Reduce Motion, sidebar size (General settings; no Dynamic Type), VoiceOver, Full Keyboard Access, Differentiate Without Color. Test glass at slider extremes and with Reduce Transparency and Increase Contrast.
 
+Review: open every menu and check it against `platforms/contract.md` → Desktop; try the standard shortcuts in each window. Eight of the nine App Store Accessibility Nutrition Labels apply on Mac; Larger Text does not ✓.
+
 ## Motion
 
 Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, popovers, toolbar and sidebar collapse, list selection, glass morphing. Split-view content changes in place or crossfades, never pushes. Apple publishes no durations: inherit system timing. API per relationship, Reduce Motion switch and test: `platforms/macos-build.md` → Motion APIs.
@@ -167,4 +171,7 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: iOS-sized controls everywhere · bottom tab bar in a window · hamburger menu · commands with no menu item or shortcut · custom traffic lights or title bar breaking full screen and tiling · hard-coded window radii · floating sidebar card on 27 · bezelled or circled toolbar icons · single-window app that should be document-based · web-style modal overlays instead of sheets · centered titles with no toolbar.
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): commands with no menu item or shortcut · custom traffic lights or title bar breaking full screen and tiling.
+- **Look** (native look only): iOS-sized controls everywhere · bottom tab bar in a window · hamburger menu · hard-coded window radii · floating sidebar card on 27 · bezelled or circled toolbar icons · single-window app that should be document-based · web-style modal overlays instead of sheets · centered titles with no toolbar.
