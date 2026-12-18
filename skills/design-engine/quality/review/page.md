@@ -42,6 +42,15 @@ Run in parallel when the environment allows. Reviewers never see each other's fi
 - **Fix loop:** `quality/gate.md` → Fix loop; its two-loop limit covers all page reviewers together.
 - **No subagent:** inline passes, `quality/review/fallbacks.md`.
 
+## Cross-check
+
+A fresh auditor after the merge, at strict and critical (`quality/review/context.md` → Strictness): `quality/review/prompts/page-crosscheck.md`.
+
+- **Inputs:** the packet, the captures, the merged findings with reviewer names removed, and what each reviewer and check covered.
+- **Evidence, not taste.** It keeps, drops, downgrades, raises or merges findings, and names gaps no reviewer covered. A new finding needs full evidence.
+- **The builder applies every verdict.** Only a probe number overrules one; the loser is logged as an eval false positive.
+- **Once per loop,** on that loop's merged findings. Its raises and new findings join the fix loop.
+
 ## Record
 
 `quality/gate.md` → Record; the score line carries one field per agent.
