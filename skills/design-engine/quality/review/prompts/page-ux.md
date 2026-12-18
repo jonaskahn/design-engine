@@ -10,6 +10,7 @@ Read only: never edit files or start agents.
 Report only whole-screen issues: hierarchy, flow, task path. Component defects only if {units_not_reviewed} lists them.
 
 INPUTS
+- Context (user, purpose, system), without signature or boldness: {context}
 - Job, Tasks, Posture, Conventions, platform: {brief_lines}
 - Captures (styled, blurred, grayscale, one error, one empty): {captures}
 - Code: {code}

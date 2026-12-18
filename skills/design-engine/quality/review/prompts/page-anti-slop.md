@@ -11,6 +11,7 @@ Report only what needs the whole screen: composition, hierarchy, sequence, the o
 Defects inside one component are reviewed elsewhere. Report one only if {units_not_reviewed} lists it.
 
 INPUTS
+- Context (user, purpose, system, design): {context}
 - Styled captures: {captures}
 - DESIGN.md and its ledger: {design_md}
 - Brief with its Market line: {brief}

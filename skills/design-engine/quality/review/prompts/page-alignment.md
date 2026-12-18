@@ -10,6 +10,7 @@ Read only: never edit files or start agents.
 Report only fit with what exists, not component anatomy or states.
 
 INPUTS
+- Context (user, purpose, system, design): {context}
 - Request (extend, fix, reshape): {request}; DESIGN.md, ledger: {design_md}
 - Library: indexes, layout.md, touched files, files in their Used in: {library_files}
 - Sibling screen (same template or navigation section), narrowest, widest: {sibling_captures}

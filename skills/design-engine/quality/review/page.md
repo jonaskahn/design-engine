@@ -34,7 +34,8 @@ Run in parallel when the environment allows. Reviewers never see each other's fi
 
 - **Read-only.** No edit tools, no Agent tool. A reviewer reads its inputs and returns findings; the builder fixes.
 - **Fixed brief.** Start each reviewer from its brief file, placeholders filled from its listed inputs and nothing else. `{units_not_reviewed}`: units no component review ran on.
-- **Isolation.** Only the listed inputs: not the conversation, the build reasoning or other reviewers' findings. The role line says it sees this for the first time.
+- **Context packet.** `{context}` in every brief: user, purpose, system, design (`quality/review/context.md`). Fill it once per screen, before any reviewer starts.
+- **Isolation.** A fresh agent with only the listed inputs (`quality/review/context.md` → Fresh start). The role line says it sees this for the first time.
 - **Whole screen only.** A defect inside one component goes to its unit reviewer. A page reviewer reports it only when no component review ran on that unit, and says so.
 - **Severity, evidence, rank, cap, targeted fixes:** `quality/gate.md` → Severity.
 - **Merge.** The builder merges outputs. One element flagged twice: one finding at the higher severity, both rule IDs.
