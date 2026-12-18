@@ -4,6 +4,7 @@ Where ideas and facts in the skill come from. Borrowed ideas are rewritten in ou
 
 - Idea sources
 - Review sources
+- Native review sources
 - Brand and system sources
 - Checks
 
@@ -33,6 +34,19 @@ Books behind the page reviewers. Ideas are rewritten as screen tests; no text, l
 | Susan Weinschenk, *100 Things Every Designer Needs to Know About People* (New Riders, 2nd ed. 2020) | how people see, read, remember, focus and decide | `skills/design-engine/craft/ux-people.md` |
 | Steve Krug, *Rocket Surgery Made Easy* (New Riders, 2010) | scenario tasks in the user's words, think-aloud, worst problems first, tweak over redesign | `skills/design-engine/quality/review/prompts/page-usability.md` |
 | Erika Hall, *Just Enough Research* (A Book Apart, 2nd ed. 2019) | assumptions sorted by evidence and risk; the smallest research that settles a guess | `skills/design-engine/quality/review/prompts/page-research.md` |
+
+## Native review sources
+
+Official guides behind the native review (3.3.0), read on 2026-12-18. Rules are rewritten in our own words; values stay cited in `docs/sources/<platform>.md`.
+
+| source | what we took | used in |
+|---|---|---|
+| Apple HIG [Branding](https://developer.apple.com/design/human-interface-guidelines/branding), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility); [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/); [Accessibility Nutrition Labels](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels) | own look allowed, system behavior kept; settings an app must honor | `skills/design-engine/platforms/contract.md`, `skills/design-engine/platforms/ios.md` |
+| Android [Core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality), [Adaptive app quality](https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-2), [Custom design systems in Compose](https://developer.android.com/develop/ui/compose/designsystems/custom), [Predictive back](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture) | quality checks as a contract; a custom system as a valid choice | `skills/design-engine/platforms/contract.md`, `skills/design-engine/platforms/android.md` |
+| Microsoft [Title bar](https://learn.microsoft.com/windows/apps/develop/title-bar), [Text scaling](https://learn.microsoft.com/windows/uwp/design/input/text-scaling), [Contrast themes](https://learn.microsoft.com/windows/apps/design/accessibility/high-contrast-themes), [Store policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [Accessibility Insights FastPass](https://accessibilityinsights.io/docs/windows/getstarted/fastpass/) | caption buttons, 225% text, contrast themes, capture checks | `skills/design-engine/platforms/contract.md`, `skills/design-engine/quality/capture-native.md` |
+| GNOME HIG [Accessibility](https://developer.gnome.org/hig/guidelines/accessibility.html), [Keyboard](https://developer.gnome.org/hig/guidelines/keyboard.html); [XDG Settings portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html); Flathub [quality guidelines](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines/quality-guidelines) | keyboard and settings rules for every look | `skills/design-engine/platforms/gnome.md`, `skills/design-engine/platforms/contract.md` |
+| KDE HIG [Accessibility](https://develop.kde.org/hig/accessibility/); Qt [Accessibility](https://doc.qt.io/qt-6/accessible.html), [High DPI](https://doc.qt.io/qt-6/highdpi.html), [Quick Controls styles](https://doc.qt.io/qt-6/qtquickcontrols-styles.html) | accessible names, DPI, styles as the own-system path | `skills/design-engine/platforms/kde.md`, `skills/design-engine/platforms/qt.md` |
+| [EN 301 549](https://accessible.canada.ca/en-301-549-accessibility-requirements-ict-products-and-services-11-software) §11.7 | software must follow the user's platform settings | `skills/design-engine/platforms/contract.md` |
 
 ## Brand and system sources
 
