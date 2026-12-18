@@ -24,6 +24,8 @@ Qt 6.9 to 6.12 and macOS 26: `platforms/qt-changes.md`. Load only to refresh thi
 
 ## Default rules
 
+Contract rules (every look): 11 (window chrome duties), 15, 16. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Pick the style per OS from Qt's default table (Foundations). Never put one Qt style on every OS unless the user asks for a brand shell.
 2. Widgets desktop tools: the platform style (windows11, macOS, Fusion, or Breeze on KDE) with a full menu bar, a toolbar, dock panels and a status bar.
 3. Qt Quick on Windows 11 with a Fluent look: FluentWinUI3, buttons 32, text fields 30, control radius 4, dialog radius 8, Segoe UI Variable 14 px.
@@ -182,4 +184,7 @@ GammaRay, Accerciser and Orca on Linux (AT-SPI Collection enables Orca browse mo
 
 ## Tells
 
-Add to Avoid when not chosen: one Qt style on every OS · Material with the default Pink accent · a Mica or Acrylic preview of a FluentWinUI3 window that adds no backdrop · Switch or TabBar on the Quick macOS style (Fusion fallback) · Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS screen · hand-ordered dialog buttons · a custom title bar that hides native caption buttons or traffic lights · hard-coded pixel fonts on Widgets · Qt's style PNGs pasted into previews · a Fluent NavigationView imitation presented as native.
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): a custom title bar that hides native caption buttons or traffic lights · hard-coded pixel fonts on Widgets.
+- **Look** (native look only): one Qt style on every OS · Material with the default Pink accent · a Mica or Acrylic preview of a FluentWinUI3 window that adds no backdrop · Switch or TabBar on the Quick macOS style (Fusion fallback) · Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS screen · hand-ordered dialog buttons · Qt's style PNGs pasted into previews · a Fluent NavigationView imitation presented as native.
