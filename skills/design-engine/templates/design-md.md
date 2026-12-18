@@ -26,7 +26,7 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
   | `breakpoints` | px widths, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
-  | `look` | `native` · `reference: <name or link>` · `custom` · `mixed`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction, review layers |
+  | `look` | `native` · `reference: <name or link>` · `custom` · `mixed`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction, review layers (`quality/review/native.md` → Layers) |
   | `look-source` | `user` · `detected` · `assumed`: where the look came from | review (findings on an assumed look stay P2) |
   | `look-scope` | `mixed` only: custom layers, e.g. `[content, controls]`; the rest stay native. Layers: `content`, `controls`, `navigation`, `chrome`, `motion` | review layers, scanner (idiom rules) |
   | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
