@@ -5,7 +5,7 @@
 
 An agent skill for designing web, mobile, desktop, and email interfaces. Get a platform-correct direction, a reusable prompt, and a design library that later sessions reuse. Ask it to build, and it implements and checks the result.
 
-[![version](https://img.shields.io/badge/version-3.2.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-3.2.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 

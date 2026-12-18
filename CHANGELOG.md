@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — stricter page review
+## 3.2.1 — stricter page review
 
 Page reviewers judge the screen against its user, purpose and system, and review effort follows what failure costs.
 
