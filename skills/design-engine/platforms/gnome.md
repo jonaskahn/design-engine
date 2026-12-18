@@ -24,6 +24,8 @@ libadwaita 1.8 to 1.10, GTK 4.23 and GNOME 48 fonts: `platforms/gnome-changes.md
 
 ## Default rules
 
+Contract rules (every look): 14, 19, 20. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Draw libadwaita 1.10 on GNOME 51. Recheck when GNOME 52 ships.
 2. UI text is Adwaita Sans 11pt, code is Adwaita Mono 11pt. No other UI font.
 3. Use only the libadwaita type ramp (table below). No all caps.
@@ -171,6 +173,8 @@ AdwApplicationWindow + AdwToolbarView + AdwHeaderBar: no menubar, a primary menu
 
 High contrast, large text, reduced motion, system dark style, Orca, keyboard navigation and mnemonics, the user's accent.
 
+Review: the HIG accessibility test is the procedure: names on every element, high contrast, large text, keyboard only, Orca with the display off, on-screen keyboard in every entry ✓. Flathub quality guidelines are the readiness table ✓.
+
 ## Motion
 
 Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` collapse, `AdwDialog` (bottom sheet when narrow), `AdwToast`, `AdwTabOverview`, `AdwCarousel`, `AdwBottomSheet`. Timed animations for system-triggered changes, springs for gestures; timing in Foundations → Timing. Reduce Animation (`gtk-enable-animations`) skips Adwaita animations. API per relationship and tests: `platforms/gnome-build.md` → Motion APIs.
@@ -210,4 +214,7 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: a menubar · hard-coded colors instead of accent variables · custom CSS breaking dark or high contrast · more than one suggested-action per view · title case everywhere · hand-made 1 px bordered cards instead of `.card` or boxed lists · fixed-width windows that don't adapt · GtkStackSidebar in new code · bundled fonts replacing Adwaita Sans · minimize and maximize buttons in the default chrome · a row of linked buttons instead of AdwToggleGroup · round window corners when maximized or tiled · deprecated classes: `.flat` on header bars (1.4, use AdwToolbarView), `.dim-label` (1.7, use `.dimmed`), `.opaque` (1.6), `.large-title` (1.2), `.content`, `.sidebar`, `.app-notification` · AdwEnumListModel in new code (1.10, use GtkEnumList).
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): custom CSS breaking dark or high contrast · fixed-width windows that don't adapt.
+- **Look** (native look only): a menubar · hard-coded colors instead of accent variables · more than one suggested-action per view · title case everywhere · hand-made 1 px bordered cards instead of `.card` or boxed lists · GtkStackSidebar in new code · bundled fonts replacing Adwaita Sans · minimize and maximize buttons in the default chrome · a row of linked buttons instead of AdwToggleGroup · round window corners when maximized or tiled · deprecated classes: `.flat` on header bars (1.4, use AdwToolbarView), `.dim-label` (1.7, use `.dimmed`), `.opaque` (1.6), `.large-title` (1.2), `.content`, `.sidebar`, `.app-notification` · AdwEnumListModel in new code (1.10, use GtkEnumList).
