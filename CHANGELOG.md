@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.3.0 — fair native review
+
+A native app with its own design system is a choice, not a fault. Review splits what every app owes the platform from what only a native look must match.
+
+- **Look values** (`templates/design-md.md` → Rules): `look` gains `mixed`; new settings `look-source`, `look-scope` and `design-system`. Review reads the look from the code and never asks (`quality/review/native.md` → Look reading).
+- **Platform contract** (`platforms/contract.md`): targets, text scaling, contrast, color settings, back and escape, window chrome, keyboard, screen reader, motion and DPI, owed under every look.
+- **Layers** (`quality/review/native.md`): contract, idiom and own system. Idiom is judged only under a native look; under a custom look it is at most one uncounted P3 note per screen.
+- **Platform files** tag their contract rules and split tells into behavior and look (`apps/tells.md`, `platforms/<os>.md`). An own design system is allowed across targets (`platforms/multi-target.md`).
+- **Contract reviewer** (`quality/review/prompts/page-contract.md`) joins page review on native screens; alignment checks a detected own system.
+- **Evidence levels** E0 to E3 on the score line and in review mode, with readiness tables. **Native capture** recipes per platform (`quality/capture-native.md`); build checks point to it.
+- **Scanner:** `idiom-leakage`, `fake-glass-native` and `platform-icon-leak` are reported, not counted, under a custom look or a mixed look whose custom layers they touch. Eval: `native preview, own system`.
+- **Fixes:** Windows text tested at 225%; iOS checkbox exception; Android `ShortNavigationBar` and `WideNavigationRail` names. Sources credited in `docs/SOURCES.md`.
+
 ## 3.2.1 — stricter page review
 
 Page reviewers judge the screen against its user, purpose and system, and review effort follows what failure costs.
