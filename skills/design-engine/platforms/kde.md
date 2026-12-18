@@ -20,6 +20,8 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 
 ## Default rules
 
+Contract rules (every look): 17, 18, 19. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Target Plasma 6.8 with Breeze. Treat "Breeze (Union)" as the same look; never draw Ocean.
 2. Take every color from the user's scheme through `Kirigami.Theme` roles. Preview in Breeze Light and Breeze Dark with the values below. Breeze ships no high-contrast scheme.
 3. Lists and content on the View set; window chrome and forms on the Window set; toolbars and page headers on the Header set.
@@ -140,6 +142,8 @@ Segmented group: no checked metrics. Look up before drawing.
 
 The user's color scheme (Breeze ships none for high contrast; a user can install one), font size, animation speed (Units durations follow it), Orca, keyboard navigation and shortcuts.
 
+Review: the HIG accessibility procedure: system font at 14, keyboard only, pointer only, touch only, an unfamiliar color scheme, audio muted, Orca reads "label, type", animations off ✓. Flathub quality guidelines are the readiness table ✓.
+
 ## Motion
 
 Inherit `pageStack` column push and swipe on narrow windows, drawers, `Kirigami.Dialog`, QQC2 controls under Breeze.
@@ -182,4 +186,7 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: hard-coded colors or pixel spacing instead of Theme and Units · raw `Text{}` ignoring the system font · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): raw `Text{}` ignoring the system font.
+- **Look** (native look only): hard-coded colors or pixel spacing instead of Theme and Units · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.
