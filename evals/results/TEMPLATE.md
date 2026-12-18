@@ -55,6 +55,16 @@ Mode: design-only, every **Recommended** option accepted (`evals/README.md` → 
 
 **Agreement across 3 runs:** <n>
 
+## Page review (`evals/README.md` → 1e)
+
+| run | catch rate | precision | clean-twin P0–P2 | locked violations (confirmed) | research guesses named |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+
+**Agreement across 3 runs:** <n> · **catch rate at standard:** <n> · **catch rate without cross-check:** <n>
+
 ## Calibrating rules
 
 | rule | findings | judged false positive | promote? |
