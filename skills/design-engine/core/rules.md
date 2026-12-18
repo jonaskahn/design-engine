@@ -70,7 +70,7 @@ Open intent carries a provisional tag, never a decision, until the user answers.
 
 - `[detected: <basis>]`: read from signals, shown while the question is open (`core/ask.md` → Market signals).
 - `[suggested]`: applied without the user's answer, unattended or because the reply skipped that line. Build Notes list it as open with the alternatives.
-- `[assumed]`: review only (`modes/review.md`).
+- `[assumed]`: review only (`modes/review.md`, `quality/review/context.md`).
 - `[pending icon level]`: `craft/icons.md` → Plan.
 
 Facts carry a source and a mark, not a decision tag. One notation everywhere:
