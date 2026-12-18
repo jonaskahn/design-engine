@@ -14,7 +14,7 @@ Run the profile's `Verification tools` (web: axe-core, Lighthouse).
 
 Screenshots, not just a passing build. Capture what applies:
 - light / dark, high or increased contrast;
-- 100% / 200% text (Dynamic Type accessibility size, Android font scale 2.0, Windows text scale);
+- 100% and largest text (Dynamic Type accessibility size, Android font scale 2.0, Windows text scale 225%; web 200%);
 - compact / expanded (web: every device-set width; mobile size classes; narrow, wide desktop windows);
 - RTL when localized;
 - web text-spacing override (WCAG 1.4.12): line height 1.5, paragraph spacing 2× font size, letter spacing 0.12em, word spacing 0.16em, `!important` on every element; nothing clipped, overlapped, lost or cut;
