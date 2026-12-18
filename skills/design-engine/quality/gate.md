@@ -40,7 +40,7 @@ Capture: web, first viewport at every device-set width (`apps/web/responsive.md`
 
 Tests run on images, not code; reviewers cite them by number.
 
-1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage; wrong glass.
+1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass under a native look (`quality/review/native.md` → Layers).
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
 3. **Five-second:** first viewport only. What is it, for whom, what is remembered? The third answer should be the signature. "A gradient", "clean", "modern" fail.
 4. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
@@ -83,6 +83,7 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 | P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced* | Soft |
 | P3 | polish | — |
 
+- **Native layers:** contract, own system and idiom findings rank by `quality/review/native.md` → Layers. A custom look is never a finding by itself.
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: screenshot region (capture file and area) or probe node with measured value. Any missing: P2, *unevidenced*. Scanner findings carry `file:line`.
 - **Strictness** (standard, strict, critical) raises the evidence bar, the cap and task-path severity: `quality/review/context.md` → Strictness.

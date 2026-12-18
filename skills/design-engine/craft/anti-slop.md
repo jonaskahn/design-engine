@@ -28,9 +28,9 @@ Instead: spacing and grouping; tonal surface step; full 1px border around contai
 
 **4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when reveal script, timeline or observer fails.
 
-**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: Hard `platform-icon-leak` catches icons, visual pass the rest (`craft/icons.md` → Checks). Inside one platform: unconventional skeleton for standard task user did not pick (`UX-H12`).
+**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: Hard `platform-icon-leak` catches icons, visual pass the rest (`craft/icons.md` → Checks). Inside one platform: unconventional skeleton for standard task user did not pick (`UX-H12`). Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most (`quality/review/native.md` → Layers).
 
-**6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is Soft tell (Components, below).
+**6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is Soft tell (Components, below). Same look condition as 5; under any look, glass that drops text below contrast or ignores Reduce Transparency is a contract finding (`platforms/contract.md`).
 
 **7. Manipulative patterns** (`UX-H9`). False ones (fake timers, invented scarcity, late costs, pre-checked consent, disguised ads) are floor (`UX-F3`), not tell.
 
