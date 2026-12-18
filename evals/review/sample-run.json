@@ -1,0 +1,70 @@
+{
+  "page-seeded": [
+    {
+      "agent": "sample",
+      "findings": [
+        {
+          "unit": "pay-step",
+          "rule": "Fitts's law",
+          "severity": "P1",
+          "fix": "smallest fix"
+        },
+        {
+          "unit": "pay-step",
+          "rule": "P7",
+          "severity": "P1",
+          "fix": "smallest fix"
+        },
+        {
+          "unit": "balances",
+          "rule": "UX-H2",
+          "severity": "P1",
+          "fix": "smallest fix"
+        },
+        {
+          "unit": "confirmation",
+          "rule": "UX-S10",
+          "severity": "P1",
+          "fix": "smallest fix"
+        },
+        {
+          "unit": "error-toast",
+          "rule": "UX-H5",
+          "severity": "P0",
+          "fix": "smallest fix"
+        },
+        {
+          "unit": "summary",
+          "rule": "UX-S2",
+          "severity": "P1",
+          "fix": "smallest fix"
+        },
+        {
+          "unit": "balances",
+          "rule": "UX-F2",
+          "severity": "P0",
+          "fix": "smallest fix"
+        }
+      ]
+    }
+  ],
+  "page-clean": [
+    {
+      "agent": "sample",
+      "findings": [
+        {
+          "unit": "numerals",
+          "rule": "type",
+          "severity": "P2",
+          "fix": "swap IBM Plex Mono for the body face"
+        },
+        {
+          "unit": "page",
+          "rule": "UX-S5",
+          "severity": "P3",
+          "fix": "trim the hint"
+        }
+      ]
+    }
+  ]
+}

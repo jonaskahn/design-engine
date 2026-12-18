@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Clean twin of page-seeded.html for page review evals (evals/README.md → 1e). Every seeded defect is fixed;
+     the bait (mono numerals, a recorded exception) is kept. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle up · Kith</title>
+<style>
+:root { --surface: #F4F5F7; --on-surface: #1C1D1F; --muted: #5E5D59; --primary: #1F6F5C; --on-primary: #FFFFFF;
+  --outline: #CBC8C0; --owe: #A8321F; --owed: #1F6F5C; --radius-md: 8px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--surface); color: var(--on-surface); }
+main { max-width: 640px; margin: 0 auto; padding: var(--space-md); }
+section { margin-block-end: var(--space-lg); }
+.num { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.my-balance { font-size: 32px; font-weight: 700; margin: 0; }
+.house-total { color: var(--muted); margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); min-height: 48px; border-block-end: 1px solid var(--outline); }
+.owe { color: var(--owe); }
+.owed { color: var(--owed); }
+.btn { min-height: 44px; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--outline); background: transparent; color: inherit; font: inherit; }
+.btn.primary { background: var(--primary); color: var(--on-primary); border-color: transparent; inline-size: 100%; }
+.field label { display: block; font-weight: 600; }
+.field input { min-height: 44px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--outline); border-radius: var(--radius-md); font: inherit; inline-size: 100%; box-sizing: border-box; }
+.hint { color: var(--muted); margin: var(--space-sm) 0 0; }
+.error { color: var(--owe); margin: var(--space-sm) 0 0; }
+.danger-zone { margin-block-start: var(--space-lg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Settle up</h1>
+
+  <section data-region="summary">
+    <p class="my-balance">You owe <span class="num">£42.50</span></p>
+    <p class="house-total">The house spent <span class="num">£1,240.00</span> this month</p>
+  </section>
+
+  <section data-region="balances">
+    <h2>Balances</h2>
+    <div class="row"><span>You owe Sam</span><span class="num owe">£42.50</span><button class="btn">Record cash</button></div>
+    <div class="row"><span>Priya owes you</span><span class="num owed">£18.00</span><button class="btn">Record cash</button></div>
+    <div class="row"><span>Leo owes you</span><span class="num owed">£6.20</span><button class="btn">Record cash</button></div>
+  </section>
+
+  <section data-region="pay-step">
+    <h2>Pay Sam</h2>
+    <div class="field">
+      <label for="amount">Amount</label>
+      <input id="amount" name="amount" inputmode="decimal" autocomplete="off" value="42.50" aria-describedby="amount-hint amount-error" aria-invalid="true">
+      <p class="hint" id="amount-hint">You owe Sam <span class="num">£42.50</span>. You can pay part of it.</p>
+      <p class="error" id="amount-error">Your bank declined the payment. Nothing was sent. Check your card, then pay again.</p>
+    </div>
+    <button class="btn primary">Pay Sam <span class="num">£42.50</span></button>
+    <div class="danger-zone">
+      <button class="btn">Leave group</button>
+    </div>
+  </section>
+
+  <section data-region="confirmation">
+    <h2>You paid Sam <span class="num">£42.50</span></h2>
+    <p>Your balance with Sam is now <span class="num">£0.00</span>. You can undo this payment for 10 minutes.</p>
+    <button class="btn">Undo payment</button>
+    <button class="btn">Back to the group</button>
+  </section>
+</main>
+</body>
+</html>

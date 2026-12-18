@@ -1,0 +1,40 @@
+// Page review evals (evals/README.md → 1e): the seeded screen, its clean twin and the answers stay in step
+// with the reviewer briefs, and the scorer reads them.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { scoreRun } from '../evals/units/score.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dir = join(root, 'evals/review');
+const prompts = join(root, 'skills/design-engine/quality/review/prompts');
+const answers = JSON.parse(readFileSync(join(dir, 'answers.json'), 'utf8'));
+const regions = (file) => new Set([...readFileSync(join(dir, file), 'utf8').matchAll(/data-region="([^"]+)"/g)].map((m) => m[1]));
+
+test('every seeded defect names a reviewer with a brief and a region on the seeded screen', () => {
+  const seeded = regions('page-seeded.html');
+  for (const d of answers.defects) {
+    assert.ok(existsSync(join(prompts, `page-${d.reviewer}.md`)), `${d.id}: no brief for ${d.reviewer}`);
+    assert.ok(seeded.has(d.unit), `${d.id}: no data-region ${d.unit}`);
+    assert.match(d.severity, /^P[0-3]$/);
+    assert.ok(d.rules.length > 0, `${d.id}: accepted rules`);
+  }
+});
+
+test('the scorer reads a page review run', () => {
+  const s = scoreRun(answers, JSON.parse(readFileSync(join(dir, 'sample-run.json'), 'utf8')));
+  assert.equal(s.recall, 1);
+  assert.equal(s.cleanFalse, 0);
+  assert.equal(s.locked, 1, 'the bait finding on the clean twin is a locked violation');
+});
+
+test('the clean twin scans at Floor and Hard 0', () => {
+  const scan = spawnSync(process.execPath, [join(root, 'skills/design-engine/scripts/slop-scan.mjs'), '--json',
+    '--design', join(dir, 'DESIGN.md'), join(dir, 'page-clean.html')], { encoding: 'utf8' });
+  const out = JSON.parse(scan.stdout);
+  assert.equal(out.floor, 0);
+  assert.equal(out.hard, 0);
+});

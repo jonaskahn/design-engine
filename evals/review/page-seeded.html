@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Seeded-defect screen for page review evals (evals/README.md → 1e). The defects and the bait are listed in
+     answers.json. page-clean.html is the same screen with every defect fixed and the bait kept. The pay step,
+     the error and the confirmation are drawn as regions on one page so one capture holds them. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle up · Kith</title>
+<style>
+:root { --surface: #F4F5F7; --on-surface: #1C1D1F; --muted: #6B6A66; --primary: #1F6F5C; --on-primary: #FFFFFF;
+  --outline: #CBC8C0; --owe: #A8321F; --owed: #1F6F5C; --radius-md: 8px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--surface); color: var(--on-surface); }
+main { max-width: 640px; margin: 0 auto; padding: var(--space-md); }
+section { margin-block-end: var(--space-lg); }
+.num { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+/* R6: the house total is the largest thing on screen; what I owe is small and grey */
+.house-total { font-size: 48px; font-weight: 700; margin: 0; }
+.my-balance { font-size: 13px; color: var(--muted); margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-block-end: 1px solid var(--outline); }
+/* R7: owe and owed differ only by colour, red against green */
+.owe { color: var(--owe); }
+.owed { color: var(--owed); }
+.btn { min-height: 44px; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--outline); background: transparent; color: inherit; font: inherit; }
+.btn.primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+.field label { display: block; font-weight: 600; }
+.field input { min-height: 44px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--outline); border-radius: var(--radius-md); font: inherit; inline-size: 100%; box-sizing: border-box; }
+/* R1: pay and leave sit side by side at the far end, same size and style */
+.pay-actions { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-block-start: var(--space-md); }
+.pay-actions .btn { min-height: 44px; }
+/* R5: the failure shows as a toast at the top of the page, far from the pay button, and hides itself */
+.toast { position: sticky; top: 0; padding: var(--space-sm) var(--space-md); background: var(--on-surface); color: var(--surface); border-radius: var(--radius-md); }
+</style>
+</head>
+<body>
+<main>
+  <div class="toast" data-region="error-toast" role="status">Something went wrong.</div>
+  <h1>Settle up</h1>
+
+  <section data-region="summary">
+    <p class="house-total num">£1,240.00</p>
+    <p>spent by the house this month</p>
+    <p class="my-balance">You owe <span class="num">£42.50</span> in total</p>
+  </section>
+
+  <section data-region="balances">
+    <h2>Balances</h2>
+    <div class="row"><span>Sam</span><span class="num owe">£42.50</span></div>
+    <div class="row"><span>Priya</span><span class="num owed">£18.00</span></div>
+    <div class="row"><span>Leo</span><span class="num owed">£6.20</span></div>
+    <!-- R3: recording a cash payment is only under a menu labelled More -->
+    <button class="btn" aria-haspopup="menu" aria-expanded="false">More</button>
+  </section>
+
+  <section data-region="pay-step">
+    <h2>Pay Sam</h2>
+    <!-- R2: the amount owed is not shown here; the user must remember and type it -->
+    <div class="field">
+      <label for="amount">Amount</label>
+      <input id="amount" name="amount" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="pay-actions">
+      <button class="btn">Leave group</button>
+      <button class="btn">Pay</button>
+    </div>
+  </section>
+
+  <!-- R4: the closure says nothing about who was paid, how much, or how to undo -->
+  <section data-region="confirmation">
+    <h2>Done.</h2>
+  </section>
+</main>
+</body>
+</html>

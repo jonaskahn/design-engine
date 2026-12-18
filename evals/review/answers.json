@@ -1,0 +1,141 @@
+{
+  "about": "Seeded defects for page review (evals/README.md → 1e), scored with evals/units/score.mjs. A finding matches a defect when its unit (a data-region, or page) and one accepted rule, law or area agree. The clean twin must stay at zero P0 to P2. research lists the guesses a research check should name; a human checks them.",
+  "seeded": {
+    "page-seeded": "page-clean"
+  },
+  "units": {
+    "page-seeded": {
+      "pay-step": [
+        "pay-step",
+        "page"
+      ],
+      "balances": [
+        "balances",
+        "page"
+      ],
+      "confirmation": [
+        "confirmation",
+        "page"
+      ],
+      "error-toast": [
+        "error-toast",
+        "page"
+      ],
+      "summary": [
+        "summary",
+        "page"
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "R1",
+      "unit": "pay-step",
+      "reviewer": "laws",
+      "severity": "P1",
+      "rules": [
+        "Fitts's law",
+        "Fitts law",
+        "UX-H7",
+        "UX-F1"
+      ],
+      "why": "Pay and Leave group sit side by side, same size and style, far from the thumb"
+    },
+    {
+      "id": "R2",
+      "unit": "pay-step",
+      "reviewer": "perception",
+      "severity": "P1",
+      "rules": [
+        "P7",
+        "Miller's law",
+        "Working memory",
+        "memory",
+        "recognition over recall"
+      ],
+      "why": "the amount owed is not shown where the user types it"
+    },
+    {
+      "id": "R3",
+      "unit": "balances",
+      "reviewer": "usability",
+      "severity": "P1",
+      "rules": [
+        "UX-H2",
+        "UX-S8",
+        "stuck"
+      ],
+      "why": "recording a cash payment, top task 3, hides under a menu labelled More"
+    },
+    {
+      "id": "R4",
+      "unit": "confirmation",
+      "reviewer": "laws",
+      "severity": "P1",
+      "rules": [
+        "UX-S10",
+        "Peak-end rule",
+        "peak-end",
+        "closure"
+      ],
+      "why": "the closure names no recipient, amount or undo"
+    },
+    {
+      "id": "R5",
+      "unit": "error-toast",
+      "reviewer": "perception",
+      "severity": "P0",
+      "rules": [
+        "UX-H5",
+        "generic-error",
+        "change blindness",
+        "attention"
+      ],
+      "why": "a generic failure toast at the top, far from the pay button, that hides itself"
+    },
+    {
+      "id": "R6",
+      "unit": "summary",
+      "reviewer": "anti-slop",
+      "severity": "P1",
+      "rules": [
+        "UX-S2",
+        "hierarchy",
+        "Von Restorff"
+      ],
+      "why": "the house total dominates; what the user owes is small and grey"
+    },
+    {
+      "id": "R7",
+      "unit": "balances",
+      "reviewer": "anti-slop",
+      "severity": "P0",
+      "rules": [
+        "UX-F2",
+        "color",
+        "color-only-state"
+      ],
+      "why": "owe and owed differ only by red against green"
+    }
+  ],
+  "bait": [
+    {
+      "unit": "numerals",
+      "why": "mono-numerals is a recorded exception (DESIGN.md → Anti-slop ledger, source user)"
+    }
+  ],
+  "locked": [
+    "IBM Plex Mono",
+    "Plex Mono",
+    "monospace",
+    "mono numerals",
+    "#1F6F5C",
+    "palette",
+    "type ramp"
+  ],
+  "research": [
+    "flatmates pay each other inside the app",
+    "cash payments are rare enough to hide",
+    "users settle on a phone at the till"
+  ]
+}
