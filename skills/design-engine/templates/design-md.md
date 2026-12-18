@@ -61,6 +61,7 @@ settings:
   text-direction: ltr
   breakpoints: [640, 1024, 1280]
   container: 1200px
+  review: standard    # minimum review strictness (quality/review/context.md → Strictness)
 colors:
   primary: "<hex>"
   secondary: "<hex>"
