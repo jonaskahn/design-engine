@@ -3,6 +3,7 @@
 Where ideas and facts in the skill come from. Borrowed ideas are rewritten in our own words. Facts (hex values, sizes, font names) are checked against the owner's source and cited in the file that uses them.
 
 - Idea sources
+- Review sources
 - Brand and system sources
 - Checks
 
@@ -20,6 +21,18 @@ No text is copied from these. They shaped which entries, styles and default look
 | [Radix Themes](https://www.radix-ui.com/themes/docs), [Pico CSS](https://picocss.com/docs) | docs read, no code used | the web default look (`platforms/web.md`): type, space and radius steps; a close-to-native stance |
 | [GOV.UK Design System](https://design-system.service.gov.uk/), [USWDS](https://designsystem.digital.gov/) | docs read, no code used | the web default look: focus rigour, the spacing unit |
 | [Good Email Code](https://www.goodemailcode.com/), [Litmus](https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers), [caniemail](https://www.caniemail.com/) | docs read, no code used | the email default look (`platforms/email.md`): template shape, link button, dark-mode behaviour, client support |
+
+## Review sources
+
+Books behind the page reviewers. Ideas are rewritten as screen tests; no text, list or table is copied.
+
+| source | what we took | used in |
+|---|---|---|
+| Steve Krug, *Don't Make Me Think, Revisited* (New Riders, 2014) | the trunk test, self-evident pages, mindless choices | `skills/design-engine/craft/ux-rules.md` (UX-H1, UX-H2) |
+| Jon Yablonski, *Laws of UX* (O'Reilly) and [lawsofux.com](https://lawsofux.com) | the named laws as predictions of where users slip | `skills/design-engine/craft/ux-laws.md` |
+| Susan Weinschenk, *100 Things Every Designer Needs to Know About People* (New Riders, 2nd ed. 2020) | how people see, read, remember, focus and decide | `skills/design-engine/craft/ux-people.md` |
+| Steve Krug, *Rocket Surgery Made Easy* (New Riders, 2010) | scenario tasks in the user's words, think-aloud, worst problems first, tweak over redesign | `skills/design-engine/quality/review/prompts/page-usability.md` |
+| Erika Hall, *Just Enough Research* (A Book Apart, 2nd ed. 2019) | assumptions sorted by evidence and risk; the smallest research that settles a guess | `skills/design-engine/quality/review/prompts/page-research.md` |
 
 ## Brand and system sources
 
