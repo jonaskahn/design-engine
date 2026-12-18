@@ -18,6 +18,7 @@ User      who; skill (novice | intermediate | expert); setting (desk, on the mov
 Purpose   this screen's job; top 3 tasks in frequency order; what failure costs the user (money, time, data, trust, safety)
 System    flow before, this screen, after; entry and exit; business rules visible here (limits, statuses, permissions); data states this screen reaches
 Design    DESIGN.md and ledger (locked decisions, recorded exceptions); signature; captures list (styled, blurred, grayscale, error, empty, every width and theme)
+Look      native targets: <look> [source] · scope · own system: <path> · evidence: E<n>
 Checks    scan and probe findings on this screen, to confirm or refute, never to restate
 ```
 
@@ -29,6 +30,7 @@ Checks    scan and probe findings on this screen, to confirm or refute, never to
 | Purpose | brief Job and Tasks; the screen file's Purpose and Tasks (`templates/library-files.md` → screens/<name>.md) | `[assumed]` one line |
 | System | the screen file's Entry, Wayfinding, Content and data, States; Screens index neighbours; components' Behavior | `[assumed]` one line |
 | Design | DESIGN.md, ledger, brief Signature; gate captures (`quality/gate.md` → 3. Look) | `unknown` |
+| Look | `quality/review/native.md` → Look reading, Evidence levels | `[assumed: <signals>]` |
 | Checks | gate steps 1 and 2 | none |
 
 - **Never invent intent.** A missing line is `[assumed]` with the reading, or `unknown`. `core/ask.md` → Intent or craft still holds.
