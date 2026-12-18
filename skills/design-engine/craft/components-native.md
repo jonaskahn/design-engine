@@ -2,6 +2,8 @@
 
 Load when a target is native. Keyed by catalog id (`craft/components.md` → Per component). Columns: iOS, Android, Windows, GNOME, KDE; — means no direct equivalent.
 
+Under a custom look, a custom part replaces the native one but keeps its duties: role, name, states, target size, focus and keyboard (`platforms/contract.md`).
+
 ## Native equivalents
 
 | id | iOS | Android | Windows | GNOME | KDE |
@@ -11,7 +13,7 @@ Load when a target is native. Keyed by catalog id (`craft/components.md` → Per
 | `text-field`, `textarea` | `TextField` | `OutlinedTextField` | `TextBox` | `AdwEntryRow` | `TextField` |
 | `select`, `combobox` | `Picker`/`Menu` | `ExposedDropdownMenu` | `ComboBox` | `AdwComboRow` | `ComboBox` |
 | `tabs`, `segmented` | segmented control | `TabRow`/`ButtonGroup` | `SelectorBar`/`TabView` | `AdwViewSwitcher` | `TabBar` |
-| `top-bar`, `bottom-bar`, `sidebar`, `drawer` | tab bar / sidebar | `NavigationBar`/`Rail` | `NavigationView` | `AdwSidebar`/`AdwViewSwitcherBar` | GlobalDrawer / PageRow |
+| `top-bar`, `bottom-bar`, `sidebar`, `drawer` | tab bar / sidebar | `ShortNavigationBar`/`WideNavigationRail` | `NavigationView` | `AdwSidebar`/`AdwViewSwitcherBar` | GlobalDrawer / PageRow |
 | `dialog` | `.sheet`/`.alert` | `ModalBottomSheet`/`AlertDialog` | `ContentDialog` | `AdwDialog`/`AdwAlertDialog` | `Kirigami.Dialog` |
 | `menu` | `Menu` | `DropdownMenu` | `MenuFlyout` | `GtkPopoverMenu` | `Menu` |
 | `toast` | — | `Snackbar` | `InfoBar` | `AdwToast` | `InlineMessage`/`showPassiveNotification` |
@@ -31,4 +33,4 @@ Load when a target is native. Keyed by catalog id (`craft/components.md` → Per
 | `badge` | `.badge` | `Badge` | `InfoBadge` | — | — |
 | `form` | `Form` | — | `StackPanel` + header controls | `AdwPreferencesPage` | `FormLayout` / FormCard |
 
-`checkbox`, `radio`: platform checkbox / radio on every target. `pagination`, `card`, `steps`: no native equivalent listed.
+`checkbox`, `radio`: platform checkbox / radio on every target but iOS. iOS has neither: `Toggle` for on/off, checkmark list rows or `Picker` for one of many (`platforms/ios.md` → Control metrics). `pagination`, `card`, `steps`: no native equivalent listed.
