@@ -26,6 +26,8 @@ Release notes, iOS 26 to 27 and iPhone Duo: `platforms/ios-changes.md`. Load onl
 
 ## Default rules
 
+Contract rules (every look): 8 (11 pt floor, text to 200%), 10, 14, 22. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+
 1. Target iOS/iPadOS 27 with Liquid Glass. Name the glass slider state you draw (default tint); check clear, tinted, Reduce Transparency and Increase Contrast.
 2. Glass only on the functional layer: bars, tab bar, sidebars, menus, popovers, alerts. Never on rows, cards or backgrounds. Knobs turn to glass only while dragged.
 3. Regular glass by default. Clear glass only over photos and video, with a 35% dark dim behind it when the media is bright.
@@ -161,6 +163,8 @@ No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `but
 
 Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. On 27, Reduce Transparency or Increase Contrast may need to be off before the slider applies ◌ (not on official pages): test all four states of rule 1, slider fully clear and fully tinted.
 
+Review: the nine App Store Accessibility Nutrition Labels (VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduced Motion, Captions, Audio Descriptions) are the readiness table. Judge each against the app's common tasks; claim a label only when every common task works with that feature ✓.
+
 ## Motion
 
 Inherit system motion: `NavigationStack` push and swipe-back, sheets with detents, tab bar minimize on scroll, Liquid Glass morphing (`glassEffectID` inside a `GlassEffectContainer`), context-menu previews, SF Symbols `symbolEffect`, `sensoryFeedback` haptics paired with state changes. Tab switches don't animate content. Springs by default: no bounce for UI, small bounce for quick controls, bouncy only for level-3 moments. API per relationship, Reduce Motion switches and motion tests: `platforms/ios-build.md` → Motion APIs.
@@ -205,4 +209,7 @@ Defaults to verify, refreshed with this file's date.
 
 ## Tells
 
-Add to Avoid when not chosen: custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · hard-coded 17 pt fonts instead of text styles · Android-style centered top bar plus left drawer · FAB · ignoring the home-indicator safe area · custom back buttons that break swipe-back · baked-in icon gloss or mask · layout keyed on "iPhone vs iPad" instead of size class · Material chips, outlined text fields or Material Symbols on an iOS screen · Android status bar glyphs or punch-hole on an iPhone frame · a device frame drawn from remembered numbers · controls under 44 pt with no larger hit area · labels clipped or spilling out of buttons.
+Add to Avoid when not chosen.
+
+- **Behavior** (every look): ignoring the home-indicator safe area · custom back buttons that break swipe-back · hard-coded 17 pt fonts instead of text styles · layout keyed on "iPhone vs iPad" instead of size class · controls under 44 pt with no larger hit area · labels clipped or spilling out of buttons.
+- **Look** (native look only): custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · Android-style centered top bar plus left drawer · FAB · baked-in icon gloss or mask · Material chips, outlined text fields or Material Symbols on an iOS screen · Android status bar glyphs or punch-hole on an iPhone frame · a device frame drawn from remembered numbers.
