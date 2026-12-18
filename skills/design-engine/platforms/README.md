@@ -24,7 +24,8 @@ Web and email have no OS look; their files apply only when no style is named (`c
 
 - `native`: these files are the platform layer; brand layer on top (`platforms/multi-target.md` → Brand layer vs platform layer).
 - `reference: <name or link>`: read the look the user pointed to (`modes/mirror.md` → Extract); record it as the brand layer. Platform structure, targets and system parts still come from these files unless the user says otherwise.
-- `custom`: the user's description is the brand layer; otherwise as reference.
+- `custom`: the user's description is the brand layer. These files still supply the platform contract (`platforms/contract.md`) and control metrics as floors; structure and look are the app's own.
+- `mixed`: the layers in `settings.look-scope` follow `custom`; every other layer follows `native`.
 
 No `settings.look` and no project design rules: `core/look.md` → Look question (existing project rules always win).
 

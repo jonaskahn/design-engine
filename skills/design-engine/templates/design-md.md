@@ -26,7 +26,10 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
   | `breakpoints` | px widths, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
-  | `look` | `native` · `reference: <name or link>` · `custom`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction |
+  | `look` | `native` · `reference: <name or link>` · `custom` · `mixed`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction, review layers |
+  | `look-source` | `user` · `detected` · `assumed`: where the look came from | review (findings on an assumed look stay P2) |
+  | `look-scope` | `mixed` only: custom layers, e.g. `[content, controls]`; the rest stay native. Layers: `content`, `controls`, `navigation`, `chrome`, `motion` | review layers, scanner (idiom rules) |
+  | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
 
 - Token groups: `colors` (at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
