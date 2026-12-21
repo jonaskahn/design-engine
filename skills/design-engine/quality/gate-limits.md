@@ -1,6 +1,6 @@
 # Slop gate: limits
 
-Loaded with `quality/gate.md` only when its case applies: email target, native target, no Node.
+Loaded with `quality/gate.md` only when its case applies: email target, native target, no Node, a `.fig` mockup.
 
 ## Email
 
@@ -19,3 +19,15 @@ Search the changed files for the scanner's patterns (`--rules`, Hard tells, cata
 ## Native code
 
 The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: visual pass, or a tree dump for sizes (`quality/capture-native.md`). Idiom findings count only under a native look (`quality/review/native.md` → Layers).
+
+## OpenPencil
+
+A `.fig` mockup (`library/openpencil.md`) runs the same gate with these limits:
+
+- **Scan** the file through the CLI, or a saved dump with `--fig-json` (`library/openpencil.md` → Check). Floor and Hard 0. Exit 3: the score line says `scan: not checked` with the reason, never ✓.
+- **Checked at build:** rules that need code (markup, ARIA, input types, hover, cascade, breakpoints) are listed by the scan. Copy that list into Build Notes as checked at build. A build runs them on the code.
+- **Measures:** the scan measures the tree itself (padding, text size, leading, targets, overflow, group gaps). A `tune` on a `.fig` takes its baseline from `scripts/measure-fig.mjs --regions`.
+- **Probe:** does not run; it needs a browser page. Score line: `probe — (.fig: measures and lint)`. Its states, themes and devices come from the frames drawn (`library/openpencil.md` → Draw).
+- **Look and review** on `export_image` PNGs of every frame, as captures. All tests apply, except clickability (10): judge what looks tappable, with no handlers to compare.
+- **Both formats** (`mockup: both`): scan and capture both. Compare each frame image with the HTML capture at the same width and theme. Each difference is a P2 finding naming both files; fix the one that left the design.
+- OpenPencil fails mid-gate: `library/openpencil.md` → Fallback. It never fails the gate.

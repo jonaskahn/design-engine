@@ -91,7 +91,7 @@ node <skill-dir>/scripts/measure.mjs http://localhost:3000/orders measures.json
 node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
 ```
 
-`measure.mjs` needs Playwright. Read ◐ findings against screenshots: contradicted, a false positive for the evals; real, fixed or recorded as an exception. Native: `quality/verify-native.md` → Probe and comfort.
+`measure.mjs` needs Playwright. A `.fig` mockup: the scan measures the file itself; `scripts/measure-fig.mjs` writes the same `measures.json` from it. Read ◐ findings against screenshots: contradicted, a false positive for the evals; real, fixed or recorded as an exception. Native: `quality/verify-native.md` → Probe and comfort.
 
 ## Report
 

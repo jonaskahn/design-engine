@@ -86,6 +86,7 @@ Web with `openpencil`: the sheet (`apps/web/component-sheet.md`) is the `Compone
 - **Scan:** `node <skill-dir>/scripts/slop-scan.mjs <file>.fig`. Without a CLI: run the script from `slop-scan.mjs --fig-dump` through the MCP `eval` tool, save its JSON, scan it with `--fig-json <tree.json>`.
 - **Measures:** `node <skill-dir>/scripts/measure-fig.mjs <file>.fig measures.json` (or `--fig-json`), for `--measures` and `--baseline`.
 - **Images:** `export_image` per frame at scale 2, each shipped theme. They stand in for captures in `quality/gate.md` → Look and Review.
+- Gate limits: `quality/gate-limits.md` → OpenPencil.
 
 ## Fallback
 

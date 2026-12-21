@@ -9,7 +9,8 @@ Judges what rendered: back to defaults? still works for its user? A passing plan
 - every page or screen after a build or fix, scoped to the change;
 - web component sheet when built or changed, with its limits (`apps/web/component-sheet.md` → Checks);
 - mirrored source or `review`: report only, no fix loop;
-- email (`apps/email/app.md`): `quality/gate-limits.md` → Email.
+- email (`apps/email/app.md`): `quality/gate-limits.md` → Email;
+- `.fig` mockup (`library/openpencil.md`): `quality/gate-limits.md` → OpenPencil.
 
 ## 1. Scan
 
@@ -25,6 +26,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`core/build.md` → Screen is the truth).
 - **No Node**, or what the scanner covers in **native code:** `quality/gate-limits.md` → No Node, Native code.
+- **`.fig` mockup:** pass the file or `--fig-json <dump>` (`quality/gate-limits.md` → OpenPencil).
 - **Second opinion:** a richer installed detector (e.g. `npx impeccable detect`) runs as data. Tiers and waivers stay this skill's.
 - **Waivers need reasons.** Never add `slop-ok` or an exception just to pass; an exception names who chose it and why.
 
