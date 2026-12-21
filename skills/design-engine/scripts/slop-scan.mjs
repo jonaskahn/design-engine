@@ -55,13 +55,15 @@
 //   MCP instead (--fig-dump prints the script to run there). Copy and style rules run on the node tree: text content,
 //   fonts, fills, strokes, effects, padding and gaps. Findings name the layer path and node ID. Rules that need code
 //   (markup, ARIA, input types, hover, cascade, breakpoints) are listed as checked at build, never as passed.
+//   The tree is measured too (the measure-fig.mjs items), so comfort, target, overflow and group rules run with no
+//   --measures; --measures items for a .fig scanned in the same run are skipped.
 //
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft. 3 when a `.fig`
 // could not be read (no CLI and no --fig-json): Not checked, never a pass.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
-import { DUMP, loadFig, nodes, pathOf, topFrame } from './fig-tree.mjs';
+import { DUMP, loadFig, nodes, pathOf, topFrame, figMeasures } from './fig-tree.mjs';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -1710,7 +1712,7 @@ function main() {
     else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
     else if (a === '--fig-json') opt.figJson.push(args[++i]);
     else if (a === '--fig-dump') { console.log(DUMP); return 0; }
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 58).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 60).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else if (/\.fig$/i.test(a)) opt.figs.push(a);
     else opt.paths.push(a);
   }
@@ -1797,6 +1799,7 @@ function main() {
   // OpenPencil mockups: the node tree, read through the CLI or from a saved dump
   const ruleOf = new Map([...LINE_RULES, ...FILE_RULES].map((r) => [r.id, r]));
   const notChecked = [];
+  const measured = [], figsMeasured = new Set(); // a .fig is measured from its own tree (the measure-fig.mjs items)
   let figsRead = 0;
   for (const src of [...opt.figs.map((fig) => ({ fig })), ...opt.figJson.map((json) => ({ json }))]) {
     const given = src.fig || src.json;
@@ -1812,6 +1815,8 @@ function main() {
       findings.push({ tier: rule.tier, id: f.id, file: rel, line: null, match: f.match, value: f.value, hint: rule.hint, idiom: rule.idiom,
         node: f.n ? { id: f.n.id, name: f.n.name, path: pathOf(f.n) } : null, lines: f.n ? [f.n.name] : null, idx: 0 });
     }
+    measured.push(...figMeasures(tree.pages, rel, { platform: opt.platform }));
+    figsMeasured.add(rel);
     for (const c of r.creams) creams.push(`${rel}:0 ${c.hex}`);
     for (const c of r.terras) terras.push(`${rel}:0 ${c.hex}`);
   }
@@ -1828,9 +1833,13 @@ function main() {
   if (opt.measures) {
     let m;
     try { m = JSON.parse(readFileSync(opt.measures, 'utf8')); } catch (e) { console.error(`--measures: cannot read ${opt.measures}: ${e.message}`); return 2; }
+    // items of a .fig scanned in this run are measured above already
+    for (const it of Array.isArray(m) ? m : m.items || []) if (!figsMeasured.has(String(it.where || '').split('#')[0])) measured.push(it);
+  }
+  if (measured.length) {
     const lv = COMFORT[level];
     const px = (v) => (typeof v === 'number' ? v : null);
-    for (const it of Array.isArray(m) ? m : m.items || []) {
+    for (const it of measured) {
       const where = it.where || '(rendered)';
       const name = it.el || it.kind;
       const add = (id, hint, match) => findings.push({ tier: 'cal', id, file: where, line: 1, match, value: null, hint, lines: null, idx: -1 });

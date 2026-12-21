@@ -129,3 +129,65 @@ export function backgroundOf(n) {
   }
   return null;
 }
+
+// ---------- measures (the measure.mjs item shapes, read by slop-scan.mjs --measures) ----------
+
+const CHIP = /chip|badge|tag|pill/i;
+const CONTROL = /button|btn|input|field|select|search|toggle|switch|checkbox|radio|\btab\b|stepper|slider/i;
+const CELL = /\bcell\b|\btd\b|\bth\b/i;
+const CARD = /card|panel|dialog|sheet|modal|tile|popover/i;
+const drawn = (n) => n.fills.some((p) => p.type === 'SOLID' && p.opacity > 0) || n.strokes.length > 0;
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+const solidHex = (n) => n.fills.find((p) => p.type === 'SOLID' && p.hex)?.hex || null;
+
+// Comfort, target, overflow and group items from the node tree. `where` is `<file>#<top frame>`.
+export function figMeasures(pages, file, { platform = null } = {}) {
+  const out = [];
+  for (const n of nodes(pages)) {
+    const frame = topFrame(n);
+    const where = `${file}#${frame.name}`;
+    const el = `${n.name} (${n.id})`;
+    const boxy = ['FRAME', 'COMPONENT', 'INSTANCE', 'RECTANGLE'].includes(n.type);
+    const kind = !boxy || n === frame ? null : CHIP.test(n.name) ? 'chip' : CONTROL.test(n.name) ? 'control' : CELL.test(n.name) ? 'cell' : CARD.test(n.name) ? 'card' : null;
+    if (kind && n.pad && (kind === 'control' || kind === 'cell' || drawn(n))) out.push({ kind, el, where, padding: n.pad, fixedHeight: false });
+    if (kind === 'control' || (kind === 'chip' && n.type === 'INSTANCE')) out.push({ kind: 'target', el, where, size: [n.w, n.h].map(Math.round), hit: [n.w, n.h].map(Math.round), platform });
+    if (n.type === 'TEXT' && n.text && n.fontSize) {
+      // running text: 20+ characters at a reading size, not a heading or a label; auto line height is not judged
+      out.push({ kind: 'text', el, where, fontSize: n.fontSize, lineHeight: n.lineHeight,
+        body: n.text.trim().length >= 20 && n.fontSize <= 24 && !/label|caption|button|title|heading|headline|\bh[1-6]\b/i.test(n.name), color: solidHex(n), background: backgroundOf(n) });
+      const p = n.parent;
+      if (p) {
+        const inner = p.abs.x + p.w - (p.pad ? p.pad[1] : 0);
+        const by = Math.round(n.abs.x + n.w - inner);
+        if (by > 1) out.push({ kind: 'overflow', el, where, by, clipped: p.clips, text: n.text.trim().slice(0, 40) });
+      }
+    }
+    if (n.layout === 'VERTICAL' && typeof n.gap === 'number') {
+      const groups = n.children.filter((c) => c.visible && c.layout && c.children.length >= 2 && typeof c.gap === 'number');
+      if (groups.length >= 2) {
+        const within = median(groups.map((g) => g.gap));
+        if (within > 0) out.push({ kind: 'group', el, where, within, between: n.gap });
+      }
+    }
+  }
+  return out;
+}
+
+// Region boxes for slop-scan.mjs --baseline: each top frame's direct children, relative to the frame.
+// `scope` names the changed layer: a region that is it, or sits in it, is `inside`; one that holds it is `contains`.
+export function figRegions(pages, file, scope = null) {
+  const out = [];
+  const holds = (n, name) => n.name === name || n.children.some((c) => holds(c, name));
+  for (const p of pages) for (const f of p.frames) {
+    if (!f.visible) continue;
+    const seen = new Map();
+    for (const c of f.children) {
+      if (!c.visible) continue;
+      const k = (seen.get(c.name) || 0) + 1; seen.set(c.name, k);
+      const s = !scope ? null : c.name === scope ? 'inside' : holds(c, scope) ? 'contains' : null;
+      out.push({ kind: 'region', key: k > 1 ? `${c.name}[${k}]` : c.name, where: `${file}#${f.name}`, width: Math.round(f.w),
+        box: [c.abs.x - f.abs.x, c.abs.y - f.abs.y, c.w, c.h].map(Math.round), sticky: false, scope: s });
+    }
+  }
+  return out;
+}
