@@ -2,15 +2,16 @@
 
 ## 3.4.0 — OpenPencil mockups
 
-Design-only screens can be an editable OpenPencil `.fig` instead of HTML, or beside it. Opt-in per project; projects without the setting work as before and load no new files.
+Design-only screens can also be delivered as an editable OpenPencil `.fig`, converted from the checked HTML. Opt-in per project; projects without the setting work as before and load no new files.
 
 - **Setting** `mockup: html | openpencil | both` in the new `.design-engine/settings.md` (`templates/project-settings.md`); missing means `html`. Asked once, on the first design-only screen, with the global answer marked **Recommended** when saved (`core/ask.md` → Mockup). Each answer can also be kept in `~/.design-engine/memory.md` (`library/user-store.md` → Write).
-- **Guide** (`library/openpencil.md`, lazy): detect and install per OS on the user's yes, MCP setup, native layers (auto-layout, named layers, variables, components with variants), a Components page on web, build from a `.fig` (`get_jsx`, `tokens`, `get_codegen_prompt`, `export_image`), review and mirror of a given `.fig`. Any failure falls back to HTML with one Build Notes line.
-- **Routing:** the guide loads only when `mockup` is not `html` or a `.fig` is the input. Builds, review and mirror read a `.fig` when one is the design.
+- **One pipeline** (`library/openpencil.md`, lazy): every screen is drawn and gated as HTML; the `.fig` is only ever converted from it, never redrawn, after the gate or whenever the user asks. `scripts/fig-convert.mjs` runs `openpencil import` with variables, light and dark modes and `data-op-component` marks, which go on a copy it checks against the approved HTML. A font gate rejects a file drawn with a stand-in font and names the font to install; a pixel check against the HTML capture labels the file verified or not verified (zero-dependency PNG reader, `scripts/png.mjs`).
+- **Guide** also covers detect and install per OS on the user's yes, MCP setup, build from a `.fig` (`get_jsx`, `tokens`, `get_codegen_prompt`, `export_image`), review and mirror of a given `.fig`. Any failure falls back to HTML with one Build Notes line.
+- **Routing:** the guide loads only when `mockup` is not `html`, a conversion is asked, or a `.fig` is the input. Builds, review and mirror read a `.fig` when one is the design.
 - **Scanner:** a named `.fig` is read as a node tree through `openpencil eval` (`OPENPENCIL_BIN`), or from a dump saved over MCP (`--fig-json`, script from `--fig-dump`). Copy and style rules keep their IDs and tiers; findings name the layer and node ID. Rules that need code are listed as checked at build. OpenPencil lint joins as `op-lint-<rule>`. No CLI and no dump: exit 3, **Not checked**. Folder walks never pick up a `.fig`.
 - **Measures:** the scan measures the tree itself; `scripts/measure-fig.mjs` writes the same `measures.json`, with `--regions` for `--baseline`.
-- **Gate:** `quality/gate-limits.md` → OpenPencil: no probe, exported frame images for Look and review, mismatches between the two formats under `both` as P2.
-- Evals: `fig node tree` cases; `tests/fig.test.mjs` with a stub CLI. OpenPencil credited in `docs/SOURCES.md`.
+- **Gate:** `quality/gate-limits.md` → OpenPencil: a converted `.fig` adds fonts and pixels to the score line; a `.fig` with no HTML behind it runs without the probe, with exported frame images for Look and review.
+- Evals: `fig node tree` cases; `tests/fig.test.mjs` and `tests/fig-convert.test.mjs` with a stub CLI. OpenPencil credited in `docs/SOURCES.md`.
 - **`/design-engine` command:** a command wrapper, `commands/design-engine.md`, loads the skill as Specwright's do and passes on the request; with none, it asks what to design, change or review. The plugin declares `commands/`, and both installers write it beside each skills folder with the skill's absolute path, never over a user's own file.
 
 ## 3.3.0 — fair native review

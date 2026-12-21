@@ -101,12 +101,13 @@ docs/designs/
 
 ### OpenPencil mockups (optional)
 
-Design-only screens are HTML by default. The first time a project needs one, the skill asks once: HTML, an editable [OpenPencil](https://github.com/open-pencil/open-pencil) `.fig` (opens in OpenPencil or Figma), or both (more tokens per screen). The answer is saved in `.design-engine/settings.md`; the skill then offers to save it in `~/.design-engine/memory.md` too, so the next project offers it first. A new project still asks.
+Design-only screens are always drawn and checked as HTML. The first time a project needs one, the skill asks once: HTML, an editable [OpenPencil](https://github.com/open-pencil/open-pencil) `.fig` (opens in OpenPencil or Figma) converted from the checked HTML, or both. The answer is saved in `.design-engine/settings.md`; the skill then offers to save it in `~/.design-engine/memory.md` too, so the next project offers it first. A new project still asks. You can also ask to convert any screen to `.fig` at any time.
 
-- **Install on your yes:** the desktop app (Homebrew on macOS, the release installer on Windows and Linux), the CLI and the MCP server.
-- **Native layers:** auto-layout frames, named layers, palette as variables, components with state variants; one page per screen, plus a Components page on web.
-- **Same checks:** the scanner reads the `.fig` node tree; rules that need code are listed as checked at build. Images exported from OpenPencil go to the visual review.
-- **Builds** stay code in your stack and follow the `.fig` as their spec. Any OpenPencil failure falls back to HTML.
+- **Converted, never redrawn:** `scripts/fig-convert.mjs` runs `openpencil import` on the HTML the gate approved, with CSS variables as variables, light and dark modes, and marked parts (`data-op-component`) as real components.
+- **Font gate:** if OpenPencil can't load a font the HTML uses, it draws another one. The conversion is then rejected and names the font to install, for example SF Pro from Apple's developer site.
+- **Pixel check:** the `.fig` is compared with the HTML capture. Over 2% of pixels apart, it is reported as not verified, never as a pass.
+- **Install on your yes:** the CLI converts; the desktop app (Homebrew on macOS, the release installer on Windows and Linux) opens the file.
+- **Builds** stay code in your stack and follow the `.fig` as their spec. Any OpenPencil failure leaves the HTML as the mockup.
 
 Projects without the setting work as before and load no new files.
 
@@ -177,6 +178,7 @@ node skills/design-engine/scripts/slop-scan.mjs docs/designs/previews/app.fig
 node skills/design-engine/scripts/slop-scan.mjs --fig-dump > dump.js   # run through the MCP eval tool, save tree.json
 node skills/design-engine/scripts/slop-scan.mjs --fig-json tree.json
 node skills/design-engine/scripts/measure-fig.mjs docs/designs/previews/app.fig m.json --regions
+node skills/design-engine/scripts/fig-convert.mjs docs/designs/previews/orders.html --compare orders.png
 ```
 
 The scanner reads project settings and documented exceptions from `DESIGN.md`. With `--json`, it exits with code 1 on a floor or Hard finding.
