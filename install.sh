@@ -16,6 +16,7 @@ destinations=()
 stages=()
 backups=()
 written=()
+kinds=()
 download=''
 committed=0
 xdg=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -276,6 +277,20 @@ fi
 source_path=$root/skills/design-engine
 [[ -f $source_path/SKILL.md ]] || fail 'Source has no skills/design-engine/SKILL.md'
 source_path=$(cd "$source_path" && pwd -P)
+# The command wrapper ships beside the skill. A checkout without it still installs;
+# the wrapper is a convenience, the skill folder is the product.
+command_source=''
+if [[ -f $root/commands/design-engine.md ]]; then
+    command_source=$root/commands/design-engine.md
+    row "  · Command: /design-engine wrapper from $root/commands"
+else
+    row '  · No commands/ in the source; installing the skill only'
+fi
+# Ours: the file names itself design-engine and points at a design-engine SKILL.md,
+# in the plugin form or rewritten. Anything else is the user's and is kept.
+own_command() {
+    grep -qx 'name: design-engine' "$1" 2>/dev/null && grep -q '/design-engine/SKILL\.md' "$1" 2>/dev/null
+}
 
 # Stage every copy on its destination volume before changing any existing skill.
 for id in "${agents[@]}"; do
@@ -295,6 +310,27 @@ for id in "${agents[@]}"; do
         stages+=("$stage")
         cp -R "$source_path" "$stage/skill"
         destinations+=("$dest")
+        kinds+=(skill)
+        # Commands sit beside the skills folder: `<config>/skills` gets `<config>/commands`,
+        # where Claude Code finds slash commands (`~/.claude/commands/`). The wrapper is
+        # rewritten to the absolute path of this destination's skill, so it is always a copy.
+        [[ -n $command_source ]] || continue
+        command_dir=$(dirname "$parent")/commands
+        command=$command_dir/design-engine.md
+        for existing in "${destinations[@]}"; do
+            if [[ $existing == "$command" ]]; then continue 2; fi
+        done
+        if [[ -e $command || -L $command ]] && ! own_command "$command"; then
+            row "  · Kept your own command: $command"
+            continue
+        fi
+        mkdir -p -- "$command_dir"
+        stage=$(mktemp -d "$command_dir/.design-engine-stage.XXXXXXXX")
+        stages+=("$stage")
+        base=$(printf '%s' "$parent/" | sed 's/[\\&|]/\\&/g')
+        sed "s|\${CLAUDE_PLUGIN_ROOT}/skills/|$base|g" "$command_source" >"$stage/skill"
+        destinations+=("$command")
+        kinds+=(command)
     done
 done
 for i in "${!destinations[@]}"; do
@@ -309,8 +345,10 @@ for i in "${!destinations[@]}"; do
     row "  ✓ Installed: $dest"
 done
 committed=1
+skills=0
+for kind in "${kinds[@]}"; do if [[ $kind == skill ]]; then skills=$((skills + 1)); fi; done
 section 'Ready'
-row "  ✓ Installed 1 skill in ${#destinations[@]} location(s) ($scope)."
+row "  ✓ Installed 1 skill in $skills location(s) ($scope)."
 row '  Describe a UI to your agent to begin.'
 for id in "${agents[@]}"; do
     if [[ $id == claude-code ]]; then row '  Claude Code: type /design-engine and your request.'; break; fi

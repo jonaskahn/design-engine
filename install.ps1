@@ -213,6 +213,15 @@ $destinations = @($destinations | Select-Object -Unique)
 $download = $null
 $entries = @()
 $committed = $false
+# Ours: the file names itself design-engine and points at a design-engine SKILL.md,
+# in the plugin form or rewritten. Anything else is the user's and is kept.
+function Test-DesignEngineCommand([string] $Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    $lines = @(Get-Content -LiteralPath $Path -TotalCount 30)
+    if (-not ($lines -contains 'name: design-engine')) { return $false }
+    foreach ($line in $lines) { if ($line -match '/design-engine/SKILL\.md') { return $true } }
+    return $false
+}
 function Remove-InstallEntry([string] $Path) {
     $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
     if (-not $item) { return }
@@ -244,6 +253,16 @@ try {
     $source = Join-Path $root 'skills/design-engine'
     if (-not (Test-Path -LiteralPath (Join-Path $source 'SKILL.md') -PathType Leaf)) { throw 'Source has no skills/design-engine/SKILL.md' }
     $source = (Resolve-Path -LiteralPath $source).ProviderPath
+    # The command wrapper ships beside the skill. A checkout without it still installs;
+    # the wrapper is a convenience, the skill folder is the product.
+    $commandSource = Join-Path $root 'commands/design-engine.md'
+    if (Test-Path -LiteralPath $commandSource -PathType Leaf) {
+        Write-Row "  Command: /design-engine wrapper from $(Join-Path $root 'commands')"
+    } else {
+        $commandSource = $null
+        Write-Row '  No commands/ in the source; installing the skill only'
+    }
+    $commandTargets = @()
     # Stage on each destination volume, then retain old entries until all moves succeed.
     foreach ($dest in $destinations) {
         $parent = Split-Path $dest -Parent
@@ -258,6 +277,25 @@ try {
         $entry = @{ Destination = $dest; Stage = $stage; Backup = (Join-Path $stage 'previous'); Written = $false; Saved = $false }
         $entries += $entry
         Copy-Item -LiteralPath $source -Destination (Join-Path $stage 'skill') -Recurse -Force
+        # Commands sit beside the skills folder: `<config>/skills` gets `<config>/commands`,
+        # where Claude Code finds slash commands. The wrapper is rewritten to the absolute
+        # path of this destination's skill, so it is always a copy.
+        if (-not $commandSource) { continue }
+        $commandDir = Join-Path (Split-Path $parent -Parent) 'commands'
+        $command = [IO.Path]::GetFullPath((Join-Path $commandDir 'design-engine.md'))
+        if ($commandTargets -contains $command) { continue }
+        $commandTargets += $command
+        if ((Get-Item -LiteralPath $command -Force -ErrorAction SilentlyContinue) -and -not (Test-DesignEngineCommand $command)) {
+            Write-Row "  Kept your own command: $command"
+            continue
+        }
+        New-Item -ItemType Directory -Path $commandDir -Force | Out-Null
+        $stage = Join-Path $commandDir ('.design-engine-stage-' + [guid]::NewGuid().ToString('N'))
+        New-Item -ItemType Directory -Path $stage | Out-Null
+        $entries += @{ Destination = $command; Stage = $stage; Backup = (Join-Path $stage 'previous'); Written = $false; Saved = $false }
+        $base = ($parent -replace '\\', '/') + '/'
+        $text = [IO.File]::ReadAllText($commandSource).Replace('${CLAUDE_PLUGIN_ROOT}/skills/', $base)
+        [IO.File]::WriteAllText((Join-Path $stage 'skill'), $text)
     }
     foreach ($entry in $entries) {
         if (Get-Item -LiteralPath $entry.Destination -Force -ErrorAction SilentlyContinue) {
@@ -270,7 +308,7 @@ try {
     }
     $committed = $true
     Write-Section 'Ready'
-    Write-Row "  $([char]0x2713) Installed 1 skill in $($entries.Count) location(s) ($scope)."
+    Write-Row "  $([char]0x2713) Installed 1 skill in $($destinations.Count) location(s) ($scope)."
     Write-Row '  Describe a UI to your agent to begin.'
     if ($selected -contains 'claude-code') { Write-Row '  Claude Code: type /design-engine and your request.' }
     Write-Row ''
