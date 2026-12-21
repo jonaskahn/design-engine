@@ -51,6 +51,15 @@ Or copy [`skills/design-engine`](skills/design-engine/SKILL.md) into your agent'
 
 Describe the interface, audience, main action, target platform, and framework. Include any existing repo, URL, screenshot, or brand guide. No special commands required.
 
+In Claude Code you can also call it by name. With no request, it asks what to design, change or review:
+
+```text
+/design-engine Design a tide-planning landing page for small-boat sailors
+/design-engine review the checkout screen
+```
+
+The command comes from the skill itself, however it was installed. The plugin also answers to `/design-engine:design-engine`; the short `/design-engine` works unless another command already uses that name.
+
 ```text
 Design a tide-planning landing page for small-boat sailors.
 The main action is checking the next safe departure window.
