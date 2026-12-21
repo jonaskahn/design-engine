@@ -102,6 +102,7 @@ Design-only screens are always drawn and checked in HTML. The setting says wheth
 - **Check first,** one call, no guide loaded: `openpencil --version`. No CLI: not installed.
 - **Line:** rides the routing question. It counts toward the four and overflows first, before kind Ask lines.
 - **Options:** (1) HTML preview, as today · (2) OpenPencil `.fig` converted from the checked HTML, editable in OpenPencil or Figma; not installed: "installs the OpenPencil CLI first" · (3) both delivered and reviewed, more review per screen.
+- **Say how it works,** one plain line with the options: every screen is drawn and checked in HTML first, one screen at a time, and only screens the user asks for; option 2 or 3 converts each screen right after it passes; under option 1 the user can still ask to convert any screen later ("convert the checkout screen to fig"), which costs nothing until asked.
 - **Recommended:** a saved `Mockups:` line in the user store (`library/user-store.md` → memory.md), marked as saved. Else OpenPencil when installed, else HTML.
 - **Answer:** write `.design-engine/settings.md` (`templates/project-settings.md`), then the store line (`library/user-store.md` → Write). "OpenPencil" alone means `openpencil`. Picking 2 or 3 loads `library/openpencil.md`, which installs on this answer.
 - The key exists: never asked again. The user changes it any time in words ("back to HTML"): rewrite the key, say so.
