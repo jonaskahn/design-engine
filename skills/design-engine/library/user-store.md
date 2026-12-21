@@ -103,6 +103,7 @@ What each moment writes:
 - icon plan confirmed: `icons/<slug>.md` when the set is new to the store; only approved habits to `memory.md`;
 - standing rule stated, or habit proposal accepted: `memory.md`;
 - user agrees to save a mirror reference: `references/<slug>.md`.
+- mockup format answered: the project file first (`templates/project-settings.md`). Then one line asks whether to keep it for new projects: "Save to memory: 'Mockups: OpenPencil only'? **Recommended: yes**, so the next project offers it first." On yes, `memory.md` → Always: `- Mockups: <html | openpencil | both> · stated · <YYYY-MM>`. A saved line marks that answer **Recommended** in the next project's question; it never answers it.
 
 Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions, except a researched market note marked `draft` (`core/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
 
