@@ -133,6 +133,20 @@ test('installer installs, updates and deduplicates project destinations', (t) =>
   assert.deepEqual(readdirSync(parent).sort(), ['design-engine', 'unrelated']);
 });
 
+test('installer names the /design-engine command only for Claude Code', (t) => {
+  const dir = temporary(t);
+  const run = (agent) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', agent, '--yes'], {
+    encoding: 'utf8', env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, 'config') },
+  });
+  const claude = run('claude-code');
+  assert.equal(claude.status, 0, claude.stderr);
+  assert.match(claude.stdout, /type \/design-engine and your request/);
+  assert.ok(existsSync(join(dir, '.claude/skills/design-engine/SKILL.md')));
+  const codex = run('codex');
+  assert.equal(codex.status, 0, codex.stderr);
+  assert.doesNotMatch(codex.stdout, /Claude Code: type/);
+});
+
 test('installer rejects bad input before touching destinations', (t) => {
   const dir = temporary(t);
   for (const args of [['--agent', 'unknown'], ['--global', '--project'], ['--tag', '../bad'], ['--branch', 'main', '--latest'], ['--target']]) {
