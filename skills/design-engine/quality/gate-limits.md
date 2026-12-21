@@ -27,7 +27,7 @@ A `.fig` mockup (`library/openpencil.md`) runs the same gate with these limits:
 - **Scan** the file through the CLI, or a saved dump with `--fig-json` (`library/openpencil.md` → Check). Floor and Hard 0. Exit 3: the score line says `scan: not checked` with the reason, never ✓.
 - **Checked at build:** rules that need code (markup, ARIA, input types, hover, cascade, breakpoints) are listed by the scan. Copy that list into Build Notes as checked at build. A build runs them on the code.
 - **Measures:** the scan measures the tree itself (padding, text size, leading, targets, overflow, group gaps). A `tune` on a `.fig` takes its baseline from `scripts/measure-fig.mjs --regions`.
-- **Probe:** does not run; it needs a browser page. Score line: `probe — (.fig: measures and lint)`. Its states, themes and devices come from the frames drawn (`library/openpencil.md` → Draw).
+- **Probe:** does not run; it needs a browser page. Score line: `probe — (.fig: measures and lint)`. Its states, themes and devices come from the frames drawn (`library/openpencil.md` → Convert).
 - **Look and review** on `export_image` PNGs of every frame, as captures. All tests apply, except clickability (10): judge what looks tappable, with no handlers to compare.
 - **Both formats** (`mockup: both`): scan and capture both. Compare each frame image with the HTML capture at the same width and theme. Each difference is a P2 finding naming both files; fix the one that left the design.
 - OpenPencil fails mid-gate: `library/openpencil.md` → Fallback. It never fails the gate.
