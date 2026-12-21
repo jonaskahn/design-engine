@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -145,6 +145,44 @@ test('installer names the /design-engine command only for Claude Code', (t) => {
   const codex = run('codex');
   assert.equal(codex.status, 0, codex.stderr);
   assert.doesNotMatch(codex.stdout, /Claude Code: type/);
+});
+
+test('installer writes the command wrapper beside each skill, rewritten, and keeps a user\'s own', (t) => {
+  const dir = temporary(t);
+  const env = { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, 'config') };
+  const run = (agent) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', agent, '--yes'], { encoding: 'utf8', env });
+  const first = run('claude-code,codex,cursor');
+  assert.equal(first.status, 0, first.stderr);
+  assert.match(first.stdout, /Installed 1 skill in 2 location\(s\)/);
+  const claude = join(dir, '.claude/commands/design-engine.md');
+  const skill = join(realpathSync(dir), '.claude/skills/design-engine/SKILL.md');
+  const wrapper = readFileSync(claude, 'utf8');
+  assert.ok(wrapper.includes(`\`${skill}\``), 'points at the installed skill');
+  assert.doesNotMatch(wrapper, /CLAUDE_PLUGIN_ROOT/);
+  assert.ok(existsSync(join(dir, '.agents/commands/design-engine.md')), 'codex and cursor share one wrapper');
+  writeFileSync(claude, 'my own /design-engine\n');
+  const again = run('claude-code');
+  assert.equal(again.status, 0, again.stderr);
+  assert.match(again.stdout, /Kept your own command/);
+  assert.equal(readFileSync(claude, 'utf8'), 'my own /design-engine\n');
+  assert.deepEqual(readdirSync(join(dir, '.claude/commands')), ['design-engine.md'], 'no stage left behind');
+});
+
+test('installer still installs from a checkout without commands/', (t) => {
+  const dir = temporary(t);
+  const checkout = join(dir, 'checkout');
+  mkdirSync(join(checkout, 'skills'), { recursive: true });
+  cpSync(join(root, 'skills/design-engine'), join(checkout, 'skills/design-engine'), { recursive: true });
+  cpSync(join(root, 'install.sh'), join(checkout, 'install.sh'));
+  const project = join(dir, 'project');
+  mkdirSync(project);
+  const r = spawnSync('bash', [join(checkout, 'install.sh'), '--project', '--target', project, '--agent', 'claude-code', '--yes'], {
+    encoding: 'utf8', env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, 'config') },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /No commands\/ in the source/);
+  assert.ok(existsSync(join(project, '.claude/skills/design-engine/SKILL.md')));
+  assert.equal(existsSync(join(project, '.claude/commands')), false);
 });
 
 test('installer rejects bad input before touching destinations', (t) => {

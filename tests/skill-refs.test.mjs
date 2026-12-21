@@ -134,6 +134,19 @@ test('the skill stays the /design-engine command in Claude Code', () => {
   assert.match(skillText, /Called as `\/design-engine`/);
 });
 
+// The wrapper follows Specwright's shape: it loads the skill from the plugin root, and the installers rewrite that root.
+test('the command wrapper loads the skill and the plugin declares it', () => {
+  const plugin = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8'));
+  assert.deepEqual(plugin.commands, ['./commands/']);
+  const wrapper = readFileSync(join(root, 'commands/design-engine.md'), 'utf8');
+  const front = /^---\n([\s\S]+?)\n---\n/.exec(wrapper)[1];
+  assert.match(front, /^name: design-engine$/m);
+  const skillDescription = /^description: (.+)$/m.exec(skillText)[1];
+  assert.equal(/^description: (.+)$/m.exec(front)[1], skillDescription, 'same description as the skill');
+  assert.match(wrapper, /`\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/design-engine\/SKILL\.md`/);
+  assert.match(wrapper, /\$ARGUMENTS/);
+});
+
 test('every file in the SKILL.md batch and profile tables exists', () => {
   const missing = [...new Set([...pathsIn(batches), ...pathsIn(profiles)])]
     .filter((p) => !existsSync(join(skill, p)));
