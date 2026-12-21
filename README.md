@@ -58,7 +58,7 @@ In Claude Code you can also call it by name. With no request, it asks what to de
 /design-engine review the checkout screen
 ```
 
-The command comes from the skill itself, however it was installed. The plugin also answers to `/design-engine:design-engine`; the short `/design-engine` works unless another command already uses that name.
+The command comes from the skill itself; no `commands/` file is needed. Installed as a skill (skills CLI, `install.sh`, `install.ps1` or a copy), it is `/design-engine`. Installed as a plugin, Claude Code namespaces it as `/design-engine:design-engine`.
 
 ```text
 Design a tide-planning landing page for small-boat sailors.
