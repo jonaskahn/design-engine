@@ -73,7 +73,7 @@ Before any edit, capture the containing screen and every screen under the touche
 ## Handoff and build
 
 - Handoff: `library/handoff.md` → Tune handoff. The prompt covers only the part, names the files and components to reuse, the slot it goes into, and states what must not change: the shell, the template, the neighbours.
-- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`apps/mobile/devices.md`).
+- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`apps/mobile/devices.md`). Format by `mockup` (`core/ask.md` → Mockup); a `.fig`: `library/openpencil.md` → Draw.
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
 - Update the library (`library/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
 - Component sheet, when the library has one (`apps/web/component-sheet.md` → Keep in step): the sections of the components touched; `tune · color`, `tune · density`, `tune · icons` and any token change re-render the whole sheet. Run `scripts/sheet-check.mjs` on it.
