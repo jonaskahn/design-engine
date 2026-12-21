@@ -58,7 +58,9 @@ In Claude Code you can also call it by name. With no request, it asks what to de
 /design-engine review the checkout screen
 ```
 
-The command comes from the skill itself; no `commands/` file is needed. Installed as a skill (skills CLI, `install.sh`, `install.ps1` or a copy), it is `/design-engine`. Installed as a plugin, Claude Code namespaces it as `/design-engine:design-engine`.
+Installed as a skill (skills CLI, `install.sh`, `install.ps1` or a copy), it is `/design-engine`. Installed as a plugin, Claude Code namespaces it as `/design-engine:design-engine`.
+
+The repo also ships a command wrapper, [`commands/design-engine.md`](commands/design-engine.md), as Specwright does. It loads `skills/design-engine/SKILL.md` and passes on your request. The plugin declares `commands/`. `install.sh` and `install.ps1` write the wrapper into the `commands/` folder beside each skills folder they install to (`~/.claude/commands/`, or `.claude/commands/` in a project), pointing at that install's skill. A `design-engine.md` there that isn't the wrapper is yours, and the installers keep it. A checkout without `commands/` still installs the skill. Where the skill and the wrapper share a name, Claude Code runs the skill, so the wrapper is a fallback for older Claude Code versions and lists the command where commands are browsed.
 
 ```text
 Design a tide-planning landing page for small-boat sailors.
