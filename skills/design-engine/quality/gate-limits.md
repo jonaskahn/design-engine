@@ -22,12 +22,18 @@ The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-side
 
 ## OpenPencil
 
-A `.fig` mockup (`library/openpencil.md`) runs the same gate with these limits:
+A converted `.fig` (`library/openpencil.md` → One pipeline) passed the whole gate as HTML first, probe included. The conversion adds three checks; each goes on the score line:
+
+- **Fonts:** `fonts ✓`, or `fonts ✗ <family> → <stand-in>`. A replaced font rejects the file; never ✓ by default (`library/openpencil.md` → Font gate).
+- **Pixels:** `fig ✓ <share>%` against the HTML capture, or `fig not verified <share>%`. No `--compare` run: `fig not verified (no compare)` (`library/openpencil.md` → Pixel check).
+- **Scan** the `.fig` too, as a cross-check with OpenPencil's lint. A finding the HTML scan didn't have points at the conversion: report it, fix the HTML or the marks, convert again.
+
+A `.fig` with no checked HTML behind it (a file the user gives to `review` or `mirror`) runs the gate with these limits:
 
 - **Scan** the file through the CLI, or a saved dump with `--fig-json` (`library/openpencil.md` → Check). Floor and Hard 0. Exit 3: the score line says `scan: not checked` with the reason, never ✓.
 - **Checked at build:** rules that need code (markup, ARIA, input types, hover, cascade, breakpoints) are listed by the scan. Copy that list into Build Notes as checked at build. A build runs them on the code.
 - **Measures:** the scan measures the tree itself (padding, text size, leading, targets, overflow, group gaps). A `tune` on a `.fig` takes its baseline from `scripts/measure-fig.mjs --regions`.
-- **Probe:** does not run; it needs a browser page. Score line: `probe — (.fig: measures and lint)`. Its states, themes and devices come from the frames drawn (`library/openpencil.md` → Convert).
+- **Probe:** does not run; it needs a browser page. Score line: `probe — (.fig: measures and lint)`.
 - **Look and review** on `export_image` PNGs of every frame, as captures. All tests apply, except clickability (10): judge what looks tappable, with no handlers to compare.
-- **Both formats** (`mockup: both`): scan and capture both. Compare each frame image with the HTML capture at the same width and theme. Each difference is a P2 finding naming both files; fix the one that left the design.
-- OpenPencil fails mid-gate: `library/openpencil.md` → Fallback. It never fails the gate.
+
+OpenPencil fails mid-gate: `library/openpencil.md` → Fallback. It never fails the gate.
