@@ -10,7 +10,7 @@ Skeleton for `.design-engine/settings.md` at the project root. It holds the skil
 
 | key | values | default | read by |
 |---|---|---|---|
-| `mockup` | `html` · `openpencil` · `both` | `html` | design-only screens (`library/pilot.md`, `library/openpencil.md`) |
+| `mockup` | `html` · `openpencil` (the checked HTML is converted to a `.fig`, which the user gets) · `both` (both delivered) | `html` | design-only screens (`library/pilot.md`, `library/openpencil.md` → One pipeline) |
 
 ## Skeleton
 

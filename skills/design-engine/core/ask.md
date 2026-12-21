@@ -96,15 +96,16 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 
 ## Mockup
 
-Design-only screens are HTML unless the project chose otherwise. A build is code under every answer.
+Design-only screens are always drawn and checked in HTML. The setting says whether the checked HTML is also converted to an OpenPencil `.fig`. A build is code under every answer.
 
 - **When:** the first design-only screen of a project with no `mockup` key: a design-only pilot, a `tune` or `continue` preview. Never for a build, `review` or `mirror`. Unattended: HTML, nothing saved.
-- **Check first,** one call, no guide loaded: `openpencil --version`, and an `open-pencil` MCP server among the tools. Neither: not installed.
+- **Check first,** one call, no guide loaded: `openpencil --version`. No CLI: not installed.
 - **Line:** rides the routing question. It counts toward the four and overflows first, before kind Ask lines.
-- **Options:** (1) HTML preview, as today · (2) OpenPencil `.fig`, editable in OpenPencil or Figma; not installed: "installs the OpenPencil app, CLI and MCP server first" · (3) both, more tokens per screen.
+- **Options:** (1) HTML preview, as today · (2) OpenPencil `.fig` converted from the checked HTML, editable in OpenPencil or Figma; not installed: "installs the OpenPencil CLI first" · (3) both delivered and reviewed, more review per screen.
 - **Recommended:** a saved `Mockups:` line in the user store (`library/user-store.md` → memory.md), marked as saved. Else OpenPencil when installed, else HTML.
 - **Answer:** write `.design-engine/settings.md` (`templates/project-settings.md`), then the store line (`library/user-store.md` → Write). "OpenPencil" alone means `openpencil`. Picking 2 or 3 loads `library/openpencil.md`, which installs on this answer.
 - The key exists: never asked again. The user changes it any time in words ("back to HTML"): rewrite the key, say so.
+- "Convert this screen to fig" is a conversion ask, whatever the key: `library/openpencil.md` → One pipeline. It doesn't change the key.
 
 ## Voice
 
