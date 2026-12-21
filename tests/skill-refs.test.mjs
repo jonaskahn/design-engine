@@ -123,6 +123,17 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
   assert.ok(batches.length > 0, 'SKILL.md has a Load batches section');
 });
 
+// Claude Code makes a skill the command `/design-engine` from its name, also as a plugin skill (`/design-engine:design-engine`).
+test('the skill stays the /design-engine command in Claude Code', () => {
+  const front = /^---\n([\s\S]+?)\n---\n/.exec(skillText)[1];
+  assert.match(front, /^name: design-engine$/m);
+  assert.doesNotMatch(front, /^user-invocable:\s*false/m, 'a hidden skill has no command');
+  assert.doesNotMatch(front, /^disable-model-invocation:\s*true/m, 'requests must still route to the skill');
+  const plugin = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8'));
+  assert.ok([].concat(plugin.skills).includes('./skills/design-engine'));
+  assert.match(skillText, /Called as `\/design-engine`/);
+});
+
 test('every file in the SKILL.md batch and profile tables exists', () => {
   const missing = [...new Set([...pathsIn(batches), ...pathsIn(profiles)])]
     .filter((p) => !existsSync(join(skill, p)));
