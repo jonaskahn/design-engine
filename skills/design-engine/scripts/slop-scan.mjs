@@ -57,13 +57,15 @@
 //   (markup, ARIA, input types, hover, cascade, breakpoints) are listed as checked at build, never as passed.
 //   The tree is measured too (the measure-fig.mjs items), so comfort, target, overflow and group rules run with no
 //   --measures; --measures items for a .fig scanned in the same run are skipped.
+//   OpenPencil's own lint (`openpencil lint --json`) joins as `op-lint-<rule>`: error Soft, warning and info ◐.
+//   It needs the CLI: a --fig-json dump is scanned without it, and the report says lint did not run.
 //
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft. 3 when a `.fig`
 // could not be read (no CLI and no --fig-json): Not checked, never a pass.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
-import { DUMP, loadFig, nodes, pathOf, topFrame, figMeasures } from './fig-tree.mjs';
+import { DUMP, loadFig, lintFig, nodes, pathOf, topFrame, figMeasures } from './fig-tree.mjs';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -1712,7 +1714,7 @@ function main() {
     else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
     else if (a === '--fig-json') opt.figJson.push(args[++i]);
     else if (a === '--fig-dump') { console.log(DUMP); return 0; }
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 60).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 64).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else if (/\.fig$/i.test(a)) opt.figs.push(a);
     else opt.paths.push(a);
   }
@@ -1800,6 +1802,7 @@ function main() {
   const ruleOf = new Map([...LINE_RULES, ...FILE_RULES].map((r) => [r.id, r]));
   const notChecked = [];
   const measured = [], figsMeasured = new Set(); // a .fig is measured from its own tree (the measure-fig.mjs items)
+  const lint = [];
   let figsRead = 0;
   for (const src of [...opt.figs.map((fig) => ({ fig })), ...opt.figJson.map((json) => ({ json }))]) {
     const given = src.fig || src.json;
@@ -1815,6 +1818,14 @@ function main() {
       findings.push({ tier: rule.tier, id: f.id, file: rel, line: null, match: f.match, value: f.value, hint: rule.hint, idiom: rule.idiom,
         node: f.n ? { id: f.n.id, name: f.n.name, path: pathOf(f.n) } : null, lines: f.n ? [f.n.name] : null, idx: 0 });
     }
+    let messages = null;
+    if (src.fig) { try { messages = lintFig(src.fig); } catch (e) { lint.push({ file: rel, ran: false, reason: e.message }); } }
+    if (messages) {
+      lint.push({ file: rel, ran: true, count: messages.length });
+      for (const m of messages) findings.push({ tier: m.severity === 'error' ? 'soft' : 'cal', id: `op-lint-${m.ruleId}`, file: rel, line: null, match: m.message, value: null,
+        hint: `OpenPencil lint${m.suggest ? `: ${m.suggest}` : ''}. Fix it in the file; \`lint_fix\` applies the safe fixes (library/openpencil.md → Check).`,
+        node: { id: m.nodeId, name: m.nodeName, path: (m.nodePath || []).join(' / ') }, lines: [m.nodeName || ''], idx: 0 });
+    } else if (!lint.some((l) => l.file === rel)) lint.push({ file: rel, ran: false, reason: src.json ? 'a --fig-json dump has no file to lint' : 'no OpenPencil CLI' });
     measured.push(...figMeasures(tree.pages, rel, { platform: opt.platform }));
     figsMeasured.add(rel);
     for (const c of r.creams) creams.push(`${rel}:0 ${c.hex}`);
@@ -1920,11 +1931,12 @@ function main() {
   const calibrating = live.filter((f) => f.tier === 'cal').length;
   const stacked = [];
   const byFile = new Map();
-  for (const f of live.filter((x) => x.tier === 'soft')) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
+  // the stack counts AI-default tells; OpenPencil's own lint is not one
+  for (const f of live.filter((x) => x.tier === 'soft' && !x.id.startsWith('op-lint-'))) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
   for (const [file, ids] of byFile) if (ids.size >= stackLimit) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, figs: figsRead, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, notChecked, atBuild: figsRead ? FIG_AT_BUILD : [], findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, figs: figsRead, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, notChecked, lint, atBuild: figsRead ? FIG_AT_BUILD : [], findings }, null, 2));
   } else {
     console.log(`design-engine slop-scan · ${files.length} files${figsRead ? ` · ${figsRead} .fig` : ''}${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
@@ -1940,6 +1952,7 @@ function main() {
     if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
     for (const n of notChecked) console.log(`Not checked: ${n.file} · ${n.reason}`);
+    for (const l of lint) console.log(l.ran ? `OpenPencil lint: ${l.file} · ${l.count} findings` : `OpenPencil lint not run: ${l.file} · ${l.reason}`);
     if (figsRead) console.log(`Checked at build, not in a mockup (code only): ${FIG_AT_BUILD.join(', ')}`);
     console.log('A clean scan is not a verdict: run the visual pass and the review agents in quality/gate.md.');
   }

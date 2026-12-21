@@ -44,6 +44,13 @@ export function loadFig({ fig, json }) {
   return { source: 'cli', pages: normalize(JSON.parse(r.stdout)) };
 }
 
+// `openpencil lint <fig> --json` messages, or null with no CLI. Lint exits non-zero on findings; the JSON still counts.
+export function lintFig(fig) {
+  const r = cli(['lint', fig, '--json']);
+  if (!r) return null;
+  try { return JSON.parse(r.stdout).messages || []; } catch { throw new Error(`${bin()} lint ${fig}: no JSON output`); }
+}
+
 // ---------- normalize ----------
 
 const hex2 = (v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0');
