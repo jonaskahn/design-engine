@@ -11,7 +11,7 @@ Design-only screens can be an editable OpenPencil `.fig` instead of HTML, or bes
 - **Measures:** the scan measures the tree itself; `scripts/measure-fig.mjs` writes the same `measures.json`, with `--regions` for `--baseline`.
 - **Gate:** `quality/gate-limits.md` → OpenPencil: no probe, exported frame images for Look and review, mismatches between the two formats under `both` as P2.
 - Evals: `fig node tree` cases; `tests/fig.test.mjs` with a stub CLI. OpenPencil credited in `docs/SOURCES.md`.
-- **`/design-engine` in Claude Code:** the text after the command is the request; with none, the skill asks what to design, change or review. The installers name the command after a Claude Code install, and a test keeps the skill invocable under that name. Plugin installs call it `/design-engine:design-engine`. A command wrapper, `commands/design-engine.md`, loads the skill as Specwright's do: the plugin declares `commands/`, and both installers write it beside each skills folder with the skill's absolute path, never over a user's own file.
+- **`/design-engine` command:** a command wrapper, `commands/design-engine.md`, loads the skill as Specwright's do and passes on the request; with none, it asks what to design, change or review. The plugin declares `commands/`, and both installers write it beside each skills folder with the skill's absolute path, never over a user's own file.
 
 ## 3.3.0 — fair native review
 
