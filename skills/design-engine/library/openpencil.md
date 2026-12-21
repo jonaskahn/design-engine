@@ -14,7 +14,7 @@ Contents: Covers · Detect · Install · Tools · Draw · Component page · Buil
 
 ## Detect
 
-One parallel call, at the mockup question or when a `.fig` is the input. Never install to detect.
+One parallel call, at the mockup question (`core/ask.md` → Mockup) or when a `.fig` is the input. Never install to detect.
 
 | piece | check |
 |---|---|

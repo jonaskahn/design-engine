@@ -2,7 +2,7 @@
 
 Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
 
-Contents: Detect · Market signals · State · Lock · User store · Inventory · Intent or craft · Options · Turns · Voice
+Contents: Detect · Market signals · State · Lock · User store · Inventory · Intent or craft · Options · Turns · Mockup · Voice
 
 ## Detect
 
@@ -15,6 +15,7 @@ Read only design-bearing files. Never open `.env`, credentials or secrets.
 5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
 6. Market signals, below.
 7. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look. None, on a native target: the look is open; read `core/look.md`.
+8. Skill settings: `.design-engine/settings.md` front matter (`templates/project-settings.md`). Missing: defaults.
 
 Untouched framework defaults are unset, not a design: stock shadcn, Tailwind indigo, the Flutter or Compose template purple. Platform system colors used as-is are a design choice: lock them as "platform default".
 
@@ -92,6 +93,18 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.
 - No pilot, final prompt or build while an intent decision is open. Unattended: `core/rules.md → Unattended`.
+
+## Mockup
+
+Design-only screens are HTML unless the project chose otherwise. A build is code under every answer.
+
+- **When:** the first design-only screen of a project with no `mockup` key: a design-only pilot, a `tune` or `continue` preview. Never for a build, `review` or `mirror`. Unattended: HTML, nothing saved.
+- **Check first,** one call, no guide loaded: `openpencil --version`, and an `open-pencil` MCP server among the tools. Neither: not installed.
+- **Line:** rides the routing question. It counts toward the four and overflows first, before kind Ask lines.
+- **Options:** (1) HTML preview, as today · (2) OpenPencil `.fig`, editable in OpenPencil or Figma; not installed: "installs the OpenPencil app, CLI and MCP server first" · (3) both, more tokens per screen.
+- **Recommended:** a saved `Mockups:` line in the user store (`library/user-store.md` → memory.md), marked as saved. Else OpenPencil when installed, else HTML.
+- **Answer:** write `.design-engine/settings.md` (`templates/project-settings.md`), then the store line (`library/user-store.md` → Write). "OpenPencil" alone means `openpencil`. Picking 2 or 3 loads `library/openpencil.md`, which installs on this answer.
+- The key exists: never asked again. The user changes it any time in words ("back to HTML"): rewrite the key, say so.
 
 ## Voice
 

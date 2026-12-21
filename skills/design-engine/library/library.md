@@ -19,6 +19,7 @@ docs/designs/
 ├── components/<name>.md       one per component
 ├── screens/<name>.md          one per screen or page
 ├── previews/<screen>.html     pilot and design-only previews; screenshots beside them
+├── previews/<project>.fig     OpenPencil mockups when `mockup` is not html (library/openpencil.md)
 └── previews/components.html    web: the component sheet, every component in every state (apps/web/component-sheet.md)
 ```
 

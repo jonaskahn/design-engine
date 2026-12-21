@@ -4,7 +4,7 @@ A new design or reshape is shown as real screens before DESIGN.md and the librar
 
 **When:** `sketch` on a new design or pilot pending; reshape that changes the visual system. Never in `tune`, or `continue` on a confirmed library. Skip only when the user says so ("no preview, just the prompt").
 
-**Form:** asked to build: real code in the target stack; pilot screens become the app's first screens. Design-only: one self-contained HTML preview per screen, saved to `previews/<screen>.html` when writable, else as a file or artifact. Web: one preview sheet of all widths (`apps/web/responsive.md` → Previews).
+**Form:** asked to build: real code in the target stack; pilot screens become the app's first screens. Design-only: one self-contained HTML preview per screen, saved to `previews/<screen>.html` when writable, else as a file or artifact. Web: one preview sheet of all widths (`apps/web/responsive.md` → Previews). Format: `mockup` (`templates/project-settings.md`); no key yet: ask first (`core/ask.md` → Mockup). `openpencil` or `both`: `library/openpencil.md` → Covers.
 
 ## Which screens
 
