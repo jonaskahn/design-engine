@@ -350,8 +350,5 @@ for kind in "${kinds[@]}"; do if [[ $kind == skill ]]; then skills=$((skills + 1
 section 'Ready'
 row "  ✓ Installed 1 skill in $skills location(s) ($scope)."
 row '  Describe a UI to your agent to begin.'
-for id in "${agents[@]}"; do
-    if [[ $id == claude-code ]]; then row '  Claude Code: type /design-engine and your request.'; break; fi
-done
 row ''
 close_screen

@@ -310,7 +310,6 @@ try {
     Write-Section 'Ready'
     Write-Row "  $([char]0x2713) Installed 1 skill in $($destinations.Count) location(s) ($scope)."
     Write-Row '  Describe a UI to your agent to begin.'
-    if ($selected -contains 'claude-code') { Write-Row '  Claude Code: type /design-engine and your request.' }
     Write-Row ''
 } catch {
     Close-Screen
