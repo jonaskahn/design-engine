@@ -28,7 +28,10 @@ export const bin = () => process.env.OPENPENCIL_BIN || 'openpencil';
 
 // Runs the CLI. Returns { stdout, status } or null when the CLI is missing.
 export function cli(args, input) {
-  const r = spawnSync(bin(), args, { input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, shell: process.platform === 'win32' });
+  // Windows runs the npm shim through cmd.exe, which joins arguments unquoted: quote each one.
+  const win = process.platform === 'win32';
+  const argv = win ? args.map((a) => `"${String(a).replace(/"/g, '\\"')}"`) : args;
+  const r = spawnSync(bin(), argv, { input, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, shell: win });
   if (r.error && r.error.code === 'ENOENT') return null;
   if (r.error) throw r.error;
   if (process.platform === 'win32' && r.status !== 0 && /not recognized|cannot find/i.test(r.stderr || '')) return null;
