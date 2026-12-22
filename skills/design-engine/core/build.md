@@ -11,7 +11,7 @@ Craft defaults, not questions. Override with a stated cost.
 - Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. Each platform's default look, with sizes and sources: `platforms/<platform>.md`. `settings.look` decides whether it applies (`core/look.md` → Look question). Web and email with no named style use `platforms/web.md` and `platforms/email.md`. A preview of a native screen follows the same rule (`platforms/multi-target.md` → Native by default, `apps/mobile/devices.md`).
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
-- Built to be left and come back to: every row of the target's contract that this screen meets, from the first draft (`platforms/contract.md` → Between screens). Name in Build Notes the ones only the app's code can finish.
+- Built to be left and come back to: every contract row that applies to this screen, from the first draft (`platforms/contract.md` → Between screens). Build Notes name the rows only the app's code can finish.
 - Native-first motion fitted to the screen (`craft/motion.md`).
 - Space, text and contrast fitted to the density level. The scanner checks them after the build, the probe on the rendered screen (`craft/comfort.md`, Screen is the truth below).
 - One icon set per target. Placements come from the project level and component slots (`craft/icons.md`).
@@ -22,9 +22,9 @@ Craft defaults, not questions. Override with a stated cost.
 A design choice is done when the rendered screen shows it, not when the source says it.
 
 - **Measurable.** Every choice becomes a number someone can check on screen: from `platforms/<platform>.md` → Control metrics (and `platforms/<platform>.tokens.json`), DESIGN.md, the scanner tables, or the user's own words. "Comfortable padding" becomes "≥ the `COMFORT` floor on every side, left and right even".
-- **Read the computed result.** The probe (`scripts/probe/`) renders the screen and checks inset and balance, fit, target, contrast, consistency, floating items and the cascade. It runs in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`quality/verify.md` → Probe). The scanner stays the fast check before it.
-- **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. A reset or global rule that wins over a component rule and leaves a box with a background or border under its padding floor is Hard (scanner `cascade-floor`, probe `cascade`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
-- **Fix the source, not the symptom.** Before adding a rule, find the layer that set the wrong value: resets, globals, inline styles, then the component. Override budget: `!important`, a longer selector added only to win, or several overrides for one problem mean the base layer is wrong. Fix it there. Every override that stays gets a one-line reason beside it.
+- **Read the computed result.** The probe (`scripts/probe/`) renders the screen. It checks inset and balance, fit, target, contrast, consistency, floating items and the cascade. It runs in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`quality/verify.md` → Probe). The scanner stays the fast check before it.
+- **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. Hard: a reset or global rule that beats a component rule and leaves a box with a background or border under its padding floor (scanner `cascade-floor`, probe `cascade`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
+- **Fix the source, not the symptom.** Before adding a rule, find the layer that set the wrong value: resets, globals, inline styles, then the component. Override budget: `!important`, a longer selector added only to win, or more than one override for one problem means the base layer is wrong. Fix it there. Every override that stays gets a one-line reason beside it.
 - **Honest report.** Nothing rendered (no browser, no simulator, no preview that loads): the report opens with **Not checked on screen**, says why, and lists the checks that did not run. It never says "passes" or "done" for what was not seen.
 
 ## Limits
@@ -36,4 +36,4 @@ A design choice is done when the rendered screen shows it, not when the source s
 
 ## Coherence check
 
-Before the handoff, the choices must form one system. Reconcile the theme with the palette, the accessibility target with the theme's contrast, and everything with the locked design and the chosen reference. A conflict that would force the prompt to guess becomes one targeted question.
+Before the handoff, the choices must form one system. Reconcile theme with palette, and accessibility target with the theme's contrast. Then check every choice against the locked design and the chosen reference. A conflict that would force the prompt to guess becomes one targeted question.
