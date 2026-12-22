@@ -1,10 +1,10 @@
 # UX rules
 
-Contents: Layers · Principles · Rulings · Rules · Platform conventions
+Contents: Layers · Rulings · Rules · Platform conventions
 
 These rules make design usable: obvious at a glance, easy to scan, forgiving. Anti-slop makes it specific.
 
-Order of needs: functional, reliable, usable, then pleasurable. A screen with personality that fails P1–P11 has failed. Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
+Order of needs: functional, reliable, usable, then pleasurable. Personality comes only once the Floor and `UX-H*` rules pass, never at their cost. Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
 
 ## Layers
 
@@ -15,10 +15,6 @@ Order of needs: functional, reliable, usable, then pleasurable. A screen with pe
 | **Skin** | type, color, imagery, illustration, voice, real content, motion character | **Specific.** Direction pick, signature and ledger live here. |
 
 Convention vs cliché: `craft/anti-slop.md` → Convention or cliché.
-
-## Principles
-
-P1–P18, each mapped to the rule IDs that test it: `craft/ux-principles.md` (load for UX review).
 
 ## Rulings
 
@@ -51,14 +47,14 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`quality/gate.md` �
 | ID | rule | detect |
 |---|---|---|
 | UX-H1 | **Trunk test.** On a non-home screen, a stranger can name: the product, this screen, major sections, local options, their place in the hierarchy, and search when in scope. Mobile: title, back or up path, primary navigation. Single landing page: product, sections, current place, primary action. | V + A |
-| UX-H2 | **Self-evident primary path.** Rate each step: self-evident, needs a moment, needs explanation. Any "needs explanation" fails. Over two "needs a moment" is a P2 finding. | A |
+| UX-H2 | **Self-evident primary path.** Rate each step: self-evident, needs a moment, needs explanation. Any "needs explanation" fails. Over two "needs a moment" is a P2 finding. Effort per click counts, not the number of clicks. | A |
 | UX-H3 | **Unambiguous clickability.** Every interactive element has a signifier without hover (shape, fill, underline, chevron, container). No static element looks interactive. | V + A (S: `div-button`) |
 | UX-H4 | **Persistent visible input labels.** No placeholder as label. Programmatic and visible label. Required or optional marked in text on the label. | S |
 | UX-H5 | **Errors say what and how.** Next to field or region, plain words, how to fix, never color alone, input kept. "Invalid input" with no next step fails. | S (`generic-error`) + A |
 | UX-H6 | **Feedback within limits.** Pressed or selected under 0.1 s. Pending state when response can take over 1 s. Progress and cancel past 10 s. Every async action has pending and failure states. | A (S partial) |
 | UX-H7 | **Destructive actions are protected.** Undo (preferred), or confirmation naming object and consequence ("Delete 3 invoices?"). A destructive button uses the platform's destructive style and never takes default focus. Exception: the person chose the destructive action and the platform's own dialog makes confirming the default (macOS Empty Trash). The confirming button then keeps the default role, without destructive style (`platforms/macos.md` → Default rules, rule 15). | A |
 | UX-H8 | **Never lose work.** Long forms and editors keep a draft or warn before leaving. An error never clears valid fields. Back mid-flow keeps input. | A |
-| UX-H9 | **No manipulative patterns.** No confirmshaming. Cancellation no harder than sign-up. No trick wording or double negatives on choices. No nag that can't be dismissed for good. | S (`confirmshaming`) + A |
+| UX-H9 | **No manipulative patterns.** No confirmshaming. Cancellation no harder than sign-up. No trick wording or double negatives on choices. No nag that can't be dismissed for good. Test: would users still do this if they knew all that the designer knows? | S (`confirmshaming`) + A |
 | UX-H12 | **Novelty budget.** No unconventional skeleton for a standard task unless the user picked it. The skill may offer one with its cost, never introduce one. A picked departure still passes UX-H1 and UX-H3. | A |
 | UX-H13 | **Navigation keeps its labels** where the platform expects them: iOS tab bars, Android navigation bars, mobile-web bottom navigation always show labels. An icon-only rail on desktop or web needs all three: it expands to a labeled state, every item has a tooltip, posture is sovereign. | S (partial) + V + A |
 

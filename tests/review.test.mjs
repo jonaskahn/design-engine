@@ -51,6 +51,13 @@ test('every page brief takes the level, and each level has its row in both table
   }
 });
 
+test('P0 to P3 mean a severity only, so a rubric never maps a law to a principle number', () => {
+  for (const f of ['ux-laws.md', 'ux-people.md']) {
+    const rows = readFileSync(join(root, 'skills/design-engine/craft', f), 'utf8').split('\n').filter((l) => l.startsWith('| '));
+    for (const row of rows) assert.doesNotMatch(row.split('|').at(-2), /\bP\d/, `${f}: ${row}`);
+  }
+});
+
 test('no DESIGN.md stores a review level', () => {
   for (const f of ['skills/design-engine/templates/design-md.md', 'evals/review/DESIGN.md']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /^\s*review:/m, f);

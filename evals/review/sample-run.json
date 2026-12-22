@@ -11,7 +11,7 @@
         },
         {
           "unit": "pay-step",
-          "rule": "P7",
+          "rule": "Working memory",
           "severity": "P1",
           "fix": "smallest fix"
         },

@@ -5,7 +5,7 @@ Load only inside the perception reviewer's packet (`quality/review/prompts/page-
 ## Use
 
 - **Facts about people, judged on this user.** Skill, setting and device come from the Context packet. A tired nurse on a night shift is not a designer at a desk.
-- **Severity comes from the rule it maps to.** No mapped rule: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
+- **Severity comes from the rule it maps to** (`quality/gate.md` → Severity). Mapped to none: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
 
 ## Vision
 
@@ -31,10 +31,10 @@ Load only inside the perception reviewer's packet (`quality/review/prompts/page-
 
 | fact | test on the captures | maps to |
 |---|---|---|
-| Working memory holds few items, and interruption wipes it | no value to carry across screens; interrupted work resumes in place | P7, UX-H8 |
-| Recognition beats recall | options shown, recent items offered, fields prefilled | P7 |
+| Working memory holds few items, and interruption wipes it | no value to carry across screens; interrupted work resumes in place | UX-H8 |
+| Recognition beats recall | options shown, recent items offered, fields prefilled | none |
 | People forget and rebuild memories | confirmation and closure restate what happened (amount, recipient, date) | UX-S10 |
-| Chunks of three or four are easier to keep | codes, numbers and steps chunked | P7 |
+| Chunks of three or four are easier to keep | codes, numbers and steps chunked | none |
 
 ## Attention
 

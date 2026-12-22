@@ -47,7 +47,6 @@
       "reviewer": "perception",
       "severity": "P1",
       "rules": [
-        "P7",
         "Miller's law",
         "Working memory",
         "memory",

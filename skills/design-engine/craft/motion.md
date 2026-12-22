@@ -98,7 +98,7 @@ Use the platform's switch. Never make reduced motion an in-app setting only.
 
 ## Motion Map
 
-The handoff. Per screen in scope: the profile in one line, then the table. In `tune`, only the moments the part touches. Each row is one microinteraction: **trigger**, **pattern**, and **feedback** seen, heard or felt. A row with no visible feedback is incomplete. Timing follows P8 (`UX-H6`).
+The handoff. Per screen in scope: the profile in one line, then the table. In `tune`, only the moments the part touches. Each row is one microinteraction: **trigger**, **pattern**, and **feedback** seen, heard or felt. A row with no visible feedback is incomplete. Timing follows `UX-H6`.
 
 ```text
 Orders table — operating · high repetition · desktop pointer → level 1, standard, fast tokens
