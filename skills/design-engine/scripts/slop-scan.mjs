@@ -621,7 +621,9 @@ function markupElements(text, rel) {
 function cascadeFindings(sheets, elements, ctx) {
   // a native preview keeps its platform's own padding: only a value near zero is broken there (craft/comfort.md → Levels)
   const native = ctx.platform !== 'web';
-  const pads = native ? { chip: [CONSIST.px, CONSIST.px], control: [CONSIST.px, CONSIST.px] } : COMFORT[ctx.level].pad;
+  const web = COMFORT[ctx.level].pad;
+  const edge = (kind) => web[kind].map((v) => Math.min(CONSIST.px, v));
+  const pads = native ? { chip: edge('chip'), control: edge('control') } : web;
   const haveMarkup = elements.length > 0;
   const rules = [];
   for (const b of sheets) {
@@ -978,9 +980,11 @@ const FILE_RULES = [
       const out = [];
       const need = Math.min(TARGET.web, TARGET[ctx.platform]); // a macOS preview may go down to its own 20
       lines.forEach((l, i) => {
-        const m = l.match(/<(button|a)\b[^>]*\bclass(?:Name)?=["'{`][^"'`}]*?(?<![\w-])((?:size|h)-(?:[1-5]|0\.5|1\.5|2\.5|3\.5|\[(?:1?\d|2[0-3])px\]))(?![\w.-])/);
-        const size = m && (/\[(\d+)px/.exec(m[2]) ? +/\[(\d+)px/.exec(m[2])[1] : 4 * parseFloat(m[2].split('-').pop()));
-        if (m && size < need) out.push({ line: i, match: `<${m[1]}> ${m[2]}` });
+        for (const tag of l.matchAll(/<(button|a)\b[^>]*?\bclass(?:Name)?=["'{`]([^"'`}]*)/g)) {
+          for (const m of tag[2].matchAll(/(?<![\w-])((?:size|h)-(?:([1-5]|0\.5|1\.5|2\.5|3\.5)|\[(1?\d|2[0-3])px\]))(?![\w.-])/g)) {
+            if ((m[3] ? +m[3] : 4 * m[2]) < need) { out.push({ line: i, match: `<${tag[1]}> ${m[1]}` }); return; }
+          }
+        }
       });
       const text = lines.join('\n');
       for (const b of cssBlocks(text, ext)) {
@@ -1816,10 +1820,10 @@ function main() {
     const inline = f.lines ? inlineWaiver(f.lines, f.idx, f.id) : null;
     if (f.tier === 'floor') {
       // a floor can't be chosen: the ledger never waives it, and an inline waiver needs a reason
-      if (inline && inline.reason) why.push(`detector false positive: ${inline.reason}`);
+      if (inline && /[\p{L}\p{N}]/u.test(inline.reason)) why.push(`detector false positive: ${inline.reason}`);
     } else {
       // a Hard rule needs the reason in the comment too: a bare marker never hides one
-      if (inline && (f.tier !== 'hard' || inline.reason)) why.push(inline.reason ? `inline slop-ok: ${inline.reason}` : 'inline slop-ok');
+      if (inline && (f.tier !== 'hard' || /[\p{L}\p{N}]/u.test(inline.reason))) why.push(inline.reason ? `inline slop-ok: ${inline.reason}` : 'inline slop-ok');
       if (f.idiom && ownLayers(f.idiom)) why.push(`look: ${look}, the product's own system`);
       if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
       // a Hard rule lifts only on an explicit user instruction or a locked design (core/rules.md → Precedence)

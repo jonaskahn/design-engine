@@ -20,7 +20,7 @@ export function check(rec, ctx) {
       const comp = c.lost.find((l) => !l.global && !l.inline);
       if (!comp) continue;
       const k = PAD[prop];
-      const under = k !== undefined && kind && n.drawsBox && px(c.value) !== null && px(c.value) < (web ? lv.pad[kind][k % 2] : ctx.consist.px) && (px(comp.value) ?? 0) > px(c.value);
+      const under = k !== undefined && kind && n.drawsBox && px(c.value) !== null && px(c.value) < (web ? lv.pad[kind][k % 2] : Math.min(ctx.consist.px, lv.pad[kind][k % 2])) && (px(comp.value) ?? 0) > px(c.value);
       if (c.global) {
         if (under && !excepted(ctx, id, n, { hard: true })) out.push(finding('hard', id, n, `${c.won} (${c.spec.join(',')}) beats ${comp.sel} (${comp.spec.join(',')}) on ${prop}: ${c.value} instead of ${comp.value} · fix the reset, not the component`));
         else if (!under && !excepted(ctx, id, n)) out.push(finding('soft', id, n, `${c.won} (${c.spec.join(',')}) beats ${comp.sel} on ${prop}: ${c.value} instead of ${comp.value}`));

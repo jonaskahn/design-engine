@@ -8,7 +8,7 @@
 //   node sheet-check.mjs <previews/components.html> [--design <DESIGN.md>] [--surface <surface>] [--catalog <md>] [--json]
 //   node sheet-check.mjs --print-tokens --design <DESIGN.md>   prints the token block to paste between the markers
 // Exit: 0 no Hard finding · 1 a Hard finding · 2 bad input.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -169,7 +169,7 @@ export function check({ catalog, design, sheet, surface }) {
   return { counts, sections: sheet.sections.size, leftOut: sheet.leftOut.size, findings };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   const json = args.includes('--json');

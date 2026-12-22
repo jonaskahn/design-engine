@@ -6,7 +6,7 @@ Current: macOS 27 Golden Gate (27.0, 2026-09-14; latest 27.2.1, 2026-11-09 ✓ A
 
 Apple publishes no point heights or radii for macOS controls, windows or sidebar rows, and says to avoid hard-coding control heights: every control size and radius here is ◌, *(secondary)* or "look up". Published chrome numbers (targets, menu bar, split divider, inspector, sidebar fraction), rules, shapes, colors and the type ramp are ✓. *(press)*: secondary reporting.
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -114,7 +114,7 @@ No official heights or radii. ◌: measure in the macOS 27 UI Kit before a pilot
 
 ## Structure
 
-Sidebar (source list) · content · optional inspector. Toolbar with unified title. Real menus (rule 10; menu bar in Frame). Settings window (⌘,). Multiple windows and tabs. Document-based apps use `NSDocument` / `DocumentGroup`. Drag and drop, context menus, full keyboard navigation. Inactive windows dim icons and text (`appearsActive`).
+Sidebar (source list) · content · optional inspector. Toolbar with unified title. Real menus (rule 10; menu bar: `platforms/macos.preview.md`). Settings window (⌘,). Multiple windows and tabs. Document-based apps use `NSDocument` / `DocumentGroup`. Drag and drop, context menus, full keyboard navigation. Inactive windows dim icons and text (`appearsActive`).
 
 ## Native parts
 
@@ -143,18 +143,6 @@ Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, po
 - Allowed only in a local, design-only Mac mockup, after the user checks the SF Symbols app's own license text. Never in published web previews, web builds, non-Apple targets.
 - Stand-in: Phosphor regular or light (MIT) or Lucide (ISC), about 1.5 px stroke, labelled "stand-in for SF Symbols" ◌ closeness.
 - Font stack: `-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui` ◌. SF fonts have their own license: never embed or host them ✓.
-
-## Frame
-
-`platforms/macos.preview.md` → Frame, only to draw or check a preview.
-
-## Implementation
-
-`platforms/macos-build.md` → Implementation: native, Electron or Tauri, Qt, and imitation frameworks. Electron and Tauri keep native menus and traffic lights.
-
-## Verification tools
-
-`platforms/macos-build.md` → Verification tools (native build).
 
 ## UX conventions
 

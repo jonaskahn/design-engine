@@ -27,10 +27,10 @@ Carry explicit answers forward; ask only what is missing:
 
 ## Pilot and library
 
-Before any edit, capture the key screen and its siblings at the widths and themes of `quality/verify.md` → Visual, in a temp folder deleted after Verify. The reviewers get them.
+Before any edit, capture the key screen and its siblings at the widths and themes of `quality/verify.md` → Visual, beside the pilot in `previews/`. The reviewers get them. Delete them on confirmation.
 
 Until the user confirms:
-- No DESIGN.md yet: write a `draft` one with the preserved values and the brief. A confirmed one stays as it is: the brief and the picked bundle go in `previews/direction.md`, deleted on confirmation.
+- No DESIGN.md yet: write a `draft` one with the preserved values and the brief; its Overview says it is a reshape. A confirmed one stays as it is: the preserve list, the brief and the picked bundle go in `previews/direction.md`, deleted on confirmation.
 - In real code, new values apply to the pilot screen only, never to tokens that other screens share.
 
 Pilot the key screen against the preserve list and primary improvement (`library/pilot.md`); alignment review checks what was kept.

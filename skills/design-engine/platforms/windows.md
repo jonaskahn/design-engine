@@ -6,7 +6,7 @@ Current: Windows 11 26H2 (build 26300, GA 2026-09-29; 26H1, build 28000, ships o
 
 All sizes in epx (effective pixels). WinUI source = `microsoft/microsoft-ui-xaml` `controls/dev/`, short form "WinUI <file>". WinUI 3 Gallery is the living reference.
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -200,18 +200,6 @@ Inherit `Frame` navigation, theme transitions and control animations. Tune with 
 - Fluent web stack: `'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif` ✓.
 - Stand-in: Fluent UI System Icons, MIT ✓. `@fluentui/svg-icons`, files `{name}_{size}_{style}.svg`; sizes 10, 12, 16, 20, 24, 28, 32, 48; styles regular, filled, light (some icons); `color` deprecated; not every size and style exists; recolor with `fill: currentColor` ✓. Off Windows, label it "Fluent System Icons, stand-in for Segoe Fluent Icons".
 - Glyphs 16 in menu items, AppBarButton, tabs, NavigationView and InfoBar ✓ WinUI; in a plain Button 16 ◌. Regular at rest, Filled for the selected state ◌.
-
-## Frame
-
-`platforms/windows.preview.md` → Frame, only to draw or check a preview.
-
-## Implementation
-
-`platforms/windows-build.md` → Implementation: WinUI languages, MAUI, Uno, React Native, Rust, Electron, Tauri, Flutter, Qt, Avalonia. Only when a native build is asked.
-
-## Verification tools
-
-`platforms/windows-build.md` → Verification tools (native build).
 
 ## UX conventions
 

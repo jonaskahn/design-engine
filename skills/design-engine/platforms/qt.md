@@ -4,7 +4,7 @@ Verified as of: 2026-12-15. Sources: docs/sources/qt.md (maintainer notes, not i
 
 Current: Qt 6.12 LTS (6.12.1, 2026-11-24; 6.12.2 planned January 2027), style source read on the qtdeclarative and qtbase 6.12 branches · no Qt 6.13 schedule published · next check 2027-03
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Widgets or Quick · Theming path · Required states · Control metrics · Frame · Icons and fonts · Native parts · Detect · Verification tools · Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Widgets or Quick · Theming path · Required states · Control metrics · Icons and fonts · Native parts · Detect · Verification tools · Tells
 
 ## When this is the default
 - `settings.look: native` and the target is built with Qt Quick Controls or Qt Widgets, on any OS.
@@ -153,10 +153,6 @@ Tables for these styles: `platforms/qt-styles.md`. Load only when a target uses 
 | Scroll bar · focus ring | scroll bar 12 | focus ring 3.5 wide | ✓ |
 
 The macOS table is Qt's size-hint table, not macOS 26 sizes: AppKit draws at runtime, so take heights from `platforms/macos.md`. Only Material sets a minimum target.
-
-## Frame
-
-`platforms/qt.preview.md` → Frame, only to draw or check a preview.
 
 ## Icons and fonts
 - Qt has no icon set. `QIcon::ThemeIcon` (6.7) and `icon.name` resolve to Segoe Fluent Icons (Windows 11), Segoe MDL2 Assets (Windows 10), SF Symbols (Apple), Material Icons (Android, when the font is present) or the freedesktop theme (Linux). Previews use the target OS's set or its named stand-in. ✓

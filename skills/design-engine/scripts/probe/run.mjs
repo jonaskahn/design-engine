@@ -18,7 +18,7 @@
 // Exit: 0 nothing Floor or Hard · 1 a Floor or Hard finding · 3 not checked on screen (no Playwright or no browser):
 // the summary then says so at the top and lists every check that did not run. It never says "passes".
 // Needs Playwright with a browser for rendering (web pages and HTML previews of native screens). No native runners.
-import { mkdirSync, writeFileSync, readFileSync, rmSync, mkdtempSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, rmSync, mkdtempSync, existsSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -287,4 +287,4 @@ async function main(argv) {
   return runProbe(await loadSpec(p), { out, keepRaw, json, density, base: dirname(resolve(p)), units });
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2)).then((c) => process.exit(c));
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) main(process.argv.slice(2)).then((c) => process.exit(c));

@@ -30,7 +30,7 @@ Signals suggest a market, never decide one (`markets/index.md → Choose`). Each
 
 | found | state | next |
 |---|---|---|
-| DESIGN.md with `status: confirmed <date>` | confirmed library | locked; no direction pick or pilot unless reshape reopens slots |
+| DESIGN.md with `status: confirmed <date>`, no `previews/direction.md` | confirmed library | locked; no direction pick or pilot unless reshape reopens slots |
 | design in code, no DESIGN.md; or a DESIGN.md with no `status` | code-only design | lock it; backfill when the run writes files (`library/library.md → Write`) |
 | `status: draft`, previews without DESIGN.md, or `previews/direction.md` | pilot pending | resume at the pilot with the recorded direction |
 | nothing | new design | full `sketch` with a pilot |

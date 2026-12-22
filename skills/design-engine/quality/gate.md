@@ -31,7 +31,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 
 ## 2. Probe
 
-Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or Hard findings count like scan ones. When both tools judge the same defect on the same part, the probe counts, because it reads the rendered screen. The scanner's ◐ is dropped; its Floor or Hard is recorded as a false positive (`slop-ok: <id> — <what the probe measured>`).
+Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or Hard findings count like scan ones. Both find the same defect on one part: one finding, at the probe's tier. The probe measured the part and it passes: the scanner's ◐ is dropped, its Floor or Hard recorded as a false positive (`slop-ok: <id> — <what the probe measured>`; in `review`, named in the report).
 
 ## 3. Look
 

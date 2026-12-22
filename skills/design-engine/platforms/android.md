@@ -6,7 +6,7 @@ Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); A
 
 Compose Material 2 is deprecated. Android 17 is "Compose-first": new UI APIs only for Compose, Views in maintenance mode.
 
-Contents: When this is the default · Default · What changed vs baseline M3 · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
+Contents: When this is the default · Default · What changed vs baseline M3 · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -225,18 +225,6 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 - License ✓: Apache 2.0. Fine in HTML previews and mockups; keep the NOTICE when redistributing files. No stand-in needed.
 - Web loading: Google Fonts css2 `family=Material+Symbols+Outlined`, ligature names, `icon_names` subsetting, `display=block` to hide ligature text.
 - Font stack: `Roboto, "Roboto Flex", sans-serif`, by name only. Roboto's license was not checked in this run.
-
-## Frame
-
-`platforms/android.preview.md` → Frame, only to draw or check a preview.
-
-## Implementation
-
-`platforms/android-build.md` → Implementation, only when a native build is asked.
-
-## Verification tools
-
-`platforms/android-build.md` → Verification tools (native build).
 
 ## UX conventions
 

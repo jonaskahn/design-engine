@@ -84,7 +84,7 @@ Facts carry a source and a mark, not a decision tag. One notation everywhere:
 A scheduled run, or no answer coming:
 
 - Nothing is built on open intent. Run detection, prepare options and previews for every open decision, ask them in one response, then stop.
-- Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md.
+- Nothing locks. The user store gets nothing from unconfirmed work, except a researched market note marked `draft` (`library/user-store.md` → Write). The project gets drafts only: previews, the pilot's own files, a `draft` DESIGN.md (a confirmed one exists: `previews/direction.md`).
 - Fully decided work continues. Build Notes list the craft defaults applied.
 - An unconfirmed icon level alone does not block (`craft/icons.md` → Plan).
 - An open look on a native target and the market never block: native look and the suggested market apply as `[suggested]`; Build Notes list them as open (`core/look.md` → Look question, `markets/index.md` → Choose). A web look stays open intent.

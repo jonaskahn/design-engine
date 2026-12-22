@@ -6,7 +6,7 @@ Current: GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `
 
 All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithmetic on verified values (min-size plus padding), not a measured render.
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -186,18 +186,6 @@ Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` co
 - Where allowed: local mockups and public previews, with the credit above. No stand-in needed.
 - Fonts: Adwaita Sans and Adwaita Mono, SIL OFL 1.1 ✓ adwaita-fonts LICENSE. Load by name; OFL allows bundling them in a preview.
 - Font stack: `"Adwaita Sans", Inter, sans-serif`; mono `"Adwaita Mono", monospace`. Inter is the upstream family, also SIL OFL 1.1 ✓ Inter LICENSE.txt.
-
-## Frame
-
-`platforms/gnome.preview.md` → Frame, only to draw or check a preview.
-
-## Implementation
-
-`platforms/gnome-build.md` → Implementation, only when a native build is asked.
-
-## Verification tools
-
-`platforms/gnome-build.md` → Verification tools (native build).
 
 ## UX conventions
 

@@ -6,7 +6,7 @@ Current: Plasma 6.8 (6.8.4, 2026-12-01; 6.9 due 2027-02-23), Breeze style and de
 
 Breeze is the default look. Union (a CSS-driven style engine for QtWidgets and Qt Quick) is beta in 6.8 and off by default; users pick it as "Breeze (Union)" under System Settings › Colors & Themes › Application Style. With Breeze it is meant to look the same, so draw Breeze (style selection: `platforms/kde-build.md` → Qt Quick style). Ocean is the VDG's public, in-progress design system built on Union, unshipped with no published values: never the default look.
 
-Contents: When this is the default · Default · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
+Contents: When this is the default · Default · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -33,7 +33,7 @@ Contract rules (every look): 17 (animations off). The rest are idiom: judged whe
 9. Buttons, fields, frames, menus, tooltips and cards round at 5 px (`cornerRadius`); list and menu highlights 4.5; checkbox 4; slider and progress grooves 3; scrollbar handle 4; radio and slider handle circles. No larger radii.
 10. Push buttons at least 80 px wide. 16 px icons in raised buttons and menu items, 22 px in flat and toolbar buttons.
 11. One-line list rows: 22 px symbolic icon. Rows with subtitle: 32 px full-color icon. Selection is a 4.5 px rounded fill with a 1 px outline in the focus color.
-12. Window frame is the Breeze decoration (Frame): app icon left, centered title, minimize, maximize, close right, circular fill on hover only, red close hover, no side borders, 1 px outline, rounded corners top and bottom, Large shadow.
+12. Window frame is the Breeze decoration (`platforms/kde.preview.md`): app icon left, centered title, minimize, maximize, close right, circular fill on hover only, red close hover, no side borders, 1 px outline, rounded corners top and bottom, Large shadow.
 13. Desktop placement: menubar between title bar and toolbar, toolbar above content, sidebar leading, context panel trailing, status bar below content. Phones: toolbar and tab bar below content, no status bar.
 14. 5 or fewer destinations: `NavigationTabBar`. More: `GlobalDrawer`, pinned (`modal: false`) on wide windows, never wider than 80 % of the window. Linear flows: PageStack with breadcrumbs, 360 px columns, two columns from 720 px.
 15. Hamburger (`application-menu`) only with about 15 items or fewer, else a menubar. No Quit or Minimize in a hamburger. Disable static menu items, don't hide them.
@@ -160,18 +160,6 @@ Tune only with Units durations (Foundations → Durations) in `Behavior` and `Nu
 - Where allowed: previews and web pages, with the credit "copyright KDE and licenced under the GNU LGPL version 3 or later" in the preview notes ✓.
 - Webfont: KDE's official `https://cdn.kde.org/breeze-icons/icons.css` (Actions category), or Breeze SVGs ✓. No stand-in needed. Offline only: a monochrome 1.5 to 2 px stroke set ◌, labelled "stand-in for Breeze".
 - Font stack: `"Noto Sans", sans-serif`; code `Hack, monospace`. Load by name only.
-
-## Frame
-
-The window chrome a preview draws: `platforms/kde.preview.md` → Frame. Load it only to draw or check a preview.
-
-## Implementation
-
-`platforms/kde-build.md` → Implementation, only when a native build is asked.
-
-## Verification tools
-
-`platforms/kde-build.md` → Verification tools (native build).
 
 ## UX conventions
 

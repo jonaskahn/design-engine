@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, writeFileSync, existsSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -91,6 +91,23 @@ test('a native part keeps its platform padding; only content on the edge is Hard
   assert.equal(run('windows', { padding: [5, 0, 6, 0] }).filter((f) => f.tier === 'hard').length, 2);
 });
 
+test('probe template and checks run through a linked folder, and --out moves the output', (t) => {
+  const dir = temporary(t), project = join(dir, 'my app'), link = join(dir, 'link');
+  mkdirSync(project);
+  symlinkSync(project, link);
+  const code = /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, 'skills/design-engine/templates/probe-spec.md'), 'utf8'))[1];
+  writeFileSync(join(project, 'x.probe.mjs'), code.replaceAll('<n>', '0').replaceAll('<skill-dir>', join(root, 'skills/design-engine')).replaceAll('<screen>', 'x'));
+  const out = join(dir, 'out');
+  const run = node(join(link, 'x.probe.mjs'), ['--out', out], project);
+  assert.notEqual(run.status, 0, 'no page here, so it never exits clean');
+  assert.match(run.stdout, /Not checked on screen|could not reach/);
+  assert.ok(existsSync(join(out, 'summary.json')));
+  assert.ok(!existsSync(join(project, '.design-engine')));
+  const linked = join(dir, 'scripts');
+  symlinkSync(scripts, linked);
+  assert.equal(node(join(linked, 'sheet-check.mjs'), [join(root, 'evals/sheet/drift.html'), '--design', join(root, 'evals/sheet/DESIGN.md')]).status, 1);
+});
+
 test('scanner: a Hard rule needs a reason in its inline waiver', (t) => {
   const dir = temporary(t);
   const page = join(dir, 'a.css');
@@ -101,7 +118,15 @@ test('scanner: a Hard rule needs a reason in its inline waiver', (t) => {
   const html = join(dir, 'a.html');
   const count = (note) => { writeFileSync(html, `<style>\n<!-- slop-ok: one-sided${note} -->\n.q { border-left: 4px solid red; }\n</style>\n`); return JSON.parse(node(join(scripts, 'slop-scan.mjs'), [html, '--json']).stdout).hard; };
   assert.equal(count(''), 1);
+  assert.equal(count(' -'), 1);
   assert.equal(count(' -- quoted reply'), 0);
+});
+
+test('scanner: every small control on a line counts on macOS', (t) => {
+  const page = join(temporary(t), 'a.html');
+  writeFileSync(page, '<button class="size-5">a</button><button class="h-4">b</button>\n<button class="h-4 w-8">c</button>\n<button class="size-5">d</button>\n');
+  const run = JSON.parse(node(join(scripts, 'slop-scan.mjs'), [page, '--platform', 'macos', '--json']).stdout);
+  assert.deepEqual(run.findings.filter((f) => f.id === 'small-target').map((f) => f.line), [1, 2]);
 });
 
 test('scanner: source rules follow the platform of the preview', (t) => {

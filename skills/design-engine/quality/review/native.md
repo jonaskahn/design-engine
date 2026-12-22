@@ -49,7 +49,7 @@ Contract findings: `platforms/contract.md` → Judging.
 
 - How to reach each level per platform: `quality/capture-native.md`.
 - The score line gains `evidence: E<n>` after the level.
-- Medium and heavy, below E3: list each contract row not measured by name. Never count it as a pass.
+- Where the contract reviewer runs, below E3: list each contract row not measured by name. Never count it as a pass.
 - Pixels to units: pt = px ÷ scale; dp = px × 160 ÷ dpi; Flutter reports logical px.
 
 ## Report

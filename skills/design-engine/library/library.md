@@ -55,7 +55,7 @@ Read only what the task touches.
 | pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`); every foundation with content; a file per pilot component and screen; other screens of the experience as `planned` index rows (no file); web: component sheet `previews/components.html` |
 | first write into a code-only design (backfill) | DESIGN.md from the locked inventory with `file:line` sources; foundations; only components and screens this run touches. Rest of the code: `code only` index rows, no file |
 | build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows; sheet sections of each component touched, whole sheet when tokens or settings changed |
-| design-only run on a confirmed library | nothing on disk; DESIGN.md block and changed files in the response, plus one line offering to save |
+| design-only run on a confirmed library, no pilot | nothing on disk; DESIGN.md block and changed files in the response, plus one line offering to save |
 
 Writing is part of a build or fix: no extra question. Nothing writable (chat, no project): the handoff carries the DESIGN.md block; library files go in the response only when asked.
 

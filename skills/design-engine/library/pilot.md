@@ -2,7 +2,7 @@
 
 A new design or reshape is shown as real screens before DESIGN.md and the library (`library/library.md`) are written. The user confirms by seeing, not by reading tokens.
 
-**When:** `sketch` on a new design or pilot pending; reshape that changes the visual system. Never in `tune`, or `continue` on a confirmed library. Skip only when the user says so ("no preview, just the prompt").
+**When:** `sketch` on a new design or pilot pending; reshape that changes the visual system. Never in `tune`, or `continue` on a confirmed library. Skip only when the user says so ("no preview", "skip the pilot"). "Just the prompt" alone is design-only, with a pilot.
 
 **Form:** asked to build: real code in the target stack; pilot screens become the app's first screens. Design-only: one self-contained HTML preview per screen, saved to `previews/<screen>.html` when writable, else as a file or artifact. Web: one preview sheet of all widths (`apps/web/responsive.md` → Previews).
 
@@ -33,6 +33,6 @@ Instead of the full handoff:
 - **Adjust:** revise, ask again. A color change is an explicit instruction: update the locked palette, tag `[user]`.
 - **Different direction:** back to the pick (`direction/direction.md` → Returning here), keeping settled decisions. Never offer the rejected bundle again.
 - **Confirm:** write the library (`library/library.md` → Write); web target: build the component sheet (`apps/web/component-sheet.md`); save store entries (`library/user-store.md` → Write); give the handoff; continue the build when asked.
-- **Unattended** (`core/rules.md` → Unattended): no pilot while intent is open; deliver the open decisions, stop. All settled: build the pilot, write only it and a `draft` DESIGN.md, stop at the confirmation question.
+- **Unattended** (`core/rules.md` → Unattended): no pilot while intent is open; deliver the open decisions, stop. All settled: build the pilot, write only it and a `draft` DESIGN.md (over a confirmed one: `previews/direction.md`), stop at the confirmation question.
 
-Before confirmation, write only: direction and palette previews (`previews/`), the pilot's own files, and a `draft` DESIGN.md with the direction's tokens when the project is writable. A later session resumes from the draft. No library file before the user confirms.
+Before confirmation, write only: direction and palette previews (`previews/`), the pilot's own files, and a `draft` DESIGN.md with the direction's tokens when the project is writable. A confirmed DESIGN.md is never overwritten: `modes/reshape.md` → Pilot and library. A later session resumes from the draft or `previews/direction.md`. No library file before the user confirms.

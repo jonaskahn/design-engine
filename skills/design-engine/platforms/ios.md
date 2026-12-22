@@ -6,7 +6,7 @@ Current: iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Gl
 
 App Store SDK minimum: `platforms/ios-build.md` → App Store minimum. Facts marked *(press)* come from secondary reporting: re-verify before encoding numbers.
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · Frame · Implementation · Verification tools · UX conventions · Tells
+Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -43,7 +43,7 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 13. Sub-tasks go in sheets with a grabber and medium/large detents: Cancel leading, Done trailing, never Cancel, Done and Back together. One sheet at a time.
 14. Lay out by size class, never by device or orientation. iPhone apps resize on 27. iPad: top tab bar or sidebar-adaptable navigation, split views; inactive windows look distinct (`appearsActive` lets custom chrome dim).
 15. iPhone Duo: tab bar, toolbar, status bar and Dynamic Island on the trailing side (outer display; inner in landscape). Keep content clear of the camera and fold regions.
-16. Draw only current devices from the Frame table. Take insets, Island and corner radius from Apple's bezels or the Simulator; caption any guessed field "approximate frame".
+16. Draw only current devices from `platforms/ios.preview.md` → Frame. Take insets, Island and corner radius from Apple's bezels or the Simulator; caption any guessed field "approximate frame".
 17. SF Symbols only in local, design-only mockups of Apple-platform apps. Never in a public web page, a web build, a logo or an app icon. Elsewhere, a labelled open stand-in.
 18. Control heights marked ◌ are approximate: say so in Build Notes until read from the iOS 27 UI Kit.
 19. Alerts: title at most two lines, up to three buttons, the cancel button titled "Cancel", "OK" only for a purely informational alert.
@@ -142,7 +142,7 @@ No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `but
 
 - **iPhone (compact):** floating tab bar (rule 5; 5 or fewer is a heuristic, the HIG default for customizable tabs; can minimize on scroll), navigation stack with swipe-back, sheets that start inset and grow more opaque, a bottom accessory for a persistent mini player.
 - **iPad (regular):** sidebar-adaptable tab view, split view, inspectors, menu bar commands (27 shows a minimal icon set; `labelStyle(.titleAndIcon)` keeps one), pointer and keyboard support.
-- **iPhone Duo:** compact on the outer display, regular on the inner; bars on the trailing side; two panes through arrangement views (rule 15, Frame).
+- **iPhone Duo:** compact on the outer display, regular on the inner; bars on the trailing side; two panes through arrangement views (rule 15).
 - Content extends under bars; respect safe areas and the home indicator. Live Activities and widgets where relevant.
 
 ## Native parts
@@ -181,18 +181,6 @@ Inherit system motion: `NavigationStack` push and swipe-back, sheets with detent
 ### App icons
 
 Layered icon from Icon Composer, rendered in Default, Dark, Clear and Tinted. Foreground layers on a transparent canvas. Never bake in shadows, gloss or the rounded-rect mask. 27 icons are sharper.
-
-## Frame
-
-`platforms/ios.preview.md` → Frame, only to draw or check a preview.
-
-## Implementation
-
-`platforms/ios-build.md` → Implementation, only when a native build is asked.
-
-## Verification tools
-
-`platforms/ios-build.md` → Verification tools (native build).
 
 ## UX conventions
 

@@ -18,6 +18,10 @@ An app's own probe (`scripts/probe/README.md`): generated at run time from what 
 // Units: node <skill-dir>/scripts/probe/run.mjs .design-engine/probes/<screen>.probe.mjs --units [id,id]
 const KIT = process.env.DESIGN_ENGINE_KIT || '<skill-dir>/scripts/probe';
 const { runProbe } = await import(`${KIT}/run.mjs`);
+import { realpathSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const HERE = fileURLToPath(import.meta.url);
 
 export const spec = {
   name: '<screen>',
@@ -51,9 +55,9 @@ export const spec = {
 };
 
 export default spec;
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(HERE)) {
   const i = process.argv.indexOf('--out');
-  process.exit(await runProbe(spec, { base: new URL('.', import.meta.url).pathname, out: i > 0 ? process.argv[i + 1] : undefined }));
+  process.exit(await runProbe(spec, { base: dirname(HERE), out: i > 0 ? process.argv[i + 1] : undefined }));
 }
 ```
 
