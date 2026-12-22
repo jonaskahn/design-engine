@@ -27,13 +27,13 @@ A Floor or Hard rule needs no lookup: it is this skill's rule. Never look up tas
 
 ## Heavy research
 
-Only at heavy, before anyone judges a screen, once per run. Three sub-agents start together, each with one question and at most 4 pages: the platform's guides, what is known about these users, and similar apps (`quality/review/prompts/research-web.md`).
+At heavy, before anyone judges a screen; in `sketch`, before the brief stub, only when the user says "research first". Once per run. Three sub-agents start together, each with one question and at most 4 pages: the platform's guides, what is known about these users, and similar apps (`quality/review/prompts/research-web.md`).
 
-- They return facts, not findings. Merge the sheets, drop doubles, and put at most 15 facts in the packet's Facts line.
+- They return facts, not findings. Merge the sheets, drop doubles, and put at most 15 facts in the packet's Facts line, or in `sketch` beside the brief stub.
 - A similar app is an example, never a rule: doing it differently is not a fault.
 - Searches use general words only. The project's name, client, code, copy and screenshots stay private, unless the app is public and the user agrees.
-- No web tools or no sub-agents: run as medium and say so in the report's first line. Never report a heavy review that did no research.
-- The report lists the facts used, with links and dates.
+- No web tools or no sub-agents: a review runs as medium and says so in the report's first line; a design goes on without it and says so. Never report a heavy review that did no research.
+- The report, or Build Notes, lists the facts used, with links and dates. In a design these 12 pages come on top of Budget.
 
 ## Stale files
 

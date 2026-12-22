@@ -50,7 +50,7 @@ A screen the product doesn't have yet.
 1. **Template.** Match the screen to a page template (`library/library.md` → Load → New screen). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
 3. **Content.** Unclear: 2–4 options first (`core/ask.md` → Options).
-4. **States:** the Required states of the surface or `apps/<type>/app.md`.
+4. **States:** the Required states and Watch for of the surface or `apps/<type>/app.md`, and the duties of its app type (`platforms/contract.md`): coming back to the same place, waiting, permissions, offline.
 
 The screen file records `template:` and its Entry line.
 
@@ -64,7 +64,7 @@ A resumed run ("next screen", "continue") routes here from `SKILL.md → Continu
 
 ## Decide only what is open
 
-Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file read only the Required states that apply to the part.
+Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file read only the Required states and Watch for lines that apply to the part.
 
 ## Baseline
 

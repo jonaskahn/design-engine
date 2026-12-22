@@ -29,7 +29,7 @@ Checks    scan and probe findings on this screen, to confirm or refute, never to
 | line | from | else |
 |---|---|---|
 | User | brief Posture and Market lines; `settings.targets`; device set (`apps/web/responsive.md`, platform files); the request | `[assumed]` one line |
-| Use | real data below; brief Posture and Tasks; the surface's posture default | `[assumed]` one line |
+| Use | real data below; the brief's or ledger's Use line; the surface's posture default | `[assumed]` one line |
 | Purpose | brief Job and Tasks; the screen file's Purpose and Tasks (`templates/library-files.md` → screens/<name>.md) | `[assumed]` one line |
 | System | the screen file's Entry, Wayfinding, Content and data, States; Screens index neighbours; components' Behavior | `[assumed]` one line |
 | Design | DESIGN.md, ledger, brief Signature; gate captures (`quality/gate.md` → 3. Look) | `unknown` |

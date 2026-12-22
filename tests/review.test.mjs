@@ -108,3 +108,9 @@ test('a review saves only after a yes, and a saved fact never lowers a rule', ()
   assert.match(store, /`facts\/<slug>\.md`/);
   assert.match(store, /never lowers a Floor or lifts a Hard rule/);
 });
+
+test('designing starts from the same use line and duties that a review checks', () => {
+  const skill = join(root, 'skills/design-engine');
+  assert.match(readFileSync(join(skill, 'direction/brief.md'), 'utf8'), /^Use {13}</m);
+  assert.match(readFileSync(join(skill, 'core/build.md'), 'utf8'), /`platforms\/contract\.md` → Between screens/);
+});

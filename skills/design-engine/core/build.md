@@ -11,6 +11,7 @@ Craft defaults, not questions. Override with a stated cost.
 - Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks the way its platform draws it unless the user says otherwise. Each platform's default look, with sizes and sources: `platforms/<platform>.md`. `settings.look` decides whether it applies (`core/look.md` → Look question). Web and email with no named style use `platforms/web.md` and `platforms/email.md`. A preview of a native screen follows the same rule (`platforms/multi-target.md` → Native by default, `apps/mobile/devices.md`).
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
+- Built to be left and come back to: every row of the target's contract that this screen meets, from the first draft (`platforms/contract.md` → Between screens). Name in Build Notes the ones only the app's code can finish.
 - Native-first motion fitted to the screen (`craft/motion.md`).
 - Space, text and contrast fitted to the density level. The scanner checks them after the build, the probe on the rendered screen (`craft/comfort.md`, Screen is the truth below).
 - One icon set per target. Placements come from the project level and component slots (`craft/icons.md`).

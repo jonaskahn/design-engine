@@ -24,7 +24,7 @@ One self-contained prompt another design or coding agent can use without the int
 3. **Structure and hierarchy:** composition, order, information architecture, navigation, workspace, content or task flow, emphasis; signature and where it sits.
 4. **Visual system:** character, palette, theme strategy (both token sets when both ship), type, icon set (sizes, level, exceptions), component icon slots, imagery, spacing, density, controls, cards. Exact values when locked or referenced.
 5. **Responsive and accessible behavior:** defaults (`core/build.md` → Defaults on every result), device priority, accessibility target (market legal floor included), text direction and expansion in scope, market formats.
-6. **Interaction and motion:** feedback timing, undo and confirmation, error and empty states, forms (`craft/forms.md`), task behavior; the Motion Map.
+6. **Interaction and motion:** feedback timing, undo and confirmation, error and empty states, forms (`craft/forms.md`), task behavior; what is kept when the user leaves and returns, waiting, permission timing, offline (`platforms/contract.md`); the Motion Map.
 7. **Constraints and preservation:** brand rules, preserved content, functions and assets, technical limits, privacy placeholders, defaults applied, prohibited invention.
 8. **Acceptance criteria:** observable qualities, including the trunk test and top tasks done without explanation.
 9. **Avoid:** the named list (`craft/anti-slop.md` → Where the result goes). Always includes one-sided borders.
