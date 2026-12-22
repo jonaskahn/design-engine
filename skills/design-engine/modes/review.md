@@ -37,7 +37,7 @@ Light, medium or heavy: what each runs is in `quality/review/context.md` → Lev
 
 Native target: gather the highest evidence level the environment allows and name it (`quality/review/native.md` → Evidence levels).
 
-Nothing renders: review the code only, reported as **Not checked on screen** (`core/build.md` → Screen is the truth). The scan's cascade findings still count: they come from source.
+Nothing renders: review the code only, reported as **Not checked on screen** (`quality/verify.md` → Report). The scan's cascade findings still count: they come from source.
 
 ## 4. Report
 

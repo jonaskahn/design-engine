@@ -95,4 +95,4 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
 
 ## Report
 
-What was verified, with which tool; what failed and was fixed; what stays unverified, and why. **Not checked on screen** is the one wording for work nobody saw rendered (`core/build.md` → Screen is the truth): no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: the probe's checks (states, themes, devices it would cover) and the screenshot tests. Never write "passes" or "done" for it, or report a visual pass that didn't happen.
+What was verified, with which tool; what failed and was fixed; what stays unverified, and why. **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: the probe's checks (states, themes, devices it would cover) and the screenshot tests. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.

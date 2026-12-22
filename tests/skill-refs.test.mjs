@@ -136,18 +136,36 @@ test('the command wrapper loads the skill and the plugin declares it', () => {
   assert.match(wrapper, /\$ARGUMENTS/);
 });
 
+const shared = batches.split('\n### ')[0];
+
+test('a case file named per OS exists for every OS its row takes', () => {
+  const OS = { iOS: 'ios', Android: 'android', macOS: 'macos', Windows: 'windows', GNOME: 'gnome', KDE: 'kde' };
+  const missing = [];
+  for (const row of shared.split('\n').filter((l) => /^\|.*platforms\/<os>-/.test(l))) {
+    const [, when, path] = row.split('|');
+    const named = Object.keys(OS).filter((o) => when.includes(o));
+    const none = /\(([^)]*): no file\)/.exec(when)?.[1] ?? '';
+    const takes = (none || !named.length ? Object.keys(OS) : named).filter((o) => !none.includes(o));
+    for (const o of takes) {
+      const file = /`(platforms\/<os>-[^`]+)`/.exec(path)[1].replace('<os>', OS[o]);
+      if (!existsSync(join(skill, file))) missing.push(file);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
 test('every file in the SKILL.md batch and profile tables exists', () => {
   const missing = [...new Set([...pathsIn(batches), ...pathsIn(profiles)])]
     .filter((p) => !existsSync(join(skill, p)));
   assert.deepEqual(missing, []);
 });
 
-// Each mode file may cite only files its batches load (C12). Profile, surface, variant, kind
-// and the shared batch files (preview files, multi-target) come with every route;
+// Each mode file may cite only files its batches load (C12). Profile, surface, variant, kind,
+// the shared batch files and the case table come with every route, the "Never read" bullet with none;
 // reshape and mirror also take the batches of the modes they hand off to.
 test('each mode file cites only files its load batches name', () => {
   const routed = new Set(pathsIn(profiles).concat(pathsIn(section(skillText, 'Surface')),
-    pathsIn(section(skillText, 'Variant')), pathsIn(batches.split('\n### ')[0]), ['SKILL.md']));
+    pathsIn(section(skillText, 'Variant')), pathsIn(shared.replace(/^- Never read:.*$/m, '')), ['SKILL.md']));
   const modeBatch = (mode) => pathsIn(section(batches.replace(/\n### /g, '\n## '), mode));
   const handoff = { reshape: ['sketch'], mirror: ['sketch', 'tune', 'reshape'] };
   const outside = [];
