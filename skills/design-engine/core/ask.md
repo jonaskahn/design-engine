@@ -49,7 +49,7 @@ Capture: color roles with dark counterparts · type families, scale, weights · 
 
 ## User store
 
-After the project (`library/user-store.md`). No folder: say nothing. Read `memory.md` and `index.md` only. Open an entry only when its index row matches the task's kind, app type and market; `facts/` rows match by platform. Its reach: `core/rules.md → Precedence`.
+After the project (`library/user-store.md`). No folder: say nothing. Read `memory.md` and `index.md` only. Open an entry only when its index row matches the task's kind, app type and market; `facts/` rows match by platform or topic. Its reach: `core/rules.md → Precedence`.
 
 ## Inventory
 
@@ -87,7 +87,7 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 
 - Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
 - **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`core/look.md`), a kind's Ask lines, the web archetype shortlist (structure open).
-- Every decision line counts toward the four, Market and kind Ask lines included. The Market line shows on every new design and unsettled market (`markets/index.md → Choose`), so it always takes one. Over four: scope first, then the most consequential; the rest is overflow. Kind Ask lines overflow before scope, target, surface and look lines.
+- Every decision line counts toward the four, Market and kind Ask lines included. The Market line (`markets/index.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`. Over four: scope first, then the most consequential; the rest is overflow. Kind Ask lines overflow before scope, target, surface and look lines.
 - **Overflow** intent rides extra lines in the direction pick (mirror: the report question). No pick (tune), or previews need the answer: one short second turn, overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.

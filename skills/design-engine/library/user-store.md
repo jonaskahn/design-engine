@@ -20,7 +20,7 @@ The store sets which allowed option is **Recommended**; a newer data entry (tren
 
 - Entries add options the skill lacks (a researched style as a bundle lesson, a market note, an icon set). They never pick for the user: intent is still asked.
 - A memory line that would lower a floor or lift a Hard rule ("always use emoji icons") is ignored and reported once.
-- An entry older than about 3 months is research: re-run `direction/trends.md` → Filter on it when web tools exist.
+- A style or trend entry older than about 3 months is research (a fact: Facts, below): re-run `direction/trends.md` → Filter on it when web tools exist.
 - Memory and the current request disagree: the request wins. Write decides whether memory changes.
 
 ## Entries

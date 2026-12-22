@@ -16,7 +16,7 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
   | `status` | `draft` · `confirmed <date>` | detection (`core/ask.md` → Detect) |
   | `library` | folder, default `docs/designs/` | detection |
   | `targets` | e.g. `[web]`, `[ios, android]`; lead target first | routing (`SKILL.md`) |
-  | `market` | locale or `global`, then `· rejected <locale>` per market the user turned down | everything market-bound |
+  | `market` | locale or `global`, then its origin (`· user`, `· detected` or `· suggested`), then `· rejected <locale>` per market the user turned down | everything market-bound |
   | `density` | `compact` · `regular` · `comfortable` (default regular) | scanner (`COMFORT` row) |
   | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner: no `icon-reflex` for the named set; with `platform`, `mixed-icon-sets` skips native previews, checks web files |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
@@ -27,7 +27,7 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
   | `look` | `native` · `reference: <name or link>` · `custom` · `mixed`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction, review layers (`quality/review/native.md` → Layers) |
-  | `look-source` | `user` · `detected` · `assumed`: where the look came from | review (findings on an assumed look stay P2) |
+  | `look-source` | `user` · `detected`: where the look came from | review (tag of the look reading) |
   | `look-scope` | `mixed` only: custom layers, e.g. `[content, controls]`; the rest stay native. Layers: `content`, `controls`, `navigation`, `chrome`, `motion` | review layers, scanner (idiom rules) |
   | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
@@ -37,7 +37,7 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
 - Motion has no token group in the spec: keep it out of the YAML. `## Motion` holds the motion token table (durations, easings, springs, or platform token names); `tokens.json` puts it in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps: screen files.
 - `## Components` opens with the Components index; `## Screens` holds the Screens index. Both match files on disk; statuses: `library/library.md` → Status values.
-- `## Anti-slop ledger`: labeled lists **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Tasks, Posture, Use, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
+- `## Anti-slop ledger`: labeled lists **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Job, Tasks, Posture, Use, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
 - `Do's and Don'ts` is the Final Prompt's Avoid list (`craft/anti-slop.md` → Where the result goes).
 - Existing DESIGN.md: output the merged file. Keep every token unless a higher precedence level overrides it. Mark additions `# added`, overrides `# overridden by user instruction`.
 - Both themes ship: `-dark` color keys (`surface-dark`), mapping described under Colors.
@@ -55,7 +55,7 @@ settings:
   library: docs/designs/
   targets: [web]
   look: native        # native targets only; leave out on a web-only product (core/look.md)
-  market: global
+  market: global · user
   density: regular
   icon-set: <set, style, license — reason>
   icons: balanced
@@ -65,13 +65,20 @@ settings:
   breakpoints: [640, 1024, 1280]
   container: 1200px
 colors:
-  primary: "<hex>"
-  secondary: "<hex>"
-  neutral: "<hex>"
+  # roles: direction/palette.md → Build
   surface: "<hex>"
+  surface-raised: "<hex>"
   on-surface: "<hex>"
-  accent: "<hex>"
+  muted: "<hex>"
+  border: "<hex>"
+  primary: "<hex>"
+  on-primary: "<hex>"
+  accent: "<hex>"     # only if it differs from primary
+  success: "<hex>"
+  warning: "<hex>"
   error: "<hex>"
+  info: "<hex>"
+  focus: "<hex>"
 typography:
   display:
     fontFamily: <family>
@@ -96,8 +103,8 @@ icons:
   expand: "<glyph ID in the chosen set>"
 components:
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
     padding: <px>
 ---
@@ -160,9 +167,10 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 - <default> (and its next default: <next>) → <what replaced it>
 
 **Conventions:**
+- Job: <the one thing the primary screen must get done, for whom> · world: <the subject's materials and artifacts>
 - Tasks: <goal; top 3 tasks by frequency>
 - Posture: <sovereign | transient | occasional · expertise>
-- Use: <how often · visit · what interrupts · who shares it>
+- Use: <how often · visit · what interrupts · who shares it · connection>
 - Skeleton: <nav model, back, form pattern, dialog order, settings apply model; departures picked by the user, with date>
 - Skin: <where distinctiveness goes>
 

@@ -14,7 +14,7 @@ Ask once, on the first build of a project whose look is open: no `settings.look`
 
 **Web and email:** no look line; the direction pick sets it (`direction/direction.md`). No named style and no pick: the default look applies (`platforms/web.md`, `platforms/email.md`); say so in one line.
 
-- Record `settings.look`: `native` · `reference: <name or link>` · `custom` · `mixed`, plus `look-source: user`. `mixed` also records `look-scope`, the custom layers (`templates/design-md.md` → Rules). Tune and resumed runs never ask again; `tune · color` or reshape can reopen it.
+- Record `settings.look`: `native` · `reference: <name or link>` · `custom` · `mixed`, plus `look-source`: `user` when they answered or named it, `detected` when code or tokens settled it. `mixed` also records `look-scope`, the custom layers (`templates/design-md.md` → Rules). Tune and resumed runs never ask again. Only `reshape`, or the user naming the look, reopens it.
 - Review never asks this question; it reads the look: `quality/review/look.md` → Reading.
 - Option 2 runs `modes/mirror.md` → 2. Extract and → 3. Cluster on the reference before the direction pick. Mirror's blocking question (`modes/mirror.md` → 4. Report) rides the direction-pick turn. Its save offer (`modes/mirror.md` → 5. Offer to save) waits for pilot confirmation.
 - Unattended: `core/rules.md` → Unattended.

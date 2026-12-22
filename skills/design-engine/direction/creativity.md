@@ -28,7 +28,7 @@ The skeleton stays conventional at every range. Bold raises the stack threshold 
 
 - One step down for sovereign use, one up for occasional use.
 - One step down when the market note documents restraint as a trust signal for this audience.
-- A matching `memory.md` line shifts it one more step at most.
+- A matching `memory.md` line may shift it one more step, never to Bold on its own. Say so in the Range line.
 - Clamp to the scale. Name the reason, tag the source. An explicit choice wins over modifiers. Regulated: Safe stays **Recommended**; a named Bold applies with its cost stated once (trust, clarity, review effort).
 
 **Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`templates/design-md.md`). Scanner flags: `quality/gate.md`.

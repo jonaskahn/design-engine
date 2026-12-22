@@ -2,7 +2,7 @@
 
 Verified as of: 2026-12-12. Trends are evidence of **what is becoming default**, not a menu of looks.
 
-Older than about 3 months, with web tools: refresh per `direction/trends-research.md`. A newer snapshot in the user store (`trends/`, `core/ask.md` → User store) only sets which allowed option is **Recommended** (`core/rules.md` → Precedence); it never lifts a reject here or skips the Filter.
+Older than about 3 months, with web tools: refresh per `direction/trends-research.md`. A newer snapshot in the user store (`trends/`) replaces this one (`core/rules.md` → Precedence). It never lifts a reject here or skips the Filter.
 
 ## When
 

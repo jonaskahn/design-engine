@@ -23,7 +23,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 ## Line sources
 
 - **Tasks:** intent, from the request or the routing question. Never assumed.
-- **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning; never assumed.
+- **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional; transactional email transient, newsletters and marketing email occasional. Task frequency confirms a leaning; never assumed.
 - **Use:** same fields as the reviewers' packet (`quality/review/context.md` → Packet). From real data in the project first (same file → Sources), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
 - **Conventions:** from the profile, never asked. A departure the user picked (`UX-H12`) is recorded here.
 - **Market:** `markets/index.md` → Choose. Never locked.
@@ -40,4 +40,4 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 - **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids.
 - Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or the locked design.
 
-The full brief goes into the pilot response and, on confirmation, the DESIGN.md ledger.
+The full brief goes into the pilot response and, on confirmation, the DESIGN.md ledger. The silhouette goes in the screen file's Structure.

@@ -41,7 +41,7 @@ Skeleton for `previews/components.html`; rules: `apps/web/component-sheet.md` â†
 .sheet-component { display: grid; gap: var(--space-md); padding-block: var(--space-lg); }
 .sheet-states { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: start; }
 .sheet-state { display: grid; gap: var(--space-xs); justify-items: start; }
-.sheet-label { font-size: var(--type-caption-size); color: var(--color-on-surface-variant); }
+.sheet-label { font-size: var(--type-caption-size); color: var(--color-muted); }
 .sheet-phone { inline-size: 360px; max-inline-size: 100%; }
 </style>
 </head>

@@ -35,7 +35,7 @@ states:
   missing: { pending: "no async action on this screen" }          # reason, or an open finding
 matrix: { themes: [light, dark], viewports: [360, 1280], text: ["100%"] }
 spec:                           # the resolved slice only
-  tokens: { bg: "{colors.accent} #2B5FD9 [locked: DESIGN.md]", radius: "{rounded.md} 8px [locked: DESIGN.md]" }
+  tokens: { bg: "{colors.primary} #2B5FD9 [locked: DESIGN.md]", radius: "{rounded.md} 8px [locked: DESIGN.md]" }
   states_table: { hover: button-primary-hover, pressed: button-primary-pressed }
   behavior: "pending keeps width, blocks double activation"
   responsive: { phone: "full width in form footer", desktop: trailing }
