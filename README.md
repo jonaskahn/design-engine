@@ -96,20 +96,7 @@ docs/designs/
 ├── components/<name>.md     # anatomy, variants, states, native equivalent
 ├── screens/<name>.md        # structure, components, motion, status
 └── previews/                # pilot and design-only previews; components.html (web component sheet)
-.design-engine/settings.md   # the skill's own project choices, e.g. mockup format
 ```
-
-### OpenPencil mockups (optional)
-
-Design-only screens are always drawn and checked as HTML. The first time a project needs one, the skill asks once: HTML, an editable [OpenPencil](https://github.com/open-pencil/open-pencil) `.fig` (opens in OpenPencil or Figma) converted from the checked HTML, or both. The answer is saved in `.design-engine/settings.md`; the skill then offers to save it in `~/.design-engine/memory.md` too, so the next project offers it first. A new project still asks. You can also ask to convert any screen to `.fig` at any time.
-
-- **Converted, never redrawn:** `scripts/fig-convert.mjs` runs `openpencil import` on the HTML the gate approved, with CSS variables as variables, light and dark modes, and marked parts (`data-op-component`) as real components.
-- **Font gate:** if OpenPencil can't load a font the HTML uses, it draws another one. The conversion is then rejected and names the font to install, for example SF Pro from Apple's developer site.
-- **Pixel check:** the `.fig` is compared with the HTML capture. Over 2% of pixels apart, it is reported as not verified, never as a pass.
-- **Install on your yes:** the CLI converts; the desktop app (Homebrew on macOS, the release installer on Windows and Linux) opens the file.
-- **Builds** stay code in your stack and follow the `.fig` as their spec. Any OpenPencil failure leaves the HTML as the mockup.
-
-Projects without the setting work as before and load no new files.
 
 On a web target, confirming the pilot also writes a **component sheet** (`previews/components.html`): one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen, and `scripts/sheet-check.mjs` keeps it in step with `DESIGN.md`.
 
@@ -171,16 +158,6 @@ node skills/design-engine/scripts/measure.mjs preview.html m.json --width 402
 node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json
 ```
 
-An OpenPencil mockup is scanned from its node tree, through the CLI (`OPENPENCIL_BIN` names another binary) or a dump saved over MCP. A `.fig` is read only when named, never found by walking a folder. With no CLI and no dump, the scan exits 3 and says **Not checked**:
-
-```sh
-node skills/design-engine/scripts/slop-scan.mjs docs/designs/previews/app.fig
-node skills/design-engine/scripts/slop-scan.mjs --fig-dump > dump.js   # run through the MCP eval tool, save tree.json
-node skills/design-engine/scripts/slop-scan.mjs --fig-json tree.json
-node skills/design-engine/scripts/measure-fig.mjs docs/designs/previews/app.fig m.json --regions
-node skills/design-engine/scripts/fig-convert.mjs docs/designs/previews/orders.html --compare orders.png
-```
-
 The scanner reads project settings and documented exceptions from `DESIGN.md`. With `--json`, it exits with code 1 on a floor or Hard finding.
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
@@ -212,7 +189,7 @@ skills/design-engine/
 ├── quality/                 # gate, verify, page and per-component review
 ├── library/                 # pilot, write, sync, user store, handoff
 ├── templates/               # DESIGN.md, library files, probe spec, component sheet
-└── scripts/                 # source scanner, rendered and .fig measurements, probe kit (probe/), sheet-check
+└── scripts/                 # source scanner, rendered measurements, probe kit (probe/), sheet-check
 docs/                        # style guide, sources, adding an app type
 evals/                       # release cases and scanner fixtures
 ```
