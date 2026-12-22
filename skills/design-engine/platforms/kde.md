@@ -20,7 +20,7 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 
 ## Default rules
 
-Contract rules (every look): 17, 18, 19. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+Contract rules (every look): 17, 18, 19. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-desktop.md`.
 
 1. Target Plasma 6.8 with Breeze. Treat "Breeze (Union)" as the same look; never draw Ocean.
 2. Take every color from the user's scheme through `Kirigami.Theme` roles. Preview in Breeze Light and Breeze Dark with the values below. Breeze ships no high-contrast scheme.

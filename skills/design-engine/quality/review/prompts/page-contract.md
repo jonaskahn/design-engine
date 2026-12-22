@@ -1,6 +1,6 @@
 # Page brief: platform contract
 
-Shared rules: `quality/review/page.md`. `{contract}`: `platforms/contract.md`, the target's column and Judging. `{layers}`: `quality/review/native.md` → Layers, Evidence levels. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `quality/review/page.md`. `{contract}`: the target's column of its contract file (`platforms/contract.md` names it), and Judging. `{layers}`: `quality/review/native.md` → Layers, Evidence levels. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

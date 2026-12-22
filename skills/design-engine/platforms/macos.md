@@ -24,7 +24,7 @@ Tahoe (26) and 27 release notes, and touch-display Macs: `platforms/macos-change
 
 ## Default rules
 
-Contract rules (every look): 10, 12 (10 pt floor), 13, 20. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+Contract rules (every look): 10, 12 (10 pt floor), 13, 20. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-desktop.md`.
 
 1. Draw one standard window: traffic lights top-leading, colored only in the key window, gray in main-not-key and inactive windows.
 2. Integrate the toolbar with the title bar. Title the window in under 15 characters and never with the app name.
@@ -129,7 +129,7 @@ Sidebar (source list) · content · optional inspector. Toolbar with unified tit
 
 Reduce Transparency, Increase Contrast, Reduce Motion, sidebar size (General settings; no Dynamic Type), VoiceOver, Full Keyboard Access, Differentiate Without Color. Test glass at slider extremes and with Reduce Transparency and Increase Contrast.
 
-Review: open every menu and check it against `platforms/contract.md` → Desktop; try the standard shortcuts in each window. Eight of the nine App Store Accessibility Nutrition Labels apply on Mac; Larger Text does not ✓.
+Review: open every menu and check it against `platforms/contract-desktop.md`; try the standard shortcuts in each window. Eight of the nine App Store Accessibility Nutrition Labels apply on Mac; Larger Text does not ✓.
 
 ## Motion
 

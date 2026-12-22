@@ -59,7 +59,7 @@ defaults write com.apple.universalaccess reduceMotion -bool true   # also reduce
 
 - Capture key and inactive window, menus open, minimum and default size, full screen; light and dark × Increase Contrast × Reduce Transparency.
 - **Audit (E3):** Accessibility Inspector audit adds Parent/child and Action checks on Mac ✓. Same audit in a macOS UI test ✓.
-- Menu bar: list menus and shortcuts by hand or with System Events ◌; check them against `platforms/contract.md` → Desktop.
+- Menu bar: list menus and shortcuts by hand or with System Events ◌; check them against `platforms/contract-desktop.md`.
 
 ## Windows
 

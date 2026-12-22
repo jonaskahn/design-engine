@@ -24,7 +24,7 @@ libadwaita 1.8 to 1.10, GTK 4.23 and GNOME 48 fonts: `platforms/gnome-changes.md
 
 ## Default rules
 
-Contract rules (every look): 14, 19, 20. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract.md`.
+Contract rules (every look): 14, 19, 20. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-desktop.md`.
 
 1. Draw libadwaita 1.10 on GNOME 51. Recheck when GNOME 52 ships.
 2. UI text is Adwaita Sans 11pt, code is Adwaita Mono 11pt. No other UI font.

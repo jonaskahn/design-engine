@@ -34,5 +34,5 @@ Imitation only: say so once in Build Notes, then:
 
 Own design system (`look: custom`, user's choice): not an imitation, so the list above does not apply. Then:
 - one token source for every target is fine; one brand transition is fine while Reduce Motion and system back survive;
-- keep every row of `platforms/contract.md` per target, through framework APIs;
+- keep every row of the contract per target (`platforms/contract.md` names the file), through framework APIs;
 - name the system in `settings.design-system`; review judges it against itself (`quality/review/native.md` → Layers).
