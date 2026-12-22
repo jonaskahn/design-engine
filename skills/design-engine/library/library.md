@@ -51,10 +51,6 @@ Read only what the task touches.
 
 Show a new design, or a reshape of the visual system, as real screens. Write DESIGN.md and the library only after the user confirms. When, form, screens, response, writes allowed before that: `library/pilot.md`.
 
-### Which screens
-
-One by default, never more than two: `library/pilot.md` → Which screens.
-
 ## Write
 
 | moment | write |
@@ -70,7 +66,7 @@ Writing is part of a build or fix: no extra question. Nothing writable (chat, no
 ### Status values
 
 - DESIGN.md `settings.status`: `draft` · `confirmed <date>`
-- screens: `planned` (index row, no file yet) · `designed` (preview only) · `built` · `verified` · `code only`
+- screens: `planned` (not drawn yet, or built and waiting for a reshape's new direction) · `designed` (preview only) · `built` · `verified` · `code only`
 - components: `designed` · `built` · `verified` · `code only` · `removed`
 - `verified`: passed `craft/components.md` or `quality/verify.md` on the date in the file.
 - `code only`: in code, no library file yet (index row only, backfill).

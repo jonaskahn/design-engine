@@ -8,8 +8,9 @@ Change, fix, restyle or add one component, section or screen inside something th
 - Name the slot: the page template and region the part goes into. A new screen: New screen, below.
 - Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None of them moves.
 - Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
-- A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`craft/components.md`, Navigation row). Over capacity: the platform's overflow pattern is **Recommended**.
+- A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`craft/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
 - The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`core/ask.md` → Options).
+- **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence.
 - Inherit the icon level and component slots. Only placements outside the level go into the scope question.
 
 Scoped tunes:
@@ -17,7 +18,7 @@ Scoped tunes:
 | scope | runs | then |
 |---|---|---|
 | `tune · color` | `direction/palette.md` → Change | nothing else moves |
-| `tune · density` | same flow as color, scoped to density: tokens first, then only components whose spacing or type uses them | `settings.density` in DESIGN.md (`craft/comfort.md` → Levels) |
+| `tune · density` | `direction/palette-change.md` → Change, scoped to density: tokens first, then only components whose spacing or type uses them | `settings.density` in DESIGN.md (`craft/comfort.md` → Levels) |
 | `tune · motion` | harvest existing motion, then `craft/motion.md` | the part's Motion Map rows |
 | `tune · icons` | only the requested set, level or exceptions, and the slots they touch | persist in DESIGN.md settings and component files |
 | `tune · market` | `markets/index.md` → Choose with the new pick or rejection, then the market note; list what changes (formats, script, color meanings, legal floor, density range) and the cost once | `settings.market`; only the parts the change touches |
@@ -39,18 +40,18 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 
 Fix a wrong-looking part (no side padding, a lost background, a misplaced button) where the wrong value comes from, never with one more rule on top.
 
-1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope: one line saying so.
+1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope: one line saying so. Parts outside the boundary move with it: that spreads, so ask once (Scope), fixing the reset **Recommended**.
 2. **Override budget:** `core/build.md` → Screen is the truth. Over it: stop and fix the base layer.
 3. **Check on screen.** Run the probe on the part in every state it has (`quality/verify.md` → Probe). No browser: say **Not checked on screen**, never "fixed".
 
 ## New screen
 
-A screen the product doesn't have yet.
+A screen the product doesn't have yet. A `planned` screen already in code is not new: keep its content, flow and entry, and restyle it with the new tokens and components.
 
 1. **Template.** Match the screen to a page template (`library/library.md` → Load → New screen). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
 3. **Content.** Unclear: 2–4 options first (`core/ask.md` → Options).
-4. **States:** the Required states and Watch for of the surface or `apps/<type>/app.md`, and the duties of its app type (`platforms/contract.md`): coming back to the same place, waiting, permissions, offline.
+4. **States:** the Required states of the surface or `apps/<type>/app.md`, the Watch for of the surface or kind, and the duties of its app type (`platforms/contract.md`): coming back to the same place, waiting, permissions, offline.
 
 The screen file records `template:` and its Entry line.
 
@@ -64,7 +65,7 @@ A resumed run ("next screen", "continue") routes here from `SKILL.md → Continu
 
 ## Decide only what is open
 
-Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file read only the Required states and Watch for lines that apply to the part.
+Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface, kind or app file, use only the Required states and Watch for lines that apply to the part.
 
 ## Baseline
 
@@ -79,10 +80,8 @@ Before any edit, capture the containing screen and every screen in the touched c
 - Component sheet, when the library has one (`apps/web/component-sheet.md` → Keep in step): the sections of the components touched; `tune · color`, `tune · density`, `tune · icons` and any token change re-render the whole sheet. Run `scripts/sheet-check.mjs` on it.
 - Verify, in order:
   1. `craft/components.md` on every component touched, including states the change needs (a loading state on a button made async).
-  2. `quality/verify.md` on the containing screen.
-  3. The gate's scan on the changed files; the probe on the touched parts and their states.
-  4. Compare with the Baseline (`quality/verify.md` → Layout drift): nothing outside the boundary moved.
-  5. The page reviewers the change triggers (gate step 4a, `quality/review/page.md` → When). Beside them, component review (gate step 4b, `quality/review/component.md`) on touched units and units that read a changed token.
+  2. `quality/verify.md` on the containing screen. Its Probe and Gate cover the changed files, the touched parts in every state, and units that read a changed token. Reviewers: `quality/review/page.md` → When.
+  3. Compare with the Baseline (`quality/verify.md` → Layout drift): nothing outside the boundary moved.
 
 ## Breaking on purpose
 

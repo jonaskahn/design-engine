@@ -41,7 +41,7 @@ Never asked by default (`craft/motion.md` → Read the screen). Brand, lock or t
 
 ## Device priority
 
-Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows); look asked once (`core/look.md` → Look question). Ask which target leads only when targets pull the layout apart. Priority changes composition and interaction priorities; it never permits a broken secondary layout.
+Desktop first · mobile first · equally strong · custom. Native: the target set (plus tablets, foldables, resizable windows); look asked once (`core/look.md` → Look question). Ask which target leads only when targets pull the layout apart; else the first target the request names leads. Priority changes composition and interaction priorities; it never permits a broken secondary layout.
 
 ## Accessibility target (gated)
 

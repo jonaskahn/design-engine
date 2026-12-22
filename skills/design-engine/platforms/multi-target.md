@@ -47,5 +47,5 @@ Empty cell: look it up (`core/research.md` → Missing facts); never borrow the 
 
 - **One DESIGN.md** for all targets; brand tokens shared. A `## Platform mapping` table under Colors and Typography maps each brand token to each target slot (slot examples: `templates/library-files.md`). Never invent per-platform tokens.
 - `settings.targets` (lead first), file `platforms:` and per-target Structure and Motion Map blocks: `templates/library-files.md`.
-- **Pilot:** lead target's key screen plus one check screen on a second target with a different layout pull (phone vs desktop window): proves the brand layer travels. Not a second direction: it replaces the second screen; pilot stays at two (`library/library.md` → Which screens).
+- **Pilot:** lead target's key screen plus one check screen on a second target, one with a different layout pull if there is one (phone vs desktop window): proves the brand layer travels. Not a second direction: it replaces the second screen; pilot stays at two (`library/pilot.md` → Which screens).
 - Bundles vary only the brand layer. Each sample page shows the lead target.

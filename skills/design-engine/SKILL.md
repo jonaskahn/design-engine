@@ -37,7 +37,7 @@ By detected state (`core/ask.md → State`); batches follow the resolved mode. A
 - Code-only design: `tune` on the requested screen, with backfill.
 - Pilot pending: `sketch` at the pilot, recorded direction; none picked: at the direction pick.
 - Named screen `planned` in the Screens index, or not in it: `tune` (`modes/tune.md → New screen`); build it when asked.
-- Named screen `designed`, `built` or `verified`: `tune` to finish or change it.
+- Named screen `designed`, `built`, `verified` or `code only`: `tune` to finish or change it.
 - No screen named: `tune`, asking which planned screen (`modes/tune.md → Next screen`).
 
 ## App type and targets
