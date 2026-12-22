@@ -14,7 +14,7 @@ Critique, audit or score an existing interface. No build, no direction pick. Wri
 
 ## 2. Level
 
-Light, medium or heavy: what each runs is in `quality/review/context.md` → Level. The request names it; none named, medium. Never written to a file.
+Light, medium or heavy: what each runs is in `quality/review/context.md` → Level. The request names it, else Suggest one, below. Never written to a file.
 
 **Suggest one** from the app's size and complexity, once detection has run. Count screens in scope from routes, root views or the pages given. The higher of the two columns wins. The counts are this skill's judgment, not a standard.
 
@@ -33,7 +33,7 @@ Light, medium or heavy: what each runs is in `quality/review/context.md` → Lev
 
 ## 3. Run the gate as a report
 
-`quality/gate.md` without the fix loop: scan any code; when screens render, probe them (states, themes) and capture them with blurred and grayscale copies; visual tests; page review (anti-slop and UX lens always, context alignment with a library or locked design; the UX lens's companions and the cross-check by level, `quality/review/page.md` → When); component review. Heavy: web research runs first (`core/research.md` → Heavy research). Fill the context packet next (`quality/review/context.md`), with the level above.
+`quality/gate.md` without the fix loop: scan any code; when screens render, probe them (states, themes) and capture them with blurred and grayscale copies; visual tests; page review and component review (who runs at this level: `quality/review/page.md` → When, `quality/review/page-later.md`). Heavy: web research runs first (`core/research.md` → Heavy research). Fill the context packet next (`quality/review/context.md`), with the level above.
 
 Native target: gather the highest evidence level the environment allows and name it (`quality/review/native.md` → Evidence levels).
 
@@ -41,10 +41,10 @@ Nothing renders: review the code only, reported as **Not checked on screen** (`q
 
 ## 4. Report
 
-1. The gate's score line. The level comes first in words: "Medium review". Light adds what it did not check: the companions, the cross-check and component review.
+1. The gate's score line. The level comes first in words: "Medium review". Light adds what it did not check: the companions, alignment, the cross-check and component review.
 2. Who it was judged for: one line from the packet's User and Use lines, with what is assumed.
 3. Findings, P0 to P3; native targets grouped Contract · Own system · Idiom (`quality/review/native.md` → Report). Each: rule ID, element, evidence (file:line or capture region), smallest fix; for a platform rule looked up in this run, its link and date, or *unverified* (`core/research.md` → Review). P2 and P3 capped per agent (`quality/gate.md` → Severity). Base-layer findings (reset, global rule or inline `style` beating a component) lead among equals and name the winning rule: one fix there clears many symptoms.
-4. Assumed context: every `[assumed]` packet line, the look reading included, so the user can correct it. At heavy, the research check's three steps. The contract rows not measured, by name.
+4. Assumed context: every `[assumed]` packet line, the look reading included, so the user can correct it. At heavy, the research check's three steps. Medium and heavy: the contract rows not measured, by name.
 5. Readiness table, native targets with an official checklist only (`quality/review/native.md` → Report).
 6. What works and should stay: at most three lines, an own style that passed the four questions first.
 7. The three changes that matter most; one **Recommended** first move.

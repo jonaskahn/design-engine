@@ -44,7 +44,7 @@ Checks    scan and probe findings on this screen, to confirm or refute, never to
 
 ## Walkers
 
-Who walks the top tasks, picked from the Use line. Medium takes the best match, heavy takes two. The walker's row fills `{walker}`.
+Who walks the top tasks, picked from the Use line. One walker, the best match; heavy takes two. The walker's row fills `{walker}`.
 
 | walker | pick for | walks as |
 |---|---|---|
@@ -59,21 +59,22 @@ Heavy adds the walker most likely to fail this screen. A walk is simulated: a cl
 
 How deep the checks go: light, medium or heavy. One scale for every mode.
 
-| level | who judges (`quality/review/page.md` → When) | changes |
-|---|---|---|
-| light | anti-slop and UX lens | every broken Floor or Hard rule, then the three biggest problems |
-| medium | plus the companions and the cross-check, one walker | every pass cites evidence; P2 and P3 cap rises to 8 per reviewer |
-| heavy | plus the research check, two walkers, and web research before judging (`core/research.md` → Heavy research) | medium, and the risk rules on every screen |
+Who judges at each level: `quality/review/page.md` → When. What it changes:
+
+| level | changes |
+|---|---|
+| light | P0 and P1 in full, then the three biggest problems left |
+| medium | every pass cites evidence; P2 and P3 cap rises to 8 per page reviewer |
+| heavy | medium, the risk rules on every screen, and web research before judging (`core/research.md` → Heavy research) |
 
 **Pick:**
-1. `review` mode: the level the request names, for this run only ("heavy review of the checkout"). None named: medium.
-2. Any other mode: the builder picks from the stakes. Light: content, marketing and personal pages; a restyle with no flow change. Medium: application surfaces; any screen that takes input; a `tune` that changes a flow, form or navigation; any risk screen. Heavy only when the user names it.
+1. `review` mode: `modes/review.md` → 2. Level, for this run only.
+2. Any other mode: the builder picks from the stakes, first match. A risk screen: medium (the brief's Job alone does not count here). A restyle or copy change with no flow change: light. An application surface, a screen that takes input, a `tune` that changes a flow, form or navigation: medium. Content, marketing and personal pages: light. Heavy only when the user names it.
 3. A level the user names wins for that run, either way. The packet header and Build Notes record it with its reason.
 4. Never stored. No setting holds a level; a `settings.review` left in an old DESIGN.md is ignored.
-5. Component reviewers take the screen's level on their target card (`quality/review/component.md` → Target card).
-6. No level hides a broken Floor or Hard rule.
+5. No level hides a broken Floor or Hard rule.
 
-**Risk.** A screen is `risk: <what>` when it holds money (pay, transfer, price, refund); health; personal or legal data; destructive or irreversible actions; sign-up, onboarding, first run; or the brief's Job. Risk never changes the level. These rules hold on a risk screen at every level, and on every screen at heavy:
+**Risk.** A screen is `risk: <what>` when it holds money (pay, transfer, price, refund); health; personal or legal data; destructive or irreversible actions; sign-up, onboarding, first run; or the brief's Job. Risk never changes a level the user named. These rules hold on a risk screen at every level, and on every screen at heavy:
 
 - **Argue against first.** Before any verdict, write the strongest case that this screen fails its user on a top task. Five sentences at most. Check each claim on the captures: what holds becomes a finding, the rest is listed as dropped.
 - **No pass without evidence.** A pass names what was checked and where: capture region or probe node. A rule not checked is `not checked`, never a pass.

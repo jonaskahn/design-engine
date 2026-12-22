@@ -8,7 +8,8 @@ Judges what rendered. Did it slide back to defaults? Does it still work for its 
 - pilot: after build, before it is shown;
 - every page or screen after a build or fix, scoped to the change;
 - web component sheet when built or changed, with its limits (`apps/web/component-sheet.md` → Checks);
-- mirrored source or `review`: report only, no fix loop;
+- mirrored source: the scan and the catalog sweep (3. Look, test 2) as a report, no reviewer, no fix loop;
+- `review`: report only, no fix loop;
 - email (`apps/email/app.md`): `quality/gate-limits.md` → Email.
 
 ## 1. Scan

@@ -49,6 +49,9 @@ test('every page brief takes the level, and each level has its row in both table
     const text = readFileSync(join(prompts, '..', f), 'utf8');
     for (const level of ['light', 'medium', 'heavy']) assert.ok(text.includes(`\n| ${level} | `), `${f}: no row for ${level}`);
   }
+  // who runs has one home, page.md
+  const levels = readFileSync(join(prompts, '../context.md'), 'utf8').split('\n').filter((l) => /^\| (light|medium|heavy) \| /.test(l));
+  for (const row of levels) assert.doesNotMatch(row, /UX lens|companions|cross-check|walker/, `context.md repeats who runs: ${row}`);
 });
 
 test('P0 to P3 mean a severity only, so a rubric never maps a law to a principle number', () => {

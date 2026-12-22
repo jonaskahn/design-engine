@@ -8,7 +8,7 @@ How review and the gate judge a native screen, once its look is read (`quality/r
 
 | layer | judged when | covers | rubric |
 |---|---|---|---|
-| **Platform contract** | always | text scale, targets, contrast, color settings, back and escape, window duties, keyboard, screen reader, motion, what happens between screens | `platforms/contract.md` |
+| **Platform contract** | always: by the contract reviewer where `quality/review/page.md` → When runs it, else by the Behavior tells | text scale, targets, contrast, color settings, back and escape, window duties, keyboard, screen reader, motion, what happens between screens | `platforms/contract.md` |
 | **Platform idiom** | `native`, `reference`, the native layers of `mixed` | materials, shapes, control set and placement, rules not tagged as contract, look tells | `platforms/<os>.md`, `apps/tells.md`, `craft/anti-slop.md` → Hard tells |
 | **Own system** | `custom`, the custom layers of `mixed` | the checks below | the app's `settings.design-system`, else its repeated components |
 

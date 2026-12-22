@@ -21,7 +21,7 @@ Every reviewer gets the context packet (`quality/review/context.md`). The resear
 
 ## When
 
-`tune`, `continue`, new screens on a library, building the remaining screens, `review`, mirror as a report: `quality/review/page-later.md`.
+`tune`, `continue`, new screens on a library, building the remaining screens, `review`: `quality/review/page-later.md`. Mirror as a report: no reviewer.
 
 | moment | anti-slop | UX lens | alignment | component review |
 |---|---|---|---|---|
