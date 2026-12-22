@@ -1,6 +1,6 @@
 # Platform contract: mobile
 
-Duties on iOS, iPadOS and Android. Rule and judging: `platforms/contract.md`. Verified as of: 2026-12-18.
+Duties on iOS, iPadOS and Android. Rule and judging: `platforms/contract.md`. Verified as of: 2026-12-18; between screens 2026-12-22.
 
 | item | iOS, iPadOS | Android |
 |---|---|---|
@@ -14,3 +14,15 @@ Duties on iOS, iPadOS and Android. Rule and judging: `platforms/contract.md`. Ve
 | screen reader | VoiceOver: name, trait, value on every control ✓ | TalkBack: role, name, state, merged semantics, click labels ✓ |
 | motion | Reduce Motion and Reduce Transparency honored ✓ | Remove animations (animator scale 0): nothing stuck mid-state or hidden ✓ |
 | gestures | every gesture has an onscreen path; no system edge gesture taken ✓ | every gesture has an onscreen path; system gesture areas kept clear ✓ |
+
+## Between screens
+
+| item | iOS, iPadOS | Android |
+|---|---|---|
+| coming back | same screen, same scroll position ✓; input kept ◌ | from Recents or the lock screen: the exact state; restarted within minutes: as close to it as possible ✓ |
+| start | launch screen nearly the same as the first screen, with no text, logo or ad ✓ | first screen within 2 s, else a sign of progress ✓ |
+| waiting | something shows at once, with placeholders; the rest stays usable ✓ | stored content shows at once, then updates ✓ |
+| permissions | asked when the feature is used, with a plain purpose; a screen before the system alert has one button that leads to it ✓ | asked when the feature is used, with a reason; refused or taken back, the rest still works ✓; approximate location when it is enough ✓ |
+| notifications | urgency is honest; marketing only after a clear opt-in, never time sensitive; choices inside the app ✓ | one channel per kind, honest priority, grouped; no ads or cross-promotion ✓ |
+| offline | loaded content stays readable, a failed send is kept ◌ | reading stored content works; a failed send is kept or retried ✓ |
+| sharing, filling in | system share sheet ◌ | system share sheet, autofill hints ✓ |

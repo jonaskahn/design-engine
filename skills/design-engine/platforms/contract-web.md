@@ -16,3 +16,15 @@ Duties in a browser, beside the accessibility floor (`core/rules.md` → Floors)
 | filling in | fields about the user carry `autocomplete` (1.3.5) ✓; nothing is asked twice in one process (3.3.7) ✓; sign-in lets password managers fill and paste work (3.3.8) ✓ |
 | consistency | navigation, help and the names of repeated functions stay the same across pages (3.2.3, 3.2.4, 3.2.6) ✓ |
 | browser parts | a link is a link: it opens in a new tab and its address can be copied; text can be selected and found in page; browser shortcuts keep their meaning ◌ |
+
+## Between screens
+
+| item | duty |
+|---|---|
+| coming back | Back returns to the same scroll position, filters and tab ◌; about 1 in 10 desktop and 1 in 5 mobile page changes are back or forward ✓ web.dev, so pages stay eligible for the back/forward cache |
+| address | each view worth returning to or sharing has its own address; reload keeps it ◌ |
+| speed | real-visit data at the 75th percentile: main content within 2.5 s (LCP), response within 200 ms (INP), layout shift 0.1 or less (CLS) ✓ web.dev. No such data: `Not measured`; a lab run is only a hint |
+| waiting | content keeps its place while it loads; a slow part never blocks the rest ◌ |
+| permissions | location, camera and notifications are asked when the feature is used, never on arrival ✓ web.dev |
+| signing out | a session that ends mid-task warns first and keeps the input (2.2.1) ✓ for the warning, ◌ for the input |
+| offline | installed web apps show their own page, not the browser's error ✓ web.dev; other sites say what failed and offer a retry (`UX-H5`) |

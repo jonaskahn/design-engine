@@ -13,3 +13,10 @@ Duties in a mail client. Rule and judging: `platforms/contract.md`. Sizes and cl
 | plain text | the plain-text part carries the same message and links |
 | leaving | marketing and newsletters: a visible unsubscribe link in the body and one-click unsubscribe in the header ✓ Google sender rules (over 5,000 mails a day) |
 | clipping | the whole mail, unsubscribe link included, stays under the Gmail clip size (`platforms/email.md` → Images and limits) |
+
+## Between screens
+
+| item | duty |
+|---|---|
+| landing | the button opens the exact page it names; a signed-out reader signs in once, then lands there ◌ |
+| late opening | an expired link or offer says so and offers the next step ◌ |

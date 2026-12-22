@@ -54,7 +54,7 @@ Check against `craft/motion.md` → Eye comfort:
 **Failure walk** in the running build, against `UX-H5`, `UX-H7`, `UX-H8`:
 - submit each form empty, with one invalid field, valid: focus on the first error;
 - one destructive action: undo, or a confirmation naming the object with Cancel default;
-- go back or away mid-task;
+- go back or away mid-task, then return (`platforms/contract.md` → Between screens);
 - one action offline or with the server failing: the failure state says what happened, offers a retry.
 
 **Manual passes** (report any not possible here): keyboard-only (all actions reachable, visible focus, logical order, shortcuts on sovereign desktop tools) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.

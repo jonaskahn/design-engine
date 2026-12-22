@@ -26,7 +26,7 @@ Read the look before any idiom finding is ranked. First match wins:
 
 | layer | judged when | covers | rubric |
 |---|---|---|---|
-| **Platform contract** | always | text scale, targets, contrast, color settings, back and escape, window duties, keyboard, screen reader, motion | `platforms/contract.md` |
+| **Platform contract** | always | text scale, targets, contrast, color settings, back and escape, window duties, keyboard, screen reader, motion, what happens between screens | `platforms/contract.md` |
 | **Platform idiom** | `native`, `reference`, the native layers of `mixed` | materials, shapes, control set and placement, `[idiom]` rules, look tells | `platforms/<os>.md`, `apps/tells.md`, `craft/anti-slop.md` → Hard tells |
 | **Own system** | `custom`, the custom layers of `mixed` | the checks below | the app's `settings.design-system`, else its repeated components |
 

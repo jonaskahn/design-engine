@@ -60,7 +60,7 @@ Tests run on images, not code; reviewers cite them by number.
 
 Isolated, read-only reviewers; triggers: `quality/review/page.md` → When.
 
-- **4a.** Page review: reviewers on the whole screen, chosen by moment and level, then the cross-check (`quality/review/page.md`).
+- **4a.** First the checks that need a running screen (`platforms/contract.md` → Between screens), where the contract reviewer runs. Page review: reviewers on the whole screen, chosen by moment and level, then the cross-check (`quality/review/page.md`).
 - **4b.** Component review: one per unit (`quality/review/component.md`), own score field.
 
 ## 5. Score and loop
