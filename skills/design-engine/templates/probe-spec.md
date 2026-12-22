@@ -5,9 +5,9 @@ An app's own probe (`scripts/probe/README.md`): generated at run time from what 
 - One spec per screen or preview page, named after it (`orders`, `onboarding-ios`).
 - **States:** all below, each with actions that reach it. One the screen lacks: `noStates` with a reason, so the summary doesn't list it as untested.
 - **Themes:** every shipped one; high contrast where the product has it.
-- **Devices:** the profile's set (`apps/web/responsive.md` → Device set; `apps/mobile/devices.md`). Native screens in an HTML preview: one device per frame, with `frame` (`[data-device]` selector), `platform`, `safeArea` from `platforms/<platform>.preview.md` → Frame.
+- **Devices:** the profile's set (`apps/web/responsive.md` → Device set; `apps/mobile/devices.md`). Native screens in an HTML preview: one device per frame, with `frame` (`[data-device]` selector), `platform`, and `safeArea` looked up for that device (`apps/mobile/devices.md` → Geometry; ◌ when not found).
 - **Roles:** class names inference would miss (`.sug` → `chip`).
-- **Exceptions:** deliberate outlier, one-line reason. A Hard finding needs `source: 'user'` or `'locked'`.
+- **Exceptions:** deliberate outlier, one-line reason. A Hard finding needs `source: 'user'` or `'locked'`. The probe does not read DESIGN.md: copy each ledger exception here under the probe's check name (`tight-padding` → `inset`, `content-overflow` → `fit`).
 - **bottomLine:** items sharing one bottom edge.
 - **Units** (`quality/review/component.md` → Units): roots marked `data-component` and `data-variant`, or `data-region`, need no entry. Map only unmarked parts: `'<id>/<variant>': '<selector>'`. A unit's `states` (`hover`, `focus`, `pressed`) are reached on its first instance under `run.mjs --units`. One no instance reaches: `noStates` entry `'<unit> <state>'`, with a reason.
 
@@ -25,7 +25,7 @@ export const spec = {
   density: '<compact | regular | comfortable, from DESIGN.md settings>',
   devices: [
     // web: the device set; native preview: one entry per frame
-    { name: 'iPhone 18 Pro', width: 402, height: 874, platform: 'ios', frame: '[data-device="iphone-18-pro"]', safeArea: { top: 62, bottom: 34 }, touch: true },
+    { name: 'iPhone 18 Pro', width: 402, height: 874, platform: 'ios', frame: '[data-device="iphone-18-pro"]', safeArea: { top: <n>, bottom: <n> }, touch: true }, // safe area: looked up for this device
   ],
   themes: [
     { name: 'light', colorScheme: 'light' },

@@ -1,4 +1,4 @@
-// Floating items (plan §4): a FAB, a toast, bottom bars and sheets never overlap each other or the system bars,
+// Floating items (scripts/probe/README.md → Checks): a FAB, a toast, bottom bars and sheets never overlap each other or the system bars,
 // and items the spec puts on one bottom line share it.
 import { finding, excepted } from '../lib.mjs';
 

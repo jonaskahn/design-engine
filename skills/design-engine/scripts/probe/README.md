@@ -46,15 +46,15 @@ Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 n
 
 | check | tier | rule |
 |---|---|---|
-| `inset` | Hard under the floor; Soft under the platform table | every side of a drawn box ≥ the COMFORT floor for its kind. Text-bearing boxes: the **guaranteed** inset (padding + border), because a centred `flex: 1` label hides zero padding. Icon-only controls: the **visual** inset (box edge to glyph edge) against COMFORT's `icon` row |
-| `inset-balance` | Soft | left and right within max(4px, 25%) of each other; the icon side may be smaller only by the platform table's difference (Android button: 24 sides, 16 icon side) |
+| `inset` | web: Hard under the floor; native: Hard at the edge, Soft under the platform table | web: every side of a drawn box ≥ the COMFORT floor for its kind. Native: the platform's own metrics (`craft/comfort.md` → Levels), so Hard only when a side has zero padding and its content sits on the edge (under `CONSIST.px`). Text-bearing boxes: the **guaranteed** inset (padding + border), because a centred `flex: 1` label hides zero padding. Icon-only controls: the **visual** inset (box edge to glyph edge) against COMFORT's `icon` row |
+| `inset-balance` | Soft | left and right within `CONSIST` (`px` or `share`, the larger) of each other; the icon side may be smaller only by the platform table's difference (Android button: 24 sides, 16 icon side) |
 | `fit` | Hard | no clipped text without an ellipsis, no child sticking out of its control or box, no sideways page scroll |
-| `target` | Floor | hit area ≥ the `TARGET` row: 44 pt iOS, 48 dp Android, 24 px web, 44 px web under a coarse pointer (`TARGET.coarse`; a device with `touch: true`, or a record with `pointer: "coarse"`); inline links in running text exempt (WCAG 2.5.8) |
+| `target` | Floor | hit area ≥ the platform's `TARGET` row; web under a coarse pointer (a device with `touch: true`, or a record with `pointer: "coarse"`): `TARGET.coarse`. WCAG 2.5.8 exceptions hold: a link in running text; on the web under a fine pointer, a small target with enough space around it |
 | `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt |
-| `contrast-layer` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
+| `layer-contrast` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
 | `consistency` | Soft | grouped by role, size, platform and icon/label shape; groups under 3 skipped; a group whose usual padding is under the floor is left to `inset` |
 | `floating` | Hard; bottom line Soft | FAB, toast, bottom bars and sheets never overlap each other or the system bars; the spec's `bottomLine` groups share one bottom edge |
-| `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-override`), Soft: fix the base layer |
+| `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor (native: at the edge) is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-important`), Soft: fix the base layer |
 
 Exceptions live in the spec, each with a reason: `{ check, sel | match, reason, source }`. Without a reason it lifts
 nothing. A Hard finding lifts only with `source: user` or `locked` (`core/rules.md` → Precedence). Floors take none.
@@ -84,12 +84,12 @@ output folder:
 
 ## Record format (v1)
 
-One record per page × device × theme × state. `collect.mjs` writes it; a native runner may write the same shape.
+One record per page × device × theme × state. `safeArea` is looked up per device (`apps/mobile/devices.md` → Geometry). `collect.mjs` writes it; a native runner may write the same shape.
 
 ```json
 {
   "page": "/preview/ios.html", "device": "iPhone 18 Pro", "platform": "ios", "theme": "dark", "state": "sheet open",
-  "viewport": { "w": 402, "h": 874 }, "scroll": { "w": 402, "h": 874 }, "safeArea": { "top": 62, "bottom": 34 }, "pointer": "coarse",
+  "viewport": { "w": 402, "h": 874 }, "scroll": { "w": 402, "h": 874 }, "safeArea": { "top": <n>, "bottom": <n> }, "pointer": "coarse",
   "nodes": [ { "id": 3, "parent": 0, "sel": "main.app > button.icon-btn", "...": "see below" } ]
 }
 ```

@@ -9,13 +9,15 @@ Maintainer notes for the tables at the top of `skills/design-engine/scripts/slop
 | table | value | label | source |
 |---|---|---|---|
 | `TARGET` | web 24, iOS 44, Android 48 | official | WCAG 2.5.8 (AA); Apple HIG Accessibility; Android accessibility guide |
+| `TARGET` | macOS 20 | official | Apple HIG Accessibility, macOS row: 20 × 20 pt minimum |
+| `TARGET` | Windows, GNOME, KDE 24 | official | none publishes a pointer minimum; WCAG 2.5.8 (AA) is used |
 | `TARGET` | coarse 44 | official | WCAG 2.5.5, level AAA: stricter than the law asks |
 | `MEASURE` | `maxCh` 80 | official | WCAG 1.4.8, level AAA, so advice; the same rule says 40 for Chinese, Japanese and Korean |
 | `MEASURE` | `maxChBy` Android 75 | official | Android core app quality: lines of 45 to 75 characters |
 | `MEASURE` | `maxChBy` KDE 85 | official | KDE HIG, Text and labels: up to 85 for text of several sentences |
-| `MEASURE` | `minCh` 40, `maxPx`, `blockWords`, `blockLines` | opinion | |
+| `MEASURE` | `minCh` 40, `maxPx`, `blockWords` | opinion | |
 | `COMFORT` | leading 1.5 (comfortable) | official | WCAG 1.4.8, level AAA, so advice |
-| `COMFORT` | leading 1.45 (regular) and 1.35 (compact) | opinion | below the WCAG advice; long reading text takes the comfortable leading (`craft/comfort.md` → Principles) |
+| `COMFORT` | leading 1.42 (regular) and 1.35 (compact) | opinion | below the WCAG advice; 1.42 lets the web ramp's own 14/20 and 18/26 pass (`platforms/web.md`); long reading text takes the comfortable leading (`craft/comfort.md` → Principles) |
 | `COMFORT` | body and minimum size, padding, group ratio | opinion | |
 | `MOTION` | `timing.phone` 100 to 400 | research | NN/g: most motion fits 100 to 400 ms, 400 only for big moves |
 | `MOTION` | `timing.desktop` 80 to 300 | opinion | the upper end matches NN/g's 200 to 300 ms for a dialog |

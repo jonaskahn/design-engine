@@ -58,7 +58,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Typography
 
 - one family for everything, no pairing (Inter or system stack)
-- reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins
+- reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
 - Inter as stand-in for every proprietary brand face (use reference's own open fallback)
 - one italic, serif or accent-colored word in sans headline
 - tracked all-caps eyebrow over every section (`eyebrow-everywhere`); monospace labels and `A · B · C` meta strings as decoration

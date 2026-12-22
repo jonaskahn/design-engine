@@ -34,7 +34,7 @@ import * as floating from './invariants/floating.mjs';
 import * as cascade from './invariants/cascade.mjs';
 
 export const CHECKS = [inset, fit, target, contrast, consistency, floating, cascade];
-// the states every screen is asked for (plan §5); the spec says how to reach each one, or why it has none
+// the states every screen is asked for (templates/probe-spec.md); the spec says how to reach each one, or why it has none
 export const STATES = ['default', 'pressed', 'selected', 'disabled', 'empty', 'loading', 'error', 'toast open', 'sheet open', 'menu open'];
 const TIERS = ['floor', 'hard', 'soft'];
 
@@ -268,7 +268,7 @@ export function checkRecords(records, spec = {}, { out, json = false, density, u
 async function main(argv) {
   const flag = (n) => { const i = argv.indexOf(n); return i < 0 ? null : argv.splice(i, 2)[1]; };
   const has = (n) => { const i = argv.indexOf(n); if (i < 0) return false; argv.splice(i, 1); return true; };
-  if (has('-h') || has('--help')) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 21).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+  if (has('-h') || has('--help')) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 20).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
   const out = flag('--out'), records = flag('--records'), specPath = flag('--spec'), density = flag('--density');
   const keepRaw = has('--keep-raw'), json = has('--json');
   // --units alone means every unit; --units a,b limits it

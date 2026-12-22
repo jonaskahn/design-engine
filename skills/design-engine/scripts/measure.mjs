@@ -126,7 +126,7 @@ if (viewports) {
         const cs = getComputedStyle(el);
         // about 0.5em per character for Latin text: a readable estimate, not a count
         const chars = Math.round(el.clientWidth / (px(cs.fontSize) * 0.5));
-        out.push({ kind: 'line', el: label(el), where: location.pathname, width, chars });
+        out.push({ kind: 'line', el: label(el), where: location.pathname, width, chars, platform: el.closest('[data-platform]')?.dataset.platform?.toLowerCase() || null });
       }
       for (const el of document.querySelectorAll('button, a, label, th, h1, h2, h3, [role=button], [role=tab], [class*=btn], [class*=chip], [class*=tag], [class*=pill], [class*=badge], [class*=title]')) {
         if (!visible(el) || !el.clientWidth || !(el.textContent || '').trim()) continue;

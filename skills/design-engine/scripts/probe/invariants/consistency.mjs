@@ -29,7 +29,8 @@ export function check(rec, ctx) {
       const m = median(vals);
       // a group whose usual value is under the floor is broken as a whole: the inset check reports it as Hard
       const kind = KIND[list[0].role];
-      if (prop === 'side padding' && kind && m < ctx.comfort.pad[kind][1]) continue;
+      const floor = kind && ((list[0].platform || ctx.platformName) === 'web' ? ctx.comfort.pad[kind][1] : ctx.consist.px);
+      if (prop === 'side padding' && kind && m < floor) continue;
       for (const n of list) {
         for (const v of get(n)) {
           const d = Math.abs(v - m);

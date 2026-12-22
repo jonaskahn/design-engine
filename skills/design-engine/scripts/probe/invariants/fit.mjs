@@ -1,4 +1,4 @@
-// Fit and overflow (plan §4, craft/components.md → Every component, Fit): no clipped text without an ellipsis, no child sticking out of
+// Fit and overflow (craft/components.md → Every component, Fit): no clipped text without an ellipsis, no child sticking out of
 // its control or box, no sideways scroll of the page.
 import { finding, excepted } from '../lib.mjs';
 

@@ -20,7 +20,7 @@ const cases = [
   // FAB on the toast and the toast in the home indicator area, a clipped label, a 40pt and a 28pt target, a faint
   // caption; Soft: the pile layer, one topic padded twice as wide, the topic that lost its fill, the inline bottom.
   { name: 'bug: reset beats components (iOS)', file: 'before.json', expected: { floor: 3, hard: 17, soft: 4 },
-    checks: { inset: 8, cascade: 7, floating: 2, fit: 1, target: 2, contrast: 1, 'contrast-layer': 1, consistency: 1, 'cascade-inline': 1 } },
+    checks: { inset: 8, cascade: 7, floating: 2, fit: 1, target: 2, contrast: 1, 'layer-contrast': 1, consistency: 1, 'cascade-inline': 1 } },
   // The same screen fixed at the source: nothing left.
   { name: 'fixed at the source (iOS)', file: 'after.json', expected: { floor: 0, hard: 0, soft: 0 }, checks: {} },
   // A deliberate outlier recorded with a reason is not reported; one without a reason still is.

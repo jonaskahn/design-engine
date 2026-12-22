@@ -8,13 +8,13 @@
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
-//                      [--baseline <before.json>] [--platform web|ios|android]
+//                      [--baseline <before.json>] [--platform web|ios|android|macos|windows|gnome|kde]
 //
 // Tiers: floor (core/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
 //   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` on the same or previous line
-//     (a family prefix works too: `one-sided` covers every one-sided rule)
+//     (a family prefix works too: `one-sided` covers every one-sided rule). A Hard rule needs a reason: `slop-ok: <id> — <reason>`
 //   - DESIGN.md: items under "Deliberate exceptions" in `## Anti-slop ledger`, written as
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
 //     A Hard finding is waived only when <source> is `user` or `locked` (core/rules.md → Precedence).
@@ -60,6 +60,12 @@ const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.nex
 const MAX_BYTES = 1024 * 1024;
 
 // ---------- helpers ----------
+
+// the comment block at the top of this file, printed by --help
+function headerOf(source) {
+  const lines = source.split('\n').slice(1);
+  return lines.slice(0, lines.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+}
 
 const NEUTRAL_VALUE = /^\s*['"]?\s*(none|0|0px|0rem|hidden|transparent|initial|unset|inherit)\s*['"]?\s*(!important)?\s*$/i;
 
@@ -118,18 +124,20 @@ const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.3
 // running text; group = how much larger the space between groups must be than the space inside one.
 const COMFORT = {
   compact:     { body: 13, min: 11, leading: 1.35, group: 1.25, pad: { card: [12, 12], control: [4, 8],  cell: [6, 8],   chip: [2, 6],  icon: [4, 4] } },
-  regular:     { body: 14, min: 12, leading: 1.45, group: 1.5,  pad: { card: [16, 16], control: [6, 12], cell: [8, 12],  chip: [2, 8],  icon: [6, 6] } },
+  regular:     { body: 14, min: 12, leading: 1.42, group: 1.5,  pad: { card: [16, 16], control: [6, 12], cell: [8, 12],  chip: [2, 8],  icon: [6, 6] } },
   comfortable: { body: 15, min: 12, leading: 1.5,  group: 1.5,  pad: { card: [24, 24], control: [10, 16], cell: [12, 16], chip: [4, 10], icon: [8, 8] } },
 };
 const LEVELS = Object.keys(COMFORT);
 // TARGET: minimum hit area per platform (UX-F1): CSS px on the web, pt on Apple, dp on Android. Standards, not taste.
+// Desktop rows are pointer minimums (platforms/contract-desktop.md): macOS publishes 20; the others take WCAG's 24.
 // coarse: CSS px for a web page under a coarse pointer (a touch device), read by scripts/probe/invariants/target.mjs.
-const TARGET = { web: 24, coarse: 44, ios: 44, android: 48 };
+const TARGET = { web: 24, coarse: 44, ios: 44, android: 48, macos: 20, windows: 24, gnome: 24, kde: 24 };
 const PLATFORMS = Object.keys(TARGET).filter((k) => k !== 'coarse');
-// blockWords / blockLines: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
+const NATIVE_FRAME = new RegExp(`data-platform=["'](?:${PLATFORMS.filter((p) => p !== 'web').join('|')})["']`, 'i');
+// blockWords: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
 // maxCh: characters per line on the web and by default, WCAG 1.4.8 (AAA); maxChBy: a platform that sets its own
 // (Android: platforms/android.md, KDE: platforms/kde.md). The other values are opinion.
-const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5, maxChBy: { android: 75, kde: 85 } };
+const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, maxChBy: { android: 75, kde: 85 } };
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
 // MOTION: durations in ms, travel in px. phone, press and fullScreen are research (NN/g); the rest is opinion. timing = [min, max] per surface; exitFaster = share shorter than the entry.
@@ -232,7 +240,6 @@ const FONTS = [
   ['Poppins', /\bpoppins\b/i],
   ['Outfit', /\bOutfit\b|@fontsource\/outfit/],
   ['Sora', /\bSora\b|@fontsource\/sora/],
-  ['Google Sans Flex', /google[ _+-]?sans[ _+-]?flex/i],
 ];
 
 // width in px of a border value or utility suffix; null when unknown (treated as 1px)
@@ -1450,7 +1457,7 @@ const FILE_RULES = [
   },
   {
     id: 'fixed-wide-width', tier: 'cal', scope: 'web',
-    hint: 'A fixed width wider than a phone screen (apps/web/responsive.md → Patterns). At 360px the page scrolls sideways. Use max-width with a fluid width (`width: 100%; max-width: 480px`), minmax() in a grid, or a container query.',
+    hint: 'A fixed width over 320px (apps/web/responsive.md → Patterns). On a narrow phone the page scrolls sideways. Use max-width with a fluid width (`width: 100%; max-width: 480px`), minmax() in a grid, or a container query.',
     test: (lines, ext) => {
       const out = [];
       for (const b of cssBlocks(lines.join('\n'), ext)) {
@@ -1458,13 +1465,13 @@ const FILE_RULES = [
         if (d.some((x) => x.prop === 'max-width' || x.prop === 'max-inline-size')) continue;
         for (const x of d) {
           const m = /^(width|min-width|inline-size|min-inline-size)$/.test(x.prop) && x.value.match(/^(\d+(?:\.\d+)?)(px|rem)\b/);
-          if (m && toPx(+m[1], m[2]) >= 400) { out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${x.prop}: ${x.value} }` }); break; }
+          if (m && toPx(+m[1], m[2]) > 320) { out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${x.prop}: ${x.value} }` }); break; }
         }
       }
       lines.forEach((l, i) => {
         for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]([^"'`}]*)/g)) {
           const w = m[1].match(/(?:^|\s)((?:min-)?w-\[(\d+)px\])/);
-          if (w && +w[2] >= 400 && !/(?:^|\s)max-w-/.test(m[1])) { out.push({ line: i, match: `${w[1]}, no max-w` }); break; }
+          if (w && +w[2] > 320 && !/(?:^|\s)max-w-/.test(m[1])) { out.push({ line: i, match: `${w[1]}, no max-w` }); break; }
         }
       });
       return out;
@@ -1642,7 +1649,7 @@ function main() {
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
     else if (a === '--screen') opt.screen = args[++i];
     else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 48).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+    else if (a === '-h' || a === '--help') { console.log(headerOf(readFileSync(new URL(import.meta.url), 'utf8'))); return 0; }
     else opt.paths.push(a);
   }
   if (opt.tables) {
@@ -1656,7 +1663,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'rendered-target'.padEnd(26)} A rendered control whose hit area is under its platform's TARGET row. Needs --measures (rendered targets).`);
     console.log(`${'cal'.padEnd(5)}  ${'content-overflow'.padEnd(26)} Rendered text or a child sticks out of its box with no ellipsis. Needs --measures (rendered overflow).`);
     console.log(`${'cal'.padEnd(5)}  ${'page-overflow'.padEnd(26)} The page scrolls sideways at a viewport of the device set. Needs --measures (measure.mjs --viewports).`);
-    console.log(`${'cal'.padEnd(5)}  ${'long-line'.padEnd(26)} Running text longer than MEASURE.maxCh characters per line at a viewport. Needs --measures (measure.mjs --viewports).`);
+    console.log(`${'cal'.padEnd(5)}  ${'long-line'.padEnd(26)} Running text longer than its platform's MEASURE row (maxChBy, else maxCh) at a viewport. Needs --measures (measure.mjs --viewports).`);
     console.log(`${'cal'.padEnd(5)}  ${'layout-drift'.padEnd(26)} A region outside the change moved or resized against the baseline. Needs --measures and --baseline (rendered regions).`);
     console.log(`${'hard'.padEnd(5)}  ${'cascade-floor'.padEnd(26)} A reset, global rule or inline style wins over a component rule and leaves a box (background or border) under its padding floor.`);
     console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
@@ -1721,7 +1728,7 @@ function main() {
       for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
     }
     // with `icon-set: platform`, native previews draw each platform's own set (craft/icons.md → Per target); web files are still checked
-    const nativePreview = opt.platform !== 'web' || /data-platform=["'](?:ios|android)["']/i.test(text);
+    const nativePreview = opt.platform !== 'web' || NATIVE_FRAME.test(text);
     if (isWeb && !(platformSets && nativePreview)) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
   }
 
@@ -1742,27 +1749,30 @@ function main() {
     for (const it of Array.isArray(m) ? m : m.items || []) {
       const where = it.where || '(rendered)';
       const name = it.el || it.kind;
+      // a native preview keeps its platform's own metrics (craft/comfort.md → Levels): the web comfort numbers don't judge it
+      const plat = PLATFORMS.includes(it.platform) ? it.platform : opt.platform, web = plat === 'web';
       const add = (id, hint, match) => findings.push({ tier: 'cal', id, file: where, line: 1, match, value: null, hint, lines: null, idx: -1 });
-      if (lv.pad[it.kind] && Array.isArray(it.padding)) {
+      if (web && lv.pad[it.kind] && Array.isArray(it.padding)) {
         const g = paddingGap(it.kind, it.padding.map(px), lv, { fixedHeight: !!it.fixedHeight });
         if (g) add('tight-padding', 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (craft/comfort.md).', `rendered ${name} ${gapText(g, lv, level)}`);
       }
       if (it.kind === 'text') {
         const fs = px(it.fontSize), lh = px(it.lineHeight);
-        if (fs !== null && fs < lv.min) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · any text expected ≥ ${lv.min}px at ${level}`);
+        if (!web) { /* platform sizes: platforms/<platform>.md */ }
+        else if (fs !== null && fs < lv.min) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · any text expected ≥ ${lv.min}px at ${level}`);
         else if (fs !== null && it.body && fs < lv.body) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · body text expected ≥ ${lv.body}px at ${level}`);
-        if (it.body && fs && lh && lh / fs < lv.leading) add('tight-leading', 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text.', `rendered ${name} ${(lh / fs).toFixed(2)} < ${lv.leading} at ${level}`);
+        if (web && it.body && fs && lh && lh / fs < lv.leading) add('tight-leading', 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text.', `rendered ${name} ${(lh / fs).toFixed(2)} < ${lv.leading} at ${level}`);
         if (it.color && it.background && ((PURE_BLACK.test(it.color) && PURE_WHITE.test(it.background)) || (PURE_WHITE.test(it.color) && PURE_BLACK.test(it.background)))) add('pure-black-white', 'Pure black text on pure white (or the reverse) glares over long reading (UX-S13). Use a near-black on a near-white.', `rendered ${name} ${it.color} on ${it.background}`);
       }
       if (it.kind === 'target' && Array.isArray(it.hit)) {
-        const plat = PLATFORMS.includes(it.platform) ? it.platform : opt.platform;
         const need = TARGET[plat], [w, h] = it.hit.map(px);
         if (w !== null && h !== null && Math.min(w, h) < need) add('rendered-target', 'A control whose hit area is smaller than its platform\'s minimum (UX-F1). Grow the control to the profile\'s Control metric, or extend its hit area with padding or a positioned pseudo-element.', `rendered ${name} hit ${w}×${h} · ${plat} expects ≥ ${need}×${need}`);
       }
       const at = px(it.width) !== null ? ` at ${it.width}px` : '';
       if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (craft/components.md → Every component, Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
       if (it.kind === 'page' && px(it.scrollWidth) !== null && px(it.width) !== null && it.scrollWidth > it.width + 1) add('page-overflow', 'The page scrolls sideways at this width (WCAG 1.4.10, apps/web/responsive.md → Device set). Find the wide element (fixed width, long word, table, image) and let it shrink, wrap or scroll inside its own box.', `page ${it.scrollWidth}px wide in a ${it.width}px viewport${it.widest ? ` · widest: ${it.widest}` : ''}`);
-      if (it.kind === 'line' && px(it.chars) !== null && it.chars > MEASURE.maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S3, apps/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${MEASURE.maxCh}`);
+      const maxCh = MEASURE.maxChBy[plat] ?? MEASURE.maxCh;
+      if (it.kind === 'line' && px(it.chars) !== null && it.chars > maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S7, apps/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${maxCh}`);
       if (it.kind === 'layer') {
         const c1 = contrastOf(it.color, it.behind), c2 = it.border ? contrastOf(it.border, it.behind) : null;
         const best = Math.max(c1 ?? 0, c2 ?? 0);
@@ -1801,7 +1811,8 @@ function main() {
       // a floor can't be chosen: the ledger never waives it, and an inline waiver needs a reason
       if (inline && inline.reason) why.push(`detector false positive: ${inline.reason}`);
     } else {
-      if (inline) why.push('inline slop-ok');
+      // a Hard rule needs the reason in the comment too: a bare marker never hides one
+      if (inline && (f.tier !== 'hard' || inline.reason)) why.push(inline.reason ? `inline slop-ok: ${inline.reason}` : 'inline slop-ok');
       if (f.idiom && ownLayers(f.idiom)) why.push(`look: ${look}, the product's own system`);
       if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
       // a Hard rule lifts only on an explicit user instruction or a locked design (core/rules.md → Precedence)

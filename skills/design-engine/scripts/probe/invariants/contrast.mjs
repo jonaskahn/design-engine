@@ -20,11 +20,11 @@ export function check(rec, ctx) {
       const c = contrast(n.iconColor || n.color, bg);
       if (c < 3) out.push(finding('floor', id, n, `icon ${c.toFixed(2)}:1 · needs 3:1 (non-text contrast)`, { value: +c.toFixed(2), floor: 3 }));
     }
-    if (n.drawsBox && (n.stacked || LAYER.has(n.role)) && !excepted(ctx, `${id}-layer`, n)) {
+    if (n.drawsBox && (n.stacked || LAYER.has(n.role)) && !excepted(ctx, `layer-${id}`, n)) {
       const fill = contrast(n.bg, n.behind);
       const edge = n.border && n.border[0] > 0 && n.borderColor ? contrast(n.borderColor, n.behind) : 0;
       const best = Math.max(fill, edge);
-      if (best < 3) out.push(finding('soft', `${id}-layer`, n, `layer ${best.toFixed(2)}:1 against what is behind it (fill ${fill.toFixed(2)}${edge ? `, edge ${edge.toFixed(2)}` : ''}) · give the fill or the edge 3:1, or separate the layers with space`, { value: +best.toFixed(2) }));
+      if (best < 3) out.push(finding('soft', `layer-${id}`, n, `layer ${best.toFixed(2)}:1 against what is behind it (fill ${fill.toFixed(2)}${edge ? `, edge ${edge.toFixed(2)}` : ''}) · give the fill or the edge 3:1, or separate the layers with space`, { value: +best.toFixed(2) }));
     }
   }
   return out;

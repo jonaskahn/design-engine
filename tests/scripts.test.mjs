@@ -5,8 +5,9 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rgba, contrast, median, largeText, excepted } from '../skills/design-engine/scripts/probe/lib.mjs';
+import { rgba, contrast, median, largeText, excepted, scannerTables } from '../skills/design-engine/scripts/probe/lib.mjs';
 import { check as targets } from '../skills/design-engine/scripts/probe/invariants/target.mjs';
+import { check as insets } from '../skills/design-engine/scripts/probe/invariants/inset.mjs';
 import { check as contrasts } from '../skills/design-engine/scripts/probe/invariants/contrast.mjs';
 import { readDesign, readSheet, tokenBlock, check } from '../skills/design-engine/scripts/sheet-check.mjs';
 
@@ -57,18 +58,59 @@ test('hard exceptions require a reason and an authorized source', () => {
   assert.equal(excepted(ctx, 'inset', { sel: '.button' }), undefined);
 });
 
-for (const [platform, minimum] of Object.entries({ web: 24, ios: 44, android: 48 })) {
+const tables = scannerTables();
+for (const [platform, minimum] of Object.entries(tables.TARGET).filter(([k]) => k !== 'coarse')) {
   test(`target boundaries and expanded hit areas on ${platform}`, () => {
-    const node = { sel: '.button', interactive: true, box: { w: minimum, h: minimum } };
-    const ctx = { target: { web: 24, ios: 44, android: 48 } };
-    const run = (overrides) => targets({ platform, nodes: [{ ...node, ...overrides }] }, ctx);
+    // the neighbour keeps the web spacing exception out of the way
+    const node = { sel: '.button', interactive: true, box: { x: 0, y: 0, w: minimum, h: minimum } };
+    const neighbour = { sel: '.next', interactive: true, box: { x: 0, y: minimum, w: minimum, h: minimum } };
+    const run = (overrides) => targets({ platform, nodes: [{ ...node, ...overrides }, neighbour] }, { target: tables.TARGET });
+    const box = (w, h) => ({ x: 0, y: minimum - h, w, h });
     assert.deepEqual(run({}), []);
-    assert.equal(run({ box: { w: minimum, h: minimum - 1 } })[0].tier, 'floor');
-    assert.deepEqual(run({ box: { w: 10, h: 10 }, hit: { w: minimum, h: minimum } }), []);
-    assert.deepEqual(run({ box: { w: 1, h: 1 }, disabled: true }), []);
-    assert.deepEqual(run({ box: { w: 1, h: 1 }, inlineText: true }), []);
+    assert.equal(run({ box: box(minimum, minimum - 1) })[0].tier, 'floor');
+    assert.deepEqual(run({ box: box(10, 10), hit: { w: minimum, h: minimum } }), []);
+    assert.deepEqual(run({ box: box(1, 1), disabled: true }), []);
+    assert.deepEqual(run({ box: box(1, 1), inlineText: true }), []);
   });
 }
+
+test('a small web target passes with enough space around it, never under a coarse pointer or on another platform', () => {
+  const at = (x) => ({ sel: `.i${x}`, interactive: true, box: { x, y: 0, w: 20, h: 20 } });
+  const run = (gap, rec = {}) => targets({ platform: 'web', nodes: [at(0), at(20 + gap)], ...rec }, { target: tables.TARGET });
+  assert.deepEqual(run(4), []);
+  assert.equal(run(3).length, 2);
+  assert.equal(run(4, { pointer: 'coarse' }).length, 2);
+  assert.equal(run(4, { platform: 'windows' }).length, 2);
+});
+
+test('a native part keeps its platform padding; only content on the edge is Hard', () => {
+  const node = { id: 0, sel: '.btn', role: 'button', drawsBox: true, text: 'Save', box: { x: 0, y: 0, w: 80, h: 32 }, ink: { x: 11, y: 5, w: 58, h: 21 }, padding: [5, 11, 6, 11], border: [0, 0, 0, 0] };
+  const run = (platform, overrides = {}) => insets({ platform, nodes: [{ ...node, ...overrides }] }, { level: 'regular', comfort: tables.COMFORT.regular, consist: tables.CONSIST, metrics: null, platformName: platform, exceptions: [] });
+  assert.deepEqual(run('windows'), []);
+  assert.ok(run('web').some((f) => f.tier === 'hard'));
+  assert.equal(run('windows', { padding: [5, 0, 6, 0] }).filter((f) => f.tier === 'hard').length, 2);
+});
+
+test('scanner: a Hard rule needs a reason in its inline waiver', (t) => {
+  const dir = temporary(t);
+  const page = join(dir, 'a.css');
+  const hard = (comment) => { writeFileSync(page, `.q { border-left: 4px solid red; } /* ${comment} */\n`); return JSON.parse(node(join(scripts, 'slop-scan.mjs'), [page, '--json']).stdout).hard; };
+  assert.equal(hard('slop-ok: one-sided'), 1);
+  assert.equal(hard('slop-ok: one-sided — quoted reply, as in mail'), 0);
+});
+
+test('scanner: line length and comfort follow the platform of the preview', (t) => {
+  const dir = temporary(t);
+  const page = join(dir, 'a.html'), measures = join(dir, 'm.json');
+  writeFileSync(page, '<p>Text</p>');
+  const ids = (items, ...args) => { writeFileSync(measures, JSON.stringify({ items })); return JSON.parse(node(join(scripts, 'slop-scan.mjs'), [page, '--measures', measures, '--json', ...args]).stdout).findings.map((f) => f.id); };
+  const line = (chars, platform) => ({ kind: 'line', el: 'p', chars, width: 1280, platform });
+  assert.deepEqual(ids([line(84, 'kde'), line(74, 'android'), line(80, 'web')]), []);
+  assert.deepEqual(ids([line(86, 'kde'), line(78, 'android'), line(81, 'web')]), ['long-line', 'long-line', 'long-line']);
+  const small = [{ kind: 'text', el: 'p', body: true, fontSize: 13, lineHeight: 16 }];
+  assert.deepEqual(ids(small, '--platform', 'macos'), []);
+  assert.deepEqual(ids(small), ['small-text', 'tight-leading']);
+});
 
 test('contrast floors cannot be waived; disabled controls are exempt', () => {
   const node = { sel: '.label', text: 'Hello', color: '#aaa', bg: '#fff', behind: '#fff', font: { size: 16, weight: 400 } };

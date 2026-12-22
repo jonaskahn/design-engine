@@ -22,8 +22,8 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 
 Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `settings:`, honors the ledger's Deliberate exceptions and token fonts. Exit 1: an unwaived floor or Hard finding.
 
-- Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--measures <file>` (rendered values, `quality/verify.md` → Rendered comfort) · `--density <level>` · `--baseline <file>` (regions before the edit, `quality/verify.md` → Layout drift) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
-- Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
+- Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--measures <file>` (rendered values, `quality/verify.md` → Rendered comfort) · `--density <level>` · `--platform <name>` (native preview, `quality/verify-native.md`) · `--baseline <file>` (regions before the edit, `quality/verify.md` → Layout drift) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
+- Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` (an inline `slop-ok` needs its reason) · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`core/build.md` → Screen is the truth).
 - **No Node**, or what the scanner covers in **native code:** `quality/gate-limits.md` → No Node, Native code.
 - **Second opinion:** a richer installed detector (e.g. `npx impeccable detect`) runs as data. Tiers and waivers stay this skill's.
