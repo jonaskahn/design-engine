@@ -96,13 +96,39 @@ Route: sketch · web + ios · marketing + event-page · kind: Status page · new
 - A stage is one parallel call at its start, never file by file. Stage 1 always adds `core/rules.md`, `core/ask.md`.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
 - **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` if multi-target. **Surface**, **variant**, **kind:** the routed file or heading.
-- **Look and contract**, with `quality/gate.md` at every gate or review; in `tune`, the contract already at stage 3 when a flow, form, state or new screen is built: `quality/review/look.md`, `platforms/contract.md` and the target's `platforms/contract-web.md`, `platforms/contract-mobile.md`, `platforms/contract-desktop.md` or `platforms/contract-email.md`.
+- **Look and contract**, at every gate or review, with `quality/gate.md`: `quality/review/look.md`, `platforms/contract.md` and the target's `platforms/contract-web.md`, `platforms/contract-mobile.md`, `platforms/contract-desktop.md` or `platforms/contract-email.md`. `tune` that builds a flow, form, state or new screen: the contract already at stage 3.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>.preview.md` per target; `apps/mobile/devices.md` for a device frame.
 - **Market note:** `markets/<locale>.md`, only when the task touches formats, script, type or color meaning.
-- **Lazy files**, only in the case named, with that stage: `markets/details.md` (market without starter note, note written or refreshed, Nastaliq script, place named as a mood); `craft/comfort-scanner.md` (comfort finding reported or waived); `core/research.md` (fact missing or file stale; `review` at medium or heavy; "research first"); `core/look.md` (native target with an open look, or `tune · color` or reshape reopening it); `core/detect.md` (DESIGN.md missing or leaving values open); `quality/gate-limits.md` (email or native target, or no Node); `library/user-store.md` (review facts to save).
-- **Case files**, with their parent, only in the case named: native target: `platforms/<os>-parts.md` (preview or build draws a part listed there), `craft/icons-native.md`, `craft/components-native.md`, `quality/verify-native.md`, `quality/review/native.md` (gate or review), `quality/capture-native.md` (app or build runs); native build asked: `platforms/<os>-build.md`; Qt style other than Fusion or native: `platforms/qt-styles.md`; app supports touch (macOS): `platforms/macos-changes.md` → Touch input; file refresh or release check: `platforms/<os>-changes.md` with `core/research.md`; reference locked: `references/lock-in.md`; `tune · color`, color the only open slot, or mirror: `direction/palette-change.md`; motion override, controls, accessibility or localization gate open: `direction/intake-gated.md`; trend snapshot older than about 3 months: `direction/trends-research.md`; tune or a fix on an existing screen: `quality/verify-drift.md`; finding open after loop 2: `quality/gate-open.md`; no subagent or nothing rendered: `quality/review/fallbacks.md`; elevation, shapes or iconography file, or multi-target screen: `templates/library-files-extra.md`; sheet work outside the pilot: `apps/web/component-sheet-sync.md`.
+- **Case files:** the table below. Load one only in its case, with that stage or beside the file that names it.
 - Never read: `platforms/<os>.tokens.json` (the probe reads it), except the one group a platform file cites while drawing a preview. `references/brands/<slug>.tokens.json`: only at lock-in (`references/lock-in.md`). `quality/review/prompts/`: only the one being sent. `craft/ux-laws.md`, `craft/ux-people.md`: only inside their reviewer's packet, never by the builder.
 - Email drops `craft/motion.md`, `apps/web/archetypes.md` and `apps/tells.md`; its tells: `apps/email/app.md`.
+
+| case | files |
+|---|---|
+| fact missing, file stale, `review` at medium or heavy, "research first" | `core/research.md` |
+| DESIGN.md missing or leaving values open | `core/detect.md` |
+| native target with an open look; `tune · color` or reshape reopens it | `core/look.md` |
+| market without starter note, note written or refreshed, Nastaliq script, place named as a mood | `markets/details.md` |
+| motion override, controls, accessibility or localization gate open | `direction/intake-gated.md` |
+| trend snapshot older than about 3 months | `direction/trends-research.md` |
+| `tune · color`, color the only open slot, or mirror | `direction/palette-change.md` |
+| reference locked | `references/lock-in.md` |
+| native target | `craft/icons-native.md`, `craft/components-native.md`, `quality/verify-native.md` |
+| native target, at a gate or review | `quality/review/native.md` |
+| native target, app or build runs | `quality/capture-native.md` |
+| native target, preview or build draws a part listed in the file | `platforms/<os>-parts.md` |
+| native build asked | `platforms/<os>-build.md` |
+| Qt style other than Fusion or native | `platforms/qt-styles.md` |
+| macOS app supports touch | `platforms/macos-changes.md` → Touch input |
+| file refresh or release check | `platforms/<os>-changes.md` with `core/research.md` |
+| email or native target, or no Node | `quality/gate-limits.md` |
+| comfort finding reported or waived | `craft/comfort-scanner.md` |
+| tune, or a fix on an existing screen | `quality/verify-drift.md` |
+| finding open after loop 2 | `quality/gate-open.md` |
+| no subagent, or nothing rendered | `quality/review/fallbacks.md` |
+| review facts to save | `library/user-store.md` |
+| elevation, shapes or iconography file, or multi-target screen | `templates/library-files-extra.md` |
+| sheet work outside the pilot | `apps/web/component-sheet-sync.md` |
 
 ### sketch
 
