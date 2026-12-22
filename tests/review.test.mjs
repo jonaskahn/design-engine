@@ -73,3 +73,15 @@ test('shops, work apps and AI chats carry a Watch for list, and a review loads i
   assert.match(review, /surface \(Required states and Watch for only\)/);
   assert.match(review, /craft\/forms\.md/);
 });
+
+test('every app type has a contract file, named in the index and in the load batches', () => {
+  const skill = join(root, 'skills/design-engine');
+  const index = readFileSync(join(skill, 'platforms/contract.md'), 'utf8');
+  const router = readFileSync(join(skill, 'SKILL.md'), 'utf8');
+  for (const type of ['web', 'mobile', 'desktop', 'email']) {
+    const path = `platforms/contract-${type}.md`;
+    assert.ok(existsSync(join(skill, path)), `${path} missing`);
+    assert.ok(index.includes(path), `${path} not in the index`);
+    assert.ok(router.includes(path), `${path} never loaded`);
+  }
+});

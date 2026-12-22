@@ -9,7 +9,7 @@ An email (`apps/email/app.md`) runs the same gate with these limits:
 - **Scan** the HTML as sent. Floor and Hard 0.
 - **Probe**, own spec (`templates/probe-spec.md`): devices 600 px and 360 px with `touch: true`; themes light and dark; states `default` and `images off` (`{ attr: ['img', 'src', null] }`, so alt text shows). All other states in `noStates`: no pressed, menu or sheet state exists. Dark run shows only the email's own dark styles, never a client's forced inversion.
 - **Look** (`quality/gate.md` → Look): tests 1–8 and 11–15. Trunk (9) does not apply; clickability (10) covers links and buttons only.
-- **Review:** page reviewers by `quality/review/page.md` → When; component review in context tier only (no sheet).
+- **Review:** page reviewers by `quality/review/page.md` → When, the platform contract with `platforms/contract-email.md`; component review in context tier only (no sheet).
 - **Clients:** the probe renders in one browser, not Gmail, Apple Mail or Outlook. Client renders, forced dark inversion, plain-text part and clip size: `apps/email/app.md` → Verification tools. Not run: list under **Not checked on screen** (`quality/verify.md` → Report).
 
 ## No Node

@@ -36,7 +36,7 @@ Never invent sender claims, offers or transactional details.
 
 ## Required states
 
-Images blocked (fallback text, alt) · forced dark inversion · narrow mobile viewport · plain-text version · preheader truncation.
+Images blocked (fallback text, alt) · forced dark inversion · narrow mobile viewport · plain-text version · preheader truncation. Duties: `platforms/contract-email.md`.
 
 ## Tells
 

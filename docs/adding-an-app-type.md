@@ -8,6 +8,7 @@ Maintainer contract for a new app type. A type ships only when every file below 
 |---|---|
 | `apps/<type>/app.md` | scope and guards (what is *not* this type), Required context, Decisions (option catalogs), Required states, Emphasis |
 | `apps/tells.md` | a `## <Type>` section: tells added to the generic catalog for this type |
+| `platforms/contract-<type>.md` | the duties every app of this type keeps, whatever its look; listed in `platforms/contract.md` |
 | `apps/<type>/kinds.md` (optional) | product kinds as open points: one heading each with Ask, Look up, Watch for, Borrow. Never a layout (`SKILL.md` → Kind) |
 | `platforms/<os>.md` per platform | the OS profile and default look: Verified as of + sources · Default and when to deviate · Recent changes · Structure · Accessibility settings · Motion (inherit list, relationship → API table, tuning tokens, reduce-motion switch, test) · Icons (set, sizes, selected state, mirroring, license) · Implementation by framework · Verification tools · UX conventions (wayfinding, signifiers, dialog buttons, destructive, undo, settings apply model, shortcuts, feedback) · Control metrics (the one home of its numbers, mirrored in the tokens file) · Tells |
 | `platforms/<os>.tokens.json` per platform | the Control metrics numbers, for the probe |

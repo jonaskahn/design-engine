@@ -28,7 +28,7 @@ Deviate when the target browser matrix forbids a feature. Name the fallback.
 
 ## Accessibility bar
 
-WCAG 2.2 AA, component-relevant: 2.5.8 target size (`craft/ux-rules.md` → Floor, UX-F1) · 2.4.11 focus not obscured (sticky headers, cookie banners, FABs) · 2.5.7 single-pointer alternative to every drag · 3.3.7 redundant entry · 3.3.8 accessible authentication (paste and password managers allowed, no cognitive tests) · 3.2.6 consistent help · 1.4.3 text contrast 4.5:1 / 3:1 large · 1.4.11 non-text contrast 3:1 · 1.4.10 reflow at 320 CSS px · 2.4.7 focus visible.
+WCAG 2.2 AA. Contrast, names, focus and target size: `core/rules.md` → Floors. The rest, as duties to test: `platforms/contract-web.md`.
 
 European Accessibility Act applies since 2025-06-28 to covered products and services (e-commerce, banking, e-books, transport ticketing, communications), assessed against EN 301 549 (WCAG AA). Never ship APCA-only contrast checks as compliance.
 

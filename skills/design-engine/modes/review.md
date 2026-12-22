@@ -35,7 +35,7 @@ Light, medium or heavy: what each runs is in `quality/review/context.md` → Lev
 
 `quality/gate.md` without the fix loop: scan any code; when screens render, probe them (states, themes) and capture them with blurred and grayscale copies; visual tests; page review (anti-slop and UX lens always, context alignment with a library or locked design; the UX lens's companions and the cross-check by level, `quality/review/page.md` → When); component review. Fill the context packet first (`quality/review/context.md`), with the level below.
 
-Native target: gather the highest evidence level the environment allows and name it (`quality/review/native.md` → Evidence levels). The platform contract reviewer joins the page review (`quality/review/page.md` → When).
+Native target: gather the highest evidence level the environment allows and name it (`quality/review/native.md` → Evidence levels).
 
 Nothing renders: review the code only, reported as **Not checked on screen** (`core/build.md` → Screen is the truth). The scan's cascade findings still count: they come from source.
 
@@ -44,7 +44,7 @@ Nothing renders: review the code only, reported as **Not checked on screen** (`c
 1. The gate's score line. The level comes first in words: "Medium review". Light adds what it did not check: the companions, the cross-check and component review.
 2. Who it was judged for: one line from the packet's User and Use lines, with what is assumed.
 3. Findings, P0 to P3; native targets grouped Contract · Own system · Idiom (`quality/review/native.md` → Report). Each: rule ID, element, evidence (file:line or capture region), smallest fix. P2 and P3 capped per agent (`quality/gate.md` → Severity). Base-layer findings (reset, global rule or inline `style` beating a component) lead among equals and name the winning rule: one fix there clears many symptoms.
-4. Assumed context: every `[assumed]` packet line, the look reading included, so the user can correct it; then, at heavy, the research check's three research steps. Native target below E3: the contract rows not measured.
+4. Assumed context: every `[assumed]` packet line, the look reading included, so the user can correct it; then, at heavy, the research check's three research steps. The contract rows not measured, by name.
 5. Readiness table, native targets with an official checklist only (`quality/review/native.md` → Report).
 6. What works and should stay: at most three lines.
 7. The three changes that matter most; one **Recommended** first move.
