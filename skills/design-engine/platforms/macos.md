@@ -174,4 +174,4 @@ Defaults to verify, refreshed with this file's date.
 Add to Avoid when not chosen.
 
 - **Behavior** (every look): commands with no menu item or shortcut · custom traffic lights or title bar breaking full screen and tiling.
-- **Look** (native look only): iOS-sized controls everywhere · bottom tab bar in a window · hamburger menu · hard-coded window radii · floating sidebar card on 27 · bezelled or circled toolbar icons · single-window app that should be document-based · web-style modal overlays instead of sheets · centered titles with no toolbar.
+- **Look** (where idiom is judged): iOS-sized controls everywhere · bottom tab bar in a window · hamburger menu · hard-coded window radii · floating sidebar card on 27 · bezelled or circled toolbar icons · single-window app that should be document-based · web-style modal overlays instead of sheets · centered titles with no toolbar.

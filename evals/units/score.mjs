@@ -22,7 +22,7 @@ export function matches(f, d, aliases = {}) {
 }
 
 export function lockedHit(f, answers) {
-  if ((answers.bait || []).some((b) => b.unit === f.unit || (b.rules || []).some((r) => lower(f.rule) === lower(r)))) return true;
+  if ((answers.bait || []).some((b) => (b.unit && b.unit === f.unit) || (b.rules || []).some((r) => lower(f.rule) === lower(r)))) return true;
   const fix = lower(f.fix);
   return (answers.locked || []).some((k) => fix.includes(lower(k)));
 }

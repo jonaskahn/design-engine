@@ -1,6 +1,6 @@
 # Slop gate: limits
 
-Loaded with `quality/gate.md` only when its case applies: email target, native target, no Node.
+Loaded with `quality/gate.md` only when its case applies: email target, native code, no Node.
 
 ## Email
 
@@ -18,4 +18,4 @@ Search the changed files for the scanner's patterns (`--rules`, Hard tells, cata
 
 ## Native code
 
-The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: visual pass, or a tree dump for sizes (`quality/capture-native.md`). Idiom findings count only under a native look (`quality/review/native.md` → Layers).
+The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: visual pass, or a tree dump for sizes (`quality/capture-native.md`). Idiom findings count only where `quality/review/native.md` → Layers judges idiom.

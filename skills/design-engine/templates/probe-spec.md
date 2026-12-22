@@ -51,7 +51,10 @@ export const spec = {
 };
 
 export default spec;
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(await runProbe(spec, { base: new URL('.', import.meta.url).pathname }));
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const i = process.argv.indexOf('--out');
+  process.exit(await runProbe(spec, { base: new URL('.', import.meta.url).pathname, out: i > 0 ? process.argv[i + 1] : undefined }));
+}
 ```
 
 Actions: `click`, `hover`, `press` (mouse held down: pressed state), `key`, `fill: [sel, text]`, `attr: [sel, name, value]` (`null` removes it), `class: [sel, name]`, `url`, `wait` (ms, alone or with another).

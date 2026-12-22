@@ -63,7 +63,7 @@ Who judges at each level: `quality/review/page.md` → When. What it changes:
 
 | level | changes |
 |---|---|
-| light | P0 and P1 in full, then the three biggest problems left |
+| light | P0 and P1 in full, then at most three P2 or P3 in the whole report |
 | medium | every pass cites evidence; P2 and P3 cap rises to 8 per page reviewer |
 | heavy | medium, the risk rules on every screen, and web research before judging (`core/research.md` → Heavy research) |
 

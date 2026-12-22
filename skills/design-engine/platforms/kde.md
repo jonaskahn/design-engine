@@ -191,4 +191,4 @@ Defaults to verify, refreshed with this file's date.
 Add to Avoid when not chosen.
 
 - **Behavior** (every look): raw `Text{}` ignoring the system font.
-- **Look** (native look only): hard-coded colors or pixel spacing instead of Theme and Units · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.
+- **Look** (where idiom is judged): hard-coded colors or pixel spacing instead of Theme and Units · GNOME-style header bar with no menu on a QtWidgets app · ignoring the user's color scheme · oversized radii · bundled fonts replacing the system font.

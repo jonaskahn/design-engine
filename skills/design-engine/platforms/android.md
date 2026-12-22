@@ -14,10 +14,10 @@ Contents: When this is the default · Default · What changed vs baseline M3 · 
 
 ## Default
 
-`MaterialExpressiveTheme` with dynamic color, the expressive motion scheme and stock components. Brand enters through a seed color (dynamic color on, brand fallback when unavailable), type choice, shape emphasis and content.
+`MaterialExpressiveTheme` with dynamic color, a motion scheme per screen (Motion) and stock components. Brand enters through a seed color (dynamic color on, brand fallback when unavailable), type choice, shape emphasis and content.
 
 Deviate:
-- Dense productivity or data screens: `MotionScheme.standard()` and baseline (non-emphasized) type. Expressive overshoot hurts scanning.
+- Dense productivity or data screens: baseline (non-emphasized) type, with `MotionScheme.standard()` as on every operating or reading screen. Expressive overshoot hurts scanning.
 - A brand that must not shift with wallpaper: disable dynamic color, generate a fixed scheme from the brand seed. Cost: the app stops matching the user's system palette.
 
 ## What changed vs baseline M3
@@ -256,4 +256,4 @@ Defaults to verify, refreshed with this file's date.
 Add to Avoid when not chosen.
 
 - **Behavior** (every look): ignored insets, no edge-to-edge · layouts fixed to Roboto glyph metrics · labels clipped or spilling out of buttons and chips.
-- **Look** (native look only): iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from remembered numbers · button icons that don't match the button size's token (rule 8) · the 80 dp baseline navigation bar drawn as the Expressive default.
+- **Look** (where idiom is judged): iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from remembered numbers · button icons that don't match the button size's token (rule 8) · the 80 dp baseline navigation bar drawn as the Expressive default.

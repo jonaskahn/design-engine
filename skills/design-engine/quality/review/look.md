@@ -6,7 +6,7 @@ Read an app's own style before judging it, on every app type. An own style is a 
 
 Read the look before any style finding is ranked. First match wins:
 
-1. **DESIGN.md:** the design itself, `settings.look`, `look-scope`, ledger lines naming departures. Decisive. Tag: `look-source`, else `[user]`.
+1. **DESIGN.md:** the design itself, `settings.look`, `look-scope`, ledger lines naming departures. Decisive. Tag: `look-source`, else `[user]`; `suggested` ranks like `[assumed]`, below.
 2. **Code signals:** the tables below. Count signals per reading; the strongest wins.
 3. **Signals disagree,** or only screenshots exist: the strongest reading, tagged `[assumed: <signals>]`. Findings resting on it stay at most P2, *assumed* (`quality/review/context.md` → Sources).
 

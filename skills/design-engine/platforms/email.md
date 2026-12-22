@@ -65,4 +65,4 @@ New Outlook for Windows uses a browser engine; reported preview-pane bugs: one c
 
 ## Tells
 
-Add to Avoid: multi-column layout with no ghost table · CTA drawn as an image · SVG icons · body text under 16px · pure #000 on #fff · copy carried by a background image.
+Add to Avoid: multi-column layout with no ghost table · CTA drawn as an image · SVG icons · full-bleed gradient hero carrying critical copy · body text under 16px · pure #000 on #fff · critical copy in an image or a background image.

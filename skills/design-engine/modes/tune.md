@@ -27,7 +27,7 @@ Scoped tunes:
 
 1. Start from the library (`library/library.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches a page template first, then its parts against the Components index.
 2. Run `core/ask.md` → Detect for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
-3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: the backfill records the market that product signals show, as `detected`, with no question.
+3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: the backfill records the market that product signals show, as `detected`, with no question unless the part is bound to a market (`core/ask.md` → Turns).
 
 The codebase breaks its own system (three button radii, raw hex beside tokens)? Never fix the rest silently.
 
@@ -40,7 +40,7 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 
 Fix a wrong-looking part (no side padding, a lost background, a misplaced button) where the wrong value comes from, never with one more rule on top.
 
-1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope: one line saying so. Parts outside the boundary move with it: that spreads, so ask once (Scope), fixing the reset **Recommended**.
+1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope. Nothing outside the boundary changes on screen: fix it, one line saying so. Something does: ask once first (Scope), fixing the reset **Recommended**.
 2. **Override budget:** `core/build.md` → Screen is the truth. Over it: stop and fix the base layer.
 3. **Check on screen.** Run the probe on the part in every state it has (`quality/verify.md` → Probe). No browser: say **Not checked on screen**, never "fixed".
 

@@ -31,7 +31,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 
 ## 2. Probe
 
-Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or Hard findings count like scan ones. Both tools report the same defect: the probe's tier counts, the scanner's ◐ is dropped.
+Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or Hard findings count like scan ones. When both tools judge the same defect on the same part, the probe counts, because it reads the rendered screen. The scanner's ◐ is dropped; its Floor or Hard is recorded as a false positive (`slop-ok: <id> — <what the probe measured>`).
 
 ## 3. Look
 
@@ -41,7 +41,7 @@ Capture: web, first viewport at every device-set width (`apps/web/responsive.md`
 
 Tests run on images, not code; reviewers cite them by number.
 
-1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass under a native look (`quality/review/native.md` → Layers).
+1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass where `quality/review/native.md` → Layers judges idiom.
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
 3. **Five-second:** first viewport only. What is it, for whom, what is remembered? The third answer should be the signature. "A gradient", "clean", "modern" fail.
 4. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
@@ -102,4 +102,4 @@ Anything still open after loop 2: `quality/gate-open.md`.
 
 ## 6. Record
 
-Score line and findings go to the pilot response (`library/library.md` → Pilot), the screen's `## Verification` (`templates/library-files.md` → screens/<name>.md) and Build Notes (`library/handoff.md` → 4. Build Notes).
+Score line and findings go to the pilot response (`library/pilot.md`), the screen's `## Verification` (`templates/library-files.md` → screens/<name>.md) and Build Notes (`library/handoff.md` → 4. Build Notes).

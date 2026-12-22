@@ -27,7 +27,7 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default `apps/web/responsive.md` → Device set | previews, `measure.mjs --viewports`, verify |
   | `container` | content max width, e.g. `1200px`; or `fluid` | `layout.md`, alignment review |
   | `look` | `native` · `reference: <name or link>` · `custom` · `mixed`, set by the look question (`core/look.md` → Look question) | routing (`platforms/<platform>.md`), direction, review layers (`quality/review/native.md` → Layers) |
-  | `look-source` | `user` · `detected`: where the look came from | review (tag of the look reading) |
+  | `look-source` | `user` · `detected` · `suggested` (unattended): where the look came from | review (tag of the look reading; findings resting on a `suggested` one stay P2) |
   | `look-scope` | `mixed` only: custom layers, e.g. `[content, controls]`; the rest stay native. Layers: `content`, `controls`, `navigation`, `chrome`, `motion` | review layers, scanner (idiom rules) |
   | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
@@ -55,7 +55,7 @@ settings:
   library: docs/designs/
   targets: [web]
   look: native        # native targets only; leave out on a web-only product (core/look.md)
-  market: global · user
+  market: <locale or global> · <user | detected | suggested>
   density: regular
   icon-set: <set, style, license — reason>
   icons: balanced

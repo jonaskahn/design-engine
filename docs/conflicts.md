@@ -38,11 +38,17 @@ C1 to C24 were settled in 3.2.0, the rest in the next release. Each row: what di
 | C32 | a bare `slop-ok` hid a Hard rule | a Hard rule needs its reason in the comment | `quality/gate.md` → Scan |
 | C33 | scroll-tied rotation and parallax: banned in one file, offered in another | banned; a chart or pinned media may follow the scroll | `craft/motion.md` → Eye comfort |
 | C34 | default web and email look, or a direction pick | the pick wins; the default look applies only when none runs | `core/look.md` → Look question |
-| C35 | email column: fixed 600 px or fluid | fluid up to 600 px, fixed table for classic Outlook | `platforms/email.md` → Layout |
+| C35 | email column and button: fixed 600 px or fluid, table button or styled link | fluid up to 600 px with a fixed table for classic Outlook; a link styled as a button | `platforms/email.md` → Layout |
 | C36 | `tune · color` could reopen the look | only `reshape`, or the user naming the look, reopens it | `core/look.md` |
 | C37 | Market line in every run, or only when unsettled | new design and unsettled reshape; in `tune` only for a market-bound part | `core/ask.md` → Turns |
 | C38 | `planned`: no file yet, or an old screen after a reshape | both; a screen already in code keeps its content and flow | `library/library.md` → Status values, `modes/tune.md` → New screen |
 | C39 | primary button filled with `accent`, three sets of role names | `primary` with `on-primary`; one role list | `direction/palette.md` → Build |
 | C40 | a review that "writes nothing" left probe files in the project | spec and output go in a temp folder | `quality/verify.md` → Probe |
+| C41 | OS files tagged as duties some rules that no contract row holds (GNOME easing, KDE shortcut form and line length, the Windows focus ring's drawing) | only the duty is tagged; the rest is idiom | `platforms/contract.md`, each OS file → Default rules |
+| C42 | control metrics as floors under a custom look | no: contract floors stay, metrics belong to the native look | `platforms/contract.md` → Rule |
+| C43 | taste in memory shifted the creative range, though the store only recommends | one step at most, never to Bold on its own, said in the Range line | `direction/creativity.md` → Start from the surface |
+| C44 | AI chat: confirm every outside action, or offer undo | as UX-H7: confirm what cannot be undone, undo for the rest | `craft/ux-rules.md` → UX-H7 |
+| C45 | skipped pilot: write the library or not | the handoff only; files when the user asks | `modes/sketch.md` → Design-only |
+| C46 | a reshape's pilot over a confirmed DESIGN.md | the confirmed file stays; brief and bundle wait in `previews/direction.md` | `modes/reshape.md` → Pilot and library |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

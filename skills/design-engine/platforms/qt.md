@@ -187,4 +187,4 @@ GammaRay, Accerciser and Orca on Linux (AT-SPI Collection enables Orca browse mo
 Add to Avoid when not chosen.
 
 - **Behavior** (every look): a custom title bar that hides native caption buttons or traffic lights · hard-coded pixel fonts on Widgets.
-- **Look** (native look only): one Qt style on every OS · Material with the default Pink accent · a Mica or Acrylic preview of a FluentWinUI3 window that adds no backdrop · Switch or TabBar on the Quick macOS style (Fusion fallback) · Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS screen · hand-ordered dialog buttons · Qt's style PNGs pasted into previews · a Fluent NavigationView imitation presented as native.
+- **Look** (where idiom is judged): one Qt style on every OS · Material with the default Pink accent · a Mica or Acrylic preview of a FluentWinUI3 window that adds no backdrop · Switch or TabBar on the Quick macOS style (Fusion fallback) · Material 3 Expressive or Liquid Glass parts on a Qt Material or iOS screen · hand-ordered dialog buttons · Qt's style PNGs pasted into previews · a Fluent NavigationView imitation presented as native.

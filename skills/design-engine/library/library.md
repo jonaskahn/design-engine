@@ -47,15 +47,11 @@ Read only what the task touches.
 - A screen built from library components inherits their motion rows. Its Motion Map adds only its own moments.
 - **Ledger is locked.** Signature, rejected defaults and Conventions bind every new screen and component. A new exception needs a reason and a source, never a quiet tell. Any subagent or later session that builds a part gets the ledger (with Conventions) and Avoid list in its instructions.
 
-## Pilot
-
-Show a new design, or a reshape of the visual system, as real screens. Write DESIGN.md and the library only after the user confirms. When, form, screens, response, writes allowed before that: `library/pilot.md`.
-
 ## Write
 
 | moment | write |
 |---|---|
-| pilot built | DESIGN.md `status: draft` only: ledger holds the brief, Overview names the picked bundle. Two bundles: draft names both, no tokens; each pilot's files hold its values |
+| pilot built (`library/pilot.md`) | DESIGN.md `status: draft` only, never over a confirmed one (`modes/reshape.md` → Pilot and library): ledger holds the brief, Overview names the picked bundle. Two bundles: draft names both, no tokens; each pilot's files hold its values |
 | pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`); every foundation with content; a file per pilot component and screen; other screens of the experience as `planned` index rows (no file); web: component sheet `previews/components.html` |
 | first write into a code-only design (backfill) | DESIGN.md from the locked inventory with `file:line` sources; foundations; only components and screens this run touches. Rest of the code: `code only` index rows, no file |
 | build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows; sheet sections of each component touched, whole sheet when tokens or settings changed |

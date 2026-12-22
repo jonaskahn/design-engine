@@ -14,7 +14,7 @@ Load only inside the Laws of UX reviewer's packet (`quality/review/prompts/page-
 |---|---|---|---|
 | Jakob's law | users expect this screen to work like the ones they already use | standard task drawn a standard way for this platform and product | UX-H12 |
 | Mental model | users act on what they believe the system does | labels, states and outcomes match the user's words for the task, not the database's | UX-S4 |
-| Fitts's law | small or far targets cost time and slips | primary and frequent actions large and near the hand or pointer; destructive ones away from them | UX-F1 |
+| Fitts's law | small or far targets cost time and slips | primary and frequent actions large and near the hand or pointer; destructive ones away from them | size: UX-F1; distance: none |
 | Hick's law | more unfamiliar choices slow a decision | unfamiliar choices on the primary path grouped, defaulted or staged; known navigation exempt | UX-H2, UX-S8 |
 | Choice overload | too many equal options stall or lower confidence | comparisons show differences, not just options; a recommended or default choice where one fits | UX-H2 |
 | Miller's law | people hold a few chunks in working memory | nothing the user must remember across steps; codes and numbers chunked (card, IBAN, OTP) | none |

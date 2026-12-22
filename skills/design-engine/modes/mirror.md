@@ -37,7 +37,7 @@ Present before building:
 - **Layout**: grid, max width, breakpoints, section rhythm;
 - **Components** seen, with their states;
 - **Distinctive moves** (2–4), and which are protected trade dress;
-- **UX overlap**: floor and Hard UX rules the source breaks. Floors are always dropped. A Hard rule's breach is dropped unless the user explicitly keeps it;
+- **UX overlap**: floor and Hard UX rules the source breaks. A broken floor is always fixed, never carried over. A broken Hard rule is fixed unless the user explicitly keeps it;
 - **Slop overlap**: the source's own tells, from the gate run as a report (`quality/gate.md`). When the system becomes the user's direction, Hard tells are dropped unless the user explicitly keeps them. Each soft tell kept becomes a deliberate exception with `source: reference`;
 - **Confidence**: extracted vs estimated, per group;
 - **Substitutions**: open fonts for proprietary ones, placeholders for logos, copy and imagery.

@@ -231,4 +231,4 @@ Defaults to verify, refreshed with this file's date.
 Add to Avoid when not chosen.
 
 - **Behavior** (every look): custom title bar breaking Snap Layouts or caption buttons · bundling Segoe fonts (license violation) · ignoring high contrast.
-- **Look** (native look only): macOS traffic lights or centered window titles · Acrylic on everything · 16–24 px radii · one 2 px radius for every small part (source uses 3, 2 and 1.5) · Inter or Roboto instead of Segoe UI Variable · hamburger-only nav on wide windows · raw hex instead of theme resources.
+- **Look** (where idiom is judged): macOS traffic lights or centered window titles · Acrylic on everything · 16–24 px radii · one 2 px radius for every small part (source uses 3, 2 and 1.5) · Inter or Roboto instead of Segoe UI Variable · hamburger-only nav on wide windows · raw hex instead of theme resources.

@@ -97,6 +97,21 @@ test('scanner: a Hard rule needs a reason in its inline waiver', (t) => {
   const hard = (comment) => { writeFileSync(page, `.q { border-left: 4px solid red; } /* ${comment} */\n`); return JSON.parse(node(join(scripts, 'slop-scan.mjs'), [page, '--json']).stdout).hard; };
   assert.equal(hard('slop-ok: one-sided'), 1);
   assert.equal(hard('slop-ok: one-sided — quoted reply, as in mail'), 0);
+  // the end of an HTML comment is not a reason
+  const html = join(dir, 'a.html');
+  const count = (note) => { writeFileSync(html, `<style>\n<!-- slop-ok: one-sided${note} -->\n.q { border-left: 4px solid red; }\n</style>\n`); return JSON.parse(node(join(scripts, 'slop-scan.mjs'), [html, '--json']).stdout).hard; };
+  assert.equal(count(''), 1);
+  assert.equal(count(' -- quoted reply'), 0);
+});
+
+test('scanner: source rules follow the platform of the preview', (t) => {
+  const page = join(temporary(t), 'a.css');
+  writeFileSync(page, '.icon-btn { width: 20px; height: 20px; }\nbutton { padding: 5px 11px !important; }\n.btn { padding: 8px 24px; background: #ddd; font-size: 11px; }\n.prose { max-width: 84ch; }\n');
+  const ids = (platform) => JSON.parse(node(join(scripts, 'slop-scan.mjs'), [page, '--platform', platform, '--json']).stdout).findings.map((f) => f.id);
+  for (const id of ['small-target', 'cascade-floor', 'small-text', 'measure']) assert.ok(ids('web').includes(id), `web: ${id}`);
+  assert.ok(!ids('macos').includes('small-target'));
+  assert.ok(!ids('windows').some((id) => ['cascade-floor', 'tight-padding', 'small-text', 'tight-leading'].includes(id)));
+  assert.ok(!ids('kde').includes('measure'));
 });
 
 test('scanner: line length and comfort follow the platform of the preview', (t) => {

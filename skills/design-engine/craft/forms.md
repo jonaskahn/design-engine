@@ -51,4 +51,4 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 
 ## Checks
 
-Text field and Select rows in `craft/components.md` cover each field. On screen, the UX lens's failure walk submits once empty, once with one invalid field, once valid, then goes back mid-flow.
+Text field and Select rows in `craft/components.md` cover each field. On screen, the failure walk (`quality/verify.md`) submits once empty, once with one invalid field, once valid, then goes back mid-flow.

@@ -22,7 +22,7 @@ INPUTS
 TASK:
 0. Risk or heavy only: argue against first, as {level} says.
 1. Five-second: what is this, for whom, the one thing to do here?
-2. Trunk test, non-home screen (UX-H1).
+2. Trunk test, non-home screen, not an email (UX-H1).
 3. Clickability map (UX-H3).
 4. Primary path: rate each top-task step self-evident, needs a moment, or needs explanation (UX-H2); note steps that aren't mindless choices. Daily use: also note each step repeated at every visit, and each frequent action with no faster path (UX-S11).
 5. Gulf check per action: can the user tell what it does and that it worked? (UX-H6, UX-S10)

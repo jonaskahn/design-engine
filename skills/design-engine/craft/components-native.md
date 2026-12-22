@@ -27,7 +27,7 @@ Under a custom look, a custom part replaces the native one but keeps its duties:
 | `accordion` | `DisclosureGroup` | — | `Expander` | `GtkExpander`/`AdwExpanderRow` | — |
 | `popover` | `.popover` | `Popup` | `Flyout` | `GtkPopover` | `Popup` |
 | `breadcrumb` | — | — | `BreadcrumbBar` | — | `pageStack` breadcrumbs |
-| `card` | — | — | — | `.card` style class | `Kirigami.Card` |
+| `card` | — | `Card`/`ElevatedCard`/`OutlinedCard` | — | `.card` style class | `Kirigami.Card` |
 | `range` | `Slider` | `Slider` | `Slider` | `GtkScale` | `Slider` |
 | `file-upload` | `.fileImporter` | platform picker | `FileOpenPicker` | `GtkFileDialog` | `FileDialog` |
 | `alert` | — | — | `InfoBar` | `AdwBanner` | `Kirigami.InlineMessage` |

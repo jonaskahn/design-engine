@@ -63,7 +63,7 @@ Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tel
 - **User store:** nothing saved at the pick; saved at pilot confirmation.
 - **Two picked:** nothing locks; both go to the pilot, whose pick locks one, or a mix.
 
-Locked slots are never re-picked on their own (`core/ask.md` → Lock); the user changes one at the pilot (`library/library.md` → Pilot) or later through `tune`. Unattended (`core/rules.md` → Unattended): deliver cards, sample pages and same-turn questions, then stop.
+Locked slots are never re-picked on their own (`core/ask.md` → Lock); the user changes one at the pilot (`library/pilot.md`) or later through `tune`. Unattended (`core/rules.md` → Unattended): deliver cards, sample pages and same-turn questions, then stop.
 
 ## Returning here
 

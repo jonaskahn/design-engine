@@ -75,7 +75,7 @@ Defaults; surface file or product's own pattern wins.
 ## Previews
 
 - Web pilot or preview: one sheet with phone, tablet, desktop small, desktop large, each in a frame that wide (`<iframe>` per width, or the screen resizing in a container). Desktop medium and reflow floor: checked, not shown, unless they look different.
-- Default for every web pilot (`library/library.md` → Pilot); one width only on request. Label frames with device-set name and width.
+- Default for every web pilot (`library/pilot.md`); one width only on request. Label frames with device-set name and width.
 
 ## Checks
 

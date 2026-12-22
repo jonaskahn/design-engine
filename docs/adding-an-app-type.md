@@ -15,7 +15,7 @@ Maintainer contract for a new app type. A type ships only when every file below 
 | `platforms/<os>.tokens.json` per platform | the Control metrics numbers, for the probe |
 | `platforms/<os>.preview.md` per platform (when previews draw a frame) | preview metrics and the device or window frame, loaded only for previews |
 
-A type with one platform may fold its tells into `apps/<type>/app.md` under `## Tells` (as `apps/email/app.md` does). The load batches then skip `apps/tells.md` for it.
+A type with one platform may fold its tells into `apps/<type>/app.md` or its platform file under `## Tells` (as `platforms/email.md` does). The load batches then skip `apps/tells.md` for it.
 
 ## Wiring
 

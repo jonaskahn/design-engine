@@ -27,7 +27,7 @@ states and how to reach each one, the roles of the app's own parts, the exceptio
 items that share a bottom line.
 
 ```
-node .design-engine/probes/<screen>.probe.mjs                       # renders and checks
+node .design-engine/probes/<screen>.probe.mjs                       # renders and checks; --out <dir> writes elsewhere
 node <skill>/scripts/probe/run.mjs .design-engine/probes/<screen>.probe.mjs --density compact
 node <skill>/scripts/probe/run.mjs --records records.json        # check records a native runner wrote
 ```

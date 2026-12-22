@@ -32,7 +32,7 @@ Signals suggest a market, never decide one (`markets/index.md → Choose`). Each
 |---|---|---|
 | DESIGN.md with `status: confirmed <date>` | confirmed library | locked; no direction pick or pilot unless reshape reopens slots |
 | design in code, no DESIGN.md; or a DESIGN.md with no `status` | code-only design | lock it; backfill when the run writes files (`library/library.md → Write`) |
-| `status: draft`, or previews without DESIGN.md | pilot pending | resume at the pilot with the recorded direction |
+| `status: draft`, previews without DESIGN.md, or `previews/direction.md` | pilot pending | resume at the pilot with the recorded direction |
 | nothing | new design | full `sketch` with a pilot |
 
 ## Lock
@@ -87,7 +87,7 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 
 - Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
 - **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`core/look.md`), a kind's Ask lines, the web archetype shortlist (structure open).
-- Every decision line counts toward the four, Market and kind Ask lines included. The Market line (`markets/index.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`. Over four: scope first, then the most consequential; the rest is overflow. Kind Ask lines overflow before scope, target, surface and look lines.
+- Every decision line counts toward the four, Market and kind Ask lines included. The Market line (`markets/index.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`, or one still `detected` or `suggested`. Over four: scope first, then the most consequential; the rest is overflow. Kind Ask lines overflow before scope, target, surface and look lines.
 - **Overflow** intent rides extra lines in the direction pick (mirror: the report question). No pick (tune), or previews need the answer: one short second turn, overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.

@@ -100,7 +100,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 - same fade-up on every section (`fade-up-everywhere`); bounce easing; count-up stats
 - lift and scale on every card hover; transform on every image hover (*Gemini*)
-- scroll-driven reveals on every section
+- scroll-driven reveals on every section; parallax (`craft/motion.md` → Eye comfort bans it)
 - staggered page-load cascades before the user can act
 - springs with overshoot on everything, opacity, color and large panels included
 - typewriter headings; magnetic buttons; cursor-following glows; forever-rotating gradient border

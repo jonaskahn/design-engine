@@ -1,11 +1,11 @@
 # Research brief: web
 
-Shared rules: `core/research.md` → Heavy research. Three agents, one brief each; `{question}` and `{look_at}` from the table. `{subject}`: general words only, such as "food delivery checkout on Android". Never the project's name, client, code, copy or screenshots.
+Shared rules: `core/research.md` → Heavy research. Three agents, one brief each; `{question}` and `{look_at}` from the table. `{subject}`: general words only, such as "food delivery checkout on Android". Never the project's name, client, code, copy or screenshots, except as `core/research.md` → Heavy research allows.
 
 | agent | question | look at |
 |---|---|---|
 | **Platform** | What do the owner's guides say today for this app type and OS version? | Apple, Google, Microsoft, GNOME, KDE, W3C, the mail clients |
-| **Users** | What is known about these users doing these tasks? | published usability research and official service guides |
+| **Users** | What is known about these users doing these tasks? | published usability research and official service guides; store reviews only when `core/research.md` lets the app be named |
 | **Similar apps** | How do 3 to 5 shipped apps of this kind solve the same tasks? | their public pages, help and guides |
 
 ---

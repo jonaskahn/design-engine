@@ -38,10 +38,6 @@ Never invent sender claims, offers or transactional details.
 
 Images blocked (fallback text, alt) · forced dark inversion · narrow mobile viewport · plain-text version · preheader truncation. Duties: `platforms/contract-email.md`.
 
-## Tells
-
-Beyond the generic catalog: full-bleed gradient hero carrying critical copy · critical text baked into images · CTA working only with images on.
-
 ## Verification tools
 
 Render in Gmail web and app, Apple Mail, classic and new Outlook, via testing service or real inboxes; images-off and dark-mode passes; size under Gmail clip limit; validate plain-text part.

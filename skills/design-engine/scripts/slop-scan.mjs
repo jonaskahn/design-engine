@@ -619,7 +619,9 @@ function markupElements(text, rel) {
 
 // sheets: [{ file, order, selector, body, line, lines }], elements: markupElements(), ctx: { level }
 function cascadeFindings(sheets, elements, ctx) {
-  const lv = COMFORT[ctx.level];
+  // a native preview keeps its platform's own padding: only a value near zero is broken there (craft/comfort.md → Levels)
+  const native = ctx.platform !== 'web';
+  const pads = native ? { chip: [CONSIST.px, CONSIST.px], control: [CONSIST.px, CONSIST.px] } : COMFORT[ctx.level].pad;
   const haveMarkup = elements.length > 0;
   const rules = [];
   for (const b of sheets) {
@@ -663,14 +665,14 @@ function cascadeFindings(sheets, elements, ctx) {
           const gv = g.pads[k];
           if (!gv) continue;
           const vertical = k === '0' || k === '2';
-          const floor = lv.pad[kind][vertical ? 0 : 1];
+          const floor = pads[kind][vertical ? 0 : 1];
           if (cv.px < floor || gv.px >= floor) continue;
           if (vertical && c.ds.some((d) => /^(?:height|min-height|block-size)$/.test(d.prop))) continue;
           if (beats(g, gv.important, c, cv.important)) lost.push(`${SIDE_NAME[k]} ${gv.px}px (wants ${cv.px}px)`);
         }
         if (lost.length) {
           const key = `${c.file}:${c.line}:${c.sel}:pad`;
-          if (!seen.has(key)) { seen.add(key); out.push({ tier: 'hard', id: 'cascade-floor', rule: c, match: `${g.sel.slice(0, 24)} (${g.spec.join(',')}) beats ${c.sel.slice(0, 24)} (${c.spec.join(',')}): ${lost.join(', ')} · floor ${lv.pad[kind][0]}px top/bottom, ${lv.pad[kind][1]}px sides at ${ctx.level}`, at: g }); }
+          if (!seen.has(key)) { seen.add(key); out.push({ tier: 'hard', id: 'cascade-floor', rule: c, match: `${g.sel.slice(0, 24)} (${g.spec.join(',')}) beats ${c.sel.slice(0, 24)} (${c.spec.join(',')}): ${lost.join(', ')} · floor ${pads[kind][0]}px top/bottom, ${pads[kind][1]}px sides at ${ctx.level}`, at: g }); }
         }
       }
       // any other property the component sets and the global rule takes away
@@ -695,7 +697,7 @@ function cascadeFindings(sheets, elements, ctx) {
     const box = DRAWS_BOX([...mine.flatMap((r) => r.ds), ...e.style]);
     for (const [k, iv] of Object.entries(ePads)) {
       const vertical = k === '0' || k === '2';
-      const floor = lv.pad[kind][vertical ? 0 : 1];
+      const floor = pads[kind][vertical ? 0 : 1];
       const won = mine.find((r) => r.pads[k] && !r.pads[k].important && r.pads[k].px >= floor);
       if (box && won && iv.px < floor) out.push({ tier: 'hard', id: 'cascade-floor', el: e, at: e, match: `inline style on <${e.tag} class="${e.classes.join(' ').slice(0, 20)}"> beats ${won.sel.slice(0, 24)}: ${SIDE_NAME[k]} ${iv.px}px (wants ${won.pads[k].px}px) · floor ${floor}px at ${ctx.level}` });
     }
@@ -972,11 +974,13 @@ const FILE_RULES = [
   {
     id: 'small-target', tier: 'floor', scope: 'web',
     hint: 'A control smaller than the target floor (UX-F1): 24 × 24 CSS px web, 44 pt Apple, 48 dp Android. Grow the hit area with padding or min-size; the visual pass confirms.',
-    test: (lines, ext) => {
+    test: (lines, ext, ctx) => {
       const out = [];
+      const need = Math.min(TARGET.web, TARGET[ctx.platform]); // a macOS preview may go down to its own 20
       lines.forEach((l, i) => {
         const m = l.match(/<(button|a)\b[^>]*\bclass(?:Name)?=["'{`][^"'`}]*?(?<![\w-])((?:size|h)-(?:[1-5]|0\.5|1\.5|2\.5|3\.5|\[(?:1?\d|2[0-3])px\]))(?![\w.-])/);
-        if (m) out.push({ line: i, match: `<${m[1]}> ${m[2]}` });
+        const size = m && (/\[(\d+)px/.exec(m[2]) ? +/\[(\d+)px/.exec(m[2])[1] : 4 * parseFloat(m[2].split('-').pop()));
+        if (m && size < need) out.push({ line: i, match: `<${m[1]}> ${m[2]}` });
       });
       const text = lines.join('\n');
       for (const b of cssBlocks(text, ext)) {
@@ -984,7 +988,7 @@ const FILE_RULES = [
         for (const d of decls(b.body)) {
           if (!/^(?:min-)?(?:height|width|block-size|inline-size)$/.test(d.prop)) continue;
           const v = d.value.match(/^(\d*\.?\d+)(px|rem|em)\b/);
-          if (v && toPx(+v[1], v[2]) < 24) { out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${d.prop}: ${d.value} }` }); break; }
+          if (v && toPx(+v[1], v[2]) < need) { out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { ${d.prop}: ${d.value} }` }); break; }
         }
       }
       return out;
@@ -1170,15 +1174,16 @@ const FILE_RULES = [
   {
     id: 'measure', tier: 'cal', scope: 'web',
     hint: 'Running text too wide or too narrow (UX-S7): keep a measure a reader can follow (the MEASURE range in this script).',
-    test: (lines, ext) => {
+    test: (lines, ext, ctx) => {
       const out = [];
+      const maxCh = MEASURE.maxChBy[ctx.platform] ?? MEASURE.maxCh;
       lines.forEach((l, i) => { const m = l.match(/(?:<p\b|<article\b|\bprose\b)[^>]*\b(max-w-(?:none|4xl|5xl|6xl|7xl|full|screen(?:-\w+)?))\b/); if (m) out.push({ line: i, match: m[1] }); });
       for (const b of cssBlocks(lines.join('\n'), ext)) {
         if (!/(?:^|[\s,])(?:p|article|\.prose|\.content|\.body-text|\.article)(?=$|[\s,:.])/.test(b.selector)) continue;
         for (const d of decls(b.body)) {
           if (d.prop !== 'max-width') continue;
           const ch = d.value.match(/^(\d+)ch/); const px = d.value.match(/^(\d+)px/);
-          if ((ch && (+ch[1] > MEASURE.maxCh || +ch[1] < MEASURE.minCh)) || (px && +px[1] > MEASURE.maxPx)) out.push({ line: b.line, match: `${b.selector.slice(0, 30)} { max-width: ${d.value} }` });
+          if ((ch && (+ch[1] > maxCh || +ch[1] < MEASURE.minCh)) || (px && +px[1] > MEASURE.maxPx)) out.push({ line: b.line, match: `${b.selector.slice(0, 30)} { max-width: ${d.value} }` });
         }
       }
       return out;
@@ -1627,7 +1632,7 @@ const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
 function inlineWaiver(lines, i, id) {
   for (const j of [i, i - 1]) {
     if (j < 0) continue;
-    const m = lines[j].match(/slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)(?:\s*(?:—|–|--|:)\s*([^*\n]*?))?\s*(?:\*\/|-->|\}|$)/);
+    const m = lines[j].match(/slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)(?:\s*(?:—|–|--(?!>)|:)\s*([^*\n]*?))?\s*(?:\*\/|-->|\}|$)/);
     if (m && m[1].split(/\s*,\s*/).some((w) => idMatches(id, w))) return { reason: (m[2] || '').trim() };
   }
   return null;
@@ -1691,7 +1696,9 @@ function main() {
   const level = opt.density || designLevel || 'regular';
   if (!PLATFORMS.includes(opt.platform)) { console.error(`--platform must be one of: ${PLATFORMS.join(', ')}`); return 2; }
   const ctx = { spacing, rtl, level, icons, breakpoints, platform: opt.platform };
-  const inScope = (rule, isWeb) => rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb);
+  // the web comfort numbers don't judge a native preview (craft/comfort.md → Levels)
+  const WEB_COMFORT = new Set(['tight-padding', 'small-text', 'tight-leading']);
+  const inScope = (rule, isWeb) => !(isWeb && opt.platform !== 'web' && WEB_COMFORT.has(rule.id)) && (rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb));
   const files = [];
   for (const p of opt.paths) walk(resolve(p), files);
 
@@ -1737,7 +1744,7 @@ function main() {
     'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (core/build.md → Screen is the truth, Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
     'inline-override': 'An inline style beats the component\'s own rule (core/build.md → Screen is the truth, Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
   };
-  for (const f of cascadeFindings(sheets, elements, { level })) {
+  for (const f of cascadeFindings(sheets, elements, { level, platform: opt.platform })) {
     findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file) || null, idx: f.at.line });
   }
 

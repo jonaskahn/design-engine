@@ -21,7 +21,7 @@ One comfort rule is Hard, not ◐: it is a bug, not taste.
 |---|---|---|
 | `cascade-floor` | source (CSS and markup) | reset or global rule (`button{padding:0}`, `.app button{…}`) or inline `style` that beats a component rule and leaves a box under its padding floor. Fix the reset, not the component (`core/build.md` → Screen is the truth) |
 
-- **Waive** a deliberate value under Deliberate exceptions (`` - `tight-padding`: card — dense log viewer · locked · 2026-12-12 ``) or inline with `slop-ok`.
+- **Waive** a deliberate value under Deliberate exceptions (`` - `tight-padding`: card — dense log viewer · locked · 2026-12-12 ``) or inline with `slop-ok` (a Hard rule: with its reason).
 - **Rendered values** (computed padding, inherited leading, group gaps) need a rendered page: `quality/verify.md` → Rendered comfort. Without the file, source rules run and `group-gap` is skipped.
 - **On screen:** the probe checks the padding that wins after the cascade, left vs right, top vs bottom. It also checks the visual inset of icon-only controls (`COMFORT` `icon` row). It runs in every state and theme (`quality/verify.md` → Probe). A source value that the screen does not show counts for nothing.
 - **Report line:** `tight-padding: .card 8px (top) · expected ≥ 16px at regular · use a spacing step`.

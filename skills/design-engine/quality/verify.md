@@ -79,7 +79,7 @@ Checks the rendered screen, not the source (`core/build.md` → Screen is the tr
 - **Covers:** every changed screen in every reachable state, shipped theme and spec device frame. A state the screen can't show goes in `noStates` with a reason, so the summary shows it skipped on purpose.
 - **Checks:** `scripts/probe/README.md` → Checks, with the `part` group of `platforms/<platform>.tokens.json`. An unconfirmed value is reported Soft with that note, never Hard.
 - **Native:** `quality/verify-native.md` → Probe and comfort.
-- **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`), deleted after the report.
+- **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`; a `url` that is a file: absolute path), deleted after the report.
 - **Nothing rendered:** exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
 
 ## Rendered comfort

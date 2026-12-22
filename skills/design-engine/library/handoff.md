@@ -2,7 +2,7 @@
 
 Use once the direction is defined. Shape by mode:
 
-- `sketch` new design, `reshape` with a new direction: pilot response first (`library/library.md` → Pilot); after confirmation, all four sections in one response.
+- `sketch` new design, `reshape` with a new direction: pilot response first (`library/pilot.md`); after confirmation, all four sections in one response.
 - `sketch` on an existing design: all four sections, one response.
 - `tune`: Tune handoff.
 - `mirror`: report and blocking question (`modes/mirror.md`), then the target mode's handoff.
@@ -80,7 +80,5 @@ Before responding:
 - brief exists (or ledger reused), plan check passed, Avoid names specific patterns;
 - after a build, the gate ran with the agents its triggers call, or skipped parts are named with reason;
 - one final direction only.
-
-## Build
 
 Asked to build, implement or fix: the handoff is a midpoint. Steps: `library/build.md`.

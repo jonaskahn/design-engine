@@ -4,7 +4,7 @@ Contents: Layers · Rulings · Rules · Platform conventions
 
 These rules make design usable: obvious at a glance, easy to scan, forgiving. Anti-slop makes it specific.
 
-Order of needs: functional, reliable, usable, then pleasurable. Personality comes only once the Floor and `UX-H*` rules pass, never at their cost. Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
+Order of needs: functional, reliable, usable, then pleasurable. Personality comes only once the Floor and `UX-H*` rules pass, with `UX-S1` to `UX-S3`, `UX-S9` and `UX-S10`, never at their cost. Tiers and ◐ calibrating rules: `core/rules.md` → Tiers.
 
 ## Layers
 
@@ -47,7 +47,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`quality/gate.md` �
 | ID | rule | detect |
 |---|---|---|
 | UX-H1 | **Trunk test.** On a non-home screen, a stranger can name: the product, this screen, major sections, local options, their place in the hierarchy, and search when in scope. Mobile: title, back or up path, primary navigation. Single landing page: product, sections, current place, primary action. | V + A |
-| UX-H2 | **Self-evident primary path.** Rate each step: self-evident, needs a moment, needs explanation. Any "needs explanation" fails. Over two "needs a moment" is a P2 finding. Effort per click counts, not the number of clicks. | A |
+| UX-H2 | **Self-evident primary path.** Rate each step: self-evident, needs a moment, needs explanation. Any "needs explanation" fails. Over two "needs a moment" is a P2 finding. Effort per click counts, not the number of clicks. What the user needs to act is visible where they act, never recalled from another screen. | A |
 | UX-H3 | **Unambiguous clickability.** Every interactive element has a signifier without hover (shape, fill, underline, chevron, container). No static element looks interactive. | V + A (S: `div-button`) |
 | UX-H4 | **Persistent visible input labels.** No placeholder as label. Programmatic and visible label. Required or optional marked in text on the label. | S (partial) + V + A |
 | UX-H5 | **Errors say what and how.** Next to field or region, plain words, how to fix, never color alone, input kept. "Invalid input" with no next step fails. | S (`generic-error`) + A |
