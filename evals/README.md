@@ -65,16 +65,16 @@ node --test tests/review.test.mjs
 node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3.json
 ```
 
-`evals/review/` tests the page reviewers and the cross-check (`quality/review/page.md`). `page-seeded.html` is a settle-up screen for a flatmates' bills app, a money screen, so strictness is critical. It carries seven seeded defects (`answers.json`), each aimed at one reviewer: pay beside leave group (Laws of UX), an amount the user must remember (perception), cash settling hidden under More (usability test), a closure with no amount or undo (Laws of UX), a generic toast far from the action (perception), the house total outranking what the user owes (anti-slop as UI critic), and owe against owed told by red and green alone (anti-slop). `page-clean.html` is its twin with every defect fixed. Both keep one bait: mono numerals, recorded in `DESIGN.md`'s ledger with source `user`. `context.md` is the packet every reviewer gets. `answers.json` → research lists three guesses the research check should name.
+`evals/review/` tests the page reviewers and the cross-check (`quality/review/page.md`). `page-seeded.html` is a settle-up screen for a flatmates' bills app, a money screen, so it runs at medium with the risk rules. It carries seven seeded defects (`answers.json`), each aimed at one reviewer: pay beside leave group (Laws of UX), an amount the user must remember (perception), cash settling hidden under More (usability test), a closure with no amount or undo (Laws of UX), a generic toast far from the action (perception), the house total outranking what the user owes (anti-slop as UI critic), and owe against owed told by red and green alone (anti-slop). `page-clean.html` is its twin with every defect fixed. Both keep one bait: mono numerals, recorded in `DESIGN.md`'s ledger with source `user`. `context.md` is the packet every reviewer gets. `answers.json` → research lists three guesses the research check should name.
 
 `node --test tests/review.test.mjs` checks without a model: each defect names a reviewer that has a brief and a region on the seeded screen, the scorer reads `sample-run.json`, and the clean twin scans at Floor and Hard 0.
 
 **Measure reviewers**, per release, same model as the prompt set:
 
-1. Capture both screens at 390 and 1280 px, with blurred and grayscale copies. Run page review on each exactly as the skill does at critical: fresh agents, `context.md` as `{context}`, every brief, then the cross-check.
+1. Capture both screens at 390 and 1280 px, with blurred and grayscale copies. Run page review on each exactly as the skill does at medium: fresh agents, `context.md` as `{context}`, every brief, then the cross-check.
 2. Transcribe the findings after the cross-check as `{ "<fixture>": [{ "agent": "<name>", "findings": [{ "unit", "rule", "severity", "fix" }] }] }`. `unit` is the `data-region`, or `page`; for a law or an area, `rule` is its name.
 3. Do it three times, in fresh sessions, and score with `score.mjs` as in 1d. A human checks the research check's table against `answers.json` → research.
-4. Release bar: catch rate ≥ 0.8 (over 7), no clean-twin P0 or P1, no confirmed locked violation, agreement ≥ 0.7, and at least two of the three research guesses named in every run. Also run once at standard strictness and once without the cross-check: record both catch rates, so the gain from strictness and the cross-check shows in the results.
+4. Release bar: catch rate ≥ 0.8 (over 7), no clean-twin P0 or P1, no confirmed locked violation, agreement ≥ 0.7, and at least two of the three research guesses named in every run. Also run once at light, once at heavy and once without the cross-check: record the catch rates, so the gain from each level and from the cross-check shows in the results.
 
 ## 2. Prompt set
 

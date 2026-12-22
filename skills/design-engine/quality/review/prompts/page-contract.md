@@ -1,6 +1,6 @@
 # Page brief: platform contract
 
-Shared rules: `quality/review/page.md`. `{contract}`: `platforms/contract.md`, the target's column and Judging. `{layers}`: `quality/review/native.md` → Layers, Evidence levels. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. `{contract}`: `platforms/contract.md`, the target's column and Judging. `{layers}`: `quality/review/native.md` → Layers, Evidence levels. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -14,10 +14,10 @@ INPUTS
 - Contract rows for this target: {contract}; layers and evidence levels: {layers}
 - Captures, settings matrix (default, large text, dark, contrast mode, motion off, RTL if shipped): {captures}
 - Tree dump or audit output, if any: {tree}; code: {code}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
-0. Critical only: argue against first, as {strictness} says.
+0. Risk or heavy only: argue against first, as {level} says.
 1. Each contract row: pass with evidence (capture region, tree node, file:line), fail with evidence, or Not measured with the missing evidence level.
 2. Replaced systems: each custom back, picker, sheet, title bar or menu keeps the duty of the part it replaced.
 3. Top tasks under each setting in the matrix: still possible, nothing clipped, hidden or stuck.

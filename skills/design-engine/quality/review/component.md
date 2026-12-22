@@ -25,7 +25,7 @@ One per unit, filled by `core/rules.md` → Precedence. Each value carries its o
 unit: button/primary
 kind: component
 tier: context
-strictness: strict              # the screen's level (quality/review/context.md → Strictness)
+level: medium                   # the screen's level (quality/review/context.md → Level)
 screen: orders                  # or components-sheet
 selector: '[data-component=button][data-variant=primary]'
 instances: 3

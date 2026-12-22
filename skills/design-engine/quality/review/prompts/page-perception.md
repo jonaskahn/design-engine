@@ -1,6 +1,6 @@
 # Page brief: perception and memory
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -13,10 +13,10 @@ INPUTS
 - Context (user, purpose, system), without signature or boldness: {context}
 - Captures (styled, blurred, grayscale, one error, one empty, every width and theme): {captures}
 - Rubric: {ux_people_md}; rule IDs: {ux_rules_md}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
-1. Critical only: argue against first, as {strictness} says.
+1. Risk or heavy only: argue against first, as {level} says.
 2. Vision: on the blurred and grayscale captures, mark the first three places the eye lands. Compare with the top task.
 3. Reading: read only headings, first words and emphasis. Can the user act from those alone?
 4. Memory: list every fact the user must carry between steps or screens. Each one is a finding unless the screen shows it where it is needed.

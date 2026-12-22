@@ -35,15 +35,17 @@ The maintainer's check that a new part belongs: `quality/review/prompts/page-ali
 | component sheet built or changed (pilot confirmed, library write, token change) | — | — | — | isolation tier: the sections the change touches; every section on a token or `settings` change |
 | a new component, in any mode | by its mode's row | by its mode's row | by its mode's row | isolation tier on its sheet section when a sheet exists, context tier on each screen that uses it |
 
-Wherever the UX lens runs, its companions join by the screen's strictness (`quality/review/context.md` → Strictness):
+Wherever the UX lens runs, its companions join by the screen's level (`quality/review/context.md` → Level):
 
-| level | usability test | Laws of UX | perception | research check | cross-check |
-|---|---|---|---|---|---|
-| standard | ✓ | — | — | pilot of a new design or reshape, `review` | — |
-| strict | ✓ | ✓ | ✓ | pilot of a new design or reshape, `review` | ✓ |
-| critical | ✓ | ✓ | ✓ | ✓ | ✓ |
+| level | usability test | Laws of UX | perception | platform contract | research check | cross-check |
+|---|---|---|---|---|---|---|
+| light | builds only | — | — | builds only | pilot of a new design or reshape | — |
+| medium | ✓ | ✓ | ✓ | ✓ | pilot of a new design or reshape; risk screen of a build | ✓ |
+| heavy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-On a native screen, the platform contract reviewer joins wherever the anti-slop or UX lens runs, at every strictness. The anti-slop reviewer then gets only the tells the look allows (`quality/review/native.md` → Layers). Under `custom` or `mixed`, alignment judges the own system against `settings.design-system` or the app's repeated components, and the UX lens walks each custom control on a top task.
+"Builds only": every mode except `review`. A light `review` runs the anti-slop and UX lens alone, with no component review, and its report names what did not run.
+
+The platform contract reviewer runs on native screens. The anti-slop reviewer then gets only the tells the look allows (`quality/review/native.md` → Layers). Under `custom` or `mixed`, alignment judges the own system against `settings.design-system` or the app's repeated components, and the UX lens walks each custom control on a top task.
 
 Run in parallel when the environment allows. Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
 
@@ -61,7 +63,7 @@ Run in parallel when the environment allows. Reviewers never see each other's fi
 
 ## Cross-check
 
-A fresh auditor after the merge, at strict and critical (`quality/review/context.md` → Strictness): `quality/review/prompts/page-crosscheck.md`.
+A fresh auditor after the merge, at medium and heavy (`quality/review/context.md` → Level): `quality/review/prompts/page-crosscheck.md`.
 
 - **Inputs:** the packet, the captures, the merged findings with reviewer names removed, and what each reviewer and check covered.
 - **Evidence, not taste.** It keeps, drops, downgrades, raises or merges findings, and names gaps no reviewer covered. A new finding needs full evidence.

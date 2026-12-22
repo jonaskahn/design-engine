@@ -60,16 +60,16 @@ Tests run on images, not code; reviewers cite them by number.
 
 Isolated, read-only reviewers; triggers: `quality/review/page.md` → When.
 
-- **4a.** Page review: reviewers on the whole screen, chosen by moment and strictness, then the cross-check (`quality/review/page.md`).
+- **4a.** Page review: reviewers on the whole screen, chosen by moment and level, then the cross-check (`quality/review/page.md`).
 - **4b.** Component review: one per unit (`quality/review/component.md`), own score field.
 
 ## 5. Score and loop
 
 ```text
-Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · strictness: strict · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
+Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · level: medium · risk: money · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
 ```
 
-- Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` done without a subagent · — not triggered. `check`: the cross-check ran and its verdicts were applied. `research`: guesses the research check found; never fails the gate. `strictness`: the screen's level (`quality/review/context.md` → Strictness). `evidence` and `contract`: native targets only (`quality/review/native.md` → Evidence levels). `units`: `quality/review/component.md` → Gate step 4b.
+- Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` done without a subagent · — not triggered. `check`: the cross-check ran and its verdicts were applied. `research`: guesses the research check found; never fails the gate. `level` and `risk`: `quality/review/context.md` → Level. `evidence` and `contract`: native targets only (`quality/review/native.md` → Evidence levels). `units`: `quality/review/component.md` → Gate step 4b.
 - Probe and visual: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing rendered (`quality/verify.md` → Report); never ✓ by default, and the line never reads as a pass.
 
 Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger); counts Hard tells and `UX-H*`; an agent's Hard finding counts only with evidence · **Soft and stack** inside the stack rule (`core/rules.md` → Tiers, the threshold's one home) · **signature** visible in the first viewport, named by the five-second answer · trunk and clickability pass where they apply · probe and visual ran on screen · no open P0 or P1.
@@ -86,7 +86,7 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 - **Native layers:** contract, own system and idiom findings rank by `quality/review/native.md` → Layers. A custom look is never a finding by itself.
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: screenshot region (capture file and area) or probe node with measured value. Any missing: P2, *unevidenced*. Scanner findings carry `file:line`.
-- **Strictness** (standard, strict, critical) raises the evidence bar, the cap and task-path severity: `quality/review/context.md` → Strictness.
+- **Level** (light, medium, heavy) and risk raise the evidence bar, the cap and task-path severity: `quality/review/context.md` → Level.
 - **Rank and cap.** P0 and P1 in full. P2 and P3: at most five per reviewer, worst first. ◐ in a separate list that never fails the gate.
 - **Targeted fixes only.** Smallest fix each. Reviewers never propose a reshape and never re-pick a locked decision (direction, palette, type, a recorded exception). A recorded exception is never a finding.
 

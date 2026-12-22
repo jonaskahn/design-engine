@@ -62,7 +62,7 @@ Read the look before any idiom finding is ranked. First match wins:
 | E3 | E2 plus a tree dump or audit output | plus target sizes, names, roles, states, focus order, measured |
 
 - How to reach each level per platform: `quality/capture-native.md`.
-- The score line gains `evidence: E<n>` after strictness.
+- The score line gains `evidence: E<n>` after the level.
 - Below E3, list each contract row not measured by name. Never count it as a pass.
 - Pixels to units: pt = px ÷ scale; dp = px × 160 ÷ dpi; Flutter reports logical px.
 

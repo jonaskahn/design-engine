@@ -1,6 +1,6 @@
 # Page brief: alignment
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -16,10 +16,10 @@ INPUTS
 - Library: indexes, layout.md, touched files, files in their Used in: {library_files}
 - Sibling screen (same template or navigation section), narrowest, widest: {sibling_captures}
 - New captures, same widths: {captures}; drift, if run: {drift}; code: {code}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
-0. Critical only: argue against first, as {strictness} says.
+0. Risk or heavy only: argue against first, as {level} says.
 1. Scope: nothing outside the request changed. Reshape: kept stays kept, changes landed.
 2. Reuse: existing components, tokens; no near-duplicate; no raw value a token covers. Under a custom look: one component, one look and behavior across screens and targets.
 3. Logic: names, statuses, units, fields, states match exactly; flows enter, exit, confirm alike; visible business rules hold.

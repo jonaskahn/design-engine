@@ -1,6 +1,6 @@
 # Page brief: Laws of UX
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -13,10 +13,10 @@ INPUTS
 - Context (user, purpose, system), without signature or boldness: {context}
 - Captures (styled, blurred, grayscale, one error, one empty, every width): {captures}
 - Rubric: {ux_laws_md}; rule IDs: {ux_rules_md}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
-1. Critical only: argue against first, as {strictness} says.
+1. Risk or heavy only: argue against first, as {level} says.
 2. For each top task in Purpose, walk the captures step by step. At each step, name the laws whose prediction applies.
 3. Keep a finding only when the capture shows the predicted slip for this user (skill, setting, device from Context).
 4. Check the closure and the worst moment (error, wait, destructive confirm): peak-end.

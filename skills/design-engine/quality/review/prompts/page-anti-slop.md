@@ -1,6 +1,6 @@
 # Page brief: anti-slop
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -18,10 +18,10 @@ INPUTS
 - Brief with its Market line: {brief}
 - Icon level, slots and exceptions: {icons}
 - Rubric: {anti_slop_md} and {tells_md}; native screens: only the tells its look allows (`quality/review/native.md` → Layers)
-- Strictness: {strictness}
+- Level: {level}
 
 TASK, in order:
-1. Critical only: argue against first, as {strictness} says.
+1. Risk or heavy only: argue against first, as {level} says.
 2. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); five-second (3); swap (4); silhouette, composition only (5); wave (6); desire (7); over-correction (8).
 3. Hierarchy: type sizes and weights form clear steps; on the blurred capture the top task wins and nothing competes with it.
 4. Rhythm: every gap from one scale; groups made by space; one grid; repeated items line up; no stray gap or crowding.

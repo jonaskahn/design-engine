@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scoreRun } from '../evals/units/score.mjs';
@@ -37,4 +37,16 @@ test('the clean twin scans at Floor and Hard 0', () => {
   const out = JSON.parse(scan.stdout);
   assert.equal(out.floor, 0);
   assert.equal(out.hard, 0);
+});
+
+test('every page brief takes the level, and each level has its row in both tables', () => {
+  for (const f of readdirSync(prompts).filter((n) => n.startsWith('page-') && n !== 'page-research.md')) {
+    const text = readFileSync(join(prompts, f), 'utf8');
+    assert.match(text, /\{level\}/, `${f}: no {level}`);
+    assert.doesNotMatch(text, /strictness/i, `${f}: old name`);
+  }
+  for (const f of ['context.md', 'page.md']) {
+    const text = readFileSync(join(prompts, '..', f), 'utf8');
+    for (const level of ['light', 'medium', 'heavy']) assert.ok(text.includes(`\n| ${level} | `), `${f}: no row for ${level}`);
+  }
 });

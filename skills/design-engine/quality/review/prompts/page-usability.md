@@ -1,6 +1,6 @@
 # Page brief: usability test
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules. Method from Steve Krug's Rocket Surgery Made Easy, rewritten (`docs/SOURCES.md`).
+Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules. Method from Steve Krug's Rocket Surgery Made Easy, rewritten (`docs/SOURCES.md`).
 
 ---
 
@@ -13,10 +13,10 @@ INPUTS
 - Context (user, purpose, system), without signature or boldness: {context}
 - Captures of each step (styled, every width the user's device has, one error, one empty): {captures}
 - Running build, if any: {build}; code, only to learn what an action does: {code}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
-1. Critical only: argue against first, as {strictness} says.
+1. Risk or heavy only: argue against first, as {level} says.
 2. Scenarios: for each top task (at most 3), write the task as the moderator would say it, in the user's words. Never use a label from the screen.
 3. Walk each scenario in character, thinking aloud at every step: what I see, what I think it means, what I do, what I expect next.
 4. Decide what you would do before you check the code or build. Then check: did it do what you expected?

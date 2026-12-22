@@ -1,6 +1,6 @@
 # Page brief: UX lens
 
-Shared rules: `quality/review/page.md`. `{brief_lines}` omits signature, rejected defaults, boldness. `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. `{brief_lines}` omits signature, rejected defaults, boldness. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -15,10 +15,10 @@ INPUTS
 - Captures (styled, blurred, grayscale, one error, one empty): {captures}
 - Code: {code}
 - Rubric: {ux_rules_md}, {conventions}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
-0. Critical only: argue against first, as {strictness} says.
+0. Risk or heavy only: argue against first, as {level} says.
 1. Five-second: what is this, for whom, the one thing to do here?
 2. Trunk test, non-home screen (UX-H1).
 3. Clickability map (UX-H3).

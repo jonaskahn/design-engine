@@ -1,6 +1,6 @@
 # Page brief: cross-check
 
-Shared rules: `quality/review/page.md`. Runs after the merge, before the fix loop (`quality/review/page.md` → Cross-check). `{severity}`: `quality/gate.md` → Severity, whole. `{strictness}`: `quality/review/context.md` → Strictness, the screen's row and rules.
+Shared rules: `quality/review/page.md`. Runs after the merge, before the fix loop (`quality/review/page.md` → Cross-check). `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -14,11 +14,11 @@ INPUTS
 - Captures (styled, blurred, grayscale, one error, one empty, every width and theme): {captures}
 - Merged findings, reviewer names removed: {findings}
 - Checks run, with what each covered: {coverage}
-- Strictness: {strictness}
+- Level: {level}
 
 TASK:
 1. Evidence: for each P0 and P1, find its element and region on the captures. Missing or wrong: mark it drop or downgrade to P2 *unevidenced*.
-2. Severity: each finding against {severity} and {strictness}. Mark any that is too high or too low, with the rule that says so.
+2. Severity: each finding against {severity} and {level}. Mark any that is too high or too low, with the rule that says so.
 3. Locked: mark any fix that re-picks a locked value or a recorded exception.
 4. Gaps: walk each top task once, then the error, empty and back paths. Name each step, state or width no finding and no check covered.
 5. Misses: a defect you see in a gap is a new finding only with rule ID, element and capture region. Otherwise list it as a gap.
