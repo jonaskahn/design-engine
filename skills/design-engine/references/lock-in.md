@@ -1,6 +1,6 @@
 # Reference lock-in
 
-Lazy: load when a reference is locked (`direction/direction.md` → Lock, `modes/mirror.md` match). Font licensing: `references/index.md` → Fonts.
+Lazy: load when a reference is the **Recommended** one in a bundle, or is locked (`direction/direction.md` → Lock, `modes/mirror.md` match). Font licensing: `references/index.md` → Fonts.
 
 Contents: Lock-in · Entry format
 

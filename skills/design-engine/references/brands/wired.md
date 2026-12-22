@@ -12,5 +12,5 @@ Motion: almost none
 Signature: newsstand-density grid; serif headlines over mono kickers; hard black rules; one ink-blue link colour
 Do: rules and space instead of cards · mono only for kickers and metadata · grayscale everywhere but links
 Don't: rounded cards · shadows · colour sections
-Slop overlap: broadsheet hairlines, mono eyebrows on every story and decorative black rules are soft tells unless WIRED is locked; one-sided rules need the compliant equivalent (`references/index.md` → Choose)
+Slop overlap: broadsheet hairlines and mono eyebrows on every story are soft tells unless WIRED is locked; one-sided rules need the compliant equivalent (`references/index.md` → Choose)
 Licensing: WIRED faces are proprietary to Condé Nast.

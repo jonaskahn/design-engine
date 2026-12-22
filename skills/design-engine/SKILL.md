@@ -73,22 +73,22 @@ Two surfaces: use the one governing the designed surface, say so; borrow only th
 0 or 1, only with a listed host.
 
 - `variants/event-page.md` (marketing): event or conference page.
-- `variants/nonprofit-donation.md` (marketing): nonprofit or donation page.
+- `variants/nonprofit-donation.md` (marketing, commerce): nonprofit or donation page.
 - `variants/booking.md` (marketing, application, mobile): booking or reservation flow.
 - `variants/saas-onboarding.md` (application, marketing, mobile, desktop): SaaS onboarding and empty states.
-- `variants/community-social.md` (application, mobile): community, social, forum.
+- `variants/community-social.md` (application, content, mobile): community, social, forum.
 
 ## Kind
 
-0 or 1, any type, for a product no surface or variant names (`apps/web/kinds.md → How a kind works`). Grep `apps/<type>/kinds.md` for `## ` headings with the project reads (email: none); load one match only. No match: no kind, nothing else changes. Two fit: name both in the routing question.
+0 or 1, any type, when a heading names the product. It adds to the surface and variant, never replaces them (`apps/web/kinds.md → How a kind works`). Grep `apps/<type>/kinds.md` for `## ` headings with the project reads (email: none); load one match only. No match: no kind, nothing else changes. Two fit: name both in the routing question.
 
 ## Route line
 
 The inventory's first line; a statement, not a question. `load N files`: stage 1, without SKILL.md and project files.
 
 ```text
-Route: tune · color · web · application · confirmed library · load 9 files
-Route: sketch · web + ios · marketing + event-page · kind: Status page · new design · load 13 files
+Route: tune · color · web · application · confirmed library · load 10 files
+Route: sketch · web · content · kind: Status page · new design · load 9 files
 ```
 
 ## Load batches

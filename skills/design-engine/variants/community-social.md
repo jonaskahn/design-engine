@@ -1,6 +1,6 @@
 # Community and Social Platform Variant
 
-Variant of the application surface or mobile. Adds only what a feed-and-community surface adds.
+Variant of the application or content surface, or mobile. Adds only what a feed-and-community surface adds.
 
 ## Required context
 

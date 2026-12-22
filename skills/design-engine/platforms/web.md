@@ -1,6 +1,6 @@
 # Web system default
 
-Use for a web target when the user names no style, reference or brand and the project has no design rules. Say so in one line in reply and Build Notes: "No style named: web system default (`platforms/web.md`)." A named style, a reference or project rules always win.
+Use for a web target only when the user names no style, reference or brand, the project has no design rules, and no direction pick runs (`core/look.md` → Look question). Say so in one line in reply and Build Notes: "No style named: web system default (`platforms/web.md`)." A named style, a reference or project rules always win.
 
 Verified as of: 2026-12-15. Sources: docs/sources/web.md (maintainer notes, not installed).
 
@@ -37,7 +37,7 @@ Never `ui-sans-serif` or `ui-monospace` alone: only Safari supports them ✓ MDN
 | 7 | 28/36 | h2 |
 | 8 | 35/40 | h1, page title |
 
-Steps follow the Radix Themes type scale ✓. Reading width: about 70ch, this skill's choice within the scanner's MEASURE table (`scripts/slop-scan.mjs --tables`).
+Steps 7 and 8 may run from a lower step to their own with `clamp()`; the rest stay fixed. Steps follow the Radix Themes type scale ✓. Reading width: about 70ch, this skill's choice within the scanner's MEASURE table (`scripts/slop-scan.mjs --tables`).
 
 ## Spacing and radius
 

@@ -24,7 +24,7 @@ Durations come from scanner table `MOTION.web` (`node scripts/slop-scan.mjs --ta
 ```
 
 - View transitions for continuity (list → detail, thumbnail → closeup, step → step), never page-load decoration.
-- Scroll animation driven by the subject (product rotating, chart building its story), never every heading.
+- Scroll animation driven by the subject (a chart building its story, pinned media changing), never every heading.
 - Content visible at rest. Scroll-driven effects only add motion, behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing needs JS or a timeline to reach `opacity: 1`.
 - Springs via `linear()` only, on spatial properties, for brands that use springs; overshoot limits: `craft/motion.md` → Eye comfort.
 - Hover motion: color, background or elevation only, within `MOTION.web.hover`.

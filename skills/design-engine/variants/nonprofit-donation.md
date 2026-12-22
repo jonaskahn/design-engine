@@ -1,6 +1,6 @@
 # Nonprofit and Donation Variant
 
-Variant of the marketing surface. Adds only what a donation or fundraising page adds.
+Variant of the marketing or commerce surface. Adds only what a donation or fundraising page adds.
 
 ## Required context
 

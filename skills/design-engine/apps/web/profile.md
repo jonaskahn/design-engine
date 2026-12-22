@@ -38,7 +38,7 @@ DESIGN.md plus, when useful, a DTCG 2025.10 `tokens.json` (plain hex strings are
 
 ## Structure
 
-Landmarks (`header`, `nav`, `main`, `aside`, `footer`, `search`), one `h1`, logical heading order, skip link, `aria-current="page"` in nav. Fluid type with `clamp()`, bounded so 200% zoom still reflows.
+Landmarks (`header`, `nav`, `main`, `aside`, `footer`, `search`), one `h1`, logical heading order, skip link, `aria-current="page"` in nav. Fluid type: `apps/web/responsive.md` → Patterns.
 
 ## Motion
 

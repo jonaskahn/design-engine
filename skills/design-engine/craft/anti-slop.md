@@ -1,6 +1,6 @@
 # Anti-slop
 
-Contents: Hard tells · Next defaults · Generations · Soft tells · Convention or cliché · Watch list · Plan check · Where the result goes
+Contents: Hard tells · Generations · Soft tells · Convention or cliché · Where the result goes. Next defaults, Watch list, Plan check: `craft/anti-slop-plan.md`
 
 A tell is a default nobody chose. Banning one look moves a model to its next default, so a ban list alone never holds. Anti-slop is a loop:
 
@@ -36,13 +36,17 @@ Instead: spacing and grouping; tonal surface step; full 1px border around contai
 
 **8. Mixed icon sets** (`mixed-icon-sets`): `craft/icons.md` → Set.
 
-## Next defaults
-
-Table of rejected defaults and where they slide: `craft/anti-slop-plan.md` → Next defaults.
-
 ## Generations
 
-Waves of slop and their looks: `craft/anti-slop-plan.md` → Generations.
+Once a look is mocked, its escape becomes the next tell. Waves as of late 2026:
+
+| wave | look | most common in |
+|---|---|---|
+| 1 · "2022 look" | purple-to-blue gradients, glass panels, neon glow, sparkle icons | all models, early tools |
+| 2 · "paper editorial" | cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | Claude-family output (mirrors Anthropic's brand) |
+| 3 · "neo-brutal" | thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | GPT/Codex-family output |
+
+Jumping waves is not a fix; ground the direction in the subject. The trend check watches for the next wave (`direction/trends.md`); promoting one into this table is a release decision. Use *most common in* to check your own family harder, never to excuse others.
 
 ## Soft tells
 
@@ -57,7 +61,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 ### Typography
 
-- one family for everything, no pairing (Inter or system stack)
+- one family for everything, no pairing (Inter or system stack); the web and email default look is exempt
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
 - Inter as stand-in for every proprietary brand face (use reference's own open fallback)
 - one italic, serif or accent-colored word in sans headline
@@ -96,7 +100,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 - same fade-up on every section (`fade-up-everywhere`); bounce easing; count-up stats
 - lift and scale on every card hover; transform on every image hover (*Gemini*)
-- scroll-driven reveals on every section; parallax by reflex
+- scroll-driven reveals on every section
 - staggered page-load cascades before the user can act
 - springs with overshoot on everything, opacity, color and large panels included
 - typewriter headings; magnetic buttons; cursor-following glows; forever-rotating gradient border
@@ -132,14 +136,6 @@ A convention is something users rely on to operate the interface: back button, t
 - Skeleton conventions are never tells. Clichés are never defended as conventions.
 - Unsure? Would users be slower or make mistakes without it? Yes: convention.
 - In application UI and native apps, the silhouette test reads content regions, never chrome.
-
-## Watch list
-
-`craft/anti-slop-plan.md` → Watch list.
-
-## Plan check
-
-Runs at direction: `craft/anti-slop-plan.md` → Plan check.
 
 ## Where the result goes
 

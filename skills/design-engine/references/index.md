@@ -2,7 +2,7 @@
 
 Design languages that ground a direction when nothing is locked. Pick from the Index alone; open a brand file only for offered or locked entries.
 
-Contents: Choose · Fonts · Index · Entry format · Lock-in
+Contents: Choose · Fonts · Index. Entry format: `references/entry-format.md` (tier 1), `references/lock-in.md` (tier 2, lock-in)
 
 ## Choose
 
@@ -18,6 +18,7 @@ signature move | Hard tell | build instead
 one-sided hairline dividers (Carbon, Notion, broadsheets) | 1 | spacing, tonal step, full-border container
 bottom-border-only text fields (Carbon) | 1 | full 1px field border
 emoji page icons (Notion) | 2 | user-picked emoji as page content; UI icons from the project set
+4px bottom lip on buttons (Duolingo) | 1 | offset shadow `0 4px 0` in the darker shade, collapsing on press
 window blur (Raycast) | 6 | system material on macOS and Windows (Mica, Acrylic); solid elsewhere
 
 - **Named styles** ("glassy", "brutalist", "retro"): `references/styles.md`, only when the user names a style or the range is Bold. The user may decline references and go custom.
@@ -25,7 +26,7 @@ window blur (Raycast) | 6 | system material on macOS and Windows (Mica, Acrylic)
 
 ## Fonts
 
-Proprietary or unlicensed face: use the brand file's open fallback, never Inter by reflex. Inter is legitimate only where the brand ships it (Linear, Figma, Notion, Raycast, Polaris, Wise body text) and that reference is locked. Same for Geist with Vercel.
+Proprietary or unlicensed face: use the brand file's open fallback, never Inter by reflex. Inter or Geist is legitimate only where the brand file says the brand ships it, and that reference is locked.
 
 ## Index
 
@@ -91,14 +92,6 @@ slug | lesson | register: targets | poor fit
 `guardian-source` | explicit editorial grid | warm (light): content | product UI, luxury
 `nyt` | serif editorial baseline | warm (light): content, personal | SaaS, playful
 `wired` | broadsheet density, lab-notebook labels | warm (light): content, marketing | application UI, luxury
-`kami` | print-grade document typesetting | warm (light): content, personal | application UI, dashboards
+`kami` | print-grade document typesetting | print and PDF only | any screen UI
 `adwaita` | plain adaptive header bars | quiet: desktop | menubar pro tools, flashy marketing
 `breeze` | configurable convergent desktop | quiet: desktop | branded consumer shells
-
-## Entry format
-
-Tier 1 fields: `references/entry-format.md`. Tier 2 and kinds: `references/lock-in.md` → Entry format.
-
-## Lock-in
-
-Lazy: `references/lock-in.md`, loaded when a reference is locked (the pick, a mirror match).

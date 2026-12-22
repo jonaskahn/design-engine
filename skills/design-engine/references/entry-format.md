@@ -12,4 +12,4 @@ Tier 1 `references/brands/<slug>.md`: 180–230 words, fields in order. A value 
 
 Platform entries: Lesson, Fit, Source, numbers pointer, brand layer. Unmigrated entries: Character is Lesson plus Fit; Palette roles is Colour.
 
-Tier 2 and Index rows: `references/index.md`.
+Tier 2: `references/lock-in.md` → Entry format. Index rows: `references/index.md`.

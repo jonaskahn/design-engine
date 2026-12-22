@@ -11,6 +11,6 @@ Motion: Lottie character animation; buttons that physically depress
 Signature: lowercase green headline; the mascot acting inside the layout; pressable 3D buttons; streak and XP surfaces
 Do: real mechanics before game styling · green for progress · mascot reacts to the user
 Don't: mascot as decoration · pure black text · thin hairlines
-Slop overlap: mascot plus rounded plus bright primaries is the kids'-app default; use it only when gamification is real
+Slop overlap: mascot plus rounded plus bright primaries is the kids'-app default; use it only when gamification is real. Bottom lip: `references/index.md` → Choose
 Licensing: Feather and the characters are proprietary.
 Conflicts: open-design names Mona Sans for body; the portal names DIN Next Rounded.

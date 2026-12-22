@@ -4,7 +4,7 @@
 
 ## 1. Check known references
 
-Match the source against `references/index.md` and the store's saved references (`index.md` rows of kind `reference`). A match: say so, use it through `references/index.md` → Lock-in. Skip extraction unless the user wants a fresh read. Still report (step 4).
+Match the source against `references/index.md` and the store's saved references (`index.md` rows of kind `reference`). A match: say so, use it through `references/lock-in.md` → Lock-in. Skip extraction unless the user wants a fresh read. Still report (step 4).
 
 ## 2. Extract
 

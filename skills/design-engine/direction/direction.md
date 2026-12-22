@@ -40,7 +40,7 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 
 ## Pre-check
 
-Plan-check each bundle lightly before offering it (`craft/anti-slop.md` → Plan check, items 1, 3, 4, 7, 8, plus the trend and market lines). Replace one that fails; never offer slop.
+Plan-check each bundle lightly before offering it (`craft/anti-slop-plan.md` → Plan check, items 1, 3, 4, 7, 8, plus the trend and market lines). Replace one that fails; never offer slop.
 
 ## Show and ask
 
@@ -55,7 +55,7 @@ Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tel
 
 ## Lock
 
-- **Reference:** `references/index.md` → Lock-in.
+- **Reference:** `references/lock-in.md` → Lock-in.
 - **Palette:** `direction/palette.md` → Lock; `Source:` names the bundle (`templates/design-md.md`).
 - **Type, shape, density, character:** `[user]`. **Icon set** (web): `[user]`, in `settings.icon-set`.
 - **Signature idea:** the full brief's candidate signature.

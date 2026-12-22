@@ -19,18 +19,6 @@ A rejected default sends a model to the next most likely one. Name that one in t
 | fade-up on every section | scroll-driven reveal everywhere; staggered load cascade | native motion plus at most one orchestrated moment |
 | "Elevate your workflow" | "Built for teams who…", "Finally, a…" | the user's own words for what it does |
 
-## Generations
-
-Once a look is mocked, its escape becomes the next tell. Waves as of late 2026:
-
-| wave | look | most common in |
-|---|---|---|
-| 1 · "2022 look" | purple-to-blue gradients, glass panels, neon glow, sparkle icons | all models, early tools |
-| 2 · "paper editorial" | cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | Claude-family output (mirrors Anthropic's brand) |
-| 3 · "neo-brutal" | thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | GPT/Codex-family output |
-
-Jumping waves is not a fix; ground the direction in the subject. The trend check watches for the next wave (`direction/trends.md`); promoting one into this table is a release decision. Use *most common in* to check your own family harder, never to excuse others.
-
 ## Watch list
 
 Not tells yet, but heading there. Use only when chosen, with a reason: Google Sans Flex as default face · native scroll-driven storytelling · masonry galleries · web "liquid glass" · neo-brutalism as escape from wave 2 · left split hero with tilted screenshot · grain overlays as "human touch".

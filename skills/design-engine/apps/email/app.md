@@ -11,9 +11,9 @@ From `direction/intake.md` use only composition character, density, typography, 
 State up front:
 - tables, inline CSS; no external stylesheets, no JavaScript;
 - classic Outlook for Windows renders with the Word engine (no flexbox, grid, border-radius, CSS background images), still common in B2B; new Outlook renders like a browser. Use tables plus MSO conditional comments unless client data shows classic Outlook is negligible;
-- web-safe font stack only, defined fallback order;
+- installed fonts only (system or web-safe), ending in Arial or Georgia and a generic; a web font is never required;
 - background images unreliable: never critical content on them;
-- Gmail clips over about 102 KB: keep markup lean;
+- Gmail clips long mail: keep markup lean (`platforms/email.md` → Images and limits);
 - meaningful alt text on every image: many clients block images by default.
 
 ## Required context
@@ -24,15 +24,15 @@ Never invent sender claims, offers or transactional details.
 
 ## Decisions
 
-**Width:** single column, fixed 600 px (**Recommended**, broadest compatibility) · hybrid fluid with max width.
+**Width:** single column, fluid up to 600 px, with a fixed 600 px table for classic Outlook (**Recommended**) · fixed 600 px, only when every reader uses desktop Outlook.
 
 **Modules:** preheader · logo header · hero image or headline · body blocks · primary CTA · product or content grid · legal footer with unsubscribe link. Marketing and newsletters also need a one-click `List-Unsubscribe` header (RFC 8058; Gmail, Yahoo, Microsoft bulk-sender rules).
 
-**CTA:** bulletproof table button (**Recommended**) · styled link.
+**CTA:** a link styled as a button, with padding classic Outlook understands (**Recommended**) · table-cell button, when classic Outlook leads.
 
-**Images:** image-led with blocked-images text fallback · text-led for reliability.
+**Images:** text-led (**Recommended**) · image-led with blocked-images text fallback.
 
-**Dark mode:** tolerate forced inversion (transparent PNG logo, no pure-black text on transparent background) · explicit dark scheme via supported meta tags · none, default rendering.
+**Dark mode:** tolerate forced inversion: transparent PNG logo, no pure-black text on transparent background (**Recommended**) · also an explicit dark scheme, where clients support it.
 
 ## Required states
 

@@ -34,7 +34,7 @@ Greeting or empty conversation · streaming · user-initiated stop · tool or ag
 - It says what it can do and that it can be wrong, near the input, not only in the terms.
 - A wrong result is easy to edit, undo, retry or dismiss (`UX-H7`).
 - An unclear request gets a question back, not a guess.
-- An action outside the chat (send, buy, delete) is confirmed first (`UX-H7`).
+- An action outside the chat that cannot be undone (send, buy, delete for good) is confirmed first; a reversible one has undo (`UX-H7`).
 
 ## Emphasis
 

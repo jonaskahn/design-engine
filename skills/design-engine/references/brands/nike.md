@@ -5,7 +5,7 @@ Register: lux · Theme: light, dark hero overlays
 Source: https://www.nike.com/ (observed) · Verified: never
 Colour, light: canvas `#ffffff` · lightest surface `#fafafa` · ink and primary buttons `#111111`, never pure black · greys for surface shifts (observed); product photography is the only colour source
 Colour, dark: `#111111` overlays on hero imagery with white type (observed)
-Type: Nike Futura (condensed, proprietary) for uppercase display, set huge (around 96px, line-height 0.90); Helvetica Now for UI and body (observed). Open fallback: Anton or Oswald for display, Inter Tight or Public Sans for body.
+Type: Nike Futura (condensed, proprietary) for uppercase display, set huge (around 96px, line-height 0.90); Helvetica Now for UI and body (observed). Open fallback: Anton or Oswald for display, Public Sans for body.
 Shape: photography full-bleed with no radius; pill buttons (30px); 8px grid (observed)
 Depth: none; grey surface steps only
 Motion: quick; image carousels and swatch swaps

@@ -16,7 +16,7 @@ Older than about 3 months, with web tools: refresh per `direction/trends-researc
 
 Every candidate trend passes all five before it reaches a bundle:
 
-1. **Wave check.** Matches a wave, the catalog, Next defaults or the Watch list (`craft/anti-slop.md`): evidence the look is spreading, not a trend to follow. Add it to Rejected.
+1. **Wave check.** Matches a wave, the catalog (`craft/anti-slop.md`), Next defaults or the Watch list (`craft/anti-slop-plan.md`): evidence the look is spreading, not a trend to follow. Add it to Rejected.
 2. **Default-look warning.** A look most trend articles (Tier C) push is becoming the median: add it to Rejected, even if not in the catalog yet. Tier C is **never a style source**.
 3. **Standards pass.** A Tier A capability (CSS feature, platform material, API) is not a look: it changes *how* something is built, never *what* it looks like.
 4. **Subject pass.** A trend survives only when it serves a reading of the subject. "It's popular" is never a reason.

@@ -22,7 +22,7 @@ A kind adds open points to the routed surface or app file. It never picks layout
 
 - **Ask:** Which service, for whom (citizens, businesses, staff)? One sitting or save-and-return? Proof or documents? Offline or assisted route?
 - **Look up:** the country's service design system first (UK: GOV.UK patterns above); legal accessibility floor; 2–3 live same-kind services.
-- **Watch for:** legal floor (`markets/details.md` → What a market changes) · one thing per page versus long forms: the service decides, not taste · plain words, errors saying what and how (`UX-H5`) · never lose work (`UX-H8`) · no time limit without a way to extend.
+- **Watch for:** the country's legal floor (the market note) · one thing per page versus long forms: the service decides, not taste · plain words, errors saying what and how (`UX-H5`) · never lose work (`UX-H8`) · no time limit without a way to extend.
 - **Borrow:** application, with `craft/forms.md`.
 
 ## Local business
@@ -64,7 +64,7 @@ A kind adds open points to the routed surface or app file. It never picks layout
 
 - **Ask:** How many plans; what really differs? Monthly, yearly, usage-based or seats? Taxes, currencies? Free plan or trial; what happens at its end?
 - **Look up:** market rules on prices with tax and on renewals.
-- **Watch for:** full price before checkout (`UX-F3`) · plain trial-to-paid terms · no pre-selected add-ons · comparison working without hover and on a phone.
+- **Watch for:** the full plan price on this page: tax, renewal, fees (`UX-F3`) · plain trial-to-paid terms · no pre-selected add-ons · comparison working without hover and on a phone.
 - **Borrow:** marketing, with commerce for checkout.
 
 ## Crowdfunding and auctions

@@ -76,7 +76,7 @@ For people who look at screens all day and people sensitive to motion.
 - **Don't animate blur** on large areas. Platform materials animate themselves.
 
 **Reduced motion: replace, don't only delete.** When reduce-motion or animations-off is on:
-- spatial moves (push, slide, zoom, shared element, parallax) become crossfade or instant change;
+- spatial moves (push, slide, zoom, shared element) become crossfade or instant change;
 - state feedback stays: color, icon and text changes still show, without travel;
 - progress indicators keep running: they carry information;
 - gestures still track the finger; release settles without overshoot;
@@ -105,7 +105,7 @@ Orders table — operating · high repetition · desktop pointer → level 1, st
 
 | moment        | trigger       | pattern                | source  | token / API                        | reduced motion |
 | open order    | row click     | detail swaps in place  | inherit | split-view selection, short fade   | instant swap   |
-| status change | server update | cell tint fades, 1.5 s | tune    | effects default / ease-standard    | tint, no fade  |
+| status change | server update | cell tint, short fade  | tune    | effects default / ease-standard    | tint, no fade  |
 | bulk delete   | confirm       | rows collapse in place | tune    | spatial fast / animateItem         | rows disappear |
 ```
 

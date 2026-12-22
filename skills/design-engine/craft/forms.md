@@ -8,7 +8,7 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 - Mark the minority: mostly required, mark the optional ones ("Optional"); mostly optional, mark the required ones. In text on the label, never by asterisk or color alone (`UX-H4`, `UX-F2`).
 - Smart defaults from what the product knows (country from locale, last option used). Never a default that opts the user in (`UX-F3`).
 - One column for a linear form. Group related fields under short headings. Share a row only for fields read together (city and postcode).
-- Never ask twice for what the user gave this session (WCAG 3.3.7).
+- Never ask twice in one process for what the user already gave (WCAG 3.3.7).
 
 ## Labels
 

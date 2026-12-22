@@ -1,6 +1,6 @@
 # GNOME Adwaita (GTK 4 / libadwaita)
 Source: https://developer.gnome.org/hig/ , https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/lock-in.md` → Lock-in) before relying on values
 Verify at lock-in: libadwaita version (1.10 with GNOME 51, `platforms/gnome.md`) and accent palette.
 Character: Plain, calm, and adaptive. Header bars instead of menubars, boxed lists, generous spacing, one suggested action per view; the same app scales from phone to desktop.
 Poor fit for: dense pro tools that need full menubars, flashy marketing, KDE-first apps

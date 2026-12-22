@@ -1,10 +1,10 @@
 # Email default
 
-Use for an HTML email when the user names no style, reference or brand and the project has no design rules. Say so in one line in reply and Build Notes: "No style named: email default (`platforms/email.md`)." A named style, a reference or project rules always win.
+Use for an HTML email only when the user names no style, reference or brand, the project has no design rules, and no direction pick runs (`core/look.md` → Look question). Say so in one line in reply and Build Notes: "No style named: email default (`platforms/email.md`)." A named style, a reference or project rules always win.
 
 Verified as of: 2026-12-15. Sources: docs/sources/email.md (maintainer notes, not installed).
 
-Hard constraints (tables, inline CSS, no JavaScript, Gmail clip, alt text, background images): `apps/email/app.md` → Constraints. This file gives the look inside them: the Recommended answers of `apps/email/app.md` → Decisions, with numbers.
+Hard constraints (tables, inline CSS, no JavaScript, alt text, background images): `apps/email/app.md` → Constraints. This file gives the look inside them: the Recommended answers of `apps/email/app.md` → Decisions, with numbers.
 
 ## Layout
 

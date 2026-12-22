@@ -68,7 +68,7 @@ Defaults; surface file or product's own pattern wins.
 - Nothing hover-only: hover reveals also show on focus (`:focus-within`) and stay visible or tap-reachable on touch.
 - Touch targets: `UX-F1` (`craft/ux-rules.md` → Floor). The coarse-pointer size is a floor here though WCAG lists 44 only at AAA (2.5.5).
 - Full-height blocks: `dvh` or `svh`, `vh` fallback before it. `100vh` hides the bottom under a phone browser's bar.
-- Sticky and fixed bars respect `env(safe-area-inset-*)` with `viewport-fit=cover` and never cover focused fields (WCAG 2.4.11). Phone: at most one sticky bar at top, one at bottom.
+- Sticky and fixed bars respect `env(safe-area-inset-*)` with `viewport-fit=cover` and never cover a focused field, not even in part (stricter than WCAG 2.4.11). Phone: at most one sticky bar at top, one at bottom.
 - Inputs: right `type` and `inputmode` (`craft/forms.md`), text at least 16 px so iOS Safari doesn't zoom on focus ◌.
 - Landscape phone (under 480 px tall, compact height class ✓): sticky headers static, dialogs scrollable.
 

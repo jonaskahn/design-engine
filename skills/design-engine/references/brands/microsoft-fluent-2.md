@@ -1,6 +1,6 @@
 # Microsoft Fluent 2 (WinUI 3 / Windows App SDK)
 Source: https://fluent2.microsoft.design/ , https://learn.microsoft.com/windows/apps/design/ , https://github.com/microsoft/WinUI-Gallery
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/index.md` → Lock-in) before relying on values
+Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`references/lock-in.md` → Lock-in) before relying on values
 Verify at lock-in: Windows App SDK version (2.x since April 2026) and any Fluent revision.
 Character: Professional and broadly appealing. Dense enough for Office-scale apps, approachable enough for consumer apps; calm Mica surfaces with the user's accent.
 Poor fit for: boutique/artisan brands, editorial
