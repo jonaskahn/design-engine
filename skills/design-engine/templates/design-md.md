@@ -54,7 +54,7 @@ settings:
   status: draft
   library: docs/designs/
   targets: [web]
-  look: native        # native targets only; leave out on a web-only product (platforms/README.md)
+  look: native        # native targets only; leave out on a web-only product (core/look.md)
   market: global
   density: regular
   icon-set: <set, style, license — reason>

@@ -136,7 +136,20 @@ test('the command wrapper loads the skill and the plugin declares it', () => {
   assert.match(wrapper, /\$ARGUMENTS/);
 });
 
+// The shared part of Load batches: bullets and case table, which count for every mode.
 const shared = batches.split('\n### ')[0];
+
+// Placeholders (`platforms/<os>.md`, `references/brands/<slug>.md`) match any one name.
+const routedPatterns = prose(skillText).flatMap(({ line }) => [...line.matchAll(/`([^`]+)`/g)]).map((m) => m[1].split(ARROW)[0].trim())
+  .filter((p) => /^[\w<>./-]+\.md$/.test(p))
+  .map((p) => new RegExp(`^${p.replace(/[.]/g, '\\.').replace(/<[^>]+>/g, '[\\w-]+')}$`));
+
+test('the router names every skill file, so none is unreachable', () => {
+  const lost = files.map((f) => relative(skill, f))
+    .filter((f) => f !== 'SKILL.md' && !f.startsWith('quality/review/prompts/'))
+    .filter((f) => !routedPatterns.some((p) => p.test(f)));
+  assert.deepEqual(lost, []);
+});
 
 test('a case file named per OS exists for every OS its row takes', () => {
   const OS = { iOS: 'ios', Android: 'android', macOS: 'macos', Windows: 'windows', GNOME: 'gnome', KDE: 'kde' };

@@ -27,6 +27,6 @@ Each row: what disagreed, the ruling, and the one file that now holds it. Other 
 | C21 | platform icon leak: Hard or ◐ | Hard (idiom leakage) | `craft/anti-slop.md` → Hard tells |
 | C22 | Notion reference: emoji in UI | a reference never lifts a Hard tell; entry names the compliant equivalent | `references/index.md` → Choose |
 | C23 | Raycast reference: window blur everywhere | same rule: system material on macOS and Windows, solid elsewhere | `references/index.md` → Choose |
-| C24 | brand files claimed OS tokens | platform numbers live only in `platforms/<os>.md` and its `.tokens.json` | `platforms/README.md` |
+| C24 | brand files claimed OS tokens | look numbers live only in the platform files and their `.tokens.json`; duty numbers in `platforms/contract-*.md` | repo `docs/platform-defaults.md` |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

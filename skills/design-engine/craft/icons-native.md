@@ -27,6 +27,8 @@ A design-only HTML preview of a native screen (direction pick, mockup, sample pa
 
 - **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts allows (check the current license text first; never in a web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in the caption and Build Notes.
 - **Android:** Material Symbols, in the profile's style.
+- **Fonts:** a system font loads only by name in the font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`). Never embed or host a font whose license forbids it.
+- **License unclear:** use the platform file's stand-in and label it. A local mockup may use more than a public page.
 - **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never another OS's glyphs, never the product's set.
 
 | meaning | iOS (SF Symbols) | Android (Material Symbols) |

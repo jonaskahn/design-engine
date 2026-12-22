@@ -9,9 +9,12 @@ How to keep `skills/design-engine/platforms/` true. Agents never read this file;
 | `platforms/<os>.md` | rules, foundations, control metrics, structure, conventions | agents |
 | `platforms/<os>.tokens.json` | the same numbers as W3C design tokens (DTCG 2025.10) | the probe, token tools |
 | `platforms/<os>.preview.md` | device or window frame for previews | agents, only when drawing or checking a preview |
+| `platforms/<os>-parts.md`, `-build.md`, `-changes.md`, `qt-styles.md` | less common parts, native code, release notes, non-native Qt styles | agents, each only in its case (`SKILL.md` → Load batches) |
+| `platforms/contract-*.md` | the duties that hold under every look, floors with their numbers | agents, and the isolated contract reviewer |
+| `platforms/web.md`, `platforms/email.md` | the default look where there is no OS look | agents |
 | `docs/sources/<os>.md` | source list and open items | maintainers |
 
-Each platform number has one home: `platforms/<os>.md` and its tokens file together. Other skill files cite it as `platforms/<os>.md → Heading`.
+A look number has one home: the platform file that lists the part, with its tokens file. A duty number has one home: `platforms/contract-*.md`. Other skill files cite `path → Heading`.
 
 ## Token format
 
@@ -24,7 +27,7 @@ Each platform number has one home: `platforms/<os>.md` and its tokens file toget
 ## Keeping these files true
 
 - Change a number only with a source of the level the row claims. Write the source in the row, and the link in `docs/sources/<os>.md`.
-- Change the table and the tokens together.
+- Change the table and the tokens together, and the contract row when the number is a duty.
 - Bump **Verified as of** in the `.md` and `verified` in the tokens when you re-check, and the next-check date.
 - Keep rules short and testable. A rule that only repeats a number belongs in the table.
 - Run `bash scripts/test.sh`; `evals/probe/check.mjs` reads the iOS and Android tokens.

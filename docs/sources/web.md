@@ -1,6 +1,6 @@
 # Web system default — sources and open items
 
-Maintainer notes for `skills/design-engine/platforms/web.md` and `web.tokens.json`. Verified as of 2026-12-15. The look is a set of design defaults chosen for this skill; the sources back the scales it borrows and the browser facts it states.
+Maintainer notes for `skills/design-engine/platforms/web.md`. Verified as of 2026-12-15. The look is a set of design defaults chosen for this skill; the sources back the scales it borrows and the browser facts it states.
 
 ## Sources
 

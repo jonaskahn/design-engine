@@ -4,7 +4,7 @@ Use for a web target when the user names no style, reference or brand and the pr
 
 Verified as of: 2026-12-15. Sources: docs/sources/web.md (maintainer notes, not installed).
 
-Numbers as tokens: `platforms/web.tokens.json`. Motion: `apps/web/motion.md`.
+Motion: `apps/web/motion.md`.
 
 Browser and OS draw the look (system font, native controls, the user's light or dark choice); a thin token layer finishes it. Values are design defaults chosen for this skill; browser-support facts carry ✓ and a source.
 

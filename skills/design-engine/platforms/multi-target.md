@@ -1,6 +1,6 @@
 # Multi-target
 
-One product on several app types, OS targets (iOS and Android) or a cross-platform framework. Frameworks: `platforms/frameworks.md` → Frameworks, only when one is in play. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Say which and why. Verified as of: 2026-12-11.
+Any native target, or one product on several app types or OS targets. Cross-platform framework in use: `platforms/frameworks.md` → Frameworks. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Say which and why. Verified as of: 2026-12-11.
 
 ## Brand layer vs platform layer
 
@@ -10,6 +10,17 @@ Default: **native per platform, brand in content.**
 - **Platform layer (per target):** navigation, window chrome, title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
 
 **One brand design everywhere** (`look: custom`): only on user request; native per platform stays **Recommended** for new builds. Fits best in content-led apps (media, games, marketing-heavy commerce). Still keep the platform contract (`platforms/contract.md`): back gesture, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates. Tab placement and other idioms are the app's own choice.
+
+## What each look keeps
+
+`settings.look` decides how much of `platforms/<os>.md` applies:
+
+- `native`: all of it, the brand layer on top.
+- `reference`: the look the user pointed to is the brand layer (`modes/mirror.md` → 2. Extract). Platform structure, targets and system parts stay unless the user says otherwise.
+- `custom`: structure and look are the app's own. The platform contract stays (`platforms/contract.md`).
+- `mixed`: the layers in `settings.look-scope` follow `custom`, every other layer `native`.
+
+An unlisted part has no checked number: look it up (`core/research.md` → Missing facts), or draw it as approximate (`core/rules.md` → Origin tags).
 
 ## Native by default
 

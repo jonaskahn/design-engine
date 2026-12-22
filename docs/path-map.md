@@ -26,7 +26,7 @@ Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md
 | `modes/continue.md` | `SKILL.md` → Continue; `modes/tune.md` → Next screen |
 | `apps/web/tells.md`, `apps/mobile/tells.md`, `apps/desktop/tells.md` | `apps/tells.md` |
 | `apps/_template/README.md` | `apps/placeholders.md`; repo `docs/adding-an-app-type.md` |
-| `design/README.md` | `platforms/README.md`; repo `docs/platform-defaults.md` |
+| `design/README.md` | `platforms/multi-target.md` → What each look keeps; repo `docs/platform-defaults.md` |
 | `_shared/markets/index.md` | `markets/index.md` (load list) + `markets/details.md` |
 | `_shared/quality/review-agents.md` | `quality/review/page.md` |
 | `json metrics` block in `design/<os>.md` | `platforms/<os>.tokens.json` |
