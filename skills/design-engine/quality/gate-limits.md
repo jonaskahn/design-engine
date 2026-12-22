@@ -1,6 +1,6 @@
 # Slop gate: limits
 
-Loaded with `quality/gate.md` only when its case applies: email target, native target, no Node, a `.fig` mockup.
+Loaded with `quality/gate.md` only when its case applies: email target, native target, no Node.
 
 ## Email
 
@@ -19,21 +19,3 @@ Search the changed files for the scanner's patterns (`--rules`, Hard tells, cata
 ## Native code
 
 The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: visual pass, or a tree dump for sizes (`quality/capture-native.md`). Idiom findings count only under a native look (`quality/review/native.md` → Layers).
-
-## OpenPencil
-
-A converted `.fig` (`library/openpencil.md` → One pipeline) passed the whole gate as HTML first, probe included. The conversion adds three checks; each goes on the score line:
-
-- **Fonts:** `fonts ✓`, or `fonts ✗ <family> → <stand-in>`. A replaced font rejects the file; never ✓ by default (`library/openpencil.md` → Font gate).
-- **Pixels:** `fig ✓ <share>%` against the HTML capture, or `fig not verified <share>%`. No `--compare` run: `fig not verified (no compare)` (`library/openpencil.md` → Pixel check).
-- **Scan** the `.fig` too, as a cross-check with OpenPencil's lint. A finding the HTML scan didn't have points at the conversion: report it, fix the HTML or the marks, convert again.
-
-A `.fig` with no checked HTML behind it (a file the user gives to `review` or `mirror`) runs the gate with these limits:
-
-- **Scan** the file through the CLI, or a saved dump with `--fig-json` (`library/openpencil.md` → Check). Floor and Hard 0. Exit 3: the score line says `scan: not checked` with the reason, never ✓.
-- **Checked at build:** rules that need code (markup, ARIA, input types, hover, cascade, breakpoints) are listed by the scan. Copy that list into Build Notes as checked at build. A build runs them on the code.
-- **Measures:** the scan measures the tree itself (padding, text size, leading, targets, overflow, group gaps). A `tune` on a `.fig` takes its baseline from `scripts/measure-fig.mjs --regions`.
-- **Probe:** does not run; it needs a browser page. Score line: `probe — (.fig: measures and lint)`.
-- **Look and review** on `export_image` PNGs of every frame, as captures. All tests apply, except clickability (10): judge what looks tappable, with no handlers to compare.
-
-OpenPencil fails mid-gate: `library/openpencil.md` → Fallback. It never fails the gate.

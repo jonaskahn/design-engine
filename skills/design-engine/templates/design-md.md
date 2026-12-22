@@ -32,8 +32,6 @@ Entry point of the project's library (`library/library.md`). Follows the Google 
   | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `apps/mobile/devices.md` |
 
-- Not a DESIGN.md key: `mockup`. It is asked before DESIGN.md exists, so it lives in `.design-engine/settings.md` (`templates/project-settings.md`).
-
 - Token groups: `colors` (at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
 - Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys (`button-primary-hover`).
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
