@@ -26,7 +26,7 @@ Expressive changes and vendor evidence: `platforms/android-changes.md`. Load onl
 
 ## Default rules
 
-Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-mobile.md`.
+Contract rules (every look): 6, 15, 18. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-mobile.md`.
 
 1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme, `MotionScheme.expressive()`; `standard()` on dense data screens.
 2. Color only through roles. Separate layers with `surface` and `surfaceContainerLowest…Highest`, not drop shadows. Shadows only where the component has one (FAB, menu, nav bar Level2).

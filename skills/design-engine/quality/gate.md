@@ -30,7 +30,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 
 ## 2. Probe
 
-Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or Hard findings count like scan ones.
+Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or Hard findings count like scan ones. Both tools report the same defect: the probe's tier counts, the scanner's ◐ is dropped.
 
 ## 3. Look
 
@@ -78,18 +78,18 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 
 | level | means (every reviewer) | scanner and probe tier |
 |---|---|---|
-| P0 | a Floor or Hard rule broken, with evidence | Floor, Hard |
+| P0 | a Floor or Hard rule broken, or a contract duty whose loss blocks a task, with evidence | Floor, Hard |
 | P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic | — |
 | P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified* | Soft |
 | P3 | polish | — |
 
-- **Native layers:** contract, own system and idiom findings rank by `quality/review/native.md` → Layers. A custom look is never a finding by itself, on any app type (`quality/review/look.md` → Four questions).
+- **Layers:** contract findings, on every app type, rank by `platforms/contract.md` → Judging; own system and idiom findings by `quality/review/native.md` → Layers. A custom look is never a finding by itself, on any app type (`quality/review/look.md` → Four questions).
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: screenshot region (capture file and area) or probe node with measured value. Any missing: P2, *unevidenced*. Scanner findings carry `file:line`.
 - **Level** (light, medium, heavy) and risk raise the evidence bar, the cap and task-path severity: `quality/review/context.md` → Level.
 - **How often it hurts.** Within a level, rank by three things: how often the user meets the problem, how hard it is to get past, whether it returns at every visit. A P3 repeated in a daily task counts as P2. Meeting a problem only once never lowers a Floor, a Hard rule or a blocked task.
 - **Rank and cap.** P0 and P1 in full. P2 and P3: at most five per reviewer, worst first. ◐ in a separate list that never fails the gate.
-- **Targeted fixes only.** Smallest fix each. Reviewers never propose a reshape and never re-pick a locked decision (direction, palette, type, a recorded exception). A recorded exception is never a finding.
+- **Targeted fixes only.** Smallest fix each. Reviewers never propose a reshape and never re-pick a locked decision (direction, palette, type, a recorded exception). A valid recorded exception is never a finding: none lifts a Floor, and a Hard rule lifts only with source `user` or `locked` (`core/rules.md` → Precedence).
 
 ### Fix loop
 
@@ -97,7 +97,7 @@ Fails: fix and re-check, **at most two loops**. One loop covers scanner, probe, 
 
 In the loop: Floor, Hard, P0, P1 fixed · Soft unrecorded and visual findings (at their tier) fixed until pass conditions hold · P2, P3 listed · ◐ listed apart, never counted.
 
-Anything still open after loop 2: `quality/gate-open.md`. Floor, Hard and P0 keep being fixed past the limit; never shown as a pass. The gate never blocks silently and never passes silently.
+Anything still open after loop 2: `quality/gate-open.md`.
 
 ## 6. Record
 

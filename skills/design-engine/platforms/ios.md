@@ -26,7 +26,7 @@ Release notes, iOS 26 to 27 and iPhone Duo: `platforms/ios-changes.md`. Load onl
 
 ## Default rules
 
-Contract rules (every look): 8 (11 pt floor, text to 200%), 10, 14, 22. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-mobile.md`.
+Contract rules (every look): 8 (11 pt floor, text to 200%), 10, 14, 22. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-mobile.md`.
 
 1. Target iOS/iPadOS 27 with Liquid Glass. Name the glass slider state you draw (default tint); check clear, tinted, Reduce Transparency and Increase Contrast.
 2. Glass only on the functional layer: bars, tab bar, sidebars, menus, popovers, alerts. Never on rows, cards or backgrounds. Knobs turn to glass only while dragged.

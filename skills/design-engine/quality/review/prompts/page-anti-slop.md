@@ -1,6 +1,6 @@
 # Page brief: anti-slop
 
-Shared rules: `quality/review/page.md`. `{look}`: `quality/review/look.md` → Free and fixed, Four questions. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `quality/review/page.md`. `{look}`: `quality/review/look.md` → Free and fixed, Four questions. `{tells_md}`: the app type's section of `apps/tells.md`; on native targets, only the tells its look allows, with the idiom severities (`quality/review/native.md` → Layers), and where idiom is judged also Default rules, Control metrics and Tells of `platforms/<os>.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -17,7 +17,7 @@ INPUTS
 - DESIGN.md and its ledger: {design_md}
 - Brief with its Market line: {brief}
 - Icon level, slots and exceptions: {icons}
-- Rubric: {anti_slop_md} and {tells_md}; native screens: only the tells its look allows (`quality/review/native.md` → Layers)
+- Rubric: {anti_slop_md} and {tells_md}
 - Look rules: {look}
 - Level: {level}
 

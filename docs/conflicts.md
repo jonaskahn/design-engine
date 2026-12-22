@@ -12,7 +12,7 @@ Each row: what disagreed, the ruling, and the one file that now holds it. Other 
 | C6 | iOS primary action count | at most one `.prominent` action per toolbar | `platforms/ios.md` rule 6 |
 | C7 | macOS Empty Trash default vs UX-H7 | platform exception written into UX-H7 | `craft/ux-rules.md` → UX-H7 |
 | C8 | existing-logic conflict: P0 or P1 | P1; one severity table | `quality/gate.md` → Severity |
-| C9 | pass rule vs reviewer P1 vs loop limit | one loop table, at most two loops; Floor, Hard, P0 fixed past it | `quality/gate.md` → Fix loop |
+| C9 | pass rule vs reviewer P1 vs loop limit | one loop table, at most two loops; Floor, Hard, P0 fixed past it | `quality/gate.md` → Fix loop, `quality/gate-open.md` |
 | C10 | stack threshold restated in the gate | one home | `core/rules.md` → Tiers |
 | C11 | component sheet had no review owner | per-component review owns it (gate step 4b) | `quality/review/component.md` |
 | C12 | router lists missed files the modes call | load batches follow the mode files; a test checks refs | `SKILL.md` → Load batches |

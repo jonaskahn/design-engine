@@ -9,7 +9,7 @@ How review and the gate judge a native screen, once its look is read (`quality/r
 | layer | judged when | covers | rubric |
 |---|---|---|---|
 | **Platform contract** | always | text scale, targets, contrast, color settings, back and escape, window duties, keyboard, screen reader, motion, what happens between screens | `platforms/contract.md` |
-| **Platform idiom** | `native`, `reference`, the native layers of `mixed` | materials, shapes, control set and placement, `[idiom]` rules, look tells | `platforms/<os>.md`, `apps/tells.md`, `craft/anti-slop.md` → Hard tells |
+| **Platform idiom** | `native`, `reference`, the native layers of `mixed` | materials, shapes, control set and placement, rules not tagged as contract, look tells | `platforms/<os>.md`, `apps/tells.md`, `craft/anti-slop.md` → Hard tells |
 | **Own system** | `custom`, the custom layers of `mixed` | the checks below | the app's `settings.design-system`, else its repeated components |
 
 **Own system checks:**
@@ -25,12 +25,14 @@ How review and the gate judge a native screen, once its look is read (`quality/r
 
 **Severity by layer** (evidence rules: `quality/gate.md` → Severity):
 
-| level | contract | own system | idiom |
-|---|---|---|---|
-| P0 | blocks a task or breaks a Floor | — | Hard tell under a native look |
-| P1 | slows a top task | inconsistent on a top task; a custom control fails the walkthrough | — |
-| P2 | off the top tasks | missing secondary states; unrecorded mixed look | Soft tell under a native look |
-| P3 | — | polish | one note per screen under a custom look |
+| level | own system | idiom |
+|---|---|---|
+| P0 | — | Hard tell where idiom is judged |
+| P1 | inconsistent on a top task; a custom control fails the walkthrough | — |
+| P2 | inconsistent off the top tasks; missing secondary states; unrecorded mixed look | Soft tell where idiom is judged |
+| P3 | polish | one note per screen under a custom look |
+
+Contract findings: `platforms/contract.md` → Judging.
 
 **Walkthrough** for each custom control on a top task: question 2 of `quality/review/look.md` → Four questions.
 
@@ -52,7 +54,7 @@ How review and the gate judge a native screen, once its look is read (`quality/r
 
 ## Report
 
-- Findings grouped **Contract · Own system · Idiom**; Idiom only under a native look.
+- Findings grouped **Contract · Own system · Idiom**; Idiom only where Layers judges it.
 - The look reading and its source under Assumed context.
 - **Readiness**, when the target has an official checklist: iOS Accessibility Nutrition Labels; Android Core app quality and Adaptive app quality test IDs; Microsoft Store policy 10.1 and 10.4; the GNOME or KDE accessibility procedure (`platforms/<os>.md` → Accessibility settings). Unchecked rows say so.
 

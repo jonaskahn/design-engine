@@ -1,6 +1,6 @@
 # Page brief: cross-check
 
-Shared rules: `quality/review/page.md`. Runs after the merge, before the fix loop (`quality/review/page.md` → Cross-check). `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `quality/review/page.md`. Runs after the merge, before the fix loop (`quality/review/page.md` → Cross-check). `{severity}`: `quality/gate.md` → Severity, whole, with `platforms/contract.md` → Judging, and on native targets `quality/review/native.md` → Layers. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

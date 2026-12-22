@@ -24,7 +24,7 @@ Qt 6.9 to 6.12 and macOS 26: `platforms/qt-changes.md`. Load only to refresh thi
 
 ## Default rules
 
-Contract rules (every look): 11 (window chrome duties), 15, 16. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-desktop.md`.
+Contract rules (every look): 11 (window chrome duties), 15, 16. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
 
 1. Pick the style per OS from Qt's default table (Foundations). Never put one Qt style on every OS unless the user asks for a brand shell.
 2. Widgets desktop tools: the platform style (windows11, macOS, Fusion, or Breeze on KDE) with a full menu bar, a toolbar, dock panels and a status bar.

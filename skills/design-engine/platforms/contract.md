@@ -29,7 +29,7 @@ App does not run: read the code for saved state, permission calls and stored dat
 
 ## Judging
 
-- **Severity:** a contract item that blocks a task or breaks a Floor is P0; one that slows a top task is P1; one off a top task is P2. Evidence rules: `quality/gate.md` → Severity.
+- **Severity:** a contract item that blocks a task or breaks a Floor or Hard rule is P0; one that slows a top task is P1; one off a top task is P2. Evidence rules: `quality/gate.md` → Severity.
 - **No evidence, no pass.** An item the run could not check is `Not measured`, listed by name.
 - **Web and email:** the probe, the captures and a manual pass are the evidence. Native evidence levels do not apply.
 - **One question per item:** does the duty survive? A custom back button that keeps edge swipe passes. A custom title bar that keeps Snap passes.

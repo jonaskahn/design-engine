@@ -24,7 +24,7 @@ Windows App SDK 1.7 to 2.x (`TitleBar` control, drag regions, `SystemBackdropEle
 
 ## Default rules
 
-Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19, 20, 21. The rest are idiom: judged only under a native look (`quality/review/native.md` → Layers). Contract values: `platforms/contract-desktop.md`.
+Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19, 20, 21. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
 
 1. Draw Windows 11 with WinUI 3 controls. Never draw macOS or GNOME chrome.
 2. Window: 8 px corners (0 when snapped or maximized), 1 px stroke, elevation 128 (HTML: Fluent `shadow64`).

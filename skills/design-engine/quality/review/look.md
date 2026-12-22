@@ -39,7 +39,7 @@ Stock is not a style: nobody chose it, so the anti-slop rubric applies as usual.
 
 Under a custom reading, ask these for each unusual choice, in order. This skill's own test, built from the owners' guides (`docs/SOURCES.md`).
 
-1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2.
+1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2; on a top task, P1.
 2. **Does it work as people expect?** The user notices it, knows what it does and sees that it worked. No, on a top task: P1.
 3. **Does it keep its duties?** The right column above. No: a contract finding, whatever the style (`platforms/contract.md` → Judging).
 4. **Does it serve the content,** or only replace a plain control? Only replaces: one optional tip, not counted.

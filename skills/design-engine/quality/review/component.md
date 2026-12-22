@@ -76,7 +76,7 @@ About 6k tokens of text, at most 3 contact sheets and 1 locator thumbnail, atom 
 
 ## Output
 
-JSON only, shaped as `quality/review/prompts/component-output.md`. Severity, evidence, cap: `quality/gate.md` → Severity. The reviewer picks only P1 or P2 for a task-blocking Soft issue, and P3. Every `measured` number comes from the probe slice.
+JSON only, shaped as `quality/review/prompts/component-output.md`. Severity, evidence, cap: `quality/gate.md` → Severity. The reviewer chooses a level only for a Soft issue (P1 when it blocks a task, else P2) and for polish (P3). Every `measured` number comes from the probe slice.
 
 ## Merge
 
