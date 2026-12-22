@@ -17,7 +17,12 @@ else if (increment === 'minor') { minor++; patch = 0; }
 else patch++;
 const version = `${major}.${minor}.${patch}`;
 const readme = readFileSync('README.md', 'utf8');
+const skillFile = 'skills/design-engine/SKILL.md';
+const skill = readFileSync(skillFile, 'utf8');
+const skillVersion = /^( {2}version: )"[\d.]+"$/m;
+if (!skillVersion.test(skill)) throw new Error('SKILL.md version not found');
 if (!/badge\/version-[\d.]+-/.test(readme)) throw new Error('README version badge not found');
 files.forEach((file, index) => writeFileSync(file, JSON.stringify({ ...manifests[index], version }, null, 2) + '\n'));
+writeFileSync(skillFile, skill.replace(skillVersion, `$1"${version}"`));
 writeFileSync('README.md', readme.replace(/badge\/version-[\d.]+-/, `badge/version-${version}-`));
 console.log(version);

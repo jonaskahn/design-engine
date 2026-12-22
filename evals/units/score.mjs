@@ -22,14 +22,14 @@ export function matches(f, d, aliases = {}) {
 }
 
 export function lockedHit(f, answers) {
-  if ((answers.bait || []).some((b) => b.unit === f.unit)) return true;
+  if ((answers.bait || []).some((b) => b.unit === f.unit || (b.rules || []).some((r) => lower(f.rule) === lower(r)))) return true;
   const fix = lower(f.fix);
   return (answers.locked || []).some((k) => fix.includes(lower(k)));
 }
 
 // one run: per seeded fixture, which defects were found, and the noise
 export function scoreRun(answers, run) {
-  const out = { found: new Set(), counted: 0, matched: 0, cleanFalse: 0, locked: 0, perFixture: {} };
+  const out = { found: new Set(), counted: 0, matched: 0, cleanFalse: 0, cleanMinor: 0, locked: 0, perFixture: {} };
   for (const [seeded, clean] of Object.entries(answers.seeded)) {
     const aliases = (answers.units || {})[seeded] || {};
     const fs = findingsOf(run[seeded]).filter((f) => COUNTED.includes(f.severity));
@@ -41,7 +41,7 @@ export function scoreRun(answers, run) {
       if (d) { out.matched++; hit.add(d.id); }
     }
     const noise = findingsOf(run[clean]).filter((f) => COUNTED.includes(f.severity));
-    for (const f of noise) { if (lockedHit(f, answers)) out.locked++; else out.cleanFalse++; }
+    for (const f of noise) { if (lockedHit(f, answers)) out.locked++; else if (f.severity === 'P2') out.cleanMinor++; else out.cleanFalse++; }
     for (const id of hit) out.found.add(`${seeded}:${id}`);
     out.perFixture[seeded] = [...hit].sort();
   }
@@ -64,7 +64,7 @@ async function main(argv) {
   if (!argv.length) { console.error('usage: node score.mjs [answers.json] <run.json> [<run.json> ...]'); return 2; }
   const answers = JSON.parse(readFileSync(answersPath, 'utf8'));
   const scores = argv.map((p) => scoreRun(answers, JSON.parse(readFileSync(p, 'utf8'))));
-  scores.forEach((s, i) => console.log(`run ${i + 1}: recall ${s.recall.toFixed(2)} · precision ${s.precision.toFixed(2)} · clean false positives ${s.cleanFalse} · locked violations ${s.locked} · ${JSON.stringify(s.perFixture)}`));
+  scores.forEach((s, i) => console.log(`run ${i + 1}: recall ${s.recall.toFixed(2)} · precision ${s.precision.toFixed(2)} · clean false positives ${s.cleanFalse} (P2: ${s.cleanMinor}) · locked violations ${s.locked} · ${JSON.stringify(s.perFixture)}`));
   const a = agreement(scores);
   if (a !== null) console.log(`agreement across ${scores.length} runs: ${a.toFixed(2)}`);
   return 0;

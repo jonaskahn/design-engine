@@ -53,8 +53,8 @@
       "agent": "sample",
       "findings": [
         {
-          "unit": "numerals",
-          "rule": "type",
+          "unit": "balances",
+          "rule": "mono-numerals",
           "severity": "P2",
           "fix": "swap IBM Plex Mono for the body face"
         },

@@ -14,6 +14,8 @@ Contents: Start · Mode · Continue · App type and targets · Surface · Varian
 
 ## Start
 
+No request: ask in one line what to design, change or review, and load nothing first.
+
 1. Classify, Mode to Kind, plus scope: screens, features, the part and its boundary (`core/ask.md → Intent or craft`). Unclear points join the routing question (`core/ask.md → Turns`).
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `core/ask.md → Detect` extras: one more batch.
 3. Report the inventory (`core/ask.md → Inventory`), then ask.

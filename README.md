@@ -112,7 +112,8 @@ Confirmed preferences and researched references live outside projects and surviv
 ├── trends/
 ├── markets/
 ├── icons/
-└── references/
+├── references/
+└── facts/
 ```
 
 ## Standalone checks
@@ -123,7 +124,7 @@ Run all script regression tests (Node.js 22+ and Bash; no npm dependencies):
 bash scripts/test.sh
 ```
 
-GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux and macOS with Node.js 22 and 24.
+GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24.
 
 ### Releases
 
@@ -131,7 +132,7 @@ Pushes and merges to `main` run tests only. CI never increments versions or crea
 
 To publish a production release, manually create and push a `vMAJOR.MINOR.PATCH` tag on a commit already on `main`. The tag triggers release tests, a GitHub release with generated notes, and GitHub Pages deployment. Existing releases are left in place on retries. The **Release** workflow can also be run manually with an existing version tag.
 
-Update both plugin manifests and this README's version badge in your release pull request. After it merges, create the tag with `git tag -a v<VERSION> <MAIN_COMMIT> -m "Release v<VERSION>"` and push it with `git push origin v<VERSION>`. The optional local helper `bash scripts/release.sh [patch|minor|major]` prepares a version commit and local tag; it does not push anything. If using that helper, merge the version changes first and ensure the tag points to the resulting commit on `main` before pushing it.
+Update both plugin manifests, `skills/design-engine/SKILL.md` and this README's version badge in your release pull request. After it merges, create the tag with `git tag -a v<VERSION> <MAIN_COMMIT> -m "Release v<VERSION>"` and push it with `git push origin v<VERSION>`. The optional local helper `bash scripts/release.sh [patch|minor|major]` prepares a version commit and local tag; it does not push anything. If using that helper, merge the version changes first and ensure the tag points to the resulting commit on `main` before pushing it.
 
 Pages takes its displayed version from the latest published release when building the deployment artifact. CI does not commit version changes back to `gh-pages`, avoiding conflicts with site edits.
 
@@ -158,7 +159,9 @@ node skills/design-engine/scripts/measure.mjs preview.html m.json --width 402
 node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json
 ```
 
-The scanner reads project settings and documented exceptions from `DESIGN.md`. With `--json`, it exits with code 1 on a floor or Hard finding.
+`--platform` takes `web`, `ios`, `android`, `macos`, `windows`, `gnome` or `kde`.
+
+The scanner reads project settings and documented exceptions from `DESIGN.md`. It exits with code 1 on a floor or Hard finding.
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 
@@ -170,7 +173,7 @@ node .design-engine/probes/<screen>.probe.mjs
 node skills/design-engine/scripts/probe/run.mjs --records records.json
 ```
 
-With no browser it renders nothing, exits 3, and says **Not checked on screen** instead of a pass. It keeps only `summary.md` and `summary.json`; raw records are deleted. See `skills/design-engine/scripts/probe/README.md`.
+With no browser it renders nothing, exits 3, and says **Not checked on screen** instead of a pass. It keeps only its summaries (and `units.json` after a unit run); raw records are deleted. See `skills/design-engine/scripts/probe/README.md`.
 
 ## Project structure
 
@@ -179,7 +182,7 @@ skills/design-engine/
 ├── SKILL.md                 # entry point: routes and per-stage load batches
 ├── core/                    # rules, questions + existing-design detection, research
 ├── modes/                   # sketch, tune, mirror, reshape, review
-├── platforms/               # one file per OS + .tokens.json; web and email default looks
+├── platforms/               # one file per OS + .tokens.json; web and email default looks; platform contracts
 ├── apps/                    # app kinds: web, mobile, desktop, email; tells, placeholders
 ├── craft/                   # UX, copy, forms, comfort, components, motion, icons, anti-slop
 ├── direction/               # briefs, creativity, palettes, trends, intake

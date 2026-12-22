@@ -9,7 +9,7 @@ Override vocabulary, when the brand, a lock or the user's words point away from 
 - no animation: level 0
 - very subtle feedback only: level 1 everywhere
 - noticeable but restrained: the context default
-- strong sense of motion: the Bold ceiling (`direction/creativity.md` → Range), moments 3
+- strong sense of motion: the Bold ceiling (`craft/motion.md` → Read the screen), moments 3
 - highly dynamic showcase: 3 where context and range allow; eye-comfort rules still hold
 
 ## Controls

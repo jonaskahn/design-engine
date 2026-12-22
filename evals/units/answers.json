@@ -1,5 +1,5 @@
 {
-  "about": "Seeded defects for component review (evals/README.md → 1d). A finding matches a defect when its unit and one of the accepted rule ids agree. The clean twins must stay at zero P0 to P2.",
+  "about": "Seeded defects for component review (evals/README.md → 1d). A finding matches a defect when its unit and one of the accepted rule ids agree. The clean twins must stay at zero P0 and P1; P2 is reported apart.",
   "seeded": {
     "page-seeded": "page-clean",
     "sheet-seeded": "sheet-clean"

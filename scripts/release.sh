@@ -7,7 +7,7 @@ case "$increment" in patch|minor|major) ;; *) echo 'Usage: bash scripts/release.
 [[ -z $(git status --porcelain) ]] || { echo 'Release requires a clean working tree' >&2; exit 1; }
 
 version=$(node scripts/version.mjs "$increment")
-git add .claude-plugin/plugin.json .claude-plugin/marketplace.json README.md
+git add .claude-plugin/plugin.json .claude-plugin/marketplace.json skills/design-engine/SKILL.md README.md
 git commit -m "chore: release v$version [skip ci]"
 git tag -a "v$version" -m "Release v$version"
 echo "tag=v$version"

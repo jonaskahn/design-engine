@@ -25,6 +25,8 @@ function fixture(t) {
   mkdirSync(join(dir, '.claude-plugin'));
   for (const file of ['scripts/version.mjs', 'scripts/release.sh', 'scripts/publish-release.sh']) copyFileSync(join(root, file), join(dir, file));
   for (const name of ['plugin', 'marketplace']) writeFileSync(join(dir, `.claude-plugin/${name}.json`), '{"name":"design-engine","version":"3.1.1"}\n');
+  mkdirSync(join(dir, 'skills/design-engine'), { recursive: true });
+  writeFileSync(join(dir, 'skills/design-engine/SKILL.md'), '---\nmetadata:\n  version: "3.1.1"\n---\n');
   writeFileSync(join(dir, 'README.md'), '![version](https://img.shields.io/badge/version-3.1.1-226766)\n');
   const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } }).trim();
   git('init', '--initial-branch=main');
@@ -38,6 +40,14 @@ function fixture(t) {
   return { dir, git };
 }
 
+test('manifests, skill and README badge carry one version', () => {
+  const read = (file) => readFileSync(join(root, file), 'utf8');
+  const version = JSON.parse(read('.claude-plugin/plugin.json')).version;
+  assert.equal(JSON.parse(read('.claude-plugin/marketplace.json')).version, version);
+  assert.match(read('skills/design-engine/SKILL.md'), new RegExp(`^ {2}version: "${version.replaceAll('.', '\\.')}"$`, 'm'));
+  assert.ok(read('README.md').includes(`badge/version-${version}-`));
+});
+
 for (const [increment, expected] of [[undefined, '3.1.2'], ['minor', '3.2.0'], ['major', '4.0.0']]) {
   test(`release ${increment || 'default patch'} updates metadata and creates a tag`, (t) => {
     const { dir, git } = fixture(t);
@@ -46,6 +56,7 @@ for (const [increment, expected] of [[undefined, '3.1.2'], ['minor', '3.2.0'], [
     assert.equal(result.status, 0, result.stderr);
     for (const name of ['plugin', 'marketplace']) assert.equal(JSON.parse(readFileSync(join(dir, `.claude-plugin/${name}.json`))).version, expected);
     assert.ok(readFileSync(join(dir, 'README.md'), 'utf8').includes(`version-${expected}-`));
+    assert.ok(readFileSync(join(dir, 'skills/design-engine/SKILL.md'), 'utf8').includes(`version: "${expected}"`));
     assert.equal(git('rev-parse', `v${expected}^{commit}`), git('rev-parse', 'HEAD'));
     assert.equal(git('status', '--porcelain'), '');
     assert.equal(readFileSync(output, 'utf8'), `tag=v${expected}\n`);

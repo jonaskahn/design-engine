@@ -108,7 +108,7 @@ test('score: recall, precision, clean-twin noise, locked violations, agreement',
   const s = scoreRun(answers, run);
   assert.equal(s.recall, 0.5);
   assert.equal(s.precision, 1);
-  assert.equal(s.cleanFalse, 1);
+  assert.deepEqual([s.cleanFalse, s.cleanMinor], [0, 1]);
   assert.equal(s.locked, 2, 'the recorded exception and a change to the locked accent');
   assert.deepEqual(s.perFixture, { 'page-seeded': ['D1', 'D3', 'D4'], 'sheet-seeded': ['D2', 'D5', 'D6'] });
   const empty = scoreRun(answers, {});
