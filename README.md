@@ -75,7 +75,7 @@ Use natural-language requests to select the work:
 - **Reference match (`mirror`):** “Make our pricing page look like this screenshot.”
 - **Redesign (`reshape`):** “Give this dashboard a new look.”
 - **Continue (`continue`):** “Build the billing screen using our design library.”
-- **Review (`review`):** “What's wrong with this screen?” Returns ranked findings without changing files.
+- **Review (`review`):** “What's wrong with this screen?” Returns ranked findings without changing files. Ask for a light, medium or heavy review; medium is the default, and heavy also researches the web first. What it learned is saved only if you say yes.
 
 Existing tokens and layouts guide scoped changes. Multi-platform products share a brand layer while keeping native navigation, controls, typography, and motion. Checks cover accessibility, component states, layout drift, and generic design patterns; unverified device or manual checks are reported.
 

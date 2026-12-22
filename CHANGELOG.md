@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — reviews by level, use and duty
+
+Reviews take the depth you ask for, judge a screen by how people really use it, and check every kind of app against its platform's duties.
+
+- **Levels** light, medium and heavy replace standard, strict and critical (`quality/review/context.md` → Level). Medium is the default; a review suggests a level from the app's size and complexity (`modes/review.md` → Level). The level is never stored: `settings.review` is gone and ignored in old files. Risk screens keep their stricter rules at every level.
+- **Use line and walkers:** the packet says how often, how long and with what interruptions a screen is used; the task walk is done as a new, daily, returning or unsure user (`quality/review/context.md` → Walkers).
+- **Watch for** lists for shops, work apps and AI chats, now loaded by reviews (`apps/web/surfaces/`).
+- **Platform contract for every app type:** split into web, mobile, desktop and email files, each with what happens between screens: coming back, start, waiting, permissions, notifications, offline (`platforms/contract.md`).
+- **Look reading** on every app type, with four questions that tell a deliberate style from a mistake (`quality/review/look.md`).
+- **Sources:** a serious platform finding is checked at its source or marked *unverified*; heavy sends three web research agents first, 20 pages at most (`core/research.md` → Review, Heavy research).
+- **Learning:** checked facts and rejected findings are saved, only after a yes (`modes/review.md` → Learn, `library/user-store.md` → Facts).
+- **Designing** starts from the same Use line and duties; "research first" runs the research agents before a new design.
+- **Numbers** in the scanner tables are labelled official, research or opinion (`docs/sources/numbers.md`). Android gets its own line length limit, 75.
+- **Fixes:** Flathub's page no longer counts as an app readiness checklist; the Windows touch target and Android 200% text are confirmed by their owners.
+
 ## 3.4.0 — /design-engine command
 
 Claude Code can call the skill by name: `/design-engine <request>`. Nothing else changes.
