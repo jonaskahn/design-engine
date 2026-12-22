@@ -37,7 +37,7 @@ Never `ui-sans-serif` or `ui-monospace` alone: only Safari supports them ✓ MDN
 | 7 | 28/36 | h2 |
 | 8 | 35/40 | h1, page title |
 
-Steps follow the Radix Themes type scale ✓. Reading width: about 70ch ◌, within the scanner's MEASURE table (`scripts/slop-scan.mjs --tables`).
+Steps follow the Radix Themes type scale ✓. Reading width: about 70ch, this skill's choice within the scanner's MEASURE table (`scripts/slop-scan.mjs --tables`).
 
 ## Spacing and radius
 

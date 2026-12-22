@@ -30,7 +30,7 @@ Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a 
 
 1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme, `MotionScheme.expressive()`; `standard()` on dense data screens.
 2. Color only through roles. Separate layers with `surface` and `surfaceContainerLowest…Highest`, not drop shadows. Shadows only where the component has one (FAB, menu, nav bar Level2).
-3. Type on the M3 ramp in the system sans. Emphasized weights only for hero or selected moments. No height or line count tied to Roboto metrics: from Android 18 the OEM can change the system sans.
+3. Type on the M3 ramp in the system sans. Emphasized weights only for hero or selected moments. Running text stays within the Android measure (`MEASURE.maxChBy.android`, `scripts/slop-scan.mjs --tables`) ✓. No height or line count tied to Roboto metrics: from Android 18 the OEM can change the system sans.
 4. Corners only from the scale: 4 · 8 · 12 · 16 · 20 · 28 · 32 · 48 · full.
 5. Spacing on the 4 dp scale; 2, 6, 10 and 14 only inside components. 16 dp side insets on compact width.
 6. Every tappable element gets a 48 × 48 dp target, even when its visual is 32 or 40.

@@ -17,6 +17,5 @@ Maintainer notes for `skills/design-engine/platforms/web.md` and `web.tokens.jso
 
 ## Open items
 
-- Reading width "about 70ch" is a design default, not sourced; align it with the scanner's MEASURE table.
 - iOS Safari zoom on focus under 16px text: not re-checked against WebKit documentation.
 - Open Props as a token source: not researched in depth.

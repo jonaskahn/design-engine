@@ -1,6 +1,6 @@
 # Comfort
 
-How screen feels after an hour: space, text size and leading, contrast without glare. Principles and vocabulary only. **No taste numbers here.** They live in tables atop `scripts/slop-scan.mjs` (`COMFORT`, `MEASURE`; all: `--tables`), which scanner measures build against. Standards keep their own numbers (target size, contrast, text spacing).
+How screen feels after an hour: space, text size and leading, contrast without glare. Principles and vocabulary only. **No taste numbers here.** They live in tables atop `scripts/slop-scan.mjs` (`COMFORT`, `MEASURE`; all: `--tables`), which scanner measures build against. Most are this skill's opinion; a comment beside each table says which are not. Standards keep their own numbers (target size, contrast, text spacing).
 
 ## Levels
 
@@ -32,7 +32,7 @@ One scale for whole skill: **compact**, **regular**, **comfortable**.
 1. **Space comes from scale.** Every padding, margin and gap is spacing step. Off-scale is decision to record, not rounding (`off-scale-spacing`).
 2. **Inside space is not outside space.** Padding keeps content clear of edge on every side. No side much smaller than its opposite. No zero padding on box that draws background or border (`tight-padding`).
 3. **Space shows grouping.** Between groups clearly larger than inside group (`group-gap`, rendered page only). Rules and borders are for structure, not stand-in for space.
-4. **Text has room.** Running text keeps size for its level and line height for its script (`small-text`, `tight-leading`). A market note can raise either, never lower it. Headings may be tighter than body.
+4. **Text has room.** Running text keeps size for its level and line height for its script (`small-text`, `tight-leading`). Long reading text takes comfortable leading at every level. A market note can raise either, never lower it. Headings may be tighter than body.
 5. **Contrast without glare.** No pure black on pure white (`pure-black-white`). Dark themes lift surfaces by tone, not shadow, and avoid saturated colors on dark surfaces.
 6. **Structure may be drawn.** Native separators stay. Authored row dividers only under `borders: structural`. Decorative one-sided rules stay Hard.
 7. **Survives user settings.** Readable when user overrides line height, paragraph, letter and word spacing (WCAG 1.4.12), and when text scales.

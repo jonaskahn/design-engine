@@ -30,7 +30,7 @@ P1–P18, each mapped to the rule IDs that test it: `craft/ux-principles.md` (lo
 - **Labels.** Displayed data may drop labels. Form inputs never do (`UX-H4`).
 - **Disabled-until-valid submit** is Soft: allowed only when missing requirement is stated next to button.
 - **Habit loops** are not deceptive in themselves: Soft, with Manipulation Matrix note (`UX-S12`). Deceptions are Floor or Hard (`UX-F3`, `UX-H9`).
-- **Response times.** 0.1 s / 1 s / 10 s are thresholds. "Under 400 ms" is goal, never pass line.
+- **Response times.** 0.1 s / 1 s / 10 s are thresholds *(secondary, NN/g)*. "Under 400 ms" is goal, never pass line.
 - **Rule vs task.** When rule and top tasks disagree, report finding with options, one **Recommended**. Never pick silently.
 
 ## Rules

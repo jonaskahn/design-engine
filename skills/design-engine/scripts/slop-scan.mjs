@@ -111,7 +111,8 @@ const isCream = (c) => !c.oklch && c.l >= 0.9 && c.l < 0.985 && c.s >= 0.12 && c
 const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.35 && c.s <= 0.8 && c.h >= 5 && c.h <= 28;
 
 // ---------- comfort (the ONLY place comfort numbers live; craft/comfort.md holds principles, no numbers) ----------
-// Starting values, tuned by the evals. pad = [vertical, horizontal] floors per component kind, in px.
+// Where every number below comes from (official, research or opinion): docs/sources/numbers.md in the repo.
+// Opinion, tuned by the evals, except leading 1.5: WCAG 1.4.8 (AAA). pad = [vertical, horizontal] floors per component kind, in px.
 // icon = the visual inset of an icon-only control (box edge to glyph edge), read only by scripts/probe/ (rendered).
 // body = size floor for running text; min = size floor for any text; leading = line-height ratio floor for
 // running text; group = how much larger the space between groups must be than the space inside one.
@@ -126,11 +127,12 @@ const LEVELS = Object.keys(COMFORT);
 const TARGET = { web: 24, coarse: 44, ios: 44, android: 48 };
 const PLATFORMS = Object.keys(TARGET).filter((k) => k !== 'coarse');
 // blockWords / blockLines: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
-// maxCh: characters per line on the web and by default; maxChBy: a platform that sets its own (KDE: platforms/kde.md).
-const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5, maxChBy: { kde: 85 } };
+// maxCh: characters per line on the web and by default, WCAG 1.4.8 (AAA); maxChBy: a platform that sets its own
+// (Android: platforms/android.md, KDE: platforms/kde.md). The other values are opinion.
+const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, blockLines: 5, maxChBy: { android: 75, kde: 85 } };
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
-// MOTION: durations in ms, travel in px. timing = [min, max] per surface; exitFaster = share shorter than the entry.
+// MOTION: durations in ms, travel in px. phone, press and fullScreen are research (NN/g); the rest is opinion. timing = [min, max] per surface; exitFaster = share shorter than the entry.
 // web: the default duration steps of the web look (apps/web/motion.md names them --motion-duration-<step>); hover is
 // the range for color, background or elevation on hover. A web page under a fine pointer keeps to timing.desktop;
 // xl (400) is for full-screen spatial motion only, inside fullScreen.
@@ -140,9 +142,9 @@ const MOTION = {
   travel: [4, 16], peerFade: 150, popoverScale: 0.96, press: 100,
   follow: 50, stagger: { items: 5, gap: 30, total: 200 },
 };
-// ICONS: stroke in px at a 20 px icon, the text weights it matches, and the size ramp [icon px, text px range].
+// ICONS (opinion): stroke in px at a 20 px icon, the text weights it matches, and the size ramp [icon px, text px range].
 const ICONS = { stroke: { at20: 1.5, weights: [400, 500], heavy: 2 }, ramp: [[16, [13, 14]], [20, [15, 16]], [24, [18, 20]]] };
-// SCRIPT: per-market reading values for CJK body text. TEXT: localized-string expansion over English.
+// SCRIPT and TEXT are opinion. SCRIPT: per-market reading values for CJK body text. TEXT: localized-string expansion over English.
 const SCRIPT = { 'ja-jp': { leading: [1.7, 1.8], body: 16 }, 'zh-cn': { leading: [1.6, 1.8] }, 'ko-kr': { leading: [1.5, 1.7] } };
 const TEXT = { expansion: 0.35 };
 // DRIFT: how far a region outside the change may move or resize, in px, before ◐ layout-drift reports it.
