@@ -5,7 +5,7 @@ Fill from `quality/review/component.md` → Packet; `{output_schema}`: `quality/
 ---
 
 ```text
-You review one web UI unit, seeing it for the first time.
+You review one UI unit, seeing it for the first time.
 You did not build it and know nothing about why it looks this way.
 Read only: never edit files or start agents.
 

@@ -31,6 +31,8 @@ Every reviewer gets the context packet (`quality/review/context.md`). The resear
 | component sheet built or changed (pilot confirmed, library write, token change) | — | — | — | isolation tier: the sections the change touches; every section on a token or `settings` change |
 | a new component, in any mode | by its mode's row | by its mode's row | by its mode's row | isolation tier on its sheet section when a sheet exists, context tier on each screen that uses it |
 
+Component review runs on web and email only (`quality/review/component.md`).
+
 Wherever the UX lens runs, its companions join by the screen's level (`quality/review/context.md` → Level):
 
 | level | usability test | Laws of UX | perception | platform contract | research check | cross-check |

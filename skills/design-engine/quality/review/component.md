@@ -2,7 +2,7 @@
 
 Contents: Tiers · Units · Target card · Fan-out · Packet · Output · Merge · Gate step 4b · Loop · Record · Fallbacks
 
-Isolated, read-only reviewers (`quality/review/page.md` → Shared rules) judge each component free of the builder's bias. Web only.
+Isolated, read-only reviewers (`quality/review/page.md` → Shared rules) judge each component free of the builder's bias. Web; email in context tier only. Native: not run, `units: —`, and every unit goes in the page reviewers' `{units_not_reviewed}`.
 
 ## Tiers
 
@@ -59,7 +59,7 @@ prior: { verified: 2026-12-10, fingerprint: 9f3c1a2b7d04 }
 - **Interaction reviewer,** second, for composite units (form, table or data view, dialog, command palette, checkout step): `quality/review/prompts/interaction.md`.
 - **Cap:** 8 agents per round. Over 8: batch atoms (badge, divider, kbd, link, tooltip, avatar, spinner, skeleton), up to 4 units per agent. Still over, order: new, changed, holds a probe Floor or Hard finding, composite, atom. Past the cap: Build Notes `not reviewed (cap)`, never dropped silently.
 - **Deterministic first:** scan and probe run before any agent; their findings enter the packet to confirm or refute, never to restate.
-- **Skip:** no agent when the fingerprint matches the last `## Verification` entry and one of these holds: the entry has no finding, or no token the unit reads has changed. A token, reset or global change invalidates every unit reading it.
+- **Skip:** no agent when the fingerprint matches the last `## Verification` entry and no token, reset or global rule the unit reads has changed.
 
 ## Packet
 
@@ -87,7 +87,7 @@ JSON only, shaped as `quality/review/prompts/component-output.md`. Severity, evi
 
 ## Gate step 4b
 
-After the page review (`quality/gate.md` → Review), in parallel when possible. Score field: `quality/gate.md` → Score and loop; else `units: inline` or `units: not checked on screen`. An open P0 or P1 fails the gate.
+After the page review (`quality/gate.md` → Review), in parallel when possible. Web and email. Score field: `quality/gate.md` → Score and loop; else `units: inline` or `units: not checked on screen`. An open P0 or P1 fails the gate.
 
 ## Loop
 
