@@ -30,7 +30,7 @@ Maintainer notes for `skills/design-engine/platforms/ios.md` and `ios.tokens.jso
 - *(press)* MacRumors, 2026-06-10: iOS 27 uniform top toolbar when content scrolls under bars (no first-party wording found)
 
 ## Open items
-- Button and icon-button padding and height under iOS 27: the metrics block above holds 12 / 7 pt *(secondary)* and 44 pt ◌. Measure a `.bordered` and a `.glassProminent` button at the default Dynamic Type size in the Simulator or read the iOS 27 UI Kit, then mark them ✓.
+- Button and icon-button padding and height under iOS 27: `ios.tokens.json` holds 12 / 7 pt *(secondary)* and 44 pt ◌. Measure a `.bordered` and a `.glassProminent` button at the default Dynamic Type size in the Simulator or read the iOS 27 UI Kit, then mark them ✓.
 - iOS 27 point heights for nav bar, tab bar, fields, switch, slider, segmented control, row, grabber, status bar, home indicator: read from the iOS 27 Figma kit or the Simulator.
 - @3x / @2x scale factors behind every derived pt size: no Apple text states them. Duo inner 669 × 951 is derived from the ASC screenshot size: confirm in the Simulator.
 - 18 Pro and Duo safe areas, status bar, Dynamic Island size, screen corner radius: only in bezel art or the Simulator.

@@ -26,7 +26,7 @@ Release notes, iOS 26 to 27 and iPhone Duo: `platforms/ios-changes.md`. Load onl
 
 ## Default rules
 
-Contract rules (every look): 8 (11 pt floor, text to 200%), 10, 14, 22. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-mobile.md`.
+Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-mobile.md`.
 
 1. Target iOS/iPadOS 27 with Liquid Glass. Name the glass slider state you draw (default tint); check clear, tinted, Reduce Transparency and Increase Contrast.
 2. Glass only on the functional layer: bars, tab bar, sidebars, menus, popovers, alerts. Never on rows, cards or backgrounds. Knobs turn to glass only while dragged.
@@ -35,7 +35,7 @@ Contract rules (every look): 8 (11 pt floor, text to 200%), 10, 14, 22. The rest
 5. iPhone top level: a floating bottom glass tab bar at every size by default (27), filled symbols, one-word labels. From iOS 27 an iPhone app may opt into a sidebar instead (`sidebar.preferredPlacement = .sidebar` on the tab bar controller ✓ WWDC26 278). Never hide or disable a tab. Search as a tab, in the toolbar (bottom when there is room) or inline. No hamburger, no drawer, avoid the More tab.
 6. Toolbar: Back or Close leading, at most one `.prominent` action (Done) trailing, no more than three item groups, title under 15 characters.
 7. Top-level screens start with a Large Title (34/41) that collapses to an inline title on scroll.
-8. Text in SF Pro text styles at the Large size. Never below 11 pt; never Ultralight, Thin or Light. Text must enlarge to at least 200%. Apply the HIG tracking values in mockups.
+8. Text in SF Pro text styles at the Large size. Never below 11 pt; never Ultralight, Thin or Light. Text scales to the contract size. Apply the HIG tracking values in mockups.
 9. HIG system colors with their dark and increased-contrast values; semantic backgrounds, grouped set for inset lists.
 10. Every tappable element gets a 44 × 44 pt hit area: the touch floor (UX-F1, `craft/ux-rules.md` → Floor). A control may draw smaller, down to 28 × 28 pt, only inside that 44 pt hit area. About 12 pt between bezeled controls, 24 pt around unbezeled ones.
 11. Controls are capsules or concentric (inner radius = outer radius − inset). Never hard-code a radius that should nest. Rounded rectangles use the continuous curve (`RoundedCornerStyle.continuous`, `CALayerCornerCurve.continuous`), never a plain circular arc in a native build.

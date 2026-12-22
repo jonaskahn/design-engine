@@ -24,7 +24,7 @@ libadwaita 1.8 to 1.10, GTK 4.23 and GNOME 48 fonts: `platforms/gnome-changes.md
 
 ## Default rules
 
-Contract rules (every look): 14, 19, 20. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
+Contract rules (every look): 14, 19 (reduced motion), 20. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
 
 1. Draw libadwaita 1.10 on GNOME 51. Recheck when GNOME 52 ships.
 2. UI text is Adwaita Sans 11pt, code is Adwaita Mono 11pt. No other UI font.
@@ -42,7 +42,7 @@ Contract rules (every look): 14, 19, 20. The rest are idiom: judged where `quali
 14. Layouts work from 360×294px (phone) to 1024×600px and up (desktop). Breakpoints are in sp so they follow text size.
 15. Popovers have 15px radius with 32px menu items; tooltips 9px radius, white on rgb(0 0 6 / 80%); alert dialogs (AdwAlertDialog) 18px radius with 44px buttons; other floating dialogs (AdwDialog) 15px. Dialogs become bottom sheets when narrow.
 16. Transient feedback is a bottom pill toast with Undo. Empty states are AdwStatusPage: 128px dimmed icon, `.title-1`.
-17. Icons are 16px Adwaita symbolics; 32, 64 or 128 only when large. No other sizes.
+17. Icons are 16px Adwaita symbolics; 32, 64 or 128 only when large. No other sizes, except a part's own size in Control metrics.
 18. Spacing stays on the 6px grid: 3px half-steps, 12px and 24px blocks.
 19. State changes animate at 200ms ease-out-quad; motion drops when reduced motion is on.
 20. Check every preview in light, dark and high contrast (`prefers-contrast: more`), narrow and wide.
@@ -97,7 +97,7 @@ Contract rules (every look): 14, 19, 20. The rest are idiom: judged where `quali
 
 ✓ css-variables page. Light / dark hex for window, view, header bar and its backdrop, sidebar and its backdrop, secondary sidebar, card, dialog, popover, destructive, success, warning and text: `platforms/gnome.tokens.json` → `color`. Read it only to draw a preview.
 
-- Accents (`--accent-<name>`, default blue #3584e4): blue, teal, green, yellow, orange, red, pink, purple, slate; hex in `color.accent`. `--accent-fg-color` #ffffff. `--accent-color` (text, icon) is computed in oklab: blue gives #0461be light, #81d0ff dark ✓.
+- Accents (`--accent-<name>`, default blue #3584e4): blue, teal, green, yellow, orange, red, pink, purple, slate; hex in `color.accent`. `--accent-fg-color` #ffffff. White on the default blue is 3.77:1, under the contrast floor (`core/rules.md` → Floors): under a text label use a darker shade and say so in Build Notes. `--accent-color` (text, icon) is computed in oklab: blue gives #0461be light, #81d0ff dark ✓.
 - Fills are currentColor tints: buttons 10% / 15% hover / 30% active; boxed-list rows 3% hover / 8% active ✓.
 - Named stylesheet colours (`_colors.scss`) ✓: `$hover_color` currentColor 7% (active 16%) · `$selected_color` currentColor 10% (hover 13%, active 19%); in views accent bg 25% (32% / 39%) · `$trough_color` currentColor 15% (hover 20%, active 25%; HC 30 / 40 / 50%) · `$slider_color` white 80% mixed with the view bg (hover white) · `$toast_bg_color` #505053, text white · `$window_outline_color` rgb(255 255 255 / 7%) (HC 30%), drawn as a 1px inset outline on the window. Focus ring: `--accent-color` at 50% (HC 80%).
 - `--border-opacity` 15% (HC 50%), `--dim-opacity` 55% (HC 90%), `--disabled-opacity` 50% (HC 40%). High contrast adds 1px borders to buttons, entries, toggle groups, rows, popovers, cards ✓.

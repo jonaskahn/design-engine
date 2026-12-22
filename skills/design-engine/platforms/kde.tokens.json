@@ -11,45 +11,45 @@
   },
   "type": {
     "$type": "number",
-    "$description": "Noto Sans / Hack defaults, pt; heading sizes are Kirigami multipliers of the 10 pt body.",
+    "$description": "Noto Sans / Hack defaults, px at 96 dpi (10 pt = 13.33 px); heading sizes are Kirigami multipliers of the 10 pt body.",
     "body": {
       "size": {
-        "$value": 10
+        "$value": 13.33
       }
     },
     "fixed": {
       "size": {
-        "$value": 10
+        "$value": 13.33
       }
     },
     "smallest": {
       "size": {
-        "$value": 8
+        "$value": 10.67
       }
     },
     "heading1": {
       "size": {
-        "$value": 13.5
+        "$value": 18
       }
     },
     "heading2": {
       "size": {
-        "$value": 12
+        "$value": 16
       }
     },
     "heading3": {
       "size": {
-        "$value": 11.5
+        "$value": 15.33
       }
     },
     "heading4": {
       "size": {
-        "$value": 11
+        "$value": 14.67
       }
     },
     "heading5": {
       "size": {
-        "$value": 10
+        "$value": 13.33
       }
     }
   },

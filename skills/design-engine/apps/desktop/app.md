@@ -12,7 +12,7 @@ Posture leans sovereign; confirm by task frequency. Every frequent action gets a
 
 ## Decisions
 
-**Look and platform approach (several desktops):** one question, `core/look.md` → Look question. A custom brand shell loses automatic OS design updates and rebuilds title bar, menus, accessibility per OS.
+**Look and platform approach:** one question, `core/look.md` → Look question. A custom brand shell loses automatic OS design updates and rebuilds title bar, menus, accessibility per OS.
 
 **Window structure:** sidebar + content · sidebar + content + inspector · content + toolbar (single-purpose utility) · tabbed documents · multi-pane workspace (editor, panels, console) · menu-bar or tray popover.
 

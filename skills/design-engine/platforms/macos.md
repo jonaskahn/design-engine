@@ -24,7 +24,7 @@ Tahoe (26) and 27 release notes, and touch-display Macs: `platforms/macos-change
 
 ## Default rules
 
-Contract rules (every look): 10, 12 (10 pt floor), 13, 20. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
+Contract rules (every look): 10, 12 (10 pt floor), 13 (light, dark, increased contrast), 20. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
 
 1. Draw one standard window: traffic lights top-leading, colored only in the key window, gray in main-not-key and inactive windows.
 2. Integrate the toolbar with the title bar. Title the window in under 15 characters and never with the app name.
@@ -82,7 +82,7 @@ None published ✓. Concentric with the container (`cornerConfiguration`, `.cont
 ✓ HIG Color. Dynamic `NSColor` roles for label, text, link, window, control and under-page backgrounds, alternating rows, control text, accent, selection, separator, grid and focus (full list: `platforms/macos-build.md` → Color roles). Respect the user's accent and highlight color: the app accent applies only when the user's accent setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
 
 - System colors for previews only, never hard-coded in a build: one RGB table for all Apple platforms, `platforms/ios.tokens.json` → `color`.
-- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. The floor (`core/rules.md` → Floors) wins where HIG's "or bold" is looser than the WCAG large-text size, and over the default accent: accent fills under white text and accent text fail 4.5:1 in every hue but indigo (computed ratios: `platforms/ios.md` → Color). Previews use the IC value or a darker shade and say so in Build Notes. The tint stays for icons and fills with no text (3:1).
+- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. The floor (`core/rules.md` → Floors) wins where HIG's "or bold" is looser than the WCAG large-text size, and over the default accent: accent fills under white text and accent text fail 4.5:1 in every hue but indigo. Previews use the IC value or a darker shade and say so in Build Notes. The tint stays for icons and fills with no text (3:1).
 
 ### Materials
 

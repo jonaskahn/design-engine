@@ -10,7 +10,7 @@ Load only for a cross-platform framework: native looks per framework, and how to
 | Jetpack Compose | — | native (1.5.0) | — |
 | Compose Multiplatform | imitation on iOS (can embed UIKit views) | Material3, lags Android | imitation |
 | Flutter | imitation (Cupertino is pre-glass) | not official; `material_ui` in progress | `fluent_ui` (imitation) |
-| React Native | native system bars on iOS get glass | partial via libraries | RN Windows native |
+| React Native | native system bars on iOS get glass | imitation via libraries | RN Windows native |
 | .NET MAUI, Uno | native on iOS, Mac Catalyst | imitation | native (WinUI head) |
 | Avalonia | imitation | imitation | Fluent theme (imitation) |
 | Tauri, Electron | window vibrancy only | web imitation | Mica/Acrylic backdrop + Fluent web |

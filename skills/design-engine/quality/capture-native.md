@@ -18,7 +18,7 @@ Per key screen, at least: default; largest text; dark; contrast mode; motion off
 ## iOS and iPadOS
 
 ```sh
-xcrun simctl boot "iPhone 17"; xcrun simctl install booted App.app; xcrun simctl launch booted com.example.app
+xcrun simctl boot "<device from settings.preview-devices>"; xcrun simctl install booted App.app; xcrun simctl launch booted com.example.app
 xcrun simctl ui booted appearance dark                                     # (secondary)
 xcrun simctl ui booted content_size accessibility-extra-extra-extra-large  # AX5 (secondary)
 xcrun simctl ui booted increase_contrast enabled                           # (secondary)

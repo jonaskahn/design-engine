@@ -24,7 +24,7 @@ Windows App SDK 1.7 to 2.x (`TitleBar` control, drag regions, `SystemBackdropEle
 
 ## Default rules
 
-Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19, 20, 21. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
+Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19 (focus stays visible), 20, 21. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
 
 1. Draw Windows 11 with WinUI 3 controls. Never draw macOS or GNOME chrome.
 2. Window: 8 px corners (0 when snapped or maximized), 1 px stroke, elevation 128 (HTML: Fluent `shadow64`).
@@ -43,9 +43,9 @@ Contract rules (every look): 16 (contrast themes), 18 (layout survives text scal
 15. Acrylic only on transient light-dismiss surfaces and on nav panes that open over content. Never on the main background or edge-to-edge panes; no accent text on acrylic.
 16. Colors only from theme resources (Light, Dark, HighContrast). Accent from the user, used sparingly. Status through InfoBar, `SystemFillColor*` and their `*Background` fills.
 17. Elevation by role: control 2, card 8, tooltip 16, flyout 32, dialog and window 128.
-18. Motion: 83 / 167 / 250 ms; entrances and point-to-point moves decelerate, gentle exits accelerate on (1,0,1,1), fades linear 83 (table below). Layout survives text scale 2.25 and contrast themes.
+18. Motion: 83 / 167 / 250 / 333 ms; entrances and point-to-point moves decelerate, gentle exits accelerate on (1,0,1,1), fades linear 83 (table below). Layout survives text scale 2.25 and contrast themes.
 19. Focus: two-stroke focus visual, 2 px outer `FocusStrokeColorOuter` around 1 px inner `FocusStrokeColorInner`, 3 px outside the control. Never hide it.
-20. Touch targets 7.5 mm, about 40 × 40 epx. Window min width ≤ 500 epx so Snap Layouts work (330 or less recommended).
+20. When touch is supported, targets 7.5 mm, about 40 × 40 epx. Window min width ≤ 500 epx so Snap Layouts work (330 or less recommended).
 21. Contrast themes: draw only the `SystemColor*` pairs (Color); flyout borders go to 2.
 
 ## Foundations

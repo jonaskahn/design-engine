@@ -21,7 +21,7 @@ No instruction lowers a floor. A request that would break one gets the closest c
 - color is never the only carrier of state or meaning (`UX-F2`);
 - visible focus and keyboard access on interactive controls; an accessible name on every control, icon-only ones included (`UX-F4`);
 - the platform's settings honored: text scaling and Dynamic Type, reduced motion (replaced by a calmer equivalent, `craft/motion.md`), reduced transparency, increased or high contrast;
-- target size (`UX-F1`): touch targets 44 pt on iOS and iPadOS, 48 dp on Android, 44 CSS px on the web under a coarse pointer, 24 CSS px under a fine one; pointer platforms (macOS, Windows, GNOME, KDE) use the minimum target in `platforms/<platform>.md` → Control metrics;
+- target size meets `UX-F1` (`craft/ux-rules.md` → Floor);
 - a market's legal floor applies when it sits above WCAG 2.2 AA;
 - no flashing above three per second, no scroll-jacking, nothing moving inside text being read.
 

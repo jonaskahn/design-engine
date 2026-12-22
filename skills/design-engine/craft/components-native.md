@@ -1,6 +1,6 @@
 # Components: native equivalents
 
-Load when a target is native. Keyed by catalog id (`craft/components.md` → Per component). Columns: iOS, Android, Windows, GNOME, KDE; — means no direct equivalent.
+Load when a target is native. Keyed by catalog id (`craft/components.md` → Per component). Columns: iOS, Android, Windows, GNOME, KDE; — means no direct equivalent. macOS: `platforms/macos.md` → Native parts.
 
 Under a custom look, a custom part replaces the native one but keeps its duties: role, name, states, target size, focus and keyboard (`platforms/contract.md`).
 
@@ -12,7 +12,7 @@ Under a custom look, a custom part replaces the native one but keeps its duties:
 | `switch` | `Toggle` | `Switch` | `ToggleSwitch` | `AdwSwitchRow` | `Switch` |
 | `text-field`, `textarea` | `TextField` | `OutlinedTextField` | `TextBox` | `AdwEntryRow` | `TextField` |
 | `select`, `combobox` | `Picker`/`Menu` | `ExposedDropdownMenu` | `ComboBox` | `AdwComboRow` | `ComboBox` |
-| `tabs`, `segmented` | segmented control | `TabRow`/`ButtonGroup` | `SelectorBar`/`TabView` | `AdwViewSwitcher` | `TabBar` |
+| `tabs`, `segmented` | segmented control | `TabRow`/`SegmentedButton` | `SelectorBar`/`TabView` | `AdwViewSwitcher`/`AdwToggleGroup` | `TabBar` |
 | `top-bar`, `bottom-bar`, `sidebar`, `drawer` | tab bar / sidebar | `ShortNavigationBar`/`WideNavigationRail` | `NavigationView` | `AdwSidebar`/`AdwViewSwitcherBar` | GlobalDrawer / PageRow |
 | `dialog` | `.sheet`/`.alert` | `ModalBottomSheet`/`AlertDialog` | `ContentDialog` | `AdwDialog`/`AdwAlertDialog` | `Kirigami.Dialog` |
 | `menu` | `Menu` | `DropdownMenu` | `MenuFlyout` | `GtkPopoverMenu` | `Menu` |
@@ -26,11 +26,12 @@ Under a custom look, a custom part replaces the native one but keeps its duties:
 | `link` | `Link` | `LinkAnnotation` | `HyperlinkButton` | `GtkLinkButton` | `Kirigami.UrlButton` |
 | `accordion` | `DisclosureGroup` | — | `Expander` | `GtkExpander`/`AdwExpanderRow` | — |
 | `popover` | `.popover` | `Popup` | `Flyout` | `GtkPopover` | `Popup` |
-| `breadcrumb` | — | — | `BreadcrumbBar` | — | — |
+| `breadcrumb` | — | — | `BreadcrumbBar` | — | `pageStack` breadcrumbs |
+| `card` | — | — | — | `.card` style class | `Kirigami.Card` |
 | `range` | `Slider` | `Slider` | `Slider` | `GtkScale` | `Slider` |
 | `file-upload` | `.fileImporter` | platform picker | `FileOpenPicker` | `GtkFileDialog` | `FileDialog` |
 | `alert` | — | — | `InfoBar` | `AdwBanner` | `Kirigami.InlineMessage` |
 | `badge` | `.badge` | `Badge` | `InfoBadge` | — | — |
 | `form` | `Form` | — | `StackPanel` + header controls | `AdwPreferencesPage` | `FormLayout` / FormCard |
 
-`checkbox`, `radio`: platform checkbox / radio on every target but iOS. iOS has neither: `Toggle` for on/off, checkmark list rows or `Picker` for one of many (`platforms/ios.md` → Control metrics). `pagination`, `card`, `steps`: no native equivalent listed.
+`checkbox`, `radio`: platform checkbox / radio on every target but iOS. iOS has neither: `Toggle` for on/off, checkmark list rows or `Picker` for one of many (`platforms/ios.md` → Control metrics). `pagination`, `steps`: no native equivalent listed.

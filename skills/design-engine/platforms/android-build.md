@@ -20,7 +20,7 @@ APIs and test tools for a Compose or Views build. Load only when a native build 
 | value change | `AnimatedContent` |
 
 - Inherit Navigation transitions, predictive back (in-app through Navigation or `PredictiveBackHandler`) and Material components, which read the theme's `MotionScheme`. Also `AnimatedContent`, `animateContentSize`, `Modifier.animateItem()`, shared elements (`SharedTransitionLayout`; check stability for your Compose version).
-- Tune with `MaterialTheme.motionScheme.{fast|default|slow}{Spatial|Effects}Spec()`, not raw specs. Spatial springs for position, size, shape; effects springs for color and opacity.
+- Tune with `MaterialTheme.motionScheme.{fast|default|slow}{Spatial|Effects}Spec()`, not raw specs.
 - Views: the four Material patterns: container transform, shared axis, fade through, fade.
 - Switch: "Remove animations" sets the animator duration scale to 0; Compose animations jump to their end. Custom loops and Lottie must check `Settings.Global.ANIMATOR_DURATION_SCALE`.
 - Test: Developer options › Animator duration scale at 5× and off.

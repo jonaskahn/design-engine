@@ -28,7 +28,7 @@ Expressive changes and vendor evidence: `platforms/android-changes.md`. Load onl
 
 Contract rules (every look): 6, 15, 18. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-mobile.md`.
 
-1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme, `MotionScheme.expressive()`; `standard()` on dense data screens.
+1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme. Motion scheme per screen: Motion.
 2. Color only through roles. Separate layers with `surface` and `surfaceContainerLowest…Highest`, not drop shadows. Shadows only where the component has one (FAB, menu, nav bar Level2).
 3. Type on the M3 ramp in the system sans. Emphasized weights only for hero or selected moments. Running text stays within the Android measure (`MEASURE.maxChBy.android`, `scripts/slop-scan.mjs --tables`) ✓. No height or line count tied to Roboto metrics: from Android 18 the OEM can change the system sans.
 4. Corners only from the scale: 4 · 8 · 12 · 16 · 20 · 28 · 32 · 48 · full.
@@ -206,7 +206,7 @@ Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded 
 
 Font scale (to 200%, non-linear), OEM system font (Android 18), display size, TalkBack, Switch Access, color correction and high-contrast text, remove animations (motion schemes must collapse), dark theme.
 
-Review: Core app quality and Adaptive app quality test IDs are the readiness table ✓. Enforced by target SDK, whatever the look: 35 draws edge-to-edge; 36 removes the opt-out and stops calling `onBackPressed`; 37 ignores orientation and resize locks at sw ≥ 600 dp, games exempt ✓.
+Review: Core app quality and Adaptive app quality test IDs are the readiness table ✓. Enforced by target SDK, whatever the look: Structure, last three bullets.
 
 ## Motion
 
@@ -242,7 +242,7 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 
 Defaults to verify, refreshed with this file's date.
 
-- **Wayfinding:** top app bar title, system and predictive back, short navigation bar (compact) or wide rail (medium and up), drawer for many destinations.
+- **Wayfinding:** top app bar title, system and predictive back, short navigation bar (compact) or wide rail (medium and up), expanded or modal rail for many destinations.
 - **Signifiers:** filled, tonal, outlined and text button hierarchy; state layers and ripple on every interactive surface.
 - **Dialog buttons:** actions trailing-aligned, confirming action last, dismissive before it. The button names the action.
 - **Destructive:** prefer acting at once with a Snackbar Undo. A dialog only for irreversible actions, with the verb on the button.

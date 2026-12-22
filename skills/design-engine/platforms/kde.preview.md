@@ -14,7 +14,7 @@ KWin draws the default Breeze decoration ✓ docs.kde.org kwindecoration.
 - Title centered on full bar width ✓ kcfg.
 - Borders: none at sides, bottom or when maximized; no gradient ✓ kcfg. Title bar color: `platforms/kde.md` → Color, title bar rows; Kirigami header (Header set) below it (visual merge ◌).
 - Outline, on by default: Frame color mixed with text by `frameContrast`; none when maximized ✓ kcfg, breezedecoration.cpp.
-- Shadow Large (default), black, strength 255: offset (0, 12) blur 48 at 0.8, plus offset (0, −6) blur 24 at 0.2; overlap 3 px ✓ breezedecoration.cpp. Small, Medium, Very large: research file.
+- Shadow Large (default), black, strength 255: offset (0, 12) blur 48 at 0.8, plus offset (0, −6) blur 24 at 0.2; overlap 3 px ✓ breezedecoration.cpp. Small, Medium, Very large: look up.
 - Default pixels with decoration gridUnit 10 (◌: 'M' box height not rendered): smallSpacing 2, window radius 5, caption buttons 20, title bar 28. Label such frames "approximate frame".
 - Minimum window size: gridUnit multiples, no published number ✓ HIG Layout.
 - X11 Plasma sessions retiring in 6.8 ✓ 6.8 notes. Since 6.8 window rules can give CSD windows outlines, shadows, rounded corners ✓.

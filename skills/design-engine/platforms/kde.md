@@ -20,12 +20,12 @@ Deviate (custom colors or style) only through Theme roles and Units, so color sc
 
 ## Default rules
 
-Contract rules (every look): 17, 18, 19. The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
+Contract rules (every look): 17 (animations off). The rest are idiom: judged where `quality/review/native.md` → Layers says. Contract values: `platforms/contract-desktop.md`.
 
 1. Target Plasma 6.8 with Breeze. Treat "Breeze (Union)" as the same look; never draw Ocean.
 2. Take every color from the user's scheme through `Kirigami.Theme` roles. Preview in Breeze Light and Breeze Dark with the values below. Breeze ships no high-contrast scheme.
 3. Lists and content on the View set; window chrome and forms on the Window set; toolbars and page headers on the Header set.
-4. Highlight (#3daee9) marks selection, focus and hover. A custom or wallpaper accent replaces it when the user sets one.
+4. Highlight (#3daee9) marks selection, focus and hover. A custom or wallpaper accent replaces it when the user sets one. White text on it is 2.49:1, under the contrast floor (`core/rules.md` → Floors): use a darker fill or dark text and say so in Build Notes.
 5. All text Noto Sans 10 pt; Hack 10 pt for code; nothing under 8 pt. Headers with `Kirigami.Heading`, text with QQC2 `Label`, never raw `Text`.
 6. Title Case for buttons, menu items, tabs, headings, window titles. Sentence case for checkbox, radio and combobox item labels, labels beside fields, tooltips, placeholders, subtitles, status text.
 7. "…" (U+2026) only when the action always needs more input. Menu buttons show a down arrow, not "…".
@@ -91,7 +91,7 @@ Kirigami Units, ms ✓ units.cpp: veryShort 50 · short 100 · long 200 · veryL
 veryShort: hint of smoothness; short: hover and accent; long: screen-covering dialogs ✓. On Plasma only durations rescale, by the Animation speed slider (kdeglobals `AnimationDurationFactor`, default 1.0): long = round(200 × factor), at least 1; veryShort long / 4, short long / 2, veryLong long × 2. At Instant: long 1, short and veryShort 0. humanMoment and toolTipDelay do not scale ✓ qqc2-desktop-style plasmadesktopunits.cpp, animationspeedprovider.cpp.
 
 ## Control metrics
-Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights come from font metrics plus these margins; a height marked "derived" is arithmetic from source, not rendered. Target: KDE publishes no minimum target size ✓ HIG Accessibility.
+Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights come from font metrics plus these margins; a height marked "derived" is arithmetic from source, not rendered. Target: KDE publishes no minimum target size ✓ HIG Accessibility; the floor is the target row of `platforms/contract-desktop.md`.
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
@@ -117,6 +117,8 @@ Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights
 | Tooltip | delay 700 ms; QQC2 3 px above the anchor | frame 3; QQC2 padding 6 | 5 (QtWidgets: square without compositing) | | | ✓ breezemetrics.h, breezehelper.cpp, qqc2 ToolTip.qml, units.cpp |
 | Progress bar | thickness 6, busy indicator 14 | item spacing 4 | 3 | | | ✓ breezemetrics.h, breezehelper.cpp |
 | Dialog | Kirigami.Dialog: content, at most window − 8 each side; list dialogs 288 wide; PageRow dialog windows 900×540, min 360×270 | top-level margin 10 (QtWidgets) | Kirigami.Dialog 5 in window | | | ✓ breezemetrics.h, Dialog.qml, PageRow.qml |
+
+Less common parts (spinbox, menubar, toolbar, overlay sheet, placeholder message, scrollbar, column header, splitter): `platforms/kde-parts.md`, only when drawn.
 
 Default button look (active window, raised): fill = mix(button bg, highlight, 0.2), border = mix(highlight, frame, 0.5); hover and focus border = highlight; pressed fill = mix(button bg, highlight, 0.3). Flat default: highlight at 12.5 % ✓ breezehelper.cpp. Switch: handle on the Button set with a 1 px frame border, hover and focus border in the hover color; checked track border highlight and fill highlight at 50 % up to the handle; handle moves with shortDuration ✓. Chip: checked fill highlight 20 %, border 90 %; pressed 30 % / 70 % ✓. Card: shadow size 18, rgba(0,0,0,0.05), y-offset 2 ✓.
 
