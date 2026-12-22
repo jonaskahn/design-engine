@@ -28,5 +28,5 @@ TASK:
 4. A shipped app is an example, never a rule. Say what it does, not that others should.
 5. Nothing useful found: say so. Never fill the list.
 
-Reply: at most 10 facts. Each: the fact in one sentence of your own words, link, date of the page or date read, official or third party, and what it could change on the screen. No findings, no advice, no copied text.
+Reply: at most 10 facts. Each: one sentence in your own words · link · date of the page or date read · official or third party · what it could change on the screen. No findings, no advice, no copied text.
 ```

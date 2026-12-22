@@ -19,10 +19,6 @@ Separate agents, because rubrics in one head compete: the reviewer hunting gradi
 
 Every reviewer gets the context packet (`quality/review/context.md`). The research check never blocks: its table goes to the report and Build Notes, never into the merge.
 
-### Alignment
-
-The maintainer's check that a new part belongs: `quality/review/prompts/page-alignment.md`.
-
 ## When
 
 `tune`, `continue`, new screens on a library, building the remaining screens, `review`, mirror as a report: `quality/review/page-later.md`.
@@ -45,15 +41,15 @@ Wherever the UX lens runs, its companions join by the screen's level (`quality/r
 
 "Builds only": every mode except `review`. A light `review` runs the anti-slop and UX lens alone, with no component review, and its report names what did not run.
 
-The platform contract reviewer runs on every app type, with the target's contract file. On native screens the anti-slop reviewer gets only the tells the look allows (`quality/review/native.md` → Layers). Under `custom` or `mixed`, alignment judges the own system against `settings.design-system` or the app's repeated components, and the UX lens walks each custom control on a top task.
+The platform contract reviewer runs on every app type, with the target's contract file. On native screens the anti-slop reviewer gets only the tells the look allows (`quality/review/native.md` → Layers). Under `custom` or `mixed`: alignment judges the own system against `settings.design-system` or the app's repeated components; the UX lens walks each custom control on a top task.
 
 Run in parallel when the environment allows. Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
 
 ## Shared rules
 
 - **Read-only.** No edit tools, no Agent tool. A reviewer reads its inputs and returns findings; the builder fixes.
-- **Fixed brief.** Start each reviewer from its brief file, placeholders filled from its listed inputs and nothing else. `{units_not_reviewed}`: units no component review ran on.
-- **Context packet.** `{context}` in every brief: user, purpose, system, design (`quality/review/context.md`). Fill it once per screen, before any reviewer starts.
+- **Fixed brief.** Start each reviewer from its brief file. Fill placeholders from its listed inputs, nothing else. `{units_not_reviewed}`: units no component review ran on.
+- **Context packet.** `{context}` in every brief. Fill it once per screen, before any reviewer starts.
 - **Isolation.** A fresh agent with only the listed inputs (`quality/review/context.md` → Fresh start). The role line says it sees this for the first time.
 - **Whole screen only.** A defect inside one component goes to its unit reviewer. A page reviewer reports it only when no component review ran on that unit, and says so.
 - **Severity, evidence, rank, cap, targeted fixes:** `quality/gate.md` → Severity.

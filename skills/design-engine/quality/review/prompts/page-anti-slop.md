@@ -33,5 +33,5 @@ Craft findings (3 to 7): P1 when they hide the primary action or confuse a top t
 Own style: when the context reads the look as custom, put each unusual choice through the four questions before you report it. A choice that passes is listed as working, not as a finding.
 Severity: {severity}
 
-Reply with: ranked findings (rule or craft area, severity, element, capture region, fix), own style choices that passed, your five-second answer, the weakest of hierarchy, rhythm, type and color with why, and the one change that would make the screen more memorable.
+Reply, in order: ranked findings (rule or craft area, severity, element, capture region, fix); own style choices that passed; your five-second answer; the weakest of hierarchy, rhythm, type and color, with why; the one change that would make the screen more memorable.
 ```

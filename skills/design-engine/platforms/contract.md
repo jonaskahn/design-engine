@@ -1,6 +1,6 @@
 # Platform contract
 
-Duties every app keeps on the platform it runs on, whatever it looks like. OS files hold the look. The values live in one file per app type; load only the target's:
+Duties every app keeps on its platform, whatever it looks like. OS files hold the look. Values live in one file per app type; load only the target's:
 
 - `platforms/contract-mobile.md`: iOS, iPadOS, Android.
 - `platforms/contract-desktop.md`: macOS, Windows, GNOME, KDE.
@@ -18,14 +18,14 @@ Marks: `core/rules.md` → Origin tags.
 
 ## Between screens
 
-A capture shows one moment; most of these duties break between two. With a running app or page, the builder runs these on each top task before the reviewer starts, and hands over the results:
+A capture shows one moment; most of these duties break between two. When the app or page runs, the builder tries these on each top task before the reviewer starts, and hands over the results:
 
 1. Leave halfway, close, reopen. Same place, input kept?
 2. Open an item from a list, go back. Same position, filters and sort?
 3. Slow the network, then cut it. Something shows at once, loaded content stays, a failed action can be retried?
 4. First use of a feature that needs a permission: asked there and not before? Refuse it: the rest still works?
 
-No running app: read the code for saved state, permission calls and stored data; report what it cannot show as `Not measured`.
+App does not run: read the code for saved state, permission calls and stored data. What code cannot show is `Not measured`.
 
 ## Judging
 

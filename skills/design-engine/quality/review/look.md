@@ -1,16 +1,16 @@
 # Look reading
 
-How review and the gate read an app's own style before judging it, on every app type. An own style is a choice, not a fault. Platform owners allow it, as long as familiar behavior stays. Loads with every gate and review (`SKILL.md` → Load batches).
+Read an app's own style before judging it, on every app type. An own style is a choice, never a fault by itself. Familiar behavior must stay (Free and fixed, below).
 
 ## Reading
 
 Read the look before any style finding is ranked. First match wins:
 
-1. **DESIGN.md:** the design itself, `settings.look`, `look-scope`, ledger lines naming departures. Decisive; tag as `look-source` says, else `[user]`.
+1. **DESIGN.md:** the design itself, `settings.look`, `look-scope`, ledger lines naming departures. Decisive. Tag: `look-source`, else `[user]`.
 2. **Code signals:** the tables below. Count signals per reading; the strongest wins.
 3. **Signals disagree,** or only screenshots exist: the strongest reading, tagged `[assumed: <signals>]`. Findings resting on it stay at most P2, *assumed* (`quality/review/context.md` → Sources).
 
-Review never asks about the look and never saves its reading. It goes under Assumed context; a later `tune` can save it.
+Review never asks about the look and never saves its reading. The reading goes under Assumed context; a later `tune` can save it.
 
 **Native targets:**
 
@@ -37,14 +37,14 @@ Stock is not a style: nobody chose it, so the anti-slop rubric applies as usual.
 
 ## Four questions
 
-Under a custom reading, ask them for each unusual choice, in order. They are this skill's own test, built from the owners' guides (`docs/SOURCES.md`).
+Under a custom reading, ask these for each unusual choice, in order. This skill's own test, built from the owners' guides (`docs/SOURCES.md`).
 
 1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2.
 2. **Does it work as people expect?** The user notices it, knows what it does and sees that it worked. No, on a top task: P1.
 3. **Does it keep its duties?** The right column above. No: a contract finding, whatever the style (`platforms/contract.md` → Judging).
 4. **Does it serve the content,** or only replace a plain control? Only replaces: one optional tip, not counted.
 
-- A choice that passes the first three is never a fault. A soft tell among them counts as a recorded exception for this review. List the style under what works and should stay.
-- Only one screen to look at: question 1 has no answer. The finding stays at most P2 and says why.
+- Passes the first three: never a fault. List it under what works and should stay. A soft tell among them counts as a recorded exception for this review.
+- Only one screen to look at: question 1 has no answer. At most P2, and say why.
 - No answer lifts a Floor or a Hard rule (`core/rules.md` → Tiers).
 - Never look taste up on the web: a search cannot settle whether a color suits a brand.
