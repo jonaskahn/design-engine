@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — reviews by level, use and duty
+## 3.4.0 — reviews by level, use and duty
 
 Reviews take the depth you ask for, judge a screen by how people really use it, and check every kind of app against its platform's duties.
 
@@ -21,9 +21,7 @@ Reviews take the depth you ask for, judge a screen by how people really use it, 
 - **Hand-offs:** what "fix them" after a review covers, where a mirrored system enters a new design, how a reshape treats screens it has not reached, and what happens to live code before a pilot is confirmed.
 - **Fixes:** Flathub's page no longer counts as an app readiness checklist; the Windows touch target and Android 200% text are confirmed by their owners.
 
-## 3.4.0 — /design-engine command
-
-Claude Code can call the skill by name: `/design-engine <request>`. Nothing else changes.
+Claude Code can call the skill by name: `/design-engine <request>`.
 
 - **Command wrapper:** `commands/design-engine.md` loads the skill as Specwright's do and passes on the request; with none, it asks what to design, change or review. The plugin declares `commands/`.
 - **Installers:** `install.sh` and `install.ps1` write the wrapper beside each skills folder with the skill's absolute path, never over a user's own file. A checkout without `commands/` still installs the skill.
