@@ -80,7 +80,7 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 |---|---|---|
 | P0 | a Floor or Hard rule broken, with evidence | Floor, Hard |
 | P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic | — |
-| P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced* | Soft |
+| P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified* | Soft |
 | P3 | polish | — |
 
 - **Native layers:** contract, own system and idiom findings rank by `quality/review/native.md` → Layers. A custom look is never a finding by itself, on any app type (`quality/review/look.md` → Four questions).

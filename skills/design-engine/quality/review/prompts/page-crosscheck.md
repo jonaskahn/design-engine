@@ -23,6 +23,7 @@ TASK:
 4. Gaps: walk each top task once, then the error, empty and back paths. Name each step, state or width no finding and no check covered.
 5. Misses: a defect you see in a gap is a new finding only with rule ID, element and capture region. Otherwise list it as a gap.
 6. Duplicates: one element, one root cause, two findings: merge them.
+7. Source: a P0 or P1 that rests on what a platform requires, with no ✓ or link in the inputs: mark it needs source. You do not look it up.
 
-Reply: per finding, keep, drop, downgrade, raise or merge, with one line why. Then new findings with evidence. Then uncovered gaps.
+Reply: per finding, keep, drop, downgrade, raise, merge or needs source, with one line why. Then new findings with evidence. Then uncovered gaps.
 ```
