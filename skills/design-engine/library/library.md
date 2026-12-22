@@ -32,7 +32,7 @@ docs/designs/
 Read only what the task touches.
 
 - **Always:** DESIGN.md (tokens, settings, indexes, ledger).
-- **Foundations:** only the slot touched: `color-palette.md` for a role added or adjusted, `typography.md` for a new text style, `motion.md` whenever the result moves, `layout.md` for a new screen, a responsive change or the shell.
+- **Foundations:** only the slot touched. Role added or adjusted: `color-palette.md`. New text style: `typography.md`. Anything that moves: `motion.md`. New screen, responsive change or the shell: `layout.md`.
 - **One screen:** its file, then the component files it lists.
 - **New screen:** match it to a page template (`layout.md` → Page templates) or its closest sibling. Match each part to a component in the Components index; name the matches before designing. New template or component only when none fits, with one line why ("no existing component shows a timeline").
 - **One component:** its file and the screens in its `Used in`, where a change spreads.
@@ -49,7 +49,7 @@ Read only what the task touches.
 
 ## Pilot
 
-A new design, or a reshape of the visual system, is shown as real screens and confirmed before DESIGN.md and the library are written. When, form, screens, response and the writes allowed before confirmation: `library/pilot.md`.
+Show a new design, or a reshape of the visual system, as real screens. Write DESIGN.md and the library only after the user confirms. When, form, screens, response, writes allowed before that: `library/pilot.md`.
 
 ### Which screens
 

@@ -114,7 +114,7 @@ What each moment writes:
 - user agrees to save a mirror reference: `references/<slug>.md`;
 - user agrees to save facts checked in a review or research: `facts/<slug>.md`, rows added or their dates renewed.
 
-Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions, except a researched market note marked `draft` (`core/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
+Write nothing that comes from an unconfirmed pilot, an unanswered question or an open decision of an unattended run, except a researched market note marked `draft` (`core/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
 
 - Home folder read-only or missing: say so in one line, give the lines to add by hand.
 - "Don't remember this": skip that write, record nothing about it. "Forget <x>": delete the line or entry. "Stop saving": no writes for the rest of the session. Hand edits are fine; the next read takes them as they are.

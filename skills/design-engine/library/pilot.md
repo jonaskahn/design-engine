@@ -35,4 +35,4 @@ Instead of the full handoff:
 - **Confirm:** write the library (`library/library.md` → Write); web target: build the component sheet (`apps/web/component-sheet.md`); save store entries (`library/user-store.md` → Write); give the handoff; continue the build when asked.
 - **Unattended** (`core/rules.md` → Unattended): no pilot while intent is open; deliver the open decisions, stop. All settled: build the pilot, write only it and a `draft` DESIGN.md, stop at the confirmation question.
 
-Before confirmation the only writes: direction and palette previews (`previews/`), the pilot's own files, and when writable a `draft` DESIGN.md with the direction's tokens, so a later session can resume. No library file before the user confirms.
+Before confirmation, write only: direction and palette previews (`previews/`), the pilot's own files, and a `draft` DESIGN.md with the direction's tokens when the project is writable. A later session resumes from the draft. No library file before the user confirms.
