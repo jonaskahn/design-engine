@@ -74,12 +74,12 @@ With a library (`library/library.md` → Sync rules):
 
 ## Probe
 
-Checks the rendered screen, not the source (`core/build.md` → Screen is the truth). Kit, exit codes, raw records: `scripts/probe/README.md`. One spec per app from `templates/probe-spec.md`, at `.design-engine/probes/<app>.probe.mjs`.
+Checks the rendered screen, not the source (`core/build.md` → Screen is the truth). Kit, exit codes, raw records: `scripts/probe/README.md`. One spec per screen or preview page from `templates/probe-spec.md`, at `.design-engine/probes/<screen>.probe.mjs`.
 
 - **Covers:** every changed screen in every reachable state, shipped theme and spec device frame. A state the screen can't show goes in `noStates` with a reason, so the summary shows it skipped on purpose.
 - **Checks:** `scripts/probe/README.md` → Checks, with the `part` group of `platforms/<platform>.tokens.json`. An unconfirmed value is reported Soft with that note, never Hard.
 - **Native:** `quality/verify-native.md` → Probe and comfort.
-- **Output:** `summary.md` and `summary.json` stay; only the summary enters `~/.design-engine` (`library/user-store.md`).
+- **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`), deleted after the report.
 - **Nothing rendered:** exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
 
 ## Rendered comfort

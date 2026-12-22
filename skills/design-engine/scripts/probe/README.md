@@ -1,6 +1,6 @@
 # Probe kit
 
-Contents: Per app, at run time · Checks · Units · Record format (v1)
+Contents: Per screen, at run time · Checks · Units · Record format (v1)
 
 The rendered check. The screen is the truth (`core/build.md` → Screen is the truth): every check here reads
 computed values from the rendered page, in every state, theme and device the probe spec names. `slop-scan.mjs`
@@ -19,21 +19,21 @@ Numbers come from two places only: `COMFORT` and `TARGET` in `slop-scan.mjs` (re
 is flagged when it is more than `px` **and** more than `share` off its group's median). The checks hold no numbers of
 their own except WCAG ratios.
 
-## Per app, at run time
+## Per screen, at run time
 
-The kit is the reference. Each app gets its own probe, generated from `templates/probe-spec.md` and saved in the
-project at `.design-engine/probes/<app>.probe.mjs`, so the next run reuses it. It names the page, the frames, the
+The kit is the reference. Each screen or preview page gets its own probe, generated from `templates/probe-spec.md` and saved in the
+project at `.design-engine/probes/<screen>.probe.mjs`, so the next run reuses it. It names the page, the frames, the
 states and how to reach each one, the roles of the app's own parts, the exceptions with their reasons, and the
 items that share a bottom line.
 
 ```
-node .design-engine/probes/<app>.probe.mjs                       # renders and checks
-node <skill>/scripts/probe/run.mjs .design-engine/probes/<app>.probe.mjs --density compact
+node .design-engine/probes/<screen>.probe.mjs                       # renders and checks
+node <skill>/scripts/probe/run.mjs .design-engine/probes/<screen>.probe.mjs --density compact
 node <skill>/scripts/probe/run.mjs --records records.json        # check records a native runner wrote
 ```
 
 Raw records go to a temp folder and are deleted after the run (`--keep-raw` keeps them for a debug session). Only
-`.design-engine/probes/<app>/summary.json` and `summary.md` stay.
+`summary.json` and `summary.md` in `.design-engine/probes/<screen>/` stay, plus `units.json` after a unit run.
 
 **Honest report.** With no Playwright or no browser, `run.mjs` renders nothing, exits 3, and the summary opens
 with **Not checked on screen**, the reason, and every check that did not run. It never says "passes". Records

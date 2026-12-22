@@ -326,7 +326,7 @@ const LINE_RULES = [
   },
   {
     id: 'emoji-icon', tier: 'hard', scope: 'all',
-    hint: 'Use the platform icon set (SF Symbols, Material Symbols, Fluent, Adwaita, Breeze) or the project set. Real user content (chat messages, reactions) gets `slop-ok: emoji-icon`.',
+    hint: 'Use the platform icon set (SF Symbols, Material Symbols, Fluent, Adwaita, Breeze) or the project set. Real user content (chat messages, reactions) gets `slop-ok: emoji-icon — <reason>`.',
     test: (line) => [...line.matchAll(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu)].map((m) => ({ match: m[0] })),
   },
   {

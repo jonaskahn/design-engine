@@ -8,7 +8,7 @@ Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.desig
 
 Top level: `README.md` (one paragraph on what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror) · `facts/<slug>.md` (platform or usability facts checked at the source, one file per platform or topic).
 
-**Final results only:** what was decided and confirmed (picked style, market note, icon plan, rule). Never raw data: probe records, screenshots, captures, `measures.json`, scan output, logs, research dumps. Those stay in the project (`.design-engine/probes/<app>/` keeps only its `summary.md`) or in a temp folder deleted after the run.
+**Final results only:** what was decided and confirmed (picked style, market note, icon plan, rule). Never raw data: probe records, screenshots, captures, `measures.json`, scan output, logs, research dumps. Those stay in the project (`.design-engine/probes/<screen>/` keeps its summaries and `units.json`) or in a temp folder deleted after the run.
 
 **An index in every folder,** new ones included: `index.md`, one row per file (file, name, status, date), newest first. A subfolder is created only with its `index.md`.
 

@@ -165,8 +165,8 @@ The scanner also pairs reset and global rules with the component rules they reac
 The rendered probe checks what the screen shows after the cascade: inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser:
 
 ```sh
-# write .design-engine/probes/<app>.probe.mjs from templates/probe-spec.md, then:
-node .design-engine/probes/<app>.probe.mjs
+# write .design-engine/probes/<screen>.probe.mjs from templates/probe-spec.md, then:
+node .design-engine/probes/<screen>.probe.mjs
 node skills/design-engine/scripts/probe/run.mjs --records records.json
 ```
 

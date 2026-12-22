@@ -9,7 +9,7 @@ Loaded with `apps/web/component-sheet.md` only outside the pilot: backfill, `tun
 | backfill: first write into a code-only design | from the locked inventory, only if asked or the run builds over one new component |
 | `tune` on a library with a sheet | touched sections; `tune · color`, `tune · density`, `tune · icons`, token changes: all (Keep in step) |
 | `continue`, build | a section per new component, when built |
-| `review` | read it first: drift shows fastest |
+| `review` | `modes/review.md` → 1. Inputs |
 | user asks ("show me all the components", "make a style sheet") | from the confirmed library; on a `draft` one, say the look is not locked, offer the pilot first |
 | unattended | only on a confirmed library, never a draft |
 
