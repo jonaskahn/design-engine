@@ -3,7 +3,9 @@
 
 # Design Engine
 
-An agent skill for designing web, mobile, desktop, and email interfaces. Get a platform-correct direction, a reusable prompt, and a design library that later sessions reuse. Ask it to build, and it implements and checks the result.
+**Interfaces that feel at home on each platform.**
+
+An agent skill that designs, fixes and reviews web, mobile, desktop and email screens.
 
 [![version](https://img.shields.io/badge/version-3.4.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
@@ -16,47 +18,69 @@ An agent skill for designing web, mobile, desktop, and email interfaces. Get a p
   <br><sub>12 demo products, 27 screens. <a href="https://jonaskahn.github.io/design-engine/">Open the live gallery</a></sub>
 </p>
 
-[View detailed screenshots](assets/demo/README.md) · [Browse live HTML demos and sources](https://jonaskahn.github.io/design-engine/sources/)
+## When to use it
 
-## Install
+| When | Say | You get |
+|---|---|---|
+| You start from nothing | “Design a habit tracker for web, iOS, and Android.” | A direction, pilot screens, then a design library |
+| One part looks wrong | “Fix the spacing on our SwiftUI settings screen.” | A small fix that fits the rest of the app |
+| You like how something looks | “Make our pricing page look like this screenshot.” | A design system inspired by it, not a copy |
+| The whole product needs a new look | “Give this dashboard a new look.” | A redesign that studies the current one first |
+| You need the next screen | “Build the billing screen using our design library.” | A new screen that matches the saved design |
+| You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed |
 
-With the Skills CLI (add `-g` for all projects):
+The skill picks the mode from your words. You can also name it, in the order above: `sketch`, `tune`, `mirror`, `reshape`, `continue` or `review`.
+
+Reviews come in light, medium and heavy. Medium is the default, and heavy researches the web first.
+
+## Where it works
+
+| Target | Covers |
+|---|---|
+| **Web** | Sites, stores, web apps, dashboards and AI chats, from phone to wide desktop |
+| **Mobile** | iPhone, iPad, Android phones and tablets |
+| **Desktop** | macOS, Windows, GNOME, KDE Plasma and Qt |
+| **Email** | Marketing, newsletters and transactional mail |
+
+One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. Watch and TV are not supported yet.
+
+It runs inside your coding agent: Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, or any agent that reads [Agent Skills](https://agentskills.io).
+
+## How to use it
+
+**1. Install.** No build step, no dependencies. Add `-g` for all projects.
 
 ```sh
 npx skills add jonaskahn/design-engine
 ```
 
-**macOS / Linux:**
+<details>
+<summary>Other ways to install</summary>
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash
-```
-
-**Windows** (PowerShell 5.1+):
-
-```powershell
-irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
-```
-
-**Claude Code plugin:**
+**Claude Code plugin**
 
 ```text
 /plugin marketplace add jonaskahn/design-engine
 /plugin install design-engine@design-engine
 ```
 
-Or copy [`skills/design-engine`](skills/design-engine/SKILL.md) into your agent's skills folder. The skill needs no build step or dependencies.
+**macOS and Linux**
 
-## Usage
-
-Describe the interface, audience, main action, target platform, and framework. Include any existing repo, URL, screenshot, or brand guide. No special commands required.
-
-In Claude Code you can also call it by name. With no request, it asks what to design, change or review:
-
-```text
-/design-engine Design a tide-planning landing page for small-boat sailors
-/design-engine review the checkout screen
+```sh
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash
 ```
+
+**Windows** (PowerShell 5.1+)
+
+```powershell
+irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
+```
+
+**By hand:** copy [`skills/design-engine`](skills/design-engine/SKILL.md) into your agent's skills folder.
+
+</details>
+
+**2. Ask in plain words.** Name the screen, who it is for, the main action, the platform and the framework. Add a repo, URL, screenshot or brand guide if you have one.
 
 ```text
 Design a tide-planning landing page for small-boat sailors.
@@ -64,17 +88,29 @@ The main action is checking the next safe departure window.
 Build it in SvelteKit.
 ```
 
-The skill detects existing design files and code, asks about unresolved choices, offers directions with sample pages, and previews one or two pilot screens for confirmation. It saves the agreed design for subsequent work. Design-only requests stop at the handoff; implementation requires a build request.
+In Claude Code you can also call it by name:
 
-Use natural-language requests to select the work:
+```text
+/design-engine review the checkout screen
+```
 
-- **New design (`sketch`):** “Design a habit tracker for web, iOS, and Android.”
-- **Scoped fix (`tune`):** “Fix the spacing on our SwiftUI settings screen.”
-- **Reference match (`mirror`):** “Make our pricing page look like this screenshot.”
-- **Redesign (`reshape`):** “Give this dashboard a new look.”
-- **Continue (`continue`):** “Build the billing screen using our design library.”
-- **Review (`review`):** “What's wrong with this screen?” Returns ranked findings without changing files. Ask for a light, medium or heavy review; medium is the default, and heavy also researches the web first. What it learned is saved only if you say yes.
+**3. Choose, then build.** The skill reads your existing design and code and asks only what is still open. For a new design, you pick a direction from sample pages and confirm one or two pilot screens. It builds the real screens only when you ask, then checks them and tells you what it could not check.
 
-Existing tokens and layouts guide scoped changes. Multi-platform products share a brand layer while keeping native navigation, controls, typography, and motion. Checks cover accessibility, component states, layout drift, and generic design patterns; unverified device or manual checks are reported.
+## What you keep
 
-[What it writes](docs/output.md) · [Run the checks](docs/checks.md) · [Maintainer guide](docs/maintaining.md) · [Release checks](evals/README.md) · [Changelog](CHANGELOG.md) · [GPL-3.0 license](LICENSE)
+The agreed design stays in your repo, so the next session starts from it:
+
+```text
+DESIGN.md          # tokens, settings and decisions
+docs/designs/      # colors, type, layout, motion, components, screens, previews
+```
+
+You also get a ready prompt to hand to another design or coding agent. [See every file it writes](docs/output.md).
+
+## More
+
+- **See it:** [live demos and their DESIGN.md files](https://jonaskahn.github.io/design-engine/sources/) · [full-size screenshots](assets/demo/README.md)
+- **Learn it:** [usage guide](https://jonaskahn.github.io/design-engine/docs/) · [run the checks yourself](docs/checks.md)
+- **Work on it:** [maintainer guide](docs/maintaining.md) · [release checks](evals/README.md) · [changelog](CHANGELOG.md)
+
+[GPL-3.0](LICENSE)
