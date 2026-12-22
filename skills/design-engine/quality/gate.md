@@ -87,6 +87,7 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: screenshot region (capture file and area) or probe node with measured value. Any missing: P2, *unevidenced*. Scanner findings carry `file:line`.
 - **Level** (light, medium, heavy) and risk raise the evidence bar, the cap and task-path severity: `quality/review/context.md` → Level.
+- **How often it hurts.** Within a level, rank by how often the user meets the problem, how hard it is to get past, and whether it returns at every visit. A P3 that repeats in a task done daily counts as P2. A stumble met once never lowers a Floor, a Hard rule or a blocked task.
 - **Rank and cap.** P0 and P1 in full. P2 and P3: at most five per reviewer, worst first. ◐ in a separate list that never fails the gate.
 - **Targeted fixes only.** Smallest fix each. Reviewers never propose a reshape and never re-pick a locked decision (direction, palette, type, a recorded exception). A recorded exception is never a finding.
 

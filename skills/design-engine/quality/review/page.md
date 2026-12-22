@@ -11,7 +11,7 @@ Separate agents, because rubrics in one head compete: the reviewer hunting gradi
 | **Anti-slop** | Specific to this product, or a default nobody chose? | `craft/anti-slop.md`, the ledger, `apps/tells.md` | `quality/review/prompts/page-anti-slop.md` |
 | **UX lens** | Self-evident, scannable, forgiving? | `craft/ux-rules.md`, the profile's UX conventions | `quality/review/prompts/page-ux.md` |
 | **Alignment** | Does it fit what exists, as far as the request says it should? | DESIGN.md, the library files the task touches | `quality/review/prompts/page-alignment.md` |
-| **Usability test** | Can this user finish the top tasks, thinking aloud? | the packet's User and Purpose lines | `quality/review/prompts/page-usability.md` |
+| **Usability test** | Can this user finish the top tasks, thinking aloud? | the packet's User, Use and Purpose lines; the walker (`quality/review/context.md` → Walkers) | `quality/review/prompts/page-usability.md` |
 | **Laws of UX** | Where does known psychology predict this user slips? | `craft/ux-laws.md` | `quality/review/prompts/page-laws.md` |
 | **Perception** | What will this user miss, misread or forget? | `craft/ux-people.md` | `quality/review/prompts/page-perception.md` |
 | **Research check** | Which choices rest on guesses about the user? | the packet's origin tags | `quality/review/prompts/page-research.md` |
@@ -39,9 +39,9 @@ Wherever the UX lens runs, its companions join by the screen's level (`quality/r
 
 | level | usability test | Laws of UX | perception | platform contract | research check | cross-check |
 |---|---|---|---|---|---|---|
-| light | builds only | — | — | builds only | pilot of a new design or reshape | — |
-| medium | ✓ | ✓ | ✓ | ✓ | pilot of a new design or reshape; risk screen of a build | ✓ |
-| heavy | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| light | builds only, one walker | — | — | builds only | pilot of a new design or reshape | — |
+| medium | ✓ one walker | ✓ | ✓ | ✓ | pilot of a new design or reshape; risk screen of a build | ✓ |
+| heavy | ✓ two walkers | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 "Builds only": every mode except `review`. A light `review` runs the anti-slop and UX lens alone, with no component review, and its report names what did not run.
 

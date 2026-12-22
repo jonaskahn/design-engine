@@ -40,6 +40,19 @@ Checks    scan and probe findings on this screen, to confirm or refute, never to
 - **Assumed lines weigh less.** A finding resting only on an `[assumed]` line is at most P2, marked *assumed*. The report lists every assumed line so the user can correct it.
 - **One packet, many reviewers.** A brief may drop lines it names (the UX lens drops signature and boldness). It never adds the builder's reasoning.
 
+## Walkers
+
+Who walks the top tasks, picked from the Use line. Medium takes the best match, heavy takes two. The walker's row fills `{walker}`.
+
+| walker | pick for | walks as |
+|---|---|---|
+| new | first run, marketing, tasks done rarely | meets the product for the first time: is each step clear without help? |
+| daily | work tools, dashboards, editors; sovereign posture | does the same task three times in a row and knows the product: counts repeated steps, looks for shortcuts and bulk actions, expects the last filter, sort and setting to be kept, is slowed by guidance meant for beginners |
+| returning | phones, long forms, carts, documents | leaves in the middle and comes back later: same place, input kept, what is done and what is left is clear |
+| unsure | public services, health, money, a wide public | reads word by word, misses what sits at the side, mistypes, fears a wrong step: are the words plain, and is a wrong entry easy to fix? |
+
+Heavy adds the walker most likely to fail this screen. A walk is simulated: a clean one is never reported as proof that people can use it.
+
 ## Level
 
 How deep the checks go: light, medium or heavy. One scale for every mode.
@@ -47,8 +60,8 @@ How deep the checks go: light, medium or heavy. One scale for every mode.
 | level | who judges (`quality/review/page.md` → When) | changes |
 |---|---|---|
 | light | anti-slop and UX lens | every broken Floor or Hard rule, then the three biggest problems |
-| medium | plus the companions and the cross-check | every pass cites evidence; P2 and P3 cap rises to 8 per reviewer |
-| heavy | plus the research check | medium, and the risk rules on every screen |
+| medium | plus the companions and the cross-check, one walker | every pass cites evidence; P2 and P3 cap rises to 8 per reviewer |
+| heavy | plus the research check, two walkers | medium, and the risk rules on every screen |
 
 **Pick:**
 1. `review` mode: the level the request names, for this run only ("heavy review of the checkout"). None named: medium.
