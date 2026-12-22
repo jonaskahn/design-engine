@@ -28,6 +28,13 @@ Minimum fields; no unnecessary personal data.
 
 Out of stock, back in stock · variant combination unavailable · low-stock urgency (only with real inventory signals) · empty cart · zero search or filter results · payment failure and retry · address or form validation · order or application success.
 
+## Watch for
+
+- Full cost, delivery date and return rules known before card details (`UX-F3`).
+- Buying without an account offered, and as easy to see as signing in.
+- Cart edited in place: quantity and remove apply at once. Still there on the next visit, and on another device once signed in (`UX-H8`).
+- Checkout asks only what the order needs (`craft/forms.md` → Ask less).
+
 ## Archetypes
 
 ### Price-first dense grid

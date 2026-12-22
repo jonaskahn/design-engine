@@ -64,3 +64,12 @@ test('the usability test walks as a picked walker, not always a newcomer', () =>
   assert.match(brief, /- Walker: \{walker\}/);
   assert.doesNotMatch(brief, /for the first time/);
 });
+
+test('shops, work apps and AI chats carry a Watch for list, and a review loads it', () => {
+  for (const s of ['commerce', 'application', 'ai-chat']) {
+    assert.match(readFileSync(join(root, `skills/design-engine/apps/web/surfaces/${s}.md`), 'utf8'), /\n## Watch for\n/, s);
+  }
+  const review = readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8').split('### review')[1];
+  assert.match(review, /surface \(Required states and Watch for only\)/);
+  assert.match(review, /craft\/forms\.md/);
+});

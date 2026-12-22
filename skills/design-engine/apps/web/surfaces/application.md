@@ -24,6 +24,18 @@ Structure open: pick an archetype first (below; `apps/web/archetypes.md`), then 
 
 Only workflow-relevant states, but never omit obvious operational needs: loading or progressive loading · empty and filtered-empty · error and recovery · validation and success · disabled and permission-limited · destructive-action confirmation · selection, hover, focus, keyboard behavior.
 
+## Watch for
+
+A small internal tool may waive a line with a reason; records about people, money or safety never do.
+
+- Whose record is open stays visible on every screen and while scrolling, with a second identifier when names can repeat.
+- An action blocked for now says why and what unblocks it. One this role can never use is hidden.
+- An action on many items says which worked, which failed and why, and keeps the selection (`UX-S10`).
+- Two people on one record: the second is warned before anyone's change is lost (`UX-H8`).
+- Filters, sort, columns and position kept on return to a list.
+- Frequent actions have a shortcut, shown beside the command (`UX-S11`).
+- Only critical alerts interrupt; the rest wait in place and lead to the action.
+
 ## Emphasis
 
 Efficient completion over decorative presentation.

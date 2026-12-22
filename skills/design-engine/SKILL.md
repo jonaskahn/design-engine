@@ -112,7 +112,7 @@ Route: sketch · web + ios · marketing + event-page · kind: Status page · new
 
 ### tune
 
-- **1 Route**: `modes/tune.md`, profile, surface (Required states only), `library/library.md`, `craft/components.md` (part adds to the shell), the scope's file: `direction/palette.md` (color), `craft/comfort.md` (density), `craft/motion.md` and `apps/web/motion.md` (motion), `craft/icons.md` (icons), `markets/index.md` and the market note (market). After DESIGN.md: the target's library files, one batch (`library/library.md → Load`)
+- **1 Route**: `modes/tune.md`, profile, surface (Required states and Watch for only), `library/library.md`, `craft/components.md` (part adds to the shell), the scope's file: `direction/palette.md` (color), `craft/comfort.md` (density), `craft/motion.md` and `apps/web/motion.md` (motion), `craft/icons.md` (icons), `markets/index.md` and the market note (market). After DESIGN.md: the target's library files, one batch (`library/library.md → Load`)
 - **3 Build**: `core/build.md`, `craft/anti-slop.md`, `craft/ux-rules.md`, `craft/components.md`, `craft/copy.md` (text added or edited), `craft/comfort.md` (spacing or type changes), `craft/forms.md` (part takes input), `apps/tells.md`, `quality/verify.md` (Baseline before any edit), `library/handoff.md`, `library/build.md`, `apps/web/component-sheet.md` (web library with component sheet), preview files (design-only native preview). Design-only: `library/handoff.md` and preview files alone
 - **4 Verify**: `quality/gate.md`, `quality/review/page.md`, `quality/review/context.md`, `quality/review/page-later.md`, `quality/review/component.md`
 
@@ -129,6 +129,6 @@ Route: sketch · web + ios · marketing + event-page · kind: Status page · new
 
 ### review
 
-- **1 Route**: `modes/review.md`, profile
-- **4 Report**: `core/build.md`, kind (Watch for only), `apps/tells.md`, `craft/anti-slop.md`, `craft/ux-rules.md`, `craft/ux-principles.md`, `craft/copy.md`, `craft/icons.md`, `craft/components.md`, `quality/gate.md`, `quality/verify.md`, `quality/review/page.md`, `quality/review/context.md`, `quality/review/page-later.md`, `quality/review/component.md`, project `previews/components.html` (web with component sheet)
+- **1 Route**: `modes/review.md`, profile, surface (Required states and Watch for only)
+- **4 Report**: `core/build.md`, kind (Watch for only), `apps/tells.md`, `craft/anti-slop.md`, `craft/ux-rules.md`, `craft/ux-principles.md`, `craft/copy.md`, `craft/forms.md` (a judged screen takes input), `craft/icons.md`, `craft/components.md`, `quality/gate.md`, `quality/verify.md`, `quality/review/page.md`, `quality/review/context.md`, `quality/review/page-later.md`, `quality/review/component.md`, project `previews/components.html` (web with component sheet)
 

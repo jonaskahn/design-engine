@@ -1,6 +1,6 @@
 # Page brief: UX lens
 
-Shared rules: `quality/review/page.md`. `{brief_lines}` omits signature, rejected defaults, boldness. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `quality/review/page.md`. `{brief_lines}` omits signature, rejected defaults, boldness. `{watch_for}`: the Watch for list of the matched surface (`apps/web/surfaces/`) or kind (`apps/<type>/kinds.md`), plus `craft/forms.md` when the screen takes input; none matched: `none`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -15,6 +15,7 @@ INPUTS
 - Captures (styled, blurred, grayscale, one error, one empty): {captures}
 - Code: {code}
 - Rubric: {ux_rules_md}, {conventions}
+- Watch for: {watch_for}
 - Level: {level}
 
 TASK:
@@ -27,8 +28,9 @@ TASK:
 5b. Custom control on a top task: will the user notice it, know what it does, and see that it worked? A no is P1.
 6. Failure walk: one error, one destructive action, one back navigation mid-task (UX-H5, UX-H7, UX-H8); in the running build, else the states shown.
 7. Ethics: pricing, consent, cancellation, notifications, engagement mechanics (UX-F3, UX-H9, UX-S12).
+7b. Watch for: each line kept, broken or not visible here. A broken line ranks by the rule it names, else P1 on a top task and P2 off one.
 8. Hierarchy and density: blurred and grayscale focal points, primary action count (UX-S2, UX-S1), density against posture (UX-S11, calibrating).
 Severity: {severity}
 
-Reply: pass or fail per Floor and Hard rule in scope, failures with evidence and smallest fix; then ranked Soft findings, each with an empty "accept with reason" slot.
+Reply: pass or fail per Floor and Hard rule in scope and per Watch for line, failures with evidence and smallest fix; then ranked Soft findings, each with an empty "accept with reason" slot.
 ```

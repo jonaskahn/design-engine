@@ -28,6 +28,14 @@ Required, not a choice: a visible stop control, reachable at all times during ge
 
 Greeting or empty conversation · streaming · user-initiated stop · tool or agent step running · step failed · awaiting approval · long-running task progress · user message mid-run (queue or steer) · conversation or context limit reached · refusal or stated limitation · rate-limited or unavailable · network error and retry · scroll-to-latest after the user scrolled up · unsupported attachment type.
 
+## Watch for
+
+- A factual answer shows its source, and opening it keeps the answer in place.
+- It says what it can do and that it can be wrong, near the input, not only in the terms.
+- A wrong result is easy to edit, undo, retry or dismiss (`UX-H7`).
+- An unclear request gets a question back, not a guess.
+- An action outside the chat (send, buy, delete) is confirmed first (`UX-H7`).
+
 ## Emphasis
 
 Show limitations and failures; never hide them silently.
