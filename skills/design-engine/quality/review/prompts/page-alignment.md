@@ -1,6 +1,6 @@
 # Page brief: alignment
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules. In `review`: `{request}` is "none, a review", `{library_files}` are the judged screen's file and the component files it lists, step 1 is n/a.
 
 ---
 

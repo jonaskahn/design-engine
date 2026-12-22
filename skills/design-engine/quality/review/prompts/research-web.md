@@ -5,7 +5,7 @@ Shared rules: `core/research.md` → Heavy research. Three agents, one brief eac
 | agent | question | look at |
 |---|---|---|
 | **Platform** | What do the owner's guides say today for this app type and OS version? | Apple, Google, Microsoft, GNOME, KDE, W3C, the mail clients |
-| **Users** | What is known about these users doing these tasks? | published usability research and official service guides; store reviews when the app is public |
+| **Users** | What is known about these users doing these tasks? | published usability research and official service guides |
 | **Similar apps** | How do 3 to 5 shipped apps of this kind solve the same tasks? | their public pages, help and guides |
 
 ---

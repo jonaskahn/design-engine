@@ -35,7 +35,7 @@ Probe the rendered changed screens (`quality/verify.md` → Probe). Its Floor or
 
 ## 3. Look
 
-Capture: web, first viewport at every device-set width (`apps/web/responsive.md`), full page at phone and desktop large; native, simulator or preview at compact and expanded, plus the settings matrix when the app runs (`quality/capture-native.md` → Settings matrix); neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen.
+Capture: web, first viewport at every device-set width (`apps/web/responsive.md`), full page at phone and desktop large; native, simulator or preview at compact and expanded, plus the settings matrix when the app runs (`quality/capture-native.md` → Settings matrix); neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Contract reviewer on web: also 200% zoom, contrast mode and reduced motion (`quality/verify.md` → Visual). Usability test: each step of the top tasks. Native: `quality/review/native.md` → Captures first.
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
 
@@ -61,7 +61,7 @@ Tests run on images, not code; reviewers cite them by number.
 
 Isolated, read-only reviewers; triggers: `quality/review/page.md` → When.
 
-- **4a.** First the checks that need a running screen (`platforms/contract.md` → Between screens), where the contract reviewer runs. Page review: reviewers on the whole screen, chosen by moment and level, then the cross-check (`quality/review/page.md`).
+- **4a.** First the checks that need a running screen (`platforms/contract.md` → Between screens), where the contract reviewer runs; the failure walk's results count (`quality/verify.md` → Failure walk and manual passes). Page review: reviewers on the whole screen, chosen by moment and level, then the cross-check (`quality/review/page.md`).
 - **4b.** Component review, web and email: one per unit (`quality/review/component.md`), own score field.
 
 ## 5. Score and loop

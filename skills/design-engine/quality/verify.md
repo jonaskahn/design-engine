@@ -51,7 +51,7 @@ Check against `craft/motion.md` → Eye comfort:
 
 ## Failure walk and manual passes
 
-**Failure walk** in the running build, against `UX-H5`, `UX-H7`, `UX-H8`:
+**Failure walk** in the running build, against `UX-H5`, `UX-H7`, `UX-H8`. Once; the gate's reviewers get the results:
 - submit each form empty, with one invalid field, valid: focus on the first error;
 - one destructive action: undo, or a confirmation naming the object with Cancel default;
 - go back or away mid-task, then return (`platforms/contract.md` → Between screens);
@@ -91,7 +91,7 @@ node <skill-dir>/scripts/measure.mjs http://localhost:3000/orders measures.json
 node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
 ```
 
-`measure.mjs` needs Playwright. Read ◐ findings against screenshots: contradicted, a false positive for the evals; real, fixed or recorded as an exception. Native: `quality/verify-native.md` → Probe and comfort.
+`measure.mjs` needs Playwright. Read ◐ findings against screenshots: contradicted, a false positive listed in Build Notes; real, fixed or recorded as an exception. Native: `quality/verify-native.md` → Probe and comfort.
 
 ## Report
 

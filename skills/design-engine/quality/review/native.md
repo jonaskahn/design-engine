@@ -1,6 +1,6 @@
 # Native review
 
-Contents: Layers · Evidence levels · Report · Self-review
+Contents: Layers · Evidence levels · Report · Captures first
 
 How review and the gate judge a native screen, once its look is read (`quality/review/look.md`). Judge a custom look against its own system and the platform contract, never against the OS look it chose not to use. Loads for native targets (`SKILL.md` → Load batches).
 
@@ -58,12 +58,10 @@ Contract findings: `platforms/contract.md` → Judging.
 - The look reading and its source under Assumed context.
 - **Readiness**, when the target has an official checklist: iOS Accessibility Nutrition Labels; Android Core app quality and Adaptive app quality test IDs; Microsoft Store policy 10.1 and 10.4; the GNOME or KDE accessibility procedure (`platforms/<os>.md` → Accessibility settings). Unchecked rows say so.
 
-## Self-review
+## Captures first
 
-The skill's own native previews and builds pass the same layers before they are shown.
+Before the reviewers see a native preview or build:
 
-1. Contract rows for every target, on the preview or build.
-2. Idiom when `look: native`; own system when `custom` or `mixed`.
-3. Key screen also drawn at large text (iOS AX3, Android 200%, Windows 225%) and in high contrast: no clipping, no overlap.
-4. Native build with a runner: capture and dump the tree (E3). No runner: report the level reached, never a pass.
-5. Per target: iOS hit regions and AX5 reflow; Android edge-to-edge and predictive back; macOS menu bar contents; Windows title-bar duties; GNOME at 360 px when phone-capable; KDE at 14 pt system font.
+1. Key screen drawn or captured at large text (iOS AX5, Android 200%, Windows 225%) and in high contrast: no clipping, no overlap.
+2. Native build with a runner: capture and dump the tree (E3). No runner: report the level reached, never a pass.
+3. Per target: iOS hit regions; Android edge-to-edge and predictive back; macOS menu bar contents; Windows title-bar duties; GNOME at 360 px when phone-capable; KDE at 14 pt system font.

@@ -31,7 +31,7 @@ Three agents start together, one question and at most 4 pages each: platform gui
 
 - They return facts, not findings. Merge the sheets and drop doubles. At most 15 facts go in the packet's Facts line, in `sketch` beside the brief stub.
 - A similar app is an example, never a rule: doing it differently is not a fault.
-- General search words only. The project's name, client, code, copy and screenshots stay private, unless the app is public and the user agrees.
+- General search words only. The project's name, client, code, copy and screenshots stay private.
 - No web tools or no agents: a review runs as medium and its first line says so. A design goes on without it and says so. Never report a heavy review that did no research.
 - The report or Build Notes list the facts used, with links and dates. In a design these 12 pages come on top of Budget.
 

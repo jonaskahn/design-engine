@@ -81,7 +81,7 @@ JSON only, shaped as `quality/review/prompts/component-output.md`. Severity, evi
 
 1. Key = rule + root cause: the rule or token that won in `cascade`, else component + property.
 2. One root cause in 2 or more units: one base-layer finding (token, reset or global), first.
-3. Agent and probe disagree: re-probe; the number wins, the loser is logged as an eval false positive.
+3. Agent and probe disagree: re-probe; the number wins, the loser goes in Build Notes as a false positive.
 4. A fix changing anything under `locked` or `exceptions` is dropped, unless it breaks a floor: then a **Recommended** option to the user (`core/rules.md` → Precedence).
 5. Same element as a page finding: `quality/review/page.md` → Shared rules.
 

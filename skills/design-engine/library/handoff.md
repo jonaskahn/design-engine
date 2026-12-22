@@ -51,7 +51,7 @@ Only practical consequences useful outside the prompt; files that add a note giv
 - assets or copy still to supply; privacy placeholders that must stay placeholders;
 - risky responsive or interaction areas; implementation dependencies; validation priorities;
 - reference status (`references/index.md`); bundles shown, pick or mix; palette source, research URLs, contrast fixes; font licensing;
-- gate: score line, open agent findings (unevidenced and ◐ apart), level, risk and their reason, `[assumed]` context lines, the research check's three steps, what couldn't be checked here;
+- gate: score line, open agent findings (unevidenced and ◐ apart), false positives, level, risk and their reason, `[assumed]` context lines, the research check's three steps, what couldn't be checked here;
 - think-aloud advice for work that ships to real people (`core/build.md`);
 - ledger exceptions added this run; Hard tells in a locked design, fix offered (`craft/anti-slop.md` → Where the result goes);
 - profile defaults overridden, their cost; framework limits (imitation instead of native), transitions included;

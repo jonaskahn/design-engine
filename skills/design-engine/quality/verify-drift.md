@@ -15,4 +15,4 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures after.json --b
 - native: diff the Baseline screens' snapshot tests, no region dump;
 - design-only: beside the sibling screen's capture: same shell, container, template.
 
-Real drift: fix, or widen the boundary with the user's yes. Contradicted by the captures: a false positive for the evals.
+Real drift: fix, or widen the boundary with the user's yes. Contradicted by the captures: a false positive, listed in Build Notes.

@@ -2,7 +2,7 @@
 
 Contents: Rule · Settings matrix · iOS and iPadOS · Android · macOS · Windows · GNOME · KDE and Qt · Frameworks · Units
 
-How to run a native app, set the platform's settings and collect evidence for review, the gate and self-review. Evidence levels: `quality/review/native.md` → Evidence levels. Verified as of: 2026-12-18. Marks: ✓ official, *(secondary)*, ◌ unchecked (`core/rules.md` → Origin tags).
+How to run a native app, set the platform's settings and collect evidence for review and the gate. Evidence levels: `quality/review/native.md` → Evidence levels. Verified as of: 2026-12-18. Marks: ✓ official, *(secondary)*, ◌ unchecked (`core/rules.md` → Origin tags).
 
 ## Rule
 
