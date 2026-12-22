@@ -22,7 +22,7 @@ Inherited motion: `platforms/kde.md` → Motion.
 | content arrival | `BusyIndicator`, then content |
 | gesture | `DragHandler` + `SpringAnimation` |
 
-- Tune only with `Kirigami.Units.veryShortDuration` / `shortDuration` / `longDuration` / `veryLongDuration` in `Behavior` and `NumberAnimation`. They follow the user's animation-speed setting. `humanMoment` is a waiting time, not an animation duration.
+- Tune only with `Kirigami.Units.veryShortDuration` / `shortDuration` / `longDuration` / `veryLongDuration` in `Behavior` and `NumberAnimation`. They follow the user's animation-speed setting.
 - Switch: System Settings › Animation speed (Instant turns motion off). Test at both ends of the slider.
 
 ## Implementation

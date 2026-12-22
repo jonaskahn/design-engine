@@ -137,7 +137,7 @@ Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, po
 
 ## Icons and fonts
 
-- Set ✓: SF Symbols 27, over 7,000 symbols, nine weights, three scales; monochrome, hierarchical, palette, multicolor. Follow text weight and style; rendering modes and `symbolEffect` as on iOS (`platforms/ios-build.md` → SF Symbols in code).
+- Set ✓: SF Symbols 27, over 7,000 symbols, nine weights, three scales; monochrome, hierarchical, palette, multicolor. Follow text weight and style; rendering modes and `symbolEffect` as on iOS (`craft/icons-native.md` → SF Symbols in code).
 - Toolbars take outline symbols with no bezel or circle; sidebars tint symbols with the accent (rule 5).
 - License ✓ HIG SF Symbols: never in app icons, logos or trademarked use; Apple-product symbols shown but never customized. Design Resources license ✓: mockups of UI for Apple-OS software only; no website content or other distributed work.
 - Allowed only in a local, design-only Mac mockup, after the user checks the SF Symbols app's own license text. Never in published web previews, web builds, non-Apple targets.

@@ -37,7 +37,7 @@ Component list, states, sheet tier: `apps/web/component-sheet.md` → Catalog (`
 | `select`, `combobox` | native `<select>`, or `combobox` + `listbox`, `aria-expanded`, `aria-activedescendant` | Alt+Down opens; arrows, Home/End, type-ahead; Esc closes |
 | `tabs`, `segmented` | `tablist` / `tab` / `tabpanel`, `aria-selected` | arrows move; Home/End; choose auto vs manual activation |
 | `top-bar`, `bottom-bar`, `sidebar`, `drawer` | `navigation` landmark, `aria-current="page"` | tab or bottom bar: platform's destination count (`platforms/<os>.md`); menus and sidebars uncapped (`craft/ux-rules.md` → Rulings); modal drawer traps focus |
-| `dialog` (dialog, sheet) | `dialog` + `aria-modal`, labelled | focus in, returns on close; Esc closes; not obscured; sheets have grabber and detents; buttons in platform order via its own button box; a destructive confirmation names the object and repeats the verb on its button; Cancel takes default focus |
+| `dialog` (dialog, sheet) | `dialog` + `aria-modal`, labelled | focus in, returns on close; Esc closes; not obscured; sheets have grabber and detents; buttons in platform order via its own button box; a destructive confirmation (`UX-H7`) repeats the verb on its button |
 | `menu` | `menu` / `menuitem`; trigger `aria-haspopup`, `aria-expanded` | arrows, Home/End, type-ahead; Esc returns focus |
 | `toast` | `status` (polite) or `alert` | never the sole carrier of critical info; long enough or pausable (pauses on hover and focus); action keyboard-reachable; an Undo toast lasts at least the platform default; a costly delete stays recoverable elsewhere |
 | `table`, `list` | `table` or `grid` with headers; `listbox` when selectable | grid arrow navigation; sortable headers expose `aria-sort` |

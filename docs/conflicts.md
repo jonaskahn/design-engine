@@ -1,6 +1,6 @@
-# Rule conflicts settled in 3.2.0
+# Rule conflicts settled
 
-Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from `skills/design-engine/`.
+C1 to C24 were settled in 3.2.0, the rest in the next release. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from `skills/design-engine/`.
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -15,11 +15,11 @@ Each row: what disagreed, the ruling, and the one file that now holds it. Other 
 | C9 | pass rule vs reviewer P1 vs loop limit | one loop table, at most two loops; Floor, Hard, P0 fixed past it | `quality/gate.md` → Fix loop, `quality/gate-open.md` |
 | C10 | stack threshold restated in the gate | one home | `core/rules.md` → Tiers |
 | C11 | component sheet had no review owner | per-component review owns it (gate step 4b) | `quality/review/component.md` |
-| C12 | router lists missed files the modes call | load batches follow the mode files; a test checks refs | `SKILL.md` → Load batches |
+| C12 | router lists missed files the modes call | load batches follow the mode files; tests check that every cited file loads and that no file is unreachable | `SKILL.md` → Load batches |
 | C13 | routing-question cap vs kind Ask lines | every decision line counts toward four, Market and kind Ask lines included | `core/ask.md` → Turns |
 | C14 | palette option count | always 2–3, one **Recommended** | `direction/palette.md` |
 | C15 | look question asked three ways | one question | `core/look.md` |
-| C16 | user store "not a level" vs outranking files | the store sets **Recommended** only | `core/rules.md` → Precedence |
+| C16 | user store "not a level" vs outranking files | memory and saved taste set **Recommended** only; a newer data file (trends, market, reference, fact) replaces the built-in one of its kind | `core/rules.md` → Precedence |
 | C17 | `[suggested]` meaning | applied without the user's answer; Build Notes list it as open | `core/rules.md` → Origin tags |
 | C18 | streaming granularity | whole words or lines | `craft/motion.md` |
 | C19 | Bold motion ceiling | one home | `craft/motion.md` |
@@ -28,5 +28,21 @@ Each row: what disagreed, the ruling, and the one file that now holds it. Other 
 | C22 | Notion reference: emoji in UI | a reference never lifts a Hard tell; entry names the compliant equivalent | `references/index.md` → Choose |
 | C23 | Raycast reference: window blur everywhere | same rule: system material on macOS and Windows, solid elsewhere | `references/index.md` → Choose |
 | C24 | brand files claimed OS tokens | look numbers live only in the platform files and their `.tokens.json`; duty numbers in `platforms/contract-*.md` | repo `docs/platform-defaults.md` |
+| C25 | contract finding that blocks a task: P0 or P1 | contract findings rank by the contract's own line on every app type: blocks a task or breaks a Floor or Hard rule, P0; slows a top task, P1; else P2 | `platforms/contract.md` → Judging |
+| C26 | `P1` to `P18` named principles as well as severities | P0 to P3 mean severity only; laws and perception rows cite `UX-*` ids | `quality/gate.md` → Severity |
+| C27 | who judges at each review level told three ways | one table for what runs, one for who runs | `quality/review/context.md` → Level, `quality/review/page.md` → When |
+| C28 | component review "web only", but run on email and native | web in both tiers, email in the context tier, native not at all | `quality/review/component.md` |
+| C29 | native previews failed the web padding, text and line-length numbers | a native part keeps its platform's metrics; only content on the edge is Hard | `craft/comfort.md` → Levels, `scripts/probe/README.md` → Checks |
+| C30 | pointer target on macOS, Windows, GNOME, KDE: the web's 24 or the platform's own | macOS 20; the others publish none, so WCAG's 24 | `platforms/contract-desktop.md`, `TARGET` |
+| C31 | WCAG 2.5.8 spacing allowed by UX-F1, failed by the probe | the probe tests the spacing; web, fine pointer only | `craft/ux-rules.md` → UX-F1 |
+| C32 | a bare `slop-ok` hid a Hard rule | a Hard rule needs its reason in the comment | `quality/gate.md` → Scan |
+| C33 | scroll-tied rotation and parallax: banned in one file, offered in another | banned; a chart or pinned media may follow the scroll | `craft/motion.md` → Eye comfort |
+| C34 | default web and email look, or a direction pick | the pick wins; the default look applies only when none runs | `core/look.md` → Look question |
+| C35 | email column: fixed 600 px or fluid | fluid up to 600 px, fixed table for classic Outlook | `platforms/email.md` → Layout |
+| C36 | `tune · color` could reopen the look | only `reshape`, or the user naming the look, reopens it | `core/look.md` |
+| C37 | Market line in every run, or only when unsettled | new design and unsettled reshape; in `tune` only for a market-bound part | `core/ask.md` → Turns |
+| C38 | `planned`: no file yet, or an old screen after a reshape | both; a screen already in code keeps its content and flow | `library/library.md` → Status values, `modes/tune.md` → New screen |
+| C39 | primary button filled with `accent`, three sets of role names | `primary` with `on-primary`; one role list | `direction/palette.md` → Build |
+| C40 | a review that "writes nothing" left probe files in the project | spec and output go in a temp folder | `quality/verify.md` → Probe |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

@@ -13,7 +13,7 @@ APIs and test tools for a SwiftUI or AppKit build. Load only when a native build
 | in-place change | implicit SwiftUI animation; glass morph via `glassEffectID` |
 | feedback | button styles, `symbolEffect` |
 
-- Tune with SwiftUI `.smooth`, or AppKit `NSAnimationContext.runAnimationGroup` with `allowsImplicitAnimation`. Apple publishes no durations: inherit system timing.
+- Tune with SwiftUI `.smooth`, or AppKit `NSAnimationContext.runAnimationGroup` with `allowsImplicitAnimation`.
 - Reduce Motion: `NSWorkspace.shared.accessibilityDisplayShouldReduceMotion`.
 - Test: System Settings › Accessibility › Display › Reduce motion.
 

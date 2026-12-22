@@ -43,3 +43,7 @@ A design-only HTML preview of a native screen (direction pick, mockup, sample pa
 | delete | `trash` | `delete` |
 
 Names are set IDs; confirm them in the current set.
+
+## SF Symbols in code
+
+✓ Size with `.font` and `.imageScale`. Rendering modes: monochrome, hierarchical, palette, multicolor, optional gradient; Variable Color and Variable Draw for levels. Motion: `symbolEffect` (bounce on tap, replace for a state change, draw on and off for appear). Mirroring: follow the localized symbol variants. Custom glyphs from the SF Symbols custom symbol template.

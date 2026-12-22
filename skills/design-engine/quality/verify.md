@@ -53,7 +53,7 @@ Check against `craft/motion.md` → Eye comfort:
 
 **Failure walk** in the running build, against `UX-H5`, `UX-H7`, `UX-H8`. Once; the gate's reviewers get the results:
 - submit each form empty, with one invalid field, valid: focus on the first error;
-- one destructive action: undo, or a confirmation naming the object with Cancel default;
+- one destructive action: undo, or a confirmation as `UX-H7` asks;
 - go back or away mid-task, then return (`platforms/contract.md` → Between screens);
 - one action offline or with the server failing: the failure state says what happened, offers a retry.
 

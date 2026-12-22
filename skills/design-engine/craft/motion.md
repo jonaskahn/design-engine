@@ -39,7 +39,7 @@ State each screen's **motion profile**; don't ask.
 - Levels set how much may move, not who authors it. Level 3 still uses rungs 1 and 2. Rung-3 choreography stays one moment per product.
 - Level 0 when the user or brand asks, or for kiosk and accessibility-first products.
 - Brand character moves a screen one level at most. A dense screen in a playful brand stays at 1.
-- Override vocabulary: `direction/intake.md` → Motion.
+- Override vocabulary: `direction/intake-gated.md` → Motion.
 
 ## Pick by relationship
 

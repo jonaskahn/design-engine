@@ -172,7 +172,7 @@ Inherit system motion: `NavigationStack` push and swipe-back, sheets with detent
 ## Icons and fonts
 
 - Set ✓: SF Symbols, current release SF Symbols 27 (27.3 beta as of 2026-12-14), over 7,000 symbols, 9 weights, 3 scales. Check the current version at https://developer.apple.com/sf-symbols/ before naming it.
-- Use ✓: follow text weight and style. Filled symbols in tab bars, `.fill` variant for selected; no border rings in toolbars; every bar item has a title and a symbol; ellipsis only for overflow. Rendering modes, symbol motion, mirroring and custom glyphs: `platforms/ios-build.md` → SF Symbols in code.
+- Use ✓: follow text weight and style. Filled symbols in tab bars, `.fill` variant for selected; no border rings in toolbars; every bar item has a title and a symbol; ellipsis only for overflow. Rendering modes, symbol motion, mirroring and custom glyphs: `craft/icons-native.md` → SF Symbols in code.
 - License ✓ Design Resources License §2A: mockups of UIs for software that runs only on Apple OSes; §2B: no website content, no embedding in software. HIG bans symbols in app icons, logos or trademarked use. The SF Symbols app's own license was not read ◌.
 - Where allowed: rule 17. Never in an Android, Windows or other non-Apple product.
 - Stand-in ◌: Phosphor (MIT, regular or fill) or Lucide (ISC), labelled "stand-in for SF Symbols" (`craft/icons.md` → Set). Never Material Symbols drawn as if they were the iOS set.

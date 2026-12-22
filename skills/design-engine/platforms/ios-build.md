@@ -43,7 +43,3 @@ XCUITest `XCUIApplication().performAccessibilityAudit()`, Xcode Accessibility In
 - Toolbar: `visibilityPriority(.high)` on `ToolbarContent` (27), `ToolbarOverflowMenu` (27), `.topBarPinnedTrailing` (27).
 - Minimize on scroll: `tabBarMinimizeBehavior(.onScrollDown)`; `toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)` (27, replaces `toolbarMinimizeBehavior`); UIKit `UINavigationItem.navigationBarMinimization` (27, replaces `barMinimizeBehavior`).
 - Persistent mini player: SwiftUI `tabViewBottomAccessory(content:)`; UIKit `UITabBarController.bottomAccessory` with `UITabAccessory`.
-
-## SF Symbols in code
-
-✓ Size with `.font` and `.imageScale`. Rendering modes: monochrome, hierarchical, palette, multicolor, optional gradient; Variable Color and Variable Draw for levels. Motion: `symbolEffect` (bounce on tap, replace for a state change, draw on and off for appear). Mirroring: follow the localized symbol variants. Custom glyphs from the SF Symbols custom symbol template.
