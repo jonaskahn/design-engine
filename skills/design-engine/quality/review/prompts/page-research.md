@@ -16,7 +16,7 @@ INPUTS
 - Captures: {captures}
 
 TASK:
-1. List what the screen assumes, at most 10: who the user is and what they know; which tasks matter and how often; their words for things; their device and setting; real data (volumes, lengths, empty cases); rules of the business.
+1. List what the screen assumes, at most 10: who the user is and what they know; which tasks matter and how often; whether they come back to unfinished work, and who shares the screen; their words for things; their device and setting; real data (volumes, lengths, empty cases); rules of the business.
 2. Class each one by its origin tag and what the inputs show:
    - evidence: the user's words, real data, a cited study or analytics, the existing product's proven behaviour;
    - inferred: a platform, surface or posture default, reasonable but unconfirmed;
