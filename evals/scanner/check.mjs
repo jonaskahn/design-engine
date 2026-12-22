@@ -77,16 +77,6 @@ const cases = [
   // reaches 3:1 and a white sheet on a dark scrim pass.
   { name: 'layer contrast', args: ['cascade/fixed.html', '--design', 'cascade/DESIGN.md', '--measures', 'cascade/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 3, waived: 0, stacked: 0 },
     ids: ['layer-contrast', 'layer-contrast', 'tight-padding'] },
-  // 3.4.0: an OpenPencil mockup as a saved node tree (library/openpencil.md → Check). Copy rules read the text layers
-  // (buzzword, generic-cta, fake-urgency floor); style rules read paints, strokes, effects and fonts (gradient text in
-  // purple, Inter, background blur, a 4px left stroke Hard, a one-sided divider under a heading Hard); the tree's own
-  // measures add ◐ tight-padding on the button, small-text, tight-leading and pure black on white. The button's 4px and
-  // 6px padding sit off this folder's spacing scale. The row divider is structure; the generic error is waived by
-  // `slop-ok` in its layer name, the blur by the ledger; the hidden layer is not read.
-  { name: 'fig node tree', args: ['--fig-json', 'fig/tree.json', '--json'], expected: { floor: 1, hard: 2, soft: 6, calibrating: 4, waived: 2, stacked: 1 },
-    ids: ['buzzword', 'fake-urgency', 'font-reflex', 'generic-cta', 'gradient-text', 'off-scale-spacing', 'one-sided-accent', 'one-sided-divider', 'pure-black-white', 'purple-gradient', 'small-text', 'tight-leading', 'tight-padding'] },
-  // The same tree under strict borders and no ledger: the order row's divider is Hard too, the blur counts.
-  { name: 'fig node tree, strict borders', args: ['--fig-json', 'fig/tree.json', '--design', 'variants/strict/DESIGN.md', '--json'], expected: { floor: 1, hard: 3, soft: 6, calibrating: 4, waived: 1, stacked: 1 } },
 ];
 
 let failed = false;

@@ -9,7 +9,6 @@
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android]
-//                      [--fig-json <tree.json>] [--fig-dump]
 //
 // Tiers: floor (core/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -50,22 +49,10 @@
 //   component rule is ◐ `inline-override`. Rendered `layer` items in --measures add ◐ `layer-contrast`.
 //   This is the fast static pre-check; scripts/probe/ reads the winners from the rendered page.
 //
-// OpenPencil mockups (library/openpencil.md → Check): a `.fig` named as a path (never found by walking a folder) is
-//   read through the OpenPencil CLI (`openpencil eval`, binary from OPENPENCIL_BIN); --fig-json reads a dump saved over
-//   MCP instead (--fig-dump prints the script to run there). Copy and style rules run on the node tree: text content,
-//   fonts, fills, strokes, effects, padding and gaps. Findings name the layer path and node ID. Rules that need code
-//   (markup, ARIA, input types, hover, cascade, breakpoints) are listed as checked at build, never as passed.
-//   The tree is measured too (the measure-fig.mjs items), so comfort, target, overflow and group rules run with no
-//   --measures; --measures items for a .fig scanned in the same run are skipped.
-//   OpenPencil's own lint (`openpencil lint --json`) joins as `op-lint-<rule>`: error Soft, warning and info ◐.
-//   It needs the CLI: a --fig-json dump is scanned without it, and the report says lint did not run.
-//
-// Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft. 3 when a `.fig`
-// could not be read (no CLI and no --fig-json): Not checked, never a pass.
+// Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
-import { DUMP, loadFig, lintFig, nodes, pathOf, topFrame, figMeasures } from './fig-tree.mjs';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -1607,65 +1594,6 @@ function iconSetsIn(text) {
   return found;
 }
 
-// ---------- .fig node tree (library/openpencil.md → Check) ----------
-// The same rule IDs, tiers and hints as the source rules; only the reading differs. A finding names its layer.
-
-// copy rules that read text content: run on each text layer as `>text<`
-const FIG_COPY = ['emoji-icon', 'invented-proof', 'buzzword', 'copy-cadence', 'generic-cta', 'fake-urgency', 'confirmshaming', 'generic-error', 'happy-talk'];
-// rules a mockup cannot answer: they need markup, ARIA, input types, handlers, CSS or breakpoints
-const FIG_AT_BUILD = ['div-button', 'keystroke-validation', 'vague-link', 'placeholder-label', 'input-type-missing', 'hidden-at-rest', 'hover-only',
-  'icon-no-name', 'preticked-consent', 'color-only-state', 'heading-depth', 'rtl-physical', 'off-scale-breakpoint', 'vh-no-dvh', 'nowrap-no-overflow',
-  'fade-up-everywhere', 'cascade-floor', 'cascade-override', 'inline-override'];
-const FIG_STRUCT = /\b(?:row|cell|list|table|menu|item|option|tr|td|th|li)\b/i;
-const GRADIENT = /^GRADIENT_/;
-
-// one .fig: { findings: [{ id, n (layer), match, value }], creams, terras }; tiers and hints come from the source rules
-function figFindings(pages, { borders, spacing }) {
-  const out = [];
-  const once = new Set(); // style rules: one finding per rule and value in each top-level frame
-  const add = (id, n, match, value = null, { perFrame = false } = {}) => {
-    if (perFrame) { const key = `${id}|${value || match}|${topFrame(n).id}`; if (once.has(key)) return; once.add(key); }
-    out.push({ id, n, match, value });
-  };
-  const copy = LINE_RULES.filter((r) => FIG_COPY.includes(r.id));
-  const offScale = [], creams = [], terras = [];
-  for (const n of nodes(pages)) {
-    if (n.type === 'TEXT' && n.text) {
-      for (const line of n.text.split('\n')) for (const rule of copy) for (const hit of rule.test(`>${line}<`, '.html', { lines: [line], i: 0, borders })) add(rule.id, n, hit.match, hit.value || null);
-      if (n.fontFamily && !SYSTEM_FACE.test(n.fontFamily)) for (const [name, re] of FONTS) if (re.test(n.fontFamily)) add('font-reflex', n, name, name, { perFrame: true });
-      if (n.fills.some((p) => GRADIENT.test(p.type))) add('gradient-text', n, `gradient fill on text "${n.text.slice(0, 30)}"`);
-    }
-    for (const p of n.fills) if (GRADIENT.test(p.type) && p.stops.some((h) => { const c = hexToHsl(h); return c && isPurple(c); })) add('purple-gradient', n, `${p.type.toLowerCase()} ${p.stops.join(' → ')}`, null, { perFrame: true });
-    for (const e of n.effects) {
-      if (e.type === 'BACKGROUND_BLUR' || e.type === 'GLASS') add('backdrop-blur', n, `${e.type.toLowerCase()} ${e.radius}px`, null, { perFrame: true });
-      if (e.type === 'LAYER_BLUR' && e.radius >= 40) add('glow-blob', n, `layer blur ${e.radius}px`, null, { perFrame: true });
-    }
-    if (/sparkle|auto[_ -]?awesome/i.test(n.name) && ['INSTANCE', 'VECTOR', 'FRAME', 'COMPONENT', 'GROUP'].includes(n.type)) add('sparkle-ai', n, n.name);
-    // one or two sides stroked, not all four (craft/anti-slop.md → Hard tells)
-    if (n.strokes.length && n.strokeSides) {
-      const drawn = n.strokeSides.map((w, i) => [w, i]).filter(([w]) => w > 0);
-      if (drawn.length && drawn.length < 4) {
-        const width = Math.max(...drawn.map(([w]) => w));
-        const sides = drawn.map(([, i]) => SIDE_NAME[i]).join(' + ');
-        const horizontal = drawn.every(([, i]) => i === 0 || i === 2);
-        const structural = borders !== 'strict' && horizontal && (FIG_STRUCT.test(n.name) || (n.parent && FIG_STRUCT.test(n.parent.name)));
-        if (width > 1) add('one-sided-accent', n, `stroke ${sides} ${width}px`);
-        else if (!structural) add('one-sided-divider', n, `stroke ${sides} ${width}px`);
-      }
-    }
-    if (spacing.size) {
-      for (const v of [...(n.pad || []), n.layout ? n.gap : null]) if (typeof v === 'number' && v > 1 && !spacing.has(v)) { offScale.push(`${n.name} ${v}px`); break; }
-    }
-    for (const p of n.fills) if (p.hex) {
-      const c = hexToHsl(p.hex);
-      if (c && isCream(c)) creams.push({ n, hex: p.hex });
-      if (c && isTerracotta(c)) terras.push({ n, hex: p.hex });
-    }
-  }
-  if (offScale.length) out.push({ id: 'off-scale-spacing', n: null, match: `${offScale.length} off-scale (${offScale[0]})`, value: null });
-  return { findings: out, creams, terras };
-}
-
 // ---------- scan ----------
 
 function walk(p, out) {
@@ -1698,7 +1626,7 @@ function inlineWaiver(lines, i, id) {
 
 function main() {
   const args = process.argv.slice(2);
-  const opt = { paths: [], figs: [], figJson: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, baseline: null, range: null, screen: null, platform: 'web' };
+  const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, baseline: null, range: null, screen: null, platform: 'web' };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--design') opt.design = args[++i];
@@ -1712,10 +1640,7 @@ function main() {
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
     else if (a === '--screen') opt.screen = args[++i];
     else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
-    else if (a === '--fig-json') opt.figJson.push(args[++i]);
-    else if (a === '--fig-dump') { console.log(DUMP); return 0; }
-    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 64).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
-    else if (/\.fig$/i.test(a)) opt.figs.push(a);
+    else if (a === '-h' || a === '--help') { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 48).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
     else opt.paths.push(a);
   }
   if (opt.tables) {
@@ -1740,7 +1665,7 @@ function main() {
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
     return 0;
   }
-  if (!opt.paths.length && !opt.figs.length && !opt.figJson.length) opt.paths.push('.');
+  if (!opt.paths.length) opt.paths.push('.');
 
   const designPath = findDesign(opt.design);
   const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope } = readLedger(designPath);
@@ -1798,40 +1723,6 @@ function main() {
     if (isWeb && !(platformSets && nativePreview)) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
   }
 
-  // OpenPencil mockups: the node tree, read through the CLI or from a saved dump
-  const ruleOf = new Map([...LINE_RULES, ...FILE_RULES].map((r) => [r.id, r]));
-  const notChecked = [];
-  const measured = [], figsMeasured = new Set(); // a .fig is measured from its own tree (the measure-fig.mjs items)
-  const lint = [];
-  let figsRead = 0;
-  for (const src of [...opt.figs.map((fig) => ({ fig })), ...opt.figJson.map((json) => ({ json }))]) {
-    const given = src.fig || src.json;
-    const rel = relative(process.cwd(), resolve(given)) || given;
-    if (!existsSync(given)) { console.error(`cannot read ${given}`); return 2; }
-    let tree;
-    try { tree = loadFig(src); } catch (e) { console.error(`${rel}: ${e.message}`); return 2; }
-    if (tree.missing) { notChecked.push({ file: rel, reason: 'no OpenPencil CLI: run the --fig-dump script through the MCP eval tool, then pass --fig-json' }); continue; }
-    figsRead++;
-    const r = figFindings(tree.pages, { borders, spacing });
-    for (const f of r.findings) {
-      const rule = ruleOf.get(f.id);
-      findings.push({ tier: rule.tier, id: f.id, file: rel, line: null, match: f.match, value: f.value, hint: rule.hint, idiom: rule.idiom,
-        node: f.n ? { id: f.n.id, name: f.n.name, path: pathOf(f.n) } : null, lines: f.n ? [f.n.name] : null, idx: 0 });
-    }
-    let messages = null;
-    if (src.fig) { try { messages = lintFig(src.fig); } catch (e) { lint.push({ file: rel, ran: false, reason: e.message }); } }
-    if (messages) {
-      lint.push({ file: rel, ran: true, count: messages.length });
-      for (const m of messages) findings.push({ tier: m.severity === 'error' ? 'soft' : 'cal', id: `op-lint-${m.ruleId}`, file: rel, line: null, match: m.message, value: null,
-        hint: `OpenPencil lint${m.suggest ? `: ${m.suggest}` : ''}. Fix it in the file; \`lint_fix\` applies the safe fixes (library/openpencil.md → Check).`,
-        node: { id: m.nodeId, name: m.nodeName, path: (m.nodePath || []).join(' / ') }, lines: [m.nodeName || ''], idx: 0 });
-    } else if (!lint.some((l) => l.file === rel)) lint.push({ file: rel, ran: false, reason: src.json ? 'a --fig-json dump has no file to lint' : 'no OpenPencil CLI' });
-    measured.push(...figMeasures(tree.pages, rel, { platform: opt.platform }));
-    figsMeasured.add(rel);
-    for (const c of r.creams) creams.push(`${rel}:0 ${c.hex}`);
-    for (const c of r.terras) terras.push(`${rel}:0 ${c.hex}`);
-  }
-
   const CASCADE_HINT = {
     'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (core/build.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
     'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (core/build.md → Screen is the truth, Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
@@ -1844,13 +1735,9 @@ function main() {
   if (opt.measures) {
     let m;
     try { m = JSON.parse(readFileSync(opt.measures, 'utf8')); } catch (e) { console.error(`--measures: cannot read ${opt.measures}: ${e.message}`); return 2; }
-    // items of a .fig scanned in this run are measured above already
-    for (const it of Array.isArray(m) ? m : m.items || []) if (!figsMeasured.has(String(it.where || '').split('#')[0])) measured.push(it);
-  }
-  if (measured.length) {
     const lv = COMFORT[level];
     const px = (v) => (typeof v === 'number' ? v : null);
-    for (const it of measured) {
+    for (const it of Array.isArray(m) ? m : m.items || []) {
       const where = it.where || '(rendered)';
       const name = it.el || it.kind;
       const add = (id, hint, match) => findings.push({ tier: 'cal', id, file: where, line: 1, match, value: null, hint, lines: null, idx: -1 });
@@ -1931,33 +1818,27 @@ function main() {
   const calibrating = live.filter((f) => f.tier === 'cal').length;
   const stacked = [];
   const byFile = new Map();
-  // the stack counts AI-default tells; OpenPencil's own lint is not one
-  for (const f of live.filter((x) => x.tier === 'soft' && !x.id.startsWith('op-lint-'))) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
+  for (const f of live.filter((x) => x.tier === 'soft')) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
   for (const [file, ids] of byFile) if (ids.size >= stackLimit) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, figs: figsRead, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, notChecked, lint, atBuild: figsRead ? FIG_AT_BUILD : [], findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
-    console.log(`design-engine slop-scan · ${files.length} files${figsRead ? ` · ${figsRead} .fig` : ''}${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
+    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
     for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();
       const id = f.value && f.id !== 'buzzword' ? `${f.id}[${f.value}]` : f.id;
-      const at = f.node ? `${f.file} › ${f.node.path} (${f.node.id})` : f.line === null ? f.file : `${f.file}:${f.line}`;
-      console.log(`${tag.padEnd(5)}  ${id.padEnd(28)} ${at}  ${String(f.match).slice(0, 70)}${f.waived ? `  (waived: ${f.waived})` : ''}`);
+      console.log(`${tag.padEnd(5)}  ${id.padEnd(28)} ${f.file}:${f.line}  ${String(f.match).slice(0, 70)}${f.waived ? `  (waived: ${f.waived})` : ''}`);
     }
     const seen = new Set();
     const hints = live.filter((f) => !seen.has(f.id) && seen.add(f.id));
     if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
     if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
-    for (const n of notChecked) console.log(`Not checked: ${n.file} · ${n.reason}`);
-    for (const l of lint) console.log(l.ran ? `OpenPencil lint: ${l.file} · ${l.count} findings` : `OpenPencil lint not run: ${l.file} · ${l.reason}`);
-    if (figsRead) console.log(`Checked at build, not in a mockup (code only): ${FIG_AT_BUILD.join(', ')}`);
     console.log('A clean scan is not a verdict: run the visual pass and the review agents in quality/gate.md.');
   }
-  if (floor > 0 || hard > 0 || soft > opt.maxSoft) return 1;
-  return notChecked.length ? 3 : 0;
+  return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }
 
 process.exitCode = main();

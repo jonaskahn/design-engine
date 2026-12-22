@@ -20,8 +20,6 @@ Four more runs use matched controls with and without glyphs on web, SwiftUI, Com
 
 Four cascade runs use `evals/scanner/cascade/`: a page whose `.app button` reset beats `.btn`, icon buttons, topic chips and the FAB (with an inline `bottom` that beats the stylesheet), the same page fixed at the source with `:where()`, a global `button{padding:0 !important}` with no markup, and `measures.json` layers whose fill and border both fall under 3:1 against the page (`layer-contrast`). The fixed page must show no `cascade-floor`.
 
-Two OpenPencil runs use `evals/scanner/fig/tree.json`, a node tree as `slop-scan.mjs --fig-dump` saves it (`library/openpencil.md` → Check): copy rules on text layers, style rules on paints, strokes, effects and fonts, and the tree's own measures. A structural row divider, a hidden layer and a generic error waived by `slop-ok` in its layer name must stay clean; strict borders make the row divider Hard. `tests/fig.test.mjs` covers the CLI path with a stub `openpencil` (`OPENPENCIL_BIN`), lint, exit 3 with no CLI, and `measure-fig.mjs`.
-
 ## 1b. Probe
 
 ```text
