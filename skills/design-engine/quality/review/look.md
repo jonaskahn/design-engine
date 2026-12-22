@@ -10,7 +10,7 @@ Read the look before any style finding is ranked. First match wins:
 2. **Code signals:** the tables below. Count signals per reading; the strongest wins.
 3. **Signals disagree,** or only screenshots exist: the strongest reading, tagged `[assumed: <signals>]`. Findings resting on it stay at most P2, *assumed* (`quality/review/context.md` → Sources).
 
-Review never asks about the look and never writes DESIGN.md. The reading goes under Assumed context; a later `tune` can save it.
+Review never asks about the look and never saves its reading. It goes under Assumed context; a later `tune` can save it.
 
 **Native targets:**
 

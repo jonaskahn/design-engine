@@ -13,6 +13,8 @@ Fact marks: `core/rules.md → Origin tags`.
 
 A review looks a rule up when a finding depends on it. Pages per run, in place of Budget: light 0, medium 4, heavy 20 (12 for the research below, 8 for checks). A gate inside a build spends the run's budget above.
 
+**Saved facts first:** a store fact younger than about 3 months needs no lookup (`library/user-store.md` → Facts).
+
 **Look before judging** when a platform fact is missing or marked ◌, its file is stale (below), or the OS version, control or framework has no file here.
 
 **Look after judging** when a P0 or P1 rests on a platform claim with no ✓ in the skill's files. AI reviewers often report problems that are not there, so a serious claim needs its source:

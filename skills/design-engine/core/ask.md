@@ -49,7 +49,7 @@ Capture: color roles with dark counterparts · type families, scale, weights · 
 
 ## User store
 
-After the project (`library/user-store.md`). No folder: say nothing. Read `memory.md` and `index.md` only. Open an entry only when its index row matches the task's kind, app type and market. Its reach: `core/rules.md → Precedence`.
+After the project (`library/user-store.md`). No folder: say nothing. Read `memory.md` and `index.md` only. Open an entry only when its index row matches the task's kind, app type and market; `facts/` rows match by platform. Its reach: `core/rules.md → Precedence`.
 
 ## Inventory
 

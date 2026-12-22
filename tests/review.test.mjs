@@ -100,3 +100,11 @@ test('heavy research keeps the project private and has a page limit', () => {
   const research = readFileSync(join(prompts, '../../../core/research.md'), 'utf8');
   assert.match(research, /light 0, medium 4, heavy 20/);
 });
+
+test('a review saves only after a yes, and a saved fact never lowers a rule', () => {
+  const skill = join(root, 'skills/design-engine');
+  assert.match(readFileSync(join(skill, 'modes/review.md'), 'utf8'), /Save only after a yes; silence is no/);
+  const store = readFileSync(join(skill, 'library/user-store.md'), 'utf8');
+  assert.match(store, /`facts\/<slug>\.md`/);
+  assert.match(store, /never lowers a Floor or lifts a Hard rule/);
+});

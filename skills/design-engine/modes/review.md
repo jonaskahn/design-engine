@@ -1,6 +1,6 @@
 # Mode: review
 
-Critique, audit or score an existing interface. No build, no direction pick, no writes to the library or user store.
+Critique, audit or score an existing interface. No build, no direction pick. It writes nothing unless the user says yes to Learn, below.
 
 ## 1. Inputs
 
@@ -48,4 +48,13 @@ Nothing renders: review the code only, reported as **Not checked on screen** (`c
 5. Readiness table, native targets with an official checklist only (`quality/review/native.md` → Report).
 6. What works and should stay: at most three lines, an own style that passed the four questions first.
 7. The three changes that matter most; one **Recommended** first move.
-8. Next step, one question: fix the top findings (`tune`) · overhaul (`reshape`) · stop. **Recommended** by severity.
+8. Learn, when there is something to keep (Learn, below): the lines to save, one question.
+9. Next step, one question: fix the top findings (`tune`) · overhaul (`reshape`) · stop. **Recommended** by severity.
+
+## 5. Learn
+
+Offer it once, at the end, with the lines shown and **Recommended: yes**. Save only after a yes; silence is no. Unattended: list the lines, save nothing.
+
+- **Facts checked at the source** in this run, with link and date: into the user store (`library/user-store.md` → Facts).
+- **Findings the user rejects** ("our red cancel button is deliberate"): one line under Deliberate exceptions in that project's DESIGN.md → Anti-slop ledger, in the ledger's line form: rule ID, value, reason, source, date. The next review reads it and does not report it again. No DESIGN.md: give the line in the reply, never create the file for it. A Floor is never excepted.
+- **A mistake in the skill:** a stored value that no longer matches its official page. Show the file, the old and new value and the link as a suggested fix.

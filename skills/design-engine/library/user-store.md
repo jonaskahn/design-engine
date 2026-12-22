@@ -1,12 +1,12 @@
 # User store
 
-Contents: How entries count · Entries · memory.md · Write
+Contents: How entries count · Entries · memory.md · Facts · Write
 
 The user's design memory across projects, kept outside any project and the skill folder so a reinstall never erases it. Reading it: `core/ask.md` → User store. Its weight: `core/rules.md` → Precedence.
 
 Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.design-engine\` on Windows). Created on the first save, never before. Plain Markdown the user can read, edit or keep in git.
 
-Top level: `README.md` (one paragraph on what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror).
+Top level: `README.md` (one paragraph on what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror) · `facts/<slug>.md` (platform or usability facts checked at the source, one file per platform or topic).
 
 **Final results only:** what was decided and confirmed (picked style, market note, icon plan, rule). Never raw data: probe records, screenshots, captures, `measures.json`, scan output, logs, research dumps. Those stay in the project (`.design-engine/probes/<app>/` keeps only its `summary.md`) or in a temp folder deleted after the run.
 
@@ -29,7 +29,7 @@ Every entry starts with:
 
 ```yaml
 ---
-kind: style            # style | trend | market | icons | reference
+kind: style            # style | trend | market | icons | reference | fact
 name: Harbour signal board
 app_types: [application, mobile]   # surfaces or app types it fits
 tags: [dense, high-contrast, maritime]
@@ -43,7 +43,7 @@ used_in: [tide-ops]    # project names, never private paths
 ---
 ```
 
-Body: style like a bundle (`direction/direction.md` → Build bundles) plus its trend filter result; market like `markets/<locale>.md`; icons like `craft/icons.md` → Set; reference like a brand file plus its `Provenance:` line.
+Body: style like a bundle (`direction/direction.md` → Build bundles) plus its trend filter result; market like `markets/<locale>.md`; icons like `craft/icons.md` → Set; reference like a brand file plus its `Provenance:` line; fact one line per fact: the rule in your own words, link, date read, official or *(secondary)*.
 
 **Rejected entries stay**, so a look the user turned down isn't offered again.
 
@@ -90,6 +90,15 @@ Line form: `- <rule in plain words> · <stated | seen N×> · <YYYY-MM> · <proj
 - Under ~150 lines; past that, merge overlapping lines.
 - A rule contradicted twice: propose removing it. Change it only on consent.
 
+## Facts
+
+A saved fact spares the next run a lookup. It counts like a built-in value with the same mark and date.
+
+- Younger than about 3 months: use it, cite its link. Older: check it again before a finding rests on it.
+- It can correct or add a platform value. It never lowers a Floor or lifts a Hard rule.
+- It disagrees with a skill file: the newer official source wins for this run. Offer the change to the skill as an edit; never change a skill file silently.
+- Facts only: no findings, no project names, no screenshots, nothing about the user's app.
+
 ## Write
 
 - Save directly: explicit standing rules, confirmed pilot entries, agreed mirror references.
@@ -102,7 +111,8 @@ What each moment writes:
 - market note researched: `markets/<locale>.md`, `confirmed` once a direction built on it is confirmed, else `draft`;
 - icon plan confirmed: `icons/<slug>.md` when the set is new to the store; only approved habits to `memory.md`;
 - standing rule stated, or habit proposal accepted: `memory.md`;
-- user agrees to save a mirror reference: `references/<slug>.md`.
+- user agrees to save a mirror reference: `references/<slug>.md`;
+- user agrees to save facts checked in a review or research: `facts/<slug>.md`, rows added or their dates renewed.
 
 Nothing is written from an unconfirmed pilot, an unanswered question or an unattended run's open decisions, except a researched market note marked `draft` (`core/rules.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
 
