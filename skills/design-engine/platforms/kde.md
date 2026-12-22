@@ -142,7 +142,7 @@ Segmented group: no checked metrics. Look up before drawing.
 
 The user's color scheme (Breeze ships none for high contrast; a user can install one), font size, animation speed (Units durations follow it), Orca, keyboard navigation and shortcuts.
 
-Review: the HIG accessibility procedure: system font at 14, keyboard only, pointer only, touch only, an unfamiliar color scheme, audio muted, Orca reads "label, type", animations off ✓. Flathub quality guidelines are the readiness table ✓.
+Review: the HIG accessibility procedure: system font at 14, keyboard only, pointer only, touch only, an unfamiliar color scheme, audio muted, Orca reads "label, type", animations off ✓. Its steps are the readiness table. Flathub's quality guidelines cover the store listing only (icon, name, screenshots, release notes) ✓, so they never judge the app.
 
 ## Motion
 

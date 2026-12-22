@@ -4,7 +4,7 @@ Duties on macOS, Windows, GNOME and KDE. Rule and judging: `platforms/contract.m
 
 | item | macOS | Windows | GNOME | KDE, Qt |
 |---|---|---|---|---|
-| target | control 28 × 28 pt default, 20 × 20 pt min ✓ | 40 × 40 epx when touch is supported *(secondary)* | 24 × 24 px floor *(secondary)* | 24 × 24 px floor; KDE gives none ◌ |
+| target | control 28 × 28 pt default, 20 × 20 pt min ✓ | 40 × 40 epx (7.5 mm) when touch is supported ✓ | 24 × 24 px floor *(secondary)* | 24 × 24 px floor; KDE gives none ◌ |
 | text | body 13 pt, 10 pt min ✓ | text scale 100–225%: wraps, never clips ✓; text can be selected and copied ✓ | Large Text: labels stay readable ✓ | system font at 14: nothing cut off ✓ |
 | contrast | 4.5:1, 3:1 at 18 pt or bold ✓; Increase Contrast ✓ | 4.5:1 text ✓; four contrast themes use `SystemColor*` pairs ✓ | high contrast renders correctly ✓ | an unfamiliar color scheme stays usable ✓ |
 | color settings | follows light and dark ✓ | follows light and dark ✓ | portal `color-scheme`, `contrast` ✓ | Qt `colorScheme` (6.5), `contrastPreference` (6.10) ✓ |

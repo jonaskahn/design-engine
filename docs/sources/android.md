@@ -9,6 +9,7 @@ Maintainer notes for `skills/design-engine/platforms/android.md` and `android.to
 - Material 3 in Compose: https://developer.android.com/develop/ui/compose/designsystems/material3
 - Window size classes: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
 - `W:WindowSizeClass`: https://github.com/androidx/androidx/blob/androidx-main/window/window-core/src/commonMain/kotlin/androidx/window/core/layout/WindowSizeClass.kt
+- Android 14 features (font scaling to 200%, non-linear): https://developer.android.com/about/versions/14/features
 - Accessibility, touch target: https://developer.android.com/guide/topics/ui/accessibility/apps
 - System bars: https://developer.android.com/design/ui/mobile/guides/foundations/system-bars
 - Android 16 behavior changes: https://developer.android.com/about/versions/16/behavior-changes-16
@@ -26,5 +27,4 @@ Maintainer notes for `skills/design-engine/platforms/android.md` and `android.to
 - Conflicts (Compose renders the Defaults): outlined field focused border 2 (Defaults) vs 3 (token); plain tooltip max width 200 (Defaults) vs 320 (token); default button icon 18 (`ButtonDefaults.IconSize`, still marked TODO) vs 20 (`BaselineButtonTokens.IconSize`); chip icon-label gap 8 (`ChipContent`) vs 4 (`ChipsTokens` Expressive draft).
 - Trunk (`androidx-main`) values may differ from the 1.5.0 tag. m3.material.io spec pages were unreadable (JavaScript only).
 - High-contrast schemes: Compose Material3 has no contrast-level API or medium / high static schemes ✓ `DynamicTonalPalette.android.kt`. On API 34+ dynamic schemes read the system role colors; ◌ whether those follow the user's contrast setting is unchecked.
-- ◌ Font scale to 200%: not checked.
 - ◌ The I/O 2026 "8 dp spacing system" claim could not be read (m3.material.io is JavaScript only). `T:MeasurementTokens` is still a 4 dp scale with 2 / 6 / 10 / 14 steps: keep it.

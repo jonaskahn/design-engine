@@ -54,7 +54,7 @@ How review and the gate judge a native screen, once its look is read (`quality/r
 
 - Findings grouped **Contract · Own system · Idiom**; Idiom only under a native look.
 - The look reading and its source under Assumed context.
-- **Readiness**, when the target has an official checklist: iOS Accessibility Nutrition Labels; Android Core app quality and Adaptive app quality test IDs; Microsoft Store policy 10.1 and 10.4; Flathub quality guidelines. Unchecked rows say so.
+- **Readiness**, when the target has an official checklist: iOS Accessibility Nutrition Labels; Android Core app quality and Adaptive app quality test IDs; Microsoft Store policy 10.1 and 10.4; the GNOME or KDE accessibility procedure (`platforms/<os>.md` → Accessibility settings). Unchecked rows say so.
 
 ## Self-review
 

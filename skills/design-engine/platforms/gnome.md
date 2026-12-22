@@ -173,7 +173,7 @@ AdwApplicationWindow + AdwToolbarView + AdwHeaderBar: no menubar, a primary menu
 
 High contrast, large text, reduced motion, system dark style, Orca, keyboard navigation and mnemonics, the user's accent.
 
-Review: the HIG accessibility test is the procedure: names on every element, high contrast, large text, keyboard only, Orca with the display off, on-screen keyboard in every entry ✓. Flathub quality guidelines are the readiness table ✓.
+Review: the HIG accessibility test is the procedure: names on every element, high contrast, large text, keyboard only, Orca with the display off, on-screen keyboard in every entry ✓. Its steps are the readiness table. Flathub's quality guidelines cover the store listing only (icon, name, screenshots, release notes) ✓, so they never judge the app.
 
 ## Motion
 
