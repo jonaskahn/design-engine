@@ -2,37 +2,37 @@
 
 Contents: Hard tells · Next defaults · Generations · Soft tells · Convention or cliché · Watch list · Plan check · Where the result goes
 
-A tell is default nobody chose. Models regress to their training median; banning one look moves them to next median, so ban list alone never holds. Anti-slop is loop:
+A tell is a default nobody chose. Banning one look moves a model to its next default, so a ban list alone never holds. Anti-slop is a loop:
 
-1. **Brief.** Stub before any option is offered, full brief before pilot (`direction/brief.md`).
+1. **Brief.** Stub before any option is offered, full brief before the pilot (`direction/brief.md`).
 2. **Plan check.** Direction against this file, before anything is built (`craft/anti-slop-plan.md` → Plan check).
 3. **Rendered gate.** After pilot and every build: scan code, look at screenshots (`quality/gate.md`).
 4. **Ledger.** Signature, rejected defaults and every deliberate exception go into DESIGN.md, so later sessions don't slide back.
-5. **Copy.** Words meet same bar as pixels (`craft/copy.md`).
+5. **Copy.** Words meet the same bar as pixels (`craft/copy.md`).
 
-Usability: `craft/ux-rules.md`, same tiers (`core/rules.md` → Tiers) and gate. They never fight over one layer: skeleton follows convention; composition and skin carry product. App tells: `apps/tells.md` and each OS file. A ledger exception names scanner id.
+Usability: `craft/ux-rules.md`, same tiers (`core/rules.md` → Tiers) and gate. Each owns its layer: the skeleton follows convention; composition and skin carry the product. App tells: `apps/tells.md` and each OS file. A ledger exception names the scanner id.
 
 ## Hard tells
 
 **1. One-sided borders.** A border runs on all four sides or none:
 
-- `one-sided-accent`: stripe over 1px on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge; colored underline under heading or active tab drawn as border.
-- `one-sided-divider`: decorative 1px rule on one side, such as `border-b` under header. `borders: structural` (default) allows functional row separators in tables, lists and menus (`tr`, `td`, `li`, `divide-y`). `borders: strict` makes those Hard too: use zebra tint, tonal hover or spacing. A memory line "Never: one-sided borders, including row dividers" makes strict **Recommended** for new projects; show it with direction. Never change lock.
+- `one-sided-accent`: stripe over 1px on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge; a colored underline, drawn as a border, under a heading or an active tab.
+- `one-sided-divider`: decorative 1px rule on one side, such as `border-b` under header. `borders: structural` (default) allows functional row separators in tables, lists and menus (`tr`, `td`, `li`, `divide-y`). `borders: strict` makes those Hard too: use zebra tint, tonal hover or spacing. A memory line "Never: one-sided borders, including row dividers" makes strict **Recommended** for new projects; show it with the direction. Never change a locked value.
 - `one-sided-native`: same rule on native targets.
 
-Instead: spacing and grouping; tonal surface step; full 1px border around container; tint or leading icon for status; type weight or selected fill (tonal pill, not underline). Link underlines are not borders. Platform components that draw their own separators or indicators (Apple inset-grouped lists, Adwaita boxed lists, `AdwPreferencesGroup`, Kirigami `FormCard`, WinUI `NavigationView` selection, M3 tab indicator) stay as system draws them, in either mode. Use component; never hand-draw imitation.
+Instead: spacing and grouping; tonal surface step; full 1px border around container; tint or leading icon for status; type weight or selected fill (tonal pill, not underline). Link underlines are not borders. Platform components that draw their own separators or indicators (Apple inset-grouped lists, Adwaita boxed lists, `AdwPreferencesGroup`, Kirigami `FormCard`, WinUI `NavigationView` selection, M3 tab indicator) stay as the system draws them, in either mode. Use the component; never hand-draw an imitation.
 
 **2. Emoji as icons or bullets.** Use platform or project set. Emoji as user content (messages, reactions, user labels) are not icons.
 
-**3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims user did not supply. A floor (`core/rules.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
+**3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. A floor (`core/rules.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
 
 **4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when reveal script, timeline or observer fails.
 
-**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: Hard `platform-icon-leak` catches icons, visual pass the rest (`craft/icons.md` → Checks). Inside one platform: unconventional skeleton for standard task user did not pick (`UX-H12`). Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most (`quality/review/native.md` → Layers).
+**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: The Hard rule `platform-icon-leak` catches icons; the visual pass catches the rest (`craft/icons.md` → Checks). Inside one platform: an unconventional skeleton for a standard task, when the user did not pick it (`UX-H12`). Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most (`quality/review/native.md` → Layers).
 
-**6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is Soft tell (Components, below). Same look condition as 5; under any look, glass that drops text below contrast or ignores Reduce Transparency is a contract finding (`platforms/contract.md`).
+**6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is a Soft tell (Components, below). Same look condition as 5; under any look, glass that drops text below contrast or ignores Reduce Transparency is a contract finding (`platforms/contract.md`).
 
-**7. Manipulative patterns** (`UX-H9`). False ones (fake timers, invented scarcity, late costs, pre-checked consent, disguised ads) are floor (`UX-F3`), not tell.
+**7. Manipulative patterns** (`UX-H9`). False ones (fake timers, invented scarcity, late costs, pre-checked consent, disguised ads) are a floor (`UX-F3`), not a tell.
 
 **8. Mixed icon sets** (`mixed-icon-sets`): `craft/icons.md` → Set.
 
@@ -65,13 +65,13 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - font declared in CSS but never loaded
 - oversized hero headline with crushed negative tracking; display weight 700+ by reflex
 - heading stragglers and one-word last lines (`text-wrap: balance` on headings, `pretty` on body)
-- ◐ web UI text smaller than density level allows (`small-text`, never counted; native targets follow their type ramp)
+- ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 ### Layout
 
 - centered hero, pill badge above, two buttons below
-- stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include section only when product has that content.
+- stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include a section only when the product has its content.
 - bento grids by reflex; decorative "01 / 02 / 03"; everything centered
 - uniform padding and radius on everything (`uniform-section-padding`: every section `py-24`); broadsheet hairline styling
 - hero metric layout: big number, small label, supporting stats, gradient accent
@@ -97,7 +97,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - same fade-up on every section (`fade-up-everywhere`); bounce easing; count-up stats
 - lift and scale on every card hover; transform on every image hover (*Gemini*)
 - scroll-driven reveals on every section; parallax by reflex
-- staggered page-load cascades before user can act
+- staggered page-load cascades before the user can act
 - springs with overshoot on everything, opacity, color and large panels included
 - typewriter headings; magnetic buttons; cursor-following glows; forever-rotating gradient border
 - one slide transition for every navigation
@@ -106,7 +106,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Icons and imagery
 
 - sparkle for "AI" (`sparkle-ai`); one stock set with no size or stroke system
-- missing convention, speed or status glyph level calls for (`icon-missing`)
+- a missing convention, speed or status glyph that the icon level calls for (`icon-missing`)
 - Lucide with no `icon-set:` record (`icon-reflex`)
 - icons that don't earn their place: every settings row, heading, feature
 - stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers (`lucide-five`)
@@ -119,7 +119,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Market
 
 - cultural costume: national symbols, festival motifs, flags or faux-script type as decoration (`markets/details.md` → Costume)
-- Western default applied unchecked to named market: contradicting price colors, Western name split, `en-US` formats
+- a Western default applied unchecked to a named market: contradicting price colors, Western name split, `en-US` formats
 
 ### Engagement
 
@@ -127,11 +127,11 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 ## Convention or cliché
 
-A convention is something users rely on to operate interface: back button, tab bar, cart at top trailing edge, platform's dialog. A cliché is something they merely recognize: three icon cards under "Features", stats band, "most popular" ring.
+A convention is something users rely on to operate the interface: back button, tab bar, cart at the top trailing edge, the platform's dialog. A cliché is something they merely recognize: three icon cards under "Features", stats band, "most popular" ring.
 
 - Skeleton conventions are never tells. Clichés are never defended as conventions.
 - Unsure? Would users be slower or make mistakes without it? Yes: convention.
-- In application UI and native apps silhouette test reads content regions, never chrome.
+- In application UI and native apps, the silhouette test reads content regions, never chrome.
 
 ## Watch list
 
@@ -143,9 +143,9 @@ Runs at direction: `craft/anti-slop-plan.md` → Plan check.
 
 ## Where the result goes
 
-- **DESIGN.md `## Anti-slop ledger`**: lists and exception line format in `templates/design-md.md` (`scripts/slop-scan.mjs` reads it). `: <value>` is optional and narrows it: `` `font-reflex`: Inter ``. Every later session, component and subagent reads ledger before building.
+- **DESIGN.md `## Anti-slop ledger`**: lists and exception line format in `templates/design-md.md` (`scripts/slop-scan.mjs` reads it). `: <value>` is optional and narrows it: `` `font-reflex`: Inter ``. Every later session, component and subagent reads the ledger before building.
 - **Final Prompt Avoid list**: Hard tells relevant to this surface, UX Hard rules most at risk on it (form: `UX-H4`, `UX-H5`; delete flow: `UX-H7`), brief's rejected defaults with their next defaults, profile's tells. 12 items at most. "Avoid a generic AI look" doesn't count: name patterns.
-- **DESIGN.md Do's and Don'ts**: same list as Avoid, not second one.
+- **DESIGN.md Do's and Don'ts**: the same list as Avoid, not a second one.
 - **Build Notes**: exceptions added this run; Hard tells found in locked design.
 
-Passing this check doesn't make page accessible, usable or wanted. Gate, UX lens and verification stay separate.
+Passing this check does not make a page accessible, usable or wanted. The gate, UX lens and verification stay separate.
