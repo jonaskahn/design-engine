@@ -15,6 +15,21 @@ Critique, audit or score an existing interface. No build, no direction pick, no 
 
 Light, medium or heavy: what each runs is in `quality/review/context.md` → Level. The request names it; none named, medium. It holds for this run only and is never written to a file.
 
+**Suggest one** from the app's size and complexity, once detection has run. Count screens in scope from routes, root views or the pages given. The higher of the two columns wins. The counts are this skill's judgment, not a standard.
+
+| suggests | screens in scope | complexity |
+|---|---|---|
+| light | 1–3 | mostly reading, one kind of user, little to fill in |
+| medium | 4–15 | sign-in, forms, search and filters, or two kinds of user |
+| heavy | over 15 | one of: money, health, permanent deletion. Or two of: several platforms, three or more kinds of user, long multi-step tasks, dense or live data, works offline |
+
+- **Level named:** use it. The app points higher: say so in one line of the report.
+- **None named, medium suggested:** start.
+- **None named, light or heavy suggested:** ask once before the gate, with the reason and the rough cost. "28 screens, three kinds of user, payments. Heavy on the 8 main screens (**Recommended**, about 325k tokens) or medium (about 260k)?" No answer or unattended: medium.
+- **Cost:** about 50k tokens of instructions for one screen at light, 65k at medium, 70k at heavy plus 30–60k of web research once per run. Each extra screen adds about 10k, 28k, 30k. Captures come on top.
+
+**Large app.** The scan covers every file. Reviewers take the screens of the top three tasks, plus one of each other screen type (list, detail, form, settings, empty or error). The report lists the rest as `not reviewed`.
+
 ## 3. Run the gate as a report
 
 `quality/gate.md` without the fix loop: scan any code; when screens render, probe them (states, themes) and capture them with blurred and grayscale copies; visual tests; page review (anti-slop and UX lens always, context alignment with a library or locked design; the UX lens's companions and the cross-check by level, `quality/review/page.md` → When); component review. Fill the context packet first (`quality/review/context.md`), with the level below.
