@@ -19,15 +19,15 @@ A native target uses its platform set, fixed and **Recommended** (profile → Ic
 - License and preview stand-in: `platforms/<platform>.md` → Icons and fonts.
 - Qt resolves icons per target via `QIcon::fromTheme` and `QIcon::ThemeIcon`. Keep that; never one bundled set on every OS (`platforms/qt.md`).
 - Record `settings.icon-set: platform`. Placement and meaning are shared (brand layer); glyphs are each platform's.
-- A web target in same product picks one open set as usual (`craft/icons.md` → Set) and records it after keyword: `platform · web <set, style, license — reason>`. No colon after `web`, so YAML stays one value.
+- A web target in the same product picks one open set as usual (`craft/icons.md` → Set) and records it after the keyword: `platform · web <set, style, license — reason>`. No colon after `web`, so the YAML stays one value.
 
 ## Previews
 
-A design-only HTML preview of native screen (direction pick, mockup, sample page) shows each target's own glyphs; wrong set reads as wrong platform:
+A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs; the wrong set reads as the wrong platform:
 
-- **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts allows (check current license text first; never in web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in caption and Build Notes.
-- **Android:** Material Symbols, profile's style.
-- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never other OS's glyphs, never product's set.
+- **Apple:** SF Symbols only where `platforms/ios.md` → Icons and fonts allows (check the current license text first; never in a web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in the caption and Build Notes.
+- **Android:** Material Symbols, in the profile's style.
+- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never another OS's glyphs, never the product's set.
 
 | meaning | iOS (SF Symbols) | Android (Material Symbols) |
 |---|---|---|
@@ -40,4 +40,4 @@ A design-only HTML preview of native screen (direction pick, mockup, sample page
 | settings | `gearshape` | `settings` |
 | delete | `trash` | `delete` |
 
-Names are set IDs; confirm them in current set.
+Names are set IDs; confirm them in the current set.

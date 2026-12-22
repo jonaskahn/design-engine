@@ -2,21 +2,25 @@
 
 Contents: When an icon earns its place · Set · Size and alignment · Icon-only · States · Motion · Direction · Custom · Density · Plan · Checks
 
-One set, predictable placements across screens. Read when bundle, screen or component places icons. Native set, sizes, rendering: profile's `Icons`.
+One set, predictable placements across screens. Read when a bundle, screen or component places icons. Native set, sizes, rendering: profile's `Icons`.
 
 ## When an icon earns its place
 
 Place one only when at least one holds:
 
-1. **Convention.** Platform or category relies on it: back, close, search, share, overflow, tab and navigation bar destinations, window controls, cart.
-2. **Recognition at speed.** Repeated action in sovereign tool, toolbar or dense list: bold, filter, sort, refresh.
+1. **Convention.** The platform or category relies on it: back, close, search, share, overflow, tab and navigation bar destinations, window controls, cart.
+2. **Recognition at speed.** A repeated action in a sovereign tool, toolbar or dense list: bold, filter, sort, refresh.
 3. **Status that must survive color.** Error, warning, success, info, beside their text (`UX-F2`).
-4. **Scanning aid.** Leading glyph telling really different kinds of object apart (file types, channel types).
-5. **Space.** Icon-only where label won't fit, and action passes Icon-only below.
+4. **Scanning aid.** A leading glyph tells clearly different kinds of object apart (file types, channel types).
+5. **Space.** The label won't fit, and the action passes Icon-only, below.
 
-Leave it out when it repeats word beside it with no scanning gain (every settings row, bolt beside "Fast"); decorates feature list or heading (three icon cards, icons in rounded tiles); concept has no shared glyph ("AI", "insights", "growth": sparkle or rocket is tell); set has no honest glyph and near miss would mislead.
+Leave it out when any of these holds:
+- it repeats the word beside it with no scanning gain (every settings row, bolt beside "Fast");
+- it decorates a feature list or heading (three icon cards, icons in rounded tiles);
+- the concept has no shared glyph ("AI", "insights", "growth": sparkle or rocket is a tell);
+- the set has no honest glyph and a near miss would mislead.
 
-Omitting icon items 1–3 call for at project level is gap, not restraint (`icon-missing`, Soft). Items 4–5: in doubt, word wins.
+Leaving out an icon that items 1–3 and the project level call for is a gap, not restraint (`icon-missing`, Soft). Items 4–5: in doubt, the word wins.
 
 ## Set
 
@@ -31,8 +35,8 @@ Native glyphs in design-only HTML previews, iOS and Android glyph table: `craft/
 ### Web, no set yet
 
 Each bundle names one, matched to its type and shape:
-- **stroke** near body text's stem weight at icon size: pairing in scanner table `ICONS` (`node scripts/slop-scan.mjs --tables`); heavier type wants heavier stroke or filled style;
-- **corners and terminals** follow shape scale: rounded joins with rounded radii, mitred with square;
+- **stroke** near the body text's stem weight at icon size: pairing in scanner table `ICONS` (`node scripts/slop-scan.mjs --tables`); heavier type wants a heavier stroke or the filled style;
+- **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
 - **filled companion** exists when selected states need one.
 
 Open sets (confirm license before shipping):
@@ -41,29 +45,29 @@ Open sets (confirm license before shipping):
 - Tabler (MIT): 2 px stroke, technical.
 - Heroicons (MIT): outline, solid, mini; small and tight.
 - Fluent UI System Icons (MIT), Carbon icons (Apache 2.0), Iconoir (MIT), Remix Icon (Apache 2.0), Radix Icons (MIT, 15 px grid, small).
-- Lucide (ISC): good, and shadcn default. With no reason it is icon Inter (`icon-reflex`). Recorded in `settings.icon-set` with reason, it is choice.
+- Lucide (ISC): good, and the shadcn default. With no reason, it is a reflex (`icon-reflex`). Recorded in `settings.icon-set` with a reason, it is a choice.
 
-A lock, or reference with its own set (Carbon, Polaris, Primer Octicons, Spectrum, Atlassian, Gestalt), uses that set. Never copy brand's proprietary set into another product.
+A lock, or a reference with its own set (Carbon, Polaris, Primer Octicons, Spectrum, Atlassian, Gestalt), uses that set. Never copy a brand's proprietary set into another product.
 
 ### One set per target
 
-Two sets on one target is Hard (`mixed-icon-sets`); different sets on different native targets is not mix. Not second set: icons native controls draw, third-party logos per their guidelines (sign-in, payment marks), flags, file-type artwork. A second set only on explicit user instruction, recorded in ledger.
+Two sets on one target is Hard (`mixed-icon-sets`); different sets on different native targets are not a mix. These do not count as a second set: icons that native controls draw, third-party logos per their guidelines (sign-in, payment marks), flags, file-type artwork. A second set only on explicit user instruction, recorded in the ledger.
 
 ## Size and alignment
 
 - Sizes from type ramp: one icon size per text size (`ICONS.ramp`). Native: platform sizes.
-- One stroke per size. Never scale 24 px drawing to 14 px with its stroke: use smaller size or optical-size axis.
-- Center on text's cap height, not line box. Gap from spacing tokens.
-- Icon takes its label's color. Status icons use status role and keep their text. Accent on every icon is decoration, except platform's native sidebar tint (`platforms/macos.md` → Default rules).
+- One stroke per size. Never scale a 24 px drawing to 14 px with its stroke: use a smaller size or the optical-size axis.
+- Center on the text's cap height, not the line box. Gap from spacing tokens.
+- Icon takes its label's color. Status icons use the status color role and keep their text. Accent color on every icon is decoration, except the platform's native sidebar tint (`platforms/macos.md` → Default rules).
 - Icon size is not target size: icon buttons reach `UX-F1` with padding.
 
 ## Icon-only
 
 Only when all hold:
-- glyph is conventional for action on this platform (close, search, more, share, back, add, play, pause), or posture is sovereign and it sits in learned toolbar;
-- it has accessible name (`UX-F4`, Floor, `icon-no-name`): `aria-label` or hidden text on web, `accessibilityLabel`, `contentDescription`, `AutomationProperties.Name`, `tooltip-text` or GTK accessible label, `Accessible.name` in QML;
-- pointer platforms show tooltip with same name, plus its shortcut;
-- not destructive, or its confirmation names object (`UX-H7`).
+- the glyph is conventional for the action on this platform (close, search, more, share, back, add, play, pause), or posture is sovereign and it sits in a learned toolbar;
+- it has an accessible name (`UX-F4`, Floor, `icon-no-name`): `aria-label` or hidden text on web, `accessibilityLabel`, `contentDescription`, `AutomationProperties.Name`, `tooltip-text` or GTK accessible label, `Accessible.name` in QML;
+- pointer platforms show a tooltip with the same name, plus its shortcut;
+- it is not destructive, or its confirmation names the object (`UX-H7`).
 
 Navigation keeps its labels where platform expects them (`UX-H13`, `icon-only-nav`).
 
@@ -71,21 +75,21 @@ Navigation keeps its labels where platform expects them (`UX-H13`, `icon-only-na
 
 - **Selected:** outline becomes filled, with platform's selection indicator. Never color alone.
 - **Toggles** (mute, bookmark, pin) swap glyph and accessible name together.
-- **Disabled** is control's disabled state, not gray icon on live control.
+- **Disabled** is the control's disabled state, not a gray icon on a live control.
 - **Pending:** spinner replaces icon at same size; button keeps its width.
 
 ## Motion
 
-Only as feedback for action that touched it, at level 1. Never loop at rest. Never animate every icon on hover. Under reduced motion glyph changes instantly.
+Only as feedback for the action that touched it, at level 1. Never loop at rest. Never animate every icon on hover. Under reduced motion, the glyph changes instantly.
 
 ## Direction
 
-- **RTL:** mirror glyphs showing direction or order: back and forward, send, indent, text alignment, progress and slider direction. Don't mirror media controls, clocks, objects with no direction, digits or Latin text in glyph, logos. Follow set's mirroring metadata where it exists.
-- **Metaphors are local.** Mailbox, piggy bank, hand gesture, floppy disk or currency sign reads differently by market. Check market note before culture-bound glyph. Unsure: word.
+- **RTL:** mirror glyphs showing direction or order: back and forward, send, indent, text alignment, progress and slider direction. Don't mirror media controls, clocks, logos, objects with no direction, or digits and Latin text inside a glyph. Follow the set's mirroring metadata where it exists.
+- **Metaphors are local.** Mailbox, piggy bank, hand gesture, floppy disk or currency sign reads differently by market. Check the market note before using a culture-bound glyph. Unsure: use the word.
 
 ## Custom
 
-Never hand-drawn by default: rough hand-coded SVG is tell. Use closest honest glyph, or word. Custom glyph only when user asks, on set's own grid, stroke, corner and optical size (Apple: SF Symbols custom template), recorded in project's `iconography.md`.
+Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest honest glyph, or the word. A custom glyph only when the user asks, on the set's own grid, stroke, corner and optical size (Apple: SF Symbols custom template), recorded in project's `iconography.md`.
 
 ## Density
 
@@ -96,13 +100,13 @@ Never hand-drawn by default: rough hand-coded SVG is tell. Use closest honest gl
 | balanced | + recognition at speed (2) and scanning aid (4) | apps, dashboards, desktop tools, mobile utilities |
 | rich | + icon-only where space requires (5) and leading menu glyphs | sovereign editors, pro tools |
 
-One project level, from surface and posture, stored as `settings.icons`. Memory can shift recommendation one step. A locked placement survives level changes unless explicitly reopened.
+One project level, from surface and posture, stored as `settings.icons`. Memory can shift the recommendation one step. A locked placement survives level changes unless explicitly reopened.
 
 ## Plan
 
-Derive placements from level and each component's `## Icon slots` (`templates/library-files.md`). Show only slots that meet their minimum level and apply to variant. `{icons.<name>}` maps slot to its glyph ID in DESIGN.md. Apply confirmed exceptions last, never against platform or accessibility needs. Confirm level and exceptions, not every placement.
+Derive placements from the level and each component's `## Icon slots` (`templates/library-files.md`). Show only slots that meet their minimum level and apply to the variant. `{icons.<name>}` maps a slot to its glyph ID in DESIGN.md. Apply confirmed exceptions last, never against platform or accessibility needs. Confirm the level and exceptions, not every placement.
 
-**Already approved** (never asked, tagged `[platform]` or `[locked]`): platform-required icons (back or up, modal close, window controls, search-field glyph, iOS and Android bar glyphs with labels, icons native menus draw); placements lock settled; status icons with text at every level; convention placements at every level except none.
+**Already approved** (never asked, tagged `[platform]` or `[locked]`): platform-required icons (back or up, modal close, window controls, search-field glyph, iOS and Android bar glyphs with labels, icons that native menus draw); placements the lock settled; status icons with text at every level; convention placements at every level except none.
 
 Pilot example:
 
@@ -117,10 +121,10 @@ Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px 
 
 **Recommended:** confirm this level. User may change level or edit rows by number. "No optional icons" sets none.
 
-- **Direction pick:** render set at Recommended level, marked "icon preview". No approval implied.
-- **Pilot:** confirming table confirms level and exceptions. Record `settings.icons`, exceptions in iconography foundation, slots in component files.
-- **Continue and tune:** inherit level and slots, no question. Derive slots for new components. Ask only about out-of-level placements, in scope question.
-- **Unattended:** with confirmed level, build normally. Without one, use Recommended placements, flag `[pending icon level]` in Build Notes, deliver question. Never mark level confirmed.
+- **Direction pick:** render the set at the Recommended level, marked "icon preview". No approval implied.
+- **Pilot:** confirming the table confirms level and exceptions. Record `settings.icons`, exceptions in the iconography foundation, slots in component files.
+- **Continue and tune:** inherit level and slots, no question. Derive slots for new components. Ask only about out-of-level placements, inside the scope question.
+- **Unattended:** with a confirmed level, build normally. Without one, use Recommended placements, flag `[pending icon level]` in Build Notes and deliver the question. Never mark the level confirmed.
 
 ## Checks
 
@@ -133,4 +137,4 @@ Visual pass backs every scanner id.
 | Hard `UX-H13` | icon-only navigation where labels are expected (`icon-only-nav`, partial, + UX lens) |
 | Soft | set by reflex, Lucide with no `icon-set:` (`icon-reflex`); stock feature icons, sparkle for AI, icons in tiles (`lucide-five`, `sparkle-ai`) |
 | Soft, P2 | missing expected glyph (`icon-missing`) |
-| P1 alignment | outside level or slots without exception (`quality/review/page.md` → Alignment) |
+| P1 alignment | a glyph outside the level or slots, with no recorded exception (`quality/review/page.md` → Reviewers) |
