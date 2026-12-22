@@ -13,6 +13,7 @@ Reviews take the depth you ask for, judge a screen by how people really use it, 
 - **Learning:** checked facts and rejected findings are saved, only after a yes (`modes/review.md` → Learn, `library/user-store.md` → Facts).
 - **Designing** starts from the same Use line and duties; "research first" runs the research agents before a new design.
 - **Numbers** in the scanner tables are labelled official, research or opinion (`docs/sources/numbers.md`). Android gets its own line length limit, 75.
+- **Wording:** craft rules that read two ways are written out, long rules are split, and repeats are cut (`docs/STYLE.md` → Check before saving). `SKILL.md` lists its case files in one table. No rule or number changes.
 - **Fixes:** Flathub's page no longer counts as an app readiness checklist; the Windows touch target and Android 200% text are confirmed by their owners.
 
 ## 3.4.0 — /design-engine command
