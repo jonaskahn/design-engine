@@ -33,7 +33,7 @@ Light, medium or heavy: what each runs is in `quality/review/context.md` → Lev
 
 ## 3. Run the gate as a report
 
-`quality/gate.md` without the fix loop: scan any code; when screens render, probe them (states, themes) and capture them with blurred and grayscale copies; visual tests; page review (anti-slop and UX lens always, context alignment with a library or locked design; the UX lens's companions and the cross-check by level, `quality/review/page.md` → When); component review. Fill the context packet first (`quality/review/context.md`), with the level below.
+`quality/gate.md` without the fix loop: scan any code; when screens render, probe them (states, themes) and capture them with blurred and grayscale copies; visual tests; page review (anti-slop and UX lens always, context alignment with a library or locked design; the UX lens's companions and the cross-check by level, `quality/review/page.md` → When); component review. Heavy: web research runs first (`core/research.md` → Heavy research). Fill the context packet next (`quality/review/context.md`), with the level above.
 
 Native target: gather the highest evidence level the environment allows and name it (`quality/review/native.md` → Evidence levels).
 

@@ -11,7 +11,7 @@ Fact marks: `core/rules.md → Origin tags`.
 
 ## Review
 
-A review looks a rule up when a finding depends on it. Pages per run, in place of Budget: light 0, medium 4. A gate inside a build spends the run's budget above.
+A review looks a rule up when a finding depends on it. Pages per run, in place of Budget: light 0, medium 4, heavy 20 (12 for the research below, 8 for checks). A gate inside a build spends the run's budget above.
 
 **Look before judging** when a platform fact is missing or marked ◌, its file is stale (below), or the OS version, control or framework has no file here.
 
@@ -22,6 +22,16 @@ A review looks a rule up when a finding depends on it. Pages per run, in place o
 - not found, no web or no pages left: at most P2, marked *unverified*.
 
 A Floor or Hard rule needs no lookup: it is this skill's rule. Never look up taste. Order of sources: Missing facts, below, with W3C and published usability research after the platform's own docs. For style, the project's own design rules come first. Read the one rule needed, not the site. Apple's and Android's guides also come as plain text (`.md`, `.md.txt`).
+
+## Heavy research
+
+Only at heavy, before anyone judges a screen, once per run. Three sub-agents start together, each with one question and at most 4 pages: the platform's guides, what is known about these users, and similar apps (`quality/review/prompts/research-web.md`).
+
+- They return facts, not findings. Merge the sheets, drop doubles, and put at most 15 facts in the packet's Facts line.
+- A similar app is an example, never a rule: doing it differently is not a fault.
+- Searches use general words only. The project's name, client, code, copy and screenshots stay private, unless the app is public and the user agrees.
+- No web tools or no sub-agents: run as medium and say so in the report's first line. Never report a heavy review that did no research.
+- The report lists the facts used, with links and dates.
 
 ## Stale files
 

@@ -91,3 +91,12 @@ test('the look is read on every app type, and an own style goes through the four
   for (const part of ['**Native targets:**', '**Web and email:**', '## Four questions']) assert.ok(look.includes(part), part);
   assert.match(readFileSync(join(prompts, 'page-anti-slop.md'), 'utf8'), /- Look rules: \{look\}/);
 });
+
+test('heavy research keeps the project private and has a page limit', () => {
+  const brief = readFileSync(join(prompts, 'research-web.md'), 'utf8');
+  for (const agent of ['Platform', 'Users', 'Similar apps']) assert.ok(brief.includes(`| **${agent}** |`), agent);
+  assert.match(brief, /at most 4 pages/);
+  assert.match(brief, /Never the project's name/);
+  const research = readFileSync(join(prompts, '../../../core/research.md'), 'utf8');
+  assert.match(research, /light 0, medium 4, heavy 20/);
+});
