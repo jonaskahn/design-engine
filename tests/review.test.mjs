@@ -85,3 +85,9 @@ test('every app type has a contract file, named in the index and in the load bat
     assert.ok(router.includes(path), `${path} never loaded`);
   }
 });
+
+test('the look is read on every app type, and an own style goes through the four questions', () => {
+  const look = readFileSync(join(prompts, '../look.md'), 'utf8');
+  for (const part of ['**Native targets:**', '**Web and email:**', '## Four questions']) assert.ok(look.includes(part), part);
+  assert.match(readFileSync(join(prompts, 'page-anti-slop.md'), 'utf8'), /- Look rules: \{look\}/);
+});

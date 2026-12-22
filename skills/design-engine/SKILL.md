@@ -96,7 +96,7 @@ Route: sketch · web + ios · marketing + event-page · kind: Status page · new
 - A stage is one parallel call at its start, never file by file. Stage 1 always adds `core/rules.md`, `core/ask.md`.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
 - **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` if multi-target. **Surface**, **variant**, **kind:** the routed file or heading.
-- **Contract**, with `quality/gate.md` at every gate or review: `platforms/contract.md` and the target's `platforms/contract-web.md`, `platforms/contract-mobile.md`, `platforms/contract-desktop.md` or `platforms/contract-email.md`.
+- **Look and contract**, with `quality/gate.md` at every gate or review: `quality/review/look.md`, `platforms/contract.md` and the target's `platforms/contract-web.md`, `platforms/contract-mobile.md`, `platforms/contract-desktop.md` or `platforms/contract-email.md`.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>.preview.md` per target; `apps/mobile/devices.md` for a device frame.
 - **Market note:** `markets/<locale>.md`, only when the task touches formats, script, type or color meaning.
 - **Lazy files**, only in the case named, with that stage: `markets/details.md` (market without starter note, note written or refreshed, Nastaliq script, place named as a mood); `craft/comfort-scanner.md` (comfort finding reported or waived); `core/research.md` (fact missing or file stale); `core/look.md` (native target with an open look, or `tune · color` or reshape reopening it); `core/detect.md` (DESIGN.md missing or leaving values open); `quality/gate-limits.md` (email or native target, or no Node).

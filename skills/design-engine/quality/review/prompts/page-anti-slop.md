@@ -1,6 +1,6 @@
 # Page brief: anti-slop
 
-Shared rules: `quality/review/page.md`. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `quality/review/page.md`. `{look}`: `quality/review/look.md` → Free and fixed, Four questions. `{severity}`: `quality/gate.md` → Severity, whole. `{level}`: `quality/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -18,6 +18,7 @@ INPUTS
 - Brief with its Market line: {brief}
 - Icon level, slots and exceptions: {icons}
 - Rubric: {anti_slop_md} and {tells_md}; native screens: only the tells its look allows (`quality/review/native.md` → Layers)
+- Look rules: {look}
 - Level: {level}
 
 TASK, in order:
@@ -29,7 +30,8 @@ TASK, in order:
 6. Color: each role means one thing (the accent marks one kind of thing); state colors keep their meaning; the dark theme is designed, not inverted; contrast supports the hierarchy.
 7. Fit: the look suits this user, setting and stakes. A playful skin on a money or health screen, or a dense one for a novice on a phone, is a finding.
 Craft findings (3 to 7): P1 when they hide the primary action or confuse a top task; else P2; P3 polish. Never re-pick a locked value: fix inside it.
+Own style: when the context reads the look as custom, put each unusual choice through the four questions before you report it. A choice that passes is listed as working, not as a finding.
 Severity: {severity}
 
-Reply with: ranked findings (rule or craft area, severity, element, capture region, fix), your five-second answer, the weakest of hierarchy, rhythm, type and color with why, and the one change that would make the screen more memorable.
+Reply with: ranked findings (rule or craft area, severity, element, capture region, fix), own style choices that passed, your five-second answer, the weakest of hierarchy, rhythm, type and color with why, and the one change that would make the screen more memorable.
 ```

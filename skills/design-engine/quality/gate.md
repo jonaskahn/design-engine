@@ -83,7 +83,7 @@ Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a patte
 | P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced* | Soft |
 | P3 | polish | — |
 
-- **Native layers:** contract, own system and idiom findings rank by `quality/review/native.md` → Layers. A custom look is never a finding by itself.
+- **Native layers:** contract, own system and idiom findings rank by `quality/review/native.md` → Layers. A custom look is never a finding by itself, on any app type (`quality/review/look.md` → Four questions).
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: screenshot region (capture file and area) or probe node with measured value. Any missing: P2, *unevidenced*. Scanner findings carry `file:line`.
 - **Level** (light, medium, heavy) and risk raise the evidence bar, the cap and task-path severity: `quality/review/context.md` → Level.

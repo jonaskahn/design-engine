@@ -1,26 +1,8 @@
 # Native review
 
-Contents: Look reading · Layers · Evidence levels · Report · Self-review
+Contents: Layers · Evidence levels · Report · Self-review
 
-How review and the gate judge a native screen fairly to its look. A custom look is a choice, not a fault: judge it against its own system and the platform contract, never against the OS look it chose not to use. Loads for native targets (`SKILL.md` → Load batches).
-
-## Look reading
-
-Read the look before any idiom finding is ranked. First match wins:
-
-1. **DESIGN.md:** `settings.look`, `look-scope`, ledger lines naming departures. Decisive; tag as `look-source` says, else `[user]`.
-2. **Code signals:** the table below. Count signals per reading; the strongest wins.
-3. **Conflict:** signals disagree, or screenshots only show a mixed look. Ask once, before ranking: "Is this app meant to look native on each platform, or carry its own design everywhere?" Native per platform · Own design everywhere · Mixed (say which parts). **Recommended** follows the strongest signals.
-4. **No answer or unattended:** the strongest reading, tagged `[assumed: <signals>]`. Findings resting on it stay at most P2, *assumed* (`quality/review/context.md` → Sources).
-
-| reading | signals |
-|---|---|
-| custom | Flutter app-wide `ThemeData` with no `Cupertino*` or `.adaptive` widgets; Compose own theme in place of `MaterialTheme`; SwiftUI app-wide custom `ButtonStyle` or `ToggleStyle`; React Native own UI kit (Tamagui, own tokens); tokens package, Style Dictionary, Storybook or Widgetbook; Qt custom QML style or QSS; Unity or Godot |
-| mixed | Electron or Tauri (own content, system chrome); native navigation and bars around own content components |
-| native | `.adaptive` constructors, `CupertinoPageRoute`, `dynamicColor`, `MaterialTheme`, libadwaita or Kirigami imports, WinUI `NavigationView`, stock SwiftUI and UIKit controls |
-
-- Review never writes DESIGN.md. The reading goes under Assumed context; a later `tune` can save it.
-- Game engines: the contract covers only what the engine exposes. Say which items it cannot reach.
+How review and the gate judge a native screen, once its look is read (`quality/review/look.md`). Judge a custom look against its own system and the platform contract, never against the OS look it chose not to use. Loads for native targets (`SKILL.md` → Load batches).
 
 ## Layers
 
@@ -50,7 +32,9 @@ Read the look before any idiom finding is ranked. First match wins:
 | P2 | off the top tasks | missing secondary states; unrecorded mixed look | Soft tell under a native look |
 | P3 | — | polish | one note per screen under a custom look |
 
-**Walkthrough** for each custom control on a top task: will the user notice it, know what it does, and see that it worked?
+**Walkthrough** for each custom control on a top task: question 2 of `quality/review/look.md` → Four questions.
+
+**Game engines:** the contract covers only what the engine exposes. Say which items it cannot reach.
 
 ## Evidence levels
 
