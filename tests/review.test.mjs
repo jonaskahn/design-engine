@@ -50,3 +50,9 @@ test('every page brief takes the level, and each level has its row in both table
     for (const level of ['light', 'medium', 'heavy']) assert.ok(text.includes(`\n| ${level} | `), `${f}: no row for ${level}`);
   }
 });
+
+test('no DESIGN.md stores a review level', () => {
+  for (const f of ['skills/design-engine/templates/design-md.md', 'evals/review/DESIGN.md']) {
+    assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /^\s*review:/m, f);
+  }
+});

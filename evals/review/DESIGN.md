@@ -11,7 +11,6 @@ settings:
   icons: none
   range: safe
   borders: structural
-  review: strict
 colors:
   surface: "#F4F5F7"
   on-surface: "#1C1D1F"
