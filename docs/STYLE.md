@@ -8,7 +8,7 @@ Skill files are read by agents on every run. Every word costs context. Every fac
 2. **No ceremony.** No intros, recaps, hedges or filler (just, really, basically, simply, actually, in order to).
 3. **Short words.** "fix", not "implement a solution for". Standard acronyms are fine (DB, API, WCAG). No invented abbreviations (cfg, impl). No arrows in prose.
 4. **One idea per sentence.** 20 words max. Active voice. Imperative for instructions. One term per thing.
-5. **Articles optional, meaning never.** Drop a/an/the only when the sentence still reads one way. Never drop not, never, no, only, except, unless.
+5. **Articles optional, meaning never.** Drop a/an/the only when the sentence still reads in one pass, one way. A dropped article saves one token; a misread rule costs a run. Never drop not, never, no, only, except, unless.
 6. **Payload verbatim.** Numbers, units, paths, rule IDs, code, flags and quoted strings stay exact.
 7. **One home per fact.** A rule or number lives in one file. Other files cite it as `path → Heading`, never restate it.
 8. **Tables for lookups, lists for steps.** Number steps whose order matters.
@@ -21,8 +21,18 @@ Skill files are read by agents on every run. Every word costs context. Every fac
 - Sentences with a negation or an exception.
 - Ordered steps where a fragment could change the order.
 - Conditional tables and numbers with their status marks.
+- Security warnings and permanent actions.
+- Questions and options the skill shows the user: full sentences, so the answer comes back right.
 
-Compression and clarity conflict: clarity wins.
+Compression and clarity conflict: clarity wins. Short form not shorter than plain: use plain.
+
+## Check before saving
+
+1. First sentence announces what the file will do? Delete it.
+2. Last sentence repeats the file or offers help? Delete it.
+3. Every not, never, no, only, except and unless still there? Every path, number, ID and mark exact?
+4. A sentence reads two ways? Write it in full.
+5. The rule already has a home? Cite it.
 
 ## Borrowed sources
 
