@@ -40,3 +40,6 @@ $RECYCLE.BIN/
 *.tmp
 *.bak
 *.orig
+
+# Upload ZIPs (scripts/pack.mjs)
+dist/

@@ -1,0 +1,60 @@
+// The upload ZIP: one folder, SKILL.md at its top, core only, inside the limits of the strictest host.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { crc32 as zlibCrc, inflateRawSync } from 'node:zlib';
+import { core, root } from './edition.mjs';
+
+const pack = (script, ...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+
+// Reads the ZIP through its central directory, as an unzip tool does.
+function entries(file) {
+  const zip = readFileSync(file), end = zip.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1')), found = new Map();
+  let at = zip.readUInt32LE(end + 16);
+  for (let n = zip.readUInt16LE(end + 10); n > 0; n--) {
+    const size = zip.readUInt32LE(at + 20), name = zip.toString('utf8', at + 46, at + 46 + zip.readUInt16LE(at + 28)), start = zip.readUInt32LE(at + 42);
+    const body = start + 30 + zip.readUInt16LE(start + 26) + zip.readUInt16LE(start + 28), data = inflateRawSync(zip.subarray(body, body + size));
+    if (zlibCrc) assert.equal(zlibCrc(data), zip.readUInt32LE(at + 16), `checksum of ${name}`);
+    found.set(name, data);
+    at += 46 + zip.readUInt16LE(at + 28) + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32);
+  }
+  return found;
+}
+
+function temporary(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'design-engine-pack-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+test('the upload ZIP holds core only, with SKILL.md at the top of one folder', (t) => {
+  const dir = temporary(t), run = pack(join(root, 'scripts/pack.mjs'), '--out', dir);
+  assert.equal(run.status, 0, run.stderr);
+  const zip = entries(run.stdout.trim()), names = [...zip.keys()];
+  assert.ok(names.every((n) => n.startsWith('design-engine/')), 'one folder');
+  assert.equal(names.filter((n) => n.endsWith('SKILL.md')).join(), 'design-engine/SKILL.md');
+  assert.ok(names.includes('design-engine/LICENSE'));
+  assert.ok(names.length <= 90 && !names.some((n) => n.includes('/extras/')));
+  assert.equal(zip.get('design-engine/SKILL.md').toString(), readFileSync(join(core, 'SKILL.md'), 'utf8'));
+  const again = pack(join(root, 'scripts/pack.mjs'), '--out', join(dir, 'again'));
+  assert.deepEqual(readFileSync(again.stdout.trim()), readFileSync(run.stdout.trim()), 'same files, same ZIP');
+  const bare = pack(join(root, 'scripts/pack.mjs'), '--out', dir, '--no-scripts');
+  assert.ok(![...entries(bare.stdout.trim()).keys()].some((n) => n.endsWith('.mjs')));
+});
+
+test('packing stops when core grows past the limits', (t) => {
+  const dir = temporary(t);
+  mkdirSync(join(dir, 'scripts')); mkdirSync(join(dir, 'skills'));
+  cpSync(join(root, 'scripts/pack.mjs'), join(dir, 'scripts/pack.mjs'));
+  cpSync(join(root, 'LICENSE'), join(dir, 'LICENSE'));
+  cpSync(core, join(dir, 'skills/design-engine'), { recursive: true });
+  writeFileSync(join(dir, 'skills/design-engine/rules/long.md'), 'x'.repeat(29 * 1024));
+  for (let i = 0; i < 40; i++) writeFileSync(join(dir, `skills/design-engine/rules/more-${i}.md`), 'x');
+  const run = pack(join(dir, 'scripts/pack.mjs'), '--out', join(dir, 'dist'));
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /\d+ files, limit 90/);
+  assert.match(run.stderr, /rules\/long\.md: 29696 bytes, limit 28672/);
+});

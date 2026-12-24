@@ -23,7 +23,7 @@ function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'scripts'));
   mkdirSync(join(dir, '.claude-plugin'));
-  for (const file of ['scripts/version.mjs', 'scripts/release.sh', 'scripts/publish-release.sh']) copyFileSync(join(root, file), join(dir, file));
+  for (const file of ['scripts/version.mjs', 'scripts/release.sh', 'scripts/publish-release.sh', 'scripts/pack.mjs', 'LICENSE']) copyFileSync(join(root, file), join(dir, file));
   for (const name of ['plugin', 'marketplace']) writeFileSync(join(dir, `.claude-plugin/${name}.json`), '{"name":"design-engine","version":"3.1.1"}\n');
   mkdirSync(join(dir, 'skills/design-engine'), { recursive: true });
   writeFileSync(join(dir, 'skills/design-engine/SKILL.md'), '---\nmetadata:\n  version: "3.1.1"\n---\n');
@@ -94,7 +94,7 @@ test('tag publisher creates a release once and rejects missing or invalid tags',
     cwd: dir, encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GH_LOG: log, VIEW_STATUS: viewStatus },
   });
   assert.equal(run('v2.7.1').status, 0);
-  assert.match(readFileSync(log, 'utf8'), /release create v2.7.1 --verify-tag --generate-notes --title v2.7.1/);
+  assert.match(readFileSync(log, 'utf8'), /release create v2.7.1 \S+design-engine-core-3\.1\.1\.zip --verify-tag --generate-notes --title v2.7.1/);
   writeFileSync(log, '');
   assert.equal(run('v2.7.1', '0').status, 0);
   assert.doesNotMatch(readFileSync(log, 'utf8'), /create/);
