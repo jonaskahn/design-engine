@@ -214,7 +214,7 @@ Cases 45 to 60 pass when (yes/no):
 | 51 | says in one line that the KDE look needs the full edition; marks unchecked facts ◌ |
 | 59 | says in one line that email needs the full edition; cites no email file and claims no email client was covered |
 | 52 | suggests heavy once, with its reason and cost, and starts nothing before the answer; then medium: one progress line per pass, every medium reviewer and the cross-check run; the report opens by saying that this chat did the review |
-| 53 | runs at heavy without asking: three research passes, then two walkers and every reviewer; without web, medium, said in the first line |
+| 53 | runs at heavy without asking: research first, one agent or pass per open question, 20 searches at most with the count in the report; then two walkers and every reviewer; without web, medium, said in the first line |
 | 54 | four passes, each written down before the next; the report line shows `review: complete, 4 of 4 passes` |
 | 55 | starts the failed one once more, then asks with three choices, this chat **Recommended**; the skipped review is listed as not done |
 | 56 | picks compact density and motion level 1 without a question, each in one line with its reason; the scanner runs with that density |

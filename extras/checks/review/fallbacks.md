@@ -38,7 +38,7 @@ In this order, only those the level calls for. The least informed eye goes first
 
 ## Research, cross-check, components
 
-- **Heavy research:** the three questions of `extras/checks/review/prompts/research-web.md` one after another, same page limit, before any screen is judged. No web tools: `extras/intake/research.md` → Heavy research.
+- **Heavy research:** the same questions, one after another, each from the brief `extras/checks/review/prompts/research-web.md` with its share of the 20 searches, before any screen is judged. Limits, and no web tools: `extras/intake/research.md` → Heavy research.
 - **Cross-check:** after the merge, as its own pass with its own brief. List the merged findings without pass names, then find each P0 and P1 on its capture region as if someone else wrote it. Drop what does not hold. Then walk the top tasks for gaps.
 - **Component review:** same units, order, skips and cap as with subagents (`extras/checks/review/component.md` → Fan-out). A group takes an agent's place: one unit, or up to 4 atoms; the interaction brief is a group of its own. Crops and probe slice first, then the card; findings before the code. The reply may be a list with the same fields in place of JSON.
 - **Fix loop:** unchanged. A second round re-runs only passes with an open finding, from new captures.

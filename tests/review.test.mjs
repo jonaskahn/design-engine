@@ -106,13 +106,16 @@ test('the look is read on every app type, and an own style goes through the four
   assert.match(readFileSync(join(prompts, 'page-anti-slop.md'), 'utf8'), /- Look rules: \{look\}/);
 });
 
-test('heavy research keeps the project private and has a page limit', () => {
+test('heavy research keeps the project private, spawns by question and stops at 20 searches', () => {
   const brief = readFileSync(join(prompts, 'research-web.md'), 'utf8');
-  for (const agent of ['Platform', 'Users', 'Similar apps']) assert.ok(brief.includes(`| **${agent}** |`), agent);
-  assert.match(brief, /at most 4 pages/);
+  for (const agent of ['Platform', 'Users', 'Similar apps', 'This product']) assert.ok(brief.includes(`| **${agent}** |`), agent);
+  assert.match(brief, /Run at most \{searches\} searches/);
+  assert.doesNotMatch(brief, /Three agents/);
   assert.match(brief, /Never the project's name/);
   const research = readFileSync(join(prompts, '../../../intake/research.md'), 'utf8');
-  assert.match(research, /light 0, medium 4, heavy 20/);
+  assert.match(research, /\*\*At most 20 web searches in the whole run,\*\* every agent, retry and later check included/);
+  assert.match(research, /As many agents as there are open questions/);
+  assert.doesNotMatch(research, /Three agents|12 pages/);
 });
 
 test('a review saves only after a yes, and a saved fact never lowers a rule', () => {

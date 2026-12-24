@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -58,5 +58,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C52 | core said it has no review levels | short and complete, by context; light, medium and heavy stay in extras | `checks/quick-check.md` → Review level |
 | C53 | email: core or extras | extras only; core names it as an extra and holds no rule for it; where a core step differs for email, the email file wins | `extras/products/email.md` → Changes to the core steps |
 | C54 | called by another skill: unattended (nothing locks), or a user who answers | the user answers through the caller: questions go back, their confirmation locks, the outputs and places in the brief win; unattended stays for runs nobody can answer | `intake/host.md` → Called by another skill |
+| C55 | heavy research: three agents with 4 pages each, or as many as needed | one agent per open question; 20 web searches at most in the whole run, checks included | `extras/intake/research.md` → Heavy research |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.
