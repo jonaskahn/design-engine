@@ -9,6 +9,8 @@
 - **Not a level:** floors, Hard and Soft tiers, precedence, P0 to P3 and native evidence stay fixed.
 - **Core edition:** the second look is now four short passes (walk-through, UX, anti-slop, platform rules) with its own review level, short or complete (`checks/quick-check.md`).
 - **Score line:** `inline` stands beside the mark, so an open finding still shows (`ux ✗ inline`).
+- **Release ZIPs:** a version tag now publishes two, `design-engine-core-<version>.zip` and `design-engine-full-<version>.zip` (core with `extras/` inside). A rerun adds only a ZIP that is missing.
+- **`scripts/release.sh`** no longer writes `[skip ci]`: on the tagged commit it stopped the release from starting.
 
 ## 4.0.0 — two editions, only the output you want
 

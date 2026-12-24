@@ -27,6 +27,8 @@ function fixture(t) {
   for (const name of ['plugin', 'marketplace']) writeFileSync(join(dir, `.claude-plugin/${name}.json`), '{"name":"design-engine","version":"3.1.1"}\n');
   mkdirSync(join(dir, 'skills/design-engine'), { recursive: true });
   writeFileSync(join(dir, 'skills/design-engine/SKILL.md'), '---\nmetadata:\n  version: "3.1.1"\n---\n');
+  mkdirSync(join(dir, 'extras'));
+  writeFileSync(join(dir, 'extras/index.md'), '# Extras\n');
   writeFileSync(join(dir, 'README.md'), '![version](https://img.shields.io/badge/version-3.1.1-226766)\n');
   const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } }).trim();
   git('init', '--initial-branch=main');
@@ -59,6 +61,8 @@ for (const [increment, expected] of [[undefined, '3.1.2'], ['minor', '3.2.0'], [
     assert.ok(readFileSync(join(dir, 'skills/design-engine/SKILL.md'), 'utf8').includes(`version: "${expected}"`));
     assert.equal(git('rev-parse', `v${expected}^{commit}`), git('rev-parse', 'HEAD'));
     assert.equal(git('status', '--porcelain'), '');
+    // GitHub reads these words in the tagged commit and then never starts the release
+    assert.doesNotMatch(git('log', '-1', '--format=%B'), /\[(skip ci|ci skip|no ci|skip actions|actions skip)\]|skip-checks/i);
     assert.equal(readFileSync(output, 'utf8'), `tag=v${expected}\n`);
   });
 }
@@ -82,22 +86,55 @@ test('release rejects dirty trees and invalid increments without creating tags',
   assert.equal(git('tag', '--list'), before);
 });
 
-test('tag publisher creates a release once and rejects missing or invalid tags', (t) => {
-  const { dir } = fixture(t);
-  const bin = join(dir, '.git/bin');
+// A gh that keeps one release in a JSON file and writes down every call. Nothing leaves the machine.
+function publisher(t) {
+  const { dir } = fixture(t), bin = join(dir, '.git/bin'), log = join(dir, '.git/gh.log'), state = join(dir, '.git/release.json');
   mkdirSync(bin);
-  const log = join(dir, '.git/gh.log');
-  const gh = join(bin, 'gh');
-  writeFileSync(gh, '#!/usr/bin/env bash\necho "$*" >> "$GH_LOG"\nif [[ "$2" == view ]]; then exit "${VIEW_STATUS:-1}"; fi\n');
-  chmodSync(gh, 0o755);
-  const run = (tag, viewStatus = '1') => spawnSync('bash', ['scripts/publish-release.sh', tag], {
-    cwd: dir, encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GH_LOG: log, VIEW_STATUS: viewStatus },
-  });
-  assert.equal(run('v2.7.1').status, 0);
-  assert.match(readFileSync(log, 'utf8'), /release create v2.7.1 \S+design-engine-core-3\.1\.1\.zip --verify-tag --generate-notes --title v2.7.1/);
-  writeFileSync(log, '');
-  assert.equal(run('v2.7.1', '0').status, 0);
-  assert.doesNotMatch(readFileSync(log, 'utf8'), /create/);
+  writeFileSync(join(bin, 'gh'), `#!${process.execPath}
+const fs = require('node:fs'), path = require('node:path'), args = process.argv.slice(2), state = ${JSON.stringify(state)};
+fs.appendFileSync(${JSON.stringify(log)}, args.join(' ') + '\\n');
+const release = fs.existsSync(state) ? JSON.parse(fs.readFileSync(state)) : null, zips = args.filter((a) => a.endsWith('.zip'));
+const save = (r) => fs.writeFileSync(state, JSON.stringify(r)), add = (r) => { for (const z of zips) r.assets[path.basename(z)] = fs.existsSync(z) ? 'uploaded' : 'missing file'; save(r); };
+if (args[0] !== 'release') process.exit(9);
+if (args[1] === 'create') add({ draft: false, assets: {} });
+else if (!release) process.exit(1);
+else if (args[1] === 'upload') add(release);
+else if (args[1] === 'edit' && args.includes('--draft=false')) save({ ...release, draft: false });
+else if (args.includes('isDraft')) console.log(release.draft);
+else if (args.includes('assets')) console.log(Object.entries(release.assets).filter(([, s]) => s === 'uploaded').map(([n]) => n).join('\\n'));
+`);
+  chmodSync(join(bin, 'gh'), 0o755);
+  const run = (tag) => {
+    writeFileSync(log, '');
+    const r = spawnSync('bash', ['scripts/publish-release.sh', tag], { cwd: dir, encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    return { ...r, calls: readFileSync(log, 'utf8').split('\n').filter((l) => /^release (create|upload|edit|delete)/.test(l)) };
+  };
+  return { run, set: (r) => writeFileSync(state, JSON.stringify(r)), get: () => JSON.parse(readFileSync(state, 'utf8')) };
+}
+const CORE = 'design-engine-core-3.1.1.zip', FULL = 'design-engine-full-3.1.1.zip';
+
+test('tag publisher creates a release with the core and full ZIPs, and rejects missing or invalid tags', (t) => {
+  const { run, get } = publisher(t), first = run('v2.7.1');
+  assert.equal(first.status, 0, first.stderr);
+  assert.equal(first.calls.length, 1);
+  assert.match(first.calls[0], /^release create v2\.7\.1 \S+design-engine-core-3\.1\.1\.zip \S+design-engine-full-3\.1\.1\.zip --verify-tag --generate-notes --title v2\.7\.1$/);
+  assert.deepEqual(get(), { draft: false, assets: { [CORE]: 'uploaded', [FULL]: 'uploaded' } });
+  assert.deepEqual(run('v2.7.1').calls, [], 'a second run changes nothing');
   assert.notEqual(run('v8.0.0').status, 0);
   assert.equal(run('invalid').status, 2);
+});
+
+test('a rerun adds only the ZIPs that are missing or broken', (t) => {
+  const { run, set, get } = publisher(t);
+  set({ draft: false, assets: { [CORE]: 'uploaded', 'notes.pdf': 'uploaded' } });
+  const one = run('v2.7.1');
+  assert.equal(one.status, 0, one.stderr);
+  assert.equal(one.calls.length, 1);
+  assert.match(one.calls[0], /^release upload v2\.7\.1 \S+design-engine-full-3\.1\.1\.zip --clobber$/);
+  set({ draft: true, assets: { [CORE]: 'starter' } });
+  const draft = run('v2.7.1');
+  assert.equal(draft.status, 0, draft.stderr);
+  assert.deepEqual(draft.calls.map((c) => c.split(' ')[1]), ['upload', 'upload', 'edit'], 'both ZIPs first, then the draft goes public');
+  assert.equal(draft.calls[2], 'release edit v2.7.1 --draft=false', 'notes and title stay');
+  assert.deepEqual(get(), { draft: false, assets: { [CORE]: 'uploaded', [FULL]: 'uploaded' } });
 });

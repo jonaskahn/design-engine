@@ -1,10 +1,10 @@
-// The upload ZIP: one folder, SKILL.md at its top, core only, inside the limits of the strictest host.
+// The release ZIPs: one folder, SKILL.md at its top. Core stays inside the limits of the strictest host; full is what the installer gives.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { crc32 as zlibCrc, inflateRawSync } from 'node:zlib';
 import { core, root } from './edition.mjs';
 
@@ -45,6 +45,23 @@ test('the upload ZIP holds core only, with SKILL.md at the top of one folder', (
   assert.ok(![...entries(bare.stdout.trim()).keys()].some((n) => n.endsWith('.mjs')));
 });
 
+test('the full ZIP is an installed full edition plus the license', (t) => {
+  const dir = temporary(t), run = pack(join(root, 'scripts/pack.mjs'), '--edition', 'full', '--out', dir);
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /design-engine-full-\d+\.\d+\.\d+\.zip$/m);
+  const zip = entries(run.stdout.trim());
+  assert.ok(zip.has('design-engine/SKILL.md') && zip.has('design-engine/extras/index.md'));
+  const install = spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', 'codex', '--yes'], { encoding: 'utf8', env: { ...process.env, HOME: dir } });
+  assert.equal(install.status, 0, install.stderr);
+  const skill = join(dir, '.agents/skills/design-engine');
+  const installed = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name));
+  const name = (path) => `design-engine/${relative(skill, path).split(sep).join('/')}`;
+  assert.deepEqual([...zip.keys()].sort(), [...installed.map(name), 'design-engine/LICENSE'].sort());
+  for (const path of installed) assert.ok(zip.get(name(path)).equals(readFileSync(path)), name(path));
+  assert.equal(pack(join(root, 'scripts/pack.mjs'), '--edition', 'full', '--out', dir, '--no-scripts').status, 2);
+  assert.equal(pack(join(root, 'scripts/pack.mjs'), '--edition', 'lite', '--out', dir).status, 2);
+});
+
 test('packing stops when core grows past the limits', (t) => {
   const dir = temporary(t);
   mkdirSync(join(dir, 'scripts')); mkdirSync(join(dir, 'skills'));
@@ -57,4 +74,6 @@ test('packing stops when core grows past the limits', (t) => {
   assert.equal(run.status, 1);
   assert.match(run.stderr, /\d+ files, limit 90/);
   assert.match(run.stderr, /rules\/long\.md: 29696 bytes, limit 28672/);
+  cpSync(join(root, 'extras'), join(dir, 'extras'), { recursive: true });
+  assert.equal(pack(join(dir, 'scripts/pack.mjs'), '--edition', 'full', '--out', join(dir, 'dist')).status, 0, 'the limits are for core only');
 });

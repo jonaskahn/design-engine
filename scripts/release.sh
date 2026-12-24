@@ -8,7 +8,8 @@ case "$increment" in patch|minor|major) ;; *) echo 'Usage: bash scripts/release.
 
 version=$(node scripts/version.mjs "$increment")
 git add .claude-plugin/plugin.json .claude-plugin/marketplace.json skills/design-engine/SKILL.md README.md
-git commit -m "chore: release v$version [skip ci]"
+# No "[skip ci]" here: GitHub would skip the release workflow of the tag on this commit too.
+git commit -m "chore: release v$version"
 git tag -a "v$version" -m "Release v$version"
 echo "tag=v$version"
 if [[ -n ${GITHUB_OUTPUT:-} ]]; then echo "tag=v$version" >> "$GITHUB_OUTPUT"; fi

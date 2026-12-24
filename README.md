@@ -77,6 +77,8 @@ curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/instal
 irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
 ```
 
+**Full edition, by hand:** download `design-engine-full-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest), unpack it, and put the `design-engine` folder in your agent's skills folder. It has too many files for Gemini uploads; use core there.
+
 **Core edition.** Add `-g` for all projects.
 
 ```sh

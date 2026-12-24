@@ -1,8 +1,10 @@
-// Makes the ZIP people upload to Claude, ChatGPT or Gemini: the core edition, one folder, SKILL.md at its top.
-// Usage: node scripts/pack.mjs [--out <folder>] [--no-scripts]
+// Makes the ZIPs of a release. Each holds one folder, design-engine/, with SKILL.md at its top.
+// Usage: node scripts/pack.mjs [--edition core|full] [--out <folder>] [--no-scripts]
+//   --edition     core (default): what people upload to Claude, ChatGPT or Gemini
+//                 full: core with extras/ inside, the same files install.sh installs
 //   --out         where the ZIP goes (default: dist)
 //   --no-scripts  leave the scanner out, for a host that refuses .mjs files; the skill then searches by hand
-// Fails when the core grows past what the strictest host takes, so the limits are never passed by accident.
+// Core fails when it grows past what the strictest host takes, so the limits are never passed by accident. Full has no such limits.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,28 +14,33 @@ export const LIMITS = { files: 90, textBytes: 28 * 1024 };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-let out = join(root, 'dist'), scripts = true;
+let out = join(root, 'dist'), scripts = true, edition = 'core';
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--out' && args[i + 1]) out = resolve(args[++i]);
+  else if (args[i] === '--edition' && ['core', 'full'].includes(args[i + 1])) edition = args[++i];
   else if (args[i] === '--no-scripts') scripts = false;
   else fail(`Unknown option: ${args[i]}`, 2);
 }
+if (!scripts && edition === 'full') fail('--no-scripts is for core only: the checks in extras/ need the scanner', 2);
 
 function fail(message, code = 1) { console.error(message); process.exit(code); }
 
 const core = join(root, 'skills/design-engine');
-const files = readdirSync(core, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && !e.name.startsWith('.'))
+const read = (dir, prefix = '') => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && !e.name.startsWith('.'))
   .map((e) => join(e.parentPath || e.path, e.name))
-  .map((path) => ({ name: relative(core, path).split(sep).join('/'), data: readFileSync(path) }))
-  .filter((f) => scripts || !f.name.startsWith('scripts/'));
+  .map((path) => ({ name: prefix + relative(dir, path).split(sep).join('/'), data: readFileSync(path) }));
+const files = read(core).filter((f) => scripts || !f.name.startsWith('scripts/'));
 files.push({ name: 'LICENSE', data: readFileSync(join(root, 'LICENSE')) });
-files.sort((a, b) => (a.name < b.name ? -1 : 1));
 
 const problems = [];
-if (files.length > LIMITS.files) problems.push(`${files.length} files, limit ${LIMITS.files}`);
-for (const f of files) if (f.name.endsWith('.md') && f.data.length > LIMITS.textBytes) problems.push(`${f.name}: ${f.data.length} bytes, limit ${LIMITS.textBytes}`);
 if (files.some((f) => f.name.startsWith('extras/'))) problems.push('extras/ is inside the core folder');
+if (edition === 'core') {
+  if (files.length > LIMITS.files) problems.push(`${files.length} files, limit ${LIMITS.files}`);
+  for (const f of files) if (f.name.endsWith('.md') && f.data.length > LIMITS.textBytes) problems.push(`${f.name}: ${f.data.length} bytes, limit ${LIMITS.textBytes}`);
+}
 if (problems.length) fail(`Not packed.\n- ${problems.join('\n- ')}`);
+if (edition === 'full') files.push(...read(join(root, 'extras'), 'extras/'));
+files.sort((a, b) => (a.name < b.name ? -1 : 1));
 
 const table = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc32 = (data) => { let c = 0xffffffff; for (const byte of data) c = table[(c ^ byte) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -58,7 +65,7 @@ end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10); end.wri
 const zip = Buffer.concat([...local, directory, end]);
 
 const version = /^ {2}version: "([\d.]+)"$/m.exec(readFileSync(join(core, 'SKILL.md'), 'utf8'))[1];
-const file = join(out, `design-engine-core-${version}${scripts ? '' : '-no-scripts'}.zip`);
+const file = join(out, `design-engine-${edition}-${version}${scripts ? '' : '-no-scripts'}.zip`);
 mkdirSync(out, { recursive: true });
 writeFileSync(file, zip);
 console.log(file);
