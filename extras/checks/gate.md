@@ -1,6 +1,6 @@
 # Slop gate
 
-The full check. It runs `checks/quick-check.md` and adds the probe, reviewers and a score. Its order: scan, probe, look, review, score. The reviewers replace the four passes of the second look; the failure walk stays. No reviewer triggered: pass 1 stays too.
+The full check. It runs `checks/quick-check.md` and adds the probe, reviewers and a score. Its order: scan, probe, look, review, score. The reviewers replace the four passes of the second look and core's review level; the failure walk stays. No reviewer triggered: pass 1 stays too.
 
 Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and loop · 6. Record
 

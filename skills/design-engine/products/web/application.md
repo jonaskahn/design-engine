@@ -8,7 +8,7 @@ Collect only what is missing: screen or workflow · user role, task frequency ·
 
 Codebase present: inspect its navigation, components, tokens, interactions before proposing replacements.
 
-Top three tasks and posture: brief's Tasks and Posture lines (`direction/brief.md` → Line sources). Usually sovereign: compact density allowed (`UX-S11`; regular stays default), keyboard paths, frequent actions never behind a disclosure.
+Top three tasks and posture: brief's Tasks and Posture lines (`direction/brief.md` → Line sources). Usually sovereign: compact or regular density (`rules/comfort.md` → Levels), keyboard paths, frequent actions never behind a disclosure.
 
 ## Decisions
 

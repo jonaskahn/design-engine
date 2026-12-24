@@ -2,7 +2,7 @@
 
 Judges what the user will get, before they see it. Did it slide back to defaults? Does it still work for its user? A passing plan can still slide back: a component from another session, a library default nobody overrode, a reveal added "for polish".
 
-Contents: Runs · 1. Scan (No Node, Native code) · 2. Look · 3. Second look (Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
+Contents: Runs · 1. Scan (No Node, Native code) · 2. Look · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
 
 **Runs:**
 - first screen of a new direction: after the build, before it is shown;
@@ -62,6 +62,17 @@ Tests run on images, not code; findings cite them by number. Email: skip test 9;
 
 A builder rationalizes its own choices. Forget why you built it and review the screen here, in this chat.
 
+### Review level
+
+How many of the four passes run. Picked from the context and said in one line with its reason (`intake/request.md` → Levels); unclear is complete.
+
+| level | starts for | passes |
+|---|---|---|
+| short | a small fix, a restyle, a copy change; the flow stays | the walk-through, plus each pass that covers what changed |
+| complete | a form, a flow, navigation, a new screen or look, money or personal data, `review` | all four |
+
+Light, medium and heavy, with separate reviewers, are the full edition's own scale. Asked for medium or heavy in core: say in one line that it needs the full edition, then run complete.
+
 ### Four passes
 
 One at a time, in this order. Before each: one short line ("Pass 2 of 4: UX"), then open the captures again, or the code when nothing rendered. Write a pass's findings before the next one starts; change nothing on the screen until all have run. Then merge: one element found twice is one finding, at the higher severity.
@@ -71,7 +82,7 @@ One at a time, in this order. Before each: one short line ("Pass 2 of 4: UX"), t
 3. **Anti-slop:** `rules/anti-slop.md` and `checks/app-tells.md` (email: `platforms/email/look.md` → Tells) with tests 1–8 above. Hierarchy, rhythm, type and color: name the weakest, and why.
 4. **Platform rules:** `platforms/duties/all.md` and the target's own duties file, row by row: kept, broken, or not checked.
 
-A small fix or restyle: pass 1, plus the passes that cover what changed. A new screen, a new look and `review`: all four. The report names a pass that did not run.
+The report gives the level and names a pass that did not run.
 
 ### Failure walk
 
@@ -140,7 +151,7 @@ The check never blocks silently and never passes silently.
 What was checked, with which tool; what failed and was fixed; what stays open; what nobody checked, and why. One line first:
 
 ```text
-Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · five-second: "<answer>" · looked at: 1280, 360, dark · passes: 4 of 4, 2 found, 2 fixed · P0 0 · P1 0
+Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · five-second: "<answer>" · looked at: 1280, 360, dark · review: complete, 4 of 4 passes, 2 found, 2 fixed · P0 0 · P1 0
 ```
 
 **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen. One browser is not Gmail, Apple Mail or Outlook: client renders of an email go in the same list.

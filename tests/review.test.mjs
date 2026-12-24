@@ -139,7 +139,7 @@ test('without subagents the main chat runs every page reviewer, each from its ow
   for (const b of briefs) assert.ok(page.includes(`extras/checks/review/prompts/${b}`), `${b} belongs to no reviewer`);
   assert.equal(briefs.length, reviewers.length);
   assert.match(fallbacks, /\*\*Cross-check:\*\*/);
-  assert.match(fallbacks, /a `review` runs at medium\. Light or heavy only when the user names it/);
+  assert.match(fallbacks, /\*\*Level:\*\* as with subagents/);
 });
 
 test('heavy stays heavy without subagents; only a missing web lowers it', () => {
@@ -165,4 +165,35 @@ test('core reviews in four passes from files core has', () => {
   const four = text.slice(text.indexOf('### Four passes'), text.indexOf('### Failure walk'));
   assert.deepEqual([...four.matchAll(/^(\d)\. \*\*/gm)].map((m) => m[1]), ['1', '2', '3', '4']);
   for (const f of ['rules/usability.md', 'rules/anti-slop.md', 'checks/app-tells.md', 'platforms/duties/all.md']) assert.ok(four.includes(f) && existsSync(join(core, f)), f);
+});
+
+test('levels come from the context: picked when clear, asked when unsure, never forced', () => {
+  const read = (f) => readFileSync(join(core, f), 'utf8');
+  const request = read('intake/request.md');
+  const rule = request.slice(request.indexOf('## Levels'), request.indexOf('## Redesign'));
+  const homes = ['direction/range.md', 'rules/comfort.md', 'elements/icons.md', 'elements/motion.md', 'checks/quick-check.md'];
+  for (const home of homes) {
+    assert.ok(rule.includes(`\`${home}\``), `${home}: not named in the rule`);
+    assert.match(read(home), /`intake\/request\.md` → Levels/, `${home}: does not point to the rule`);
+  }
+  for (const word of ['Named or locked', 'Confident', 'Unsure']) assert.ok(rule.includes(`**${word}:**`), word);
+  assert.match(rule, /Heavy always waits for a yes/);
+  // what is not a choice stays named here
+  for (const fixed of ['floors', 'Hard, Soft and stack tiers', 'precedence', 'P0 to P3']) assert.ok(rule.includes(fixed), fixed);
+  const forced = /never moves a product outside its range|Operating and reading stay 1\.|never widen it|Bold only when the user names it/;
+  for (const home of homes) assert.doesNotMatch(read(home), forced, `${home}: a level is forced again`);
+});
+
+test('the review level adapts too, and heavy waits for a yes', () => {
+  const context = readFileSync(join(prompts, '../context.md'), 'utf8');
+  assert.match(context, /\*\*Unclear:\*\* medium, without a question/);
+  assert.match(context, /start only on a yes\. No answer or unattended: medium/);
+});
+
+test('core has its own review level and sends medium and heavy to the full edition', () => {
+  const text = readFileSync(join(core, 'checks/quick-check.md'), 'utf8');
+  const level = text.slice(text.indexOf('### Review level'), text.indexOf('### Four passes'));
+  assert.match(level, /^\| short \| /m);
+  assert.match(level, /^\| complete \| .*all four \|$/m);
+  assert.match(level, /needs the full edition/);
 });

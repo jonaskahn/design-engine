@@ -69,7 +69,7 @@ Tag every decision: `[user]`, `[delegated]` (the user said "you choose"; `intake
 Open intent carries a provisional tag, never a decision, until the user answers.
 
 - `[detected: <basis>]`: read from signals, shown while the question is open (`intake/request.md` → Market signals).
-- `[suggested]`: applied without the user's answer. In a chat, only after it came back once as a statement they could stop; without that, only in an unattended run. Build Notes list it as open with the alternatives.
+- `[suggested]`: applied without the user's answer. In a chat, only after it came back once as a statement they could stop; without that, only in an unattended run. A level is stated as it is applied (`intake/request.md` → Levels). Build Notes list it as open with the alternatives.
 - `[assumed]`: review only (`modes/review.md`).
 - `[pending icon level]`: `elements/icons.md` → Plan.
 

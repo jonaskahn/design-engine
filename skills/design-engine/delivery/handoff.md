@@ -67,6 +67,7 @@ Only practical consequences useful outside the prompt; files that add a note giv
 - reference status; bundles shown, pick or mix; palette source, research URLs, contrast fixes; font licensing;
 - the check: open findings (unevidenced and ◐ apart), false positives, `[assumed]` lines, what couldn't be checked here;
 - think-aloud advice for work that ships to real people (`rules/build.md`);
+- levels picked in this run, each with its reason and origin (`intake/request.md` → Levels);
 - ledger exceptions added this run; Hard tells in a locked design, fix offered (`rules/anti-slop.md` → Where the result goes);
 - profile defaults overridden, their cost; framework limits (imitation instead of native), transitions included;
 - motion risks: custom transitions replacing native ones, platform bugs to test on a device, signature moment;

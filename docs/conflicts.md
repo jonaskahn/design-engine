@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 and C50 in 4.0.1. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -22,7 +22,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C16 | user store "not a level" vs outranking files | memory and saved taste set **Recommended** only; a newer data file (trends, market, reference, fact) replaces the built-in one of its kind | `rules/base.md` → Precedence |
 | C17 | `[suggested]` meaning, and silent defaults in a chat | applied without the user's answer: in a chat only after the skipped line came back once as a statement; silently only when unattended. "You choose" is `[delegated]` | `rules/base.md` → Origin tags |
 | C18 | streaming granularity | whole words or lines | `elements/motion.md` |
-| C19 | Bold motion ceiling | one home | `elements/motion.md` |
+| C19 | Bold motion ceiling (a usual level since C51) | one home | `elements/motion.md` |
 | C20 | motion numbers outside the MOTION table | web durations live in the scanner tables (`MOTION.web`) | `elements/motion.md` |
 | C21 | platform icon leak: Hard or ◐ | Hard (idiom leakage) | `rules/anti-slop.md` → Hard tells |
 | C22 | Notion reference: emoji in UI | a reference never lifts a Hard tell; entry names the compliant equivalent | `extras/references/index.md` → Choose |
@@ -52,7 +52,9 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C46 | a reshape's pilot over a confirmed DESIGN.md | the confirmed file stays; brief and bundle wait in `previews/direction.md` | `modes/reshape.md` → Pilot and library |
 | C47 | every run wrote a DESIGN.md, a library and a prompt, or only what was asked | only the chosen outputs; unclear: asked before the work, clear: offered once at the end; the HTML mockup is optional and last | `intake/output.md` |
 | C48 | core and extras: who owns a rule both need | core owns it, extras cite it; core names `extras/` in one line of `SKILL.md` only | `extras/index.md` |
-| C49 | no subagents: fewer checks, or the same ones | the same reviewers and cross-check as passes in the main chat; `review` runs at medium unless the user names a level; heavy runs there too, and only a missing web makes it medium | `extras/checks/review/fallbacks.md` |
+| C49 | no subagents: fewer checks, or the same ones | the same reviewers and cross-check as passes in the main chat; the level is picked the same way as with subagents; heavy runs there too, and only a missing web makes it medium | `extras/checks/review/fallbacks.md` |
 | C50 | a subagent that fails: no subagents, or a retry | started once more; fails again: the user picks this chat, another try, or skip; unattended: this chat | `extras/checks/review/page.md` → Failed subagent |
+| C51 | levels of range, density, icons, motion and review: fixed by a table, or by context | the tables are starting points; confident: picked and said; unsure: one question; heavy review waits for a yes; replaces the limits in C19 and C43; tiers, severity, precedence and evidence stay fixed | `intake/request.md` → Levels |
+| C52 | core said it has no review levels | short and complete, by context; light, medium and heavy stay in extras | `checks/quick-check.md` → Review level |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

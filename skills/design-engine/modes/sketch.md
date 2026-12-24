@@ -40,4 +40,4 @@ A new design or reshape is shown as a real screen before anything is documented 
 
 ## Design-only
 
-No build: the run stops after the handoff. Skipped pilot, docs chosen: DESIGN.md has status `confirmed <date>`, since the pick was the confirmation; it goes to disk only when the user asked for the file. The icon level stays open (`elements/icons.md` → Plan).
+No build: the run stops after the handoff. Skipped pilot, docs chosen: DESIGN.md has status `confirmed <date>`, since the pick was the confirmation; it goes to disk only when the user asked for the file. An unsure icon level stays open (`elements/icons.md` → Plan).

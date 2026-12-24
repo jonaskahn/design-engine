@@ -30,7 +30,7 @@ Primary action style, asked only directly: `extras/direction/option-lists-gated.
 
 ## Motion
 
-Never asked by default (`elements/motion.md` → Read the screen). Brand, lock or the user's words point elsewhere: `extras/direction/option-lists-gated.md` → Motion.
+Asked only when two levels fit (`intake/request.md` → Levels; `elements/motion.md` → Read the screen). Brand, lock or the user's words point elsewhere: `extras/direction/option-lists-gated.md` → Motion.
 
 ## Device priority
 

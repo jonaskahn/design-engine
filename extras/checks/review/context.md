@@ -67,12 +67,14 @@ Who judges at each level: `extras/checks/review/page.md` → When. What it chang
 | medium | every pass cites evidence; P2 and P3 cap rises to 8 per page reviewer |
 | heavy | medium, the risk rules on every screen, and web research before judging (`extras/intake/research.md` → Heavy research) |
 
-**Pick:**
-1. `review` mode: the request names it, else Suggest one, below. For this run only.
-2. Any other mode: the builder picks from the stakes, first match. A risk screen: medium (the brief's Job alone does not count here). A restyle or copy change with no flow change: light. An application surface, a screen that takes input, a `tune` that changes a flow, form or navigation: medium. Content, marketing and personal pages: light. Heavy only when the user names it.
-3. A level the user names wins for that run, either way, also in the main chat. The packet header and Build Notes record it with its reason.
-4. Never stored. No setting holds a level; a `settings.review` left in an old DESIGN.md is ignored.
-5. No level hides a broken Floor or Hard rule.
+**Pick.** The rule is `intake/request.md` → Levels, in every mode, with subagents or in the main chat. For this run only.
+
+1. **Named by the user:** wins, either way.
+2. **Else the context.** `review`: Suggest one, below. Other modes start here: a small fix, a restyle or a copy change with the flow unchanged is light; a form, a flow, navigation, a new screen or a risk screen is medium. A new page people only read may be light. The brief's Job alone does not make a screen risky here.
+3. **Unclear:** medium, without a question.
+4. **Heavy:** suggest it when the stakes call for it, and start only on a yes. No answer or unattended: medium.
+5. Say the level and its reason in one line; the packet header and Build Notes record both. Never stored. No setting holds a level; a `settings.review` left in an old DESIGN.md is ignored.
+6. No level hides a broken Floor or Hard rule.
 
 **Risk.** A screen is `risk: <what>` when it holds money (pay, transfer, price, refund); health; personal or legal data; destructive or irreversible actions; sign-up, onboarding, first run; or the brief's Job. Risk never changes a level the user named. These rules hold on a risk screen at every level, and on every screen at heavy:
 
@@ -82,7 +84,7 @@ Who judges at each level: `extras/checks/review/page.md` → When. What it chang
 
 ### Suggest one
 
-For `review`, from the app's size and complexity, once detection has run. Count screens in scope from routes, root views or the pages given. The higher of the two columns wins. The counts are this skill's judgment, not a standard.
+For `review`, from the app's size and complexity, once detection has run. Count screens in scope from routes, root views or the pages given. The higher of the two columns is the starting point; what else you know of the app may move it. The counts are this skill's judgment, not a standard.
 
 | suggests | screens in scope | complexity |
 |---|---|---|
@@ -91,9 +93,8 @@ For `review`, from the app's size and complexity, once detection has run. Count 
 | heavy | over 15 | one of: money, health, permanent deletion. Or two of: several platforms, three or more kinds of user, long multi-step tasks, dense or live data, works offline |
 
 - **Level named:** use it. The app points higher: say so in one line of the report.
-- **None named, no subagents:** medium, without a question. Heavy suggested: offered in the report (`extras/checks/review/fallbacks.md` → Report).
-- **None named, medium suggested:** start.
-- **None named, light or heavy suggested:** ask once before the gate, with the reason and the rough cost. "28 screens, three kinds of user, payments. Heavy on the 8 main screens (**Recommended**, about 325k tokens) or medium (about 260k)?" No answer or unattended: medium.
+- **Light or medium suggested:** start, and say why in one line.
+- **Heavy suggested:** ask once before the gate, with the reason and the rough cost. "28 screens, three kinds of user, payments. Heavy on the 8 main screens (**Recommended**, about 325k tokens) or medium (about 260k)?" No answer or unattended: medium.
 - **Cost** in tokens of instructions, light · medium · heavy: first screen about 50k · 65k · 70k; each extra screen about 10k · 28k · 30k. Heavy adds 30–60k of web research once per run. Captures come on top. Without subagents all of it lands in this chat.
 
 Which screens the reviewers take in a large app: `modes/review.md` → 2. Scope.

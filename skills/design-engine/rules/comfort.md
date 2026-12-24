@@ -6,26 +6,27 @@ How a screen feels after an hour: space, text size and leading, contrast without
 
 One scale for the whole skill: **compact**, **regular**, **comfortable**.
 
-| level | for | web |
-|---|---|---|
-| compact | sovereign tools used for hours, pointer and keyboard | opt-in |
-| regular | most products | **default** |
-| comfortable | occasional, first-time, touch-first, reading-heavy, accessibility-first | opt-in |
+| level | fits |
+|---|---|
+| compact | tools used for hours, many rows, pointer and keyboard |
+| regular | most products; where web starts |
+| comfortable | occasional, first-time, touch-first, reading-heavy, accessibility-first |
 
-- **Range comes from outside.** Posture line (`UX-S11`) and Market line set which levels the product may use. Default: `regular` when inside that range, else the nearest level that is.
+- **The context picks it** (`intake/request.md` → Levels): the Posture and Use lines (`UX-S11`), the data on screen, the device, the audience, the market.
 
-  | posture | levels |
+  | posture | usually fits |
   |---|---|
   | sovereign | compact · regular |
   | transient | regular |
   | occasional | regular · comfortable |
 
-  A novice audience drops compact. Accessibility-first products add comfortable to any posture. The Market line can narrow the range, never widen it.
-- Compact and comfortable are opt-in on web: a bundle may carry one, the user may ask, or a taste they stated before may make one **Recommended**. It never moves a product outside its range.
+  A novice audience leans away from compact; accessibility-first leans to comfortable. A Market line, or a taste the user stated before, shifts the suggestion. A level outside the row is fine with a reason from the context: a clinic's daily list read by older staff may be comfortable.
+- **Not `regular`?** Tell the scanner, or it measures the wrong numbers: `settings.density` in DESIGN.md, or `--density <level>` when there is no DESIGN.md.
+- One screen may differ from the project, with its reason: scan it with its own `--density`.
 - Native targets follow the platform's density metrics (`platforms/<platform>/look.md` → Control metrics); this file never overrides them. An HTML preview of a native screen is checked against those metrics, not these web numbers.
 - Recorded as `settings.density` in DESIGN.md; the scanner reads it; no value means `regular`. Change it with `tune · density` (`modes/tune.md` → Scope).
 - Intake words: "very spacious", "light but sufficient" → comfortable; "complete but clean" → regular; "compact", "information-dense" → compact.
-- Density is a choice, not a trend. A trend report of compact tools never makes a product denser by itself.
+- Density follows the task, not a trend. A trend report of compact tools never makes a product denser by itself.
 
 ## Principles
 

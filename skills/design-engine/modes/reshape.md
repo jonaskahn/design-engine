@@ -18,7 +18,7 @@ No source and fidelity matters: ask for one. None: offer preserve options, one *
 Carry explicit answers forward; ask only what is missing:
 
 - **Preserve** (multi-select): brand colors · logo and brand elements · page structure and navigation · copy · workflows · icons · the native or own look (native target) · nothing. Recommend what still works, with the reason. "Nothing" releases visual locks only, never floors or functions.
-- **Icons**: keep (locks placements, infers the level) · upgrade (the posture's Recommended level, `elements/icons.md` → Density) · none (`icons: none`; required icons stay, `elements/icons.md` → Plan). An unrecorded Lucide import: offer "keep Lucide (record it)" or "switch to <bundle set>", never drop it silently.
+- **Icons**: keep (locks placements, infers the level) · upgrade (the level the context points to, `elements/icons.md` → Density) · none (`icons: none`; required icons stay, `elements/icons.md` → Plan). An unrecorded Lucide import: offer "keep Lucide (record it)" or "switch to <bundle set>", never drop it silently.
 - **Depth**: light refine · clear redesign · strong reset · near-complete rebuild. **Recommended:** the depth that fixes the stated reason.
 - **Primary improvement**: from the request, else one line of concrete alternatives from inspection. Question full (`intake/request.md` → Turns): it rides the direction pick.
 

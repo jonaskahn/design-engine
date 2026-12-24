@@ -13,7 +13,7 @@ Critique, audit or score an existing interface. No build, no direction pick. Wri
 
 ## 2. Scope
 
-The scan covers every file. One careful look at the screens that matter: the screens of the top three tasks, plus one of each other screen type (list, detail, form, settings, empty or error). The report lists the rest as `not reviewed`.
+The scan covers every file. The look and the four passes (`checks/quick-check.md` → 3. Second look) cover the screens that matter: the screens of the top three tasks, plus one of each other screen type (list, detail, form, settings, empty or error). The report lists the rest as `not reviewed`.
 
 Over about eight screens to look at: ask once before you start, with the list and a **Recommended** cut. No answer or unattended: the top three tasks.
 
@@ -23,7 +23,7 @@ Over about eight screens to look at: ask once before you start, with the list an
 
 ## 4. Report
 
-1. The check's report line, and what this review did not do.
+1. The check's report line, its review level with the reason, and what this review did not do.
 2. Who it was judged for: one line with user and use, and what is assumed.
 3. Findings, P0 to P3. Each: rule ID, element, evidence (file:line or capture region), smallest fix; for a platform rule looked up in this run, its link and date, or *unverified*. Base-layer findings (reset, global rule or inline `style` beating a component) lead among equals and name the winning rule: one fix there clears many symptoms.
 4. Assumed context: every `[assumed]` line, the look reading included, so the user can correct it. A finding that rests only on one is at most P2.

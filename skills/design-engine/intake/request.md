@@ -2,7 +2,7 @@
 
 Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
 
-Contents: Detect · Market signals · State · Lock · Inventory · Intent or craft · Options · Redesign · Turns · Skipped or "you choose" · Voice
+Contents: Detect · Market signals · State · Lock · Inventory · Intent or craft · Options · Levels · Redesign · Turns · Skipped or "you choose" · Voice
 
 ## Detect
 
@@ -65,7 +65,7 @@ Mark items ✓ documented, *code only* or *missing*. Nothing found: one line, "N
 ## Intent or craft
 
 - **Intent:** what the user wants: screens, features, content, audience, top tasks and their frequency, which part changes and how far, direction among real alternatives, palette, look, any departure from a platform convention. Never assumed. Take it from the request, an attachment, the codebase or the library, tagged with its source; else offer options before building.
-- **Craft:** how to do it well: spacing, focus rings, state coverage, feedback and undo, form mechanics, motion levels, platform conventions, the accessibility floor. Apply it, tag `[default]` (never intent, `rules/base.md → Origin tags`), don't ask.
+- **Craft:** how to do it well: spacing, focus rings, state coverage, feedback and undo, form mechanics, transitions, platform conventions, the accessibility floor. Apply it, tag `[default]` (never intent, `rules/base.md → Origin tags`), don't ask.
 
 ## Options
 
@@ -77,6 +77,18 @@ Every option set (intent, scope, references, layouts, palettes, pilot directions
 - Asked outright for a recommendation: one coherent combination and its tradeoff, one line.
 
 Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) payment methods and tax details · (3) both plus a usage meter (adds: usage meter). **Recommended: 1**: the app has no payment flow yet.
+
+## Levels
+
+Five choices come in levels: creative range (`direction/range.md`), density (`rules/comfort.md`), icons (`elements/icons.md`), motion (`elements/motion.md`) and review (`checks/quick-check.md` → Review level). No table forces one: the tables there are starting points, the context decides. Read the request, who uses it, how often and for how long, the device, the content, the market and what the project already does.
+
+- **Named or locked:** use it. State its cost once, when it has one.
+- **Confident:** the signals point to one level and none points elsewhere. Pick it, don't ask, and say it in one line with the reason: `Density: compact — [suggested] a work tool used all day; say regular to change`. A level outside its table's usual row says why.
+- **Unsure:** two levels fit. Suggest one as **Recommended**, with its reason and what the other would change. All unsure levels share one question, which counts as one decision (Turns, below) and rides a question you ask anyway. None left to ride on: ask only when the user would notice the difference, else take the **Recommended** one and say so. Unattended: the **Recommended** one, `[suggested]`, listed as open.
+- **Review:** unsure is medium in the full edition, complete in core, without a question. Heavy always waits for a yes, unless the user named it.
+- Name only the levels this task sets. The user can change each one at any time. A level already confirmed stays; when the context has changed, suggest another, never switch in silence.
+
+**Never a level to choose:** floors, Hard, Soft and stack tiers, precedence (`rules/base.md`), the severity of a finding (P0 to P3), and how much was proven on a real screen. Being confident lowers none of them. Reduced motion, text scaling, contrast and target size hold at every level.
 
 ## Redesign
 
@@ -91,7 +103,7 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 ## Turns
 
 - Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
-- **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`intake/look.md`), the output when unclear (`intake/output.md` → When to ask), the web archetype shortlist (structure open).
+- **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`intake/look.md`), unsure levels, the output when unclear (`intake/output.md` → When to ask), the web archetype shortlist (structure open).
 - Every decision line counts toward the four, the Market line included. The Market line (`intake/market.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`, or one still `detected` or `suggested`. Over four: scope first, then the most consequential; the rest is overflow.
 - **Overflow** intent rides extra lines in the direction pick (mirror: the report question). No pick (tune), or previews need the answer: one short second turn, overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".

@@ -11,7 +11,7 @@ Change, fix, restyle or add one component, section or screen inside something th
 - A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
 - The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/request.md` → Options).
 - **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence.
-- Inherit the icon level and component slots. Only placements outside the level go into the scope question.
+- Inherit the icon level and component slots. Only placements outside the level go into the scope question. Other levels a part sets: `intake/request.md` → Levels.
 
 Scoped tunes:
 

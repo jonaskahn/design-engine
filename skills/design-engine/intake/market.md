@@ -31,7 +31,7 @@ Market   <locale(s) · script and direction · density range · color meanings �
 
 Example: `Market   ja-JP · Japanese, LTR, no vertical text · regular to compact · red up / green down for prices · LINE login, konbini and PayPay · APPI, reasonable accommodation — [user] · checked: 2026-12-12`
 
-It feeds: bundle density range (intersected with posture) · type and line height for the script · color meanings no bundle may break · copy formats (dates, numbers, currency, names, addresses) · culture-bound icon checks · a legal accessibility floor above WCAG 2.2 AA, never lowered · the alignment reviewer's market check. Stored as `settings.market`.
+It feeds: the density to suggest, beside posture · type and line height for the script · color meanings no bundle may break · copy formats (dates, numbers, currency, names, addresses) · culture-bound icon checks · a legal accessibility floor above WCAG 2.2 AA, never lowered · the alignment reviewer's market check. Stored as `settings.market`.
 
 ## Precedence
 

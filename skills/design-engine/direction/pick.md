@@ -18,7 +18,7 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 | reference | its lesson: a reference and what it teaches, the platform system, or custom | Reference, below |
 | palette | one complete role set, source named | `direction/palette.md` → Build |
 | type | faces by role, the voice's visible consequence (x-height, contrast, weight range) | Type, below |
-| shape and density | radius scale, spacing rhythm, card usage, density level | density within the posture's range |
+| shape and density | radius scale, spacing rhythm, card usage, density level | the density the context points to |
 | composition character | visible hierarchy and emphasis, never an unexplained adjective | the subject and the content |
 | icon set (web only) | set, style, why it fits the type and shape | `elements/icons.md` → Set. Native: the platform set, locked |
 | signature idea | a subject move visible in the first viewport; Bold adds a motion counterpart | the reading |
@@ -38,7 +38,7 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 - **Icon placement:** each set previews at the Recommended or locked level, marked "icon preview"; the pilot confirms the level.
 - **Market:** script, direction, color meanings and formats.
 
-**Posture bounds density** (`rules/comfort.md` → Levels); the Market line can narrow it. Web default `regular`.
+**Levels** (range, density, icons, motion): confident ones are stated here with their reason; unsure ones share one line of this turn (`intake/request.md` → Levels). A density bundles vary on stays one the context supports (`rules/comfort.md` → Levels).
 
 ## Pre-check
 

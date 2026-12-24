@@ -2,17 +2,19 @@
 
 ## Range
 
-Derived, never a question of its own, and never silent. State it at Ground and again in the pick, with the reason: `Range: Bold — [suggested] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
+From the context, never silent; picked or asked as `intake/request.md` → Levels says. State it at Ground and again in the pick, with the reason: `Range: Bold — [suggested] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
 
 | | Safe | Distinct | Bold |
 |---|---|---|---|
 | directions | 3; one may be close to the category | 3; none close | 3 distinct + a labelled outlier |
 | signatures | 1 | 1 | 2: one visual, one motion |
-| motion ceiling | by context | by context | one signature moment (`elements/motion.md` → Read the screen) |
+| motion | by context | by context | usually one signature moment (`elements/motion.md` → Read the screen) |
 
 The skeleton stays conventional at every range. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
 
 ## Start from the surface
+
+A starting point, not a limit. A brief that clearly asks for more or less character moves it, with the reason in the Range line.
 
 | kind | starting range | where character goes |
 |---|---|---|
@@ -24,12 +26,15 @@ The skeleton stays conventional at every range. Bold raises the stack threshold 
 | native mobile | Safe | accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | email | Safe | header art, email-safe type |
-| regulated: banking, health, government, legal | Safe; Bold only when the user names it | clarity and evidence of trust; no outlier unless asked |
+| regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |
 
-- One step down for sovereign use, one up for occasional use.
-- One step down when the market note documents restraint as a trust signal for this audience.
-- A taste the user stated before may shift it one more step, never to Bold on its own. Say so in the Range line.
-- Clamp to the scale. Name the reason, tag the source. An explicit choice wins over modifiers. Regulated: Safe stays **Recommended**; a named Bold applies with its cost stated once (trust, clarity, review effort).
+What usually moves it:
+
+- down for a tool used all day, up for something met once or twice;
+- down when the market note documents restraint as a trust signal for this audience;
+- a little toward a taste the user stated before. Taste alone is no reason for Bold.
+
+Name the reason, tag the source. An explicit choice wins. Regulated: more than Safe is offered with its cost (trust, clarity, review effort), never picked alone; a named Bold applies.
 
 **Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`delivery/design-md.md`).
 

@@ -102,14 +102,14 @@ Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest hon
 
 ## Density
 
-| level | cumulative placements | recommended for |
+| level | cumulative placements | usually fits |
 |---|---|---|
 | none | platform-required, status with text | reading, editorial, email |
 | essential | + convention (item 1) | marketing, occasional use, forms |
 | balanced | + recognition at speed (2) and scanning aid (4) | apps, dashboards, desktop tools, mobile utilities |
 | rich | + icon-only where space requires (5) and leading menu glyphs | sovereign editors, pro tools |
 
-One project level, from surface and posture, stored as `settings.icons`. A locked placement survives level changes unless explicitly reopened.
+A starting point: the context decides, picked or asked as `intake/request.md` → Levels says. One level for the project, stored as `settings.icons`; a screen that works differently (an editor inside a marketing site) may take its own, with its reason in the plan. A locked placement survives level changes unless explicitly reopened.
 
 ## Plan
 
@@ -133,7 +133,7 @@ Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px 
 - **Direction pick:** render the set at the Recommended level, marked "icon preview". No approval implied.
 - **Pilot:** confirming the table confirms level and exceptions. Record `settings.icons`, exceptions in the iconography foundation, slots in component files.
 - **Continue and tune:** inherit level and slots, no question. Derive slots for new components. Ask only about out-of-level placements, inside the scope question.
-- **Unattended:** with a confirmed level, build normally. Without one, use Recommended placements, flag `[pending icon level]` in Build Notes and deliver the question. Never mark the level confirmed.
+- **Unattended:** with a confirmed level, build normally. Without one: a confident level is `[suggested]` with its reason; an unsure one uses the Recommended placements, flagged `[pending icon level]` in Build Notes, with the question delivered. Neither is marked confirmed.
 
 ## Checks
 

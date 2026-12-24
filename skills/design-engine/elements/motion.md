@@ -20,13 +20,13 @@ A locked design's motion (durations and easings in code) outranks this file. Num
 
 ## Read the screen
 
-State each screen's **motion profile**; don't ask.
+State each screen's **motion profile** with its level. The level is a starting point: `intake/request.md` → Levels says when to pick another and when to ask.
 
 - **Task mode:** operating (tables, tools, forms, settings) · reading (articles, docs, chat history) · browsing (feeds, galleries, catalogs) · immersive (media, games, canvas) · moment (onboarding, first run, success, empty state).
 - **Repetition:** a few times, or hundreds a day. Each repeat costs the duration again, so repetition shrinks motion.
 - **Surface and input:** phone touch · tablet · desktop pointer and keyboard · large display. Pointer users expect faster responses. Large surfaces need shorter travel.
 
-| task mode | level | what may move | character | never |
+| task mode | starting level | what may move | character | usually left out |
 |---|---|---|---|---|
 | operating | 1 — feedback | press, toggle, selection, row insert/remove, panel open | standard, no overshoot, fast tokens | staggered rows, hover lifts, overshoot, motion on live-data ticks |
 | reading | 1 — feedback | navigation in and out; nothing inside text | standard, default tokens | animated text, parallax, scroll-linked effects on prose |
@@ -35,10 +35,12 @@ State each screen's **motion profile**; don't ask.
 | moment | 3 — expressive | the one thing the moment is about | expressive allowed, once | confetti or loops blocking next action; replay on every visit |
 
 - Page types: marketing page = browsing, its hero or conversion confirmation = moment; dashboard or settings = operating; docs and articles = reading.
-- **Bold ceiling.** Bold lifts browsing to 3 for the signature moment only. Moments stay 3. Operating and reading stay 1. This line is the one home of the ceiling.
+- **What moves the level.** Down: used all day, dense or live data, fast keyboard work, long reading. Up: seen once, a brand that lives on motion, a result worth a moment. Every repeat costs its time again, so an operating or reading screen above 1 needs a reason the user would agree with, said in the profile line.
+- **Bold** usually lifts browsing to 3 for the signature moment, and leaves operating and reading at 1. This line is the one home of what Bold does to motion.
 - Levels set how much may move, not who authors it. Level 3 still uses rungs 1 and 2. Rung-3 choreography stays one moment per product.
 - Level 0 when the user or brand asks, or for kiosk and accessibility-first products.
-- Brand character moves a screen one level at most. A dense screen in a playful brand stays at 1.
+- Brand character usually moves a screen by one level. A dense screen in a playful brand usually stays at 1.
+- Whatever the level: Eye comfort's safety lines hold (flashes, scroll, text being read, pause and stop, reduced motion).
 
 ## Pick by relationship
 

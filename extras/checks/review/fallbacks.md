@@ -9,7 +9,7 @@ Contents: When the main chat reviews · Passes · Rules for each pass · Researc
 The same reviews run in this chat, one after another. Fewer agents never means fewer checks.
 
 - **Cannot create** or **not permitted** count the same. A host that allows subagents only when the user asks: offer them once, in one line, without waiting. Until a yes, review here. Never start them silently.
-- **Level:** a `review` runs at medium. Light or heavy only when the user names it. Builds keep their own pick (`extras/checks/review/context.md` → Level): a small fix that is light stays light.
+- **Level:** as with subagents (`extras/checks/review/context.md` → Level): from the context, medium when unclear, heavy only on the user's word.
 - **Who runs:** the same tables (`extras/checks/review/page.md` → When). Leave out only what the level or moment leaves out there.
 
 ## Passes
@@ -47,7 +47,6 @@ In this order, only those the level calls for. The least informed eye goes first
 
 - First line: "Reviewed in this chat, in separate passes, without separate reviewers."
 - Score fields carry `inline` beside their mark (`extras/checks/gate.md` → 5. Score and loop).
-- Medium by default, and the app points to heavy (`extras/checks/review/context.md` → Suggest one): one line at the end says why, and that a heavy review runs here too on request.
 - A pass by the builder is weaker than a fresh reviewer: Build Notes say so once, and never call it independent.
 
 ## Nothing rendered
