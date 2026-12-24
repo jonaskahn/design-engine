@@ -20,7 +20,7 @@
 //              [data-region]) at each width, for `slop-scan.mjs --baseline` (quality/verify.md → Layout drift).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
 // Needs Playwright with a browser (found by browser.mjs). Without one it says so and exits 3. The scanner itself needs nothing.
-import { launch } from './browser.mjs';
+import { launch, notFilledIn } from './browser.mjs';
 import { writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -47,6 +47,8 @@ const { browser, reason } = await launch();
 if (!browser) { console.error(`Not checked on screen: ${reason}. Nothing was measured.`); process.exit(3); }
 const page = await browser.newPage({ viewport: { width: width0, height: 800 } });
 await page.goto(url);
+const holes = await notFilledIn(page);
+if (holes) { console.error(`Not checked on screen: ${holes}. Nothing was measured.`); await browser.close(); process.exit(3); }
 const items = await page.evaluate(() => {
   const px = (v) => parseFloat(v) || 0;
   const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };

@@ -41,7 +41,8 @@ with **Not checked on screen**, the reason, and every check that did not run. It
 given with `--records` are labelled the same way: the probe did not render them. No native runners by default:
 a native screen is checked through its HTML preview, or through records the user's own runner writes.
 
-`measure.mjs` does the same: no browser, exit 3.
+A page that still shows `{{placeholders}}` is a template: it is not judged, same line, same exit. Code samples don't
+count. `measure.mjs` does the same for both.
 
 Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 not checked on screen.
 

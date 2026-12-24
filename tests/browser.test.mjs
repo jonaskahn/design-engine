@@ -47,3 +47,29 @@ test('no Playwright anywhere: both scripts say so and exit 3', (t) => {
     assert.match(r.stdout + r.stderr, /Playwright is not installed in the skill, the project or the global packages/);
   }
 });
+
+// a page object that answers evaluate() with what each step expects
+const page = (holes) => `const page = { goto: async () => {}, click: async () => {}, waitForTimeout: async () => {}, close: async () => {},
+  evaluate: async (fn) => fn.name === 'placeholdersInPage' ? ${holes} : [] };
+  return { newPage: async () => page, newContext: async () => ({ newPage: async () => page, close: async () => {} }), close: async () => {} };`;
+
+test('an unfilled template is never judged: no findings, exit 3', (t) => {
+  const { run } = setup(t, 'project', page(`['{{title}}']`));
+  const probe = run('probe/run.mjs', 'x.json', '--out', 'out', '--json');
+  assert.equal(probe.status, 3, probe.stderr);
+  const summary = JSON.parse(probe.stdout);
+  assert.equal(summary.checkedOnScreen, false);
+  assert.deepEqual(summary.findings, []);
+  assert.match(summary.reason, /template that was not filled in \(\{\{title\}\}\)/);
+  const measure = run('measure.mjs', 'page.html');
+  assert.equal(measure.status, 3, measure.stderr);
+  assert.match(measure.stderr, /template that was not filled in/);
+});
+
+test('placeholders count in text and attributes, not in code samples', async () => {
+  const { placeholdersInPage } = await import('../skills/design-engine/scripts/browser.mjs');
+  const el = (text, { inCode = false, ...attrs } = {}) => ({ closest: () => (inCode ? {} : null), childNodes: [{ nodeType: 3, nodeValue: text }], getAttribute: (a) => attrs[a] ?? null });
+  const holes = (...els) => { globalThis.document = { querySelectorAll: () => els }; try { return placeholdersInPage(); } finally { delete globalThis.document; } };
+  assert.deepEqual(holes(el('Hello {{ user.name }}'), el('', { style: 'color: {{accent}}' })), ['{{ user.name }}', '{{accent}}']);
+  assert.deepEqual(holes(el('Write {{title}} here', { inCode: true }), el('Costs {5} or {{}}')), []);
+});

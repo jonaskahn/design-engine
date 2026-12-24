@@ -80,6 +80,7 @@ Checks the rendered screen, not the source (`core/build.md` → Screen is the tr
 - **Checks:** `scripts/probe/README.md` → Checks, with the `part` group of `platforms/<platform>.tokens.json`. An unconfirmed value is reported Soft with that note, never Hard.
 - **Native:** `quality/verify-native.md` → Probe and comfort.
 - **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`; a `url` that is a file: absolute path), deleted after the report.
+- **Template:** a page that still shows `{{placeholders}}` (a design canvas file, a mail template) is not judged. Probe a copy filled with real values.
 - **Nothing rendered:** exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
 
 ## Rendered comfort

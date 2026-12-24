@@ -25,3 +25,20 @@ export async function launch() {
   if (!chromium) return { browser: null, reason: 'Playwright is not installed in the skill, the project or the global packages' };
   try { return { browser: await chromium.launch(), reason: '' }; } catch (e) { return { browser: null, reason: `Playwright is installed but no browser could start (${String(e.message).split('\n')[0]})` }; }
 }
+
+// Runs in the page: placeholders like {{title}} still shown or still in an attribute. Code samples don't count.
+export function placeholdersInPage() {
+  const hole = /\{\{[^{}]+\}\}/, found = new Set();
+  for (const el of document.querySelectorAll('body, body *')) {
+    if (el.closest('code, pre, kbd, samp, textarea, script, style, template')) continue;
+    for (const n of el.childNodes) if (n.nodeType === 3 && hole.test(n.nodeValue)) found.add(hole.exec(n.nodeValue)[0]);
+    for (const a of ['class', 'style', 'src', 'href']) { const v = el.getAttribute(a); if (v && hole.test(v)) found.add(hole.exec(v)[0]); }
+  }
+  return [...found].slice(0, 3);
+}
+
+// null when the page is filled in; else why nobody should judge it yet
+export async function notFilledIn(page) {
+  const holes = await page.evaluate(placeholdersInPage);
+  return holes.length ? `The page is a template that was not filled in (${holes.join(', ')}). Render it with real values, then check that copy` : null;
+}

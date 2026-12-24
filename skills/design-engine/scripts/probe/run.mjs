@@ -22,7 +22,7 @@ import { mkdirSync, writeFileSync, readFileSync, rmSync, mkdtempSync, existsSync
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { launch } from '../browser.mjs';
+import { launch, notFilledIn } from '../browser.mjs';
 import { collectInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
@@ -202,7 +202,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
   const findings = [], records = [], crops = [];
   const only = Array.isArray(units) ? units : [];
-  let runs = 0;
+  let runs = 0, template = '';
   try {
     for (const dev of d.devices) for (const theme of d.themes) for (const state of d.states) {
       const context = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, deviceScaleFactor: dev.scale || 1, colorScheme: theme.colorScheme || 'light', hasTouch: !!dev.touch });
@@ -211,6 +211,8 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         await page.goto(toUrl(dev.url || spec.url, base), { waitUntil: 'load' });
         for (const a of theme.actions || []) await act(page, a);
         for (const a of state.actions || []) await act(page, a);
+        const holes = await notFilledIn(page);
+        if (holes) { template = holes; continue; }
         const rec = await page.evaluate(collectInPage, { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {} });
         Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
         if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
@@ -245,7 +247,9 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
     await browser.close();
     if (keepRaw) console.error(`raw records kept in ${raw}`); else rmSync(raw, { recursive: true, force: true });
   }
-  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, reason: runs ? '' : 'No run reached its page.' }), outDir, json);
+  // a run on an unfilled page never counts as checked; next to runs that did work it is a state nobody reached
+  if (template && runs) findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach every state: ${template}`, where: '' });
+  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, reason: runs ? '' : template ? `${template}.` : 'No run reached its page.' }), outDir, json);
 }
 
 // check records collected elsewhere; the summary says plainly that the probe did not render them
