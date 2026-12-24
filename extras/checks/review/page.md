@@ -54,9 +54,9 @@ Run in parallel when the host has subagents and permits them. Reviewers never se
 - **Context packet.** `{context}` in every brief. Fill it once per screen, before any reviewer starts.
 - **Isolation.** A fresh agent with only the listed inputs (`extras/checks/review/context.md` → Fresh start). The role line says it sees this for the first time.
 - **Whole screen only.** A defect inside one component goes to its unit reviewer. A page reviewer reports it only when no component review ran on that unit, and says so.
-- **Severity, evidence, rank, cap, targeted fixes:** `extras/checks/gate.md` → Severity.
+- **Severity, evidence, rank, cap, targeted fixes:** `checks/quick-check.md` → Severity.
 - **Merge.** The builder merges outputs. One element flagged twice: one finding at the higher severity, both rule IDs.
-- **Fix loop:** `extras/checks/gate.md` → Fix loop; its two-loop limit covers all page reviewers together.
+- **Fix loop:** `checks/quick-check.md` → Fix loop; its two-loop limit covers all page reviewers together.
 - **No subagent, or none permitted:** inline passes, `extras/checks/review/fallbacks.md`.
 
 ## Cross-check

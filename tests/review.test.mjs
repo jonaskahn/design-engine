@@ -100,7 +100,8 @@ test('every app type has a contract file, named in the index and in the load bat
 
 test('the look is read on every app type, and an own style goes through the four questions', () => {
   const look = readFileSync(join(prompts, '../look.md'), 'utf8');
-  for (const part of ['**Native targets:**', '**Web and email:**', '## Four questions']) assert.ok(look.includes(part), part);
+  for (const part of ['**Native targets:**', '**Web and email:**']) assert.ok(look.includes(part), part);
+  assert.match(readFileSync(join(full(), 'checks/quick-check.md'), 'utf8'), /^### Four questions$/m);
   assert.match(readFileSync(join(prompts, 'page-anti-slop.md'), 'utf8'), /- Look rules: \{look\}/);
 });
 

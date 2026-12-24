@@ -1,0 +1,134 @@
+# Quick check
+
+Judges what the user will get, before they see it. Did it slide back to defaults? Does it still work for its user? A passing plan can still slide back: a component from another session, a library default nobody overrode, a reveal added "for polish".
+
+Contents: Runs · 1. Scan (No Node, Native code) · 2. Look · 3. Second look (Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
+
+**Runs:**
+- first screen of a new direction: after the build, before it is shown;
+- every page or screen after a build or fix, scoped to the change;
+- `review` and a mirrored source: as a report, no fix loop.
+
+## 1. Scan
+
+Project root, Node 18+, no install (`<skill-dir>` holds `SKILL.md`):
+
+```text
+node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
+```
+
+Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `settings:`, honors the ledger's Deliberate exceptions and token fonts. Exit 1: an unwaived floor or Hard finding. Exit 2, "Nothing was scanned": a wrong path or no file it reads; fix the path, never report it as clean.
+
+- Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
+- Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` (an inline `slop-ok` needs its reason) · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
+- **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`rules/build.md` → Screen is the truth).
+- **Tokens:** search changed code for raw colors, pixel sizes, radii, shadows and font names absent from DESIGN.md and the platform's system resources.
+- **Waivers need reasons.** Never add `slop-ok` or an exception just to pass; an exception names who chose it and why.
+
+### No Node
+
+Search the changed files for the scanner's patterns (Hard tells, catalog, `rules/usability.md` → Rules): single-side borders, inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent, countdowns from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, two icon libraries imported, physical left/right with RTL in scope, media queries outside `settings.breakpoints`.
+
+### Native code
+
+The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the look, below.
+
+## 2. Look
+
+Capture: web, first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large; native, simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, text or icons spilling from controls and broken grid alignment.
+
+**Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
+
+Tests run on images, not code; findings cite them by number. Email: skip test 9; test 13 reads a capture with images off.
+
+1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass, unless the look is the app's own (Own look, below).
+2. **Catalog sweep:** soft tells by category; stack count per viewport.
+3. **Five-second:** first viewport only. What is it, for whom, what is remembered? The third answer should be the signature. "A gradient", "clean", "modern" fail.
+4. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
+5. **Silhouette:** blurred full page matches the brief's silhouette, not the stock sequence. Skeleton exempt: it should look conventional.
+6. **Wave:** two or more traits from one wave.
+7. **Desire:** would this user want to look? At least one moment of craft: signature, real data rendered well, a type detail. Zero tells and no pull: the brief failed; revisit its signature and boldness.
+8. **Over-correction:** a cliché from de-slopping (grain or hairlines everywhere, hard brutal borders, all gray and left-aligned)? A broken convention (control no longer looks clickable, navigation moved)?
+9. **Trunk test** (`UX-H1`) on a non-home screen.
+10. **Clickability map** (`UX-H3`): what looks tappable against real handlers. A miss either way is a finding.
+11. **Hierarchy** (`UX-S2`, `UX-S1`): on blurred and grayscale copies, the top three focal points are title, primary content, primary action; one action dominates.
+12. **Color independence** (`UX-F2`): every state distinguishable in grayscale.
+13. **States** (`UX-S10`, `UX-H5`): error and empty captures say what happened and what to do, beside the cause.
+14. **Icons:** missing and extra glyphs against level, slots and exceptions (proposed values at the pilot); one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); RTL mirrors directional glyphs, not media glyphs.
+15. **Market:** Market line's formats, script, color meanings. No cultural costume.
+
+## 3. Second look
+
+A builder rationalizes its own choices. Forget why you built it. Take the screen's top task as its user, and write the strongest case that the screen fails it: five sentences at most. Check each claim on the captures, or in the code when nothing rendered. What holds becomes a finding; drop the rest. Then read the target's duties (`platforms/duties/all.md`) against the screen.
+
+### Failure walk
+
+In the running build, against `UX-H5`, `UX-H7`, `UX-H8`. Once:
+- submit each form empty, with one invalid field, valid: focus on the first error;
+- one destructive action: undo, or a confirmation as `UX-H7` asks;
+- go back or away mid-task, then return (`platforms/duties/all.md` → Between screens);
+- one action offline or with the server failing: the failure state says what happened, offers a retry.
+
+## Own look
+
+An app's own style is a choice, never a fault by itself. Familiar behavior must stay. A kit or framework with its default colors, radius and type is stock, not an own look.
+
+### Free and fixed
+
+| may change freely | always stays |
+|---|---|
+| color, heading type, shapes, pictures, one icon style, voice, motion character, content layout | back and close, where navigation sits, what common icons mean, text size setting, contrast, light and dark setting, target size, keyboard and screen reader, motion setting |
+
+### Four questions
+
+Under an own look, ask these for each unusual choice, in order. This skill's own test, built from the owners' guides (repo `docs/SOURCES.md`).
+
+1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2; on a top task, P1.
+2. **Does it work as people expect?** The user notices it, knows what it does and sees that it worked. No, on a top task: P1.
+3. **Does it keep its duties?** The right column above. No: a contract finding, whatever the style (`platforms/duties/all.md` → Judging).
+4. **Does it serve the content,** or only replace a plain control? Only replaces: one optional tip, not counted.
+
+- Passes the first three: never a fault. List it under what works and should stay. A soft tell among them counts as a recorded exception for this review.
+- Only one screen to look at: question 1 has no answer. At most P2, and say why.
+- No answer lifts a Floor or a Hard rule (`rules/base.md` → Tiers).
+- Never look taste up on the web: a search cannot settle whether a color suits a brand.
+
+## Severity
+
+| level | means | scanner tier |
+|---|---|---|
+| P0 | a Floor or Hard rule broken, or a contract duty whose loss blocks a task, with evidence | Floor, Hard |
+| P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic | — |
+| P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified* | Soft |
+| P3 | polish | — |
+
+- **Contract findings,** on every app type, rank by `platforms/duties/all.md` → Judging. A custom look is never a finding by itself (Four questions, above).
+- **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
+- **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: `file:line`, a capture region, or a measured value. Any missing: P2, *unevidenced*.
+- **How often it hurts.** Within a level, rank by three things: how often the user meets the problem, how hard it is to get past, whether it returns at every visit. A P3 repeated in a daily task counts as P2. Meeting a problem only once never lowers a Floor, a Hard rule or a blocked task.
+- **Rank and cap.** P0 and P1 in full. P2 and P3: at most five, worst first. ◐ in a separate list that never fails the check.
+- **Targeted fixes only.** Smallest fix each. Never propose a reshape, never re-pick a locked decision (direction, palette, type, a recorded exception). A valid recorded exception is never a finding: none lifts a Floor, and a Hard rule lifts only with source `user` or `locked` (`rules/base.md` → Precedence).
+
+## Fix loop
+
+Fails: fix and re-check, **at most two loops**. Floor, Hard, P0 and P1 fixed · Soft unrecorded and visual findings (at their tier) fixed until the stack rule holds (`rules/base.md` → Tiers) · P2, P3 listed · ◐ listed apart. Options per finding: fix · recorded exception · different direction; one **Recommended**.
+
+| finding | still open after loop 2 |
+|---|---|
+| Floor, Hard, P0 | keep fixing past the limit. Fix needs the user (real data, a choice, an asset): show the result marked **blocked**, each finding with what it needs. Never shown as a pass |
+| P1 | shown with the result, each with options and one **Recommended**. Not a pass until the user picks |
+| Soft unrecorded, visual findings at their tier | shown with the result, never hidden |
+| P2, P3 | listed |
+| ◐ | listed apart, never counted |
+
+The check never blocks silently and never passes silently.
+
+## Report
+
+What was checked, with which tool; what failed and was fixed; what stays open; what nobody checked, and why. One line first:
+
+```text
+Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · five-second: "<answer>" · looked at: 1280, 360, dark · second look: 2 found, 2 fixed · P0 0 · P1 0
+```
+
+**Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen. One browser is not Gmail, Apple Mail or Outlook: client renders of an email go in the same list.

@@ -23,7 +23,7 @@ How review and the gate judge a native screen, once its look is read (`extras/ch
 
 **Idiom under a custom look:** at most one uncounted P3 note per screen, only when a native part would cost the user less. An idiom worry that hurts the user counts as a contract or own-system finding instead.
 
-**Severity by layer** (evidence rules: `extras/checks/gate.md` → Severity):
+**Severity by layer** (evidence rules: `checks/quick-check.md` → Severity):
 
 | level | own system | idiom |
 |---|---|---|
@@ -34,7 +34,7 @@ How review and the gate judge a native screen, once its look is read (`extras/ch
 
 Contract findings: `platforms/duties/all.md` → Judging.
 
-**Walkthrough** for each custom control on a top task: question 2 of `extras/checks/review/look.md` → Four questions.
+**Walkthrough** for each custom control on a top task: question 2 of `checks/quick-check.md` → Four questions.
 
 **Game engines:** the contract covers only what the engine exposes. Say which items it cannot reach.
 

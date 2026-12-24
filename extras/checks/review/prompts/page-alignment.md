@@ -1,6 +1,6 @@
 # Page brief: alignment
 
-Shared rules: `extras/checks/review/page.md`. `{severity}`: `extras/checks/gate.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules. In `review`: `{request}` is "none, a review", `{library_files}` are the judged screen's file and the component files it lists, step 1 is n/a.
+Shared rules: `extras/checks/review/page.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules. In `review`: `{request}` is "none, a review", `{library_files}` are the judged screen's file and the component files it lists, step 1 is n/a.
 
 ---
 

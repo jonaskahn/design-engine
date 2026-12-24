@@ -37,7 +37,7 @@ Light, medium or heavy: what each runs is in `extras/checks/review/context.md` �
 
 Native target: gather the highest evidence level the environment allows and name it (`extras/checks/review/native.md` → Evidence levels).
 
-Nothing renders: review the code only, reported as **Not checked on screen** (`extras/checks/verify.md` → Report). The scan's cascade findings still count: they come from source.
+Nothing renders: review the code only, reported as **Not checked on screen** (`checks/quick-check.md` → Report). The scan's cascade findings still count: they come from source.
 
 ## 4. Report
 

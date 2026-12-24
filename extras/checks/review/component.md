@@ -75,7 +75,7 @@ About 6k tokens of text, at most 3 contact sheets and 1 locator thumbnail, atom 
 
 ## Output
 
-JSON only, shaped as `extras/checks/review/prompts/component-output.md`. Severity, evidence, cap: `extras/checks/gate.md` → Severity. The reviewer chooses a level only for a Soft issue (P1 when it blocks a task, else P2) and for polish (P3). Every `measured` number comes from the probe slice.
+JSON only, shaped as `extras/checks/review/prompts/component-output.md`. Severity, evidence, cap: `checks/quick-check.md` → Severity. The reviewer chooses a level only for a Soft issue (P1 when it blocks a task, else P2) and for polish (P3). Every `measured` number comes from the probe slice.
 
 ## Merge
 
@@ -94,7 +94,7 @@ After the page review (`extras/checks/gate.md` → Review), in parallel when pos
 - Fix P0 and P1 at the source layer first (`rules/build.md` → Screen is the truth).
 - Re-probe only affected units (`run.mjs --units <ids>`).
 - **Round 2 runs in verify mode:** `extras/checks/review/prompts/component-verify.md`.
-- **Two loops per unit,** then `extras/checks/gate.md` → Fix loop. `review` mode: a report, no loop.
+- **Two loops per unit,** then `checks/quick-check.md` → Fix loop. `review` mode: a report, no loop.
 
 ## Record
 

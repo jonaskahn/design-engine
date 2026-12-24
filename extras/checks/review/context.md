@@ -32,7 +32,7 @@ Checks    scan and probe findings on this screen, to confirm or refute, never to
 | Use | real data below; the brief's or ledger's Use line; the surface's posture default | `[assumed]` one line |
 | Purpose | brief Job and Tasks; the screen file's Purpose and Tasks (`extras/delivery/templates/library-files.md` → screens/<name>.md) | `[assumed]` one line |
 | System | the screen file's Entry, Wayfinding, Content and data, States; Screens index neighbours; components' Behavior | `[assumed]` one line |
-| Design | DESIGN.md, ledger, brief Signature; gate captures (`extras/checks/gate.md` → 3. Look) | `unknown` |
+| Design | DESIGN.md, ledger, brief Signature; gate captures (`checks/quick-check.md` → 2. Look) | `unknown` |
 | Look | `extras/checks/review/look.md` → Reading; `extras/checks/review/native.md` → Evidence levels | `[assumed: <signals>]` |
 | Facts | the three web research sheets; at other levels, a rule looked up | leave the line out |
 | Checks | gate steps 1 and 2 | none |

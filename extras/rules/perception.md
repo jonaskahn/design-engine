@@ -5,7 +5,7 @@ Load only inside the perception reviewer's packet (`extras/checks/review/prompts
 ## Use
 
 - **Facts about people, judged on this user.** Skill, setting and device come from the Context packet. A tired nurse on a night shift is not a designer at a desk.
-- **Severity comes from the rule it maps to** (`extras/checks/gate.md` → Severity). Mapped to none: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
+- **Severity comes from the rule it maps to** (`checks/quick-check.md` → Severity). Mapped to none: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
 
 ## Vision
 

@@ -1,6 +1,6 @@
 # Page brief: Laws of UX
 
-Shared rules: `extras/checks/review/page.md`. `{severity}`: `extras/checks/gate.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

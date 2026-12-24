@@ -153,8 +153,8 @@ Before showing, after each change:
 1. `node <skill-dir>/extras/scripts/sheet-check.mjs <sheet> --design <DESIGN.md> --surface <surface>` checks each required catalog id has a section or left-out reason, each Components index row (web) a section, each section its catalog states, the token block against DESIGN.md, and each forced state shares a selector with its real pseudo-class. Exit 1 on a Hard finding.
 2. `scripts/slop-scan.mjs`: Floor and Hard 0; ignore stack count and `multiple-primary`. Fix a Hard finding in the product stylesheet, not only the sheet.
 3. Probe (`extras/checks/verify.md` → Probe), spec `extras/delivery/templates/component-sheet.md` → Probe spec: every theme, phone and desktop small, overlay open states. `consistency` and `contrast` see every part and state at once.
-4. Gate look tests for parts (`extras/checks/gate.md` → Look: 1, 2 without the stack count, 8, 10, 12, 14).
+4. Gate look tests for parts (`checks/quick-check.md` → 2. Look: 1, 2 without the stack count, 8, 10, 12, 14).
 5. Component review, isolation tier (`extras/checks/review/component.md`; triggers: `extras/checks/review/page.md` → When): each section a unit; probe `--units` (`extras/scripts/probe/README.md` → Units) gives crops, slices, fingerprints. No page reviewers.
-6. Nothing rendered: report opens **Not checked on screen** (`extras/checks/verify.md` → Report).
+6. Nothing rendered: report opens **Not checked on screen** (`checks/quick-check.md` → Report).
 
 Score line, beside the pilot's: `Sheet: <n> components · <n> left out · sync ✓ · scan ✓ · probe ✓ · units: <n> reviewed · <n> skipped`.

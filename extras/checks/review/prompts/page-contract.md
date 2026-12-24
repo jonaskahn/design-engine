@@ -1,6 +1,6 @@
 # Page brief: platform contract
 
-Shared rules: `extras/checks/review/page.md`. `{contract}`: the target's column of its contract file, with Between screens and Judging from `platforms/duties/all.md`. `{layers}`: native targets `extras/checks/review/native.md` → Layers, Evidence levels; web and email `none`. `{severity}`: `extras/checks/gate.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. `{contract}`: the target's column of its contract file, with Between screens and Judging from `platforms/duties/all.md`. `{layers}`: native targets `extras/checks/review/native.md` → Layers, Evidence levels; web and email `none`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

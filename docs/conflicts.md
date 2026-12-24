@@ -11,8 +11,8 @@ C1 to C24 were settled in 3.2.0, the rest in the next release. Each row: what di
 | C5 | "large text" defined three ways | WCAG: 18 pt, or 14 pt bold (24 or 18.66 CSS px) | `rules/base.md` → Floors |
 | C6 | iOS primary action count | at most one `.prominent` action per toolbar | `platforms/ios/look.md` rule 6 |
 | C7 | macOS Empty Trash default vs UX-H7 | platform exception written into UX-H7 | `rules/usability.md` → UX-H7 |
-| C8 | existing-logic conflict: P0 or P1 | P1; one severity table | `extras/checks/gate.md` → Severity |
-| C9 | pass rule vs reviewer P1 vs loop limit | one loop table, at most two loops; Floor, Hard, P0 fixed past it | `extras/checks/gate.md` → Fix loop, `extras/checks/gate-open.md` |
+| C8 | existing-logic conflict: P0 or P1 | P1; one severity table | `checks/quick-check.md` → Severity |
+| C9 | pass rule vs reviewer P1 vs loop limit | one loop table, at most two loops; Floor, Hard, P0 fixed past it | `checks/quick-check.md` → Fix loop |
 | C10 | stack threshold restated in the gate | one home | `rules/base.md` → Tiers |
 | C11 | component sheet had no review owner | per-component review owns it (gate step 4b) | `extras/checks/review/component.md` |
 | C12 | router lists missed files the modes call | load batches follow the mode files; tests check that every cited file loads and that no file is unreachable | `SKILL.md` → Load batches |
@@ -29,13 +29,13 @@ C1 to C24 were settled in 3.2.0, the rest in the next release. Each row: what di
 | C23 | Raycast reference: window blur everywhere | same rule: system material on macOS and Windows, solid elsewhere | `extras/references/index.md` → Choose |
 | C24 | brand files claimed OS tokens | look numbers live only in the platform files and their `.tokens.json`; duty numbers in `platforms/duties/*.md` | repo `docs/platform-defaults.md` |
 | C25 | contract finding that blocks a task: P0 or P1 | contract findings rank by the contract's own line on every app type: blocks a task or breaks a Floor or Hard rule, P0; slows a top task, P1; else P2 | `platforms/duties/all.md` → Judging |
-| C26 | `P1` to `P18` named principles as well as severities | P0 to P3 mean severity only; laws and perception rows cite `UX-*` ids | `extras/checks/gate.md` → Severity |
+| C26 | `P1` to `P18` named principles as well as severities | P0 to P3 mean severity only; laws and perception rows cite `UX-*` ids | `checks/quick-check.md` → Severity |
 | C27 | who judges at each review level told three ways | one table for what runs, one for who runs | `extras/checks/review/context.md` → Level, `extras/checks/review/page.md` → When |
 | C28 | component review "web only", but run on email and native | web in both tiers, email in the context tier, native not at all | `extras/checks/review/component.md` |
 | C29 | native previews failed the web padding, text and line-length numbers | a native part keeps its platform's metrics; only content on the edge is Hard | `rules/comfort.md` → Levels, `extras/scripts/probe/README.md` → Checks |
 | C30 | pointer target on macOS, Windows, GNOME, KDE: the web's 24 or the platform's own | macOS 20; the others publish none, so WCAG's 24 | `platforms/duties/desktop.md`, `TARGET` |
 | C31 | WCAG 2.5.8 spacing allowed by UX-F1, failed by the probe | the probe tests the spacing; web, fine pointer only | `rules/usability.md` → UX-F1 |
-| C32 | a bare `slop-ok` hid a Hard rule | a Hard rule needs its reason in the comment | `extras/checks/gate.md` → Scan |
+| C32 | a bare `slop-ok` hid a Hard rule | a Hard rule needs its reason in the comment | `checks/quick-check.md` → 1. Scan |
 | C33 | scroll-tied rotation and parallax: banned in one file, offered in another | banned; a chart or pinned media may follow the scroll | `elements/motion.md` → Eye comfort |
 | C34 | default web and email look, or a direction pick | the pick wins; the default look applies only when none runs | `intake/look.md` → Look question |
 | C35 | email column and button: fixed 600 px or fluid, table button or styled link | fluid up to 600 px with a fixed table for classic Outlook; a link styled as a button | `platforms/email/look.md` → Layout |

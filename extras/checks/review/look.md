@@ -1,6 +1,6 @@
 # Look reading
 
-Read an app's own style before judging it, on every app type. An own style is a choice, never a fault by itself. Familiar behavior must stay (Free and fixed, below).
+Read an app's own style before judging it, on every app type. What may change, what must stay and how to judge an unusual choice: `checks/quick-check.md` → Own look.
 
 ## Reading
 
@@ -28,23 +28,3 @@ Review never asks about the look and never saves its reading. The reading goes u
 | stock | a kit or framework with its default colors, radius and type, also when a tokens file only renames them; one-off styles that differ from page to page |
 
 Stock is not a style: nobody chose it, so the anti-slop rubric applies as usual.
-
-## Free and fixed
-
-| may change freely | always stays |
-|---|---|
-| color, heading type, shapes, pictures, one icon style, voice, motion character, content layout | back and close, where navigation sits, what common icons mean, text size setting, contrast, light and dark setting, target size, keyboard and screen reader, motion setting |
-
-## Four questions
-
-Under a custom reading, ask these for each unusual choice, in order. This skill's own test, built from the owners' guides (`docs/SOURCES.md`).
-
-1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2; on a top task, P1.
-2. **Does it work as people expect?** The user notices it, knows what it does and sees that it worked. No, on a top task: P1.
-3. **Does it keep its duties?** The right column above. No: a contract finding, whatever the style (`platforms/duties/all.md` → Judging).
-4. **Does it serve the content,** or only replace a plain control? Only replaces: one optional tip, not counted.
-
-- Passes the first three: never a fault. List it under what works and should stay. A soft tell among them counts as a recorded exception for this review.
-- Only one screen to look at: question 1 has no answer. At most P2, and say why.
-- No answer lifts a Floor or a Hard rule (`rules/base.md` → Tiers).
-- Never look taste up on the web: a search cannot settle whether a color suits a brand.

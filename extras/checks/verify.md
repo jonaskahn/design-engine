@@ -4,7 +4,7 @@ After every build or fix, on each created or changed page or screen, with the to
 
 ## Tokens
 
-Search changed code for raw colors, pixel sizes, radii, shadows, font names absent from DESIGN.md, `tokens.json` and platform system resources. Tokens changed and CLI present: `npx @google/design.md spec --rules-only`, `npx @google/design.md diff`.
+Tokens changed and CLI present: `npx @google/design.md spec --rules-only`, `npx @google/design.md diff`.
 
 ## Accessibility
 
@@ -49,15 +49,9 @@ Check against `elements/motion.md` → Eye comfort:
 - Web: Lighthouse CLS near 0 in transitions; only `transform` and `opacity` animate.
 - Feedback timing: throttle the network (DevTools Slow 4G, Network Link Conditioner, emulator delay); pressed, pending, progress and cancel meet `UX-H6`.
 
-## Failure walk and manual passes
+## Manual passes
 
-**Failure walk** in the running build, against `UX-H5`, `UX-H7`, `UX-H8`. Once; the gate's reviewers get the results:
-- submit each form empty, with one invalid field, valid: focus on the first error;
-- one destructive action: undo, or a confirmation as `UX-H7` asks;
-- go back or away mid-task, then return (`platforms/duties/all.md` → Between screens);
-- one action offline or with the server failing: the failure state says what happened, offers a retry.
-
-**Manual passes** (report any not possible here): keyboard-only (all actions reachable, visible focus, logical order, shortcuts on sovereign desktop tools) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
+The failure walk comes first (`checks/quick-check.md` → Failure walk); the gate's reviewers get its results. Then, reporting any not possible here: keyboard-only (all actions reachable, visible focus, logical order, shortcuts on sovereign desktop tools) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
 
 ## Gate
 
@@ -96,4 +90,4 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
 
 ## Report
 
-What was verified, with which tool; what failed and was fixed; what stays unverified, and why. **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: the probe's checks (states, themes, devices it would cover) and the screenshot tests. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.
+`checks/quick-check.md` → Report. Nothing rendered: the manual steps also list the probe's checks (states, themes, devices it would cover).

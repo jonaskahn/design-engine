@@ -1,6 +1,6 @@
 # Page brief: UX lens
 
-Shared rules: `extras/checks/review/page.md`. `{brief_lines}` omits signature, rejected defaults, boldness. `{watch_for}`: the Watch for list of the matched surface (`products/web/`) or kind (`extras/products/<type>-kinds.md`), plus `elements/forms.md` when the screen takes input; none matched: `none`. `{severity}`: `extras/checks/gate.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. `{brief_lines}` omits signature, rejected defaults, boldness. `{watch_for}`: the Watch for list of the matched surface (`products/web/`) or kind (`extras/products/<type>-kinds.md`), plus `elements/forms.md` when the screen takes input; none matched: `none`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

@@ -6,7 +6,7 @@ The user's design memory across projects, kept outside any project and the skill
 
 Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.design-engine\` on Windows). Created on the first save, never before. Plain Markdown the user can read, edit or keep in git.
 
-Top level: `README.md` (one paragraph on what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `extras/markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror) · `facts/<slug>.md` (platform or usability facts checked at the source, one file per platform or topic).
+Top level: `README.md` (one paragraph on what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror) · `facts/<slug>.md` (platform or usability facts checked at the source, one file per platform or topic).
 
 **Final results only:** what was decided and confirmed (picked style, market note, icon plan, rule). Never raw data: probe records, screenshots, captures, `measures.json`, scan output, logs, research dumps. Those stay in the project (`.design-engine/probes/<screen>/` keeps its summaries and `units.json`) or in a temp folder deleted after the run.
 
@@ -108,7 +108,7 @@ A saved fact spares the next run a lookup. It counts like a built-in value with 
 What each moment writes:
 - direction confirmed at the pilot: picked bundle as a `style` entry when it came from web research or is new to the store; unpicked bundles as `rejected` only when the user said why;
 - trend finding used in a confirmed direction: into `trends/<YYYY-MM>.md`, with source;
-- market note researched: `extras/markets/<locale>.md`, `confirmed` once a direction built on it is confirmed, else `draft`;
+- market note researched: `markets/<locale>.md`, `confirmed` once a direction built on it is confirmed, else `draft`;
 - icon plan confirmed: `icons/<slug>.md` when the set is new to the store; only approved habits to `memory.md`;
 - standing rule stated, or habit proposal accepted: `memory.md`;
 - user agrees to save a mirror reference: `references/<slug>.md`;

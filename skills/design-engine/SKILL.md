@@ -98,6 +98,7 @@ Route: sketch · web · content · kind: Status page · new design · load 9 fil
 - A stage is one parallel call at its start, never file by file. Stage 1 always adds `rules/base.md`, `intake/request.md`.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
 - **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` for a native target or several targets. **Surface**, **variant**, **kind:** the routed file or heading, plus the Required context of a borrowed surface.
+- **Quick check:** `checks/quick-check.md` wherever `extras/checks/gate.md` loads.
 - **Look and contract**, with `extras/checks/gate.md` (mirror report: neither; light `review`: only `extras/checks/review/look.md` and `platforms/duties/all.md`): `extras/checks/review/look.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md`, `platforms/duties/desktop.md` or `platforms/duties/email.md`. `tune` that builds a flow, form, state or new screen: the contract already at stage 3.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>/frame.md` or `extras/platforms/<os>/frame.md` per target; `platforms/device-frames.md` for a device frame.
 - **States only:** the surface's Required states, Watch for and the slop guard of the archetype in use, whichever it has.
@@ -134,10 +135,9 @@ Route: sketch · web · content · kind: Status page · new design · load 9 fil
 | probe units, a finding or an exit code needs its meaning | `extras/scripts/probe/README.md` |
 | DESIGN.md written or shown, its draft and exception lines included | `delivery/design-md.md` |
 | library file written | `extras/delivery/templates/library-files.md` |
-| email target, native code, or no Node | `extras/checks/gate-limits.md` |
+| email target | `extras/checks/gate-limits.md` |
 | comfort finding reported or waived | `extras/rules/comfort-findings.md` |
 | tune, or a fix on an existing screen | `extras/checks/layout-drift.md` |
-| finding open after loop 2 | `extras/checks/gate-open.md` |
 | subagents unavailable or not permitted, or nothing rendered | `extras/checks/review/fallbacks.md` |
 | anything to save to the user store | `extras/delivery/user-store.md` |
 | elevation, shapes or iconography file, or multi-target screen | `extras/delivery/templates/library-files-extra.md` |

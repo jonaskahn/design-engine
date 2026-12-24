@@ -70,7 +70,7 @@ Whole folders: `references/`, `scripts/probe/`, `scripts/measure.mjs`, `scripts/
 | --- | --- |
 | `quality/capture-native.md` | `extras/checks/capture-native.md` |
 | `quality/gate-limits.md` | `extras/checks/gate-limits.md` |
-| `quality/gate-open.md` | `extras/checks/gate-open.md` |
+| `quality/gate-open.md` | `checks/quick-check.md` → Fix loop |
 | `quality/gate.md` | `extras/checks/gate.md` |
 | `quality/verify-drift.md` | `extras/checks/layout-drift.md` |
 | `quality/verify-native.md` | `extras/checks/verify-native.md` |

@@ -13,4 +13,4 @@ Loaded with `extras/checks/review/page.md` and `extras/checks/review/component.m
 
 ## Nothing rendered
 
-Component review: code and tokens only; verdict `not-checked-on-screen`; never a pass (`extras/checks/verify.md` → Report).
+Component review: code and tokens only; verdict `not-checked-on-screen`; never a pass (`checks/quick-check.md` → Report).

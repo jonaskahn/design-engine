@@ -5,7 +5,7 @@ Load only inside the Laws of UX reviewer's packet (`extras/checks/review/prompts
 ## Use
 
 - **A law is a prediction, not a rule.** Report a finding only when the captures show the predicted slip on a top task or a state the screen reaches.
-- **Severity comes from the rule it maps to** (`extras/checks/gate.md` → Severity). Mapped to none: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
+- **Severity comes from the rule it maps to** (`checks/quick-check.md` → Severity). Mapped to none: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
 - **Rulings win.** A law never overrides `rules/usability.md` → Rulings: menu length, choice count, response times, polish hides flaws.
 
 ## Laws

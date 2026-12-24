@@ -25,7 +25,7 @@ A design choice is done when the rendered screen shows it, not when the source s
 - **Read the computed result.** The probe (`extras/scripts/probe/`) renders the screen. It checks inset and balance, fit, target, contrast, consistency, floating items and the cascade. It runs in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`extras/checks/verify.md` → Probe). The scanner stays the fast check before it.
 - **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. Hard: a reset or global rule that beats a component rule and leaves a box with a background or border under its padding floor (scanner `cascade-floor`, probe `cascade`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
 - **Fix the source, not the symptom.** Before adding a rule, find the layer that set the wrong value: resets, globals, inline styles, then the component. Override budget: `!important`, a longer selector added only to win, or more than one override for one problem means the base layer is wrong. Fix it there. Every override that stays gets a one-line reason beside it.
-- **Honest report.** Nothing rendered: **Not checked on screen**, never "passes" or "done" (`extras/checks/verify.md` → Report).
+- **Honest report.** Nothing rendered: **Not checked on screen**, never "passes" or "done" (`checks/quick-check.md` → Report).
 
 ## Limits
 

@@ -1,6 +1,6 @@
 # Page brief: cross-check
 
-Shared rules: `extras/checks/review/page.md`. Runs after the merge, before the fix loop (`extras/checks/review/page.md` → Cross-check). `{severity}`: `extras/checks/gate.md` → Severity, whole, with `platforms/duties/all.md` → Judging, and on native targets `extras/checks/review/native.md` → Layers. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. Runs after the merge, before the fix loop (`extras/checks/review/page.md` → Cross-check). `{severity}`: `checks/quick-check.md` → Severity, whole, with `platforms/duties/all.md` → Judging, and on native targets `extras/checks/review/native.md` → Layers. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
