@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.2 — email moves to the full edition
+
+- **Email design is now an extra.** Its product file, default look and duties moved from core to `extras/` (`extras/products/email.md`, `extras/platforms/email/look.md`, `extras/platforms/duties/email.md`). Nothing is lost: what core steps said about email now sits in `extras/products/email.md` → Changes to the core steps.
+- **Core** (uploads, the plugin, `npx`) says in one line that email needs the full edition. Email fields in forms and contact links stay: they are ordinary web UI.
+- To keep email design, install the full edition with `install.sh` or `install.ps1`, or use `design-engine-full-<version>.zip`.
+
 ## 4.0.1 — full reviews without subagents, levels from context
 
 - **No subagents** (the host cannot create them, or does not permit them): all eight page reviewers and the cross-check now run in the main chat, one pass at a time, each from its own brief, with one progress line per pass (`extras/checks/review/fallbacks.md`). Component review keeps the same cap as with subagents. Heavy runs there too, web research included; only a missing web makes it medium.

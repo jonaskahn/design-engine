@@ -3,7 +3,7 @@ name: design-engine
 description: Design user interfaces for web, mobile and desktop. Use it to sketch a new page, screen or app; change, restyle or add one part of an existing product; make a design look like a URL, screenshot or app; give a screen or a whole product a new look; or critique and score a UI. Covers browsers, iOS, Android, macOS and Windows (email, GNOME, KDE and Qt with the full edition). Reads the request and the project first, asks only what changes the result, then gives only the output the user wants, such as the changed screen, an HTML mockup, a prompt for another tool, or a DESIGN.md. Not for implementing a complete spec as written.
 license: GPL-3.0
 metadata:
-  version: "4.0.1"
+  version: "4.0.2"
 ---
 
 # Design Engine

@@ -3,7 +3,7 @@
   "displayName": "Design Engine",
   "icon": "./.claude-plugin/icon.png",
   "description": "Design for web, mobile and desktop. Reads intent first and loads only what the task needs: sketch, tune, mirror, continue, reshape or review. One product can target several platforms. Delivers a reusable prompt, native-first motion, pilot screens and a DESIGN.md library, with scanner checks and UX reviews.",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "author": {
     "name": "jonaskahn",
     "url": "https://github.com/jonaskahn"
