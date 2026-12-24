@@ -67,6 +67,7 @@ Checks the rendered screen, not the source (`rules/build.md` → Screen is the t
 - **Covers:** every changed screen in every reachable state, shipped theme and spec device frame. A state the screen can't show goes in `noStates` with a reason, so the summary shows it skipped on purpose.
 - **Checks:** `extras/scripts/probe/README.md` → Checks, with the `part` group of `extras/platforms/<platform>/tokens.json`. An unconfirmed value is reported Soft with that note, never Hard.
 - **Native:** `extras/checks/verify-native.md` → Probe and comfort.
+- **Ask first:** the first time, before writing into the project: "May I keep the screen checks in `.design-engine/`, so they can run again? **Recommended: yes** for a project you keep." On a yes, also offer the line for `.gitignore`. No, no answer or unattended: spec and output go in a temp folder (`--out <dir>`), deleted after the report. A folder that already exists is the yes.
 - **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`; a `url` that is a file: absolute path), deleted after the report.
 - **Template:** a page that still shows `{{placeholders}}` (a design canvas file, a mail template) is not judged. Probe a copy filled with real values.
 - **Nothing rendered:** exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
