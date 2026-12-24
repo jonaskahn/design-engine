@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.0.0 — two editions, only the output you want
+
+**`npx`, the plugin and uploads now install the core edition.** To keep everything 3.x had, install the full edition with `install.sh` or `install.ps1` (README → How to use it). Running `npx` over a full install removes the extras.
+
+- **Core and full:** core is `skills/design-engine/`, 63 files, and works alone. Full adds `extras/`: GNOME, KDE and Qt, medium and heavy reviews, the probe, brand references, market notes, a file per component, the component sheet and the user store. The installers take `--edition core|full` (`-Edition`).
+- **Output:** you get the changed screen, a mockup, a prompt or a DESIGN.md, and only what you want. Not clear: asked first, with a suggestion. Clear: offered once at the end (`intake/output.md`). A library of files and a component sheet are written only when you ask, or when they already exist.
+- **HTML mockup:** optional and last. Directions come as text cards; sample pages only when asked.
+- **No guessing:** "redesign" asks how far to go. A skipped question comes back once. "You choose" is tagged `[delegated]` and shown (`intake/request.md`). The creative range is shown with its reason.
+- **`reshape · screen`:** a new look for one screen, with no library.
+- **Hosts:** `intake/host.md` separates files that last from files that don't, and follows the host's own canvas rules.
+- **Quick check:** scan, 15 look tests, a second look and a failure walk in one file (`checks/quick-check.md`). The full gate builds on it.
+- **Loading:** `SKILL.md` went from 1,950 to under 1,300 words; no core text file is over 28 KB.
+- **Probe:** asks before it writes `.design-engine/` into a project. A saved probe finds the skill again after it moved.
+- **Upload ZIP:** `scripts/pack.mjs` makes it, and each release carries it.
+- **New folder names:** each folder answers one question. Old paths: `docs/path-map.md`. `settings:` keys in DESIGN.md did not change, so old projects still open.
+
 ## 3.4.2 — checks you can trust
 
 - **Playwright** is found in the skill, the project or the global packages (`scripts/browser.mjs`). `measure.mjs` no longer crashes without a browser: like the probe, it says **Not checked on screen** and exits 3.
