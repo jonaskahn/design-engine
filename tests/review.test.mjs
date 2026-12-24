@@ -1,6 +1,7 @@
 // Page review evals (evals/README.md → 1e): the seeded screen, its clean twin and the answers stay in step
 // with the reviewer briefs, and the scorer reads them.
 import test from 'node:test';
+import { full } from './edition.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { scoreRun } from '../evals/units/score.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'evals/review');
-const prompts = join(root, 'skills/design-engine/extras/checks/review/prompts');
+const prompts = join(root, 'extras/checks/review/prompts');
 const answers = JSON.parse(readFileSync(join(dir, 'answers.json'), 'utf8'));
 const regions = (file) => new Set([...readFileSync(join(dir, file), 'utf8').matchAll(/data-region="([^"]+)"/g)].map((m) => m[1]));
 
@@ -56,7 +57,7 @@ test('every page brief takes the level, and each level has its row in both table
 
 test('P0 to P3 mean a severity only, so a rubric never maps a law to a principle number', () => {
   for (const f of ['psychology.md', 'perception.md']) {
-    const rows = readFileSync(join(root, 'skills/design-engine/extras/rules', f), 'utf8').split('\n').filter((l) => l.startsWith('| '));
+    const rows = readFileSync(join(root, 'extras/rules', f), 'utf8').split('\n').filter((l) => l.startsWith('| '));
     for (const row of rows) assert.doesNotMatch(row.split('|').at(-2), /\bP\d/, `${f}: ${row}`);
   }
 });
@@ -86,7 +87,7 @@ test('shops, work apps and AI chats carry a Watch for list, and a review loads i
 });
 
 test('every app type has a contract file, named in the index and in the load batches', () => {
-  const skill = join(root, 'skills/design-engine');
+  const skill = full();
   const index = readFileSync(join(skill, 'platforms/duties/all.md'), 'utf8');
   const router = readFileSync(join(skill, 'SKILL.md'), 'utf8');
   for (const type of ['web', 'mobile', 'desktop', 'email']) {
@@ -113,7 +114,7 @@ test('heavy research keeps the project private and has a page limit', () => {
 });
 
 test('a review saves only after a yes, and a saved fact never lowers a rule', () => {
-  const skill = join(root, 'skills/design-engine');
+  const skill = full();
   assert.match(readFileSync(join(skill, 'modes/review.md'), 'utf8'), /Save only after a yes; silence is no/);
   const store = readFileSync(join(skill, 'extras/delivery/user-store.md'), 'utf8');
   assert.match(store, /`facts\/<slug>\.md`/);
@@ -121,7 +122,7 @@ test('a review saves only after a yes, and a saved fact never lowers a rule', ()
 });
 
 test('designing starts from the same use line and duties that a review checks', () => {
-  const skill = join(root, 'skills/design-engine');
+  const skill = full();
   assert.match(readFileSync(join(skill, 'direction/brief.md'), 'utf8'), /^Use {13}</m);
   assert.match(readFileSync(join(skill, 'rules/build.md'), 'utf8'), /`platforms\/duties\/all\.md` → Between screens/);
 });

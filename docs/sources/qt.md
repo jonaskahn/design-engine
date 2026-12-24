@@ -1,6 +1,6 @@
 # Qt default look — sources and open items
 
-Maintainer notes for `skills/design-engine/extras/platforms/qt/look.md` and `extras/platforms/qt/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
+Maintainer notes for `extras/platforms/qt/look.md` and `extras/platforms/qt/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
 - Qt Quick Controls styles: https://doc.qt.io/qt-6/qtquickcontrols-styles.html

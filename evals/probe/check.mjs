@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regression check for skills/design-engine/extras/scripts/probe/ (the rendered checks).
+// Regression check for extras/scripts/probe/ (the rendered checks).
 // Run from anywhere: node evals/probe/check.mjs
 // The records are hand-written (make-fixtures.mjs), so this tests the checks, not the collector: collect.mjs
 // needs a browser and is checked by `node --check` here and by a real run where Playwright has one.
@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const kit = join(here, '..', '..', 'skills', 'design-engine', 'extras', 'scripts', 'probe');
+const kit = join(here, '..', '..', 'extras', 'scripts', 'probe');
 const { checkRecord } = await import(join(kit, 'run.mjs'));
 const rec = (f) => JSON.parse(readFileSync(join(here, f), 'utf8'));
 

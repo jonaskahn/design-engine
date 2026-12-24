@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regression check for skills/design-engine/extras/scripts/sheet-check.mjs (the component sheet's sync check).
+// Regression check for extras/scripts/sheet-check.mjs (the component sheet's sync check).
 // Run from anywhere: node evals/sheet/check.mjs
 // good.html is the Gravity sample sheet, in step with DESIGN.md. drift.html is the same sheet after the design moved
 // on: the old surface and container colors, a hand-typed --color-brand, the stat section gone (stat is core on
@@ -11,9 +11,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, '..', '..', 'skills', 'design-engine', 'extras', 'scripts', 'sheet-check.mjs');
+const script = join(here, '..', '..', 'extras', 'scripts', 'sheet-check.mjs');
 const { readCatalog, readDesign, readSheet, check, tokenBlock } = await import(script);
-const catalog = readCatalog(readFileSync(join(here, '..', '..', 'skills', 'design-engine', 'extras', 'elements', 'component-sheet.md'), 'utf8'));
+const catalog = readCatalog(readFileSync(join(here, '..', '..', 'extras', 'elements', 'component-sheet.md'), 'utf8'));
 const design = readDesign(readFileSync(join(here, 'DESIGN.md'), 'utf8'));
 const sheet = (f) => readSheet(readFileSync(join(here, f), 'utf8'));
 const count = (fs) => fs.reduce((m, f) => ((m[f.id] = (m[f.id] || 0) + 1), m), {});

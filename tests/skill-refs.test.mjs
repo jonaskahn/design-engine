@@ -2,13 +2,13 @@
 // anchor must name a real heading, and SKILL.md's load batches must name real files that
 // agree with what each mode file uses.
 import test from 'node:test';
+import { full, root } from './edition.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const skill = join(root, 'skills/design-engine');
+const skill = full();
 const FOLDERS = ['intake', 'modes', 'rules', 'direction', 'elements', 'products', 'platforms', 'checks', 'delivery', 'scripts', 'extras'];
 const PATH = new RegExp(`^(SKILL\\.md|(?:${FOLDERS.join('|')})/[\\w./-]+\\.(?:md|mjs|json))$`);
 const ARROW = ' → ';
@@ -75,7 +75,7 @@ function refs(file) {
         const tail = /^\s*→\s*(?!`)([^→|]+)/.exec(after);
         if (tail) anchor = tail[1].split(/\s→\s/)[0];
       }
-      found.push({ path, anchor, exact, where: `${relative(root, file)}:${n}` });
+      found.push({ path, anchor, exact, where: `${relative(skill, file)}:${n}` });
     }
   }
   return found;
@@ -99,7 +99,7 @@ test('every path → Heading anchor names a real heading in that file', () => {
 });
 
 test('every command names the skill folder, so it runs from the user\'s project', () => {
-  const bare = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((line, i) => ({ line, where: `${relative(root, f)}:${i + 1}` })))
+  const bare = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((line, i) => ({ line, where: `${relative(skill, f)}:${i + 1}` })))
     .filter(({ line }) => /(^|[^/])node scripts\//.test(line)).map((x) => x.where);
   assert.deepEqual(bare, []);
 });

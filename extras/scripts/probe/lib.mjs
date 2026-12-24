@@ -8,7 +8,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const SKILL_DIR = join(here, '..', '..', '..');
+const EXTRAS = join(here, '..', '..');
+// extras/ sits in the skill folder after a full install, and beside skills/ in the repo
+export const SKILL_DIR = [join(EXTRAS, '..'), join(EXTRAS, '..', 'skills', 'design-engine')].find((d) => existsSync(join(d, 'SKILL.md'))) || join(EXTRAS, '..');
 
 // COMFORT, TARGET and the rest, read from the scanner so the numbers live in one place
 let tables = null;
@@ -36,7 +38,7 @@ function plain(node) {
 const metricsCache = new Map();
 export function platformMetrics(platform) {
   if (metricsCache.has(platform)) return metricsCache.get(platform);
-  const file = join(SKILL_DIR, 'extras', 'platforms', platform, 'tokens.json');
+  const file = join(EXTRAS, 'platforms', platform, 'tokens.json');
   let m = null;
   if (existsSync(file)) {
     const doc = JSON.parse(readFileSync(file, 'utf8'));
