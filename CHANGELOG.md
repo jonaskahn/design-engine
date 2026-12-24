@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0 — research follows the open questions
+
+- **Research by need:** heavy reviews and "research first" designs use one research agent per open question, instead of always three. Questions can cover platform guides, users, similar apps or a product-specific law, payment step, market or device. Without subagents, the same questions run one after another in the main chat.
+- **One shared budget:** at most 20 web searches for the whole run, including retries and later checks. Keep 4 for checks after judging or design platform facts, and give each agent its share before it starts. Open no more pages than searches; opening a known guide directly counts as one search.
+- **Stop when answered:** prioritize questions that could change the most, list those left unresearched, and use a second round only for a new question within the remaining budget.
+- **Facts need evidence:** keep only facts read on their source page. Prefer the owner when sources disagree, or leave the question open. Reports and Build Notes include links, dates and an agent/search count.
+- **Cost guidance:** heavy research estimates about 4k tokens per search used, up to the 20-search ceiling.
+
 ## 4.0.3 — briefs from another skill, clean plugin uploads
 
 - **Called by another skill:** a brief from another skill now counts as the user's request (`intake/host.md` → Called by another skill). Questions go back to that skill, the user's own answers in the brief are `[user]`, and their yes confirms the design, so DESIGN.md is not left a `draft`. The outputs and folders that the brief names win, with no output question.
