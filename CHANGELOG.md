@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.3 — briefs from another skill, clean plugin uploads
+
+- **Called by another skill:** a brief from another skill now counts as the user's request (`intake/host.md` → Called by another skill). Questions go back to that skill, the user's own answers in the brief are `[user]`, and their yes confirms the design, so DESIGN.md is not left a `draft`. The outputs and folders that the brief names win, with no output question.
+- **One `/design-engine`:** the command file with the skill's name is gone. Claude Code could run the wrong one, and claude.ai cut its description at 500 characters. The skill is the slash command, with your request after it. `install.sh` and `install.ps1` remove the old file and keep one that is your own.
+- **`plugin.json`** has no `icon` key: claude.ai does not know it. The icon stays at `.claude-plugin/icon.png`, where it is found by its place.
+
 ## 4.0.2 — email moves to the full edition
 
 - **Email design is now an extra.** Its product file, default look and duties moved from core to `extras/` (`extras/products/email.md`, `extras/platforms/email/look.md`, `extras/platforms/duties/email.md`). Nothing is lost: what core steps said about email now sits in `extras/products/email.md` → Changes to the core steps.

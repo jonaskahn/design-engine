@@ -7,7 +7,7 @@
 
 An agent skill that designs, fixes and reviews web, mobile and desktop screens, and emails with the full edition.
 
-[![version](https://img.shields.io/badge/version-4.0.2-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-4.0.3-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
