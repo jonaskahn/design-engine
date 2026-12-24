@@ -22,16 +22,27 @@ An agent skill that designs, fixes and reviews web, mobile, desktop and email sc
 
 | When | Say | You get |
 |---|---|---|
-| You start from nothing | “Design a habit tracker for web, iOS, and Android.” | A direction, pilot screens, then a design library |
+| You start from nothing | “Design a habit tracker for web, iOS, and Android.” | A direction to pick, then the screen or mockup you want |
 | One part looks wrong | “Fix the spacing on our SwiftUI settings screen.” | A small fix that fits the rest of the app |
 | You like how something looks | “Make our pricing page look like this screenshot.” | A design system inspired by it, not a copy |
-| The whole product needs a new look | “Give this dashboard a new look.” | A redesign that studies the current one first |
-| You need the next screen | “Build the billing screen using our design library.” | A new screen that matches the saved design |
+| The whole product needs a new look | “Give this product a new look.” | A redesign that studies the current one first |
+| You need the next screen | “Build the billing screen using our DESIGN.md.” | A new screen that matches the saved design |
 | You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed |
 
 The skill picks the mode from your words. You can also name it, in the order above: `sketch`, `tune`, `mirror`, `reshape`, `continue` or `review`.
 
-Reviews come in light, medium and heavy. Medium is the default, and heavy researches the web first.
+You get only the output you want: the changed screen, an HTML mockup, a prompt for another tool, or a `DESIGN.md`. If it is not clear, the skill asks first and suggests one. If it is clear, it does the work and asks once at the end if you want anything else.
+
+## Which edition?
+
+| | Core | Full |
+|---|---|---|
+| **For** | Claude, ChatGPT and Gemini uploads, the Claude Code plugin, `npx` | `install.sh` and `install.ps1` |
+| **Has** | Every mode, web, iOS, Android, macOS, Windows and email, the source scanner, one careful check | Core, plus the `extras/` folder |
+| **Adds** | | GNOME, KDE and Qt, medium and heavy reviews with separate reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
+| **Files** | about 65 | about 255 |
+
+Both follow the same rules. Full checks deeper and knows more. Installing core over full removes the extras.
 
 ## Where it works
 
@@ -39,7 +50,7 @@ Reviews come in light, medium and heavy. Medium is the default, and heavy resear
 |---|---|
 | **Web** | Sites, stores, web apps, dashboards and AI chats, from phone to wide desktop |
 | **Mobile** | iPhone, iPad, Android phones and tablets |
-| **Desktop** | macOS, Windows, GNOME, KDE Plasma and Qt |
+| **Desktop** | macOS and Windows; GNOME, KDE Plasma and Qt with the full edition |
 | **Email** | Marketing, newsletters and transactional mail |
 
 One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. Watch and TV are not supported yet.
@@ -48,14 +59,32 @@ It runs inside your coding agent: Claude Code, Codex, Cursor, OpenCode, Gemini C
 
 ## How to use it
 
-**1. Install.** No build step, no dependencies. Add `-g` for all projects.
+**1. Install.** No build step, no dependencies.
+
+**Full edition,** macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash
+```
+
+**Full edition,** Windows (PowerShell 5.1+):
+
+```powershell
+irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
+```
+
+**Core edition.** Add `-g` for all projects.
 
 ```sh
 npx skills add jonaskahn/design-engine
 ```
 
 <details>
-<summary>Other ways to install</summary>
+<summary>Other ways to get core</summary>
+
+**Upload to Claude, ChatGPT or Gemini:** download `design-engine-core-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest) and add it in the app's skills settings. Don't unpack it. If the app refuses the `.mjs` file, make a ZIP without it: `node scripts/pack.mjs --no-scripts`. The skill then searches by hand.
+
+**Core with the installer:** add `--edition core` (`-Edition core` on Windows).
 
 **Claude Code plugin**
 
@@ -64,19 +93,7 @@ npx skills add jonaskahn/design-engine
 /plugin install design-engine@design-engine
 ```
 
-**macOS and Linux**
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash
-```
-
-**Windows** (PowerShell 5.1+)
-
-```powershell
-irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
-```
-
-**By hand:** copy [`skills/design-engine`](skills/design-engine/SKILL.md) into your agent's skills folder.
+**By hand:** copy [`skills/design-engine`](skills/design-engine/SKILL.md) into your agent's skills folder. For full, also copy `extras/` into it.
 
 </details>
 
@@ -94,18 +111,18 @@ In Claude Code you can also call it by name:
 /design-engine review the checkout screen
 ```
 
-**3. Choose, then build.** The skill reads your existing design and code and asks only what is still open. For a new design, you pick a direction from sample pages and confirm one or two pilot screens. It builds the real screens only when you ask, then checks them and tells you what it could not check.
+**3. Choose, then build.** The skill reads your existing design and code and asks only what is still open. It never guesses in silence: say “you choose” and it tells you what it chose. For a new design, you pick a direction from short cards, or from sample pages if you ask for them, and confirm one screen. It builds the rest only when you ask, then checks it and tells you what it could not check.
 
 ## What you keep
 
-The agreed design stays in your repo, so the next session starts from it:
+Only what you asked for. No design file appears in your repo unless you want one. When you do:
 
 ```text
-DESIGN.md          # tokens, settings and decisions
-docs/designs/      # colors, type, layout, motion, components, screens, previews
+DESIGN.md          # tokens, settings and decisions; the next session starts from it
+docs/designs/      # full edition, if you want it: a file per foundation, component and screen
 ```
 
-You also get a ready prompt to hand to another design or coding agent. [See every file it writes](docs/output.md).
+[See every output](docs/output.md).
 
 ## More
 

@@ -15,6 +15,19 @@ Skill files are read by agents on every run. Every word costs context. Every fac
 9. **Paths from the skill root.** Always the full path (`platforms/ios/look.md`), never a bare name (`look.md`). Anchors point at headings only.
 10. **Contents list** at the top of every file over 100 lines.
 
+## File names
+
+1. A name never repeats its folder: `direction/pick.md`, not `direction/direction.md`.
+2. Each platform is a folder, with the same file names in every one: `look.md`, `frame.md`, `parts.md`, `build.md`, `changes.md`, `tokens.json`.
+3. Plain words a new reader understands: `duties`, not `contract`.
+4. Words the user sees (surface, kind) and `settings:` keys in DESIGN.md never change with a folder.
+
+## Core and extras
+
+- Core never names `extras/`, except the one line in `SKILL.md`. It must read complete without them.
+- A rule both editions need lives in core. An extra adds depth and cites core.
+- A new extra file gets its row in `extras/index.md`, with the case that loads it.
+
 ## Do not compress
 
 - Floors, precedence and tier rules.

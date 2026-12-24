@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-The skill runs these checks as it works. You can also run them by hand, from a checkout of this repository.
+The skill runs these checks as it works: the scanner in both editions, the rendered measurements and the probe in the full edition. You can also run them by hand, from a checkout of this repository.
 
 Checks cover accessibility, component states, layout drift and generic design patterns. Device or manual checks that did not run are reported as not checked.
 
@@ -16,7 +16,7 @@ node skills/design-engine/scripts/slop-scan.mjs src/ --json
 node skills/design-engine/scripts/slop-scan.mjs --rules
 ```
 
-The scanner reads project settings and documented exceptions from `DESIGN.md`. It exits with code 1 on a floor or Hard finding.
+The scanner reads project settings and documented exceptions from `DESIGN.md`. It exits with code 1 on a floor or Hard finding, and with code 2 when nothing was scanned (a wrong path, or a folder with no file it reads).
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 

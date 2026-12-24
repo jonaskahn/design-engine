@@ -1,6 +1,6 @@
 # Platform defaults: maintainer notes
 
-How to keep `skills/design-engine/platforms/` true. Agents never read this file; it is not installed with the skill.
+How to keep `skills/design-engine/platforms/` true. Agents never read this file; it is not installed with the skill. Paths are from the skill root of the full edition.
 
 ## Files per platform
 
@@ -9,7 +9,7 @@ How to keep `skills/design-engine/platforms/` true. Agents never read this file;
 | `platforms/<os>/look.md` | rules, foundations, control metrics, structure, conventions | agents |
 | `extras/platforms/<os>/tokens.json` | the same numbers as W3C design tokens (DTCG 2025.10) | the probe, token tools |
 | `platforms/<os>/frame.md` | device or window frame for previews | agents, only when drawing or checking a preview |
-| `extras/platforms/<os>/parts.md`, `build.md`, `changes.md`, and `extras/platforms/qt/styles.md` | less common parts, native code, release notes, non-native Qt styles | agents, each only in its case (`SKILL.md` → Load batches) |
+| `extras/platforms/<os>/parts.md`, `build.md`, `changes.md`, and `extras/platforms/qt/styles.md` | less common parts, native code, release notes, non-native Qt styles | agents, each only in its case (`extras/index.md` → Cases) |
 | `platforms/duties/*.md` | the duties that hold under every look, floors with their numbers | agents, and the isolated contract reviewer |
 | `platforms/web/look.md`, `platforms/email/look.md` | the default look where there is no OS look | agents |
 | `docs/sources/<os>.md` | source list and open items | maintainers |

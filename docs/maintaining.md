@@ -2,7 +2,15 @@
 
 [Back to the README](../README.md)
 
-Contents: Tests · Releases · Command wrapper · Project structure
+Contents: Editions · Tests · Releases · Upload ZIP · Command wrapper · Project structure
+
+## Editions
+
+- **Core** is `skills/design-engine/`. It works alone. `npx skills`, the Claude Code plugin and the upload ZIP take only this folder.
+- **Full** is core with `extras/` copied into the skill folder. Only `install.sh` and `install.ps1` make it. `--edition core` leaves the extras out.
+- Paths in every file are written from the skill root of a full install, so `extras/checks/gate.md` is right after an install. In the repo, `extras/` sits at the root; its scripts look in both places.
+- Core never names `extras/`, except one line in `SKILL.md`. A rule both editions need lives in core, and extras cite it. `extras/index.md` says when each extra file loads.
+- `tests/edition.mjs` builds the full edition in a temp folder. Tests check links in both editions, that no file is unreachable, and that core stays under 90 files, 28 KB a file and 1,300 words in `SKILL.md`.
 
 ## Tests
 
@@ -24,6 +32,10 @@ Update both plugin manifests, `skills/design-engine/SKILL.md` and the README's v
 
 Pages takes its displayed version from the latest published release when building the deployment artifact. CI does not commit version changes back to `gh-pages`, avoiding conflicts with site edits.
 
+## Upload ZIP
+
+`node scripts/pack.mjs` writes `dist/design-engine-core-<version>.zip`: one folder, `design-engine/`, with `SKILL.md` at its top. It fails when core passes the limits above. `scripts/publish-release.sh` attaches it to the GitHub release. `--no-scripts` leaves the scanner out for a host that refuses `.mjs`. Upload the ZIP once to each app before a release: accepted, starts, opens a second file, runs or skips the scanner.
+
 ## Command wrapper
 
 In Claude Code, `/design-engine` with no request asks what to design, change or review.
@@ -33,23 +45,24 @@ The repo also ships a command wrapper, [`commands/design-engine.md`](../commands
 ## Project structure
 
 ```text
-skills/design-engine/
+skills/design-engine/        # core
 ├── SKILL.md                 # entry point: routes and per-stage load batches
-├── core/                    # rules, questions + existing-design detection, research
+├── intake/                  # what they want, what the project and the host have, which output
 ├── modes/                   # sketch, tune, mirror, reshape, review
-├── platforms/               # one file per OS + .tokens.json; web and email default looks; platform contracts
-├── apps/                    # app kinds: web, mobile, desktop, email; tells, placeholders
-├── craft/                   # UX, copy, forms, comfort, components, motion, icons, anti-slop
-├── direction/               # briefs, creativity, palettes, trends, intake
-├── references/              # design languages and brands (tiered entries + tokens)
-├── markets/                 # regional starter notes
-├── variants/                # event, donation, booking, onboarding, community
-├── quality/                 # gate, verify, page and per-component review
-├── library/                 # pilot, write, sync, user store, handoff
-├── templates/               # DESIGN.md, library files, probe spec, component sheet
-└── scripts/                 # source scanner, rendered measurements, probe kit (probe/), sheet-check
-docs/                        # output, checks, this guide, style guide, sources, adding an app type
+├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop
+├── direction/               # how it should look: brief, pick, palette, range, plan check
+├── elements/                # how each piece is made: components, forms, icons, motion, copy
+├── products/                # what kind of product: web surfaces, mobile, desktop, email
+├── platforms/               # where it runs: one folder per OS, web, email; duties/ for every look
+├── checks/                  # is it good: quick check, app tells
+├── delivery/                # what we hand over: handoff, DESIGN.md
+└── scripts/                 # the source scanner
+extras/                      # full edition: same folder names, plus index.md, references/ and markets/
+docs/                        # output, checks, this guide, style guide, sources, path map
 evals/                       # release cases and scanner fixtures
+scripts/                     # tests, release, upload ZIP
 ```
 
-Each file in `platforms/` holds the verified sizes, frames, icons, and native parts for one platform (values also in its `.tokens.json`), with its sources and the date it was checked. When a project sets no look, the skill asks whether to use the native default, follow a reference, or describe a custom look, and saves the answer as `look` in `DESIGN.md`.
+Old paths: [`docs/path-map.md`](path-map.md).
+
+Each `platforms/<os>/look.md` holds the verified sizes, icons and native parts of one platform, with its sources and the date it was checked; `frame.md` holds its device or window frame. The same values as tokens: `extras/platforms/<os>/tokens.json`. When a project sets no look, the skill asks whether to use the native default, follow a reference, or describe a custom look.

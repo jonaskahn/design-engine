@@ -2,12 +2,23 @@
 
 [Back to the README](../README.md)
 
-## What you get
+## You choose the output
 
-- **Selected UI Direction:** decisions and their sources.
-- **Final Prompt:** a self-contained handoff for a design or coding agent.
-- **Design library:** tokens, foundations, components, and screen specifications.
-- **Build Notes:** missing assets, risks, overrides, and verification results or next checks.
+| output | what it is | how to ask |
+|---|---|---|
+| **result** | the changed code or screen, with a short report | “fix”, “build”, “restyle”, in a project |
+| **mockup** | one HTML page to look at | “show me”, “mockup”, “preview” |
+| **prompt** | a self-contained prompt for another design or coding tool | “just the prompt”, “for Figma” |
+| **docs** | `DESIGN.md` | “document it”, “design system” |
+
+- Not clear: the skill asks before it starts, with a suggestion.
+- Clear: it does the work, then asks once if you also want one of the others. Say “only” or “just” to skip that question.
+- The HTML mockup is optional and comes last, when scope, content, look and platform are settled.
+- Every answer ends with what was checked and what was not.
+
+## With a DESIGN.md
+
+A confirmed `DESIGN.md` is kept up to date by later runs. In the full edition you can also have a library with a file per part:
 
 ```text
 DESIGN.md                    # tokens, settings (look, viewports), indexes, anti-slop ledger
@@ -21,13 +32,13 @@ docs/designs/
 └── previews/                # pilot and design-only previews; components.html (web component sheet)
 ```
 
-On a web target, confirming the pilot also writes a **component sheet** (`previews/components.html`): one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen, and `extras/scripts/sheet-check.mjs` keeps it in step with `DESIGN.md`.
+On a web target, the full edition can also write a **component sheet** (`previews/components.html`) when you ask for it: one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen, and `extras/scripts/sheet-check.mjs` keeps it in step with `DESIGN.md`.
 
 Additional foundations, such as elevation, shapes, and iconography, get files when needed. Library files reference tokens in `DESIGN.md`. Later sessions load only the relevant files and track screens from planned through verified.
 
 ## Saved between projects
 
-Confirmed preferences and researched references live outside projects and survive skill updates:
+Full edition only. Confirmed preferences and researched references live outside projects and survive skill updates:
 
 ```text
 ~/.design-engine/            # override with DESIGN_ENGINE_HOME

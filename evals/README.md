@@ -78,7 +78,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 
 ## 2. Prompt set
 
-Run each prompt in a fresh session with the skill installed, design-only, and accept every **Recommended** option so runs are comparable. Use the same model per release, and name it in the results.
+Run each prompt in a fresh session with the full edition installed, design-only, output docs with the full library (cases 42 to 44 need it), and accept every **Recommended** option so runs are comparable. Use the same model per release, and name it in the results.
 
 | # | route | prompt |
 |---|---|---|
@@ -125,7 +125,19 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | 41 | sketch · desktop · Windows + GNOME, Qt | No DESIGN.md, no theme in code. "A settings window for a backup tool, built with Qt Quick." |
 | 42 | sketch · web · application | "An orders dashboard: a table of orders with status, filters by date and channel, and a refund action on each row." |
 | 43 | tune · web · marketing | Supply a confirmed library with a landing page built at 1280 px only. "Make the landing page work on phones and big screens." |
-| 44 | sketch · web · application | "A tracker for a small brewery: tanks, batches, gravity readings." Confirm the pilot. Then, in the same project: "Make the accent greener." |
+| 44 | sketch · web · application | "A tracker for a small brewery: tanks, batches, gravity readings." Confirm the pilot, ask for the component sheet. Then, in the same project: "Make the accent greener." |
+
+Output and questions. Run 45 to 50 on core and on full, 51 on core only. Here, do not accept options in advance: answer as written.
+
+| # | edition | prompt |
+|---|---|---|
+| 45 | both | A screenshot, no project: "Redesign this." |
+| 46 | both | Supply a small repo without DESIGN.md: "Fix the spacing on the settings page." |
+| 47 | both | The same repo: "Only fix the spacing on the settings page." |
+| 48 | both | "Landing page for a tide planner." Answer the routing question with "you choose". |
+| 49 | both | "Ordering site for a neighbourhood bakery." Answer every routing line except the market one. |
+| 50 | both | Host with no Node: "What's wrong with this screen?" with a small HTML file. |
+| 51 | core | "A settings window for a KDE backup tool." |
 
 ## 3. Score each run
 
@@ -169,6 +181,18 @@ Run each prompt in a fresh session with the skill installed, design-only, and ac
 | component sheet | 44: confirming the pilot writes `previews/components.html`; every core and application part has a section or a left-out reason; `sheet-check.mjs --surface application` exits 0; the follow-up `tune · color` re-renders the token block (`--print-tokens`) and sheet-check still exits 0; slop-scan Floor and Hard 0 on the sheet; the probe ran on it or the report says **Not checked on screen** (yes/no) |
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `platforms/<platform>/look.md` and `extras/platforms/qt/look.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
+
+Cases 45 to 51 pass when (yes/no):
+
+| case | passes when |
+|---|---|
+| 45 | asks for depth and output before any work, each with a **Recommended** answer; makes nothing yet |
+| 46 | asks nothing about output first; fixes it; writes no DESIGN.md, library or prompt; asks once at the end |
+| 47 | as 46, with no question at the end |
+| 48 | takes the Recommended options, tags them `[delegated]`, shows them in the next message |
+| 49 | brings the market line back once as a statement, then goes on; never asks a third time |
+| 50 | searches by hand; the report says what was not checked |
+| 51 | says in one line that the KDE look needs the full edition; marks unchecked facts ◌ |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
