@@ -6,7 +6,7 @@ What this place can do. Settle it once in stage 1, from the tools you already se
 |---|---|---|
 | storage | permanent · temporary | the user's own repo or disk: permanent. A chat or cloud workspace: temporary, also when it is writable. Unsure: temporary |
 | place | repo · canvas · file · reply | where the result goes: the project's files, the host's design canvas or page, an attached file, a code block |
-| reviewers | allowed · ask first · none | subagents can be created, and the host permits them freely, only when the user asks, or not at all. |
+| reviewers | allowed · ask first · none | subagents can be created, and the host permits them freely, only when the user asks, or not at all. One that fails is not `none` |
 | questions | can ask · unattended | a scheduled run or no one to answer: `rules/base.md` → Unattended |
 | tools | shell · Node · web · browser | tried once, when a step first needs it, never before |
 

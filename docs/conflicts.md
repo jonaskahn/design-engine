@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 in 4.0.1. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 and C50 in 4.0.1. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -53,5 +53,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C47 | every run wrote a DESIGN.md, a library and a prompt, or only what was asked | only the chosen outputs; unclear: asked before the work, clear: offered once at the end; the HTML mockup is optional and last | `intake/output.md` |
 | C48 | core and extras: who owns a rule both need | core owns it, extras cite it; core names `extras/` in one line of `SKILL.md` only | `extras/index.md` |
 | C49 | no subagents: fewer checks, or the same ones | the same reviewers and cross-check as passes in the main chat; `review` runs at medium unless the user names a level; heavy runs there too, and only a missing web makes it medium | `extras/checks/review/fallbacks.md` |
+| C50 | a subagent that fails: no subagents, or a retry | started once more; fails again: the user picks this chat, another try, or skip; unattended: this chat | `extras/checks/review/page.md` → Failed subagent |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

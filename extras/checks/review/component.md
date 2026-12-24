@@ -102,4 +102,4 @@ Each component's `## Verification` (`extras/delivery/templates/library-files.md`
 
 ## Fallbacks
 
-No subagents, or nothing rendered (never a pass): `extras/checks/review/fallbacks.md`.
+No subagents, or nothing rendered (never a pass): `extras/checks/review/fallbacks.md`. One that failed: `extras/checks/review/page.md` → Failed subagent.

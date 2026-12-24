@@ -148,6 +148,18 @@ test('heavy stays heavy without subagents; only a missing web lowers it', () => 
   assert.doesNotMatch(research, /no agents/i);
 });
 
+test('a failed subagent is retried once, and is not the same as having none', () => {
+  const page = readFileSync(join(prompts, '../page.md'), 'utf8');
+  const failed = page.slice(page.indexOf('### Failed subagent'), page.indexOf('## Cross-check'));
+  assert.match(failed, /not "no subagents"/);
+  assert.match(failed, /Start it once more/);
+  assert.match(failed, /ask what to do next/);
+  for (const choice of ['Review it in this chat', 'Try again', 'Skip it']) assert.ok(failed.includes(`**${choice}`), choice);
+  assert.match(failed, /\*\*Recommended\*\*/);
+  assert.match(failed, /Unattended, or no answer: 1/);
+  assert.match(failed, /\*\*not done\*\*/);
+});
+
 test('core reviews in four passes from files core has', () => {
   const text = readFileSync(join(core, 'checks/quick-check.md'), 'utf8');
   const four = text.slice(text.indexOf('### Four passes'), text.indexOf('### Failure walk'));

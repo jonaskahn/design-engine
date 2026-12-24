@@ -89,7 +89,7 @@ In every mode. With the named stage, or beside the file that names it.
 | elevation, shapes or iconography file, or multi-target screen | `extras/delivery/templates/library-files-extra.md` |
 | email target | `extras/checks/gate-limits.md` |
 | comfort finding reported or waived | `extras/rules/comfort-findings.md` |
-| subagents cannot be created or are not permitted, or nothing rendered | `extras/checks/review/fallbacks.md` |
+| subagents cannot be created or are not permitted, one failed twice and its review moves to the chat, or nothing rendered | `extras/checks/review/fallbacks.md` |
 | component sheet asked, or one exists (web) | `extras/elements/component-sheet.md`; outside the pilot also `extras/elements/component-sheet-sync.md`; created, not only updated: also `extras/delivery/templates/component-sheet.md` |
 
 ## By mode

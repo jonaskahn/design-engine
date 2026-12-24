@@ -1,6 +1,6 @@
 # Review fallbacks
 
-Loaded with `extras/checks/review/page.md` and `extras/checks/review/component.md` when the host cannot create subagents or does not permit them, or when nothing rendered.
+Loaded with `extras/checks/review/page.md` and `extras/checks/review/component.md` when the host cannot create subagents or does not permit them, or when nothing rendered. One case more: a subagent failed twice and the user chose this chat (`extras/checks/review/page.md` → Failed subagent); then only that reviewer's pass runs here.
 
 Contents: When the main chat reviews · Passes · Rules for each pass · Research, cross-check, components · Report · Nothing rendered
 

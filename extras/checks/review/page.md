@@ -59,6 +59,18 @@ Run in parallel when the host has subagents and permits them; else one after ano
 - **Fix loop:** `checks/quick-check.md` → Fix loop; its two-loop limit covers all page reviewers together.
 - **No subagents,** because the host cannot create them or does not permit them: the main chat runs the same reviews, `extras/checks/review/fallbacks.md`.
 
+### Failed subagent
+
+One that starts and then errors, times out, comes back empty or ignores its reply shape has failed. That is not "no subagents": the others go on. Start it once more, fresh, with the same brief. The same rule covers component, cross-check and web research agents.
+
+It fails again: ask what to do next. Let the others finish first, then one question for all that failed, each with its reason:
+
+1. **Review it in this chat** (**Recommended**): `extras/checks/review/fallbacks.md` → Rules for each pass.
+2. **Try again** with a new subagent, once more.
+3. **Skip it.** The report lists it as **not done**, never as a pass, and the score line shows `—`.
+
+Unattended, or no answer: 1, and the report says so.
+
 ## Cross-check
 
 A fresh auditor after the merge, at medium and heavy (`extras/checks/review/context.md` → Level): `extras/checks/review/prompts/page-crosscheck.md`.
