@@ -138,7 +138,7 @@ Route: sketch · web · content · kind: Status page · new design · load 9 fil
 | comfort finding reported or waived | `craft/comfort-scanner.md` |
 | tune, or a fix on an existing screen | `quality/verify-drift.md` |
 | finding open after loop 2 | `quality/gate-open.md` |
-| no subagent, or nothing rendered | `quality/review/fallbacks.md` |
+| subagents unavailable or not permitted, or nothing rendered | `quality/review/fallbacks.md` |
 | anything to save to the user store | `library/user-store.md` |
 | elevation, shapes or iconography file, or multi-target screen | `templates/library-files-extra.md` |
 | sheet work outside the pilot | `apps/web/component-sheet-sync.md` |

@@ -45,7 +45,7 @@ Wherever the UX lens runs, its companions join by the screen's level (`quality/r
 
 The platform contract reviewer runs on every app type, with the target's contract file. On native screens the anti-slop reviewer gets only the tells the look allows (`quality/review/native.md` → Layers). Under `custom` or `mixed`: alignment judges the own system against `settings.design-system` or the app's repeated components; the UX lens walks each custom control on a top task.
 
-Run in parallel when the environment allows. Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
+Run in parallel when the host has subagents and permits them. Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
 
 ## Shared rules
 
@@ -57,7 +57,7 @@ Run in parallel when the environment allows. Reviewers never see each other's fi
 - **Severity, evidence, rank, cap, targeted fixes:** `quality/gate.md` → Severity.
 - **Merge.** The builder merges outputs. One element flagged twice: one finding at the higher severity, both rule IDs.
 - **Fix loop:** `quality/gate.md` → Fix loop; its two-loop limit covers all page reviewers together.
-- **No subagent:** inline passes, `quality/review/fallbacks.md`.
+- **No subagent, or none permitted:** inline passes, `quality/review/fallbacks.md`.
 
 ## Cross-check
 

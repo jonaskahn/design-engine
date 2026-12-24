@@ -102,4 +102,4 @@ Each component's `## Verification` (`templates/library-files.md` → components/
 
 ## Fallbacks
 
-No subagent, or nothing rendered (never a pass): `quality/review/fallbacks.md`.
+No subagent or none permitted, or nothing rendered (never a pass): `quality/review/fallbacks.md`.
