@@ -130,17 +130,14 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
   assert.ok(batches.length > 0, 'SKILL.md has a Load batches section');
 });
 
-// The wrapper follows Specwright's shape: it loads the skill from the plugin root, and the installers rewrite that root.
-test('the command wrapper loads the skill and the plugin declares it', () => {
+// A skill is its own slash command: a command file with its name would leave two parts answering to one name.
+test('the plugin declares the skill alone, with no unknown field and no second /design-engine', () => {
   const plugin = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8'));
-  assert.deepEqual(plugin.commands, ['./commands/']);
-  const wrapper = readFileSync(join(root, 'commands/design-engine.md'), 'utf8');
-  const front = /^---\n([\s\S]+?)\n---\n/.exec(wrapper)[1];
-  assert.match(front, /^name: design-engine$/m);
-  const skillDescription = /^description: (.+)$/m.exec(skillText)[1];
-  assert.equal(/^description: (.+)$/m.exec(front)[1], skillDescription, 'same description as the skill');
-  assert.match(wrapper, /`\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/design-engine\/SKILL\.md`/);
-  assert.match(wrapper, /\$ARGUMENTS/);
+  assert.deepEqual(Object.keys(plugin).sort(), ['author', 'description', 'displayName', 'name', 'skills', 'version']);
+  assert.deepEqual(plugin.skills, ['./skills/design-engine']);
+  assert.ok(existsSync(join(root, '.claude-plugin/icon.png')), 'the icon is found by its place');
+  assert.equal(existsSync(join(root, 'commands')), false);
+  assert.match(skillText, /^No request: ask in one line /m);
 });
 
 // The shared part of Load batches: bullets and case table, which count for every mode.

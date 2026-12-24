@@ -275,42 +275,46 @@ test('both installers know the same editions', () => {
   }
 });
 
-test('installer writes the command wrapper beside each skill, rewritten, and keeps a user\'s own', (t) => {
+test('installer writes no command file, removes the one an earlier version wrote, and keeps a user\'s own', (t) => {
   const dir = temporary(t);
   const env = { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, 'config') };
-  const run = (agent) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', agent, '--yes'], { encoding: 'utf8', env });
-  const first = run('claude-code,codex,cursor');
+  const run = (...args) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--yes', ...args], { encoding: 'utf8', env });
+  const claude = join(dir, '.claude/commands'), shared = join(dir, '.agents/commands');
+  mkdirSync(claude, { recursive: true }); mkdirSync(shared, { recursive: true });
+  const wrapper = '---\nname: design-engine\ndescription: x\n---\n\nLoad `/old/.claude/skills/design-engine/SKILL.md`.\n';
+  writeFileSync(join(claude, 'design-engine.md'), wrapper);
+  writeFileSync(join(claude, 'mine.md'), 'mine\n');
+  writeFileSync(join(shared, 'design-engine.md'), 'my own /design-engine\n');
+  const first = run('--agent', 'claude-code,codex,cursor');
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /Installed 1 skill in 2 location\(s\)/);
-  const claude = join(dir, '.claude/commands/design-engine.md');
-  const skill = join(realpathSync(dir), '.claude/skills/design-engine/SKILL.md');
-  const wrapper = readFileSync(claude, 'utf8');
-  assert.ok(wrapper.includes(`\`${skill}\``), 'points at the installed skill');
-  assert.doesNotMatch(wrapper, /CLAUDE_PLUGIN_ROOT/);
-  assert.ok(existsSync(join(dir, '.agents/commands/design-engine.md')), 'codex and cursor share one wrapper');
-  writeFileSync(claude, 'my own /design-engine\n');
-  const again = run('claude-code');
-  assert.equal(again.status, 0, again.stderr);
-  assert.match(again.stdout, /Kept your own command/);
-  assert.equal(readFileSync(claude, 'utf8'), 'my own /design-engine\n');
-  assert.deepEqual(readdirSync(join(dir, '.claude/commands')), ['design-engine.md'], 'no stage left behind');
+  assert.match(first.stdout, /Removed the old command file/);
+  assert.match(first.stdout, /Kept your own command/);
+  assert.deepEqual(readdirSync(claude), ['mine.md'], 'only our file went, and no stage is left behind');
+  assert.deepEqual(readdirSync(shared), ['design-engine.md']);
+  assert.equal(readFileSync(join(shared, 'design-engine.md'), 'utf8'), 'my own /design-engine\n');
+  const fresh = temporary(t);
+  assert.equal(run('--target', fresh, '--agent', 'claude-code').status, 0);
+  assert.equal(existsSync(join(fresh, '.claude/commands')), false, 'a new install makes no commands folder');
 });
 
-test('installer still installs from a checkout without commands/', (t) => {
-  const dir = temporary(t);
-  const checkout = join(dir, 'checkout');
-  mkdirSync(join(checkout, 'skills'), { recursive: true });
-  cpSync(join(root, 'skills/design-engine'), join(checkout, 'skills/design-engine'), { recursive: true });
-  cpSync(join(root, 'install.sh'), join(checkout, 'install.sh'));
-  const project = join(dir, 'project');
-  mkdirSync(project);
-  const r = spawnSync('bash', [join(checkout, 'install.sh'), '--project', '--target', project, '--agent', 'claude-code', '--yes'], {
-    encoding: 'utf8', env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, 'config') },
+test('a failed install gives the old command file back', (t) => {
+  const dir = temporary(t), bin = join(dir, 'bin'), project = join(dir, 'app');
+  const commands = join(project, '.claude/commands'), old = join(project, '.agents/skills/design-engine');
+  for (const d of [bin, commands, old]) mkdirSync(d, { recursive: true });
+  const wrapper = '---\nname: design-engine\n---\nLoad `/old/skills/design-engine/SKILL.md`.\n';
+  writeFileSync(join(commands, 'design-engine.md'), wrapper);
+  writeFileSync(join(old, 'SKILL.md'), 'old\n');
+  // The last move, the second skill's new copy, fails.
+  const mv = spawnSync('bash', ['-c', 'command -v mv'], { encoding: 'utf8' }).stdout.trim();
+  writeFileSync(join(bin, 'mv'), `#!/bin/sh\ncase "$*" in *stage*/skill*.agents/skills/design-engine) exit 1;; esac\nexec ${mv} "$@"\n`, { mode: 0o755 });
+  const r = spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', project, '--agent', 'claude-code,codex', '--yes'], {
+    encoding: 'utf8', env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, 'config'), PATH: `${bin}:${process.env.PATH}` },
   });
-  assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /No commands\/ in the source/);
-  assert.ok(existsSync(join(project, '.claude/skills/design-engine/SKILL.md')));
-  assert.equal(existsSync(join(project, '.claude/commands')), false);
+  assert.notEqual(r.status, 0);
+  assert.equal(readFileSync(join(commands, 'design-engine.md'), 'utf8'), wrapper);
+  assert.equal(readFileSync(join(old, 'SKILL.md'), 'utf8'), 'old\n');
+  assert.deepEqual(readdirSync(commands), ['design-engine.md']);
 });
 
 test('installer rejects bad input before touching destinations', (t) => {

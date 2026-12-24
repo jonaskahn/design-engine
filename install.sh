@@ -295,17 +295,10 @@ if [[ $edition == full ]]; then
     if [[ -d $root/extras ]]; then extras_source=$(cd "$root/extras" && pwd -P)
     else row '  · No extras/ in the source; installing the skill folder as it is'; fi
 fi
-# The command wrapper ships beside the skill. A checkout without it still installs;
-# the wrapper is a convenience, the skill folder is the product.
-command_source=''
-if [[ -f $root/commands/design-engine.md ]]; then
-    command_source=$root/commands/design-engine.md
-    row "  · Command: /design-engine wrapper from $root/commands"
-else
-    row '  · No commands/ in the source; installing the skill only'
-fi
-# Ours: the file names itself design-engine and points at a design-engine SKILL.md,
-# in the plugin form or rewritten. Anything else is the user's and is kept.
+# The skill is its own slash command. Up to 4.0.2 the installer also wrote a command file with
+# the same name beside each skills folder; two parts then answered to /design-engine. Ours: the
+# file names itself design-engine and points at a design-engine SKILL.md. Anything else is the
+# user's and is kept.
 own_command() {
     grep -qx 'name: design-engine' "$1" 2>/dev/null && grep -q '/design-engine/SKILL\.md' "$1" 2>/dev/null
 }
@@ -330,26 +323,21 @@ for id in "${agents[@]}"; do
         if [[ -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; fi
         destinations+=("$dest")
         kinds+=(skill)
-        # Commands sit beside the skills folder: `<config>/skills` gets `<config>/commands`,
-        # where Claude Code finds slash commands (`~/.claude/commands/`). The wrapper is
-        # rewritten to the absolute path of this destination's skill, so it is always a copy.
-        [[ -n $command_source ]] || continue
+        # An earlier version's command file goes, with a backup until every move succeeds.
         command_dir=$(dirname "$parent")/commands
         command=$command_dir/design-engine.md
+        [[ -e $command || -L $command ]] || continue
         for existing in "${destinations[@]}"; do
             if [[ $existing == "$command" ]]; then continue 2; fi
         done
-        if [[ -e $command || -L $command ]] && ! own_command "$command"; then
+        if ! own_command "$command"; then
             row "  · Kept your own command: $command"
             continue
         fi
-        mkdir -p -- "$command_dir"
         stage=$(mktemp -d "$command_dir/.design-engine-stage.XXXXXXXX")
         stages+=("$stage")
-        base=$(printf '%s' "$parent/" | sed 's/[\\&|]/\\&/g')
-        sed "s|\${CLAUDE_PLUGIN_ROOT}/skills/|$base|g" "$command_source" >"$stage/skill"
         destinations+=("$command")
-        kinds+=(command)
+        kinds+=(retired)
     done
 done
 for i in "${!destinations[@]}"; do
@@ -358,6 +346,10 @@ for i in "${!destinations[@]}"; do
     if [[ -e $dest || -L $dest ]]; then
         backups[$i]=${stages[$i]}/previous
         mv -- "$dest" "${backups[$i]}"
+    fi
+    if [[ ${kinds[$i]} == retired ]]; then
+        row "  ✓ Removed the old command file: $dest"
+        continue
     fi
     mv -- "${stages[$i]}/skill" "$dest"
     written[$i]=1

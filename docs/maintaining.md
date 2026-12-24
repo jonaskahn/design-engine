@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-Contents: Editions · Tests · Releases · Release ZIPs · Command wrapper · Project structure
+Contents: Editions · Tests · Releases · Release ZIPs · Slash command · Project structure
 
 ## Editions
 
@@ -41,11 +41,13 @@ Pages takes its displayed version from the latest published release when buildin
 
 For core, `--no-scripts` leaves the scanner out for a host that refuses `.mjs`. Upload the core ZIP once to each app before a release: accepted, starts, opens a second file, runs or skips the scanner.
 
-## Command wrapper
+## Slash command
 
-In Claude Code, `/design-engine` with no request asks what to design, change or review.
+The skill is its own slash command: `/design-engine <request>`, or `/design-engine:design-engine` for the plugin when another command has the name. With no request it asks what to design, change or review.
 
-The repo also ships a command wrapper, [`commands/design-engine.md`](../commands/design-engine.md), as Specwright does. It loads `skills/design-engine/SKILL.md` and passes on your request. The plugin declares `commands/`. `install.sh` and `install.ps1` write the wrapper into the `commands/` folder beside each skills folder they install to (`~/.claude/commands/`, or `.claude/commands/` in a project), pointing at that install's skill. A `design-engine.md` there that isn't the wrapper is yours, and the installers keep it. A checkout without `commands/` still installs the skill. Where the skill and the wrapper share a name, Claude Code runs the skill, so the wrapper is a fallback for older Claude Code versions and lists the command where commands are browsed.
+Never add a command file named `design-engine`: Claude Code could then run the wrong one, and claude.ai warns about it and cuts a command's description at 500 characters. Up to 4.0.2 there was one, and the installers wrote it into the `commands/` folder beside each skills folder. They now remove it there. A `design-engine.md` that isn't ours is yours, and they keep it.
+
+`.claude-plugin/icon.png` is found by its place. `plugin.json` has no `icon` key: claude.ai does not know it and drops it with a warning.
 
 ## Project structure
 
