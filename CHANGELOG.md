@@ -48,6 +48,14 @@
 - **Commands** in the rule files name `<skill-dir>`, so they run from the user's project.
 - **Subagents** that exist but are not permitted count as none: offer them once, then review inline.
 
+## 3.4.1 — when, where and how
+
+The README focuses on when to use Design Engine, where it works and how to install it. Detailed guidance lives in the docs.
+
+- **README:** reorganized around choosing the skill, supported hosts and installation.
+- **Docs:** checks, output examples and maintainer guidance moved to `docs/checks.md`, `docs/output.md` and `docs/maintaining.md`.
+- **Gallery:** light and dark coverflow images replace the joined demo grid.
+
 ## 3.4.0 — reviews by level, use and duty
 
 Reviews take the depth you ask for, judge a screen by how people really use it, and check every kind of app against its platform's duties.
@@ -153,6 +161,10 @@ Every platform file in `design/` was checked again on 2026-12-15 against first-p
 - `design/kde.md`: Kirigami units and radii, Breeze metrics rows and the KDE dialog button order from source.
 - `design/qt.md`: Fusion, FluentWinUI3, Material and Basic radii and style selection per platform from Qt 6.12 source.
 - `apps/mobile/` and `apps/desktop/` profiles brought in step with the design files.
+
+## 3.1.3 — GitHub Pages follows the release
+
+- **GitHub Pages:** sync the site's version with releases (#3).
 
 ## 3.1.2 — script coverage and automated releases
 
