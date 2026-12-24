@@ -19,6 +19,7 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 
 Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `settings:`, honors the ledger's Deliberate exceptions and token fonts. Exit 1: an unwaived floor or Hard finding. Exit 2, "Nothing was scanned": a wrong path or no file it reads; fix the path, never report it as clean.
 
+- **No DESIGN.md, and docs is not an output:** put the settings and token fonts in a temporary file outside the project, pass it with `--design`, delete it after. Never leave a DESIGN.md the user didn't ask for.
 - Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` (an inline `slop-ok` needs its reason) · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`rules/build.md` → Screen is the truth).

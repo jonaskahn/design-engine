@@ -9,7 +9,8 @@ One page: every standard web component in the locked look, every reachable state
 | moment | sheet |
 |---|---|
 | direction pick, pilot | none: look not locked |
-| pilot confirmed (`sketch`, `reshape` with a new direction) | with the library, same response (`extras/delivery/library.md` → Write) |
+| pilot confirmed (`sketch`, `reshape` with a new direction), docs chosen with the full library | with the library, same response (`extras/delivery/library.md` → Write) |
+| any other run | only when the user asks for it, or the sheet already exists |
 
 Backfill, `tune`, `continue`, `review`, a user's ask, unattended runs: `extras/elements/component-sheet-sync.md` → When.
 

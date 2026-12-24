@@ -6,7 +6,7 @@ A tell is a default nobody chose. Banning one look moves a model to its next def
 
 1. **Brief.** Stub before any option is offered, full brief before the pilot (`direction/brief.md`).
 2. **Plan check.** Direction against this file, before anything is built (`direction/plan-check.md` → Plan check).
-3. **Rendered gate.** After pilot and every build: scan code, look at screenshots (`extras/checks/gate.md`).
+3. **Rendered gate.** After pilot and every build: scan code, look at screenshots (`checks/quick-check.md`).
 4. **Ledger.** Signature, rejected defaults and every deliberate exception go into DESIGN.md, so later sessions don't slide back.
 5. **Copy.** Words meet the same bar as pixels (`elements/copy.md`).
 
@@ -28,7 +28,7 @@ Instead: spacing and grouping; tonal surface step; full 1px border around contai
 
 **4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when reveal script, timeline or observer fails.
 
-**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: The Hard rule `platform-icon-leak` catches icons; the visual pass catches the rest (`elements/icons.md` → Checks). Inside one platform: an unconventional skeleton for a standard task, when the user did not pick it (`UX-H12`). Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most (`extras/checks/review/native.md` → Layers).
+**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: The Hard rule `platform-icon-leak` catches icons; the visual pass catches the rest (`elements/icons.md` → Checks). Inside one platform: an unconventional skeleton for a standard task, when the user did not pick it (`UX-H12`). Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most.
 
 **6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is a Soft tell (Components, below). Same look condition as 5; under any look, glass that drops text below contrast or ignores Reduce Transparency is a contract finding (`platforms/duties/all.md`).
 
@@ -46,7 +46,7 @@ Once a look is mocked, its escape becomes the next tell. Waves as of late 2026:
 | 2 · "paper editorial" | cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | Claude-family output (mirrors Anthropic's brand) |
 | 3 · "neo-brutal" | thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | GPT/Codex-family output |
 
-Jumping waves is not a fix; ground the direction in the subject. The trend check watches for the next wave (`extras/direction/trends.md`); promoting one into this table is a release decision. Use *most common in* to check your own family harder, never to excuse others.
+Jumping waves is not a fix; ground the direction in the subject. Watch for the next wave (`direction/plan-check.md` → Watch list); promoting one into this table is a release decision. Use *most common in* to check your own family harder, never to excuse others.
 
 ## Soft tells
 
@@ -122,7 +122,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 ### Market
 
-- cultural costume: national symbols, festival motifs, flags or faux-script type as decoration (`extras/markets/research.md` → Costume)
+- cultural costume: national symbols, festival motifs, flags or faux-script type as decoration; a place named as a mood ("Japanese calm") becomes restraint, materials, light and pacing, never ornament
 - a Western default applied unchecked to a named market: contradicting price colors, Western name split, `en-US` formats
 
 ### Engagement

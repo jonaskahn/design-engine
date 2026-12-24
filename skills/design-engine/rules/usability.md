@@ -31,7 +31,7 @@ Convention vs cliché: `rules/anti-slop.md` → Convention or cliché.
 
 ## Rules
 
-Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`checks/quick-check.md` → 2. Look) · A = review agent (`extras/checks/review/page.md`). An agent's Hard finding counts only with evidence.
+Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`checks/quick-check.md` → 2. Look) · A = second look (`checks/quick-check.md` → 3. Second look) or a review agent. A Hard finding by judgment counts only with evidence.
 
 ### Floor
 

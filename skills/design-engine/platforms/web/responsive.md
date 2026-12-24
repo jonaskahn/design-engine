@@ -1,6 +1,6 @@
 # Web responsive
 
-Every web screen works on every device. Device priority (`extras/direction/option-lists.md` → Device priority) picks the lead layout, never which may break.
+Every web screen works on every device. Device priority (desktop first, mobile first or equal; never asked when the request settles it) picks the lead layout, never which may break.
 
 Verified as of: 2026-12-14. Sources: https://gs.statcounter.com/screen-resolution-stats/mobile/worldwide · https://gs.statcounter.com/screen-resolution-stats/tablet/worldwide · https://gs.statcounter.com/screen-resolution-stats/desktop-ww/worldwide *(secondary, usage data)* · https://www.w3.org/TR/WCAG22/#reflow · https://tailwindcss.com/docs/responsive-design · https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes
 
@@ -25,7 +25,7 @@ Design and check widths, CSS px. A project may replace them in `settings.viewpor
 
 ## Plan each screen
 
-Each web screen file has a `## Responsive` table (`extras/delivery/templates/library-files.md` → screens/<name>.md): column per class, row per changing region.
+A documented web screen has a `## Responsive` table: column per class, row per changing region.
 
 | region | phone | tablet | desktop S | desktop M / L |
 |---|---|---|---|---|
@@ -75,10 +75,14 @@ Defaults; surface file or product's own pattern wins.
 ## Previews
 
 - Web pilot or preview: one sheet with phone, tablet, desktop small, desktop large, each in a frame that wide (`<iframe>` per width, or the screen resizing in a container). Desktop medium and reflow floor: checked, not shown, unless they look different.
-- Default for every web pilot (`extras/delivery/pilot.md`); one width only on request. Label frames with device-set name and width.
+- Default for every web pilot or mockup; one width only on request. Label frames with device-set name and width.
 
 ## Checks
 
-- `measure.mjs <page> --viewports` records sideways scroll, line length, overflow at every device-set width; `slop-scan.mjs --measures` reports ◐ `page-overflow`, ◐ `long-line`, ◐ `content-overflow` per width.
 - Static: ◐ `vh-no-dvh`, ◐ `hover-only`, ◐ `fixed-wide-width`, `off-scale-breakpoint`.
-- Visual pass: `extras/checks/verify.md` → Responsive.
+- On screen, at every device-set width:
+  - no sideways scroll, reflow floor included; tables and code blocks scroll only inside their own box;
+  - the screen's `## Responsive` table holds; unlisted regions don't change;
+  - navigation, primary action, filters reachable at every width;
+  - running text inside `MEASURE` at desktop large and the wide check;
+  - one resize sweep (Device set): no jump, overlap or empty gap.

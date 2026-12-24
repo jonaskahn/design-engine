@@ -2,7 +2,7 @@
 // design-engine · slop-scan
 // Deterministic scan for unchosen AI-default tells and checkable UX rules in UI source.
 // Node >= 18, no dependencies. It catches what a regex can catch. It never proves a page is
-// good: the visual pass and the review agents in extras/checks/gate.md still run.
+// good: the visual pass and the second look in checks/quick-check.md still run.
 //
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
@@ -32,11 +32,11 @@
 //       look: native|reference|custom|mixed     idiom rules (`idiom-leakage`, `fake-glass-native`,
 //       look-scope: [controls, chrome]          `platform-icon-leak`) are reported, not counted, under a custom
 //                                              look or a mixed look whose custom layers they touch
-//                                              (extras/checks/review/native.md → Layers)
+//                                              (rules/anti-slop.md → Hard tells, item 5)
 //     Range precedence: --range > `range:` in the --screen file's front matter > settings > distinct.
-//     --density overrides density for one run. --measures reads rendered values (extras/checks/verify.md).
+//     --density overrides density for one run. --measures reads rendered values.
 //     --baseline reads the regions measured before the edit and compares them with the --measures regions
-//     (◐ `layout-drift`, extras/checks/verify.md → Layout drift).
+//     (◐ `layout-drift`).
 //     --platform names the platform an HTML preview stands for (default web): it sets the TARGET row for
 //     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on Hard `platform-icon-leak`.
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
@@ -47,7 +47,7 @@
 //   decides the winner by !important, specificity and order in one file. A reset that takes a box's padding under
 //   its floor is Hard `cascade-floor`; other lost values are ◐ `cascade-override`; inline style="" over a
 //   component rule is ◐ `inline-override`. Rendered `layer` items in --measures add ◐ `layer-contrast`.
-//   This is the fast static pre-check; extras/scripts/probe/ reads the winners from the rendered page.
+//   This is the fast static pre-check; the probe reads the winners from the rendered page.
 //
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
 // Exit code 2: a wrong option or path, or no file to scan. Nothing scanned is never a clean result.
@@ -120,7 +120,7 @@ const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.3
 // ---------- comfort (the ONLY place comfort numbers live; rules/comfort.md holds principles, no numbers) ----------
 // Where every number below comes from (official, research or opinion): docs/sources/numbers.md in the repo.
 // Opinion, tuned by the evals, except leading 1.5: WCAG 1.4.8 (AAA). pad = [vertical, horizontal] floors per component kind, in px.
-// icon = the visual inset of an icon-only control (box edge to glyph edge), read only by extras/scripts/probe/ (rendered).
+// icon = the visual inset of an icon-only control (box edge to glyph edge), read only by the probe (rendered).
 // body = size floor for running text; min = size floor for any text; leading = line-height ratio floor for
 // running text; group = how much larger the space between groups must be than the space inside one.
 const COMFORT = {
@@ -131,13 +131,13 @@ const COMFORT = {
 const LEVELS = Object.keys(COMFORT);
 // TARGET: minimum hit area per platform (UX-F1): CSS px on the web, pt on Apple, dp on Android. Standards, not taste.
 // Desktop rows are pointer minimums (platforms/duties/desktop.md): macOS publishes 20; the others take WCAG's 24.
-// coarse: CSS px for a web page under a coarse pointer (a touch device), read by extras/scripts/probe/invariants/target.mjs.
+// coarse: CSS px for a web page under a coarse pointer (a touch device), read by the probe.
 const TARGET = { web: 24, coarse: 44, ios: 44, android: 48, macos: 20, windows: 24, gnome: 24, kde: 24 };
 const PLATFORMS = Object.keys(TARGET).filter((k) => k !== 'coarse');
 const NATIVE_FRAME = new RegExp(`data-platform=["'](?:${PLATFORMS.filter((p) => p !== 'web').join('|')})["']`, 'i');
 // blockWords: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
 // maxCh: characters per line on the web and by default, WCAG 1.4.8 (AAA); maxChBy: a platform that sets its own
-// (Android: platforms/android/look.md, KDE: extras/platforms/kde/look.md). The other values are opinion.
+// (Android: platforms/android/look.md, KDE: its own look file). The other values are opinion.
 const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, maxChBy: { android: 75, kde: 85 } };
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
@@ -160,7 +160,7 @@ const TEXT = { expansion: 0.35 };
 // bp: how far a media-query width may sit from a project breakpoint (767px beside 768px is the same step).
 const DRIFT = { px: 2, bp: 1 };
 // CONSIST: when a part differs from the others of its role, size and platform in the rendered probe
-// (extras/scripts/probe/invariants/consistency.mjs): more than px AND more than share of the group's median; groups under min are skipped.
+// (the probe's consistency check): more than px AND more than share of the group's median; groups under min are skipped.
 const CONSIST = { px: 4, share: 0.25, min: 3 };
 const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
 const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
@@ -448,7 +448,7 @@ const LINE_RULES = [
   },
   {
     id: 'idiom-leakage', tier: 'hard', scope: 'native', idiom: ['controls', 'navigation', 'chrome'],
-    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (extras/platforms/gnome/look.md).',
+    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar.',
     test: (line, ext) => {
       if (!['.ui', '.blp', '.vala'].includes(ext)) return [];
       const m = line.match(/\b(?:GtkPopoverMenuBar|Gtk\.PopoverMenuBar|PopoverMenuBar|GtkMenuBar|Gtk\.MenuBar)\b/);
@@ -535,7 +535,7 @@ const toPx = (n, unit) => (unit === 'rem' || unit === 'em' ? n * 16 : n);
 // component rule (its subject carries a class) takes the component's value away. Specificity first, then
 // `!important`, then source order; across two files the order is unknown and the pair is skipped. Inline
 // `style=""` beats every stylesheet rule without `!important`. This reads the source: the rendered check in
-// extras/scripts/probe/ (invariants/cascade.mjs) reads the winning rule from the page itself.
+// The probe reads the winning rule from the page itself.
 
 // top-level split on a character, ignoring anything inside () or []
 function splitTop(s, sep) {
@@ -1156,7 +1156,7 @@ const FILE_RULES = [
   },
   {
     id: 'off-scale-breakpoint', tier: 'soft', scope: 'web',
-    hint: 'A media query at a width the project does not use. Use a width from `settings.breakpoints` in DESIGN.md, or add the new step there with the user\'s yes (extras/checks/verify.md → Layout drift).',
+    hint: 'A media query at a width the project does not use. Use a width from `settings.breakpoints` in DESIGN.md, or add the new step there with the user\'s yes.',
     test: (lines, ext, ctx) => {
       if (!ctx.breakpoints.size) return [];
       const known = (n) => [...ctx.breakpoints].some((b) => Math.abs(b - n) <= DRIFT.bp);
@@ -1688,7 +1688,7 @@ function main() {
 
   const designPath = findDesign(opt.design);
   const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope } = readLedger(designPath);
-  // idiom is judged only where the look is native (extras/checks/review/native.md → Layers)
+  // idiom is judged only where the look is native (rules/anti-slop.md → Hard tells, item 5)
   const ownLayers = (layers) => look === 'custom' || (look === 'mixed' && layers.some((l) => lookScope.has(l)));
   const platformSets = !!iconSet && /^platform\b/.test(iconSet);
   if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
@@ -1804,7 +1804,7 @@ function main() {
     let before, after;
     try { before = JSON.parse(readFileSync(opt.baseline, 'utf8')); } catch (e) { console.error(`--baseline: cannot read ${opt.baseline}: ${e.message}`); return 2; }
     after = JSON.parse(readFileSync(opt.measures, 'utf8'));
-    for (const d of layoutDrift(before, after)) findings.push({ tier: 'cal', id: 'layout-drift', file: d.where, line: 1, match: d.match, value: null, hint: 'A region outside the change moved or resized against the baseline (modes/tune.md → Scope). Keep it where it was, or widen the boundary with the user\'s yes (extras/checks/verify.md → Layout drift).', lines: null, idx: -1 });
+    for (const d of layoutDrift(before, after)) findings.push({ tier: 'cal', id: 'layout-drift', file: d.where, line: 1, match: d.match, value: null, hint: 'A region outside the change moved or resized against the baseline (modes/tune.md → Scope). Keep it where it was, or widen the boundary with the user\'s yes.', lines: null, idx: -1 });
   }
 
   if (creams.length && terras.length) {
@@ -1866,7 +1866,7 @@ function main() {
     if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
     if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
-    console.log('A clean scan is not a verdict: run the visual pass and the review agents in extras/checks/gate.md.');
+    console.log('A clean scan is not a verdict: look at the rendered screen and take the second look (checks/quick-check.md).');
   }
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }

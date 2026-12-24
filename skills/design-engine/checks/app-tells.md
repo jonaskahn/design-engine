@@ -37,7 +37,7 @@ Generic layout tells (`rules/anti-slop.md` → Soft tells); slop guard per arche
 
 ## Native
 
-OS files add their own `Tells`. **Behavior tells** count under every look: each breaks a platform contract duty (`platforms/duties/all.md`). **Look tells** count only under `look: native`, `reference` or the native layers of `mixed` (`extras/checks/review/native.md` → Layers). Idiom leakage and wrong glass are Hard there (`rules/anti-slop.md` → Hard tells).
+OS files add their own `Tells`. **Behavior tells** count under every look: each breaks a platform contract duty (`platforms/duties/all.md`). **Look tells** count only under `look: native`, `reference` or the native layers of `mixed`. Idiom leakage and wrong glass are Hard there (`rules/anti-slop.md` → Hard tells).
 
 ### Behavior tells
 
@@ -50,7 +50,7 @@ OS files add their own `Tells`. **Behavior tells** count under every look: each 
 
 - hand-painted glass where system bars or chrome give real material
 - hard-coded colors ignoring accent or dynamic color
-- web fonts (Inter, Roboto) replacing the system face. Exempt: the platform's own face (Roboto on Android, `platforms/android/look.md`), a fallback-only name in its stack (Inter after Adwaita Sans, `extras/platforms/gnome/look.md`).
+- web fonts (Inter, Roboto) replacing the system face. Exempt: the platform's own face (Roboto on Android, `platforms/android/look.md`), a fallback-only name in its stack.
 - one radius everywhere, not each platform's shape scale
 - **web template in native shell:** gradient hero on settings, `rounded-2xl` shadow cards in lists, Lucide not platform icons, marketing layout in a tool
 - custom transitions replacing the platform's; one transition style on every OS

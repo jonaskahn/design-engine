@@ -10,8 +10,8 @@ Contents: Choose · Fonts · Index. Entry format: `extras/references/entry-forma
 - Offer 2–3 fitting the route's targets and the subject's world, one reason each (audience or content). One **Recommended**, one from a contrasting register, never only `dark-tech`. None may carry a stub's rejected default as its signature move.
 - No row matches the route (usually email): say so; offer 2–3 whose register suits the surface, one **Recommended**.
 - Native targets: the platform entry (`apple`, `material-3`, `microsoft-fluent-2`, `adwaita`, `breeze`) is always offered; **Recommended** per `direction/pick.md` → When. Others cover only the brand layer (`platforms/multi-target.md`). Platform entries hold only lesson and brand layer; `platforms/<os>/look.md` and `extras/platforms/<os>/tokens.json` own the rest and win.
-- **Lessons, not looks.** Offer each as its lesson ("Carbon: density and grid discipline"). Signature moves stay with their brand; some are tells elsewhere (Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay). Borrow the principle; the plan check runs on the result.
-- **A reference never lifts a Hard tell** (`rules/anti-slop.md` → Hard tells), even when locked. Build the equivalent:
+- **Lessons, not looks** (`direction/pick.md` → Build bundles). Some signature moves are tells elsewhere (Stripe's gradient-tinted sections, Linear's dark glow, Anthropic's paper and clay). Borrow the principle; the plan check runs on the result.
+- **Hard tells** in a reference (`rules/anti-slop.md` → Hard tells): build the equivalent:
 
 signature move | Hard tell | build instead
 ---|---|---
@@ -26,7 +26,7 @@ window blur (Raycast) | 6 | system material on macOS and Windows (Mica, Acrylic)
 
 ## Fonts
 
-Proprietary or unlicensed face: use the brand file's open fallback, never Inter by reflex. Inter or Geist is legitimate only where the brand file says the brand ships it, and that reference is locked.
+Proprietary or unlicensed face: use the brand file's open fallback (`direction/pick.md` → Build bundles). Inter or Geist is legitimate only where the brand file says the brand ships it, and that reference is locked.
 
 ## Index
 

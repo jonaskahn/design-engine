@@ -2,7 +2,7 @@
 // anchor must name a real heading, and SKILL.md's load batches must name real files that
 // agree with what each mode file uses.
 import test from 'node:test';
-import { full, root } from './edition.mjs';
+import { core, full, root } from './edition.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -123,6 +123,7 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
   assert.match(front[1], /^name: design-engine$/m);
   const description = /^description: (.+)$/m.exec(front[1]);
   assert.ok(description && description[1].length <= 1024, 'description at most 1024 characters');
+  assert.doesNotMatch(description[1], /: |\s#/, 'the description stays plain YAML: no ": " or " #", or installers skip the skill');
   assert.match(front[1], /^license: \S+/m);
   assert.match(front[1], /^ {2}version: "\d+\.\d+\.\d+"$/m);
   assert.ok(skillText.split('\n').length < 500, 'SKILL.md under 500 lines');
@@ -146,27 +147,29 @@ test('the command wrapper loads the skill and the plugin declares it', () => {
 const shared = batches.split('\n### ')[0];
 
 // Placeholders (`platforms/<os>/look.md`, `extras/references/brands/<slug>.md`) match any one name.
-const routedPatterns = prose(skillText).flatMap(({ line }) => [...line.matchAll(/`([^`]+)`/g)]).map((m) => m[1].split(ARROW)[0].trim())
+const extrasIndex = readFileSync(join(skill, 'extras/index.md'), 'utf8');
+const routedPatterns = [...prose(skillText), ...prose(extrasIndex)].flatMap(({ line }) => [...line.matchAll(/`([^`]+)`/g)]).map((m) => m[1].split(ARROW)[0].trim())
   .filter((p) => /^[\w<>./-]+\.md$/.test(p))
   .map((p) => new RegExp(`^${p.replace(/[.]/g, '\\.').replace(/<[^>]+>/g, '[\\w-]+')}$`));
 
-test('the router names every skill file, so none is unreachable', () => {
+test('SKILL.md or the extras index names every skill file, so none is unreachable', () => {
   const lost = files.map((f) => relative(skill, f))
-    .filter((f) => f !== 'SKILL.md' && !f.startsWith('extras/checks/review/prompts/'))
+    .filter((f) => f !== 'SKILL.md' && f !== 'extras/index.md' && !f.startsWith('extras/checks/review/prompts/'))
     .filter((f) => !routedPatterns.some((p) => p.test(f)));
   assert.deepEqual(lost, []);
 });
 
 test('a case file named per OS exists for every OS its row takes', () => {
   const OS = { iOS: 'ios', Android: 'android', macOS: 'macos', Windows: 'windows', GNOME: 'gnome', KDE: 'kde' };
-  const missing = [];
-  for (const row of shared.split('\n').filter((l) => /^\|.*platforms\/<os>-/.test(l))) {
+  const missing = [], rows = extrasIndex.split('\n').filter((l) => /^\|.*platforms\/<os>\//.test(l));
+  assert.ok(rows.length >= 3, 'rows with a file per OS');
+  for (const row of rows) {
     const [, when, path] = row.split('|');
     const named = Object.keys(OS).filter((o) => when.includes(o));
     const none = /\(([^)]*): no file\)/.exec(when)?.[1] ?? '';
     const takes = (none || !named.length ? Object.keys(OS) : named).filter((o) => !none.includes(o));
     for (const o of takes) {
-      const file = /`(platforms\/<os>-[^`]+)`/.exec(path)[1].replace('<os>', OS[o]);
+      const file = /`(extras\/platforms\/<os>\/[^`]+)`/.exec(path)[1].replace('<os>', OS[o]);
       if (!existsSync(join(skill, file))) missing.push(file);
     }
   }
@@ -179,12 +182,12 @@ test('every file in the SKILL.md batch and profile tables exists', () => {
   assert.deepEqual(missing, []);
 });
 
-// Each mode file may cite only files its batches load (C12). Profile, surface, variant, kind,
-// the shared batch files and the case table come with every route, the "Never read" bullet with none;
+// Each mode file may cite only files its batches load (C12). Profile, surface,
+// the shared batch files and the case table come with every route;
 // reshape and mirror also take the batches of the modes they hand off to.
 test('each mode file cites only files its load batches name', () => {
   const routed = new Set(pathsIn(profiles).concat(pathsIn(section(skillText, 'Surface')),
-    pathsIn(section(skillText, 'Variant')), pathsIn(shared.replace(/^- Never read:.*$/m, '')), ['SKILL.md']));
+    pathsIn(shared), ['SKILL.md']));
   const modeBatch = (mode) => pathsIn(section(batches.replace(/\n### /g, '\n## '), mode));
   const handoff = { reshape: ['sketch'], mirror: ['sketch', 'tune', 'reshape'] };
   const outside = [];
@@ -192,9 +195,28 @@ test('each mode file cites only files its load batches name', () => {
     const allowed = new Set([...routed, ...modeBatch(mode), ...(handoff[mode] || []).flatMap(modeBatch)]);
     for (const r of refs(join(skill, `modes/${mode}.md`))) {
       if (r.path.startsWith('modes/') || /^(extras\/)?scripts\//.test(r.path)) continue;
-      if (/\/kinds\.md$/.test(r.path)) continue;
       if (!allowed.has(r.path)) outside.push(`${r.where}  ${r.path}`);
     }
   }
   assert.deepEqual([...new Set(outside)], []);
+});
+
+test('core works alone: it cites only core files and names extras in one place', () => {
+  const coreFiles = walk(core);
+  const missing = coreFiles.flatMap(refs).filter((r) => !existsSync(join(core, r.path))).map((r) => `${r.where}  ${r.path}`);
+  assert.deepEqual(missing.filter((m) => !m.endsWith('extras/index.md')), []);
+  const named = coreFiles.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => ({ l, where: `${relative(core, f)}:${i + 1}` })))
+    .filter(({ l }) => l.includes('extras/')).map((x) => x.where);
+  assert.equal(named.length, 1, named.join('\n'));
+  assert.match(named[0], /^SKILL\.md:/);
+  assert.ok(!readFileSync(join(core, 'scripts/slop-scan.mjs'), 'utf8').includes('extras/'), 'the scanner names no extras file');
+});
+
+test('core fits the upload limits', () => {
+  const all = readdirSync(core, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name));
+  assert.ok(all.length <= 90, `${all.length} files, limit 90`);
+  const big = walk(core).filter((f) => statSync(f).size > 28 * 1024).map((f) => relative(core, f));
+  assert.deepEqual(big, [], 'no text file over 28 KB');
+  const words = skillText.split('---\n').slice(2).join('---\n').split(/\s+/).filter(Boolean).length;
+  assert.ok(words <= 1300, `SKILL.md body has ${words} words, limit 1300`);
 });

@@ -20,19 +20,19 @@ Carry explicit answers forward; ask only what is missing:
 ## Reopen only what the answer permits
 
 - List preserved values and reopened slots.
-- Run `modes/sketch.md` steps 4–9 on reopened slots, trend check included, even on a confirmed library. The old ledger keeps the rest.
+- Run `modes/sketch.md` steps 4–9 on reopened slots, even on a confirmed library. The old ledger keeps the rest.
 - Layout, type, card treatment, imagery and color are bundle axes, not five interviews. Preserved values are locked in every bundle, subject to the contrast floor.
 - Depth sets bundle range: light refine at most two slots · clear redesign the stated problem · strong reset all open slots · near-complete rebuild also unpreserved structure.
 - Open web structure: silhouette test and `products/web/page-structures.md`.
 
 ## Pilot and library
 
-Before any edit, capture the key screen and its siblings at the widths and themes of `extras/checks/verify.md` → Visual, beside the pilot in `previews/`. The reviewers get them. Delete them on confirmation.
+Before any edit, capture the key screen and its siblings at the widths and themes of `checks/quick-check.md` → 2. Look. Keep them beside the pilot and delete them on confirmation.
 
 Until the user confirms:
-- No DESIGN.md yet: write a `draft` one with the preserved values and the brief; its Overview says it is a reshape. A confirmed one stays as it is: the preserve list, the brief and the picked bundle go in `previews/direction.md`, deleted on confirmation.
+- No DESIGN.md yet, docs chosen: write a `draft` one with the preserved values and the brief; its Overview says it is a reshape. A confirmed one stays as it is: the preserve list, the brief and the picked bundle go in `previews/direction.md`, deleted on confirmation.
 - In real code, new values apply to the pilot screen only, never to tokens that other screens share.
 
-Pilot the key screen against the preserve list and primary improvement (`extras/delivery/pilot.md`); alignment review checks what was kept.
+Pilot the key screen (`modes/sketch.md` → Pilot) against the preserve list and primary improvement; check that everything on the list is still there.
 
-On confirmation: write or update DESIGN.md, affected foundations, slots and screen files; mark user overrides `# overridden by user instruction`. Screens awaiting the new direction keep their files, index status reset to `planned` for `continue`.
+On confirmation: write DESIGN.md when docs is an output, update it and existing library files otherwise; mark user overrides `# overridden by user instruction`. Screens awaiting the new direction keep their files, index status reset to `planned` for `continue`.

@@ -5,7 +5,7 @@ Duties in a browser, beside the accessibility floor (`rules/base.md` → Floors)
 | item | duty |
 |---|---|
 | zoom | text at 200% and a page 320 CSS px wide lose nothing and need no sideways scroll; tables, maps and code may scroll in their own box (1.4.4, 1.4.10) ✓ |
-| text settings | the user's text spacing cuts nothing (1.4.12; values: `extras/checks/verify.md` → Visual) ✓ |
+| text settings | the user's text spacing cuts nothing (1.4.12: line height 1.5, paragraph spacing 2× font size, letter spacing 0.12em, word spacing 0.16em) ✓ |
 | turning | works upright and sideways, unless the task needs one (1.3.4) ✓ |
 | keyboard | every action has a key path, nothing traps focus (2.1.1, 2.1.2) ✓; the focused control is visible and never fully under a sticky bar or banner (2.4.7, 2.4.11) ✓ |
 | pointer | every drag has a tap or click path (2.5.7) ✓; content shown on hover can be dismissed, can be hovered, and stays until dismissed (1.4.13) ✓ |

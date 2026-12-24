@@ -4,7 +4,7 @@ Verified as of: 2026-12-15. Sources: docs/sources/ios.md (maintainer notes, not 
 
 Current: iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Glass (27 refinements), iOS and iPadOS 27 UI Kit, SF Symbols 27 · next check 2027-03
 
-App Store SDK minimum: `extras/platforms/ios/build.md` → App Store minimum. Facts marked *(press)* come from secondary reporting: re-verify before encoding numbers.
+Facts marked *(press)* come from secondary reporting: re-verify before encoding numbers.
 
 Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
@@ -20,13 +20,9 @@ Standard SwiftUI/UIKit navigation, bars and controls: the system supplies Liquid
 
 Deviate when the app is content-led (media, games, immersive brand) and the user wants a custom shell. Cost: custom bars lose automatic glass, slider response, minimize-on-scroll and accessibility adaptation, and must re-implement all four.
 
-## Recent changes
-
-Release notes, iOS 26 to 27 and iPhone Duo: `extras/platforms/ios/changes.md`. Load only to refresh this file or check a release.
-
 ## Default rules
 
-Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest are idiom: judged where `extras/checks/review/native.md` → Layers says. Contract values: `platforms/duties/mobile.md`.
+Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest are idiom: judged only under a native look (`rules/anti-slop.md` → Hard tells, item 5). Contract values: `platforms/duties/mobile.md`.
 
 1. Target iOS/iPadOS 27 with Liquid Glass. Name the glass slider state you draw (default tint); check clear, tinted, Reduce Transparency and Increase Contrast.
 2. Glass only on the functional layer: bars, tab bar, sidebars, menus, popovers, alerts. Never on rows, cards or backgrounds. Knobs turn to glass only while dragged.
@@ -39,7 +35,7 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 9. HIG system colors with their dark and increased-contrast values; semantic backgrounds, grouped set for inset lists.
 10. Every tappable element gets a 44 × 44 pt hit area: the touch floor (UX-F1, `rules/usability.md` → Floor). A control may draw smaller, down to 28 × 28 pt, only inside that 44 pt hit area. About 12 pt between bezeled controls, 24 pt around unbezeled ones.
 11. Controls are capsules or concentric (inner radius = outer radius − inset). Never hard-code a radius that should nest. Rounded rectangles use the continuous curve (`RoundedCornerStyle.continuous`, `CALayerCornerCurve.continuous`), never a plain circular arc in a native build.
-12. Content runs edge to edge under bars. Lift bars with a scroll edge effect, not an opaque or semi-opaque fill (27 press note: `extras/platforms/ios/changes.md`).
+12. Content runs edge to edge under bars. Lift bars with a scroll edge effect, not an opaque or semi-opaque fill.
 13. Sub-tasks go in sheets with a grabber and medium/large detents: Cancel leading, Done trailing, never Cancel, Done and Back together. One sheet at a time.
 14. Lay out by size class, never by device or orientation. iPhone apps resize on 27. iPad: top tab bar or sidebar-adaptable navigation, split views; inactive windows look distinct (`appearsActive` lets custom chrome dim).
 15. iPhone Duo: tab bar, toolbar, status bar and Dynamic Island on the trailing side (outer display; inner in landscape). Keep content clear of the camera and fold regions.
@@ -79,7 +75,7 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 
 ✓ HIG Color. Build with semantic system colors (`label`, `secondaryLabel`, `systemBackground`, `secondarySystemBackground`, `tint`) so light, dark and Increase Contrast resolve automatically. Brand accent goes in the app tint.
 
-- System colors Blue, Red, Green, Orange, Yellow, Pink, Purple, Indigo, Teal, Mint, Cyan, Brown and Gray to Gray6 (UIKit `systemGray`…`systemGray6`; SwiftUI `Color.gray` = `systemGray`) ✓, sRGB light / dark / IC light / IC dark: `extras/platforms/ios/tokens.json` → `color`. One table for every Apple OS. Read it only to draw a preview.
+- System colors Blue, Red, Green, Orange, Yellow, Pink, Purple, Indigo, Teal, Mint, Cyan, Brown and Gray to Gray6 (UIKit `systemGray`…`systemGray6`; SwiftUI `Color.gray` = `systemGray`) ✓, one table for every Apple OS, in light, dark and increased contrast. Look values up only to draw a preview (`rules/base.md` → Missing facts).
 - Semantic ✓: `systemBackground` and secondary/tertiary, grouped set for grouped tables; `label`, `secondaryLabel`, `tertiaryLabel`, `quaternaryLabel`, `placeholderText`, `separator`, `opaqueSeparator`, `link`. RGB not published: white background and black label in light mode ◌.
 - Custom colors need all four variants, light and dark even for a single-appearance app ✓.
 - Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold, in light and dark. Where HIG's "or bold" is looser than the WCAG large-text size, the floor wins (`rules/base.md` → Floors). Custom foreground and background: aim for 7:1, especially small text (HIG Dark Mode).
@@ -132,10 +128,6 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 
 No native checkbox, radio, chip or tooltip on iOS: use switches, checkmark rows, pickers, and pointer-hover help only ✓ HIG Toggles (chips, tooltip ◌).
 
-### Machine-readable metrics
-
-`extras/platforms/ios/tokens.json` holds these numbers in pt; the rendered probe (`extras/scripts/probe/`) reads its `part` group. Change table and tokens together. Button padding and height tokens are secondary or unverified: the probe reports a miss as Soft with "unconfirmed value", never Hard. Confirm them from the iOS 27 UI Kit or a Simulator measure (open item in docs/sources/ios.md).
-
 No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `button` row and COMFORT's floors, and records the departure (`rules/base.md` → Stance).
 
 ## Structure
@@ -150,7 +142,7 @@ No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `but
 - Top-level sections (iPhone): `TabView` floating tab bar; `Tab(role: .search)` trailing; `Tab(role: .prominent)` for a cart-like action, still visible when the tab bar collapses (27).
 - Top-level sections (iPad): top tab bar with `.sidebarAdaptable`; `NavigationSplitView` plus inspector.
 - Hierarchy: `NavigationStack` with swipe-back, standard back chevron.
-- Actions: glass toolbar groups split by `ToolbarSpacer`; `.buttonStyle(.glass)` / `.glassProminent`. Overflow, pinning and minimize-on-scroll APIs (27 renames): `extras/platforms/ios/build.md` → Toolbar and minimize APIs.
+- Actions: glass toolbar groups split by `ToolbarSpacer`; `.buttonStyle(.glass)` / `.glassProminent`.
 - Sub-task: `.sheet` with detents and grabber. Decision: `.alert`, `confirmationDialog`.
 - Anchored choices: `Menu`, context menu, `.popover`.
 - Choice in a form: `Toggle`, `Picker`, checkmark rows; segmented `Picker` for a few peers; `TabsPickerStyle` (27) when segments switch views.
@@ -167,12 +159,12 @@ Review: the nine App Store Accessibility Nutrition Labels (VoiceOver, Voice Cont
 
 ## Motion
 
-Inherit system motion: `NavigationStack` push and swipe-back, sheets with detents, tab bar minimize on scroll, Liquid Glass morphing (`glassEffectID` inside a `GlassEffectContainer`), context-menu previews, SF Symbols `symbolEffect`, `sensoryFeedback` haptics paired with state changes. Tab switches don't animate content. Springs by default: no bounce for UI, small bounce for quick controls, bouncy only for level-3 moments. API per relationship, Reduce Motion switches and motion tests: `extras/platforms/ios/build.md` → Motion APIs.
+Inherit system motion: `NavigationStack` push and swipe-back, sheets with detents, tab bar minimize on scroll, Liquid Glass morphing (`glassEffectID` inside a `GlassEffectContainer`), context-menu previews, SF Symbols `symbolEffect`, `sensoryFeedback` haptics paired with state changes. Tab switches don't animate content. Springs by default: no bounce for UI, small bounce for quick controls, bouncy only for level-3 moments.
 
 ## Icons and fonts
 
 - Set ✓: SF Symbols, current release SF Symbols 27 (27.3 beta as of 2026-12-14), over 7,000 symbols, 9 weights, 3 scales. Check the current version at https://developer.apple.com/sf-symbols/ before naming it.
-- Use ✓: follow text weight and style. Filled symbols in tab bars, `.fill` variant for selected; no border rings in toolbars; every bar item has a title and a symbol; ellipsis only for overflow. Rendering modes, symbol motion, mirroring and custom glyphs: `extras/elements/icons-native.md` → SF Symbols in code.
+- Use ✓: follow text weight and style. Filled symbols in tab bars, `.fill` variant for selected; no border rings in toolbars; every bar item has a title and a symbol; ellipsis only for overflow.
 - License ✓ Design Resources License §2A: mockups of UIs for software that runs only on Apple OSes; §2B: no website content, no embedding in software. HIG bans symbols in app icons, logos or trademarked use. The SF Symbols app's own license was not read ◌.
 - Where allowed: rule 17. Never in an Android, Windows or other non-Apple product.
 - Stand-in ◌: Phosphor (MIT, regular or fill) or Lucide (ISC), labelled "stand-in for SF Symbols" (`elements/icons.md` → Set). Never Material Symbols drawn as if they were the iOS set.

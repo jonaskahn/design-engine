@@ -6,7 +6,7 @@ Loaded with `extras/elements/component-sheet.md` only outside the pilot: backfil
 
 | moment | sheet |
 |---|---|
-| backfill: first write into a code-only design | from the locked inventory, only if asked or the run builds over one new component |
+| backfill: first write into a code-only design | from the locked inventory, only if asked |
 | `tune` on a library with a sheet | touched sections; `tune · color`, `tune · density`, `tune · icons`, token changes: all (Keep in step) |
 | `continue`, build | a section per new component, when built |
 | `review` | `modes/review.md` → 1. Inputs |

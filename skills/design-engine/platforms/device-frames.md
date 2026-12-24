@@ -25,13 +25,13 @@ Fields per frame, pt (Apple) or dp (Android), portrait and landscape:
 | display corner radius | bezel art | device skin or bezel art |
 
 Rules:
-- **Look up, never recall** (`extras/intake/research.md` → Missing facts). Source order: Apple Design Resources product bezels (Photoshop, PNG; scale to points) and Simulator (window `safeAreaInsets`, status bar frame) · Android Studio device definition and emulator skin, `WindowInsets` (`statusBars`, `navigationBars`, `displayCutout`), `adb shell wm size`, `wm density` · then Known rows · then secondary pages, marked *(secondary)*. No source: draw plainly, mark ◌. Corner radius, Island size and punch-hole position are rarely in text: read bezel art or device skin.
+- **Look up, never recall** (`rules/base.md` → Missing facts). Source order: Apple Design Resources product bezels (Photoshop, PNG; scale to points) and Simulator (window `safeAreaInsets`, status bar frame) · Android Studio device definition and emulator skin, `WindowInsets` (`statusBars`, `navigationBars`, `displayCutout`), `adb shell wm size`, `wm density` · then Known rows · then secondary pages, marked *(secondary)*. No source: draw plainly, mark ◌. Corner radius, Island size and punch-hole position are rarely in text: read bezel art or device skin.
 - **Unchecked frame:** any ◌ field: caption "approximate frame"; Build Notes list them. Never present a guessed radius or inset as the device's.
 - **Each OS draws only its own system parts** (per-OS list: preview files, Known rows). Never copy one OS's part to the other: no iPad home indicator on an Android tablet, no Dynamic Island on a Pixel.
 - **Content respects insets.** Top bars start at the safe-area top, not the status bar's bottom when they differ. Bottom bars and floating controls sit above home indicator or gesture handle. Imagery may run under bars (edge-to-edge); text and controls may not.
 - **Screen corners** follow the display radius; the bezel adds width outside the screen. Content corners nest concentrically (`platforms/ios/look.md` → Foundations).
 - **System glyphs:** the OS's set (`elements/icons.md` → Previews).
-- **Mark the frame:** the screen element carries `data-platform="ios|android"` and `data-device="<name>"`, so `measure.mjs` and the scanner judge its contents by that platform (`extras/checks/verify.md` → Rendered comfort).
+- **Mark the frame:** the screen element carries `data-platform="ios|android"` and `data-device="<name>"`, so the scanner judges its contents by that platform.
 - **Bezel art:** official bezel when on disk; device chrome only, never the app. Apple bezels in marketing follow Apple's marketing guidelines: check before a preview leaves the project. No art: plain neutral frame, no fake reflections.
 
 ## Known rows
@@ -42,5 +42,5 @@ Change a row there only from a source, with its mark. *(secondary)* and ◌ rows
 
 ## Checks
 
-- Visual pass (`extras/checks/verify.md` → Visual → Preview frames): fields match the device row, only each OS's own parts, nothing interactive under a cutout or home indicator.
+- Look (`checks/quick-check.md` → 2. Look): fields match the device row, only each OS's own parts, nothing interactive under a cutout or home indicator.
 - Frame from memory, or one OS's part on the other: mobile tell (`checks/app-tells.md`).

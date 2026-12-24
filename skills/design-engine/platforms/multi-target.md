@@ -1,6 +1,6 @@
 # Multi-target
 
-Any native target, or one product on several app types or OS targets. Cross-platform framework in use: `extras/platforms/frameworks.md` → Frameworks. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Say which and why. Verified as of: 2026-12-11.
+Any native target, or one product on several app types or OS targets. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Say which and why. Verified as of: 2026-12-11.
 
 ## Brand layer vs platform layer
 
@@ -20,7 +20,7 @@ Default: **native per platform, brand in content.**
 - `custom`: structure and look are the app's own. The platform contract stays (`platforms/duties/all.md`).
 - `mixed`: the layers in `settings.look-scope` follow `custom`, every other layer `native`.
 
-An unlisted part has no checked number: look it up (`extras/intake/research.md` → Missing facts), or draw it as approximate (`rules/base.md` → Origin tags).
+An unlisted part has no checked number: look it up (`rules/base.md` → Missing facts), or draw it as approximate (`rules/base.md` → Origin tags).
 
 ## Native by default
 
@@ -41,11 +41,11 @@ Each part follows its platform unless the user says otherwise. Shared layout nev
 | top-level sections | floating tab bar | navigation bar |
 | sheet | detents and grabber | modal bottom sheet, drag handle |
 
-Empty cell: look it up (`extras/intake/research.md` → Missing facts); never borrow the other column.
+Empty cell: look it up (`rules/base.md` → Missing facts); never borrow the other column.
 
 ## Library
 
-- **One DESIGN.md** for all targets; brand tokens shared. A `## Platform mapping` table under Colors and Typography maps each brand token to each target slot (slot examples: `extras/delivery/templates/library-files.md`). Never invent per-platform tokens.
-- `settings.targets` (lead first), file `platforms:` and per-target Structure and Motion Map blocks: `extras/delivery/templates/library-files.md`.
-- **Pilot:** lead target's key screen plus one check screen on a second target, one with a different layout pull if there is one (phone vs desktop window): proves the brand layer travels. Not a second direction: it replaces the second screen; pilot stays at two (`extras/delivery/pilot.md` → Which screens).
+- **One DESIGN.md** for all targets; brand tokens shared. A `## Platform mapping` table under Colors and Typography maps each brand token to each target slot. Never invent per-platform tokens.
+- `settings.targets`: lead target first.
+- **Pilot:** lead target's key screen plus one check screen on a second target, one with a different layout pull if there is one (phone vs desktop window): proves the brand layer travels. Not a second direction: it replaces the second screen; pilot stays at two (`modes/sketch.md` → Pilot).
 - Bundles vary only the brand layer. Each sample page shows the lead target.

@@ -20,7 +20,7 @@ Posture leans sovereign; confirm by task frequency. Every frequent action gets a
 
 **Settings and secondary windows:** separate settings window (macOS ⌘,; GNOME AdwPreferencesDialog) · in-app page (WinUI NavigationView settings item; Kirigami FormCard pages) · per-object inspector.
 
-**Density:** platform metrics; comfortable for consumer, compact for pro tools (macOS compact control metrics, WinUI compact density; GNOME keeps standard Adwaita metrics: `.compact` is for status pages only, `extras/platforms/gnome/look.md`).
+**Density:** platform metrics; comfortable for consumer, compact for pro tools (macOS compact control metrics, WinUI compact density).
 
 ## Required states
 

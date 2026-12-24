@@ -13,7 +13,7 @@ Craft defaults, not questions. Override with a stated cost.
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).
 - Built to be left and come back to: every contract row that applies to this screen, from the first draft (`platforms/duties/all.md` → Between screens). Build Notes name the rows only the app's code can finish.
 - Native-first motion fitted to the screen (`elements/motion.md`).
-- Space, text and contrast fitted to the density level. The scanner checks them after the build, the probe on the rendered screen (`rules/comfort.md`, Screen is the truth below).
+- Space, text and contrast fitted to the density level. The scanner checks them after the build (`rules/comfort.md`).
 - One icon set per target. Placements come from the project level and component slots (`elements/icons.md`).
 - Structural row dividers allowed unless `borders: strict`.
 
@@ -21,9 +21,9 @@ Craft defaults, not questions. Override with a stated cost.
 
 A design choice is done when the rendered screen shows it, not when the source says it.
 
-- **Measurable.** Every choice becomes a number someone can check on screen: from `platforms/<platform>/look.md` → Control metrics (and `extras/platforms/<platform>/tokens.json`), DESIGN.md, the scanner tables, or the user's own words. "Comfortable padding" becomes "≥ the `COMFORT` floor on every side, left and right even".
-- **Read the computed result.** The probe (`extras/scripts/probe/`) renders the screen. It checks inset and balance, fit, target, contrast, consistency, floating items and the cascade. It runs in every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open), every shipped theme and every device frame (`extras/checks/verify.md` → Probe). The scanner stays the fast check before it.
-- **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. Hard: a reset or global rule that beats a component rule and leaves a box with a background or border under its padding floor (scanner `cascade-floor`, probe `cascade`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
+- **Measurable.** Every choice becomes a number someone can check on screen: from `platforms/<platform>/look.md` → Control metrics, DESIGN.md, the scanner tables, or the user's own words. "Comfortable padding" becomes "≥ the `COMFORT` floor on every side, left and right even".
+- **Read the computed result.** On the rendered screen, look at inset and balance, fit, target, contrast, consistency, floating items and the cascade. In every state (default, pressed, selected, disabled, empty, loading, error, toast, sheet and menu open) and every shipped theme. The scanner is the fast check before it (`checks/quick-check.md`).
+- **Cascade.** A reset or global rule never decides how a component looks. Scope a reset with `:where()`, or keep it to properties no component sets. Hard: a reset or global rule that beats a component rule and leaves a box with a background or border under its padding floor (scanner `cascade-floor`). An inline `style` never carries a component's look: a value that must stay inline gets a one-line reason.
 - **Fix the source, not the symptom.** Before adding a rule, find the layer that set the wrong value: resets, globals, inline styles, then the component. Override budget: `!important`, a longer selector added only to win, or more than one override for one problem means the base layer is wrong. Fix it there. Every override that stays gets a one-line reason beside it.
 - **Honest report.** Nothing rendered: **Not checked on screen**, never "passes" or "done" (`checks/quick-check.md` → Report).
 
@@ -31,8 +31,12 @@ A design choice is done when the rendered screen shows it, not when the source s
 
 - Agent review is not user testing. For work that ships to real people, Build Notes recommend a three-user think-aloud session on the primary task.
 - Taste numbers live only in the scanner tables: spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion, layout drift, consistency tolerance. Tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT`, `DRIFT`, `CONSIST` (`node <skill-dir>/scripts/slop-scan.mjs --tables`, or read the top of that file without Node).
-- Platform measurements live in `platforms/<platform>/look.md` → Control metrics, with the same numbers in `extras/platforms/<platform>/tokens.json` for the probe. The scanner's `TARGET` table mirrors `UX-F1` for the tools.
+- Platform measurements live in `platforms/<platform>/look.md` → Control metrics. The scanner's `TARGET` table mirrors `UX-F1` for the tools.
 - Rule text cites the table. Standards keep their own numbers (target size, contrast, text spacing, flashes, timing limits). A tell may quote the default it describes.
+
+## Implement
+
+To the Final Prompt and DESIGN.md, whichever exist: reuse stack, components, tokens, conventions. Empty repo: scaffold the simplest sensible app for the experience and platform, native toolkit unless the user chose otherwise; state the choice. Whoever builds a part gets the ledger and the Avoid list.
 
 ## Coherence check
 

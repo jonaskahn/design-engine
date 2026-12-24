@@ -26,11 +26,20 @@ Leaving out an icon that items 1–3 and the project level call for is a gap, no
 
 ### Per target
 
-Native targets, previews of native screens: `extras/elements/icons-native.md` (load when a target is native).
+A native target uses its platform's own set, fixed and **Recommended**: SF Symbols on Apple, Material Symbols on Android, Segoe Fluent Icons or Fluent UI System Icons on Windows. License and preview stand-in: `platforms/<platform>/look.md` → Icons and fonts.
+
+- Several native targets: one set per target, never one set on all. Placement and meaning are shared (brand layer); glyphs are each platform's.
+- Record `settings.icon-set: platform`. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>`. No colon after `web`, so the YAML stays one value.
 
 ### Previews
 
-Native glyphs in design-only HTML previews, iOS and Android glyph table: `extras/elements/icons-native.md` → Previews.
+A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs; the wrong set reads as the wrong platform:
+
+- **Apple:** SF Symbols only where `platforms/ios/look.md` → Icons and fonts allows (check the current license text first; never in a web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in the caption and Build Notes.
+- **Android:** Material Symbols, in the profile's style.
+- **Fonts:** a system font loads only by name in the font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`). Never embed or host a font whose license forbids it.
+- **License unclear:** use the platform file's stand-in and label it. A local mockup may use more than a public page.
+- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never another OS's glyphs, never the product's set.
 
 ### Web, no set yet
 
@@ -100,11 +109,11 @@ Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest hon
 | balanced | + recognition at speed (2) and scanning aid (4) | apps, dashboards, desktop tools, mobile utilities |
 | rich | + icon-only where space requires (5) and leading menu glyphs | sovereign editors, pro tools |
 
-One project level, from surface and posture, stored as `settings.icons`. Memory can shift the recommendation one step. A locked placement survives level changes unless explicitly reopened.
+One project level, from surface and posture, stored as `settings.icons`. A locked placement survives level changes unless explicitly reopened.
 
 ## Plan
 
-Derive placements from the level and each component's `## Icon slots` (`extras/delivery/templates/library-files.md`). Show only slots that meet their minimum level and apply to the variant. `{icons.<name>}` maps a slot to its glyph ID in DESIGN.md. Apply confirmed exceptions last, never against platform or accessibility needs. Confirm the level and exceptions, not every placement.
+Derive placements from the level and each component's icon slots. Show only slots that meet their minimum level and apply to the variant. `{icons.<name>}` maps a slot to its glyph ID in DESIGN.md. Apply confirmed exceptions last, never against platform or accessibility needs. Confirm the level and exceptions, not every placement.
 
 **Already approved** (never asked, tagged `[platform]` or `[locked]`): platform-required icons (back or up, modal close, window controls, search-field glyph, iOS and Android bar glyphs with labels, icons that native menus draw); placements the lock settled; status icons with text at every level; convention placements at every level except none.
 
@@ -133,8 +142,8 @@ Visual pass backs every scanner id.
 | tier | rule (scanner id) |
 |---|---|
 | Floor `UX-F4` | icon-only control, no accessible name (`icon-no-name`) |
-| Hard | two sets on one target (`mixed-icon-sets`); emoji as icons (`emoji-icon`); one OS's glyphs on another OS's screen or system bar, idiom leakage (`platform-icon-leak`; `extras/checks/verify.md` → Preview frames) |
+| Hard | two sets on one target (`mixed-icon-sets`); emoji as icons (`emoji-icon`); one OS's glyphs on another OS's screen or system bar, idiom leakage (`platform-icon-leak`) |
 | Hard `UX-H13` | icon-only navigation where labels are expected (`icon-only-nav`, partial, + UX lens) |
 | Soft | set by reflex, Lucide with no `icon-set:` (`icon-reflex`); stock feature icons, sparkle for AI, icons in tiles (`lucide-five`, `sparkle-ai`) |
 | Soft, P2 | missing expected glyph (`icon-missing`) |
-| P1 alignment | a glyph outside the level or slots, with no recorded exception (`extras/checks/review/page.md` → Reviewers) |
+| P1 alignment | a glyph outside the level or slots, with no recorded exception |

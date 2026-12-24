@@ -18,12 +18,12 @@ Native target with system colors as-is: locked as "platform default"; only the a
 
 New design: each bundle carries one palette built here. First read the context: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
 
-**Research** with web tools, inside the shared budget (`extras/intake/research.md` → Budget); reuse findings first.
+**Research** with web tools, only what the options need; reuse findings first.
 1. Brand's own colors: official site, brand guide, press kit, app icon. Found: Existing, "found on the web".
 2. **Same-logic products:** 3–5 real products with the same category, task and audience (a pantry app looks at food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, action color placement, status, dark mode tuning.
 3. **Category crowd:** competitors' dominant colors, so one option can stand apart on purpose.
 4. Audience and market: locale color meanings, sector conventions that carry meaning (finance, health, safety).
-5. A chosen reference: its official tokens, per lock-in.
+5. A chosen reference: its official tokens.
 
 **Options:** 2–3 standalone, or one per bundle; each a complete role set.
 - **From the web** (1–2): one per same-logic product or reference, **adapted, not copied**: keep hue family and role logic, re-tune every value to this app's roles, the contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
@@ -49,7 +49,7 @@ Direction pick: bundle cards and sample pages carry the palette (`direction/pick
 
 Picked means locked (`intake/request.md` → Lock); no later step re-picks a color, only Change does. Unattended: `rules/base.md` → Unattended; stop before the pilot.
 
-Record at `extras/delivery/library.md` → Write: DESIGN.md `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`delivery/design-md.md`); `docs/designs/color-palette.md` (`extras/delivery/templates/library-files.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
+With a DESIGN.md: `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`delivery/design-md.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
 
 ## Change
 

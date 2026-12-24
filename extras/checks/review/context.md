@@ -68,7 +68,7 @@ Who judges at each level: `extras/checks/review/page.md` → When. What it chang
 | heavy | medium, the risk rules on every screen, and web research before judging (`extras/intake/research.md` → Heavy research) |
 
 **Pick:**
-1. `review` mode: `modes/review.md` → 2. Level, for this run only.
+1. `review` mode: the request names it, else Suggest one, below. For this run only.
 2. Any other mode: the builder picks from the stakes, first match. A risk screen: medium (the brief's Job alone does not count here). A restyle or copy change with no flow change: light. An application surface, a screen that takes input, a `tune` that changes a flow, form or navigation: medium. Content, marketing and personal pages: light. Heavy only when the user names it.
 3. A level the user names wins for that run, either way. The packet header and Build Notes record it with its reason.
 4. Never stored. No setting holds a level; a `settings.review` left in an old DESIGN.md is ignored.
@@ -79,3 +79,20 @@ Who judges at each level: `extras/checks/review/page.md` → When. What it chang
 - **Argue against first.** Before any verdict, write the strongest case that this screen fails its user on a top task. Five sentences at most. Check each claim on the captures: what holds becomes a finding, the rest is listed as dropped.
 - **No pass without evidence.** A pass names what was checked and where: capture region or probe node. A rule not checked is `not checked`, never a pass.
 - **Task-path promotion.** A P2 that slows or confuses a step of a top task counts as P1 and blocks the gate. One capped as *assumed*, *unverified* or *unevidenced* never promotes. P3 never promotes to P1.
+
+### Suggest one
+
+For `review`, from the app's size and complexity, once detection has run. Count screens in scope from routes, root views or the pages given. The higher of the two columns wins. The counts are this skill's judgment, not a standard.
+
+| suggests | screens in scope | complexity |
+|---|---|---|
+| light | 1–3 | mostly reading, one kind of user, little to fill in |
+| medium | 4–15 | sign-in, forms, search and filters, or two kinds of user |
+| heavy | over 15 | one of: money, health, permanent deletion. Or two of: several platforms, three or more kinds of user, long multi-step tasks, dense or live data, works offline |
+
+- **Level named:** use it. The app points higher: say so in one line of the report.
+- **None named, medium suggested:** start.
+- **None named, light or heavy suggested:** ask once before the gate, with the reason and the rough cost. "28 screens, three kinds of user, payments. Heavy on the 8 main screens (**Recommended**, about 325k tokens) or medium (about 260k)?" No answer or unattended: medium.
+- **Cost** in tokens of instructions, light · medium · heavy: first screen about 50k · 65k · 70k; each extra screen about 10k · 28k · 30k. Heavy adds 30–60k of web research once per run. Captures come on top.
+
+Which screens the reviewers take in a large app: `modes/review.md` → 2. Scope.

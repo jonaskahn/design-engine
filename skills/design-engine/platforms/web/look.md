@@ -15,7 +15,7 @@ Browser and OS draw the look (system font, native controls, the user's light or 
 3. One accent hue, for primary action, links, selection and focus only.
 4. Two weights only: 400 and 600.
 5. Text never below 12px. Sizes in `rem`, so the user's font size applies.
-6. Long reading text and CJK markets take the market's font stack (`extras/markets/<locale>.md`) or plain `sans-serif`. `system-ui` is for UI; it can pick a poor face for long paragraphs ✓ MDN.
+6. Long reading text and CJK markets take the market's font stack or plain `sans-serif`. `system-ui` is for UI; it can pick a poor face for long paragraphs ✓ MDN.
 7. Every value comes from the tables below. A brand accent replaces `--accent`; re-check contrast (Color).
 
 ## Type

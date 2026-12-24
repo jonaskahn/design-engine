@@ -4,7 +4,7 @@ Verified as of: 2026-12-13. Sources: https://design-system.service.gov.uk/patter
 
 ## How a kind works
 
-A kind adds open points to the routed surface or app file. It never picks layout, pattern or look; answers, research and direction pick do. Novelty budget holds (`UX-H12`). It never overrides a platform convention; the profile stays the base. Matching: `SKILL.md` → Kind.
+A kind adds open points to the routed surface or app file. It never picks layout, pattern or look; answers, research and direction pick do. Novelty budget holds (`UX-H12`). It never overrides a platform convention; the profile stays the base. Matching: `extras/index.md` → Kind.
 
 - **Ask:** questions that change the result. They join the routing or pick turn, count toward its limit and overflow first (`intake/request.md` → Turns). Skip what request, code, library or market answers.
 - **Look up:** inside the shared research budget (`extras/intake/research.md` → Budget). Official platform pages first, then 3–5 shipped products of the same category and market; each kind lists only additions. A finding is a sourced option, never a rule. No web tools: ask instead; Build Notes say "kind research not run".

@@ -2,15 +2,15 @@
 
 Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
 
-Contents: Detect · Market signals · State · Lock · User store · Inventory · Intent or craft · Options · Turns · Voice
+Contents: Detect · Market signals · State · Lock · Inventory · Intent or craft · Options · Turns · Voice
 
 ## Detect
 
 Read only design-bearing files. Never open `.env`, credentials or secrets.
 
 1. **DESIGN.md**: repo root, then `docs/`, then `design/`. Read front matter (`settings:`, tokens), Components index, Screens index.
-2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files, don't read them (`extras/delivery/library.md → Load`).
-3. **Code**, for what DESIGN.md leaves open: `intake/project.md`, in one more batch.
+2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files, don't read them (`intake/project.md → Load`).
+3. **Code**, for what DESIGN.md leaves open: `intake/project.md → Scan list`, in one more batch.
 4. Components and screens in code that the indexes don't list.
 5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
 6. Market signals, below.
@@ -31,7 +31,7 @@ Signals suggest a market, never decide one (`intake/market.md → Choose`). Each
 | found | state | next |
 |---|---|---|
 | DESIGN.md with `status: confirmed <date>`, no `previews/direction.md` | confirmed library | locked; no direction pick or pilot unless reshape reopens slots |
-| design in code, no DESIGN.md; or a DESIGN.md with no `status` | code-only design | lock it; backfill when the run writes files (`extras/delivery/library.md → Write`) |
+| design in code, no DESIGN.md; or a DESIGN.md with no `status` | code-only design | lock it (Lock, below) |
 | `status: draft`, previews without DESIGN.md, or `previews/direction.md` | pilot pending | resume at the pilot with the recorded direction |
 | nothing | new design | full `sketch` with a pilot |
 
@@ -45,11 +45,7 @@ A found design is locked: suggestions extend it, never replace it. No value is i
 - Locked means not re-asked, never closed. The user can reopen any locked value any time: `tune` for one slot, `reshape` for many; state the cost once. Nothing reopens a lock on its own.
 - Partial design: lock what exists. The direction pick runs only for open slots.
 
-Capture: color roles with dark counterparts · type families, scale, weights · radius, spacing, elevation · motion (durations, easings, springs, native transitions) · layout with paths: shell regions, navigation model and capacity, container widths, breakpoints, shared page templates · component conventions, signature moves · components and screens in code, with paths · logo and imagery treatment. Writing runs turn this into DESIGN.md and the foundation files.
-
-## User store
-
-After the project (`extras/delivery/user-store.md`). No folder: say nothing. Read `memory.md` and `index.md` only. Open an entry only when its index row matches the task's kind, app type and market; `facts/` rows match by platform or topic. Its reach: `rules/base.md → Precedence`.
+Capture: color roles with dark counterparts · type families, scale, weights · radius, spacing, elevation · motion (durations, easings, springs, native transitions) · layout with paths: shell regions, navigation model and capacity, container widths, breakpoints, shared page templates · component conventions, signature moves · components and screens in code, with paths · logo and imagery treatment. Only a run whose output is docs writes this down (`delivery/design-md.md`).
 
 ## Inventory
 
@@ -62,10 +58,9 @@ Foundations: palette ✓ · type ✓ · layout ✓ · motion ✓ · shapes inlin
 Layout: shell ✓ (sidebar + top bar, app/layout.tsx:12) · breakpoints 640/1024/1280 ✓ · templates: list ✓ · form ✓ · code only: list-detail
 Components (12): button ✓ · text-field ✓ · data-table ✓ … · code only: toast, date-picker
 Screens (5): orders verified · order-detail built · settings planned · billing planned
-User store — memory 14 lines · 2 entries match (styles/harbour-signal, markets/de-de)
 ```
 
-Mark items ✓ documented, *code only* or *missing*. Nothing found: one line, "No existing design". No store: no store line. The market always shows its origin. Signals pointing to another market than the library's: add once `market de-DE [user] · signals suggest vi-VN (time zone) · change with tune · market`.
+Mark items ✓ documented, *code only* or *missing*. Nothing found: one line, "No existing design". The market always shows its origin. Signals pointing to another market than the library's: add once `market de-DE [user] · signals suggest vi-VN (time zone) · change with tune · market`.
 
 ## Intent or craft
 
@@ -86,8 +81,8 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 ## Turns
 
 - Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
-- **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`intake/look.md`), a kind's Ask lines, the web archetype shortlist (structure open).
-- Every decision line counts toward the four, Market and kind Ask lines included. The Market line (`intake/market.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`, or one still `detected` or `suggested`. Over four: scope first, then the most consequential; the rest is overflow. Kind Ask lines overflow before scope, target, surface and look lines.
+- **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`intake/look.md`), the output when unclear (`intake/output.md` → When to ask), the web archetype shortlist (structure open).
+- Every decision line counts toward the four, the Market line included. The Market line (`intake/market.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`, or one still `detected` or `suggested`. Over four: scope first, then the most consequential; the rest is overflow.
 - **Overflow** intent rides extra lines in the direction pick (mirror: the report question). No pick (tune), or previews need the answer: one short second turn, overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.
@@ -97,4 +92,4 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 
 - Mirror the user's language. Bilingual only when asked or clearly useful.
 - Concrete interface terms, not mood labels. Questions, confirmations and option lines in full sentences.
-- Option catalogs (`extras/direction/option-lists.md`) support decisions, not a checklist. Options combine; skip irrelevant ones.
+- Options combine; skip irrelevant ones.

@@ -18,13 +18,9 @@ Standard window, `NSToolbar` or SwiftUI toolbar, `NavigationSplitView` sidebar, 
 
 Deviate for immersive or creative tools that want a custom canvas shell. Keep the menu bar, standard traffic lights, full-screen and tiling regardless.
 
-## Recent changes
-
-Tahoe (26) and 27 release notes, and touch-display Macs: `extras/platforms/macos/changes.md`. Load only to refresh this file, check a release, or when the app supports touch.
-
 ## Default rules
 
-Contract rules (every look): 10, 12 (10 pt floor), 13 (light, dark, increased contrast), 20. The rest are idiom: judged where `extras/checks/review/native.md` → Layers says. Contract values: `platforms/duties/desktop.md`.
+Contract rules (every look): 10, 12 (10 pt floor), 13 (light, dark, increased contrast), 20. The rest are idiom: judged only under a native look (`rules/anti-slop.md` → Hard tells, item 5). Contract values: `platforms/duties/desktop.md`.
 
 1. Draw one standard window: traffic lights top-leading, colored only in the key window, gray in main-not-key and inactive windows.
 2. Integrate the toolbar with the title bar. Title the window in under 15 characters and never with the app name.
@@ -67,7 +63,7 @@ Contract rules (every look): 10, 12 (10 pt floor), 13 (light, dark, increased co
 | Caption 1 | Regular | 10 | 13 | Medium |
 | Caption 2 | Medium | 10 | 13 | Semibold |
 
-Tracking ✓ in 1/1000 em, 10 to 48 pt: `extras/platforms/macos/tokens.json` → `tracking`; read it only to draw a preview. For 13 pt: `letter-spacing: -0.006em` (≈ −0.08px). Control text uses the `NSFont` variants (`extras/platforms/macos/build.md` → Glass and extras).
+Tracking ✓, for a preview only. For 13 pt: `letter-spacing: -0.006em` (≈ −0.08px). Control text uses the `NSFont` variants.
 
 ### Spacing
 
@@ -79,9 +75,9 @@ None published ✓. Concentric with the container (`cornerConfiguration`, `.cont
 
 ### Color
 
-✓ HIG Color. Dynamic `NSColor` roles for label, text, link, window, control and under-page backgrounds, alternating rows, control text, accent, selection, separator, grid and focus (full list: `extras/platforms/macos/build.md` → Color roles). Respect the user's accent and highlight color: the app accent applies only when the user's accent setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
+✓ HIG Color. Dynamic `NSColor` roles for label, text, link, window, control and under-page backgrounds, alternating rows, control text, accent, selection, separator, grid and focus. Respect the user's accent and highlight color: the app accent applies only when the user's accent setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
 
-- System colors for previews only, never hard-coded in a build: one RGB table for all Apple platforms, `extras/platforms/ios/tokens.json` → `color`.
+- System colors for previews only, never hard-coded in a build: one RGB table for all Apple platforms; look the values up (`rules/base.md` → Missing facts).
 - Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. The floor (`rules/base.md` → Floors) wins where HIG's "or bold" is looser than the WCAG large-text size, and over the default accent: accent fills under white text and accent text fail 4.5:1 in every hue but indigo. Previews use the IC value or a darker shade and say so in Build Notes. The tint stays for icons and fills with no text (3:1).
 
 ### Materials
@@ -123,7 +119,6 @@ Sidebar (source list) · content · optional inspector. Toolbar with unified tit
 - Toolbar: `NSToolbar` / SwiftUI toolbar; `NSToolbarItemGroup.role`; `.prominent` style; badges.
 - Tabs (rule 18): `NSSegmentedControl` with `role = .tabs` or SwiftUI `TabsPickerStyle` (inspector `TabView`s take it automatically); window tabs are system.
 - Temporary task: sheet attached to the window. Anchored transient: popover, `Menu`.
-- Glass and other AppKit APIs: `extras/platforms/macos/build.md` → Glass and extras.
 
 ## Accessibility settings
 
@@ -133,11 +128,11 @@ Review: open every menu and check it against `platforms/duties/desktop.md`; try 
 
 ## Motion
 
-Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, popovers, toolbar and sidebar collapse, list selection, glass morphing. Split-view content changes in place or crossfades, never pushes. Apple publishes no durations: inherit system timing. API per relationship, Reduce Motion switch and test: `extras/platforms/macos/build.md` → Motion APIs.
+Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, popovers, toolbar and sidebar collapse, list selection, glass morphing. Split-view content changes in place or crossfades, never pushes. Apple publishes no durations: inherit system timing.
 
 ## Icons and fonts
 
-- Set ✓: SF Symbols 27, over 7,000 symbols, nine weights, three scales; monochrome, hierarchical, palette, multicolor. Follow text weight and style; rendering modes and `symbolEffect` as on iOS (`extras/elements/icons-native.md` → SF Symbols in code).
+- Set ✓: SF Symbols 27, over 7,000 symbols, nine weights, three scales; monochrome, hierarchical, palette, multicolor. Follow text weight and style; rendering modes and `symbolEffect` as on iOS.
 - Toolbars take outline symbols with no bezel or circle; sidebars tint symbols with the accent (rule 5).
 - License ✓ HIG SF Symbols: never in app icons, logos or trademarked use; Apple-product symbols shown but never customized. Design Resources license ✓: mockups of UI for Apple-OS software only; no website content or other distributed work.
 - Allowed only in a local, design-only Mac mockup, after the user checks the SF Symbols app's own license text. Never in published web previews, web builds, non-Apple targets.

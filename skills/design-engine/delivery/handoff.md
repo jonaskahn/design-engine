@@ -1,13 +1,25 @@
 # Handoff
 
-Use once the direction is defined. Shape by mode:
+What the user gets at the end. Give only the chosen outputs (`intake/output.md`), in one response, in the order of the sections below.
 
-- `sketch` new design, `reshape` with a new direction: pilot response first (`extras/delivery/pilot.md`); after confirmation, all four sections in one response.
-- `sketch` on an existing design: all four sections, one response.
-- `tune`: Tune handoff.
-- `mirror`: report and blocking question (`modes/mirror.md`), then the target mode's handoff.
-- `continue`: the resolved `tune` or `sketch` handoff.
-- `review`: review report (`modes/review.md` → Report).
+| output | sections |
+|---|---|
+| result | Result report · Build Notes |
+| mockup | the page · Result report · Build Notes |
+| prompt | 1. Selected direction · 2. Final Prompt · 4. Build Notes |
+| docs | 1. Selected direction · 3. DESIGN.md · 4. Build Notes |
+
+- Several outputs: each section once. Result report replaces Selected direction when both apply.
+- `tune`: Tune handoff. `mirror`: report and blocking question first (`modes/mirror.md`), then the target mode's handoff. `continue`: the resolved mode's handoff. `review`: `modes/review.md` → 4. Report, never this file.
+- Clear output and nothing extra asked: end with the one question of `intake/output.md` → When to ask.
+
+## Result report
+
+Short, in plain words:
+- what changed or was made, one line per file or screen, and how to see or run it;
+- the look in 3–5 lines with origin tags, when it is new;
+- the check's report line (`checks/quick-check.md` → Report), with what nobody checked;
+- what is still open and needs the user.
 
 ## 1. Selected direction
 
@@ -39,26 +51,27 @@ Target tool:
 - several targets: one shared brand section, one short section per target (`platforms/multi-target.md`);
 - no framework instructions unless the framework is known.
 
-## 3. DESIGN.md and library
+## 3. DESIGN.md
 
-- Always: one fenced `markdown` block per `delivery/design-md.md`, with indexes, also when the file is written to disk. It never ends the turn; Build Notes follow.
-- When the library is written (`extras/delivery/library.md` → Write), also write the file where DESIGN.md was found, else repo root. The write never replaces the block.
-- Then a **Library** list, one line per file written, updated, or left `planned` / `code only`, with status. Web: the component sheet on its own line with its score line (`extras/elements/component-sheet.md` → Checks). Paste library files only when they couldn't be written and the user asked.
+Only when docs is a chosen output, or a confirmed DESIGN.md exists and this run changed what it records.
+
+- Permanent storage (`intake/host.md`): write the file where DESIGN.md was found, else repo root, and name it. No other file.
+- Temporary storage or no project: one fenced `markdown` block per `delivery/design-md.md`, with indexes. It never ends the turn; Build Notes follow.
+- Library files that already exist and changed: one line per file, with status.
 
 ## 4. Build Notes
 
 Only practical consequences useful outside the prompt; files that add a note give its wording:
 - assets or copy still to supply; privacy placeholders that must stay placeholders;
 - risky responsive or interaction areas; implementation dependencies; validation priorities;
-- reference status (`extras/references/index.md`); bundles shown, pick or mix; palette source, research URLs, contrast fixes; font licensing;
-- gate: score line, open agent findings (unevidenced and ◐ apart), false positives, level, risk and their reason, `[assumed]` context lines, the research check's three steps, what couldn't be checked here;
+- reference status; bundles shown, pick or mix; palette source, research URLs, contrast fixes; font licensing;
+- the check: open findings (unevidenced and ◐ apart), false positives, `[assumed]` lines, what couldn't be checked here;
 - think-aloud advice for work that ships to real people (`rules/build.md`);
 - ledger exceptions added this run; Hard tells in a locked design, fix offered (`rules/anti-slop.md` → Where the result goes);
 - profile defaults overridden, their cost; framework limits (imitation instead of native), transitions included;
 - motion risks: custom transitions replacing native ones, platform bugs to test on a device, signature moment;
 - verification plan or results; what needs a device or a person;
-- Unchecked facts (◌, `rules/base.md` → Origin tags); `not refreshed (budget)` items; trend and market research status (`extras/direction/trends.md`, `extras/markets/research.md`);
-- last: this run's user-store writes with the undo line, or nothing.
+- Unchecked facts (◌, `rules/base.md` → Origin tags); lookups that did not run, market ones included.
 
 Never repeat the direction or prompt. Nothing useful: `No additional build notes.`
 
@@ -66,19 +79,18 @@ Never repeat the direction or prompt. Nothing useful: `No additional build notes
 
 One response:
 
-1. **Change summary:** part, problem, slot and layout boundary, what changes and stays; locked values reused, with sources.
-2. **Final Prompt** scoped to the part, fenced: task, files and components to reuse, shell and template it sits in, what must not move, states to cover, platform conventions, its Motion Map rows when it moves, acceptance criteria, Avoid list (from the ledger when one exists).
-3. **DESIGN.md and library:** merged DESIGN.md only when tokens or settings changed, else `No token changes.`; then the Library list of files touched or created.
+1. **Result report**, above, plus: problem, slot and layout boundary, what stays; locked values reused, with sources.
+2. **Final Prompt**, only when prompt is a chosen output; scoped to the part, fenced: task, files and components to reuse, shell and template it sits in, what must not move, states to cover, platform conventions, its Motion Map rows when it moves, acceptance criteria, Avoid list (from the ledger when one exists).
+3. **DESIGN.md:** the changed lines, only when one exists or docs is chosen and tokens or settings changed. Then existing library files touched.
 4. **Build Notes** as above, plus inconsistencies found in the existing design and left alone.
 
 ## Final check
 
 Before responding:
-- every section for the mode present, Build Notes last; sections agree;
-- DESIGN.md tokens match the prompt's values exactly, motion tokens included;
-- Library list matches what was written; no library file redefines a token;
+- every section of the chosen outputs present, no other, Build Notes last; sections agree;
+- DESIGN.md tokens match the prompt's values exactly, motion tokens included; no library file redefines a token;
 - brief exists (or ledger reused), plan check passed, Avoid names specific patterns;
-- after a build, the gate ran with the agents its triggers call, or skipped parts are named with reason;
+- after a build, the check ran, or skipped parts are named with reason;
 - one final direction only.
 
-Asked to build, implement or fix: the handoff is a midpoint. Steps: `extras/delivery/build.md`.
+Asked to build, implement or fix with a prompt or docs beside it: those are a midpoint. Build next (`rules/build.md` → Implement), then the Result report.

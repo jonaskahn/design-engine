@@ -25,48 +25,21 @@ docs/designs/
 - Design docs already elsewhere: use that folder, record it in `settings.library`. Never move existing files.
 - Foundation with less than ~10 lines of detail stays prose in DESIGN.md: `Details: inline`. Often elevation, shapes, iconography.
 - File names kebab-case, matching the code's component or screen name (`date-picker.md`).
-- Templates: `extras/delivery/templates/library-files.md`.
-
-## Load
-
-Read only what the task touches.
-
-- **Always:** DESIGN.md (tokens, settings, indexes, ledger).
-- **Foundations:** only the slot touched. Role added or adjusted: `color-palette.md`. New text style: `typography.md`. Anything that moves: `motion.md`. New screen, responsive change or the shell: `layout.md`.
-- **One screen:** its file, then the component files it lists.
-- **New screen:** match it to a page template (`layout.md` → Page templates) or its closest sibling. Match each part to a component in the Components index; name the matches before designing. New template or component only when none fits, with one line why ("no existing component shows a timeline").
-- **One component:** its file and the screens in its `Used in`, where a change spreads.
-- **Never** the whole library, unless the user asks for a full audit or backfill.
-
-## Reuse
-
-- Library files lock like DESIGN.md (`intake/request.md` → Lock). Values come from DESIGN.md tokens; behavior, states and usage from the component file.
-- **Reuse shell and templates.** A new screen sits in the existing shell and template. A template two or more screens share goes in `layout.md` → Page templates; a one-off stays in its screen's Structure.
-- **Reuse before create.** A variant (new size, icon-only form) goes in the existing component's file, not a new component; add a `components` key when it needs tokens.
-- **Code is the truth for what ships; DESIGN.md for token values.** File disagrees with code (state only in code, path moved): update the file, list the drift in Build Notes. Code value differs from the token: token conflict, one question; unattended, list it open and leave parts using that token unbuilt.
-- A screen built from library components inherits their motion rows. Its Motion Map adds only its own moments.
-- **Ledger is locked.** Signature, rejected defaults and Conventions bind every new screen and component. A new exception needs a reason and a source, never a quiet tell. Any subagent or later session that builds a part gets the ledger (with Conventions) and Avoid list in its instructions.
+- Templates: `extras/delivery/templates/library-files.md`. Reading and reusing a library: `intake/project.md` → Load, → Reuse. Statuses: `delivery/design-md.md` → Status values.
 
 ## Write
+
+Only when docs is an output (`intake/output.md`) and the user wants the full library, or when one already exists. Otherwise DESIGN.md alone holds the design (`delivery/design-md.md`). Offer the library in one line when docs is chosen: "DESIGN.md alone (**Recommended** for one or two screens), or with a file per component and screen?"
 
 | moment | write |
 |---|---|
 | pilot built (`extras/delivery/pilot.md`) | DESIGN.md `status: draft` only, never over a confirmed one (`modes/reshape.md` → Pilot and library): ledger holds the brief, Overview names the picked bundle. Two bundles: draft names both, no tokens; each pilot's files hold its values |
 | pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`); every foundation with content; a file per pilot component and screen; other screens of the experience as `planned` index rows (no file); web: component sheet `previews/components.html` |
-| first write into a code-only design (backfill) | DESIGN.md from the locked inventory with `file:line` sources; foundations; only components and screens this run touches. Rest of the code: `code only` index rows, no file |
+| docs chosen on a code-only design (backfill) | DESIGN.md from the locked inventory with `file:line` sources; foundations; only components and screens this run touches. Rest of the code: `code only` index rows, no file |
 | build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows; sheet sections of each component touched, whole sheet when tokens or settings changed |
 | design-only run on a confirmed library, no pilot | nothing on disk; DESIGN.md block and changed files in the response, plus one line offering to save |
 
-Writing is part of a build or fix: no extra question. Nothing writable (chat, no project): the handoff carries the DESIGN.md block; library files go in the response only when asked.
-
-### Status values
-
-- DESIGN.md `settings.status`: `draft` · `confirmed <date>`
-- screens: `planned` (not drawn yet, or built and waiting for a reshape's new direction) · `designed` (preview only) · `built` · `verified` · `code only`
-- components: `designed` · `built` · `verified` · `code only` · `removed`
-- `verified`: passed `elements/components.md` or `extras/checks/verify.md` on the date in the file.
-- `code only`: in code, no library file yet (index row only, backfill).
-- `removed`: gone from code. Mark it in the index; the row stays. Delete the file only when the user asks.
+On an existing library, writing is part of a build or fix: no extra question. Nothing writable (chat, no project): the handoff carries the DESIGN.md block; library files go in the response only when asked.
 
 ### Sync rules
 

@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, the rest in the next release. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from `skills/design-engine/`.
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -41,14 +41,16 @@ C1 to C24 were settled in 3.2.0, the rest in the next release. Each row: what di
 | C35 | email column and button: fixed 600 px or fluid, table button or styled link | fluid up to 600 px with a fixed table for classic Outlook; a link styled as a button | `platforms/email/look.md` → Layout |
 | C36 | `tune · color` could reopen the look | only `reshape`, or the user naming the look, reopens it | `intake/look.md` |
 | C37 | Market line in every run, or only when unsettled | new design and unsettled reshape; in `tune` only for a market-bound part | `intake/request.md` → Turns |
-| C38 | `planned`: no file yet, or an old screen after a reshape | both; a screen already in code keeps its content and flow | `extras/delivery/library.md` → Status values, `modes/tune.md` → New screen |
+| C38 | `planned`: no file yet, or an old screen after a reshape | both; a screen already in code keeps its content and flow | `delivery/design-md.md` → Status values, `modes/tune.md` → New screen |
 | C39 | primary button filled with `accent`, three sets of role names | `primary` with `on-primary`; one role list | `direction/palette.md` → Build |
 | C40 | a review that "writes nothing" left probe files in the project | spec and output go in a temp folder | `extras/checks/verify.md` → Probe |
 | C41 | OS files tagged as duties some rules that no contract row holds (GNOME easing, KDE shortcut form and line length, the Windows focus ring's drawing) | only the duty is tagged; the rest is idiom | `platforms/duties/all.md`, each OS file → Default rules |
 | C42 | control metrics as floors under a custom look | no: contract floors stay, metrics belong to the native look | `platforms/duties/all.md` → Rule |
 | C43 | taste in memory shifted the creative range, though the store only recommends | one step at most, never to Bold on its own, said in the Range line | `direction/range.md` → Start from the surface |
 | C44 | AI chat: confirm every outside action, or offer undo | as UX-H7: confirm what cannot be undone, undo for the rest | `rules/usability.md` → UX-H7 |
-| C45 | skipped pilot: write the library or not | the handoff only; files when the user asks | `modes/sketch.md` → Design-only |
+| C45 | skipped pilot: write the library or not | the handoff only; files when the user asks. The library of files is its own choice, never part of "docs" by itself | `modes/sketch.md` → Design-only |
 | C46 | a reshape's pilot over a confirmed DESIGN.md | the confirmed file stays; brief and bundle wait in `previews/direction.md` | `modes/reshape.md` → Pilot and library |
+| C47 | every run wrote a DESIGN.md, a library and a prompt, or only what was asked | only the chosen outputs; unclear: asked before the work, clear: offered once at the end; the HTML mockup is optional and last | `intake/output.md` |
+| C48 | core and extras: who owns a rule both need | core owns it, extras cite it; core names `extras/` in one line of `SKILL.md` only | `extras/index.md` |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

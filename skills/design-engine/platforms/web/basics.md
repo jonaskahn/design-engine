@@ -3,7 +3,7 @@
 Verified as of: 2026-12-11. Standards: WCAG 2.2 AA operative; WCAG 3 is a Working Draft (2026-09-10), not a compliance target; W3C Design Tokens 2025.10 stable; Google Labs DESIGN.md open-sourced 2026-04-21 (alpha).
 Sources: https://www.w3.org/TR/WCAG22/ · https://www.w3.org/WAI/ARIA/apg/ · https://web.dev/baseline · https://developer.mozilla.org/ · https://www.designtokens.org/ · https://github.com/google-labs-code/design.md
 
-Surfaces: `products/web/<surface>.md`. Structure: `products/web/page-structures.md`. Device set, responsive plan, patterns, checks: `platforms/web/responsive.md`. Tells: `checks/app-tells.md`. Every component in the locked look: `extras/elements/component-sheet.md`.
+Surfaces: `products/web/<surface>.md`. Structure: `products/web/page-structures.md`. Device set, responsive plan, patterns, checks: `platforms/web/responsive.md`. Tells: `checks/app-tells.md`.
 
 ## Default
 
@@ -54,7 +54,7 @@ Same rules for React, Vue, Svelte, Solid, Angular, plain HTML. Prefer the codeba
 
 ## Verification tools
 
-axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across the matrix in `extras/checks/verify.md` → Visual, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
+axe-core via Playwright or jest-axe, Lighthouse (accessibility + performance) in CI, Playwright `toHaveScreenshot` across widths and themes, keyboard-only pass, screen reader pass (VoiceOver, NVDA).
 
 ## UX conventions
 

@@ -2,9 +2,9 @@
 
 "Make it look like <URL / screenshot / app>", "extract this design". Output: a reusable design system *inspired by* the source. Copy the system (scales, roles, rhythm), never the pixels, never protected assets.
 
-## 1. Check known references
+## 1. Settle the source
 
-Match the source against `extras/references/index.md` and the store's saved references (`index.md` rows of kind `reference`). A match: say so, use it through `extras/references/lock-in.md` → Lock-in. Skip extraction unless the user wants a fresh read. Still report (step 4).
+More than one source: ask which one leads. Not reachable: ask for a screenshot. How close to stay is asked later, with the palette (step 4).
 
 ## 2. Extract
 
@@ -38,7 +38,7 @@ Present before building:
 - **Components** seen, with their states;
 - **Distinctive moves** (2–4), and which are protected trade dress;
 - **UX overlap**: floor and Hard UX rules the source breaks. A broken floor is always fixed, never carried over. A broken Hard rule is fixed unless the user explicitly keeps it;
-- **Slop overlap**: the source's own tells, from the gate run as a report (`extras/checks/gate.md`). When the system becomes the user's direction, Hard tells are dropped unless the user explicitly keeps them. Each soft tell kept becomes a deliberate exception with `source: reference`;
+- **Slop overlap**: the source's own tells, from `checks/quick-check.md` run as a report (scan and test 2). When the system becomes the user's direction, Hard tells are dropped unless the user explicitly keeps them. Each soft tell kept becomes a deliberate exception with `source: reference`;
 - **Confidence**: extracted vs estimated, per group;
 - **Substitutions**: open fonts for proprietary ones, placeholders for logos, copy and imagery.
 
@@ -48,18 +48,11 @@ Present before building:
 - **close**: same system, open fonts, the user's content, confirmed accent kept. Recommended for the user's own established system.
 - **near-exact layout**: only for the user's own property, or when they say they own the source. Layout, not assets. Floors still apply.
 
-Omit any option that would confuse users about origin. Unattended: deliver report and question, stop. After both picks, hand off to `sketch`, `tune` or `reshape`, with the confirmed system as a reference beneath existing locks. A new design enters `sketch` at step 1. The confirmed system fills its reference, palette, type, shape and motion slots; the direction pick runs only for what is still open. The pilot uses the user's content. Confirming the pilot writes the project library, not the reference.
+Omit any option that would confuse users about origin. Unattended: deliver report and question, stop. After both picks, hand off to `sketch`, `tune` or `reshape`, with the confirmed system as a reference beneath existing locks. A new design enters `sketch` at step 1. The confirmed system fills its reference, palette, type, shape and motion slots; the direction pick runs only for what is still open. The pilot uses the user's content.
 
-## 5. Offer to save
+## 5. Offer to keep it
 
-Source not already a built-in or saved reference: ask once, non-blocking, **Recommended: yes**. Skip when unattended. "Save this as reference design `<slug>` so it can be offered next time?"
-
-On yes:
-1. Write `references/<slug>.md` in the user store (`extras/delivery/user-store.md`), in the format of `extras/references/entry-format.md`. Add the store's front matter (`kind: reference`) and a `Provenance:` line: source URL or image name, date, method, confidence.
-2. Add its row to the store's `index.md`, with the surfaces it fits as `app_types`.
-3. List the write at the end of the response. Home folder not writable: give the file content and the row, and say so.
-
-Never save logos, brand names as identity, font files, copy or imagery into the store.
+Ask once, as the end question of `intake/output.md`: "Save this system as DESIGN.md, so you can use it again?" Skip when docs is already the output, or unattended. Never save logos, brand names as identity, font files, copy or imagery.
 
 ## Legal and ethical limits
 

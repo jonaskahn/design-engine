@@ -16,7 +16,7 @@ Run on every component designed, built or touched. Skip rows that don't apply; n
 - **Fit:** content stays inside its control at every text size in the matrix. Plan each label's longest real or localized string: wrap (list rows, alerts, body), ellipsis with the full text in the accessible name (bars, buttons, chips, tabs), or more room (stacked buttons, a sheet footer turning vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding come from the control's metric and stay fixed: the label gives way, not the padding. The probe's fit check runs in every state.
 - **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and glass slider extremes.
 - **Motion:** native where the component has one; custom motion per `elements/motion.md` → Eye comfort (tokens, interruptible, enter and exit, reduced-motion replacement).
-- **Comfort:** `UX-S13` and `rules/comfort.md` → Principles. No reset, global rule or inline `style` decides the look (`cascade-floor`). Answer every scanner and probe finding: fix it, record an exception, or log it as a false positive (`extras/checks/verify.md` → Probe).
+- **Comfort:** `UX-S13` and `rules/comfort.md` → Principles. No reset, global rule or inline `style` decides the look (`cascade-floor`). Answer every scanner and probe finding: fix it, record an exception, or log it as a false positive.
 - **Icons:** `elements/icons.md`: one set, ramp size, the component's Icon slots at the project level, Icon-only, States.
 - **Direction:** mirrors in RTL when localization is in scope (`elements/icons.md` → Direction).
 - **Market:** dates, numbers, currency, names, addresses follow the Market line's locale.
@@ -26,7 +26,7 @@ Run on every component designed, built or touched. Skip rows that don't apply; n
 
 ## Per component
 
-Component list, states, sheet tier: `extras/elements/component-sheet.md` → Catalog (`extras/scripts/sheet-check.mjs` reads it). This table adds role and keyboard, keyed by catalog id. Native equivalents (iOS, Android, Windows, GNOME, KDE): `extras/elements/components-native.md`.
+Role and keyboard per component. On a native target the platform's own part comes first (`platforms/<platform>/look.md` → Native parts).
 
 | id | role / semantics | keyboard and behavior |
 |---|---|---|
@@ -69,4 +69,4 @@ Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
 
 ## Record
 
-Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. Isolated component review checks the same rows (`extras/checks/review/component.md`). With a library, also write the result into the component file's `## Verification` and add new states to its `## States` table. Set `status: verified` only when every applicable row passed.
+Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. With a library, also write the result into the component file's `## Verification` and add new states to its `## States` table. Set `status: verified` only when every applicable row passed.

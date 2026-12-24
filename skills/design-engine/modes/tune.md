@@ -25,9 +25,9 @@ Scoped tunes:
 
 ## Harvest and lock
 
-1. Start from the library (`extras/delivery/library.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches a page template first, then its parts against the Components index.
+1. Start from the library (`intake/project.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches a page template first, then its parts against the Components index.
 2. Run `intake/request.md` → Detect for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
-3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: the backfill records the market that product signals show, as `detected`, with no question unless the part is bound to a market (`intake/request.md` → Turns).
+3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: carry the market that product signals show, as `detected`, with no question unless the part is bound to a market (`intake/request.md` → Turns).
 
 The codebase breaks its own system (three button radii, raw hex beside tokens)? Never fix the rest silently.
 
@@ -40,18 +40,18 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 
 Fix a wrong-looking part (no side padding, a lost background, a misplaced button) where the wrong value comes from, never with one more rule on top.
 
-1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` and the probe's `cascade` finding name the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope. Nothing outside the boundary changes on screen: fix it, one line saying so. Something does: ask once first (Scope), fixing the reset **Recommended**.
+1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` names the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope. Nothing outside the boundary changes on screen: fix it, one line saying so. Something does: ask once first (Scope), fixing the reset **Recommended**.
 2. **Override budget:** `rules/build.md` → Screen is the truth. Over it: stop and fix the base layer.
-3. **Check on screen.** Run the probe on the part in every state it has (`extras/checks/verify.md` → Probe). No browser: say **Not checked on screen**, never "fixed".
+3. **Check on screen.** Look at the part in every state it has (`rules/build.md` → Screen is the truth). Nothing renders: say **Not checked on screen**, never "fixed".
 
 ## New screen
 
 A screen the product doesn't have yet. A `planned` screen already in code is not new: keep its content, flow and entry, and restyle it with the new tokens and components.
 
-1. **Template.** Match the screen to a page template (`extras/delivery/library.md` → Load → New screen). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
+1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
 3. **Content.** Unclear: 2–4 options first (`intake/request.md` → Options).
-4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface or kind, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.
+4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.
 
 The screen file records `template:` and its Entry line.
 
@@ -65,23 +65,22 @@ A resumed run ("next screen", "continue") routes here from `SKILL.md → Continu
 
 ## Decide only what is open
 
-Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface, kind or app file, use only the Required states and Watch for lines that apply to the part.
+Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file, use only the Required states and Watch for lines that apply to the part.
 
 ## Baseline
 
-Before any edit, capture the containing screen and every screen in the touched components' `Used in`. Widths and themes: `extras/checks/verify.md` → Visual. Web: measure their regions too (`extras/checks/verify.md` → Layout drift). A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
+Before any edit, when the screen can render, capture the containing screen and every screen that uses the touched components, in the widths and themes of `checks/quick-check.md` → 2. Look. A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 
 ## Handoff and build
 
 - Handoff: `delivery/handoff.md` → Tune handoff. The prompt covers only the part. It names the files and components to reuse, and the slot. It says what must not change: the shell, the template, the neighbours.
 - Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`platforms/device-frames.md`).
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
-- Update the library (`extras/delivery/library.md` → Write): the target's file, every component touched, a file per new component, the index rows. Code-only design: this is the backfill.
-- Component sheet, when the library has one (`extras/elements/component-sheet.md` → Keep in step): the sections of the components touched; `tune · color`, `tune · density`, `tune · icons` and any token change re-render the whole sheet. Run `extras/scripts/sheet-check.mjs` on it.
+- Design files: keep a DESIGN.md and library files that exist in step (`intake/project.md` → Reuse). None exists: write none, unless the output is docs (`intake/output.md`).
 - Verify, in order:
   1. `elements/components.md` on every component touched, including states the change needs (a loading state on a button made async).
-  2. `extras/checks/verify.md` on the containing screen. Its Probe and Gate cover the changed files, the touched parts in every state, and units that read a changed token. Reviewers: `extras/checks/review/page.md` → When.
-  3. Compare with the Baseline (`extras/checks/verify.md` → Layout drift): nothing outside the boundary moved.
+  2. `checks/quick-check.md` on the containing screen: the changed files, the touched parts in every state, and parts that read a changed token.
+  3. Compare with the Baseline: same screens, widths, themes, live data masked. Nothing outside the boundary moved. Real drift: fix it, or widen the boundary with the user's yes.
 
 ## Breaking on purpose
 

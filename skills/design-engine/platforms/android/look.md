@@ -10,7 +10,7 @@ Contents: When this is the default · Default · What changed vs baseline M3 · 
 
 ## When this is the default
 
-`settings.look: native` on an Android target: Jetpack Compose with Material3, or a Views, Flutter, Compose Multiplatform or web preview drawn to look like it. Phone first, with the window-class rules for tablets and foldables. Not covered: Wear OS, TV, Auto, or a brand look layered on Material (`extras/references/brands/material-3.md`, `extras/references/brands/google-expressive.md`).
+`settings.look: native` on an Android target: Jetpack Compose with Material3, or a Views, Flutter, Compose Multiplatform or web preview drawn to look like it. Phone first, with the window-class rules for tablets and foldables. Not covered: Wear OS, TV, Auto, or a brand look layered on Material.
 
 ## Default
 
@@ -22,11 +22,10 @@ Deviate:
 
 ## What changed vs baseline M3
 
-Expressive changes and vendor evidence: `extras/platforms/android/changes.md`. Load only to refresh this file or check a release.
 
 ## Default rules
 
-Contract rules (every look): 6, 15, 18. The rest are idiom: judged where `extras/checks/review/native.md` → Layers says. Contract values: `platforms/duties/mobile.md`.
+Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a native look (`rules/anti-slop.md` → Hard tells, item 5). Contract values: `platforms/duties/mobile.md`.
 
 1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme. Motion scheme per screen: Motion.
 2. Color only through roles. Separate layers with `surface` and `surfaceContainerLowest…Highest`, not drop shadows. Shadows only where the component has one (FAB, menu, nav bar Level2).
@@ -86,15 +85,15 @@ Emphasized styles change weight only, never size or line height. `WeightSemibold
 
 ### Pointer sizing
 
-Touch sizing everywhere by default; mouse-precision sizing is off: `extras/platforms/android/parts.md` → Pointer sizing.
+Touch sizing everywhere by default; mouse-precision sizing is off.
 
 ### Springs
 
-✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens`, damping / stiffness: `extras/platforms/android/tokens.json` → `motion.spring`. Standard spatial springs are critically damped (0.9); expressive spatial springs have lower damping and overshoot; effects springs (1.0) are the same in both schemes.
+✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens`: take springs from the theme's `MotionScheme`, not raw specs. Standard spatial springs are critically damped (0.9); expressive spatial springs have lower damping and overshoot; effects springs (1.0) are the same in both schemes.
 
 ### Easing and durations
 
-✓ `T:MotionTokens`, fallback only (rule 17): eight cubic-bezier curves (emphasized, emphasized decelerate and accelerate, standard, standard decelerate and accelerate, legacy, linear) and durations short 50 to extra long 1000 ms: `extras/platforms/android/tokens.json` → `motion.easing`, `motion.duration`. Read them only when springs can't run.
+✓ `T:MotionTokens`, fallback only (rule 17): eight cubic-bezier curves (emphasized, emphasized decelerate and accelerate, standard, standard decelerate and accelerate, legacy, linear) and durations short 50 to extra long 1000 ms, only when springs can't run.
 
 ### Window size classes
 
@@ -144,7 +143,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | Divider | 1; list dividers inset 16 | - | - | - | - | ✓ `T:DividerTokens` |
 | Touch target | 48 × 48, every clickable `Surface` (button, chip, FAB, card), checkbox, radio, switch, icon button | - | - | - | 48 | ✓ `C:InteractiveComponentSize` (`LocalMinimumInteractiveComponentSize`), Accessibility guide |
 
-- Less common parts (Button L and XL, split button, connected button group, segmented button, extended FAB, legacy navigation bar, expanded rail, docked toolbar, tooltips, loading indicator): `extras/platforms/android/parts.md`, only when drawn.
+- Less common parts (Button L and XL, split button, connected button group, segmented button, extended FAB, legacy navigation bar, expanded rail, docked toolbar, tooltips, loading indicator) have no numbers here: next line.
 - Outlined button stroke: 1 for XS–M, 2 for L, 3 for XL ✓. Button labels ✓: Label Large (default, XS, S), Title Medium (M), Headline Small (L), Headline Large (XL).
 - Active indicator ✓ `T:NavigationBarTokens`, `T:NavigationRailColorTokens`: `secondaryContainer`; active icon `onSecondaryContainer`, inactive `onSurfaceVariant` (nav bar and rail).
 
@@ -165,11 +164,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | List item | headline Body Large · supporting Body Medium · overline and trailing text Label Small · avatar letter Title Medium |
 | Search bar | input and supporting Body Large |
 
-- A part not listed: look it up (`extras/intake/research.md` → Missing facts) or draw it as approximate.
-
-### Machine-readable metrics
-
-`extras/platforms/android/tokens.json` holds these numbers in dp; the rendered probe (`extras/scripts/probe/`) reads its `part` group. Change table and tokens together. A token with status secondary or unverified is ◌ in the table: the probe reports a miss as Soft with "unconfirmed value".
+- A part not listed: look it up (`rules/base.md` → Missing facts) or draw it as approximate.
 
 ## Structure
 
@@ -215,7 +210,6 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 - `MotionScheme.expressive()` (theme default, overshoot) or `MotionScheme.standard()` (higher damping). Per screen by level: standard on operating and reading screens, expressive on browsing and moment screens of brand-led apps.
 - Spatial springs for position, size, shape; effects springs for color and opacity. Values: Foundations → Springs.
 - Springs stay the default. Where they can't run, use Foundations → Easing and durations (rule 17).
-- API per relationship, Remove animations behavior and tests: `extras/platforms/android/build.md` → Motion APIs.
 
 ## Icons and fonts
 

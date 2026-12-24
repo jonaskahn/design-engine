@@ -18,13 +18,9 @@ WinUI 3 controls, Mica window, theme resources only, Segoe UI Variable, standard
 
 Deviate for branded consumer apps that want a custom shell. Keep caption buttons, Snap Layouts (rule 20), high contrast and keyboard behavior working.
 
-## Recent changes
-
-Windows App SDK 1.7 to 2.x (`TitleBar` control, drag regions, `SystemBackdropElement`): `extras/platforms/windows/changes.md`. Load only to refresh this file or check a release.
-
 ## Default rules
 
-Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19 (focus stays visible), 20, 21. The rest are idiom: judged where `extras/checks/review/native.md` → Layers says. Contract values: `platforms/duties/desktop.md`.
+Contract rules (every look): 16 (contrast themes), 18 (layout survives text scaling), 19 (focus stays visible), 20, 21. The rest are idiom: judged only under a native look (`rules/anti-slop.md` → Hard tells, item 5). Contract values: `platforms/duties/desktop.md`.
 
 1. Draw Windows 11 with WinUI 3 controls. Never draw macOS or GNOME chrome.
 2. Window: 8 px corners (0 when snapped or maximized), 1 px stroke, elevation 128 (HTML: Fluent `shadow64`).
@@ -68,7 +64,7 @@ Segoe UI Variable; `wght` 100 to 700, `opsz` automatic 8 to 36 pt, also automati
 
 - Line heights are the Typography page's; the XAML styles set none (`LineStackingStrategy` MaxHeight) ✓. Optical variants per the page: Caption Small, Body and Body Large Text, Subtitle and larger Display ✓ Typography.
 - Control text `ControlContentThemeFontSize` 14 ✓ WinUI generic.xaml. Sentence case, left aligned, 50 to 60 characters a line ✓ Typography. Fluent web adds 10/14, 16/22, 24/32, 32/40, which Windows lacks ✓ fluentui fonts.ts.
-- Segoe UI Variable applies only to Latin-script UI languages. Other scripts: `extras/platforms/windows/parts.md` → Non-Latin UI fonts.
+- Segoe UI Variable applies only to Latin-script UI languages. Other scripts use the system's UI face for that language: look it up (`rules/base.md` → Missing facts).
 
 ### Spacing
 
@@ -98,7 +94,7 @@ Fluent web scale (HTML chrome only): 0 · 2 · 4 · 6 · 8 · 12 · 16 · 24 · 
 
 Theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`…), so Light, Dark, High Contrast and the user's accent work.
 
-- Values, Light / Dark ✓ WinUI Common_themeresources_any: `extras/platforms/windows/tokens.json` → `color`, for text, control fill and stroke, card, divider, flyout stroke, layer, solid background, smoke, system fill and background, text on accent, disabled accent and focus stroke. JSON hex is #RRGGBBAA; XAML writes #AARRGGBB. Read it only to draw a preview.
+- Values, Light / Dark ✓ WinUI Common_themeresources_any, for text, control fill and stroke, card, divider, flyout stroke, layer, solid background, smoke, system fill and background, text on accent, disabled accent and focus stroke. XAML writes #AARRGGBB. In a build use the resource names; look values up only to draw a preview.
 - Accent: `AccentFillColorDefaultBrush` = `SystemAccentColorDark1` (Light), `SystemAccentColorLight2` (Dark), `SystemColorWindowColor` (HighContrast) ✓; Secondary and Tertiary are the same color at opacity 0.9 and 0.8 ✓. Accent text (`AccentTextFillColorPrimary` / `Secondary` / `Tertiary`): Light Dark2 / Dark3 / Dark1, Dark Light3 / Light3 / Light2, HighContrast WindowText ✓. Selected text on accent #FFFFFF ✓. Default Windows blue #0078D4, Dark1 #005FB8, Light2 #60CDFF ◌ (the OS generates the shades; no official hex).
 - HighContrast dictionaries map to `SystemColor*Color` keys ✓ XAML theme resources page. Pairs ✓ Contrast themes page: WindowText on Window (pages, panes, popups, windows, text, borders) · Hotlight on Window, hyperlinks only · GrayText on Window, disabled only, never secondary or hint text · HighlightText on Highlight for selected, hover, pressed and in-progress UI (ListView items too) · ButtonText on ButtonFace for interactive UI. Flyout border 2 in HighContrast, 1 otherwise ✓ WinUI FlyoutPresenter_themeresources; InfoBar and ContentDialog borders 2 too ✓ WinUI InfoBar, ContentDialog.
 - Fluent web (HTML chrome only): neutral background 1 #ffffff / dark #292929, foreground 1 #242424 / dark #ffffff, stroke 1 #d1d1d1, brand #0f6cbd ✓ fluentui tokens.
@@ -161,7 +157,7 @@ Theme resources only (`AccentFillColorDefaultBrush`, `CardBackgroundFillColorDef
 - Control headers sit 8 above the box (ToggleSwitch and Slider: 4) ✓ WinUI TextBox, ToggleSwitch, Slider.
 - CommandBar is 48 closed because `XamlControlsResources` merges WinUI theme resources (`AppBarThemeCompactHeight` 48, `AppBarThemeMinHeight` 64) over the framework generic.xaml (40, 56); without it, 40 ✓ WinUI XamlControlsResources.cpp, CommandBar_themeresources.
 - Focus visual: `FocusVisualPrimaryThickness` 2, `FocusVisualSecondaryThickness` 1, `UseSystemFocusVisuals` on; Button `FocusVisualMargin` -3 (3 px outside), SelectorBar item -2 ✓ WinUI DependencyProperty.cpp, Button_themeresources.
-- Less common parts (SplitButton, DropDownButton, AutoSuggestBox, TreeView, TeachingTip, InfoBadge, ScrollBar, date and time pickers) and compact density: `extras/platforms/windows/parts.md`, only when drawn or used.
+- Less common parts (SplitButton, DropDownButton, AutoSuggestBox, TreeView, TeachingTip, InfoBadge, ScrollBar, date and time pickers) and compact density have no numbers here: look them up (`rules/base.md` → Missing facts).
 - ContentDialog: `SolidBackgroundFillColorBase` background; content area `LayerFillColorAlt` with a 1 px `CardStrokeColorDefault` line above the command area ✓ WinUI ContentDialog_themeresources.
 - No WinUI control for icon button (Button or AppBarButton with a FontIcon, 32×32 ◌), chips or tags, status bar ◌.
 - Fluent web buttons (HTML only): small min 64 wide, 12/16; medium min 96, padding 5×12, 14/20; large 16/22; icon-only 24 / 32 / 40, icon 20 (24 large); radius 4 ✓ fluentui useButtonStyles.
@@ -190,7 +186,7 @@ Review: FastPass on each key window; a move between monitors of different DPI; S
 
 ## Motion
 
-Inherit `Frame` navigation, theme transitions and control animations. Tune with Foundations → Timing and easing. Settings › Accessibility › Visual effects › Animation effects turns motion off. API per relationship and the switch: `extras/platforms/windows/build.md` → Motion APIs.
+Inherit `Frame` navigation, theme transitions and control animations. Tune with Foundations → Timing and easing. Settings › Accessibility › Visual effects › Animation effects turns motion off.
 
 - Fluent web content (Fluent UI React v9, Web Components): `durationUltraFast` … `durationUltraSlow` (50–500 ms), `curveDecelerateMax` `cubic-bezier(0.1, 0.9, 0.2, 1)`, `curveDecelerateMid` `(0, 0, 0, 1)`, `curveAccelerateMid` `(1, 0, 1, 1)`.
 

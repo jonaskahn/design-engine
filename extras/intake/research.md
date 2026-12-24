@@ -21,7 +21,7 @@ Look a rule up when a finding depends on it. Pages per run, in place of Budget: 
   - Not found, no web or no pages left: at most P2, marked *unverified*.
 - A Floor or Hard rule needs no lookup: it is this skill's rule.
 - Never look up taste. For style, the project's own design rules come first.
-- Sources: Missing facts order, with W3C and published usability research after the platform's docs. Read the one rule needed, not the site. Apple's and Android's guides also come as plain text (`.md`, `.md.txt`).
+- Sources: the order of `rules/base.md` → Missing facts, with W3C and published usability research after the platform's docs. Read the one rule needed, not the site. Apple's and Android's guides also come as plain text (`.md`, `.md.txt`).
 
 ## Heavy research
 
@@ -38,15 +38,3 @@ Three agents start together, one question and at most 4 pages each: platform gui
 ## Stale files
 
 `Verified as of` in `platforms/<platform>/look.md` older than about 3 months, with web tools: refresh used facts from official sources; record it in Build Notes.
-
-## Missing facts
-
-A fact no profile, DESIGN.md or reference holds (a safe area, a control height, a component's current name, a part's native drawing): never guess. Look it up in order, stopping at the first answer:
-
-1. **Official docs:** HIG, developer.apple.com, m3.material.io, developer.android.com, learn.microsoft.com, developer.gnome.org, develop.kde.org.
-2. **Official kits and tools:** Apple Design Resources, Material Design Kit, Android Studio device definitions, Compose `*Defaults` and MDC source, the platform simulator or emulator if it runs here.
-3. **First-party apps:** screenshots of the platform's own apps, current OS.
-4. **Secondary sources:** named, dated, marked *(secondary)* in Build Notes.
-5. **Model knowledge**, only when search fails, is out of budget or unavailable: mark it ◌.
-
-Conflicting facts: the higher source wins; Build Notes name both. A fact that changes a platform file (new device row, corrected control metric): propose an edit with its source, never a verified write from memory.

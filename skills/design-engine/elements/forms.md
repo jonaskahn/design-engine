@@ -47,8 +47,8 @@ Every screen that takes input: auth, checkout, settings, onboarding, filters, ed
 
 - Split by topic, not field count. A multi-step flow shows where the user is and how many steps remain. It allows going back without losing input. It keeps a draft or warns before the user leaves (`UX-H8`).
 - A review step before an irreversible multi-step submit (payment, legal submission).
-- Settings follow the platform's apply model (profile → UX conventions → Settings apply model; KDE: `extras/platforms/kde/look.md`). Where Save or Apply is explicit, protect unsaved changes.
+- Settings follow the platform's apply model (profile → UX conventions → Settings apply model). Where Save or Apply is explicit, protect unsaved changes.
 
 ## Checks
 
-Text field and Select rows in `elements/components.md` cover each field. On screen, the failure walk (`extras/checks/verify.md`) submits once empty, once with one invalid field, once valid, then goes back mid-flow.
+Text field and Select rows in `elements/components.md` cover each field. On screen, the failure walk (`checks/quick-check.md` → Failure walk) submits once empty, once with one invalid field, once valid, then goes back mid-flow.

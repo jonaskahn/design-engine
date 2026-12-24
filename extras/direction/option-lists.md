@@ -11,19 +11,12 @@ A locked design answers its own slots; a chosen reference supplies type, shape a
 - **Density:** very spacious · light but sufficient · complete but clean · compact · information-dense; maps to `rules/comfort.md` → Levels. A dense card grid with a very spacious look needs an explicit priority.
 - **Cards:** avoid where possible · one content type only · most modules · custom.
 
-## Theme
-
-Web, when open: it changes every later palette decision. Skip when a lock settles it ("locked from <source>") or on a native target (both themes, following the system). Email: its own Dark mode decision (`products/email.md`).
-
-- Light only · dark only · **both (Recommended)**.
-- Both: follow system `prefers-color-scheme` with a manual override (**Recommended**) · default light with toggle · default dark with toggle · force one mode.
-
 ## Typography
+
+Rules for naming a typeface: `direction/pick.md` → Build bundles.
 
 - **Pairing:** single sans · serif display with sans body · sans with monospace for technical content · custom.
 - **Voice:** neutral · editorial · technical · warm · expressive. State the visible consequence: x-height, stroke contrast, tracking, weight range, scale ratio.
-
-Name a typeface only when the user supplied it, a lock or reference uses it, or licensing is understood and the target provides it. Never default to the reflex faces in `rules/anti-slop.md`.
 
 ## Imagery
 

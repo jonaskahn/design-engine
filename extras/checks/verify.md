@@ -17,20 +17,14 @@ Screenshots, not just a passing build. Capture what applies:
 - 100% and largest text (Dynamic Type accessibility size, Android font scale 2.0, Windows text scale 225%; web 200%);
 - compact / expanded (web: every device-set width; mobile size classes; narrow, wide desktop windows);
 - RTL when localized;
-- web text-spacing override (WCAG 1.4.12): line height 1.5, paragraph spacing 2× font size, letter spacing 0.12em, word spacing 0.16em, `!important` on every element; nothing clipped, overlapped, lost or cut;
+- web text-spacing override with the values of `platforms/duties/web.md` (text settings row), `!important` on every element; nothing clipped, overlapped, lost or cut;
 - the profile's extra states.
 
 Tools: Playwright `toHaveScreenshot`. `tune`: compare with Baseline captures (Layout drift). Look for: clipping, overlap, text or icons spilling from controls, broken grid alignment, wrong platform idioms, contrast failures on glass or vibrant containers, focus rings under sticky elements; empty, loading, error and partial states reachable; every flow closing.
 
 ### Responsive
 
-Web, every device-set width; `platforms/web/responsive.md` rules and Checks apply:
-- no sideways scroll, reflow floor included; tables and code blocks scroll only inside their own box;
-- the screen's `## Responsive` table holds; unlisted regions don't change;
-- navigation, primary action, filters reachable at every width;
-- running text inside `MEASURE` at desktop large and the wide check;
-- `measure.mjs --viewports`, `slop-scan.mjs --measures`: no unexplained ◐ `page-overflow`, `long-line`, `content-overflow`;
-- one resize sweep (Device set): no jump, overlap or empty gap.
+Web: `platforms/web/responsive.md` → Checks, at every device-set width. Measured: `measure.mjs <page> --viewports` records sideways scroll, line length and overflow per width; `slop-scan.mjs --measures` then shows no unexplained ◐ `page-overflow`, `long-line`, `content-overflow`.
 
 ### Preview frames
 

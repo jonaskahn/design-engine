@@ -4,7 +4,7 @@ Marketing, newsletter or transactional email. Constraints below are hard. Say pl
 
 ## Intake carve-out
 
-From `extras/direction/option-lists.md` use only composition character, density, typography, imagery. Theme: Dark mode, below. Palette: `direction/palette.md`. Skip motion, device priority, control shapes: clients lack animation, viewport layout, arbitrary CSS shapes.
+Open in the direction: only composition character, density, typography, imagery. Theme: Dark mode, below. Palette: `direction/palette.md`. Skip motion, device priority, control shapes: clients lack animation, viewport layout, arbitrary CSS shapes.
 
 ## Constraints
 

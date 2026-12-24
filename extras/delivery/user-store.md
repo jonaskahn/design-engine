@@ -1,8 +1,8 @@
 # User store
 
-Contents: How entries count · Entries · memory.md · Facts · Write
+Contents: Read · How entries count · Save a mirrored reference · Entries · memory.md · Facts · Write
 
-The user's design memory across projects, kept outside any project and the skill folder so a reinstall never erases it. Reading it: `intake/request.md` → User store. Its weight: `rules/base.md` → Precedence.
+The user's design memory across projects, kept outside any project and the skill folder so a reinstall never erases it. Reading it: Read, below. Its weight: How entries count, below.
 
 Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.design-engine\` on Windows). Created on the first save, never before. Plain Markdown the user can read, edit or keep in git.
 
@@ -14,14 +14,32 @@ Top level: `README.md` (one paragraph on what the folder is, written on creation
 
 Slugs kebab-case. Locales lowercase BCP 47 (`vi-vn`).
 
+## Read
+
+After the project's own files. No folder: say nothing. Read `memory.md` and `index.md` only. Open an entry only when its index row matches the task's kind, app type and market; `facts/` rows match by platform or topic. The inventory gains one line: `User store — memory 14 lines · 2 entries match (styles/harbour-signal, markets/de-de)`.
+
 ## How entries count
 
-The store sets which allowed option is **Recommended**; a newer data entry (trend snapshot, market note for its locale) replaces the built-in file of its kind, an older one nothing (`rules/base.md` → Precedence, `extras/direction/trends.md`, `extras/markets/research.md` → Notes). Also:
+The store is not a precedence level. Memory and saved taste only set which allowed option is **Recommended**, and may move the creative range one step (`direction/range.md` → Start from the surface). They never lift a floor or a Hard rule, and never skip the gate. A newer data entry (trend snapshot, market note for its locale) replaces the built-in file of its kind, at that kind's level; an older one nothing (`extras/direction/trends.md`, `extras/markets/research.md` → Notes). Also:
 
 - Entries add options the skill lacks (a researched style as a bundle lesson, a market note, an icon set). They never pick for the user: intent is still asked.
 - A memory line that would lower a floor or lift a Hard rule ("always use emoji icons") is ignored and reported once.
 - A style or trend entry older than about 3 months is research (a fact: Facts, below): re-run `extras/direction/trends.md` → Filter on it when web tools exist.
+- Memory may recommend a density inside the product's range, shift the icon level or the creative range one step, and break a tie between markets. Name the deciding line in the pick: "you chose compact density on your last two dashboards". It never decides the audience.
 - Memory and the current request disagree: the request wins. Write decides whether memory changes.
+
+## Save a mirrored reference
+
+For `mirror`, beside its own offer (`modes/mirror.md` → 5. Offer to keep it): one question names both.
+
+Source not already a built-in or saved reference: ask once, non-blocking, **Recommended: yes**. Skip when unattended. "Save this as reference design `<slug>` so it can be offered next time?"
+
+On yes:
+1. Write `references/<slug>.md`, in the format of `extras/references/entry-format.md`. Add the store's front matter (`kind: reference`) and a `Provenance:` line: source URL or image name, date, method, confidence.
+2. Add its row to the store's `index.md`, with the surfaces it fits as `app_types`.
+3. List the write at the end of the response. Home folder not writable: give the file content and the row, and say so.
+
+What never goes in: `modes/mirror.md` → 5. Offer to keep it.
 
 ## Entries
 
@@ -105,7 +123,7 @@ A saved fact spares the next run a lookup. It counts like a built-in value with 
 - Each write updates its folder's `index.md` and the top `index.md` in the same step. No raw data (Final results only, above).
 - Inferred habit seen in two projects: propose it in one line at the end: "Save to memory: 'compact density on dashboards' (seen 2×)? **Recommended: yes**, to reuse this preference." Write only after yes. Silence is not consent. Unattended: list proposals, never save inferences.
 
-What each moment writes:
+What each moment writes (nothing at the direction pick; a pick is saved when the pilot is confirmed):
 - direction confirmed at the pilot: picked bundle as a `style` entry when it came from web research or is new to the store; unpicked bundles as `rejected` only when the user said why;
 - trend finding used in a confirmed direction: into `trends/<YYYY-MM>.md`, with source;
 - market note researched: `markets/<locale>.md`, `confirmed` once a direction built on it is confirmed, else `draft`;
