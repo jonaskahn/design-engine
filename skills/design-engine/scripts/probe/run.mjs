@@ -22,6 +22,7 @@ import { mkdirSync, writeFileSync, readFileSync, rmSync, mkdtempSync, existsSync
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { launch } from '../browser.mjs';
 import { collectInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
@@ -196,10 +197,8 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   const planned = `${d.devices.length} device(s) × ${d.themes.length} theme(s) × ${d.states.length} state(s)`;
   const notCovered = STATES.filter((s) => !d.states.some((x) => x.name === s) && !(spec.noStates || {})[s]);
   const meta = { name: d.name, url: spec.url, planned, notCovered, density: density || spec.density || 'regular', when: new Date().toISOString() };
-  let chromium;
-  try { ({ chromium } = await import('playwright')); } catch { return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: 'Playwright is not installed here, so no page was rendered.' }), outDir, json); }
-  let browser;
-  try { browser = await chromium.launch(); } catch (e) { return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `No browser could start (${String(e.message).split('\n')[0]}), so no page was rendered.` }), outDir, json); }
+  const { browser, reason } = await launch();
+  if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json);
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
   const findings = [], records = [], crops = [];
   const only = Array.isArray(units) ? units : [];

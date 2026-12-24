@@ -1,0 +1,49 @@
+// Finding Playwright and refusing to judge a page that was never filled in. No real browser: a fake package stands in.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const scripts = join(root, 'skills/design-engine/scripts');
+const NO_BROWSER = `throw new Error("Executable doesn't exist")`;
+
+function setup(t, where, launch) {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'design-engine-browser-')));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const project = join(dir, 'project'), prefix = join(dir, 'global');
+  mkdirSync(project); mkdirSync(join(prefix, 'lib/node_modules'), { recursive: true });
+  if (where) {
+    const kit = join(where === 'global' ? join(prefix, process.platform === 'win32' ? '' : 'lib') : project, 'node_modules/playwright');
+    mkdirSync(kit, { recursive: true });
+    writeFileSync(join(kit, 'package.json'), '{"name":"playwright","main":"index.js"}');
+    writeFileSync(join(kit, 'index.js'), `module.exports = { chromium: { async launch() { ${launch} } } };`);
+  }
+  writeFileSync(join(project, 'page.html'), '<h1>Orders</h1>');
+  writeFileSync(join(project, 'x.json'), JSON.stringify({ name: 'x', url: 'page.html' }));
+  const env = { ...process.env, npm_config_prefix: prefix, NODE_PATH: '' };
+  return { dir, project, run: (script, ...args) => spawnSync(process.execPath, [join(scripts, script), ...args], { cwd: project, encoding: 'utf8', env }) };
+}
+
+for (const where of ['project', 'global']) {
+  test(`Playwright is found in the ${where} packages, and a missing browser is said plainly`, (t) => {
+    const { run } = setup(t, where, NO_BROWSER);
+    const probe = run('probe/run.mjs', 'x.json', '--out', 'out');
+    assert.equal(probe.status, 3, probe.stderr);
+    assert.match(probe.stdout, /Not checked on screen.*Playwright is installed but no browser could start/);
+    const measure = run('measure.mjs', 'page.html');
+    assert.equal(measure.status, 3, measure.stderr);
+    assert.match(measure.stderr, /^Not checked on screen: Playwright is installed but no browser could start/);
+  });
+}
+
+test('no Playwright anywhere: both scripts say so and exit 3', (t) => {
+  const { run } = setup(t);
+  for (const r of [run('probe/run.mjs', 'x.json', '--out', 'out'), run('measure.mjs', 'page.html')]) {
+    assert.equal(r.status, 3, r.stderr);
+    assert.match(r.stdout + r.stderr, /Playwright is not installed in the skill, the project or the global packages/);
+  }
+});

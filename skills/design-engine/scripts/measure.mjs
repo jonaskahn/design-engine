@@ -19,8 +19,8 @@
 //   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
 //              [data-region]) at each width, for `slop-scan.mjs --baseline` (quality/verify.md → Layout drift).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
-// Needs Playwright (the web check in verify.md already uses it). The scanner itself needs nothing.
-import { chromium } from 'playwright';
+// Needs Playwright with a browser (found by browser.mjs). Without one it says so and exits 3. The scanner itself needs nothing.
+import { launch } from './browser.mjs';
 import { writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -43,7 +43,8 @@ if (vpArg !== null) {
 }
 const [target, out = 'measures.json'] = argv;
 const url = /^[a-z]+:/i.test(target) || !existsSync(target) ? target : pathToFileURL(resolve(target)).href;
-const browser = await chromium.launch();
+const { browser, reason } = await launch();
+if (!browser) { console.error(`Not checked on screen: ${reason}. Nothing was measured.`); process.exit(3); }
 const page = await browser.newPage({ viewport: { width: width0, height: 800 } });
 await page.goto(url);
 const items = await page.evaluate(() => {

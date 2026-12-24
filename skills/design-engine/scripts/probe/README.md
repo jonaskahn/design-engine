@@ -9,6 +9,7 @@ stays the fast static pre-check before it.
 | file | does |
 |---|---|
 | `collect.mjs` | runs in the page; returns one **record**: every visible node that is interactive, draws a box, holds its own text, floats, or matches a role in the spec, with the rule that won each property |
+| `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts the browser |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
@@ -39,6 +40,8 @@ Raw records go to a temp folder and are deleted after the run (`--keep-raw` keep
 with **Not checked on screen**, the reason, and every check that did not run. It never says "passes". Records
 given with `--records` are labelled the same way: the probe did not render them. No native runners by default:
 a native screen is checked through its HTML preview, or through records the user's own runner writes.
+
+`measure.mjs` does the same: no browser, exit 3.
 
 Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 not checked on screen.
 
