@@ -104,7 +104,7 @@ Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest hon
 
 | level | cumulative placements | usually fits |
 |---|---|---|
-| none | platform-required, status with text | reading, editorial, email |
+| none | platform-required, status with text | reading, editorial |
 | essential | + convention (item 1) | marketing, occasional use, forms |
 | balanced | + recognition at speed (2) and scanning aid (4) | apps, dashboards, desktop tools, mobile utilities |
 | rich | + icon-only where space requires (5) and leading menu glyphs | sovereign editors, pro tools |

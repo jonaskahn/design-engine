@@ -5,7 +5,7 @@
 
 **Interfaces that feel at home on each platform.**
 
-An agent skill that designs, fixes and reviews web, mobile, desktop and email screens.
+An agent skill that designs, fixes and reviews web, mobile and desktop screens, and emails with the full edition.
 
 [![version](https://img.shields.io/badge/version-4.0.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
@@ -38,9 +38,9 @@ You get only the output you want: the changed screen, an HTML mockup, a prompt f
 | | Core | Full |
 |---|---|---|
 | **For** | Claude, ChatGPT and Gemini uploads, the Claude Code plugin, `npx` | `install.sh` and `install.ps1` |
-| **Has** | Every mode, web, iOS, Android, macOS, Windows and email, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
-| **Adds** | | GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
-| **Files** | about 65 | about 255 |
+| **Has** | Every mode, web, iOS, Android, macOS and Windows, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
+| **Adds** | | Email, GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
+| **Files** | about 60 | about 255 |
 
 In the full edition, reviews use subagents when your app can create them. If it can't, the same reviews run in your chat, one after another.
 
@@ -55,7 +55,7 @@ Both follow the same rules. Full checks deeper and knows more. Installing core o
 | **Web** | Sites, stores, web apps, dashboards and AI chats, from phone to wide desktop |
 | **Mobile** | iPhone, iPad, Android phones and tablets |
 | **Desktop** | macOS and Windows; GNOME, KDE Plasma and Qt with the full edition |
-| **Email** | Marketing, newsletters and transactional mail |
+| **Email** | Marketing, newsletters and transactional mail, with the full edition |
 
 One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. Watch and TV are not supported yet.
 

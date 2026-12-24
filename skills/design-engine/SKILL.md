@@ -1,6 +1,6 @@
 ---
 name: design-engine
-description: Design user interfaces for web, mobile, desktop and email. Use it to sketch a new page, screen or app; change, restyle or add one part of an existing product; make a design look like a URL, screenshot or app; give a screen or a whole product a new look; or critique and score a UI. Covers browsers, iOS, Android, macOS, Windows and email clients (GNOME, KDE and Qt with the full edition). Reads the request and the project first, asks only what changes the result, then gives only the output the user wants, such as the changed screen, an HTML mockup, a prompt for another tool, or a DESIGN.md. Not for implementing a complete spec as written.
+description: Design user interfaces for web, mobile and desktop. Use it to sketch a new page, screen or app; change, restyle or add one part of an existing product; make a design look like a URL, screenshot or app; give a screen or a whole product a new look; or critique and score a UI. Covers browsers, iOS, Android, macOS and Windows (email, GNOME, KDE and Qt with the full edition). Reads the request and the project first, asks only what changes the result, then gives only the output the user wants, such as the changed screen, an HTML mockup, a prompt for another tool, or a DESIGN.md. Not for implementing a complete spec as written.
 license: GPL-3.0
 metadata:
   version: "4.0.1"
@@ -20,7 +20,7 @@ No request: ask in one line what to design, change or review, and load nothing f
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `intake/request.md → Detect` finds more: one more batch.
 3. Report the inventory (`intake/request.md → Inventory`), then ask.
 
-**Extras.** `extras/index.md` exists: read it in stage 1; it adds files to the batches below. Not there: this is the core edition. A request that needs an extra (GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best that core can do.
+**Extras.** `extras/index.md` exists: read it in stage 1; it adds files to the batches below. Not there: this is the core edition. A request that needs an extra (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best that core can do.
 
 ## Mode
 
@@ -51,7 +51,7 @@ One or more; several types or OS targets: multi-target.
 - **web**: browser page or app, PWA, any web framework: `platforms/web/basics.md`, `platforms/web/responsive.md`.
 - **mobile**: iPhone, iPad, Android phone, tablet or foldable, native or hybrid: `products/mobile-app.md`, `platforms/ios/look.md` and/or `platforms/android/look.md`.
 - **desktop**: native window on macOS or Windows: `products/desktop-app.md`, per target `platforms/macos/look.md`, `platforms/windows/look.md`.
-- **email**: marketing, newsletter or transactional: `products/email.md`, `platforms/email/look.md`.
+- **email**: marketing, newsletter or transactional: an extra (Start).
 - **watch, TV**: not supported yet.
 
 Guards:
@@ -86,10 +86,9 @@ Route: sketch · web · content · new design · output: unclear · load 10 file
 - A stage is one parallel call at its start, never file by file; over the host's read limit (`intake/host.md`): two or three calls. Stage 1 always adds `rules/base.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
 - **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` for a native target or several targets. **Surface:** the routed file, plus the Required context of a borrowed surface.
-- **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md`, `platforms/duties/desktop.md` or `platforms/duties/email.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
+- **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md` or `platforms/duties/desktop.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>/frame.md` per target; `platforms/device-frames.md` for a device frame.
 - **States only:** the surface's Required states, Watch for and the slop guard of the archetype in use, whichever it has.
-- Email drops `elements/motion.md`, `products/web/page-structures.md` and `checks/app-tells.md`; its tells: `platforms/email/look.md`.
 
 | case | files |
 |---|---|
@@ -110,7 +109,7 @@ Route: sketch · web · content · new design · output: unclear · load 10 file
 ### tune
 
 - **1 Route**: `modes/tune.md`, profile, surface (States only), `elements/components.md` (part adds to the shell), the scope's file: `direction/palette.md`, `rules/anti-slop.md` and `rules/usability.md` (color), `rules/comfort.md` (density), `elements/motion.md` and `platforms/web/motion.md` (motion), `elements/icons.md` (icons), `intake/market.md` (market, or a market-bound part whose market the user has not settled). After DESIGN.md: the target's design files, one batch (`intake/project.md → Load`)
-- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen; not email), `elements/icons.md` (part places icons, or a new screen), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
+- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
 - **4 Verify**: rest loaded
 
 ### mirror

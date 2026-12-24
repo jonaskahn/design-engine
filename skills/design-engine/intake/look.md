@@ -12,7 +12,7 @@ Ask once, on the first build of a project whose look is open: no `settings.look`
 
 **Several native targets**, when the request hints at sameness ("same everywhere", "our own style") or picks 2 or 3: add a conditional platform-approach line. Native per platform (**Recommended**) · shared layout with native chrome, menus and controls per platform · one custom brand shell. State the cost of the other two once (`platforms/multi-target.md` → Brand layer vs platform layer).
 
-**Web and email:** no look line; the direction pick sets it (`direction/pick.md`). No named style and no pick: the default look applies (`platforms/web/look.md`, `platforms/email/look.md`); say so in one line.
+**Web:** no look line; the direction pick sets it (`direction/pick.md`). No named style and no pick: the default look applies (`platforms/web/look.md`); say so in one line.
 
 - Record `settings.look`: `native` · `reference: <name or link>` · `custom` · `mixed`, plus `look-source`: `user` when they answered or named it, `detected` when code or tokens settled it, `suggested` when an unattended run applied the default. `mixed` also records `look-scope`, the custom layers (`delivery/design-md.md` → Rules). Tune and resumed runs never ask again, except once while it is `suggested`. Only `reshape`, or the user naming the look, reopens it.
 - Review never asks this question; it reads the look: `modes/review.md` → 1. Inputs.

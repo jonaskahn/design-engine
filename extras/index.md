@@ -6,6 +6,7 @@ Contents: Targets · Variant · Kind · Every mode · What extras add to a core 
 
 ## Targets
 
+- **email**, marketing, newsletter or transactional: `extras/products/email.md` and `extras/platforms/email/look.md` in stage 1, as its profile and surface; `extras/platforms/duties/email.md` with the check. `extras/products/email.md` → Changes to the core steps says which core files and steps it drops.
 - **desktop, GNOME or KDE:** `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, beside `products/desktop-app.md`. GNOME keeps standard Adwaita metrics at every density: `.compact` is for status pages only. KDE settings follow its own apply model.
 - **Qt**, mobile or desktop: also `extras/platforms/qt/look.md`; its → Detect joins `intake/project.md` → Scan list.
 - **watch, TV:** `extras/products/planned.md`.

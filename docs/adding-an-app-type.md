@@ -2,6 +2,8 @@
 
 Maintainer contract for a new app type. A type ships only when every file below exists and `SKILL.md` routes it. Paths are from the skill root of the full edition: `extras/` sits at the repo root, everything else in `skills/design-engine/`.
 
+A type can ship in the full edition only, as email does: its files sit in `extras/`, `extras/index.md` → Targets routes it, its own file says which core steps change, and `SKILL.md` names it as an extra.
+
 ## Files
 
 | file | holds |
@@ -15,7 +17,7 @@ Maintainer contract for a new app type. A type ships only when every file below 
 | `extras/platforms/<os>/tokens.json` per platform | the Control metrics numbers, for the probe |
 | `platforms/<os>/frame.md` per platform (when previews draw a frame) | preview metrics and the device or window frame, loaded only for previews |
 
-A type with one platform may fold its tells into `products/<type>-app.md` or its platform file under `## Tells` (as `platforms/email/look.md` does). The load batches then skip `checks/app-tells.md` for it.
+A type with one platform may fold its tells into `products/<type>-app.md` or its platform file under `## Tells` (as `extras/platforms/email/look.md` does). The load batches then skip `checks/app-tells.md` for it.
 
 ## Wiring
 

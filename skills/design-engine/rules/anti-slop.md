@@ -61,7 +61,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 ### Typography
 
-- one family for everything, no pairing (Inter or system stack); the web and email default look is exempt
+- one family for everything, no pairing (Inter or system stack); the web default look is exempt
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
 - Inter as stand-in for every proprietary brand face (use reference's own open fallback)
 - one italic, serif or accent-colored word in sans headline

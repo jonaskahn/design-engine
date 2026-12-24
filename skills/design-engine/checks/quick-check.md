@@ -40,7 +40,7 @@ Capture: web, first viewport at every device-set width (`platforms/web/responsiv
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
 
-Tests run on images, not code; findings cite them by number. Email: skip test 9; test 13 reads a capture with images off.
+Tests run on images, not code; findings cite them by number.
 
 1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass, unless the look is the app's own (Own look, below).
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
@@ -79,7 +79,7 @@ One at a time, in this order. Before each: one short line ("Pass 2 of 4: UX"), t
 
 1. **Walk-through,** before any rule file: be the user of the top tasks, three at most. Say what you see, what you do, what you expect next. Note each stop, wrong turn, doubt and lost input. Then write the strongest case that the screen fails its first task, five sentences at most. A claim that holds on the captures is a finding; drop the rest.
 2. **UX:** `rules/usability.md`, Floor and Hard rules first, then Soft. Each step of the top tasks: clear without explanation? The surface's Watch for.
-3. **Anti-slop:** `rules/anti-slop.md` and `checks/app-tells.md` (email: `platforms/email/look.md` → Tells) with tests 1–8 above. Hierarchy, rhythm, type and color: name the weakest, and why.
+3. **Anti-slop:** `rules/anti-slop.md` and `checks/app-tells.md` with tests 1–8 above. Hierarchy, rhythm, type and color: name the weakest, and why.
 4. **Platform rules:** `platforms/duties/all.md` and the target's own duties file, row by row: kept, broken, or not checked.
 
 The report gives the level and names a pass that did not run.
@@ -154,4 +154,4 @@ What was checked, with which tool; what failed and was fixed; what stays open; w
 Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · five-second: "<answer>" · looked at: 1280, 360, dark · review: complete, 4 of 4 passes, 2 found, 2 fixed · P0 0 · P1 0
 ```
 
-**Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen. One browser is not Gmail, Apple Mail or Outlook: client renders of an email go in the same list.
+**Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.

@@ -90,7 +90,8 @@ test('every app type has a contract file, named in the index and in the load bat
   const skill = full();
   const index = readFileSync(join(skill, 'platforms/duties/all.md'), 'utf8');
   const router = readFileSync(join(skill, 'SKILL.md'), 'utf8');
-  for (const type of ['web', 'mobile', 'desktop', 'email']) {
+  assert.ok(existsSync(join(skill, 'extras/platforms/duties/email.md')), 'the email contract is an extra');
+  for (const type of ['web', 'mobile', 'desktop']) {
     const path = `platforms/duties/${type}.md`;
     assert.ok(existsSync(join(skill, path)), `${path} missing`);
     assert.ok(index.includes(path), `${path} not in the index`);
@@ -196,4 +197,21 @@ test('core has its own review level and sends medium and heavy to the full editi
   assert.match(level, /^\| short \| /m);
   assert.match(level, /^\| complete \| .*all four \|$/m);
   assert.match(level, /needs the full edition/);
+});
+
+test('email is an extra: routed by the index, with no rule for it left in core', () => {
+  const index = readFileSync(join(root, 'extras/index.md'), 'utf8');
+  const target = index.split('\n').find((l) => l.startsWith('- **email**'));
+  for (const f of ['extras/products/email.md', 'extras/platforms/email/look.md', 'extras/platforms/duties/email.md']) {
+    assert.ok(target.includes(`\`${f}\``), `${f}: not routed`);
+    assert.ok(existsSync(join(root, f)), `${f}: missing`);
+  }
+  // ordinary web UI may name email: a form field, a contact link, a subscribe form, a mail app as an example
+  const webUi = ['SKILL.md', 'elements/forms.md', 'products/web/personal.md', 'products/web/content.md', 'products/web/application.md'];
+  const named = readdirSync(core, { recursive: true }).filter((f) => f.endsWith('.md') && !webUi.includes(f.replaceAll('\\', '/')))
+    .filter((f) => /e-?mail|newsletter|outlook|gmail/i.test(readFileSync(join(core, f), 'utf8')));
+  assert.deepEqual(named, [], 'core files that still speak of email');
+  const skill = readFileSync(join(core, 'SKILL.md'), 'utf8').split('\n').filter((l) => /email/i.test(l));
+  assert.deepEqual(skill.map((l) => /^description:.*\(email, .* with the full edition\)|^\*\*Extras\.\*\*|^- \*\*email\*\*: .*an extra/.test(l)), [true, true, true]);
+  for (const f of ['plugin.json', 'marketplace.json']) assert.doesNotMatch(readFileSync(join(root, '.claude-plugin', f), 'utf8'), /email/, `${f} promises email for core`);
 });

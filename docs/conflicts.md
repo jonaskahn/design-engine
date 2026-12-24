@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -38,7 +38,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C32 | a bare `slop-ok` hid a Hard rule | a Hard rule needs its reason in the comment | `checks/quick-check.md` → 1. Scan |
 | C33 | scroll-tied rotation and parallax: banned in one file, offered in another | banned; a chart or pinned media may follow the scroll | `elements/motion.md` → Eye comfort |
 | C34 | default web and email look, or a direction pick | the pick wins; the default look applies only when none runs | `intake/look.md` → Look question |
-| C35 | email column and button: fixed 600 px or fluid, table button or styled link | fluid up to 600 px with a fixed table for classic Outlook; a link styled as a button | `platforms/email/look.md` → Layout |
+| C35 | email column and button: fixed 600 px or fluid, table button or styled link | fluid up to 600 px with a fixed table for classic Outlook; a link styled as a button | `extras/platforms/email/look.md` → Layout |
 | C36 | `tune · color` could reopen the look | only `reshape`, or the user naming the look, reopens it | `intake/look.md` |
 | C37 | Market line in every run, or only when unsettled | new design and unsettled reshape; in `tune` only for a market-bound part | `intake/request.md` → Turns |
 | C38 | `planned`: no file yet, or an old screen after a reshape | both; a screen already in code keeps its content and flow | `delivery/design-md.md` → Status values, `modes/tune.md` → New screen |
@@ -56,5 +56,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C50 | a subagent that fails: no subagents, or a retry | started once more; fails again: the user picks this chat, another try, or skip; unattended: this chat | `extras/checks/review/page.md` → Failed subagent |
 | C51 | levels of range, density, icons, motion and review: fixed by a table, or by context | the tables are starting points; confident: picked and said; unsure: one question; heavy review waits for a yes; replaces the limits in C19 and C43; tiers, severity, precedence and evidence stay fixed | `intake/request.md` → Levels |
 | C52 | core said it has no review levels | short and complete, by context; light, medium and heavy stay in extras | `checks/quick-check.md` → Review level |
+| C53 | email: core or extras | extras only; core names it as an extra and holds no rule for it; where a core step differs for email, the email file wins | `extras/products/email.md` → Changes to the core steps |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

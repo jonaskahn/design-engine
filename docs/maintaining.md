@@ -57,12 +57,12 @@ skills/design-engine/        # core
 ├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop
 ├── direction/               # how it should look: brief, pick, palette, range, plan check
 ├── elements/                # how each piece is made: components, forms, icons, motion, copy
-├── products/                # what kind of product: web surfaces, mobile, desktop, email
-├── platforms/               # where it runs: one folder per OS, web, email; duties/ for every look
+├── products/                # what kind of product: web surfaces, mobile, desktop
+├── platforms/               # where it runs: one folder per OS and web; duties/ for every look
 ├── checks/                  # is it good: quick check, app tells
 ├── delivery/                # what we hand over: handoff, DESIGN.md
 └── scripts/                 # the source scanner
-extras/                      # full edition: same folder names, plus index.md, references/ and markets/
+extras/                      # full edition: same folder names, plus email, index.md, references/ and markets/
 docs/                        # output, checks, this guide, style guide, sources, path map
 evals/                       # release cases and scanner fixtures
 scripts/                     # tests, release, release ZIPs

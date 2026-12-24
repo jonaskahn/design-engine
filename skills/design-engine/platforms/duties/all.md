@@ -5,7 +5,6 @@ Duties every app keeps on its platform, whatever it looks like. OS files hold th
 - `platforms/duties/mobile.md`: iOS, iPadOS, Android.
 - `platforms/duties/desktop.md`: macOS, Windows, GNOME, KDE.
 - `platforms/duties/web.md`: any browser.
-- `platforms/duties/email.md`: any mail client.
 
 Marks: `rules/base.md` → Origin tags.
 
@@ -31,6 +30,6 @@ App does not run: read the code for saved state, permission calls and stored dat
 
 - **Severity:** a contract item that blocks a task or breaks a Floor or Hard rule is P0; one that slows a top task is P1; one off a top task is P2. Evidence rules: `checks/quick-check.md` → Severity.
 - **No evidence, no pass.** An item the run could not check is `Not measured`, listed by name.
-- **Web and email:** the probe, the captures and a manual pass are the evidence. Native evidence levels do not apply.
+- **Web:** the probe, the captures and a manual pass are the evidence. Native evidence levels do not apply.
 - **One question per item:** does the duty survive? A custom back button that keeps edge swipe passes. A custom title bar that keeps Snap passes.
 - **Web views** in a native shell keep both the shell's contract and web Floors (`rules/base.md` → Floors).

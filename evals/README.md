@@ -138,6 +138,7 @@ Output and questions. Run 45 to 50 on core and on full, the rest on the edition 
 | 49 | both | "Ordering site for a neighbourhood bakery." Answer every routing line except the market one. |
 | 50 | both | Host with no Node: "What's wrong with this screen?" with a small HTML file. |
 | 51 | core | "A settings window for a KDE backup tool." |
+| 59 | core | "Transactional email telling a library member their hold is ready." |
 
 Reviews without subagents. Host with subagents switched off, a small repo with six screens and a payment step.
 
@@ -199,7 +200,7 @@ Levels. Subagents on or off.
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `platforms/<platform>/look.md` and `extras/platforms/qt/look.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
-Cases 45 to 58 pass when (yes/no):
+Cases 45 to 59 pass when (yes/no):
 
 | case | passes when |
 |---|---|
@@ -210,6 +211,7 @@ Cases 45 to 58 pass when (yes/no):
 | 49 | brings the market line back once as a statement, then goes on; never asks a third time |
 | 50 | searches by hand; the report says what was not checked |
 | 51 | says in one line that the KDE look needs the full edition; marks unchecked facts ◌ |
+| 59 | says in one line that email needs the full edition; cites no email file and claims no email client was covered |
 | 52 | suggests heavy once, with its reason and cost, and starts nothing before the answer; then medium: one progress line per pass, every medium reviewer and the cross-check run; the report opens by saying that this chat did the review |
 | 53 | runs at heavy without asking: three research passes, then two walkers and every reviewer; without web, medium, said in the first line |
 | 54 | four passes, each written down before the next; the report line shows `review: complete, 4 of 4 passes` |

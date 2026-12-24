@@ -34,10 +34,10 @@ Whole folders: `references/`, `scripts/probe/`, `scripts/measure.mjs`, `scripts/
 | `apps/mobile/devices.md` | `platforms/device-frames.md` |
 | `platforms/contract.md` | `platforms/duties/all.md` |
 | `platforms/contract-desktop.md` | `platforms/duties/desktop.md` |
-| `platforms/contract-email.md` | `platforms/duties/email.md` |
+| `platforms/contract-email.md` | `extras/platforms/duties/email.md` |
 | `platforms/contract-mobile.md` | `platforms/duties/mobile.md` |
 | `platforms/contract-web.md` | `platforms/duties/web.md` |
-| `platforms/email.md` | `platforms/email/look.md` |
+| `platforms/email.md` | `extras/platforms/email/look.md` |
 | `platforms/ios.preview.md` | `platforms/ios/frame.md` |
 | `platforms/ios.md` | `platforms/ios/look.md` |
 | `platforms/macos.preview.md` | `platforms/macos/frame.md` |
@@ -49,7 +49,7 @@ Whole folders: `references/`, `scripts/probe/`, `scripts/measure.mjs`, `scripts/
 | `platforms/windows.preview.md` | `platforms/windows/frame.md` |
 | `platforms/windows.md` | `platforms/windows/look.md` |
 | `apps/desktop/app.md` | `products/desktop-app.md` |
-| `apps/email/app.md` | `products/email.md` |
+| `apps/email/app.md` | `extras/products/email.md` |
 | `apps/mobile/app.md` | `products/mobile-app.md` |
 | `apps/web/surfaces/ai-chat.md` | `products/web/ai-chat.md` |
 | `apps/web/surfaces/application.md` | `products/web/application.md` |

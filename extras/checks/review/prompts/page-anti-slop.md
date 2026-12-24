@@ -1,6 +1,6 @@
 # Page brief: anti-slop
 
-Shared rules: `extras/checks/review/page.md`. `{look}`: `checks/quick-check.md` → Free and fixed, Four questions. `{tells_md}`: the app type's section of `checks/app-tells.md` (email: `platforms/email/look.md` → Tells); on native targets, only the tells its look allows, with the idiom severities (`extras/checks/review/native.md` → Layers), and where idiom is judged also Default rules, Control metrics and Tells of `platforms/<os>/look.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. `{look}`: `checks/quick-check.md` → Free and fixed, Four questions. `{tells_md}`: the app type's section of `checks/app-tells.md` (email: `extras/platforms/email/look.md` → Tells); on native targets, only the tells its look allows, with the idiom severities (`extras/checks/review/native.md` → Layers), and where idiom is judged also Default rules, Control metrics and Tells of `platforms/<os>/look.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

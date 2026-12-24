@@ -8,7 +8,7 @@ Separate agents, because rubrics in one head compete: the reviewer hunting gradi
 
 | agent | asks | rubric | brief |
 |---|---|---|---|
-| **Anti-slop** | Specific to this product, or a default nobody chose? | `rules/anti-slop.md`, the ledger, `checks/app-tells.md` (email: `platforms/email/look.md` → Tells) | `extras/checks/review/prompts/page-anti-slop.md` |
+| **Anti-slop** | Specific to this product, or a default nobody chose? | `rules/anti-slop.md`, the ledger, `checks/app-tells.md` (email: `extras/platforms/email/look.md` → Tells) | `extras/checks/review/prompts/page-anti-slop.md` |
 | **UX lens** | Self-evident, scannable, forgiving? | `rules/usability.md`, the profile's UX conventions | `extras/checks/review/prompts/page-ux.md` |
 | **Alignment** | Does it fit what exists, as far as the request says it should? | DESIGN.md, the library files the task touches | `extras/checks/review/prompts/page-alignment.md` |
 | **Usability test** | Can this user finish the top tasks, thinking aloud? | the packet's User, Use and Purpose lines; the walker (`extras/checks/review/context.md` → Walkers) | `extras/checks/review/prompts/page-usability.md` |

@@ -7,7 +7,7 @@ Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and lo
 **Runs:** wherever `checks/quick-check.md` runs, plus:
 - web component sheet when built or changed, with its limits (`extras/elements/component-sheet.md` → Checks);
 - mirrored source: the scan and the catalog sweep (test 2) as a report, no reviewer;
-- email (`products/email.md`): `extras/checks/gate-limits.md` → Email.
+- email (`extras/products/email.md`): `extras/checks/gate-limits.md` → Email.
 
 ## 1. Scan
 

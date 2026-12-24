@@ -2,6 +2,20 @@
 
 Marketing, newsletter or transactional email. Constraints below are hard. Say plainly the output is HTML email markup, not a web page.
 
+## Changes to the core steps
+
+Core holds no email rules. On these points this file wins over the core steps.
+
+- **Never loaded:** `elements/motion.md`, `platforms/web/motion.md`, `products/web/page-structures.md`, `checks/app-tells.md`. Where a core step reads the app's tells, read `extras/platforms/email/look.md` → Tells.
+- **Look:** no look question. The direction pick sets it (`direction/pick.md`). No named style and no pick: `extras/platforms/email/look.md`, said in one line. Its single family is not a soft tell.
+- **Range:** starts at Safe. Character goes in header art and email-safe type.
+- **Posture:** transactional email transient; newsletters and marketing email occasional.
+- **Icons:** level none usually fits.
+- **Theme strategy:** not asked; Dark mode, below.
+- **Sample pages:** the email itself at 600 px, light and dark side by side, in place of nav bar, field and toggle.
+- **Motion step:** skipped; no Motion Map.
+- **Check:** `extras/platforms/duties/email.md` with `platforms/duties/all.md`; its evidence is the probe, the captures and a manual pass, never native evidence levels. Skipped tests, images off, client renders: `extras/checks/gate-limits.md` → Email.
+
 ## Intake carve-out
 
 Open in the direction: only composition character, density, typography, imagery. Theme: Dark mode, below. Palette: `direction/palette.md`. Skip motion, device priority, control shapes: clients lack animation, viewport layout, arbitrary CSS shapes.
@@ -13,7 +27,7 @@ State up front:
 - classic Outlook for Windows renders with the Word engine (no flexbox, grid, border-radius, CSS background images), still common in B2B; new Outlook renders like a browser. Use tables plus MSO conditional comments unless client data shows classic Outlook is negligible;
 - installed fonts only (system or web-safe), ending in Arial or Georgia and a generic; a web font is never required;
 - background images unreliable: never critical content on them;
-- Gmail clips long mail: keep markup lean (`platforms/email/look.md` → Images and limits);
+- Gmail clips long mail: keep markup lean (`extras/platforms/email/look.md` → Images and limits);
 - meaningful alt text on every image: many clients block images by default.
 
 ## Required context
@@ -36,7 +50,7 @@ Never invent sender claims, offers or transactional details.
 
 ## Required states
 
-Images blocked (fallback text, alt) · forced dark inversion · narrow mobile viewport · plain-text version · preheader truncation. Duties: `platforms/duties/email.md`.
+Images blocked (fallback text, alt) · forced dark inversion · narrow mobile viewport · plain-text version · preheader truncation. Duties: `extras/platforms/duties/email.md`.
 
 ## Verification tools
 

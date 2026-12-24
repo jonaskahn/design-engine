@@ -25,7 +25,6 @@ A starting point, not a limit. A brief that clearly asks for more or less charac
 | app, dashboard, admin | Safe skin, Distinct moments | data viz, onboarding, empty states, one memorable moment |
 | native mobile | Safe | accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
-| email | Safe | header art, email-safe type |
 | regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |
 
 What usually moves it:
