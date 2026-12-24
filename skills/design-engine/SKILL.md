@@ -95,7 +95,7 @@ Route: sketch · web · content · kind: Status page · new design · load 9 fil
 
 ## Load batches
 
-- A stage is one parallel call at its start, never file by file. Stage 1 always adds `rules/base.md`, `intake/request.md`, `intake/host.md`.
+- A stage is one parallel call at its start, never file by file. Stage 1 always adds `rules/base.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
 - **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` for a native target or several targets. **Surface**, **variant**, **kind:** the routed file or heading, plus the Required context of a borrowed surface.
 - **Quick check:** `checks/quick-check.md` wherever `extras/checks/gate.md` loads.
