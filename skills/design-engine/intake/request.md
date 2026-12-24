@@ -2,7 +2,7 @@
 
 Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
 
-Contents: Detect · Market signals · State · Lock · Inventory · Intent or craft · Options · Turns · Voice
+Contents: Detect · Market signals · State · Lock · Inventory · Intent or craft · Options · Redesign · Turns · Skipped or "you choose" · Voice
 
 ## Detect
 
@@ -78,6 +78,16 @@ Every option set (intent, scope, references, layouts, palettes, pilot directions
 
 Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) payment methods and tax details · (3) both plus a usage meter (adds: usage meter). **Recommended: 1**: the app has no payment flow yet.
 
+## Redesign
+
+"Redesign", "make it better", "modernize" and "refresh" name no depth. Never pick one in silence. The rest of the request doesn't settle it: one question, before the work.
+
+1. **Keep the look, fix the problems** (`tune`): name the two or three you see.
+2. **New look for this screen only** (`reshape · screen`): the other screens stay as they are.
+3. **New look for the whole product** (`reshape`).
+
+**Recommended:** the smallest one that fixes the reason they gave; no reason given: 1. No design docs come with any of them unless the user asks (`intake/output.md`).
+
 ## Turns
 
 - Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
@@ -87,6 +97,12 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".
 - New design budget: routing, direction pick, pilot confirmation. One more only for overflow. Pilot revisions the user asks for are not intake.
 - No pilot, final prompt or build while an intent decision is open. Unattended: `rules/base.md → Unattended`.
+
+## Skipped or "you choose"
+
+- **A line the reply skips** comes back once, as a statement the user can stop: "I'll go with Vietnam (vi-VN), from your time zone. Tell me if it should be global." It is `[suggested]` until they answer. Never ask a third time.
+- **"You choose", "up to you", "surprise me":** take the **Recommended** option, tag it `[delegated]`, and show it in the next message with its reason in one line. It counts as decided; the user can still change it. It covers only what was asked, never a floor, a Hard rule, a claim about the business, or a step that deletes or publishes.
+- **Nothing silent.** Every `[suggested]` and `[delegated]` choice is visible before anything is built on it.
 
 ## Voice
 

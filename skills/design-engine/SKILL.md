@@ -28,10 +28,10 @@ No request: ask in one line what to design, change or review, and load nothing f
 - `tune` (`modes/tune.md`): change, fix, restyle or add one component, section or screen in an existing product. Scopes: `tune · color`, `tune · motion`, `tune · density`, `tune · icons`, `tune · market` ("it's for Germany").
 - `mirror` (`modes/mirror.md`): "make it look like <URL / screenshot / app>", "extract this design".
 - `continue` (Continue): "continue", "next screen", "add the X screen", a pending pilot.
-- `reshape` (`modes/reshape.md`): a new look for the whole product.
+- `reshape` (`modes/reshape.md`): a new look for the whole product; `reshape · screen`: for one screen only.
 - `review` (`modes/review.md`): critique, audit, score; no build.
 
-Unsure `sketch` or `tune` before detection: both mode files in stage 1.
+"Redesign" with no depth: `intake/request.md → Redesign`. Unsure `sketch` or `tune` before detection: both mode files in stage 1.
 
 ## Continue
 

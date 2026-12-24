@@ -15,7 +15,7 @@ Detected, suggested, confirmed by the user. Never locked: the user can reject th
    - only an environment signal: that country for local delivery, booking, payments, clinics, government, local commerce and community services; global for SaaS, developer tools and B2B platforms, the country next;
    - no signal: global (`en-US`, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings).
    A market habit the user stated before can break a tie, never decide the audience.
-3. **One Market line in routing**, when `intake/request.md` → Turns calls for it, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global always listed, never applied in silence. The basis names the signal, never where the user lives. A reply that skips the line keeps the suggestion `[suggested]` (`rules/base.md` → Origin tags).
+3. **One Market line in routing**, when `intake/request.md` → Turns calls for it, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global always listed, never applied in silence. The basis names the signal, never where the user lives. A reply that skips the line: `intake/request.md` → Skipped or "you choose".
 4. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`; never suggested again from the same signal, but a new product signal may bring it back once, named.
 5. **Until answered:** `[detected: <basis>]`. Options and previews may show it; nothing market-bound is built on it.
 6. **Unattended:** `rules/base.md` → Unattended. The market never stops a run.

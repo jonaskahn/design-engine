@@ -1,6 +1,11 @@
 # Mode: reshape
 
-Full overhaul. One bounded change is `tune`.
+A new look. One bounded change is `tune`. Depth unclear: `intake/request.md` → Redesign.
+
+## One screen or the whole product
+
+- **`reshape · screen`:** one screen gets a new look; the rest of the product stays. New values live in that screen only, never in tokens or components other screens share. No new library or DESIGN.md; an existing one keeps its tokens, and only the screen's own row says that its look departs. Say once: "This screen will look different from the others until they follow."
+- **`reshape`:** the whole product. The steps below, then the other screens.
 
 ## Inspect before asking
 

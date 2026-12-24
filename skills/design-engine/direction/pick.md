@@ -25,7 +25,7 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 
 - **Reference:** a product or design system the user names, or one whose lesson fits ("Carbon: density and grid discipline"). Lessons, not looks: signature moves stay with their brand. A reference never lifts a Hard tell, even when locked. Its values come from its official source, or are marked ◌ (`rules/base.md` → Missing facts).
 - **Type:** pairing (one sans · serif display with sans body · sans with monospace for technical content) and voice. Name a typeface only when the user supplied it, a lock or reference uses it, or licensing is understood and the target provides it. Never default to the reflex faces in `rules/anti-slop.md`. Proprietary or unlicensed face: an open fallback, never Inter by reflex.
-- Show the range and its origin. Count: `direction/range.md` → Range.
+- Show the range with its reason and tag, so the user can change it: `Range: Distinct — [suggested] a marketing site; say Safe or Bold to change`. Count: `direction/range.md` → Range.
 - New project: show and confirm the border policy with the pick (`rules/anti-slop.md` → Hard tells, item 1).
 - State each locked slot once ("type locked from `src/styles/fonts.css:4`"); it is identical in every bundle.
 

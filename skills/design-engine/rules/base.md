@@ -64,12 +64,12 @@ Rule IDs: `UX-F*` floor, `UX-H*` hard, `UX-S*` soft (`rules/usability.md`). Cite
 
 ## Origin tags
 
-Tag every decision: `[user]`, `[locked: <source>]`, `[platform]`, `[reference: <name>]`, `[brief]`, `[default]`. `[default]` is craft only, never an intent decision.
+Tag every decision: `[user]`, `[delegated]` (the user said "you choose"; `intake/request.md` → Skipped or "you choose"), `[locked: <source>]`, `[platform]`, `[reference: <name>]`, `[brief]`, `[default]`. `[default]` is craft only, never an intent decision.
 
 Open intent carries a provisional tag, never a decision, until the user answers.
 
 - `[detected: <basis>]`: read from signals, shown while the question is open (`intake/request.md` → Market signals).
-- `[suggested]`: applied without the user's answer, unattended or because the reply skipped that line. Build Notes list it as open with the alternatives.
+- `[suggested]`: applied without the user's answer. In a chat, only after it came back once as a statement they could stop; without that, only in an unattended run. Build Notes list it as open with the alternatives.
 - `[assumed]`: review only (`modes/review.md`).
 - `[pending icon level]`: `elements/icons.md` → Plan.
 

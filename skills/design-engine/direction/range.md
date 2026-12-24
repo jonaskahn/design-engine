@@ -2,7 +2,7 @@
 
 ## Range
 
-Derived, never interviewed for. State it at Ground: `Range: Bold — [default] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
+Derived, never a question of its own, and never silent. State it at Ground and again in the pick, with the reason: `Range: Bold — [suggested] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
 
 | | Safe | Distinct | Bold |
 |---|---|---|---|

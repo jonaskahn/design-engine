@@ -1,6 +1,6 @@
 # Mode: tune
 
-Change, fix, restyle or add one component, section or screen inside something that exists. Goal: a change that looks like it was always there. Not an overhaul.
+Change, fix, restyle or add one component, section or screen inside something that exists. Goal: a change that looks like it was always there. Not an overhaul: a new look for one screen is `reshape · screen` (`modes/reshape.md`).
 
 ## Scope
 

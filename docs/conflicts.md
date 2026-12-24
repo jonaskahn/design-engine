@@ -20,7 +20,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C14 | palette option count | always 2–3, one **Recommended** | `direction/palette.md` |
 | C15 | look question asked three ways | one question | `intake/look.md` |
 | C16 | user store "not a level" vs outranking files | memory and saved taste set **Recommended** only; a newer data file (trends, market, reference, fact) replaces the built-in one of its kind | `rules/base.md` → Precedence |
-| C17 | `[suggested]` meaning | applied without the user's answer; Build Notes list it as open | `rules/base.md` → Origin tags |
+| C17 | `[suggested]` meaning, and silent defaults in a chat | applied without the user's answer: in a chat only after the skipped line came back once as a statement; silently only when unattended. "You choose" is `[delegated]` | `rules/base.md` → Origin tags |
 | C18 | streaming granularity | whole words or lines | `elements/motion.md` |
 | C19 | Bold motion ceiling | one home | `elements/motion.md` |
 | C20 | motion numbers outside the MOTION table | web durations live in the scanner tables (`MOTION.web`) | `elements/motion.md` |
