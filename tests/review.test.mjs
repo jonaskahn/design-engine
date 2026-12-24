@@ -128,6 +128,26 @@ test('designing starts from the same use line and duties that a review checks', 
   assert.match(readFileSync(join(skill, 'rules/build.md'), 'utf8'), /`platforms\/duties\/all\.md` → Between screens/);
 });
 
+test('without subagents the main chat runs every page reviewer, each from its own brief', () => {
+  const table = (text, head) => text.slice(text.indexOf(head)).split('\n\n')[0].split('\n').slice(2).map((row) => row.split('|').map((c) => c.trim()));
+  const page = readFileSync(join(prompts, '../page.md'), 'utf8'), fallbacks = readFileSync(join(prompts, '../fallbacks.md'), 'utf8');
+  const reviewers = table(page, '| agent | asks |').map((r) => r[1].replaceAll('*', '')).sort();
+  const passes = table(fallbacks, '| pass | starts from |').map((r) => r[1]).sort();
+  assert.equal(reviewers.length, 8);
+  assert.deepEqual(passes, reviewers, 'a reviewer is missing from the main-chat list, or has another name there');
+  const briefs = readdirSync(prompts).filter((n) => n.startsWith('page-') && n !== 'page-crosscheck.md');
+  for (const b of briefs) assert.ok(page.includes(`extras/checks/review/prompts/${b}`), `${b} belongs to no reviewer`);
+  assert.equal(briefs.length, reviewers.length);
+  assert.match(fallbacks, /\*\*Cross-check:\*\*/);
+  assert.match(fallbacks, /a `review` runs at medium\. Light or heavy only when the user names it/);
+});
+
+test('heavy stays heavy without subagents; only a missing web lowers it', () => {
+  const research = readFileSync(join(prompts, '../../../intake/research.md'), 'utf8');
+  assert.match(research, /^- No web tools: a review runs as medium/m);
+  assert.doesNotMatch(research, /no agents/i);
+});
+
 test('core reviews in four passes from files core has', () => {
   const text = readFileSync(join(core, 'checks/quick-check.md'), 'utf8');
   const four = text.slice(text.indexOf('### Four passes'), text.indexOf('### Failure walk'));

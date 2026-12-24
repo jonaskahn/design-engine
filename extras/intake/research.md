@@ -27,12 +27,12 @@ Look a rule up when a finding depends on it. Pages per run, in place of Budget: 
 
 Once per run. At heavy: before anyone judges a screen. In `sketch`: before the brief stub, only when the user says "research first".
 
-Three agents start together, one question and at most 4 pages each: platform guides, these users, similar apps (`extras/checks/review/prompts/research-web.md`).
+Three agents start together, or without subagents three passes one after another in the main chat (`extras/checks/review/fallbacks.md`): one question and at most 4 pages each: platform guides, these users, similar apps (`extras/checks/review/prompts/research-web.md`).
 
 - They return facts, not findings. Merge the sheets and drop doubles. At most 15 facts go in the packet's Facts line, in `sketch` beside the brief stub.
 - A similar app is an example, never a rule: doing it differently is not a fault.
 - General search words only. Client, code, copy and screenshots always stay private. So does the project's name, unless the app is public and the user agreed to searching by it.
-- No web tools, no agents or none permitted: a review runs as medium and its first line says so. A design goes on without it and says so. Never report a heavy review that did no research.
+- No web tools: a review runs as medium and its first line says so. A design goes on without it and says so. Never report a heavy review that did no research.
 - The report or Build Notes list the facts used, with links and dates. In a design these 12 pages come on top of Budget.
 
 ## Stale files

@@ -87,7 +87,7 @@ JSON only, shaped as `extras/checks/review/prompts/component-output.md`. Severit
 
 ## Gate step 4b
 
-After the page review (`extras/checks/gate.md` → Review), in parallel when possible. Web and email. Score field: `extras/checks/gate.md` → Score and loop; else `units: inline` or `units: not checked on screen`. An open P0 or P1 fails the gate.
+After the page review (`extras/checks/gate.md` → Review), in parallel when possible. Web and email. Score field: `extras/checks/gate.md` → Score and loop; `inline` added when the main chat reviewed, or `units: not checked on screen`. An open P0 or P1 fails the gate.
 
 ## Loop
 
@@ -98,8 +98,8 @@ After the page review (`extras/checks/gate.md` → Review), in parallel when pos
 
 ## Record
 
-Each component's `## Verification` (`extras/delivery/templates/library-files.md` → components/<name>.md): date, fingerprint, rules pass and fail, reviewer (subagent or inline), tier. `status: verified` only when every applicable rule passed. Temp files: `extras/scripts/probe/README.md` → Units.
+Each component's `## Verification` (`extras/delivery/templates/library-files.md` → components/<name>.md): date, fingerprint, rules pass and fail, reviewer (subagent, or inline for the main chat), tier. `status: verified` only when every applicable rule passed. Temp files: `extras/scripts/probe/README.md` → Units.
 
 ## Fallbacks
 
-No subagent or none permitted, or nothing rendered (never a pass): `extras/checks/review/fallbacks.md`.
+No subagents, or nothing rendered (never a pass): `extras/checks/review/fallbacks.md`.

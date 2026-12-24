@@ -4,7 +4,7 @@ Page reviewers judge the screen against its user, purpose and system, not agains
 
 ## Fresh start
 
-- **New agent per reviewer, per round.** Empty context; never reuse an agent from round 1 in round 2.
+- **New agent per reviewer, per round.** Empty context; never reuse an agent from round 1 in round 2. In the main chat: `extras/checks/review/fallbacks.md` → Rules for each pass.
 - **Packet, never reasoning.** Only the packet and the brief's listed inputs: not the conversation, the build reasoning, the plan or other reviewers' findings.
 - **Complete enough to judge alone.** A reviewer that needs the builder's explanation means the packet is short a line. Fix the packet, not the reviewer.
 
@@ -70,7 +70,7 @@ Who judges at each level: `extras/checks/review/page.md` → When. What it chang
 **Pick:**
 1. `review` mode: the request names it, else Suggest one, below. For this run only.
 2. Any other mode: the builder picks from the stakes, first match. A risk screen: medium (the brief's Job alone does not count here). A restyle or copy change with no flow change: light. An application surface, a screen that takes input, a `tune` that changes a flow, form or navigation: medium. Content, marketing and personal pages: light. Heavy only when the user names it.
-3. A level the user names wins for that run, either way. The packet header and Build Notes record it with its reason.
+3. A level the user names wins for that run, either way, also in the main chat. The packet header and Build Notes record it with its reason.
 4. Never stored. No setting holds a level; a `settings.review` left in an old DESIGN.md is ignored.
 5. No level hides a broken Floor or Hard rule.
 
@@ -91,8 +91,9 @@ For `review`, from the app's size and complexity, once detection has run. Count 
 | heavy | over 15 | one of: money, health, permanent deletion. Or two of: several platforms, three or more kinds of user, long multi-step tasks, dense or live data, works offline |
 
 - **Level named:** use it. The app points higher: say so in one line of the report.
+- **None named, no subagents:** medium, without a question. Heavy suggested: offered in the report (`extras/checks/review/fallbacks.md` → Report).
 - **None named, medium suggested:** start.
 - **None named, light or heavy suggested:** ask once before the gate, with the reason and the rough cost. "28 screens, three kinds of user, payments. Heavy on the 8 main screens (**Recommended**, about 325k tokens) or medium (about 260k)?" No answer or unattended: medium.
-- **Cost** in tokens of instructions, light · medium · heavy: first screen about 50k · 65k · 70k; each extra screen about 10k · 28k · 30k. Heavy adds 30–60k of web research once per run. Captures come on top.
+- **Cost** in tokens of instructions, light · medium · heavy: first screen about 50k · 65k · 70k; each extra screen about 10k · 28k · 30k. Heavy adds 30–60k of web research once per run. Captures come on top. Without subagents all of it lands in this chat.
 
 Which screens the reviewers take in a large app: `modes/review.md` → 2. Scope.

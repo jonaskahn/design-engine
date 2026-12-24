@@ -89,7 +89,7 @@ In every mode. With the named stage, or beside the file that names it.
 | elevation, shapes or iconography file, or multi-target screen | `extras/delivery/templates/library-files-extra.md` |
 | email target | `extras/checks/gate-limits.md` |
 | comfort finding reported or waived | `extras/rules/comfort-findings.md` |
-| subagents unavailable or not permitted, or nothing rendered | `extras/checks/review/fallbacks.md` |
+| subagents cannot be created or are not permitted, or nothing rendered | `extras/checks/review/fallbacks.md` |
 | component sheet asked, or one exists (web) | `extras/elements/component-sheet.md`; outside the pilot also `extras/elements/component-sheet-sync.md`; created, not only updated: also `extras/delivery/templates/component-sheet.md` |
 
 ## By mode
@@ -105,5 +105,5 @@ Added to the same stage in `SKILL.md` → Load batches.
 
 - `extras/platforms/<os>/tokens.json`: the probe reads it. Exception: one group while drawing a preview (iOS and macOS `color`, macOS `tracking`, Android `motion`, Windows `color`; its hex is #RRGGBBAA).
 - `extras/references/brands/<slug>.tokens.json`: only at lock-in (`extras/references/lock-in.md`).
-- `extras/checks/review/prompts/`: only the one being sent.
-- `extras/rules/psychology.md`, `extras/rules/perception.md`: only inside their reviewer's packet, never by the builder.
+- `extras/checks/review/prompts/`: only the one being sent, or the one whose pass runs now in the main chat.
+- `extras/rules/psychology.md`, `extras/rules/perception.md`: only inside their reviewer's packet, or during their own pass in the main chat; never while building.

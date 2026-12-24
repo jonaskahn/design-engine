@@ -1,6 +1,6 @@
 # Slop gate
 
-The full check. It runs `checks/quick-check.md` and adds the probe, reviewers and a score. Its order: scan, probe, look, review, score. The second look gives way to the reviewers that run.
+The full check. It runs `checks/quick-check.md` and adds the probe, reviewers and a score. Its order: scan, probe, look, review, score. The reviewers replace the four passes of the second look; the failure walk stays. No reviewer triggered: pass 1 stays too.
 
 Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and loop · 6. Record
 
@@ -30,7 +30,7 @@ Test 1 on native: idiom counts where `extras/checks/review/native.md` → Layers
 
 ## 4. Review
 
-Isolated, read-only reviewers; triggers: `extras/checks/review/page.md` → When.
+Isolated, read-only reviewers; triggers: `extras/checks/review/page.md` → When. No subagents: the same reviews as passes in the main chat (`extras/checks/review/fallbacks.md`).
 
 - **4a.** First the checks that need a running screen (`platforms/duties/all.md` → Between screens), where the contract reviewer runs; the failure walk's results count (`checks/quick-check.md` → Failure walk). Page review: reviewers on the whole screen, chosen by moment and level, then the cross-check (`extras/checks/review/page.md`).
 - **4b.** Component review, web and email: one per unit (`extras/checks/review/component.md`), own score field.
@@ -41,7 +41,7 @@ Isolated, read-only reviewers; triggers: `extras/checks/review/page.md` → When
 Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · level: medium · risk: money · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
 ```
 
-- Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` done without a subagent · — not triggered. `check`: the cross-check ran and its verdicts were applied. `research`: guesses the research check found; never fails the gate. `level` and `risk`: `extras/checks/review/context.md` → Level. `evidence`: native targets only (`extras/checks/review/native.md` → Evidence levels). `units`: `extras/checks/review/component.md` → Gate step 4b.
+- Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` beside the mark: the main chat ran it (`ux ✓ inline`) · — not triggered. `check`: the cross-check ran and its verdicts were applied. `research`: guesses the research check found; never fails the gate. `level` and `risk`: `extras/checks/review/context.md` → Level. `evidence`: native targets only (`extras/checks/review/native.md` → Evidence levels). `units`: `extras/checks/review/component.md` → Gate step 4b.
 - Probe and visual: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing rendered (`checks/quick-check.md` → Report); never ✓ by default, and the line never reads as a pass.
 
 Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger); counts Hard tells and `UX-H*`; an agent's Hard finding counts only with evidence · **Soft and stack** inside the stack rule (`rules/base.md` → Tiers, the threshold's one home) · **signature** visible in the first viewport, named by the five-second answer · trunk and clickability pass where they apply · probe and visual ran on screen · no open P0 or P1.
