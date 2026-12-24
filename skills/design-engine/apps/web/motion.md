@@ -4,7 +4,7 @@ Lazy part of `apps/web/profile.md`: read with `craft/motion.md`, whenever a web 
 
 Rungs: `craft/motion.md` → Stance: native first. Rung 1 APIs: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, forwards and backwards types via `:active-view-transition-type()` (Baseline 2026), `view-transition-name: match-element` for lists; `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`; `<details>` via `::details-content`. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris); none: these defaults (Material's standard easing family).
 
-Durations come from scanner table `MOTION.web` (`node scripts/slop-scan.mjs --tables`), never this file. `xs`–`lg` stay inside `MOTION.timing` for the surface. `xl` is page-level spatial motion, full-screen only, never past `MOTION.fullScreen`.
+Durations come from scanner table `MOTION.web` (`node <skill-dir>/scripts/slop-scan.mjs --tables`), never this file. `xs`–`lg` stay inside `MOTION.timing` for the surface. `xl` is page-level spatial motion, full-screen only, never past `MOTION.fullScreen`.
 
 ```css
 :root {

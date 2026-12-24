@@ -17,7 +17,7 @@ App-type tells; catalog and tiers: `craft/anti-slop.md`. Read your type's sectio
 `apps/web/responsive.md`; scanner ids in brackets.
 - one width only; desktop squeezed onto phone, or phone column across 1920 px
 - sideways scroll at a device-set width (◐ `page-overflow`); fixed width over phone width (◐ `fixed-wide-width`)
-- text over `MEASURE.maxCh` on large screens (◐ `long-line`, `node scripts/slop-scan.mjs --tables`); spare width given to bigger cards
+- text over `MEASURE.maxCh` on large screens (◐ `long-line`, `node <skill-dir>/scripts/slop-scan.mjs --tables`); spare width given to bigger cards
 - hover-only actions or details (◐ `hover-only`); touch decided by width, not `pointer` and `hover`
 - full-height hero on `100vh` alone (◐ `vh-no-dvh`); sticky bars stacked on a phone
 - phone table squeezed unreadable, not priority columns or cards

@@ -98,6 +98,12 @@ test('every path → Heading anchor names a real heading in that file', () => {
   assert.deepEqual([...new Set(bad)], []);
 });
 
+test('every command names the skill folder, so it runs from the user\'s project', () => {
+  const bare = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((line, i) => ({ line, where: `${relative(root, f)}:${i + 1}` })))
+    .filter(({ line }) => /(^|[^/])node scripts\//.test(line)).map((x) => x.where);
+  assert.deepEqual(bare, []);
+});
+
 // SKILL.md sections by their ## heading.
 const skillText = readFileSync(join(skill, 'SKILL.md'), 'utf8');
 function section(text, title) {

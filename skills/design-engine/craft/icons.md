@@ -35,7 +35,7 @@ Native glyphs in design-only HTML previews, iOS and Android glyph table: `craft/
 ### Web, no set yet
 
 Each bundle names one, matched to its type and shape:
-- **stroke** near the body text's stem weight at icon size: pairing in scanner table `ICONS` (`node scripts/slop-scan.mjs --tables`); heavier type wants a heavier stroke or the filled style;
+- **stroke** near the body text's stem weight at icon size: pairing in scanner table `ICONS` (`node <skill-dir>/scripts/slop-scan.mjs --tables`); heavier type wants a heavier stroke or the filled style;
 - **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
 - **filled companion** exists when selected states need one.
 

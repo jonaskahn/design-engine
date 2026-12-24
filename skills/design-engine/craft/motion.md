@@ -16,7 +16,7 @@ Suggest per screen, never one fixed style. Stop at the first rung that does the 
 
 Web has no OS motion: rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`); rung 2 is the reference's tokens, else `apps/web/motion.md`.
 
-A locked design's motion (durations and easings in code) outranks this file. Numbers: scanner table `MOTION` (`node scripts/slop-scan.mjs --tables`). Standards keep their own (flashes, auto-motion).
+A locked design's motion (durations and easings in code) outranks this file. Numbers: scanner table `MOTION` (`node <skill-dir>/scripts/slop-scan.mjs --tables`). Standards keep their own (flashes, auto-motion).
 
 ## Read the screen
 

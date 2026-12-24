@@ -1,6 +1,6 @@
 # Comfort: scanner and probe
 
-Loaded on demand from `craft/comfort.md`, which holds levels and principles. Numbers: the scanner's `COMFORT` table (`node scripts/slop-scan.mjs --tables`).
+Loaded on demand from `craft/comfort.md`, which holds levels and principles. Numbers: the scanner's `COMFORT` table (`node <skill-dir>/scripts/slop-scan.mjs --tables`).
 
 ## Scanner rules
 

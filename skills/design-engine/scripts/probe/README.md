@@ -29,8 +29,8 @@ items that share a bottom line.
 
 ```
 node .design-engine/probes/<screen>.probe.mjs                       # renders and checks; --out <dir> writes elsewhere
-node <skill>/scripts/probe/run.mjs .design-engine/probes/<screen>.probe.mjs --density compact
-node <skill>/scripts/probe/run.mjs --records records.json        # check records a native runner wrote
+node <skill-dir>/scripts/probe/run.mjs .design-engine/probes/<screen>.probe.mjs --density compact
+node <skill-dir>/scripts/probe/run.mjs --records records.json        # check records a native runner wrote
 ```
 
 Raw records go to a temp folder and are deleted after the run (`--keep-raw` keeps them for a debug session). Only

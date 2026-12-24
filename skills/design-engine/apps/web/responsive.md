@@ -57,7 +57,7 @@ Defaults; surface file or product's own pattern wins.
 
 ## Large screens
 
-- Cap running text inside `MEASURE` (`max-width` in `ch`; `node scripts/slop-scan.mjs --tables`), content at `settings.container`.
+- Cap running text inside `MEASURE` (`max-width` in `ch`; `node <skill-dir>/scripts/slop-scan.mjs --tables`), content at `settings.container`.
 - Spare width buys structure (second column, docked panel, wider table), never only bigger cards or longer lines.
 - Center or anchor content on purpose; background has a reason (surface color, shell). No lone content strip at 2560 px.
 - Dense tools (dashboards, editors) may fill width with panels; each panel's text keeps its line length.

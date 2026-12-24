@@ -8,7 +8,7 @@ metadata:
 
 # Design Engine
 
-Paths are skill-relative.
+Paths are skill-relative. Commands run from the user's project: `<skill-dir>` is the folder that holds this file.
 
 Contents: Start · Mode · Continue · App type and targets · Surface · Variant · Kind · Route line · Load batches
 

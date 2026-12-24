@@ -30,7 +30,7 @@ A design choice is done when the rendered screen shows it, not when the source s
 ## Limits
 
 - Agent review is not user testing. For work that ships to real people, Build Notes recommend a three-user think-aloud session on the primary task.
-- Taste numbers live only in the scanner tables: spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion, layout drift, consistency tolerance. Tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT`, `DRIFT`, `CONSIST` (`node scripts/slop-scan.mjs --tables`, or read the top of that file without Node).
+- Taste numbers live only in the scanner tables: spacing, text size, leading, measure, motion, icon stroke and size, script reading values, text expansion, layout drift, consistency tolerance. Tables: `COMFORT`, `MEASURE`, `MOTION`, `ICONS`, `SCRIPT`, `TEXT`, `DRIFT`, `CONSIST` (`node <skill-dir>/scripts/slop-scan.mjs --tables`, or read the top of that file without Node).
 - Platform measurements live in `platforms/<platform>.md` → Control metrics, with the same numbers in `platforms/<platform>.tokens.json` for the probe. The scanner's `TARGET` table mirrors `UX-F1` for the tools.
 - Rule text cites the table. Standards keep their own numbers (target size, contrast, text spacing, flashes, timing limits). A tell may quote the default it describes.
 
