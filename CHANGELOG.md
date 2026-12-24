@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.2 — checks you can trust
+
+- **Playwright** is found in the skill, the project or the global packages (`scripts/browser.mjs`). `measure.mjs` no longer crashes without a browser: like the probe, it says **Not checked on screen** and exits 3.
+- **Templates:** a page that still shows `{{placeholders}}` is not judged. Code samples don't count.
+- **Empty scan:** `slop-scan.mjs` exits 2 with "Nothing was scanned" for a wrong path or a folder with nothing to read. It used to print Floor 0 and Hard 0.
+- **Commands** in the rule files name `<skill-dir>`, so they run from the user's project.
+- **Subagents** that exist but are not permitted count as none: offer them once, then review inline.
+
 ## 3.4.0 — reviews by level, use and duty
 
 Reviews take the depth you ask for, judge a screen by how people really use it, and check every kind of app against its platform's duties.

@@ -1,7 +1,7 @@
 {
   "name": "design-engine",
   "description": "Design for web, mobile, desktop and email. Reads intent first and loads only what the task needs: sketch, tune, mirror, continue, reshape or review. One product can target several platforms. Delivers a reusable prompt, native-first motion, pilot screens and a DESIGN.md library, with scanner checks and UX reviews.",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "author": {
     "name": "jonaskahn",
     "url": "https://github.com/jonaskahn"
