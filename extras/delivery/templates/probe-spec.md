@@ -16,11 +16,16 @@ An app's own probe (`extras/scripts/probe/README.md`): generated at run time fro
 // Run: node .design-engine/probes/<screen>.probe.mjs   (needs Playwright with a browser; without one the summary
 // says "Not checked on screen" and lists what did not run)
 // Units: node <skill-dir>/extras/scripts/probe/run.mjs .design-engine/probes/<screen>.probe.mjs --units [id,id]
-const KIT = process.env.DESIGN_ENGINE_KIT || '<skill-dir>/extras/scripts/probe';
-const { runProbe } = await import(`${KIT}/run.mjs`);
-import { realpathSync } from 'node:fs';
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, realpathSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+// The skill may have moved since this file was written: look where it was, then where agents keep skills.
+const WAS = '<skill-dir>/extras/scripts/probe';
+const AGENTS = ['.claude', '.agents', '.windsurf', '.cursor', '.gemini', '.copilot', '.codeium/windsurf', '.config/opencode', '.config/agents'];
+const findKit = () => [process.env.DESIGN_ENGINE_KIT, WAS,
+  ...[process.cwd(), homedir()].flatMap((dir) => AGENTS.map((a) => join(dir, a, 'skills/design-engine/extras/scripts/probe')))]
+  .find((dir) => dir && existsSync(join(dir, 'run.mjs')));
 const HERE = fileURLToPath(import.meta.url);
 
 export const spec = {
@@ -56,6 +61,13 @@ export const spec = {
 
 export default spec;
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(HERE)) {
+  const kit = findKit();
+  if (!kit) {
+    console.error('Not checked on screen: the design-engine probe was not found. Install the full edition, or set DESIGN_ENGINE_KIT to its extras/scripts/probe folder.');
+    process.exit(3);
+  }
+  if (kit !== WAS) console.error(`Using the probe at ${kit}`);
+  const { runProbe } = await import(pathToFileURL(join(kit, 'run.mjs')).href);
   const i = process.argv.indexOf('--out');
   process.exit(await runProbe(spec, { base: dirname(HERE), out: i > 0 ? process.argv[i + 1] : undefined }));
 }

@@ -232,6 +232,24 @@ test('installer installs, updates and deduplicates project destinations', (t) =>
   assert.deepEqual(readdirSync(parent).sort(), ['design-engine', 'unrelated']);
 });
 
+test('a saved probe spec finds the skill again after it moved, and says so', (t) => {
+  const dir = temporary(t), home = join(dir, 'home'), project = join(dir, 'app');
+  mkdirSync(project); mkdirSync(join(home, '.claude/skills'), { recursive: true });
+  const code = /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, 'extras/delivery/templates/probe-spec.md'), 'utf8'))[1];
+  const spec = join(project, 'x.probe.mjs');
+  writeFileSync(spec, code.replaceAll('<n>', '0').replaceAll('<skill-dir>', join(dir, 'gone')).replaceAll('<screen>', 'x'));
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  delete env.DESIGN_ENGINE_KIT;
+  const run = () => spawnSync(process.execPath, [spec, '--out', join(dir, 'out')], { encoding: 'utf8', cwd: project, env });
+  const lost = run();
+  assert.equal(lost.status, 3);
+  assert.match(lost.stderr, /^Not checked on screen: the design-engine probe was not found/);
+  symlinkSync(full(), join(home, '.claude/skills/design-engine'));
+  const found = run();
+  assert.match(found.stderr, /Using the probe at .*\.claude/);
+  assert.match(found.stdout, /Not checked on screen|could not reach/);
+});
+
 test('the installer gives the full edition by default and core on request', (t) => {
   const project = temporary(t);
   const run = (...args) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', project, '--agent', 'codex', '--yes', ...args], { encoding: 'utf8' });
