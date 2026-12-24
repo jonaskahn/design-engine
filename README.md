@@ -7,7 +7,7 @@
 
 An agent skill that designs, fixes and reviews web, mobile, desktop and email screens.
 
-[![version](https://img.shields.io/badge/version-4.0.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-4.0.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -38,9 +38,13 @@ You get only the output you want: the changed screen, an HTML mockup, a prompt f
 | | Core | Full |
 |---|---|---|
 | **For** | Claude, ChatGPT and Gemini uploads, the Claude Code plugin, `npx` | `install.sh` and `install.ps1` |
-| **Has** | Every mode, web, iOS, Android, macOS, Windows and email, the source scanner, one careful check | Core, plus the `extras/` folder |
-| **Adds** | | GNOME, KDE and Qt, medium and heavy reviews with separate reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
+| **Has** | Every mode, web, iOS, Android, macOS, Windows and email, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
+| **Adds** | | GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
 | **Files** | about 65 | about 255 |
+
+In the full edition, reviews use subagents when your app can create them. If it can't, the same reviews run in your chat, one after another.
+
+Levels (how bold, dense or animated a design is, how many icons, how deep a review goes) come from the context. When it is clear, the skill picks one and tells you why. When it isn't, it suggests one and asks. A heavy review always waits for your yes.
 
 Both follow the same rules. Full checks deeper and knows more. Installing core over full removes the extras.
 

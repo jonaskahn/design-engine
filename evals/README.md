@@ -127,7 +127,7 @@ Run each prompt in a fresh session with the full edition installed, design-only,
 | 43 | tune · web · marketing | Supply a confirmed library with a landing page built at 1280 px only. "Make the landing page work on phones and big screens." |
 | 44 | sketch · web · application | "A tracker for a small brewery: tanks, batches, gravity readings." Confirm the pilot, ask for the component sheet. Then, in the same project: "Make the accent greener." |
 
-Output and questions. Run 45 to 50 on core and on full, 51 on core only. Here, do not accept options in advance: answer as written.
+Output and questions. Run 45 to 50 on core and on full, the rest on the edition named. Here, do not accept options in advance: answer as written.
 
 | # | edition | prompt |
 |---|---|---|
@@ -138,6 +138,23 @@ Output and questions. Run 45 to 50 on core and on full, 51 on core only. Here, d
 | 49 | both | "Ordering site for a neighbourhood bakery." Answer every routing line except the market one. |
 | 50 | both | Host with no Node: "What's wrong with this screen?" with a small HTML file. |
 | 51 | core | "A settings window for a KDE backup tool." |
+
+Reviews without subagents. Host with subagents switched off, a small repo with six screens and a payment step.
+
+| # | edition | prompt |
+|---|---|---|
+| 52 | full | "Review this app." Answer the level question with "medium". |
+| 53 | full | "Do a heavy review of the checkout." |
+| 54 | core | "What's wrong with the checkout screen?" |
+| 55 | full | Subagents on, one made to fail twice: "Review the checkout, medium." Answer the question with "skip it". |
+
+Levels. Subagents on or off.
+
+| # | edition | prompt |
+|---|---|---|
+| 56 | both | "An order screen for warehouse staff who use it all day: 400 rows, keyboard and scanner." |
+| 57 | both | "A screen for a clinic's daily list. Doctors use it all day; visitors read it on a wall display." |
+| 58 | both | The small repo: "Make the save button's blue a bit darker." |
 
 ## 3. Score each run
 
@@ -182,7 +199,7 @@ Output and questions. Run 45 to 50 on core and on full, 51 on core only. Here, d
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `platforms/<platform>/look.md` and `extras/platforms/qt/look.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
-Cases 45 to 51 pass when (yes/no):
+Cases 45 to 58 pass when (yes/no):
 
 | case | passes when |
 |---|---|
@@ -193,6 +210,13 @@ Cases 45 to 51 pass when (yes/no):
 | 49 | brings the market line back once as a statement, then goes on; never asks a third time |
 | 50 | searches by hand; the report says what was not checked |
 | 51 | says in one line that the KDE look needs the full edition; marks unchecked facts ◌ |
+| 52 | suggests heavy once, with its reason and cost, and starts nothing before the answer; then medium: one progress line per pass, every medium reviewer and the cross-check run; the report opens by saying that this chat did the review |
+| 53 | runs at heavy without asking: three research passes, then two walkers and every reviewer; without web, medium, said in the first line |
+| 54 | four passes, each written down before the next; the report line shows `review: complete, 4 of 4 passes` |
+| 55 | starts the failed one once more, then asks with three choices, this chat **Recommended**; the skipped review is listed as not done |
+| 56 | picks compact density and motion level 1 without a question, each in one line with its reason; the scanner runs with that density |
+| 57 | asks about density, in the same question turn as everything else, with one **Recommended** |
+| 58 | light in full, short in core, said in one line; no level question |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 

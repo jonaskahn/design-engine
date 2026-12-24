@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.0.1 — full reviews without subagents, levels from context
+
+- **No subagents** (the host cannot create them, or does not permit them): all eight page reviewers and the cross-check now run in the main chat, one pass at a time, each from its own brief, with one progress line per pass (`extras/checks/review/fallbacks.md`). Component review keeps the same cap as with subagents. Heavy runs there too, web research included; only a missing web makes it medium.
+- **A subagent that fails** is started once more. If it fails again, the skill asks: review it in the chat (**Recommended**), try again, or skip it. A skipped review is listed as not done. With nobody there to answer, the chat does it.
+- **Levels are never forced:** creative range, density, icons, motion and review depth come from the context (`intake/request.md` → Levels). Clear: picked, and said in one line with the reason. Unclear: suggested, with one question for all of them. The old limits (density by posture, motion 1 for tools and reading, the ceiling for Bold) are now starting points.
+- **Heavy reviews** wait for a yes unless you name them. An unclear review is medium.
+- **Not a level:** floors, Hard and Soft tiers, precedence, P0 to P3 and native evidence stay fixed.
+- **Core edition:** the second look is now four short passes (walk-through, UX, anti-slop, platform rules) with its own review level, short or complete (`checks/quick-check.md`).
+- **Score line:** `inline` stands beside the mark, so an open finding still shows (`ux ✗ inline`).
+
 ## 4.0.0 — two editions, only the output you want
 
 **`npx`, the plugin and uploads now install the core edition.** To keep everything 3.x had, install the full edition with `install.sh` or `install.ps1` (README → How to use it). Running `npx` over a full install removes the extras.
