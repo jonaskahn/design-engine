@@ -31,7 +31,7 @@ const cases = [
   // region inside the change, the footer pushed down below it, and the nav beside it are not drift.
   { name: 'layout drift', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/after.json', '--baseline', 'layout/before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 3, waived: 0, stacked: 0 },
     drift: ['header at 1280px: height 56→72', 'main at 1280px: width 960→1100', 'promo at 1280px is gone'] },
-  // Native previews (apps/mobile/devices.md, craft/icons.md → Previews). With `icon-set: platform`, Phosphor as the iOS
+  // Native previews (platforms/device-frames.md, elements/icons.md → Previews). With `icon-set: platform`, Phosphor as the iOS
   // stand-in beside Material Symbols on Android is one set per target, not a mix. ◐ nowrap-no-overflow: the iOS `.btn`
   // keeps one line with no ellipsis (the Android one truncates). Hard platform-icon-leak (idiom leakage): a Material Symbols path
   // (viewBox 0 -960 960 960) inside the iOS frame. The measures add two targets under their platform's row (a 32 pt
@@ -40,7 +40,7 @@ const cases = [
   { name: 'native preview', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 1, soft: 0, calibrating: 4, waived: 0, stacked: 0 },
     ids: ['content-overflow', 'nowrap-no-overflow', 'platform-icon-leak', 'rendered-target', 'rendered-target'] },
   // 3.3.0: the same previews under `look: custom`. Idiom is judged only under a native look, so the Material path in
-  // the iOS frame is reported, not counted (quality/review/native.md → Layers).
+  // the iOS frame is reported, not counted (extras/checks/review/native.md → Layers).
   { name: 'native preview, own system', args: ['preview/ios.html', 'preview/android.html', '--design', 'preview/custom/DESIGN.md', '--platform', 'ios', '--measures', 'preview/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 4, waived: 1, stacked: 0 },
     ids: ['content-overflow', 'nowrap-no-overflow', 'rendered-target', 'rendered-target'] },
   // The same previews under a project with one set for the whole product: two sets is Hard again.
@@ -54,12 +54,12 @@ const cases = [
   // Inter picked first on a web page still is.
   { name: 'platform font stack', args: ['targets/gnome.css', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 0, waived: 0, stacked: 0 },
     ids: ['font-reflex'] },
-  // Responsive web (apps/web/responsive.md). Static: a 100vh hero with no dvh, row actions shown on hover only, a
+  // Responsive web (platforms/web/responsive.md). Static: a 100vh hero with no dvh, row actions shown on hover only, a
   // 520px fixed width and a Tailwind min-w-[640px] with no max width (the 480px search with max-width: 100% passes).
   // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label
   // spilling at 360px; the page at 1280px and the 72-character line at 1280px pass. icon-missing: the search input.
   { name: 'responsive web', args: ['responsive/page.html', '--measures', 'responsive/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 7, waived: 0, stacked: 0 },
-    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },  // Cascade (core/build.md → Screen is the truth). The reset `.app button { padding: 0; background: none }` is (0,1,1)
+    ids: ['content-overflow', 'fixed-wide-width', 'fixed-wide-width', 'hover-only', 'icon-missing', 'long-line', 'page-overflow', 'vh-no-dvh'] },  // Cascade (rules/build.md → Screen is the truth). The reset `.app button { padding: 0; background: none }` is (0,1,1)
   // and beats every one-class component: .btn, .icon-btn, .topic, .fab and the centred flex:1 .cta (whose equal empty
   // sides hide the zero padding on screen) each lose their padding (Hard cascade-floor) and their background
   // (◐ cascade-override). The FAB's inline `bottom` beats its own rule (◐ inline-override). `.ok` sits outside `.app`

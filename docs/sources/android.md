@@ -1,6 +1,6 @@
 # Android default look — sources and open items
 
-Maintainer notes for `skills/design-engine/platforms/android.md` and `android.tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
+Maintainer notes for `skills/design-engine/platforms/android/look.md` and `extras/platforms/android/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
 - Compose Material3 releases: https://developer.android.com/jetpack/androidx/releases/compose-material3

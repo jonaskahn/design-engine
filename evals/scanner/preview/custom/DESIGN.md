@@ -9,4 +9,4 @@ settings:
 
 # Preview fixture, own system
 
-The same previews under the product's own design system: idiom is not judged (`quality/review/native.md` → Layers).
+The same previews under the product's own design system: idiom is not judged (`extras/checks/review/native.md` → Layers).

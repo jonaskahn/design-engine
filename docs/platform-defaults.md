@@ -6,15 +6,15 @@ How to keep `skills/design-engine/platforms/` true. Agents never read this file;
 
 | file | holds | read by |
 |---|---|---|
-| `platforms/<os>.md` | rules, foundations, control metrics, structure, conventions | agents |
-| `platforms/<os>.tokens.json` | the same numbers as W3C design tokens (DTCG 2025.10) | the probe, token tools |
-| `platforms/<os>.preview.md` | device or window frame for previews | agents, only when drawing or checking a preview |
-| `platforms/<os>-parts.md`, `-build.md`, `-changes.md`, `qt-styles.md` | less common parts, native code, release notes, non-native Qt styles | agents, each only in its case (`SKILL.md` → Load batches) |
-| `platforms/contract-*.md` | the duties that hold under every look, floors with their numbers | agents, and the isolated contract reviewer |
-| `platforms/web.md`, `platforms/email.md` | the default look where there is no OS look | agents |
+| `platforms/<os>/look.md` | rules, foundations, control metrics, structure, conventions | agents |
+| `extras/platforms/<os>/tokens.json` | the same numbers as W3C design tokens (DTCG 2025.10) | the probe, token tools |
+| `platforms/<os>/frame.md` | device or window frame for previews | agents, only when drawing or checking a preview |
+| `extras/platforms/<os>/parts.md`, `build.md`, `changes.md`, and `extras/platforms/qt/styles.md` | less common parts, native code, release notes, non-native Qt styles | agents, each only in its case (`SKILL.md` → Load batches) |
+| `platforms/duties/*.md` | the duties that hold under every look, floors with their numbers | agents, and the isolated contract reviewer |
+| `platforms/web/look.md`, `platforms/email/look.md` | the default look where there is no OS look | agents |
 | `docs/sources/<os>.md` | source list and open items | maintainers |
 
-A look number has one home: the platform file that lists the part, with its tokens file. A duty number has one home: `platforms/contract-*.md`. Other skill files cite `path → Heading`.
+A look number has one home: the platform file that lists the part, with its tokens file. A duty number has one home: `platforms/duties/*.md`. Other skill files cite `path → Heading`.
 
 ## Token format
 
@@ -22,7 +22,7 @@ A look number has one home: the platform file that lists the part, with its toke
 - A token or group may carry `status` (`secondary` or `unverified`) and a group may carry `source`.
 - Platform units other than px use `$type: number`; the unit is the root `unit`. Colors use the DTCG color object with `hex`. Durations use `{ value, unit: "ms" }`.
 - A width and height pair is a group with `width` and `height` and `pair: ["width", "height"]`. A keyword value (capsule, full) has `keyword` in its extension.
-- `scripts/probe/lib.mjs` → `platformMetrics` turns the `part` group into the plain object the invariants read. Add a `part` group to another platform only after its numbers are re-checked, and set `probe: true`.
+- `extras/scripts/probe/lib.mjs` → `platformMetrics` turns the `part` group into the plain object the invariants read. Add a `part` group to another platform only after its numbers are re-checked, and set `probe: true`.
 
 ## Keeping these files true
 

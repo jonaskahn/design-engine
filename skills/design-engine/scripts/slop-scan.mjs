@@ -2,7 +2,7 @@
 // design-engine · slop-scan
 // Deterministic scan for unchosen AI-default tells and checkable UX rules in UI source.
 // Node >= 18, no dependencies. It catches what a regex can catch. It never proves a page is
-// good: the visual pass and the review agents in quality/gate.md still run.
+// good: the visual pass and the review agents in extras/checks/gate.md still run.
 //
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
@@ -10,19 +10,19 @@
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android|macos|windows|gnome|kde]
 //
-// Tiers: floor (core/rules.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
+// Tiers: floor (rules/base.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
 //   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` on the same or previous line
 //     (a family prefix works too: `one-sided` covers every one-sided rule). A Hard rule needs a reason: `slop-ok: <id> — <reason>`
 //   - DESIGN.md: items under "Deliberate exceptions" in `## Anti-slop ledger`, written as
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
-//     A Hard finding is waived only when <source> is `user` or `locked` (core/rules.md → Precedence).
+//     A Hard finding is waived only when <source> is `user` or `locked` (rules/base.md → Precedence).
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - project switches come only from the DESIGN.md front matter `settings:` block:
 //       icon-set: <name>       a recorded choice (no `icon-reflex`); `platform` = one native set per target
-//                              (no `mixed-icon-sets` across targets, craft/icons.md → Per target)
+//                              (no `mixed-icon-sets` across targets, elements/icons.md → Per target)
 //       icons: none|essential|balanced|rich   placement density (default balanced)
 //       borders: structural|strict             strict flags authored row dividers
 //       range: safe|distinct|bold              bold raises the soft stack threshold from 3 to 4
@@ -32,22 +32,22 @@
 //       look: native|reference|custom|mixed     idiom rules (`idiom-leakage`, `fake-glass-native`,
 //       look-scope: [controls, chrome]          `platform-icon-leak`) are reported, not counted, under a custom
 //                                              look or a mixed look whose custom layers they touch
-//                                              (quality/review/native.md → Layers)
+//                                              (extras/checks/review/native.md → Layers)
 //     Range precedence: --range > `range:` in the --screen file's front matter > settings > distinct.
-//     --density overrides density for one run. --measures reads rendered values (quality/verify.md).
+//     --density overrides density for one run. --measures reads rendered values (extras/checks/verify.md).
 //     --baseline reads the regions measured before the edit and compares them with the --measures regions
-//     (◐ `layout-drift`, quality/verify.md → Layout drift).
+//     (◐ `layout-drift`, extras/checks/verify.md → Layout drift).
 //     --platform names the platform an HTML preview stands for (default web): it sets the TARGET row for
 //     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on Hard `platform-icon-leak`.
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
 //
-// Cascade (core/build.md → Screen is the truth): one project-wide pass pairs each reset or global rule (a bare
+// Cascade (rules/build.md → Screen is the truth): one project-wide pass pairs each reset or global rule (a bare
 //   element or `*` subject) with the component rules it can land on, from the markup when there is markup, and
 //   decides the winner by !important, specificity and order in one file. A reset that takes a box's padding under
 //   its floor is Hard `cascade-floor`; other lost values are ◐ `cascade-override`; inline style="" over a
 //   component rule is ◐ `inline-override`. Rendered `layer` items in --measures add ◐ `layer-contrast`.
-//   This is the fast static pre-check; scripts/probe/ reads the winners from the rendered page.
+//   This is the fast static pre-check; extras/scripts/probe/ reads the winners from the rendered page.
 //
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
 // Exit code 2: a wrong option or path, or no file to scan. Nothing scanned is never a clean result.
@@ -117,10 +117,10 @@ function isPurple(c) {
 const isCream = (c) => !c.oklch && c.l >= 0.9 && c.l < 0.985 && c.s >= 0.12 && c.h >= 25 && c.h <= 55;
 const isTerracotta = (c) => !c.oklch && c.l >= 0.35 && c.l <= 0.65 && c.s >= 0.35 && c.s <= 0.8 && c.h >= 5 && c.h <= 28;
 
-// ---------- comfort (the ONLY place comfort numbers live; craft/comfort.md holds principles, no numbers) ----------
+// ---------- comfort (the ONLY place comfort numbers live; rules/comfort.md holds principles, no numbers) ----------
 // Where every number below comes from (official, research or opinion): docs/sources/numbers.md in the repo.
 // Opinion, tuned by the evals, except leading 1.5: WCAG 1.4.8 (AAA). pad = [vertical, horizontal] floors per component kind, in px.
-// icon = the visual inset of an icon-only control (box edge to glyph edge), read only by scripts/probe/ (rendered).
+// icon = the visual inset of an icon-only control (box edge to glyph edge), read only by extras/scripts/probe/ (rendered).
 // body = size floor for running text; min = size floor for any text; leading = line-height ratio floor for
 // running text; group = how much larger the space between groups must be than the space inside one.
 const COMFORT = {
@@ -130,19 +130,19 @@ const COMFORT = {
 };
 const LEVELS = Object.keys(COMFORT);
 // TARGET: minimum hit area per platform (UX-F1): CSS px on the web, pt on Apple, dp on Android. Standards, not taste.
-// Desktop rows are pointer minimums (platforms/contract-desktop.md): macOS publishes 20; the others take WCAG's 24.
-// coarse: CSS px for a web page under a coarse pointer (a touch device), read by scripts/probe/invariants/target.mjs.
+// Desktop rows are pointer minimums (platforms/duties/desktop.md): macOS publishes 20; the others take WCAG's 24.
+// coarse: CSS px for a web page under a coarse pointer (a touch device), read by extras/scripts/probe/invariants/target.mjs.
 const TARGET = { web: 24, coarse: 44, ios: 44, android: 48, macos: 20, windows: 24, gnome: 24, kde: 24 };
 const PLATFORMS = Object.keys(TARGET).filter((k) => k !== 'coarse');
 const NATIVE_FRAME = new RegExp(`data-platform=["'](?:${PLATFORMS.filter((p) => p !== 'web').join('|')})["']`, 'i');
 // blockWords: the longest block of running text before a break (UX-S3, ◐ wall-of-text).
 // maxCh: characters per line on the web and by default, WCAG 1.4.8 (AAA); maxChBy: a platform that sets its own
-// (Android: platforms/android.md, KDE: platforms/kde.md). The other values are opinion.
+// (Android: platforms/android/look.md, KDE: extras/platforms/kde/look.md). The other values are opinion.
 const MEASURE = { minCh: 40, maxCh: 80, maxPx: 800, blockWords: 90, maxChBy: { android: 75, kde: 85 } };
 
 // ---------- other taste numbers (prose cites these by name; print them with --tables) ----------
 // MOTION: durations in ms, travel in px. phone, press and fullScreen are research (NN/g); the rest is opinion. timing = [min, max] per surface; exitFaster = share shorter than the entry.
-// web: the default duration steps of the web look (apps/web/motion.md names them --motion-duration-<step>); hover is
+// web: the default duration steps of the web look (platforms/web/motion.md names them --motion-duration-<step>); hover is
 // the range for color, background or elevation on hover. A web page under a fine pointer keeps to timing.desktop;
 // xl (400) is for full-screen spatial motion only, inside fullScreen.
 const MOTION = {
@@ -160,7 +160,7 @@ const TEXT = { expansion: 0.35 };
 // bp: how far a media-query width may sit from a project breakpoint (767px beside 768px is the same step).
 const DRIFT = { px: 2, bp: 1 };
 // CONSIST: when a part differs from the others of its role, size and platform in the rendered probe
-// (scripts/probe/invariants/consistency.mjs): more than px AND more than share of the group's median; groups under min are skipped.
+// (extras/scripts/probe/invariants/consistency.mjs): more than px AND more than share of the group's median; groups under min are skipped.
 const CONSIST = { px: 4, share: 0.25, min: 3 };
 const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
 const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
@@ -291,7 +291,7 @@ function oneSidedBorders(line, ext) {
   return hits;
 }
 
-// Unless Borders is strict, a row separator in a table, list, or menu is structure (craft/anti-slop.md → Hard tells).
+// Unless Borders is strict, a row separator in a table, list, or menu is structure (rules/anti-slop.md → Hard tells).
 const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
 const STRUCT_LIST = /<(?:ul|ol|table|tbody|menu|dl)\b|\brole=["'{]*(?:list|table|grid|listbox|menu|tree)/i;
 const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|item)(?=$|[\s,:.[>+~_-])|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
@@ -368,7 +368,7 @@ const LINE_RULES = [
     hint: 'A reflex face. Fine when chosen for this brief or locked: record it under Deliberate exceptions with the reason.',
     test: (line) => {
       if (!/font|family/i.test(line)) return [];
-      // a stack that starts with a platform system face only lists the reflex name as a fallback (platforms/<platform>.md)
+      // a stack that starts with a platform system face only lists the reflex name as a fallback (platforms/<platform>/look.md)
       const stack = line.match(/font-family\s*:\s*([^;}]+)|fontFamily\s*:\s*["'`]([^"'`]+)/i);
       if (stack && SYSTEM_FACE.test((stack[1] || stack[2]).trim())) return [];
       return FONTS.filter(([, re]) => re.test(line)).map(([name]) => ({ match: name, value: name }));
@@ -391,7 +391,7 @@ const LINE_RULES = [
   },
   {
     id: 'buzzword', tier: 'soft', scope: 'all',
-    hint: 'Say what the product does for whom, in the user\'s words (craft/copy.md).',
+    hint: 'Say what the product does for whom, in the user\'s words (elements/copy.md).',
     test: (line) => BUZZ.filter(([, re]) => re.test(line)).map(([word]) => ({ match: word, value: word })),
   },
   {
@@ -448,7 +448,7 @@ const LINE_RULES = [
   },
   {
     id: 'idiom-leakage', tier: 'hard', scope: 'native', idiom: ['controls', 'navigation', 'chrome'],
-    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (platforms/gnome.md).',
+    hint: 'A control from another platform. GNOME apps have no menubar: use a primary menu in the header bar (extras/platforms/gnome/look.md).',
     test: (line, ext) => {
       if (!['.ui', '.blp', '.vala'].includes(ext)) return [];
       const m = line.match(/\b(?:GtkPopoverMenuBar|Gtk\.PopoverMenuBar|PopoverMenuBar|GtkMenuBar|Gtk\.MenuBar)\b/);
@@ -457,7 +457,7 @@ const LINE_RULES = [
   },
   {
     id: 'vague-link', tier: 'soft', scope: 'all',
-    hint: 'Link text that means nothing out of context. Name the destination: "Read the refund policy" (craft/copy.md).',
+    hint: 'Link text that means nothing out of context. Name the destination: "Read the refund policy" (elements/copy.md).',
     test: (line) => {
       if (!/<a\b|<Link\b|<NavLink\b|href=|HyperlinkButton|<Hyperlink\b/.test(line)) return [];
       const m = line.match(/>\s*(click here|here|read more|more info|this link)\s*</i);
@@ -482,7 +482,7 @@ const LINE_RULES = [
   },
   {
     id: 'keystroke-validation', tier: 'soft', scope: 'web',
-    hint: 'Validation on every keystroke (UX-S9). Validate high-error fields on blur, the rest on submit (craft/forms.md).',
+    hint: 'Validation on every keystroke (UX-S9). Validate high-error fields on blur, the rest on submit (elements/forms.md).',
     test: (line) => {
       const m = line.match(/(?:onChange|onInput|@input|v-on:input|on:input|\(input\))\s*=\s*\{?\s*["'`]?[^}"'`]*\bvalidat\w*/i) || line.match(/\bmode\s*:\s*["'](?:onChange|all)["']/);
       return m ? [{ match: m[0].slice(0, 60) }] : [];
@@ -530,12 +530,12 @@ const decls = (body) => body.split(';').map((d) => d.trim()).filter(Boolean).map
 
 const toPx = (n, unit) => (unit === 'rem' || unit === 'em' ? n * 16 : n);
 
-// ---------- cascade (project-level: core/build.md → Screen is the truth → Cascade) ----------
+// ---------- cascade (project-level: rules/build.md → Screen is the truth → Cascade) ----------
 // A reset or global rule (its subject is a bare element or `*`, e.g. `.app button`, `button`, `*`) that beats a
 // component rule (its subject carries a class) takes the component's value away. Specificity first, then
 // `!important`, then source order; across two files the order is unknown and the pair is skipped. Inline
 // `style=""` beats every stylesheet rule without `!important`. This reads the source: the rendered check in
-// scripts/probe/ (invariants/cascade.mjs) reads the winning rule from the page itself.
+// extras/scripts/probe/ (invariants/cascade.mjs) reads the winning rule from the page itself.
 
 // top-level split on a character, ignoring anything inside () or []
 function splitTop(s, sep) {
@@ -620,7 +620,7 @@ function markupElements(text, rel) {
 
 // sheets: [{ file, order, selector, body, line, lines }], elements: markupElements(), ctx: { level }
 function cascadeFindings(sheets, elements, ctx) {
-  // a native preview keeps its platform's own padding: only a value near zero is broken there (craft/comfort.md → Levels)
+  // a native preview keeps its platform's own padding: only a value near zero is broken there (rules/comfort.md → Levels)
   const native = ctx.platform !== 'web';
   const web = COMFORT[ctx.level].pad;
   const edge = (kind) => web[kind].map((v) => Math.min(CONSIST.px, v));
@@ -864,7 +864,7 @@ const FILE_RULES = [
   },
   {
     id: 'fade-up-everywhere', tier: 'soft', scope: 'web',
-    hint: 'The same reveal on every section. At most one orchestrated moment per product; Bold adds one motion signature (craft/motion.md).',
+    hint: 'The same reveal on every section. At most one orchestrated moment per product; Bold adds one motion signature (elements/motion.md).',
     test: (lines) => {
       const re = /initial=\{\{\s*opacity:\s*0\s*,\s*y:\s*\d+|data-aos=["']fade-up|animate-fade-(?:up|in-up)|fadeInUp|\bfade-up\b/;
       const at = lines.map((l, i) => (re.test(l) ? i : -1)).filter((i) => i >= 0);
@@ -887,12 +887,12 @@ const FILE_RULES = [
   },
   {
     id: 'icon-missing', tier: 'soft', scope: 'all',
-    hint: 'Check the component icon slot: search, dialog close and navigation back at essential+, toolbar buttons at balanced+. Keep the text label where required (craft/icons.md → Plan).',
+    hint: 'Check the component icon slot: search, dialog close and navigation back at essential+, toolbar buttons at balanced+. Keep the text label where required (elements/icons.md → Plan).',
     test: missingIcons,
   },
   {
     id: 'icon-no-name', tier: 'floor', scope: 'all',
-    hint: 'An icon-only control with no accessible name (UX-F4). Add aria-label or visually hidden text (web), contentDescription (Compose), tooltip or semanticLabel (Flutter), plus a tooltip on pointer platforms. See craft/icons.md → Icon-only.',
+    hint: 'An icon-only control with no accessible name (UX-F4). Add aria-label or visually hidden text (web), contentDescription (Compose), tooltip or semanticLabel (Flutter), plus a tooltip on pointer platforms. See elements/icons.md → Icon-only.',
     test: (lines, ext) => {
       const out = [];
       const text = lines.join('\n');
@@ -924,7 +924,7 @@ const FILE_RULES = [
   },
   {
     id: 'icon-only-nav', tier: 'hard', scope: 'all',
-    hint: 'Navigation without the labels its platform expects (UX-H13): tab bars, navigation bars, and mobile bottom navigation always show labels. See craft/icons.md → Icon-only.',
+    hint: 'Navigation without the labels its platform expects (UX-H13): tab bars, navigation bars, and mobile bottom navigation always show labels. See elements/icons.md → Icon-only.',
     test: (lines, ext) => {
       const out = [];
       const text = lines.join('\n');
@@ -1119,7 +1119,7 @@ const FILE_RULES = [
   },
   {
     id: 'input-type-missing', tier: 'soft', scope: 'web',
-    hint: 'A field without the right type, inputmode, or autocomplete (UX-S9). See craft/forms.md → Input types and tolerance.',
+    hint: 'A field without the right type, inputmode, or autocomplete (UX-S9). See elements/forms.md → Input types and tolerance.',
     test: (lines) => {
       const out = [];
       for (const f of formTags(lines)) {
@@ -1156,7 +1156,7 @@ const FILE_RULES = [
   },
   {
     id: 'off-scale-breakpoint', tier: 'soft', scope: 'web',
-    hint: 'A media query at a width the project does not use. Use a width from `settings.breakpoints` in DESIGN.md, or add the new step there with the user\'s yes (quality/verify.md → Layout drift).',
+    hint: 'A media query at a width the project does not use. Use a width from `settings.breakpoints` in DESIGN.md, or add the new step there with the user\'s yes (extras/checks/verify.md → Layout drift).',
     test: (lines, ext, ctx) => {
       if (!ctx.breakpoints.size) return [];
       const known = (n) => [...ctx.breakpoints].some((b) => Math.abs(b - n) <= DRIFT.bp);
@@ -1196,7 +1196,7 @@ const FILE_RULES = [
   },
   {
     id: 'tight-padding', tier: 'cal', scope: 'all',
-    hint: 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (craft/comfort.md).',
+    hint: 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (rules/comfort.md).',
     test: (lines, ext, ctx) => {
       const lv = COMFORT[ctx.level];
       const at = [];
@@ -1288,7 +1288,7 @@ const FILE_RULES = [
   },
   {
     id: 'small-text', tier: 'cal', scope: 'web',
-    hint: 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception (craft/comfort.md).',
+    hint: 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception (rules/comfort.md).',
     test: (lines, ext, ctx) => {
       const lv = COMFORT[ctx.level];
       const at = [];
@@ -1324,7 +1324,7 @@ const FILE_RULES = [
   },
   {
     id: 'tight-leading', tier: 'cal', scope: 'web',
-    hint: 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text; headings may stay tighter (craft/comfort.md).',
+    hint: 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text; headings may stay tighter (rules/comfort.md).',
     test: (lines, ext, ctx) => {
       const lv = COMFORT[ctx.level];
       const at = [];
@@ -1397,7 +1397,7 @@ const FILE_RULES = [
   },
   {
     id: 'nowrap-no-overflow', tier: 'cal', scope: 'web',
-    hint: 'Text kept on one line with no plan for a long label (craft/components.md → Every component, Fit). Add an ellipsis (overflow hidden + text-overflow: ellipsis, or Tailwind `truncate`), let it wrap, or give the control room.',
+    hint: 'Text kept on one line with no plan for a long label (elements/components.md → Every component, Fit). Add an ellipsis (overflow hidden + text-overflow: ellipsis, or Tailwind `truncate`), let it wrap, or give the control room.',
     test: (lines, ext) => {
       const out = [];
       lines.forEach((l, i) => {
@@ -1416,7 +1416,7 @@ const FILE_RULES = [
   },
   {
     id: 'platform-icon-leak', tier: 'hard', scope: 'web', idiom: ['controls', 'chrome'],
-    hint: 'Idiom leakage (craft/anti-slop.md → Hard tells): a preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (craft/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs. The scan is a hint: the visual pass decides (craft/icons.md → Checks).',
+    hint: 'Idiom leakage (rules/anti-slop.md → Hard tells): a preview of an iOS screen (--platform ios, or a data-platform="ios" frame) draws Material icons (elements/icons.md → Previews). Use exported SF Symbols where the license allows, or an open stand-in labelled as one; system bars use iOS glyphs. The scan is a hint: the visual pass decides (elements/icons.md → Checks).',
     test: (lines, ext, ctx) => {
       // frames that say what they stand for (data-platform) win over --platform
       const text = lines.join('\n');
@@ -1431,7 +1431,7 @@ const FILE_RULES = [
   },
   {
     id: 'vh-no-dvh', tier: 'cal', scope: 'web',
-    hint: 'A full-height block sized with 100vh only (apps/web/responsive.md → Input and viewport). Phone browsers count the hidden address bar in vh, so the bottom is cut off. Add a dvh or svh value after it (`min-height: 100vh; min-height: 100dvh`), or Tailwind `min-h-dvh`.',
+    hint: 'A full-height block sized with 100vh only (platforms/web/responsive.md → Input and viewport). Phone browsers count the hidden address bar in vh, so the bottom is cut off. Add a dvh or svh value after it (`min-height: 100vh; min-height: 100dvh`), or Tailwind `min-h-dvh`.',
     test: (lines, ext) => {
       const text = lines.join('\n');
       if (/\d+(?:d|s|l)vh\b|\b(?:min-|max-)?h-(?:dvh|svh|lvh)\b/.test(text)) return [];
@@ -1445,7 +1445,7 @@ const FILE_RULES = [
   },
   {
     id: 'hover-only', tier: 'cal', scope: 'web',
-    hint: 'A control or detail shown only on hover (apps/web/responsive.md → Input and viewport). Touch screens have no hover. Show it on focus too (`:focus-within`, Tailwind `group-focus-within:`), keep it visible where `@media (hover: none)` or `(pointer: coarse)`, or show it at rest.',
+    hint: 'A control or detail shown only on hover (platforms/web/responsive.md → Input and viewport). Touch screens have no hover. Show it on focus too (`:focus-within`, Tailwind `group-focus-within:`), keep it visible where `@media (hover: none)` or `(pointer: coarse)`, or show it at rest.',
     test: (lines, ext) => {
       const text = lines.join('\n');
       const out = [];
@@ -1467,7 +1467,7 @@ const FILE_RULES = [
   },
   {
     id: 'fixed-wide-width', tier: 'cal', scope: 'web',
-    hint: 'A fixed width over 320px (apps/web/responsive.md → Patterns). On a narrow phone the page scrolls sideways. Use max-width with a fluid width (`width: 100%; max-width: 480px`), minmax() in a grid, or a container query.',
+    hint: 'A fixed width over 320px (platforms/web/responsive.md → Patterns). On a narrow phone the page scrolls sideways. Use max-width with a fluid width (`width: 100%; max-width: 480px`), minmax() in a grid, or a container query.',
     test: (lines, ext) => {
       const out = [];
       for (const b of cssBlocks(lines.join('\n'), ext)) {
@@ -1688,7 +1688,7 @@ function main() {
 
   const designPath = findDesign(opt.design);
   const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope } = readLedger(designPath);
-  // idiom is judged only where the look is native (quality/review/native.md → Layers)
+  // idiom is judged only where the look is native (extras/checks/review/native.md → Layers)
   const ownLayers = (layers) => look === 'custom' || (look === 'mixed' && layers.some((l) => lookScope.has(l)));
   const platformSets = !!iconSet && /^platform\b/.test(iconSet);
   if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
@@ -1701,7 +1701,7 @@ function main() {
   const level = opt.density || designLevel || 'regular';
   if (!PLATFORMS.includes(opt.platform)) { console.error(`--platform must be one of: ${PLATFORMS.join(', ')}`); return 2; }
   const ctx = { spacing, rtl, level, icons, breakpoints, platform: opt.platform };
-  // the web comfort numbers don't judge a native preview (craft/comfort.md → Levels)
+  // the web comfort numbers don't judge a native preview (rules/comfort.md → Levels)
   const WEB_COMFORT = new Set(['tight-padding', 'small-text', 'tight-leading']);
   const inScope = (rule, isWeb) => !(isWeb && opt.platform !== 'web' && WEB_COMFORT.has(rule.id)) && (rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb));
   const files = [];
@@ -1744,15 +1744,15 @@ function main() {
       if (!inScope(rule, isWeb)) continue;
       for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
     }
-    // with `icon-set: platform`, native previews draw each platform's own set (craft/icons.md → Per target); web files are still checked
+    // with `icon-set: platform`, native previews draw each platform's own set (elements/icons.md → Per target); web files are still checked
     const nativePreview = opt.platform !== 'web' || NATIVE_FRAME.test(text);
     if (isWeb && !(platformSets && nativePreview)) for (const [name, i] of iconSetsIn(text)) if (!iconSets.has(name)) iconSets.set(name, { file: rel, line: i + 1 });
   }
 
   const CASCADE_HINT = {
-    'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (core/build.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
-    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (core/build.md → Screen is the truth, Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
-    'inline-override': 'An inline style beats the component\'s own rule (core/build.md → Screen is the truth, Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
+    'cascade-floor': 'A reset or global rule (or an inline style) wins over a component rule and leaves a box under its padding floor (rules/build.md → Screen is the truth → Cascade). Fix the base layer: scope the reset with :where() or drop the property from it; do not add a stronger override on top.',
+    'cascade-override': 'A reset or global rule wins over a component rule on this property, so the component never shows what it sets (rules/build.md → Screen is the truth, Cascade). Scope the reset with :where() or remove the property from it; check the rendered value.',
+    'inline-override': 'An inline style beats the component\'s own rule (rules/build.md → Screen is the truth, Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
   };
   for (const f of cascadeFindings(sheets, elements, { level, platform: opt.platform })) {
     findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file) || null, idx: f.at.line });
@@ -1766,16 +1766,16 @@ function main() {
     for (const it of Array.isArray(m) ? m : m.items || []) {
       const where = it.where || '(rendered)';
       const name = it.el || it.kind;
-      // a native preview keeps its platform's own metrics (craft/comfort.md → Levels): the web comfort numbers don't judge it
+      // a native preview keeps its platform's own metrics (rules/comfort.md → Levels): the web comfort numbers don't judge it
       const plat = PLATFORMS.includes(it.platform) ? it.platform : opt.platform, web = plat === 'web';
       const add = (id, hint, match) => findings.push({ tier: 'cal', id, file: where, line: 1, match, value: null, hint, lines: null, idx: -1 });
       if (web && lv.pad[it.kind] && Array.isArray(it.padding)) {
         const g = paddingGap(it.kind, it.padding.map(px), lv, { fixedHeight: !!it.fixedHeight });
-        if (g) add('tight-padding', 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (craft/comfort.md).', `rendered ${name} ${gapText(g, lv, level)}`);
+        if (g) add('tight-padding', 'A box component with too little space inside on some side (UX-S13). Use a step of the spacing scale at or above the level\'s floor, or record the deliberate exception (rules/comfort.md).', `rendered ${name} ${gapText(g, lv, level)}`);
       }
       if (it.kind === 'text') {
         const fs = px(it.fontSize), lh = px(it.lineHeight);
-        if (!web) { /* platform sizes: platforms/<platform>.md */ }
+        if (!web) { /* platform sizes: platforms/<platform>/look.md */ }
         else if (fs !== null && fs < lv.min) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · any text expected ≥ ${lv.min}px at ${level}`);
         else if (fs !== null && it.body && fs < lv.body) add('small-text', 'Text set smaller than the density level allows (UX-S7, UX-S13). Raise it to the level\'s size, or record the deliberate exception.', `rendered ${name} ${fs}px · body text expected ≥ ${lv.body}px at ${level}`);
         if (web && it.body && fs && lh && lh / fs < lv.leading) add('tight-leading', 'Running text with less line height than the density level allows (UX-S13). Raise line-height for body text.', `rendered ${name} ${(lh / fs).toFixed(2)} < ${lv.leading} at ${level}`);
@@ -1786,14 +1786,14 @@ function main() {
         if (w !== null && h !== null && Math.min(w, h) < need) add('rendered-target', 'A control whose hit area is smaller than its platform\'s minimum (UX-F1). Grow the control to the profile\'s Control metric, or extend its hit area with padding or a positioned pseudo-element.', `rendered ${name} hit ${w}×${h} · ${plat} expects ≥ ${need}×${need}`);
       }
       const at = px(it.width) !== null ? ` at ${it.width}px` : '';
-      if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (craft/components.md → Every component, Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
-      if (it.kind === 'page' && px(it.scrollWidth) !== null && px(it.width) !== null && it.scrollWidth > it.width + 1) add('page-overflow', 'The page scrolls sideways at this width (WCAG 1.4.10, apps/web/responsive.md → Device set). Find the wide element (fixed width, long word, table, image) and let it shrink, wrap or scroll inside its own box.', `page ${it.scrollWidth}px wide in a ${it.width}px viewport${it.widest ? ` · widest: ${it.widest}` : ''}`);
+      if (it.kind === 'overflow' && px(it.by) !== null && it.by > 1) add('content-overflow', 'Content wider than its box (elements/components.md → Every component, Fit). Truncate with an ellipsis, wrap, or give the control room; keep icon size, gap and padding fixed.', `rendered ${name}${at} ${it.clipped ? 'clipped' : 'spills'} by ${it.by}px${it.text ? ` · ${it.text}` : ''}`);
+      if (it.kind === 'page' && px(it.scrollWidth) !== null && px(it.width) !== null && it.scrollWidth > it.width + 1) add('page-overflow', 'The page scrolls sideways at this width (WCAG 1.4.10, platforms/web/responsive.md → Device set). Find the wide element (fixed width, long word, table, image) and let it shrink, wrap or scroll inside its own box.', `page ${it.scrollWidth}px wide in a ${it.width}px viewport${it.widest ? ` · widest: ${it.widest}` : ''}`);
       const maxCh = MEASURE.maxChBy[plat] ?? MEASURE.maxCh;
-      if (it.kind === 'line' && px(it.chars) !== null && it.chars > maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S7, apps/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${maxCh}`);
+      if (it.kind === 'line' && px(it.chars) !== null && it.chars > maxCh) add('long-line', 'Running text wider than a readable line at this width (UX-S7, platforms/web/responsive.md → Large screens). Cap the text column with max-width in ch or a narrower container; use the extra width for a second column, not longer lines.', `rendered ${name}${at} about ${it.chars} characters per line · expected ≤ ${maxCh}`);
       if (it.kind === 'layer') {
         const c1 = contrastOf(it.color, it.behind), c2 = it.border ? contrastOf(it.border, it.behind) : null;
         const best = Math.max(c1 ?? 0, c2 ?? 0);
-        if (c1 !== null && best < 3) add('layer-contrast', 'A layer that sits on another (stacked cards, a sheet, a pile) is hard to tell from what is behind it (WCAG 1.4.11, core/build.md → Screen is the truth). Give the layer or its edge at least 3:1 against what is behind it, or separate the layers with space.', `rendered ${name} ${it.color}${it.border ? ` (edge ${it.border})` : ''} on ${it.behind} · ${best.toFixed(2)}:1 · expected ≥ 3:1`);
+        if (c1 !== null && best < 3) add('layer-contrast', 'A layer that sits on another (stacked cards, a sheet, a pile) is hard to tell from what is behind it (WCAG 1.4.11, rules/build.md → Screen is the truth). Give the layer or its edge at least 3:1 against what is behind it, or separate the layers with space.', `rendered ${name} ${it.color}${it.border ? ` (edge ${it.border})` : ''} on ${it.behind} · ${best.toFixed(2)}:1 · expected ≥ 3:1`);
       }
       if (it.kind === 'group' && px(it.within) !== null && px(it.between) !== null && it.within > 0 && it.between < it.within * lv.group) add('group-gap', 'Space between groups is not clearly larger than space inside a group (UX-S6, UX-S13). Raise the between-group space or lower the in-group space, from the spacing scale.', `rendered ${name} between ${it.between}px vs within ${it.within}px · expected ≥ ${(it.within * lv.group).toFixed(0)}px at ${level}`);
     }
@@ -1804,7 +1804,7 @@ function main() {
     let before, after;
     try { before = JSON.parse(readFileSync(opt.baseline, 'utf8')); } catch (e) { console.error(`--baseline: cannot read ${opt.baseline}: ${e.message}`); return 2; }
     after = JSON.parse(readFileSync(opt.measures, 'utf8'));
-    for (const d of layoutDrift(before, after)) findings.push({ tier: 'cal', id: 'layout-drift', file: d.where, line: 1, match: d.match, value: null, hint: 'A region outside the change moved or resized against the baseline (modes/tune.md → Scope). Keep it where it was, or widen the boundary with the user\'s yes (quality/verify.md → Layout drift).', lines: null, idx: -1 });
+    for (const d of layoutDrift(before, after)) findings.push({ tier: 'cal', id: 'layout-drift', file: d.where, line: 1, match: d.match, value: null, hint: 'A region outside the change moved or resized against the baseline (modes/tune.md → Scope). Keep it where it was, or widen the boundary with the user\'s yes (extras/checks/verify.md → Layout drift).', lines: null, idx: -1 });
   }
 
   if (creams.length && terras.length) {
@@ -1814,11 +1814,11 @@ function main() {
   if (iconSets.size >= 2) {
     const sets = [...iconSets.entries()];
     const at = sets[1][1];
-    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets on one target. Keep one set with one stroke system (craft/icons.md → Set); record a second only on an explicit user instruction.', lines: null, idx: -1 });
+    findings.push({ tier: 'hard', id: 'mixed-icon-sets', file: at.file, line: at.line, match: sets.map(([n]) => n).join(' + '), value: null, hint: 'Two icon sets on one target. Keep one set with one stroke system (elements/icons.md → Set); record a second only on an explicit user instruction.', lines: null, idx: -1 });
   }
   const lucide = iconSets.get('Lucide');
   if (lucide && !(iconSet && iconSet.includes('lucide'))) {
-    findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `icon-set:` in DESIGN.md settings', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide as `icon-set:` in DESIGN.md settings with a reason (craft/icons.md → Set).', lines: null, idx: -1 });
+    findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `icon-set:` in DESIGN.md settings', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide as `icon-set:` in DESIGN.md settings with a reason (elements/icons.md → Set).', lines: null, idx: -1 });
   }
 
   for (const f of findings) {
@@ -1832,7 +1832,7 @@ function main() {
       if (inline && (f.tier !== 'hard' || /[\p{L}\p{N}]/u.test(inline.reason))) why.push(inline.reason ? `inline slop-ok: ${inline.reason}` : 'inline slop-ok');
       if (f.idiom && ownLayers(f.idiom)) why.push(`look: ${look}, the product's own system`);
       if (f.id === 'font-reflex' && f.value && [...fonts].some((x) => x.includes(f.value.toLowerCase()))) why.push('DESIGN.md token');
-      // a Hard rule lifts only on an explicit user instruction or a locked design (core/rules.md → Precedence)
+      // a Hard rule lifts only on an explicit user instruction or a locked design (rules/base.md → Precedence)
       const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value))
         && (f.tier !== 'hard' || /^(user|locked)\b/.test(x.source)));
       if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
@@ -1866,7 +1866,7 @@ function main() {
     if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
     if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
-    console.log('A clean scan is not a verdict: run the visual pass and the review agents in quality/gate.md.');
+    console.log('A clean scan is not a verdict: run the visual pass and the review agents in extras/checks/gate.md.');
   }
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }

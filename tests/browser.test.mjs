@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const scripts = join(root, 'skills/design-engine/scripts');
+const scripts = join(root, 'skills/design-engine/extras/scripts');
 const NO_BROWSER = `throw new Error("Executable doesn't exist")`;
 
 function setup(t, where, launch) {
@@ -67,7 +67,7 @@ test('an unfilled template is never judged: no findings, exit 3', (t) => {
 });
 
 test('placeholders count in text and attributes, not in code samples', async () => {
-  const { placeholdersInPage } = await import('../skills/design-engine/scripts/browser.mjs');
+  const { placeholdersInPage } = await import('../skills/design-engine/extras/scripts/browser.mjs');
   const el = (text, { inCode = false, ...attrs } = {}) => ({ closest: () => (inCode ? {} : null), childNodes: [{ nodeType: 3, nodeValue: text }], getAttribute: (a) => attrs[a] ?? null });
   const holes = (...els) => { globalThis.document = { querySelectorAll: () => els }; try { return placeholdersInPage(); } finally { delete globalThis.document; } };
   assert.deepEqual(holes(el('Hello {{ user.name }}'), el('', { style: 'color: {{accent}}' })), ['{{ user.name }}', '{{accent}}']);

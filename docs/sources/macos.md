@@ -1,6 +1,6 @@
 # macOS default look — sources and open items
 
-Maintainer notes for `skills/design-engine/platforms/macos.md` and `macos.tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
+Maintainer notes for `skills/design-engine/platforms/macos/look.md` and `extras/platforms/macos/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
 - HIG: https://developer.apple.com/design/human-interface-guidelines/

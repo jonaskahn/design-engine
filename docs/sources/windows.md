@@ -1,6 +1,6 @@
 # Windows default look — sources and open items
 
-Maintainer notes for `skills/design-engine/platforms/windows.md` and `windows.tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
+Maintainer notes for `skills/design-engine/platforms/windows/look.md` and `extras/platforms/windows/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
 - WinAppSDK release channels: https://learn.microsoft.com/windows/apps/windows-app-sdk/release-channels

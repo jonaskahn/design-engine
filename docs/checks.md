@@ -25,15 +25,15 @@ The scanner also pairs reset and global rules with the component rules they reac
 Needs Playwright:
 
 ```sh
-node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json
+node skills/design-engine/extras/scripts/measure.mjs http://localhost:3000 m.json
 node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json
 ```
 
 For a web page, `--viewports` loads it at every width of the device set (320 to 2560 px) to catch sideways scroll and long lines. For a preview of a native screen, `--width` sets the device width and `--platform` names the platform:
 
 ```sh
-node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json --viewports
-node skills/design-engine/scripts/measure.mjs preview.html m.json --width 402
+node skills/design-engine/extras/scripts/measure.mjs http://localhost:3000 m.json --viewports
+node skills/design-engine/extras/scripts/measure.mjs preview.html m.json --width 402
 node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json
 ```
 
@@ -44,9 +44,9 @@ node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --me
 The rendered probe checks what the screen shows after the cascade: inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser:
 
 ```sh
-# write .design-engine/probes/<screen>.probe.mjs from templates/probe-spec.md, then:
+# write .design-engine/probes/<screen>.probe.mjs from extras/delivery/templates/probe-spec.md, then:
 node .design-engine/probes/<screen>.probe.mjs
-node skills/design-engine/scripts/probe/run.mjs --records records.json
+node skills/design-engine/extras/scripts/probe/run.mjs --records records.json
 ```
 
-With no browser it renders nothing, exits 3, and says **Not checked on screen** instead of a pass. It keeps only its summaries (and `units.json` after a unit run); raw records are deleted. More: [`scripts/probe/README.md`](../skills/design-engine/scripts/probe/README.md).
+With no browser it renders nothing, exits 3, and says **Not checked on screen** instead of a pass. It keeps only its summaries (and `units.json` after a unit run); raw records are deleted. More: [`extras/scripts/probe/README.md`](../skills/design-engine/extras/scripts/probe/README.md).

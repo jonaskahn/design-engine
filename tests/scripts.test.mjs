@@ -5,11 +5,11 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rgba, contrast, median, largeText, excepted, scannerTables } from '../skills/design-engine/scripts/probe/lib.mjs';
-import { check as targets } from '../skills/design-engine/scripts/probe/invariants/target.mjs';
-import { check as insets } from '../skills/design-engine/scripts/probe/invariants/inset.mjs';
-import { check as contrasts } from '../skills/design-engine/scripts/probe/invariants/contrast.mjs';
-import { readDesign, readSheet, tokenBlock, check } from '../skills/design-engine/scripts/sheet-check.mjs';
+import { rgba, contrast, median, largeText, excepted, scannerTables } from '../skills/design-engine/extras/scripts/probe/lib.mjs';
+import { check as targets } from '../skills/design-engine/extras/scripts/probe/invariants/target.mjs';
+import { check as insets } from '../skills/design-engine/extras/scripts/probe/invariants/inset.mjs';
+import { check as contrasts } from '../skills/design-engine/extras/scripts/probe/invariants/contrast.mjs';
+import { readDesign, readSheet, tokenBlock, check } from '../skills/design-engine/extras/scripts/sheet-check.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scripts = join(root, 'skills/design-engine/scripts');
@@ -95,7 +95,7 @@ test('probe template and checks run through a linked folder, and --out moves the
   const dir = temporary(t), project = join(dir, 'my app'), link = join(dir, 'link');
   mkdirSync(project);
   symlinkSync(project, link);
-  const code = /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, 'skills/design-engine/templates/probe-spec.md'), 'utf8'))[1];
+  const code = /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, 'skills/design-engine/extras/delivery/templates/probe-spec.md'), 'utf8'))[1];
   writeFileSync(join(project, 'x.probe.mjs'), code.replaceAll('<n>', '0').replaceAll('<skill-dir>', join(root, 'skills/design-engine')).replaceAll('<screen>', 'x'));
   const out = join(dir, 'out');
   const run = node(join(link, 'x.probe.mjs'), ['--out', out], project);
@@ -104,7 +104,7 @@ test('probe template and checks run through a linked folder, and --out moves the
   assert.ok(existsSync(join(out, 'summary.json')));
   assert.ok(!existsSync(join(project, '.design-engine')));
   const linked = join(dir, 'scripts');
-  symlinkSync(scripts, linked);
+  symlinkSync(join(scripts, '../extras/scripts'), linked);
   assert.equal(node(join(linked, 'sheet-check.mjs'), [join(root, 'evals/sheet/drift.html'), '--design', join(root, 'evals/sheet/DESIGN.md')]).status, 1);
 });
 
@@ -198,7 +198,7 @@ test('probe CLI writes honest summaries and preserves failure exit codes', (t) =
   const dir = temporary(t);
   for (const [fixture, status] of [['after.json', 0], ['before.json', 1]]) {
     const out = join(dir, fixture);
-    const result = node(join(scripts, 'probe/run.mjs'), ['--records', join(root, 'evals/probe', fixture), '--out', out, '--json']);
+    const result = node(join(scripts, '../extras/scripts/probe/run.mjs'), ['--records', join(root, 'evals/probe', fixture), '--out', out, '--json']);
     assert.equal(result.status, status, result.stderr);
     const summary = JSON.parse(result.stdout);
     assert.equal(summary.source, 'records');
@@ -207,7 +207,7 @@ test('probe CLI writes honest summaries and preserves failure exit codes', (t) =
     assert.match(readFileSync(join(out, 'summary.md'), 'utf8'), /Not checked on screen/);
     assert.deepEqual(JSON.parse(readFileSync(join(out, 'summary.json'), 'utf8')), summary);
   }
-  assert.equal(node(join(scripts, 'probe/run.mjs')).status, 2);
+  assert.equal(node(join(scripts, '../extras/scripts/probe/run.mjs')).status, 2);
 });
 
 test('installer installs, updates and deduplicates project destinations', (t) => {

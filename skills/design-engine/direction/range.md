@@ -1,0 +1,48 @@
+# Creative range
+
+## Range
+
+Derived, never interviewed for. State it at Ground: `Range: Bold — [default] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
+
+| | Safe | Distinct | Bold |
+|---|---|---|---|
+| directions | 3; one may be close to the category | 3; none close | 3 distinct + a labelled outlier |
+| signatures | 1 | 1 | 2: one visual, one motion |
+| motion ceiling | by context | by context | one signature moment (`elements/motion.md` → Read the screen) |
+
+The skeleton stays conventional at every range. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
+
+## Start from the surface
+
+| kind | starting range | where character goes |
+|---|---|---|
+| personal site, portfolio, event, campaign | Bold | composition, type, hero, signature motion |
+| marketing, product site, nonprofit | Distinct; Bold for a launch | hero, section rhythm, image treatment |
+| commerce, editorial, docs | Distinct | product presentation, reading type; Safe checkout and docs navigation |
+| AI chat | Distinct | empty state, streaming, thinking, composer |
+| app, dashboard, admin | Safe skin, Distinct moments | data viz, onboarding, empty states, one memorable moment |
+| native mobile | Safe | accent, illustration, first run, one motion moment inside the platform system |
+| native desktop | Safe | app icon, about window, empty states, document surfaces |
+| email | Safe | header art, email-safe type |
+| regulated: banking, health, government, legal | Safe; Bold only when the user names it | clarity and evidence of trust; no outlier unless asked |
+
+- One step down for sovereign use, one up for occasional use.
+- One step down when the market note documents restraint as a trust signal for this audience.
+- A matching `memory.md` line may shift it one more step, never to Bold on its own. Say so in the Range line.
+- Clamp to the scale. Name the reason, tag the source. An explicit choice wins over modifiers. Regulated: Safe stays **Recommended**; a named Bold applies with its cost stated once (trust, clarity, review effort).
+
+**Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`delivery/design-md.md`). Scanner flags: `extras/checks/gate.md`.
+
+## Diverge
+
+At Ground, 8–12 readings of the subject's world, at least three from outside screens: print, signage, instruments, packaging, architecture, craft tools. Score fit, distinctness, buildability; keep the three that differ most (plus the outlier on Bold). Record only count and shortlist (brief line `Readings considered`). No extra question.
+
+## Place the moves
+
+- Use the "where character goes" column. Never spend boldness on navigation, standard flows, forms or dialogs.
+- A signature is recognizable without changing how anyone completes a task.
+- Motion gets a reduced-motion equivalent. No motion where the surface forbids it.
+
+## Guardrails
+
+Every bundle, outlier included, passes `direction/pick.md` → Pre-check. Range never changes floors, Hard rules, native conventions, preserved slots, the first-viewport gate or the wave test.

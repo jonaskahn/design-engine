@@ -1,6 +1,6 @@
 # KDE Plasma default look — sources and open items
 
-Maintainer notes for `skills/design-engine/platforms/kde.md` and `kde.tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
+Maintainer notes for `skills/design-engine/extras/platforms/kde/look.md` and `extras/platforms/kde/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
 - KDE HIG: https://develop.kde.org/hig/

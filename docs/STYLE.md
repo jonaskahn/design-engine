@@ -12,7 +12,7 @@ Skill files are read by agents on every run. Every word costs context. Every fac
 6. **Payload verbatim.** Numbers, units, paths, rule IDs, code, flags and quoted strings stay exact.
 7. **One home per fact.** A rule or number lives in one file. Other files cite it as `path → Heading`, never restate it.
 8. **Tables for lookups, lists for steps.** Number steps whose order matters.
-9. **Paths from the skill root.** Always the full path (`platforms/ios.md`), never a bare name (`ios.md`). Anchors point at headings only.
+9. **Paths from the skill root.** Always the full path (`platforms/ios/look.md`), never a bare name (`look.md`). Anchors point at headings only.
 10. **Contents list** at the top of every file over 100 lines.
 
 ## Do not compress

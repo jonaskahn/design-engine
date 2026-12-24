@@ -5,9 +5,9 @@ import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildUnits, fingerprint, pickInstances, rootsOf, contactSheets, unitSelector, padded, slug, canonical } from '../skills/design-engine/scripts/probe/units.mjs';
-import { checkRecord } from '../skills/design-engine/scripts/probe/run.mjs';
-import { check as targets } from '../skills/design-engine/scripts/probe/invariants/target.mjs';
+import { buildUnits, fingerprint, pickInstances, rootsOf, contactSheets, unitSelector, padded, slug, canonical } from '../skills/design-engine/extras/scripts/probe/units.mjs';
+import { checkRecord } from '../skills/design-engine/extras/scripts/probe/run.mjs';
+import { check as targets } from '../skills/design-engine/extras/scripts/probe/invariants/target.mjs';
 import { scoreRun, agreement } from '../evals/units/score.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -81,7 +81,7 @@ test('contact sheets: rows are states, columns theme by device, at most three sh
 
 test('run.mjs --records --units writes units.json and per-unit slices without crops', (t) => {
   const out = temporary(t);
-  const r = spawnSync(process.execPath, [join(root, 'skills/design-engine/scripts/probe/run.mjs'), '--records', join(root, 'evals/units/records.json'), '--out', out, '--units', 'chip/filter,card/batch'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [join(root, 'skills/design-engine/extras/scripts/probe/run.mjs'), '--records', join(root, 'evals/units/records.json'), '--out', out, '--units', 'chip/filter,card/batch'], { encoding: 'utf8' });
   assert.equal(r.status, 1, r.stderr);
   const units = JSON.parse(readFileSync(join(out, 'units.json'), 'utf8'));
   assert.equal(units.checkedOnScreen, false);

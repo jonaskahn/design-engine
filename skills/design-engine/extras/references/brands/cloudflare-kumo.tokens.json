@@ -1,0 +1,441 @@
+{
+  "$description": "Cloudflare Kumo: values checked against the owner's published source. Tier 2 of extras/references/brands/cloudflare-kumo.md; load only at lock-in.",
+  "color": {
+    "light": {
+      "canvas": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9875,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "base": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "elevated": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.98,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "recessed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.96,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.21,
+            0.006,
+            285.885
+          ]
+        }
+      },
+      "ink-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.145,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ink-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.556,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.145,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.1
+        }
+      },
+      "hairline": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.935,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5772,
+            0.2324,
+            260.0
+          ]
+        }
+      },
+      "brand-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.488,
+            0.243,
+            264.376
+          ]
+        }
+      },
+      "brand-text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.5098,
+            0.1216
+          ],
+          "hex": "#f6821f"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.15,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.424,
+            0.199,
+            265.638
+          ]
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.637,
+            0.237,
+            25.331
+          ]
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.596,
+            0.145,
+            163.225
+          ]
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.739,
+            0.177,
+            58.2
+          ]
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.685,
+            0.169,
+            237.323
+          ]
+        }
+      }
+    },
+    "dark": {
+      "canvas": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.1,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "base": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.17,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.21,
+            0.006,
+            285.885
+          ]
+        }
+      },
+      "elevated": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.12,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "recessed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.15,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.97,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ink-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ink-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.708,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.32,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hairline": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.269,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.51948,
+            0.2324,
+            260.0
+          ]
+        }
+      },
+      "brand-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.488,
+            0.243,
+            264.376
+          ]
+        }
+      },
+      "brand-text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.5098,
+            0.1216
+          ],
+          "hex": "#f6821f"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.935,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.707,
+            0.165,
+            254.624
+          ]
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.577,
+            0.245,
+            27.325
+          ]
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.765,
+            0.177,
+            163.223
+          ]
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.645,
+            0.168,
+            50.0
+          ]
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.685,
+            0.169,
+            237.323
+          ]
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "design-engine": {
+      "source": "https://github.com/cloudflare/kumo",
+      "status": "published",
+      "verified": "2026-12-16",
+      "package": "@cloudflare/kumo 2.21.0",
+      "note": "Kumo sets both themes with CSS light-dark(); names follow its --color-kumo-* and --text-color-kumo-* variables."
+    }
+  }
+}

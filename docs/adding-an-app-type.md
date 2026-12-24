@@ -6,24 +6,24 @@ Maintainer contract for a new app type. A type ships only when every file below 
 
 | file | holds |
 |---|---|
-| `apps/<type>/app.md` | scope and guards (what is *not* this type), Required context, Decisions (option catalogs), Required states, Emphasis |
-| `apps/tells.md` | a `## <Type>` section: tells added to the generic catalog for this type |
-| `platforms/contract-<type>.md` | the duties every app of this type keeps, whatever its look; listed in `platforms/contract.md` |
-| `apps/<type>/kinds.md` (optional) | product kinds as open points: one heading each with Ask, Look up, Watch for, Borrow. Never a layout (`SKILL.md` → Kind) |
-| `platforms/<os>.md` per platform | the OS profile and default look: Verified as of + sources · Default and when to deviate · Structure · Accessibility settings · Motion (inherit list, tuning tokens) · Icons (set, sizes, selected state, mirroring, license) · UX conventions (wayfinding, signifiers, dialog buttons, destructive, undo, settings apply model, shortcuts, feedback) · Control metrics (the one home of its numbers, mirrored in the tokens file) · Tells |
-| `platforms/<os>-build.md`, `-changes.md`, `-parts.md` per platform, when there is something to hold | native code (relationship → API table, reduce-motion switch, implementation by framework, verification tools) · release notes · less common parts |
-| `platforms/<os>.tokens.json` per platform | the Control metrics numbers, for the probe |
-| `platforms/<os>.preview.md` per platform (when previews draw a frame) | preview metrics and the device or window frame, loaded only for previews |
+| `products/<type>-app.md` | scope and guards (what is *not* this type), Required context, Decisions (option catalogs), Required states, Emphasis |
+| `checks/app-tells.md` | a `## <Type>` section: tells added to the generic catalog for this type |
+| `platforms/duties/<type>.md` | the duties every app of this type keeps, whatever its look; listed in `platforms/duties/all.md` |
+| `extras/products/<type>-kinds.md` (optional) | product kinds as open points: one heading each with Ask, Look up, Watch for, Borrow. Never a layout (`SKILL.md` → Kind) |
+| `platforms/<os>/look.md` per platform | the OS profile and default look: Verified as of + sources · Default and when to deviate · Structure · Accessibility settings · Motion (inherit list, tuning tokens) · Icons (set, sizes, selected state, mirroring, license) · UX conventions (wayfinding, signifiers, dialog buttons, destructive, undo, settings apply model, shortcuts, feedback) · Control metrics (the one home of its numbers, mirrored in the tokens file) · Tells |
+| `extras/platforms/<os>/build.md`, `changes.md`, `parts.md` beside it, per platform, when there is something to hold | native code (relationship → API table, reduce-motion switch, implementation by framework, verification tools) · release notes · less common parts |
+| `extras/platforms/<os>/tokens.json` per platform | the Control metrics numbers, for the probe |
+| `platforms/<os>/frame.md` per platform (when previews draw a frame) | preview metrics and the device or window frame, loaded only for previews |
 
-A type with one platform may fold its tells into `apps/<type>/app.md` or its platform file under `## Tells` (as `platforms/email.md` does). The load batches then skip `apps/tells.md` for it.
+A type with one platform may fold its tells into `products/<type>-app.md` or its platform file under `## Tells` (as `platforms/email/look.md` does). The load batches then skip `checks/app-tells.md` for it.
 
 ## Wiring
 
 1. Add an item to `SKILL.md` → App type and targets, with its signals and guards.
-2. Add its batches to `SKILL.md` → Load batches, when they differ from `sketch`. A `kinds.md` needs no router change: `SKILL.md` → Kind reads its `## ` headings. Always add `platforms/contract-<type>.md` to the Look and contract bullet.
-3. Add its starting range to `direction/creativity.md` → Start from the surface.
-4. Add its platform system to `references/index.md`, when it has one.
-5. Add its framework column to `platforms/frameworks.md` → Frameworks, when frameworks imitate it.
+2. Add its batches to `SKILL.md` → Load batches, when they differ from `sketch`. A kinds file needs no router change: `SKILL.md` → Kind reads its `## ` headings. Always add `platforms/duties/<type>.md` to the Look and contract bullet.
+3. Add its starting range to `direction/range.md` → Start from the surface.
+4. Add its platform system to `extras/references/index.md`, when it has one.
+5. Add its framework column to `extras/platforms/frameworks.md` → Frameworks, when frameworks imitate it.
 6. Add scanner rules only with eval fixtures and expected counts (`evals/README.md`).
-7. Move its row out of `apps/placeholders.md`, if it was there.
+7. Move its row out of `extras/products/planned.md`, if it was there.
 8. Run `bash scripts/test.sh`: `tests/skill-refs.test.mjs` checks every path, anchor and batch entry.

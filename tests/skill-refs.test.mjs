@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = join(root, 'skills/design-engine');
-const FOLDERS = ['core', 'modes', 'apps', 'platforms', 'craft', 'direction', 'references', 'quality', 'library', 'markets', 'variants', 'templates', 'scripts'];
+const FOLDERS = ['intake', 'modes', 'rules', 'direction', 'elements', 'products', 'platforms', 'checks', 'delivery', 'scripts', 'extras'];
 const PATH = new RegExp(`^(SKILL\\.md|(?:${FOLDERS.join('|')})/[\\w./-]+\\.(?:md|mjs|json))$`);
 const ARROW = ' → ';
 
@@ -145,14 +145,14 @@ test('the command wrapper loads the skill and the plugin declares it', () => {
 // The shared part of Load batches: bullets and case table, which count for every mode.
 const shared = batches.split('\n### ')[0];
 
-// Placeholders (`platforms/<os>.md`, `references/brands/<slug>.md`) match any one name.
+// Placeholders (`platforms/<os>/look.md`, `extras/references/brands/<slug>.md`) match any one name.
 const routedPatterns = prose(skillText).flatMap(({ line }) => [...line.matchAll(/`([^`]+)`/g)]).map((m) => m[1].split(ARROW)[0].trim())
   .filter((p) => /^[\w<>./-]+\.md$/.test(p))
   .map((p) => new RegExp(`^${p.replace(/[.]/g, '\\.').replace(/<[^>]+>/g, '[\\w-]+')}$`));
 
 test('the router names every skill file, so none is unreachable', () => {
   const lost = files.map((f) => relative(skill, f))
-    .filter((f) => f !== 'SKILL.md' && !f.startsWith('quality/review/prompts/'))
+    .filter((f) => f !== 'SKILL.md' && !f.startsWith('extras/checks/review/prompts/'))
     .filter((f) => !routedPatterns.some((p) => p.test(f)));
   assert.deepEqual(lost, []);
 });
@@ -191,7 +191,7 @@ test('each mode file cites only files its load batches name', () => {
   for (const mode of ['sketch', 'tune', 'mirror', 'reshape', 'review']) {
     const allowed = new Set([...routed, ...modeBatch(mode), ...(handoff[mode] || []).flatMap(modeBatch)]);
     for (const r of refs(join(skill, `modes/${mode}.md`))) {
-      if (r.path.startsWith('modes/') || r.path.startsWith('scripts/')) continue;
+      if (r.path.startsWith('modes/') || /^(extras\/)?scripts\//.test(r.path)) continue;
       if (/\/kinds\.md$/.test(r.path)) continue;
       if (!allowed.has(r.path)) outside.push(`${r.where}  ${r.path}`);
     }

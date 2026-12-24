@@ -1,6 +1,6 @@
 # Context packet for the review evals
 
-The packet each page reviewer gets for `page-seeded.html` and `page-clean.html` (`skills/design-engine/quality/review/context.md` → Packet). Fill `{context}` with the block as written.
+The packet each page reviewer gets for `page-seeded.html` and `page-clean.html` (`skills/design-engine/extras/checks/review/context.md` → Packet). Fill `{context}` with the block as written.
 
 ```text
 Context — Kith · Settle up · level: medium — a screen that takes input · risk: money, the user pays a flatmate from this screen

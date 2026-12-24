@@ -10,7 +10,7 @@ import { scoreRun } from '../evals/units/score.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'evals/review');
-const prompts = join(root, 'skills/design-engine/quality/review/prompts');
+const prompts = join(root, 'skills/design-engine/extras/checks/review/prompts');
 const answers = JSON.parse(readFileSync(join(dir, 'answers.json'), 'utf8'));
 const regions = (file) => new Set([...readFileSync(join(dir, file), 'utf8').matchAll(/data-region="([^"]+)"/g)].map((m) => m[1]));
 
@@ -55,14 +55,14 @@ test('every page brief takes the level, and each level has its row in both table
 });
 
 test('P0 to P3 mean a severity only, so a rubric never maps a law to a principle number', () => {
-  for (const f of ['ux-laws.md', 'ux-people.md']) {
-    const rows = readFileSync(join(root, 'skills/design-engine/craft', f), 'utf8').split('\n').filter((l) => l.startsWith('| '));
+  for (const f of ['psychology.md', 'perception.md']) {
+    const rows = readFileSync(join(root, 'skills/design-engine/extras/rules', f), 'utf8').split('\n').filter((l) => l.startsWith('| '));
     for (const row of rows) assert.doesNotMatch(row.split('|').at(-2), /\bP\d/, `${f}: ${row}`);
   }
 });
 
 test('no DESIGN.md stores a review level', () => {
-  for (const f of ['skills/design-engine/templates/design-md.md', 'evals/review/DESIGN.md']) {
+  for (const f of ['skills/design-engine/delivery/design-md.md', 'evals/review/DESIGN.md']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /^\s*review:/m, f);
   }
 });
@@ -77,20 +77,20 @@ test('the usability test walks as a picked walker, not always a newcomer', () =>
 
 test('shops, work apps and AI chats carry a Watch for list, and a review loads it', () => {
   for (const s of ['commerce', 'application', 'ai-chat']) {
-    assert.match(readFileSync(join(root, `skills/design-engine/apps/web/surfaces/${s}.md`), 'utf8'), /\n## Watch for\n/, s);
+    assert.match(readFileSync(join(root, `skills/design-engine/products/web/${s}.md`), 'utf8'), /\n## Watch for\n/, s);
   }
   const review = readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8');
   assert.match(review, /surface \(States only\)/);
   assert.match(review, /\*\*States only:\*\* the surface's Required states, Watch for/);
-  assert.match(review, /craft\/forms\.md/);
+  assert.match(review, /elements\/forms\.md/);
 });
 
 test('every app type has a contract file, named in the index and in the load batches', () => {
   const skill = join(root, 'skills/design-engine');
-  const index = readFileSync(join(skill, 'platforms/contract.md'), 'utf8');
+  const index = readFileSync(join(skill, 'platforms/duties/all.md'), 'utf8');
   const router = readFileSync(join(skill, 'SKILL.md'), 'utf8');
   for (const type of ['web', 'mobile', 'desktop', 'email']) {
-    const path = `platforms/contract-${type}.md`;
+    const path = `platforms/duties/${type}.md`;
     assert.ok(existsSync(join(skill, path)), `${path} missing`);
     assert.ok(index.includes(path), `${path} not in the index`);
     assert.ok(router.includes(path), `${path} never loaded`);
@@ -108,14 +108,14 @@ test('heavy research keeps the project private and has a page limit', () => {
   for (const agent of ['Platform', 'Users', 'Similar apps']) assert.ok(brief.includes(`| **${agent}** |`), agent);
   assert.match(brief, /at most 4 pages/);
   assert.match(brief, /Never the project's name/);
-  const research = readFileSync(join(prompts, '../../../core/research.md'), 'utf8');
+  const research = readFileSync(join(prompts, '../../../intake/research.md'), 'utf8');
   assert.match(research, /light 0, medium 4, heavy 20/);
 });
 
 test('a review saves only after a yes, and a saved fact never lowers a rule', () => {
   const skill = join(root, 'skills/design-engine');
   assert.match(readFileSync(join(skill, 'modes/review.md'), 'utf8'), /Save only after a yes; silence is no/);
-  const store = readFileSync(join(skill, 'library/user-store.md'), 'utf8');
+  const store = readFileSync(join(skill, 'extras/delivery/user-store.md'), 'utf8');
   assert.match(store, /`facts\/<slug>\.md`/);
   assert.match(store, /never lowers a Floor or lifts a Hard rule/);
 });
@@ -123,5 +123,5 @@ test('a review saves only after a yes, and a saved fact never lowers a rule', ()
 test('designing starts from the same use line and duties that a review checks', () => {
   const skill = join(root, 'skills/design-engine');
   assert.match(readFileSync(join(skill, 'direction/brief.md'), 'utf8'), /^Use {13}</m);
-  assert.match(readFileSync(join(skill, 'core/build.md'), 'utf8'), /`platforms\/contract\.md` → Between screens/);
+  assert.match(readFileSync(join(skill, 'rules/build.md'), 'utf8'), /`platforms\/duties\/all\.md` → Between screens/);
 });

@@ -9,7 +9,7 @@ Every option two ways, one response:
 1. **Quick pick:** swatch strip of key roles (surface, on-surface, primary, accent, success, warning, error), one-line origin, contrast pass or fail.
 2. **Sample page:** one small self-contained HTML page per option, with this app's content: header or nav bar, primary and secondary action, card or list row, focused text field, status colors on real labels, both themes when both ship. Run `scripts/slop-scan.mjs` first and fix any Hard tell. Save to `previews/palette-<n>.html` in the library folder when writable, else deliver as files. Delete after the pick unless kept.
 
-One question: pick, mix ("accent from 2, neutrals from 1"), or describe another direction. **Recommended** (`core/ask.md` → Options) in the quick pick and on its page. Never pick for the user. Theme question in the same turn when open. Re-check a mix for contrast before it locks.
+One question: pick, mix ("accent from 2, neutrals from 1"), or describe another direction. **Recommended** (`intake/request.md` → Options) in the quick pick and on its page. Never pick for the user. Theme question in the same turn when open. Re-check a mix for contrast before it locks.
 
 ## Change
 

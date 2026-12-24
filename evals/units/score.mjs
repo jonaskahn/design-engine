@@ -2,7 +2,7 @@
 // Scores component-review runs against the seeded defects (evals/README.md → 1d).
 // Usage: node evals/units/score.mjs [answers.json] <run.json> [<run.json> ...]
 // A run file maps a fixture name (page-seeded, page-clean, sheet-seeded, sheet-clean) to the list of reviewer
-// outputs for it, each in the shape of quality/review/component.md → Output.
+// outputs for it, each in the shape of extras/checks/review/component.md → Output.
 // Prints recall, precision, clean-twin false positives, locked-decision violations and, with 2 runs or more,
 // agreement. Locked violations are candidates for a human to confirm: the check reads the fix text.
 import { readFileSync } from 'node:fs';

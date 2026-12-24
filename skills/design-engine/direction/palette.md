@@ -4,7 +4,7 @@ Single source for color: settled from context, picked by the user, then locked. 
 
 ## Existing
 
-A palette found by `core/ask.md` locks as-is: exact values, with sources. Only untouched framework defaults: treat as unset, go to Build.
+A palette found by `intake/request.md` locks as-is: exact values, with sources. Only untouched framework defaults: treat as unset, go to Build.
 
 Uncertain: one question, detected roles shown, **Recommended** answer (usually "keep the detected palette" or the passing fix), when:
 - estimated from a screenshot or image;
@@ -18,7 +18,7 @@ Native target with system colors as-is: locked as "platform default"; only the a
 
 New design: each bundle carries one palette built here. First read the context: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
 
-**Research** with web tools, inside the shared budget (`core/research.md` → Budget); reuse findings first.
+**Research** with web tools, inside the shared budget (`extras/intake/research.md` → Budget); reuse findings first.
 1. Brand's own colors: official site, brand guide, press kit, app icon. Found: Existing, "found on the web".
 2. **Same-logic products:** 3–5 real products with the same category, task and audience (a pantry app looks at food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, action color placement, status, dark mode tuning.
 3. **Category crowd:** competitors' dominant colors, so one option can stand apart on purpose.
@@ -39,17 +39,17 @@ Options differ visibly in hue family, neutral temperature or contrast character;
 - Build in OKLCH. Tint neutrals slightly toward the brand hue. Semantic colors stay distinct from the action color.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the higher target.
 - Dark theme, when it ships: own neutral ramp, elevation by lighter tone, accent re-tuned; never a mechanical inversion.
-- Check against the Color tells (`craft/anti-slop.md`) and the stub: never a rejected default or its next default; any other color tell needs a reason from the stub, or it changes.
+- Check against the Color tells (`rules/anti-slop.md`) and the stub: never a rejected default or its next default; any other color tell needs a reason from the stub, or it changes.
 
 ## Show
 
-Direction pick: bundle cards and sample pages carry the palette (`direction/direction.md` → Show and ask). Standalone (color the only open slot, `tune · color`, a mirror palette to confirm): `direction/palette-change.md` → Show.
+Direction pick: bundle cards and sample pages carry the palette (`direction/pick.md` → Show and ask). Standalone (color the only open slot, `tune · color`, a mirror palette to confirm): `direction/palette-change.md` → Show.
 
 ## Lock
 
-Picked means locked (`core/ask.md` → Lock); no later step re-picks a color, only Change does. Unattended: `core/rules.md` → Unattended; stop before the pilot.
+Picked means locked (`intake/request.md` → Lock); no later step re-picks a color, only Change does. Unattended: `rules/base.md` → Unattended; stop before the pilot.
 
-Record at `library/library.md` → Write: DESIGN.md `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`templates/design-md.md`); `docs/designs/color-palette.md` (`templates/library-files.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
+Record at `extras/delivery/library.md` → Write: DESIGN.md `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`delivery/design-md.md`); `docs/designs/color-palette.md` (`extras/delivery/templates/library-files.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
 
 ## Change
 

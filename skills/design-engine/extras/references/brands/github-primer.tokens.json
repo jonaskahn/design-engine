@@ -1,0 +1,363 @@
+{
+  "$description": "GitHub Primer: values checked against the owner's published source. Tier 2 of extras/references/brands/github-primer.md; load only at lock-in.",
+  "color": {
+    "light": {
+      "canvas": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "canvas-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.9725,
+            0.9804
+          ],
+          "hex": "#f6f8fa"
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.1373,
+            0.1569
+          ],
+          "hex": "#1f2328"
+        }
+      },
+      "ink-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.349,
+            0.3882,
+            0.4314
+          ],
+          "hex": "#59636e"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8196,
+            0.851,
+            0.8784
+          ],
+          "hex": "#d1d9e0"
+        }
+      },
+      "border-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8196,
+            0.851,
+            0.8784
+          ],
+          "hex": "#d1d9e0",
+          "alpha": 0.702
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0353,
+            0.4118,
+            0.8549
+          ],
+          "hex": "#0969da"
+        }
+      },
+      "success-emphasis": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.5333,
+            0.2392
+          ],
+          "hex": "#1f883d"
+        }
+      },
+      "success-emphasis-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.5059,
+            0.2235
+          ],
+          "hex": "#1c8139"
+        }
+      },
+      "success-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.498,
+            0.2157
+          ],
+          "hex": "#1a7f37"
+        }
+      },
+      "attention-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6039,
+            0.4039,
+            0.0
+          ],
+          "hex": "#9a6700"
+        }
+      },
+      "danger-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8196,
+            0.1412,
+            0.1843
+          ],
+          "hex": "#d1242f"
+        }
+      },
+      "danger-emphasis": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8118,
+            0.1333,
+            0.1804
+          ],
+          "hex": "#cf222e"
+        }
+      },
+      "done": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5098,
+            0.3137,
+            0.8745
+          ],
+          "hex": "#8250df"
+        }
+      }
+    },
+    "dark": {
+      "canvas": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0667,
+            0.0902
+          ],
+          "hex": "#0d1117"
+        }
+      },
+      "canvas-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.1059,
+            0.1373
+          ],
+          "hex": "#151b23"
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.9647,
+            0.9882
+          ],
+          "hex": "#f0f6fc"
+        }
+      },
+      "ink-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5686,
+            0.5961,
+            0.6314
+          ],
+          "hex": "#9198a1"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2392,
+            0.2667,
+            0.302
+          ],
+          "hex": "#3d444d"
+        }
+      },
+      "accent-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2667,
+            0.5765,
+            0.9725
+          ],
+          "hex": "#4493f8"
+        }
+      },
+      "accent-emphasis": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.4353,
+            0.9216
+          ],
+          "hex": "#1f6feb"
+        }
+      },
+      "success-emphasis": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1373,
+            0.5255,
+            0.2118
+          ],
+          "hex": "#238636"
+        }
+      },
+      "danger-emphasis": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8549,
+            0.2118,
+            0.2
+          ],
+          "hex": "#da3633"
+        }
+      },
+      "done": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6706,
+            0.4902,
+            0.9725
+          ],
+          "hex": "#ab7df8"
+        }
+      }
+    }
+  },
+  "radius": {
+    "small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "medium": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "large": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Mona Sans VF",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Noto Sans",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "SF Mono",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ]
+    }
+  },
+  "$extensions": {
+    "design-engine": {
+      "source": "https://primer.style",
+      "status": "published",
+      "verified": "2026-12-16",
+      "package": "@primer/primitives 11.10.1"
+    }
+  }
+}
