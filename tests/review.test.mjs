@@ -1,7 +1,7 @@
 // Page review evals (evals/README.md → 1e): the seeded screen, its clean twin and the answers stay in step
 // with the reviewer briefs, and the scorer reads them.
 import test from 'node:test';
-import { full } from './edition.mjs';
+import { core, full } from './edition.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -126,4 +126,11 @@ test('designing starts from the same use line and duties that a review checks', 
   const skill = full();
   assert.match(readFileSync(join(skill, 'direction/brief.md'), 'utf8'), /^Use {13}</m);
   assert.match(readFileSync(join(skill, 'rules/build.md'), 'utf8'), /`platforms\/duties\/all\.md` → Between screens/);
+});
+
+test('core reviews in four passes from files core has', () => {
+  const text = readFileSync(join(core, 'checks/quick-check.md'), 'utf8');
+  const four = text.slice(text.indexOf('### Four passes'), text.indexOf('### Failure walk'));
+  assert.deepEqual([...four.matchAll(/^(\d)\. \*\*/gm)].map((m) => m[1]), ['1', '2', '3', '4']);
+  for (const f of ['rules/usability.md', 'rules/anti-slop.md', 'checks/app-tells.md', 'platforms/duties/all.md']) assert.ok(four.includes(f) && existsSync(join(core, f)), f);
 });
