@@ -178,6 +178,22 @@ test('scanner rejects invalid option values with exit 2', () => {
   }
 });
 
+test('scanner: scanning nothing is an error, never a clean result', (t) => {
+  const dir = temporary(t);
+  const scan = (...args) => node(join(scripts, 'slop-scan.mjs'), args, dir);
+  writeFileSync(join(dir, 'photo.png'), '');
+  for (const r of [scan('missing.html'), scan('photo.png'), scan()]) {
+    assert.equal(r.status, 2, r.stdout);
+    assert.match(r.stderr, /^Nothing was scanned/);
+    assert.equal(r.stdout, '');
+  }
+  writeFileSync(join(dir, 'm.json'), '{"items":[]}');
+  assert.equal(scan('--measures', 'm.json').status, 0, 'rendered measures need no source file');
+  writeFileSync(join(dir, 'page.html'), '<p>Hi</p>');
+  assert.equal(scan('page.html').status, 0);
+  assert.equal(scan('page.html', 'missing.html').status, 2, 'one wrong path is enough');
+});
+
 test('probe CLI writes honest summaries and preserves failure exit codes', (t) => {
   const dir = temporary(t);
   for (const [fixture, status] of [['after.json', 0], ['before.json', 1]]) {

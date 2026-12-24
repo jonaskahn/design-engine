@@ -50,6 +50,7 @@
 //   This is the fast static pre-check; scripts/probe/ reads the winners from the rendered page.
 //
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
+// Exit code 2: a wrong option or path, or no file to scan. Nothing scanned is never a clean result.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
@@ -1704,7 +1705,12 @@ function main() {
   const WEB_COMFORT = new Set(['tight-padding', 'small-text', 'tight-leading']);
   const inScope = (rule, isWeb) => !(isWeb && opt.platform !== 'web' && WEB_COMFORT.has(rule.id)) && (rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb));
   const files = [];
-  for (const p of opt.paths) walk(resolve(p), files);
+  for (const p of opt.paths) {
+    if (!existsSync(p)) { console.error(`Nothing was scanned: ${p} does not exist.`); return 2; }
+    walk(resolve(p), files);
+  }
+  // "Floor 0" on no files would read as a clean result; rendered measures can still be checked on their own
+  if (!files.length && !opt.measures) { console.error(`Nothing was scanned: no file this scanner reads in ${opt.paths.join(', ')}.`); return 2; }
 
   const findings = [];
   const creams = [], terras = [];
