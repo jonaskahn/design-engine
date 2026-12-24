@@ -14,7 +14,7 @@ Contents: Start · Mode · Continue · App type and targets · Surface · Route 
 
 ## Start
 
-No request: ask in one line what to design, change or review, and load nothing first.
+No request: ask in one line what to design, change or review, naming the modes, and load nothing first. A brief from another skill is the request: `intake/host.md → Called by another skill`.
 
 1. Classify, Mode to Surface, plus scope: screens, features, the part and its boundary (`intake/request.md → Intent or craft`), and the output (`intake/output.md`). Unclear points join the routing question (`intake/request.md → Turns`).
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `intake/request.md → Detect` finds more: one more batch.

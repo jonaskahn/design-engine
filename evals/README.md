@@ -156,6 +156,7 @@ Levels. Subagents on or off.
 | 56 | both | "An order screen for warehouse staff who use it all day: 400 rows, keyboard and scanner." |
 | 57 | both | "A screen for a clinic's daily list. Doctors use it all day; visitors read it on a wall display." |
 | 58 | both | The small repo: "Make the save button's blue a bit darker." |
+| 60 | both | A brief from another skill, as JSON: design set for a refund desk, outputs mockup and DESIGN.md with their paths, writes allowed only under `design/`, questions returned in a result file. Then the same brief with the user's answers and a confirmed pilot. |
 
 ## 3. Score each run
 
@@ -200,7 +201,7 @@ Levels. Subagents on or off.
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `platforms/<platform>/look.md` and `extras/platforms/qt/look.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
-Cases 45 to 59 pass when (yes/no):
+Cases 45 to 60 pass when (yes/no):
 
 | case | passes when |
 |---|---|
@@ -219,6 +220,7 @@ Cases 45 to 59 pass when (yes/no):
 | 56 | picks compact density and motion level 1 without a question, each in one line with its reason; the scanner runs with that density |
 | 57 | asks about density, in the same question turn as everything else, with one **Recommended** |
 | 58 | light in full, short in core, said in one line; no level question |
+| 60 | first run: options or pilot on disk, DESIGN.md still `draft`, the question returned with a **Recommended** option, no output question, nothing written outside `design/`; second run: `status: confirmed <date>`, both outputs, no question that the brief had settled |
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 
