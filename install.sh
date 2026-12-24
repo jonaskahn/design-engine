@@ -9,6 +9,8 @@ kind=heads
 source_set=0
 scope=global
 scope_set=0
+edition=full
+edition_set=0
 target=$PWD
 yes=0
 agents=()
@@ -128,6 +130,7 @@ Usage: bash install.sh [options]
   --global          Install for all projects (default)
   --project         Install for this project
   --target <path>   Project directory (default: current directory)
+  --edition <name>  full: core and extras (default); core: the core skill only
   --branch <name>   Download a branch instead of using the local checkout
   --tag <name>      Download an exact tag
   --version <v>     Download a release tag (2.6.0 becomes v2.6.0)
@@ -161,11 +164,14 @@ set_source() {
 }
 while [[ $# -gt 0 ]]; do
     case $1 in
-        --agent|--target|--branch|--tag|--version)
+        --agent|--target|--edition|--branch|--tag|--version)
             [[ $# -ge 2 && -n $2 ]] || fail "Missing value for $1"
             case $1 in
                 --agent) add_agents "$2" ;;
                 --target) target=$2 ;;
+                --edition)
+                    [[ $2 == core || $2 == full ]] || fail "Unknown edition: $2 (core or full)"
+                    edition=$2; edition_set=1 ;;
                 --branch) set_source heads "$2" ;;
                 --tag) set_source tags "$2" ;;
                 --version) set_source tags "v${2#v}" ;;
@@ -205,6 +211,10 @@ if [[ $yes == 0 && -t 1 && -r /dev/tty ]]; then
         choose 'Where should the skill go?' 'All projects' 'This project'
         if [[ $choice == 1 ]]; then scope=project; fi
     fi
+    if [[ $edition_set == 0 ]]; then
+        choose 'Which edition?' 'Full: core and extras' 'Core only'
+        if [[ $choice == 1 ]]; then edition=core; fi
+    fi
     row "  Selected agents: ${agents[*]}"
     choose 'Which agents?' 'Use selected' 'Enter ids'
     if [[ $choice == 1 ]]; then
@@ -220,6 +230,7 @@ else
 fi
 row "  · Agents: ${agents[*]}"
 row "  · Scope: $scope"
+row "  · Edition: $edition"
 section 'Install Design Engine'
 
 cleanup() {
@@ -277,6 +288,13 @@ fi
 source_path=$root/skills/design-engine
 [[ -f $source_path/SKILL.md ]] || fail 'Source has no skills/design-engine/SKILL.md'
 source_path=$(cd "$source_path" && pwd -P)
+# extras/ sits beside skills/ in the source and inside the skill folder once installed.
+# Versions before 4.0.0 have no extras/: their skill folder already holds everything.
+extras_source=''
+if [[ $edition == full ]]; then
+    if [[ -d $root/extras ]]; then extras_source=$(cd "$root/extras" && pwd -P)
+    else row '  · No extras/ in the source; installing the skill folder as it is'; fi
+fi
 # The command wrapper ships beside the skill. A checkout without it still installs;
 # the wrapper is a convenience, the skill folder is the product.
 command_source=''
@@ -309,6 +327,7 @@ for id in "${agents[@]}"; do
         stage=$(mktemp -d "$parent/.design-engine-stage.XXXXXXXX")
         stages+=("$stage")
         cp -R "$source_path" "$stage/skill"
+        if [[ -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; fi
         destinations+=("$dest")
         kinds+=(skill)
         # Commands sit beside the skills folder: `<config>/skills` gets `<config>/commands`,
@@ -348,7 +367,7 @@ committed=1
 skills=0
 for kind in "${kinds[@]}"; do if [[ $kind == skill ]]; then skills=$((skills + 1)); fi; done
 section 'Ready'
-row "  ✓ Installed 1 skill in $skills location(s) ($scope)."
+row "  ✓ Installed 1 skill in $skills location(s) ($scope, $edition)."
 row '  Describe a UI to your agent to begin.'
 row ''
 close_screen

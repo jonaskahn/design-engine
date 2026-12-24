@@ -6,6 +6,7 @@ param(
     [switch] $Global,
     [switch] $Project,
     [string] $Target = (Get-Location).Path,
+    [ValidateSet('full', 'core')] [string] $Edition = 'full',
     [string] $Branch,
     [string] $Tag,
     [string] $Version,
@@ -136,6 +137,7 @@ Usage: ./install.ps1 [options]
   -Global        Install for all projects (default)
   -Project       Install for this project
   -Target <path> Project directory (default: current directory)
+  -Edition <name> full: core and extras (default); core: the core skill only
   -Branch <name> Download a branch instead of using the local checkout
   -Tag <name>    Download an exact tag
   -Version <v>   Download a release tag (2.6.0 becomes v2.6.0)
@@ -165,6 +167,7 @@ if ($ref -notmatch '^[A-Za-z0-9][A-Za-z0-9._/-]*$' -or $ref.Contains('..')) { th
 if (-not (Test-Path -LiteralPath $Target -PathType Container)) { throw "Project directory does not exist: $Target" }
 $Target = (Resolve-Path -LiteralPath $Target).ProviderPath
 $scope = if ($Project) { 'project' } else { 'global' }
+$editionSet = $PSBoundParameters.ContainsKey('Edition')
 $selected = @($Agent -split '[,\s]+' | Where-Object { $_ })
 if ($selected.Count -eq 0) {
     $selected = @($agents | Where-Object {
@@ -185,6 +188,11 @@ if ($interactive) {
         if ($pick -lt 0) { Write-Row '  Setup canceled. Nothing was changed.'; Close-Screen; return }
         if ($pick -eq 1) { $scope = 'project' }
     }
+    if (-not $editionSet) {
+        $pick = Select-InstallOption 'Which edition?' @('Full: core and extras', 'Core only')
+        if ($pick -lt 0) { Write-Row '  Setup canceled. Nothing was changed.'; Close-Screen; return }
+        if ($pick -eq 1) { $Edition = 'core' }
+    }
     Write-Row "  Selected agents: $($selected -join ', ')"
     $pick = Select-InstallOption 'Which agents?' @('Use selected', 'Enter ids')
     if ($pick -lt 0) { Write-Row '  Setup canceled. Nothing was changed.'; Close-Screen; return }
@@ -201,6 +209,7 @@ if ($interactive) {
 }
 Write-Row "  Agents: $($selected -join ', ')"
 Write-Row "  Scope: $scope"
+Write-Row "  Edition: $Edition"
 Write-Section 'Install Design Engine'
 $destinations = @()
 foreach ($id in $selected) {
@@ -253,6 +262,13 @@ try {
     $source = Join-Path $root 'skills/design-engine'
     if (-not (Test-Path -LiteralPath (Join-Path $source 'SKILL.md') -PathType Leaf)) { throw 'Source has no skills/design-engine/SKILL.md' }
     $source = (Resolve-Path -LiteralPath $source).ProviderPath
+    # extras/ sits beside skills/ in the source and inside the skill folder once installed.
+    # Versions before 4.0.0 have no extras/: their skill folder already holds everything.
+    $extrasSource = $null
+    if ($Edition -eq 'full') {
+        if (Test-Path -LiteralPath (Join-Path $root 'extras') -PathType Container) { $extrasSource = (Resolve-Path -LiteralPath (Join-Path $root 'extras')).ProviderPath }
+        else { Write-Row '  No extras/ in the source; installing the skill folder as it is' }
+    }
     # The command wrapper ships beside the skill. A checkout without it still installs;
     # the wrapper is a convenience, the skill folder is the product.
     $commandSource = Join-Path $root 'commands/design-engine.md'
@@ -277,6 +293,7 @@ try {
         $entry = @{ Destination = $dest; Stage = $stage; Backup = (Join-Path $stage 'previous'); Written = $false; Saved = $false }
         $entries += $entry
         Copy-Item -LiteralPath $source -Destination (Join-Path $stage 'skill') -Recurse -Force
+        if ($extrasSource) { Copy-Item -LiteralPath $extrasSource -Destination (Join-Path (Join-Path $stage 'skill') 'extras') -Recurse -Force }
         # Commands sit beside the skills folder: `<config>/skills` gets `<config>/commands`,
         # where Claude Code finds slash commands. The wrapper is rewritten to the absolute
         # path of this destination's skill, so it is always a copy.
@@ -308,7 +325,7 @@ try {
     }
     $committed = $true
     Write-Section 'Ready'
-    Write-Row "  $([char]0x2713) Installed 1 skill in $($destinations.Count) location(s) ($scope)."
+    Write-Row "  $([char]0x2713) Installed 1 skill in $($destinations.Count) location(s) ($scope, $Edition)."
     Write-Row '  Describe a UI to your agent to begin.'
     Write-Row ''
 } catch {

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { full } from './edition.mjs';
+import { core, full } from './edition.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, writeFileSync, existsSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
@@ -230,6 +230,31 @@ test('installer installs, updates and deduplicates project destinations', (t) =>
   assert.equal(second.status, 0, second.stderr);
   assert.equal(existsSync(join(dest, 'obsolete.txt')), false);
   assert.deepEqual(readdirSync(parent).sort(), ['design-engine', 'unrelated']);
+});
+
+test('the installer gives the full edition by default and core on request', (t) => {
+  const project = temporary(t);
+  const run = (...args) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', project, '--agent', 'codex', '--yes', ...args], { encoding: 'utf8' });
+  const skill = join(project, '.agents/skills/design-engine');
+  const listed = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name).slice(dir.length + 1)).sort();
+  assert.equal(run().status, 0);
+  assert.deepEqual(listed(skill), listed(full()), 'full: core with extras/ inside');
+  const verify = node(join(skill, 'extras/scripts/probe/run.mjs'), ['--records', join(skill, 'missing.json')]);
+  assert.doesNotMatch(verify.stderr, /Cannot find module/, 'extras find the core scanner once installed');
+  assert.equal(run('--edition', 'core').status, 0);
+  assert.deepEqual(listed(skill), listed(core), 'core replaces full, with no extras left behind');
+  assert.equal(run('--edition', 'lite').status, 1);
+  assert.deepEqual(listed(skill), listed(core), 'an unknown edition changes nothing');
+});
+
+test('both installers know the same editions', () => {
+  const sh = readFileSync(join(root, 'install.sh'), 'utf8'), ps = readFileSync(join(root, 'install.ps1'), 'utf8');
+  assert.match(sh, /^edition=full$/m);
+  assert.match(ps, /\[ValidateSet\('full', 'core'\)\] \[string\] \$Edition = 'full'/);
+  for (const text of [sh, ps]) {
+    assert.match(text, /full: core and extras \(default\); core: the core skill only/);
+    assert.match(text, /'Full: core and extras'/);
+  }
 });
 
 test('installer writes the command wrapper beside each skill, rewritten, and keeps a user\'s own', (t) => {
