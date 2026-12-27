@@ -85,19 +85,23 @@ irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 |
 npx skills add jonaskahn/design-engine
 ```
 
+**Claude Code plugin (core)**
+
+In Claude Code, add the marketplace, then install the plugin and its skill:
+
+```text
+/plugin marketplace add jonaskahn/design-engine
+/plugin install design-engine@design-engine
+```
+
+Use `/design-engine` followed by your request.
+
 <details>
 <summary>Other ways to get core</summary>
 
 **Upload to Claude, ChatGPT or Gemini:** download `design-engine-core-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest) and add it in the app's skills settings. Don't unpack it. If the app refuses the `.mjs` file, make a ZIP without it: `node scripts/pack.mjs --no-scripts`. The skill then searches by hand.
 
 **Core with the installer:** add `--edition core` (`-Edition core` on Windows).
-
-**Claude Code plugin**
-
-```text
-/plugin marketplace add jonaskahn/design-engine
-/plugin install design-engine@design-engine
-```
 
 **By hand:** copy [`skills/design-engine`](skills/design-engine/SKILL.md) into your agent's skills folder. For full, also copy `extras/` into it.
 
