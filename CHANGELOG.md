@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.4.4 — the first view of a website
+
+The rules for the first view loaded only for app screens, so website pages were built and checked without them. A test page for a guesthouse showed it: no cliff on a laptop, a quiet headline, two equal green buttons, a familiar picture nobody named, and 16 phone screens to scroll. **Not proven:** these rules can stop such faults, but nobody has compared pages made with 5.4.3 and 5.4.4.
+
+- **A page has its own first view.** What the request names as special is in the picture or in view, not only in the text, on a small laptop and a phone. A picture people choose by shows what they choose: the bed, the view, the blade.
+- **A clear headline.** It is at least 1.2 times the largest section heading, at every width. The number is a judgment from nine pages, not research. Big type alone is no fault.
+- **One filled button in view.** The menu bar repeats the action as a text link or an outline. On Android the floating button counts as the main one. The price: the button in the bar is easier to miss after scrolling.
+- **The familiar picture gets its name.** The postcard of a place may still be one of three options, and the reply calls it "the familiar one".
+- **The look check fits pages too:** one line for the laptop (1280 × 720) and one for the phone, with the number of filled buttons.
+- **Long lists on a phone:** more than six alike become short rows, or one group at a time. A page over 10 screens is a reminder to shorten its longest list, never by hiding prices.
+- **Scanner note `flat-headline`,** shown and never counted: the headline against the section headings, worked out from the CSS at three widths. Best for a page in one file. It stays silent about Tailwind sizes and sheets it can't read.
+- **`measure.mjs --first-view`** (full edition and plugin) also prints the headline step, the filled buttons with their words, and the length of the page. The laptop is now 1280 × 720, so don't compare its numbers with older ones.
+- **More to read:** a landing page loads 1.2 KB more, a new web app 0.5 KB, a review 0.2 KB. No size limit went up, and core still has 90 files.
+- **Exceptions in `DESIGN.md`:** `--waivers` now also finds dead ones for `action-is-ink` and `faint-layer`.
+- **Tests:** 300, two of them skip without PowerShell, and 82 of 82 deliberate rule breaks are caught.
+- **Not checked:** no real browser ran. The new parts of `--first-view` met only a stand-in page.
+
 ## 5.4.3 — apps with more character
 
 Our screens broke few rules and still looked plain. These changes are about that, for apps most of all. **Not proven yet:** nobody has compared 5.4.2 and 5.4.3 side by side. `evals/briefs/looks.json` holds what would count as better, written before the first change.

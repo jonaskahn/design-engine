@@ -3,7 +3,7 @@ name: design-engine
 description: Design, redesign, fix or review a UI, screen, page or app for web, iOS, Android, macOS, Windows, TV, games, terminals, browser extensions and apps inside other apps such as Shopify, Telegram or ChatGPT. Use it to sketch something new, build the next screen, fix or restyle a part, compare versions, match a URL or screenshot, give a product a new look, critique a design, stress-test it with real data or check that it is ready to ship. It works from the project's own code, components and DESIGN.md. Gives only the output wanted, such as changed code, a mockup, a prompt or a DESIGN.md. Not for implementing a complete spec as written.
 license: GPL-3.0
 metadata:
-  version: "5.4.3"
+  version: "5.4.4"
 ---
 
 # Design Engine
