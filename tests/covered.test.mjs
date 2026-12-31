@@ -98,6 +98,12 @@ test('in a page: a control nobody can reach by design is not tried', async () =>
   assert.equal(one(await press(make({ pointerEvents: 'none' }), never)).unseen, 'switched off');
   assert.equal(one(await press(make({}, {}, [260, 100, 120, 48], { overflowX: 'hidden' }), never)).unseen, 'out of sight', 'a hidden slide');
   assert.equal(one(await press(make({}, {}, [20, 100, 120, 48], { opacity: '0' }), never)).unseen, 'out of sight', 'a closed menu');
+  // a script could scroll a box with hidden overflow, a person can't
+  const locked = make({}, {}, [20, 100, 120, 48], { overflowY: 'hidden' }), box = locked.childNodes[0];
+  box.childNodes[0].scrollIntoView = () => { box.scrollTop = 500; };
+  let during = null;
+  await press(locked, () => { during ??= box.scrollTop; return null; });
+  assert.equal(during, 0);
   // an absolute box leaves a clipping box that is not positioned
   const free = make({ position: 'absolute' }, {}, [260, 100, 120, 48], { overflowX: 'hidden' });
   assert.deepEqual(one(await press(free, () => null)), { hits: [] });

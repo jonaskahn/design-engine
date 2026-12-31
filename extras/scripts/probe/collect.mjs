@@ -181,6 +181,22 @@ export function collectInPage(opts = {}) {
   const stateOf = (el) => { const s = el.closest('[data-state]'); return s ? s.getAttribute('data-state') : null; };
   const sizeOf = (el) => el.getAttribute('data-size') || ((typeof el.className === 'string' && el.className.match(/(?:^|[-_\s])(xs|sm|small|md|medium|lg|large|xl)(?:$|[-_\s])/i)) || [])[1] || 'default';
 
+  // a price that breaks: its first match in the element's own text, or a short element that is a price as a whole
+  const PRICE = /(?:[$€£¥₫₩₹]|\b(?:USD|EUR|GBP|CHF|VND|SEK|NOK|DKK|PLN)\b)\s?\d[\d\s.,']*|\d[\d\s.,']*(?:[$€£¥₫₩₹]|\b(?:USD|EUR|GBP|CHF|VND|SEK|NOK|DKK|PLN|kr)\b)/;
+  const brokenPrice = (el, size) => {
+    const twoLines = (range) => { const tops = [...range.getClientRects()].filter((r) => r.width > 0).map((r) => r.top + r.height / 2); return tops.length > 1 && Math.max(...tops) - Math.min(...tops) > size / 2; };
+    const whole = el.textContent.trim(), m = whole.length <= 24 && whole.match(PRICE);
+    if (m && m[0].trim() === whole) { const range = document.createRange(); range.selectNodeContents(el); return twoLines(range) ? whole : null; }
+    for (const n of el.childNodes) {
+      const found = n.nodeType === 3 && n.textContent.match(PRICE);
+      if (!found) continue;
+      const range = document.createRange(), price = found[0].trimEnd();
+      range.setStart(n, found.index); range.setEnd(n, found.index + price.length);
+      if (twoLines(range)) return price;
+    }
+    return null;
+  };
+
   // ---- what the later steps in the page need: the element of each node, and the part of the view it can show in ----
   // the view cut by every box around it that clips; null when it can't be seen there at all
   const sightOf = (el) => {
@@ -207,6 +223,12 @@ export function collectInPage(opts = {}) {
     const doc = document.scrollingElement || document.documentElement;
     if (!was.has(doc)) was.set(doc, [doc.scrollLeft, doc.scrollTop]);
     el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    // a script can scroll a box with hidden overflow, a person can't: those stay where they were
+    for (let e = el.parentElement; e; e = e.parentElement) {
+      const cs = getComputedStyle(e), [left, top] = was.get(e);
+      if (cs.overflowX === 'hidden' && e.scrollLeft !== left) e.scrollTo({ left, behavior: 'instant' });
+      if (cs.overflowY === 'hidden' && e.scrollTop !== top) e.scrollTo({ top, behavior: 'instant' });
+    }
   };
   const putBack = () => { for (const [e, [left, top]] of was) if (e.scrollLeft !== left || e.scrollTop !== top) e.scrollTo({ left, top, behavior: 'instant' }); was.clear(); };
 
@@ -258,7 +280,8 @@ export function collectInPage(opts = {}) {
       borderColor: plain(cs.borderTopColor), bg: plain(cs.backgroundColor), behind: behind.color, color: plain(cs.color), ground: on.ground, behindGround: behind.ground,
       font: { size: fs, weight: +cs.fontWeight || 400, lineHeight: cs.lineHeight === 'normal' ? round(fs * 1.2) : px(cs.lineHeight) },
       radius: px(cs.borderTopLeftRadius), position: cs.position, z: cs.zIndex === 'auto' ? 0 : +cs.zIndex,
-      overflow: { by: scrollX > 1 && el.clientWidth ? scrollX : 0, clipped: /hidden|clip/.test(cs.overflowX), ellipsis: cs.textOverflow === 'ellipsis', scrolls: /auto|scroll/.test(cs.overflowX) },
+      overflow: { by: scrollX > 1 && el.clientWidth ? scrollX : 0, clipped: /hidden|clip/.test(cs.overflowX), ellipsis: cs.textOverflow === 'ellipsis', scrolls: /auto|scroll/.test(cs.overflowX),
+        below: el.clientHeight ? Math.max(0, el.scrollHeight - el.clientHeight) : 0, clippedY: /hidden|clip/.test(cs.overflowY), scrollsY: /auto|scroll/.test(cs.overflowY), clamp: !!cs.webkitLineClamp && cs.webkitLineClamp !== 'none' },
       interactive, disabled: !!(el.disabled || el.getAttribute('aria-disabled') === 'true'), hit: { w: round(hw), h: round(hh) },
       icon: hasIcon, iconOnly, iconSide, drawsBox, floating,
       inlineText: el.tagName === 'A' && !!el.parentElement && /^(P|LI|TD|DD|BLOCKQUOTE|SPAN)$/.test(el.parentElement.tagName) && (el.parentElement.textContent || '').trim().length > (el.textContent || '').trim().length + 20,
@@ -267,6 +290,8 @@ export function collectInPage(opts = {}) {
       selected: el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true',
       cascade: interactive || drawsBox || floating || roleHit ? cascadeOf(el) : {},
     };
+    if (opts.main) try { if (el.matches(opts.main)) n.main = true; } catch { /* bad selector in the spec */ }
+    if (opts.textScale && text) { const price = brokenPrice(el, fs); if (price) n.brokenPrice = price; }
     const u = unitOf(el);
     n.unit = u.unit; n.unitRoot = u.root; n.stateLabel = stateOf(el);
     n.role = roleOf(el, cs, { interactive, iconOnly, drawsBox, text });
@@ -337,4 +362,25 @@ export function hitsInPage(ids) {
     }
   } finally { putBack(); }
   return out;
+}
+
+// Runs in the page. Makes every text `times` as large, as a browser's "zoom text only" does: letters and lines grow, boxes
+// don't. The sizes are read first and written after, so nothing grows twice. The page is not used for anything else after it.
+export function enlargeTextInPage(times) {
+  const still = new CSSStyleSheet();
+  still.replaceSync('*, *::before, *::after { transition: none !important }');
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, still];
+  const all = [document.body], walk = (from) => { for (const e of from.querySelectorAll('*')) { all.push(e); if (e.shadowRoot) walk(e.shadowRoot); } };
+  walk(document.body);
+  const jobs = [];
+  for (const e of all) {
+    if (e.closest('svg') || !(/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))) continue;
+    const cs = getComputedStyle(e);
+    jobs.push([e, parseFloat(cs.fontSize), parseFloat(cs.lineHeight)]);
+  }
+  for (const [e, size, line] of jobs) {
+    e.style.setProperty('font-size', `${size * times}px`, 'important');
+    if (line) e.style.setProperty('line-height', `${line * times}px`, 'important');
+  }
+  return jobs.length;
 }

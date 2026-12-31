@@ -16,8 +16,9 @@ const { runProbe } = await import('../../extras/scripts/probe/run.mjs');
 const { launch } = await import('../../extras/scripts/browser.mjs');
 
 const LIGHT = { name: 'light', colorScheme: 'light' }, DARK = { name: 'dark', colorScheme: 'dark' };
+const PHONE = { name: 'phone', width: 390, height: 844 };
 // code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture · errors: how many are listed · only: the one
-// state every finding must come from
+// state or run every finding must come from
 const CASES = [
   { name: 'normal', themes: [LIGHT, DARK], code: 0 },
   { name: 'blank', code: 3, broken: 'flat' },
@@ -36,6 +37,9 @@ const CASES = [
   { name: 'covered at a corner by a badge', page: 'badge', code: 0, has: { 'cal covered': 1 } },
   { name: 'covered by a toast, free after undo', page: 'toast', code: 1, has: { 'hard covered': 1 }, only: 'toast open',
     states: [{ name: 'default' }, { name: 'toast open', actions: [{ click: '.send' }] }, { name: 'after undo', actions: [{ click: '.send' }, { click: '.toast button' }] }] },
+  { name: 'large text in a fixed button', page: 'large-fixed', devices: [PHONE], code: 0, has: { 'cal fit': 1 }, only: '320 px, text at 200% · light · default' },
+  { name: 'large text in a button that grows', page: 'large-grows', devices: [PHONE], code: 0 },
+  { name: 'large text, a price and a lost action', page: 'large-price', devices: [PHONE], code: 0, has: { 'cal fit': 2 }, only: '320 px, text at 200% · light · default' },
 ];
 
 const argv = process.argv.slice(2);

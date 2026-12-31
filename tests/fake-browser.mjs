@@ -55,6 +55,6 @@ export function fakeBrowser(answers = {}, during = () => {}) {
     pages.push(page);
     return page;
   };
-  const browser = { newContext: async () => ({ ...newPage().context() }), newPage: async () => newPage(), close: async () => {} };
+  const browser = { newContext: async (o) => (calls.push(['context', o]), { ...newPage().context() }), newPage: async () => newPage(), close: async () => {} };
   return { calls, pages, start: async () => ({ browser, name: 'a stand-in', reason: '' }) };
 }

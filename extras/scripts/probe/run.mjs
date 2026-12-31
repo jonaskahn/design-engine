@@ -24,7 +24,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { launch, notFilledIn } from '../browser.mjs';
-import { collectInPage, hitsInPage } from './collect.mjs';
+import { collectInPage, enlargeTextInPage, hitsInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
 import { decodePng } from './png.mjs';
 import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
@@ -33,6 +33,7 @@ import { measureGround } from './ground.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
 import * as fit from './invariants/fit.mjs';
+import { lostAction } from './invariants/fit.mjs';
 import * as target from './invariants/target.mjs';
 import * as contrast from './invariants/contrast.mjs';
 import * as consistency from './invariants/consistency.mjs';
@@ -55,6 +56,16 @@ const defaults = (spec) => ({
   states: spec.states && spec.states.length ? spec.states : [{ name: 'default' }],
 });
 
+// one more run: 320 px wide with text at 200%, for a page that is made for small screens too. { device } or { skip: why }
+export function largeTextRun(spec, devices) {
+  if (spec.largeText !== undefined && spec.largeText !== true) return { skip: spec.largeText || 'the spec turns it off' };
+  const web = devices.filter((x) => (x.platform || spec.platform || 'web') === 'web' && !x.frame);
+  if (!web.length) return { skip: "a native preview keeps its size: use the system's largest text on a device" };
+  const small = web.find((x) => x.width <= 600);
+  if (!small) return { skip: 'no device in the spec is 600 px wide or less, so the page counts as made for desktop only' };
+  return { device: { name: '320 px, text at 200%', width: 320, height: 568, touch: small.touch, url: small.url, textScale: 2 } };
+}
+
 // run every check on one record
 export function checkRecord(rec, spec = {}, { density } = {}) {
   const t = scannerTables();
@@ -62,7 +73,8 @@ export function checkRecord(rec, spec = {}, { density } = {}) {
   const metrics = platformMetrics(rec.platform || 'web');
   const ctx = { level, comfort: t.COMFORT[level], target: t.TARGET, consist: t.CONSIST, metrics, platformName: rec.platform || 'web', unit: (metrics && metrics.unit) || 'px', exceptions: spec.exceptions || [], bottomLine: spec.bottomLine || [] };
   const where = [rec.device, rec.theme, rec.state].filter(Boolean).join(' · ');
-  return CHECKS.flatMap((c) => c.check(rec, ctx)).map((f) => ({ ...f, where }));
+  // padding, targets and colors are judged at the normal size
+  return (rec.textScale > 1 ? [fit] : CHECKS).flatMap((c) => c.check(rec, ctx)).map((f) => ({ ...f, where }));
 }
 
 // a run whose picture nobody may judge: { where, kind, text }, or null
@@ -117,6 +129,7 @@ function markdown(s) {
     out.push(`These checks did not run: ${CHECKS.map((c) => c.id).join(', ')}, for ${s.planned}.`, '');
   } else out.push(`Checked on screen: ${s.runs} run(s) · ${s.planned}${s.browser ? ` · in ${s.browser}` : ''}.`, '');
   if (s.notCovered && s.notCovered.length) out.push(`States not in the spec: ${s.notCovered.join(', ')}. Add how to reach each one, or the reason the screen has none.`, '');
+  if (s.largeText && s.checkedOnScreen) out.push(`Large text on a small screen: not run, ${s.largeText}.`, '');
   // no counts when nothing ran: "Hard 0" would read as a result
   if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}${s.counts.cal ? ` · ◐ ${s.counts.cal}` : ''}${s.notMeasured.length ? ` · Not measured ${s.notMeasured.length}` : ''}`, '');
   const line = (f, name) => `- ${name}${f.check} · ${f.el || 'the page'}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`;
@@ -247,9 +260,12 @@ const toUrl = (u, base) => (/^[a-z]+:\/\//i.test(u) ? u : pathToFileURL(isAbsolu
 export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd(), units = null, quiet = false, start = launch } = {}) {
   const d = defaults(spec);
   const outDir = resolve(out || join(process.cwd(), '.design-engine', 'probes', d.name));
-  const planned = `${d.devices.length} device(s) × ${d.themes.length} theme(s) × ${d.states.length} state(s)`;
+  const large = largeTextRun(spec, d.devices);
+  const jobs = d.devices.flatMap((dev) => d.themes.flatMap((theme) => d.states.map((state) => ({ dev, theme, state }))));
+  if (large.device) jobs.push({ dev: large.device, theme: d.themes[0], state: d.states.find((s) => !(s.actions || []).length) || { name: 'default' } });
+  const planned = `${d.devices.length} device(s) × ${d.themes.length} theme(s) × ${d.states.length} state(s)${large.device ? ' + 320 px with text at 200%' : ''}`;
   const notCovered = STATES.filter((s) => !d.states.some((x) => x.name === s) && !(spec.noStates || {})[s]);
-  const meta = { name: d.name, url: spec.url, planned, notCovered, density: density || spec.density || 'regular', when: new Date().toISOString() };
+  const meta = { name: d.name, url: spec.url, planned, notCovered, ...(large.skip ? { largeText: large.skip } : {}), density: density || spec.density || 'regular', when: new Date().toISOString() };
   const { browser, name: browserName, reason } = await start();
   if (browser) meta.browser = browserName;
   if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json, quiet);
@@ -258,7 +274,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   const only = Array.isArray(units) ? units : [];
   let runs = 0, template = '';
   try {
-    for (const dev of d.devices) for (const theme of d.themes) for (const state of d.states) {
+    for (const { dev, theme, state } of jobs) {
       const context = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, deviceScaleFactor: dev.scale || 1, colorScheme: theme.colorScheme || 'light', hasTouch: !!dev.touch });
       const page = await context.newPage();
       const heard = listen(page), where = [dev.name, theme.name, state.name].join(' · ');
@@ -276,14 +292,22 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         if (!(state.actions || []).length) await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
         const holes = await notFilledIn(page);
         if (holes) { template = holes; continue; }
-        const collect = { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {} };
+        const collect = { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {}, main: spec.mainAction || null };
         const wants = spec.themes && spec.themes.length ? wantedTone(theme) : null;
-        let rec, bad;
+        let rec, bad, before = null;
+        if (dev.textScale) {
+          before = await page.evaluate(collectInPage, collect);
+          await tryClicks(page, before);
+          await page.evaluate(enlargeTextInPage, dev.textScale);
+          await page.waitForTimeout(300);
+          collect.textScale = dev.textScale;
+        }
         for (let tries = 0; tries < 4; tries++) {
           rec = await page.evaluate(collectInPage, collect);
           await tryClicks(page, rec);
           Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
           if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
+          if (before) Object.assign(rec, { textScale: dev.textScale, lostAction: lostAction(before, rec) });
           rec.shown = { ...await lookAt(page, collect.scope), asked, ...(address ? { address } : {}), wants };
           bad = brokenRun(rec, spec, state);
           // an app may still be drawing its first picture, or fading to its theme
@@ -296,13 +320,14 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         if (stop) { findings.push({ tier: 'hard', check: 'script', el: null, role: null, msg: `the page stays empty: ${stop.msg} · nothing else was checked in this run`, where }); runs++; continue; }
         if (bad) { broken.push(bad); continue; }
         // what may be gone in a moment (a toast) comes first
-        if (units) { records.push(rec); await cropUnits(page, rec, outDir, only, crops); }
+        const cut = units && !dev.textScale;
+        if (cut) { records.push(rec); await cropUnits(page, rec, outDir, only, crops); }
         files = await page.evaluate(brokenFilesInPage);
-        await measureGround(page, rec);
+        if (!dev.textScale) await measureGround(page, rec);
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
         runs++;
-        if (units) {
+        if (cut) {
           if (state.name === 'default') {
             const ctx = { collect,
               meta: { device: dev.name, theme: theme.name, safeArea: dev.safeArea || null, ...(rec.pointer === 'coarse' ? { pointer: 'coarse' } : {}) } };

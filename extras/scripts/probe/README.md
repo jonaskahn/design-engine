@@ -77,7 +77,7 @@ so says it in the spec or in one state: `expect: ['password']`. A page inside a 
 |---|---|---|
 | `inset` | web: Hard under the floor; native: Hard at the edge, Soft under the platform table | web: every side of a drawn box ≥ the COMFORT floor for its kind. Native: the platform's own metrics (`rules/comfort.md` → Levels), so Hard only when a side has zero padding and its content sits on the edge (under `CONSIST.px`). Text-bearing boxes: the **guaranteed** inset (padding + border), because a centred `flex: 1` label hides zero padding. Icon-only controls: the **visual** inset (box edge to glyph edge) against COMFORT's `icon` row |
 | `inset-balance` | Soft | left and right within `CONSIST` (`px` or `share`, the larger) of each other; the icon side may be smaller only by the platform table's difference (Android button: 24 sides, 16 icon side) |
-| `fit` | Hard | no clipped text without an ellipsis, no child sticking out of its control or box, no sideways page scroll |
+| `fit` | Hard | no clipped text without an ellipsis, no child sticking out of its control or box, no sideways page scroll. At 320 px with text at 200%: ◐ (below) |
 | `target` | Floor | hit area ≥ the platform's `TARGET` row; web under a coarse pointer (a device with `touch: true`, or a record with `pointer: "coarse"`): `TARGET.coarse`. WCAG 2.5.8 exceptions hold: a link in running text; on the web under a fine pointer, a small target with enough space around it |
 | `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt. On a picture, a gradient or a loose layer: ◐, read from the pixels, or **not measured** (below). A color it can't read: not measured |
 | `layer-contrast` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
@@ -85,6 +85,12 @@ so says it in the spec or in one state: `expect: ['password']`. A page inside a 
 | `floating` | Hard; bottom line Soft | FAB, toast, bottom bars and sheets never overlap each other or the system bars; the spec's `bottomLine` groups share one bottom edge |
 | `covered` | Hard / ◐ | each control is scrolled into view, then the browser says what a click meets at its middle and near its four corners. Something else at the middle: Hard. Only at corners: ◐. Runs in every state, so also with the toast open and after an undo. A dialog, sheet, menu or popover the person opened may cover the page: one the probe can't recognize gets its role in the spec's `roles` (`sheet`, `menu`, `dialog`). A bar along the top or bottom edge never counts as opened, a cookie notice for example. Not tried, and not reported as fine: disabled controls, `pointer-events: none`, anything outside what can be scrolled into view |
 | `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor (native: at the edge) is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-important`), Soft: fix the base layer |
+
+**Large text on a small screen.** One run more than the spec asks for: 320 px wide, every text twice as large, boxes left as they
+are, first theme, first picture. It reports cut or spilling text, a price over two lines, sideways scroll, and a main action that is
+gone, out of sight or covered (`spec.mainAction`, else the first control with `primary` or `cta` in its class). All ◐: WCAG asks for
+200% and for 320 px, each alone (`platforms/duties/web.md`). Only `fit` runs there. Left out, and the summary says so: a spec with
+no device up to 600 px, which counts as made for desktop only; a native preview; `largeText: '<reason>'` in the spec.
 
 **Text on a picture.** The probe hides all text, takes a picture of what is behind each line, and shows the text again. It
 judges the weak end: the 5% of those pixels closest to the text color. Under 4.5:1 (3:1 large) it reports ◐ with the number and
@@ -154,7 +160,9 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 | `hits`, `unseen` | what answers a click instead of the control: `[{ at, sel, node, around, beside, layer, modal, box, layerBox }]`, empty when nothing does; or why no click was tried. `hitsFailed` on the record: none could be |
 | `font` | `{ size, weight, lineHeight }` in px |
 | `radius`, `position`, `z` | top-left radius in px; computed position; z-index |
-| `overflow` | `{ by, clipped, ellipsis, scrolls }`: how far its text runs past its box, and how the box handles it |
+| `overflow` | `{ by, clipped, ellipsis, scrolls }`: how far its text runs past its box sideways, and how the box handles it; `{ below, clippedY, scrollsY, clamp }`: the same downward |
+| `textScale`, `lostAction` (record) | 2 on the large-text run; the main action the large text took away, `{ sel, why }` |
+| `main`, `brokenPrice` | matches `spec.mainAction`; on the large-text run, a price that breaks over two lines |
 | `interactive`, `disabled`, `selected`, `hit` | a control; disabled or `aria-disabled`; selected, pressed or checked; hit area `{w,h}` including a positioned `::before` / `::after` |
 | `icon`, `iconOnly`, `iconSide` | holds an icon; only an icon; `start` or `end` of the label |
 | `drawsBox`, `floating`, `stacked`, `inlineText` | paints a fill, border or shadow; fixed or sticky; overlaps an earlier sibling box; a link inside running text |
