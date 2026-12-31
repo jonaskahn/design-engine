@@ -17,9 +17,9 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 - Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None of them moves.
 - Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
 - A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
-- The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/request.md` → Options).
+- The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/questions.md` → Options).
 - **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence, by its ID (`modes/review.md` → 6. Next round).
-- Inherit the icon level and component slots. Only placements outside the level go into the scope question. Other levels a part sets: `intake/request.md` → Levels.
+- Inherit the icon level and component slots. Only placements outside the level go into the scope question. Other levels a part sets: `intake/questions.md` → Levels.
 
 Scoped tunes:
 
@@ -66,7 +66,7 @@ A screen the product doesn't have yet. A `planned` screen already in code is not
 
 1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why (web: the surface's heading of `products/web/layouts.md`). Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
-3. **Content.** Its job (`products/index.md` → Job) says what stays in view and what leads. Unclear: 2–4 options first (`intake/request.md` → Options).
+3. **Content.** Its job (`products/index.md` → Job) says what stays in view and what leads. Unclear: 2–4 options first (`intake/questions.md` → Options).
 4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.
 
 The screen file records `template:` and its Entry line.
@@ -75,7 +75,7 @@ The screen file records `template:` and its Entry line.
 
 A resumed run ("next screen", "continue") routes here from `intake/request.md → Continue`.
 
-- No screen named: offer the `planned` screens of the Screens index as options in one question (`intake/request.md` → Options). **Recommended:** the one the others depend on, or the next in the primary flow. Unattended: deliver the question, stop.
+- No screen named: offer the `planned` screens of the Screens index as options in one question (`intake/questions.md` → Options). **Recommended:** the one the others depend on, or the next in the primary flow. Unattended: deliver the question, stop.
 - The picked screen runs as New screen, above.
 - On a confirmed library: reuse its tokens, icon level and component slots. Ask only for out-of-level icon exceptions, in the scope question. No direction pick, no pilot.
 

@@ -85,7 +85,7 @@ Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest hon
 | balanced | + recognition at speed (2) and scanning aid (4) | apps, dashboards, desktop tools, mobile utilities |
 | rich | + icon-only where space requires (5) and leading menu glyphs | sovereign editors, pro tools |
 
-A starting point: the context decides, picked or asked as `intake/request.md` → Levels says. One level for the project, stored as `settings.icons`; a screen that works differently (an editor inside a marketing site) may take its own, with its reason in the plan. A locked placement survives level changes unless explicitly reopened.
+A starting point: the context decides, picked or asked as `intake/questions.md` → Levels says. One level for the project, stored as `settings.icons`; a screen that works differently (an editor inside a marketing site) may take its own, with its reason in the plan. A locked placement survives level changes unless explicitly reopened.
 
 ## Plan
 

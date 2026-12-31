@@ -79,7 +79,7 @@ Forget why you built it and review the screen here, in this chat.
 
 ### Review level
 
-How many of the four passes run, said in one line with its reason (`intake/request.md` → Levels); unclear is complete.
+How many of the four passes run, said in one line with its reason (`intake/questions.md` → Levels); unclear is complete.
 
 | level | starts for | passes |
 |---|---|---|

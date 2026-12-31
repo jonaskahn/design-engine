@@ -67,7 +67,7 @@ Who judges at each level: `extras/checks/review/page.md` → When. What it chang
 | medium | every pass cites evidence; P2 and P3 cap rises to 8 per page reviewer |
 | heavy | medium, the risk rules on every screen, and web research before judging (`extras/intake/research.md` → Heavy research) |
 
-**Pick.** The rule is `intake/request.md` → Levels, in every mode, with subagents or in the main chat. For this run only.
+**Pick.** The rule is `intake/questions.md` → Levels, in every mode, with subagents or in the main chat. For this run only.
 
 1. **Named by the user:** wins, either way.
 2. **Else the context.** `review`: Suggest one, below. Other modes start here: a small fix, a restyle or a copy change with the flow unchanged is light; a form, a flow, navigation, a new screen or a risk screen is medium. A new page people only read may be light. The brief's Job alone does not make a screen risky here.

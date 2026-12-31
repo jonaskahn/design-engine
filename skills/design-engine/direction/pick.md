@@ -38,7 +38,7 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 - **Icon placement:** each set previews at the Recommended or locked level, marked "icon preview"; the pilot confirms the level.
 - **Market:** script, direction, color meanings and formats.
 
-**Levels** (range, density, icons, motion): confident ones are stated here with their reason; unsure ones share one line of this turn (`intake/request.md` → Levels). A density bundles vary on stays one the context supports (`rules/comfort.md` → Levels).
+**Levels** (range, density, icons, motion): confident ones are stated here with their reason; unsure ones share one line of this turn (`intake/questions.md` → Levels). A density bundles vary on stays one the context supports (`rules/comfort.md` → Levels).
 
 ## Lead
 
@@ -59,7 +59,7 @@ Plan-check each bundle lightly before offering it (`direction/plan-check.md` →
 
 One response:
 
-1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, lead and moment, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/request.md` → Options). Text cards are the default; one line offers more: "Want to see them as pages? Say so and I'll draw one per option."
+1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, lead and moment, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/questions.md` → Options). Text cards are the default; one line offers more: "Want to see them as pages? Say so and I'll draw one per option."
 2. **Sample pages,** only when the user asks to see them, or asked for a mockup or preview at the start: one small self-contained HTML page per bundle, with this app's content: key color roles on a nav bar, actions, a list row, a focused field and status labels; headline and paragraph in its type; shape scale on a card and a control; real rows at its density; a light/dark toggle; its glyphs in icon-preview placements. Controls meet the floor: never judge a look that couldn't ship. Scan them first (`checks/quick-check.md` → 1. Scan); fix any Hard tell. Show them in the place `intake/host.md` names. In a project: `previews/direction-<n>.html` in the design folder (`settings.library`, else `docs/designs/`), deleted after the pick unless kept.
 3. **One question:** pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only when two bundles are real alternatives.
 4. **Same turn:** theme strategy when open, remaining intent (imagery and existing assets, device priority, gated topics when signaled), each with a **Recommended** answer. A question for one bundle only is a conditional line. Never ask about craft.

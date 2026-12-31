@@ -20,7 +20,7 @@ A locked design's motion (durations and easings in code) outranks this file. Num
 
 ## Read the screen
 
-State each screen's **motion profile** with its level. The level is a starting point: `intake/request.md` → Levels says when to pick another and when to ask.
+State each screen's **motion profile** with its level. The level is a starting point: `intake/questions.md` → Levels says when to pick another and when to ask.
 
 - **Task mode:** operating (tables, tools, forms, settings) · reading (articles, docs, chat history) · browsing (feeds, galleries, catalogs) · immersive (media, games, canvas) · moment (onboarding, first run, success, empty state).
 - **Repetition:** a few times, or hundreds a day. Each repeat costs the duration again, so repetition shrinks motion.

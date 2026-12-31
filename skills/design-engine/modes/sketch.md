@@ -24,7 +24,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
    A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
 5. **Direction pick** (`direction/pick.md`), one question turn. Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
 6. **Lock** the pick (`direction/pick.md` → Lock): palette (`direction/palette.md` → Lock), type, shape and density as `[user]`.
-7. **Leftovers.** Intent still open after step 5: options (`intake/request.md` → Options). Usually nothing: it rides the pick turn as a conditional line.
+7. **Leftovers.** Intent still open after step 5: options (`intake/questions.md` → Options). Usually nothing: it rides the pick turn as a conditional line.
 8. **Motion** (`elements/motion.md`): a profile per screen, transitions by relationship, native first. Deliver a Motion Map. Never ask the user to design motion.
 9. **Full brief and plan check.** Complete the brief (`direction/brief.md`, full stage). Run `direction/plan-check.md` → Plan check, UX part included (`rules/usability.md`), with the app type's `checks/app-tells.md`. Check the plan against the brief's Use line, the surface's Watch for and the target's duties (`platforms/duties/all.md`). Confirmed library: reuse its ledger.
 10. **Pilot**, below. Build it, run `checks/quick-check.md`, show it, ask one confirmation question. Adjust and re-show until confirmed.

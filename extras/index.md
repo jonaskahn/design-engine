@@ -37,7 +37,7 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 | core step | with extras |
 |---|---|
 | `rules/base.md` → Missing facts | budget, saved facts, stale files, heavy research: `extras/intake/research.md` |
-| `intake/request.md` → Options | option lists for an open slot: `extras/direction/option-lists.md` |
+| `intake/questions.md` → Options | option lists for an open slot: `extras/direction/option-lists.md` |
 | `intake/look.md`, option 2 | known references: `extras/references/index.md` |
 | `modes/sketch.md`, step 4 | "research first" in the request runs before anything else (`extras/intake/research.md` → Heavy research); trend check: `extras/direction/trends.md` |
 | `modes/sketch.md`, steps 5–6 | bundles may carry a reference: `extras/references/index.md` → Choose; locked by `extras/references/lock-in.md` → Lock-in |

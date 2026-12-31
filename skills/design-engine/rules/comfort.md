@@ -12,7 +12,7 @@ One scale for the whole skill: **compact**, **regular**, **comfortable**.
 | regular | most products; where web starts |
 | comfortable | occasional, first-time, touch-first, reading-heavy, accessibility-first |
 
-- **The context picks it** (`intake/request.md` → Levels): the Posture and Use lines (`UX-S11`), the data on screen, the device, the audience, the market.
+- **The context picks it** (`intake/questions.md` → Levels): the Posture and Use lines (`UX-S11`), the data on screen, the device, the audience, the market.
 
   | posture | usually fits |
   |---|---|

@@ -2,7 +2,7 @@
 
 ## Range
 
-From the context, never silent; picked or asked as `intake/request.md` → Levels says. State it at Ground and again in the pick, with the reason: `Range: Bold — [suggested] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
+From the context, never silent; picked or asked as `intake/questions.md` → Levels says. State it at Ground and again in the pick, with the reason: `Range: Bold — [suggested] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
 
 | | Safe | Distinct | Bold |
 |---|---|---|---|

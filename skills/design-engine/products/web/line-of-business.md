@@ -92,6 +92,6 @@ A filter with no match · more rows than can be shown · a cell that failed to s
 
 ## Not for
 
-A small admin page with one list and one form: `products/web/application.md` alone. Don't add history, import or approvals nobody asked for: offer them as an option (`intake/request.md` → Options).
+A small admin page with one list and one form: `products/web/application.md` alone. Don't add history, import or approvals nobody asked for: offer them as an option (`intake/questions.md` → Options).
 
 Preview and test with 200 rows or more and real-looking long values, marked as sample data. Five tidy rows prove nothing.

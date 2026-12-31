@@ -1,6 +1,6 @@
 # Mode: reshape
 
-A new look. One bounded change is `tune`. Depth unclear: `intake/request.md` → Redesign.
+A new look. One bounded change is `tune`. Depth unclear: `intake/questions.md` → Redesign.
 
 ## Load
 

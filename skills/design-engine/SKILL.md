@@ -34,7 +34,7 @@ No request: ask in one line what to design, change or review, naming the modes, 
 - `reshape` (`modes/reshape.md`): a new look for the whole product; `reshape · screen`: for one screen only.
 - `review` (`modes/review.md`): critique, audit, "what is still open"; no build.
 
-"Redesign" with no depth: `intake/request.md → Redesign`. Unsure `sketch` or `tune` before detection: both mode files in stage 1.
+"Redesign" with no depth: `intake/questions.md → Redesign`. Unsure `sketch` or `tune` before detection: both mode files in stage 1.
 
 ## App type and targets
 
@@ -73,8 +73,8 @@ The inventory's first line. `load N files`: stage 1, without SKILL.md and projec
 
 ```text
 Route: part · web · load 3 files
-Route: tune · color · web · application · confirmed library · output: result · load 13 files
-Route: sketch · web · content · new design · output: unclear · load 11 files
+Route: tune · color · web · application · confirmed library · output: result · load 14 files
+Route: sketch · web · content · new design · output: unclear · load 12 files
 ```
 
 ## Load batches
@@ -93,6 +93,7 @@ Route: sketch · web · content · new design · output: unclear · load 11 file
 | case | files |
 |---|---|
 | DESIGN.md, a library folder or design in code found | `intake/project.md` |
+| a choice still open: options, a level, the depth of a redesign | `intake/questions.md` |
 | native target with an open look, or reshape reopens it; never in `review` | `intake/look.md` |
 | look question answered with a reference | `modes/mirror.md` |
 | web, default look applies (`intake/look.md` → Look question) | `platforms/web/look.md` |
