@@ -474,7 +474,7 @@
   "never only"
  ],
  "checks/quick-check.md → Look check": [
-  "every five",
+  "every 1280 720 five",
   "one ux-s1 ux-s2",
   "yes nothing",
   "",
@@ -503,7 +503,7 @@
   "p1",
   "p2 one soft p0 without without soft",
   "p3",
-  "every all never four",
+  "every all",
   "p1 p0 only floor hard",
   "p0 p2",
   "three hard every p3 p2 only never floor hard",
@@ -523,7 +523,8 @@
  "checks/quick-check.md → Report": [
   "nobody one",
   "floor 0 hard 0 soft 1 0 1280 360 4 4 passes 2 2 p0 0 p1 0",
-  "2 5 yes 5 4",
+  "2 5 1 yes 5 4",
+  "2 5 1 yes 5 4 nothing",
   "not one nobody no not never passes not pass"
  ],
  "platforms/duties/all.md → Rule": [

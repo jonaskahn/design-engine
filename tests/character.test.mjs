@@ -80,7 +80,7 @@ test('the look check has five answers, for laptop and phone, and none can be ski
   assert.match(look, /P1 at the pilot/);
   assert.match(look, /"look check not run"/);
   assert.match(read('extras/checks/review/prompts/page-anti-slop.md'), /closed until step 1 is written: DESIGN\.md with its ledger \{design_md\}, the brief/);
-  assert.match(text('checks/quick-check.md', 'Report'), /^Look check: leads /m);
+  assert.match(text('checks/quick-check.md', 'Report'), /^Look check, laptop: leads .*filled buttons \d.*\nLook check, phone: leads .*filled buttons \d/m);
 });
 
 test('every plain word is a scope of tune, known to the router, with a file that loads', () => {

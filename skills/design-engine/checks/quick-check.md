@@ -30,7 +30,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`) and honors 
 
 ### No Node
 
-Search the changed files for the scanner's patterns (Hard tells, catalog, `rules/usability.md` → Rules): single-side borders, inset single-side shadows, emoji, invented proof, gradient text, purple gradients, reflex fonts, `backdrop-filter`, large blurs, buzzwords, placeholder-only inputs, pre-checked consent, countdowns from `Date.now()`, confirmshaming, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, two icon libraries imported, physical left/right with RTL in scope, media queries outside `settings.breakpoints`.
+Search the changed files for the scanner's patterns (Hard tells, catalog, `rules/usability.md` → Rules), and for `backdrop-filter`, large blurs, placeholder-only inputs, countdowns from `Date.now()`, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, physical left/right with RTL in scope, media queries outside `settings.breakpoints`.
 
 ### Native code
 
@@ -57,15 +57,15 @@ Capture. Web: first viewport at every device-set width (`platforms/web/responsiv
 
 ### Look check
 
-For the first view of every new screen or changed look, laptop and phone. You know what you meant, so answer from the picture alone, the blurred copy at the size of a stamp first, the brief still closed. Five short answers, written down:
+For the first view of every new screen or changed look, laptop and phone, a line for each (laptop: 1280 × 720). You know what you meant, so answer from the picture alone, the blurred copy at the size of a stamp first, the brief still closed. Five short answers, written down:
 
-1. **Leads:** what is seen first, second, third? One action dominates (`UX-S1`, `UX-S2`).
+1. **Leads:** what is seen first, second, third? How many filled buttons? One action dominates (`UX-S1`, `UX-S2`).
 2. **A yes changes:** which value, from what to what? Nothing to decide: what the person does next.
 3. **Colors:** each strong color, and what it means.
 4. **Empty:** the biggest empty piece; inside a panel, how much of it.
-5. **Remembered:** what is still there tomorrow? "Clean", "modern", "a gradient", "cards" count as nothing.
+5. **Remembered:** what is still there tomorrow? "Clean", "modern", "a gradient", "cards" count as nothing. Would most designs for this subject show the same picture?
 
-Then open the brief and compare: 1 and 2 with Lead, 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature, whole in the first view at both sizes. The full page matches the brief's silhouette, not the stock sequence; the skeleton may look conventional. No brief: compare with what the screen is for.
+Then open the brief and compare: 1 and 2 with Lead (a page: `rules/website-tells.md` → First view of a page), 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature, whole in the first view at both sizes, and with First ideas: a familiar picture is named so in the reply. The full page matches the brief's silhouette, not the stock sequence; the skeleton may look conventional. No brief: compare with what the screen is for.
 
 - **An answer that doesn't match** is P1 at the pilot, so it is repaired inside the two loops, and shown as open after them. On later screens, and in `tune` and `review`, P2; a locked look is never a finding.
 - Nothing remembered and no tell found: the brief failed, not the build. Revisit its hard part and signature.
@@ -148,7 +148,6 @@ Under an own look, ask these for each unusual choice, in order.
 
 - Passes the first three: never a fault. List it under what works and should stay. A soft tell among them counts as a recorded exception for this review.
 - Only one screen to look at: question 1 has no answer. At most P2, and say why.
-- No answer lifts a Floor or a Hard rule (`rules/base.md` → Tiers).
 - Never look taste up on the web.
 
 ## Severity
@@ -160,7 +159,7 @@ Under an own look, ask these for each unusual choice, in order.
 | P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified* | Soft |
 | P3 | polish | — |
 
-- **Contract findings,** on every app type, rank by `platforms/duties/all.md` → Judging. A custom look is never a finding by itself (Four questions, above).
+- **Contract findings,** on every app type, rank by `platforms/duties/all.md` → Judging.
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: `file:line`, a capture region, or a measured value. Any missing: P2, *unevidenced*.
 - **How often it hurts.** Within a level, rank by three things: how often the user meets the problem, how hard it is to get past, whether it returns at every visit. A P3 repeated in a daily task counts as P2. Meeting a problem only once never lowers a Floor, a Hard rule or a blocked task.
@@ -190,7 +189,8 @@ Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · looked at: 1280
 ```
 
 ```text
-Look check: leads "2 of 5 left on site" · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · remembered "the person taken out of the row" · phone: the same, whole
+Look check, laptop: leads "2 of 5 left on site" · filled buttons 1 · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · remembered "the person taken out of the row"
+Look check, phone: leads "2 of 5 left" · filled buttons 1 · a yes changes "5 → 4" · colors the same · empty nothing · remembered "the short row"
 ```
 
 **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.
