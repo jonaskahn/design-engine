@@ -157,7 +157,7 @@ Whole folders: `references/`, `scripts/probe/`, `scripts/measure.mjs`, `scripts/
 | `platforms/qt.preview.md` | `extras/platforms/qt/frame.md` |
 | `platforms/qt.md` | `extras/platforms/qt/look.md` |
 | `platforms/qt-styles.md` | `extras/platforms/qt/styles.md` |
-| `platforms/qt.tokens.json` | `extras/platforms/qt/tokens.json` |
+| `platforms/qt.tokens.json` | gone since 5.4: the numbers are in `extras/platforms/qt/look.md` and `styles.md` beside it |
 | `platforms/windows-build.md` | `extras/platforms/windows/build.md` |
 | `platforms/windows-changes.md` | `extras/platforms/windows/changes.md` |
 | `platforms/windows-parts.md` | `extras/platforms/windows/parts.md` |

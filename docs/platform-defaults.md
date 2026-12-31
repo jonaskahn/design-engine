@@ -7,14 +7,14 @@ How to keep `skills/design-engine/platforms/` true. Agents never read this file;
 | file | holds | read by |
 |---|---|---|
 | `platforms/<os>/look.md` | rules, foundations, control metrics, structure, conventions | agents |
-| `extras/platforms/<os>/tokens.json` | the same numbers as W3C design tokens (DTCG 2025.10) | the probe, token tools |
+| `extras/platforms/<os>/tokens.json` | iOS and Android: the look's numbers as W3C design tokens (DTCG 2025.10). macOS, Windows, GNOME, KDE: only what a preview needs and the look file doesn't list (colors, macOS tracking). Qt: none | the probe (iOS, Android), agents while drawing a preview |
 | `platforms/<os>/frame.md` | device or window frame for previews | agents, only when drawing or checking a preview |
 | `extras/platforms/<os>/parts.md`, `build.md`, `changes.md`, and `extras/platforms/qt/styles.md` | less common parts, native code, release notes, non-native Qt styles | agents, each only in its case (`extras/index.md` → Cases) |
 | `platforms/duties/*.md` | the duties that hold under every look, floors with their numbers | agents, and the isolated contract reviewer |
 | `platforms/web/look.md`, `extras/platforms/email/look.md` | the default look where there is no OS look | agents |
 | `docs/sources/<os>.md` | source list and open items | maintainers |
 
-A look number has one home: the platform file that lists the part, with its tokens file. A duty number has one home: `platforms/duties/*.md`. Other skill files cite `path → Heading`.
+A look number has one home: the platform file that lists the part, with its tokens file on iOS and Android. A duty number has one home: `platforms/duties/*.md`. Other skill files cite `path → Heading`.
 
 ## Token format
 

@@ -98,7 +98,7 @@ const BREAKAGES = [
   ['undo may leave a total behind', 'checks/quick-check.md', drop('- after undo:')],
   ['browsing may change what was chosen', 'elements/components.md', swap('browsing never changes the choice', 'browsing changes the choice')],
   // numbers
-  ['every Windows token wrong', 'extras/platforms/windows/tokens.json', numbers],
+  ['every macOS tracking value wrong', 'extras/platforms/macos/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],
   ['web motion step of 900 ms', 'scripts/slop-scan.mjs', swap('md: 200', 'md: 900')],
   ['Android control heights wrong', 'platforms/android/look.md', (s) => { const at = s.indexOf('## Control metrics'); return at < 0 ? null : s.slice(0, at) + s.slice(at).replace(/\b(40|56) /g, '30 '); }],

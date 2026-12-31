@@ -110,7 +110,8 @@ Added to the same stage in `SKILL.md` → Load batches and in each mode file →
 
 ## Never read
 
-- `extras/platforms/<os>/tokens.json`: the probe reads it. Exception: one group while drawing a preview (iOS and macOS `color`, macOS `tracking`, Android `motion`, Windows `color`; its hex is #RRGGBBAA).
+- `extras/platforms/ios/tokens.json` and `extras/platforms/android/tokens.json`: the probe reads them. Exception: one group while drawing a preview, iOS `color` (for macOS too) or Android `motion`.
+- `extras/platforms/<os>/tokens.json` for macOS, Windows, GNOME and KDE holds one group and nothing else: `tracking` for macOS, `color` for the others (Windows hex is #RRGGBBAA). Only while drawing a preview.
 - `extras/references/brands/<slug>.tokens.json`: only at lock-in (`extras/references/lock-in.md`).
 - `extras/checks/review/prompts/`: only the one being sent, or the one whose pass runs now in the main chat.
 - `extras/rules/psychology.md`, `extras/rules/perception.md`: only inside their reviewer's packet, or during their own pass in the main chat; never while building.

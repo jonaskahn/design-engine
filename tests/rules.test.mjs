@@ -77,6 +77,15 @@ test('target sizes agree in the UX rule, the duties, the tokens and the scanner'
   has(ios, TARGET.ios, 'iOS duties'); has(android, TARGET.android, 'Android duties');
   has(macos.split('default,')[1], TARGET.macos, 'macOS duties');
   for (const [os, cell] of Object.entries({ windows, gnome, kde })) has(cell, TARGET[os], `${os} duties`);
-  assert.equal(token('ios'), TARGET.ios); assert.equal(token('android'), TARGET.android); assert.equal(token('macos'), TARGET.macos);
-  has(windows, token('windows'), 'Windows touch, duties and tokens');
+  assert.equal(token('ios'), TARGET.ios); assert.equal(token('android'), TARGET.android);
+});
+
+test('a token file holds only what something reads: all of it for the probe, else one group for previews', () => {
+  const group = { gnome: 'color', kde: 'color', macos: 'tracking', windows: 'color' };
+  for (const [os, one] of Object.entries(group)) {
+    const tokens = JSON.parse(read(`extras/platforms/${os}/tokens.json`));
+    assert.deepEqual(Object.keys(tokens).filter((k) => !k.startsWith('$')), [one], os);
+    assert.equal(tokens.$extensions['design-engine'].probe, false, os);
+  }
+  for (const os of ['ios', 'android']) assert.equal(JSON.parse(read(`extras/platforms/${os}/tokens.json`)).$extensions['design-engine'].probe, true, os);
 });

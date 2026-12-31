@@ -59,7 +59,7 @@ const NUMBERS = Object.fromEntries(['ios', 'android', 'macos', 'windows'].map((o
   ['extras/platforms/gnome/look.md', ['Default rules', 'Control metrics']], ['extras/platforms/kde/look.md', ['Default rules', 'Control metrics']],
   ['platforms/web/look.md', ['Type', 'Controls and targets']], ['platforms/web/responsive.md', ['Device set']],
 ]));
-const TOKENS = ['android', 'gnome', 'ios', 'kde', 'macos', 'qt', 'windows'];
+const TOKENS = ['android', 'gnome', 'ios', 'kde', 'macos', 'windows'];
 
 export const read = (path) => readFileSync(join(path.startsWith('extras/') ? root : core, path), 'utf8').replace(/\r\n/g, '\n');
 const code = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);

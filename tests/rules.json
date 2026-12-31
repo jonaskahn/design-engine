@@ -702,10 +702,9 @@
  "platforms/web/look.md → Controls and targets": "fbfa549c74a6",
  "platforms/web/responsive.md → Device set": "32e1e19efe3a",
  "extras/platforms/android/tokens.json": "65fb178ce8b1",
- "extras/platforms/gnome/tokens.json": "0f4d52818eef",
+ "extras/platforms/gnome/tokens.json": "8557d88ed18d",
  "extras/platforms/ios/tokens.json": "c47808b55f31",
- "extras/platforms/kde/tokens.json": "aeb79f3e68f0",
- "extras/platforms/macos/tokens.json": "9eccb2da7f59",
- "extras/platforms/qt/tokens.json": "0482506c403f",
- "extras/platforms/windows/tokens.json": "a4820bad1d96"
+ "extras/platforms/kde/tokens.json": "d3279f93e088",
+ "extras/platforms/macos/tokens.json": "8ee401559841",
+ "extras/platforms/windows/tokens.json": "a2ba83df07a5"
 }
