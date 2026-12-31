@@ -25,7 +25,7 @@ bash scripts/test.sh
 
 **Key rules.** `tests/rules.test.mjs` compares the floors, precedence, Hard rules, duties and platform numbers with `tests/rules.json`: the numbers, the IDs and the words that turn a meaning (never, only, fails), not the wording. A failing line names the rule and what changed. Meant it? Run `node tests/rules.mjs --write`, read the diff and commit both files.
 
-**Do the tests bite?** `node evals/rules/check.mjs` breaks 46 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 38 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
+**Do the tests bite?** `node evals/rules/check.mjs` breaks 54 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 46 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
 
 GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24.
 
@@ -64,11 +64,11 @@ skills/design-engine/        # core
 ├── intake/                  # what they want, what the project and the host have, which output
 ├── modes/                   # sketch, part, tune, mirror, reshape, review
 ├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop
-├── direction/               # how it should look: brief, pick, palette, range, plan check
-├── elements/                # how each piece is made: components, forms, icons, motion, copy
-├── products/                # what kind of product: index.md is the map; web surfaces, mobile, desktop, kinds, flows, unknown device
+├── direction/               # how it should look: brief, pick, palette, range, plan check, louder and quieter, versions
+├── elements/                # how each piece is made: components, forms, icons, motion, copy, charts, unify
+├── products/                # what kind of product: index.md is the map; web surfaces, mobile, desktop, jobs, kinds, flows, unknown device
 ├── platforms/               # where it runs: one folder per OS and web; duties/ for every look
-├── checks/                  # is it good: quick check, stress test, app tells
+├── checks/                  # is it good: quick check, stress test, finish, app tells
 ├── delivery/                # what we hand over: handoff, DESIGN.md
 └── scripts/                 # the source scanner; project.mjs lists what a project has and what a change lost
 extras/                      # full edition: same folder names, plus email, index.md, references/ and markets/

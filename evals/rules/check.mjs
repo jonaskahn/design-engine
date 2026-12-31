@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 46 in all, and runs the
+// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 54 in all, and runs the
 // rule tests and the scanner check on each copy. A breakage that no test notices is printed as missed.
 // Run from anywhere: node evals/rules/check.mjs [--only <n>]   Exit 1 when fewer than FLOOR are caught.
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,8 +9,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const FLOOR = 38;
-const TESTS = ['rules', 'routes', 'skill-refs', 'numbers', 'pack', 'units', 'products'].map((n) => `tests/${n}.test.mjs`);
+const FLOOR = 46;
+const TESTS = ['rules', 'routes', 'skill-refs', 'numbers', 'pack', 'units', 'products', 'character'].map((n) => `tests/${n}.test.mjs`);
 const S = 'skills/design-engine/';
 
 // Each breakage: name, file, what changes. `drop` deletes every line that holds the text.
@@ -77,6 +77,14 @@ const BREAKAGES = [
   ['a missing value may show as zero', 'rules/usability.md', drop('| UX-H14 |')],
   ['an unknown device gets guessed numbers', 'products/unknown-device.md', swap('never guess a number', 'guess the numbers')],
   ['the plugin runs the heavy gate', 'extras/index.md', swap('`extras/checks/gate-limits.md` with the check', '`extras/checks/gate.md` with the check')],
+  ['three re-colored options for a work tool', 'direction/pick.md', swap('at least two of the three bundles lead with something different', 'the bundles may all lead with the same thing')],
+  ['each option moves the navigation', 'direction/pick.md', drop('- **Navigation stays:**')],
+  ['the first idea fills every option', 'direction/plan-check.md', swap('**at most one** may use', '**any** may use')],
+  ['versions are written into the code', 'direction/versions.md', swap('outside the source', 'inside the source')],
+  ['old findings vanish as fixed', 'modes/review.md', swap('never means fixed', 'means fixed')],
+  ['the review list is saved unasked', 'modes/review.md', swap('**Keep the list, after a yes.**', '**Keep the list.**')],
+  ['bars may start anywhere', 'elements/charts.md', drop('- Bars and areas start at zero.')],
+  ['an old component is deleted while in use', 'elements/unify.md', swap('only at zero uses', 'at once')],
   // numbers
   ['every Windows token wrong', 'extras/platforms/windows/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],

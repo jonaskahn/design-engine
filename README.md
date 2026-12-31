@@ -27,10 +27,14 @@ An agent skill that designs, fixes and reviews web, mobile and desktop screens, 
 | You like how something looks | “Make our pricing page look like this screenshot.” | A design system inspired by it, not a copy |
 | The whole product needs a new look | “Give this product a new look.” | A redesign that studies the current one first |
 | You need the next screen | “Build the billing screen using our DESIGN.md.” | A new screen that matches the saved design |
-| You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed |
-| You are about to ship | “Will this hold up with real data?” | A stress test: long names, empty and huge lists, errors, offline, other languages. Only what broke |
+| It is close, but not right | “Make this card bolder.” “This page is too busy.” | One clear move on that part; the rest stays |
+| You want to compare | “Show me 3 versions of this card.” | One page with all three; your code waits until you pick |
+| You have five kinds of button | “Unify our buttons.” | A count first, then one component after your yes |
+| You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed. Ask again later: what is fixed, still open and new |
+| You are about to ship | “Is this ready to ship?” | The last repairs in order, then ready or not, and why |
+| Your data gets messy | “Will this hold up with real data?” | A stress test: long names, empty and huge lists, errors, offline, other languages. Only what broke |
 
-The skill picks the mode from your words. You can also name it, in the order above: `sketch`, `part` (a small fix) or `tune` (a larger change), `mirror`, `reshape`, `continue` or `review`.
+The skill picks the mode from your words. You can also name it: `sketch`, `part` (a small fix) or `tune` (a larger change), `mirror`, `reshape`, `continue` or `review`.
 
 You get only the output you want: the changed screen, an HTML mockup, a prompt for another tool, or a `DESIGN.md`. If it is not clear, the skill asks first and suggests one. If it is clear, it does the work and asks once at the end if you want anything else.
 
@@ -39,9 +43,9 @@ You get only the output you want: the changed screen, an HTML mockup, a prompt f
 | | Core | Full |
 |---|---|---|
 | **For** | Claude, ChatGPT and Gemini uploads, `npx`, the Claude Code plugin (with some extras, below) | `install.sh` and `install.ps1` |
-| **Has** | Every mode, web, iOS, Android, macOS and Windows, 38 kinds of product, rules for work tools, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
+| **Has** | Every mode, web, iOS, Android, macOS and Windows, 16 jobs people do on a screen, 38 kinds of product, rules for work tools and charts, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
 | **Adds** | | Email, GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
-| **Files** | about 70 | about 255 |
+| **Files** | about 80 | about 260 |
 
 The **Claude Code plugin** is core with three extras: email, GNOME, KDE and Qt, and brand references. Its reviews stay as light as in core.
 

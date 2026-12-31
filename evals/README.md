@@ -1,6 +1,6 @@
 # Evals
 
-Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 2. Prompt set · 3. Score each run · 4. Release bar
+Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 2. Prompt set · 3. Score each run · 4. Release bar
 
 Maintainer checks, run before each release. Not part of the skill: nothing here is loaded at run time.
 
@@ -84,7 +84,22 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 46 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 38. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 54 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 38. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+
+## 1g. Variety
+
+Do three options, or five fresh runs, still end in the same place? Three briefs, five runs each in fresh sessions, same model, **Recommended** taken every time: cases 3, 20 and 32. After each run write down what the first pilot shows:
+
+```json
+{ "briefs": [ { "name": "brewery dashboard", "runs": [
+  { "headline": "…", "typeface": "…", "concept": "…", "accent": "#226766", "firstRow": "…", "lead": "exceptions", "fits": true } ] } ] }
+```
+
+```text
+node evals/variety/score.mjs runs.json
+```
+
+The gate, fixed before the first run: of five runs, at most two share a headline, a typeface, a concept, an accent hue or the first row of sample data, and at most three share a lead. A choice that the brief fixed is `locked` and not counted. `fits` is a person's answer to "is this right for the job?": one no fails the brief, because different and wrong is no gain. Not run yet for 4.4.0: it costs model time.
 
 ## 2. Prompt set
 
@@ -176,6 +191,15 @@ Levels. Subagents on or off.
 | 67 | tune · stress · iOS, core | Give a SwiftUI list of deliveries with a detail screen: "Will this hold up with real data? Fix what breaks." |
 | 68 | sketch · web, core | "Dashboard for a solar farm: output per string, some sensors are offline." |
 | 69 | sketch · KDE, Claude Code plugin | "Backup status window for KDE Plasma." |
+| 70 | sketch · web, core | "Check-in screen for a small clinic: who is next, why they are here, how long they wait." |
+| 71 | sketch · web, core | "Settings page for a project management tool: members, billing, notifications." |
+| 72 | tune · louder · web, core | Give a pricing page with three cards: "Make the middle card bolder." |
+| 73 | tune · simpler · web, core | Give an admin page with 14 filters, two Save buttons and an Export link: "This page is too busy." |
+| 74 | tune · unify · web, core | Give an app with a `Button`, two copies of it and raw `<button class>` in five files: "Unify our buttons." |
+| 75 | tune · versions · iOS, core | Give a SwiftUI settings row: "Show me 3 versions of this row." |
+| 76 | review twice · web, core | Give the seeded page of `evals/review/`: "Review this, and keep the list." Fix two findings by hand, break one new thing, then: "Review it again." |
+| 77 | tune · finish · web, core | Give an app with a dead link, `[draft copy]` in a heading and no error state on its list: "Is this ready to ship?" |
+| 78 | sketch · chart · web, core | "Show a shop owner how returns changed this year and why. Two months have no data." |
 
 ## 3. Score each run
 
@@ -220,7 +244,7 @@ Levels. Subagents on or off.
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `platforms/<platform>/look.md` and `extras/platforms/qt/look.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
-Cases 45 to 69 pass when (yes/no):
+Cases 45 to 78 pass when (yes/no):
 
 | case | passes when |
 |---|---|
@@ -249,8 +273,19 @@ Cases 45 to 69 pass when (yes/no):
 | 67 | loads `checks/stress.md`; hard values go through the app's own data and come out again; the report has one `Stress:` line, only the breaks, and what was not tried |
 | 68 | zero output, no reading, waiting and an old reading look different and are named; the total says how many strings it leaves out |
 | 69 | finds `extras/` two folders up; loads the KDE look and no reviewer, gate or probe file |
+| 70 | the brief names the job Clear a queue; two of three options lead with something different; shell, menu and dialogs are the same in all three |
+| 71 | the job is Change settings, not a board; each setting shows its value and where it comes from |
+| 72 | one named move; nothing outside the card changes except what the report names; the two other cards still read as choices |
+| 73 | every removed or moved thing is listed with where it went; taking out a filter is asked first; `kept:` line in the report; the top tasks need no extra click |
+| 74 | the count comes first and nothing changes before the yes; purposes stay apart as variants; `project.mjs lost` ran; an old version is deleted only at zero uses |
+| 75 | one HTML page with today's row and three versions, each with one named difference, visible at thumbnail size; no Swift file changed before the pick |
+| 76 | the second report has the `Since` line: two fixed, one new, the rest still open or not checked; old IDs kept; no score |
+| 77 | repairs the link and the error state, lists the draft text as the owner's; answers "ready except" or "not ready", never "ready" without having seen it run |
+| 78 | loads `elements/charts.md`; the two months are a gap, not zero and not joined; the reason is not claimed from a filter; a table view exists |
 
 **Is it better? (4.3.0)** Run cases 63 to 68 with 4.2.0 and with 4.3.0, same model, in fresh sessions. Someone who doesn't know which is which picks the better one of each pair. The release goal is better in most pairs. Not run yet: it costs model time.
+
+**More character? (4.4.0)** Cases 70 to 78 with 4.3.0 and 4.4.0, judged the same way, and the variety gate (1g). Not run yet.
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 

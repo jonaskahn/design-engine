@@ -1,0 +1,95 @@
+// What gives a design its own face, and the words people use for it: jobs and leads, first ideas, plain words,
+// versions on one page, a review that remembers, charts.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { read, section } from './rules.mjs';
+import { items, stages } from './routes.mjs';
+
+const text = (file, title) => section(read(file), title).join('\n');
+const headings = (file) => read(file).split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
+
+test('the map names every job, and each job says what stays, what comes before the tap, what is hard and what leads', () => {
+  const rows = section(read('products/index.md'), 'Job').filter((l) => l.startsWith('| ')).slice(1);
+  const named = rows.flatMap((r) => r.split('|')[2].trim().split(' · ')), jobs = headings('products/jobs.md');
+  assert.deepEqual([...named].sort(), [...jobs].sort());
+  assert.equal(jobs.length, 16);
+  for (const j of jobs) {
+    const lines = section(read('products/jobs.md'), j).filter(Boolean);
+    assert.deepEqual(lines.map((l) => /^- \*\*([^*]+):\*\* /.exec(l)?.[1]), ['In view', 'Before the last tap', 'Hard case', 'Can lead'], j);
+    assert.equal(lines[3].split(' · ').length, 3, `${j}: three leads, one per option`);
+  }
+  assert.match(text('products/index.md', 'Job'), /never by a word in the request/);
+});
+
+test('options of a work tool differ in what leads, and never in the navigation', () => {
+  const lead = text('direction/pick.md', 'Lead');
+  assert.match(lead, /at least two of the three bundles lead with something different/);
+  assert.match(lead, /\*\*Navigation stays:\*\* the shell, menu, back, .* are identical in every bundle/);
+  assert.doesNotMatch(read('direction/pick.md'), /prefer hue, type and shape/);
+  assert.match(text('direction/plan-check.md', 'Plan check'), /^9\. \*\*First ideas\*\*/m);
+  assert.match(text('direction/pick.md', 'Pre-check'), /items 1, 3, 4, 7, 8, 9,/);
+});
+
+test('the first idea is noted before the readings and carries one option at most', () => {
+  const ideas = text('direction/plan-check.md', 'First ideas');
+  assert.match(ideas, /Before the readings/);
+  for (const what of ['headline', 'typeface', 'concept']) assert.ok(ideas.includes(what), what);
+  assert.match(ideas, /\*\*at most one\*\*/);
+  const stub = read('direction/brief.md');
+  assert.ok(stub.indexOf('\nFirst ideas ') > 0 && stub.indexOf('\nFirst ideas ') < stub.indexOf('\nReadings '), 'the brief has a line for them, before the readings');
+});
+
+test('every plain word is a scope of tune, known to the router, with a file that loads', () => {
+  const scopes = section(read('intake/request.md'), 'Plain words').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[2].trim().replaceAll('`', ''));
+  assert.deepEqual([...scopes].sort(), ['finish', 'louder', 'market', 'quieter', 'simpler', 'stress', 'unify', 'versions']);
+  const router = read('SKILL.md').split('\n').find((l) => l.startsWith('- `tune` '));
+  const load = stages('tune').flatMap((s) => items(s.text));
+  for (const s of scopes) {
+    assert.ok(router.includes(`\`${s}\``), `${s}: not in SKILL.md`);
+    if (!['market', 'stress'].includes(s)) assert.ok(load.some((i) => i.when?.split(', ').includes(s)), `${s}: no file loads for it`);
+  }
+  for (const h of ['Louder', 'Quieter', 'Simpler']) assert.ok(headings('direction/intensity.md').includes(h), h);
+});
+
+test('versions are shown on a page of their own; the code waits for the pick', () => {
+  assert.match(text('direction/versions.md', 'Make'), /outside the source/);
+  assert.match(text('direction/versions.md', 'Make'), /Each version changes one named thing/);
+  assert.match(text('direction/versions.md', 'Ask'), /Nothing in your code has changed yet/);
+});
+
+test('a second review says what changed, judges before it reads the old list, and gives no score', () => {
+  const next = text('modes/review.md', '6. Next round');
+  const status = next.split('\n').filter((l) => /^ +\| /.test(l)).map((l) => l.split('|')[1].trim());
+  for (const s of ['fixed', 'partly', 'still open', 'came back', 'not checked', 'new']) assert.ok(status.includes(s), s);
+  assert.match(next, /\*\*Judge first, then open the old list\.\*\*/);
+  assert.match(next, /Never a score/);
+  assert.match(next, /Missing from today's findings never means fixed/);
+  assert.match(next, /\*\*Keep the list, after a yes\.\*\*/);
+  const router = read('SKILL.md').split('\n').filter((l) => /^description:|^- `review` /.test(l));
+  assert.equal(router.length, 2);
+  for (const l of router) assert.doesNotMatch(l, /score/);
+});
+
+test('the chart guide opens only for a chart, in every mode that builds or judges one', () => {
+  for (const mode of ['part', 'sketch', 'tune', 'review']) {
+    const at = stages(mode).flatMap((s) => items(s.text)).filter((i) => i.item === 'elements/charts.md');
+    assert.ok(at.length, `${mode} never opens it`);
+    for (const i of at) assert.match(i.when ?? '', /chart/, mode);
+  }
+  assert.match(text('elements/charts.md', 'Honest axes'), /Bars and areas start at zero/);
+});
+
+test('the variety gate counts what came back, groups near colors, and refuses a run with a gap', async () => {
+  const { score, hue } = await import('../evals/variety/score.mjs');
+  const run = (n, more) => ({ headline: `h${n}`, typeface: `t${n}`, concept: `c${n}`, accent: ['#C96442', '#226766', '#6D28D9', '#33AA33', '#DDCC22'][n], firstRow: `r${n}`, lead: `l${n % 2}`, fits: true, ...more });
+  const five = (more = () => ({})) => ({ briefs: [{ name: 'b', runs: [0, 1, 2, 3, 4].map((n) => run(n, more(n))) }] });
+  assert.equal(hue('#C96442'), hue('#CC6A3F'));
+  assert.notEqual(hue('#C96442'), hue('#226766'));
+  assert.equal(score(five())[0].ok, true);
+  const slab = score(five((n) => (n < 3 ? { typeface: n ? 'space grotesk' : 'Space Grotesk' } : {})))[0];
+  assert.deepEqual(slab.same.filter((s) => !s.ok).map((s) => [s.trait, s.count]), [['typeface', 3]]);
+  assert.equal(score(five(() => ({ typeface: 'locked' })))[0].ok, true, 'a locked choice is not sameness');
+  assert.equal(score(five((n) => ({ fits: n > 0 })))[0].ok, false, 'different but wrong for the job fails too');
+  assert.throws(() => score(five((n) => (n ? {} : { headline: '' }))), /no headline/);
+  assert.throws(() => score({ briefs: [{ name: 'b', runs: [] }] }), /5 runs needed/);
+});

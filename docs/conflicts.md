@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0, C63 to C67 in 4.4.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -66,5 +66,10 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C60 | kinds and flows: extras or core | core: what is designed for is core, how deeply it is checked is extras | `products/index.md` |
 | C61 | a device with no profile: "not supported", or the closest profile | neither: six questions, rules borrowed only where the answers match, every number with a source | `products/unknown-device.md` |
 | C62 | missing values: em dash (Data views), or a word | both are fine when the meaning is named; zero and an old value never stand in for a missing one | `elements/components.md` → Honest data |
+| C63 | options for work tools: vary hue, type and shape only, or the screen itself | at least two of three change what leads the screen; navigation, forms, tables and dialogs are the same in all (`UX-H12` stays) | `direction/pick.md` → Lead |
+| C64 | the obvious first idea: banned, or fine | at most one of three options rests on it, with a reason from the subject; never by lot | `direction/plan-check.md` → First ideas |
+| C65 | a review "writes nothing", or keeps a list for the next one | writes a list only after a yes; the old list is opened after this round's findings are written | `modes/review.md` → 6. Next round |
+| C66 | "score this": a review route that gave no score | no score, grade or percentage: it changes from run to run; open findings and what changed since last time | `modes/review.md` → 6. Next round |
+| C67 | "make it bolder" or "too busy": a small change, or a redesign | a scope of `tune` for a part or one screen, one move; `reshape · screen` when it leaves its sister screens, `reshape` for the product | `intake/request.md` → Plain words, `direction/intensity.md` |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.
