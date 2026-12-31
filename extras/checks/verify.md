@@ -28,7 +28,7 @@ Web: `platforms/web/responsive.md` → Checks, at every device-set width. Measur
 
 ### First view
 
-A screen with a job (`direction/first-view.md`) or a page (`rules/website-tells.md` → First view of a page), web: eight facts for laptop (1280 × 720) and phone, beside the look check, never in its place.
+A screen with a comparison (`direction/first-view.md`) or a page (`rules/website-tells.md` → First view of a page), web: eight facts for laptop (1280 × 720) and phone, beside the look check, never in its place.
 
 ```text
 node <skill-dir>/extras/scripts/measure.mjs http://localhost:3000/requests first.json --first-view --lead '.days-left' --idea '.who-stays'
@@ -78,11 +78,11 @@ Checks the rendered screen, not the source (`rules/build.md` → Screen is the t
 - **Checks:** `extras/scripts/probe/README.md` → Checks, with the `part` group of `extras/platforms/<platform>/tokens.json`. An unconfirmed value is reported Soft with that note, never Hard.
 - **Native:** `extras/checks/verify-native.md` → Probe and comfort.
 - **Ask first:** the first time, before writing into the project: "May I keep the screen checks in `.design-engine/`, so they can run again? **Recommended: yes** for a project you keep." On a yes, also offer the line for `.gitignore`. No, no answer or unattended: spec and output go in a temp folder (`--out <dir>`), deleted after the report. A folder that already exists is the yes.
-- **Text on a picture:** a ◐ names the ratio at the weakest spot. Look there; hard to read: a contrast finding (`rules/base.md` → Floors). The crop moves the picture, so look at every theme and width.
-- **Not measured:** video, moving grounds and the rest the probe lists with a reason. Look at each one in the capture, at its weakest spot. Never report it as passed; still open: say "not measured" in the report.
+- **Text on a picture:** a ◐ names the hardest word and its ratio. Look there; hard to read: a contrast finding (`rules/base.md` → Floors). The crop moves the picture, so look at every theme and width.
+- **Not measured:** video, moving grounds and the rest the probe lists with a reason. Look at each one in the capture, word by word. Never report it as passed; still open: say "not measured" in the report.
 - **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`; a `url` that is a file: absolute path), deleted after the report.
 - **Template:** a page that still shows `{{placeholders}}` (a design canvas file, a mail template) is not judged. Probe a copy filled with real values.
-- **Nothing rendered, or another screen** (blank, sign-in, wrong address or theme): exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
+- **Nothing rendered, or another screen** (its proof is missing, blank, sign-in, wrong address or theme): exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
 
 ## Rendered comfort
 

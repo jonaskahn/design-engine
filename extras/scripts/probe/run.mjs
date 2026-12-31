@@ -29,7 +29,7 @@ import { scannerTables, platformMetrics } from './lib.mjs';
 import { decodePng } from './png.mjs';
 import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
 import { listen, brokenFilesInPage, faults } from './errors.mjs';
-import { measureGround } from './ground.mjs';
+import { measureWords } from './words.mjs';
 import { askAxe, axeLines, findAxe, mergeAxe } from './axe.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
@@ -297,8 +297,8 @@ async function tryClicks(page, rec) {
 }
 
 // what the picture shows, read before anything is judged: facts from the page, colors from a screenshot of the viewport
-async function lookAt(page, scope) {
-  const facts = await page.evaluate(shownInPage, { scope });
+async function lookAt(page, scope, proof) {
+  const facts = await page.evaluate(shownInPage, { scope, proof });
   const shot = await page.screenshot({ caret: 'hide', scale: 'css' }).catch(() => null);
   return { ...facts, ...pixelStats(shot && decodePng(shot), facts.frame) };
 }
@@ -362,10 +362,10 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
           Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
           if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
           if (before) Object.assign(rec, { textScale: dev.textScale, lostAction: lostAction(before, rec) });
-          rec.shown = { ...await lookAt(page, collect.scope), asked, ...(address ? { address } : {}), wants };
+          rec.shown = { ...await lookAt(page, collect.scope, state.proof ?? spec.proof), asked, ...(address ? { address } : {}), wants };
           bad = brokenRun(rec, spec, state);
           // an app may still be drawing its first picture, or fading to its theme
-          if (!bad || !['flat', 'empty', 'theme'].includes(bad.kind)) break;
+          if (!bad || !['flat', 'empty', 'theme', 'proof'].includes(bad.kind)) break;
           if (tries < 3) await page.waitForTimeout(500);
         }
         if (bad) files = await page.evaluate(brokenFilesInPage);
@@ -378,7 +378,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         if (cut) { records.push(rec); await cropUnits(page, rec, outDir, only, crops); }
         files = await page.evaluate(brokenFilesInPage);
         if (!dev.textScale) {
-          await measureGround(page, rec);
+          await measureWords(page, rec);
           if (axe) axeSaid.push(...[].concat(await askAxe(page, axe, collect.scope, where)));
         }
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));

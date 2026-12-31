@@ -12,7 +12,7 @@ stays the fast static pre-check before it.
 | `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts a browser: Playwright's own, else the installed Chrome, else Edge. It never downloads one |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `picture.mjs`, `png.mjs` | is this the screen that was asked for; reads a screenshot's pixels in Node, without a package |
-| `ground.mjs` | what lies behind text on a picture: hides the text, takes a picture, judges the weak end |
+| `words.mjs` | what lies behind text on a picture: judges each word by the pixels next to its letters |
 | `axe.mjs` | axe-core in every state, when the project has it |
 | `errors.mjs` | script errors and files that did not load |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
@@ -61,15 +61,20 @@ expected code beside the real one.
 Before any check, each run is compared with what was asked for. A run that fails here gets no check, no crop and no
 reviewer, and the exit code is 3:
 
+The spec should name a **proof**: `proof: 'text=Invoice 2041'` or a selector, one thing that only this screen shows, for the
+spec or for one state. Seen in the first view: the run is right, and `address`, `password` and `empty` are not asked. Not seen:
+kind `proof`. Without one, the probe can only look for signs of another screen:
+
 | kind | the run shows |
 |---|---|
+| `proof` | the named proof is not in the first view |
 | `address` | another host or path than the one in the spec, or another hash route. Not compared after a click or a key in the state's own actions |
 | `password` | a password field, on a screen whose name, state or address doesn't say sign-in |
 | `flat` | one flat color in the whole view |
 | `empty` | almost no text, no control, no picture, and the pixels agree |
 | `theme` | light where the spec names a dark theme, or the other way round: page color and most pixels |
 
-`flat`, `empty` and `theme` get up to 1.5 s more before they count: an app may still be drawing. A screen that is meant to be
+`proof`, `flat`, `empty` and `theme` get up to 1.5 s more before they count: an app may still be drawing. A screen that is meant to be
 so says it in the spec or in one state: `expect: ['password']`. A page inside a closed shadow root or a frame counts as a picture.
 
 ## Checks
@@ -93,9 +98,11 @@ gone, out of sight or covered (`spec.mainAction`, else the first control with `p
 200% and for 320 px, each alone (`platforms/duties/web.md`). Only `fit` runs there. Left out, and the summary says so: a spec with
 no device up to 600 px, which counts as made for desktop only; a native preview; `largeText: '<reason>'` in the spec.
 
-**Text on a picture.** The probe hides all text, takes a picture of what is behind each line, and shows the text again. It
-judges the weak end: the 5% of those pixels closest to the text color. Under 4.5:1 (3:1 large) it reports ◐ with the number and
-the place, never counted. A soft shadow behind the letters stays in the picture, so it helps where it reaches.
+**Text on a picture.** People read letter by letter, so the probe asks for each word: can its letters be told from the pixels
+right next to them ([WCAG technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18.html))? It takes a picture without
+the text and one with all letters in one loud color; where they differ, there are letters. One lost letter spoils its word, a bright spot between two lines
+spoils nothing. Under 4.5:1 (3:1 large) it reports ◐ with the hardest word and how many words are under, never counted. A soft
+shadow behind the letters stays in the picture, so it helps where it reaches.
 
 **Not measured.** What the probe can't look at is listed under `notMeasured` in `summary.json` and **Not measured** in
 `summary.md`, with the reason: not a finding, not a pass, and no change to the exit code. That is video, a ground that moves
@@ -165,7 +172,7 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 
 | field | meaning |
 |---|---|
-| `shown` (record) | what the picture shows, for the section above: `asked`, `address`, `wants` (`light` or `dark`), `chars`, `controls`, `pictures`, `boxes`, `password`, `background`, `frame`, and the shares `flat`, `light`, `dark` of its pixels. Left out: not judged |
+| `shown` (record) | what the picture shows, for the section above: `asked`, `address`, `wants` (`light` or `dark`), `chars`, `controls`, `pictures`, `boxes`, `password`, `background`, `frame`, `proof`, and the shares `flat`, `light`, `dark` of its pixels. Left out: not judged |
 | `id`, `parent` | index in `nodes`; nearest collected ancestor, or null |
 | `sel` | a short path (up to three steps) used in findings and exceptions |
 | `tag`, `role`, `size` | element; role from the spec's `roles` map, else inferred (`button`, `icon-button`, `chip`, `fab`, `toast`, `sheet`, `dialog`, `tab`, `tab-bar`, `input`, `link`, `list-row`, `card`, `badge`, `box`, `text`); size from `data-size` or a size class, else `default` |
@@ -174,7 +181,7 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 | `padding`, `border` | computed `[top, right, bottom, left]` in px |
 | `bg`, `behind`, `color`, `borderColor` | computed colours, as `rgb()` where the browser can turn them; `behind` is what the ancestors paint together, null over a picture or gradient |
 | `ground`, `behindGround` | what the text, or the whole box, is painted on: `color`, `picture`, `gradient` or `layer` (a loose element with no text). Left out: flat colors |
-| `weakest` | text on a picture, after `ground.mjs` looked: `{ ratio, line, of, side }`, or `{ why }` when it could not be measured |
+| `words` | text on a picture, after `words.mjs` looked: `{ ratio, word, under, of }`, the hardest word and how many are under what they need, or `{ why }` when it could not be measured |
 | `hits`, `unseen` | what answers a click instead of the control: `[{ at, sel, node, around, beside, layer, modal, box, layerBox }]`, empty when nothing does; or why no click was tried. `hitsFailed` on the record: none could be |
 | `font` | `{ size, weight, lineHeight }` in px |
 | `radius`, `position`, `z` | top-left radius in px; computed position; z-index |

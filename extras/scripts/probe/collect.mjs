@@ -304,7 +304,7 @@ export function collectInPage(opts = {}) {
     if (!n.drawsBox) continue;
     n.stacked = nodes.some((m) => m.id < n.id && m.parent === n.parent && m.drawsBox && m.box.x < n.box.x + n.box.w && n.box.x < m.box.x + m.box.w && m.box.y < n.box.y + n.box.h && n.box.y < m.box.y + m.box.h);
   }
-  // for the steps after this one (ground.mjs); a page keeps no trace of it once it closes
+  // for the steps after this one (words.mjs); a page keeps no trace of it once it closes
   globalThis[Symbol.for('design-engine.probe')] = { els, sightOf, bring, putBack, textRects, path };
   return {
     page: location.pathname + location.search, viewport: { w: innerWidth, h: innerHeight },

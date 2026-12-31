@@ -86,6 +86,18 @@ test('an address reached by a click is part of the state; one reached before it 
   assert.equal((await probe(t, open, { url: () => now }, go)).code, 3);
 });
 
+test('a proof that is seen ends the guessing; one that is missing stops the run, whatever else looks right', () => {
+  const shown = { asked: 'http://app.test/orders', address: 'http://app.test/orders', chars: 200, controls: 1, pictures: 0, boxes: 3 }, seen = { asked: 'text=Order 2041', seen: true };
+  const kind = (s, opts) => whyBroken({ shown: { ...shown, ...s } }, opts)?.kind || null;
+  assert.equal(kind({ address: 'http://app.test/en/orders', password: true, proof: seen }), null);
+  assert.equal(kind({ chars: 3, controls: 0, boxes: 0, flat: 0.999, proof: seen }), null);
+  assert.equal(kind({ proof: { ...seen, seen: false } }), 'proof');
+  assert.equal(kind({ proof: { ...seen, seen: false } }, { expect: ['proof'] }), null);
+  assert.equal(kind({ flat: 1, proof: seen }), 'flat', 'the page has it, the picture shows nothing');
+  assert.equal(kind({ wants: 'light', dark: 0.9, light: 0.1, background: 'rgb(9, 9, 9)', proof: seen }), 'theme');
+  assert.match(whyBroken({ shown: { ...shown, password: true, proof: { ...seen, seen: false } } }).text, /^text=Order 2041 is not in the first view, .*password field/);
+});
+
 test('what counts as the same address, a sign-in screen, a theme and an empty page', () => {
   const shown = { asked: 'http://app.test/orders', address: 'http://app.test/orders', chars: 200, controls: 1, pictures: 0, boxes: 3 };
   const kind = (s, opts, rec = {}) => whyBroken({ ...rec, shown: { ...shown, ...s } }, opts)?.kind || null;

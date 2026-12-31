@@ -9,7 +9,8 @@ An app's own probe (`extras/scripts/probe/README.md`): generated at run time fro
 - **Roles:** class names inference would miss (`.sug` → `chip`; `.drawer` → `sheet`, so that it may cover the page).
 - **Exceptions:** deliberate outlier, one-line reason. A Hard finding needs `source: 'user'` or `'locked'`. The probe does not read DESIGN.md: copy each ledger exception here under the probe's check name (`tight-padding` → `inset`, `content-overflow` → `fit`).
 - **mainAction:** the selector of the screen's main action. On a page with a small device the probe adds one run at 320 px with text at 200%, and asks there if this action can still be reached. Not made for small screens: `largeText: '<reason>'`.
-- **expect:** the probe refuses a picture that is blank, asks for a password, ended on another address or has the wrong theme. A screen meant to be so: `expect: ['password']`, in the spec or one state (`extras/scripts/probe/README.md` → The right picture). Never add it to get past a sign-in page: reach the screen instead.
+- **proof:** one thing only this screen shows, with data in it: a selector or `text=Invoice 2041`. Not the logo, not the menu. The probe refuses a picture without it. A state that replaces the content (empty, error) names its own.
+- **expect:** without a proof the probe refuses a picture that is blank, asks for a password, ended on another address or has the wrong theme. A screen meant to be so: `expect: ['password']`, in the spec or one state (`extras/scripts/probe/README.md` → The right picture). Never add it to get past a sign-in page: reach the screen instead.
 - **bottomLine:** items sharing one bottom edge.
 - **Units** (`extras/checks/review/component.md` → Units): roots marked `data-component` and `data-variant`, or `data-region`, need no entry. Map only unmarked parts: `'<id>/<variant>': '<selector>'`. A unit's `states` (`hover`, `focus`, `pressed`) are reached on its first instance under `run.mjs --units`. One no instance reaches: `noStates` entry `'<unit> <state>'`, with a reason.
 
@@ -63,8 +64,9 @@ export const spec = {
   noStates: { /* 'menu open': 'the screen has no menu' */ },
   roles: { /* '.sug': 'chip', '.pile > *': 'layer' */ },
   exceptions: [ /* { check: 'consistency', sel: 'main > button.featured', reason: 'the featured topic is wider on purpose' } */ ],
+  proof: null, // 'text=Invoice 2041', or a selector; a state may have its own
   mainAction: null, // '.btn.primary'
-  expect: [ /* 'password' | 'address' | 'flat' | 'empty' | 'theme' */ ],
+  expect: [ /* 'proof' | 'password' | 'address' | 'flat' | 'empty' | 'theme' */ ],
   bottomLine: [ /* ['button.fab', 'div.toast'] */ ],
   units: { /* 'button/primary': '.btn.primary', 'chip/filter': { sel: '.sug', states: ['hover', 'focus', 'pressed'] } */ },
 };

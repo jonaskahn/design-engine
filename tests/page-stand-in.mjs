@@ -45,7 +45,11 @@ export function collect(body, then = null, more = {}) {
     body, styleSheets: [], documentElement: { scrollWidth: 400, scrollHeight: 200 }, querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => [body, ...body.querySelectorAll(s)],
     createElement: () => ({ getContext: () => null }),
     createTreeWalker: (el) => { const list = texts(el); let i = 0; return { nextNode: () => list[i++] || null }; },
-    createRange: () => { let node; return { selectNodeContents: (n) => { node = n; }, setStart: (n) => { node = n; }, setEnd: () => {}, getClientRects: () => node.rects || texts(node).flatMap((n) => n.rects) }; },
+    createRange: () => { // a part of a text on one line: the same part of its box
+      let node, from = 0, to = 1;
+      return { selectNodeContents: (n) => { node = n; }, setStart: (n, i) => { node = n; from = i / n.textContent.length; }, setEnd: (n, i) => { to = i / n.textContent.length; },
+        getClientRects: () => { const all = node.rects || texts(node).flatMap((n) => n.rects); return all.length > 1 || (from === 0 && to === 1) ? all : all.map((r) => { const width = r.width * (to - from), left = r.left + r.width * from; return { ...r, left, x: left, width, right: left + width }; }); } };
+    },
   }, NodeFilter: { SHOW_TEXT: 4 }, getComputedStyle: (el, pseudo) => (pseudo ? { ...REST, ...(pseudo === '::before' && el.before) } : el.cs), location: { pathname: '/', search: '' }, innerWidth: 400, innerHeight: 200, matchMedia: () => ({ matches: false }) };
   const { document: extra, opts, ...rest } = more;
   Object.assign(names.document, extra);

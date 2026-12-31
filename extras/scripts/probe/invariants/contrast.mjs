@@ -1,8 +1,8 @@
 // Contrast (rules/base.md → Floors, WCAG 2.2 AA): text 4.5:1, large text 3:1, the icon of an
 // icon-only control 3:1 (1.4.11). Those are floors. A stacked layer (a pile of cards, a sheet, a toast) that can't
 // be told from what is behind it, by its fill or its edge, is Soft at 3:1. Disabled controls are exempt.
-// Over a photo, a gradient or a loose layer the color behind the text is not one color. ground.mjs reads the pixels there:
-// the weak end is reported as ◐ (tier `cal`), never counted. Where it could not look, the check reports "not measured"
+// Over a photo, a gradient or a loose layer the color behind the text is not one color. words.mjs reads the pixels
+// next to the letters: a word that can't be told from them is reported as ◐ (tier `cal`), never counted. Where it could not look, the check reports "not measured"
 // (tier `unmeasured`, never counted as a finding or as a pass).
 import { contrast, largeText, over, finding, excepted, rgba } from '../lib.mjs';
 
@@ -23,15 +23,15 @@ export function check(rec, ctx) {
     const bg = `rgb(${ground.slice(0, 3).join(',')})`;
     const solid = (rgba(n.bg) || [0, 0, 0, 0])[3] >= 1;
     const why = (text || n.iconOnly) && n.color ? unmeasured(n.ground, n.color, n.iconColor, n.bg, solid ? null : n.behind) : null;
-    const spot = why && text && GROUND[n.ground] ? n.weakest : null, least = largeText(n.font) ? 3 : 4.5;
+    const spot = why && text && GROUND[n.ground] ? n.words : null, least = largeText(n.font) ? 3 : 4.5;
     if (spot && spot.ratio < least) {
-      out.push(finding('cal', id, n, `text on ${GROUND[n.ground]} ${spot.ratio.toFixed(2)}:1 at its weakest spot (line ${spot.line} of ${spot.of}, ${spot.side}) · needs ${least}:1 · calm the ground behind the text, or change the text color`, { value: spot.ratio, floor: least }));
+      out.push(finding('cal', id, n, `text on ${GROUND[n.ground]} ${spot.ratio.toFixed(2)}:1 at "${spot.word}" (${spot.under} of ${spot.of} ${spot.of === 1 ? 'word' : 'words'} under ${least}:1, measured next to the letters) · calm the ground there, move the text, or change its color`, { value: spot.ratio, floor: least }));
     } else if (spot && spot.ratio && !spot.partly) {
-      // read from the screen, and the weakest spot holds
+      // read from the screen, and every word holds
     } else if (spot) {
-      out.push(finding('unmeasured', id, n, `text ${why}: contrast not measured, ${spot.why || 'only a part of it fits the view'} · judge the weakest spot in the capture`));
+      out.push(finding('unmeasured', id, n, `text ${why}: contrast not measured, ${spot.why || 'only a part of it fits the view'} · look for the hardest word in the capture`));
     } else if (why) {
-      out.push(finding('unmeasured', id, n, `${text ? 'text' : 'icon'} ${why}: contrast not measured · judge the weakest spot in the capture`));
+      out.push(finding('unmeasured', id, n, `${text ? 'text' : 'icon'} ${why}: contrast not measured · look for the hardest word in the capture`));
     } else if (text && n.color) {
       const need = largeText(n.font) ? 3 : 4.5;
       const c = contrast(n.color, bg);
