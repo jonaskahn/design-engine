@@ -1,6 +1,6 @@
 # Multi-target
 
-A native target, or one product on several. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Verified as of: 2026-12-11.
+A native target, or one product on several. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Verified as of: 2026-12-11; who draws 2026-12-31.
 
 ## Brand layer vs platform layer
 
@@ -10,6 +10,16 @@ Default: **native per platform, brand in content.**
 - **Platform layer (per target):** navigation, window chrome, title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
 
 **One brand design everywhere** (`look: custom`): only on user request; native per platform stays **Recommended** for new builds. Fits best in content-led apps (media, games, marketing-heavy commerce). Still keep the platform contract (`platforms/duties/all.md`): back gesture, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates. Tab placement and other idioms are the app's own choice.
+
+## Who draws the control?
+
+Ask this before promising a native look from a framework.
+
+- **The system draws** (SwiftUI, UIKit, Compose on Android, Expo UI, NativeScript, .NET MAUI): use the system's part and never paint over it. Glass, dynamic color and text size come free. NativeScript and MAUI show Android's older parts until the app turns Material 3 on.
+- **The framework draws** (Flutter, Compose outside Android, Avalonia): every part is an imitation. Say so once. Structure, back, sheets and text size come first, materials last.
+- **A web view draws** (Capacitor, Ionic, Tauri, Electron): web rules inside the page, system rules for window, back and safe areas.
+- **Liquid Glass on iOS from a framework that draws:** not real. Put the system's own bar in, or use a solid bar. Never blur plus a white line.
+- **Transitions and the back gesture** follow each platform, never one animation everywhere.
 
 ## What each look keeps
 

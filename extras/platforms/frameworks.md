@@ -1,24 +1,29 @@
 # Frameworks
 
-Load only for a cross-platform framework: native looks per framework, and how to work when it imitates. Verified as of: 2026-12-11; Flutter, React Native, Tauri and Compose Multiplatform rows 2026-12-30.
+Load only for a cross-platform framework: native looks per framework, and how to work when it imitates. Verified as of: 2026-12-31; Uno and Slint rows 2026-12-11.
 
 ## Frameworks
 
-| framework | Apple Liquid Glass | M3 Expressive | Fluent, WinUI |
-|---|---|---|---|
-| SwiftUI, UIKit, AppKit | native | — | — |
-| Jetpack Compose | — | native (1.5.0) | — |
-| Compose Multiplatform | imitation on iOS (can embed UIKit views) | Material3 1.5.0 in 1.13.0; may lag Android | imitation |
-| Flutter | imitation (Cupertino is pre-glass) | official in part: `material_ui`, per component (icon button first); check its changelog | `fluent_ui` (imitation) |
-| React Native | native system bars on iOS get glass; Expo UI draws SwiftUI | Expo UI draws Jetpack Compose; other libraries imitate | RN Windows native |
-| .NET MAUI, Uno | native on iOS, Mac Catalyst | imitation | native (WinUI head) |
-| Avalonia | imitation | imitation | Fluent theme (imitation) |
-| Tauri, Electron | window effects only: Tauri 2.12 has Liquid Glass, Electron vibrancy | web imitation | Mica/Acrylic backdrop + Fluent web |
-| Slint | imitation | imitation | Fluent-style (imitation) |
+| who draws | framework | Apple Liquid Glass | M3 Expressive | Fluent, WinUI |
+|---|---|---|---|---|
+| system | SwiftUI, UIKit, AppKit | native | — | — |
+| system | Jetpack Compose | — | native | — |
+| system | React Native | native system bars on iOS get glass; Expo UI draws SwiftUI | Expo UI draws Jetpack Compose; other libraries imitate | RN Windows native |
+| system | NativeScript | system parts, so glass comes with them | plain Android parts until the app's theme sets Material 3 | — |
+| system | .NET MAUI | native on iOS, Mac Catalyst | off until the project sets `<UseMaterial3>true</UseMaterial3>` | native (WinUI head) |
+| system | Uno | native on iOS, Mac Catalyst | imitation | native (WinUI head) |
+| framework | Compose Multiplatform outside Android | imitation on iOS. Kotlin's own way to real glass: SwiftUI owns tabs and navigation, Compose draws each screen | Material3, may lag Android | imitation |
+| framework | Flutter | imitation, also in `cupertino_ui` | official in part: `material_ui`, switched on per component; check its changelog | `fluent_ui` (imitation) |
+| framework | Avalonia | imitation | imitation | Fluent theme (imitation) |
+| framework | Slint | imitation | imitation | Fluent-style (imitation) |
+| web view | Tauri, Electron | window effects only: Tauri has Liquid Glass, Electron vibrancy | web imitation | Mica/Acrylic backdrop + Fluent web |
+| web view | Capacitor, Ionic | web imitation | web imitation | — |
 
-**Flutter packages:** Flutter 3.50 deprecates `flutter/material.dart` and `flutter/cupertino.dart`. New code imports `material_ui` and `cupertino_ui`; an existing app moves with `dart fix --apply --code=migrate_design_widgets`. In an app that has not moved, widgets from a package that has ignore the app's theme with no error: look at the dark theme after every package update.
+**Versions, read 2026-12-31:** Compose Material3 1.5.0 · Compose Multiplatform 1.13.0 · Flutter 3.50, `material_ui` 1.14.0, `cupertino_ui` 1.1.8 · Expo SDK 58 · .NET MAUI 11 · Tauri 2.13.1.
 
-**React Native bars:** `expo-router/native-tabs` (SDK 58) draws the system tab bar on iOS and Material tabs on Android, 5 at most there. Expo UI is stable since SDK 56.
+**Flutter packages:** current Flutter deprecates `flutter/material.dart` and `flutter/cupertino.dart`. New code imports `material_ui` and `cupertino_ui`; an existing app moves with `dart fix --apply --code=migrate_design_widgets`. In an app that has not moved, widgets from a package that has ignore the app's theme with no error: look at the dark theme after every package update.
+
+**React Native bars:** `expo-router/native-tabs` draws the system tab bar on iOS and Material tabs on Android, 5 at most there. Before SDK 58 the import is `expo-router/unstable-native-tabs`.
 
 **Qt:** `Windows` and `macOS` styles are native; `FluentWinUI3`, iOS and Material imitate. Details: `extras/platforms/qt/look.md` → Default style per OS.
 
