@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.4.0 — easy to install, lean, easy to trust
+
+- **Finished releases by default:** both installers take the newest release, not `main`, and show the change ("4.1.0 → 5.4.0"). `--latest` still takes `main`. No release found: they stop and say so.
+- **An update keeps your edition and your edits:** core stays core. Files you changed or added in the skill folder are saved beside it in `design-engine-backup-<date>` first. The first update from an older version saves the whole folder once.
+- **A clean way out:** `--uninstall` shows the folders, asks once, and removes only what the installer wrote.
+- **Windows:** `install.ps1` has the same options and words.
+- **Small download:** about 0.5 MB, not 14 MB. The license comes with it.
+- **One way to release,** in the maintainer guide.
+- **Less that nobody reads:** the number files for macOS, Windows, GNOME and KDE keep only what a preview needs, the one for Qt is gone.
+- **Brand notes:** ten checked against the owners' own pages, with links and date. Fourteen that nobody ever checked are gone. Twenty others still say "Verified: never" (Airbnb, Figma, Linear, Notion, Nike and more).
+- **What it reads and runs:** a short part in the README and a page of its own, [SECURITY.md](SECURITY.md), with the warning on skills.sh explained. A test keeps it true: no script may download or send anything.
+- **Old facts:** `node scripts/fresh.mjs` lists platform facts older than 120 days, and a release warns about them.
+- **Apple's, Google's and Expo's own skills** for code are named in the handoff. This skill never installs them.
+- **For fair tests:** 50 fixed prompts, ten briefs, the rule for "better, same, worse" written before any run, and a kit with a fake agent, neutral checks, a voting page and an analysis. It starts no paid model without `--pay-up-to`.
+- **Not done:** the automatic check for other agents. The plan allows it only when 85% of the alerts are right, and the last count is 75%.
+- **Tests:** 276, and 66 of 66 deliberate rule breaks are caught.
+- **Not checked:** `install.ps1` never ran, because there is no PowerShell here: two tests skip, and the first run is the Windows job on GitHub. The installers met only a stand-in for GitHub, on Linux with Bash 5; the old Bash 3.2 of macOS was not tried. The test kit never met a real browser or a real agent.
+
 ## 5.3.0 — phones, folds and the first minutes
 
 - **iPad and iPhone Duo:** their own file. Window controls that take the start of the toolbar, which bar gives way when the phone folds, and what must survive it. One correction: the upright bars of a Duo follow the camera, which can be the left side. We said "trailing" before.
