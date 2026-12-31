@@ -22,7 +22,6 @@ Convention vs cliché: `rules/anti-slop.md` → Convention or cliché.
 - **Menu length.** Never cap menus or sidebars at 7 items. Exception: a tab bar or bottom bar holds the platform's destination count (`elements/components.md` → Per component). Visible menus are recognition: check grouping and labels instead. Limit only what the user must remember.
 - **Choice count** matters for unfamiliar choices, not known navigation. It never justifies hiding frequent options.
 - **Disclosure.** Primary comes from task frequency (brief's Tasks line). Two levels at most. The control's label says what is behind it: "Advanced shipping options", not "More".
-- **Polish hides flaws.** The UX lens also reviews the grayscale and blurred captures.
 - **Labels.** Displayed data may drop labels. Form inputs never do (`UX-H4`).
 - **Disabled-until-valid submit** is Soft: allowed only when the missing requirement is stated next to the button.
 - **Habit loops** are not deceptive in themselves: Soft, with a Manipulation Matrix note (`UX-S12`). Deceptions are Floor or Hard (`UX-F3`, `UX-H9`).
@@ -63,7 +62,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`checks/quick-check.
 
 | ID | rule | detect | scanner id |
 |---|---|---|---|
-| UX-S1 | **One primary action per view** (or independent region), with primary, secondary, tertiary hierarchy. Destructive is not automatically big and red. | S + V | `multiple-primary` |
+| UX-S1 | **One primary action per view** (or independent region), with primary, secondary, tertiary hierarchy. A bar over the content is no region of its own: a filled button there and one below are two, the same action too. An Android FAB counts as one. Destructive is not automatically big and red. | S + V | `multiple-primary` |
 | UX-S2 | **Hierarchy survives blur and grayscale.** Screen title, primary content and primary action stay the top three focal points. | V | — |
 | UX-S3 | **Scannable content.** At most three heading levels below the page title. Headings are front-loaded (`elements/copy.md`). ◐ No running text past the `MEASURE` block limit without a subheading, list or emphasized phrase. | S | `heading-depth`, ◐ `skipped-heading`, ◐ `wall-of-text` |
 | UX-S4 | **Key word first, outcome-named actions, meaningful links.** Verb + object buttons. Links make sense out of context. | S | `generic-cta`, `vague-link` |
