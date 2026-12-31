@@ -1,6 +1,6 @@
 # Application surface
 
-App screens, dashboards, admin panels, internal tools, workflow interfaces. Records about money, people, stock or cases, worked on all day: `products/web/line-of-business.md` too.
+App screens, dashboards, admin panels, internal tools, workflow interfaces.
 
 ## Required context
 
@@ -11,8 +11,6 @@ Codebase present: inspect its navigation, components, tokens, interactions befor
 Top three tasks and posture: brief's Tasks and Posture lines (`direction/brief.md` → Line sources). Usually sovereign: compact or regular density (`rules/comfort.md` → Levels), keyboard paths, frequent actions never behind a disclosure.
 
 ## Decisions
-
-Structure open: pick an archetype first (below; `products/web/page-structures.md`), then fill it in.
 
 - **Layout structure:** left nav + main · top nav + main · left nav + right detail panel · content-led, minimal global nav · custom workspace
 - **Navigation style:** simple top nav · dark sidebar · light sidebar · compact icon-led (`UX-H13`) · custom model. Choose by information architecture and task frequency, not visual preference alone.
@@ -42,56 +40,4 @@ Efficient completion over decorative presentation.
 
 ## Archetypes
 
-### List + detail (master–detail)
-**Use when:** triaging many items of one type: issues, tickets, messages, orders.
-**Structure:** resizable list pane with keyboard navigation (j/k, arrows), detail pane, optional inspector pane; detail opens in place, not as a modal; URL reflects selection.
-**Seen at:** linear.app, Gmail, GitHub notifications.
-**Slop guard:** cards in the list. Rows stay rows: dense, aligned, scannable.
-
-### Command-palette-first app
-**Use when:** power users, keyboard workflows; actions outnumber screens.
-**Structure:** minimal chrome; ⌘K is primary navigation and action surface; every command shows its shortcut; menus mirror the palette.
-**Seen at:** linear.app, raycast.com, superhuman.com.
-**Slop guard:** ⌘K pill with no command system. The palette reaches real actions, not just pages.
-
-### Record / object page
-**Use when:** CRM, ERP, case management, admin of one entity with many relations.
-**Structure:** header with identity and key fields, snapping to a compact title on scroll; tabs or anchored sections; related lists inline; primary actions in header.
-**Seen at:** SAP Fiori object page, Salesforce record page, Stripe dashboard customer page.
-**Slop guard:** nested cards. Separate sections by spacing or a tonal step (not one-sided rules); one surface level per region.
-
-### Dense terminal / ops console
-**Use when:** experts watching live data: trading, monitoring, observability, logistics.
-**Structure:** tiled resizable panes; tabular, monospace numerals; color only for state; density toggle; saved layouts.
-**Seen at:** Bloomberg Terminal, Grafana, AWS consoles in compact density.
-**Slop guard:** mono strings as decoration (`rules/anti-slop.md` → Soft tells). Real density needs real data and units.
-
-### Canvas / spatial workspace
-**Use when:** creation, whiteboarding, diagramming, node-based workflows.
-**Structure:** infinite canvas; floating tool palette; inspector on selection; minimap and zoom; multiplayer cursors if collaborative.
-**Seen at:** figma.com, tldraw.com, miro.com, n8n.io editor.
-**Slop guard:** decorative grid background on non-canvas pages (a third-wave tell).
-
-### Table-first workspace
-**Use when:** data is the product: records sorted, filtered, edited in bulk.
-**Structure:** full-width table, sticky header and first column, inline edit, saved views as tabs, active filters as editable tokens in a filter bar, bulk actions on selection.
-**Seen at:** airtable.com, AWS Cloudscape tables, Notion databases.
-**Slop guard:** KPI-card row on top by reflex (`checks/app-tells.md` → Web); show counts in view tabs.
-
-### Inbox / queue
-**Use when:** arriving work must be cleared: approvals, moderation, support.
-**Structure:** prioritized queue, clear states; one-key actions (approve, reject, snooze); undo toast; quiet zero-state saying what is done and offering the next action (`elements/copy.md`).
-**Seen at:** Superhuman, Front, GitHub pull request review queue.
-**Slop guard:** decorative empty-state illustration instead of a real next action.
-
-### Settings as a document
-**Use when:** many settings across areas.
-**Structure:** left index plus one long page of grouped settings, anchored headings, search. Apply model: `platforms/web/basics.md` → UX conventions; grouped fields share one Save bar that stays in view (`elements/forms.md`).
-**Seen at:** GitHub settings, macOS System Settings (web analogue), Vercel project settings.
-**Slop guard:** each setting in its own bordered card.
-
-### Home as a briefing
-**Use when:** the dashboard's job is "what needs me today".
-**Structure:** short ordered list of items needing action, then recent activity, shortcuts. Charts only where a trend changes a decision.
-**Seen at:** GitHub home feed, Linear's "My issues", Stripe dashboard home.
-**Slop guard:** invented-metrics KPI row (`checks/app-tells.md` → Web).
+Page structure open: pick first, `products/web/layouts.md` → Application. List + detail · Command-palette-first app · Record / object page · Dense terminal / ops console · Canvas / spatial workspace · Table-first workspace · Inbox / queue · Settings as a document · Home as a briefing.

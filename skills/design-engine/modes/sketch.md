@@ -16,7 +16,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 
 1. **Retain** every decision already in the request, the output included (`intake/host.md` → Output). Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`intake/request.md` → Detect). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the design files the task needs (`intake/project.md` → Load).
-3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a job, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `products/web/page-structures.md` and the surface's archetypes, put the shortlist in the routing question.
+3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a job, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: a shortlist from `products/web/page-structures.md` and the surface's layouts goes in the routing question.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
    - market: record the answer to the routing Market line (`intake/market.md` → Choose);
    - first ideas, then the brief stub: `direction/plan-check.md` → First ideas, `direction/brief.md`, stub stage;

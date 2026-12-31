@@ -82,7 +82,7 @@ test('shops, work apps and AI chats carry a Watch for list, and a review loads i
   }
   const review = readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8');
   assert.match(review, /surface \(States only\)/);
-  assert.match(review, /\*\*States only:\*\* the surface's Required states, Watch for/);
+  assert.match(review, /\*\*States only:\*\* the surface's Required states and Watch for/);
   assert.match(readFileSync(join(root, 'skills/design-engine/modes/review.md'), 'utf8'), /\*\*3–4 Check and report\*\*.*elements\/forms\.md/);
 });
 
@@ -210,7 +210,7 @@ test('email is an extra: routed by the index, with no rule for it left in core',
     assert.ok(existsSync(join(root, f)), `${f}: missing`);
   }
   // ordinary web UI may name email: a form field, a contact link, a subscribe form, a mail app as an example, a sign-in link or a booking notice
-  const webUi = ['SKILL.md', 'elements/forms.md', 'products/web/personal.md', 'products/web/content.md', 'products/web/application.md', 'products/flows.md', 'products/kinds/web.md', 'products/kinds/mobile.md'];
+  const webUi = ['SKILL.md', 'elements/forms.md', 'products/web/personal.md', 'products/web/content.md', 'products/web/layouts.md', 'products/flows.md', 'products/kinds/web.md', 'products/kinds/mobile.md'];
   const named = readdirSync(core, { recursive: true }).filter((f) => f.endsWith('.md') && !webUi.includes(f.replaceAll('\\', '/')))
     .filter((f) => /e-?mail|newsletter|outlook|gmail/i.test(readFileSync(join(core, f), 'utf8')));
   assert.deepEqual(named, [], 'core files that still speak of email');

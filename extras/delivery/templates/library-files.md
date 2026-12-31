@@ -86,7 +86,7 @@ Containers: <content max width (`settings.container`), any narrower one (prose)>
 Spacing: <{spacing.*} steps inside components, between groups, between sections>
 Breakpoints / size classes: <what changes at each; widths in `settings.breakpoints`>
 Density: <compact | regular | comfortable, where each applies; project level `settings.density`>
-Archetype: <web archetype from the surface file, when one was chosen>
+Archetype: <web archetype from `products/web/layouts.md`, when one was chosen>
 
 ## Shell
 

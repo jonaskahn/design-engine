@@ -9,6 +9,7 @@ Contents: 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 �
 | 5.0.x | 5.1.0 |
 | --- | --- |
 | `intake/output.md` | `intake/host.md` → Output, When to ask, Mockup |
+| `products/web/<surface>.md` → Archetypes | `products/web/layouts.md` → the surface |
 
 ## 4.3.x to 4.4.0
 

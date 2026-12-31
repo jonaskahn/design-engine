@@ -64,7 +64,7 @@ Fix a wrong-looking part (no side padding, a lost background, a misplaced button
 
 A screen the product doesn't have yet. A `planned` screen already in code is not new: keep its content, flow and entry, and restyle it with the new tokens and components.
 
-1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
+1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why (web: the surface's heading of `products/web/layouts.md`). Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
 3. **Content.** Its job (`products/index.md` → Job) says what stays in view and what leads. Unclear: 2–4 options first (`intake/request.md` → Options).
 4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.

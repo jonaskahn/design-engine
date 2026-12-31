@@ -33,7 +33,7 @@ App-type tells; catalog and tiers: `rules/anti-slop.md`. Read your type's sectio
 
 ### Marketing and content
 
-Generic layout tells (`rules/anti-slop.md` → Soft tells); slop guard per archetype in its surface file.
+Generic layout tells (`rules/anti-slop.md` → Soft tells); slop guard per archetype: `products/web/layouts.md`, its heading.
 
 ## Native
 

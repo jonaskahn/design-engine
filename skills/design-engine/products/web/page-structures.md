@@ -1,6 +1,6 @@
 # Web archetypes
 
-Page structures beyond the stock template. Surface files give **use when**, **structure**, **seen at** (observed, not endorsed; verify first), **slop guard** (how it becomes a tell). Native structure comes from the profile.
+Page structures beyond the stock template: `products/web/layouts.md`. **Seen at**: observed, not endorsed; verify first. **Slop guard**: how it becomes a tell. Native: the profile.
 
 ## When
 

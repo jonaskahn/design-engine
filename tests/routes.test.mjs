@@ -30,6 +30,10 @@ const KIND = Math.max(...kinds.map((k) => Buffer.byteLength(k)));
 // One heading of the jobs file, the longest: the same way.
 const JOB = Math.max(...read('products/jobs.md').split('\n## ').slice(1).map((j) => Buffer.byteLength(j)));
 
+// One surface's heading of the example layouts, for a job that chooses its page structure.
+const layouts = Object.fromEntries(read('products/web/layouts.md').split('\n## ').slice(1).map((l) => [l.split('\n')[0].toLowerCase().replace(' ', '-'), Buffer.byteLength(l)]));
+const layoutOf = (job) => (job.on.includes('web, page structure open') ? layouts[/([\w-]+)\.md$/.exec(job.surface[0])[1]] : 0);
+
 // kB (1,000 bytes) an agent reads, SKILL.md included. `on`: the bracketed conditions this job meets.
 // A limit goes up only on purpose: say why in the commit.
 const JOBS = {
@@ -69,7 +73,7 @@ function load({ mode, type = 'web', surface: own = [], on, duties = true, cases:
 test('each kind of job stays inside its size', (t) => {
   const over = [];
   for (const [name, job] of Object.entries(JOBS)) {
-    const list = load(job), kb = (size(list) + (job.kind ? KIND : 0) + (job.job ? JOB : 0)) / 1000;
+    const list = load(job), kb = (size(list) + (job.kind ? KIND : 0) + (job.job ? JOB : 0) + layoutOf(job)) / 1000;
     t.diagnostic(`${name}: ${list.length + 1} files, ${kb.toFixed(1)} of ${job.limit} KB`);
     if (kb > job.limit) over.push(`${name}: ${kb.toFixed(1)} KB, limit ${job.limit}`);
   }
@@ -130,6 +134,17 @@ test('a small fix keeps what makes it safe', () => {
   assert.deepEqual(['modes/part.md', ...[...call.matchAll(/`([a-z]+\/[\w./-]+\.md)`/g)].map((m) => m[1])], items(router.text).map((i) => i.item));
   const steps = section(read('modes/part.md'), 'Steps').filter((l) => /^\d\. \*\*/.test(l)).map((l) => /\*\*([^*]+)\*\*/.exec(l)[1].replace(/[.,:]$/, ''));
   assert.deepEqual(steps, ['Find the cause', 'Lock', 'Fix it at the cause', 'Neighbours stay', 'Try every state it has', 'Scan', 'Look at it']);
+});
+
+test('example layouts are read by one heading, and only while the page structure is open', () => {
+  const surfaces = [...read('SKILL.md').matchAll(/`products\/web\/([\w-]+)\.md`/g)].map((m) => m[1]).filter((n, i, a) => a.indexOf(n) === i && !['line-of-business', 'page-structures', 'layouts'].includes(n));
+  assert.deepEqual(Object.keys(layouts).sort(), surfaces.sort());
+  for (const n of surfaces) {
+    const own = section(read(`products/web/${n}.md`), 'Archetypes').join('\n');
+    assert.ok(own.length < 700, `${n}: names only`);
+    for (const [, name] of read('products/web/layouts.md').split('\n## ').find((l) => l.toLowerCase().replace(' ', '-').startsWith(`${n}\n`)).matchAll(/^### (.+)$/gm)) assert.ok(own.includes(name.replace(/ \(.*\)/, '')), `${n}: ${name}`);
+  }
+  for (const m of MODES) for (const s of stages(m)) assert.ok(!items(s.text).some((i) => i.item === 'products/web/layouts.md'), `${m}: the whole file is never a batch`);
 });
 
 test('the example route lines count their files right', () => {

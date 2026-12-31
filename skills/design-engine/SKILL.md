@@ -87,7 +87,8 @@ Route: sketch · web · content · new design · output: unclear · load 11 file
 - **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md` or `platforms/duties/desktop.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>/frame.md` per target; `platforms/device-frames.md` for a device frame.
 - **Job, kind and flow:** match them in `products/index.md`, then read only that heading of `products/jobs.md`, `products/kinds/web.md`, `products/kinds/mobile.md`, `products/kinds/desktop.md` or `products/flows.md`.
-- **States only:** the surface's Required states, Watch for and the slop guard of the archetype in use, whichever it has.
+- **Layouts**, web with the page structure open: the surface's heading of `products/web/layouts.md`.
+- **States only:** the surface's Required states and Watch for, whichever it has.
 
 | case | files |
 |---|---|
