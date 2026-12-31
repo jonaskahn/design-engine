@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.4.0 — more character
+
+- **Jobs and lead:** `products/jobs.md` names 16 things people do on a screen, from clearing a queue to paying or watching something live. Each says what stays in view, what to say before the last tap, a hard case to try and what may lead. The skill reads the one heading that fits, about 0.4 KB.
+- **Options that differ:** for work tools, dashboards and app screens, at least two of the three options lead with something different. They used to differ mostly in color, type and shape. Navigation, forms, tables and dialogs are the same in all three (`direction/pick.md` → Lead).
+- **First ideas:** the first headline, typeface and concept that come to mind are written down, and at most one of three options may use them. No random draw: it brings variety and loses fit.
+- **Words you type:** "make it bolder", "calm this down", "too busy", "is this ready to ship?" and "unify our buttons" each have their own steps. One clear move for the first three; a list of what was removed and where it went; for unify, a count and your yes before anything changes.
+- **Three versions on one page:** "show me 3 versions of this card" gives one HTML page with today's part and three others in their real place. Your code stays as it is until you pick.
+- **Reviews that remember:** say yes, and the findings stay in `review.md`. The next review says what is fixed, partly fixed, still open, back again, not checked or new. It judges first and reads the old list after. No score: asked for one, it says why.
+- **Charts:** `elements/charts.md`, one short guide, opened only when a screen has a chart: which chart for which question, honest axes, rates with their base, a table view, the phone form.
+- **Room:** `SKILL.md` is back to about 1,200 words. Continue moved to `intake/request.md`; choosing a web icon set is its own file. No load limit went up: a color change stays at 139 KB, a new screen at 184 KB. A new web app goes from 205 to 209 KB.
+- **Tests:** 153, and 54 of 54 deliberate rule breaks are caught.
+- **Not measured:** whether designs vary more. The gate is fixed and ready (`evals/variety/score.mjs`, three briefs, five fresh runs each), and so are cases 70 to 78 in `evals/README.md`.
+
 ## 4.3.0 — every kind of app
 
 - **One map of products (core):** `products/index.md` names all 38 kinds (11 web, 15 mobile, 12 desktop) and 5 flows, from a status page to a wallet or a file manager. They used to be in the full edition only. The skill reads the one heading that fits, under 1 KB.
