@@ -16,13 +16,15 @@ const { runProbe } = await import('../../extras/scripts/probe/run.mjs');
 const { launch } = await import('../../extras/scripts/browser.mjs');
 
 const LIGHT = { name: 'light', colorScheme: 'light' }, DARK = { name: 'dark', colorScheme: 'dark' };
-// code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture
+// code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture · errors: how many are listed
 const CASES = [
   { name: 'normal', themes: [LIGHT, DARK], code: 0 },
   { name: 'blank', code: 3, broken: 'flat' },
   { name: 'sign-in', page: 'account', code: 3, broken: 'password' },
   { name: 'redirected', code: 3, broken: 'address' },
   { name: 'light instead of dark', page: 'light-only', themes: [DARK], code: 3, broken: 'theme' },
+  { name: 'three errors', page: 'errors', code: 0, errors: 3 },
+  { name: 'crash', code: 1, has: { 'hard script': 1 }, errors: 1 },
 ];
 
 const argv = process.argv.slice(2);
@@ -44,7 +46,7 @@ console.log(`In ${name}:`);
 const outDir = mkdtempSync(join(tmpdir(), 'de-probe-pages-'));
 let failed = 0;
 for (const c of wanted) {
-  const { name: title, page = title, code, has = {}, broken = null, ...spec } = c;
+  const { name: title, page = title, code, has = {}, broken = null, errors = 0, ...spec } = c;
   const out = join(outDir, title.replace(/\W+/g, '-'));
   let got, s;
   try {
@@ -56,9 +58,10 @@ for (const c of wanted) {
   for (const f of [...s.findings, ...s.notMeasured]) { const k = `${f.tier} ${f.check}`; found[k] = (found[k] || 0) + 1; }
   const why = s.broken.map((b) => b.kind).join(', ') || null;
   const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-  const ok = got === code && why === broken && same(found, has);
+  const ok = got === code && why === broken && same(found, has) && s.errors.length === errors;
   if (!ok) failed++;
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${title}  expected code ${code}${broken ? ` (${broken})` : ''} ${JSON.stringify(has)}  got ${got}${why ? ` (${why})` : ''} ${JSON.stringify(found)}`);
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${title}  expected code ${code}${broken ? ` (${broken})` : ''} ${JSON.stringify(has)}${errors ? ` errors ${errors}` : ''}  got ${got}${why ? ` (${why})` : ''} ${JSON.stringify(found)}${s.errors.length ? ` errors ${s.errors.length}` : ''}`);
+  if (!ok) for (const e of s.errors) console.log(`        ${e.kind}: ${e.msg} ×${e.count}`);
   if (!ok) for (const f of [...s.findings, ...s.notMeasured]) console.log(`        ${f.tier} ${f.check} · ${f.el}: ${f.msg}`);
 }
 await browser.close();

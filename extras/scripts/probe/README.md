@@ -12,6 +12,7 @@ stays the fast static pre-check before it.
 | `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts a browser: Playwright's own, else the installed Chrome, else Edge. It never downloads one |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `picture.mjs`, `png.mjs` | is this the screen that was asked for; reads a screenshot's pixels in Node, without a package |
+| `errors.mjs` | script errors and files that did not load |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
 | `invariants/*.mjs` | one check each, pure functions of a record: `inset`, `fit`, `target`, `contrast`, `consistency`, `floating`, `cascade` |
@@ -86,6 +87,11 @@ so says it in the spec or in one state: `expect: ['password']`. A page inside a 
 **Not measured.** Text on a photo has no single color behind it, so the probe works out no ratio. It lists the text under
 `notMeasured` in `summary.json` and **Not measured** in `summary.md`: not a finding, not a pass, and no change to the exit
 code. Someone must look (`extras/checks/verify.md` → Probe).
+
+**Errors on the page.** Script errors, failed requests (4xx and 5xx too), pictures and fonts that did not load are listed under
+`errors` and **Errors on the page**, each different message once with a counter. They don't count. One does: a script error, or a
+script that did not load, that leaves the page empty is Hard (`script`). Trackers, ads, browser extensions, a favicon and
+requests a new page cut off are left out.
 
 Exceptions live in the spec, each with a reason: `{ check, sel | match, reason, source }`. Without a reason it lifts
 nothing. A Hard finding lifts only with `source: user` or `locked` (`rules/base.md` → Precedence). Floors take none.

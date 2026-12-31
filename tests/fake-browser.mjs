@@ -45,7 +45,7 @@ export function fakeBrowser(answers = {}, during = () => {}) {
       evaluate: async (fn, arg) => {
         const name = typeof fn === 'string' ? 'source' : fn.name;
         calls.push([name, arg]);
-        const own = { placeholdersInPage: [], collectInPage: structuredClone(REC), shownInPage: { address: page.url(), ...SHOWN } }[name];
+        const own = { placeholdersInPage: [], collectInPage: structuredClone(REC), shownInPage: { address: page.url(), ...SHOWN }, brokenFilesInPage: [] }[name];
         const said = answers[name] ? await answers[name](arg, page) : undefined;
         return own && !Array.isArray(own) ? { ...own, ...said } : said ?? own;
       },

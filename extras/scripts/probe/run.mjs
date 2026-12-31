@@ -28,6 +28,7 @@ import { collectInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
 import { decodePng } from './png.mjs';
 import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
+import { listen, brokenFilesInPage, faults } from './errors.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
 import * as fit from './invariants/fit.mjs';
@@ -73,6 +74,16 @@ function byReason(broken) {
   return [...by.values()];
 }
 
+// one line per error, with how often and in which runs
+function byMessage(errors) {
+  const by = new Map();
+  for (const e of errors) {
+    const k = `${e.kind}|${e.msg}`, was = by.get(k) || { kind: e.kind, msg: e.msg, count: 0, where: [] };
+    by.set(k, { ...was, count: was.count + e.count, where: [...was.where, e.where] });
+  }
+  return [...by.values()];
+}
+
 // one line per unit for the summary: its finding counts
 const byUnit = (built) => built.manifest.map((m) => ({ id: m.id, fingerprint: m.fingerprint, ...m.findings }));
 
@@ -105,10 +116,11 @@ function markdown(s) {
   if (s.notCovered && s.notCovered.length) out.push(`States not in the spec: ${s.notCovered.join(', ')}. Add how to reach each one, or the reason the screen has none.`, '');
   // no counts when nothing ran: "Hard 0" would read as a result
   if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}${s.notMeasured.length ? ` · Not measured ${s.notMeasured.length}` : ''}`, '');
-  const line = (f, name) => `- ${name}${f.check} · ${f.el}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`;
+  const line = (f, name) => `- ${name}${f.check} · ${f.el || 'the page'}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`;
   for (const f of s.findings) out.push(line(f, `${f.tier.toUpperCase()} `));
   if (!s.findings.length && s.checkedOnScreen) out.push('No findings in the runs above. This covers only the devices, themes and states listed.');
   if (s.notMeasured.length) out.push('', '**Not measured** (neither right nor wrong until someone looks):', ...s.notMeasured.map((f) => line(f, '')));
+  if (s.errors && s.errors.length) out.push('', '**Errors on the page** (listed, not counted):', ...s.errors.map((e) => `- ${e.kind}: ${e.msg}${e.count > 1 ? ` ×${e.count}` : ''} (${e.where.join('; ')})`));
   if (s.byUnit && s.byUnit.length) {
     out.push('', 'By unit (units.json):');
     for (const u of s.byUnit) out.push(`- ${u.id}: Floor ${u.floor} · Hard ${u.hard} · Soft ${u.soft} · fingerprint ${u.fingerprint}`);
@@ -231,13 +243,15 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   if (browser) meta.browser = browserName;
   if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json, quiet);
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
-  const findings = [], records = [], crops = [], broken = [];
+  const findings = [], records = [], crops = [], broken = [], errors = [];
   const only = Array.isArray(units) ? units : [];
   let runs = 0, template = '';
   try {
     for (const dev of d.devices) for (const theme of d.themes) for (const state of d.states) {
       const context = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, deviceScaleFactor: dev.scale || 1, colorScheme: theme.colorScheme || 'light', hasTouch: !!dev.touch });
       const page = await context.newPage();
+      const heard = listen(page), where = [dev.name, theme.name, state.name].join(' · ');
+      let files = [];
       try {
         let asked = toUrl(dev.url || spec.url, base), address = null;
         await page.goto(asked, { waitUntil: 'load' });
@@ -264,6 +278,10 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
           if (!bad || !['flat', 'empty', 'theme'].includes(bad.kind)) break;
           if (tries < 3) await page.waitForTimeout(500);
         }
+        files = await page.evaluate(brokenFilesInPage);
+        const stop = bad && ['flat', 'empty'].includes(bad.kind) && faults(heard, files, asked).find((f) => f.stops);
+        // seen on screen, and the fault is the app's: a finding, not a picture of something else
+        if (stop) { findings.push({ tier: 'hard', check: 'script', el: null, role: null, msg: `the page stays empty: ${stop.msg} · nothing else was checked in this run`, where }); runs++; continue; }
         if (bad) { broken.push(bad); continue; }
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
@@ -282,8 +300,11 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
           }
         }
       } catch (e) {
-        findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach this state: ${String(e.message).split('\n')[0]}`, where: [dev.name, theme.name, state.name].join(' · ') });
-      } finally { await context.close(); }
+        findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach this state: ${String(e.message).split('\n')[0]}`, where });
+      } finally {
+        errors.push(...faults(heard, files, toUrl(dev.url || spec.url, base)).map((f) => ({ ...f, where })));
+        await context.close();
+      }
     }
     if (units && runs) {
       const made = await sheets(browser, outDir, crops);
@@ -299,7 +320,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   // a run on an unfilled page never counts as checked; next to runs that did work it is a state nobody reached
   if (template && runs) findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach every state: ${template}`, where: '' });
   const reason_ = runs ? '' : template ? `${template}.` : broken.length ? 'No run showed the screen it should. Give nobody these pictures to judge; repair the way to the screen and run again.' : 'No run reached its page.';
-  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, broken: byReason(broken), brokenRuns: broken.length, reason: reason_ }), outDir, json, quiet);
+  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, broken: byReason(broken), brokenRuns: broken.length, errors: byMessage(errors), reason: reason_ }), outDir, json, quiet);
 }
 
 // check records collected elsewhere; the summary says plainly that the probe did not render them

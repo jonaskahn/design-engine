@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { runProbe } from '../extras/scripts/probe/run.mjs';
 import { decodePng } from '../extras/scripts/probe/png.mjs';
 import { pixelStats, wantedTone, whyBroken } from '../extras/scripts/probe/picture.mjs';
+import { faults } from '../extras/scripts/probe/errors.mjs';
 import { busy, fakeBrowser, png } from './fake-browser.mjs';
 
 const base = { name: 'orders', url: 'http://app.test/orders' };
@@ -113,4 +114,54 @@ test('pixels are counted inside the frame of a native preview only', () => {
   assert.deepEqual(pixelStats(img, { x: 20, y: 0, w: 20, h: 20 }), { flat: 1, light: 0, dark: 1 });
   assert.equal(pixelStats(img, { x: 60, y: 0, w: 20, h: 20 }), null);
   assert.equal(pixelStats(null), null);
+});
+
+const failed = (url, type, why = 'net::ERR_FILE_NOT_FOUND') => ({ url: () => url, resourceType: () => type, failure: () => ({ errorText: why }) });
+const answered = (url, type, status) => ({ url: () => url, status: () => status, request: () => ({ resourceType: () => type }) });
+const thrown = (text, at = 'http://app.test/app.js:1:1') => Object.assign(new Error(text), { stack: `Error: ${text}\n    at go (${at})` });
+
+test('one thrown error, one missing font and one missing picture are exactly three entries, listed and not counted', async (t) => {
+  const font = 'http://app.test/brand.woff2', picture = 'http://app.test/boat.png';
+  const r = await probe(t, { themes: BOTH }, {
+    shownInPage: (_, page) => ({ background: null, asked: page.url() }), shot: () => png(100, 75, (x) => (x % 3 ? [150, 150, 150] : [90, 90, 90])),
+    // the page itself sees the same two files broken
+    brokenFilesInPage: () => [{ kind: 'image', url: picture }, { kind: 'font', name: 'Brand', urls: [font] }],
+  }, (page, step) => {
+    if (step !== 'goto') return;
+    page.emit('pageerror', thrown('orders is undefined'));
+    page.emit('requestfailed', failed(font, 'font'));
+    page.emit('response', answered(picture, 'image', 404));
+    // nobody's fault: a tracker, an extension, a cut-off request, a favicon, a good answer
+    page.emit('requestfailed', failed('https://www.google-analytics.com/g/collect', 'xhr'));
+    page.emit('pageerror', thrown('no tab', 'chrome-extension://abc/x.js:1:1'));
+    page.emit('requestfailed', failed('http://app.test/api', 'fetch', 'net::ERR_ABORTED'));
+    page.emit('response', answered('http://app.test/favicon.ico', 'other', 404));
+    page.emit('response', answered('http://app.test/ok.css', 'stylesheet', 200));
+  });
+  assert.equal(r.code, 0, r.text);
+  assert.deepEqual(r.summary.errors.map((e) => [e.kind, e.msg, e.count]), [
+    ['script', 'orders is undefined', 2], ['font', '/brand.woff2 did not load (net::ERR_FILE_NOT_FOUND)', 2], ['picture', '/boat.png did not load (404)', 2]]);
+  assert.match(r.text, /\*\*Errors on the page\*\* \(listed, not counted\):\n- script: orders is undefined ×2 \(desktop · light · default; desktop · dark · default\)/);
+  assert.equal(r.summary.findings.length, 0);
+});
+
+test('a file that came and is broken is still named', () => {
+  const list = faults([], [{ kind: 'image', url: 'http://cdn.test/a.png' }, { kind: 'image', url: 'data:image/png;base64,AAAA' }, { kind: 'font', name: 'Brand', urls: [] }], 'http://app.test/');
+  assert.deepEqual(list.map((f) => `${f.kind}: ${f.msg}`), ["picture: cdn.test/a.png can't be shown", "picture: a data: picture can't be shown", "font: Brand can't be used"]);
+  const lost = [{ kind: 'font', url: 'http://fonts.test/brand.woff2', why: '404' }];
+  assert.equal(faults(lost, [{ kind: 'font', name: 'Brand', urls: [] }]).length, 1, 'one font, one entry, even when its sheet can not be read');
+});
+
+test('an error that leaves the page empty is Hard; an empty page without one was only not checked', async (t) => {
+  const nothing = { shownInPage: () => empty, shot: flat };
+  const crash = await probe(t, {}, nothing, (page, step) => { if (step === 'goto') page.emit('pageerror', thrown('render failed')); });
+  assert.equal(crash.code, 1, crash.text);
+  assert.deepEqual(crash.summary.findings.map((f) => [f.tier, f.check]), [['hard', 'script']]);
+  assert.match(crash.text, /HARD script · the page: the page stays empty: render failed · nothing else was checked/);
+  const missing = await probe(t, {}, nothing, (page, step) => { if (step === 'goto') page.emit('response', answered('http://app.test/app.js', 'script', 404)); });
+  assert.match(missing.text, /the page stays empty: \/app\.js did not load \(404\)/);
+  // a missing picture does not empty a page
+  const other = await probe(t, {}, nothing, (page, step) => { if (step === 'goto') page.emit('response', answered('http://app.test/a.png', 'image', 404)); });
+  assert.equal(other.code, 3);
+  assert.equal(other.summary.errors.length, 1);
 });
