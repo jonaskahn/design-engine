@@ -49,7 +49,8 @@ Target tool:
 - coding agent in a codebase: reuse existing stack, components, tokens, conventions unless the user authorized replacement;
 - native: platform, its current version, toolkit; which profile defaults apply, which were overridden;
 - several targets: one shared brand section, one short section per target (`platforms/multi-target.md`);
-- no framework instructions unless the framework is known.
+- no framework instructions unless the framework is known;
+- native code comes next and Xcode's, Android's or Expo's own skill is installed: name it and hand it this finished design. Not installed: mention it once, never install it.
 
 ## 3. DESIGN.md
 

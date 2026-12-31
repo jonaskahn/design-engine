@@ -2,6 +2,8 @@
 
 APIs and test tools for a SwiftUI or UIKit build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/ios/look.md`.
 
+**Newest code:** Apple ships agent skills with Xcode 27, for example for SwiftUI. One is installed here: let it write the code from this design, and keep the design's decisions. None: say once that it exists. Never set one up yourself.
+
 ## App Store minimum
 
 Since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. Apple has published no later date: check https://developer.apple.com/news/upcoming-requirements/ before naming one.
