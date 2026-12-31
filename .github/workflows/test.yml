@@ -28,14 +28,28 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: bash scripts/test.sh
-      - name: Install on Windows
+      - name: Install, update and uninstall on Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $project = Join-Path $env:RUNNER_TEMP 'install-test'
           New-Item -ItemType Directory -Path $project | Out-Null
+          $skills = Join-Path $project '.claude/skills'
+          $skill = Join-Path $skills 'design-engine'
           ./install.ps1 -Project -Target $project -Agent claude-code -Yes
-          $skill = Join-Path $project '.claude/skills/design-engine'
-          foreach ($file in 'SKILL.md', 'scripts/slop-scan.mjs', 'extras/index.md') {
+          foreach ($file in 'SKILL.md', 'scripts/slop-scan.mjs', 'extras/index.md', '.install-list') {
             if (-not (Test-Path -LiteralPath (Join-Path $skill $file))) { throw "Not installed: $file" }
           }
+          # An update keeps the edition and saves a changed file
+          ./install.ps1 -Project -Target $project -Agent claude-code -Yes -Edition core
+          Set-Content -LiteralPath (Join-Path $skill 'rules/base.md') -Value 'my rule'
+          ./install.ps1 -Project -Target $project -Agent claude-code -Yes
+          if (Test-Path -LiteralPath (Join-Path $skill 'extras')) { throw 'The update did not keep core' }
+          $saved = @(Get-ChildItem -LiteralPath $skills -Directory -Filter 'design-engine-backup-*')
+          if ($saved.Count -ne 1) { throw "Expected one backup, found $($saved.Count)" }
+          if ((Get-Content -LiteralPath (Join-Path $saved[0].FullName 'rules/base.md')) -ne 'my rule') { throw 'The changed file was not saved' }
+          # Uninstall leaves a foreign file and nothing of ours
+          Set-Content -LiteralPath (Join-Path $skill 'mine.txt') -Value 'mine'
+          ./install.ps1 -Project -Target $project -Agent claude-code -Yes -Uninstall
+          $left = @(Get-ChildItem -LiteralPath $skill -Recurse -Force -File | ForEach-Object { $_.Name })
+          if (($left -join ',') -ne 'mine.txt') { throw "Left behind: $($left -join ', ')" }

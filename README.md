@@ -90,14 +90,20 @@ irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 |
 
 **Full edition, by hand:** download `design-engine-full-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest), unpack it, and put the `design-engine` folder in your agent's skills folder. It has too many files for Gemini uploads; use core there.
 
-**Which version?** On macOS and Linux you get the newest finished release, and the installer shows the change, such as `4.1.0 → 5.4.0`. `--version 5.1.0` takes that one. `--latest` takes `main`, which may be unfinished.
+**Which version?** You get the newest finished release, and the installer shows the change, such as `4.1.0 → 5.4.0`. `--version 5.1.0` takes that one. `--latest` takes `main`, which may be unfinished. On Windows the options are `-Version` and `-Latest`: every option has the same name there, with one dash.
 
-**Updating** (macOS and Linux). Run the same command again. You keep the edition you have; `--edition` changes it. Files you changed or added in the skill folder are saved beside it first, in `design-engine-backup-<date>`. A saved `SKILL.md` is named `SKILL.md.bak` there, so that no agent loads it as a second skill.
+**Updating.** Run the same command again. You keep the edition you have; `--edition` changes it. Files you changed or added in the skill folder are saved beside it first, in `design-engine-backup-<date>`. A saved `SKILL.md` is named `SKILL.md.bak` there, so that no agent loads it as a second skill.
 
-**Removing it** (macOS and Linux). This shows the folders and asks before it removes anything:
+**Removing it.** This shows the folders and asks before it removes anything. macOS and Linux:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --uninstall
+```
+
+Windows (PowerShell 5.1+):
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1))) -Uninstall
 ```
 
 Only files the installer wrote go. Changed files are saved in the backup folder first, your own files and other skills stay. `--project` looks in this project instead, and `--agent` in the places of one agent. A folder from before this version, or from `npx`, has no list of files, so it is kept: install once more and then uninstall, or delete it by hand. Settings you saved in `~/.design-engine` stay too.

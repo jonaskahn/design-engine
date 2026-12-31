@@ -208,7 +208,7 @@ test('a folder without a list: the edition is read from its files, and the whole
 
 test('a damaged list, or no tool for checksums: the whole folder is saved', async (t) => {
   const { first, next } = await releases(t);
-  for (const line of ['../../../outside.md', '/outside.md', 'rules/../../x.md', 'C:\\x.md', 'not a line']) {
+  for (const line of ['../../../outside.md', '/outside.md', 'rules/../../x.md', '.. /x.md', 'C:\\x.md', 'not a line']) {
     const dir = temporary(t);
     await first(dir);
     writeFileSync(skill(dir, '.install-list'), `# version: 5.4.0\n# edition: core\n${line === 'not a line' ? line : `${'0'.repeat(64)}  ${line}`}\n`);
@@ -327,3 +327,92 @@ test('uninstall leaves a folder it did not install', async (t) => {
   assert.match(run.stdout, /Kept, no usable install list/);
   assert.deepEqual(listed(skill(dir)), ['SKILL.md']);
 });
+
+const ps1 = readFileSync(join(root, 'install.ps1'), 'utf8');
+
+test('both installers have the same options, and the help names each one', () => {
+  const plain = (names) => [...new Set(names.map((n) => n.replaceAll('-', '').toLowerCase()))].sort();
+  const helped = (text) => plain([...text.matchAll(/^ {2}--?([A-Za-z][A-Za-z-]*)/gm)].map((m) => m[1]));
+  const read = (text) => /while \[\[ \$# -gt 0 \]\]; do\n([\s\S]*?)\ndone/.exec(text)[1];
+  const sh = plain([...read(script).matchAll(/--([a-z][a-z-]*)(?=[|)])/g)].map((m) => m[1]));
+  const ps = plain([...ps1.slice(0, ps1.indexOf('\n)')).matchAll(/^ {4}(?:\[[^\n]*\] )+\$(\w+)/gm)].map((m) => m[1]));
+  assert.ok(sh.includes('uninstall') && sh.includes('listagents'), sh.join());
+  assert.deepEqual(ps, sh);
+  assert.deepEqual(helped(script), sh);
+  assert.deepEqual(helped(ps1), sh);
+});
+
+// Every sentence an installer can show, without its values, symbols and dashes: `--yes` and `-Yes` read the same.
+function sentences(text, commands) {
+  const found = new Set();
+  for (const line of text.split('\n').filter((l) => commands.test(l) && !l.trim().startsWith('#'))) {
+    for (const [, single, double] of line.matchAll(/'([^']*)'|"((?:[^"]|"")*)"/g)) {
+      let words = single ?? double.replace(/\$\{[^}]*\}/g, '#');
+      while (/\$\([^()]*(?:\([^()]*\)[^()]*)*\)/.test(words)) words = words.replace(/\$\([^()]*(?:\([^()]*\)[^()]*)*\)/, '#');
+      words = words.replace(/\$\w+(?:\[\*\])?/g, '#').replace(/(?<=^|\s)--?[A-Za-z][A-Za-z-]*/g, (option) => option.replaceAll('-', '')).replace(/[·✓▶!#]/gu, ' ').replace(/\s+/g, ' ').trim().replace(/:$/, '').toLowerCase();
+      if (/^[a-z]+ .*[a-z]{2}/.test(words)) found.add(words);
+    }
+  }
+  return found;
+}
+
+test('both installers say the same things', () => {
+  const sh = sentences(script, /\b(?:row|fail|section|choose|prompt) /), ps = sentences(ps1, /\b(?:Write-Row|throw|Write-Section|Select-InstallOption|Read-Host)\b|\$options =/);
+  const only = (a, b) => [...a].filter((s) => !b.has(s)).sort();
+  assert.ok(sh.size > 40, `${sh.size} sentences read`);
+  // PowerShell itself reports a wrong option, value or edition. A shell script unpacks with tar and stops by itself when that fails.
+  assert.deepEqual(only(sh, ps), ['input closed', 'install curl or wget to download the skill', 'missing value for', 'unknown edition: (core or full)', 'unknown option']);
+  assert.deepEqual(only(ps, sh), ['a link was not saved', 'could not unpack the source archive', 'tar is required to unpack the download']);
+});
+
+// PowerShell is on GitHub's machines (7 on Linux and Windows, 5.1 on Windows); elsewhere these are skipped.
+for (const shell of ['pwsh', 'powershell']) {
+  const missing = spawnSync(shell, ['-NoProfile', '-Command', 'exit 0']).status !== 0 && `no ${shell} here`;
+  test(`install.ps1 in ${shell}: install, update and uninstall, as install.sh does them`, { skip: missing }, async (t) => {
+    const dir = temporary(t), { url, asked } = await github(t, { files: { [TAG]: source(t, '5.4.0'), [MAIN]: source(t, '9.9.9'), '/archive/refs/tags/v5.5.0.tar.gz': source(t, '5.5.0') } });
+    const none = await github(t, { latest: '/releases', files: { [MAIN]: source(t, '9.9.9') } });
+    const run = (options, address = url) => new Promise((done) => {
+      const child = spawn(shell, ['-NoProfile', '-Command', `& ([scriptblock]::Create((Get-Content -Raw '${join(root, 'install.ps1')}'))) -Project -Target '${dir}' -Agent codex -Yes ${options}`], {
+        env: { ...process.env, NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', DESIGN_ENGINE_BASE_URL: address },
+      });
+      let stdout = '', stderr = '';
+      child.stdout.on('data', (d) => { stdout += d; });
+      child.stderr.on('data', (d) => { stderr += d; });
+      child.stdin.end();
+      child.on('close', (status) => done({ status, stdout, stderr, all: `${stdout}\n${stderr}` }));
+    });
+    const nothing = await run('', none.url);
+    assert.notEqual(nothing.status, 0);
+    assert.match(nothing.all, /Could not find the newest release/);
+    assert.deepEqual(readdirSync(dir), []);
+    const first = await run('-Edition core');
+    assert.equal(first.status, 0, first.all);
+    assert.match(first.stdout, /Newest release: v5\.4\.0/);
+    assert.ok(![...asked, ...none.asked].includes(MAIN));
+    assert.deepEqual(listed(skill(dir)), CORE);
+    write(skill(dir), { 'rules/base.md': 'my rule\n', 'mine.md': 'mine\n', 'SKILL.md': `${skillText('5.4.0')}mine\n` });
+    const next = await run('-Version 5.5.0');
+    assert.equal(next.status, 0, next.all);
+    assert.match(next.stdout, /Installed 5\.4\.0 \S+ 5\.5\.0 \(core\)/);
+    assert.deepEqual(listed(skill(dir)), CORE, 'still core');
+    assert.deepEqual(listed(backup(dir)), ['SKILL.md.bak', 'mine.md', 'rules/base.md']);
+    assert.equal(readFileSync(backup(dir, 0, 'rules/base.md'), 'utf8'), 'my rule\n');
+    // Either installer reads the other's list: nothing changed, so no second backup.
+    assert.equal((await install(dir, url, ['--yes'])).status, 0);
+    assert.equal((await run('-Version 5.5.0')).status, 0);
+    assert.equal(backups(dir).length, 1);
+    const list = readFileSync(skill(dir, '.install-list'), 'utf8');
+    writeFileSync(join(dir, 'outside.md'), 'not ours\n');
+    writeFileSync(skill(dir, '.install-list'), `${list}${'0'.repeat(64)}  ../../../outside.md\n`);
+    const kept = await run('-Uninstall');
+    assert.notEqual(kept.status, 0);
+    assert.match(kept.stdout, /Kept, no usable install list/);
+    writeFileSync(skill(dir, '.install-list'), list);
+    write(skill(dir), { 'mine.md': 'mine\n', 'rules/base.md': 'again\n' });
+    const gone = await run('-Uninstall');
+    assert.equal(gone.status, 0, gone.all);
+    assert.deepEqual(listed(skill(dir)), ['mine.md']);
+    assert.deepEqual(listed(backup(dir, 1)), ['rules/base.md']);
+    assert.ok(existsSync(join(dir, 'outside.md')));
+  });
+}

@@ -60,7 +60,7 @@ test('CI runs the tests on Windows too, and tries the installer there', () => {
   const ci = readFileSync(join(root, '.github/workflows/test.yml'), 'utf8');
   assert.match(ci, /os: windows-latest\n\s+node: 24/);
   assert.match(ci, /shell: bash/);
-  assert.match(ci, /\.\/install\.ps1 -Project -Target/);
+  for (const step of ['', ' -Edition core', ' -Uninstall']) assert.ok(ci.includes(`./install.ps1 -Project -Target $project -Agent claude-code -Yes${step}\n`), step || 'install');
 });
 
 for (const [increment, expected] of [[undefined, '3.1.2'], ['minor', '3.2.0'], ['major', '4.0.0']]) {

@@ -217,11 +217,12 @@ fingerprints() (
     fi | sort -k 2
 )
 # The list lies in a folder that anyone can edit. One line that this installer would not write, such as
-# a path that leads out of the folder, and none of it is used.
+# a path that leads out of the folder, and none of it is used. Windows drops a dot or a space at the end
+# of a name, so ".. " would lead out too.
 sound_list() {
     [[ -f $1/$list && -r $1/$list && ! -L $1/$list ]] || return 1
     if LC_ALL=C grep -Evq '^#|^([0-9a-f]{64}|-)  [^/\:]+(/[^/\:]+)*$' "$1/$list"; then return 1; fi
-    if LC_ALL=C grep -Eq '(  |/)\.\.?(/|$)' "$1/$list"; then return 1; fi
+    if LC_ALL=C grep -Eq '^[^#].*[. ](/|$)' "$1/$list"; then return 1; fi
 }
 # Can the user's files be told from ours? Names with a line break or a backslash would be misread.
 comparable() {
