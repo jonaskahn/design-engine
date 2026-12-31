@@ -112,7 +112,7 @@ How often is a serious alert (Floor or Hard) right on code nobody wrote for this
 
 **Method.** Public open-source projects with a user interface, chosen by name before any scan: web (React, Vue, Svelte, Angular, plain templates), Swift, Compose, Flutter, WinUI. A shallow checkout of each, read only; nothing of theirs is installed or run. `sample.mjs` draws up to 8 to 10 serious alerts per project at random with a fixed seed, so one large project can't fill the sample. One judge reads each alert in its code and marks it:
 
-- **true:** the code does what the rule names, on a screen a user sees, and none of the rule's own exceptions applies. Whether the project's team would change it is not asked: a hairline under a header is a true `one-sided-divider`, because the skill forbids it.
+- **true:** the code does what the rule names, on a screen a user sees, and none of the rule's own exceptions applies. Whether the project's team would change it is not asked: a hairline under a header was a true `one-sided-divider` in rounds 1 to 4, because the skill forbade it. Since 5.0.1 it is Soft, so a new round no longer draws it.
 - **false:** everything else, with the reason. Test pages, playgrounds, generated and third-party files count as false.
 
 False alarms found in a round may be repaired. The next round then uses projects that no earlier round has seen. All labels are in `round-*.json`, with project, commit, file and line.

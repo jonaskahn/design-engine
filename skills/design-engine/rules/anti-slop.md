@@ -8,10 +8,10 @@ Usability: `rules/usability.md`, same tiers (`rules/base.md` → Tiers) and gate
 
 ## Hard tells
 
-**1. One-sided borders.** A border runs on all four sides or none:
+**1. One-sided stripes.** Color or weight on one side of a box:
 
-- `one-sided-accent`: stripe over 1px on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge; a colored underline, drawn as a border, under a heading or an active tab.
-- `one-sided-divider`: decorative 1px rule on one side, such as `border-b` under header. `borders: structural` (default) allows functional row separators in tables, lists and menus (`tr`, `td`, `li`, `divide-y`). `borders: strict` makes those Hard too: use zebra tint, tonal hover or spacing. A memory line "Never: one-sided borders, including row dividers" makes strict **Recommended** for new projects; show it with the direction. Never change a locked value.
+- `one-sided-accent`: stripe over 1px, or any line in the accent color, on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge; a colored underline, drawn as a border, under a heading or an active tab.
+- `borders: strict` makes every one-sided line Hard, row separators too: use zebra tint, tonal hover or spacing. A memory line against one-sided borders and row dividers makes strict **Recommended** for new projects; show it with the direction. Never change a locked value.
 - `one-sided-native`: same rule on native targets.
 
 Instead: spacing and grouping; tonal surface step; full 1px border around container; tint or leading icon for status; type weight or selected fill (tonal pill, not underline). Link underlines are not borders. Platform components that draw their own separators or indicators (Apple inset-grouped lists, Adwaita boxed lists, `AdwPreferencesGroup`, Kirigami `FormCard`, WinUI `NavigationView` selection, M3 tab indicator) stay as the system draws them, in either mode. Use the component; never hand-draw an imitation.
@@ -55,7 +55,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 ### Typography
 
-- one family for everything, no pairing (Inter or system stack); the web default look is exempt
+- one family for everything, no pairing, on marketing and personal sites; normal in tools, native apps and the web default look
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
 - Inter as stand-in for every proprietary brand face (use reference's own open fallback)
 - one italic, serif or accent-colored word in sans headline
@@ -74,6 +74,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - uniform padding and radius on everything (`uniform-section-padding`: every section `py-24`); broadsheet hairline styling
 - hero metric layout: big number, small label, supporting stats, gradient accent
 - nested cards
+- decorative 1px rule on one side (`one-sided-divider`); row separators in tables, lists and menus are fine
 - grid-line or graph-paper backgrounds on non-canvas pages (*Codex*)
 - reflex masonry for content of one aspect ratio
 

@@ -12,5 +12,5 @@ Motion: fast-01 70ms, fast-02 110ms, moderate-01 150ms; productive standard `cub
 Signature: square controls; left icon rail with flyouts; inline status tags; Blue 60 alone on grey
 Do: tabular figures · layer tokens for depth · one interactive blue
 Don't: round buttons · decorative motion · a second accent hue
-Slop overlap: one-sided hairlines and bottom-border fields stay Hard tells; build the equivalents in `extras/references/index.md` → Choose
+Slop overlap: one-sided hairlines are a Soft tell off Carbon; a stripe in Blue 60 stays Hard
 Licensing: Plex is OFL; the IBM Plex trademark still applies.

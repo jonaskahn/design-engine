@@ -15,8 +15,6 @@ Contents: Choose · Fonts · Index. Entry format: `extras/references/entry-forma
 
 signature move | Hard tell | build instead
 ---|---|---
-one-sided hairline dividers (Carbon, Notion, broadsheets) | 1 | spacing, tonal step, full-border container
-bottom-border-only text fields (Carbon) | 1 | full 1px field border
 emoji page icons (Notion) | 2 | user-picked emoji as page content; UI icons from the project set
 4px bottom lip on buttons (Duolingo) | 1 | offset shadow `0 4px 0` in the darker shade, collapsing on press
 window blur (Raycast) | 6 | system material on macOS and Windows (Mica, Acrylic); solid elsewhere

@@ -13,6 +13,6 @@ Motion: very restrained; hover reveals, smooth page transitions
 Signature: grey sidebar beside a white canvas; page icons the user picks; toggle and callout blocks; quiet section breaks; text-first layout
 Do: warm greys, never cool · one blue for action · generous line length for reading
 Don't: heavy shadows · saturated surfaces · chrome that competes with text
-Slop overlap: Inter off Notion. Emoji UI icons and one-sided hairlines stay Hard tells; build the equivalents in `extras/references/index.md` → Choose
+Slop overlap: Inter off Notion. One-sided hairlines are a Soft tell. Emoji UI icons stay a Hard tell; build the equivalent in `extras/references/index.md` → Choose
 Licensing: block icons are trademarked.
 Conflicts: product accent `#2383e2` vs marketing `#0075de`; use the surface that matches the target.

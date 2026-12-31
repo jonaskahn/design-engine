@@ -102,9 +102,9 @@
   "ux-s13 every no every every no"
  ],
  "rules/anti-slop.md → Hard tells": [
-  "1 one all four none",
+  "1 one one",
   "one 1 one two 4 0 0 one",
-  "one 1 one hard never one never",
+  "every one hard one never",
   "one",
   "1 not not 3 never",
   "2 not",

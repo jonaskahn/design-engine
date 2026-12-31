@@ -18,9 +18,9 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 
 ## Headings and labels
 
-- Headings are statements, questions or verb phrases, key word first: "Pay an invoice", "When will my order ship?", not "Invoice management" (`UX-S3`: depth, form). Noun-only headings only on reference lists. Siblings parallel.
+- A screen title may be a noun: "Invoices". Headings in marketing, help and long pages are statements, questions or verb phrases, key word first: "Pay an invoice", not "Invoice management" (`UX-S3`); noun-only only on reference lists. Siblings parallel.
 - Labels, menu items and rows differ by the first word: "Invoices · overdue", "Invoices · paid".
-- No happy talk or instructions on the primary path (`UX-S5`). A screen that needs instructions failed `UX-H2`: fix the design, not the copy.
+- No happy talk or instructions on the primary path (`UX-S5`). Needs instructions: `UX-H2` failed; fix the design, not the copy.
 
 ## Actions
 

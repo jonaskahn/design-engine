@@ -27,7 +27,7 @@ The project's design in one file: every token, `settings:`, conventions and the 
   | `icon-set` | set, style, license — reason; or `platform` (one native set per target), plus `· web <set, …>` when a web target ships too | scanner: no `icon-reflex` for the named set; with `platform`, `mixed-icon-sets` skips native previews, checks web files |
   | `icons` | `none` · `essential` · `balanced` · `rich` (default balanced) | scanner (`icon-missing`) |
   | `range` | `safe` · `distinct` · `bold`: project baseline from the kind (`direction/range.md`); unset reads distinct | scanner (stack threshold) |
-  | `borders` | `structural` · `strict` (default structural) | scanner (`one-sided-divider`) |
+  | `borders` | `structural` · `strict` (default structural) | scanner (`strict`: Hard) |
   | `text-direction` | `ltr` · `ltr + rtl` · `rtl` | scanner (`rtl-physical`) |
   | `breakpoints` | px widths, smallest first, e.g. `[640, 1024, 1280]`; native: `platform` (size classes, window classes) | scanner (`off-scale-breakpoint`), `layout.md` |
   | `viewports` | web device set in CSS px, smallest first, e.g. `[320, 360, 768, 1024, 1280, 1536, 1920]`; default `platforms/web/responsive.md` → Device set | previews, checks |

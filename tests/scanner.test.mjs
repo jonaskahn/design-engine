@@ -63,7 +63,7 @@ test('tooltip arrows, spinners and full borders are shapes; stripes and underlin
     'stripe.css': '.note { border-left: 4px solid color-mix(in srgb, red 80%, transparent); }\n.hair { border-bottom: color-mix(in oklab, red 30%, transparent); }\n',
     'tabs.css': '.tab { border-bottom: 2px solid transparent; }\n.tab.active { border-bottom-color: blue; }\n',
     'note.tsx': 'export const N = () => <div className="border-l-4 border-l-amber-500">Note</div>\n',
-  }), ['one-sided-accent note.tsx:1', 'one-sided-accent stripe.css:1', 'one-sided-divider stripe.css:2', 'one-sided-divider tabs.css:2']);
+  }), ['one-sided-accent note.tsx:1', 'one-sided-accent stripe.css:1', 'one-sided-accent stripe.css:2', 'one-sided-accent tabs.css:2']);
 });
 
 test('log lines and thrown messages are not copy; the same words on the screen are', (t) => {
@@ -162,7 +162,7 @@ test('rows, joined boxes and drawn shapes are not stripes; a panel edge and a qu
     'b.css': '.start { border-left: 3px solid var(--c); border-bottom: 3px solid var(--c); border-bottom-left-radius: 100%; }\nblockquote { border-left: 3px solid var(--c); }\n.header { border-bottom: 1px solid var(--c); }\n',
     'c.tsx': 'const Search = styled(TextInput)`\n  border-bottom: 1px solid red;\n`\nconst SearchInput = styled.input`\n  border-bottom: 1px solid red;\n`\nconst Bar = styled.div`\n  border-bottom: 1px solid red;\n`\n',
     'd.css': '.border-end { border-right: 1px solid red; }\n.sheet { border-right: 1px solid red; }\n',
-  }), ['one-sided-accent b.css:2', 'one-sided-divider a.tsx:1', 'one-sided-divider b.css:3', 'one-sided-divider c.tsx:2', 'one-sided-divider c.tsx:8', 'one-sided-divider d.css:2']);
+  }), ['one-sided-accent b.css:2', 'one-sided-accent c.tsx:2', 'one-sided-accent c.tsx:8', 'one-sided-accent d.css:2']);
 });
 
 test('an emoji that is data, content or a message to elsewhere is quiet; one used as an icon is found once', (t) => {
@@ -245,4 +245,18 @@ test('a color behind a variable is judged like the color itself, and an unknown 
   assert.deepEqual(pairs({ 'a.css': `:root{--paper:#fff}\n${body}` }), [], 'no value');
   assert.deepEqual(pairs({ 'a.css': `:root{--ink:var(--b);--b:var(--ink);--paper:#fff}\n${body}` }), [], 'a circle ends');
   assert.equal(pairs({ 'a.vue': `<style>:root{--ink:#000;--paper:#fff}\n${body}</style>` }).length, 1);
+});
+
+test('a thin line in a border color is Soft; a stripe, an accent color or strict borders make it Hard', (t) => {
+  const files = {
+    'a.css': ':root{--line:#dcdfe3;--brand:#226766}\n.a{border-bottom:1px solid #ddd}\n.b{border-bottom:1px solid var(--line)}\n.c{border-bottom:1px solid var(--unknown)}\n.d{border-left:4px solid #226766}\n.e{border-bottom:1px solid var(--brand)}\n.f{border-bottom:1px solid var(--text-primary)}\n.g{border-bottom:1px solid var(--color-primary)}\n',
+    'b.tsx': 'export const A = () => <header className="border-b border-gray-200" />\nexport const B = () => <header className="border-b border-primary" />\nexport const C = () => <header className="border-b hover:border-primary" />\nexport const D = () => <header className="border-b border-b-blue-500" />\n',
+    'c.dart': 'final a = Border(bottom: BorderSide(color: Colors.grey));\nfinal b = Border(bottom: BorderSide(color: Colors.blue));\nfinal c = Border(left: BorderSide(color: Colors.grey, width: 4));\n',
+    'd.swift': 'Text("Hi").overlay(Rectangle().frame(height: 1), alignment: .bottom)\nText("Hi").overlay(Rectangle().fill(.blue).frame(height: 1), alignment: .bottom)\nText("Hi").overlay(Rectangle().frame(width: 3), alignment: .leading)\n',
+    'e.xaml': '<Border BorderThickness="0,0,0,1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" />\n<Border BorderThickness="3,0,0,0" />\n<Border BorderThickness="0,0,0,1" BorderBrush="#0F6CBD" />\n',
+  };
+  const say = (design) => JSON.parse(run(project(t, { ...files, 'DESIGN.md': design }), '.').stdout).findings.filter((f) => f.id.startsWith('one-sided')).map((f) => `${f.tier} ${f.file}:${f.line}`).sort();
+  const soft = ['a.css:2', 'a.css:3', 'a.css:4', 'a.css:7', 'b.tsx:1', 'b.tsx:3', 'c.dart:1', 'd.swift:1', 'e.xaml:1'], hard = ['a.css:5', 'a.css:6', 'a.css:8', 'b.tsx:2', 'b.tsx:4', 'c.dart:2', 'c.dart:3', 'd.swift:2', 'd.swift:3', 'e.xaml:2', 'e.xaml:3'];
+  assert.deepEqual(say(''), [...hard.map((f) => `hard ${f}`), ...soft.map((f) => `soft ${f}`)]);
+  assert.deepEqual(say('---\nsettings:\n  borders: strict\n---\n'), [...hard, ...soft].map((f) => `hard ${f}`).sort());
 });

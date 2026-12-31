@@ -35,7 +35,7 @@ One scale for the whole skill: **compact**, **regular**, **comfortable**.
 3. **Space shows grouping.** The gap between groups is clearly larger than the gap inside one (`group-gap`, rendered page only). Rules and borders are for structure, not a stand-in for space.
 4. **Text has room.** Running text keeps the size for its level and the line height for its script (`small-text`, `tight-leading`). Long reading text takes the comfortable leading at every level. A market note can raise either, never lower it. Headings may be tighter than body.
 5. **Contrast without glare.** No pure black on pure white (`pure-black-white`). Dark themes lift surfaces by tone, not shadow, and avoid saturated colors on dark surfaces.
-6. **Structure may be drawn.** Native separators stay. Authored row dividers only under `borders: structural`. Decorative one-sided rules stay Hard.
+6. **Structure may be drawn.** Native separators stay. Authored row dividers only under `borders: structural`. Decorative thin lines are a Soft tell.
 7. **Survives user settings.** Readable when the user overrides line height, paragraph, letter and word spacing (WCAG 1.4.12), and when text scales.
 8. **Targets grow on touch.** The web floor holds everywhere (`UX-F1`). Under a coarse pointer, controls reach touch size.
 

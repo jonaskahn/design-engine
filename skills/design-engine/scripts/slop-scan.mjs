@@ -29,7 +29,7 @@
 //       icon-set: <name>       a recorded choice (no `icon-reflex`); `platform` = one native set per target
 //                              (no `mixed-icon-sets` across targets, elements/icons.md → Per target)
 //       icons: none|essential|balanced|rich   placement density (default balanced)
-//       borders: structural|strict             strict flags authored row dividers
+//       borders: structural|strict             strict flags authored row dividers, and makes every one-sided line Hard
 //       range: safe|distinct|bold              bold raises the soft stack threshold from 3 to 4
 //       text-direction: ltr + rtl              rtl turns on `rtl-physical`
 //       density: compact|regular|comfortable   picks the COMFORT row below (default regular)
@@ -573,6 +573,66 @@ function paintsClearSide(at, hit) {
 }
 const oneSided = (line, ext, at) => oneSidedBorders(line, ext).filter((h) => !/var\(--[\w-]*(?:text-?(?:box|field)|input)/i.test(h.match) && (!h.only || (h.only === 'color' && paintsClearSide(at, h))) && !drawsShape(at, h.at));
 
+// A thin line in a border color is a quiet divider (Soft); the same line in the accent color is a stripe (Hard).
+const HUES = 'red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
+const HUE_WORD = new RegExp(`(?<![\\w-])(?:${HUES}|crimson|tomato|coral|gold|navy|magenta|turquoise|orchid|salmon|maroon|(?:dark|deep|light|medium|royal|sky|steel|dodger|forest|sea|hot|spring)-?(?:${HUES}))(?![\\w-])`, 'i');
+const ACCENT_NAME = /(?<![a-z])(?:accent|primary|brand|tint|danger|error|destructive|success|warning|info|highlight)(?![a-z])/i, QUIET_NAME = /text|foreground|(?:^|[^a-z])on(?:[^a-z]|$)|border|line|divider|separator|outline|surface|background|(?:^|[^a-z])bg|muted|subtle|label/i;
+function accented(text, vars) {
+  const v = lookUp(text, 'light', vars) ?? text;
+  const strong = (c) => (c.oklch ? c.C >= 0.06 : c.s * (1 - Math.abs(2 * c.l - 1)) >= 0.2);
+  const native = [...v.matchAll(/\b0x[0-9a-f]{2}([0-9a-f]{6})\b/gi)].map((m) => `#${m[1]}`).join(' ');
+  if (colorsIn(`${v} ${native}`).some(strong) || HUE_WORD.test(v)) return true;
+  // `colorAccent` and `colorScheme.primary` name the accent; `--text-primary` and `--primary-border` do not
+  return [...v.matchAll(/[\w-]+(?:\.[\w-]+)*/g)].some(([w]) => { const word = w.replace(/([a-z])([A-Z])/g, '$1-$2'); return ACCENT_NAME.test(word) && !QUIET_NAME.test(word); });
+}
+const TW_COLOR = new RegExp(`^border-(?:[lrtbsexy]-)?(?:(?:${HUES})-\\d+|(?:primary|accent|brand|destructive|danger|success|warning|info))(?:/(\\d+))?$`);
+function inAccentColor(line, h, at) {
+  if (/^(?:[\w-]+:)*(?:border|divide)-/.test(h.match) && !h.match.includes(' ') && !/:\s|;/.test(h.match)) {
+    const variant = /^(?:[\w-]+:)*/.exec(h.match)[0], list = styleAround(at, h.at).split(/[\s"'`{}]+/);
+    return list.some((c) => { const m = c.startsWith(variant) && TW_COLOR.exec(c.slice(variant.length)); return m && !(m[1] && +m[1] <= 30); });
+  }
+  if (/BorderThickness/.test(h.match)) return accented(/\bBorderBrush\s*=\s*"([^"]*)"/.exec(styleAround(at, h.at))?.[1] ?? '', at.vars);
+  const own = line.slice(h.at).split(/[;}"]/)[0].replace(/^[\w-]+\s*:/, '');
+  if (/[a-z#(]/i.test(own.replace(/\b\d*\.?\d+(?:px|r?em)|\b(?:solid|dashed|dotted|double|inset|thin|medium|thick)\b|!important/gi, ''))) return accented(own, at.vars);
+  const side = /\bborder(?:-\w+)*-?color\s*:\s*([^;}\n]+)/i.exec(styleAround(at, h.at));
+  return !!side && accented(side[1], at.vars);
+}
+// the thin one-sided lines the author drew for looks: no row separators, no marked words
+function thinLines(line, ext, at) {
+  const hits = oneSided(line, ext, at).filter((h) => h.width === null || h.width <= 1);
+  if (!hits.length) return [];
+  // a dotted or dashed underline marks a word that explains itself, as a browser draws <abbr>
+  const mark = (h) => /^border-?bottom[^,;]*\b(?:dashed|dotted)\b/i.test(h.match);
+  const structural = (h) => at.borders !== 'strict' && structuralContext(line, at, h.at);
+  return hits.filter((h) => !mark(h) && !BETWEEN.test(line) && (!structural(h) || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match)));
+}
+// one-sided lines drawn by hand in native code: [{ line, match, win, width }]
+function nativeLines(lines, ext) {
+  const out = [], num = (re, s) => { const m = re.exec(s); return m ? +m[1] : null; };
+  for (let i = 0; i < lines.length; i++) {
+    const win = lines.slice(i, i + 6).join('\n');
+    if (ext === '.dart') {
+      const m = lines[i].match(/\bBorder(?:Directional)?\(\s*(?:top|bottom|left|right|start|end)\s*:\s*BorderSide/), side = m && callAt(win, win.indexOf('BorderSide'));
+      if (m) out.push({ line: i, match: m[0], win: side, width: num(/\bwidth\s*:\s*(\d*\.?\d+)/, side) ?? (/\bwidth\s*:/.test(side) ? null : 1) });
+    }
+    if (ext === '.swift' && /\.overlay\(/.test(lines[i]) && /\.overlay\([\s\S]{0,160}?Rectangle\(\)[\s\S]{0,120}?\.frame\((?:width|height):\s*[\d.]+\s*\)/.test(win) && /alignment:\s*\.(?:top|bottom|leading|trailing)\b/.test(win)) {
+      const call = callAt(win, win.indexOf('.overlay('));
+      out.push({ line: i, match: '.overlay(Rectangle().frame(…), alignment: edge)', win: call, width: num(/\.frame\((?:width|height):\s*([\d.]+)/, call) });
+    }
+    if (ext === '.kt' && /\bdrawBehind\s*\{|drawWithContent\s*\{/.test(lines[i]) && /drawLine\(/.test(win)) {
+      const call = callAt(win, win.indexOf('drawLine('));
+      out.push({ line: i, match: 'drawBehind { drawLine(…) }', win: call, width: num(/\bstrokeWidth\s*=\s*(\d*\.?\d+)(?:\.dp|f)?/, call) });
+    }
+    if (ext === '.qml' && /^\s*Rectangle\s*\{/.test(lines[i])) {
+      const block = lines.slice(i, i + 8).join('\n').split(/\n\s*\}/)[0];
+      const flat = /\bheight:\s*[1-4]\b/.test(block) && /anchors\.(?:bottom|top):\s*parent\.(?:bottom|top)/.test(block) && !/anchors\.fill/.test(block), upright = /\bwidth:\s*[1-6]\b/.test(block) && /anchors\.(?:left|right):\s*parent\.(?:left|right)/.test(block);
+      if (flat || upright) out.push({ line: i, match: 'Rectangle pinned to one edge', win: block, width: num(flat ? /\bheight:\s*(\d+)/ : /\bwidth:\s*(\d+)/, block) });
+    }
+  }
+  return out;
+}
+const DIVIDER_HINT = 'A thin rule on one side, drawn for looks. Soft: spacing or a tonal step often does it better. Under `borders: strict` it is Hard. In the accent color it is a stripe (one-sided-accent).';
+
 const ROW_NAME = /(?:class(?:Name)?|data-testid|data-slot)\s*=\s*[{"'`]*[^>"'`]*["'`]?[^>"'`]*(?<![\w-])(?:[\w-]+-)?(?:table-(?:row|header|head|cell)|list-item|menu-item|group\/(?:row|item))(?![\w-])/i;
 // one of many: the element is drawn once per item, so a line under it separates rows
 const repeated = (at, tag) => /(?:^|\s)(?::?key\s*=|v-for\s*=|\*ngFor)/.test(tag.attrs) || /\{#each\b[^\n]*\}\s*$/.test(at.text.slice(Math.max(0, tag.index - 200), tag.index));
@@ -626,20 +686,16 @@ function standsAsIcon(line, m) {
 const LINE_RULES = [
   {
     id: 'one-sided-accent', tier: 'hard', scope: 'all',
-    hint: 'A stripe on one side (>1px, or an inset single-side shadow). Use a full border, a tinted surface, a leading icon, or type weight.',
-    test: (line, ext, at) => oneSided(line, ext, at).filter((h) => h.width !== null && h.width > 1 && h.width < 12 && !(h.width <= 2 && at.borders !== 'strict' && /(?:border|divide)-(?:b|t|y|bottom|top)/.test(h.match) && structuralContext(line, at, h.at) && /<t(?:r|h|d|head|body|foot)\b/.test(line + (tagAround(at, h.at) ? `<${tagAround(at, h.at).tag} ` : '')))).map(({ match }) => ({ match })),
+    hint: 'A stripe on one side (over 1px, in the accent color, or an inset single-side shadow). Use a full border, a tinted surface, a leading icon, or type weight.',
+    test: (line, ext, at) => [
+      ...oneSided(line, ext, at).filter((h) => h.width !== null && h.width > 1 && h.width < 12 && !(h.width <= 2 && at.borders !== 'strict' && /(?:border|divide)-(?:b|t|y|bottom|top)/.test(h.match) && structuralContext(line, at, h.at) && /<t(?:r|h|d|head|body|foot)\b/.test(line + (tagAround(at, h.at) ? `<${tagAround(at, h.at).tag} ` : '')))),
+      ...thinLines(line, ext, at).filter((h) => inAccentColor(line, h, at)),
+    ].map(({ match }) => ({ match })),
   },
   {
-    id: 'one-sided-divider', tier: 'hard', scope: 'all',
-    hint: 'A one-sided rule. Separate with spacing, tonal rows, a full-border container, or the platform list component. Custom row separators are allowed only with structural borders.',
-    test: (line, ext, at) => {
-      const hits = oneSided(line, ext, at).filter((h) => h.width === null || h.width <= 1);
-      if (!hits.length) return [];
-      // a dotted or dashed underline marks a word that explains itself, as a browser draws <abbr>
-      const mark = (h) => /^border-?bottom[^,;]*\b(?:dashed|dotted)\b/i.test(h.match);
-      const structural = (h) => at.borders !== 'strict' && structuralContext(line, at, h.at);
-      return hits.filter((h) => !mark(h) && !BETWEEN.test(line) && (!structural(h) || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match))).map(({ match }) => ({ match }));
-    },
+    id: 'one-sided-divider', tier: 'soft', scope: 'all',
+    hint: DIVIDER_HINT,
+    test: (line, ext, at) => thinLines(line, ext, at).filter((h) => !inAccentColor(line, h, at)).map(({ match }) => ({ match, tier: at.borders === 'strict' ? 'hard' : undefined })),
   },
   {
     id: 'emoji-icon', tier: 'hard', scope: 'all',
@@ -761,15 +817,6 @@ const LINE_RULES = [
       ];
       for (const p of pats) { const m = line.match(p); if (m) return [{ match: m[0] }]; }
       return [];
-    },
-  },
-  {
-    id: 'one-sided-native', tier: 'hard', scope: 'native',
-    hint: 'A hand-drawn one-sided rule or stripe in native code. Use the platform list or separator component, a tonal surface, or a full border.',
-    test: (line, ext) => {
-      if (ext !== '.dart') return [];
-      const m = line.match(/\bBorder(?:Directional)?\(\s*(?:top|bottom|left|right|start|end)\s*:\s*BorderSide/);
-      return m ? [{ match: m[0] }] : [];
     },
   },
   {
@@ -1603,20 +1650,13 @@ const FILE_RULES = [
   },
   {
     id: 'one-sided-native', tier: 'hard', scope: 'native',
-    hint: 'A hand-drawn one-sided rule or stripe in native code. Use the platform list or separator component, a tonal surface, or a full border.',
-    test: (lines, ext) => {
-      const out = [];
-      for (let i = 0; i < lines.length; i++) {
-        const win = lines.slice(i, i + 6).join('\n');
-        if (ext === '.swift' && /\.overlay\(/.test(lines[i]) && /\.overlay\([\s\S]{0,160}?Rectangle\(\)[\s\S]{0,120}?\.frame\((?:width|height):\s*[\d.]+\s*\)/.test(win) && /alignment:\s*\.(?:top|bottom|leading|trailing)\b/.test(win)) out.push({ line: i, match: '.overlay(Rectangle().frame(…), alignment: edge)' });
-        if (ext === '.kt' && /\bdrawBehind\s*\{|drawWithContent\s*\{/.test(lines[i]) && /drawLine\(/.test(win)) out.push({ line: i, match: 'drawBehind { drawLine(…) }' });
-        if (ext === '.qml' && /^\s*Rectangle\s*\{/.test(lines[i])) {
-          const block = lines.slice(i, i + 8).join('\n');
-          if ((/\bheight:\s*[1-4]\b/.test(block) && /anchors\.(?:bottom|top):\s*parent\.(?:bottom|top)/.test(block) && !/anchors\.fill/.test(block)) || (/\bwidth:\s*[1-6]\b/.test(block) && /anchors\.(?:left|right):\s*parent\.(?:left|right)/.test(block))) out.push({ line: i, match: 'Rectangle pinned to one edge' });
-        }
-      }
-      return out;
-    },
+    hint: 'A hand-drawn stripe on one side in native code. Use the platform list or separator component, a tonal surface, or a full border.',
+    test: (lines, ext, ctx) => nativeLines(lines, ext).filter((h) => !(h.width !== null && h.width <= 1) || accented(h.win, ctx.vars)),
+  },
+  {
+    id: 'one-sided-divider', tier: 'soft', scope: 'native',
+    hint: DIVIDER_HINT,
+    test: (lines, ext, ctx) => nativeLines(lines, ext).filter((h) => h.width !== null && h.width <= 1 && !accented(h.win, ctx.vars)).map((h) => ({ ...h, tier: ctx.borders === 'strict' ? 'hard' : undefined })),
   },
   {
     id: 'fake-glass-native', tier: 'hard', scope: 'native', idiom: ['chrome', 'controls'],
@@ -2241,7 +2281,7 @@ function main() {
   const level = opt.density || designLevel || 'regular';
   if (!PLATFORMS.includes(opt.platform)) { console.error(`--platform must be one of: ${PLATFORMS.join(', ')}`); return 2; }
   const vars = { light: new Map(), dark: new Map() };
-  const ctx = { spacing, rtl, level, icons, breakpoints, platform: opt.platform, vars };
+  const ctx = { spacing, rtl, level, icons, borders, breakpoints, platform: opt.platform, vars };
   // the web comfort numbers don't judge a native preview (rules/comfort.md → Levels)
   const WEB_COMFORT = new Set(['tight-padding', 'small-text', 'tight-leading']);
   const inScope = (rule, isWeb) => !(isWeb && opt.platform !== 'web' && WEB_COMFORT.has(rule.id)) && (rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb));
@@ -2276,7 +2316,7 @@ function main() {
     const lines = text.split('\n');
     const rawLines = raw.split('\n'), codeLines = code.split('\n');
     const rel = relative(process.cwd(), file) || file;
-    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: shown(hit.match), value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines: rawLines, code: codeLines, idx: i, group: hit.group });
+    const push = (rule, i, hit) => findings.push({ tier: hit.tier || rule.tier, id: rule.id, file: rel, line: i + 1, match: shown(hit.match), value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines: rawLines, code: codeLines, idx: i, group: hit.group });
     if (isWeb) {
       fileLines.set(rel, [rawLines, codeLines]);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));

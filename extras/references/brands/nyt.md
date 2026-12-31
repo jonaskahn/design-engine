@@ -9,4 +9,4 @@ Shape & space: square, rule-separated columns
 Motion: scroll-driven graphics only in interactive features
 Signature moves: headline size as the layout hierarchy; scrollytelling data features; byline and timestamp discipline
 Licensing: NYT typefaces are proprietary.
-Slop overlap: same "broadsheet" caution as FT — serif + hairlines is earned only by a real news hierarchy. One-sided rules stay Hard: `extras/references/index.md` → Choose.
+Slop overlap: same "broadsheet" caution as FT — serif + hairlines is earned only by a real news hierarchy. Thin rules are a Soft tell, a stripe is Hard.

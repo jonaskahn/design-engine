@@ -76,5 +76,8 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C70 | a page inside another app: the web profile, or the host's rules | the host draws frame, colors and depth; the web profile keeps its floors and duties only | `products/hosted-app.md` |
 | C71 | TV focus: Apple avoids a pointer, Google asks for one | each its own; the arrows reach everything on both | `platforms/tv/look.md` → Where they differ |
 | C72 | game art: free, or under the design rules | the world is the game's own; menus, text floors, input and subtitles are not | `products/game.md` → Two layers |
+| C73 | a thin line on one side: Hard, or fine | Soft in a border color, because good products use it and nobody is harmed; a stripe over 1px or in the accent color stays Hard; `borders: strict` makes all of them Hard | `rules/anti-slop.md` → Hard tells 1 |
+| C74 | one font family: a tell, or normal | a tell on marketing and personal sites only; tools and native apps read better with one | `rules/anti-slop.md` → Typography |
+| C75 | noun titles: banned, or fine | fine as the title of a screen, where people look for a place; headings inside marketing, help and long pages say something | `elements/copy.md` → Headings and labels |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.
