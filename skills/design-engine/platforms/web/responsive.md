@@ -19,7 +19,7 @@ Design and check widths, CSS px. A project may replace them in `settings.viewpor
 | desktop large | 1920×1080 | top desktop size (32.21%) |
 | wide check | 2560×1600 | large monitors (3.67%): checks max widths; not a design target |
 
-- Layout holds at every width, not only these (390, 393, 414 px phones fall between): drag the window 320 to 2560 once before calling a screen done.
+- Layout holds at every width, not only these (390, 393, 414 px phones fall between): drag the window 320 to 2560 once before calling a screen done: no jump, overlap or empty gap.
 - Heights are the screen's; browser bars shorten it, so nothing important waits below a full-height fold.
 - **Breakpoints are not the device set.** They are where this layout changes, set by content (`settings.breakpoints`). None yet: start from the stack's, Tailwind 640, 768, 1024, 1280, 1536 ✓, or Android window classes 600, 840, 1200, 1600 dp ✓ when sharing an Android target.
 
@@ -48,7 +48,7 @@ Defaults; surface file or product's own pattern wins.
 | multi-column form | one column, labels on top | one or two columns | two only for short related fields |
 | modal | full-screen sheet, visible close | centered dialog | centered dialog |
 | side panel, inspector | full-screen or bottom sheet | overlay drawer | docked |
-| card grid | one column | two | three or more, by `minmax()`, never by device |
+| card grid | one column; more than 6 alike: compact rows, or one group at a time with its count | two | three or more, by `minmax()`, never by device |
 
 - Media: `srcset` and `sizes`; crop by `<picture>` when the subject would be lost. Long tab rows on phone: scroll with fades, or a select.
 - Components respond to their container (`@container`, `platforms/web/basics.md` → Modern CSS); page shell to the viewport.
@@ -79,10 +79,10 @@ Defaults; surface file or product's own pattern wins.
 
 ## Checks
 
-- Static: ◐ `vh-no-dvh`, ◐ `hover-only`, ◐ `fixed-wide-width`, `off-scale-breakpoint`.
-- On screen, at every device-set width:
-  - no sideways scroll, reflow floor included; tables and code blocks scroll only inside their own box;
-  - the screen's `## Responsive` table holds; unlisted regions don't change;
-  - navigation, primary action, filters reachable at every width;
-  - running text inside `MEASURE` at desktop large and the wide check;
-  - one resize sweep (Device set): no jump, overlap or empty gap.
+On screen, at every device-set width:
+
+- no sideways scroll, reflow floor included; tables and code blocks scroll only inside their own box;
+- the screen's `## Responsive` table holds; unlisted regions don't change;
+- navigation, primary action, filters reachable at every width;
+- running text inside `MEASURE` at desktop large and the wide check;
+- a page over 10 phone screens long: shorten its longest set first, never by hiding prices.
