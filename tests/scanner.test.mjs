@@ -307,3 +307,18 @@ test('empty error phrases are found in a page and in a translation file, with th
   assert.deepEqual(all(t, { 'm.html': '<p>Something went wrong. Please try again.</p><p>Failed to load</p><p>Lorem ipsum dolor</p>' }).map((f) => f.id).sort(), ['generic-error', 'generic-error', 'lorem-ipsum']);
   assert.deepEqual(all(t, { 'en.arb': '{"err":"Failed to load","ok":"Failed to load orders"}' }).map((f) => f.match), ['err: Failed to load']);
 });
+test('--changed reads what git reports as changed, and --github prints it beside the code', (t) => {
+  const dir = project(t, { 'a.css': '.a{color:red}\n.o{border-left:4px solid red}\n' });
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+  const git = (...args) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { cwd: dir, env }).status, 0, args.join(' '));
+  const scan = (...args) => spawnSync(process.execPath, [scanner, ...args], { cwd: dir, env, encoding: 'utf8' });
+  git('init', '-q'); git('add', '.'); git('commit', '-qm', 'a');
+  assert.match(scan('--changed').stdout, /no changed file/);
+  writeFileSync(join(dir, 'b, c.css'), '.s{border-left:4px solid teal}\n');
+  const one = scan('--changed', '--github');
+  assert.equal(one.status, 1);
+  assert.deepEqual(one.stdout.split('\n').filter((l) => l.startsWith('::')).map((l) => l.split('::')[1]), ['error file=b%2C c.css,line=1,title=one-sided-accent']);
+  git('add', '.'); git('commit', '-qm', 'b');
+  assert.equal(JSON.parse(scan('--changed=HEAD~1', '--json').stdout).files, 1);
+  assert.equal(scan('--changed=nope').status, 2);
+});

@@ -39,7 +39,7 @@ One call: this file, `rules/base.md`, `rules/numbers.md`, and the project's own 
    - a neighbour would change a look somebody chose, such as a shared button or a token: ask once, this part alone **Recommended**. Nobody to answer: this part alone, the rest listed.
 4. **Neighbours stay.** The shell, the parts in the same row or stack, the primary action and the text never move, except as step 3 allows. Other faults you see: one line in the report, not fixed.
 5. **Try every state it has:** hover, focus, pressed, selected, disabled, pending, error; each shipped theme; a long label at 200% text. Floors hold in all of them (`rules/base.md` → Floors): contrast, visible focus, a name on every control, a target at least `TARGET`, color never the only sign.
-6. **Scan** the changed files: `node <skill-dir>/scripts/slop-scan.mjs <files>`. The hint of a finding is its rule: no rule file is opened for it. A Floor or Hard finding on the part is fixed. An older one elsewhere in the file is counted, not touched. Never add a waiver to pass.
+6. **Scan** the changed files: `node <skill-dir>/scripts/slop-scan.mjs <files>`. The hint of a finding is its rule: no rule file is opened for it. A Floor or Hard finding on the part is fixed. An older one elsewhere in the file is counted, not touched. Never add a waiver to pass. No scan possible: the last line says "not scanned" and why.
 7. **Look at it** when the project renders here. It does not: write **Not checked on screen**, never "works" or "looks right".
 
 A confirmed DESIGN.md that records the changed value: update that line. No other design file, and never a new one.

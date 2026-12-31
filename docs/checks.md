@@ -32,6 +32,29 @@ The scanner also pairs reset and global rules with the component rules they reac
 
 It leaves out test folders, `*.stories.*` files, build output and well-known libraries too. How often its serious alerts are right on code it has never seen: 72 of 96 (75%), measured on 13 public projects on December 31, 2026. Measured with 5.0.0. 5.0.1 moved thin divider lines from Hard to Soft, and nobody has measured the share again. Method and every label: [`evals/README.md`](../evals/README.md) → 1h.
 
+### In a pull request
+
+`--changed` reads only the files that git reports as changed or new. `--changed=origin/main` compares with a branch. `--github` prints the findings so that GitHub shows them beside the code: Floor and Hard as errors, Soft as warnings. Only Floor and Hard fail the job.
+
+```yaml
+# .github/workflows/design.yml
+name: design
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # the scan compares with the target branch
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .claude/skills/design-engine/scripts/slop-scan.mjs --changed=origin/${{ github.base_ref }} --github
+```
+
+The path is where the skill sits in your repository. It is a text check: a green run says nothing about the rendered page.
+
 ## Automatic check (experimental, off)
 
 `scripts/hook.mjs` can run the scanner after each edit in Claude Code. **It is not ready to turn on for everyday work.** The gate is 85% right alerts, and the last round reached 72 of 96 (75%): one alert in four would send your agent after nothing. Nothing installs it, not even the plugin.

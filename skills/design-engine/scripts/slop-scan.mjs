@@ -6,6 +6,7 @@
 //
 // Usage:
 //   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables] [--waivers]
+//                      [--changed[=<git ref>]] [--github]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android|macos|windows|gnome|kde]
@@ -13,6 +14,9 @@
 // Read as code: comments, log calls and thrown messages are never judged. In a folder, test files (*.test.*, __tests__/,
 // tests/, *.stories.*) and build output are left out; name a test file to scan it. In doubt it stays quiet: a list row,
 // a joined box or a part that may name itself is left to the visual pass. How often it is right: evals/accuracy in the repo.
+//
+// `--changed` reads only the files that git reports as changed or new (`--changed=origin/main` in a pull request), inside
+// the given paths. `--github` prints Floor and Hard as `::error`, Soft as `::warning`, so GitHub shows them beside the code.
 //
 // Tiers: floor (rules/base.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -60,7 +64,8 @@
 // Exit code 2: a wrong option or path (a --design, --measures, --baseline or --screen file that is not there), or no file to scan. Nothing scanned is never a clean result.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { basename, dirname, join, extname, relative, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { basename, dirname, join, extname, relative, resolve, sep } from 'node:path';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -2861,6 +2866,20 @@ function leftOut(rel) {
 }
 
 // a waiver id matches the rule id or its family prefix (`one-sided` covers both one-sided rules)
+// absolute paths of the files that differ from a git ref, new ones included; a string says why it can't be known
+function changedFiles(ref) {
+  const git = (...args) => spawnSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (ref.startsWith('-')) return `${ref} is not a git ref`;
+  const top = git('rev-parse', '--show-toplevel');
+  if (top.error || top.status) return 'this folder is not in a git repository';
+  const root = top.stdout.trim(), known = !git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`).status;
+  if (!known && ref !== 'HEAD') return `git does not know ${ref}`;
+  // against a branch: what this side added since the two parted
+  const base = ref === 'HEAD' ? ref : git('merge-base', ref, 'HEAD').stdout.trim() || ref;
+  const lists = [known ? git('-C', root, 'diff', '--name-only', '--diff-filter=ACMR', '-z', base) : git('-C', root, 'ls-files', '-z'), git('-C', root, 'ls-files', '--others', '--exclude-standard', '-z')];
+  return [...new Set(lists.flatMap((r) => r.stdout.split('\0')).filter(Boolean))].map((f) => resolve(root, f)).filter((f) => existsSync(f));
+}
+
 const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
 
 // returns null, or { reason } (reason may be '') for an inline `slop-ok` covering this rule. A comment covers its own
@@ -2886,6 +2905,8 @@ function main() {
     else if (a === '--rules') opt.rules = true;
     else if (a === '--tables') opt.tables = true;
     else if (a === '--waivers') opt.waivers = true;
+    else if (a === '--github') opt.github = true;
+    else if (a === '--changed' || a.startsWith('--changed=')) opt.changed = a.slice(10) || 'HEAD';
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
     else if (a === '--measures') opt.measures = args[++i] ?? '';
     else if (a === '--baseline') opt.baseline = args[++i] ?? '';
@@ -2944,6 +2965,12 @@ function main() {
   const WEB_COMFORT = new Set(['tight-padding', 'small-text', 'tight-leading']);
   const inScope = (rule, isWeb) => !(isWeb && opt.platform !== 'web' && WEB_COMFORT.has(rule.id)) && (rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb));
   const files = [];
+  if (opt.changed) {
+    const named = opt.paths.filter((p) => existsSync(p)).map((p) => resolve(p)), changed = changedFiles(opt.changed);
+    if (typeof changed === 'string') { console.error(`Nothing was scanned: --changed: ${changed}`); return 2; }
+    opt.paths = changed.filter((f) => named.some((p) => f === p || f.startsWith(p.endsWith(sep) ? p : p + sep)) && !leftOut(relative(process.cwd(), f)));
+    if (!opt.paths.length) { if (opt.json) console.log(JSON.stringify({ files: 0, floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: [], findings: [] }, null, 2)); else console.log('design-engine slop-scan · no changed file that the scanner reads'); return 0; }
+  }
   for (const p of opt.paths) {
     if (!existsSync(p)) { console.error(`Nothing was scanned: ${p} does not exist.`); return 2; }
     walk(resolve(p), files);
@@ -3163,7 +3190,11 @@ function main() {
   for (const f of live.filter((x) => x.tier === 'soft')) { const s = byFile.get(f.file) || new Set(); s.add(f.id); byFile.set(f.file, s); }
   for (const [file, ids] of byFile) if (ids.size >= stackLimit) stacked.push({ file, ids: [...ids] });
 
-  if (opt.json) {
+  if (opt.github) {
+    const esc = (v) => String(v).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'), prop = (v) => esc(v).replace(/:/g, '%3A').replace(/,/g, '%2C');
+    for (const f of live) if (f.tier !== 'cal') for (const at of f.places ?? [{ line: f.line, match: f.match }]) console.log(`::${f.tier === 'soft' ? 'warning' : 'error'} file=${prop(f.file.split(sep).join('/'))},line=${at.line},title=${prop(f.id)}::${esc(`${at.match ?? f.match}. ${f.hint}`)}`);
+    console.log(`design-engine slop-scan · ${sources.size} files · Floor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}`);
+  } else if (opt.json) {
     console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: sources.size, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
     console.log(`design-engine slop-scan · ${sources.size} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);

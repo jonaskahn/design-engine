@@ -18,7 +18,7 @@ What the user gets at the end. Give only the chosen outputs (`intake/host.md` �
 Short, in plain words:
 - what changed or was made, one line per file or screen, and how to see or run it;
 - the look in 3–5 lines with origin tags, when it is new;
-- the check's report line (`checks/quick-check.md` → Report), with what nobody checked; on a changed screen the `kept:` line, on a stress-tested one the `Stress:` line;
+- the check's report line (`checks/quick-check.md` → Report): it names the scan result, or says "not scanned" and why, and what nobody checked; on a changed screen the `kept:` line, on a stress-tested one the `Stress:` line;
 - what is still open and needs the user.
 
 ## 1. Selected direction
