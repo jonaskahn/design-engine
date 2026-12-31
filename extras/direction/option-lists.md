@@ -6,7 +6,7 @@ A locked design answers its own slots; a chosen reference supplies type, shape a
 
 ## Composition
 
-- **Lead,** for a screen with a job: `direction/pick.md` → Lead. It comes before character.
+- **Lead,** for a screen with a job: `direction/first-view.md` → Lead. It comes before character.
 - **Character:** restrained and minimal · content-led · product-led · showcase-led · custom. Turn it into visible decisions on hierarchy, whitespace, imagery and emphasis; never an unexplained adjective in the prompt.
 - **Organization:** a few high-priority modules · section-by-section explanation · card-based modules · alternating editorial sections · timeline or process narrative · dense information structure · custom.
 - **Density:** very spacious · light but sufficient · complete but clean · compact · information-dense; maps to `rules/comfort.md` → Levels. A dense card grid with a very spacious look needs an explicit priority.

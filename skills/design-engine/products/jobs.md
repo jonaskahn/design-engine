@@ -2,7 +2,7 @@
 
 What a person does on a screen, and what that asks of it. Which job: `products/index.md` → Job. Read one heading, two at most.
 
-- **In view:** stays on screen while they do it. **Before the last tap:** said before it counts. **Hard case:** try it on the finished screen. **Can lead:** what may get the most weight in the first view, the usual one first (`direction/pick.md` → Lead).
+- **In view:** stays on screen while they do it. **Before the last tap:** said before it counts. **Hard case:** try it on the finished screen. **Can lead:** what may get the most weight in the first view, the usual one first (`direction/first-view.md` → Lead).
 
 ## Clear a queue
 - **In view:** why the item is here, its age, its owner, how many are left.

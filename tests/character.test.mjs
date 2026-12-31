@@ -22,7 +22,7 @@ test('the map names every job, and each job says what stays, what comes before t
 });
 
 test('options of a work tool differ in what leads, and never in the navigation', () => {
-  const lead = text('direction/pick.md', 'Lead');
+  const lead = text('direction/first-view.md', 'Lead');
   assert.match(lead, /at least two of the three bundles lead with something different/);
   assert.match(lead, /\*\*Navigation stays:\*\* the shell, menu, back, .* are identical in every bundle/);
   assert.doesNotMatch(read('direction/pick.md'), /prefer hue, type and shape/);

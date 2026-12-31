@@ -282,14 +282,27 @@
   "never",
   "never"
  ],
- "direction/pick.md → Lead": [
-  "every",
+ "direction/first-view.md → Deciding value": [
+  "one yes no hard",
+  "only",
+  "one only one",
+  "",
+  "every 320",
+  "nothing never"
+ ],
+ "direction/first-view.md → Lead": [
+  "",
   "two three three one",
-  "every not only",
+  "every only",
   "three one",
   "not",
   "only one one never",
   "one"
+ ],
+ "direction/first-view.md → Empty space": [
+  "two no",
+  "every never",
+  "one no"
  ],
  "direction/plan-check.md → First ideas": [
   "one every",

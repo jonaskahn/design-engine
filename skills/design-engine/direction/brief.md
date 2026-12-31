@@ -20,8 +20,8 @@ Rejected        <3–6 defaults refused, each with its next default: "centered h
 Range: <level> — <origin and reason, Range, below>
 Readings considered: <count → kept, and why (Diverge, below)>   (stub only)
 Readings        <one per bundle: "the chart table", "the harbour signal board">  (stub only)
-Lead            <what gets the most weight in the first view · the moment · first on a small screen>   (full only; screens with a job)
-Signature       <subject move visible in the first viewport; Bold adds a motion move>   (full only)
+Lead            <deciding value and its size · what leads the first view · the moment · first on a small screen>   (full only; screens with a job, direction/first-view.md)
+Signature       <subject move visible in the first viewport, on the deciding value; Bold adds a motion move>   (full only)
 Silhouette      <5–10 line block outline of the screen, top to bottom>              (full only)
 Boldness        <where the permitted signatures go; everything else stays quiet>     (full only)
 ```
@@ -72,7 +72,7 @@ A starting point, not a limit: a brief that asks for more or less character move
 | marketing, product site, nonprofit | Distinct; Bold for a launch | hero, section rhythm, image treatment |
 | commerce, editorial, docs | Distinct | product presentation, reading type; Safe checkout and docs navigation |
 | AI chat | Distinct | empty state, streaming, thinking, composer |
-| app, dashboard, admin on the web | Distinct | what leads the screen (`direction/pick.md` → Lead), the color jobs, how data is drawn; then onboarding and empty states |
+| app, dashboard, admin on the web | Distinct | what leads the screen (`direction/first-view.md`), the color jobs, how data is drawn; then onboarding and empty states |
 | native mobile | Safe | what leads the content, accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |

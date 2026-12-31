@@ -36,7 +36,7 @@ const RULES = {
   'modes/part.md': ['Is it small', 'Load', 'Steps'],
   'modes/review.md': ['5. Learn', '6. Next round'],
   'direction/palette.md': ['Color jobs', 'Build'],
-  'direction/pick.md': ['Lead'],
+  'direction/first-view.md': ['Deciding value', 'Lead', 'Empty space'],
   'direction/plan-check.md': ['First ideas'],
   'direction/intensity.md': ['Louder', 'Quieter', 'Simpler'],
   'direction/versions.md': ['Make'],

@@ -16,7 +16,7 @@ export function tables() {
 }
 
 export function numbersFile(t) {
-  const { COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, CONSIST, TARGET } = t;
+  const { COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, CONSIST, LEAD, LAYER, TARGET } = t;
   const range = ([a, b]) => `${a}–${b}`, pct = (n) => `${Math.round(n * 100)}%`;
   const row = (...cells) => `| ${cells.join(' | ')} |`;
   const list = (o) => Object.entries(o).map(([k, v]) => `${k} ${v}`).join(' · ');
@@ -37,6 +37,7 @@ ${levels.map((l) => row(l, COMFORT[l].body, COMFORT[l].min, COMFORT[l].leading, 
 - **\`MOTION.web\`**, ms: ${list({ ...MOTION.web, hover: range(MOTION.web.hover) })}.
 - **\`ICONS\`**: \`stroke\` ${ICONS.stroke.at20} px at a 20 px icon beside text of weight ${range(ICONS.stroke.weights)}, ${ICONS.stroke.heavy} px beside heavier. \`ramp\`: ${ICONS.ramp.map(([i, x]) => `${i} px icon with ${range(x)} px text`).join(' · ')}.
 - **\`SCRIPT\`**, body leading: ${Object.entries(SCRIPT).map(([k, v]) => `${k} ${range(v.leading)}${v.body ? `, body ${v.body} px` : ''}`).join(' · ')}.
+- **\`LEAD\`**: the deciding value from ${LEAD.times} × body text (\`times\`); a hole is over ${pct(LEAD.empty)} of a panel (\`empty\`). **\`LAYER.min\`**: a box without a border from ${LAYER.min}:1 against its page.
 - **\`TEXT.expansion\`**: localized text runs ${pct(TEXT.expansion)} longer than English.
 - **Tolerances of the checks:** \`DRIFT\` ${DRIFT.px} px, breakpoint ${DRIFT.bp} px · \`CONSIST\` ${CONSIST.px} px and ${pct(CONSIST.share)}, from ${CONSIST.min} parts.
 `;

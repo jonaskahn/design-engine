@@ -6,7 +6,7 @@
 
 1. **One HTML page,** self-contained, outside the source: `previews/versions-<part>.html` in the design folder, or the place `intake/host.md` names. Three versions unless they gave a number; five at most.
 2. **The real place.** Each version sits in the same piece of its real screen (shell, neighbours, the same content), at the same width, with the project's tokens, components, icons and strings. No made-up product. A native part: in its platform's shell and frame (`platforms/device-frames.md`), drawn, and said to be drawn.
-3. **Each version changes one named thing:** order · layout · size of the type · which part has the color · density · how much is shown at once · the lead (`direction/pick.md` → Lead). The name says it: "B · total first".
+3. **Each version changes one named thing:** order · layout · size of the type · which part has the color · density · how much is shown at once · the lead (`direction/first-view.md` → Lead). The name says it: "B · total first".
 4. **Different at a thumbnail.** Shrink the page to a quarter. Two versions look the same: replace one. Three colors of one layout count as one version, unless color was the question.
 5. **At most one** is the first that came to mind (`direction/plan-check.md` → First ideas). At least one stays close to today. Today's version stands first, marked "now", and is not counted.
 6. **Light and dark** when both ship, with one switch for the whole page. Phone and wide when the part changes between them. The state that decides, such as an error or a long name, is shown in every version.

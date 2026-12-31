@@ -26,6 +26,7 @@ Maintainer notes for the tables at the top of `skills/design-engine/scripts/slop
 | `MOTION` | the rest | opinion | |
 | `ICONS`, `SCRIPT`, `TEXT` | all | opinion | |
 | `DRIFT`, `CONSIST` | all | opinion | tolerances of the checks, not design advice |
+| `LEAD`, `LAYER` | all | opinion | starting values from one HR page and 13 older designs; a reason to look, never a standard |
 | `UX-H6` | 0.1 s, 1 s, 10 s | research | NN/g, the three response limits, 1993, updated 2014 |
 
 ## Sources

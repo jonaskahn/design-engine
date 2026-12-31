@@ -21,6 +21,7 @@ const OWN = {
 const surface = (name) => [`products/web/${name}.md`];
 const NEW = ['web, icon set open', 'new design or unsettled market', 'pilot screen takes input', 'new screen takes input', 'At confirmation, or with no pilot'];
 const DATA = ["built screen shows people's or live data", "new screen shows people's or live data", "a judged screen shows people's or live data"];
+const FIRST = 'screen with a job';
 const SCREEN = ['new screen', 'text added or edited', 'spacing or type changes', 'part moves, or a new screen', 'part places icons, or a new screen'];
 
 // One heading of a kinds file, the longest there is: a kind is never read as a whole file.
@@ -43,18 +44,18 @@ const JOBS = {
   'color change': { limit: 141, mode: 'tune', surface: surface('application'), on: ['color'], duties: false, cases: ['intake/questions.md', 'intake/project.md', 'direction/palette-change.md'] },
   'larger change of one part, web': { limit: 140, mode: 'tune', surface: surface('application'), on: ['spacing or type changes'], cases: ['intake/project.md'] },
   'new screen in an existing web product': { limit: 182, mode: 'tune', surface: surface('application'), kind: true, job: true, on: [...SCREEN, DATA[1], 'part takes input'], cases: ['intake/project.md'] },
-  'new web app': { limit: 214, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [...NEW, DATA[0], 'web', 'web, page structure open'], cases: ['intake/questions.md'] },
-  'new work tool': { limit: 221, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [...NEW, DATA[0], 'web', 'web, page structure open'], cases: ['intake/questions.md', 'products/web/line-of-business.md'] },
-  'new dashboard with charts': { limit: 220, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [...NEW, DATA[0], 'web', 'web, page structure open', 'screen has a chart', 'new screen has a chart'], cases: ['intake/questions.md'] },
+  'new web app': { limit: 214, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [FIRST, ...NEW, DATA[0], 'web', 'web, page structure open'], cases: ['intake/questions.md'] },
+  'new work tool': { limit: 221, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [FIRST, ...NEW, DATA[0], 'web', 'web, page structure open'], cases: ['intake/questions.md', 'products/web/line-of-business.md'] },
+  'new dashboard with charts': { limit: 220, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [FIRST, ...NEW, DATA[0], 'web', 'web, page structure open', 'screen has a chart', 'new screen has a chart'], cases: ['intake/questions.md'] },
   'make a part louder, quieter or simpler, web': { limit: 143, mode: 'tune', surface: surface('application'), on: ['louder, quieter, simpler', 'spacing or type changes'], cases: ['intake/project.md'] },
   'ready to ship, web': { limit: 147, mode: 'tune', surface: surface('application'), on: ['finish', 'finish, with live data', 'spacing or type changes'], cases: ['intake/project.md'] },
   'landing page': { limit: 208, mode: 'sketch', surface: surface('marketing'), kind: true, on: [...NEW, 'web', 'web, page structure open'], cases: ['intake/questions.md', 'rules/website-tells.md'] },
-  'new app for two phones': { limit: 251, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md'] },
-  'new app for phone, tablet and foldable': { limit: 260, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md', 'platforms/ios/large.md', 'platforms/android/large.md'] },
-  'browser extension': { limit: 208, mode: 'sketch', type: 'hosted', surface: surface('application'), job: true, on: [...NEW.slice(1), DATA[0], 'web'], cases: ['intake/questions.md'] },
-  'game menus': { limit: 193, mode: 'sketch', type: 'game', job: true, on: [...NEW.slice(1), DATA[0]], cases: ['intake/questions.md'] },
-  'TV app': { limit: 196, mode: 'sketch', type: 'tv', job: true, on: [...NEW.slice(1), DATA[0]], cases: ['intake/questions.md', 'intake/look.md'] },
-  'terminal app': { limit: 191, mode: 'sketch', type: 'terminal', job: true, on: [...NEW.slice(1), DATA[0]], cases: ['intake/questions.md'] },
+  'new app for two phones': { limit: 251, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [FIRST, ...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md'] },
+  'new app for phone, tablet and foldable': { limit: 260, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [FIRST, ...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md', 'platforms/ios/large.md', 'platforms/android/large.md'] },
+  'browser extension': { limit: 208, mode: 'sketch', type: 'hosted', surface: surface('application'), job: true, on: [FIRST, ...NEW.slice(1), DATA[0], 'web'], cases: ['intake/questions.md'] },
+  'game menus': { limit: 193, mode: 'sketch', type: 'game', job: true, on: [FIRST, ...NEW.slice(1), DATA[0]], cases: ['intake/questions.md'] },
+  'TV app': { limit: 196, mode: 'sketch', type: 'tv', job: true, on: [FIRST, ...NEW.slice(1), DATA[0]], cases: ['intake/questions.md', 'intake/look.md'] },
+  'terminal app': { limit: 191, mode: 'sketch', type: 'terminal', job: true, on: [FIRST, ...NEW.slice(1), DATA[0]], cases: ['intake/questions.md'] },
   'review, web': { limit: 139, mode: 'review', surface: surface('application'), kind: true, job: true, on: ['States only', DATA[2], 'a judged screen takes input'], cases: ['intake/project.md'] },
   'review of a dashboard': { limit: 141, mode: 'review', surface: surface('application'), kind: true, job: true, on: ['States only', DATA[2], 'a judged screen has a chart'], cases: ['intake/project.md'] },
   'review, two phones': { limit: 174, mode: 'review', type: 'mobile', surface: [], kind: true, job: true, on: ['States only', DATA[2], 'a judged screen takes input'], cases: ['intake/project.md'] },

@@ -66,7 +66,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C60 | kinds and flows: extras or core | core: what is designed for is core, how deeply it is checked is extras | `products/index.md` |
 | C61 | a device with no profile: "not supported", or the closest profile | neither: six questions, rules borrowed only where the answers match, every number with a source | `products/unknown-device.md` |
 | C62 | missing values: em dash (Data views), or a word | both are fine when the meaning is named; zero and an old value never stand in for a missing one | `elements/components.md` → Honest data |
-| C63 | options for work tools: vary hue, type and shape only, or the screen itself | at least two of three change what leads the screen; navigation, forms, tables and dialogs are the same in all (`UX-H12` stays) | `direction/pick.md` → Lead |
+| C63 | options for work tools: vary hue, type and shape only, or the screen itself | at least two of three change what leads the screen; navigation, forms, tables and dialogs are the same in all (`UX-H12` stays) | `direction/first-view.md` → Lead |
 | C64 | the obvious first idea: banned, or fine | at most one of three options rests on it, with a reason from the subject; never by lot | `direction/plan-check.md` → First ideas |
 | C65 | a review "writes nothing", or keeps a list for the next one | writes a list only after a yes; the old list is opened after this round's findings are written | `modes/review.md` → 6. Next round |
 | C66 | "score this": a review route that gave no score | no score, grade or percentage: it changes from run to run; open findings and what changed since last time | `modes/review.md` → 6. Next round |
@@ -86,5 +86,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C80 | a PRODUCT.md from another skill: follow it, or ignore it | read for facts about users and brand; DESIGN.md and the user win; never changed | `intake/project.md` → Someone else's PRODUCT.md |
 | C81 | a web tool used all day: Safe skin, or its own face | starts at Distinct. Daily use lowers motion, not color, type or drawn data; navigation, forms and dialogs stay plain. Replaces the Safe skin of C51 for web apps; native, money, health and public offices stay Safe, because there the system or trust decides | `direction/brief.md` → Start from the surface |
 | C82 | a list of banned hues (teal, cyan, emerald), or any hue | the fault is an accent nobody gave a job, not its name; gradients, neon, cream with clay and untouched kit palettes stay tells | `direction/palette.md` → Color jobs, `rules/anti-slop.md` → Color |
+| C83 | the lead in one corner and the signature, tiny, in another; "visible in the first viewport" is enough | on a screen with a job they are one thing: the signature shows the deciding value, whole at every width, before the buttons | `direction/first-view.md` → Deciding value |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

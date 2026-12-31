@@ -380,6 +380,10 @@ const DRIFT = { px: 2, bp: 1 };
 // CONSIST: when a part differs from the others of its role, size and platform in the rendered probe
 // (the probe's consistency check): more than px AND more than share of the group's median; groups under min are skipped.
 const CONSIST = { px: 4, share: 0.25, min: 3 };
+// the value people decide with, against body text; the part of a panel that may stay empty in one piece
+// (direction/first-view.md); a box without a border against its page (`faint-layer`)
+const LEAD = { times: 1.5, empty: 0.25 };
+const LAYER = { min: 1.06 };
 const TW_TEXT = { 'text-xs': 12, 'text-sm': 14, 'text-base': 16, 'text-lg': 18, 'text-xl': 20 };
 const TW_LEAD = { 'leading-none': 1, 'leading-tight': 1.25, 'leading-snug': 1.375 };
 const PURE_BLACK = /^(?:#000(?:000)?|black|rgba?\(\s*0\s*[, ]\s*0\s*[, ]\s*0\s*(?:[,/]\s*1(?:\.0+)?\s*)?\))$/i;
@@ -3010,7 +3014,7 @@ function main() {
     else opt.paths.push(a);
   }
   if (opt.tables) {
-    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, CONSIST, TARGET })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
+    for (const [k, v] of Object.entries({ COMFORT, MEASURE, MOTION, ICONS, SCRIPT, TEXT, DRIFT, CONSIST, LEAD, LAYER, TARGET })) console.log(`${k.padEnd(8)} ${JSON.stringify(v)}`);
     return 0;
   }
   if (opt.rules) {

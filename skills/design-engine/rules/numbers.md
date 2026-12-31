@@ -16,5 +16,6 @@ Made from the scanner tables by a script in the repo; never edit by hand. Other 
 - **`MOTION.web`**, ms: xs 100 · sm 150 · md 200 · lg 300 · xl 400 · hover 100–150.
 - **`ICONS`**: `stroke` 1.5 px at a 20 px icon beside text of weight 400–500, 2 px beside heavier. `ramp`: 16 px icon with 13–14 px text · 20 px icon with 15–16 px text · 24 px icon with 18–20 px text.
 - **`SCRIPT`**, body leading: ja-jp 1.7–1.8, body 16 px · zh-cn 1.6–1.8 · ko-kr 1.5–1.7.
+- **`LEAD`**: the deciding value from 1.5 × body text (`times`); a hole is over 25% of a panel (`empty`). **`LAYER.min`**: a box without a border from 1.06:1 against its page.
 - **`TEXT.expansion`**: localized text runs 35% longer than English.
 - **Tolerances of the checks:** `DRIFT` 2 px, breakpoint 1 px · `CONSIST` 4 px and 25%, from 3 parts.

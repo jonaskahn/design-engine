@@ -7,7 +7,7 @@ Change, fix, restyle or add one component, section or screen inside something th
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
 - **2 Scope**: `direction/intensity.md` (louder, quieter, simpler), `checks/finish.md` (finish), `checks/stress.md` (finish, with live data), `elements/unify.md` (unify), `direction/versions.md` (versions)
-- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
+- **3 Build**: `rules/build.md`, `direction/first-view.md` (new screen), `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
 - **4 Verify**: `checks/stress.md` (new screen shows people's or live data); rest loaded
 
 ## Scope
@@ -66,7 +66,7 @@ A screen the product doesn't have yet. A `planned` screen already in code is not
 
 1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why (web: the surface's heading of `products/web/layouts.md`). Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
-3. **Content.** Its job (`products/index.md` → Job) says what stays in view and what leads. Unclear: 2–4 options first (`intake/questions.md` → Options).
+3. **Content.** Its job (`products/index.md` → Job) says what stays in view and what leads; `direction/first-view.md` how large and where. Unclear: 2–4 options first (`intake/questions.md` → Options).
 4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.
 
 The screen file records `template:` and its Entry line.
