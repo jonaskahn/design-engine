@@ -4,7 +4,7 @@ After every build or fix, on each created or changed page or screen, with the to
 
 ## Tokens
 
-Tokens changed and CLI present: `npx @google/design.md spec --rules-only`, `npx @google/design.md diff`.
+Tokens changed and CLI present: `npx --no-install @google/design.md spec --rules-only`, `npx --no-install @google/design.md diff`.
 
 ## Accessibility
 

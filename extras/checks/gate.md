@@ -13,7 +13,7 @@ Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and lo
 
 `checks/quick-check.md` → 1. Scan. More flags: `--measures <file>` (rendered values, `extras/checks/verify.md` → Rendered comfort) · `--baseline <file>` (regions before the edit, `extras/checks/verify.md` → Layout drift). `--platform <name>` for a native preview: `extras/checks/verify-native.md`.
 
-**Second opinion:** a richer installed detector (e.g. `npx impeccable detect`) runs as data. Tiers and waivers stay this skill's.
+**Second opinion:** another design checker the project already has installed may run too, as data. Tiers and waivers stay this skill's. Never download one: `npx` fetches and runs a stranger's code.
 
 ## 2. Probe
 

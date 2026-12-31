@@ -34,7 +34,7 @@ European Accessibility Act applies since 2025-06-28 to covered products and serv
 
 ## Tokens
 
-DESIGN.md plus, when useful, a DTCG 2025.10 `tokens.json` (plain hex strings aren't valid 2025.10 colors: use the color object form). Tokens as CSS custom properties. Tailwind: generate its theme from them (`npx @google/design.md export --format tailwind` / `--format dtcg`).
+DESIGN.md plus, when useful, a DTCG 2025.10 `tokens.json` (plain hex strings aren't valid 2025.10 colors: use the color object form). Tokens as CSS custom properties. Tailwind: generate its theme from them (CLI in the project: `npx --no-install @google/design.md export --format tailwind` / `--format dtcg`).
 
 ## Structure
 

@@ -2,7 +2,7 @@
 
 Contents: When · Rules · Status values · Skeleton
 
-The project's design in one file: every token, `settings:`, conventions and the ledger. Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details). Validate: `npx @google/design.md spec --rules-only`. Another tool needs `tokens.json`: export W3C Design Tokens (DTCG 2025.10) with `npx @google/design.md export --format dtcg`.
+The project's design in one file: every token, `settings:`, conventions and the ledger. Follows the Google Labs DESIGN.md spec (open-sourced April 2026, Apache-2.0, `version: alpha`, still changing; check https://github.com/google-labs-code/design.md before relying on details). The project has its CLI: validate with `npx --no-install @google/design.md spec --rules-only`; another tool needs `tokens.json`: export W3C Design Tokens (DTCG 2025.10) with `npx --no-install @google/design.md export --format dtcg`. Never download it.
 
 ## When
 

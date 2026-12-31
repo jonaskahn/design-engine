@@ -218,3 +218,9 @@ test('email is an extra: routed by the index, with no rule for it left in core',
   assert.deepEqual(skill.map((l) => /^description:.*\(email, .* with the full edition\)|^\*\*Extras\.\*\*|^- \*\*email\*\*: .*an extra/.test(l)), [true, true, true]);
   for (const f of ['plugin.json', 'marketplace.json']) assert.doesNotMatch(readFileSync(join(root, '.claude-plugin', f), 'utf8'), /email/, `${f} promises email for core`);
 });
+
+test('no skill file tells the agent to download and run a package', () => {
+  const skill = full(), bad = [];
+  for (const f of readdirSync(skill, { recursive: true }).filter((x) => /\.(?:md|mjs)$/.test(x))) for (const m of readFileSync(join(skill, f), 'utf8').matchAll(/\b(?:npx|bunx|pnpm dlx|yarn dlx|npm (?:i|install|exec))\s+(?!--no-install\b)[@\w][^\n`]*/g)) bad.push(`${f}: ${m[0]}`);
+  assert.deepEqual(bad, []);
+});
