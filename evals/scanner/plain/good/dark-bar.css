@@ -1,0 +1,5 @@
+/* a dark bar, and an action with a color of its own */
+body { color: #1f2a30; background: #ffffff; }
+.sidebar { color: #ffffff; background: #1f2a30; }
+.btn-primary { padding: 8px 16px; color: #ffffff; background: #2f6b3c; }
+.btn-primary:active { background: #1f2a30; }

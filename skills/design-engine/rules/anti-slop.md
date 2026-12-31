@@ -56,6 +56,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - an accent nobody gave a job (`direction/palette.md` → Color jobs), whatever its hue
 - neon on near-black with glowing card borders; near-black with one loud accent; dark-only by reflex
 - cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`)
+- ◐ a main button in the color of the text and the top bar (`action-is-ink`); a box without an edge that is almost its page (`faint-layer`)
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
 

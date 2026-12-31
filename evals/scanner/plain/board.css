@@ -1,0 +1,7 @@
+:root { --ink: #1f2a30; --ground: #eceff1; --row: #f1f3f5; }
+body { color: var(--ink); background: var(--ground); }
+.topbar { color: #ffffff; background: var(--ink); }
+.btn { padding: 8px 16px; border: 1px solid #6a757c; background: #ffffff; }
+.btn-primary { color: #ffffff; background: var(--ink); }
+.bed-row { padding: 12px 16px; border: 1px solid transparent; background: var(--row); }
+.bed-row:hover { border-color: #6a757c; }

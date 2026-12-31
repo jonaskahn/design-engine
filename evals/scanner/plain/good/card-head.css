@@ -1,0 +1,4 @@
+/* the head of a card is no bar */
+body { color: #1f2a30; background: #ffffff; }
+.card-header { color: #ffffff; background: #1f2a30; }
+.btn-primary { padding: 8px 16px; color: #ffffff; background: #1f2a30; }

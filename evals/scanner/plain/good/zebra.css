@@ -1,0 +1,5 @@
+/* every second row and a hover are meant to be quiet; a gray card on a blue page differs in hue */
+body { color: #1f2a30; background: #eef4ff; }
+.row:nth-child(even) { background: #f1f6ff; }
+.row:hover { background: #f1f6ff; }
+.tile { padding: 16px; background: #f3f3f3; }

@@ -1,0 +1,4 @@
+/* a black button on a light bar: a style, and it stands alone */
+body { color: #1f2a30; background: #ffffff; }
+.topbar { background: #f2f4f5; }
+.btn-primary { padding: 8px 16px; color: #ffffff; background: #1f2a30; }

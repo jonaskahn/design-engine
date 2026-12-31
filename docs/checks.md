@@ -28,6 +28,8 @@ With colors in `DESIGN.md`, the scanner reports a color in the code that the fil
 
 It also reports, and does not count yet: a focus outline taken away from a button or link with nothing in its place, pictures with an empty source, pale text on its own background, gray text on color, skipped heading levels, table basics, filler text, and purple gradients in Swift, Kotlin and Dart. The habits from `rules/anti-slop.md` that code can show are reported the same way, with the scanner's name in brackets there.
 
+Two more look for the opposite of a tell, a screen that is too plain. `action-is-ink`: the main button has the color of the text, and a bar or menu is filled with it too. `faint-layer`: a card or row without a border or shadow is under 1.06:1 against its page. They read plain stylesheets, not Tailwind classes, and only the light theme. On the style sheets of 13 public UI kits and the 12 older demos they raised one false alarm, which is repaired; one demo has a row at 1.04:1. Nobody has judged them on whole products, so they are reported and never counted.
+
 Translation files (`.xcstrings`, `.arb`, `.resx`, `.po`) are read for their wording only, one finding a key, with the key's name in it. German error, link and button phrases are judged where the file says it is German (`lang="de"`, `de` in its name, or the entry's language).
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.

@@ -1122,6 +1122,43 @@ function markupElements(text, rel) {
 }
 
 // a file that can hold its own <style> block
+// ---------- too plain (project-level: direction/palette.md → Color jobs, rules/numbers.md → LAYER) ----------
+// Two weak points that code shows: the main button wears the color of the text and of a filled bar, and a card or row
+// without an edge is almost the page itself. Light theme only, plain stylesheets only; both are reported, never counted.
+const PLAIN_HINT = {
+  'action-is-ink': 'The main button has the color of the text, and a bar or menu is filled with it too, so nothing on the screen says "press here". Give the action a color of its own (direction/palette.md → Color jobs). A black button alone is a fair style. Reported, never counted.',
+  'faint-layer': 'A card, panel or row with no border and no shadow is almost the color of its page (`LAYER.min` in rules/numbers.md), so on many screens it is not there. A clearer step, a thin border, or no box at all. Reported, never counted.',
+};
+const MAIN_BUTTON = /^(?:[\w-]*[-_])?(?:btn|button)[-_]{1,2}(?:primary|main|filled|solid)$|^(?:primary|main)[-_]?(?:btn|button|action|cta)$|^cta$/i;
+const FILLED_BAR = /^(?:(?:app|site|main|page|global)[-_]?)?(?:top|nav|navigation|navbar|top[-_]?(?:bar|nav)|app[-_]?bar|header|sidebar|side[-_]?(?:bar|nav)|menu[-_]?bar|rail)$/i;
+const LAYER_NAME = /^(?:[\w-]*[-_])?(?:card|panel|tile|row|list[-_]?item)$/i, NO_LAYER = /table|grid|flex|form|skeleton|button|btn|toolbar|nav|icon|chart|hero/i;
+const RESTING = (sel) => !/:(?!where\(|is\(|root\b)|\[/.test(sel);
+function plainFindings(sheets, elements, vars, tokens) {
+  const rules = sheets.filter((b) => !b.dark).flatMap((b) => splitTop(b.selector, /,/).map((sel) => ({ b, sel, ds: decls(b.body), sub: subjectOf(sel) })));
+  const seen = (v) => { const c = v && lookUp(v.replace(/\s*!important$/, ''), 'light', vars); return c && !/gradient|url\(|transparent|mix\(|(?:rgba|hsla)\(|\/\s*[\d.]+%?\s*\)|#(?:[0-9a-f]{4}|[0-9a-f]{8})\b/i.test(c) && rgbOf(splitTop(c, /\s/)[0]) ? splitTop(c, /\s/)[0] : null; };
+  const ground = (ds) => seen(ds.findLast((d) => /^background(?:-color)?$/.test(d.prop))?.value);
+  const page = (get, name) => { for (const r of rules.filter((x) => /^(?:html|body|:root)$/.test(x.sel)).reverse()) { const c = get(r.ds); if (c) return c; } return tokens.color.find((t) => t.name === name)?.raw ?? null; };
+  const ink = page((ds) => seen(ds.findLast((d) => d.prop === 'color')?.value), 'on-surface'), ground0 = page(ground, 'surface');
+  const out = [], near = (a, b, by = 24) => a && b && Math.max(...rgbOf(a).map((n, i) => Math.abs(n - rgbOf(b)[i]))) <= by;
+
+  const buttons = rules.filter((r) => RESTING(r.sel) && (r.sub.classes.some((c) => MAIN_BUTTON.test(c)) || (r.sub.classes.includes('primary') && (r.sub.tag === 'button' || r.sub.classes.some((c) => /^(?:btn|button)$/i.test(c)))))).map((r) => ({ ...r, color: ground(r.ds) })).filter((r) => r.color);
+  const bar = rules.find((r) => RESTING(r.sel) && (/^(?:nav|header)$/.test(r.sub.tag ?? '') || r.sub.classes.some((c) => FILLED_BAR.test(c))) && near(ground(r.ds), ink));
+  if (buttons.length && bar && buttons.every((r) => near(r.color, ink))) out.push({ id: 'action-is-ink', b: buttons[0].b, m: `${buttons[0].sel} ${buttons[0].color} = text ${ink} = ${bar.sel}` });
+
+  const edged = new Set(rules.filter((r) => RESTING(r.sel) && r.ds.some((d) => /^(?:border|outline|box-shadow)/.test(d.prop) && !/radius|spacing|collapse/.test(d.prop) && !NEUTRAL_VALUE.test(d.value) && !seeThrough(lookUp(d.value, 'light', vars) ?? d.value))).flatMap((r) => r.sub.classes));
+  const filled = new Set(rules.filter((r) => ground(r.ds)).flatMap((r) => r.sub.classes));
+  for (const r of rules) {
+    const name = r.sub.classes.find((c) => LAYER_NAME.test(c) && !NO_LAYER.test(c));
+    if (!name || !RESTING(r.sel) || r.sub.ancestors.length || r.sub.classes.some((c) => edged.has(c)) || out.some((o) => o.name === name)) continue;
+    // inside another filled box the page is not what lies behind it
+    if (elements.some((e) => e.classes.includes(name) && e.up.some((u) => filled.has(u)))) continue;
+    const c = ground(r.ds), ratio = c && ground0 ? contrastOf(c, ground0) : null;
+    // the same lightness in another hue is still a step
+    if (ratio > 1.004 && ratio < LAYER.min && near(c, ground0, 11)) out.push({ id: 'faint-layer', name, b: r.b, m: `.${name} ${c} on ${ground0}, ${ratio.toFixed(2)}:1` });
+  }
+  return out;
+}
+
 const IN_PAGE = /\.(?:html?|vue|svelte|astro)$/i;
 // sheets: [{ file, order, selector, body, line, lines }], elements: markupElements(), ctx: { level }
 function cascadeFindings(sheets, elements, ctx) {
@@ -3031,7 +3068,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
     console.log(`${'cal'.padEnd(5)}  ${'inline-override'.padEnd(26)} An inline style beats the component's own stylesheet value (e.g. style="bottom:…" on a FAB).`);
     console.log(`${'cal'.padEnd(5)}  ${'layer-contrast'.padEnd(26)} A stacked layer under 3:1 against what is behind it. Needs --measures (rendered layers).`);
-    for (const [id, hint] of Object.entries(DRIFT_HINT)) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
+    for (const [id, hint] of Object.entries({ ...PLAIN_HINT, ...DRIFT_HINT })) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
@@ -3149,6 +3186,13 @@ function main() {
   };
   for (const f of cascadeFindings(sheets, elements, { level, platform: opt.platform })) {
     findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file)?.[0] || null, code: fileLines.get(f.at.file)?.[1], idx: f.at.line });
+  }
+
+  const plain = new Map();
+  for (const p of plainFindings(sheets, elements, vars, tokens)) { const key = `${p.id} ${p.b.file}`; if (!plain.has(key)) plain.set(key, []); plain.get(key).push({ i: p.b.line, m: p.m }); }
+  for (const [key, list] of plain) {
+    const [id, file] = [key.slice(0, key.indexOf(' ')), key.slice(key.indexOf(' ') + 1)], [hit] = grouped(list, id === 'faint-layer' ? 'faint boxes' : 'main buttons'), at = fileLines.get(file);
+    findings.push({ tier: 'cal', id, file, line: hit.line + 1, match: hit.match, value: null, hint: PLAIN_HINT[id], lines: at[0], code: at[1], idx: hit.line, group: hit.group });
   }
 
   const drift = new Map();

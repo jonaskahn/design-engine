@@ -107,6 +107,11 @@ const cases = [
   // reaches 3:1 and a white sheet on a dark scrim pass.
   { name: 'layer contrast', args: ['cascade/fixed.html', '--design', 'cascade/DESIGN.md', '--measures', 'cascade/measures.json', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 3, waived: 0, stacked: 0 },
     ids: ['layer-contrast', 'layer-contrast', 'tight-padding'] },
+  // 5.4.3: too plain. The main button, the text and the top bar share one ink, and a row without an edge is 1.04:1 against its page.
+  // Each look-alike is its own project, because the page color and the text color are read across all files.
+  { name: 'too plain', args: ['plain/board.css', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 2, waived: 0, stacked: 0 },
+    ids: ['action-is-ink', 'faint-layer'] },
+  ...['black-button.css', 'dark-bar.css', 'card-head.css', 'edged.css', 'zebra.css', 'inside.html'].map((f) => ({ name: `too plain, look-alike ${f}`, args: [`plain/good/${f}`, '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } })),
   // Colors behind names: a pair two steps deep, a pair that is pure only in the dark theme, a purple gradient.
   { name: 'color variables', args: ['vars/bad.css', '--design', 'layout/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 1, waived: 0, stacked: 0 },
     ids: ['pure-black-white', 'purple-gradient'] },
