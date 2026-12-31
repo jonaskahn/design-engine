@@ -2101,12 +2101,57 @@ const TW_ARBITRARY = new RegExp(String.raw`(?<![\w-])(?:bg|text|border(?:-[lrtbx
 const THEME_FILE = /(?:^|[\\/._-])(?:(?:design-?)?tokens?|themes?|palettes?|colou?rs?|variables|tailwind\.config|globals?)(?=[._-][\w.-]*$|[\\/])/i;
 const DRAWING = /(?:^|[^a-z])(?:charts?|graphs?|plot|map|illustration|logo|flag|avatar|swatch|syntax|hljs|token|prism)(?:[^a-z]|$)/i;
 const CHART_LIB = /from\s+["'](?:recharts|d3[\w-]*|chart\.js|react-chartjs-2|echarts[\w-]*|@visx\/[\w-]+|@nivo\/[\w-]+|highcharts[\w-]*|victory[\w-]*|apexcharts|plotly[\w.-]*|three|@react-three\/\w+)["']/;
+const kebab = (name) => name.replace(/([a-z])([A-Z])/g, '$1-$2');
+const ourName = (raw) => /^var\(|[{$]/.test(raw) || GENERIC_FONT.test(raw) || OTHER_FONT.test(raw);
+// the colors of one line of Swift, Kotlin, Dart or XAML: [raw, [r, g, b], alpha 0 to 1]
+function nativeColors(l, ext) {
+  const out = [], hex = (raw, h, alphaFirst = true) => {
+    h = h.replace(/^(?:#|0x)/i, '');
+    if (h.length !== 6 && h.length !== 8) return;
+    const a = h.length === 6 ? 'ff' : alphaFirst ? h.slice(0, 2) : h.slice(6), c = h.length === 6 ? h : alphaFirst ? h.slice(2) : h.slice(0, 6);
+    out.push([raw, rgbOf(`#${c}`), parseInt(a, 16) / 255]);
+  };
+  if (ext === '.swift') {
+    for (const m of l.matchAll(/\b(?:UI|NS)?Color\((?:\.\w+,\s*)?red:\s*([\d.]+)(\s*\/\s*255(?:\.0)?)?,\s*green:\s*([\d.]+)(?:\s*\/\s*255(?:\.0)?)?,\s*blue:\s*([\d.]+)(?:\s*\/\s*255(?:\.0)?)?(?:,\s*(?:alpha|opacity):\s*([\d.]+))?/g)) out.push([m[0].replace(/\s+/g, ' ') + ')', [m[1], m[3], m[4]].map((n) => Math.round(n * (m[2] ? 1 : 255))), +(m[5] ?? 1)]);
+    for (const m of l.matchAll(/\b(?:UI|NS)?Color\((?:hex(?:String)?:\s*)?["(]?((?:#|0x)?[0-9a-f]{6}(?:[0-9a-f]{2})?)\b/gi)) hex(m[1], m[1], false);
+  }
+  if (ext === '.kt' || ext === '.dart') for (const m of l.matchAll(/\bColor\(\s*(0x[0-9a-f]{8})\b/gi)) hex(m[1], m[1]);
+  if (ext === '.dart') for (const m of l.matchAll(/\bColor\.from(ARGB|RGBO)\(\s*([\w.]+),\s*([\w.]+),\s*([\w.]+),\s*([\w.]+)\s*\)/g)) { const n = m.slice(2, 6).map(Number); if (!n.some(Number.isNaN)) out.push(m[1] === 'ARGB' ? [m[0], n.slice(1), n[0] / 255] : [m[0], n.slice(0, 3), n[3]]); }
+  if (XAML_EXT.has(ext)) for (const m of l.matchAll(/"(#[0-9a-f]{6}(?:[0-9a-f]{2})?)"/gi)) hex(m[1], m[1]);
+  return out;
+}
+const XAML_EXT = new Set(['.xaml', '.axaml']);
+const NATIVE_DRIFT = new Set(['.swift', '.kt', '.dart', ...XAML_EXT]);
+const NAMED_VALUE = /\b(?:static\s+)?(?:let|val|var|const|final)\s+(?:Color\s+)?\w+(?:\s*:\s*\w+)?\s*=|<(?:Color|SolidColorBrush|x:Double|CornerRadius|FontFamily)\b[^>]*x:Key/; // a named value is a token of its own
+const NATIVE_SHAPE = {
+  '.swift': [/\bcorner(?:Radius|Size)?(?::|\()\s*([\d.]+)|\.cornerRadius\s*=\s*([\d.]+)/g, /\.system\(\s*size:\s*([\d.]+)|\bofSize:\s*([\d.]+)|\.custom\([^)]*?size:\s*([\d.]+)/g, /\.custom\(\s*"([^"]+)"|\bUIFont\(\s*name:\s*"([^"]+)"/g],
+  '.kt': [/\bRoundedCornerShape\(([^)]*\d\.dp[^)]*)\)/g, /\bfontSize\s*=\s*([\d.]+)\.sp/g, /\bR\.font\.(\w+)/g],
+  '.dart': [/\b(?:Border)?Radius\.circular\(\s*([\d.]+)/g, /\bfontSize:\s*([\d.]+)/g, /\bfontFamily:\s*["']([^"']+)|\bGoogleFonts\.([a-z]\w*)\(/g],
+  '.xaml': [/\bCornerRadius(?:"\s+Value)?="([\d., ]+)"/g, /\bFontSize(?:"\s+Value)?="([\d.]+)"/g, /\bFontFamily(?:"\s+Value)?="([^"{]+)"/g],
+};
+NATIVE_SHAPE['.axaml'] = NATIVE_SHAPE['.xaml'];
+function nativeLiterals(text, lines, ext, rel) {
+  const out = [];
+  if (THEME_FILE.test(kebab(rel)) || DRAWING.test(kebab(basename(rel))) || /^\s*import (?:Charts|DGCharts)\b|\bpackage:(?:fl_chart|syncfusion_flutter_charts)|\bcom\.patrykandpatrick\.vico|\b(?:light|dark)ColorScheme\(|\bThemeData\(|<ResourceDictionary\b(?![\s\S]*<(?:Page|Window|UserControl)\b)/m.test(text)) return out;
+  const gaps = [...text.matchAll(/\b(?:padding|Padding|spacing|EdgeInsets\.all)\b[^\n\d]{0,24}(\d+(?:\.\d+)?)/g)].map((m) => +m[1]).filter(Boolean);
+  lines.forEach((l, i) => {
+    if (NAMED_VALUE.test(l)) return;
+    const dark = /dark/i.test(l);
+    for (const [raw, value, alpha] of nativeColors(l, ext)) if (value && alpha > 0 && !(alpha < 1 && (value.every((n) => n === 0) || value.every((n) => n === 255)))) out.push({ kind: 'color', value, raw, i, dark });
+    if (/\bshadow|Shadow/.test(l)) for (let k = out.length - 1; k >= 0 && out[k].i === i && out[k].kind === 'color'; k--) out.pop();
+    const [radius, size, font] = NATIVE_SHAPE[ext], found = (m) => m.slice(1).find((v) => v !== undefined), box = [...l.matchAll(/\b(?:width|height|size|Width|Height)\b\s*[:=(]\s*"?(\d+(?:\.\d+)?)/g)].map((m) => +m[1]);
+    for (const m of l.matchAll(radius)) for (const [raw] of found(m).matchAll(/\d+(?:\.\d+)?/g)) if (+raw && +raw < 100 && !box.some((side) => raw * 2 >= side - 1)) out.push({ kind: 'radius', value: +raw, raw, i, gaps });
+    for (const m of l.matchAll(size)) if (!/\bImage\(|\bIcon\(|systemName|SymbolIcon|FontIcon/.test(l)) out.push({ kind: 'size', value: +found(m), raw: found(m), i });
+    for (const m of l.matchAll(font)) { const name = found(m).split(',')[0].trim(); if (!ourName(name)) out.push({ kind: 'font', value: name.replace(/^.*#/, ''), raw: name, i }); }
+  });
+  return out;
+}
 // [{ kind, value, raw, i, dark }]: every literal of one file that DESIGN.md could own
 const GENERIC_FONT = /^(?:inherit|initial|unset|revert|serif|sans-serif|cursive|fantasy|emoji|math|system-ui|ui-[\w-]+|-apple-system|BlinkMacSystemFont)$/i;
 const OTHER_FONT = /icon|symbol|awesome|glyph|emoji|mono|code|consol|menlo|courier|katex/i; // icons and code keep their own face
 function literalsIn(text, lines, ext, rel) {
   const out = [];
-  if (THEME_FILE.test(rel) || DRAWING.test(basename(rel).replace(/([a-z])([A-Z])/g, '$1-$2')) || CHART_LIB.test(text)) return out;
+  if (THEME_FILE.test(kebab(rel)) || DRAWING.test(kebab(basename(rel))) || CHART_LIB.test(text)) return out;
   const color = (raw, i, dark = false) => {
     const value = rgbOf(raw), clear = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})0+$/i.test(raw) || /[,/]\s*0(?:\.0+)?%?\s*\)$/.test(raw);
     const faint = /^#(?:[0-9a-f]{4}|[0-9a-f]{8})$/i.test(raw) || /(?:rgba|hsla)\(|\/\s*[\d.]+%?\s*\)$/i.test(raw);
@@ -2122,7 +2167,7 @@ function literalsIn(text, lines, ext, rel) {
   const shape = (kind, v, i, box = []) => {
     if (kind === 'font') {
       const first = v.split(',')[0].trim().replace(/^["']|["']$/g, '');
-      if (first && !/^var\(|[{$]/.test(first) && !GENERIC_FONT.test(first) && !OTHER_FONT.test(first)) out.push({ kind, value: first, raw: first, i });
+      if (first && !ourName(first)) out.push({ kind, value: first, raw: first, i });
       return;
     }
     for (const m of v.replace(/\b(?:var|calc|clamp|min|max)\((?:[^()]|\([^()]*\))*\)/g, '').matchAll(/(?<![\w.#-])(\d*\.?\d+)(px|rem)?(?![\w%.])/g)) {
@@ -2154,7 +2199,7 @@ function literalsIn(text, lines, ext, rel) {
   return out;
 }
 // does this file hold a listed color at all? Variables and theme files count here
-const usesToken = (text, tokens) => tokens.font.some((t) => text.includes(t.name)) || [...text.matchAll(new RegExp(COLOR, 'gi'))].some(([raw]) => { const v = rgbOf(raw); return v && tokens.color.some((t) => sameColor(t.value, v)); });
+const usesToken = (text, tokens, ext) => tokens.font.some((t) => text.includes(t.name)) || (NATIVE_DRIFT.has(ext) && text.split('\n').some((l) => nativeColors(l, ext).some(([, v]) => v && tokens.color.some((t) => sameColor(t.value, v))))) || [...text.matchAll(new RegExp(COLOR, 'gi'))].some(([raw]) => { const v = rgbOf(raw); return v && tokens.color.some((t) => sameColor(t.value, v)); });
 const sameColor = (a, b) => a.every((n, k) => Math.abs(n - b[k]) <= 1);
 // one finding per rule and file, `places` holding the rest; tokens: what DESIGN.md lists, by kind
 function designDrift(found, tokens) {
@@ -2261,7 +2306,7 @@ function group(fmText, name) {
 // what DESIGN.md lists, plus the colors of the token files it names
 function readTokens(fmText, text, path) {
   const tokens = { color: [], radius: [], size: [], font: [] }, { color, radius, size, font } = tokens;
-  const px = (raw) => [...raw.matchAll(/(\d*\.?\d+)(px|rem)?(?![\w%.])/g)].map((m) => (m[2] === 'rem' ? m[1] * 16 : +m[1])).filter(Boolean);
+  const px = (raw) => [...raw.matchAll(/(\d*\.?\d+)(px|rem|pt|dp|sp|epx)?(?![\w%.])/g)].map((m) => (m[2] === 'rem' ? m[1] * 16 : +m[1])).filter(Boolean);
   const add = (name, raw) => { const value = rgbOf(raw); if (value) color.push({ name, raw, value }); };
   for (const [name, value] of group(fmText, 'colors')) add(name, value);
   for (const [name, raw] of group(fmText, 'rounded')) for (const value of px(raw)) radius.push({ name, raw, value });
@@ -2460,8 +2505,11 @@ function main() {
       fileLines.set(rel, [rawLines, codeLines]);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
       if (MARKUP_EXT.has(ext)) elements.push(...markupElements(text, rel));
-      ours ||= usesToken(text, tokens);
-      if (tokens.color.length || tokens.font.length) literals.push(...literalsIn(text, lines, ext, rel).map((l) => ({ ...l, file: rel })));
+    }
+    if ((isWeb || NATIVE_DRIFT.has(ext)) && (tokens.color.length || tokens.font.length)) {
+      fileLines.set(rel, [rawLines, codeLines]);
+      ours ||= usesToken(text, tokens, ext);
+      literals.push(...(NATIVE_DRIFT.has(ext) ? nativeLiterals : literalsIn)(text, lines, ext, rel).map((l) => ({ ...l, file: rel })));
     }
 
     let offset = 0;
@@ -2495,7 +2543,10 @@ function main() {
   }
 
   const drift = new Map();
-  for (const d of ours ? designDrift(literals, tokens) : []) { const key = `${d.id} ${d.file}`; if (!drift.has(key)) drift.set(key, []); drift.get(key).push(d); }
+  const strays = designDrift(literals, tokens);
+  // one file rarely shows whose DESIGN.md it is: look at the rest of its folder before staying quiet
+  if (strays.length && !ours) { const near = []; walk(dirname(designPath), near); ours = near.slice(0, 600).some((f) => usesToken(readText(f), tokens, extname(f).toLowerCase())); }
+  for (const d of ours ? strays : []) { const key = `${d.id} ${d.file}`; if (!drift.has(key)) drift.set(key, []); drift.get(key).push(d); }
   for (const list of drift.values()) {
     const [hit] = grouped(list, 'not in DESIGN.md'), { id, file } = list[0], at = fileLines.get(file);
     findings.push({ tier: 'cal', id, file, line: hit.line + 1, match: hit.match, value: null, hint: DRIFT_HINT[id], lines: at[0], code: at[1], idx: hit.line, group: hit.group });

@@ -1,0 +1,5 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <Border Background="#FFFF00AA" CornerRadius="13">
+    <TextBlock Text="{x:Bind Order.Name}" FontSize="17" FontFamily="Georgia" />
+  </Border>
+</UserControl>

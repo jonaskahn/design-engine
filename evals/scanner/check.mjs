@@ -58,7 +58,10 @@ const cases = [
   // see-through ones, a dark theme that DESIGN.md does not describe, a chart, a logo, a theme file, inner corners, pills, icon and code fonts.
   { name: 'off DESIGN.md', args: ['drift/orders.css', 'drift/OrderRow.tsx', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 7, waived: 0, stacked: 0 },
     ids: ['off-token-color', 'off-token-color', 'off-token-font', 'off-token-radius', 'off-token-radius', 'off-token-size', 'off-token-size'] },
-  { name: 'on DESIGN.md', args: ['drift/good', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
+  // the same four in Swift, Kotlin, Dart and XAML: one bad file each; the good folder has system styles, named values, an icon size and a theme file
+  ...['OrderRow.swift', 'OrderRow.kt', 'order_row.dart', 'OrderRow.xaml'].map((f) => ({ name: `off DESIGN.md, ${f}`, args: [`drift/native/${f}`, '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 4, waived: 0, stacked: 0 },
+    ids: ['off-token-color', 'off-token-font', 'off-token-radius', 'off-token-size'] })),
+  { name: 'on DESIGN.md', args: ['drift/good', 'drift/native/good', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // Responsive web (platforms/web/responsive.md). Static: a 100vh hero with no dvh, row actions shown on hover only, a
   // 520px fixed width and a Tailwind min-w-[640px] with no max width (the 480px search with max-width: 100% passes).
   // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label
