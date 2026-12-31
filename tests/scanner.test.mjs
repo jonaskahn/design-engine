@@ -233,3 +233,16 @@ test('a named file that is not there stops the scan', (t) => {
   assert.equal(spawnSync(process.execPath, [scanner, 'a.css', '--design'], { cwd: dir }).status, 2);
   assert.equal(run(dir, 'a.css').status, 0, 'no option and no DESIGN.md is fine');
 });
+
+test('a color behind a variable is judged like the color itself, and an unknown one never', (t) => {
+  const body = 'body{color:var(--ink);background:var(--paper)}\n', pairs = (files) => found(run(project(t, files), '.')).filter((f) => f.includes('pure-black-white'));
+  const [hit] = pairs({ 'tokens.css': ':root{--ink:#000;--paper:#fff}\n', 'a.css': body });
+  assert.match(hit, /color: var\(--ink\) = #000; background: var\(--paper\) = #fff/, 'the name is shown, the value too, across files');
+  assert.equal(pairs({ 'a.css': `:root{--k:#000;--ink:var(--k)}\n${body.replace('var(--paper)', 'var(--paper, #fff)')}` }).length, 1, 'a chain and a fallback');
+  assert.equal(pairs({ 'a.css': `:root{--ink:#222;--paper:#fff}\n.dark{--ink:#fff;--paper:#000}\n${body}` }).length, 1, 'only the dark theme is pure');
+  assert.equal(pairs({ 'a.css': 'body{color:light-dark(#000, #eee);background:light-dark(#fff, #111)}\n' }).length, 1);
+  assert.deepEqual(pairs({ 'a.css': `.a{--ink:#000}\n.b{--ink:#333}\n:root{--paper:#fff}\n${body}` }), [], 'two values in one theme');
+  assert.deepEqual(pairs({ 'a.css': `:root{--paper:#fff}\n${body}` }), [], 'no value');
+  assert.deepEqual(pairs({ 'a.css': `:root{--ink:var(--b);--b:var(--ink);--paper:#fff}\n${body}` }), [], 'a circle ends');
+  assert.equal(pairs({ 'a.vue': `<style>:root{--ink:#000;--paper:#fff}\n${body}</style>` }).length, 1);
+});

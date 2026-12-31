@@ -676,11 +676,11 @@ const LINE_RULES = [
   {
     id: 'purple-gradient', tier: 'soft', scope: 'web',
     hint: 'Wave-1 tell. If the brief needs a gradient, derive it from the locked palette and give the reason in the ledger.',
-    test: (line) => {
+    test: (line, ext, at) => {
       const out = [];
       for (const m of line.matchAll(/(?<![\w-])(?:[\w-]+:)*(?:from|via|to)-(?:purple|violet|indigo|fuchsia)-\d{2,3}\b/g)) out.push({ match: m[0] });
       for (const m of line.matchAll(/(?:linear|radial|conic)-gradient\(([^;]*)/gi)) {
-        const body = m[1];
+        const body = colorsShown([m[1]], false, at.vars).map((c) => c.values[0] ?? m[1]).join(' ');
         if (/\b(?:purple|violet|indigo|fuchsia|magenta|blueviolet|mediumpurple|rebeccapurple)\b/i.test(body) || colorsIn(body).some(isPurple)) out.push({ match: m[0].slice(0, 80) });
       }
       return out;
@@ -838,17 +838,79 @@ function lineAt(text, idx) {
 // lines from i up to n lines, stopping before the next line that opens the same construct
 const windowAt = (lines, i, n, opener) => { const out = [lines[i]]; for (let j = i + 1; j < Math.min(lines.length, i + n); j++) { if (opener.test(lines[j])) break; out.push(lines[j]); } return out.join('\n'); };
 
-// [{ selector, body, line, local }] (local: the block styles only its own page or component) from stylesheets and <style> blocks; never from JS/TS (braces everywhere)
-function cssBlocks(text, ext) {
+// ---------- color variables ----------
+// `color: var(--ink)` is judged by the color behind the name. Names come from all CSS of the scan, light and dark apart;
+// a name with two values in one theme, or with none, is unknown, and an unknown color is never judged.
+const DARK = /prefers-color-scheme\s*:\s*dark|(?:^|[\s.:([-])dark(?:-theme|-mode)?(?![\w-])|data-[\w-]*(?:theme|mode|scheme)\s*=\s*["']?dark/i;
+const OTHER_MEDIA = /@media[^{]*\b(?:print|prefers-contrast|forced-colors)\b/i;
+function readVars(css, vars) {
+  if (!css.includes('--')) return;
+  const open = []; let from = 0;
+  const flush = (to) => {
+    const m = /^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*(?:!important\s*)?$/.exec(css.slice(from, to));
+    if (!m || open.some((o) => o.other)) return;
+    const theme = vars[open.some((o) => o.dark) ? 'dark' : 'light'], value = m[2].toLowerCase();
+    theme.set(m[1], !theme.has(m[1]) || theme.get(m[1]) === value ? value : null);
+  };
+  for (const m of css.matchAll(/[{};]/g)) {
+    if (m[0] === ';' && /\([^)]*$/.test(css.slice(from, m.index))) continue; // url(data:…;base64,…)
+    if (m[0] === '{') { const head = css.slice(from, m.index); open.push({ dark: DARK.test(head), other: OTHER_MEDIA.test(head) }); } else flush(m.index);
+    if (m[0] === '}') open.pop();
+    from = m.index + 1;
+  }
+}
+// one theme's value with its variables replaced, three steps deep at most; null when a name is unknown
+function lookUp(value, theme, vars, steps = 3) {
+  let v = value.replace(/\blight-dark\(\s*([^,()]+(?:\([^()]*\))?)\s*,\s*([^,()]+(?:\([^()]*\))?)\s*\)/gi, (_, a, b) => (theme === 'dark' ? b : a).trim());
+  if (!/\bvar\(/.test(v)) return v;
+  if (!steps) return null;
+  let known = true;
+  v = v.replace(/\bvar\(\s*(--[\w-]+)\s*(?:,((?:[^()]|\((?:[^()]|\([^()]*\))*\))*))?\)/g, (_, name, fallback) => {
+    const at = theme === 'dark' && vars.dark.has(name) ? vars.dark : vars.light;
+    const got = at.has(name) ? at.get(name) : fallback?.trim();
+    if (!got) known = false;
+    return got || '';
+  });
+  return known ? lookUp(v, theme, vars, steps - 1) : null;
+}
+// what a declaration can show: one entry per theme, one alone when both read the same
+function colorsShown(values, dark, vars) {
+  const of = (theme) => ({ theme, values: values.map((v) => lookUp(v, theme, vars)) });
+  if (dark) return [of('dark')];
+  const light = of('light');
+  if (!values.some((v) => /\bvar\(|\blight-dark\(/.test(v))) return [light];
+  const night = of('dark');
+  return night.values.join() === light.values.join() ? [light] : [light, night];
+}
+// `var(--ink) = #000`: the name leads to the place to fix
+const named = (value, got) => (value === got || got === null ? value : `${value} = ${got}`);
+
+// where a stylesheet is inside `@media (prefers-color-scheme: dark)`
+function darkRanges(src) {
+  const out = [];
+  for (const m of src.matchAll(/@media[^{};]*prefers-color-scheme\s*:\s*dark[^{};]*\{/gi)) {
+    let depth = 1, i = m.index + m[0].length;
+    for (; i < src.length && depth; i++) if (src[i] === '{') depth++; else if (src[i] === '}') depth--;
+    out.push([m.index, i]);
+  }
+  return out;
+}
+
+// [{ selector, body, line, local, dark }] (local: the block styles only its own page or component) from stylesheets and <style> blocks; never from JS/TS (braces everywhere)
+function cssChunks(text, ext) {
   const chunks = [];
   if (STYLE_EXT.has(ext)) chunks.push({ src: text, offset: 0 });
   else if (STYLE_IN_MARKUP.has(ext)) for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) chunks.push({ src: m[1], offset: m.index + m[0].indexOf(m[1]), local: ext === '.vue' ? /^<style\b[^>]*\b(?:scoped|module)\b/i.test(m[0]) : !/^<style\b[^>]*\b(?:is:global|global)\b/i.test(m[0]) });
+  return chunks;
+}
+function cssBlocks(text, ext) {
   const out = [];
-  for (const { src, offset, local = false } of chunks) {
+  for (const { src, offset, local = false } of cssChunks(text, ext)) {
+    const night = darkRanges(src);
     for (const m of src.matchAll(/(?<=^|[{}])([^{}]+)\{([^{}]*)\}/g)) {
       const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
       if (!selector || selector.startsWith('@')) continue;
-      out.push({ selector, body: m[2], local: local && !/:global\b/.test(selector), line: lineAt(text, offset + m.index + m[0].indexOf(m[1].trim())) });
+      out.push({ selector, body: m[2], local: local && !/:global\b/.test(selector), dark: DARK.test(selector) || night.some(([a, b]) => m.index > a && m.index < b), line: lineAt(text, offset + m.index + m[0].indexOf(m[1].trim())) });
     }
   }
   return out;
@@ -1818,7 +1880,7 @@ const FILE_RULES = [
   {
     id: 'pure-black-white', tier: 'cal', scope: 'web',
     hint: 'Pure black text on pure white (or the reverse) glares over long reading (UX-S13). Use a near-black on a near-white, or the reverse in dark themes; check contrast still meets the target.',
-    test: (lines, ext) => {
+    test: (lines, ext, ctx) => {
       const at = [];
       const text = lines.join('\n');
       for (const b of cssBlocks(text, ext)) {
@@ -1826,8 +1888,12 @@ const FILE_RULES = [
         const fg = ds.find((d) => d.prop === 'color');
         const bg = ds.find((d) => d.prop === 'background' || d.prop === 'background-color');
         if (!fg || !bg) continue;
-        const f = fg.value.replace(/\s*!important$/, ''), g = bg.value.replace(/\s*!important$/, '').split(/\s+/)[0];
-        if ((PURE_BLACK.test(f) && PURE_WHITE.test(g)) || (PURE_WHITE.test(f) && PURE_BLACK.test(g))) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { color: ${f}; background: ${g} }` });
+        const f = fg.value.replace(/\s*!important$/, ''), g = splitTop(bg.value.replace(/\s*!important$/, ''), /\s/)[0] ?? '';
+        for (const { values: [x, y] } of colorsShown([f, g], b.dark, ctx.vars)) {
+          if (!((PURE_BLACK.test(x) && PURE_WHITE.test(y)) || (PURE_WHITE.test(x) && PURE_BLACK.test(y)))) continue;
+          at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { color: ${named(f, x)}; background: ${named(g, y)} }` });
+          break;
+        }
       }
       lines.forEach((l, i) => {
         if (!/\bclass(?:Name)?\s*=/.test(l)) return;
@@ -2174,7 +2240,8 @@ function main() {
   if (opt.density && !LEVELS.includes(opt.density)) { console.error(`--density must be one of: ${LEVELS.join(', ')}`); return 2; }
   const level = opt.density || designLevel || 'regular';
   if (!PLATFORMS.includes(opt.platform)) { console.error(`--platform must be one of: ${PLATFORMS.join(', ')}`); return 2; }
-  const ctx = { spacing, rtl, level, icons, breakpoints, platform: opt.platform };
+  const vars = { light: new Map(), dark: new Map() };
+  const ctx = { spacing, rtl, level, icons, breakpoints, platform: opt.platform, vars };
   // the web comfort numbers don't judge a native preview (rules/comfort.md → Levels)
   const WEB_COMFORT = new Set(['tight-padding', 'small-text', 'tight-leading']);
   const inScope = (rule, isWeb) => !(isWeb && opt.platform !== 'web' && WEB_COMFORT.has(rule.id)) && (rule.scope === 'all' || (rule.scope === 'web' ? isWeb : !isWeb));
@@ -2193,6 +2260,8 @@ function main() {
     if (!isBundle(raw, ext, relative(process.cwd(), file))) sources.set(file, { raw, code: codeOf(raw, ext) });
   }
   if (files.length && !sources.size) { console.error(`Nothing was scanned: only build output or known libraries in ${opt.paths.join(', ')}.`); return 2; }
+
+  for (const [file, { code }] of sources) for (const { src } of cssChunks(code, extname(file).toLowerCase())) readVars(src, vars);
 
   const findings = [];
   const creams = [], terras = [];
@@ -2218,7 +2287,7 @@ function main() {
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
         if (!inScope(rule, isWeb)) continue;
-        for (const hit of rule.test(line, ext, { lines, i, borders, text, ext, offset, rel })) push(rule, i, hit);
+        for (const hit of rule.test(line, ext, { lines, i, borders, text, ext, offset, rel, vars })) push(rule, i, hit);
       }
       offset += line.length + 1;
       for (const c of colorsIn(line)) {

@@ -1,0 +1,9 @@
+:root { --ink: #1b1f23; --paper: #fdfdfc; --brand-a: #226766; --brand-b: #2f8f8d; }
+[data-theme="dark"] { --ink: #ececec; --paper: #17191c; }
+@media print { :root { --ink: #000; --paper: #fff; } }
+.one { --tone: #000; }
+.two { --tone: #fff; }
+.unknown { color: var(--tone); background: #fff; }
+.missing { color: var(--from-the-host); background: #fff; }
+.article { color: var(--ink); background: var(--paper); }
+.band { background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); }

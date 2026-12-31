@@ -1,0 +1,7 @@
+/* fixture: the same faults as literal colors, behind names. One finding each: pure pair, dark pair, purple gradient */
+:root { --black: #000; --ink: var(--black); --paper: #fff; --from: #7c3aed; --to: #2563eb; }
+@media (prefers-color-scheme: dark) { :root { --surface: #000; --text: #fff; } }
+:root { --surface: #fafafa; --text: #1b1f23; }
+.article { color: var(--ink); background: var(--paper); }
+.panel { color: var(--text); background: var(--surface); }
+.hero { background: linear-gradient(90deg, var(--from), var(--to)); }
