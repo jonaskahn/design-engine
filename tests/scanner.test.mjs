@@ -283,3 +283,10 @@ test('corners, text sizes and fonts are compared with DESIGN.md too', (t) => {
   assert.deepEqual(ids('.a{color:#226766;border-radius:13px;font-family:Georgia;font-size:17px}\n'), ['off-token-font', 'off-token-radius', 'off-token-size']);
   assert.deepEqual(ids('.a{color:#226766;border-radius:8px;font-family:Work Sans;font-size:16px}\n'), []);
 });
+test('--waivers lists the comments and ledger lines that match nothing', (t) => {
+  const dir = project(t, {
+    'DESIGN.md': '## Anti-slop ledger\n**Deliberate exceptions:**\n- `one-sided-accent`: teal \u2014 brand \u00b7 user\n- `gradient-text` \u2014 poster \u00b7 user\n- `UX-S5` \u2014 read by people \u00b7 user\n',
+    'a.css': '/* slop-ok: glow-blob, one-sided-accent \u2014 quote mark */\n.q { border-left: 4px solid red; }\n.s { border-left: 4px solid teal; }\n.t { color: red } /* slop-ok: small-text \u2014 old */\n',
+  });
+  assert.deepEqual(JSON.parse(run(dir, '.', '--waivers').stdout).unused, ['a.css:1  glow-blob', 'a.css:4  small-text', 'DESIGN.md  gradient-text']);
+});

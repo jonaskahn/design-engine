@@ -5,7 +5,7 @@
 // good: the visual pass and the second look in checks/quick-check.md still run.
 //
 // Usage:
-//   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables]
+//   node slop-scan.mjs [paths...] [--design <DESIGN.md>] [--json] [--max-soft <n>] [--rules] [--tables] [--waivers]
 //                      [--density compact|regular|comfortable] [--measures <measures.json>]
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android|macos|windows|gnome|kde]
@@ -47,6 +47,7 @@
 //     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on Hard `platform-icon-leak`.
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
 //     with a reason records a detector false positive; without a reason it waives nothing.
+//   - `--waivers` lists the comments and ledger lines that match nothing any more in what was scanned
 //
 // Cascade (rules/build.md → Screen is the truth): one project-wide pass pairs each reset or global rule (a bare
 //   element or `*` subject) with the component rules it can land on, from the markup when there is markup, and
@@ -2392,10 +2393,11 @@ const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
 
 // returns null, or { reason } (reason may be '') for an inline `slop-ok` covering this rule. A comment covers its own
 // line and the next line of code: blank lines and lines that hold only a comment are stepped over, code is not.
+const SLOP_OK = /slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)(?:\s*(?:—|–|--(?!>)|:)\s*([^*\n]*?))?\s*(?:\*\/|-->|\}|$)/;
 function inlineWaiver(lines, code, i, id) {
   for (let j = i; j >= 0; j--) {
-    const m = lines[j].match(/slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)(?:\s*(?:—|–|--(?!>)|:)\s*([^*\n]*?))?\s*(?:\*\/|-->|\}|$)/);
-    if (m && m[1].split(/\s*,\s*/).some((w) => idMatches(id, w))) return { reason: (m[2] || '').trim() };
+    const m = lines[j].match(SLOP_OK), rule = m && m[1].split(/\s*,\s*/).find((w) => idMatches(id, w));
+    if (rule) return { reason: (m[2] || '').trim(), line: j, rule };
     if (j < i && code[j]?.trim()) break;
   }
   return null;
@@ -2411,6 +2413,7 @@ function main() {
     else if (a === '--max-soft') opt.maxSoft = Number(args[++i]);
     else if (a === '--rules') opt.rules = true;
     else if (a === '--tables') opt.tables = true;
+    else if (a === '--waivers') opt.waivers = true;
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
     else if (a === '--measures') opt.measures = args[++i] ?? '';
     else if (a === '--baseline') opt.baseline = args[++i] ?? '';
@@ -2615,9 +2618,11 @@ function main() {
     findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `icon-set:` in DESIGN.md settings', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide as `icon-set:` in DESIGN.md settings with a reason (elements/icons.md → Set).', lines: null, idx: -1 });
   }
 
+  const spent = new Set(); // comments (`file:line rule`) and ledger lines that covered something
   const waive = (f) => {
     const why = [];
     const inline = f.lines ? inlineWaiver(f.lines, f.code, f.idx, f.id) : null;
+    if (inline) spent.add(`${f.file}:${inline.line + 1} ${inline.rule}`);
     if (f.tier === 'floor') {
       // a floor can't be chosen: the ledger never waives it, and an inline waiver needs a reason
       if (inline && /[\p{L}\p{N}]/u.test(inline.reason)) why.push(`detector false positive: ${inline.reason}`);
@@ -2629,6 +2634,7 @@ function main() {
       // a Hard rule lifts only on an explicit user instruction or a locked design (rules/base.md → Precedence)
       const w = waivers.find((x) => idMatches(f.id, x.id) && (!x.value || (f.value || f.match || '').toLowerCase().includes(x.value))
         && (f.tier !== 'hard' || /^(user|locked)\b/.test(x.source)));
+      if (w) spent.add(w);
       if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
     }
     return why.length ? why.join('; ') : null;
@@ -2644,6 +2650,19 @@ function main() {
       ...f, line: list[0].i + 1, match: shown(say(list)), waived, ...(list.length > 1 && { places: list.map((a) => ({ line: a.i + 1, ...(a.m && { match: shown(a.m) }) })) }),
     }));
   }));
+  if (opt.waivers) {
+    const unused = [];
+    for (const [file, { raw }] of sources) raw.split('\n').forEach((l, i) => {
+      const at = `${relative(process.cwd(), file) || file}:${i + 1}`;
+      for (const rule of l.match(SLOP_OK)?.[1].split(/\s*,\s*/) ?? []) if (!spent.has(`${at} ${rule}`)) unused.push(`${at}  ${rule}`);
+    });
+    // a ledger line may name a rule that only a reviewer checks: say nothing about those
+    const known = [...LINE_RULES, ...FILE_RULES].map((r) => r.id).concat(Object.keys(DRIFT_HINT), Object.keys(CASCADE_HINT), 'mixed-icon-sets', 'cream-terracotta', 'icon-reflex');
+    for (const w of waivers) if (!spent.has(w) && known.some((id) => idMatches(id, w.id)) && !(w.id === 'font-reflex' && w.value && [...fonts].some((x) => x.includes(w.value)))) unused.push(`${designPath}  ${w.id}${w.value ? `: ${w.value}` : ''}`);
+    if (opt.json) console.log(JSON.stringify({ files: sources.size, unused }, null, 2));
+    else console.log(unused.length ? `Exceptions that match nothing in ${sources.size} files:\n${unused.map((u) => `  ${u}`).join('\n')}` : `Every exception still matches something (${sources.size} files).`);
+    return 0;
+  }
   for (const f of findings) { delete f.lines; delete f.code; delete f.idx; delete f.idiom; delete f.group; }
 
   const live = findings.filter((f) => !f.waived);
@@ -2680,5 +2699,5 @@ function main() {
 }
 
 // scripts/project.mjs and scripts/hook.mjs borrow these; importing them must not start a scan
-export { walk, leftOut, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE };
+export { walk, leftOut, readTokens, usesToken, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE };
 if (!['project.mjs', 'hook.mjs'].includes(basename(process.argv[1] ?? ''))) process.exitCode = main();

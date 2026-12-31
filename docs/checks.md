@@ -18,7 +18,7 @@ node skills/design-engine/scripts/slop-scan.mjs --rules
 
 The scanner reads project settings and documented exceptions from `DESIGN.md`. It exits with code 1 on a floor or Hard finding, and with code 2 when nothing was scanned (a wrong path, a folder with no file it reads, or a `--design`, `--measures`, `--baseline` or `--screen` file that is not there).
 
-To accept one place, write a comment on its line or the line before: `/* slop-ok: small-text — printed label */`. It covers that line and the next line of code, one match each: other matches of the rule in the file stay open. For the whole project, write the exception in `DESIGN.md` under **Deliberate exceptions**.
+To accept one place, write a comment on its line or the line before: `/* slop-ok: small-text — printed label */`. It covers that line and the next line of code, one match each: other matches of the rule in the file stay open. For the whole project, write the exception in `DESIGN.md` under **Deliberate exceptions**. `--waivers` lists the comments and lines that cover nothing any more.
 
 It reads code, not notes about code: comments, log lines and thrown messages are not judged. In a folder it leaves out test files and minified bundles; name a test file to scan it.
 
@@ -48,9 +48,12 @@ Needs Node.js, nothing else. It writes nothing in the project; the list goes in 
 node skills/design-engine/scripts/project.mjs facts .                      # components by use, tokens, icons, screens
 node skills/design-engine/scripts/project.mjs keep /tmp/kept.json src/orders   # before a change
 node skills/design-engine/scripts/project.mjs lost /tmp/kept.json              # after it
+node skills/design-engine/scripts/project.mjs stale                            # what DESIGN.md names and the project no longer has
 ```
 
 `lost` compares links, form fields, actions and the names other code uses (`id`, test ids). It exits with 1 when something is gone. A rename shows as one gone and one new. It reads HTML, React, Vue, Svelte, Astro, SwiftUI, Compose, Flutter, XAML and QML source. It doesn't see menus built at run time.
+
+`stale` lists files, components and colors, and exits with 1 when there is one. Table rows marked planned, designed or removed are left out. It says nothing when the code uses no color of the file.
 
 ## Rendered measurements
 

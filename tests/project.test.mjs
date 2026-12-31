@@ -128,3 +128,28 @@ test('a wrong call says so and never passes', (t) => {
   assert.equal(run('guess').status, 2);
   assert.equal(run('--help').status, 0);
 });
+
+const OLD = {
+  'DESIGN.md': '---\ncolors:\n  accent: "#226766"\n  rose: "#c0305a"\n---\n## Components\n| component | file | source | status |\n|---|---|---|---|\n| OrderRow | \u2014 | src/OrderRow.tsx | built |\n| Badge | \u2014 | src/Badge.tsx | built |\n| Tour | \u2014 | src/Tour.tsx | planned |\n',
+  'src/theme.css': ':root{--accent:#226766;--rose:#c0305a}\n',
+  'src/OrderRow.tsx': 'export const OrderRow = () => <li><Badge /></li>;\n',
+  'src/Badge.tsx': 'export const Badge = () => <span className="rose">Late</span>;\n',
+};
+test('stale names exactly the component that was deleted, and nothing once it is back', (t) => {
+  const { dir, put, run } = project(t, OLD);
+  assert.equal(run('stale').status, 0, run('stale').stdout);
+  rmSync(join(dir, 'src/Badge.tsx'));
+  const old = run('stale');
+  assert.equal(old.status, 1);
+  assert.deepEqual(old.stdout.split('\n').filter((l) => /^ {2}\w/.test(l)).map((l) => l.trim().replace(/ +/g, ' ')), ['component Badge src/Badge.tsx is not there DESIGN.md:10']);
+  put({ 'src/Badge.tsx': OLD['src/Badge.tsx'] });
+  assert.equal(run('stale').status, 0);
+});
+test('stale stays quiet when the code uses no color of the file, and names an unused color', (t) => {
+  const other = project(t, { ...OLD, 'src/theme.css': ':root{--brand:#000}\n' }).run('stale');
+  assert.equal(other.status, 0);
+  assert.match(other.stdout, /may belong to something else/);
+  const one = project(t, { ...OLD, 'src/theme.css': ':root{--accent:#226766}\n', 'src/Badge.tsx': 'export const Badge = () => <b>Late</b>;\n' }).run('stale');
+  assert.match(one.stdout, /color +rose #c0305a +no file uses it/);
+  assert.equal(project(t, { 'a.css': 'a{}' }).run('stale').status, 2);
+});

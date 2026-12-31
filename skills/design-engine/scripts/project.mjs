@@ -4,13 +4,14 @@
 //   node project.mjs facts [folder ...]          what the project already has: components, tokens, icons, screens
 //   node project.mjs keep <list.json> <path ...>  before a change: writes down every link, field, action and name
 //   node project.mjs lost <list.json> [path ...]  after it: what of that list is gone (default: the same paths)
+//   node project.mjs stale [DESIGN.md] [folder ...]  what DESIGN.md names and the project no longer has
 //
 // Put <list.json> in a temp folder. `lost` exits 1 when something is gone, 0 when all is there; a wrong call or a
-// path with no file it reads exits 2. Gone is not wrong: a rename shows as one gone and one new. Read both lists.
+// path with no file it reads exits 2. `stale` exits 1 when it lists something. Gone is not wrong: a rename shows as one gone and one new. Read both lists.
 // It reads names in the code, not behavior: menus built at run time and handlers bound from another file are not seen.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, sep } from 'node:path';
-import { walk, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE } from './slop-scan.mjs';
+import { walk, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE, readTokens, usesToken } from './slop-scan.mjs';
 
 const MARKUP = new Set(['.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx', '.xaml', '.axaml']);
 const SCRIPT = new Set(['.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.html', '.htm', '.mdx']);
@@ -20,6 +21,7 @@ const posix = (p) => relative(process.cwd(), p).split(sep).join('/') || p;
 const lineOf = (text, at) => { let n = 1; for (let i = text.indexOf('\n'); i >= 0 && i < at; i = text.indexOf('\n', i + 1)) n++; return n; };
 const short = (p) => (p.length > 48 ? `…/${p.split('/').slice(-2).join('/')}` : p);
 const tidy = (s) => s.replace(/\s+/g, ' ').trim();
+const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const cut = (s, n = 70) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 function sources(paths) {
@@ -273,11 +275,49 @@ function facts(paths) {
   return 0;
 }
 
+// ---------- stale ----------
+
+// what DESIGN.md names and the project no longer has: files, components, colors
+function stale(args) {
+  const design = /\.md$/i.test(args[0] ?? '') ? args.shift() : ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md'].find(existsSync);
+  if (!design || !existsSync(design)) stop(`No DESIGN.md at ${design ?? 'this folder'}`);
+  const folder = dirname(design), files = sources(args.length ? args : [folder]);
+  if (!files.length) stop('Nothing was read: no source file');
+  const text = readText(design), fm = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '', { color } = readTokens(fm, '', design);
+  const used = color.filter((t) => files.some((f) => usesToken(f.code, { color: [t], font: [] }, f.ext) || new RegExp(`(?<![\\w-])(?:--)?(?:[a-z]+-)*${t.name}(?![\\w-])`).test(f.code)));
+  if (!files.some((f) => usesToken(f.code, { color, font: [] }, f.ext))) { console.log(`${posix(design)} lists no color that this code uses: it may belong to something else. Nothing was compared.`); return 0; }
+  const gone = [], has = (path) => [folder, '.'].some((at) => existsSync(join(at, path))), known = new Set(files.flatMap((f) => [...componentsIn(f), basename(f.path, extname(f.path))]).map(plain));
+  let title = '', header = '';
+  text.split('\n').forEach((l, i, lines) => {
+    if (/^#{1,6}\s/.test(l)) title = l;
+    if (/^\s*\|/.test(l) && !/^\s*\|/.test(lines[i - 1] ?? '')) header = l;
+    if (/<[a-z]|\b(?:planned|designed|removed|deleted|gone)\b/i.test(l)) return; // a form, or not built on purpose
+    const missing = [];
+    for (const m of l.matchAll(/\]\(([^)\s#?]+)|`([^`\s]+)`|(?<=\|\s*)([\w@./()[\]-]+\/[\w@./()[\]-]+)(?=\s*\|)/g)) {
+      const path = (m[1] ?? m[2] ?? m[3]).replace(/:\d+(?:-\d+)?$/, '');
+      if (/^\w+:|[*{}$]|^\/|^\.\w+$/.test(path) || !/\.(?:md|html?|css|scss|sass|less|m?[jt]sx?|vue|svelte|astro|swift|kts?|dart|xaml|axaml|qml|json|svg|png)$/i.test(path)) continue;
+      if (!has(path)) missing.push(path);
+    }
+    const row = /^\s*\|\s*component\b/i.test(header) && /^\s*\|/.test(l) && l !== header && !/^[\s|:-]+$/.test(l) ? tidy(l.split('|')[1]).replace(/`/g, '') : null;
+    const names = row ? [row] : /component/i.test(title) ? [...l.matchAll(/`<?([A-Z][a-z]\w+)\s*\/?>?`/g)].map((m) => m[1]) : [];
+    const lost = names.filter((n) => !known.has(plain(n)) && !files.some((f) => new RegExp(`\\b${n.replace(/[^\w]/g, '.')}\\b`).test(f.code)));
+    for (const n of names) if (lost.includes(n) || (row && missing.length)) gone.push(['component', n, missing.join(', ') && `${missing.join(', ')} is not there`, i + 1]);
+    if (!row) for (const path of missing) gone.push(['file', path, '', i + 1]);
+  });
+  for (const t of color) if (!used.includes(t)) gone.push(['color', `${t.name} ${t.raw}`, 'no file uses it', null]);
+  if (!gone.length) { console.log(`${posix(design)} is up to date with ${files.length} files: every file, component and color it names is there.`); return 0; }
+  console.log(`${posix(design)} names ${gone.length} ${gone.length === 1 ? 'thing' : 'things'} the project no longer has (${files.length} files read):`);
+  for (const [kind, name, why, line] of gone) console.log(`  ${kind.padEnd(9)} ${name}${why ? `   ${why}` : ''}${line ? `   ${posix(design)}:${line}` : ''}`);
+  console.log('Say so in one line. Do not repair DESIGN.md during other work.');
+  return 1;
+}
+
 function stop(message) { console.error(message); process.exit(2); }
 const [command, ...rest] = process.argv.slice(2);
 if (command === 'facts') process.exitCode = facts(rest);
 else if (command === 'keep') process.exitCode = keep(rest);
 else if (command === 'lost') process.exitCode = lost(rest);
+else if (command === 'stale') process.exitCode = stale(rest);
 else {
   const head = readText(new URL(import.meta.url)).split('\n').slice(1);
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
