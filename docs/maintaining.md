@@ -20,6 +20,10 @@ Run all script regression tests (Node.js 22+ and Bash; no npm dependencies):
 bash scripts/test.sh
 ```
 
+**Key rules.** `tests/rules.test.mjs` compares the floors, precedence, Hard rules, duties and platform numbers with `tests/rules.json`: the numbers, the IDs and the words that turn a meaning (never, only, fails), not the wording. A failing line names the rule and what changed. Meant it? Run `node tests/rules.mjs --write`, read the diff and commit both files.
+
+**Do the tests bite?** `node evals/rules/check.mjs` breaks 43 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 35 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
+
 GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24.
 
 ## Releases

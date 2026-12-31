@@ -4,7 +4,7 @@ Loaded on demand from `rules/comfort.md`, which holds levels and principles. Num
 
 ## Scanner rules
 
-All ◐ calibrating: reported with measured value, expected value and fix; never counted until the evals promote them (`evals/README.md`).
+All ◐ calibrating: reported with measured value, expected value and fix; never counted until the evals promote them (in the repo).
 
 | id | reads | flags |
 |---|---|---|
