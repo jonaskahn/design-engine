@@ -36,7 +36,7 @@ A small internal tool may waive a line with a reason; records about people, mone
 
 ## Emphasis
 
-Efficient completion over decorative presentation.
+Efficient completion over decorative presentation. A dense screen stays dense: a new look keeps the rows, numbers and actions of the first view (`modes/tune.md` → Baseline).
 
 ## Archetypes
 

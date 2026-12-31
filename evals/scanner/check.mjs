@@ -31,6 +31,10 @@ const cases = [
   // region inside the change, the footer pushed down below it, and the nav beside it are not drift.
   { name: 'layout drift', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/after.json', '--baseline', 'layout/before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 3, waived: 0, stacked: 0 },
     drift: ['header at 1280px: height 56→72', 'main at 1280px: width 960→1100', 'promo at 1280px is gone'] },
+  // 5.2.0: what the first view shows. 14 rows before and 7 after is one finding; 13 after is none.
+  { name: 'first view, loss', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/view-loss.json', '--baseline', 'layout/view-before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 1, waived: 0, stacked: 0 },
+    ids: ['first-view-loss', 'off-scale-breakpoint', 'off-scale-breakpoint'] },
+  { name: 'first view, kept', args: ['layout/src', '--design', 'layout/DESIGN.md', '--measures', 'layout/view-kept.json', '--baseline', 'layout/view-before.json', '--json'], expected: { floor: 0, hard: 0, soft: 2, calibrating: 0, waived: 0, stacked: 0 } },
   // Native previews (platforms/device-frames.md, elements/icons.md → Per target). With `icon-set: platform`, Phosphor as the iOS
   // stand-in beside Material Symbols on Android is one set per target, not a mix. ◐ nowrap-no-overflow: the iOS `.btn`
   // keeps one line with no ellipsis (the Android one truncates). Hard platform-icon-leak (idiom leakage): a Material Symbols path

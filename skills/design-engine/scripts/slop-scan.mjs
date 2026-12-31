@@ -46,7 +46,7 @@
 //     Range precedence: --range > `range:` in the --screen file's front matter > settings > distinct.
 //     --density overrides density for one run. --measures reads rendered values.
 //     --baseline reads the regions measured before the edit and compares them with the --measures regions
-//     (◐ `layout-drift`).
+//     (◐ `layout-drift`), and what the first view shows (◐ `first-view-loss`).
 //     --platform names the platform an HTML preview stands for (default web): it sets the TARGET row for
 //     ◐ `rendered-target` (an element's own [data-platform] in the measures wins) and turns on Hard `platform-icon-leak`.
 //   - floor rules ignore the ledger: a floor can't be chosen. An inline `slop-ok: <id> — <reason>`
@@ -2481,6 +2481,18 @@ function layoutDrift(before, after) {
   return out;
 }
 
+// what the first view showed before the change and shows no more: rows or numbers down by over a fifth, and by two or more
+function firstViewLoss(before, after) {
+  const views = (m) => (Array.isArray(m) ? m : m.items || []).filter((it) => it.kind === 'view'), id = (v) => `${v.where} @${v.width}`;
+  const now = new Map(views(after).map((v) => [id(v), v]));
+  return views(before).flatMap((v) => {
+    const n = now.get(id(v));
+    if (!n) return [];
+    const lost = ['rows', 'numbers'].filter((k) => v[k] - n[k] >= 2 && n[k] < v[k] * 0.8);
+    return lost.length ? [{ where: v.where, match: `at ${v.width}px: ${lost.map((k) => `${v[k]} ${k} → ${n[k]}`).join(', ')}` }] : [];
+  });
+}
+
 // ---------- translation files ----------
 const COPY_RULES = new Set(['generic-error', 'generic-cta', 'lorem-ipsum', 'buzzword', 'copy-cadence', 'happy-talk', 'fake-urgency', 'confirmshaming']);
 // [{ key, value, lang, i }]: what each entry shows; the key itself where an app uses it as the source text
@@ -2869,6 +2881,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'content-overflow'.padEnd(26)} Rendered text or a child sticks out of its box with no ellipsis. Needs --measures (rendered overflow).`);
     console.log(`${'cal'.padEnd(5)}  ${'page-overflow'.padEnd(26)} The page scrolls sideways at a viewport of the device set. Needs --measures (measure.mjs --viewports).`);
     console.log(`${'cal'.padEnd(5)}  ${'long-line'.padEnd(26)} Running text longer than its platform's MEASURE row (maxChBy, else maxCh) at a viewport. Needs --measures (measure.mjs --viewports).`);
+    console.log(`${'cal'.padEnd(5)}  ${'first-view-loss'.padEnd(26)} The first view shows over a fifth fewer rows or numbers than the baseline. Needs --measures and --baseline.`);
     console.log(`${'cal'.padEnd(5)}  ${'layout-drift'.padEnd(26)} A region outside the change moved or resized against the baseline. Needs --measures and --baseline (rendered regions).`);
     console.log(`${'hard'.padEnd(5)}  ${'cascade-floor'.padEnd(26)} A reset, global rule or inline style wins over a component rule and leaves a box (background or border) under its padding floor.`);
     console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
@@ -3057,6 +3070,7 @@ function main() {
     let before, after;
     try { before = JSON.parse(readFileSync(opt.baseline, 'utf8')); } catch (e) { console.error(`--baseline: cannot read ${opt.baseline}: ${e.message}`); return 2; }
     after = JSON.parse(readFileSync(opt.measures, 'utf8'));
+    for (const d of firstViewLoss(before, after)) findings.push({ tier: 'cal', id: 'first-view-loss', file: d.where, line: 1, match: d.match, value: null, hint: 'The first view shows fewer rows or numbers than before the change (modes/tune.md → Baseline). Bring them back, or get the user\'s yes to the loss.', lines: null, idx: -1 });
     for (const d of layoutDrift(before, after)) findings.push({ tier: 'cal', id: 'layout-drift', file: d.where, line: 1, match: d.match, value: null, hint: 'A region outside the change moved or resized against the baseline (modes/tune.md → Scope). Keep it where it was, or widen the boundary with the user\'s yes.', lines: null, idx: -1 });
   }
 

@@ -38,7 +38,7 @@ Carry explicit answers forward; ask only what is missing:
 
 ## Pilot and library
 
-Before any edit, capture the key screen and its siblings at the widths and themes of `checks/quick-check.md` → 2. Look. Keep them beside the pilot and delete them on confirmation. In real code, also list what the screens can do (`checks/quick-check.md` → Nothing lost): a new look removes no link, field or action by accident.
+Before any edit, capture the key screen and its siblings at the widths and themes of `checks/quick-check.md` → 2. Look. Keep them beside the pilot and delete them on confirmation. Count the first view (`modes/tune.md` → Baseline): a new look never pushes the numbers people came for below it without their yes. In real code, also list what the screens can do (`checks/quick-check.md` → Nothing lost): a new look removes no link, field or action by accident.
 
 Until the user confirms:
 - No DESIGN.md yet, docs chosen: write a `draft` one with the preserved values and the brief; its Overview says it is a reshape. A confirmed one stays as it is: the preserve list, the brief and the picked bundle go in `previews/direction.md`, deleted on confirmation.

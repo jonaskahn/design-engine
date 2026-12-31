@@ -87,6 +87,8 @@ Ask only what the existing design can't answer: a component type with no precede
 
 Before any edit, when the screen can render, capture the containing screen and every screen that uses the touched components, in the widths and themes of `checks/quick-check.md` → 2. Look. A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 
+A screen people work in: count what its first view shows (rows, numbers, actions), once in the picture before, once after. Fewer of them after it: the user says yes to the loss, or it goes back. Write both counts: `first view: 14 rows, 6 numbers → 14, 6`.
+
 Also write down what the screen can do, before the first edit: `node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files of the screen>` (`checks/quick-check.md` → Nothing lost).
 
 ## Handoff and build

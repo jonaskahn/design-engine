@@ -1,0 +1,14 @@
+{
+ "page": "/stock",
+ "items": [
+  {
+   "kind": "view",
+   "where": "/stock",
+   "width": 1280,
+   "height": 800,
+   "rows": 14,
+   "numbers": 22,
+   "actions": 9
+  }
+ ]
+}

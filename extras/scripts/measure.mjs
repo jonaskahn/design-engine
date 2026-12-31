@@ -17,7 +17,8 @@
 //     line     characters per line of running text (◐ long-line on large screens);
 //     overflow text wider than its box, as above, tagged with the width.
 //   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
-//              [data-region]) at each width, for `slop-scan.mjs --baseline` (extras/checks/verify.md → Layout drift).
+//              [data-region]) at each width, for `slop-scan.mjs --baseline` (extras/checks/verify.md → Layout drift),
+//              and counts the rows, numbers and actions that are whole in the first view (◐ first-view-loss).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
 // Needs Playwright and a browser: its own, or the installed Chrome or Edge (browser.mjs). Without one it says so and exits 3. The scanner itself needs nothing.
 import { launch, notFilledIn } from './browser.mjs';
@@ -160,6 +161,15 @@ if (regionsOn) {
         const pos = getComputedStyle(el).position;
         out.push({ kind: 'region', key: n > 1 ? `${name}[${n}]` : name, where: location.pathname, width, box: [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round), sticky: pos === 'sticky' || pos === 'fixed', scope: s });
       }
+      // whole in the first view, so nobody has to scroll for it
+      const inView = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top + scrollY >= 0 && r.bottom + scrollY <= innerHeight && r.left < innerWidth && getComputedStyle(el).visibility !== 'hidden'; };
+      const count = (selector, keep = () => true) => [...document.querySelectorAll(selector)].filter((el) => inView(el) && keep(el)).length;
+      out.push({
+        kind: 'view', where: location.pathname, width, height: innerHeight,
+        rows: count('tbody tr, table > tr, [role=row], [role=listitem], [role=option], ul > li, ol > li', (el) => !el.closest('nav, header, footer') && !el.querySelector('th[scope=col], [role=columnheader], li, tr')),
+        numbers: count('body *', (el) => !el.children.length && /^[\s€$£¥₫+−–-]*\d[\d.,:/\s]*(?:%|[^\d\s]{1,4})?\s*$/.test(el.textContent || '')),
+        actions: count('button, a[href], [role=button], [role=tab], [role=switch], input:not([type=hidden]), select, textarea, summary'),
+      });
       return out;
     }, { width, scope }));
   }
