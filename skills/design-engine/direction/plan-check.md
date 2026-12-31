@@ -6,9 +6,9 @@ Beside `rules/anti-slop.md`, at direction only.
 
 The first idea for a brief is the one every run has. Write it down, then leave it.
 
-1. Before the readings, note the first that comes to mind for each: headline, typeface, concept, accent color, example data (names, the first row).
-2. Among three options, **at most one** may use a noted headline, typeface or concept, and only with a reason from the subject. The others start somewhere else.
-3. The best-known object of the trade (a planner for leave, a ledger for money, a timetable for a harbor) is a noted concept too, whenever it came to mind. The reply calls it "the familiar one"; people sometimes want exactly that.
+1. Before the readings, note the first that comes to mind for each: headline, typeface, concept, picture, accent color, example data (names, the first row).
+2. Among three options, **at most one** may use a noted headline, typeface, concept or picture, and only with a reason from the subject. The others start somewhere else.
+3. The best-known object of the trade (a planner for leave, a ledger for money, a timetable for a harbor) and the postcard of a place (its best-known color, building or hour) are noted too, whenever they came to mind. The reply calls that option "the familiar one"; people sometimes want exactly that.
 4. One result and no options (a `tune`, a small job): keep a first idea only with such a reason, else take the next one that passes the plan check.
 5. Example data comes from the subject's own world: real kinds of names, places, units and sizes, the awkward ones too, marked as sample data.
 6. Never by lot: a random draw brings variety and loses fit. Never odd for its own sake: a reason is enough to keep the obvious.
@@ -30,4 +30,4 @@ Runs twice: a light pass on each bundle before it is offered (`direction/pick.md
 6. **Distinctiveness.** The signature plus one more choice that only makes sense for this product, each with its reason.
 7. **UX.** The skeleton matches the Conventions line; top tasks need no disclosure (`UX-S8`); data regions have states, flows have closure (`UX-S10`); density fits posture (`UX-S11`); no floor or Hard rule lifted. Fix a failure in the plan; don't reopen the direction.
 8. **Icons and market.** No missing or extra icons against level, exceptions and slots. One set. Navigation keeps platform labels (`UX-H13`). Formats, script, color meanings and legal floor follow the Market line. No cultural costume.
-9. **First ideas** (above): at most one option rests on one. A screen with a job: two of the three differ in lead, and navigation is the same in all.
+9. **First ideas** (above): at most one option rests on one; look at the picture it will draw, not only at its name. A screen with a job: two of the three differ in lead, and navigation is the same in all.
