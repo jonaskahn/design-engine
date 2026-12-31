@@ -6,6 +6,8 @@ The skill runs these checks as it works: the scanner in both editions, the rende
 
 Checks cover accessibility, component states, layout drift and generic design patterns. Device or manual checks that did not run are reported as not checked.
 
+What each script reads, writes and starts: [`SECURITY.md`](../SECURITY.md).
+
 ## Source scanner
 
 Needs Node.js, nothing else.

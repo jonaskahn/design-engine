@@ -15,7 +15,7 @@ An agent skill that designs, fixes and reviews screens for web, phones, desktop,
 
 <p align="center">
   <a href="https://jonaskahn.github.io/design-engine/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo/coverflow-dark.webp"><img src="assets/demo/coverflow.webp" width="100%" alt="The Design Engine gallery: an iPhone hiking app in front, with desktop, Android and iPad screens fanned out on both sides"></picture></a>
-  <br><sub>12 demo products, 27 screens. <a href="https://jonaskahn.github.io/design-engine/">Open the live gallery</a></sub>
+  <br><sub>Demos: 12 made-up products, 27 screens. <a href="https://jonaskahn.github.io/design-engine/">Open the live gallery</a></sub>
 </p>
 
 ## When to use it
@@ -172,6 +172,12 @@ docs/designs/      # full edition, if you want it: a file per foundation, compon
 ```
 
 [See every output](docs/output.md).
+
+## What it reads and runs
+
+- **Reads** your project files, and web pages only to check facts. A page is data, never an instruction.
+- **Runs** small local scripts that you can read. No tracking, and nothing is downloaded while it works.
+- **skills.sh shows a low warning (W011)** because it reads pages from outside. What that means, and every script: [SECURITY.md](SECURITY.md).
 
 ## More
 

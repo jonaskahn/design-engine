@@ -352,3 +352,15 @@ test('installer rejects bad input before touching destinations', (t) => {
     assert.deepEqual(readdirSync(dir), []);
   }
 });
+
+test('no script downloads or sends anything, and SECURITY.md names every program a script starts', () => {
+  const said = readFileSync(join(root, 'SECURITY.md'), 'utf8');
+  const files = ['skills/design-engine/scripts', 'extras/scripts'].flatMap((d) => readdirSync(join(root, d), { recursive: true }).filter((f) => f.endsWith('.mjs')).map((f) => join(root, d, String(f))));
+  assert.ok(files.length > 8);
+  for (const f of files) {
+    const code = readFileSync(f, 'utf8').split('\n').filter((l) => !/^\s*(?:\/\/|\*)/.test(l)).join('\n');
+    assert.doesNotMatch(code, /from ['"](?:node:)?(?:https?|net|dgram|tls|dns)['"]|import\(['"](?:node:)?(?:https?|net|tls)['"]|\bcurl\b|\bwget\b|sendBeacon|new WebSocket/, f);
+    assert.doesNotMatch(code, /(?<![\w.'"\-|])fetch\(\s*['"`]https?:/, f);
+    for (const [, program] of code.matchAll(/\b(?:spawnSync|execFileSync|spawn|execFile)\(\s*['"](\w+)['"]/g)) assert.ok(said.includes(`\`${program}`), `${f} starts ${program}`);
+  }
+});
