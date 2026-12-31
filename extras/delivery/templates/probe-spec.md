@@ -6,7 +6,7 @@ An app's own probe (`extras/scripts/probe/README.md`): generated at run time fro
 - **States:** all below, each with actions that reach it. One the screen lacks: `noStates` with a reason, so the summary doesn't list it as untested.
 - **Themes:** every shipped one; high contrast where the product has it.
 - **Devices:** the profile's set (`platforms/web/responsive.md` → Device set; `platforms/device-frames.md`). Native screens in an HTML preview: one device per frame, with `frame` (`[data-device]` selector), `platform`, and `safeArea` looked up for that device (`platforms/device-frames.md` → Geometry; ◌ when not found).
-- **Roles:** class names inference would miss (`.sug` → `chip`).
+- **Roles:** class names inference would miss (`.sug` → `chip`; `.drawer` → `sheet`, so that it may cover the page).
 - **Exceptions:** deliberate outlier, one-line reason. A Hard finding needs `source: 'user'` or `'locked'`. The probe does not read DESIGN.md: copy each ledger exception here under the probe's check name (`tight-padding` → `inset`, `content-overflow` → `fit`).
 - **expect:** the probe refuses a picture that is blank, asks for a password, ended on another address or has the wrong theme. A screen meant to be so: `expect: ['password']`, in the spec or one state (`extras/scripts/probe/README.md` → The right picture). Never add it to get past a sign-in page: reach the screen instead.
 - **bottomLine:** items sharing one bottom edge.
@@ -50,6 +50,7 @@ export const spec = {
     { name: 'loading', actions: [{ attr: ['main', 'data-state', 'loading'] }] },
     { name: 'error', actions: [{ attr: ['main', 'data-state', 'error'] }] },
     { name: 'toast open', actions: [{ click: '.btn.save' }, { wait: 300 }] },
+    { name: 'after undo', actions: [{ click: '.btn.save' }, { wait: 300 }, { click: '.toast button' }, { wait: 300 }] },
     { name: 'sheet open', actions: [{ click: '.btn.filter' }, { wait: 400 }] },
     { name: 'menu open', actions: [{ click: '[aria-haspopup=menu]' }] },
   ],

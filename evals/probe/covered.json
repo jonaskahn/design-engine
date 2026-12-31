@@ -1,0 +1,838 @@
+[
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "a bar over the button",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Add to reading list",
+    "ink": {
+     "x": 28,
+     "y": 431,
+     "w": 96,
+     "h": 22
+    },
+    "padding": [
+     11,
+     12,
+     11,
+     12
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn.wide",
+    "box": {
+     "x": 16,
+     "y": 420,
+     "w": 180,
+     "h": 44
+    },
+    "hit": {
+     "w": 180,
+     "h": 44
+    },
+    "hits": [
+     {
+      "at": "middle",
+      "sel": "div.cookies",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": null,
+      "modal": false,
+      "box": {
+       "x": 0,
+       "y": 400,
+       "w": 402,
+       "h": 80
+      },
+      "layerBox": null
+     },
+     {
+      "at": "top left",
+      "sel": "div.cookies",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": null,
+      "modal": false,
+      "box": {
+       "x": 0,
+       "y": 400,
+       "w": 402,
+       "h": 80
+      },
+      "layerBox": null
+     },
+     {
+      "at": "top right",
+      "sel": "div.cookies",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": null,
+      "modal": false,
+      "box": {
+       "x": 0,
+       "y": 400,
+       "w": 402,
+       "h": 80
+      },
+      "layerBox": null
+     },
+     {
+      "at": "bottom left",
+      "sel": "div.cookies",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": null,
+      "modal": false,
+      "box": {
+       "x": 0,
+       "y": 400,
+       "w": 402,
+       "h": 80
+      },
+      "layerBox": null
+     },
+     {
+      "at": "bottom right",
+      "sel": "div.cookies",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": null,
+      "modal": false,
+      "box": {
+       "x": 0,
+       "y": 400,
+       "w": 402,
+       "h": 80
+      },
+      "layerBox": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "div",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": false,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "div.cookies",
+    "box": {
+     "x": 0,
+     "y": 400,
+     "w": 402,
+     "h": 80
+    },
+    "hit": {
+     "w": 402,
+     "h": 80
+    }
+   }
+  ]
+ },
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "a dialog over the page",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Add to reading list",
+    "ink": {
+     "x": 28,
+     "y": 431,
+     "w": 96,
+     "h": 22
+    },
+    "padding": [
+     11,
+     12,
+     11,
+     12
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn.wide",
+    "box": {
+     "x": 16,
+     "y": 420,
+     "w": 180,
+     "h": 44
+    },
+    "hit": {
+     "w": 180,
+     "h": 44
+    },
+    "hits": [
+     {
+      "at": "middle",
+      "sel": "dialog",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": "dialog",
+      "modal": true,
+      "box": {
+       "x": 20,
+       "y": 200,
+       "w": 362,
+       "h": 400
+      },
+      "layerBox": null
+     },
+     {
+      "at": "top left",
+      "sel": "dialog",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": "dialog",
+      "modal": true,
+      "box": {
+       "x": 20,
+       "y": 200,
+       "w": 362,
+       "h": 400
+      },
+      "layerBox": null
+     },
+     {
+      "at": "top right",
+      "sel": "dialog",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": "dialog",
+      "modal": true,
+      "box": {
+       "x": 20,
+       "y": 200,
+       "w": 362,
+       "h": 400
+      },
+      "layerBox": null
+     },
+     {
+      "at": "bottom left",
+      "sel": "dialog",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": "dialog",
+      "modal": true,
+      "box": {
+       "x": 20,
+       "y": 200,
+       "w": 362,
+       "h": 400
+      },
+      "layerBox": null
+     },
+     {
+      "at": "bottom right",
+      "sel": "dialog",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": "dialog",
+      "modal": true,
+      "box": {
+       "x": 20,
+       "y": 200,
+       "w": 362,
+       "h": 400
+      },
+      "layerBox": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "div",
+    "role": "dialog",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": false,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "dialog",
+    "box": {
+     "x": 20,
+     "y": 200,
+     "w": 362,
+     "h": 400
+    },
+    "hit": {
+     "w": 362,
+     "h": 400
+    }
+   }
+  ]
+ },
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "a badge on its corner",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Add to reading list",
+    "ink": {
+     "x": 28,
+     "y": 431,
+     "w": 96,
+     "h": 22
+    },
+    "padding": [
+     11,
+     12,
+     11,
+     12
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn.wide",
+    "box": {
+     "x": 16,
+     "y": 420,
+     "w": 180,
+     "h": 44
+    },
+    "hit": {
+     "w": 180,
+     "h": 44
+    },
+    "hits": [
+     {
+      "at": "top right",
+      "sel": "span.badge",
+      "node": 2,
+      "around": false,
+      "beside": false,
+      "layer": null,
+      "modal": false,
+      "box": {
+       "x": 180,
+       "y": 410,
+       "w": 24,
+       "h": 20
+      },
+      "layerBox": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "div",
+    "role": "badge",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": false,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "span.badge",
+    "box": {
+     "x": 180,
+     "y": 410,
+     "w": 24,
+     "h": 20
+    },
+    "hit": {
+     "w": 24,
+     "h": 20
+    }
+   }
+  ]
+ }
+]

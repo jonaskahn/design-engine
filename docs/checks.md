@@ -103,7 +103,7 @@ node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --me
 
 ## Rendered probe
 
-The rendered probe checks what the screen shows after the cascade: inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser:
+The rendered probe checks what the screen shows after the cascade: inset and balance, fit, target, contrast, consistency, floating items, covered controls and cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser, its own or the installed Chrome or Edge:
 
 ```sh
 # write .design-engine/probes/<screen>.probe.mjs from extras/delivery/templates/probe-spec.md, then:

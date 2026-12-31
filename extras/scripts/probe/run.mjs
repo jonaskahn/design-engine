@@ -24,7 +24,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { launch, notFilledIn } from '../browser.mjs';
-import { collectInPage } from './collect.mjs';
+import { collectInPage, hitsInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
 import { decodePng } from './png.mjs';
 import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
@@ -37,11 +37,12 @@ import * as target from './invariants/target.mjs';
 import * as contrast from './invariants/contrast.mjs';
 import * as consistency from './invariants/consistency.mjs';
 import * as floating from './invariants/floating.mjs';
+import * as covered from './invariants/covered.mjs';
 import * as cascade from './invariants/cascade.mjs';
 
-export const CHECKS = [inset, fit, target, contrast, consistency, floating, cascade];
+export const CHECKS = [inset, fit, target, contrast, consistency, floating, covered, cascade];
 // the states every screen is asked for (extras/delivery/templates/probe-spec.md); the spec says how to reach each one, or why it has none
-export const STATES = ['default', 'pressed', 'selected', 'disabled', 'empty', 'loading', 'error', 'toast open', 'sheet open', 'menu open'];
+export const STATES = ['default', 'pressed', 'selected', 'disabled', 'empty', 'loading', 'error', 'toast open', 'after undo', 'sheet open', 'menu open'];
 // `cal` is ◐: shown, never counted (rules/base.md → Tiers)
 const TIERS = ['floor', 'hard', 'soft', 'cal'];
 // what a check could not work out (text on a photo): listed on its own, never a finding, never a pass
@@ -225,6 +226,14 @@ async function sheets(browser, outDir, crops) {
   return made;
 }
 
+// tries a click on every control, on paper: what would answer at its middle and corners (invariants/covered.mjs)
+async function tryClicks(page, rec) {
+  try {
+    const said = await page.evaluate(hitsInPage, rec.nodes.filter((n) => n.interactive && !n.disabled).map((n) => n.id));
+    for (const [id, v] of Object.entries(said)) Object.assign(rec.nodes[id], v);
+  } catch (e) { rec.hitsFailed = String(e.message).split('\n')[0].slice(0, 80); }
+}
+
 // what the picture shows, read before anything is judged: facts from the page, colors from a screenshot of the viewport
 async function lookAt(page, scope) {
   const facts = await page.evaluate(shownInPage, { scope });
@@ -272,6 +281,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         let rec, bad;
         for (let tries = 0; tries < 4; tries++) {
           rec = await page.evaluate(collectInPage, collect);
+          await tryClicks(page, rec);
           Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
           if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
           rec.shown = { ...await lookAt(page, collect.scope), asked, ...(address ? { address } : {}), wants };

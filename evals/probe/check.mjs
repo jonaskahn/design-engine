@@ -45,6 +45,14 @@ for (const c of cases) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${c.name}  expected ${JSON.stringify(c.expected)}  got ${JSON.stringify(got)}${ok ? '' : `  by check ${JSON.stringify(byCheck)}`}`);
 }
 
+// what lies on a control: a bar is Hard, a dialog is nothing, a badge on the corner is ◐
+for (const [i, want] of [['hard'], [], ['cal']].entries()) {
+  const r = rec('covered.json')[i], got = checkRecord(r).map((f) => f.tier);
+  const ok = String(got) === String(want);
+  if (!ok) failed = true;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  covered: ${r.state}  expected [${want}]  got [${got}]`);
+}
+
 // the runner, with no page rendered, must say so and never report a pass
 const outDir = mkdtempSync(join(tmpdir(), 'de-probe-eval-'));
 let status = 0, text = '';

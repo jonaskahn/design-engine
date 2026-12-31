@@ -1,4 +1,4 @@
-// Writes before.json, after.json, android.json and pictures.json: hand-written records in the probe's node format (extras/scripts/probe/README.md),
+// Writes before.json, after.json, android.json, pictures.json and covered.json: hand-written records in the probe's node format (extras/scripts/probe/README.md),
 // shaped after the "icon buttons touch the edge" bug. Run once after changing a fixture; check.mjs reads the JSON.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -105,8 +105,25 @@ function pictures() {
   ];
 }
 
+// The fixed screen again: what answers a click on its wide button (extras/scripts/probe/invariants/covered.mjs)
+function covered() {
+  const five = ['middle', 'top left', 'top right', 'bottom left', 'bottom right'];
+  const run = (state, sel, role, box, at, more = {}) => {
+    const r = after(), layer = { ...node({ sel, tag: 'div', role, box, interactive: false, drawsBox: false }), id: r.nodes.length };
+    r.nodes = [r.nodes[0], r.nodes[r.nodes.length - 1], layer].map((n, i) => ({ ...n, id: i }));
+    r.nodes[1].hits = at.map((a) => ({ at: a, sel, node: 2, around: false, beside: false, layer: null, modal: false, box, layerBox: null, ...more }));
+    return { ...r, state };
+  };
+  return [
+    run('a bar over the button', 'div.cookies', 'box', { x: 0, y: 400, w: 402, h: 80 }, five),
+    run('a dialog over the page', 'dialog', 'dialog', { x: 20, y: 200, w: 362, h: 400 }, five, { layer: 'dialog', modal: true }),
+    run('a badge on its corner', 'span.badge', 'badge', { x: 180, y: 410, w: 24, h: 20 }, ['top right']),
+  ];
+}
+
+writeFileSync(join(here, 'covered.json'), JSON.stringify(covered(), null, 1));
 writeFileSync(join(here, 'pictures.json'), JSON.stringify(pictures(), null, 1));
 writeFileSync(join(here, 'android.json'), JSON.stringify(android(), null, 1));
 writeFileSync(join(here, 'before.json'), JSON.stringify(before(), null, 1));
 writeFileSync(join(here, 'after.json'), JSON.stringify(after(), null, 1));
-console.log('wrote android.json, before.json, after.json and pictures.json');
+console.log('wrote android.json, before.json, after.json, pictures.json and covered.json');

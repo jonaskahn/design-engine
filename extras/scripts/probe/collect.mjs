@@ -280,10 +280,61 @@ export function collectInPage(opts = {}) {
     n.stacked = nodes.some((m) => m.id < n.id && m.parent === n.parent && m.drawsBox && m.box.x < n.box.x + n.box.w && n.box.x < m.box.x + m.box.w && m.box.y < n.box.y + n.box.h && n.box.y < m.box.y + m.box.h);
   }
   // for the steps after this one (ground.mjs); a page keeps no trace of it once it closes
-  globalThis[Symbol.for('design-engine.probe')] = { els, sightOf, bring, putBack, textRects };
+  globalThis[Symbol.for('design-engine.probe')] = { els, sightOf, bring, putBack, textRects, path };
   return {
     page: location.pathname + location.search, viewport: { w: innerWidth, h: innerHeight },
     scroll: { w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight },
     platform: opts.platform || 'web', pointer: matchMedia('(pointer: coarse)').matches ? 'coarse' : 'fine', nodes,
   };
+}
+
+// Runs in the page after collectInPage. What answers a click at the middle of each control and near its four corners, after
+// the control was scrolled into view: { id: { hits: [what answers instead of it] } }, or { id: { unseen: why } } when no
+// click can be tried. Everything happens in one go and is scrolled back before the page can notice.
+export function hitsInPage(ids) {
+  const { els, sightOf, bring, putBack, path } = globalThis[Symbol.for('design-engine.probe')];
+  const at = new Map(els.map((e, i) => [e, i]));
+  const open = [...document.querySelectorAll('dialog[open], [aria-modal=true]')].filter((d) => {
+    const r = d.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(d).visibility !== 'hidden' && (d.getAttribute('aria-modal') === 'true' || d.matches(':modal'));
+  });
+  const out = {};
+  try {
+    for (const id of ids) {
+      const el = els[id];
+      if (!el || !el.isConnected) { out[id] = { unseen: 'it left the page' }; continue; }
+      if (open.length && !open.some((d) => d.contains(el))) { out[id] = { unseen: 'behind an open dialog' }; continue; }
+      if (el.closest('[inert], [aria-hidden=true]') || getComputedStyle(el).pointerEvents === 'none') { out[id] = { unseen: 'switched off' }; continue; }
+      bring(el);
+      const sight = sightOf(el);
+      // a link that wraps has a box per line: its largest one
+      const r = [...el.getClientRects()].filter((b) => b.width > 1 && b.height > 1).sort((a, b) => b.width * b.height - a.width * a.height)[0];
+      const seen = (x, y) => sight && x >= sight.left && x < sight.right && y >= sight.top && y < sight.bottom;
+      if (!r || !seen(r.left + r.width / 2, r.top + r.height / 2)) { out[id] = { unseen: 'out of sight' }; continue; }
+      // near a corner, but inside its round part, and never past a quarter of a small control
+      const v = getComputedStyle(el).borderTopLeftRadius, short = Math.min(r.width, r.height);
+      const round = Math.min(short / 2, /%$/.test(v) ? (parseFloat(v) / 100) * short : parseFloat(v) || 0);
+      const dx = Math.min(r.width / 4, Math.max(4, round * 0.3 + 1)), dy = Math.min(r.height / 4, Math.max(4, round * 0.3 + 1));
+      const points = [['middle', r.left + r.width / 2, r.top + r.height / 2], ['top left', r.left + dx, r.top + dy], ['top right', r.right - dx, r.top + dy], ['bottom left', r.left + dx, r.bottom - dy], ['bottom right', r.right - dx, r.bottom - dy]];
+      const hits = [];
+      for (const [where, x, y] of points) {
+        if (!seen(x, y)) continue;
+        const hit = document.elementFromPoint(x, y);
+        if (!hit || hit === el || el.contains(hit) || [...(el.labels || [])].some((l) => l.contains(hit))) continue;
+        let node = null;
+        for (let e = hit; e && node === null; e = e.parentElement) if (at.has(e)) node = at.get(e);
+        const b = hit.getBoundingClientRect();
+        // a manual popover opens by itself and stays, as a toast does
+        const layer = hit.closest('dialog, [role=dialog], [role=alertdialog], [role=menu], [role=listbox], [role=tooltip], [popover]:not([popover=manual])');
+        const l = layer && layer.getBoundingClientRect();
+        hits.push({
+          at: where, sel: path(hit) || hit.tagName.toLowerCase(), node, around: hit.contains(el), beside: !!el.parentElement && el.parentElement.contains(hit),
+          layer: layer ? layer.getAttribute('role') || (layer.tagName === 'DIALOG' ? 'dialog' : 'popover') : null, modal: open.some((d) => d.contains(hit)),
+          box: { x: b.left, y: b.top, w: b.width, h: b.height }, layerBox: l && { x: l.left, y: l.top, w: l.width, h: l.height },
+        });
+      }
+      out[id] = { hits };
+    }
+  } finally { putBack(); }
+  return out;
 }

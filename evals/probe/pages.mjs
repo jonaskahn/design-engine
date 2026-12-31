@@ -2,7 +2,7 @@
 // The probe on small pages in a real browser: what each page must give, and what it gives.
 // Run on a machine with Playwright and a browser (its own, Chrome or Edge), before a release:
 //   node evals/probe/pages.mjs                 every page
-//   node evals/probe/pages.mjs blank sign      only the cases whose name holds one of these words
+//   node evals/probe/pages.mjs covered text     only the cases whose name holds one of these words
 //   --keep                                     keeps the summaries and prints their folder
 // Serves evals/probe/pages/ on this machine only. Exit: 0 as expected · 1 something differs · 3 no browser.
 import { createServer } from 'node:http';
@@ -16,7 +16,8 @@ const { runProbe } = await import('../../extras/scripts/probe/run.mjs');
 const { launch } = await import('../../extras/scripts/browser.mjs');
 
 const LIGHT = { name: 'light', colorScheme: 'light' }, DARK = { name: 'dark', colorScheme: 'dark' };
-// code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture · errors: how many are listed
+// code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture · errors: how many are listed · only: the one
+// state every finding must come from
 const CASES = [
   { name: 'normal', themes: [LIGHT, DARK], code: 0 },
   { name: 'blank', code: 3, broken: 'flat' },
@@ -29,7 +30,12 @@ const CASES = [
   { name: 'the same under a strict content security policy', page: 'photo-csp', code: 0, has: { 'cal contrast': 1 } },
   { name: 'white text on a photo with a bright cloud', page: 'cloud', code: 0, has: { 'cal contrast': 1 } },
   { name: 'dark text on a photo below the first view', page: 'below', code: 0, has: { 'cal contrast': 1 } },
-  { name: 'text on a ground that moves on a photo', page: 'drift', code: 0, has: { 'unmeasured contrast': 1 } },
+  { name: 'text on a moving ground', page: 'drift', code: 0, has: { 'unmeasured contrast': 1 } },
+  { name: 'covered by a cookie bar', page: 'cookies', code: 1, has: { 'hard covered': 1 } },
+  { name: 'covered only by an open dialog', page: 'dialog', code: 0 },
+  { name: 'covered at a corner by a badge', page: 'badge', code: 0, has: { 'cal covered': 1 } },
+  { name: 'covered by a toast, free after undo', page: 'toast', code: 1, has: { 'hard covered': 1 }, only: 'toast open',
+    states: [{ name: 'default' }, { name: 'toast open', actions: [{ click: '.send' }] }, { name: 'after undo', actions: [{ click: '.send' }, { click: '.toast button' }] }] },
 ];
 
 const argv = process.argv.slice(2);
@@ -51,7 +57,7 @@ console.log(`In ${name}:`);
 const outDir = mkdtempSync(join(tmpdir(), 'de-probe-pages-'));
 let failed = 0;
 for (const c of wanted) {
-  const { name: title, page = title, code, has = {}, broken = null, errors = 0, ...spec } = c;
+  const { name: title, page = title, code, has = {}, broken = null, errors = 0, only = null, ...spec } = c;
   const out = join(outDir, title.replace(/\W+/g, '-'));
   let got, s;
   try {
@@ -63,7 +69,7 @@ for (const c of wanted) {
   for (const f of [...s.findings, ...s.notMeasured]) { const k = `${f.tier} ${f.check}`; found[k] = (found[k] || 0) + 1; }
   const why = s.broken.map((b) => b.kind).join(', ') || null;
   const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-  const ok = got === code && why === broken && same(found, has) && s.errors.length === errors;
+  const ok = got === code && why === broken && same(found, has) && s.errors.length === errors && (!only || s.findings.every((f) => f.where.every((w) => w.endsWith(only))));
   if (!ok) failed++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${title}  expected code ${code}${broken ? ` (${broken})` : ''} ${JSON.stringify(has)}${errors ? ` errors ${errors}` : ''}  got ${got}${why ? ` (${why})` : ''} ${JSON.stringify(found)}${s.errors.length ? ` errors ${s.errors.length}` : ''}`);
   if (!ok) for (const e of s.errors) console.log(`        ${e.kind}: ${e.msg} ×${e.count}`);

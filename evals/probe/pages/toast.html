@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orders</title><link rel="stylesheet" href="app.css">
+<style>main { padding-bottom: 0; } .toast { position: fixed; left: 16px; right: 16px; bottom: 0; padding: 12px 16px; background: #1b1b1f; color: #ffffff; } .toast button { min-height: 48px; padding: 12px 20px; border: 0; background: none; color: #a9c1ff; font: inherit; font-weight: 600; }</style>
+<main><h1>Orders</h1><button class="btn send">Send the order</button><div style="height:1200px"></div><button class="btn">Next order</button></main>
+<div role="status"></div>
+<script>
+const say = document.querySelector('[role=status]');
+document.querySelector('.send').onclick = () => { say.innerHTML = '<div class="toast">Order sent <button>Undo</button></div>'; say.querySelector('button').onclick = () => { say.innerHTML = ''; }; };
+</script>
+</html>

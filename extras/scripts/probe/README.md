@@ -16,7 +16,7 @@ stays the fast static pre-check before it.
 | `errors.mjs` | script errors and files that did not load |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
-| `invariants/*.mjs` | one check each, pure functions of a record: `inset`, `fit`, `target`, `contrast`, `consistency`, `floating`, `cascade` |
+| `invariants/*.mjs` | one check each, pure functions of a record: `inset`, `fit`, `target`, `contrast`, `consistency`, `floating`, `covered`, `cascade` |
 
 Numbers come from two places only: `COMFORT` and `TARGET` in `slop-scan.mjs` (read with `--tables`), and the
 `part` group of `extras/platforms/<platform>/tokens.json` (iOS and Android have one). The consistency tolerance is `CONSIST` in `rules/numbers.md` (a part
@@ -83,6 +83,7 @@ so says it in the spec or in one state: `expect: ['password']`. A page inside a 
 | `layer-contrast` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
 | `consistency` | Soft | grouped by role, size, platform and icon/label shape; groups under 3 skipped; a group whose usual padding is under the floor is left to `inset` |
 | `floating` | Hard; bottom line Soft | FAB, toast, bottom bars and sheets never overlap each other or the system bars; the spec's `bottomLine` groups share one bottom edge |
+| `covered` | Hard / ◐ | each control is scrolled into view, then the browser says what a click meets at its middle and near its four corners. Something else at the middle: Hard. Only at corners: ◐. Runs in every state, so also with the toast open and after an undo. A dialog, sheet, menu or popover the person opened may cover the page: one the probe can't recognize gets its role in the spec's `roles` (`sheet`, `menu`, `dialog`). A bar along the top or bottom edge never counts as opened, a cookie notice for example. Not tried, and not reported as fine: disabled controls, `pointer-events: none`, anything outside what can be scrolled into view |
 | `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor (native: at the edge) is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-important`), Soft: fix the base layer |
 
 **Text on a picture.** The probe hides all text, takes a picture of what is behind each line, and shows the text again. It
@@ -150,6 +151,7 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 | `bg`, `behind`, `color`, `borderColor` | computed colours, as `rgb()` where the browser can turn them; `behind` is what the ancestors paint together, null over a picture or gradient |
 | `ground`, `behindGround` | what the text, or the whole box, is painted on: `color`, `picture`, `gradient` or `layer` (a loose element with no text). Left out: flat colors |
 | `weakest` | text on a picture, after `ground.mjs` looked: `{ ratio, line, of, side }`, or `{ why }` when it could not be measured |
+| `hits`, `unseen` | what answers a click instead of the control: `[{ at, sel, node, around, beside, layer, modal, box, layerBox }]`, empty when nothing does; or why no click was tried. `hitsFailed` on the record: none could be |
 | `font` | `{ size, weight, lineHeight }` in px |
 | `radius`, `position`, `z` | top-left radius in px; computed position; z-index |
 | `overflow` | `{ by, clipped, ellipsis, scrolls }`: how far its text runs past its box, and how the box handles it |
