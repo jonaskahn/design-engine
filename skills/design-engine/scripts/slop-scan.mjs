@@ -2053,6 +2053,18 @@ function walk(p, out, named = true, onScreen = false) {
   }
 }
 
+// true for a file that walk() would leave out of a folder: scripts/hook.mjs asks it about one edited file
+function leftOut(rel) {
+  const parts = rel.split(/[\\/]/), name = parts.pop();
+  let onScreen = false;
+  for (const d of parts) {
+    if (SKIP_DIRS.has(d) || TEST_DIRS.has(d) || (TEST_WORDS.has(d) && !onScreen) || d.startsWith('.')) return true;
+    onScreen ||= SCREEN_DIR.test(d);
+  }
+  const ext = extname(name).toLowerCase();
+  return /\.min\.|\.map$|package-lock/.test(name) || TEST_FILE.test(rel) || !(WEB.has(ext) || NATIVE.has(ext));
+}
+
 // a waiver id matches the rule id or its family prefix (`one-sided` covers both one-sided rules)
 const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
 
@@ -2306,6 +2318,6 @@ function main() {
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }
 
-// scripts/project.mjs borrows these readers; importing them must not start a scan
-export { walk, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE };
-if (basename(process.argv[1] ?? '') !== 'project.mjs') process.exitCode = main();
+// scripts/project.mjs and scripts/hook.mjs borrow these; importing them must not start a scan
+export { walk, leftOut, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE };
+if (!['project.mjs', 'hook.mjs'].includes(basename(process.argv[1] ?? ''))) process.exitCode = main();

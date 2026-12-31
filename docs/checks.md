@@ -22,6 +22,20 @@ It reads code, not notes about code: comments, log lines and thrown messages are
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 
+It leaves out test folders, `*.stories.*` files, build output and well-known libraries too. How often its serious alerts are right on code it has never seen: 72 of 96 (75%), measured on 13 public projects on December 31, 2026. Method and every label: [`evals/README.md`](../evals/README.md) → 1h.
+
+## Automatic check (experimental, off)
+
+`scripts/hook.mjs` can run the scanner after each edit in Claude Code. **It is not ready to turn on for everyday work.** The gate is 85% right alerts, and the last round reached 72 of 96 (75%): one alert in four would send your agent after nothing. Nothing installs it, not even the plugin.
+
+What it does, if you want to try it: it looks only at the lines the edit changed, names Floor and Hard findings, says each one once per session in at most five lines, and says nothing when the lines are clean. It never blocks an edit; any error means silence. It leaves out test files, build output, files over 128 KB and files outside the project. It reads the nearest `DESIGN.md`, so your settings and exceptions count. It keeps hashes of what it said in your temp folder and writes nothing in the project.
+
+```sh
+node skills/design-engine/scripts/hook.mjs --help     # the entry for .claude/settings.json, and how to turn it off
+```
+
+Tested with recorded input only (`tests/hook.test.mjs`), not in a live Claude Code session. Other agents: not supported.
+
 ## Project facts, and what a change lost
 
 Needs Node.js, nothing else. It writes nothing in the project; the list goes in a file you name.
