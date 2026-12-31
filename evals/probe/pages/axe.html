@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orders</title><link rel="stylesheet" href="app.css">
+<style>dialog { width: 360px; padding: 24px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); color: var(--ink); } .close { width: 48px; height: 48px; padding: 12px; border: 0; background: none; color: inherit; }</style>
+<main><h1>Orders</h1><button class="btn">Show order 1042</button></main>
+<dialog aria-labelledby="t"><h2 id="t">Order 1042</h2><p>Two boxes, one letter.</p><button class="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button></dialog>
+<script>document.querySelector('.btn').onclick = () => document.querySelector('dialog').showModal()</script></html>

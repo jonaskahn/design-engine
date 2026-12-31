@@ -8,7 +8,7 @@ Tokens changed and CLI present: `npx --no-install @google/design.md spec --rules
 
 ## Accessibility
 
-Run the profile's `Verification tools` (web: axe-core, Lighthouse).
+Run the profile's `Verification tools` (web: axe-core, Lighthouse). When the project has axe-core, the probe runs it in every state it reaches, so also with menus and dialogs open: don't run it apart. Its results are data; `rules/base.md` → Tiers decides what counts. The summary says `axe: not installed`: report that, never install it unasked. axe can't see the order of focus or whether focus is visible: the keyboard pass below stays.
 
 ## Visual
 

@@ -30,6 +30,7 @@ import { decodePng } from './png.mjs';
 import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
 import { listen, brokenFilesInPage, faults } from './errors.mjs';
 import { measureGround } from './ground.mjs';
+import { askAxe, axeLines, findAxe, mergeAxe } from './axe.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
 import * as fit from './invariants/fit.mjs';
@@ -137,6 +138,7 @@ function markdown(s) {
   if (!s.findings.length && s.checkedOnScreen) out.push('No findings in the runs above. This covers only the devices, themes and states listed.');
   if (s.notMeasured.length) out.push('', '**Not measured** (neither right nor wrong until someone looks):', ...s.notMeasured.map((f) => line(f, '')));
   if (s.errors && s.errors.length) out.push('', '**Errors on the page** (listed, not counted):', ...s.errors.map((e) => `- ${e.kind}: ${e.msg}${e.count > 1 ? ` ×${e.count}` : ''} (${e.where.join('; ')})`));
+  if (s.checkedOnScreen) out.push(...axeLines(s.axe));
   if (s.byUnit && s.byUnit.length) {
     out.push('', 'By unit (units.json):');
     for (const u of s.byUnit) out.push(`- ${u.id}: Floor ${u.floor} · Hard ${u.hard} · Soft ${u.soft} · fingerprint ${u.fingerprint}`);
@@ -303,8 +305,9 @@ async function lookAt(page, scope) {
 
 const toUrl = (u, base) => (/^[a-z]+:\/\//i.test(u) ? u : pathToFileURL(isAbsolute(u) ? u : resolve(base, u)).href);
 
-// render and check; `spec` is the object a generated <app>.probe.mjs exports. `quiet` prints nothing, `start` starts another browser (tests)
-export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd(), units = null, quiet = false, start = launch } = {}) {
+// render and check; `spec` is the object a generated <app>.probe.mjs exports. `quiet` prints nothing, `start` starts another browser (tests),
+// `project` is a second folder to look for axe-core in, beside the one the spec lies in
+export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd(), units = null, quiet = false, start = launch, project = process.cwd() } = {}) {
   const d = defaults(spec);
   const outDir = resolve(out || join(process.cwd(), '.design-engine', 'probes', d.name));
   const large = largeTextRun(spec, d.devices);
@@ -317,7 +320,8 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   if (browser) meta.browser = browserName;
   if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json, quiet);
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
-  const findings = [], records = [], crops = [], broken = [], errors = [];
+  const findings = [], records = [], crops = [], broken = [], errors = [], axeSaid = [];
+  const axe = findAxe([base, project]);
   const only = Array.isArray(units) ? units : [];
   let runs = 0, template = '';
   try {
@@ -373,7 +377,10 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
         const cut = units && !dev.textScale;
         if (cut) { records.push(rec); await cropUnits(page, rec, outDir, only, crops); }
         files = await page.evaluate(brokenFilesInPage);
-        if (!dev.textScale) await measureGround(page, rec);
+        if (!dev.textScale) {
+          await measureGround(page, rec);
+          if (axe) axeSaid.push(...[].concat(await askAxe(page, axe, collect.scope, where)));
+        }
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
         runs++;
@@ -409,7 +416,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   // a run on an unfilled page never counts as checked; next to runs that did work it is a state nobody reached
   if (template && runs) findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach every state: ${template}`, where: '' });
   const reason_ = runs ? '' : template ? `${template}.` : broken.length ? 'No run showed the screen it should. Give nobody these pictures to judge; repair the way to the screen and run again.' : 'No run reached its page.';
-  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, broken: byReason(broken), brokenRuns: broken.length, errors: byMessage(errors), reason: reason_ }), outDir, json, quiet);
+  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, broken: byReason(broken), brokenRuns: broken.length, errors: byMessage(errors), axe: mergeAxe(axe, axeSaid, findings), reason: reason_ }), outDir, json, quiet);
 }
 
 // check records collected elsewhere; the summary says plainly that the probe did not render them
@@ -433,7 +440,7 @@ export function checkRecords(records, spec = {}, { out, json = false, density, u
 async function main(argv) {
   const flag = (n) => { const i = argv.indexOf(n); return i < 0 ? null : argv.splice(i, 2)[1]; };
   const has = (n) => { const i = argv.indexOf(n); if (i < 0) return false; argv.splice(i, 1); return true; };
-  if (has('-h') || has('--help')) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 20).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
+  if (has('-h') || has('--help')) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, all) => i < all.findIndex((x) => x.startsWith('import '))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return 0; }
   const out = flag('--out'), records = flag('--records'), specPath = flag('--spec'), density = flag('--density');
   const keepRaw = has('--keep-raw'), json = has('--json');
   // --units alone means every unit; --units a,b limits it

@@ -28,7 +28,7 @@ Four cascade runs use `evals/scanner/cascade/`: a page whose `.app button` reset
 node evals/probe/check.mjs
 ```
 
-It writes record fixtures (`evals/probe/make-fixtures.mjs`): the bug as rendered (icon buttons and chips with 0 side padding, a FAB under the tab bar, a pile with no visible edge), the same screen fixed, and an Android screen. It checks each record with `extras/scripts/probe/run.mjs --records` and compares the counts per tier and the check ids, and it proves the runner reports **Not checked on screen** with exit 3 when nothing can be rendered. `pictures.json` holds a run of the right screen and four nobody may judge (blank, asks for a password, redirected, light instead of dark): code 0, then 3 four times. These fixtures test the checks, not the collector.
+It writes record fixtures (`evals/probe/make-fixtures.mjs`): the bug as rendered (icon buttons and chips with 0 side padding, a FAB under the tab bar, a pile with no visible edge), the same screen fixed, and an Android screen. It checks each record with `extras/scripts/probe/run.mjs --records` and compares the counts per tier and the check ids, and it proves the runner reports **Not checked on screen** with exit 3 when nothing can be rendered. `pictures.json` holds a run of the right screen and four nobody may judge (blank, asks for a password, redirected, light instead of dark): code 0, then 3 four times. `covered.json` holds a bar, a dialog and a badge over a button: Hard, nothing, ◐. These fixtures test the checks, not the collector.
 
 **In a real browser,** on a machine with Playwright and a browser, its own, Chrome or Edge:
 
@@ -36,7 +36,7 @@ It writes record fixtures (`evals/probe/make-fixtures.mjs`): the bug as rendered
 node evals/probe/pages.mjs
 ```
 
-It opens every page in `evals/probe/pages/` with the probe and prints the expected exit code and findings beside the real ones. This is the only test of the code that runs inside a page (`collect.mjs` and the small functions beside each check): run it before a release and name the machine and the browser in the changelog. `node evals/probe/pages.mjs <word>` runs only the pages whose name holds the word. No browser: exit 3, nothing proved.
+It opens every page in `evals/probe/pages/` with the probe and prints the expected exit code and findings beside the real ones. This is the only test of the code that runs inside a page (`collect.mjs` and the small functions beside each check): run it before a release and name the machine and the browser in the changelog. `node evals/probe/pages.mjs <word>` runs only the pages whose name holds the word. The axe case needs a project that has `axe-core`: `--project <folder>`; without one it proves only that the report says `axe: not installed`. No browser: exit 3, nothing proved.
 
 ## 1c. Component sheet
 

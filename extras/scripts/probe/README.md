@@ -13,6 +13,7 @@ stays the fast static pre-check before it.
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `picture.mjs`, `png.mjs` | is this the screen that was asked for; reads a screenshot's pixels in Node, without a package |
 | `ground.mjs` | what lies behind text on a picture: hides the text, takes a picture, judges the weak end |
+| `axe.mjs` | axe-core in every state, when the project has it |
 | `errors.mjs` | script errors and files that did not load |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
@@ -101,6 +102,12 @@ the place, never counted. A soft shadow behind the letters stays in the picture,
 within a quarter of a second or runs an animation, letters filled with a picture, text blended with its ground, icons on a
 picture, the edge of a layer over one, more than 12 views of such text, and every record given with `--records`. A slideshow is measured
 on the picture that shows at that moment. Someone must look (`extras/checks/verify.md` → Probe).
+
+**axe.** When the project itself has `axe-core` (looked up from the spec's folder and the current one; never downloaded, never taken
+from this skill or a global package), it runs in every state of the probe, so also with the menu and the dialog open. Its
+findings stand under `axe` as data, each fault once with the states it shows in, and don't count: our own levels decide. What
+`contrast` or `target` found on the same element is left out there. axe can't see the order of focus or whether focus is
+visible. Without the package the summary says `axe: not installed`.
 
 **Errors on the page.** Script errors, failed requests (4xx and 5xx too), pictures and fonts that did not load are listed under
 `errors` and **Errors on the page**, each different message once with a counter. They don't count. One does: a script error, or a
