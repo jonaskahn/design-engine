@@ -19,7 +19,7 @@ export function h(name, { style = {}, box = [0, 0, 400, 200], before = null, ...
   }
   Object.defineProperty(el, 'children', { get: () => el.childNodes.filter((n) => n.nodeType === 1) });
   const one = (s) => {
-    const m = s.trim().match(/^([a-z]+|\*)?((?:\.[\w-]+|\[[^\]]+\]|:not\([^)]*\))*)$/i);
+    const m = s.trim().match(/^([a-z][a-z0-9]*|\*)?((?:\.[\w-]+|\[[^\]]+\]|:not\([^)]*\))*)$/i);
     if (!m) return false;
     if (m[1] && m[1] !== '*' && m[1] !== tag) return false;
     return [...m[2].matchAll(/\.([\w-]+)|\[([\w-]+)(?:([*]?)="?([^"\]]*)"?)?\]|:not\(([^)]*)\)/g)].every(([, c, a, op, v, not]) => {

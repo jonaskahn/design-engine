@@ -28,13 +28,13 @@ Web: `platforms/web/responsive.md` → Checks, at every device-set width. Measur
 
 ### First view
 
-A screen with a job (`direction/first-view.md`), web: five facts for laptop and phone, beside the look check, never in its place.
+A screen with a job (`direction/first-view.md`) or a page (`rules/website-tells.md` → First view of a page), web: eight facts for laptop (1280 × 720) and phone, beside the look check, never in its place.
 
 ```text
 node <skill-dir>/extras/scripts/measure.mjs http://localhost:3000/requests first.json --first-view --lead '.days-left' --idea '.who-stays'
 ```
 
-It prints the size of the deciding value against normal text, whether value and special idea are whole in the first view, the biggest empty piece in a panel, and each strong color with its share. They are facts, not a grade: more color is not better, and nobody designs for the number. A value under `LEAD.times`, an idea out of view or a piece over `LEAD.empty` is a reason to look at that place; what you see decides. Name the job of each color yourself, the script can't know it.
+It prints the headline against the largest section heading, the filled buttons with their words, how many screens long the page is, the size of the deciding value against normal text, whether value and special idea are whole in the first view, the biggest empty piece in a panel, and each strong color with its share. They are facts, not a grade: more color is not better, and nobody designs for the number. A value under `LEAD.times`, a page headline under `LEAD.headline`, a second filled button, an idea out of view or a piece over `LEAD.empty` is a reason to look at that place; what you see decides. A chosen tab or chip can look like a button: read its words. Name the job of each color yourself, the script can't know it.
 
 ### Preview frames
 

@@ -19,7 +19,8 @@
 //   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
 //              [data-region]) at each width, for `slop-scan.mjs --baseline` (extras/checks/verify.md → Layout drift),
 //              and counts the rows, numbers and actions that are whole in the first view (◐ first-view-loss).
-//   --first-view prints and records five facts about what shows before scrolling, laptop 1440 × 900 and phone 390 × 844:
+//   --first-view prints and records eight facts, most about what shows before scrolling, laptop 1280 × 720 and phone 390 × 844:
+//              the page headline against its largest section heading, the filled buttons with their words, the length in screens,
 //              the size of the deciding value (--lead <selector>), whether the special idea is in view (--idea <selector>),
 //              the biggest empty piece in a panel, and the strong colors with their share. Facts, no grade (first-view.mjs).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
@@ -182,7 +183,7 @@ if (regionsOn) {
   }
 }
 if (firstView) {
-  for (const [width, height] of [[1440, 900], [390, 844]]) {
+  for (const [width, height] of [[1280, 720], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(250);

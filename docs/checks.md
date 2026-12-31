@@ -107,7 +107,7 @@ node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --me
 
 `--platform` takes `web`, `ios`, `android`, `macos`, `windows`, `gnome` or `kde`.
 
-`--first-view` prints five facts about what shows before scrolling, on a laptop and a phone. You name the value people decide with and the special idea of the design:
+`--first-view` prints eight facts, on a laptop (1280 × 720) and a phone: the headline against the largest section heading, the filled buttons before scrolling with their words, the length of the page in screens, and five about the value that decides, the special idea, empty space and colors. For those you name the value people decide with and the special idea of the design:
 
 ```sh
 node extras/scripts/measure.mjs http://localhost:3000 m.json --first-view --lead '.days-left' --idea '.who-stays'

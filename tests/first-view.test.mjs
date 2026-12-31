@@ -1,4 +1,4 @@
-// The five facts of `measure.mjs --first-view`, without a browser: boxes written by hand, a small picture, and a stand-in for the page.
+// The eight facts of `measure.mjs --first-view`, without a browser: boxes written by hand, a small picture, and a stand-in for the page.
 // It shows that the sums are right. Nothing here proves what a real browser hands over.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -50,19 +50,37 @@ test('what it prints are facts: no grade, no target, and a missing selector asks
   assert.doesNotMatch(out, /good|bad|pass|fail|score|should|✓|✗/i);
 });
 
+test('the filled buttons of the first view, by color and with their words; pale chips, tool buttons and those below stay out', () => {
+  const green = 'rgb(23, 97, 75)', page = 'rgb(250, 248, 243)', b = (words, y, color = green, behind = page) => ({ words, box: [900, y, 160, 44], color, behind });
+  const of = (...buttons) => facts({ ...raw({ buttons }), view: [1280, 720] }).buttons;
+  assert.deepEqual(of(b('Ask for a room', 14), b('Ask for a room', 520), b('Ask for a room', 1900)), [{ color: '#17614b', words: ['Ask for a room', 'Ask for a room'] }]);
+  assert.deepEqual(of(b('With breakfast', 300, 'rgb(230, 238, 233)'), b('Print', 300, 'rgb(235, 235, 235)'), b('Half seen through', 300, 'rgba(23, 97, 75, 0.12)')), []);
+  assert.deepEqual(of(b('Buy', 300, 'rgb(17, 17, 17)'), b('Try', 300, 'rgb(255, 199, 0)'), b('Look', 300, 'gradient'), b('See rooms', 300, 'rgb(255, 255, 255)', 'picture'), b('Next', 300, 'rgb(255, 255, 255)', 'rgb(20, 40, 60)')).map((x) => x.color), ['#111111', '#ffc700', 'a gradient', '#ffffff']);
+  const out = say(1280, facts({ ...raw({ buttons: [b('Ask for a room', 14), b('Ask for a room', 520)], heads: { h1: 51.2, h2: 56 }, long: 9950 }), view: [1280, 720] }), null);
+  assert.match(out, /headline: 51 px, largest section heading 56 px, a step of 0\.91/);
+  assert.match(out, /filled buttons in the first view: 2 in #17614b, "Ask for a room" \(2 times\)/);
+  assert.match(out, /length: 13\.8 screens/);
+  assert.match(say(390, facts(raw({})), null), /headline: no h1 to see\n.*first view: none\n.*not measured/);
+});
+
 test('the part that runs in the page finds text, panels, rows and a bottom bar', () => {
   const drawn = { backgroundColor: 'rgb(255, 255, 255)', borderTopWidth: '0px' }, plain = { borderTopWidth: '0px' };
   const body = h('body', { box: [0, 0, 390, 844] },
     h('section.bed', { style: drawn, box: [16, 60, 358, 400] }, h('p.amount', { style: { ...plain, fontSize: '24px' }, box: [32, 70, 200, 32] }, '9 of 14 beds'), h('p.note', { style: plain, box: [32, 120, 326, 24] }, 'Tomatoes need the warm side.')),
+    h('header.bar', { style: drawn, box: [0, 0, 390, 56] }, h('a.go', { style: { ...plain, backgroundColor: 'rgb(23, 97, 75)' }, box: [280, 8, 100, 40] }, 'Water now'), h('a.quiet', { style: plain, box: [180, 8, 90, 40] }, 'Beds')),
+    h('h1.name', { style: { ...plain, fontSize: '20px' }, box: [16, 60, 300, 28] }, h('b', { style: { ...plain, fontSize: '30px' }, box: [16, 60, 100, 28] }, 'Greenhouse')), h('h2.part', { style: { ...plain, fontSize: '24px' }, box: [16, 900, 300, 28] }, 'Tomorrow'), h('h2.closed', { style: { ...plain, fontSize: '60px' }, box: [0, 0, 0, 0] }, 'Sure?'),
     h('ul.beds', { style: plain, box: [16, 480, 358, 88] }, h('li.row', { style: plain, box: [16, 480, 358, 44] })), h('nav.tabs', { style: { ...drawn, position: 'fixed' }, box: [0, 788, 390, 56] }, h('a.tab', { style: plain, box: [0, 788, 100, 56] }, 'Beds')));
   const range = () => { let node; return { selectNodeContents: (n) => { node = n; }, getClientRects: () => node.rects }; };
-  Object.assign(globalThis, { document: { querySelectorAll: (s) => (s === 'body *' ? body.querySelectorAll('*') : body.querySelectorAll(s)), createRange: range }, getComputedStyle: (el) => ({ ...REST, ...el.cs }), innerWidth: 390, innerHeight: 844 });
+  Object.assign(globalThis, { document: { querySelectorAll: (s) => (s === 'body *' ? body.querySelectorAll('*') : body.querySelectorAll(s)), createRange: range, documentElement: { scrollHeight: 1688 } }, getComputedStyle: (el) => ({ ...REST, ...el.cs }), innerWidth: 390, innerHeight: 844 });
   try {
     const got = inPage({ lead: '.amount', idea: '.gone' });
     assert.deepEqual([got.lead.found, got.lead.size, got.idea.found], [true, 24, false]);
     assert.deepEqual(got.panels.map((p) => p.el), ['section.bed']);
     assert.deepEqual(got.bars, [[0, 788, 390, 56]]);
-    assert.equal(got.texts.length, 3);
+    assert.equal(got.texts.length, 7);
+    assert.deepEqual([got.heads, got.long], [{ h1: 30, h2: 24 }, 1688]);
+    assert.deepEqual(got.buttons, [{ words: 'Water now', box: [280, 8, 100, 40], color: 'rgb(23, 97, 75)', behind: 'rgb(255, 255, 255)' }]);
+    assert.deepEqual([facts(got).screens, facts(got).headline.step, facts(got).buttons.length], [2, 1.25, 1]);
     assert.ok(got.marks.some((m) => m.join() === '16,480,358,44'), 'the room between the columns of a row belongs to the row');
     assert.equal(facts(got).lead.times, 1.5);
   } finally { for (const k of ['document', 'getComputedStyle', 'innerWidth', 'innerHeight']) delete globalThis[k]; }
