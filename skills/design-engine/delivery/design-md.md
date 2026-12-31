@@ -39,7 +39,7 @@ The project's design in one file: every token, `settings:`, conventions and the 
   | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `platforms/device-frames.md` |
 
-- Token groups: `colors` (at least `primary`), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
+- Token groups: `colors` (at least `primary`; `kind-1` to `kind-6` for kinds, each named in the `Jobs:` line under Colors), `typography` (`fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `fontFeature`, `fontVariation`), `rounded`, `spacing`, `icons` (semantic slot → glyph ID, never artwork), `components`. Dimensions in `px`, `em` or `rem`.
 - Component properties: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants are separate keys (`button-primary-hover`).
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
 - Motion has no token group in the spec: keep it out of the YAML. `## Motion` holds the motion token table (durations, easings, springs, or platform token names); `tokens.json` puts it in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps: screen files.

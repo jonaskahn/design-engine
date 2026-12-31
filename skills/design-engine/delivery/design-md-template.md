@@ -37,6 +37,7 @@ colors:
   warning: "<hex>"
   error: "<hex>"
   info: "<hex>"
+  kind-1: "<hex>"     # one per kind people tell apart, six at most; none: leave out
   focus: "<hex>"
 typography:
   display:
@@ -75,6 +76,7 @@ Direction: <picked bundle name; both while two pilots are pending>
 
 ## Colors
 Source: <existing file:line · picked by user on <date>, direction bundle <n> from <source>>
+Jobs: action <role> · states <roles> · kinds <kind-1 = annual leave, with its icon; …> · place <the open item>
 <light/dark mapping in a few lines>
 
 Details: [docs/designs/color-palette.md](docs/designs/color-palette.md)

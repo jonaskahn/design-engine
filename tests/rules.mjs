@@ -35,7 +35,7 @@ const RULES = {
   'modes/tune.md': ['Harvest and lock', 'Fix the source first'],
   'modes/part.md': ['Is it small', 'Load', 'Steps'],
   'modes/review.md': ['5. Learn', '6. Next round'],
-  'direction/palette.md': ['Build'],
+  'direction/palette.md': ['Color jobs', 'Build'],
   'direction/pick.md': ['Lead'],
   'direction/plan-check.md': ['First ideas'],
   'direction/intensity.md': ['Louder', 'Quieter', 'Simpler'],

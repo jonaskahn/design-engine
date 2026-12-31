@@ -11,7 +11,7 @@ Place one only when at least one holds:
 1. **Convention.** The platform or category relies on it: back, close, search, share, overflow, tab and navigation bar destinations, window controls, cart.
 2. **Recognition at speed.** A repeated action in a sovereign tool, toolbar or dense list: bold, filter, sort, refresh.
 3. **Status that must survive color.** Error, warning, success, info, beside their text (`UX-F2`).
-4. **Scanning aid.** A leading glyph tells clearly different kinds of object apart (file types, channel types).
+4. **Scanning aid.** A leading glyph tells clearly different kinds of object apart (file types, leave types), often as the second sign beside a kind's color (`direction/palette.md` → Color jobs).
 5. **Space.** The label won't fit, and the action passes Icon-only, below.
 
 Leave it out when any of these holds:

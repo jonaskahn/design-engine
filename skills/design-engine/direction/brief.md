@@ -14,6 +14,7 @@ Use             <how often · how long a visit · what interrupts · who shares 
 Amount          <real data on this screen: smallest · usual · largest · longest name> — <origin>
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Market          <Market line, intake/market.md → Market line>
+Color jobs      <action · states · kinds people tell apart, 0 or 2–6 · place, one per bundle>  (direction/palette.md → Color jobs)
 First ideas     <headline · typeface · concept · accent · example data, as they first came to mind> → <the one option that keeps one, or dropped>   (stub only)
 Rejected        <3–6 defaults refused, each with its next default: "centered hero (and split-screenshot hero)"; plus trend-check defaults>
 Range: <level> — <origin and reason, Range, below>

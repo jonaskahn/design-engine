@@ -53,7 +53,7 @@ Write down the question the chart answers and what the person does next. No ques
 
 ## Color
 
-- One color for one thing, on every chart and after every filter. The series that matters has the color, the rest are quiet.
+- One color for one thing, on every chart and after every filter. The series that matters has the color, the rest are quiet. A kind keeps the color it has on the screens (`kind-1` …).
 - Groups: distinct hues. Low to high: one hue, light to dark. Around a middle: two hues with a neutral between. Status colors mean status only.
 - Never color alone (`UX-F2`): label, dash, marker or order as well. Lines, bars and marks that carry meaning keep 3:1 against what is behind them, in each theme ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)).
 - Dark theme: choose the colors again, don't invert them. More series than you can tell apart: small charts, or "others".

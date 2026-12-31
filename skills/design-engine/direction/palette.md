@@ -14,6 +14,20 @@ Uncertain: one question, detected roles shown, **Recommended** answer (usually "
 
 Native target with system colors as-is: locked as "platform default"; only the accent is open (app tint, M3 seed, WinUI accent, Adwaita or Breeze accent): Build and Show for it alone.
 
+## Color jobs
+
+Before any hue: what must people tell apart? The brief's Color jobs line answers with up to four jobs, and the number of colors follows from it.
+
+1. **Action:** the one thing to press. Never the color of the text, or of a filled bar or menu. Alone as the only filled thing on the screen, it may be.
+2. **States:** good, warning, wrong, info. Beside anything else they win.
+3. **Kinds** people tell apart while they scan (leave types, tanks, file types): two to six, one color each, always with a second sign: a word, an icon or a shape (`UX-F2`). More than six: make groups. Kinds nobody compares stay gray.
+4. **Place:** where the product's own color lives. First the content: the open item, the lead or the data; the menu only with a reason. The three bundles differ in it.
+
+- One color, one job, on every screen. No two jobs share a color, but the place may take a pale step of the action's hue. A job nobody needs stays empty.
+- Any hue is fine once it has a job. One without a job turns gray.
+- Look at it in grayscale: kinds and states still read by their second sign, and one thing still leads.
+- **Native:** kinds and states take the system's own colors, the accent is the action, its tint the place. A page that is read or sells: action and place are usually enough.
+
 ## Build
 
 New design: each bundle carries one palette built here. First read the context: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
@@ -35,9 +49,9 @@ Options differ visibly in hue family, neutral temperature or contrast character;
 
 **Derivation** (every option):
 - Hue from the subject's world or the source product's logic (materials, artifacts, signage, existing marks), never from habit.
-- Roles, not swatches: `surface`, `surface-raised`, `on-surface`, `muted`, `border`, `primary` (action), `on-primary` (its label), `accent` (if different), `success`, `warning`, `error`, `info`, `focus`.
+- Roles, not swatches: `surface`, `surface-raised`, `on-surface`, `muted`, `border`, `primary` (action), `on-primary` (its label), `accent` (if different), `success`, `warning`, `error`, `info`, `focus`; `kind-1` to `kind-6`, only for kinds the brief names, each with a pale step when it fills a row or a bar.
 - Say how much of the screen the color covers: a touch (buttons, selection), a part (one band or panel), or most of it. One amount for every screen, and never the same amount in all bundles.
-- Build in OKLCH. Tint neutrals slightly toward the brand hue. Semantic colors stay distinct from the action color.
+- Build in OKLCH. Tint neutrals slightly toward the brand hue. States, kinds and the action stay distinct from each other, also for color-blind eyes: differ in lightness, not in hue alone.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the higher target.
 - Dark theme, when it ships: own neutral ramp, elevation by lighter tone, accent re-tuned; never a mechanical inversion.
 - Check against the Color tells (`rules/anti-slop.md`) and the stub: never a rejected default or its next default; any other color tell needs a reason from the stub, or it changes.

@@ -85,5 +85,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C79 | direction cards: text only, or a picture | the recommended one gets a small sample, with a line that a picture pulls the choice and an offer to draw all; full sample pages only when asked | `direction/pick.md` → Show and ask |
 | C80 | a PRODUCT.md from another skill: follow it, or ignore it | read for facts about users and brand; DESIGN.md and the user win; never changed | `intake/project.md` → Someone else's PRODUCT.md |
 | C81 | a web tool used all day: Safe skin, or its own face | starts at Distinct. Daily use lowers motion, not color, type or drawn data; navigation, forms and dialogs stay plain. Replaces the Safe skin of C51 for web apps; native, money, health and public offices stay Safe, because there the system or trust decides | `direction/brief.md` → Start from the surface |
+| C82 | a list of banned hues (teal, cyan, emerald), or any hue | the fault is an accent nobody gave a job, not its name; gradients, neon, cream with clay and untouched kit palettes stay tells | `direction/palette.md` → Color jobs, `rules/anti-slop.md` → Color |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

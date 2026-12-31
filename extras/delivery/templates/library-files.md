@@ -34,7 +34,7 @@ Options shown: <n: one-line origin each; pick marked>
 | primary | {colors.primary} | #… | #… | … | on-primary | 4.9:1 |
 
 ## Usage
-<which role goes where; what the accent is never for; how semantic colors stay distinct from the action color>
+<which role goes where; what the accent is never for; the job of each color: action, states, kinds with their second sign, place>
 
 ## Platform mapping
 <accent → iOS app tint / M3 seed / WinUI accent / --accent-bg-color / Kirigami highlight, when native targets ship>

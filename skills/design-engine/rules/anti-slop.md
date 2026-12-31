@@ -36,7 +36,7 @@ Once a look is mocked, its escape becomes the next tell, and a rejected default 
 
 | default | slides to | instead |
 |---|---|---|
-| **Wave 1 · "2022 look"** (all models): purple-to-blue gradients, glass panels, neon glow, sparkle icons | near-black with one loud accent; another hue nobody gave a job | color jobs first (`direction/palette.md` → Build); theme chosen for the audience |
+| **Wave 1 · "2022 look"** (all models): purple-to-blue gradients, glass panels, neon glow, sparkle icons | near-black with one loud accent; another hue nobody gave a job | color jobs first (`direction/palette.md` → Color jobs); theme chosen for the audience |
 | **Wave 2 · "paper editorial"** (Claude family, mirrors Anthropic's brand): cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | neo-brutalism; grain overlays as "human touch" | neutrals and type from the subject |
 | **Wave 3 · "neo-brutal"** (GPT/Codex family): thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | plain gray and hairlines everywhere | strength in the lead and the data, not in the frame |
 | Inter everywhere | Space Grotesk, Geist, Instrument Serif, Fraunces, Google Sans Flex | faces picked by role for this brief, or the system face |
@@ -53,7 +53,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Color
 
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
-- an accent nobody gave a job (`direction/palette.md` → Build), whatever its hue
+- an accent nobody gave a job (`direction/palette.md` → Color jobs), whatever its hue
 - neon on near-black with glowing card borders; near-black with one loud accent; dark-only by reflex
 - cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`)
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
