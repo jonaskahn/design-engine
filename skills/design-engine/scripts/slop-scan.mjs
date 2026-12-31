@@ -1366,6 +1366,15 @@ function withoutMirrored(line) {
   });
 }
 
+// the class names of a tag's attributes: every literal joined, or (`apart`) one entry per literal, because the branches of a condition don't meet
+function classesOf(attrs, apart = false) {
+  const m = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|(\{))/.exec(attrs);
+  if (!m) return null;
+  let all = [m[1] ?? m[2]];
+  if (m[3]) { const from = m.index + m[0].length - 1, end = closing(attrs, from); all = [...attrs.slice(from, end < 0 ? undefined : end).matchAll(/"([^"]*)"|'([^']*)'|`([^`]*)`/g)].map((x) => x[1] ?? x[2] ?? x[3]); }
+  return apart ? all : all.join(' ');
+}
+
 const FILE_RULES = [
   {
     id: 'div-button', tier: 'hard', scope: 'web',
@@ -1476,7 +1485,7 @@ const FILE_RULES = [
         lines.forEach((l, i) => {
           if (!/\bIconButton\s*\(/.test(l)) return;
           const win = callAt(text, starts[i] + l.search(/\bIconButton\s*\(/));
-          if (/contentDescription\s*=\s*null/.test(win) && !/contentDescription\s*=\s*(?!null)\S|\bText\s*\(/.test(win)) out.push({ line: i, match: 'IconButton with contentDescription = null' });
+          if ((/contentDescription\s*=\s*null/.test(win) || /\bIcon\(\s*[\w.]+(?:\([^()]*\))?\s*,\s*null\b/.test(win)) && !/contentDescription\s*=\s*(?!null)\S|\bText\s*\(/.test(win)) out.push({ line: i, match: 'IconButton with contentDescription = null' });
         });
       } else if (ext === '.dart') {
         lines.forEach((l, i) => {
@@ -2063,6 +2072,173 @@ const FILE_RULES = [
       return out;
     },
   },
+  // ---------- faults that the code already shows (5.1.0, reported, never counted: evals/accuracy decides) ----------
+  {
+    id: 'no-focus-style', tier: 'cal', scope: 'web',
+    hint: 'The focus outline is taken away and nothing replaces it for the same element (rules/base.md → Floors). Give `:focus-visible` a ring or a border that shows.',
+    test: (lines, ext) => {
+      const text = lines.join('\n'), blocks = cssBlocks(text, ext), at = [];
+      const SHOWS = /^(?:outline(?!-offset)|box-shadow|border|background|text-decoration|filter)/, bare = (sel) => sel.replace(/:{1,2}(?:focus(?:-visible|-within)?|active|hover)\b/g, '').replace(/\s+/g, ' ').trim();
+      const shows = (b) => decls(b.body).some((d) => SHOWS.test(d.prop) && !/^(?:none|0(?:px)?|transparent|unset)\b/.test(d.value));
+      const focused = blocks.filter((b) => /:focus|\[data-focus/.test(b.selector) && shows(b)).flatMap((b) => splitTop(b.selector, /,/).map(bare));
+      for (const b of blocks) {
+        const off = decls(b.body).find((d) => /^outline(?:-style|-width)?$/.test(d.prop) && /^(?:none|0(?:px)?)\s*(?:!important)?$/.test(d.value));
+        if (!off || shows(b)) continue;
+        const left = splitTop(b.selector, /,/).map((x) => x.trim()).filter((sel) => {
+          if (/:focus:not\(:focus-visible\)|:not\(:focus-visible\)|:active\b/.test(sel)) return false;
+          const subject = bare(sel).split(/[\s>+~]+/).pop();
+          if (!subject || /^(?:html|body|main|section|div|h[1-6]|dialog|iframe|canvas|svg|video)\b/.test(subject) || /tabindex|editor|editable|ProseMirror|dialog|modal|popover|popup|drawer|overlay|sheet|panel|content|container|wrapper|viewport|menu(?![\w-]*(?:item|button|link))|list(?:box)?$|slider|range|thumb/i.test(subject)) return false;
+          return !focused.some((f) => f === '' || f === '*' || f === bare(sel) || f.split(/[\s>+~]+/).pop() === subject || (/^(?:\*|a|button|input|select|textarea)$/.test(f) && subject.startsWith(f)));
+        });
+        if (left.length) at.push({ i: b.line, m: `${left[0].slice(0, 40)} { ${off.prop}: ${off.value} }` });
+      }
+      if (!blocks.some((b) => /^(?:\*|:where\([^)]*\))?:focus-visible$|(?:^|,)\s*:focus-visible/.test(b.selector) && shows(b)) && MARKUP_EXT.has(ext)) for (const t of tagsIn(text)) {
+        if (t.close || !/^(?:a|button|input|select|textarea)$/i.test(t.tag)) continue;
+        const c = classesOf(t.attrs);
+        if (c && /(?:^|\s)(?:focus(?:-visible)?:)?outline-(?:none|hidden|0)(?=\s|$)/.test(c) && !/(?:focus|group-focus|peer-focus|data-\[focus)[\w-]*\]?:(?!outline-(?:none|hidden|0)(?:\s|$))|focus-?ring|\bring-/.test(c) && !/type=["'](?:range|hidden|file)/.test(t.attrs)) at.push({ i: lineAt(text, t.index), m: `<${t.tag}> ${c.match(/\S*outline-(?:none|hidden|0)/)[0]}` });
+      }
+      return grouped(at, 'without a focus style');
+    },
+  },
+  {
+    id: 'missing-image', tier: 'cal', scope: 'web',
+    hint: 'A picture with an empty, missing or wrong source: people see a broken frame. Point it at a real file, or take it out.',
+    test: (lines, ext, ctx, rel) => {
+      if (!MARKUP_EXT.has(ext)) return [];
+      const text = lines.join('\n'), at = [];
+      for (const t of tagsIn(text)) {
+        if (t.close || t.tag !== 'img' || /\{\s*\.\.\.|\bv-bind\s*=|\bx-bind|\bsrcset\s*=|\bsrcSet\s*=|\bdata-[\w-]*(?:src|image|lazy)|[:[]src\]?\s*=|\bng-src|\bset:/i.test(t.attrs)) continue;
+        const src = /(?:^|\s)src\s*=\s*(?:"([^"]*)"|'([^']*)'|(\{))/.exec(t.attrs), value = src && (src[1] ?? src[2]);
+        // a script fills an <img id>; a picture made to be hidden is no picture yet
+        if (!src) { if (!/(?:^|\s)(?:id|hidden|ref|src)\b/.test(t.attrs)) at.push({ i: lineAt(text, t.index), m: '<img> with no src' }); continue; }
+        if (value === undefined) continue;
+        if (!value.trim() || value.trim() === '#') { if (!/(?:^|\s)(?:id|hidden)\b/.test(t.attrs)) at.push({ i: lineAt(text, t.index), m: `<img src="${value.trim()}">` }); continue; }
+        if (!/^\.html?$/.test(ext) || /^(?:[a-z][\w+.-]*:|\/|#)|[{}<$%]|\s/i.test(value)) continue;
+        const file = join(dirname(rel), decodeURI(value.replace(/[?#].*$/, '')));
+        if (/\.\w{2,5}$/.test(file) && !existsSync(file)) at.push({ i: lineAt(text, t.index), m: `${value} is not there` });
+      }
+      return grouped(at, 'broken pictures');
+    },
+  },
+  {
+    id: 'low-contrast', tier: 'cal', scope: 'web',
+    hint: 'Text and its background, set in one rule, are under 4.5:1 (3:1 for large text) (rules/base.md → Floors). Darken or lighten one of them, and check the page: a photo or a gradient behind is not seen here.',
+    test: (lines, ext, ctx) => {
+      const at = [];
+      for (const b of cssBlocks(lines.join('\n'), ext)) {
+        if (/disabled|placeholder|::(?:selection|before|after|marker)|icon|\[aria-disabled|:not\(:enabled\)|progress|skeleton|::-webkit/i.test(b.selector)) continue;
+        const ds = decls(b.body), get = (re) => ds.findLast((d) => re.test(d.prop))?.value.replace(/\s*!important$/, '');
+        const fg = get(/^color$/), bg = get(/^background(?:-color)?$/);
+        if (!fg || !bg || /gradient|url\(|\/\s*[\d.]+%?\s*\)|(?:rgba|hsla)\(|#(?:[0-9a-f]{4}|[0-9a-f]{8})\b|transparent|mix\(/i.test(`${fg} ${bg}`) || ds.some((d) => d.prop === 'background-image' || (/^font-size$/.test(d.prop) && /^0/.test(d.value)))) continue;
+        const size = get(/^font-size$/)?.match(/^([\d.]+)(px|rem|em)/), px = size ? toPx(+size[1], size[2]) : 16, bold = /^(?:bold|[789]00)$/.test(get(/^font-weight$/) ?? '');
+        const need = px >= 24 || (bold && px >= 18.66) ? 3 : 4.5;
+        for (const { values: [x, y] } of colorsShown([fg, splitTop(bg, /\s/)[0] ?? ''], b.dark, ctx.vars)) {
+          const ratio = x && y ? contrastOf(x, y) : null;
+          if (ratio === null || ratio >= need || ratio < 1.05) continue; // the same color twice hides text on purpose
+          at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { ${named(fg, x)} on ${named(bg, y)} } ${ratio.toFixed(1)}:1` });
+          break;
+        }
+      }
+      return grouped(at, 'pairs');
+    },
+  },
+  {
+    id: 'gray-on-color', tier: 'cal', scope: 'web',
+    hint: 'Gray text on a colored background looks washed out and is hard to read. Use a light or dark step of the background\'s own hue, or the "on" color of the palette.',
+    test: (lines, ext) => {
+      if (!MARKUP_EXT.has(ext)) return [];
+      const text = lines.join('\n'), at = [];
+      for (const t of tagsIn(text)) {
+        const c = t.close ? null : classesOf(t.attrs, true);
+        for (const one of c ?? []) {
+          const fg = one.match(/(?:^|\s)text-(?:gray|slate|zinc|neutral|stone)-([3-7]00)(?=\s|$)/), bg = one.match(/(?:^|\s)bg-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-([3-7]00)(?=\s|$)/);
+          if (fg && bg) { at.push({ i: lineAt(text, t.index), m: `${fg[0].trim()} ${bg[0].trim()}` }); break; }
+        }
+      }
+      return grouped(at, 'gray on color');
+    },
+  },
+  {
+    id: 'skipped-heading', tier: 'cal', scope: 'web',
+    hint: 'A heading level is skipped (h2, then h4): people who move by headings think a part is missing (UX-S3). Use the next level and style it as you like.',
+    test: (lines, ext) => {
+      const text = lines.join('\n');
+      if (!/^\.html?$/.test(ext) || !/<html\b|<body\b|<!doctype/i.test(text)) return [];
+      const at = [];
+      let last = 0;
+      for (const t of tagsIn(text)) {
+        const n = !t.close && /^h([1-6])$/i.exec(t.tag)?.[1];
+        if (!n || /aria-level|aria-hidden=["']true|\bhidden\b/.test(t.attrs)) continue;
+        if (last && n - last > 1) at.push({ i: lineAt(text, t.index), m: `h${last}, then h${n}` });
+        last = +n;
+      }
+      return grouped(at, 'skips');
+    },
+  },
+  {
+    id: 'hover-shift', tier: 'cal', scope: 'web',
+    hint: 'Hover adds a border or padding that the resting state does not have, so everything beside it moves. Give the resting state a transparent border of the same width, or use a color or shadow.',
+    test: (lines, ext) => {
+      const text = lines.join('\n'), blocks = cssBlocks(text, ext), at = [];
+      const subject = (sel) => sel.split(/[\s>+~]+/).pop();
+      const kind = (d) => (/^border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-width)?$/.test(d.prop) && borderWidth(d.value) > 0 && !/^(?:none|0)/.test(d.value) ? 'border' : /^padding(?:-|$)/.test(d.prop) && !/^0(?:px)?$/.test(d.value) ? 'padding' : null);
+      for (const b of blocks) {
+        for (const sel of splitTop(b.selector, /,/).map((x) => x.trim())) {
+          if (!/:hover$/.test(sel)) continue;
+          const own = sel.replace(/:hover$/, ''), name = subject(own);
+          if (/^a\b|link|underline/i.test(name)) continue; // a line under words moves nothing
+          const base = blocks.filter((x) => splitTop(x.selector, /,/).some((y) => { const s = y.trim(); return s === own || (subject(s) === name && !/:/.test(s)); })).flatMap((x) => decls(x.body));
+          if (base.some((d) => d.prop === 'position' && /absolute|fixed/.test(d.value)) || decls(b.body).some((d) => /^margin|^(?:width|height|box-sizing)$/.test(d.prop))) continue;
+          const hit = decls(b.body).find((d) => { const k = kind(d); return k === 'border' ? !base.some((x) => /^border/.test(x.prop) && !/^(?:0|none)/.test(x.value) && !/radius|color$|collapse/.test(x.prop)) : k === 'padding' && !base.some((x) => /^padding/.test(x.prop) && x.value === d.value) && base.length; });
+          if (hit) { at.push({ i: b.line, m: `${sel.slice(0, 40)} { ${hit.prop}: ${hit.value} }` }); break; }
+        }
+      }
+      if (MARKUP_EXT.has(ext)) for (const t of tagsIn(text)) for (const c of (t.close ? null : classesOf(t.attrs, true)) ?? []) {
+        const m = c.match(/(?:^|\s)hover:border(?:-[2-8])?(?=\s|$)/);
+        if (m && !/(?:^|\s)border(?:-(?:[1-8]|[xytblrse](?:-\d)?))?(?=\s|$)/.test(c)) { at.push({ i: lineAt(text, t.index), m: m[0].trim() }); break; }
+      }
+      return grouped(at, 'moves on hover');
+    },
+  },
+  {
+    id: 'table-basics', tier: 'cal', scope: 'web',
+    hint: 'Three basics of a list or table: header cells say what they head (`scope="col"` or `"row"`), rows are at least 24px high, and a delete never hangs on the browser\'s own confirm box (use undo, or a dialog that names the thing).',
+    test: (lines, ext) => {
+      const text = lines.join('\n'), out = [];
+      if (MARKUP_EXT.has(ext)) {
+        const heads = tagsIn(text).filter((t) => !t.close && t.tag === 'th' && !/\bscope\s*=|\brole\s*=|\bid\s*=|\{\s*\.\.\./.test(t.attrs));
+        out.push(...grouped(heads.map((t) => ({ i: lineAt(text, t.index), m: `<th>${text.slice(t.end + 1, t.end + 30).split('<')[0].trim()}` })), 'header cells without scope'));
+      }
+      const low = [];
+      for (const b of cssBlocks(text, ext)) {
+        if (!/(?:^|[\s>,])(?:tr|td|tbody tr|\.(?:table-)?row)$/.test(b.selector)) continue;
+        const h = decls(b.body).find((d) => /^(?:max-)?height$/.test(d.prop))?.value.match(/^([\d.]+)(px|rem)$/);
+        if (h && toPx(+h[1], h[2]) < 24 && toPx(+h[1], h[2]) > 8) low.push({ i: b.line, m: `${b.selector.slice(0, 30)} { height: ${h[0]} }` });
+      }
+      out.push(...grouped(low, 'rows under 24px'));
+      const ask = [];
+      lines.forEach((l, i) => { const m = l.match(/(?<![\w.])(?:window\.)?confirm\(\s*(["'`])[^"'`]*\b(?:delete|remove|discard|erase|clear|l(?:ö|oe)schen|entfernen)\b[^"'`]*\1/i); if (m) ask.push({ i, m: m[0].slice(0, 50) }); });
+      out.push(...grouped(ask, 'deletes behind confirm()'));
+      return out;
+    },
+  },
+  {
+    id: 'native-gradient', tier: 'cal', scope: 'native',
+    hint: 'A purple or indigo to blue gradient in native code: the same default look as on the web (rules/anti-slop.md → Color). Use the platform\'s own background or a color of the product.',
+    test: (lines, ext) => {
+      if (!['.swift', '.kt', '.dart'].includes(ext)) return [];
+      const at = [];
+      lines.forEach((l, i) => {
+        if (!/\b(?:Linear|Radial|Angular|Sweep|Mesh)Gradient\s*\(|\bGradient\(colors|\bBrush\.\w*[gG]radient\s*\(/.test(l)) return;
+        const body = `${l}\n${lines.slice(i + 1, i + 7).join('\n')}`.split(/\n\s*[)}\]]+,?\s*\n/)[0], names = [...body.matchAll(/(?:\.|\bColors?\.)(purple|indigo|violet|deepPurple|Magenta|pink|blue|cyan|mint|teal)\w*/gi)].map((m) => m[1].toLowerCase());
+        const values = nativeColors(body.replace(/\n/g, ' '), ext).map(([raw, v]) => ({ v, raw })).filter((c) => c.v);
+        const purple = names.some((n) => /purple|indigo|violet|magenta/.test(n)) || values.some(({ v: [r, g, b] }) => isPurple(rgbToHsl(r / 255, g / 255, b / 255)));
+        const two = names.length + values.length > 1 && !/\b(?:clear|transparent|black|white)\b/i.test(body);
+        if (purple && two) at.push({ i, m: body.replace(/\s+/g, ' ').trim().slice(0, 60) });
+      });
+      return grouped(at, 'gradients');
+    },
+  },
 ];
 
 // ---------- layout drift ----------
@@ -2553,6 +2729,13 @@ function main() {
   for (const list of drift.values()) {
     const [hit] = grouped(list, 'not in DESIGN.md'), { id, file } = list[0], at = fileLines.get(file);
     findings.push({ tier: 'cal', id, file, line: hit.line + 1, match: hit.match, value: null, hint: DRIFT_HINT[id], lines: at[0], code: at[1], idx: hit.line, group: hit.group });
+  }
+
+  // DESIGN.md's own pairs: `on-primary` on `primary`
+  const pale = tokens.color.filter((t) => /^on-/.test(t.name)).map((t) => ({ t, on: tokens.color.find((c) => c.name === t.name.slice(3)) })).filter(({ t, on }) => on && contrastOf(t.raw, on.raw) < 4.5);
+  if (pale.length) {
+    const text = readText(designPath).split('\n'), [hit] = grouped(pale.map(({ t, on }) => ({ i: Math.max(0, text.findIndex((l) => l.trim().startsWith(`${t.name}:`))), m: `${t.name} ${t.raw} on ${on.name} ${on.raw}, ${contrastOf(t.raw, on.raw).toFixed(1)}:1` })), 'pairs');
+    findings.push({ tier: 'cal', id: 'low-contrast', file: relative(process.cwd(), designPath) || designPath, line: hit.line + 1, match: hit.match, value: null, hint: FILE_RULES.find((r) => r.id === 'low-contrast').hint, lines: text, code: text, idx: hit.line, group: hit.group });
   }
 
   if (opt.measures) {

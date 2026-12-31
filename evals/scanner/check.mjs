@@ -54,6 +54,11 @@ const cases = [
   // Inter picked first on a web page still is.
   { name: 'platform font stack', args: ['targets/gnome.css', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 0, waived: 0, stacked: 0 },
     ids: ['font-reflex'] },
+  // 5.1.0: faults the code already shows, each with its look-alikes in the good folder: focus given back another way, large
+  // or switched-off text, a resting border, pictures that a script or a template fills, a part that starts at h4, a scrim.
+  { name: 'clear faults', args: ['faults/orders.css', 'faults/orders.html', 'faults/Orders.tsx', 'faults/Hero.swift', 'faults/hero.dart', 'faults/Close.kt', '--design', 'faults/DESIGN.md', '--json'], expected: { floor: 1, hard: 0, soft: 0, calibrating: 15, waived: 0, stacked: 0 },
+    ids: ['gray-on-color', 'hover-shift', 'hover-shift', 'icon-no-name', 'low-contrast', 'low-contrast', 'missing-image', 'native-gradient', 'native-gradient', 'no-focus-style', 'no-focus-style', 'off-token-color', 'skipped-heading', 'table-basics', 'table-basics', 'table-basics'] },
+  { name: 'their look-alikes', args: ['faults/good', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: code against DESIGN.md. Two files with stray colors, corners, sizes and one font; the good folder holds the same colors in other formats,
   // see-through ones, a dark theme that DESIGN.md does not describe, a chart, a logo, a theme file, inner corners, pills, icon and code fonts.
   { name: 'off DESIGN.md', args: ['drift/orders.css', 'drift/OrderRow.tsx', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 7, waived: 0, stacked: 0 },

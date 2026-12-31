@@ -1,0 +1,7 @@
+/* the outline goes, and something else shows the focus; or nobody lands there by key */
+.field { outline: none; border: 1px solid #6b7280; }
+.field:focus-visible { border-color: #1d4ed8; box-shadow: 0 0 0 3px #93c5fd; }
+.tab:focus:not(:focus-visible) { outline: none; }
+.dialog { outline: 0; }
+.link:focus { outline: none; text-decoration: underline 3px; }
+.editor .ProseMirror { outline: none; }

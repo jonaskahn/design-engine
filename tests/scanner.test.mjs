@@ -290,3 +290,16 @@ test('--waivers lists the comments and ledger lines that match nothing', (t) => 
   });
   assert.deepEqual(JSON.parse(run(dir, '.', '--waivers').stdout).unused, ['a.css:1  glow-blob', 'a.css:4  small-text', 'DESIGN.md  gradient-text']);
 });
+test('a page that leaves its DESIGN.md and holds clear faults gives each of them once', (t) => {
+  const page = `<!doctype html><html lang="en"><style>
+.card{background:#ff00aa;border-radius:13px;font-family:Georgia;font-size:17px;padding:16px}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#226766}
+.pale{color:#aaaaaa;background:#ffffff}
+button:focus{outline:none}
+.row:hover{border:2px solid #226766}
+</style><h1>Orders</h1><h4>Late</h4><img src="" alt=""><table><tr><th>Name</th></tr></table></html>
+`;
+  const design = '---\ncolors:\n  accent: "#226766"\n  ink: "#1b1f23"\nrounded:\n  md: 8px\ntypography:\n  body:\n    fontFamily: Work Sans\n    fontSize: 16px\n---\n';
+  const ids = all(t, { 'DESIGN.md': design, 'page.html': page }).map((f) => f.id).sort();
+  for (const id of ['hover-shift', 'low-contrast', 'missing-image', 'no-focus-style', 'off-token-color', 'off-token-font', 'off-token-radius', 'off-token-size', 'skipped-heading', 'table-basics']) assert.ok(ids.includes(id), id);
+});

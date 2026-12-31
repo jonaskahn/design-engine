@@ -1,0 +1,6 @@
+/* dark enough, large, switched off, see-through, or over a picture */
+.a { color: #4b5563; background: #ffffff; }
+.price { color: #767f8a; background: #ffffff; font-size: 32px; }
+.save:disabled { color: #9ca3af; background: #e5e7eb; }
+.tint { color: #0f766e; background: rgb(15 118 110 / 10%); }
+.cover { color: #ffffff; background: #cccccc url(cover.jpg) center / cover; }
