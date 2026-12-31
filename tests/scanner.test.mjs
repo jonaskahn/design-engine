@@ -223,3 +223,13 @@ test('centring and equal sides are fine in right-to-left pages; a lonely left is
   assert.deepEqual(rtl({ 'a.css': '.a{left:50%}\n.b{left:12px;transform:translateX(-50%)}\n.c{left:0;right:12px}\n' }).map((f) => f.split(' (')[0]), ['soft rtl-physical 1 4 physical']);
   assert.deepEqual(rtl({ 'b.tsx': 'export const A = () => <div className="left-1/2 ml-2" />\n' }).map((f) => f.split(' (')[0]), ['soft rtl-physical 1 1 physical']);
 });
+
+test('a named file that is not there stops the scan', (t) => {
+  const dir = project(t, { 'a.css': '.a{color:red}\n' });
+  for (const flag of ['--design', '--measures', '--baseline', '--screen']) {
+    const r = spawnSync(process.execPath, [scanner, 'a.css', flag, 'nope.md'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(r.status, 2, flag); assert.equal(r.stdout, ''); assert.match(r.stderr, new RegExp(`${flag} names nope\\.md`));
+  }
+  assert.equal(spawnSync(process.execPath, [scanner, 'a.css', '--design'], { cwd: dir }).status, 2);
+  assert.equal(run(dir, 'a.css').status, 0, 'no option and no DESIGN.md is fine');
+});

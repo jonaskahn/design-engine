@@ -16,7 +16,7 @@ node skills/design-engine/scripts/slop-scan.mjs src/ --json
 node skills/design-engine/scripts/slop-scan.mjs --rules
 ```
 
-The scanner reads project settings and documented exceptions from `DESIGN.md`. It exits with code 1 on a floor or Hard finding, and with code 2 when nothing was scanned (a wrong path, or a folder with no file it reads).
+The scanner reads project settings and documented exceptions from `DESIGN.md`. It exits with code 1 on a floor or Hard finding, and with code 2 when nothing was scanned (a wrong path, a folder with no file it reads, or a `--design`, `--measures`, `--baseline` or `--screen` file that is not there).
 
 To accept one place, write a comment on its line or the line before: `/* slop-ok: small-text — printed label */`. It covers that line and the next line of code, one match each: other matches of the rule in the file stay open. For the whole project, write the exception in `DESIGN.md` under **Deliberate exceptions**.
 

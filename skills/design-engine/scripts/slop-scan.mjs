@@ -55,7 +55,7 @@
 //   This is the fast static pre-check; the probe reads the winners from the rendered page.
 //
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
-// Exit code 2: a wrong option or path, or no file to scan. Nothing scanned is never a clean result.
+// Exit code 2: a wrong option or path (a --design, --measures, --baseline or --screen file that is not there), or no file to scan. Nothing scanned is never a clean result.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { basename, join, extname, relative, resolve } from 'node:path';
@@ -1974,7 +1974,7 @@ function layoutDrift(before, after) {
 // ---------- DESIGN.md waivers ----------
 
 function findDesign(explicit) {
-  if (explicit) return existsSync(explicit) ? explicit : null;
+  if (explicit) return explicit; // main() made sure it exists
   for (const p of ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md']) if (existsSync(p)) return p;
   return null;
 }
@@ -2118,16 +2118,16 @@ function main() {
   const opt = { paths: [], design: null, json: false, maxSoft: Infinity, rules: false, density: null, measures: null, baseline: null, range: null, screen: null, platform: 'web' };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
-    if (a === '--design') opt.design = args[++i];
+    if (a === '--design') opt.design = args[++i] ?? '';
     else if (a === '--json') opt.json = true;
     else if (a === '--max-soft') opt.maxSoft = Number(args[++i]);
     else if (a === '--rules') opt.rules = true;
     else if (a === '--tables') opt.tables = true;
     else if (a === '--density') opt.density = String(args[++i] || '').toLowerCase();
-    else if (a === '--measures') opt.measures = args[++i];
-    else if (a === '--baseline') opt.baseline = args[++i];
+    else if (a === '--measures') opt.measures = args[++i] ?? '';
+    else if (a === '--baseline') opt.baseline = args[++i] ?? '';
     else if (a === '--range') opt.range = String(args[++i] || '').toLowerCase();
-    else if (a === '--screen') opt.screen = args[++i];
+    else if (a === '--screen') opt.screen = args[++i] ?? '';
     else if (a === '--platform') opt.platform = String(args[++i] || '').toLowerCase();
     else if (a === '-h' || a === '--help') { console.log(headerOf(readFileSync(new URL(import.meta.url), 'utf8'))); return 0; }
     else opt.paths.push(a);
@@ -2155,6 +2155,11 @@ function main() {
     return 0;
   }
   if (!opt.paths.length) opt.paths.push('.');
+  // a file the caller names is part of the question: scanning without it would answer another one
+  for (const name of ['design', 'measures', 'baseline', 'screen']) {
+    if (opt[name] === null) continue;
+    if (!opt[name] || !existsSync(opt[name]) || statSync(opt[name]).isDirectory()) { console.error(`Nothing was scanned: --${name} names ${opt[name] ? `${opt[name]}, which is not a file here` : 'no file'}.`); return 2; }
+  }
 
   const designPath = findDesign(opt.design);
   const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope } = readLedger(designPath);
@@ -2162,7 +2167,6 @@ function main() {
   const ownLayers = (layers) => look === 'custom' || (look === 'mixed' && layers.some((l) => lookScope.has(l)));
   const platformSets = !!iconSet && /^platform\b/.test(iconSet);
   if (opt.range && !RANGES.includes(opt.range)) { console.error(`--range must be one of: ${RANGES.join(', ')}`); return 2; }
-  if (opt.screen && !existsSync(opt.screen)) { console.error(`--screen: cannot read ${opt.screen}`); return 2; }
   const screenRange = opt.screen ? readScreenRange(opt.screen) : null;
   const range = opt.range || screenRange || designRange || 'distinct';
   const rangeFrom = opt.range ? '--range' : screenRange ? opt.screen : designRange ? 'DESIGN.md' : 'default';
