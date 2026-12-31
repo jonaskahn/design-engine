@@ -46,7 +46,8 @@ None or one, beside a kind or without it. Same reading: one heading of `products
 | Community and social | application, content, mobile |
 | Donation | marketing, commerce |
 | Event page | marketing |
-| Onboarding and empty states | application, marketing, mobile, desktop |
+| First run | mobile, desktop |
+| Onboarding and empty states | application, marketing |
 
 ## Work tools
 

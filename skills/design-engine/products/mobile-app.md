@@ -25,6 +25,8 @@ Posture leans transient: primary task one step from launch; every gesture has a 
 
 **Sheets and modals:** detent sheet for secondary tasks · full-screen modal for focused tasks · minimal modals.
 
+**First start:** a new app, or an app people open for the first time in this task: flow First run (`products/index.md` → Flow).
+
 ## Required states
 
 Skeleton or loading · empty · offline · permission denied · pull-to-refresh · pagination end · validation and error · destructive confirmation · resized window or split view (iPhone apps resize on iOS 27; Android multi-window).

@@ -2,7 +2,7 @@
 
 A flow is a task that several products share. It adds to the routed surface or app file and never replaces it. Read one heading only: whole in `sketch` and `reshape`, its Required states (Onboarding: its Empty-state catalog) in `tune` and `review`. Choosing one: `products/index.md` → Flow.
 
-Contents: Booking · Community and social · Donation · Event page · Onboarding and empty states
+Contents: Booking · Community and social · Donation · Event page · First run · Onboarding and empty states
 
 ## Booking
 
@@ -124,9 +124,40 @@ Draw the page's look from the event's own phenomenon, not from a festival templa
 - Sold out
 - Registration closed
 
+## First run
+
+The first minutes in a phone or desktop app. Adds only what starting for the first time adds. A web product with accounts and teams: Onboarding and empty states, below.
+
+### Required context
+
+- the first useful result: the one thing that makes a person say "it works" (first expense added, first photo edited);
+- what that result really needs: which data, which permission, an account or not;
+- what the app can show before the person has typed anything.
+
+Never invent: people, records or results that look like the person's own.
+
+### Decisions
+
+- **Way to the first result:** count the taps and fields from the icon to it, and write the number down. Every step that isn't needed for it moves to later.
+- **Start:** Phone: try it first, sign in when something has to be saved or shared · Sign in first, only when nothing works without an account, with the reason on the screen. Desktop: Create or open, with recent files as soon as there are some · Straight into an empty document
+- **Asking:** at the moment a step uses the answer, never in a block at the start. System permissions the same way (`platforms/duties/mobile.md` → Between screens).
+- **Explaining:** Nothing, the first screen explains itself (**Recommended**) · One tip beside the part it is about · A short tour, only when the way of working is new to people
+- **First screen without data:** says what will be here, why it is empty, and one action. A sample is labelled as a sample and goes away in one step.
+
+Tips can be skipped, all at once, and never come back by themselves. Help keeps them.
+
+### Required states
+
+- Skipped
+- Stopped in the middle, then opened again: goes on at the same step, with what was typed
+- Came back days later without a first result
+- No network at the first start
+- Permission refused: the way without it
+- Signed in on a second device: no first run again
+
 ## Onboarding and empty states
 
-Variant of the application surface, mobile or desktop (in-product), or the marketing surface (when signup is the surface). Adds only what onboarding and empty states adds.
+Variant of the application surface, or the marketing surface (when signup is the surface). A phone or desktop app: First run, above, and from here only the Empty-state catalog. Adds only what onboarding and empty states adds.
 
 ### Required context
 
