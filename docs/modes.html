@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modes and routing · Design Engine docs</title>
-<meta name="description" content="How Design Engine reads a request and picks the work: the six modes, tune scopes, app types, web surfaces, variants and kinds.">
+<meta name="description" content="How Design Engine reads a request and picks the work: the seven modes, tune scopes, what people compare, app types, web surfaces, kinds and flows.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Modes and routing · Design Engine docs">
-<meta property="og:description" content="How Design Engine reads a request and picks the work: the six modes, tune scopes, app types, web surfaces, variants and kinds.">
+<meta property="og:description" content="How Design Engine reads a request and picks the work: the seven modes, tune scopes, what people compare, app types, web surfaces, kinds and flows.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -37,35 +37,40 @@
       <summary>Docs pages</summary>
       <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
     </details>
-<!--desc: How Design Engine reads a request and picks the work: the six modes, tune scopes, app types, web surfaces, variants and kinds.-->
+<!--desc: How Design Engine reads a request and picks the work: the seven modes, tune scopes, what people compare, app types, web surfaces, kinds and flows.-->
 <h1>Modes and routing</h1>
-<p class="intro">The skill reads intent first, then loads only what the task needs. A router turns your request into one route line and a short list of files to load. You never name a mode yourself.</p>
+<p class="intro">The skill reads intent first, then loads only what the task needs. A router turns your request into one route line and a short list of files to load. You never have to name a mode yourself.</p>
 
 <h2 id="route-line">The route line</h2>
 <p>Every run starts by detecting what exists, then routing. The first line of the skill's inventory is a statement of the route, for example:</p>
-<pre class="code">Route: tune · color · web · application · confirmed library · load 6 files
-Route: sketch · web + ios · marketing + event-page · new design · load 19 files
-Route: sketch · web · content · kind: Status page · new design · load 18 files</pre>
-<p>It names the mode, the targets, the surface or variant, the detected state, and how many files the run loads. The skill reads no file outside that list.</p>
+<pre class="code">Route: part · web · load 3 files
+Route: tune · color · web · application · confirmed library · output: result · load 14 files
+Route: sketch · web · content · new design · output: unclear · load 13 files</pre>
+<p>It names the mode, the targets, the surface, the detected state, the output, and how many files the first step loads. The skill reads no file outside that list.</p>
 
-<h2 id="modes">The six modes</h2>
+<h2 id="modes">The seven modes</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Mode</th><th scope="col">When</th></tr></thead>
   <tbody>
     <tr><td><code>sketch</code></td><td>A new page, screen or app, with no design yet</td></tr>
+    <tr><td><code>part</code></td><td>“Fix this button”, “more space in this card”: a small fix that nobody else notices</td></tr>
     <tr><td><code>tune</code></td><td>Change, fix, restyle, or add one component, section or screen inside something that exists</td></tr>
     <tr><td><code>mirror</code></td><td>“Make it look like &lt;URL / screenshot / app&gt;”, “extract this design”</td></tr>
     <tr><td><code>continue</code></td><td>Next screen, resume a pilot</td></tr>
     <tr><td><code>reshape</code></td><td>Full visual overhaul of an existing experience</td></tr>
-    <tr><td><code>review</code></td><td>Critique, audit, “what's wrong with this”, score it; no build</td></tr>
+    <tr><td><code>review</code></td><td>Critique, audit, “what's wrong with this”, “what is still open”; no build</td></tr>
   </tbody>
 </table></div>
 
 <h3 id="sketch">sketch: new design</h3>
-<p>For a new page, screen or app. It keeps every decision already in your request, detects existing design, routes, then grounds the direction in your subject's own world: its materials, instruments, artifacts and vernacular. You pick a direction, see a pilot, and confirm. Confirming writes the library.</p>
-<p>“Just the prompt” or “just a DESIGN.md” runs <code>sketch</code> design-only and stops after the handoff.</p>
+<p>For a new page, screen or app. It keeps every decision already in your request, detects existing design, routes, then asks what people hold against each other before they decide (<a href="#comparison">below</a>). For a new app you first see three gray drafts, before any color. You pick a direction, see one real screen, and confirm.</p>
+<p>Whatever the category word alone would have given, such as a green wallet or a dark music app, is struck out of each option. Only a fact of your product fills the gap.</p>
+<p>“Just the prompt” or “just a DESIGN.md” runs <code>sketch</code> design-only and stops after that.</p>
 
-<h3 id="tune">tune: scoped change</h3>
+<h3 id="part">part: small fix</h3>
+<p>Size is not the question; who else notices is. The skill asks the code which files, components and screens change with this part. If only this part does, it repairs the cause and reports in three lines. If other screens would change too, it says so.</p>
+
+<h3 id="tune">tune: larger change</h3>
 <p>The goal is a change that looks like it was always there, not an overhaul. The skill names the target, the problem, and the boundary: what must not change. The shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport don't move.</p>
 <p>Scoped tunes are picked from what you say:</p>
 <div class="table-wrap"><table>
@@ -75,34 +80,60 @@ Route: sketch · web · content · kind: Status page · new design · load 18 fi
     <tr><td><code>tune · density</code></td><td>Tighter or roomier spacing</td><td>Tokens first, then only components that use them</td></tr>
     <tr><td><code>tune · motion</code></td><td>“Add transitions”, “make it smoother”</td><td>The part's Motion Map rows</td></tr>
     <tr><td><code>tune · icons</code></td><td>A different icon set, level or exceptions</td><td>Only the slots they touch</td></tr>
+    <tr><td><code>tune · order</code></td><td>“Too boring”, “too busy”, “make it pop”</td><td>What is seen first against what is needed first; one part moves</td></tr>
+    <tr><td><code>tune · versions</code></td><td>“Show me 3 versions of this card”</td><td>Nothing until you pick; you see all on one page, each a different bet on how people use it</td></tr>
+    <tr><td><code>tune · unify</code></td><td>“Unify our buttons”</td><td>A count first, then one component after your yes</td></tr>
+    <tr><td><code>tune · stress</code></td><td>“Will it hold up with real data?”</td><td>Only what broke with long, empty and strange data</td></tr>
+    <tr><td><code>tune · finish</code></td><td>“Ready to ship?”</td><td>The last repairs, first what can't be fixed tomorrow; then ready or not, and why</td></tr>
     <tr><td><code>tune · market</code></td><td>“It's for Germany”, “drop the Vietnam rules”</td><td>Formats, script, color meanings, legal floor, density range</td></tr>
   </tbody>
 </table></div>
 <p>A new screen inside an existing design is also <code>tune</code>. It reuses the page template of the closest sibling screen in the same navigation section, and never gets a new shell.</p>
 
 <h3 id="mirror">mirror: reference match</h3>
-<p>The output is a reusable design system <em>inspired by</em> the source. It copies the system (scales, roles, rhythm), never the pixels, never protected assets. It first checks the built-in references and your saved ones, then extracts from a live URL, screenshots or a design file, reports what it found, and offers to save the reference for later projects.</p>
+<p>The output is a reusable design system <em>inspired by</em> the source. It copies the system (scales, roles, rhythm), never the pixels, never protected assets. It reads a live URL, screenshots or a design file, reports what it found, and asks how close you want to stay. The full edition also knows brand references and can keep yours for later projects.</p>
 
 <h3 id="continue">continue: pick up where you left off</h3>
-<p>Starts from the detected state. A pending pilot resumes at the pilot. A named screen that is planned in the Screens index gets designed, and built when you ask. With no screen named, it offers the planned screens and recommends the one the others depend on, or the next in the primary flow.</p>
+<p>Starts from the detected state. A pending pilot resumes at the pilot. A named screen gets designed, and built when you ask. With no screen named, it offers the planned screens and recommends one.</p>
 
 <h3 id="reshape">reshape: redesign</h3>
 <p>A full overhaul of an existing experience. It inspects the source first and records the current structure, the recognizable brand elements, what already works, and the problems. Then it reopens only the parts your answer permits. One bounded change is <code>tune</code>, not <code>reshape</code>.</p>
 
 <h3 id="review">review: findings only</h3>
-<p>No build, no direction pick, no writes to the library or your user store. The report gives a score line, findings ranked P0 to P3 (each with rule ID, element, evidence and the smallest fix), up to three things that work and should stay, the three changes that matter most, and one next-step question.</p>
+<p>No build and no changed files. You get a few plain sentences first, then findings ranked P0 to P3, each with its rule, element, evidence and the smallest fix, then what works and should stay, and the three changes that matter most. There is no score, because a number changes from run to run.</p>
+<p>Say yes at the end, and findings are kept as tests of that screen: “do this, bad when that”. Everybody who works on the screen later tries them again.</p>
+<p>Core reviews in four short passes. The full edition also has medium and heavy reviews with separate reviewers; a heavy one always waits for your yes.</p>
 <div class="callout"><p>A review never presents a check as done when it did not run.</p></div>
 
+<h2 id="comparison">What people compare</h2>
+<p>Before people act, they hold one thing against another. That pair, not the kind of app, decides what the first view shows, which chart fits, and what the stress test tries.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">They hold it against</th><th scope="col">Question on the screen</th><th scope="col">Examples</th></tr></thead>
+  <tbody>
+    <tr><td>Many others</td><td>Which one now, or which one is mine?</td><td>A queue, search results, a catalog</td></tr>
+    <tr><td>A limit</td><td>Does it fit, and what is left?</td><td>Stock, a budget, the way to a train</td></tr>
+    <tr><td>How it was</td><td>What changed, and is that fine?</td><td>An approval, a new version</td></tr>
+    <tr><td>A second source</td><td>Do both sides say the same?</td><td>Bank and books, order and delivery</td></tr>
+    <tr><td>The usual</td><td>Is this normal?</td><td>Servers, sales, health</td></tr>
+    <tr><td>What they meant</td><td>Is this what I wanted?</td><td>Pay, send, delete, book</td></tr>
+    <tr><td>Nothing</td><td>The work itself leads</td><td>An editor, a player, a game</td></tr>
+  </tbody>
+</table></div>
+
 <h2 id="types">App types and targets</h2>
-<p>One request can name one or more targets. Language and framework never change the type; they pick only the API section.</p>
+<p>One request can name one or more targets. Language and framework never change the type.</p>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Signal</th><th scope="col">Type</th></tr></thead>
   <tbody>
     <tr><td>Browser page, web app, PWA, responsive site, any web framework</td><td>web</td></tr>
     <tr><td>iPhone, iPad, Android phone, tablet or foldable; native or hybrid</td><td>mobile</td></tr>
-    <tr><td>Native window on macOS, Windows, GNOME or KDE</td><td>desktop</td></tr>
-    <tr><td>Marketing, newsletter or transactional email</td><td>email</td></tr>
-    <tr><td>Watch, TV</td><td>not supported yet; the skill says so and uses the mobile type</td></tr>
+    <tr><td>Native window on macOS or Windows; GNOME, KDE and Qt with the full edition or the plugin</td><td>desktop</td></tr>
+    <tr><td>Browser extension, Shopify, an app in Claude or ChatGPT, mini app, widget on other sites</td><td>inside another app</td></tr>
+    <tr><td>Menus, settings, subtitles and what shows during play</td><td>game</td></tr>
+    <tr><td>Apple TV, Google TV</td><td>TV</td></tr>
+    <tr><td>Full-screen terminal app or plain command</td><td>terminal</td></tr>
+    <tr><td>Marketing, newsletter or transactional email, with the full edition or the plugin</td><td>email</td></tr>
+    <tr><td>Anything else, such as a watch, a car or a kiosk</td><td>no checked profile: the skill says so, works from the maker's own guide and gives no size without a source</td></tr>
   </tbody>
 </table></div>
 <ul>
@@ -124,11 +155,11 @@ Route: sketch · web · content · kind: Status page · new design · load 18 fi
   <li><b>AI chat:</b> AI chat, assistant, agent interface. A page that promotes an AI product is marketing.</li>
 </ul>
 
-<h3 id="variants">Variants</h3>
-<p>Zero or one, only with its host: event or conference page, nonprofit or donation page, booking or reservation flow, SaaS onboarding and empty states, community, social or forum.</p>
+<h3 id="variants">Flows</h3>
+<p>A flow is a task that several products share: booking, donation, an event page, the first run, onboarding and empty states, community. It adds to the surface and never replaces it.</p>
 
 <h3 id="kinds">Kinds</h3>
-<p>A kind adds questions, research and risks for a product the surfaces and variants don't name. It never sets a layout. Examples: a status page, a pricing page or a developer portal on the web; messaging, money or health apps on mobile; a code editor, a creative canvas or a menu bar utility on desktop.</p>
+<p>A kind adds questions and risks for a product the surfaces don't name. It never sets a layout. Examples: a status page, a pricing page or a developer portal on the web; messaging, money or health apps on mobile; a code editor, a creative canvas or a menu bar utility on desktop.</p>
 
     <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>Previous</small>Getting started</a><a class="next" href="platforms.html"><small>Next</small>Platforms and looks</a></nav>
   </main>

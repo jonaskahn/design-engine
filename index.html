@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design Engine · an agent skill for interface design</title>
-<meta name="description" content="An agent skill for designing web, mobile, desktop, and email interfaces: a platform-correct direction, a reusable prompt, and a design library later sessions reuse.">
+<meta name="description" content="An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games and terminals. It fits each platform and gives you only the output you want.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Design Engine · an agent skill for interface design">
-<meta property="og:description" content="An agent skill for designing web, mobile, desktop, and email interfaces: a platform-correct direction, a reusable prompt, and a design library later sessions reuse.">
+<meta property="og:description" content="An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games and terminals. It fits each platform and gives you only the output you want.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -34,8 +34,8 @@
     <img class="hero-logo" src="assets/img/logo.png" alt="" width="88" height="88">
     <p class="eyebrow">Agent Skill · 4.0.3</p>
     <h1 id="hero-title">Design Engine</h1>
-    <p class="lead">An agent skill for designing web, mobile, desktop, and email interfaces.</p>
-    <p class="sub">Get a platform-correct direction, a reusable prompt, and a design library that later sessions reuse. Ask it to build, and it implements and checks the result.</p>
+    <p class="lead">An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games and terminals.</p>
+    <p class="sub">It starts from your own code and design rules, fits each platform, and gives you only the output you want: changed code, a mockup, a prompt or a DESIGN.md. Then it checks the result and says what it could not check.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#install">Install the Skill</a>
       <a class="link-more" href="docs/index.html">Read the docs</a>
@@ -109,8 +109,8 @@
 <section class="section tint" id="run" aria-labelledby="run-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="run-title">One request in. A design library out.</h2>
-      <p>Describe the interface in plain words. The skill gives back four things and writes the design to your repo.</p>
+      <h2 id="run-title">You choose what comes out</h2>
+      <p>Describe the screen in plain words. If the output is clear from your request, the skill just makes it. If not, it asks first.</p>
     </div>
     <div class="run">
       <div class="card">
@@ -118,22 +118,15 @@
         <p class="run-request">Design a tide-planning landing page for small-boat sailors. The main action is checking the next safe departure window. Build it in SvelteKit.</p>
       </div>
       <div class="card">
-        <p class="run-label">You get back</p>
+        <p class="run-label">You get one of these, or a mix</p>
         <ul class="list">
-          <li><b>Selected UI Direction</b><span>decisions and their sources</span></li>
-          <li><b>Final Prompt</b><span>a self-contained handoff for a design or coding agent</span></li>
-          <li><b>Design library</b><span>tokens, foundations, components, and screen specifications</span></li>
-          <li><b>Build Notes</b><span>missing assets, risks, overrides, and verification results or next checks</span></li>
+          <li><b>Result</b><span>the changed code or screen, with a short report</span></li>
+          <li><b>Mockup</b><span>one HTML page to look at</span></li>
+          <li><b>Prompt</b><span>for another design or coding tool, complete in itself</span></li>
+          <li><b>DESIGN.md</b><span>tokens, settings and decisions; the next session starts from it</span></li>
         </ul>
-        <pre class="tree" aria-label="Files the skill writes">DESIGN.md                <span class="c"># tokens, settings, indexes, anti-slop ledger</span>
-docs/designs/
-├── color-palette.md
-├── typography.md
-├── layout.md
-├── motion.md
-├── components/&lt;name&gt;.md
-├── screens/&lt;name&gt;.md
-└── previews/            <span class="c"># pilots, components.html</span></pre>
+        <pre class="tree" aria-label="Files the skill writes when you ask for them">DESIGN.md      <span class="c"># only if you want one</span>
+docs/designs/  <span class="c"># full edition, only if you want it</span></pre>
       </div>
     </div>
   </div>
@@ -143,35 +136,36 @@ docs/designs/
   <div class="wrap">
     <div class="section-head">
       <h2 id="how-title">How a run goes</h2>
-      <p>Describe the interface, audience, main action, target platform, and framework. Include any existing repo, URL, screenshot, or brand guide. No special commands required.</p>
+      <p>Name the screen, who it is for, the main action, the platform and the framework. Add a repo, URL, screenshot or brand guide if you have one. No special commands.</p>
     </div>
     <ol class="steps">
-      <li><h3>Reads what exists</h3><p>Detects existing design files and code, and locks what it finds so suggestions extend it instead of replacing it.</p></li>
-      <li><h3>Asks what is open</h3><p>Asks only about unresolved choices, with concrete options and one marked as recommended.</p></li>
-      <li><h3>Offers directions</h3><p>Shows directions with sample pages, grounded in your product's own world rather than a stock look.</p></li>
-      <li><h3>Previews a pilot</h3><p>Builds one or two pilot screens. You confirm by seeing real screens, not by reading a token table.</p></li>
-      <li><h3>Saves the design</h3><p>Writes DESIGN.md and the design library, so later sessions pick up the agreed design.</p></li>
-      <li><h3>Builds and checks</h3><p>When you ask it to build, it implements the screens and checks the rendered result.</p></li>
+      <li><h3>Reads what exists</h3><p>Lists the components, colors and icons you really have, and keeps them. New work extends your design instead of replacing it.</p></li>
+      <li><h3>Finds what people compare</h3><p>A wish against what is left, today against the usual, a plan against what was meant. That pair decides the first view.</p></li>
+      <li><h3>Offers directions</h3><p>Short cards to pick from. Each one answers a different question first, such as “Who is still free on Friday?”.</p></li>
+      <li><h3>Shows one real screen</h3><p>You confirm by seeing it, not by reading a list of colors. The other screens follow after your yes.</p></li>
+      <li><h3>Builds</h3><p>Only when you ask, in your own stack, with the parts your project already has.</p></li>
+      <li><h3>Checks the result</h3><p>It scans the code, looks at the screen on a laptop and a phone, tries it with your longest and emptiest data, and lists what it could not check.</p></li>
     </ol>
-    <p class="note">Design-only requests stop at the handoff; implementation requires a build request.</p>
+    <p class="note">A small fix skips all this: the part changes, nothing else does, and you read three lines.</p>
   </div>
 </section>
 
 <section class="section tint" id="modes" aria-labelledby="modes-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="modes-title">Six kinds of work, picked from what you say</h2>
-      <p>The skill reads intent first and loads only what the task needs. You never name a mode; plain requests select it.</p>
+      <h2 id="modes-title">Seven kinds of work, picked from what you say</h2>
+      <p>The skill reads intent first and loads only what the task needs. You never have to name a mode; plain requests select it.</p>
     </div>
     <table class="modes">
       <thead><tr><th scope="col">Mode</th><th scope="col">You might say</th><th scope="col">What happens</th></tr></thead>
       <tbody>
-        <tr><td><span class="mode-name">New design</span><span class="mode-key">sketch</span></td><td><q>Design a habit tracker for web, iOS, and Android.</q></td><td>A full direction, pilot screens, then the library.</td></tr>
-        <tr><td><span class="mode-name">Scoped fix</span><span class="mode-key">tune</span></td><td><q>Fix the spacing on our SwiftUI settings screen.</q></td><td>A change that looks like it was always there, inside a named boundary.</td></tr>
-        <tr><td><span class="mode-name">Reference match</span><span class="mode-key">mirror</span></td><td><q>Make our pricing page look like this screenshot.</q></td><td>A reusable system inspired by the source: scales, roles, rhythm, never its pixels or protected assets.</td></tr>
-        <tr><td><span class="mode-name">Redesign</span><span class="mode-key">reshape</span></td><td><q>Give this dashboard a new look.</q></td><td>A full visual overhaul that inspects the current design first.</td></tr>
-        <tr><td><span class="mode-name">Continue</span><span class="mode-key">continue</span></td><td><q>Build the billing screen using our design library.</q></td><td>Picks up the saved design and the next planned screen.</td></tr>
-        <tr><td><span class="mode-name">Review</span><span class="mode-key">review</span></td><td><q>What's wrong with this screen?</q></td><td>Ranked findings without changing files.</td></tr>
+        <tr><td><span class="mode-name">New design</span><span class="mode-key">sketch</span></td><td><q>Design a habit tracker for web, iOS, and Android.</q></td><td>A direction to pick, then the screen or mockup you want.</td></tr>
+        <tr><td><span class="mode-name">Small fix</span><span class="mode-key">part</span></td><td><q>Fix the spacing on our SwiftUI settings screen.</q></td><td>One part ends up right, and nobody else notices.</td></tr>
+        <tr><td><span class="mode-name">Larger change</span><span class="mode-key">tune</span></td><td><q>This page is too busy.</q></td><td>One clear move inside your design. Also: compare versions, unify buttons, stress-test, get ready to ship.</td></tr>
+        <tr><td><span class="mode-name">Reference match</span><span class="mode-key">mirror</span></td><td><q>Make our pricing page look like this screenshot.</q></td><td>A design system inspired by the source, never a copy of it.</td></tr>
+        <tr><td><span class="mode-name">Redesign</span><span class="mode-key">reshape</span></td><td><q>Give this product a new look.</q></td><td>A new look that studies the current one first.</td></tr>
+        <tr><td><span class="mode-name">Continue</span><span class="mode-key">continue</span></td><td><q>Build the billing screen using our DESIGN.md.</q></td><td>The next screen, matching the saved design.</td></tr>
+        <tr><td><span class="mode-name">Review</span><span class="mode-key">review</span></td><td><q>What's wrong with this screen?</q></td><td>Ranked findings, no files changed. Ask again later: what is fixed, still open and new.</td></tr>
       </tbody>
     </table>
     <p class="note">More detail in <a href="docs/modes.html">Modes and routing</a>.</p>
@@ -187,22 +181,22 @@ docs/designs/
     <div class="split">
       <div class="card">
         <h3>Default native looks</h3>
-        <p class="src">Each file in <code>design/</code> holds the verified sizes, frames, icons, and native parts for one platform, with its sources and the date it was checked.</p>
+        <p class="src">Each platform has its own file with sizes, frames and native parts, the sources, and the date it was checked. <b>Full</b> marks what needs the full edition or the Claude Code plugin.</p>
         <ul class="list">
-          <li><b>iOS, iPadOS</b><span>design/ios.md</span></li>
-          <li><b>Android</b><span>Material 3 Expressive · design/android.md</span></li>
-          <li><b>macOS</b><span>design/macos.md</span></li>
-          <li><b>Windows</b><span>WinUI 3, Fluent 2 · design/windows.md</span></li>
-          <li><b>GNOME</b><span>GTK 4, libadwaita · design/gnome.md</span></li>
-          <li><b>KDE Plasma</b><span>Breeze, Kirigami · design/kde.md</span></li>
-          <li><b>Qt</b><span>Qt Quick Controls, Widgets · design/qt.md</span></li>
+          <li><b>iOS, iPadOS</b><span>Liquid Glass</span></li>
+          <li><b>Android</b><span>Material 3 Expressive</span></li>
+          <li><b>macOS</b><span>Liquid Glass</span></li>
+          <li><b>Windows</b><span>WinUI 3, Fluent 2</span></li>
+          <li><b>TV</b><span>Apple TV, Google TV</span></li>
+          <li><b>GNOME</b><span>GTK 4, libadwaita · Full</span></li>
+          <li><b>KDE Plasma, Qt</b><span>Breeze, Kirigami, Qt Quick · Full</span></li>
         </ul>
       </div>
       <div class="card">
         <h3>When a project sets no look</h3>
         <p>The skill asks once whether to use the native default, follow a reference, or describe a custom look, and saves the answer as <code>look</code> in DESIGN.md.</p>
-        <h3>Web and email</h3>
-        <p>Web has no default look: a web product's look is always your decision. Every web screen is planned for phone, tablet and desktop, checked from 320 to 2560 px. Email has its own profile.</p>
+        <h3>Everything else</h3>
+        <p>On the web you pick the look, and every screen works from 320 to 2560 px. Games, terminals, browser extensions and apps inside other apps have their own rules. Email comes with the full edition or the plugin.</p>
         <p><a href="docs/platforms.html">Platforms and looks</a></p>
       </div>
     </div>
@@ -213,20 +207,20 @@ docs/designs/
   <div class="wrap">
     <div class="section-head">
       <h2 id="checks-title">Checks judge the rendered screen</h2>
-      <p>Checks cover accessibility, component states, layout drift, and generic design patterns. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p>
+      <p>They cover accessibility, component states, layout drift and generic design patterns. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p>
     </div>
     <div class="checks">
       <div class="check card">
-        <div><h3>Source scanner</h3><p>Zero dependencies. Reads project settings and documented exceptions from DESIGN.md. With <code>--json</code>, it exits with code 1 on a floor or Hard finding.</p></div>
+        <div><h3>Source scanner</h3><p>Needs only Node, in both editions. Reads your settings and exceptions from DESIGN.md, and exits with code 1 on a serious finding.</p></div>
         <div class="codebox"><pre class="code">node skills/design-engine/scripts/slop-scan.mjs src/</pre></div>
       </div>
       <div class="check card">
-        <div><h3>Rendered measurements</h3><p>With Playwright, <code>--viewports</code> loads a web page at every width of the device set to catch sideways scroll and long lines.</p></div>
-        <div class="codebox"><pre class="code">node skills/design-engine/scripts/measure.mjs http://localhost:3000 m.json --viewports</pre></div>
+        <div><h3>Rendered measurements</h3><p>Full edition, with Playwright. <code>--viewports</code> loads a web page at every width of the device set to catch sideways scroll and long lines.</p></div>
+        <div class="codebox"><pre class="code">node extras/scripts/measure.mjs http://localhost:3000 m.json --viewports</pre></div>
       </div>
       <div class="check card">
-        <div><h3>Rendered probe</h3><p>Checks inset and balance, fit, target, contrast, consistency, floating items and cascade, in every state, theme and device frame its spec lists.</p></div>
-        <div class="codebox"><pre class="code">node .design-engine/probes/&lt;app&gt;.probe.mjs</pre></div>
+        <div><h3>Rendered probe</h3><p>Full edition, with Playwright. Checks spacing, fit, target size, contrast, consistency, floating and covered parts, in every state and theme its spec lists.</p></div>
+        <div class="codebox"><pre class="code">node .design-engine/probes/&lt;screen&gt;.probe.mjs</pre></div>
       </div>
     </div>
     <p class="note">All flags and exit codes: <a href="docs/checks.html">Checks</a>.</p>
@@ -238,7 +232,7 @@ docs/designs/
     <div>
       <div class="section-head">
         <h2 id="install-title">Install</h2>
-        <p>Pick one way. The skill needs no build step or dependencies.</p>
+        <p>Two editions, the same rules. <b>Full</b> adds deeper checks, email, GNOME, KDE and Qt. <b>Core</b> is smaller and fits everywhere. No build step, no dependencies.</p>
       </div>
       <div class="tabs">
         <div class="segmented" role="tablist" aria-label="Install method">
@@ -248,24 +242,24 @@ docs/designs/
           <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" type="button">Claude Code</button>
         </div>
         <div role="tabpanel" id="p-cli" aria-labelledby="t-cli">
-          <p>Add <code>-g</code> for all projects.</p>
+          <p>Core edition. Add <code>-g</code> for all projects.</p>
           <div class="codebox"><pre class="code">npx skills add jonaskahn/design-engine</pre></div>
         </div>
         <div role="tabpanel" id="p-sh" aria-labelledby="t-sh" hidden>
-          <p>Bash installer. Run with <code>--help</code> for options.</p>
+          <p>Full edition. Run with <code>--help</code> for options.</p>
           <div class="codebox"><pre class="code">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash</pre></div>
         </div>
         <div role="tabpanel" id="p-ps" aria-labelledby="t-ps" hidden>
-          <p>PowerShell 5.1 or later.</p>
+          <p>Full edition, PowerShell 5.1 or later.</p>
           <div class="codebox"><pre class="code">irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex</pre></div>
         </div>
         <div role="tabpanel" id="p-cc" aria-labelledby="t-cc" hidden>
-          <p>Claude Code plugin: two commands inside Claude Code.</p>
+          <p>Core with three extras: email, GNOME, KDE and Qt, and brand references. Two commands inside Claude Code.</p>
           <div class="codebox"><pre class="code">/plugin marketplace add jonaskahn/design-engine
 /plugin install design-engine@design-engine</pre></div>
         </div>
       </div>
-      <p class="note">Or copy <a href="https://github.com/jonaskahn/design-engine/tree/main/skills/design-engine"><code>skills/design-engine</code></a> into your agent's skills folder.</p>
+      <p class="note">Or copy <a href="https://github.com/jonaskahn/design-engine/tree/main/skills/design-engine"><code>skills/design-engine</code></a> into your agent's skills folder: that is core. For Claude, ChatGPT and Gemini uploads, take the core ZIP from the <a href="https://github.com/jonaskahn/design-engine/releases/latest">latest release</a>.</p>
     </div>
     <div class="card">
       <h3>Then ask</h3>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What you get · Design Engine docs</title>
-<meta name="description" content="What Design Engine gives back: the four-part handoff, the pilot, DESIGN.md and the design library, the web component sheet, and your user store.">
+<meta name="description" content="What Design Engine gives back: the four outputs, the handoff, the pilot, DESIGN.md, and what the full edition adds: a design library, the web component sheet and your user store.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="What you get · Design Engine docs">
-<meta property="og:description" content="What Design Engine gives back: the four-part handoff, the pilot, DESIGN.md and the design library, the web component sheet, and your user store.">
+<meta property="og:description" content="What Design Engine gives back: the four outputs, the handoff, the pilot, DESIGN.md, and what the full edition adds: a design library, the web component sheet and your user store.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -37,31 +37,47 @@
       <summary>Docs pages</summary>
       <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
     </details>
-<!--desc: What Design Engine gives back: the four-part handoff, the pilot, DESIGN.md and the design library, the web component sheet, and your user store.-->
+<!--desc: What Design Engine gives back: the four outputs, the handoff, the pilot, DESIGN.md, and what the full edition adds: a design library, the web component sheet and your user store.-->
 <h1>What you get</h1>
-<p class="intro">A run ends with a handoff you can use on its own, and a design library on disk that later sessions reuse instead of working the design out again.</p>
+<p class="intro">Only what you asked for. No design file appears in your repo unless you want one.</p>
 
-<h2 id="handoff">The handoff</h2>
-<p>Four sections:</p>
+<h2 id="outputs">You choose the output</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Output</th><th scope="col">What it is</th><th scope="col">How to ask</th></tr></thead>
+  <tbody>
+    <tr><td><b>Result</b></td><td>The changed code or screen, with a short report</td><td>“fix”, “build”, “restyle”, in a project</td></tr>
+    <tr><td><b>Mockup</b></td><td>One HTML page to look at</td><td>“show me”, “mockup”, “preview”, “3 versions of this card”</td></tr>
+    <tr><td><b>Prompt</b></td><td>A complete prompt for another design or coding tool</td><td>“just the prompt”, “for Figma”</td></tr>
+    <tr><td><b>Docs</b></td><td><code>DESIGN.md</code></td><td>“document it”, “design system”</td></tr>
+  </tbody>
+</table></div>
 <ul>
-  <li><b>Selected UI Direction:</b> decisions and their sources. Every decision is tagged with where it came from, such as <code>[user]</code>, <code>[locked: &lt;source&gt;]</code>, <code>[platform]</code>, <code>[reference: &lt;name&gt;]</code>, <code>[brief]</code> or <code>[default]</code>.</li>
+  <li>Not clear: the skill asks before it starts, with a suggestion.</li>
+  <li>Clear: it does the work, then asks once if you also want one of the others. Say “only” or “just” to skip that question.</li>
+  <li>Every answer ends with what was checked and what was not.</li>
+</ul>
+
+<h2 id="handoff">The parts of a design handoff</h2>
+<p>You get the parts that belong to your output:</p>
+<ul>
+  <li><b>Selected direction:</b> decisions and their sources. Every decision is tagged with where it came from, such as <code>[user]</code>, <code>[locked: &lt;source&gt;]</code>, <code>[platform]</code>, <code>[reference: &lt;name&gt;]</code>, <code>[brief]</code> or <code>[default]</code>.</li>
   <li><b>Final Prompt:</b> one self-contained prompt another design or coding agent can use without the interview.</li>
-  <li><b>Design library:</b> tokens, foundations, components, and screen specifications.</li>
+  <li><b>DESIGN.md:</b> tokens, settings, components, screens and decisions.</li>
   <li><b>Build Notes:</b> missing assets, risks, overrides, and verification results or next checks.</li>
 </ul>
-<p>A <code>tune</code> gets a shorter tune handoff, and a <code>review</code> gets its report instead.</p>
+<p>A <code>tune</code> gets a shorter tune handoff, and a <code>review</code> gets its report instead. Say yes after a review, and its findings are kept as tests of that screen in <code>review.md</code>.</p>
 
 <h2 id="pilot">The pilot</h2>
-<p>A new design, or a reshape, is shown as real screens before DESIGN.md and the library are written. You confirm by seeing, not by reading a token table.</p>
+<p>A new design, or a reshape, is shown as a real screen before anything is written down or built further. You confirm by seeing, not by reading a token table.</p>
 <ul>
   <li><b>Which screens:</b> one by default, the screen that carries the most decisions. A second only for a screen of a different task mode. Never more than two.</li>
-  <li><b>Form:</b> asked to build, the pilot is real code in your stack and becomes the app's first screens. Design-only, it is one self-contained HTML preview per screen in <code>previews/</code>.</li>
+  <li><b>Form:</b> asked to build, the pilot is real code in your stack and becomes the app's first screens. Otherwise it is an HTML mockup, if you want one.</li>
   <li><b>What it shows:</b> real structure and navigation, the locked palette and type, both themes when both ship, at least one empty, loading or error state, and draft copy with labelled placeholders for missing facts and assets.</li>
 </ul>
-<p>Before you confirm, the only files written are previews, the pilot's own files, and a <code>draft</code> DESIGN.md so a later session can resume. No library file is written before you confirm.</p>
+<p>Before you confirm, the skill writes only previews and the pilot's own files. If you chose docs, there is also a <code>draft</code> DESIGN.md, so a later session can go on.</p>
 
 <h2 id="library">DESIGN.md and the design library</h2>
-<p>Two layers. <b>DESIGN.md</b> is the entry point: it holds every token value and the project <code>settings:</code>, and points to each library file. <b>The library</b>, by default <code>docs/designs/</code>, has one file per foundation, component and screen. It explains how tokens are applied and never redefines a value.</p>
+<p><b>DESIGN.md</b> holds every token value, the project <code>settings:</code> and the decisions. A confirmed one is kept up to date by later runs. In the full edition you can also have <b>a library</b>, by default in <code>docs/designs/</code>, with one file per foundation, component and screen. It explains how tokens are applied and never redefines a value.</p>
 <pre class="tree">DESIGN.md                    <span class="c"># tokens, settings (look, viewports), indexes, anti-slop ledger</span>
 docs/designs/
 ├── color-palette.md         <span class="c"># roles, contrast, platform mapping</span>
@@ -88,25 +104,24 @@ docs/designs/
     <tr><td><code>borders</code></td><td><code>structural</code> · <code>strict</code></td></tr>
     <tr><td><code>text-direction</code></td><td><code>ltr</code> · <code>ltr + rtl</code> · <code>rtl</code></td></tr>
     <tr><td><code>breakpoints</code> · <code>viewports</code> · <code>container</code></td><td>Layout widths in px</td></tr>
-    <tr><td><code>look</code></td><td><code>native</code> · <code>reference: &lt;name or link&gt;</code> · <code>custom</code></td></tr>
+    <tr><td><code>look</code></td><td><code>native</code> · <code>reference: &lt;name or link&gt;</code> · <code>custom</code> · <code>mixed</code></td></tr>
     <tr><td><code>preview-devices</code></td><td>Named devices previews draw</td></tr>
   </tbody>
 </table></div>
 
 <h3 id="ledger">The anti-slop ledger</h3>
-<p>DESIGN.md ends with a ledger of four lists: <b>Signature</b>, <b>Rejected defaults</b>, <b>Conventions</b>, and <b>Deliberate exceptions</b>. Every exception carries a reason and a source. The scanner reads the exceptions as waivers, and later sessions read the ledger so they don't slide back to the defaults you rejected.</p>
+<p>DESIGN.md holds a ledger of labeled lists: <b>Signature</b>, <b>Rejected defaults</b> (each with what people would miss, and what says it now), <b>Conventions</b>, <b>Open problems</b> and <b>Deliberate exceptions</b>. Every exception carries a reason and a source. The scanner reads the exceptions as waivers, and later sessions read the ledger so they don't slide back to the defaults you rejected.</p>
 
 <h2 id="component-sheet">The web component sheet</h2>
-<p>On a web target, confirming the pilot also writes <code>previews/components.html</code>: one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen.</p>
+<p>Full edition, on a web target, when you want it: <code>previews/components.html</code>, one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen.</p>
 <ul>
-  <li>It is built at pilot confirmation, kept in step by <code>tune</code>, and read first by <code>review</code>.</li>
   <li>It uses real copy from your product, never lorem ipsum.</li>
-  <li><code>scripts/sheet-check.mjs</code> keeps it in step with DESIGN.md.</li>
+  <li><code>extras/scripts/sheet-check.mjs</code> keeps it in step with DESIGN.md.</li>
   <li>It is a design file, never shipped in the product build. Native targets use their platform's own gallery instead.</li>
 </ul>
 
 <h2 id="user-store">Your user store</h2>
-<p>Confirmed preferences and researched references live outside projects and survive skill updates, so reinstalling the skill never erases them.</p>
+<p>Full edition only. Confirmed preferences and researched references live outside projects and survive skill updates, so reinstalling the skill never erases them.</p>
 <pre class="tree">~/.design-engine/            <span class="c"># override with DESIGN_ENGINE_HOME</span>
 ├── memory.md                <span class="c"># standing preferences</span>
 ├── index.md                 <span class="c"># saved-entry index</span>
@@ -114,7 +129,8 @@ docs/designs/
 ├── trends/
 ├── markets/
 ├── icons/
-└── references/</pre>
+├── references/
+└── facts/</pre>
 <ul>
   <li>On Windows it is <code>%USERPROFILE%\.design-engine\</code>. It is created on the first save, never before.</li>
   <li>It is plain Markdown: you can read it, edit it, or keep it in git.</li>

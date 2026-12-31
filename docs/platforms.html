@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platforms and looks · Design Engine docs</title>
-<meta name="description" content="Native default looks for iOS, Android, macOS, Windows, GNOME, KDE and Qt; the look question; multi-target brand layer; web device set; email.">
+<meta name="description" content="Native default looks for iOS, Android, macOS, Windows, TV, GNOME, KDE and Qt; the look question; one brand on several platforms; web device set; games, terminals and email.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Platforms and looks · Design Engine docs">
-<meta property="og:description" content="Native default looks for iOS, Android, macOS, Windows, GNOME, KDE and Qt; the look question; multi-target brand layer; web device set; email.">
+<meta property="og:description" content="Native default looks for iOS, Android, macOS, Windows, TV, GNOME, KDE and Qt; the look question; one brand on several platforms; web device set; games, terminals and email.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -37,27 +37,28 @@
       <summary>Docs pages</summary>
       <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html" aria-current="page">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
     </details>
-<!--desc: Native default looks for iOS, Android, macOS, Windows, GNOME, KDE and Qt; the look question; multi-target brand layer; web device set; email.-->
+<!--desc: Native default looks for iOS, Android, macOS, Windows, TV, GNOME, KDE and Qt; the look question; one brand on several platforms; web device set; games, terminals and email.-->
 <h1>Platforms and looks</h1>
-<p class="intro">Native targets get their platform's own look by default, with your brand on top. Web has no default look. Email follows the rules of email clients, not web pages.</p>
+<p class="intro">Native targets get their platform's own look by default, with your brand on top. On the web the look is yours to pick. Email follows the rules of email clients, not web pages.</p>
 
 <h2 id="default-looks">Default native looks</h2>
-<p>The <code>design/</code> folder holds one file per platform. Each is the look a native screen gets when the project has no design rules and you have not pointed to another look.</p>
+<p>The <code>platforms/</code> folder holds one look file per platform. It is the look a native screen gets when the project has no design rules and you have not pointed to another look. Files under <code>extras/</code> come with the full edition and the Claude Code plugin.</p>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Platform</th><th scope="col">File</th></tr></thead>
   <tbody>
-    <tr><td>iOS, iPadOS</td><td><code>design/ios.md</code></td></tr>
-    <tr><td>Android (Material 3 Expressive)</td><td><code>design/android.md</code></td></tr>
-    <tr><td>macOS</td><td><code>design/macos.md</code></td></tr>
-    <tr><td>Windows (WinUI 3, Fluent 2)</td><td><code>design/windows.md</code></td></tr>
-    <tr><td>GNOME (GTK 4, libadwaita)</td><td><code>design/gnome.md</code></td></tr>
-    <tr><td>KDE Plasma (Breeze, Kirigami)</td><td><code>design/kde.md</code></td></tr>
-    <tr><td>Qt (Qt Quick Controls, Widgets)</td><td><code>design/qt.md</code>, with the OS file of each target</td></tr>
+    <tr><td>iOS, iPadOS</td><td><code>platforms/ios/look.md</code></td></tr>
+    <tr><td>Android (Material 3 Expressive)</td><td><code>platforms/android/look.md</code></td></tr>
+    <tr><td>macOS</td><td><code>platforms/macos/look.md</code></td></tr>
+    <tr><td>Windows (WinUI 3, Fluent 2)</td><td><code>platforms/windows/look.md</code></td></tr>
+    <tr><td>Apple TV, Google TV</td><td><code>platforms/tv/look.md</code></td></tr>
+    <tr><td>GNOME (GTK 4, libadwaita)</td><td><code>extras/platforms/gnome/look.md</code></td></tr>
+    <tr><td>KDE Plasma (Breeze, Kirigami)</td><td><code>extras/platforms/kde/look.md</code></td></tr>
+    <tr><td>Qt (Qt Quick Controls, Widgets)</td><td><code>extras/platforms/qt/look.md</code>, with the OS file of each target</td></tr>
   </tbody>
 </table></div>
-<p>Each file holds the verified sizes, frames, icons, and native parts for one platform, with its sources and the date it was checked. Every number carries a status mark:</p>
+<p>Each file holds the sizes and native parts of one platform, with the date it was checked. A number carries a status mark where it matters:</p>
 <ul>
-  <li><b>✓</b> read in an official doc, kit or first-party source code;</li>
+  <li><b>✓</b> read in an official doc, kit or the maker's own source code;</li>
   <li><b><em>(secondary)</em></b> from a named third-party source;</li>
   <li><b>◌</b> model knowledge, not checked. Used as “approximate” and listed under Build Notes.</li>
 </ul>
@@ -70,7 +71,7 @@
   <li><b>A look you point to:</b> a link, Figma file, screenshots, an app or a brand. The skill reads it and turns it into the brand layer; platform structure and system parts stay native unless you say otherwise.</li>
   <li><b>Describe it:</b> your words become the brand layer.</li>
 </ol>
-<p>The answer is saved as <code>settings.look</code> in DESIGN.md (<code>native</code>, <code>reference: &lt;name or link&gt;</code>, or <code>custom</code>). <code>continue</code> and <code>tune</code> never ask it again; <code>tune · color</code> or a reshape can reopen it.</p>
+<p>The answer is saved as <code>settings.look</code> in DESIGN.md (<code>native</code>, <code>reference: &lt;name or link&gt;</code>, <code>custom</code> or <code>mixed</code>). <code>continue</code> and <code>tune</code> never ask it again; <code>tune · color</code> or a reshape can reopen it.</p>
 
 <h2 id="multi-target">One product, several platforms</h2>
 <p>The default is <b>native per platform, brand in content</b>. Multi-platform products share a brand layer while keeping native navigation, controls, typography, and motion.</p>
@@ -98,7 +99,7 @@
 <p>Previews and mockups of native screens look like the platform: the right device frame, native parts, native sizes, no overflow. Preview devices can be named in <code>settings.preview-devices</code>. An unchecked frame is labelled “approximate frame”.</p>
 
 <h2 id="web">Web</h2>
-<p>Web has no default look: a web product's look is always your decision. Every web screen works on phone, tablet and desktop, at every width of the device set:</p>
+<p>You pick the look of a web product from a few directions. With no pick and no named style, a default look applies, and the skill says so in one line. Web apps offer light and dark by default, following the device, with a switch. Every web screen works on phone, tablet and desktop, at every width of the device set:</p>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Name</th><th scope="col">Viewport (CSS px)</th></tr></thead>
   <tbody>
@@ -114,11 +115,20 @@
 </table></div>
 <p>A project can replace these in <code>settings.viewports</code>, for example from its own analytics. A layout must hold at every width, not only at these points. Web pilots are shown at four widths in one preview sheet.</p>
 
+<h2 id="other-targets">TV, games, terminals and apps inside apps</h2>
+<ul>
+  <li><b>TV:</b> Apple TV and Google TV, read from across the room and moved through with a remote.</li>
+  <li><b>Games:</b> menus, settings, subtitles and what shows during play, on phone, PC, console and handheld.</li>
+  <li><b>Terminal:</b> full-screen apps and plain commands.</li>
+  <li><b>Inside another app:</b> browser extensions, Shopify, apps in Claude and ChatGPT, Telegram mini apps, widgets on other sites.</li>
+</ul>
+<p>A device that isn't here, such as a watch, a car or a kiosk, has no checked profile yet. The skill says so and gives no size without a source.</p>
+
 <h2 id="email">Email</h2>
-<p>Marketing, newsletter or transactional email. The skill states plainly that the output is HTML email markup, not a web page: table-based layout with inline CSS, no external stylesheets, no JavaScript, a web-safe font stack, and care for classic Outlook for Windows, which renders with the Word engine. Email gets no motion file and no archetypes.</p>
+<p>With the full edition or the plugin: marketing, newsletter or transactional email. The skill states plainly that the output is HTML email markup, not a web page: table-based layout with inline CSS, no external stylesheets, no JavaScript, a web-safe font stack, and care for classic Outlook for Windows, which renders with the Word engine. Email gets no motion file and no archetypes.</p>
 
 <h2 id="markets">Markets</h2>
-<p>The skill reads market signals (the audience you name, locale files, currency, formats) to suggest a market, never to decide one. Regional notes exist for en-GB, de-DE, ja-JP, ko-KR, zh-CN and vi-VN. It never geolocates or looks up an IP, and saves only the chosen market in DESIGN.md.</p>
+<p>The skill reads market signals (the audience you name, locale files, currency, formats) to suggest a market, never to decide one. The full edition has notes for en-GB, de-DE, ja-JP, ko-KR, zh-CN and vi-VN. It never geolocates or looks up an IP, and saves only the chosen market in DESIGN.md.</p>
 
     <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="modes.html"><small>Previous</small>Modes and routing</a><a class="next" href="output.html"><small>Next</small>What you get</a></nav>
   </main>
