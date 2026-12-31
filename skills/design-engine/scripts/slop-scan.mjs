@@ -2153,7 +2153,7 @@ function main() {
     const raw = readText(file), ext = extname(file).toLowerCase();
     if (!isBundle(raw, ext, relative(process.cwd(), file))) sources.set(file, { raw, code: codeOf(raw, ext) });
   }
-  if (files.length && !sources.size) { console.error(`Nothing was scanned: only minified bundles in ${opt.paths.join(', ')}.`); return 2; }
+  if (files.length && !sources.size) { console.error(`Nothing was scanned: only build output or known libraries in ${opt.paths.join(', ')}.`); return 2; }
 
   const findings = [];
   const creams = [], terras = [];

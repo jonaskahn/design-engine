@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.0.0 — wider reach
+
+- **Apps inside other apps:** `products/hosted-app.md` for browser extensions, Shopify, apps in Claude and ChatGPT, Telegram mini apps and widgets on other sites. Six questions decide the frame, the box, the colors, the next level, the permissions and the store's rules; one row per host holds its numbers and its link. Zalo's row is empty: its guide could not be opened.
+- **Games:** `products/game.md` for menus, settings, store, subtitles and what shows during play, with text sizes for console, PC, phone and Steam Deck. The game's art stays the game's own.
+- **TV:** `platforms/tv/look.md` for Apple TV and Google TV: safe areas, card widths, text sizes, and where the two differ. Samsung, LG and Fire TV are not covered.
+- **Moving by focus:** `products/focus-app.md`, shared by TV and games: one item always in focus, seen from the sofa, everything reached with the arrows. The HTML preview can run it.
+- **Terminal:** `products/terminal-app.md` for full-screen terminal apps and plain commands: cells instead of pixels, four color modes, output that scripts can read.
+- **Scanner:** repaired on 34 public projects. Quiet now: rows of a list, joined boxes, drawn shapes such as connectors, emoji that are data, fields and buttons that get their name from around them, server code, stories, generated files and known libraries. A long stylesheet with no block took minutes; it takes under a second.
+- **How often the scanner is right:** measured for the first time on code it had never seen, four rounds, 392 alerts judged by hand. 4.4.0: 43 of 90 serious alerts (48%). 5.0.0: 72 of 96 (75%) on 13 fresh projects. All labels are in `evals/accuracy/`, with the method in `evals/README.md` → 1h.
+- **Automatic check (experimental, off):** `scripts/hook.mjs` can scan after each edit in Claude Code: changed lines only, five lines at most, each finding once, never blocks. It is **not ready to turn on**: the gate is 85%, and 75% is short of it. Nothing installs it (`docs/checks.md` → Automatic check).
+- **Cost:** other jobs load what they did before; no limit went up. New: a browser extension 206 KB, a TV app 190 KB, game menus 187 KB, a terminal app 185 KB.
+- **Tests:** 169, and 61 of 61 deliberate rule breaks are caught.
+- **Why a major version:** a folder scan now leaves out more files and stays quiet in doubt, so a project's Floor and Hard counts will drop. Name a test file to scan it; build output and known libraries are never judged.
+- **Not measured:** whether designs for the new targets are better (cases 79 to 84 in `evals/README.md` are ready), and the automatic check in a live session. Watch and headset are still the unknown device.
+
 ## 4.4.0 — more character
 
 - **Jobs and lead:** `products/jobs.md` names 16 things people do on a screen, from clearing a queue to paying or watching something live. Each says what stays in view, what to say before the last tap, a hard case to try and what may lead. The skill reads the one heading that fits, about 0.4 KB.
