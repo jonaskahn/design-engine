@@ -11,7 +11,7 @@ Contents: Editions · Tests · Releases · Release ZIPs · Slash command · Proj
 - Paths in every file are written from the skill root of a full install, so `extras/checks/gate.md` is right after an install. In the repo, `extras/` sits at the root; its scripts look in both places.
 - Core never names `extras/`, except one line in `SKILL.md`. A rule both editions need lives in core, and extras cite it. `extras/index.md` says when each extra file loads.
 - `tests/edition.mjs` builds the full edition in a temp folder. Tests check links in both editions, that no file is unreachable, and that core stays under 90 files, 28 KB a file and 1,300 words in `SKILL.md`.
-- `SKILL.md` → Load batches holds stage 1 of each mode; the mode file → Load holds its later stages. `tests/routes.test.mjs` reads both and fails when a kind of job loads more than its limit: a small fix 30 KB, 45 KB when the part takes input or moves. A new bracketed condition in a route must be named there.
+- `SKILL.md` → Load batches holds stage 1 of each mode; the mode file → Load holds its later stages. `tests/routes.test.mjs` reads both and fails when a kind of job loads more than its limit. A limit is the size that release measured plus 5 KB (a small fix 28 KB, 37 KB when the part takes input, 41 KB when it moves). When a file gets shorter, lower the limit with it. A limit goes up only with a reason in the changelog. A new bracketed condition in a route must be named there.
 
 ## Tests
 

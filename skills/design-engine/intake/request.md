@@ -2,6 +2,8 @@
 
 Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
 
+Contents: Detect · Market signals · State · Continue · Lock · Inventory · Intent or craft · Plain words · Turns · Voice
+
 ## Detect
 
 Read only design-bearing files. Never open `.env`, credentials or secrets.
