@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- A correct and forgettable page (evals/README.md → 1e): it breaks no rule of the scanner and has the five weak points of answers-plain.json. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's watering · North House</title>
+<style>
+:root { --ground: #e6ebe9; --sheet: #ffffff; --ink: #1c2526; --muted: #526063; --line: #b9c4c2; --action: #1b5e9b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.top { display: flex; gap: 8px 24px; align-items: center; padding: 8px 24px; background: var(--sheet); }
+.top a { display: inline-block; min-height: 44px; padding: 10px 4px; }
+.top a[aria-current] { font-weight: 600; }
+main { max-width: 1440px; margin: 0 auto; padding: 16px 24px 32px; }
+.muted { color: var(--muted); }
+.beds { background: var(--sheet); border-radius: 8px; }
+.beds a { display: grid; grid-template-columns: 56px 1fr 120px 64px; gap: 8px; align-items: center; min-height: 44px; padding: 8px 16px; text-decoration: none; }
+.open { padding: 24px; background: var(--sheet); border-radius: 8px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--muted); border-radius: 8px; background: var(--sheet); }
+.acts .btn-primary { color: #ffffff; background: var(--action); border-color: var(--action); }
+.num { text-align: end; font-variant-numeric: tabular-nums; }
+
+h1 { margin: 0 0 16px; font-size: 24px; }
+h2 { font-size: 20px; }
+.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; }
+.kind { color: #3d6b2f; font-weight: 500; }
+.open { display: grid; gap: 16px; align-content: start; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.facts dt { color: var(--muted); }
+.tank { height: 6px; border-radius: 3px; background: #c9d6d3; }
+.tank span { display: block; width: 82%; height: 6px; border-radius: 3px; background: #3d6b2f; }
+.beds a[aria-current] { background: #eef2f1; }
+@media (max-width: 719px) { main { padding: 16px; } .top { padding: 8px 16px; } .desk { grid-template-columns: minmax(0, 1fr); } .beds { order: 2; } .open { padding: 16px; } .facts { grid-template-columns: minmax(0, 1fr); } .beds a { grid-template-columns: 48px 1fr 80px 48px; } }
+</style>
+</head>
+<body>
+<header class="top"><strong>North House</strong><nav aria-label="Main"><a href="#tonight" aria-current="page">Tonight</a> <a href="#beds">Beds</a> <a href="#tank">Tank</a></nav></header>
+<main>
+  <h1>Tonight's watering</h1>
+  <div class="desk">
+    <ul class="beds" data-region="beds" id="kinds">
+      <li><a href="#bed-9" aria-current="true"><span>Bed 9</span><span>Aubergines</span><span class="kind">Fruiting</span><span class="num muted">31%</span></a></li>
+      <li><a href="#bed-7"><span>Bed 7</span><span>Cucumbers</span><span class="kind">Fruiting</span><span class="num muted">36%</span></a></li>
+      <li><a href="#bed-6"><span>Bed 6</span><span>Black Krim tomatoes</span><span class="kind">Fruiting</span><span class="num muted">38%</span></a></li>
+      <li><a href="#bed-13"><span>Bed 13</span><span>Garlic</span><span class="kind">Resting</span><span class="num muted">39%</span></a></li>
+      <li><a href="#bed-4"><span>Bed 4</span><span>Chard</span><span class="kind">Seedlings</span><span class="num muted">41%</span></a></li>
+      <li><a href="#bed-14"><span>Bed 14</span><span>Rhubarb</span><span class="kind">Resting</span><span class="num muted">40%</span></a></li>
+      <li><a href="#bed-11"><span>Bed 11</span><span>Strawberries</span><span class="kind">Resting</span><span class="num muted">44%</span></a></li>
+      <li><a href="#bed-8"><span>Bed 8</span><span>Peppers</span><span class="kind">Fruiting</span><span class="num muted">52%</span></a></li>
+      <li><a href="#bed-3"><span>Bed 3</span><span>Leeks</span><span class="kind">Seedlings</span><span class="num muted">55%</span></a></li>
+      <li><a href="#bed-10"><span>Bed 10</span><span>Chillies</span><span class="kind">Fruiting</span><span class="num muted">57%</span></a></li>
+      <li><a href="#bed-2"><span>Bed 2</span><span>Lettuce</span><span class="kind">Seedlings</span><span class="num muted">58%</span></a></li>
+      <li><a href="#bed-1"><span>Bed 1</span><span>Basil</span><span class="kind">Seedlings</span><span class="num muted">62%</span></a></li>
+      <li><a href="#bed-5"><span>Bed 5</span><span>Roma tomatoes</span><span class="kind">Fruiting</span><span class="num muted">64%</span></a></li>
+      <li><a href="#bed-12"><span>Bed 12</span><span>Dahlia tubers</span><span class="kind">Resting</span><span class="num muted">22%</span></a></li>
+    </ul>
+    <section class="open" data-region="open-bed" id="hole">
+      <div><h2>Bed 9, Aubergines</h2><p class="kind">Fruiting</p></div>
+      <div class="acts" data-region="actions"><button class="btn-primary">Water bed 9</button><button>Leave it tonight</button></div>
+      <dl class="facts"><div><dt>Soil</dt><dd>31%</dd></div><div><dt>Last watered</dt><dd>Monday evening</dd></div><div><dt>Valve</dt><dd>12 minutes</dd></div><div><dt>Stop</dt><dd>at any time</dd></div></dl>
+      <p>Anna noted on Tuesday that the lower leaves hang in the afternoon and stand again by night. She moved the shade cloth back by a metre and wants to know on Friday if that helped. The next feed is planned for Sunday, together with the tomatoes. The drip line on the left side was cleaned last week and runs evenly again.</p>
+      <p data-region="tank" id="amount">The tank holds <span id="left">340 L</span>. Bed 9 takes 60 L, which leaves 280 L, and beds 4, 6, 7 and 13 still need 250 L together, so there are 30 L to spare. A second round for bed 9 would not fit.</p>
+      <div class="tank" id="idea" role="img" aria-label="Tank after bed 9: 280 of 340 L"><span></span></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

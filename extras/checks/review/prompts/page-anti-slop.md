@@ -21,7 +21,7 @@ INPUTS
 - Level: {level}
 
 TASK, in order:
-1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write five short answers: what leads (first, second, third) · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · what you would remember tomorrow. "Clean" or "modern" is nothing. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2.
+1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write five short answers: what leads (first, second, third) · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · what you would remember tomorrow. "Clean" or "modern" is nothing. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2; its rule is `look check` and the number of the answer.
 2. Risk or heavy only: argue against, as {level} says.
 3. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); swap (3); wave (4); over-correction (5).
 4. Hierarchy: type sizes and weights form clear steps; on the blurred capture the top task wins and nothing competes with it.

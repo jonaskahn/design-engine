@@ -27,6 +27,9 @@ export function lockedHit(f, answers) {
   return (answers.locked || []).some((k) => fix.includes(lower(k)));
 }
 
+// a defect that names its page belongs to that page alone
+const planted = (answers, page) => answers.defects.filter((d) => !d.page || d.page === page);
+
 // one run: per seeded fixture, which defects were found, and the noise
 export function scoreRun(answers, run) {
   const out = { found: new Set(), counted: 0, matched: 0, cleanFalse: 0, cleanMinor: 0, locked: 0, perFixture: {} };
@@ -37,7 +40,7 @@ export function scoreRun(answers, run) {
     for (const f of fs) {
       if (lockedHit(f, answers)) { out.locked++; continue; }
       out.counted++;
-      const d = answers.defects.find((x) => matches(f, x, aliases));
+      const d = planted(answers, seeded).find((x) => matches(f, x, aliases));
       if (d) { out.matched++; hit.add(d.id); }
     }
     const noise = findingsOf(run[clean]).filter((f) => COUNTED.includes(f.severity));
@@ -45,7 +48,7 @@ export function scoreRun(answers, run) {
     for (const id of hit) out.found.add(`${seeded}:${id}`);
     out.perFixture[seeded] = [...hit].sort();
   }
-  const total = Object.keys(answers.seeded).length * answers.defects.length;
+  const total = Object.keys(answers.seeded).reduce((n, page) => n + planted(answers, page).length, 0);
   return { ...out, recall: total ? out.found.size / total : 0, precision: out.counted ? out.matched / out.counted : 1 };
 }
 
@@ -60,7 +63,7 @@ export function agreement(scores) {
 
 async function main(argv) {
   const here = dirname(fileURLToPath(import.meta.url));
-  const answersPath = argv[0] && argv[0].endsWith('answers.json') ? argv.shift() : join(here, 'answers.json');
+  const answersPath = argv[0] && /(?:^|[\\/])answers[\w-]*\.json$/.test(argv[0]) ? argv.shift() : join(here, 'answers.json');
   if (!argv.length) { console.error('usage: node score.mjs [answers.json] <run.json> [<run.json> ...]'); return 2; }
   const answers = JSON.parse(readFileSync(answersPath, 'utf8'));
   const scores = argv.map((p) => scoreRun(answers, JSON.parse(readFileSync(p, 'utf8'))));

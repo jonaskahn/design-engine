@@ -30,6 +30,8 @@ export function inPage({ lead, idea }) {
     }
     const filled = !clear(cs.backgroundColor) || cs.backgroundImage !== 'none', drawn = filled || edge(cs);
     if (/^(?:IMG|SVG|CANVAS|VIDEO|INPUT|SELECT|TEXTAREA|BUTTON|PROGRESS|METER)$/i.test(el.tagName) || (drawn && !el.children.length)) marks.push(box(r));
+    // the room between the columns of a row belongs to the row
+    else if (el.matches('li, tr, [role=row], [role=listitem], [role=option]') && r.height < 120) marks.push(box(r));
     // a panel: a drawn box with content of its own, a tenth of the view or more
     else if (drawn && r.width * r.height >= innerWidth * innerHeight / 10 && r.width > 160 && r.height > 120 && !/^(?:BODY|HTML|MAIN)$/.test(el.tagName) && el.textContent.trim()) panels.push({ el: name(el), box: box(r) });
     // a smaller drawn box, such as a row, owns its room; a page frame does not
@@ -80,7 +82,7 @@ export function strongColors(img, step = 2) {
   const found = new Map(); let all = 0, strong = 0;
   for (let y = 0; y < img.h; y += step) for (let x = 0; x < img.w; x += step) {
     const c = img.at(x, y), hi = Math.max(...c), d = hi - Math.min(...c); all++;
-    if (d <= 45) continue;
+    if (d <= 40 || d / hi <= 0.35) continue; // ink and pale steps are quiet
     strong++;
     const [r, g, b] = c, hue = Math.round((hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60);
     const key = Math.round(hue / 30) % 12, at = found.get(key) || { n: 0, colors: new Map() };

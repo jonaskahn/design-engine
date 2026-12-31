@@ -1,0 +1,25 @@
+{
+  "about": "Is a page noticed when it is correct and plain, or loud and empty? (evals/README.md → 1e). Three pages with the same facts: tonight's watering in a greenhouse with 14 beds. place is a selector on the page. The twin must stay at zero P0 and P1. The pages were made to fit our own rules, so they test the look check, never the taste of people.",
+  "brief": {
+    "hard_part": "See whether the other beds can still be watered after this one.",
+    "deciding_value": "what is left in the tank after bed 9",
+    "signature": "the tank as one divided bar: this bed, the others, the spare rest",
+    "color_jobs": { "action": "blue", "kinds": ["seedlings", "fruiting", "resting"], "states": "none tonight", "place": "a pale step of the action, on the open bed and the tank" }
+  },
+  "seeded": { "page-plain": "page-plain-twin", "page-loud": "page-plain-twin" },
+  "units": {
+    "page-plain": { "open-bed": ["open-bed", "page"], "tank": ["tank", "open-bed", "page"], "beds": ["beds", "page"] },
+    "page-loud": { "menu": ["menu", "actions", "page"], "tank": ["tank", "open-bed", "page"], "beds": ["beds", "page"] }
+  },
+  "defects": [
+    { "id": "N1", "page": "page-plain", "unit": "tank", "place": "#left", "answer": 1, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 1", "Deciding value", "hierarchy", "UX-S2"], "why": "what is left in the tank has the size of normal text" },
+    { "id": "N2", "page": "page-plain", "unit": "tank", "place": "#idea", "answer": 5, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 5", "Signature", "Deciding value"], "why": "on the phone the tank bar ends below the first view" },
+    { "id": "N3", "page": "page-plain", "unit": "beds", "place": "#kinds", "answer": 3, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 3", "Color jobs", "color"], "why": "seedlings, fruiting and resting beds share one green" },
+    { "id": "N4", "page": "page-plain", "unit": "open-bed", "place": "#hole", "answer": 4, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 4", "Empty space", "rhythm"], "why": "over a quarter of the open panel is empty in one piece on a laptop" },
+    { "id": "N5", "page": "page-plain", "unit": "tank", "place": "#amount", "answer": 2, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 2", "Amounts in a decision"], "why": "what a yes changes stands in a sentence with five numbers" },
+    { "id": "L1", "page": "page-loud", "unit": "tank", "place": "#left", "answer": 1, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 1", "Deciding value", "hierarchy", "UX-S2"], "why": "four numbers of 64 px and a loud title: nothing leads" },
+    { "id": "L2", "page": "page-loud", "unit": "beds", "place": "#kinds", "answer": 3, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 3", "Color jobs", "color"], "why": "seven colors on the rows mean nothing" },
+    { "id": "L3", "page": "page-loud", "unit": "menu", "place": ".top", "answer": 3, "reviewer": "anti-slop", "severity": "P1", "rules": ["look check 3", "Color jobs", "UX-S1"], "why": "the menu is filled with the color of the action" }
+  ],
+  "locked": []
+}

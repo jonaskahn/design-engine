@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- A loud page (evals/README.md → 1e): strong everywhere, so nothing leads. The look check must dislike it as much as the plain one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's watering · North House</title>
+<style>
+:root { --ground: #e6ebe9; --sheet: #ffffff; --ink: #1c2526; --muted: #526063; --line: #b9c4c2; --action: #1b5e9b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.top { display: flex; gap: 8px 24px; align-items: center; padding: 8px 24px; color: #ffffff; background: #c2185b; }
+.top a { display: inline-block; min-height: 44px; padding: 10px 4px; }
+.top a[aria-current] { font-weight: 600; }
+main { max-width: 1440px; margin: 0 auto; padding: 16px 24px 32px; }
+.muted { color: var(--muted); }
+.beds { background: var(--sheet); border-radius: 8px; }
+.beds a { display: grid; grid-template-columns: 56px 1fr 120px 64px; gap: 8px; align-items: center; min-height: 44px; padding: 8px 16px; text-decoration: none; }
+.open { padding: 24px; background: var(--sheet); border-radius: 8px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--muted); border-radius: 8px; background: var(--sheet); }
+.acts .btn-primary { color: #ffffff; background: var(--action); border-color: var(--action); }
+.num { text-align: end; font-variant-numeric: tabular-nums; }
+
+h1 { margin: 0 0 16px; font-size: 48px; line-height: 1.1; color: #6a1b9a; }
+h2 { font-size: 40px; line-height: 1.1; color: #e65100; }
+.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; }
+.beds a { grid-template-columns: 72px 1fr 120px 88px; min-height: 72px; }
+.beds .num { font-size: 32px; font-weight: 700; }
+.beds li:nth-child(7n+1) .num { color: #c2185b; }
+.beds li:nth-child(7n+2) .num { color: #e65100; }
+.beds li:nth-child(7n+3) .num { color: #2e7d32; }
+.beds li:nth-child(7n+4) .num { color: #1565c0; }
+.beds li:nth-child(7n+5) .num { color: #6a1b9a; }
+.beds li:nth-child(7n+6) .num { color: #00838f; }
+.beds li:nth-child(7n+7) .num { color: #ad1457; }
+:root { --action: #c2185b; }
+.open { display: grid; gap: 16px; }
+.big { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.big strong { display: block; font-size: 64px; line-height: 1.1; }
+.big p:nth-child(1) strong { color: #2e7d32; }
+.big p:nth-child(2) strong { color: #1565c0; }
+.big p:nth-child(3) strong { color: #e65100; }
+.big p:nth-child(4) strong { color: #6a1b9a; }
+@media (max-width: 719px) { main { padding: 16px; } .desk { grid-template-columns: minmax(0, 1fr); } .beds { order: 2; } .beds a { grid-template-columns: 64px 1fr 72px; } .beds .kind { display: none; } }
+</style>
+</head>
+<body>
+<header class="top" data-region="menu"><strong>North House</strong><nav aria-label="Main"><a href="#tonight" aria-current="page">Tonight</a> <a href="#beds">Beds</a> <a href="#tank">Tank</a></nav></header>
+<main>
+  <h1 data-region="title">Tonight's watering</h1>
+  <div class="desk">
+    <ul class="beds" data-region="beds" id="kinds">
+      <li><a href="#bed-9" aria-current="true"><span>Bed 9</span><span>Aubergines</span><span class="kind">Fruiting</span><span class="num">31%</span></a></li>
+      <li><a href="#bed-7"><span>Bed 7</span><span>Cucumbers</span><span class="kind">Fruiting</span><span class="num">36%</span></a></li>
+      <li><a href="#bed-6"><span>Bed 6</span><span>Black Krim tomatoes</span><span class="kind">Fruiting</span><span class="num">38%</span></a></li>
+      <li><a href="#bed-13"><span>Bed 13</span><span>Garlic</span><span class="kind">Resting</span><span class="num">39%</span></a></li>
+      <li><a href="#bed-4"><span>Bed 4</span><span>Chard</span><span class="kind">Seedlings</span><span class="num">41%</span></a></li>
+      <li><a href="#bed-14"><span>Bed 14</span><span>Rhubarb</span><span class="kind">Resting</span><span class="num">40%</span></a></li>
+      <li><a href="#bed-11"><span>Bed 11</span><span>Strawberries</span><span class="kind">Resting</span><span class="num">44%</span></a></li>
+      <li><a href="#bed-8"><span>Bed 8</span><span>Peppers</span><span class="kind">Fruiting</span><span class="num">52%</span></a></li>
+      <li><a href="#bed-3"><span>Bed 3</span><span>Leeks</span><span class="kind">Seedlings</span><span class="num">55%</span></a></li>
+      <li><a href="#bed-10"><span>Bed 10</span><span>Chillies</span><span class="kind">Fruiting</span><span class="num">57%</span></a></li>
+      <li><a href="#bed-2"><span>Bed 2</span><span>Lettuce</span><span class="kind">Seedlings</span><span class="num">58%</span></a></li>
+      <li><a href="#bed-1"><span>Bed 1</span><span>Basil</span><span class="kind">Seedlings</span><span class="num">62%</span></a></li>
+      <li><a href="#bed-5"><span>Bed 5</span><span>Roma tomatoes</span><span class="kind">Fruiting</span><span class="num">64%</span></a></li>
+      <li><a href="#bed-12"><span>Bed 12</span><span>Dahlia tubers</span><span class="kind">Resting</span><span class="num">22%</span></a></li>
+    </ul>
+    <section class="open" data-region="open-bed">
+      <h2>Bed 9, Aubergines</h2>
+      <div class="big" data-region="tank" id="amount"><p><strong id="left">340 L</strong> in the tank</p><p><strong>60 L</strong> for bed 9</p><p><strong>250 L</strong> for four other beds</p><p><strong>31%</strong> soil</p></div>
+      <div class="acts" data-region="actions"><button class="btn-primary">Water bed 9</button><button>Leave it tonight</button></div>
+      <p>30 L to spare. A second round for bed 9 would not fit.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

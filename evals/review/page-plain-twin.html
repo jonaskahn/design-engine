@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- The better twin of page-plain.html (evals/README.md → 1e): the same facts, none of its five weak points. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's watering · North House</title>
+<style>
+:root { --ground: #e6ebe9; --sheet: #ffffff; --ink: #1c2526; --muted: #526063; --line: #b9c4c2; --action: #1b5e9b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.top { display: flex; gap: 8px 24px; align-items: center; padding: 8px 24px; background: var(--sheet); }
+.top a { display: inline-block; min-height: 44px; padding: 10px 4px; }
+.top a[aria-current] { font-weight: 600; }
+main { max-width: 1440px; margin: 0 auto; padding: 16px 24px 32px; }
+.muted { color: var(--muted); }
+.beds { background: var(--sheet); border-radius: 8px; }
+.beds a { display: grid; grid-template-columns: 56px 1fr 120px 64px; gap: 8px; align-items: center; min-height: 44px; padding: 8px 16px; text-decoration: none; }
+.open { padding: 24px; background: var(--sheet); border-radius: 8px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--muted); border-radius: 8px; background: var(--sheet); }
+.acts .btn-primary { color: #ffffff; background: var(--action); border-color: var(--action); }
+.num { text-align: end; font-variant-numeric: tabular-nums; }
+
+:root { --kind-1: #44700f; --kind-2: #b03a1e; --kind-3: #6b4f9e; --water: #cfe1f2; --spare: #eef3f2; }
+h1 { margin: 0 0 16px; font-size: 20px; }
+h2 { font-size: 20px; }
+.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; }
+.kind { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; }
+.kind svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.seedlings { color: var(--kind-1); }
+.fruiting { color: var(--kind-2); }
+.resting { color: var(--kind-3); }
+.open { display: grid; gap: 16px; }
+.left { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; }
+.left strong { font-size: 40px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tank { display: grid; grid-template-columns: 250fr 30fr 60fr; margin-top: 12px; border: 1px solid var(--action); border-radius: 8px; overflow: hidden; }
+.tank span { min-height: 56px; padding: 8px 12px; font-size: 14px; line-height: 20px; }
+.others { background: var(--water); }
+.spare { padding-inline: 4px; background: var(--spare); }
+.now { color: #ffffff; background: var(--action); }
+.need { font-weight: 600; }
+.beds a[aria-current] { background: var(--water); }
+@media (max-width: 719px) { main { padding: 12px 16px; } .top { padding: 0 16px; } .desk { grid-template-columns: minmax(0, 1fr); } .beds { order: 2; } .open { padding: 16px; } .beds a { grid-template-columns: 48px 1fr 104px 48px; } .tank { grid-template-columns: 200fr 64fr 80fr; } .tank span { padding: 8px; } }
+</style>
+</head>
+<body>
+<header class="top"><strong>North House</strong><nav aria-label="Main"><a href="#tonight" aria-current="page">Tonight</a> <a href="#beds">Beds</a> <a href="#tank">Tank</a></nav></header>
+<main>
+  <h1>Tonight's watering</h1>
+  <div class="desk">
+    <ul class="beds" data-region="beds" id="kinds">
+      <li><a href="#bed-9" aria-current="true"><span>Bed 9</span><span>Aubergines</span><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span><span class="num need">60 L</span></a></li>
+      <li><a href="#bed-7"><span>Bed 7</span><span>Cucumbers</span><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span><span class="num need">90 L</span></a></li>
+      <li><a href="#bed-6"><span>Bed 6</span><span>Black Krim tomatoes</span><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span><span class="num need">80 L</span></a></li>
+      <li><a href="#bed-13"><span>Bed 13</span><span>Garlic</span><span class="kind resting"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10A6 6 0 1 1 7 3a5 5 0 0 0 6 7z"/></svg>Resting</span><span class="num need">60 L</span></a></li>
+      <li><a href="#bed-4"><span>Bed 4</span><span>Chard</span><span class="kind seedlings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V7M8 8C8 5 6 3 2 3c0 3 2 5 6 5M8 6c0-2 2-4 6-4 0 3-2 5-6 5"/></svg>Seedlings</span><span class="num need">20 L</span></a></li>
+      <li><a href="#bed-14"><span>Bed 14</span><span>Rhubarb</span><span class="kind resting"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10A6 6 0 1 1 7 3a5 5 0 0 0 6 7z"/></svg>Resting</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-11"><span>Bed 11</span><span>Strawberries</span><span class="kind resting"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10A6 6 0 1 1 7 3a5 5 0 0 0 6 7z"/></svg>Resting</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-8"><span>Bed 8</span><span>Peppers</span><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-3"><span>Bed 3</span><span>Leeks</span><span class="kind seedlings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V7M8 8C8 5 6 3 2 3c0 3 2 5 6 5M8 6c0-2 2-4 6-4 0 3-2 5-6 5"/></svg>Seedlings</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-10"><span>Bed 10</span><span>Chillies</span><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-2"><span>Bed 2</span><span>Lettuce</span><span class="kind seedlings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V7M8 8C8 5 6 3 2 3c0 3 2 5 6 5M8 6c0-2 2-4 6-4 0 3-2 5-6 5"/></svg>Seedlings</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-1"><span>Bed 1</span><span>Basil</span><span class="kind seedlings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V7M8 8C8 5 6 3 2 3c0 3 2 5 6 5M8 6c0-2 2-4 6-4 0 3-2 5-6 5"/></svg>Seedlings</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-5"><span>Bed 5</span><span>Roma tomatoes</span><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span><span class="num muted">none</span></a></li>
+      <li><a href="#bed-12"><span>Bed 12</span><span>Dahlia tubers</span><span class="kind resting"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10A6 6 0 1 1 7 3a5 5 0 0 0 6 7z"/></svg>Resting</span><span class="num muted">none</span></a></li>
+    </ul>
+    <section class="open" data-region="open-bed" id="hole">
+      <div><h2>Bed 9, Aubergines</h2><p><span class="kind fruiting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5"/><path d="M8 5V2"/></svg>Fruiting</span> <span class="muted">· soil at 31%, last watered on Monday evening</span></p></div>
+      <div data-region="tank" id="amount">
+        <p class="left"><strong id="left">340 → 280 L</strong> <span>in the tank after bed 9</span></p>
+        <div class="tank" id="idea" role="img" aria-label="The 340 L in the tank: 250 L for beds 4, 6, 7 and 13, 30 L to spare, 60 L for bed 9"><span class="others">250 L for beds 4, 6, 7, 13</span><span class="spare">30 L spare</span><span class="now">60 L bed 9</span></div>
+      </div>
+      <p>Enough for the four other beds. A second round for bed 9 would not fit.</p>
+      <div class="acts" data-region="actions"><button class="btn-primary">Water bed 9</button><button>Leave it tonight</button></div>
+      <p class="muted">The valve opens for 12 minutes, and you can stop it at any time.</p>
+      <p>Anna noted on Tuesday that the lower leaves hang in the afternoon and stand again by night. She moved the shade cloth back by a metre and wants to know on Friday if that helped. The next feed is planned for Sunday, together with the tomatoes. The drip line on the left side was cleaned last week and runs evenly again.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

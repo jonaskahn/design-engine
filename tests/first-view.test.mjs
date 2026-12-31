@@ -35,7 +35,7 @@ test('the biggest empty piece belongs to the innermost panel, and gaps between l
 });
 
 test('strong colors: their share and one line for each hue; gray, ink and pale tints are not strong', () => {
-  const at = (x, y) => (y < 10 ? [47, 107, 60] : y < 20 ? (x < 50 ? [201, 120, 30] : [246, 240, 225]) : y < 50 ? [31, 42, 48] : [255, 255, 255]);
+  const at = (x, y) => (y < 10 ? [47, 107, 60] : y < 20 ? (x < 50 ? [201, 120, 30] : [253, 240, 196]) : y < 50 ? [31, 42, 48] : [255, 255, 255]);
   const got = strongColors(decodePng(png(100, 100, at)), 1);
   assert.equal(got.share, 0.15);
   assert.deepEqual(got.colors, [{ color: '#2f6b3c', share: 0.1 }, { color: '#c9781e', share: 0.05 }]);
@@ -54,7 +54,7 @@ test('the part that runs in the page finds text, panels, rows and a bottom bar',
   const drawn = { backgroundColor: 'rgb(255, 255, 255)', borderTopWidth: '0px' }, plain = { borderTopWidth: '0px' };
   const body = h('body', { box: [0, 0, 390, 844] },
     h('section.bed', { style: drawn, box: [16, 60, 358, 400] }, h('p.amount', { style: { ...plain, fontSize: '24px' }, box: [32, 70, 200, 32] }, '9 of 14 beds'), h('p.note', { style: plain, box: [32, 120, 326, 24] }, 'Tomatoes need the warm side.')),
-    h('nav.tabs', { style: { ...drawn, position: 'fixed' }, box: [0, 788, 390, 56] }, h('a.tab', { style: plain, box: [0, 788, 100, 56] }, 'Beds')));
+    h('ul.beds', { style: plain, box: [16, 480, 358, 88] }, h('li.row', { style: plain, box: [16, 480, 358, 44] })), h('nav.tabs', { style: { ...drawn, position: 'fixed' }, box: [0, 788, 390, 56] }, h('a.tab', { style: plain, box: [0, 788, 100, 56] }, 'Beds')));
   const range = () => { let node; return { selectNodeContents: (n) => { node = n; }, getClientRects: () => node.rects }; };
   Object.assign(globalThis, { document: { querySelectorAll: (s) => (s === 'body *' ? body.querySelectorAll('*') : body.querySelectorAll(s)), createRange: range }, getComputedStyle: (el) => ({ ...REST, ...el.cs }), innerWidth: 390, innerHeight: 844 });
   try {
@@ -63,6 +63,7 @@ test('the part that runs in the page finds text, panels, rows and a bottom bar',
     assert.deepEqual(got.panels.map((p) => p.el), ['section.bed']);
     assert.deepEqual(got.bars, [[0, 788, 390, 56]]);
     assert.equal(got.texts.length, 3);
+    assert.ok(got.marks.some((m) => m.join() === '16,480,358,44'), 'the room between the columns of a row belongs to the row');
     assert.equal(facts(got).lead.times, 1.5);
   } finally { for (const k of ['document', 'getComputedStyle', 'innerWidth', 'innerHeight']) delete globalThis[k]; }
 });

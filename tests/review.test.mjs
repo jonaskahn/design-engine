@@ -218,6 +218,44 @@ test('core has its own review level and sends medium and heavy to the full editi
   assert.match(level, /needs the full edition/);
 });
 
+test('a correct but plain page: five weak points, none on its twin, and the scanner sees none of them', () => {
+  const plan = JSON.parse(readFileSync(join(dir, 'answers-plain.json'), 'utf8')), page = (f) => readFileSync(join(dir, `${f}.html`), 'utf8');
+  const [plain, twin, loud] = ['page-plain', 'page-plain-twin', 'page-loud'].map(page), on = (f) => plan.defects.filter((d) => d.page === f);
+  assert.deepEqual([on('page-plain').length, on('page-loud').length, on('page-plain-twin').length], [5, 3, 0]);
+  assert.deepEqual(on('page-plain').map((d) => d.answer).sort(), [1, 2, 3, 4, 5], 'one weak point for each answer of the look check');
+  for (const d of plan.defects) {
+    const there = d.place[0] === '#' ? `id="${d.place.slice(1)}"` : `class="${d.place.slice(1)}"`;
+    assert.ok(page(d.page).includes(there), `${d.id}: nothing at ${d.place}`);
+    assert.ok(twin.includes(there), `${d.id}: the twin has no ${d.place}`);
+    assert.ok(regions(`${d.page}.html`).has(d.unit), `${d.id}: no data-region ${d.unit}`);
+    assert.equal(d.severity, 'P1');
+    assert.ok(existsSync(join(prompts, `page-${d.reviewer}.md`)));
+  }
+  // the same beds in the same order, so the pages differ in design and not in content
+  const beds = (html) => [...html.matchAll(/href="#(bed-\d+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(beds(twin)).size, 14);
+  assert.deepEqual(beds(plain), beds(twin));
+  // kinds: one class on the plain page, three on the twin
+  const kinds = (html) => new Set([...html.matchAll(/class="kind ?([a-z]*)"/g)].map((m) => m[1]));
+  assert.deepEqual([...kinds(plain)], ['']);
+  assert.deepEqual([...kinds(twin)].sort(), ['fruiting', 'resting', 'seedlings']);
+  assert.match(twin, /<strong id="left">/);
+  assert.doesNotMatch(plain, /<strong id="left">/);
+  for (const f of ['page-plain', 'page-plain-twin']) {
+    const r = spawnSync(process.execPath, [join(core, 'scripts/slop-scan.mjs'), '--design', join(root, 'evals/scanner/habits/DESIGN.md'), join(dir, `${f}.html`)], { encoding: 'utf8' });
+    assert.match(r.stdout, /Floor 0 · Hard 0 · Soft 0 · Calibrating 0/, `${f}\n${r.stdout}`);
+  }
+});
+
+test('the scorer counts the plain page by the look check, and a finding on the twin as a false one', () => {
+  const plan = JSON.parse(readFileSync(join(dir, 'answers-plain.json'), 'utf8'));
+  const finding = (unit, rule) => ({ unit, rule, severity: 'P1', fix: '' }), full = { findings: [finding('tank', 'Deciding value'), finding('beds', 'Color jobs'), finding('open-bed', 'Empty space')] };
+  const got = scoreRun(plan, { 'page-plain': [full], 'page-plain-twin': [{ findings: [finding('beds', 'Color jobs')] }], 'page-loud': [{ findings: [finding('menu', 'Color jobs')] }] });
+  assert.deepEqual([...got.found].sort(), ['page-loud:L3', 'page-plain:N1', 'page-plain:N3', 'page-plain:N4']);
+  assert.equal(got.recall, 4 / 8, 'each defect counts on its own page alone');
+  assert.ok(got.cleanFalse > 0);
+});
+
 test('email is an extra: routed by the index, with no rule for it left in core', () => {
   const index = readFileSync(join(root, 'extras/index.md'), 'utf8');
   const target = index.split('\n').find((l) => l.startsWith('- **email**'));
