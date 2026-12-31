@@ -27,6 +27,9 @@ export function readCatalog(md) {
   return rows;
 }
 
+// Windows line endings and a byte-order mark read like any other file
+const readText = (p) => readFileSync(p, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+
 // ---------- DESIGN.md: front matter (nested maps of scalars) and the Components index ----------
 export function readDesign(md) {
   const fm = md.match(/^---\n([\s\S]*?)\n---/);
@@ -176,7 +179,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
   if (args.includes('--print-tokens')) {
     const p = opt('--design') || ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md'].find((f) => existsSync(f));
     if (!p || !existsSync(p)) { console.error('usage: sheet-check.mjs --print-tokens --design DESIGN.md'); process.exit(2); }
-    console.log(tokenBlock(readDesign(readFileSync(p, 'utf8'))));
+    console.log(tokenBlock(readDesign(readText(p))));
     process.exit(0);
   }
   const sheetPath = args.find((a, i) => !a.startsWith('--') && !['--design', '--surface', '--catalog'].includes(args[i - 1]));
@@ -184,19 +187,19 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
   const catalogPath = opt('--catalog') || join(here, '..', 'elements', 'component-sheet.md');
   const surface = (opt('--surface') || '').toLowerCase();
   const designPath = opt('--design') || ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md'].find((p) => existsSync(p));
-  const catalog = readCatalog(readFileSync(catalogPath, 'utf8'));
+  const catalog = readCatalog(readText(catalogPath));
   let design = null;
   if (designPath && existsSync(designPath)) {
-    design = readDesign(readFileSync(designPath, 'utf8'));
+    design = readDesign(readText(designPath));
     for (const row of design.index) {
       if (!row.file) continue;
       const p = resolve(dirname(designPath), row.file);
       if (!existsSync(p)) continue;
-      const pm = readFileSync(p, 'utf8').match(/^platforms:\s*\[([^\]]*)\]/m);
+      const pm = readText(p).match(/^platforms:\s*\[([^\]]*)\]/m);
       if (pm) row.platforms = pm[1].split(',').map((s) => s.trim());
     }
   }
-  const result = check({ catalog, design, sheet: readSheet(readFileSync(sheetPath, 'utf8')), surface });
+  const result = check({ catalog, design, sheet: readSheet(readText(sheetPath)), surface });
   if (json) console.log(JSON.stringify({ sheet: sheetPath, design: designPath || null, surface: surface || null, ...result }, null, 2));
   else {
     console.log(`Sheet: ${result.sections} components · ${result.leftOut} left out · Hard ${result.counts.hard} · Soft ${result.counts.soft}${design ? '' : ' · no DESIGN.md: tokens and index not checked'}`);

@@ -1,0 +1,5 @@
+<resources>
+    <string name="empty_title">No parcels yet</string>
+    <string name="empty_body">Scan a label to add your first parcel.</string>
+    <string name="retry">Try again</string>
+</resources>

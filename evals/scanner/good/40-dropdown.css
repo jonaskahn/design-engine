@@ -1,0 +1,6 @@
+.menu { position: absolute; opacity: 0; visibility: hidden; background: #fff; border: 1px solid #d8ddda; padding: 8px; }
+.menu[data-open] { opacity: 1; visibility: visible; }
+.fade-overlay { opacity: 0; pointer-events: none; transition: opacity .15s; }
+.fade-overlay.is-open { opacity: 1; }
+.badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #1f5c4a; }
+.panel { background: #fff; border: 1px solid #ddd; padding: 16px 16px 40px; }

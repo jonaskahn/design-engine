@@ -1,0 +1,4 @@
+.list { padding-inline-start: 1.25rem; }
+.badge { inset-inline-end: 8px; inset-block-start: 8px; position: absolute; }
+.price { text-align: end; }
+.chevron:dir(rtl) { transform: scaleX(-1); }

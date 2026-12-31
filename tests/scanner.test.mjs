@@ -1,0 +1,156 @@
+// One test per repaired scanner bug: the false alarm is gone, and the real defect beside it is still found.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const scanner = join(root, 'skills/design-engine/scripts/slop-scan.mjs');
+const run = (cwd, ...args) => spawnSync(process.execPath, [scanner, ...args, '--json'], { cwd, encoding: 'utf8', maxBuffer: 1 << 28 });
+function project(t, files) {
+  const dir = mkdtempSync(join(tmpdir(), 'design-engine-scan-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const [name, text] of Object.entries(files)) { mkdirSync(dirname(join(dir, name)), { recursive: true }); writeFileSync(join(dir, name), text); }
+  return dir;
+}
+// the Floor and Hard findings that count, as "id file:line"
+function serious(t, files, ...args) {
+  const r = run(project(t, files), '.', ...args);
+  assert.ok(r.status === 0 || r.status === 1, r.stderr);
+  return JSON.parse(r.stdout).findings.filter((f) => !f.waived && /floor|hard/.test(f.tier)).map((f) => `${f.id} ${f.file}:${f.line}`).sort();
+}
+
+test('a folder of good code gives no Floor and no Hard finding', () => {
+  const r = run(join(root, 'evals/scanner'), 'good');
+  const out = JSON.parse(r.stdout);
+  assert.deepEqual(out.findings.filter((f) => /floor|hard/.test(f.tier)).map((f) => `${f.id} ${f.file}:${f.line}`), []);
+  assert.equal(r.status, 0);
+  assert.ok(out.files >= 45, `${out.files} files`);
+});
+
+test('comments are not judged, in any language, and line numbers hold', (t) => {
+  assert.deepEqual(serious(t, {
+    'a.css': '/* .old {\n  border-left: 4px solid red } */\n.new { border-left: 4px solid red; }\n',
+    'b.tsx': '// 🚀 border-l-4\nexport const A = () => <p>Don\'t {/* 🚀 */} isn\'t</p>\nconst u = "https://x.test/🚀"\n',
+    'c.html': '<!-- 🚀\nTrusted by 10,000 teams -->\n<p>🚀</p>\n<style>/* 🎉 */ .a { color: red }</style>\n<script>\n// 🎉\n</script>\n',
+    'd.kt': '/* 🚀 */ // "Something went wrong"\nText("Something went wrong")\n',
+    'e.swift': '/// 🎉\nText("🎉")\n',
+    'f.scss': '// border-left: 4px solid red;\n.a { background: url(//cdn.test/a.png); }\n.b { border-left: 4px solid red; }\n',
+  }), ['emoji-icon b.tsx:3', 'emoji-icon c.html:3', 'emoji-icon e.swift:2', 'generic-error d.kt:2', 'one-sided-accent a.css:3', 'one-sided-accent f.scss:3']);
+});
+
+test('a comment opener inside a string, a pattern or a glob hides nothing after it', (t) => {
+  assert.deepEqual(serious(t, {
+    'a.tsx': 'const re = /["\'`]\\/*/\nexport const A = () => <p>🚀</p>\nconst end = "*/"\n',
+    'b.ts': 'export const globs = [`src/**/*.ts`, "a/*"]\nexport const title = "🚀 Launch"\nexport const z = "*/"\n',
+    'c.tsx': 'export const F = () => <><input type="file" accept="image/*" aria-label="Photo" /><p>🚀</p><p>*/</p></>\n',
+  }), ['emoji-icon a.tsx:2', 'emoji-icon b.ts:2', 'emoji-icon c.tsx:1']);
+});
+
+test('a waiver in a comment still counts after comments are left out', (t) => {
+  assert.deepEqual(serious(t, {
+    'a.css': '/* slop-ok: one-sided-accent — brand rule from the client */\n.a { border-left: 4px solid red; }\n.b { border-left: 4px solid red; }\n',
+  }), ['one-sided-accent a.css:3']);
+});
+
+test('tooltip arrows, spinners and full borders are shapes; stripes and underline tabs are still found', (t) => {
+  assert.deepEqual(serious(t, {
+    'arrow.css': '.arrow { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid #111; }\n.arrow-2 { border-inline: 6px solid transparent; border-top: 6px solid #111; }\n.spin { border: 2px solid #ddd; border-top-color: #111; border-radius: 50%; animation: spin 1s infinite; }\n',
+    'arrow.tsx': 'export const A = () => <i className="h-0 w-0 border-x-8 border-x-transparent border-t-8 border-t-ink" />\nexport const B = () => <i className="animate-spin rounded-full border-b-2" />\n',
+    'stripe.css': '.note { border-left: 4px solid color-mix(in srgb, red 80%, transparent); }\n.hair { border-bottom: color-mix(in oklab, red 30%, transparent); }\n',
+    'tabs.css': '.tab { border-bottom: 2px solid transparent; }\n.tab.active { border-bottom-color: blue; }\n',
+    'note.tsx': 'export const N = () => <div className="border-l-4 border-l-amber-500">Note</div>\n',
+  }), ['one-sided-accent note.tsx:1', 'one-sided-accent stripe.css:1', 'one-sided-divider stripe.css:2', 'one-sided-divider tabs.css:2']);
+});
+
+test('log lines and thrown messages are not copy; the same words on the screen are', (t) => {
+  assert.deepEqual(serious(t, {
+    'job.py': 'def run():\n    log.info("✅ done")\n    raise RuntimeError("Something went wrong")\n',
+    'a.ts': 'console.error(`🔥 ${fn("x)")}`, "Something went wrong")\nthrow new Error("An error occurred")\n',
+    'b.tsx': 'toast.error("Something went wrong")\nexport const A = () => <button onClick={() => console.log("🚀")}>Save 🚀</button>\n',
+    'app.py': 'from gi.repository import Gtk\nlabel = Gtk.Label(label="🚀 Launch")\n',
+  }), ['emoji-icon app.py:2', 'emoji-icon b.tsx:2', 'generic-error b.tsx:1']);
+});
+
+test('an arrow function in an attribute does not hide an unnamed icon button', (t) => {
+  assert.deepEqual(serious(t, {
+    'bad.tsx': 'export const A = () => <button onClick={() => close()}><X /></button>\nexport const B = () => (\n  <button\n    className="[&>svg]:size-4"\n    onClick={() => { if (a > b) { close() } }}\n  >\n    <Trash size={14} />\n  </button>\n)\n',
+    'bad.vue': '<template><button @click="() => close()"><XIcon /></button></template>\n',
+    'good.tsx': 'export const A = () => <button onClick={() => close()} aria-label="Close"><X /></button>\nexport const B = () => <button onClick={() => save()}><FormattedMessage id="save" /></button>\nexport const C = () => <button onClick={() => save()}><Check /> Save</button>\nconst [s] = useState<string>(null)\n',
+  }), ['icon-no-name bad.tsx:1', 'icon-no-name bad.tsx:3', 'icon-no-name bad.vue:1']);
+});
+
+test('the same tag reader serves labels, click handlers and small targets', (t) => {
+  assert.deepEqual(serious(t, {
+    'good.tsx': 'export const A = () => <input onChange={(e) => set(e)} placeholder="Order" aria-label="Order" />\nexport const B = () => (\n  <label>\n    <span>\n      City\n    </span>\n    <input placeholder="Hanoi" />\n  </label>\n)\nexport const C = (props) => <textarea placeholder="Note" {...props} />\nexport const D = () => <td onClick={(e) => e.stopPropagation()}>x</td>\n',
+    'bad.tsx': 'export const A = () => <input onChange={(e) => set(e)} placeholder="Order" />\nexport const B = () => <input placeholder="Email" {...register("email")} />\nexport const C = () => <div onMouseEnter={() => a()} onClick={() => open()}>Open</div>\nexport const D = () => <button onClick={() => go()} className="size-4">z</button>\nexport const E = () => <div onClick={(e) => { e.stopPropagation(); open() }}>Open</div>\n',
+  }), ['div-button bad.tsx:3', 'div-button bad.tsx:5', 'placeholder-label bad.tsx:1', 'placeholder-label bad.tsx:2', 'small-target bad.tsx:4']);
+});
+
+test('a session expiry and a step count are not urgency; a sale timer and a stock count are', (t) => {
+  assert.deepEqual(serious(t, {
+    'session.ts': 'export const session = { expiresAt: Date.now() + 900000 }\n',
+    'steps.tsx': 'export const A = () => <p>Only 3 remaining steps are shown.</p>\n',
+    'sale.tsx': 'const endsAt = Date.now() + 900000\nexport const A = () => <Countdown to={endsAt} />\nexport const B = () => <p>Only 3 left!</p>\n',
+  }), ['fake-urgency sale.tsx:1', 'fake-urgency sale.tsx:3']);
+});
+
+test('a closed menu or scrim is not hidden content; a reveal class is', (t) => {
+  assert.deepEqual(serious(t, {
+    'a.css': '.fade-overlay { opacity: 0; pointer-events: none; }\n.menu-fade { opacity: 0; }\n.reveal { opacity: 0; }\n',
+  }), ['hidden-at-rest a.css:3']);
+});
+
+test('tests and minified bundles are left out of a folder, and read when named', (t) => {
+  const dir = project(t, {
+    'src/a.test.tsx': 'expect(screen.queryByText("🎉"))\n', 'src/__tests__/b.tsx': 'x("🎉")\n', 'src/latest.tsx': 'export const A = () => <p>🎉</p>\n',
+    'lib/v.js': '!function(e){e.a="border-left:4px solid red"}(window);\n',
+  });
+  const ids = (...a) => JSON.parse(run(dir, ...a).stdout).findings.map((f) => `${f.id} ${f.file}`);
+  assert.deepEqual(ids('.'), ['emoji-icon src/latest.tsx']);
+  assert.deepEqual(ids('src/a.test.tsx'), ['emoji-icon src/a.test.tsx']);
+  const only = run(dir, 'lib');
+  assert.equal(only.status, 2);
+  assert.match(only.stderr, /^Nothing was scanned/);
+});
+
+test('Windows line endings and a byte-order mark change nothing', (t) => {
+  const design = '---\nsettings:\n  density: compact\n  range: bold\n  icons: none\n  icon-set: phosphor\nspacing:\n  sm: 8px\ntypography:\n  body:\n    fontFamily: Manrope\n---\n\n## Anti-slop ledger\n\n**Deliberate exceptions**\n\n- `one-sided-accent`: border-left — the client asked · user · 2026-12-01\n';
+  const files = {
+    'DESIGN.md': design, 'screen.md': '---\nrange: safe\n---\n',
+    'a.css': '.a {\n  border-left: 4px solid red;\n  font-family: Manrope;\n}\n/* 🚀\n 🚀 */\n.b {\n  border-right: 4px solid red;\n}\n',
+    'b.tsx': 'export const A = () => (\n  <button\n    onClick={() => x()}\n  >\n    <X />\n  </button>\n)\n',
+  };
+  const read = (fs) => { const r = run(project(t, fs), 'a.css', 'b.tsx', '--screen', 'screen.md'); return JSON.parse(r.stdout); };
+  const unix = read(files), windows = read(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, '\uFEFF' + v.replaceAll('\n', '\r\n')])));
+  assert.deepEqual(windows, unix);
+  assert.equal(unix.range, 'safe');
+  assert.equal(unix.level, 'compact');
+  assert.deepEqual(unix.findings.filter((f) => !f.waived && f.tier !== 'cal').map((f) => `${f.id} ${f.file}:${f.line}`), ['one-sided-accent a.css:8', 'icon-no-name b.tsx:2']);
+});
+
+test('the <style> of one page does not beat a button on another page', (t) => {
+  const reset = '<style>.app button { padding: 0 }</style>', btn = '<style>.btn { padding: 12px 20px; background: #135 }</style>', use = '<div class="app"><button class="btn">Save</button></div>';
+  assert.deepEqual(serious(t, { 'a.html': reset, 'b.html': btn + use }), []);
+  assert.deepEqual(serious(t, { 'a.html': reset + btn + use }), ['cascade-floor a.html:1']);
+  assert.deepEqual(serious(t, { 'reset.css': '.app button { padding: 0 }', 'b.html': btn + use }), ['cascade-floor reset.css:1']);
+});
+
+// Before 4.1.1 the work grew with rules × tags × rules: this project did not finish in 110 seconds.
+test('a large folder is scanned in seconds', (t) => {
+  const files = {};
+  for (let i = 0; i < 300; i++) {
+    files[`c${i}.css`] = Array.from({ length: 30 }, (_, k) => `.c${i}-${k} { padding: 12px 20px; background: #135; color: #fff; }`).join('\n') + `\n.w${i} button { color: red; }\n`;
+    files[`p${i}.tsx`] = `export const P${i} = () => <main className="w${i}">\n${Array.from({ length: 30 }, (_, k) => `<button className="c${i}-${k}" onClick={() => go(${k})}>Go</button>`).join('\n')}\n</main>\n`;
+  }
+  const started = Date.now();
+  const r = run(project(t, files), '.');
+  const took = Date.now() - started;
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.files, 600);
+  assert.equal(out.findings.filter((f) => f.id === 'cascade-override').length, 9000);
+  assert.ok(took < 20000, `${took} ms`);
+});

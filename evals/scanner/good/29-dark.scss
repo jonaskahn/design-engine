@@ -1,0 +1,10 @@
+$line: rgba(255, 255, 255, 0.12);
+.panel {
+  background: #151a18;
+  border: 1px solid $line;
+  padding: 20px;
+  &:hover { background: #1a201d; }
+  &__title { font-size: 1.25rem; }
+  .btn { padding: 8px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }

@@ -171,6 +171,16 @@ test('generated sheet tokens round-trip light/dark and typography', () => {
   assert.ok(check({ catalog: [], design, sheet: drift }).findings.some((f) => f.id === 'sheet-token-drift'));
 });
 
+test('sheet tokens read a DESIGN.md with Windows line endings', (t) => {
+  const design = "---\ncolors:\n  surface: '#fff'\nspacing:\n  small: 8px\n---\n", dir = temporary(t);
+  const tokens = ['unix', 'windows'].map((name) => {
+    writeFileSync(join(dir, name), name === 'unix' ? design : '\uFEFF' + design.replaceAll('\n', '\r\n'));
+    return node(join(root, 'extras/scripts/sheet-check.mjs'), ['--print-tokens', '--design', join(dir, name)]).stdout;
+  });
+  assert.match(tokens[0], /--spacing-small|--space-small|8px/);
+  assert.equal(tokens[1], tokens[0]);
+});
+
 test('scanner rejects invalid option values with exit 2', () => {
   for (const flag of ['--density', '--range', '--platform']) {
     const result = node(join(scripts, 'slop-scan.mjs'), [flag, 'invalid']);

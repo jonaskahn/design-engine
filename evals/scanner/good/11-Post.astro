@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+const { post } = Astro.props;
+---
+<Layout title={post.title}>
+  <article class="prose">
+    <h1>{post.title}</h1>
+    <p>Published <time datetime={post.date}>{post.date}</time></p>
+    <slot />
+  </article>
+</Layout>
+<style>
+  .prose { max-width: 66ch; font-size: 1.0625rem; line-height: 1.65; }
+  .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+</style>

@@ -1,0 +1,7 @@
+@media print {
+  body { color: #000; background: #fff; font-size: 10pt; }
+  .invoice { width: 180mm; }
+  .invoice th { border-bottom: 1px solid #000; }
+  a[href]::after { content: " (" attr(href) ")"; }
+  .no-print { display: none; }
+}

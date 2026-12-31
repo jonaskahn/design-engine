@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand-600: oklch(0.52 0.11 162);
+  --color-ink: oklch(0.22 0.01 160);
+  --font-sans: "Söhne", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 10px;
+}
+
+:root { --background: oklch(0.99 0.004 160); --foreground: oklch(0.22 0.01 160); --border: oklch(0.9 0.01 160); }
+.dark { --background: oklch(0.2 0.01 160); --foreground: oklch(0.96 0.005 160); }
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); }
+}

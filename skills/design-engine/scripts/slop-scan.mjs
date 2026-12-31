@@ -10,6 +10,9 @@
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android|macos|windows|gnome|kde]
 //
+// Read as code: comments, log calls and thrown messages are never judged. In a folder, test files (*.test.*, __tests__/)
+// and minified bundles are left out; name a test file to scan it.
+//
 // Tiers: floor (rules/base.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
@@ -67,6 +70,200 @@ function headerOf(source) {
   const lines = source.split('\n').slice(1);
   return lines.slice(0, lines.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 }
+
+// ---------- reading the source ----------
+// The rules read code, not notes about code. Before any rule runs, comments, log calls and thrown messages become
+// spaces of the same length, so lines and columns stay true. Waivers (`slop-ok`) are read from the raw lines.
+
+const JS_EXT = new Set(['.js', '.mjs', '.jsx', '.ts', '.tsx']);
+const PAGE_EXT = new Set(['.html', '.htm', '.vue', '.svelte', '.astro', '.mdx', '.xaml', '.axaml', '.ui', '.xml']);
+const CSS_EXT = new Set(['.css', '.scss', '.sass', '.less']);
+// file text with one kind of line ending and no byte-order mark
+const readText = (path) => readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+
+// s[i] opens a quote: the index after its closing quote, or -1 when the line ends first (an apostrophe, not a string)
+function endOfString(s, i) {
+  const q = s[i];
+  for (let j = i + 1; j < s.length && s[j] !== '\n'; j++) { if (s[j] === '\\') j++; else if (s[j] === q) return j + 1; }
+  return -1;
+}
+// "don't": an apostrophe after a letter or digit opens no string
+const isApostrophe = (s, i) => s[i] === "'" && i > 0 && /[\p{L}\p{N}]/u.test(s[i - 1]);
+
+// adds the comment ranges of s[i..end) to `out`; with `inBraces`, stops after the unmatched `}` (a template's `${ }`)
+function commentsIn(s, i, end, lang, out, inBraces = false) {
+  const slash = lang !== 'css' && lang !== 'py';
+  let last = '', depth = 0; // last = the last character that is not a space
+  while (i < end) {
+    const c = s[i], next = s[i + 1];
+    if (/\s/.test(c)) { i++; continue; }
+    if (lang === 'py' ? c === '#' : slash && c === '/' && next === '/' && !/[:(]/.test(s[i - 1] || '')) {
+      let e = s.indexOf('\n', i); if (e < 0 || e > end) e = end;
+      out.push([i, e]); i = e; continue;
+    }
+    if (lang !== 'py' && c === '/' && next === '*' && !(lang === 'js' && /\w/.test(s[i - 1] || ''))) {
+      const e = s.indexOf('*/', i + 2) + 2;
+      if (e > 1 && e <= end) {
+        const jsx = lang === 'js' && s[i - 1] === '{' && s[e] === '}'; // {/* a JSX comment */} goes with its braces
+        out.push(jsx ? [i - 1, e + 1] : [i, e]);
+        if (jsx) { if (depth) depth--; i = e + 1; } else i = e;
+        continue;
+      }
+    }
+    if ((c === '"' || c === "'") && lang !== 'css' && s.startsWith(c.repeat(3), i)) {
+      const e = s.indexOf(c.repeat(3), i + 3);
+      if (e >= 0) {
+        if (lang === 'py' && (last === '' || last === ':')) out.push([i, e + 3]); // a docstring
+        last = c; i = e + 3; continue;
+      }
+    }
+    if ((c === '"' || c === "'") && !(lang === 'js' && isApostrophe(s, i))) {
+      const e = endOfString(s, i);
+      if (e > 0) { last = c; i = e; continue; }
+    }
+    if (c === '`' && lang === 'js') { i = templateEnd(s, i, end, out); last = c; continue; }
+    if (c === '`' && lang === 'go') { const e = s.indexOf('`', i + 1); if (e >= 0) { last = c; i = e + 1; continue; } }
+    if (c === '/' && lang === 'js' && (/^$|[(,=:[!&|?{;]/.test(last) || (last === '>' && /=>\s*$/.test(s.slice(Math.max(0, i - 12), i))))) {
+      const m = s.slice(i, i + 500).match(/^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\/[a-z]*/);
+      if (m) { last = '/'; i += m[0].length; continue; }
+    }
+    if (inBraces && c === '{') depth++;
+    if (inBraces && c === '}' && depth-- === 0) return i + 1;
+    last = c; i++;
+  }
+  return i;
+}
+// s[i] is a backtick: the index after the closing one. CSS comments in a styled template count, a glob like src/**/*.ts does not
+function templateEnd(s, i, end, out) {
+  for (i++; i < end; i++) {
+    if (s[i] === '\\') i++;
+    else if (s[i] === '`') return i + 1;
+    else if (s[i] === '$' && s[i + 1] === '{') i = commentsIn(s, i + 2, end, 'js', out, true) - 1;
+    else if (s[i] === '/' && s[i + 1] === '*' && /[\s;{}`]/.test(s[i - 1])) {
+      const e = s.indexOf('*/', i + 2), close = s.indexOf('`', i + 1);
+      if (e > 0 && (close < 0 || e < close)) { out.push([i, e + 2]); i = e + 1; }
+    }
+  }
+  return i;
+}
+function commentRanges(text, ext) {
+  const out = [];
+  if (ext === '.json') return out;
+  if (CSS_EXT.has(ext)) commentsIn(text, 0, text.length, ext === '.css' ? 'css' : 'scss', out);
+  else if (JS_EXT.has(ext)) commentsIn(text, 0, text.length, 'js', out);
+  else if (!PAGE_EXT.has(ext)) commentsIn(text, 0, text.length, ext === '.py' ? 'py' : ext === '.go' ? 'go' : 'c', out);
+  else {
+    const front = ext === '.astro' && text.match(/^---\n[\s\S]*?\n---/);
+    if (front) commentsIn(text, 0, front[0].length, 'js', out);
+    const parts = /<!--[\s\S]*?-->|\{\s*\/\*[\s\S]*?\*\/\s*\}|<(script|style)\b[^>]*>/gi;
+    parts.lastIndex = front ? front[0].length : 0;
+    for (let m = parts.exec(text); m; m = parts.exec(text)) {
+      if (!m[1]) { if (m[0][0] === '<' || /\.(?:svelte|astro|mdx)/.test(ext)) out.push([m.index, parts.lastIndex]); continue; }
+      const close = text.slice(parts.lastIndex).search(new RegExp(`</${m[1]}`, 'i'));
+      const to = close < 0 ? text.length : parts.lastIndex + close;
+      const lang = /script/i.test(m[1]) ? 'js' : /lang=["']?(?:scss|sass|less)/i.test(m[0]) ? 'scss' : 'css';
+      commentsIn(text, parts.lastIndex, to, lang, out);
+      parts.lastIndex = to;
+    }
+  }
+  return out;
+}
+
+// s[i] opens a bracket: the index of the one that closes it, strings skipped, or -1
+function closing(s, i) {
+  const open = s[i], close = { '(': ')', '{': '}', '[': ']' }[open];
+  let depth = 0;
+  for (let j = i; j < s.length && j - i < 20000; j++) {
+    const c = s[j];
+    if (c === open) depth++;
+    else if (c === close) { if (--depth === 0) return j; }
+    else if (c === '"' || (c === "'" && !isApostrophe(s, j))) { const e = endOfString(s, j); if (e > 0) j = e - 1; }
+    else if (c === '`') { const e = templateEnd(s, j, s.length, []); if (e < s.length) j = e - 1; }
+  }
+  return -1;
+}
+// a log line or a thrown message is written for developers: it is not copy on a screen
+const DEV_MESSAGE = new RegExp([
+  String.raw`\b(?:console|log|logger|logging|Log|Logger|Timber|slog|tracing|winston|pino)(?:\.|::)(?:log|info|debug|warn|warning|error|trace|verbose|fatal|critical|exception|notice|success|assert|group|groupCollapsed|table|[deivw]|wtf)!?\s*\(`,
+  String.raw`\b(?:NSLog|os_log|debugPrint|println!?|eprintln!|fmt\.\w*[Pp]rint\w*|Console\.Write(?:Line)?|Debug\.\w+|g_(?:print|warning|message|debug|critical))\s*\(`,
+  String.raw`\b(?:throw|raise)\s+(?:new\s+)?[\w.]+\s*\(`,
+  String.raw`\b(?:fatalError|preconditionFailure|panic!?)\s*\(`,
+].join('|'), 'g');
+const PRINT = /(?<![\w.])print\s*\(/g; // the console in these languages; window.print() elsewhere
+function devMessageRanges(text, ext) {
+  const out = [];
+  if (CSS_EXT.has(ext) || ['.json', '.xml', '.xaml', '.axaml', '.ui', '.strings'].includes(ext)) return out;
+  for (const re of ['.swift', '.dart', '.py', '.kt', '.kts'].includes(ext) ? [DEV_MESSAGE, PRINT] : [DEV_MESSAGE]) {
+    for (const m of text.matchAll(re)) {
+      const from = m.index + m[0].length, to = closing(text, from - 1);
+      if (to > from) out.push([from, to]);
+    }
+  }
+  return out;
+}
+function blank(text, ranges) {
+  let out = '', at = 0;
+  for (const [a, b] of ranges.sort((x, y) => x[0] - y[0])) {
+    if (b <= at) continue;
+    const from = Math.max(a, at);
+    out += text.slice(at, from) + text.slice(from, b).replace(/[^\n]/g, ' ');
+    at = b;
+  }
+  return out + text.slice(at);
+}
+function codeOf(text, ext) {
+  const code = blank(text, commentRanges(text, ext));
+  return blank(code, devMessageRanges(code, ext));
+}
+
+// The one tag reader: every tag as { index, end, tag, close, self, attrs }. A `>` inside quotes or braces
+// (`onClick={() => close()}`, `[&>svg]:size-4`) does not end a tag; a tag inside an attribute is its own entry.
+const TS_TYPE = /^(?:string|number|boolean|unknown|any|void|never|null|undefined|object|bigint|symbol|keyof|typeof|[A-Z][\w.]*)$/;
+let tagCache = { text: null, tags: [] };
+function tagsIn(text) {
+  if (tagCache.text === text) return tagCache.tags;
+  const tags = [];
+  for (const m of text.matchAll(/<(\/?)([A-Za-z][\w.:-]*)/g)) {
+    // useState<string>() is a type argument, not a tag
+    if (!m[1] && /[\w$]/.test(text[m.index - 1] || '') && TS_TYPE.test(m[2])) continue;
+    const from = m.index + m[0].length, end = tagEnd(text, from);
+    if (end < 0) continue;
+    const self = text[end - 1] === '/';
+    tags.push({ index: m.index, end, tag: m[2], close: !!m[1], self, attrs: text.slice(from, self ? end - 1 : end) });
+  }
+  tagCache = { text, tags };
+  return tags;
+}
+function tagEnd(s, i) {
+  let last = '';
+  for (; i < s.length; i++) {
+    const c = s[i];
+    if (c === '>') return i;
+    if (c === '<') return -1;
+    if (c === '{') { i = closing(s, i); if (i < 0) return -1; }
+    else if ((c === '"' || c === "'") && last === '=') { i = s.indexOf(c, i + 1); if (i < 0) return -1; }
+    if (!/\s/.test(c)) last = c;
+  }
+  return -1;
+}
+// The rules find attributes with `[^>]*`, so a `>` that does not end a tag is swapped for a stand-in, one character
+// for one; shown() puts it back before anything is printed.
+const STAND_IN = '\uE000';
+const shown = (v) => (typeof v === 'string' ? v.replaceAll(STAND_IN, '>') : v);
+function markTags(text) {
+  const tags = tagsIn(text), ends = new Set(tags.map((t) => t.end)), hide = new Set();
+  for (const t of tags) for (let k = text.indexOf('>', t.index); k >= 0 && k < t.end; k = text.indexOf('>', k + 1)) if (!ends.has(k) && !/[</]/.test(text[k - 1])) hide.add(k);
+  if (!hide.size) return text;
+  const chars = text.split(''); // UTF-16 units, so the indexes hold
+  for (const k of hide) chars[k] = STAND_IN;
+  const marked = chars.join('');
+  tagCache = { text: marked, tags: tags.map((t) => ({ ...t, attrs: marked.slice(t.index + 1 + t.close + t.tag.length, t.self ? t.end - 1 : t.end) })) };
+  return marked;
+}
+
+// tests describe a screen, they are not one; a minified bundle is somebody else's build output
+const TEST_FILE = /(?:^|[\\/])(?:__tests__|__mocks__)[\\/]|\.(?:test|spec|cy)\.[cm]?[jt]sx?$|_test\.(?:dart|go|py)$|(?:^|[\\/])test_[^\\/]*\.py$|[a-z]Tests?\.(?:kt|swift|cs)$/;
+const isBundle = (text, ext) => /^\.m?js$/.test(ext) && (/^\s*(?:\/\*[\s\S]*?\*\/\s*)?!function\s*\(/.test(text) || (text.length > 2000 && text.length / text.split('\n').length > 500));
 
 const NEUTRAL_VALUE = /^\s*['"]?\s*(none|0|0px|0rem|hidden|transparent|initial|unset|inherit)\s*['"]?\s*(!important)?\s*$/i;
 
@@ -245,60 +442,100 @@ const FONTS = [
 
 // width in px of a border value or utility suffix; null when unknown (treated as 1px)
 function borderWidth(v) {
-  const m = String(v).match(/(\d*\.?\d+)\s*(px|rem|em)?/);
+  // the numbers inside color-mix(…) or oklch(…) are not a width
+  const m = (/^\[/.test(v) ? v : withoutParens(String(v))).match(/(\d*\.?\d+)\s*(px|rem|em)?/);
   if (!m) return /\b(thick|medium)\b/.test(v) ? 3 : null;
   const n = parseFloat(m[1]);
   return m[2] === 'rem' || m[2] === 'em' ? n * 16 : n;
 }
 
-// returns [{ match, width }] for every single- or two-side border on the line
+// a border drawn in `transparent` shows nothing; a mix with transparent inside parentheses still does
+const withoutParens = (v) => v.replace(/\([^()]*(?:\([^()]*\)[^()]*)*\)/g, '');
+const seeThrough = (v) => /\btransparent\b/i.test(withoutParens(v));
+
+// returns [{ match, at, width }] (plus side and only for CSS) for every single- or two-side border on the line
 function oneSidedBorders(line, ext) {
   const hits = [];
   if (WEB.has(ext) || ext === '.ui' || ext === '.qml') {
     // CSS / SCSS / GTK CSS / inline style attributes
     for (const m of line.matchAll(/\bborder-(?:left|right|top|bottom|inline|block|inline-start|inline-end|block-start|block-end)(-(?:width|style|color))?\s*:\s*([^;}{"]+)/gi)) {
-      if (NEUTRAL_VALUE.test(m[2])) continue;
-      hits.push({ match: m[0].trim(), width: m[1] && m[1] !== '-width' ? null : borderWidth(m[2]) });
+      if (NEUTRAL_VALUE.test(m[2]) || seeThrough(m[2])) continue;
+      hits.push({ match: m[0].trim(), at: m.index, side: m[0].match(/border-(\w+)/i)[1].toLowerCase(), only: m[1] && m[1] !== '-width' ? m[1].slice(1) : null, width: m[1] && m[1] !== '-width' ? null : borderWidth(m[2]) });
     }
     // JS style objects
     for (const m of line.matchAll(/\bborder(?:Left|Right|Top|Bottom|InlineStart|InlineEnd|BlockStart|BlockEnd|Inline|Block)(Width|Style|Color)?\s*:\s*([^,}\n]+)/g)) {
-      if (NEUTRAL_VALUE.test(m[2])) continue;
-      hits.push({ match: m[0].trim(), width: m[1] && m[1] !== 'Width' ? null : borderWidth(m[2]) });
+      if (NEUTRAL_VALUE.test(m[2]) || seeThrough(m[2])) continue;
+      hits.push({ match: m[0].trim(), at: m.index, side: m[0].match(/border([A-Z][a-z]+)/)[1].toLowerCase(), only: m[1] && m[1] !== 'Width' ? m[1].toLowerCase() : null, width: m[1] && m[1] !== 'Width' ? null : borderWidth(m[2]) });
     }
     // Tailwind single-side and two-side border utilities, and divide-*
-    for (const m of line.matchAll(/(?<![\w-])((?:[\w-]+:)*(?:border|divide)-(?:l|r|t|b|s|e|x|y)(?:-(\[[^\]\s]+\]|[\w./%-]+))?)(?![\w-])/g)) {
+    for (const m of line.matchAll(/(?<![\w.-])((?:[\w-]+:)*(?:border|divide)-(?:l|r|t|b|s|e|x|y)(?:-(\[[^\]\s]+\]|[\w./%-]+))?)(?![\w-])/g)) {
       const cls = m[1], suffix = m[2] || '';
       if (/-(?:0|transparent|none|reverse)$/.test(cls) || /^\[?0(?:px)?\]?$/.test(suffix)) continue;
+      // border-l-amber-500 only colors a border another class draws
+      if (suffix && !/^\d+$|^\[(?:length:)?\d*\.?\d/.test(suffix)) continue;
       const w = /^\d+$/.test(suffix) ? Number(suffix) : /^\[/.test(suffix) ? borderWidth(suffix) : 1;
-      hits.push({ match: cls, width: w });
+      hits.push({ match: cls, at: m.index, width: w });
     }
     // single-side inset shadows used as stripes or underlines
     for (const m of line.matchAll(/(?:box-shadow|boxShadow)\s*:\s*[^;]*?\binset\s+(-?[\d.]+)(?:px|rem|em)?\s+(-?[\d.]+)(?:px|rem|em)?(?:\s+([\d.]+)(?:px|rem|em)?)?/gi)) {
       const x = parseFloat(m[1]), y = parseFloat(m[2]), blur = m[3] ? parseFloat(m[3]) : 0;
-      if (blur === 0 && (x === 0) !== (y === 0)) hits.push({ match: m[0].trim(), width: Math.abs(x || y) });
+      if (blur === 0 && (x === 0) !== (y === 0)) hits.push({ match: m[0].trim(), at: m.index, width: Math.abs(x || y) });
     }
     for (const m of line.matchAll(/shadow-\[inset_(-?[\d.]+)(?:px)?_(-?[\d.]+)(?:px)?_([\d.]+)/g)) {
       const x = parseFloat(m[1]), y = parseFloat(m[2]), blur = parseFloat(m[3]);
-      if (blur === 0 && (x === 0) !== (y === 0)) hits.push({ match: m[0], width: Math.abs(x || y) });
+      if (blur === 0 && (x === 0) !== (y === 0)) hits.push({ match: m[0], at: m.index, width: Math.abs(x || y) });
     }
   }
   if (ext === '.xaml' || ext === '.axaml') {
     for (const m of line.matchAll(/BorderThickness\s*=\s*"\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*"/g)) {
       const v = m.slice(1, 5).map(Number);
-      if (v.some((n) => n === 0) && v.some((n) => n > 0)) hits.push({ match: m[0], width: Math.max(...v) });
+      if (v.some((n) => n === 0) && v.some((n) => n > 0)) hits.push({ match: m[0], at: m.index, width: Math.max(...v) });
     }
   }
   return hits;
 }
 
 // Unless Borders is strict, a row separator in a table, list, or menu is structure (rules/anti-slop.md → Hard tells).
-const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
+const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|<(?:[A-Z]\w*\.)?(?:Table(?:Row|Cell|Head|Header|Body|Footer)?|DataRow|Tr|Td|Th|(?:List|Menu|Command)Item)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
 const STRUCT_LIST = /<(?:ul|ol|table|tbody|menu|dl)\b|\brole=["'{]*(?:list|table|grid|listbox|menu|tree)/i;
 const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|item)(?=$|[\s,:.[>+~_-])|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
-function structuralContext(line, at) {
+// the innermost tag whose attributes hold this column
+const tagAround = (at, col) => (MARKUP_EXT.has(at.ext) || JS_EXT.has(at.ext) ? tagsIn(at.text).findLast((t) => !t.close && t.index < at.offset + col && t.end > at.offset + col) : undefined);
+// the declarations or classes that style the same element: its tag, else the text between the nearest braces
+function styleAround(at, col) {
+  const tag = tagAround(at, col);
+  if (tag) return at.text.slice(tag.index, tag.end);
+  let a = at.offset + col, b = a;
+  while (a > 0 && !/[{}]/.test(at.text[a - 1])) a--;
+  while (b < at.text.length && !/[{}]/.test(at.text[b])) b++;
+  return at.text.slice(a, b);
+}
+const ZERO_BOX = [/(?:^|[\s;{,"'])width\s*:\s*["']?0(?:px)?\s*(?:["';,}]|$)/, /(?:^|[\s;{,"'])height\s*:\s*["']?0(?:px)?\s*(?:["';,}]|$)/];
+// Borders can draw a thing instead of a line: a tooltip arrow (an empty box, or sides that meet two transparent
+// ones) and a spinner (a turning circle). These are not stripes or dividers.
+function drawsShape(at, col) {
+  const css = styleAround(at, col);
+  if (ZERO_BOX.every((re) => re.test(css)) || (/\bw-0\b/.test(css) && /\bh-0\b/.test(css)) || /(?<![\w-])size-0\b/.test(css)) return true;
+  if (/border-radius\s*:\s*(?:50%|9{3,}px)|borderRadius\s*:\s*["']?(?:50%|9{3,})|\brounded-full\b/.test(css) && /\banimation(?:-name)?\s*:|\banimate-/.test(css)) return true;
+  let clear = 0;
+  for (const m of css.matchAll(/\bborder-?(left|right|top|bottom|inline|block)(?:-?(?:start|end))?\s*:\s*([^;}]*?)(?=[;}\n,]|$)/gi)) if (seeThrough(m[2]) && borderWidth(m[2])) clear += /^(?:inline|block)$/i.test(m[1]) && !/start|end/i.test(m[0]) ? 2 : 1;
+  for (const m of css.matchAll(/\bborder-([lrtbsexy])-transparent\b/g)) clear += /[xy]/.test(m[1]) ? 2 : 1;
+  return clear >= 2;
+}
+// `border-bottom-color` alone draws nothing: it counts when the same side is drawn clear at rest (an underline tab)
+function paintsClearSide(at, hit) {
+  const re = new RegExp(`border-?${hit.side}\\s*:\\s*([^;}\\n]+)`, 'gi');
+  for (const m of at.text.matchAll(re)) if (seeThrough(m[1]) && borderWidth(m[1]) && !drawsShape({ ...at, offset: 0 }, m.index)) return true;
+  return false;
+}
+const oneSided = (line, ext, at) => oneSidedBorders(line, ext).filter((h) => (!h.only || (h.only === 'color' && paintsClearSide(at, h))) && !drawsShape(at, h.at));
+
+function structuralContext(line, at, col = 0) {
   if (STRUCT_TAG.test(line)) return true;
   if (/\bdivide-[xy]\b/.test(line) && STRUCT_LIST.test(line)) return true;
   if (!at) return false;
+  const tag = tagAround(at, col);
+  if (tag) return STRUCT_TAG.test(at.text.slice(tag.index, tag.end));
   // CSS: look back for the selector that opens the block this declaration sits in
   for (let j = at.i; j >= Math.max(0, at.i - 12); j--) {
     const l = at.lines[j];
@@ -309,26 +546,36 @@ function structuralContext(line, at) {
   return false;
 }
 
+// a Python, Go or Rust file shows a screen only when it uses a UI toolkit
+const UI_TOOLKIT = /\b(?:gi\.repository|gtk\d*|adw|libadwaita|relm4|PyQt\d|PySide\d|tkinter|customtkinter|kivy|flet|streamlit|gradio|nicegui|textual|wx|gotk4|fyne|gioui|bubbletea|lipgloss|iced|egui|eframe|slint|dioxus|leptos|yew|ratatui)\b/;
+// "only 3 left" and "ends in" sell only where something is sold
+const SELLS = /\b(?:offers?|sale|deals?|discounts?|promo\w*|coupons?|checkout|cart|hurry|limited)\b|countdown/i;
+
 const LINE_RULES = [
   {
     id: 'one-sided-accent', tier: 'hard', scope: 'all',
     hint: 'A stripe on one side (>1px, or an inset single-side shadow). Use a full border, a tinted surface, a leading icon, or type weight.',
-    test: (line, ext) => oneSidedBorders(line, ext).filter((h) => h.width !== null && h.width > 1).map(({ match }) => ({ match })),
+    test: (line, ext, at) => oneSided(line, ext, at).filter((h) => h.width !== null && h.width > 1).map(({ match }) => ({ match })),
   },
   {
     id: 'one-sided-divider', tier: 'hard', scope: 'all',
     hint: 'A one-sided rule. Separate with spacing, tonal rows, a full-border container, or the platform list component. Custom row separators are allowed only with structural borders.',
     test: (line, ext, at) => {
-      const hits = oneSidedBorders(line, ext).filter((h) => h.width === null || h.width <= 1);
+      const hits = oneSided(line, ext, at).filter((h) => h.width === null || h.width <= 1);
       if (!hits.length) return [];
-      const structural = at.borders !== 'strict' && structuralContext(line, at);
-      return hits.filter((h) => !structural || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match)).map(({ match }) => ({ match }));
+      const structural = (h) => at.borders !== 'strict' && structuralContext(line, at, h.at);
+      return hits.filter((h) => !structural(h) || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match)).map(({ match }) => ({ match }));
     },
   },
   {
     id: 'emoji-icon', tier: 'hard', scope: 'all',
     hint: 'Use the platform icon set (SF Symbols, Material Symbols, Fluent, Adwaita, Breeze) or the project set. Real user content (chat messages, reactions) gets `slop-ok: emoji-icon — <reason>`.',
-    test: (line) => [...line.matchAll(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu)].map((m) => ({ match: m[0] })),
+    test: (line, ext, at) => {
+      const hits = [...line.matchAll(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu)];
+      if (!hits.length || ext === '.json' || (['.py', '.go', '.rs'].includes(ext) && !UI_TOOLKIT.test(at.text))) return [];
+      // `value: "👍"`, `reaction="🎉"`: the emoji is the data, picked by a user
+      return hits.filter((m) => !/\b(?:value|reactions?)["']?\s*[:=]\s*[[{]*\s*["'`]$/i.test(line.slice(0, m.index))).map((m) => ({ match: m[0] }));
+    },
   },
   {
     id: 'invented-proof', tier: 'floor', scope: 'all',
@@ -411,16 +658,19 @@ const LINE_RULES = [
   },  {
     id: 'fake-urgency', tier: 'floor', scope: 'all',
     hint: 'False persuasion (UX-F3). A deadline, stock count, or activity claim must come from real data with its source recorded; otherwise remove it.',
-    test: (line) => {
+    test: (line, ext, at) => {
       const pats = [
-        /\bonly\s+\d+\s+(?:left|remaining|in stock)\b/i,
+        // "Only 3 remaining steps are shown" counts steps, not stock
+        /\bonly\s+\d+\s+(?:left(?!-|\s+(?:side|column|to\s+(?:do|go|review|answer)))|in stock|remaining(?!\s+(?:steps?|questions?|pages?|tasks?|attempts?|tries|days?|hours?|minutes?|characters?|fields?|items?\s+to)))\b/i,
         /\b\d+\s+(?:people|others|users|shoppers|customers)\s+(?:are\s+)?(?:viewing|looking at|watching|have this in their cart)\b/i,
         /\b\d+\s+(?:people|others)\s+(?:bought|booked|purchased)\s+(?:this\s+)?(?:in the last|today)\b/i,
         /\b(?:offer|sale|deal|price)\s+ends\s+in\b/i,
-        /\b(?:deadline|endsAt|endTime|expiresAt|expiry|countdown|timerEnd)\w*\s*[:=]\s*(?:new Date\(\s*)?Date\.now\(\)\s*\+/i,
       ];
+      // a session's `expiresAt` or a request's `deadline` is not a sales timer
+      const timer = line.match(/\b(?:deadline|endsAt|endTime|expiresAt|expiry|countdown|timerEnd)\w*\s*[:=]\s*(?:new Date\(\s*)?Date\.now\(\)\s*\+/i);
       const out = [];
       for (const p of pats) { const m = line.match(p); if (m) out.push({ match: m[0] }); }
+      if (timer && SELLS.test(at.text)) out.push({ match: timer[0] });
       return out;
     },
   },
@@ -473,14 +723,6 @@ const LINE_RULES = [
     },
   },
   {
-    id: 'div-button', tier: 'hard', scope: 'web',
-    hint: 'A click handler on a non-interactive element (UX-H3). Use <button> or <a>, which bring focus, keyboard, and a signifier.',
-    test: (line) => {
-      const m = line.match(/<(div|span|li|img|p|td|tr)\b(?![^>]*\brole=)[^>]*\s(?:onClick|@click|on:click|v-on:click|\(click\))=/);
-      return m ? [{ match: `<${m[1]} … click handler>` }] : [];
-    },
-  },
-  {
     id: 'keystroke-validation', tier: 'soft', scope: 'web',
     hint: 'Validation on every keystroke (UX-S9). Validate high-error fields on blur, the rest on submit (elements/forms.md).',
     test: (line) => {
@@ -506,21 +748,27 @@ const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.less']);
 const STYLE_IN_MARKUP = new Set(['.html', '.htm', '.vue', '.svelte', '.astro']);
 const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro']);
 
-const lineAt = (text, idx) => text.slice(0, idx).split('\n').length - 1;
+let lineCache = { text: null, starts: [] };
+function lineAt(text, idx) {
+  if (lineCache.text !== text) { lineCache = { text, starts: [0] }; for (let k = text.indexOf('\n'); k >= 0; k = text.indexOf('\n', k + 1)) lineCache.starts.push(k + 1); }
+  let lo = 0, hi = lineCache.starts.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (lineCache.starts[mid] <= idx) lo = mid; else hi = mid - 1; }
+  return lo;
+}
 // lines from i up to n lines, stopping before the next line that opens the same construct
 const windowAt = (lines, i, n, opener) => { const out = [lines[i]]; for (let j = i + 1; j < Math.min(lines.length, i + n); j++) { if (opener.test(lines[j])) break; out.push(lines[j]); } return out.join('\n'); };
 
-// [{ selector, body, line }] from stylesheets and <style> blocks; never from JS/TS (braces everywhere)
+// [{ selector, body, line, local }] (local: the block styles only its own page or component) from stylesheets and <style> blocks; never from JS/TS (braces everywhere)
 function cssBlocks(text, ext) {
   const chunks = [];
   if (STYLE_EXT.has(ext)) chunks.push({ src: text, offset: 0 });
-  else if (STYLE_IN_MARKUP.has(ext)) for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) chunks.push({ src: m[1], offset: m.index + m[0].indexOf(m[1]) });
+  else if (STYLE_IN_MARKUP.has(ext)) for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) chunks.push({ src: m[1], offset: m.index + m[0].indexOf(m[1]), local: ext === '.vue' ? /^<style\b[^>]*\b(?:scoped|module)\b/i.test(m[0]) : !/^<style\b[^>]*\b(?:is:global|global)\b/i.test(m[0]) });
   const out = [];
-  for (const { src, offset } of chunks) {
+  for (const { src, offset, local = false } of chunks) {
     for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
       if (!selector || selector.startsWith('@')) continue;
-      out.push({ selector, body: m[2], line: lineAt(text, offset + m.index + m[0].indexOf(m[1].trim())) });
+      out.push({ selector, body: m[2], local: local && !/:global\b/.test(selector), line: lineAt(text, offset + m.index + m[0].indexOf(m[1].trim())) });
     }
   }
   return out;
@@ -605,19 +853,20 @@ const CHIP_NAME = /chip|badge|tag|pill|topic/i;
 const VOID_TAG = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr|path|circle|rect|line|polyline|polygon|use)$/i;
 function markupElements(text, rel) {
   const out = [], open = [];
-  for (const m of text.matchAll(/<(\/?)([a-z][\w-]*)\b((?:[^<>"']|"[^"]*"|'[^']*')*?)(\/?)>/gi)) {
-    const [, close, rawTag, attrs, self] = m;
+  for (const { index, tag: rawTag, close, self, attrs } of tagsIn(text)) {
     const tag = rawTag.toLowerCase();
     if (close) { const k = open.map((o) => o.tag).lastIndexOf(tag); if (k >= 0) open.length = k; continue; }
     const cls = attrs.match(/\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`]*)["'`]\s*\})/);
     const sty = attrs.match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/);
     const classes = cls ? (cls[1] ?? cls[2] ?? cls[3] ?? '').split(/\s+/).filter(Boolean) : [];
-    if (tag !== 'style' && tag !== 'script') out.push({ file: rel, line: lineAt(text, m.index), tag, classes, up: open.flatMap((o) => o.classes), style: sty ? decls(sty[1] ?? sty[2]) : [] });
+    if (tag !== 'style' && tag !== 'script') out.push({ file: rel, line: lineAt(text, index), tag, classes, up: open.flatMap((o) => o.classes), style: sty ? decls(sty[1] ?? sty[2]) : [] });
     if (!self && !VOID_TAG.test(tag)) open.push({ tag, classes });
   }
   return out;
 }
 
+// a file that can hold its own <style> block
+const IN_PAGE = /\.(?:html?|vue|svelte|astro)$/i;
 // sheets: [{ file, order, selector, body, line, lines }], elements: markupElements(), ctx: { level }
 function cascadeFindings(sheets, elements, ctx) {
   // a native preview keeps its platform's own padding: only a value near zero is broken there (rules/comfort.md → Levels)
@@ -630,19 +879,33 @@ function cascadeFindings(sheets, elements, ctx) {
   for (const b of sheets) {
     if (/@/.test(b.selector)) continue;
     const ds = decls(b.body);
-    for (const sel of splitTop(b.selector, /,/)) rules.push({ ...b, sel, spec: specificity(sel), sub: subjectOf(sel), ds, pads: padSides(ds) });
+    for (const sel of splitTop(b.selector, /,/)) rules.push({ ...b, sel, spec: specificity(sel), sub: subjectOf(sel), ds, pads: padSides(ds), at: rules.length });
   }
   const globals = rules.filter((r) => isGlobal(r.sub));
   const comps = rules.filter((r) => r.sub.classes.length && !r.sub.ids.length);
+  if (!comps.length || (!globals.length && !elements.some((e) => e.style.length))) return [];
+  // Large projects have thousands of rules and tags, so nothing below compares every rule with every tag: look up
+  // by class, and keep one of each group of elements that no rule can tell apart.
+  const byClass = (list, classesOf) => { const map = new Map(); for (const x of list) for (const k of new Set(classesOf(x))) { if (!map.has(k)) map.set(k, []); map.get(k).push(x); } return map; };
+  const alike = new Map();
+  for (const e of elements) if (e.classes.length) { const key = `${IN_PAGE.test(e.file) ? e.file : ''}|${e.tag}|${e.classes.join(' ')}|${e.up.join(' ')}`; if (!alike.has(key)) alike.set(key, e); }
+  const elementsBy = byClass(alike.values(), (e) => e.classes);
+  const compsBy = byClass(comps, (c) => c.sub.classes);
+  const boxed = new Set(comps.filter((c) => DRAWS_BOX(c.ds)).flatMap((c) => c.sub.classes));
+  // the elements that carry all of a component's classes, inside its ancestors
+  const wearers = (c) => {
+    const lists = c.sub.classes.map((k) => elementsBy.get(k) || []);
+    return lists.reduce((a, b) => (b.length < a.length ? b : a)).filter((e) => c.sub.classes.every((k) => e.classes.includes(k)) && c.sub.ancestors.every((a) => e.up.includes(a)));
+  };
   // can a global rule's subject land on an element that carries the component's classes? With markup, an element
   // must exist with the global's tag, the component's classes, and both rules' ancestor classes around it.
-  const meets = (g, c) => {
+  // A page's own <style> block, or a component's scoped one, reaches only the tags of that file.
+  const meets = (g, c, worn) => {
+    const page = [g, c].filter((r) => r.local).map((r) => r.file);
+    if (page.length === 2 && page[0] !== page[1]) return false;
     const gt = g.sub.tag;
     if (c.sub.tag && gt !== '*' && c.sub.tag !== gt) return false;
-    if (haveMarkup) {
-      return elements.some((e) => (gt === '*' || e.tag === gt) && c.sub.classes.every((k) => e.classes.includes(k))
-        && [...g.sub.ancestors, ...c.sub.ancestors].every((a) => e.up.includes(a)));
-    }
+    if (haveMarkup) return worn().some((e) => (gt === '*' || e.tag === gt) && (!page.length || e.file === page[0]) && g.sub.ancestors.every((a) => e.up.includes(a)));
     if (gt === '*' || c.sub.tag === gt) return true;
     return /^(?:button|input|select|textarea|a)$/.test(gt) && c.sub.classes.some((k) => /btn|button|chip|fab|pill|tag|badge|icon|topic|tab|seg/i.test(k));
   };
@@ -658,9 +921,14 @@ function cascadeFindings(sheets, elements, ctx) {
   const seen = new Set();
   for (const c of comps) {
     const kind = CHIP_NAME.test(c.sub.classes.join(' ')) ? 'chip' : 'control';
-    const box = DRAWS_BOX(comps.filter((x) => x.sub.classes.some((k) => c.sub.classes.includes(k))).flatMap((x) => x.ds)) ;
+    const box = c.sub.classes.some((k) => boxed.has(k));
+    let list = null;
+    const worn = () => (list ??= wearers(c));
+    const props = new Set(c.ds.map((d) => d.prop).filter((p) => CASCADE_PROPS.test(p)));
+    const sides = Object.keys(c.pads);
     for (const g of globals) {
-      if (!meets(g, c)) continue;
+      if (!sides.some((k) => g.pads[k]) && !g.ds.some((d) => props.has(d.prop))) continue; // nothing to take away
+      if (!meets(g, c, worn)) continue;
       // padding: sides the component sets at or above the floor, taken under it by the global rule
       if (box) {
         const lost = [];
@@ -694,7 +962,8 @@ function cascadeFindings(sheets, elements, ctx) {
   // inline style="" beats every stylesheet value without !important
   for (const e of elements) {
     if (!e.style.length || !e.classes.length) continue;
-    const mine = comps.filter((r) => r.sub.classes.every((k) => e.classes.includes(k)) && (!r.sub.tag || r.sub.tag === e.tag));
+    const near = new Set(e.classes.flatMap((k) => compsBy.get(k) || []));
+    const mine = [...near].sort((x, y) => x.at - y.at).filter((r) => (!r.local || r.file === e.file) && r.sub.classes.every((k) => e.classes.includes(k)) && (!r.sub.tag || r.sub.tag === e.tag));
     const ePads = padSides(e.style);
     const kind = CHIP_NAME.test(e.classes.join(' ')) ? 'chip' : 'control';
     const box = DRAWS_BOX([...mine.flatMap((r) => r.ds), ...e.style]);
@@ -733,18 +1002,11 @@ function contrastOf(a, b) {
 }
 
 
-// every <input>, <textarea>, <select> tag, joined across lines: [{ tag, name, attrs, line }]
+// every <input>, <textarea>, <select> tag (and components with those names): [{ tag, attrs, line, index }]
 function formTags(lines) {
-  const out = [];
-  for (let i = 0; i < lines.length; i++) {
-    for (const m of lines[i].matchAll(/<(input|textarea|select)\b/gi)) {
-      let buf = lines[i].slice(m.index), j = i;
-      while (!/\/?>/.test(buf) && j < i + 12 && j < lines.length - 1) buf += ' ' + lines[++j];
-      const end = buf.search(/\/?>/);
-      out.push({ tag: m[1].toLowerCase(), attrs: end >= 0 ? buf.slice(0, end) : buf, line: i });
-    }
-  }
-  return out;
+  const text = lines.join('\n');
+  return tagsIn(text).filter((t) => !t.close && /^(?:input|textarea|select)$/i.test(t.tag))
+    .map((t) => ({ tag: t.tag.toLowerCase(), attrs: t.attrs, line: lineAt(text, t.index), index: t.index }));
 }
 
 const attr = (attrs, name) => { const m = attrs.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|\\{\\s*["'\`]([^"'\`]*)["'\`]\\s*\\}|\\{([^}]*)\\})`, 'i')); return m ? (m[1] ?? m[2] ?? m[3] ?? m[4] ?? '') : null; };
@@ -769,27 +1031,27 @@ function missingIcons(lines, ext, { icons }) {
     // attributes like onClick={...} when deciding whether a button has a glyph.
     const parents = [];
     const glyph = /<(?:svg|img|i|ion-icon)\b|<[A-Z][\w.]*\b[^>]*\/>|\b(?:icon|startIcon|endIcon|prefixIcon)\s*=|material-symbols|[×←]|&times;/;
-    for (const m of text.matchAll(/<(\/?)([a-zA-Z][\w.-]*)\b((?:[^<>{]|\{[^{}]*\})*)>/g)) {
-      const [, closing, tag, attrs] = m;
-      if (closing) {
+    for (const m of tagsIn(text)) {
+      const { close, tag, self, attrs } = m;
+      if (close) {
         const start = parents.findLastIndex((p) => p.tag === tag);
         if (start >= 0) parents.length = start;
         continue;
       }
       if (/^input$/i.test(tag) && (/\b(?:type|role)\s*=\s*[{"'`]*(?:search|searchbox)\b/i.test(attrs) || /^search\b/i.test(attr(attrs, 'aria-label') || attr(attrs, 'placeholder') || ''))) {
         const before = text.slice(Math.max(0, m.index - 300), m.index);
-        const after = text.slice(m.index + m[0].length, m.index + m[0].length + 300);
+        const after = text.slice(m.end + 1, m.end + 1 + 300);
         const adjacent = /(?:<\/(?:svg|i|ion-icon)>|<(?:[A-Z][\w.]*|img)\b[^>]*\/>)\s*$/.test(before) || /^\s*<(?:svg\b|i\b|img\b|ion-icon\b|[A-Z][\w.]*\b[^>]*\/>)/.test(after);
         if (!adjacent && !glyph.test(attrs)) out.push({ line: lineAt(text, m.index), match: 'search input' });
       }
-      if (/^(?:button|a)$/i.test(tag) && !/\/\s*$/.test(attrs)) {
-        const inner = text.slice(m.index + m[0].length, m.index + m[0].length + 800).match(/^([\s\S]*?)<\/(?:button|a)>/i)?.[1];
+      if (/^(?:button|a)$/i.test(tag) && !self) {
+        const inner = text.slice(m.end + 1, m.end + 1 + 800).match(/^([\s\S]*?)<\/(?:button|a)>/i)?.[1];
         if (inner && !glyph.test(attrs + '>' + inner)) {
           const label = inner.replace(/<[^>]*>/g, '').trim();
           if (/[\p{L}\p{N}]/u.test(label) && (tag !== 'a' || /^back\b/i.test(label))) check(m.index, label, parents.map(p => p.name).join(' '));
         }
       }
-      if (!/\/\s*$/.test(attrs) && !/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i.test(tag)) {
+      if (!self && !/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i.test(tag)) {
         parents.push({ tag, name: [tag, attr(attrs, 'role'), attr(attrs, 'className'), attr(attrs, 'class')].join(' ') });
       }
     }
@@ -831,7 +1093,27 @@ function missingIcons(lines, ext, { icons }) {
 
 // ---------- file rules (stacked patterns) ----------
 
+// a component that brings its own words: by its name, or by a prop that carries them
+const WORDS = /^(?:[A-Z][\w.]*)?(?:Text|Label|Title|Message|Trans|Translate|Translation|Name|Caption|VisuallyHidden|ScreenReaderOnly)\b|^[A-Z][\w.]* (?:[\s\S]*\s)?(?:aria-label|label|text|title|alt|i18nKey|defaultMessage|children)\s*=/;
+
 const FILE_RULES = [
+  {
+    id: 'div-button', tier: 'hard', scope: 'web',
+    hint: 'A click handler on a non-interactive element (UX-H3). Use <button> or <a>, which bring focus, keyboard, and a signifier.',
+    test: (lines) => {
+      const out = [];
+      const text = lines.join('\n');
+      for (const t of tagsIn(text)) {
+        if (t.close || !/^(?:div|span|li|img|p|td|tr)$/.test(t.tag) || /\brole\s*=/.test(t.attrs)) continue;
+        const m = t.attrs.match(/(?:^|\s)(?:onClick|@click|on:click|v-on:click|\(click\))\s*=\s*/);
+        if (!m) continue;
+        // a handler that only stops the event from reaching a parent is not an action
+        if (/^[{"'\s]*\(?\s*(\w+)\s*\)?\s*=[>\uE000]\s*\{?\s*\1\.(?:stopPropagation|preventDefault)\(\)\s*;?\s*\}?\s*[}"']/.test(t.attrs.slice(m.index + m[0].length))) continue;
+        out.push({ line: lineAt(text, t.index), match: `<${t.tag} … click handler>` });
+      }
+      return out;
+    },
+  },
   {
     id: 'rounded-shadow-everywhere', tier: 'soft', scope: 'web',
     hint: 'rounded-2xl + shadow-lg on everything. Use the shape scale; separate surfaces by tone or a full hairline.',
@@ -897,14 +1179,21 @@ const FILE_RULES = [
       const out = [];
       const text = lines.join('\n');
       if (WEB.has(ext)) {
-        for (const m of text.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
-          const [, tag, attrs, inner] = m;
+        const tags = tagsIn(text);
+        for (const [k, t] of tags.entries()) {
+          const { tag, attrs } = t;
+          if (t.close || t.self || !/^(?:button|a)$/.test(tag)) continue;
+          const end = tags.slice(k + 1).find((x) => x.close && x.tag === tag);
+          if (!end) continue;
+          const inner = text.slice(t.end + 1, end.index);
           if (/\b(?:aria-label|aria-labelledby|title)\s*=|[:[](?:attr\.)?aria-label\]?\s*=|\{\s*\.\.\./i.test(attrs)) continue;
           if (!/<svg\b|<i\b|<[A-Z][\w.]*\b[^>]*\/>|<img\b/.test(inner)) continue;
+          // a component that renders words (<FormattedMessage id="…"/>, <Trans/>) is a label, not a glyph
+          if (tagsIn(text).some((x) => x.index > t.end && x.index < end.index && WORDS.test(x.tag + ' ' + x.attrs))) continue;
           if (/<img\b[^>]*\balt\s*=\s*["'][^"']+["']/.test(inner)) continue;
           const rest = inner.replace(/<svg\b[\s\S]*?<\/svg>/g, ' ').replace(/<i\b[^>]*>[\s\S]*?<\/i>/g, ' ').replace(/<[^>]+>/g, ' ');
           if (/[\p{L}\p{N}{]/u.test(rest)) continue;
-          out.push({ line: lineAt(text, m.index), match: `<${tag}> icon only, no accessible name` });
+          out.push({ line: lineAt(text, t.index), match: `<${tag}> icon only, no accessible name` });
         }
       } else if (ext === '.kt' || ext === '.kts') {
         lines.forEach((l, i) => {
@@ -1051,8 +1340,10 @@ const FILE_RULES = [
         if (attr(f.attrs, 'aria-label') !== null || attr(f.attrs, 'aria-labelledby') !== null) continue;
         const id = attr(f.attrs, 'id');
         if (id && forIds.has(id)) continue;
-        const before = lines.slice(Math.max(0, f.line - 2), f.line + 1).join(' ');
-        if (/<label\b(?![^>]*\b(?:for|htmlFor)=)[^>]*>(?![\s\S]*<\/label>)/.test(before)) continue;
+        // a wrapper that passes its props on gets its label from the caller; register("email") brings none
+        if (/\{\s*\.\.\.\w+\s*\}/.test(f.attrs)) continue;
+        const label = tagsIn(text).findLast((t) => t.index < f.index && /^label$/i.test(t.tag) && !t.self);
+        if (label && !label.close) continue;
         out.push({ line: f.line, match: `<${f.tag} placeholder="${(attr(f.attrs, 'placeholder') || '').slice(0, 30)}">` });
       }
       return out;
@@ -1069,6 +1360,8 @@ const FILE_RULES = [
         for (const b of cssBlocks(text, ext)) {
           if (!/reveal|fade|animate|aos|appear|in-?view|on-?scroll|data-animate/i.test(b.selector)) continue;
           if (/-(?:enter|leave|exit|appear)(?:-from|-to|-active|-done)?(?![\w-])|-(?:from|to)(?![\w-])|data-state|\.is-hidden|:hover|:focus|\[hidden\]/.test(b.selector)) continue;
+          // a menu, scrim or toast is closed at rest; it opens on an action, not on a reveal script
+          if (/overlay|backdrop|scrim|menu|dropdown|modal|dialog|tooltip|popover|toast|drawer/i.test(b.selector) || decls(b.body).some((d) => d.prop === 'pointer-events' && /^none\b/.test(d.value))) continue;
           if (decls(b.body).some((d) => d.prop === 'opacity' && /^0(?:\.0+)?\s*(?:!important)?$/.test(d.value))) out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { opacity: 0 }` });
         }
       }
@@ -1538,7 +1831,7 @@ function pick(value, allowed) {
 }
 // The screen file's effective range: its front matter `range:`.
 function readScreenRange(path) {
-  const fm = readFileSync(path, 'utf8').match(/^---\n([\s\S]*?)\n---/);
+  const fm = readText(path).match(/^---\n([\s\S]*?)\n---/);
   const m = fm ? fm[1].match(/^range:\s*["']?(safe|distinct|bold)\b/im) : null;
   return m ? m[1].toLowerCase() : null;
 }
@@ -1547,7 +1840,7 @@ function readLedger(path) {
   const waivers = [];
   const fonts = new Set();
   const spacing = new Set();
-  const text = path ? readFileSync(path, 'utf8') : '';
+  const text = path ? readText(path) : '';
   const fm = text.match(/^---\n([\s\S]*?)\n---/);
   // Project switches live only in the front matter `settings:` block.
   const s = readSettings(fm ? fm[1] : '');
@@ -1615,17 +1908,18 @@ function iconSetsIn(text) {
 
 // ---------- scan ----------
 
-function walk(p, out) {
+function walk(p, out, named = true) {
   let st;
   try { st = statSync(p); } catch { return; }
   if (st.isDirectory()) {
     for (const name of readdirSync(p)) {
       if (SKIP_DIRS.has(name) || (name.startsWith('.') && name !== '.')) continue;
-      walk(join(p, name), out);
+      walk(join(p, name), out, false);
     }
   } else if (st.isFile() && st.size <= MAX_BYTES) {
     const ext = extname(p).toLowerCase();
     if (/\.min\.|\.map$|package-lock|pnpm-lock|yarn\.lock/.test(p)) return;
+    if (!named && TEST_FILE.test(p)) return; // a test file is read only when the caller names it
     if (WEB.has(ext) || NATIVE.has(ext)) out.push(p);
   }
 }
@@ -1712,29 +2006,41 @@ function main() {
   // "Floor 0" on no files would read as a clean result; rendered measures can still be checked on their own
   if (!files.length && !opt.measures) { console.error(`Nothing was scanned: no file this scanner reads in ${opt.paths.join(', ')}.`); return 2; }
 
+  // read once; a bundle is left out like node_modules is
+  const sources = new Map();
+  for (const file of files) {
+    const raw = readText(file), ext = extname(file).toLowerCase();
+    if (!isBundle(raw, ext)) sources.set(file, { raw, code: codeOf(raw, ext) });
+  }
+  if (files.length && !sources.size) { console.error(`Nothing was scanned: only minified bundles in ${opt.paths.join(', ')}.`); return 2; }
+
   const findings = [];
   const creams = [], terras = [];
   const iconSets = new Map(); // set name -> first `file:line`
   const sheets = [], elements = [], fileLines = new Map(); // project-wide cascade pass
 
-  for (const file of files) {
+  for (const file of sources.keys()) {
     const ext = extname(file).toLowerCase();
     const isWeb = WEB.has(ext);
-    const text = readFileSync(file, 'utf8');
+    const { raw, code } = sources.get(file);
+    const text = isWeb && !STYLE_EXT.has(ext) ? markTags(code) : code;
     const lines = text.split('\n');
+    const rawLines = raw.split('\n');
     const rel = relative(process.cwd(), file) || file;
-    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: hit.match, value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines, idx: i });
+    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: shown(hit.match), value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines: rawLines, idx: i });
     if (isWeb) {
-      fileLines.set(rel, lines);
+      fileLines.set(rel, rawLines);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
       if (MARKUP_EXT.has(ext)) elements.push(...markupElements(text, rel));
     }
 
+    let offset = 0;
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
         if (!inScope(rule, isWeb)) continue;
-        for (const hit of rule.test(line, ext, { lines, i, borders })) push(rule, i, hit);
+        for (const hit of rule.test(line, ext, { lines, i, borders, text, ext, offset })) push(rule, i, hit);
       }
+      offset += line.length + 1;
       for (const c of colorsIn(line)) {
         if (isCream(c)) creams.push(`${rel}:${i + 1} ${c.raw}`);
         if (isTerracotta(c)) terras.push(`${rel}:${i + 1} ${c.raw}`);
@@ -1852,9 +2158,9 @@ function main() {
   for (const [file, ids] of byFile) if (ids.size >= stackLimit) stacked.push({ file, ids: [...ids] });
 
   if (opt.json) {
-    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: files.length, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
+    console.log(JSON.stringify({ design: designPath, level, icons, borders, range, rangeFrom, stackLimit, files: sources.size, floor, hard, soft, calibrating, waived: findings.length - live.length, stacked, findings }, null, 2));
   } else {
-    console.log(`design-engine slop-scan · ${files.length} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
+    console.log(`design-engine slop-scan · ${sources.size} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
     for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();

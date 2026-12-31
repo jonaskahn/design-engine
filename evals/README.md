@@ -18,6 +18,8 @@ Three `native preview` runs scan an iOS and an Android HTML preview with `--plat
 
 Four more runs use matched controls with and without glyphs on web, SwiftUI, Compose and Flutter, plus row separators and three- versus four-tell stacks. Check the default, strict, Bold and no-optional-icon variants against the same inputs. The tests assert exact icon finding locations as well as counts.
 
+`evals/scanner/good/` is ordinary code with nothing wrong in it, in every language the scanner reads: tooltip arrows, spinners, comments that quote a tell, log lines, wrapped labels, arrow functions in attributes. It must give 0 Floor and 0 Hard. `tests/scanner.test.mjs` checks that, and holds one test per repaired bug with the real defect beside it. Add a file here for every false alarm a user reports.
+
 Four cascade runs use `evals/scanner/cascade/`: a page whose `.app button` reset beats `.btn`, icon buttons, topic chips and the FAB (with an inline `bottom` that beats the stylesheet), the same page fixed at the source with `:where()`, a global `button{padding:0 !important}` with no markup, and `measures.json` layers whose fill and border both fall under 3:1 against the page (`layer-contrast`). The fixed page must show no `cascade-floor`.
 
 ## 1b. Probe
