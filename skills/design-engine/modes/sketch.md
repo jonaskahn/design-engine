@@ -10,13 +10,13 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 
 - **2 Direction** (steps 4–7): `direction/brief.md`, `direction/range.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`, preview files (native, sample pages asked)
 - **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
-- **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input); rest loaded
+- **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input), `checks/stress.md` (built screen shows people's or live data); rest loaded
 
 ## Steps
 
 1. **Retain** every decision already in the request, the output included (`intake/output.md`). Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`intake/request.md` → Detect). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the design files the task needs (`intake/project.md` → Load).
-3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `products/web/page-structures.md` and the surface's archetypes, put the shortlist in the routing question.
+3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `products/web/page-structures.md` and the surface's archetypes, put the shortlist in the routing question.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
    - market: record the answer to the routing Market line (`intake/market.md` → Choose);
    - brief stub: `direction/brief.md`, stub stage;
@@ -30,7 +30,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 10. **Pilot**, below. Build it, run `checks/quick-check.md`, show it, ask one confirmation question. Adjust and re-show until confirmed.
 11. **Handoff** (`delivery/handoff.md`): the chosen outputs, in one response. Docs chosen: write DESIGN.md (`delivery/design-md.md`).
 12. **Build** the rest only when asked (`rules/build.md` → Implement).
-13. **Verify** every component built or changed (`elements/components.md`, plus `elements/forms.md` for input) and every page or screen (`checks/quick-check.md`).
+13. **Verify** every component built or changed (`elements/components.md`, plus `elements/forms.md` for input) and every page or screen (`checks/quick-check.md`). Built screens with people's or live data: `checks/stress.md` too, before you call them done. A pilot in real code gets it with its first screens after the yes.
 
 ## Pilot
 

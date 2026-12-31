@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -62,5 +62,9 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C56 | iPad: "no hover", or pointer support | touch is the main input, so nothing is on hover alone; the system's pointer effects apply when a mouse or trackpad is connected | `platforms/ios/look.md` → UX conventions |
 | C57 | a fix at the source also changes a neighbour: ask first, or go ahead | go ahead when the neighbour only gets back a style the project already wrote for it, and name it; ask when a look somebody chose would change | `modes/tune.md` → Fix the source first; short form in `modes/part.md` → Steps |
 | C58 | a small fix follows the whole `tune` route, or a lighter one | its own route, `part`: floors, numbers, the scanner's hints as rule text; grows into `tune` when one condition fails | `modes/part.md` → Is it small |
+| C59 | the plugin has the full edition on disk, but is called core | a middle way: extra platforms, email and references load; reviews, probe, library, market notes and store stay with the full edition | `extras/index.md` → Plugin |
+| C60 | kinds and flows: extras or core | core: what is designed for is core, how deeply it is checked is extras | `products/index.md` |
+| C61 | a device with no profile: "not supported", or the closest profile | neither: six questions, rules borrowed only where the answers match, every number with a source | `products/unknown-device.md` |
+| C62 | missing values: em dash (Data views), or a word | both are fine when the meaning is named; zero and an old value never stand in for a missing one | `elements/components.md` → Honest data |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

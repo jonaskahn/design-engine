@@ -2,7 +2,7 @@
 
 Judges what the user will get, before they see it. Did it slide back to defaults? Does it still work for its user? A passing plan can still slide back: a component from another session, a library default nobody overrode, a reveal added "for polish".
 
-Contents: Runs · 1. Scan (No Node, Native code) · 2. Look · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
+Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
 
 **Runs:**
 - first screen of a new direction: after the build, before it is shown;
@@ -34,6 +34,19 @@ Search the changed files for the scanner's patterns (Hard tells, catalog, `rules
 ### Native code
 
 The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the look, below.
+
+## Nothing lost
+
+For every change to a screen that exists, except a `part`. A new look or layout must not drop what the screen could do.
+
+```text
+node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files or folder>   before the first edit
+node <skill-dir>/scripts/project.mjs lost <temp>/kept.json                     after the last one
+```
+
+It compares links, fields, actions and the names other code uses (`id`, test ids). A part that moved between the given files is not lost, so name the folder when you split a file. Each line under **Gone** gets one answer: renamed or moved (its twin is under **New**), taken out because the user asked, or put back. Put back is the default. What the script cannot see, check by eye: menus built at run time, shortcuts, information in plain text.
+
+No Node, or the list was not made in time: read the old version (`git show HEAD:<file>`) and count by hand. The report says `kept: 14 of 14 links · 6 of 6 fields · 11 of 11 actions`, or names what went and why. Delete the list.
 
 ## 2. Look
 

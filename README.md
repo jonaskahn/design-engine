@@ -28,6 +28,7 @@ An agent skill that designs, fixes and reviews web, mobile and desktop screens, 
 | The whole product needs a new look | “Give this product a new look.” | A redesign that studies the current one first |
 | You need the next screen | “Build the billing screen using our DESIGN.md.” | A new screen that matches the saved design |
 | You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed |
+| You are about to ship | “Will this hold up with real data?” | A stress test: long names, empty and huge lists, errors, offline, other languages. Only what broke |
 
 The skill picks the mode from your words. You can also name it, in the order above: `sketch`, `part` (a small fix) or `tune` (a larger change), `mirror`, `reshape`, `continue` or `review`.
 
@@ -37,10 +38,12 @@ You get only the output you want: the changed screen, an HTML mockup, a prompt f
 
 | | Core | Full |
 |---|---|---|
-| **For** | Claude, ChatGPT and Gemini uploads, the Claude Code plugin, `npx` | `install.sh` and `install.ps1` |
-| **Has** | Every mode, web, iOS, Android, macOS and Windows, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
+| **For** | Claude, ChatGPT and Gemini uploads, `npx`, the Claude Code plugin (with some extras, below) | `install.sh` and `install.ps1` |
+| **Has** | Every mode, web, iOS, Android, macOS and Windows, 38 kinds of product, rules for work tools, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
 | **Adds** | | Email, GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
-| **Files** | about 60 | about 255 |
+| **Files** | about 70 | about 255 |
+
+The **Claude Code plugin** is core with three extras: email, GNOME, KDE and Qt, and brand references. Its reviews stay as light as in core.
 
 In the full edition, reviews use subagents when your app can create them. If it can't, the same reviews run in your chat, one after another.
 
@@ -54,10 +57,10 @@ Both follow the same rules. Full checks deeper and knows more. Installing core o
 |---|---|
 | **Web** | Sites, stores, web apps, dashboards and AI chats, from phone to wide desktop |
 | **Mobile** | iPhone, iPad, Android phones and tablets |
-| **Desktop** | macOS and Windows; GNOME, KDE Plasma and Qt with the full edition |
-| **Email** | Marketing, newsletters and transactional mail, with the full edition |
+| **Desktop** | macOS and Windows; GNOME, KDE Plasma and Qt with the plugin or the full edition |
+| **Email** | Marketing, newsletters and transactional mail, with the plugin or the full edition |
 
-One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. Watch and TV are not supported yet.
+One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. A device that isn't in the table, such as a watch, a TV or a kiosk, has no checked profile yet: the skill says so, works from the maker's own guide and gives no size without a source.
 
 It runs inside your coding agent: Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, or any agent that reads [Agent Skills](https://agentskills.io).
 
@@ -85,7 +88,7 @@ irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 |
 npx skills add jonaskahn/design-engine
 ```
 
-**Claude Code plugin (core)**
+**Claude Code plugin**
 
 In Claude Code, add the marketplace, then install the plugin and its skill:
 
@@ -99,7 +102,7 @@ Use `/design-engine` followed by your request.
 <details>
 <summary>Other ways to get core</summary>
 
-**Upload to Claude, ChatGPT or Gemini:** download `design-engine-core-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest) and add it in the app's skills settings. Don't unpack it. If the app refuses the `.mjs` file, make a ZIP without it: `node scripts/pack.mjs --no-scripts`. The skill then searches by hand.
+**Upload to Claude, ChatGPT or Gemini:** download `design-engine-core-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest) and add it in the app's skills settings. Don't unpack it. If the app refuses the `.mjs` files, make a ZIP without it: `node scripts/pack.mjs --no-scripts`. The skill then searches by hand.
 
 **Core with the installer,** macOS and Linux:
 
@@ -131,7 +134,7 @@ In Claude Code you can also call it by name:
 /design-engine review the checkout screen
 ```
 
-**3. Choose, then build.** The skill reads your existing design and code and asks only what is still open. It never guesses in silence: say “you choose” and it tells you what it chose. For a new design, you pick a direction from short cards, or from sample pages if you ask for them, and confirm one screen. It builds the rest only when you ask, then checks it and tells you what it could not check.
+**3. Choose, then build.** The skill reads your existing design and code, lists the components, colors and icons you really have, and asks only what is still open. It never guesses in silence: say “you choose” and it tells you what it chose. For a new design, you pick a direction from short cards, or from sample pages if you ask for them, and confirm one screen. It builds the rest only when you ask, then checks it and tells you what it could not check.
 
 ## What you keep
 

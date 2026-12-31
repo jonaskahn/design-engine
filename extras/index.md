@@ -2,31 +2,28 @@
 
 Read in stage 1 when this file exists. It adds depth to core and never lowers a core rule. Each row names when an extra file loads: with the stage it names, in the same call, and never outside its case.
 
-Contents: Targets · Variant · Kind · Every mode · What extras add to a core step · Cases · By mode · Never read
+Contents: Plugin · Targets · Every mode · What extras add to a core step · Cases · By mode · Never read
+
+## Plugin
+
+The Claude Code plugin keeps this folder beside the skill: two folders above `SKILL.md`. There, this section is all that applies: more places to design for, no heavier checks. A path that starts with `extras/` is read from that folder, every other path from the skill folder. `part` loads none of it.
+
+| case | files |
+|---|---|
+| email | `extras/products/email.md`, `extras/platforms/email/look.md` in stage 1; `extras/platforms/duties/email.md`, `extras/checks/gate-limits.md` with the check |
+| GNOME, KDE or Qt | `extras/platforms/<os>/look.md` beside `products/desktop-app.md`; `extras/platforms/<os>/frame.md` for a preview; `extras/platforms/qt/styles.md` for a Qt style other than Fusion or native |
+| native target | `extras/elements/icons-native.md`, `extras/elements/components-native.md` when parts are drawn or built; the platform's parts and build files as their two rows under Cases say |
+| cross-platform framework in use | `extras/platforms/frameworks.md` |
+| a brand, app or style named as the reference; `mirror` | `extras/references/index.md`, then only that `extras/references/brands/<slug>.md`, or `extras/references/styles.md`; picked: `extras/references/lock-in.md` |
+
+Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component sheet, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check and the step is left out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
 
 ## Targets
 
 - **email**, marketing, newsletter or transactional: `extras/products/email.md` and `extras/platforms/email/look.md` in stage 1, as its profile and surface; `extras/platforms/duties/email.md` with the check. `extras/products/email.md` → Changes to the core steps says which core files and steps it drops.
 - **desktop, GNOME or KDE:** `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, beside `products/desktop-app.md`. GNOME keeps standard Adwaita metrics at every density: `.compact` is for status pages only. KDE settings follow its own apply model.
 - **Qt**, mobile or desktop: also `extras/platforms/qt/look.md`; its → Detect joins `intake/project.md` → Scan list.
-- **watch, TV:** `extras/products/planned.md`.
 - Desktop Linux preview: `extras/platforms/<os>/frame.md`.
-
-## Variant
-
-0 or 1, only with a listed host. Loads whole in `sketch` and `reshape`, Required states only in `tune` and `review`.
-
-- `extras/products/flows/event-page.md` (marketing): event or conference page.
-- `extras/products/flows/nonprofit-donation.md` (marketing, commerce): nonprofit or donation page.
-- `extras/products/flows/booking.md` (marketing, application, mobile): booking or reservation flow.
-- `extras/products/flows/saas-onboarding.md` (application, marketing, mobile, desktop): SaaS onboarding and empty states.
-- `extras/products/flows/community-social.md` (application, content, mobile): community, social, forum.
-
-## Kind
-
-0 or 1, any type, when a heading names the product. It adds to the surface and variant, never replaces them (`extras/products/web-kinds.md` → How a kind works). Search `extras/products/<type>-kinds.md` for `## ` headings with the project reads (email: none); load one match only (`tune` and `review`: Watch for only). No match: no kind, nothing else changes. Two fit: name both in the routing question. The route line gains `kind: <name>`.
-
-A kind's Ask lines count toward the four of `intake/request.md` → Turns and overflow before scope, target, surface and look lines. Its Look up list joins the research.
 
 ## Every mode
 

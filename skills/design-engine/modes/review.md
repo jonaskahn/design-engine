@@ -6,7 +6,7 @@ Critique, audit or score an existing interface. No build, no direction pick. Wri
 
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
-- **3–4 Check and report**: `checks/app-tells.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/copy.md`, `elements/forms.md` (a judged screen takes input), `elements/icons.md`, check
+- **3–4 Check and report**: `checks/app-tells.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/copy.md`, `elements/forms.md` (a judged screen takes input), `elements/icons.md`, `checks/stress.md` (a judged screen shows people's or live data), check
 
 ## 1. Inputs
 
@@ -26,6 +26,8 @@ Over about eight screens to look at: ask once before you start, with the list an
 ## 3. Check
 
 `checks/quick-check.md` without the fix loop. Nothing renders: review the code only, reported as **Not checked on screen**. The scan's cascade findings still count: they come from source.
+
+A judged screen with people's or live data also gets `checks/stress.md`: on a running build with its own test data, else read from the code. Never with real accounts, and never by changing the project.
 
 ## 4. Report
 

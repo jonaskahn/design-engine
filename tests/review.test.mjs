@@ -209,8 +209,8 @@ test('email is an extra: routed by the index, with no rule for it left in core',
     assert.ok(target.includes(`\`${f}\``), `${f}: not routed`);
     assert.ok(existsSync(join(root, f)), `${f}: missing`);
   }
-  // ordinary web UI may name email: a form field, a contact link, a subscribe form, a mail app as an example
-  const webUi = ['SKILL.md', 'elements/forms.md', 'products/web/personal.md', 'products/web/content.md', 'products/web/application.md'];
+  // ordinary web UI may name email: a form field, a contact link, a subscribe form, a mail app as an example, a sign-in link or a booking notice
+  const webUi = ['SKILL.md', 'elements/forms.md', 'products/web/personal.md', 'products/web/content.md', 'products/web/application.md', 'products/flows.md', 'products/kinds/web.md', 'products/kinds/mobile.md'];
   const named = readdirSync(core, { recursive: true }).filter((f) => f.endsWith('.md') && !webUi.includes(f.replaceAll('\\', '/')))
     .filter((f) => /e-?mail|newsletter|outlook|gmail/i.test(readFileSync(join(core, f), 'utf8')));
   assert.deepEqual(named, [], 'core files that still speak of email');

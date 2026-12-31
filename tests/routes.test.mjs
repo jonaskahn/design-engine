@@ -13,7 +13,12 @@ const PHONES = ['products/mobile-app.md', 'platforms/ios/look.md', 'platforms/an
 const FRAMES = ['platforms/ios/frame.md', 'platforms/android/frame.md', 'platforms/device-frames.md'];
 const surface = (name) => [`products/web/${name}.md`];
 const NEW = ['new design or unsettled market', 'pilot screen takes input', 'new screen takes input', 'At confirmation, or with no pilot'];
-const SCREEN = ['text added or edited', 'spacing or type changes', 'part moves, or a new screen', 'part places icons, or a new screen'];
+const DATA = ["built screen shows people's or live data", "new screen shows people's or live data", "a judged screen shows people's or live data"];
+const SCREEN = ['new screen', 'text added or edited', 'spacing or type changes', 'part moves, or a new screen', 'part places icons, or a new screen'];
+
+// One heading of a kinds file, the longest there is: a kind is never read as a whole file.
+const kinds = ['web', 'mobile', 'desktop'].flatMap((t) => read(`products/kinds/${t}.md`).split('\n## ').slice(1));
+const KIND = Math.max(...kinds.map((k) => Buffer.byteLength(k)));
 
 // kB (1,000 bytes) an agent reads, SKILL.md included. `on`: the bracketed conditions this job meets.
 // A limit goes up only on purpose: say why in the commit.
@@ -21,14 +26,15 @@ const JOBS = {
   'small fix': { limit: 30, mode: 'part', on: [] },
   'small fix, the part takes input': { limit: 45, mode: 'part', on: ['takes input', 'gets new words'] },
   'small fix, the part moves': { limit: 45, mode: 'part', on: ['moves, opens or closes, and that changes', 'moves, opens or closes, and that changes · web'] },
-  'color change': { limit: 135, mode: 'tune', surface: surface('application'), on: ['color'], duties: false, cases: ['intake/project.md', 'direction/palette-change.md'] },
-  'larger change of one part, web': { limit: 140, mode: 'tune', surface: surface('application'), on: ['spacing or type changes'], cases: ['intake/project.md'] },
-  'new screen in an existing web product': { limit: 175, mode: 'tune', surface: surface('application'), on: [...SCREEN, 'part takes input'], cases: ['intake/project.md'] },
-  'new web app': { limit: 195, mode: 'sketch', surface: surface('application'), on: [...NEW, 'web', 'web, page structure open'], cases: [] },
-  'landing page': { limit: 195, mode: 'sketch', surface: surface('marketing'), on: [...NEW, 'web', 'web, page structure open'], cases: [] },
-  'new app for two phones': { limit: 230, mode: 'sketch', type: 'mobile', surface: [], on: [...NEW, 'native'], cases: ['intake/look.md'] },
-  'review, web': { limit: 130, mode: 'review', surface: surface('application'), on: ['States only', 'a judged screen takes input'], cases: ['intake/project.md'] },
-  'review, two phones': { limit: 160, mode: 'review', type: 'mobile', surface: [], on: ['States only', 'a judged screen takes input'], cases: ['intake/project.md'] },
+  'color change': { limit: 140, mode: 'tune', surface: surface('application'), on: ['color'], duties: false, cases: ['intake/project.md', 'direction/palette-change.md'] },
+  'larger change of one part, web': { limit: 145, mode: 'tune', surface: surface('application'), on: ['spacing or type changes'], cases: ['intake/project.md'] },
+  'new screen in an existing web product': { limit: 185, mode: 'tune', surface: surface('application'), kind: true, on: [...SCREEN, DATA[1], 'part takes input'], cases: ['intake/project.md'] },
+  'new web app': { limit: 210, mode: 'sketch', surface: surface('application'), kind: true, on: [...NEW, DATA[0], 'web', 'web, page structure open'], cases: [] },
+  'new work tool': { limit: 215, mode: 'sketch', surface: surface('application'), kind: true, on: [...NEW, DATA[0], 'web', 'web, page structure open'], cases: ['products/web/line-of-business.md'] },
+  'landing page': { limit: 205, mode: 'sketch', surface: surface('marketing'), kind: true, on: [...NEW, 'web', 'web, page structure open'], cases: [] },
+  'new app for two phones': { limit: 245, mode: 'sketch', type: 'mobile', surface: [], kind: true, on: [...NEW, DATA[0], 'native'], cases: ['intake/look.md'] },
+  'review, web': { limit: 145, mode: 'review', surface: surface('application'), kind: true, on: ['States only', DATA[2], 'a judged screen takes input'], cases: ['intake/project.md'] },
+  'review, two phones': { limit: 175, mode: 'review', type: 'mobile', surface: [], kind: true, on: ['States only', DATA[2], 'a judged screen takes input'], cases: ['intake/project.md'] },
 };
 // Every condition a route may use. A new one fails the test below until someone decides which jobs meet it.
 const OFF = ['native, sample pages asked', 'Resumed here without stage 2', 'part adds to the shell', 'density', 'motion', 'icons',
@@ -45,7 +51,7 @@ function load({ mode, type = 'web', surface: own = [], on, duties = true, cases:
 test('each kind of job stays inside its size', (t) => {
   const over = [];
   for (const [name, job] of Object.entries(JOBS)) {
-    const list = load(job), kb = size(list) / 1000;
+    const list = load(job), kb = (size(list) + (job.kind ? KIND : 0)) / 1000;
     t.diagnostic(`${name}: ${list.length + 1} files, ${kb.toFixed(1)} of ${job.limit} KB`);
     if (kb > job.limit) over.push(`${name}: ${kb.toFixed(1)} KB, limit ${job.limit}`);
   }

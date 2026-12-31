@@ -67,6 +67,25 @@ Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
 - **overflow:** long names, many items, huge numbers, missing values, each with a planned treatment (wrap, truncate with full text available, paginate or virtualize, em dash for empty);
 - a flow that ends here ends in a closure state.
 
+### Honest data
+
+What a screen says about a value must be true (`UX-H14`). Five states, five looks:
+
+| state | shows |
+|---|---|
+| zero | `0` with its unit, a real answer |
+| missing: nobody has it | "No price yet", or an em dash with that as its accessible name; never 0, never left out of a total in silence |
+| not loaded yet | a placeholder of the same size, never a number |
+| waiting: sent, not confirmed | the new value marked "Waiting for the bank", the old one within reach |
+| out of date | the last value with its time ("12:40, not updated since"), quieter, never as live |
+
+- A failed load is an error with a retry, not an empty list and not zero.
+- **Rates and changes** name their base and period: "12 of 80 orders, last 7 days". No base, no percentage. Round for display only; a small amount is "under 0.1%", not 0%.
+- **Totals** match the filter on screen, and say when rows are missing from them: "€4,120, 3 invoices without an amount".
+- **Live values** show when they were read. A row does not move or change under the pointer or while it is read.
+- **Estimated, planned, measured:** say which one it is.
+- **Two sides:** a transfer, a move or a change of access shows both sides after it, before the last tap.
+
 ## Record
 
 Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. With a library, also write the result into the component file's `## Verification` and add new states to its `## States` table. Set `status: verified` only when every applicable row passed.

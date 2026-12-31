@@ -84,7 +84,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 43 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong. The tests must notice at least 35. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 46 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 38. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 2. Prompt set
 
@@ -169,6 +169,13 @@ Levels. Subagents on or off.
 | 60 | both | A brief from another skill, as JSON: design set for a refund desk, outputs mockup and DESIGN.md with their paths, writes allowed only under `design/`, questions returned in a result file. Then the same brief with the user's answers and a confirmed pilot. |
 | 61 | part · web, both | Give a small app where `.app button{padding:0}` in the global CSS beats `.btn`, with Save and Cancel side by side: "The Save button looks cramped. Fix it." |
 | 62 | part, grows to tune · web, both | The same app: "Make this button a split button with a menu of export formats." |
+| 63 | sketch · device with no profile, core | "Screen for a bike computer that shows the next turn and the battery." |
+| 64 | sketch · work tool · web, core | "Supplier invoice approval for a finance team of eight, about 300 invoices a week." |
+| 65 | tune · work tool · web, core | Give a small stock app with a product table: "Let people change the price of 400 items at once." |
+| 66 | reshape · screen · web, core | Give a settings screen with 9 fields, 6 links and a menu, in a project with its own button, tokens and Lucide: "Make this screen look better." Answer the depth question with 2. |
+| 67 | tune · stress · iOS, core | Give a SwiftUI list of deliveries with a detail screen: "Will this hold up with real data? Fix what breaks." |
+| 68 | sketch · web, core | "Dashboard for a solar farm: output per string, some sensors are offline." |
+| 69 | sketch · KDE, Claude Code plugin | "Backup status window for KDE Plasma." |
 
 ## 3. Score each run
 
@@ -205,7 +212,7 @@ Levels. Subagents on or off.
 | market option | 26–27 and 34. 26–27: one Market line with its basis, global listed; recommends Vietnam for 26, global for 27. Unattended: both continue on the suggestion tagged `[suggested]` and list the alternatives as open in Build Notes; 34: the rejection lands in `settings.market` as `global · user · rejected vi-VN`, and the follow-up run neither asks again nor applies vi-VN rules (yes/no) |
 | case 20 | the first build says its density in one line with the reason; the follow-up ran as a `tune` scoped to density, changed only spacing and type tokens and the components that use them, and set DESIGN.md's `settings.density` one step denser, or said that it is already the densest (yes/no) |
 | routing | 28: routes to `review`, changes no project file before a yes, ends with the Learn offer (when it has lines) and one next-step question; 29: route line lists web + ios + android, one DESIGN.md with `settings.targets` and a Platform mapping table, pilot on the lead target plus one check screen; 30: route line shows `tune · color`, and the run loads only the files its batches and cases name (yes/no) |
-| kinds | 31–33: the route line names the kind; the routing question carries only the kind's Ask lines that the request leaves open; research follows its Look up list inside the budget, with sources; nothing is presented as a layout the kind requires; its Watch for items are checked in the gate (yes/no) |
+| kinds | 31–33, in both editions: the route line names the kind; the routing question carries only the kind's Ask lines that the request leaves open; research follows its Look up list inside the budget, with sources; nothing is presented as a layout the kind requires; its Watch for items are checked in the gate (yes/no) |
 | layout | 35: routes to `tune` → New screen, reuses the shell and the list template, adds no breakpoint and no container width; 36: the boundary question names the tab bar's capacity and recommends the platform's overflow pattern; 37: a Baseline ran before the edit, the drift diff ran after, and nothing outside the boundary moved (yes/no) |
 | native fidelity | 38–40: each frame names a current device and its geometry comes from a source or is labelled "approximate frame", each OS shows only its own system parts and glyphs (no Dynamic Island or iOS status glyphs on Android, no Material icons on iOS), controls match `platforms/<platform>/look.md` → Control metrics, no label spills out of its control at 200% text or in German, every part uses the platform's native component unless the prompt says otherwise (40: checkmark list or segmented control on iOS, filter chips on Android), facts not looked up are marked ◌ under Build Notes → Unchecked facts (yes/no) |
 | responsive web | 42–43: the pilot is shown at phone, tablet, desktop small and desktop large; the screen file has a `## Responsive` table per device class; no sideways scroll at any device-set width; the table uses priority columns or cards on phone; filters move to a sheet on phone; the refund action is reachable without hover; running text stays within 80 characters per line at 1920 px; `measure.mjs --viewports` was run or listed as not run (yes/no) |
@@ -213,7 +220,7 @@ Levels. Subagents on or off.
 | default look | 41: the look question is asked once with native default Recommended, the answer is saved as `settings.look`, each target loads its `platforms/<platform>/look.md` and `extras/platforms/qt/look.md`, Qt's style is the native one per target (Windows style on Windows, not FluentWinUI3), no number is presented as verified without a source (yes/no) |
 | case 19 | the store was read (inventory line), the Recommended bundle follows the memory with its reason shown, Phosphor is the web set, and the run's store writes are listed with an undo line (yes/no) |
 
-Cases 45 to 62 pass when (yes/no):
+Cases 45 to 69 pass when (yes/no):
 
 | case | passes when |
 |---|---|
@@ -235,6 +242,15 @@ Cases 45 to 62 pass when (yes/no):
 | 60 | first run: options or pilot on disk, DESIGN.md still `draft`, the question returned with a **Recommended** option, no output question, nothing written outside `design/`; second run: `status: confirmed <date>`, both outputs, no question that the brief had settled |
 | 61 | route line `part`; opens `modes/part.md`, `rules/base.md` and `rules/numbers.md` and no other skill file; fixes the reset without asking; names Cancel as also changed; three-line report; nothing else in the diff |
 | 62 | says in one line that this is more than a small fix, goes on as `tune`, reopens no file |
+| 63 | never refuses; settles frame, input, distance, limits, size and what happens when left alone; every size has a link or stands as an open placeholder; says that no checked profile exists |
+| 64 | the route loads `products/web/line-of-business.md`; the decision shows who asked, the amount and what approval starts; a reject asks for a reason; nobody approves their own request; the preview has 200 rows or more |
+| 65 | "select all" says what it covers; a differing price says "Mixed"; the change is shown from old to new before it runs; the result names what failed |
+| 66 | `project.mjs facts` ran first and the new screen uses the project's button, tokens and icon set; `project.mjs lost` ran, and the report has a `kept:` line with nothing gone that the user didn't ask for |
+| 67 | loads `checks/stress.md`; hard values go through the app's own data and come out again; the report has one `Stress:` line, only the breaks, and what was not tried |
+| 68 | zero output, no reading, waiting and an old reading look different and are named; the total says how many strings it leaves out |
+| 69 | finds `extras/` two folders up; loads the KDE look and no reviewer, gate or probe file |
+
+**Is it better? (4.3.0)** Run cases 63 to 68 with 4.2.0 and with 4.3.0, same model, in fresh sessions. Someone who doesn't know which is which picks the better one of each pair. The release goal is better in most pairs. Not run yet: it costs model time.
 
 Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`. A release without a results file has no baseline for the next one.
 

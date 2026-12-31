@@ -23,6 +23,23 @@ A project with a DESIGN.md, and maybe a library folder beside it. Read only what
 - **Ledger is locked.** Signature, rejected defaults and Conventions bind every new screen and component. A new exception needs a reason and a source, never a quiet tell. Any subagent or later session that builds a part gets the ledger (with Conventions) and Avoid list in its instructions.
 - **Existing library files stay in step.** Update the ones whose component or screen this run changed. Never start a library nobody asked for.
 
+## Facts first
+
+Before you propose a component, a color or an icon for a project with code, see what is there. One command, it only reads:
+
+```text
+node <skill-dir>/scripts/project.mjs facts [folder]
+```
+
+It prints the stack and UI kit, the components with how often each is used, color and other tokens, colors with no token, icon sets and the icons in use, fonts, shell and screens. A monorepo: give the app's folder and its shared UI folder.
+
+- **Use real names.** A plan, a prompt or code names only components, tokens and icons that the list or a file you opened shows. Never one the kit "usually has".
+- **The most used one is the rule.** Two buttons in the project: take the one with more uses, and mention the other once. Open its file before you use it: the list gives no props.
+- **Not in the list is not proof.** Search once for the thing by its job ("date", "picker") before you make a new one.
+- Two icon sets or many colors with no token: a fact for Build Notes, not a job to do now (`modes/tune.md` → Harvest and lock).
+
+No Node: search for the same things with the list below.
+
 ## Scan list
 
 Only for what DESIGN.md is missing or leaves open:

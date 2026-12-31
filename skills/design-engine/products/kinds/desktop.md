@@ -2,7 +2,9 @@
 
 Verified as of: 2026-12-13. Sources: https://learn.microsoft.com/windows/apps/design/ · https://developer.apple.com/design/human-interface-guidelines/designing-for-macos · https://developer.gnome.org/hig/ · https://develop.kde.org/hig/
 
-How a kind works (Look up adds to 3–5 same-category tools): `extras/products/web-kinds.md` → How a kind works. Base: `platforms/<os>/look.md` (menus, window controls, shortcuts, dialogs).
+Contents: Document and office editor · Code editor and IDE · Creative canvas: design, photo, video, audio · Media library and player · File manager and utilities · Communication: chat, mail, meetings · Menu bar and tray utility · Terminal and developer tools · Launcher and command palette · Monitoring dashboard · Installer and setup · AI assistant
+
+How a kind works, Look up adding to 3–5 tools of the same category: `products/index.md` → Kind. Base: `platforms/<os>/look.md` (menus, window controls, shortcuts, dialogs).
 
 ## Document and office editor
 
@@ -44,7 +46,7 @@ How a kind works (Look up adds to 3–5 same-category tools): `extras/products/w
 - **Ask:** Channels? Work or personal? Notifications, presence, calls, screen sharing?
 - **Look up:** OS notifications, do not disturb, camera and microphone permission; clients the market uses.
 - **Watch for:** notifications respecting focus modes · drafts kept (`UX-H8`) · reading position kept · status never by color alone (`UX-F2`).
-- **Borrow:** community-social variant; web ai-chat for conversation views.
+- **Borrow:** Community flow; web ai-chat for conversation views.
 
 ## Menu bar and tray utility
 
@@ -79,7 +81,7 @@ How a kind works (Look up adds to 3–5 same-category tools): `extras/products/w
 - **Ask:** Which OS installers or stores? First-run setup? Uninstall path?
 - **Look up:** OS packaging and store guidance.
 - **Watch for:** the OS's own installer before a custom one · no pre-checked extras (`UX-F3`) · clear permission requests · uninstall no harder than install (`UX-H9`).
-- **Borrow:** saas-onboarding variant for first run.
+- **Borrow:** Onboarding flow for first run.
 
 ## AI assistant
 

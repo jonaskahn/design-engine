@@ -7,7 +7,7 @@ Change, fix, restyle or add one component, section or screen inside something th
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
 - **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
-- **4 Verify**: rest loaded
+- **4 Verify**: `checks/stress.md` (new screen shows people's or live data); rest loaded
 
 ## Scope
 
@@ -29,6 +29,7 @@ Scoped tunes:
 | `tune · motion` | harvest existing motion, then `elements/motion.md` | the part's Motion Map rows |
 | `tune · icons` | only the requested set, level or exceptions, and the slots they touch | persist in DESIGN.md settings and component files |
 | `tune · market` | `intake/market.md` → Choose with the new pick or rejection, then the market note; list what changes (formats, script, color meanings, legal floor, density range) and the cost once | `settings.market`; only the parts the change touches |
+| `tune · stress` | `checks/stress.md` on the screens in scope, top tasks first | only what broke: fixed inside the scope, the rest listed; the look stays |
 
 ## Harvest and lock
 
@@ -81,6 +82,8 @@ Ask only what the existing design can't answer: a component type with no precede
 
 Before any edit, when the screen can render, capture the containing screen and every screen that uses the touched components, in the widths and themes of `checks/quick-check.md` → 2. Look. A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
 
+Also write down what the screen can do, before the first edit: `node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files of the screen>` (`checks/quick-check.md` → Nothing lost).
+
 ## Handoff and build
 
 - Handoff: `delivery/handoff.md` → Tune handoff. The prompt covers only the part. It names the files and components to reuse, and the slot. It says what must not change: the shell, the template, the neighbours.
@@ -90,7 +93,8 @@ Before any edit, when the screen can render, capture the containing screen and e
 - Verify, in order:
   1. `elements/components.md` on every component touched, including states the change needs (a loading state on a button made async).
   2. `checks/quick-check.md` on the containing screen: the changed files, the touched parts in every state, and parts that read a changed token.
-  3. Compare with the Baseline: same screens, widths, themes, live data masked. Nothing outside the boundary moved. Real drift: fix it, or widen the boundary with the user's yes.
+  3. Nothing lost (`checks/quick-check.md`): every link, field and action still there, or gone because the user asked.
+  4. Compare with the Baseline: same screens, widths, themes, live data masked. Nothing outside the boundary moved. Real drift: fix it, or widen the boundary with the user's yes.
 
 ## Breaking on purpose
 

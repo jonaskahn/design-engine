@@ -1,6 +1,6 @@
 # Application surface
 
-App screens, dashboards, admin panels, internal tools, workflow interfaces.
+App screens, dashboards, admin panels, internal tools, workflow interfaces. Records about money, people, stock or cases, worked on all day: `products/web/line-of-business.md` too.
 
 ## Required context
 

@@ -49,4 +49,4 @@ collage | layered cut paper, mixed type, tape and grain from real material | art
 - Layout patterns (bento, conversion "levels", isometric): `products/web/page-structures.md` → Layout patterns.
 - UI kits (dashboard, enterprise, admin) are surfaces: use a system entry (`ant-design`, `cloudflare-kumo`, `shadcn-ui`, `ibm-carbon`).
 - Script and market styles (Urdu, Arabic, CJK): `intake/market.md`; Nastaliq: `extras/markets/research.md` → Nastaliq script (Urdu).
-- Event themes: `extras/products/flows/event-page.md` → Theme from the event.
+- Event themes: `products/flows.md` → Theme from the event.

@@ -38,12 +38,12 @@ Carry explicit answers forward; ask only what is missing:
 
 ## Pilot and library
 
-Before any edit, capture the key screen and its siblings at the widths and themes of `checks/quick-check.md` → 2. Look. Keep them beside the pilot and delete them on confirmation.
+Before any edit, capture the key screen and its siblings at the widths and themes of `checks/quick-check.md` → 2. Look. Keep them beside the pilot and delete them on confirmation. In real code, also list what the screens can do (`checks/quick-check.md` → Nothing lost): a new look removes no link, field or action by accident.
 
 Until the user confirms:
 - No DESIGN.md yet, docs chosen: write a `draft` one with the preserved values and the brief; its Overview says it is a reshape. A confirmed one stays as it is: the preserve list, the brief and the picked bundle go in `previews/direction.md`, deleted on confirmation.
 - In real code, new values apply to the pilot screen only, never to tokens that other screens share.
 
-Pilot the key screen (`modes/sketch.md` → Pilot) against the preserve list and primary improvement; check that everything on the list is still there.
+Pilot the key screen (`modes/sketch.md` → Pilot) against the preserve list and primary improvement; check that everything on the list is still there, and that nothing was lost.
 
 On confirmation: write DESIGN.md when docs is an output, update it and existing library files otherwise; mark user overrides `# overridden by user instruction`. Screens awaiting the new direction keep their files, index status reset to `planned` for `continue`.

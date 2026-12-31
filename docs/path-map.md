@@ -2,7 +2,20 @@
 
 Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md` files and forks.
 
-Contents: 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+Contents: 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+
+## 4.2.x to 4.3.0
+
+What a product is moved from the full edition to core.
+
+| 4.2.x | 4.3.0 |
+| --- | --- |
+| `extras/products/web-kinds.md` | `products/kinds/web.md`; How a kind works: `products/index.md` → Kind |
+| `extras/products/mobile-kinds.md` | `products/kinds/mobile.md` |
+| `extras/products/desktop-kinds.md` | `products/kinds/desktop.md` |
+| `extras/products/flows/booking.md`, `community-social.md`, `nonprofit-donation.md`, `event-page.md`, `saas-onboarding.md` | one heading each in `products/flows.md` |
+| `extras/products/planned.md` | `products/unknown-device.md` |
+| `extras/index.md` → Variant, Kind | `products/index.md` → Flow, Kind |
 
 ## 3.4.x to 4.0.0
 

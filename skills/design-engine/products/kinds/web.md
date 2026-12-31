@@ -2,14 +2,9 @@
 
 Verified as of: 2026-12-13. Sources: https://design-system.service.gov.uk/patterns/ · https://www.w3.org/TR/WCAG22/
 
-## How a kind works
+Contents: Learning and courses · Public service and government forms · Local business · Media and streaming · Public community or forum site · Status page · Sign-in and account pages · Pricing page · Crowdfunding and auctions · Developer portal and API docs · Help center
 
-A kind adds open points to the routed surface or app file. It never picks layout, pattern or look; answers, research and direction pick do. Novelty budget holds (`UX-H12`). It never overrides a platform convention; the profile stays the base. Matching: `extras/index.md` → Kind.
-
-- **Ask:** questions that change the result. They join the routing or pick turn, count toward its limit and overflow first (`intake/request.md` → Turns). Skip what request, code, library or market answers.
-- **Look up:** inside the shared research budget (`extras/intake/research.md` → Budget). Official platform pages first, then 3–5 shipped products of the same category and market; each kind lists only additions. A finding is a sourced option, never a rule. No web tools: ask instead; Build Notes say "kind research not run".
-- **Watch for:** floors, laws and failure modes, each pointing to the rule that owns it.
-- **Borrow:** whose Required context it reuses.
+How a kind works: `products/index.md` → Kind. Look up adds to 3–5 shipped products of the same category and market.
 
 ## Learning and courses
 
@@ -30,7 +25,7 @@ A kind adds open points to the routed surface or app file. It never picks layout
 - **Ask:** Which place (restaurant, clinic, salon, hotel, shop)? Visitor's first act: call, book, order, find the way, see prices? What is real today (hours, menu, price list, booking system)?
 - **Look up:** same-kind places in the city; local platforms for maps, reviews, booking, messaging (`intake/market.md`).
 - **Watch for:** hours, prices, reviews, photos only from the owner, never invented (`UX-F3`) · phone and address as tappable text · menus and prices as text, not images · clinic health or legal claims.
-- **Borrow:** marketing; booking variant if people book.
+- **Borrow:** marketing; Booking flow if people book.
 
 ## Media and streaming
 
@@ -44,7 +39,7 @@ A kind adds open points to the routed surface or app file. It never picks layout
 - **Ask:** Read-mostly or posting-heavy? Who moderates, with which tools? Real names, handles or anonymous? Search traffic?
 - **Look up:** communities of same topic and size; market rules on user content, reporting, age.
 - **Watch for:** report and block from every post · activity and member counts from real data (`UX-F3`) · long threads readable, linkable · personal data in profiles.
-- **Borrow:** community-social variant, on content or application.
+- **Borrow:** Community flow, on content or application.
 
 ## Status page
 
@@ -72,7 +67,7 @@ A kind adds open points to the routed surface or app file. It never picks layout
 - **Ask:** Donations, rewards, equity or auction? Goal missed or bid beaten: then what? Who vets those asking for money?
 - **Look up:** same-model platforms; market rules on fundraising, auctions, payment holds.
 - **Watch for:** totals, backers and bids from real data only (`UX-F3`) · deadlines from real end times, with time zone · fees and refund rules before payment · no pressure wording (`UX-H9`).
-- **Borrow:** commerce; nonprofit-donation variant for donations.
+- **Borrow:** commerce; Donation flow for donations.
 
 ## Developer portal and API docs
 

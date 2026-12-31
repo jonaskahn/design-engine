@@ -4,14 +4,14 @@ Contents: Messaging · Shopping · On-demand: delivery, rides, local services ·
 
 Verified as of: 2026-12-13. Sources: https://developer.apple.com/design/human-interface-guidelines/designing-for-games · https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
 
-How a kind works (Look up adds to 3–5 same-category apps): `extras/products/web-kinds.md` → How a kind works. Base: `platforms/ios/look.md`, `platforms/android/look.md`.
+How a kind works, Look up adding to 3–5 apps of the same category: `products/index.md` → Kind. Base: `platforms/ios/look.md`, `platforms/android/look.md`.
 
 ## Messaging
 
 - **Ask:** One-to-one, groups, channels? Media (voice notes, photos, files, calls)? End-to-end encrypted? Standalone or inside a product?
-- **Look up:** platform pages on notifications, share sheets, keyboard handling; messaging apps used in the market (`extras/markets/research.md` → What a market changes).
+- **Look up:** platform pages on notifications, share sheets, keyboard handling; messaging apps used in the market (`intake/market.md`).
 - **Watch for:** sending, sent, failed states not by color alone (`UX-F2`) · reading position kept as messages arrive (`elements/motion.md` → Eye comfort) · drafts kept (`UX-H8`) · block and report in reach.
-- **Borrow:** community-social variant; ai-chat for the conversation view.
+- **Borrow:** Community flow; ai-chat for the conversation view.
 
 ## Shopping
 
@@ -25,7 +25,7 @@ How a kind works (Look up adds to 3–5 same-category apps): `extras/products/we
 - **Ask:** Which of three sides (customer, provider, business) is this app? What shows while people wait? Cash, wallet or card?
 - **Look up:** platform pages on location permission, live updates, background tasks; same-service apps in the same city.
 - **Watch for:** location asked when needed, with reason · arrival times and prices from real data, with what changes them (`UX-F3`) · a person reachable when things go wrong.
-- **Borrow:** booking variant; web commerce for checkout.
+- **Borrow:** Booking flow; web commerce for checkout.
 
 ## Money: wallets, banking, payments
 
@@ -60,7 +60,7 @@ How a kind works (Look up adds to 3–5 same-category apps): `extras/products/we
 - **Ask:** Planning, on the move, both? Walking, driving, transit? Offline areas? In-app bookings?
 - **Look up:** platform map, location and live update pages; map providers that work well in the market.
 - **Watch for:** location permission with reason and precise-or-approximate choice · glanceable while moving: few words, large targets (`UX-F1`) · times in local time zone.
-- **Borrow:** booking variant when people book.
+- **Borrow:** Booking flow when people book.
 
 ## News and reading
 
@@ -74,7 +74,7 @@ How a kind works (Look up adds to 3–5 same-category apps): `extras/products/we
 - **Ask:** Language, school subjects, skills? Short daily or long sessions? Children?
 - **Look up:** platform rules for children's apps.
 - **Watch for:** pressuring streaks and reminders (`UX-S12`) · audio with text · market rules on children's data and ads.
-- **Borrow:** Ask part of `extras/products/web-kinds.md` → Learning and courses.
+- **Borrow:** Ask part of `products/kinds/web.md` → Learning and courses.
 
 ## Productivity: notes, tasks, calendar
 
@@ -106,7 +106,7 @@ How a kind works (Look up adds to 3–5 same-category apps): `extras/products/we
 
 ## Widgets, live updates and companion surfaces
 
-- **Ask:** Which surface: home screen widget, lock screen, live update, car? Watch not supported yet (`extras/products/planned.md`). One thing shown at a glance? Change rate?
+- **Ask:** Which surface: home screen widget, lock screen, live update, car, watch (`products/unknown-device.md`)? One thing shown at a glance? Change rate?
 - **Look up:** platform pages for that surface, size and update limits; apps using it well.
 - **Watch for:** one task per surface · data age shown when it can go stale · taps open the right place.
 - **Borrow:** the host app's tokens.

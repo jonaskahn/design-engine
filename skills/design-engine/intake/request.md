@@ -10,7 +10,7 @@ Read only design-bearing files. Never open `.env`, credentials or secrets.
 
 1. **DESIGN.md**: repo root, then `docs/`, then `design/`. Read front matter (`settings:`, tokens), Components index, Screens index.
 2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files, don't read them (`intake/project.md → Load`).
-3. **Code**, for what DESIGN.md leaves open: `intake/project.md → Scan list`, in one more batch.
+3. **Code**, for what DESIGN.md leaves open: `intake/project.md → Facts first`, then its Scan list, in one more batch.
 4. Components and screens in code that the indexes don't list.
 5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
 6. Market signals, below.
