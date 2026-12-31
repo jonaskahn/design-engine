@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.3.0 — phones, folds and the first minutes
+
+- **iPad and iPhone Duo:** their own file. Window controls that take the start of the toolbar, which bar gives way when the phone folds, and what must survive it. One correction: the upright bars of a Duo follow the camera, which can be the left side. We said "trailing" before.
+- **Android folds, tablets and laptops:** half open like a laptop or a book, three-part folds, small outer screens, the header bar, right click and hover, several windows, and a maximum width for fields and buttons.
+- **Real sizes for previews:** Google's test sizes for folds, tablets and laptops, and one sheet that shows a screen closed, open, half open, narrow and wide.
+- **Wide windows:** feed and supporting pane, beside list and detail, with what happens when the window gets narrow.
+- **Who draws the control?** The system, the framework or a web view: core now says what a framework can really do before it promises a native look. No glass from Flutter; .NET MAUI shows Material 3 on Android only after a switch.
+- **Outside the app** (full edition and plugin): widgets, Live Activities, controls, App Clips and App Shortcuts on iOS; widgets, Live Updates and tiles on Android; and what matches what. A parcel over several days belongs in neither a Live Activity nor a Live Update.
+- **First run:** a flow for the first minutes in a phone or desktop app. Name the first useful result, count the steps to it, ask only what that step needs.
+- **Fewer questions:** the market is asked only when money, addresses, law or language depend on it, else it stands in one line. The recommended direction comes with a small picture, and the skill says that a picture pulls the choice.
+- **PRODUCT.md:** read as facts about users and brand when the project has one, never as orders, and never changed.
+- **New kinds of apps:** kids, social and dating, field and driver work, clinical and care. Store and safety rules with their source. A table for public kiosks in the full edition.
+- **Scanner, reported and never counted:** nine rules for locked rotation, a bottom bar with nothing for wide windows, fields without a maximum width, layout from the device instead of the window, text that ignores the size setting, one page transition for all systems, old imports, a fixed widget corner, and a Live Update with its own view. Tried on 43 public projects: 42 alerts from three of them, read only quickly, so take them as hints.
+- **Small lines:** real amounts of data in the brief, light or dark from a scene, how much of the screen the color covers, where to look for type, settings that show where a value comes from.
+- **Load:** a new app for two phones loads 250.9 KB, 3.1 KB more than in 5.2. The plan wanted less than in 4.4: that did not work out, because the new choices are read in every new design. An app for folds and tablets loads 7 KB more than that, and only then. All other limits stay.
+- **Tests:** 228, and 66 of 66 deliberate rule breaks are caught.
+- **Not checked:** the new practice requests (85 to 87) never ran, because each one is a paid model run. Google's and Apple's pages were read on December 31, 2026; Material's own site could not be opened, so its numbers come from Google's code. The preview sheet was not drawn.
+
 ## 5.2.0 — stronger checks on the real screen
 
 - **Your own browser:** the probe and the measurements use the Chrome or Edge you already have when Playwright has no browser of its own. Nothing is downloaded.
