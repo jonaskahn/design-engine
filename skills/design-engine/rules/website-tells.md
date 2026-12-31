@@ -8,7 +8,7 @@ For personal, marketing, shop and content pages, beside `rules/anti-slop.md`: sa
 - one family for everything, no pairing, on marketing and personal sites
 - one italic, serif or accent-colored word in sans headline (`italic-word`)
 - tracked all-caps eyebrow over every section (`eyebrow-everywhere`)
-- oversized hero headline (`huge-heading`) with crushed negative tracking (`letter-spacing`)
+- hero headline so large that the first action leaves the view (`huge-heading`), or with crushed tracking (`letter-spacing`). Size alone is no tell
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 **Layout**
