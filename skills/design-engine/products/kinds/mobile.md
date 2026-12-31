@@ -108,5 +108,5 @@ How a kind works, Look up adding to 3–5 apps of the same category: `products/i
 
 - **Ask:** Which surface: home screen widget, lock screen, live update, car, watch (`products/unknown-device.md`)? One thing shown at a glance? Change rate?
 - **Look up:** platform pages for that surface, size and update limits; apps using it well.
-- **Watch for:** one task per surface · data age shown when it can go stale · taps open the right place.
+- **Watch for:** one task per surface, not a small copy of a screen · data age shown when it can go stale · taps open the right place · iPhone widgets have no scrolling list and no text field ✓ · a Live Activity ends after 8 hours ✓ · Android takes no ads, chat or parcel tracking as a Live Update ✓.
 - **Borrow:** the host app's tokens.

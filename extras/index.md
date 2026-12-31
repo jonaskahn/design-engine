@@ -14,6 +14,7 @@ The Claude Code plugin keeps this folder beside the skill: two folders above `SK
 | GNOME, KDE or Qt | `extras/platforms/<os>/look.md` beside `products/desktop-app.md`; `extras/platforms/<os>/frame.md` for a preview; `extras/platforms/qt/styles.md` for a Qt style other than Fusion or native |
 | native target | `extras/elements/icons-native.md`, `extras/elements/components-native.md` when parts are drawn or built; the platform's parts and build files as their two rows under Cases say |
 | cross-platform framework in use | `extras/platforms/frameworks.md` |
+| widget, Live Activity, control, App Clip, App Shortcut | `extras/platforms/ios/surfaces.md` |
 | a brand, app or style named as the reference; `mirror` | `extras/references/index.md`, then only that `extras/references/brands/<slug>.md`, or `extras/references/styles.md`; picked: `extras/references/lock-in.md` |
 
 Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component sheet, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check and the step is left out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
@@ -81,6 +82,7 @@ In every mode. With the named stage, or beside the file that names it.
 | Android, Windows, GNOME or KDE preview or build draws a part listed in the file; Windows UI in a non-Latin script or at compact density | `extras/platforms/<os>/parts.md` |
 | native build asked, or a native Final Prompt with a Motion Map | `extras/platforms/<os>/build.md` |
 | Qt style other than Fusion or native | `extras/platforms/qt/styles.md` |
+| widget, Live Activity, control, App Clip, App Shortcut | `extras/platforms/ios/surfaces.md` |
 | macOS app supports touch | `extras/platforms/macos/changes.md` → Touch input |
 | file refresh or release check (KDE: no file) | `extras/platforms/<os>/changes.md` with `extras/intake/research.md` |
 | build asked | `extras/delivery/build.md` |

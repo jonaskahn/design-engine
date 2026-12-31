@@ -18,7 +18,7 @@ Skill files are read by agents on every run. Every word costs context. Every fac
 ## File names
 
 1. A name never repeats its folder: `direction/pick.md`, not `direction/direction.md`.
-2. Each platform is a folder, with the same file names in every one: `look.md`, `frame.md`, `parts.md`, `build.md`, `changes.md`, `tokens.json`.
+2. Each platform is a folder, with the same file names in every one: `look.md`, `frame.md`, `parts.md`, `build.md`, `changes.md`, `tokens.json`, and where a platform has them `large.md` (big and folding screens) and `surfaces.md` (what shows outside the app).
 3. Plain words a new reader understands: `duties`, not `contract`.
 4. Words the user sees (surface, kind) and `settings:` keys in DESIGN.md never change with a folder.
 
