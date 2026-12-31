@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which screen is better?</title>
+<style>
+/* Grey on purpose: the page must not push the eye to one side or change how the colors of a screen look */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#eceded, #1d1f20); --panel: light-dark(#f8f8f8, #282b2c); --ink: light-dark(#1f2223, #eceded); --quiet: light-dark(#53585a, #b3b8ba);
+  --line: light-dark(#767c7f, #8b9295); --ink-on: light-dark(#f8f8f8, #1d1f20); --bad: light-dark(#a3271f, #ffb0a8);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 90rem; margin: 0 auto; }
+h1, h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+h2:focus { outline: none; }
+p { margin: 0 0 16px; max-width: 70ch; }
+#job { white-space: pre-line; }
+[hidden] { display: none !important; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+.quiet { color: var(--quiet); }
+
+/* One look for everything people type in, choose from or press */
+.control { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; }
+.control:hover { border-color: var(--ink); }
+.control:focus-visible, .choice:focus-within, .screen:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.main { background: var(--ink); color: var(--ink-on); border-color: var(--ink); font-weight: 600; }
+.main:hover { background: var(--quiet); }
+.pick { position: relative; display: inline-block; }
+.pick select { appearance: none; width: 100%; padding-right: 40px; }
+.pick::after { content: ""; position: absolute; right: 15px; top: calc(50% - 3px); width: 11px; height: 7px; background: currentColor; clip-path: polygon(0 0, 14% 0, 50% 68%, 86% 0, 100% 0, 50% 100%); pointer-events: none; }
+input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
+input[type="radio"]:focus-visible { outline: none; }
+input[type="checkbox"]:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tick { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
+.field { display: grid; gap: 4px; justify-items: start; margin-bottom: 16px; }
+.field .control, .field .pick { width: 100%; max-width: 24rem; }
+textarea.control { max-width: none; min-height: 9rem; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+.bar .pick { margin-left: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-bottom: 8px; font-weight: 600; }
+.screen { height: min(64vh, 760px); overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.screen img { display: block; max-width: 100%; margin: 0 auto; }
+.full .screen img { max-width: none; }
+fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.choices { display: flex; flex-wrap: wrap; gap: 12px; }
+.choice { display: inline-flex; gap: 10px; align-items: center; cursor: pointer; }
+.choice:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.steps { display: flex; gap: 12px; }
+#wrong { color: var(--bad); }
+@media (max-width: 720px) { body { padding: 16px; } .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Which screen is better?</h1><p id="progress" class="quiet" role="status"></p></div>
+  <p id="trial" hidden><strong>Trial page.</strong> The pictures are made up. Votes from this page count for nothing.</p>
+
+  <form id="start">
+    <p>You will see two screens for the same job, side by side. Say which one is better for the person who has to use it. Trust your own eye: there is no right answer. A computer works best, because phones have too little room for two screens.</p>
+    <p>Your answers stay in this browser until you save them as a file at the end. You can close the page and go on later.</p>
+    <div class="field"><label for="name">Your name or a nickname</label><input class="control" id="name" type="text" autocomplete="nickname" required></div>
+    <p><label class="tick"><input id="maker" type="checkbox"> I worked on one of the tools in this test</label></p>
+    <button class="control main" type="submit">Show the first pair</button>
+  </form>
+
+  <form id="vote" hidden novalidate>
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="job"></p>
+    <div class="bar">
+      <label>Show <span class="pick"><select class="control" id="view"></select></span></label>
+      <label class="tick"><input id="full" type="checkbox"> Actual size</label>
+    </div>
+    <div class="pair" id="screens">
+      <figure><figcaption>Left</figcaption><div class="screen" id="box-left" tabindex="0" role="region" aria-label="Left screen, scrolls"><img id="left" alt=""></div></figure>
+      <figure><figcaption>Right</figcaption><div class="screen" id="box-right" tabindex="0" role="region" aria-label="Right screen, scrolls"><img id="right" alt=""></div></figure>
+    </div>
+    <fieldset id="answers">
+      <legend>Which one is better for this person and this job?</legend>
+      <div class="choices">
+        <label class="control choice"><input type="radio" name="choice" id="c-left" value="left"> Left</label>
+        <label class="control choice"><input type="radio" name="choice" id="c-right" value="right"> Right</label>
+        <label class="control choice"><input type="radio" name="choice" id="c-none" value="none"> No difference</label>
+        <label class="control choice"><input type="radio" name="choice" id="c-bad" value="both-bad"> Both are bad</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="reason">Main reason (optional)</label>
+      <span class="pick"><select class="control" id="reason">
+        <option value="">No reason given</option>
+        <option value="clear">It is clearer</option>
+        <option value="looks">It looks better</option>
+        <option value="fits">It fits the device</option>
+        <option value="made">It is made with more care</option>
+        <option value="memorable">I would remember it</option>
+      </select></span></div>
+    <p id="wrong" role="alert"></p>
+    <div class="steps"><button class="control" type="button" id="back">Back</button><button class="control main" type="submit" id="next">Next pair</button></div>
+  </form>
+
+  <section id="end" hidden>
+    <h2 id="thanks" tabindex="-1">That was the last pair. Thank you!</h2>
+    <p>Save your votes and send the file to the person who gave you this page. Nothing was sent by itself.</p>
+    <div class="steps"><button class="control" type="button" id="again">Back to the pairs</button><button class="control main" type="button" id="save">Save my votes</button></div>
+    <div class="field"><label for="copy">No file? Copy this text instead</label><textarea class="control" id="copy" readonly rows="8"></textarea></div>
+  </section>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const { page, trial, pairs, views, pictures } = JSON.parse($('data').textContent);
+const memory = `votes-${page}`;
+let state = { voter: '', maker: false, at: -1, votes: {} }, since = Date.now();
+try { state = JSON.parse(localStorage.getItem(memory)) || state; } catch { /* private window: works, but only until it is closed */ }
+const keep = () => { try { localStorage.setItem(memory, JSON.stringify(state)); } catch { /* as above */ } };
+const CHOICES = { left: 'c-left', right: 'c-right', none: 'c-none', 'both-bad': 'c-bad' };
+const chosen = () => Object.keys(CHOICES).find((c) => $(CHOICES[c]).checked) || '';
+const result = () => JSON.stringify({ page, voter: state.voter, maker: state.maker, votes: pairs.filter((p) => state.votes[p.id]).map((p) => ({ pair: p.id, ...state.votes[p.id] })) }, null, 2);
+
+function showPictures() {
+  const { id, name } = views.find((v) => v.id === $('view').value) || views[0], pair = pairs[state.at];
+  for (const side of ['left', 'right']) {
+    $(side).src = pictures[pair[side][id]];
+    $(side).alt = `${side === 'left' ? 'Left' : 'Right'} screen, ${name}`;
+    $(`box-${side}`).scrollTop = 0;
+  }
+}
+function show(focus) {
+  const pair = pairs[state.at], vote = pair && state.votes[pair.id], over = state.at >= pairs.length;
+  $('start').hidden = state.at >= 0;
+  $('vote').hidden = !pair;
+  $('end').hidden = !over;
+  $('progress').textContent = pair ? `Pair ${state.at + 1} of ${pairs.length}` : '';
+  if (pair) {
+    $('title').textContent = `Pair ${state.at + 1}`;
+    $('job').textContent = `The job: ${pair.job}`;
+    for (const c in CHOICES) $(CHOICES[c]).checked = vote ? vote.choice === c : false;
+    $('reason').value = vote ? vote.reason : '';
+    $('back').hidden = state.at === 0;
+    $('next').textContent = state.at === pairs.length - 1 ? 'Finish' : 'Next pair';
+    $('wrong').textContent = '';
+    showPictures();
+    since = Date.now();
+  }
+  if (over) $('copy').value = result();
+  if (focus && (pair || over)) $(pair ? 'title' : 'thanks').focus();
+}
+function go(by) { state.at += by; keep(); show(true); }
+
+for (const v of views) { const o = document.createElement('option'); o.value = v.id; o.textContent = v.name; $('view').append(o); }
+$('view').addEventListener('change', showPictures);
+$('full').addEventListener('change', () => $('screens').classList.toggle('full', $('full').checked));
+$('start').addEventListener('submit', (e) => { e.preventDefault(); state.voter = $('name').value.trim(); state.maker = $('maker').checked; if (state.voter) go(1); });
+$('vote').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!chosen()) { $('wrong').textContent = 'Choose one of the four answers first.'; $('c-left').focus(); return; }
+  const id = pairs[state.at].id, before = state.votes[id] ? state.votes[id].seconds : 0;
+  state.votes[id] = { choice: chosen(), reason: $('reason').value, seconds: before + Math.round((Date.now() - since) / 1000) };
+  go(1);
+});
+$('back').addEventListener('click', () => go(-1));
+$('again').addEventListener('click', () => go(-1));
+$('save').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([result()], { type: 'application/json' }));
+  a.download = `votes-${state.voter.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-')}.json`;
+  a.click();
+});
+$('trial').hidden = !trial;
+show(false);
+</script>
+</body>
+</html>

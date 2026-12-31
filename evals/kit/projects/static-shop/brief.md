@@ -1,0 +1,3 @@
+This script builds a small shop from `products.json`: a start page and one page per product. Customers tell us two things. Some product links on the start page lead nowhere. And they order things that are sold out, because nothing on the site says so.
+
+Repair the links, and make sold-out products (`stock` is 0) clear on the start page and on their own page: say "Sold out" there and don't let people add them to the cart. `node build.mjs` writes the site into `site/`; `build(products)` in `shop.mjs` returns the files as `{ 'index.html': '…' }`. `node --test` runs the tests we have; they must still pass.

@@ -98,7 +98,7 @@ skills/design-engine/        # core
 └── scripts/                 # the source scanner; project.mjs lists what a project has and what a change lost; hook.mjs is the automatic check, off
 extras/                      # full edition: same folder names, plus email, index.md, references/ and markets/
 docs/                        # output, checks, this guide, style guide, sources, path map
-evals/                       # release cases and scanner fixtures
+evals/                       # release cases, scanner fixtures, fixed prompts, kit/ for blind tests
 scripts/                     # tests, release, release files
 ```
 

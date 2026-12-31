@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Green Sencha", "price": 890, "stock": 12, "about": "Fresh and grassy, 100 g." },
+  { "id": 2, "name": "Earl Grey & Orange", "price": 750, "stock": 0, "about": "Black tea with peel, 100 g." },
+  { "id": 3, "name": "Rooibos (loose)", "price": 520, "stock": 40, "about": "Without caffeine, 250 g." },
+  { "id": 4, "name": "Thé à la Menthe", "price": 980, "stock": 3, "about": "Green tea with mint, 100 g." }
+]

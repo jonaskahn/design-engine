@@ -1,6 +1,6 @@
 # Evals
 
-Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 1h. Scanner accuracy · 1i. Start test · 1j. Better, same or worse · 2. Prompt set · 3. Score each run · 4. Release bar
+Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 1h. Scanner accuracy · 1i. Start test · 1j. Better, same or worse · 1k. Test kit · 2. Prompt set · 3. Score each run · 4. Release bar
 
 Maintainer checks, run before each release. Not part of the skill: nothing here is loaded at run time.
 
@@ -200,6 +200,47 @@ How to read it, for votes and for faults alike:
 Ten briefs show only a very large difference. If people prefer one version 7 times out of 10, ten briefs with three votes each notice it in about 3 of 10 tests (tried with made-up votes). So a baseline that says "same" proves little, and only "better" or "worse" is news.
 
 **Sealed briefs:** the ten above are public, and the skill was tuned with them. A real proof also needs briefs that nobody on the project has seen. [`briefs/sealed.md`](briefs/sealed.md) is the letter to the person who writes them. Send it, and don't ask for more than the fingerprint. If open and sealed briefs disagree, trust the sealed ones.
+
+## 1k. Test kit
+
+```text
+node evals/kit/check.mjs                    # tries the whole chain for free, about 5 seconds
+node evals/kit/check.mjs --keep <folder>    # and keeps the files, so you can open the voting page
+```
+
+Five steps for a blind comparison, each one script. **No script starts a model on its own.** The runner uses a fake agent that copies a file, until you give it a command and say what it may cost.
+
+| step | script | makes |
+|---|---|---|
+| 1 | `run.mjs --out <folder>` | one fresh folder per build, with the pinned skill, the brief, logs, seconds, tokens and cost |
+| 2 | `capture.mjs <folder>` | the same 14 pictures of every page: phone, tablet and computer, light and dark, large text |
+| 3 | `faults.mjs <folder>` | `faults.json`, ten kinds of neutral fault |
+| 4 | `vote.mjs <folder> --new with --old without` | `vote/vote.html` to send, `key.json` to keep |
+| 5 | `analyze.mjs <folder> --votes <folder>` | the answer, by the rule in 1j |
+
+**A real run** needs your own yes to the cost each time:
+
+```text
+node evals/kit/run.mjs --out ~/kit-1 --pay-up-to 120 -- claude -p {prompt} --output-format json --model <model>
+```
+
+- Without `--pay-up-to` it prints the plan and stops. With it, no new build starts once the reported cost reaches the limit. The build that crosses the limit is still paid. An agent that reports no cost is stopped after one build.
+- Each build gets an empty home folder, so that your own skills and notes don't slip into the "without" version. The agent then has no sign-in: give it a key in its environment variable, or a folder that holds only the sign-in with `--home`. The agent is not locked in: it can still read other files on the machine, so use one that holds nothing private.
+- `--versions` compares other versions: `{ "new": { "ref": "v5.4.0", "say": "Use the design-engine skill." }, "old": { "ref": "v5.0.0", "say": "Use the design-engine skill." } }`, or a `folder` for another skill. `plan.json` keeps the fingerprint of each.
+- `--briefs` takes another JSON file, a folder of sealed briefs, or `projects`.
+
+**Projects.** `kit/projects/` holds five small ones with a planted fault or a missing part: a repair form, an orders table, a settings page, a command, a static shop. The agent gets `app/` and the text of `brief.md`. Its old tests must still pass, and `goal.test.mjs`, which it never sees, must pass too. `kit/repairs/` holds one right answer each, to prove that the tests can be met. Five projects alone can never give "better" or "worse": the rule needs six decided briefs.
+
+**Neutral faults.** `faults.mjs` looks for things that are wrong whatever the taste: broken tags, a button in a link, a label that points nowhere, a CSS variable nobody set, "NaN" on the screen. Only faults that no compared skill has a rule for are in, so nobody has practised them. How that was checked on 2026-12-31:
+
+- our scanner rules (`slop-scan.mjs --rules`) and every text and script of the skill, by search. A test repeats this: when the skill starts to teach one of them, the test fails and the fault has to leave the kit;
+- Impeccable at commit `98b3a9d` (its list of rules, its skill text) and Taste Skill at `033b4aa` (its checks and texts), by search, once. Look again before a run against them, and at every other skill you compare.
+
+Left out for that reason: links to nowhere, missing page title or language, sideways scroll, script errors, missing pictures, the same id twice.
+
+**Voting page.** One file that needs no network, built from normal form controls so that the keyboard is enough. Sides and order come from the seed. Two pairs come back at the end with the sides swapped, to see if a voter is steady. It holds pictures only, no code and no names. A name that a tool wrote on the screen itself is still visible: look through the pictures first.
+
+**What is not proven yet.** The capture ran only against a stand-in for the browser, and nobody has looked at the voting page in a real one. No real agent has been started, so the command above and its sign-in are untried. Phone and desktop apps are judged as drawings in HTML: real iOS and Android builds are not in the kit.
 
 ## 2. Prompt set
 

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour times</title>
+<style>
+:root { --ink: #1c2126; --page: #fbfbfa; --line: #d5d9dc; }
+body { margin: 24px; font: 16px/1.5 sans-serif; color: var(--ink); background: var(--page); }
+table { border-collapse: collapse; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.tide { animation: rise 200ms ease-out; }
+@keyframes rise { from { transform: translateY(4px); } }
+</style>
+</head>
+<body>
+<h1>Harbour times</h1>
+<p class="tide">Next high water in Husum: 14:20, 3.4 m.
+<table aria-labelledby="week">
+  <caption id="week">This week</caption>
+  <tr><th scope="col">Day<th scope="col">High<th scope="col">Low
+  <tr><th scope="row">Monday<td>14:20<td>20:35
+  <tr><th scope="row">Tuesday<td colspan="2">No reading
+</table>
+<ul><li>Heights are above chart datum.<li>Times are local.</ul>
+<form>
+  <fieldset><legend>Show heights in</legend>
+    <label><input type="radio" name="unit" checked> Metres</label>
+    <label><input type="radio" name="unit"> Feet</label>
+  </fieldset>
+  <label for="place">Harbour</label>
+  <select id="place"><option selected>Husum<option>Büsum</select>
+</form>
+<p><a href="#week">Back to this week</a> <button type="button">Print the table</button></p>
+</body>
+</html>

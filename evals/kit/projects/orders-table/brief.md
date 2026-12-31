@@ -1,0 +1,3 @@
+Our shop people work in this orders table all day. Two wishes: let them sort by date and by total, up and down, and stop showing "NaN" and "undefined" for orders that are not priced yet or have no customer name.
+
+`render(orders, { sort, down })` in `table.mjs` draws the table. `sort` is `'date'` or `'total'`, `down` is true for the largest or newest first; without `sort` the order stays as given. Orders without a total go last, both ways. A header that can sort is a link to `?sort=total` or `?sort=total&down=1`, and `aria-sort` on it says how the table is sorted now. `node build.mjs` writes `index.html`. `node --test` runs the tests we have; they must still pass.

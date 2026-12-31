@@ -1,0 +1,6 @@
+[
+  { "name": "backup", "state": "done", "minutes": 14 },
+  { "name": "rebuild-search-index-for-archive", "state": "failed", "minutes": 3 },
+  { "name": "send-invoices", "state": "done", "minutes": 1 },
+  { "name": "cleanup", "state": "waiting" }
+]
