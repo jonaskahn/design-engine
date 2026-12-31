@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, readdirSync, rmSync, chmodSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'scripts'));
   mkdirSync(join(dir, '.claude-plugin'));
-  for (const file of ['scripts/version.mjs', 'scripts/release.sh', 'scripts/publish-release.sh', 'scripts/pack.mjs', 'LICENSE']) copyFileSync(join(root, file), join(dir, file));
+  for (const file of ['scripts/version.mjs', 'scripts/release.sh', 'scripts/fresh.mjs', 'scripts/publish-release.sh', 'scripts/pack.mjs', 'LICENSE']) copyFileSync(join(root, file), join(dir, file));
   for (const name of ['plugin', 'marketplace']) writeFileSync(join(dir, `.claude-plugin/${name}.json`), '{"name":"design-engine","version":"3.1.1"}\n');
   mkdirSync(join(dir, 'skills/design-engine'), { recursive: true });
   writeFileSync(join(dir, 'skills/design-engine/SKILL.md'), '---\nmetadata:\n  version: "3.1.1"\n---\n');
@@ -121,6 +121,50 @@ test('"current" tags a version that is in the files but has no tag, and skips no
   assert.equal(run().status, 0);
   assert.equal(git('rev-parse', 'v3.1.1^{commit}'), head, 'nothing to commit, so no commit');
   assert.match(run().stderr, /v3\.1\.1 has a tag already/);
+});
+
+const fresh = (dir, ...args) => spawnSync(process.execPath, [join(dir, 'scripts/fresh.mjs'), ...args], { encoding: 'utf8' });
+
+test('platform facts: December files are fresh on December 31 and old on June 1', () => {
+  const now = fresh(root, '--today', '2026-12-31');
+  assert.equal(now.status, 0, now.stderr);
+  assert.doesNotMatch(now.stdout, /^2026-12-/m, 'nothing from December is old in December');
+  const june = fresh(root, '--today', '2027-06-01');
+  assert.equal(june.status, 0, 'old facts warn, they never fail');
+  const files = [...june.stdout.matchAll(/^(\d{4}-\d{2}-\d{2}) {2}(\S+)/gm)];
+  assert.deepEqual(files.map((f) => f[1]), files.map((f) => f[1]).toSorted(), 'oldest first');
+  // the dates move with every new check, so compare with what each file says
+  for (const os of ['ios', 'android', 'macos', 'windows', 'web', 'tv']) {
+    const file = `skills/design-engine/platforms/${os}/look.md`, date = /Verified as of: (\S+?)\./.exec(readFileSync(join(root, file), 'utf8'))[1];
+    assert.equal(files.some((f) => f[2] === file), date < '2027-02-01', `${file}, checked ${date}`);
+  }
+  for (const f of readdirSync(join(root, 'docs/sources'))) assert.match(readFileSync(join(root, 'docs/sources', f), 'utf8').split('\n').slice(0, 4).join('\n'), /(Verified as of|Read|Read on) \d{4}-\d{2}-\d{2}/, `docs/sources/${f} has a date`);
+});
+
+test('platform facts: 120 days is still fresh, a mixed date counts as its oldest part, and links are named', (t) => {
+  const { dir } = fixture(t), write = (file, text) => { mkdirSync(dirname(join(dir, file)), { recursive: true }); writeFileSync(join(dir, file), text); };
+  write('skills/design-engine/platforms/a/look.md', '# A\n\nVerified as of: 2027-01-01; two rows 2026-11-20. Sources: https://example.com/a.\n');
+  write('skills/design-engine/platforms/b/look.md', '# B\n\nVerified as of: 2026-12-02. Sources: docs/sources/b.md\n');
+  write('docs/sources/b.md', '# B: sources\n\nNotes for `skills/design-engine/platforms/b/look.md`. Read 2026-12-01.\n\n- Guide: https://example.com/b\n');
+  write('extras/never.md', 'Verified as of: never — a copy, last edited 2020-01-01; check it.\n');
+  write('extras/rule.md', '`Verified as of:` older than 3 months, or `Verified as of: <date>`: read again. Shipped 2020-01-01.\n');
+  const edge = fresh(dir, '--today', '2027-04-01').stdout; // 2026-12-02 is 120 days back
+  assert.deepEqual([...edge.matchAll(/^2\S+ {2}(\S+)/gm)].map((f) => f[1]), ['skills/design-engine/platforms/a/look.md', 'docs/sources/b.md']);
+  assert.match(edge, /^2026-11-20 .*\(132 days\)\n {2}https:\/\/example\.com\/a$/m);
+  assert.match(edge, /Never checked: 1 /);
+  assert.match(fresh(dir, '--today', '2027-04-02').stdout, /b\/look\.md \(121 days\)\n {2}https:\/\/example\.com\/b\n {2}notes: docs\/sources\/b\.md/);
+  assert.equal(fresh(dir, '--today', 'June').status, 2);
+});
+
+test('a release warns about old facts and still goes out', (t) => {
+  const { dir, git } = fixture(t);
+  writeFileSync(join(dir, 'extras/index.md'), 'Verified as of: 2020-01-01. https://example.com/old\n');
+  git('commit', '-am', 'Old fact');
+  entry(dir, '3.1.2');
+  const r = spawnSync('bash', ['scripts/release.sh'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stderr, /Warning: 1 of 1 dated files[^]*2020-01-01 {2}extras\/index\.md/);
+  assert.match(r.stdout, /Tagged v3\.1\.2/);
 });
 
 // A gh that keeps one release in a JSON file and writes down every call. Nothing leaves the machine.

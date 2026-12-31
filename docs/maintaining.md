@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-Contents: Editions · Tests · Releases · Release files · Slash command · Project structure
+Contents: Editions · Tests · Platform facts · Releases · Release files · Slash command · Project structure
 
 ## Editions
 
@@ -31,6 +31,21 @@ bash scripts/test.sh
 GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24, and Windows with Node.js 24. The Windows job also installs, updates and uninstalls with `install.ps1` in a temporary folder. `tests/install.test.mjs` runs `install.ps1` where PowerShell is on the machine and skips it elsewhere; everywhere it checks that both installers have the same options and say the same sentences. Change one, change the other.
 
 **The automatic check stays off** until a round of `evals/accuracy/` reaches 85% (`evals/README.md` → 1h). `tests/hook.test.mjs` fails when the newest number is not the one in `hook.mjs` and `docs/checks.md`, and when the gate is met, so that the wording changes on purpose. Any change to a Floor or Hard rule makes the number old: run a new round before you quote it.
+
+## Platform facts
+
+`node scripts/fresh.mjs` lists every file whose "Verified as of" date is more than 120 days back, oldest first, with its source links. `scripts/release.sh` prints the same list as a warning; it never stops a release. After you read a source again, change the rows first, then the date: in the `look.md`, its `tokens.json` and its file in `docs/sources/`.
+
+Dates alone miss a new system version. Every year, check again after:
+
+| when | what comes out | read again |
+|---|---|---|
+| June | Apple's WWDC: first look at the new systems | iOS, iPadOS, macOS and TV looks, frameworks; mark the rows as beta |
+| September | the finished Apple systems and new iPhones | the same files, `platforms/device-frames.md`, sizes and safe areas |
+| each big Android release, and Google I/O in May | Android, Material and Google TV | Android and TV looks, frameworks, device frames |
+| each big Windows release, mostly in autumn | Windows and WinUI | Windows look |
+| March and September | GNOME; KDE Plasma and Qt on their own dates | GNOME, KDE and Qt looks |
+| each release of this skill | hosts, browsers and frameworks change monthly | `products/hosted-app.md`, `platforms/web/`, `extras/platforms/frameworks.md` |
 
 ## Releases
 

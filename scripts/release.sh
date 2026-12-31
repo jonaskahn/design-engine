@@ -9,6 +9,9 @@ fail() { echo "$1" >&2; exit 1; }
 [[ $(git branch --show-current) == main ]] || fail 'Release from main: the workflow refuses a tag that is not on it'
 [[ -z $(git status --porcelain | grep -v '^.. CHANGELOG\.md$') ]] || fail 'Release requires a clean working tree; only CHANGELOG.md may be changed'
 
+# Old platform facts are a warning, never a stop.
+node scripts/fresh.mjs >&2 || true
+
 files=(.claude-plugin/plugin.json .claude-plugin/marketplace.json skills/design-engine/SKILL.md README.md)
 if [[ $increment == current ]]; then
     # The version is in the files already but was never tagged. Raising it again would skip a number.
