@@ -2,29 +2,29 @@
 
 For a screen that draws data. What a value may claim: `elements/components.md` → Honest data. Sizes and contrast: `rules/base.md` → Floors.
 
-Contents: Chart or not · Which one · Honest axes · Rates and comparisons · Words on the chart · Color · Using it · States · Phone · Native · Tells
+Contents: Chart or not · Which one · Honest axes · Counts before rates · Words on the chart · Color · Using it · States · Phone · Native · Tells
 
 ## Chart or not
 
-Write down the question the chart answers and what the person does next. No question: no chart.
+Cover the chart and read only the sentence beside it. What is lost?
 
-- One value: a number with its comparison. A few exact values, or a lookup: a table.
-- Shape, trend, outliers or many values at once: a chart, with the numbers one step away.
+- **Nothing:** leave the chart out. One value stands beside what it is held against.
+- **An exact value** somebody looks up: a table.
+- **Which one, how far, since when:** a chart, with the numbers one step away.
 
 ## Which one
 
-| question | chart | not |
+The screen's comparison picks the chart (`products/comparison.md`), not the shape of the data.
+
+| people hold | chart | not |
 |---|---|---|
-| how does it change over time | line; bars for amounts per period | area for several overlapping series |
-| which is bigger | bars, sorted by value; horizontal for long names | pie, bubbles |
-| what share of a whole | one divided bar; a pie only for two or three parts | many slices, donut with a number for decoration |
-| shares over time | stacked bars, few parts, the important one at the base | many thin bands |
-| how is it spread | histogram, or dots for few cases | an average alone |
-| do two things move together | scatter plot | two scales on one chart |
-| where do we lose people | bars per step, with count and share of the step before | a drawn funnel whose area means nothing |
-| planned against actual | bar with a target mark | gauge |
-| when, by day and hour | grid of tinted cells with a legend | 24 lines |
-| many series, same shape | small charts side by side on one scale | one chart with ten lines |
+| one against many | bars, sorted by value; lying down for long names | pie, bubbles |
+| something against a limit | one bar with the limit as a mark; shares of a whole: one divided bar | gauge, donut with a number for decoration |
+| now against before | two times: old and new on one scale; many times: a line, bars for amounts per period | area for several overlapping series |
+| two that should agree | two bars of one length with the gap marked; many pairs: the differences, sorted, from a zero line | two scales on one chart |
+| now against the usual | a line in the band of its usual range; by day and hour: a grid of tinted cells | an average alone |
+
+No pair: how is it spread: histogram, or dots for few cases · do two things move together: scatter plot · where do people leave: bars per step, count and share · many series of one shape: small charts on one scale.
 
 ## Honest axes
 
@@ -35,13 +35,15 @@ Write down the question the chart answers and what the person does next. No ques
 - A log scale, an index or a smoothed line says so on the chart. No curve through points that were measured singly.
 - Joining, rounding or leaving out points is said beside it: "daily averages", "3 outliers above 900 not shown".
 
-## Rates and comparisons
+## Counts before rates
 
-- Count first, divide last, round only what is shown. An average of percentages is wrong unless the groups are the same size: add up the counts.
-- Every rate has its base. Base zero: "no visits yet", not 0% and not an error. Small base: show the counts, "2 of 3".
-- From 10% to 12% is "2 points" or "20% more". Say which.
-- A change from zero or across zero has no percentage: give both values.
-- Compare like with like: same length, same weekdays, same filter. A filter shows where, never why.
+A rate is a claim about cases the reader can't see, so show enough to do the sum again: "3 of 40 orders came back in June (7.5%)". People also judge such counts better (Hoffrage and others, 2000).
+
+- Under 100 cases: the count alone, because one case more moves the rate by over a point. Nothing to divide by: words, "no visits yet".
+- A total line does its own sum from its own counts. The mean of the lines above it is another number.
+- A change shows both ends, 10% → 12%. "20% more" or "2 points" alone can't be checked.
+- Both sides cover the same length of time and the same weekdays, or the chart says what differs.
+- A chart says where and when. The reason needs somebody who knows it.
 - Up is not always good. Words say better or worse; color only supports them.
 
 ## Words on the chart

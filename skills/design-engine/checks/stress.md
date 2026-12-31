@@ -1,75 +1,78 @@
 # Stress test
 
-Does the finished screen survive real people, real data and a bad day? Runs after `checks/quick-check.md`, on the screens of the top tasks. It reports only what broke.
-
-Contents: Run it · Every app · Web · Phone · Desktop · Another device · Report
+A screen makes promises: this is the total, it is saved. Does it keep them with real people, real data and on a bad day? After `checks/quick-check.md`, on the screens of the top tasks.
 
 ## Run it
 
-1. List the values, lists, actions and waits of the screen. Take only the rows that meet one of them; name the groups you left out in the report. Add the Hard case of the screen's job (`products/jobs.md`).
-2. Put the hard value in through the app's own data (fixture, mock, seed, props), never by editing the look. Take it out afterwards. Never against live data, real accounts or a paid service.
-3. Look at the result. Nothing renders: read the code for the case that handles it and report **Not checked on screen**.
-4. A row that breaks is a finding under the rule in its last column, ranked by `checks/quick-check.md` → Severity. Fix inside the scope; the rest is listed.
+1. **List the promises** of these screens, five to ten, in the person's words. Each number, state word, list, name and button makes one. Add "Looks right, is wrong" of the screen's comparison (`products/comparison.md`). The rows below hold the common ones.
+2. **Sort by what a broken one costs:** money or lost work, a wrong decision, a poor look. Out of time: the cheap ones stay untried, and the report says so.
+3. **Make each one untrue** through the app's own data (fixture, mock, seed, props), never by editing the look. Take it out afterwards. Never against live data or real accounts.
+4. Look at the result. Nothing renders: read the code for the case and report **Not checked on screen**.
+5. A broken promise is a finding under its row's rule (`checks/quick-check.md` → Severity). Fix inside the scope; list the rest.
+
+## Edges from the data
+
+`node <skill-dir>/scripts/project.mjs edges <data folder or file>`
+
+It reads JSON, CSV and translation files: how long texts get, how often a field is empty, how many digits and items, which translation grows most. Lengths and places only, never a value.
+
+Try those edges, then one step past them: the field's own limit (`maxlength`, schema, column), else twice the longest. No data: ask, or guess and call it a guess.
 
 ## Every app
 
-| do this | this must hold | rule |
-|---|---|---|
-| a name of 100 characters, one of a single letter, one with accents, one with an emoji | nothing overlaps or leaves its box; the full name can be read somewhere | `UX-S13` |
-| a word with no space: a mail address, a file name, a German compound | wraps or is cut on purpose; the page never scrolls sideways | `UX-S13` |
-| 0 · missing · not loaded yet · waiting · last week's value | five different looks, each named | `UX-H14` |
-| a very large, a negative and a tiny number | unit, sign and columns stay; no "0%" for a real 0.04% | `UX-H14` |
-| no item, one item, 1,000 items | first-run text, right plural, still quick to scroll and search | `UX-S10` |
-| one long language (German), one right to left (Arabic), one without spaces (Japanese), one with stacked accents (Vietnamese) | no cut letters or accents, layout mirrored where it should be, dates and numbers in the locale | `TEXT.expansion` |
-| the largest text size **and** the longest language together | the label gives way, never the control | `rules/base.md` → Floors |
-| press the main action twice, fast | it happens once | `UX-H6` |
-| the server says: not signed in · not allowed · already deleted · too many tries · no answer at all | each says what happened and the next step; typed input is kept; "we don't know if it went through" is said, with a safe way to find out | `UX-H5`, `UX-H8` |
-| very slow, then offline halfway | something shows at once, what is loaded stays, the action can be repeated safely | `platforms/duties/all.md` → Between screens |
-| two people change the same thing | the second is told before anything is lost | `UX-H8` |
-| part of a list fails to load | the rest stays usable; the gap is named and can be retried | `UX-S10` |
+| the screen promises | make it untrue | kept when | rule |
+|---|---|---|---|
+| this is the value | zero; nobody has it; not loaded; not confirmed; last week's | each looks and reads different, and the action on it knows | `UX-H14` |
+| this is the total | a filter is on; a row has no amount; a part fails to load | it says what it counts and what is missing; the rest stays usable | `UX-H14`, `UX-S10` |
+| this is everything | no item, one item, ten times the usual | first-run text, right plural, still quick to search | `UX-S10` |
+| this is who I mean | the longest and shortest name; two people with one name | nothing leaves its box; the full name can be read; the two can be told apart | `UX-S13` |
+| I can read this | largest text **and** longest language together; right to left | no cut letters or accents; the label gives way | `rules/base.md` → Floors, `TEXT.expansion` |
+| this button does it, once | two fast presses; signed out; not allowed; somebody was faster; no answer | it happens once; the words as in `elements/copy.md` → Hard moments; input stays | `UX-H5`, `UX-H6`, `UX-H8` |
+| it is saved | two people change one thing; leave halfway; the network goes | the second is told before anything is lost; the draft is there | `UX-H8` |
+| it is working on it | a very slow answer, then none | something shows at once; a second try does no harm | `platforms/duties/all.md` → Between screens |
+| I can take it back | undo after one more step, after Back, after a reload | all as before, totals too, or it says that it is too late | `UX-H7` |
 
 ## Web
 
-| do this | this must hold | rule |
-|---|---|---|
-| zoom to 200%, then a page 320 CSS px wide | nothing is lost, no sideways scroll | `platforms/duties/web.md` |
-| open an old address of a deleted item | says it is gone and offers the way on, not a blank page | `UX-H5` |
-| reload, Back and open in a new tab in the middle of a task | same view, same filters, input kept | `platforms/duties/web.md` → Between screens |
-| let go of a drag outside its area, or cancel it | the item returns; nothing half done | `UX-H8` |
-| type with an input method (Japanese, Chinese, Vietnamese) in search and in a field where Enter sends | choosing a suggestion with Enter does not send | ✓ MDN |
-| the font or a picture does not load | text shows at once, the space stays | `platforms/duties/web.md` → Between screens |
+| the page promises | make it untrue | kept when | rule |
+|---|---|---|---|
+| it fits my window | zoom to 200%; a page 320 CSS px wide | nothing lost, no sideways scroll | `platforms/duties/web.md` |
+| this link leads to it | the address of a deleted item | says it is gone, offers the way on | `UX-H5` |
+| I am where I was | send its address to a second browser; reload mid-task | same view, same filters; input kept | `platforms/duties/web.md` |
+| I moved it | let go outside the area; Escape | the item returns, nothing half done | `UX-H8` |
+| Enter sends | an input method that uses Enter to choose a word | choosing a word does not send | ✓ MDN |
+| the text is there | the font or a picture does not load | text at once, the space stays | `platforms/duties/web.md` |
 
 ## Phone
 
-| do this | this must hold | rule |
-|---|---|---|
-| let the system close the app in the background, then return | same place, draft kept | `platforms/duties/mobile.md` → Between screens |
-| take a permission away in system settings | the rest works; the feature says how to turn it on | `platforms/duties/mobile.md` → Between screens |
-| a call or a lock in the middle of a payment, recording or upload | paused or finished, and said | `UX-H8` |
-| change from Wi-Fi to mobile data during an upload | goes on, or can be started again without choosing the file anew | `UX-H8` ✓ Apple |
-| keyboard open on the smallest phone | the active field and the main action can be reached | `UX-H2` |
-| rotate, fold or resize with a sheet open | sheet, selection and input survive | `platforms/duties/mobile.md` |
+| the app promises | make it untrue | kept when | rule |
+|---|---|---|---|
+| it waits for me | the system closes the app | same place, draft kept | `platforms/duties/mobile.md` |
+| it may use my camera | take the permission away in settings | the rest works; it says how to turn it on | `platforms/duties/mobile.md` |
+| it goes on | a call or a lock mid-payment | paused or finished, and said | `UX-H8` |
+| the upload runs | from Wi-Fi to mobile data | goes on, or starts again with the same file | `UX-H8` ✓ Apple |
+| I can press it | keyboard open on the smallest phone | active field and main action in reach | `UX-H2` |
+| my choice stays | rotate, fold, resize with a sheet open | sheet, selection and input survive | `platforms/duties/mobile.md` |
 
 ## Desktop
 
-| do this | this must hold | rule |
-|---|---|---|
-| close or quit with unsaved work | asked, or restored at the next start | `UX-H8` |
-| the same document in two windows | both follow, or the second says it is read-only | `UX-H8` |
-| another program changes or deletes the open file | said, with keep mine, take theirs or save a copy | `UX-H8` |
-| sleep and wake; the network drive is gone | reconnects or says so; nothing hangs | `UX-H6` |
-| remove the second display, change its scale | the window is on a visible screen and sharp | `platforms/duties/desktop.md` |
-| paste 10,000 rows | progress and cancel past the limit; undone as one step | `UX-H6`, `UX-H7` |
-| the smallest window, then full screen on a wide display | nothing cut, lines not endless | `platforms/duties/desktop.md` |
+| the app promises | make it untrue | kept when | rule |
+|---|---|---|---|
+| my work is safe | quit with unsaved work | asked, or restored at the next start | `UX-H8` |
+| this is the document | open it in two windows; another program changes it | both follow, or it offers: keep mine, take theirs, save a copy | `UX-H8` |
+| it is connected | sleep and wake; the network drive is gone | reconnects or says so; nothing hangs | `UX-H6` |
+| the window is where I left it | remove the second display | on a visible screen, sharp | `platforms/duties/desktop.md` |
+| paste works | far more rows than the data has | progress and cancel; undone as one step | `UX-H6`, `UX-H7` |
+| it fits any size | the smallest window, then a wide full screen | nothing cut, lines not endless | `platforms/duties/desktop.md` |
 
 ## Another device
 
-From the six points of `products/unknown-device.md`, try the worst answer of each: the farthest eye, the weakest input, the smallest screen, no network, the next person in front of it.
+The worst answer to each of the six points of `products/unknown-device.md`.
 
 ## Report
 
-One line, then only the breaks: what was done, what happened, `file:line` or capture, rule, smallest fix.
+One line, then only what broke: promise, how it was made untrue, what the person sees, `file:line` or capture, rule, smallest fix.
 
 ```text
-Stress: 14 cases tried · 3 broke · 2 fixed, 1 open · not tried: phone calls (no device), Arabic (left to right only by decision)
+Stress: 9 promises · 6 kept · 3 broken: 2 fixed, 1 open · edges from orders.json (longest name 47) · not tried: a call (no device)
 ```

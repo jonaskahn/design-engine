@@ -4,7 +4,7 @@ For personal, marketing, shop and content pages, beside `rules/anti-slop.md`: sa
 
 ## First view of a page
 
-What `direction/first-view.md` is for a screen with a job. It holds at every width, a small laptop and a phone included; the brief's Lead line says it before the page is built.
+What `direction/first-view.md` is for a screen with a comparison. It holds at every width, a small laptop and a phone included; the brief's First answer line says it before the page is built.
 
 - **What the request names is seen,** not only read: "on a cliff", "hand-forged". It fits the window's height too; below the edge it doesn't count.
 - **A picture people choose by shows what they choose:** the bed, the view, the blade. A pattern or a mood is decoration.
@@ -15,20 +15,20 @@ What `direction/first-view.md` is for a screen with a job. It holds at every wid
 ## Soft tells
 **Typography**
 - one family for everything, no pairing, on marketing and personal sites
-- one italic, serif or accent-colored word in sans headline (`italic-word`)
+- one italic, serif or accent-colored word in sans headline
 - tracked all-caps eyebrow over every section (`eyebrow-everywhere`)
-- hero headline so large that the first action leaves the view (`huge-heading`), or with crushed tracking (`letter-spacing`). Size alone is no tell
+- a headline that shares no view with the first action; crushed tracking (`letter-spacing`). Large type alone is no fault
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 **Layout**
 - centered hero, pill badge above, two buttons below
 - stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include a section only when the product has its content.
-- hero metric layout: big number, small label, supporting stats, gradient accent
+- a hero made of one large number and its caption
 - uniform section padding (`uniform-section-padding`: every section `py-24`)
 - reflex masonry for content of one aspect ratio
 
 **Components**
-- pill buttons with permanent trailing arrow; wave dividers (`wavy-cutout`)
+- pill buttons with permanent trailing arrow; wave dividers
 - fake window dots and terminal mockups; stock spotlight, beam, marquee (`marquee-band`) or meteor effects
 - photos under a dark layer or 90%+ color wash
 

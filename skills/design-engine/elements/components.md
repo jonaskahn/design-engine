@@ -12,8 +12,8 @@ Run on every component designed, built or touched. Skip rows that don't apply; n
 - **Tokens:** every color, size, radius and spacing value from DESIGN.md or platform resources. No raw values.
 - **Target size:** `UX-F1`. Native: drawn control follows `platforms/<platform>/look.md` → Control metrics; the hit area is larger than the drawn control only where the platform's own control does that. State is never shown by color alone (`UX-F2`).
 - **Spacing:** `UX-S6`, judged on the rendered value, not the rule that set it.
-- **Text:** survives 200% text, Dynamic Type accessibility sizes and Android font scale, no clipping or overlap. Long and localized strings (`TEXT.expansion`, `rules/numbers.md`) wrap or truncate on purpose.
-- **Fit:** content stays inside its control at every text size in the matrix. Plan each label's longest real or localized string: wrap (list rows, alerts, body), ellipsis with the full text in the accessible name (bars, buttons, chips, tabs), or more room (stacked buttons, a sheet footer turning vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding come from the control's metric and stay fixed: the label gives way, not the padding. The probe's fit check runs in every state.
+- **Text:** survives 200% text, Dynamic Type accessibility sizes and Android font scale, no clipping or overlap. Long and localized strings (`TEXT.expansion`) wrap or truncate on purpose.
+- **Fit:** content stays inside its control at every text size in the matrix. Plan each label's longest real or localized string: wrap (list rows, alerts, body), ellipsis with the full text in the accessible name (bars, buttons, chips, tabs), or more room (stacked buttons, a sheet footer turning vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding stay fixed: the label gives way, not the padding.
 - **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and glass slider extremes.
 - **Motion:** native where the component has one; custom motion per `elements/motion.md` → Eye comfort (tokens, interruptible, enter and exit, reduced-motion replacement).
 - **Comfort:** `UX-S13` and `rules/comfort.md` → Principles. No reset, global rule or inline `style` decides the look (`cascade-floor`). Answer every scanner and probe finding: fix it, record an exception, or log it as a false positive.
@@ -64,37 +64,38 @@ Role and keyboard per component. On a native target the platform's own part come
 Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
 
 - **empty** with why and first action; **loading** as skeleton or progress (no bright shimmer); **error** with what happened and retry; **partial** (some rows failed or still loading); **success**;
-- **overflow:** long names, many items, huge numbers, missing values, each with a planned treatment (wrap, truncate with full text available, paginate or virtualize, em dash for empty);
+- **overflow:** long names, many items, huge numbers, each with a planned treatment (wrap, truncate with full text available, paginate or virtualize);
 - a flow that ends here ends in a closure state.
 
-### Amounts in a decision
+### After the tap
 
-When a yes changes a number, show both values. Nobody should have to do the sum in their head.
+Before the last tap, show what will be true after it, and ask who else notices.
 
-- **Before and after** side by side: "28 → 26 days". Always readable as text, for a screen reader too.
-- **A limit:** one divided bar: used, this request, left, the limit as a mark on it. **A minimum** (people on duty, stock): draw what stays, not what goes.
+- **Who notices:** the person, the other side, a limit, a date. Show the one to three things that could make them say no: "Tom is free on Friday · the night shift has 1 person left". None: no line.
+- **A number** stands with its old value, "28 → 26 days", as text, for a screen reader too.
+- **A limit:** one divided bar: used, this request, left, the limit marked on it. **A minimum** (people on duty, stock): draw what stays, not what goes.
 - **The sentence** gives the reason only, 20 words at most: "Not together with Ana, who is away on the 18th." A risk is always said in words; the drawing never replaces it.
-- Parts that are zero leave the sum; the full calculation is one step away.
-- Only for a number that this decision changes. No bar for decoration, and none without a limit or a minimum.
+- Zero parts leave the sum. No bar without a limit or a minimum.
 
 ### Honest data
 
-What a screen says about a value must be true (`UX-H14`). Five states, five looks:
+A value is a claim (`UX-H14`). What do we know, and what may a person do with that?
 
-| state | shows |
-|---|---|
-| zero | `0` with its unit, a real answer |
-| missing: nobody has it | "No price yet", or an em dash with that as its accessible name; never 0, never left out of a total in silence |
-| not loaded yet | a placeholder of the same size, never a number |
-| waiting: sent, not confirmed | the new value marked "Waiting for the bank", the old one within reach |
-| out of date | the last value with its time ("12:40, not updated since"), quieter, never as live |
+| what we know | the screen shows | what rests on it |
+|---|---|---|
+| zero, counted | `0` with its unit | goes on |
+| too small to show | "under 0.1%", never 0 | goes on; the exact value one step away |
+| nobody has it | "No price yet", or an em dash with that as its accessible name; never 0 | a total says "at least" and names the gap |
+| it does not apply | "Not needed", or no field | nothing; it is no gap |
+| not loaded yet | a placeholder of the same size, never a number | the action waits |
+| sent, not confirmed | the new value, "Waiting for the bank", the old one in reach | no second try, unless it does no harm |
+| known, maybe old | the last value with its time, never as live | small things go on; money, health and safety ask for a fresh value first |
+| not measured | the word beside it: estimated, planned | never added to measured values in silence |
 
 - A failed load is an error with a retry, not an empty list and not zero.
-- **Rates and changes** name their base and period: "12 of 80 orders, last 7 days". No base, no percentage. Round for display only; a small amount is "under 0.1%", not 0%.
-- **Totals** match the filter on screen, and say when rows are missing from them: "€4,120, 3 invoices without an amount".
-- **Live values** show when they were read. A row does not move or change under the pointer or while it is read.
-- **Estimated, planned, measured:** say which one it is.
-- **Two sides:** a transfer, a move or a change of access shows both sides after it, before the last tap.
+- **Totals** match the filter on screen, and say when rows are missing: "at least €4,120, 3 invoices without an amount".
+- **Counts come before rates:** `elements/charts.md` → Counts before rates.
+- **Live values** show when they were read. New rows wait behind a line ("3 new") while somebody reads or points.
 
 ## Record
 

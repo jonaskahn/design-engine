@@ -32,14 +32,14 @@ A judged screen with people's or live data also gets `checks/stress.md`: on a ru
 
 ## 4. Report
 
-1. In plain words, three to five sentences: what the user meets, why it hurts, what to do first. An earlier round exists: the `Since` line (Next round) comes right after.
+1. In plain words, three to five sentences: what the user meets, why it hurts, what to do first. An earlier round exists: the `Replayed` line (Next round) comes right after.
 2. The check's report line, its review level with the reason, and what this review did not do.
 3. Who it was judged for: one line with user and use, and what is assumed.
 4. Findings, P0 to P3, each under its ID (Next round). The same fault in many places is one finding with a count. Each: rule ID, element, evidence (file:line or capture region), smallest fix; for a platform rule looked up in this run, its link and date, or *unverified*. Base-layer findings (reset, global rule or inline `style` beating a component) lead among equals and name the winning rule: one fix there clears many symptoms.
 5. Assumed context: every `[assumed]` line, the look reading included, so the user can correct it. A finding that rests only on one is at most P2.
 6. What works and should stay: at most three lines, an own style that passed the four questions first.
 7. The three changes that matter most; one **Recommended** first move.
-8. Learn and the list of findings (below): what would be saved, one question for both.
+8. Learn and the tests to keep (below): what would be saved, one question for both.
 9. Next step, one question: fix the top findings (`tune`) · overhaul (`reshape`) · stop. **Recommended** by severity.
 
 ## 5. Learn
@@ -51,33 +51,32 @@ Offer once, at the end, with the lines shown and **Recommended: yes**. A rejecte
 
 ## 6. Next round
 
-So a second review says what changed since the first. Never a score, a grade or a percentage.
+A finding is worth keeping when somebody else could try it again next month and get a yes or a no.
 
-- **Keep the list, after a yes.** Offered with Learn. One file, `review.md` in the design folder (`settings.library`, else `docs/designs/`), or a table in the reply when nothing can be saved:
+- **Write it as a test:** what to do, and what must not happen.
 
-  | ID | screen · element | fault and rule | level | status | first seen · last checked |
+  | ID | do this | bad when | rule | level | state · date |
   |---|---|---|---|---|---|
+  | R3 | Cart, phone: empty a quantity field and leave it | the total stays as it was | UX-H5 | P1 | bad · 2026-12-31 |
 
-  An ID (`R1`, `R2` …) is never used twice. No captures, no names or data of real people.
-- **Judge first, then open the old list.** At the start, only see whether it exists. Read it after this round's findings are written down, so that it does not steer them.
-- **Match** by screen, element and rule, never by line number. Then each old finding gets one status, each new one the next ID:
+  Can't be written like that ("feels heavy"): it is an opinion. Tell it, don't keep it. An ID is never used twice, and no names or data of real people go in.
+- **Save after a yes,** offered with Learn: `review.md` in the design folder (`settings.library`, else `docs/designs/`), or the table in the reply when nothing can be saved.
+- **Next time: fresh look first, tests after.** The tests are not opened before this round's own findings are written down. Then try every line again on the running screen:
 
-  | status | when |
+  | outcome | means |
   |---|---|
-  | fixed | looked at again in the same place and state, and the fault is gone |
-  | partly | better, or gone in some of its places: say which remain |
-  | still open | the fault is there |
-  | came back | was fixed, is there again |
-  | not checked | not in this scope, or not seen on screen |
-  | new | not on the list |
+  | holds | tried the same way, and the bad thing did not happen |
+  | in part | gone in some places; say where it is not |
+  | breaks | it happened. It held before: say so, because a repair was lost |
+  | can't be tried | not in scope, not on screen, or the screen is gone |
 
-  An old finding this round did not notice is looked up before it gets a status. Missing from today's findings never means fixed. The screen is gone: "screen removed", not fixed.
-- A finding the user rejected is in the ledger (Learn), not on the list.
-- **Say it in one line,** then every open P0 and P1, old or new:
+  Not noticed today is no outcome: only a test that was tried can hold. A fault with no line yet becomes a new one.
+- A finding the user rejected is in the ledger (Learn), not here.
+- **One line at the top,** then every open P0 and P1, old or new. Never a score, a grade or a percentage:
 
 ```text
-Since 2026-12-31: 4 fixed · 1 partly · 2 still open · 0 came back · 1 not checked · 1 new
+Replayed 8 from 2026-12-31: 4 hold · 1 in part · 2 break, 1 of them held before · 1 can't be tried · 1 new
 ```
 
-- The file exists already: update it only after the same yes, or when the user asked for the follow-up. `tune` that fixes findings updates their status the same way.
-- No file: a list earlier in this chat, or one the user pastes, does the same. Neither: this is the first round, say nothing.
+- A `tune` that fixes findings tries their lines before it says fixed, and updates the state after the same yes.
+- No file: a table earlier in this chat, or one the user pastes, does the same. Neither: this is the first round, say nothing.

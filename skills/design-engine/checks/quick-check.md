@@ -1,7 +1,5 @@
 # Quick check
 
-A plan that passed can still slide back: a component from another session, a library default, a reveal added "for polish".
-
 Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look (Look check, Tests) · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
 
 **Runs:**
@@ -20,21 +18,20 @@ node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`) and honors its settings, exceptions and token fonts. Exit 1: an unwaived floor or Hard finding. Exit 2, "Nothing was scanned": a wrong path or no file it reads; fix the path, never report it as clean.
 
 - **No DESIGN.md, and docs is not an output:** put the settings and token fonts in a temporary file outside the project, pass it with `--design`, delete it after. Never leave a DESIGN.md the user didn't ask for.
-- **Not judged:** comments, logs, thrown messages; in a folder also tests, stories and build output. About 1 serious alert in 4 is false: look before you fix.
-- **Asked to check after every edit:** `scripts/hook.mjs --help`. Off, and not ready: say so; the user turns it on, never you.
-- Flags: `--json` · `--max-soft <n>` (CI) · `--rules` · `--tables` (the values of `rules/numbers.md`) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
+- **Not judged:** comments, logs, thrown messages, tests, stories, build output. About 1 serious alert in 4 is false: look before you fix.
+- **After each round of edits,** with git: `--changed` instead of files. Findings on lines you just wrote come first and are yours to fix; older ones follow apart.
+- Flags: `--json` · `--max-soft <n>` (CI) · `--rules` · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` (an inline `slop-ok` needs its reason) · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`rules/build.md` → Screen is the truth).
-- **Tokens:** search changed code for raw colors, pixel sizes, radii, shadows and font names absent from DESIGN.md and the platform's system resources.
 - **Waivers need reasons.** Never add `slop-ok` or an exception just to pass; an exception names who chose it and why.
 
 ### No Node
 
-Search the changed files for the scanner's patterns (Hard tells, catalog, `rules/usability.md` → Rules), and for `backdrop-filter`, large blurs, placeholder-only inputs, countdowns from `Date.now()`, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, physical left/right with RTL in scope, media queries outside `settings.breakpoints`.
+Search the changed files for the Hard tells and the catalog, and for placeholder-only inputs, countdowns from `Date.now()`, small explicit control sizes, reveal classes at `opacity: 0`, unnamed icon-only buttons, media queries outside `settings.breakpoints`.
 
 ### Native code
 
-The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-sided strokes in SwiftUI overlays, Compose `drawBehind`, QML rectangles, Flutter `Border(bottom: …)`, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the look, below.
+The scanner covers copy, emoji, fonts, one-sided strokes, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the look, below.
 
 ## Nothing lost
 
@@ -45,30 +42,30 @@ node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files or folder>   b
 node <skill-dir>/scripts/project.mjs lost <temp>/kept.json                     after the last one
 ```
 
-It compares links, fields, actions and the names other code uses (`id`, test ids). A part that moved between the given files is not lost, so name the folder when you split a file. Each line under **Gone** gets one answer: renamed or moved (its twin is under **New**), taken out because the user asked, or put back. Put back is the default. What the script cannot see, check by eye: menus built at run time, shortcuts, information in plain text.
+It compares links, fields, actions and the names other code uses (`id`, test ids). A part that moved between the given files is not lost, so name the folder when you split a file. Each line under **Gone** gets one answer: renamed or moved (its twin is under **New**), taken out because the user asked, or put back. Put back is the default. By eye: menus built at run time, shortcuts, plain text.
 
-No Node, or the list was not made in time: read the old version (`git show HEAD:<file>`) and count by hand. The report says `kept: 14 of 14 links · 6 of 6 fields · 11 of 11 actions`, or names what went and why. Delete the list.
+No Node, or no list: read the old version (`git show HEAD:<file>`) and count. The report says `kept: 14 of 14 links · 6 of 6 fields · 11 of 11 actions`, or names what went and why. Delete the list.
 
 ## 2. Look
 
-Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, spilling text or icons, broken alignment. Text on a picture: look at the lightest and the darkest place behind it.
+Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. **Is it the right picture?** First name a thing only this screen shows (a customer's name, the open tab) and find it in the picture. Not there: it proves nothing, take it again. Look for clipping, overlap, spilling text or icons, broken alignment. Text on a picture: look at the lightest and the darkest place behind it.
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, or Pillow).
 
 ### Look check
 
-For the first view of every new screen or changed look, laptop and phone, a line for each (laptop: 1280 × 720). You know what you meant, so answer from the picture alone, the blurred copy at the size of a stamp first, the brief still closed. Five short answers, written down:
+For the first view of every new screen or changed look, laptop and phone, a line for each (laptop: 1280 × 720). Answer from the picture alone, the blurred copy at the size of a stamp first, the brief still closed. Five short answers, written down:
 
 1. **Leads:** what is seen first, second, third? How many filled buttons? One action dominates (`UX-S1`, `UX-S2`).
 2. **A yes changes:** which value, from what to what? Nothing to decide: what the person does next.
 3. **Colors:** each strong color, and what it means.
 4. **Empty:** the biggest empty piece; inside a panel, how much of it.
-5. **Remembered:** what is still there tomorrow? "Clean", "modern", "a gradient", "cards" count as nothing. Would most designs for this subject show the same picture?
+5. **Only here:** which drawn thing tells this screen from four others for the same work? Name it so that somebody could sketch it. A mood, "a gradient" or "cards" is no answer.
 
-Then open the brief and compare: 1 and 2 with Lead (a page: `rules/website-tells.md` → First view of a page), 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature, whole in the first view at both sizes, and with First ideas: a familiar picture is named so in the reply. The full page matches the brief's silhouette, not the stock sequence; the skeleton may look conventional. No brief: compare with what the screen is for.
+Then open the brief and compare: 1 and 2 with First answer (a page: `rules/website-tells.md` → First view of a page), 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature, whole in the first view at both sizes, and with the category's own picture: a familiar one is named so in the reply. The full page matches the brief's silhouette, not the stock sequence; the skeleton may be conventional. No brief: compare with what the screen is for.
 
 - **An answer that doesn't match** is P1 at the pilot, so it is repaired inside the two loops, and shown as open after them. On later screens, and in `tune` and `review`, P2; a locked look is never a finding.
-- Nothing remembered and no tell found: the brief failed, not the build. Revisit its hard part and signature.
+- Nothing named and no tell found: the brief failed, not the build. Revisit its Compared line and signature.
 - **Not answered** for one of the two sizes: the report says "look check not run", never "visible" or a check mark.
 
 ### Tests
@@ -79,12 +76,12 @@ On images; findings cite them by number.
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
 3. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
 4. **Wave:** two or more traits from one wave.
-5. **Over-correction:** a cliché from de-slopping (grain or hairlines everywhere, hard brutal borders, all gray and left-aligned)? A broken convention (control no longer looks clickable, navigation moved)?
+5. **Over-correction:** a cliché from de-slopping (hairlines everywhere, hard borders, all gray)? A broken convention (control no longer looks clickable, navigation moved)?
 6. **Trunk test** (`UX-H1`) on a non-home screen.
-7. **Clickability map** (`UX-H3`): what looks tappable against real handlers. A miss either way is a finding.
+7. **Clickability map** (`UX-H3`): what looks tappable against real handlers.
 8. **Color independence** (`UX-F2`): every state distinguishable in grayscale.
 9. **States** (`UX-S10`, `UX-H5`): error and empty captures say what happened and what to do, beside the cause.
-10. **Icons:** missing and extra glyphs against level, slots and exceptions (proposed values at the pilot); one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); RTL mirrors directional glyphs, not media glyphs.
+10. **Icons:** missing and extra glyphs against level, slots and exceptions; one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); RTL mirrors directional glyphs only.
 11. **Market:** Market line's formats, script, color meanings. No cultural costume.
 
 ## 3. Second look
@@ -106,7 +103,7 @@ Light, medium and heavy, with separate reviewers, are the full edition's own sca
 
 One at a time, in this order. Before each: one short line ("Pass 2 of 4: UX"), then open the captures again, or the code when nothing rendered. Write a pass's findings before the next one starts; change nothing on the screen until all have run. Then merge: one element found twice is one finding, at the higher severity.
 
-1. **Walk-through,** before any rule file: be the user of the top tasks, three at most. Say what you see, what you do, what you expect next. Note each stop, wrong turn, doubt and lost input. Then write the strongest case that the screen fails its first task, five sentences at most. A claim that holds on the captures is a finding; drop the rest.
+1. **Walk-through,** before any rule file: be the user of the top tasks, three at most. Say what you see, do and expect next. Note each stop, wrong turn, doubt and lost input. Then write the strongest case that the screen fails its first task, five sentences at most. A claim that holds on the captures is a finding; drop the rest.
 2. **UX:** `rules/usability.md`, Floor and Hard rules first, then Soft. Each step of the top tasks: clear without explanation? The surface's Watch for.
 3. **Anti-slop:** `rules/anti-slop.md` (a page that is read or sells: `rules/website-tells.md` too) and `checks/app-tells.md` with the look check and tests 1–5 above. Hierarchy, rhythm, type and color: name the weakest, and why.
 4. **Platform rules:** `platforms/duties/all.md` and the target's own duties file, row by row: kept, broken, or not checked.
@@ -142,12 +139,12 @@ An app's own style is a choice, never a fault by itself. Familiar behavior must 
 Under an own look, ask these for each unusual choice, in order.
 
 1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2; on a top task, P1.
-2. **Does it work as people expect?** The user notices it, knows what it does and sees that it worked. No, on a top task: P1.
+2. **Does it work as people expect?** Noticed, understood, seen to work. No, on a top task: P1.
 3. **Does it keep its duties?** The right column above. No: a contract finding, whatever the style (`platforms/duties/all.md` → Judging).
 4. **Does it serve the content,** or only replace a plain control? Only replaces: one optional tip, not counted.
 
 - Passes the first three: never a fault. List it under what works and should stay. A soft tell among them counts as a recorded exception for this review.
-- Only one screen to look at: question 1 has no answer. At most P2, and say why.
+- Only one screen to look at: question 1 has no answer, so at most P2.
 - Never look taste up on the web.
 
 ## Severity
@@ -162,13 +159,13 @@ Under an own look, ask these for each unusual choice, in order.
 - **Contract findings,** on every app type, rank by `platforms/duties/all.md` → Judging.
 - **Existing logic** conflict (P1): wrong status name, contradicting duplicate flow, locked token overridden, shell changed outside the request. P0 only when it also breaks a Floor or Hard rule.
 - **Evidence.** A P0 names rule ID, element (component, selector or visible label) and where: `file:line`, a capture region, or a measured value. Any missing: P2, *unevidenced*.
-- **How often it hurts.** Within a level, rank by three things: how often the user meets the problem, how hard it is to get past, whether it returns at every visit. A P3 repeated in a daily task counts as P2. Meeting a problem only once never lowers a Floor, a Hard rule or a blocked task.
+- **How often it hurts.** Within a level, rank by how often the user meets it, how hard it is to get past, whether it returns at every visit. A P3 repeated in a daily task counts as P2. Meeting a problem only once never lowers a Floor, a Hard rule or a blocked task.
 - **Rank and cap.** P0 and P1 in full. P2 and P3: at most five, worst first. ◐ in a separate list that never fails the check.
 - **Targeted fixes only.** Smallest fix each. Never propose a reshape, never re-pick a locked decision (direction, palette, type, a recorded exception). A valid recorded exception is never a finding: none lifts a Floor, and a Hard rule lifts only with source `user` or `locked` (`rules/base.md` → Precedence).
 
 ## Fix loop
 
-Fails: fix and re-check, **at most two loops**. Floor, Hard, P0 and P1 fixed · Soft unrecorded and visual findings (at their tier) fixed until the stack rule holds (`rules/base.md` → Tiers) · P2, P3 listed · ◐ listed apart. Options per finding: fix · recorded exception · different direction; one **Recommended**.
+Fails: fix and re-check, **at most two loops**. Floor, Hard, P0 and P1 fixed · Soft unrecorded and visual findings (at their tier) fixed until the stack rule holds (`rules/base.md` → Tiers) · P2, P3 listed · ◐ listed apart.
 
 | finding | still open after loop 2 |
 |---|---|
@@ -177,8 +174,6 @@ Fails: fix and re-check, **at most two loops**. Floor, Hard, P0 and P1 fixed · 
 | Soft unrecorded, visual findings at their tier | shown with the result, never hidden |
 | P2, P3 | listed |
 | ◐ | listed apart, never counted |
-
-The check never blocks silently and never passes silently.
 
 ## Report
 
@@ -189,8 +184,8 @@ Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · looked at: 1280
 ```
 
 ```text
-Look check, laptop: leads "2 of 5 left on site" · filled buttons 1 · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · remembered "the person taken out of the row"
-Look check, phone: leads "2 of 5 left" · filled buttons 1 · a yes changes "5 → 4" · colors the same · empty nothing · remembered "the short row"
+Look check, laptop: leads "2 of 5 left on site" · filled buttons 1 · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · only here "the person taken out of the row"
+Look check, phone: leads "2 of 5 left" · filled buttons 1 · a yes changes "5 → 4" · colors the same · empty nothing · only here "the short row"
 ```
 
 **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.

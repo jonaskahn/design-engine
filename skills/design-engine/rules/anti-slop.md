@@ -2,7 +2,7 @@
 
 Contents: Hard tells · Generations · Soft tells · Convention or cliché · Where the result goes. Web pages that are read or sell: `rules/website-tells.md` too. Plan check: `direction/plan-check.md`
 
-A tell is a default nobody chose. Banning one look moves a model to its next default, so a ban list alone never holds. The brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
+A tell is a default nobody chose. Take it out, and another default stands there, unless the brief gives a reason for what comes instead. So the brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
 
 Usability: `rules/usability.md`, same tiers (`rules/base.md` → Tiers) and gate. Each owns its layer: the skeleton follows convention; composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
 
@@ -55,7 +55,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
 - an accent nobody gave a job (`direction/palette.md` → Color jobs), whatever its hue
 - neon on near-black with glowing card borders; near-black with one loud accent; dark-only by reflex
-- cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`)
+- cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone
 - ◐ a main button in the color of the text and the top bar (`action-is-ink`); a box without an edge that is almost its page (`faint-layer`)
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
@@ -67,28 +67,26 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - monospace labels and `A · B · C` meta strings as decoration
 - font declared in CSS but never loaded
 - display weight 700+ by reflex. One family for everything is normal in tools and native apps
-- heading stragglers and one-word last lines (`text-wrap: balance` on headings, `pretty` on body)
+- a last line of one word, in a heading or a paragraph (`text-wrap: balance`, `pretty`)
 - ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
 
 ### Layout
 
-- bento grids by reflex; decorative "01 / 02 / 03" (`numbered-labels`); everything centered
-- uniform padding and radius on everything; broadsheet hairline styling
-- nested cards (`nested-cards`)
+- a layout any product could wear: bento grids by reflex, everything centered, one padding and one radius for everything
+- numbers on things that have no order ("01 / 02 / 03")
+- a frame inside a frame
 - decorative 1px rule on one side (`one-sided-divider`); row separators in tables, lists and menus are fine
-- grid-line or graph-paper backgrounds on non-canvas pages (`grid-background`, *Codex*)
 
 ### Components
 
+Ask of each part that is not content: what does it say? Nothing: out.
+
+- a status light with no status behind it; a cursor where nobody types
+- ruled paper, dots or grain under a page that measures nothing
+- a tile around an icon; a line around a box that its shadow already lifts
+- a figure built from circles and boxes where a picture belongs
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
-- icons in rounded-square tiles
-- purposeless dot-grid or noise-grain backgrounds
-- ghost cards: 1px hairline plus wide soft shadow on one element (`hairline-shadow`, *GPT/Codex*)
-- hard offset shadows (`hard-shadow`), thick black borders, sticker badges, tilted stamps (wave 3)
-- thick colored border on heavily rounded element; 32–44px radius on small cards (*Codex*)
-- repeating-gradient stripes; jagged organic `clip-path` masks
-- shape-assembled placeholder illustrations; rough hand-coded SVG mascots
-- pulsing "all systems operational" dot or blinking cursor as decoration
+- thick black frames, hard shadows, stickers, tilted stamps (wave 3)
 
 ### Motion
 

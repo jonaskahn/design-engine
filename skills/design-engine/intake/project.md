@@ -36,7 +36,7 @@ It prints the stack and UI kit, the components with how often each is used, colo
 - **Use real names.** A plan, a prompt or code names only components, tokens and icons that the list or a file you opened shows. Never one the kit "usually has".
 - **The most used one is the rule.** Two buttons in the project: take the one with more uses, and mention the other once. Open its file before you use it: the list gives no props.
 - **Not in the list is not proof.** Search once for the thing by its job ("date", "picker") before you make a new one.
-- **An old DESIGN.md.** With a DESIGN.md, also run `project.mjs stale`: files, components and colors it names that are gone. Say so in one line, plan only with what is there, and never repair it during other work.
+- **DESIGN.md against the code.** With a DESIGN.md, also run `project.mjs agree`. It lists what the file names and the project no longer has, and what the code repeats and the file does not name. Neither side is right by itself: say it in one line, plan only with what is there, ask once about a line this work touches, never repair the rest.
 - Two icon sets or many colors with no token: a fact for Build Notes, not a job to do now (`modes/tune.md` → Harvest and lock).
 
 No Node: search for the same things with the list below.

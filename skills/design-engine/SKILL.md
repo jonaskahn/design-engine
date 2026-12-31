@@ -28,7 +28,7 @@ No request: ask in one line what to design, change or review, naming the modes, 
 
 - `sketch` (`modes/sketch.md`): new page, screen or app, no design yet. "Just the prompt" or "just a DESIGN.md": design-only, stop after the handoff.
 - `part` (`modes/part.md`): "fix this button", "more space in this card". Unsure if it is small: `tune`.
-- `tune` (`modes/tune.md`): change, fix, restyle or add one component, section or screen in an existing product. Scopes, as `tune · <scope>`: `color`, `motion`, `density`, `icons`, `market`, `stress`, `louder`, `quieter`, `simpler`, `finish`, `unify`, `versions` (their words: `intake/request.md` → Plain words).
+- `tune` (`modes/tune.md`): change, fix, restyle or add one component, section or screen in an existing product. Scopes, as `tune · <scope>`: `color`, `motion`, `density`, `icons`, `market`, `stress`, `order`, `finish`, `unify`, `versions` (their words: `intake/request.md` → Plain words).
 - `mirror` (`modes/mirror.md`): "make it look like <URL / screenshot / app>", "extract this design".
 - `continue`: "continue", "next screen", "add the X screen", a pending pilot. The state found picks the mode, its files in one more batch: `intake/request.md` → Continue.
 - `reshape` (`modes/reshape.md`): a new look for the whole product; `reshape · screen`: for one screen only.
@@ -86,7 +86,7 @@ Route: sketch · web · content · new design · output: unclear · load 13 file
 - **Profile:** every target's profile files, whatever the look (inside another app, game, TV, terminal: that file → Loads decides surface and check too), plus `platforms/multi-target.md` for a native target or several targets. **Surface:** the routed file, plus the Required context of a borrowed surface.
 - **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md` or `platforms/duties/desktop.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>/frame.md` per target; `platforms/device-frames.md` for a device frame.
-- **Job, kind and flow:** match them in `products/index.md`, then read only that heading of `products/jobs.md`, `products/kinds/web.md`, `products/kinds/mobile.md`, `products/kinds/desktop.md` or `products/flows.md`.
+- **Comparison, kind and flow:** match them in `products/index.md`, then read only that heading of `products/comparison.md`, `products/kinds/web.md`, `products/kinds/mobile.md`, `products/kinds/desktop.md` or `products/flows.md`.
 - **Layouts**, page structure open: the surface's heading of `products/web/layouts.md`.
 - **States only:** the surface's Required states and Watch for, whichever it has.
 

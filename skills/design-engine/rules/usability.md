@@ -56,7 +56,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`checks/quick-check.
 | UX-H9 | **No manipulative patterns.** No confirmshaming. Cancellation no harder than sign-up. No trick wording or double negatives on choices. No nag that can't be dismissed for good. Test: would users still do this if they knew all that the designer knows? | S (`confirmshaming`) + A |
 | UX-H12 | **Novelty budget.** No unconventional skeleton for a standard task unless the user picked it. The skill may offer one with its cost, never introduce one. A picked departure still passes UX-H1 and UX-H3. | A |
 | UX-H13 | **Navigation keeps its labels** where the platform expects them: iOS tab bars, Android navigation bars, mobile-web bottom navigation always show labels. An icon-only rail on desktop or web needs all three: it expands to a labeled state, every item has a tooltip, posture is sovereign. | S (partial) + V + A |
-| UX-H14 | **Honest data.** Zero, missing, not loaded, waiting and out of date never look the same, and each is named. Never show 0, a dash with no meaning or an old value as if it were the answer. Every total says what it counts. How: `elements/components.md` → Honest data. | V + A |
+| UX-H14 | **Honest data.** What nobody knows never looks like a known value: missing, not needed, not loaded, not confirmed, maybe old, only estimated. Each says so in words, and an action that rests on it waits or names the gap. Never show 0, a bare dash or an old value as the answer. Every total says what it counts. How: `elements/components.md` → Honest data. | V + A |
 
 ### Soft
 

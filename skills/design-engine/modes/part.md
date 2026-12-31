@@ -2,17 +2,22 @@
 
 A small fix or restyle of one part that already exists. The part ends up right, nothing else looks changed, the user reads three lines. Short form of `modes/tune.md`, which stays closed.
 
-## Is it small
+## Where it ends
 
-All of these are true:
+Size is not the question; who else notices is. Ask the code before the first edit, for the class, component or token that sets the value:
 
-- one part, already in code, named or shown by the user;
-- the goal is clear: a fault, or a change whose value the project's own scale or the user gives;
-- no new content, token, component, screen or navigation entry.
+`node <skill-dir>/scripts/project.mjs reach <.class | Component | --token> <source folder>`
 
-One is false, now or halfway: say so in one line, then go on as `tune` with its stage 1 (`SKILL.md → Load batches`), without the files already open. A color, density, motion or icon change across screens is a scoped `tune`.
+| who notices | go on |
+|---|---|
+| this part only, or neighbours that get back a style the project already wrote for them | here |
+| other screens too, and the user wants them all to change | `tune`: a scoped one for color, density, motion or icons |
+| other screens too, and nobody asked for that | here, at this part alone; the report names the others |
+| nobody yet, because something is still missing: a word to write, a new token, component or screen, or a choice the user has not made | `tune` |
 
-Small means no inventory, no question about output or levels, and no offer at the end.
+It turns out later that others notice: one line about it, then `tune` from its stage 1 (`SKILL.md → Load batches`), without the files already open. No Node: search the names by hand.
+
+Here means no inventory, no question about output or levels, and no offer at the end.
 
 ## Load
 

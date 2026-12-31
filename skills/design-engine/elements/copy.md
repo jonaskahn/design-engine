@@ -40,12 +40,15 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 
 ## Hard moments
 
-- **Unknown result:** say that you don't know yet and what is safe to do: "We can't confirm the payment. Don't pay again, check in 5 minutes." Never "failed".
-- **Partly failed:** name only what failed: "Retry 3 uploads", not "Retry".
-- **Button promise:** a button never promises more than the tap does: "Request refund", not "Refund".
-- **Alone in the world:** an export, notification or receipt makes sense without the screen: who, what, when.
-- **Causes:** never name a cause the system can't know. "Check your connection" only when it is offline.
-- **Translation:** whole sentences, never glued pieces; plural forms handled. Buttons use the language's own button form: "Rechnung erstellen" in German.
+Something went wrong, or nobody knows. Three short sentences at most, in this order; an empty one is left out.
+
+1. **Certain:** what surely happened. "5 of 7 files are uploaded."
+2. **Open:** what nobody can know yet. "We can't tell yet if the payment arrived." Never "failed" for it: the words name only what the code has checked, so "Check your connection" needs a device that is offline.
+3. **Safe:** what they can do now without harm. May this request run twice and count once? The code says. Yes: offer it, for the open part only: "Upload the last 2 files". No, or not known: no such button, but what not to do and where to look. "Don't pay again. Your bank shows it in about 5 minutes."
+
+- **Button promise:** what this tap does, no more. Somebody else decides afterwards: "Request refund", not "Refund".
+- **Read later:** an export, a mail or a receipt is opened weeks after, without the screen: full date, the thing's name, where it came from.
+- **Translation:** one whole sentence with a gap for the value, never parts joined in code; plural forms handled. A button takes the form that buttons have in its language, as "Enregistrer" in French.
 - **Word list:** the product's terms stand in DESIGN.md → Conventions, one word per thing.
 
 ## Tells
@@ -53,7 +56,7 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 Soft unless marked. Scanner ids in brackets.
 
 - Buzzwords [`buzzword`]: supercharge, unlock (the power / your), seamless, effortless, empower, elevate, streamline, revolutionize, next-level, game-changer, cutting-edge, all-in-one, unleash, harness power, world-class, best-in-class, "for modern teams", "in today's fast-paced world", "build the future".
-- Cadence [`copy-cadence`]: forced contrast ("Not a feature. A platform."), "No X. No Y. Just Z.", "It's not just…", em-dash in every sentence, "theater", rhetorical openers ("Tired of…?"), "Whether you're X or Y…", "Say goodbye to…", adjective triplets, one claim repeated in a section.
+- Cadence [`copy-cadence`]: forced contrast ("Not a calendar. A rhythm."), "No forms, no calls, only bread", "It's not just…", em-dash in every sentence, rhetorical openers ("Tired of…?"), "Whether you're X or Y…", "Say goodbye to…", adjective triplets, one claim repeated in a section.
 - Generic CTAs [`generic-cta`]: "Get started", "Learn more", "Start now".
 - Vague links [`vague-link`]: "Click here", "here", "Read more".
 - Generic errors (Hard, `UX-H5`) [`generic-error`]: "Invalid input", "Something went wrong", "An error occurred", "Error".
