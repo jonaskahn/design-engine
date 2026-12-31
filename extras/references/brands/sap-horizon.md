@@ -1,12 +1,13 @@
 # SAP Fiori — Horizon
-Source: https://www.sap.com/design-system/fiori-design-web/ (official); theme parameters at https://github.com/SAP/theming-base-content (official)
-Verified as of: never — stored snapshot, last edited 2026-12-11; run the lock-in procedure (`extras/references/lock-in.md` → Lock-in) before relying on values
-Character: "Bold yet friendly" enterprise. Morning Horizon (light), Evening Horizon (dark), plus high-contrast black and white themes.
-Poor fit for: startup marketing sites, creative portfolios, playful consumer apps
-Palette roles: brand/primary `#0070f2` (`sapBrandColor`, official), base `#ffffff` (`sapBaseColor`, official), shell background `#f5f6f7`, text `#1d2d3e`, label/muted `#556b82` (observed); Evening Horizon background `#14171a`, dark-theme accent `#4db1ff`
-Typography: SAP "72" (proprietary to SAP products). Headlines 72 Bold, main titles 72 Black. Open fallback: Public Sans or IBM Plex Sans, using their heaviest weight for main titles.
-Shape & space: ~4px radius on controls, 8px base rhythm (observed); softer shapes than the older Quartz theme
-Motion: restrained, state-driven
-Signature moves: shell bar; object page whose heavy header snaps to a compact title on scroll; dynamic page header; tonal accent palette (11 tones × 9 hues) for charts and tags
-Licensing: the 72 typeface is licensed for SAP products only.
-Slop overlap: `#0070f2` on white is generic SaaS blue — what makes it Horizon is the 72-Black titles and the snapping object-page header, not the color.
+Source: `@sap-theming/theming-base-content` 11.36.5 on npm, https://github.com/SAP/theming-base-content (official, published) ; https://github.com/SAP-docs/sapui5 (ObjectPageLayout) ; the guideline site could not be read
+Verified as of: 2026-12-31
+Character: Dense enterprise work, softer corners than the older Fiori 3 theme. Morning Horizon (light), Evening Horizon (dark), plus high-contrast black and white themes.
+Poor fit for: startup marketing sites, creative portfolios
+Palette roles, Morning: brand and primary button `#0070f2` (hover `#0064d9`), page `#f5f6f7`, surface `#ffffff`, shell background `#eff1f2`, text `#131e29`, label `#556b82`, link `#0064d9`, field border `#556b81`, success `#256f3a`, error `#aa0808`, focus `#0032a5`
+Palette roles, Evening: page `#12171c`, surface `#1d232a`, text `#f5f6f7`, label `#8396a8`, primary button `#0070f2`, highlight `#4db1ff`, link `#008fff`
+Typography: SAP "72" at 14px; headers 72 Bold, object page title 72 Black at 24px. Open fallback: Public Sans or IBM Plex Sans, heaviest weight for main titles.
+Shape & space: radius 4px fields, 8px buttons and popovers, 12px groups, 16px tiles; controls 36px high, 26px compact
+Depth: floating shadows pair with a 1px ring; 2px solid focus line
+Signature moves: shell bar; object page whose header content scrolls away and leaves a compact title; ten numbered accent colours, also on avatars
+Licensing: the theme package is Apache-2.0, but the 72 font files carry a Monotype licence notice: never ship them without your own licence.
+Slop overlap: `#0070f2` on white is generic SaaS blue; Horizon is the 72 Black title and the collapsing header.
