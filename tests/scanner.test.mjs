@@ -194,3 +194,21 @@ test('build output and known libraries are left out, and a long stylesheet with 
   assert.equal(run(dir, '.').status, 0);
   assert.ok(Date.now() - from < 5000, `${Date.now() - from} ms`);
 });
+
+// everything found, as "tier id line match", the waived ones as "ok"
+const found = (r) => JSON.parse(r.stdout).findings.map((f) => `${f.waived ? 'ok' : f.tier} ${f.id} ${f.line} ${f.match}`);
+
+test('one comment waives one match, also where a rule groups its matches', (t) => {
+  const css = '/* slop-ok: small-text */\n.a{font-size:9px}\n.b{font-size:8px}\n.c{font-size:7px}\n', dir = project(t, { 'a.css': css });
+  const [ok, open] = found(run(dir, 'a.css'));
+  assert.match(ok, /^ok small-text 2 1 small \(\.a /); assert.match(open, /^cal small-text 3 2 small \(\.b /);
+  const text = spawnSync(process.execPath, [scanner, 'a.css'], { cwd: dir, encoding: 'utf8' }).stdout;
+  assert.match(text, /a\.css:4 {2}\.c /, 'the second open match is printed too');
+  assert.match(text, /covers one line; for the whole project, write it under "Deliberate exceptions" in DESIGN\.md/);
+  // blank lines and other comments are stepped over, code is not
+  const at = project(t, { 'b.css': '/* slop-ok: small-text — print */\n\n/* the legal line */\n.a{font-size:9px}\n.x{color:#333}\n.b{font-size:8px}\n' });
+  assert.deepEqual(found(run(at, 'b.css')).map((f) => f.slice(0, 17)), ['ok small-text 4 1', 'cal small-text 6 '.slice(0, 17)]);
+  // a pattern needs its number of open matches
+  const eyebrow = '.e{text-transform:uppercase}\n', four = project(t, { 'c.css': `/* slop-ok: eyebrow-everywhere — kept */\n${eyebrow.repeat(4)}`, 'd.css': eyebrow.repeat(4) });
+  assert.deepEqual(JSON.parse(run(four, '.').stdout).findings.filter((f) => !f.waived).map((f) => `${f.id} ${f.file}`), ['eyebrow-everywhere d.css']);
+});

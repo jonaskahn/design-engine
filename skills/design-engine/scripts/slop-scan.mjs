@@ -17,7 +17,8 @@
 // Tiers: floor (rules/base.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
 // Waivers (a waived finding is reported, not counted):
-//   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` on the same or previous line
+//   - inline: a comment containing `slop-ok: <rule-id>[, <rule-id>]` covers its own line and the next line of code, one
+//     match at a time also where a rule groups its matches; for a whole project, use the ledger below
 //     (a family prefix works too: `one-sided` covers every one-sided rule). A Hard rule needs a reason: `slop-ok: <id> — <reason>`
 //   - DESIGN.md: items under "Deliberate exceptions" in `## Anti-slop ledger`, written as
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
@@ -63,6 +64,7 @@ const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx',
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', '.output', 'coverage', 'vendor', 'Pods', '.build', 'DerivedData', 'target', '.gradle', 'bin', 'obj', 'venv', '.venv', '__pycache__', '.turbo', '.cache']);
 const MAX_BYTES = 1024 * 1024;
+const MAX_PLACES = 5; // lines printed under a finding that groups several matches
 
 // ---------- helpers ----------
 
@@ -1208,6 +1210,14 @@ function openAround(tags, index) {
   return open;
 }
 
+// Several matches of one rule in one file, told as one finding: `${n} small (…)`. Waivers are read for each match first
+// (main → waivers), so one comment hides one match. at: [{ i: line, m: text }]; under `min` open matches it is no pattern.
+function grouped(at, label, min = 1) {
+  at.sort((a, b) => a.i - b.i);
+  const say = (list) => `${list.length} ${label}${list[0].m ? ` (${list[0].m})` : ''}`;
+  return at.length >= min ? [{ line: at[0].i, match: say(at), group: { at, say, min } }] : [];
+}
+
 const FILE_RULES = [
   {
     id: 'div-button', tier: 'hard', scope: 'web',
@@ -1235,7 +1245,7 @@ const FILE_RULES = [
     hint: 'rounded-2xl + shadow-lg on everything. Use the shape scale; separate surfaces by tone or a full hairline.',
     test: (lines) => {
       const at = lines.map((l, i) => (/rounded-(?:2xl|3xl)/.test(l) && /shadow-(?:lg|xl|2xl)/.test(l) ? i : -1)).filter((i) => i >= 0);
-      return at.length >= 3 ? [{ line: at[0], match: `${at.length} elements` }] : [];
+      return grouped(at.map((i) => ({ i })), 'elements', 3);
     },
   },
   {
@@ -1243,7 +1253,7 @@ const FILE_RULES = [
     hint: 'Tracked all-caps eyebrow over every section. Keep one where it labels something real.',
     test: (lines) => {
       const at = lines.map((l, i) => ((/\buppercase\b/.test(l) && /tracking-(?:wide|wider|widest|\[)/.test(l)) || /text-transform\s*:\s*uppercase/i.test(l) ? i : -1)).filter((i) => i >= 0);
-      return at.length >= 4 ? [{ line: at[0], match: `${at.length} eyebrows` }] : [];
+      return grouped(at.map((i) => ({ i })), 'eyebrows', 4);
     },
   },
   {
@@ -1256,7 +1266,7 @@ const FILE_RULES = [
         const m = l.match(/\bpy-(\d+|\[[^\]]+\])\b/);
         if (m) { const t = tally.get(m[1]) || []; t.push(i); tally.set(m[1], t); }
       });
-      for (const [v, at] of tally) if (at.length >= 4) return [{ line: at[0], match: `py-${v} × ${at.length}` }];
+      for (const [v, at] of tally) if (at.length >= 4) return grouped(at.map((i) => ({ i })), `sections with py-${v}`, 4);
       return [];
     },
   },
@@ -1266,7 +1276,7 @@ const FILE_RULES = [
     test: (lines) => {
       const re = /initial=\{\{\s*opacity:\s*0\s*,\s*y:\s*\d+|data-aos=["']fade-up|animate-fade-(?:up|in-up)|fadeInUp|\bfade-up\b/;
       const at = lines.map((l, i) => (re.test(l) ? i : -1)).filter((i) => i >= 0);
-      return at.length >= 3 ? [{ line: at[0], match: `${at.length} reveals` }] : [];
+      return grouped(at.map((i) => ({ i })), 'reveals', 3);
     },
   },
   {
@@ -1381,8 +1391,7 @@ const FILE_RULES = [
         const m = l.match(/(?<![\w-])(?:[\w-]+:)*(?:-?m[lr]-[\w.[\]-]+|p[lr]-[\w.[\]-]+|(?:left|right)-[\w.[\]-]+|rounded-[lr](?:-[\w-]+)?|border-[lr](?:-[\w-]+)?|text-(?:left|right)|float-(?:left|right))(?![\w-])/);
         if (m) at.push({ i, m: m[0] });
       });
-      at.sort((a, b) => a.i - b.i);
-      return at.length ? [{ line: at[0].i, match: `${at.length} physical (${at[0].m})` }] : [];
+      return grouped(at, 'physical');
     },
   },
   {
@@ -1536,7 +1545,7 @@ const FILE_RULES = [
     test: (lines) => {
       const re = /variant=\{?["']primary["']|\bbtn-primary\b|\bbutton--primary\b|\bsuggested-action\b|AccentButtonStyle|\.borderedProminent\b|\.glassProminent\b/;
       const at = lines.map((l, i) => (re.test(l) ? i : -1)).filter((i) => i >= 0);
-      return at.length >= 3 ? [{ line: at[0], match: `${at.length} primary actions` }] : [];
+      return grouped(at.map((i) => ({ i })), 'primary actions', 3);
     },
   },
   {
@@ -1573,7 +1582,7 @@ const FILE_RULES = [
           for (const v of d.value.matchAll(/(\d*\.?\d+)px/g)) if (+v[1] > 1 && !ctx.spacing.has(+v[1])) { at.push({ i: b.line, m: `${d.prop}: ${d.value}` }); break; }
         }
       }
-      return at.length ? [{ line: at[0].i, match: `${at.length} off-scale (${at[0].m})` }] : [];
+      return grouped(at, 'off-scale');
     },
   },
   {
@@ -1584,10 +1593,10 @@ const FILE_RULES = [
       const known = (n) => [...ctx.breakpoints].some((b) => Math.abs(b - n) <= DRIFT.bp);
       const at = [];
       lines.forEach((l, i) => {
-        if (/@media\b/.test(l)) for (const m of l.matchAll(/(?:(?:min|max)-width\s*:|width\s*(?:<=?|>=?))\s*(\d*\.?\d+)(px|em|rem)\b/g)) { const n = toPx(+m[1], m[2]); if (!known(n)) at.push({ i, m: m[0] }); }
+        if (/@media\b/.test(l)) for (const m of l.matchAll(/(?:(?:min|max)-width\s*:|width\s*(?:<=?|>=?))\s*(\d*\.?\d+)(px|em|rem)\b/g)) { const n = toPx(+m[1], m[2]); if (!known(n)) at.push({ i, m: m[0].trim() }); }
         for (const m of l.matchAll(/(?<![\w-])(?:min|max)-\[(\d*\.?\d+)(px|em|rem)\]:/g)) { const n = toPx(+m[1], m[2]); if (!known(n)) at.push({ i, m: m[0] }); }
       });
-      return at.length ? [{ line: at[0].i, match: `${at.length} off-scale (${at[0].m.trim()})` }] : [];
+      return grouped(at, 'off-scale');
     },
   },
   {
@@ -1704,8 +1713,7 @@ const FILE_RULES = [
           if (g) at.push({ i, m: `card ${gapText(g, lv, ctx.level)}` });
         });
       }
-      at.sort((a, b) => a.i - b.i);
-      return at.length ? [{ line: at[0].i, match: `${at.length} tight (${at[0].m})` }] : [];
+      return grouped(at, 'tight');
     },
   },
   {
@@ -1740,8 +1748,7 @@ const FILE_RULES = [
           }
         }
       });
-      at.sort((a, b) => a.i - b.i);
-      return at.length ? [{ line: at[0].i, match: `${at.length} small (${at[0].m})` }] : [];
+      return grouped(at, 'small');
     },
   },
   {
@@ -1776,8 +1783,7 @@ const FILE_RULES = [
           }
         }
       });
-      at.sort((a, b) => a.i - b.i);
-      return at.length ? [{ line: at[0].i, match: `${at.length} tight (${at[0].m})` }] : [];
+      return grouped(at, 'tight');
     },
   },
   {
@@ -1801,8 +1807,7 @@ const FILE_RULES = [
           if ((t.includes('text-black') && t.includes('bg-white')) || (t.includes('text-white') && t.includes('bg-black'))) at.push({ i, m: `${t.includes('text-black') ? 'text-black bg-white' : 'text-white bg-black'}` });
         }
       });
-      at.sort((a, b) => a.i - b.i);
-      return at.length ? [{ line: at[0].i, match: `${at.length} pairs (${at[0].m})` }] : [];
+      return grouped(at, 'pairs');
     },
   },
   {
@@ -2068,12 +2073,13 @@ function leftOut(rel) {
 // a waiver id matches the rule id or its family prefix (`one-sided` covers both one-sided rules)
 const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
 
-// returns null, or { reason } (reason may be '') for an inline `slop-ok` covering this rule
-function inlineWaiver(lines, i, id) {
-  for (const j of [i, i - 1]) {
-    if (j < 0) continue;
+// returns null, or { reason } (reason may be '') for an inline `slop-ok` covering this rule. A comment covers its own
+// line and the next line of code: blank lines and lines that hold only a comment are stepped over, code is not.
+function inlineWaiver(lines, code, i, id) {
+  for (let j = i; j >= 0; j--) {
     const m = lines[j].match(/slop-ok:?\s*([\w-]+(?:\s*,\s*[\w-]+)*)(?:\s*(?:—|–|--(?!>)|:)\s*([^*\n]*?))?\s*(?:\*\/|-->|\}|$)/);
     if (m && m[1].split(/\s*,\s*/).some((w) => idMatches(id, w))) return { reason: (m[2] || '').trim() };
+    if (j < i && code[j]?.trim()) break;
   }
   return null;
 }
@@ -2166,11 +2172,11 @@ function main() {
     const { raw, code } = sources.get(file);
     const text = isWeb && !STYLE_EXT.has(ext) ? markTags(code) : code;
     const lines = text.split('\n');
-    const rawLines = raw.split('\n');
+    const rawLines = raw.split('\n'), codeLines = code.split('\n');
     const rel = relative(process.cwd(), file) || file;
-    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: shown(hit.match), value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines: rawLines, idx: i });
+    const push = (rule, i, hit) => findings.push({ tier: rule.tier, id: rule.id, file: rel, line: i + 1, match: shown(hit.match), value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines: rawLines, code: codeLines, idx: i, group: hit.group });
     if (isWeb) {
-      fileLines.set(rel, rawLines);
+      fileLines.set(rel, [rawLines, codeLines]);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
       if (MARKUP_EXT.has(ext)) elements.push(...markupElements(text, rel));
     }
@@ -2202,7 +2208,7 @@ function main() {
     'inline-override': 'An inline style beats the component\'s own rule (rules/build.md → Screen is the truth, Cascade). Move the value into the stylesheet or a variant class; keep inline only for values that are truly per-instance, with a one-line reason.',
   };
   for (const f of cascadeFindings(sheets, elements, { level, platform: opt.platform })) {
-    findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file) || null, idx: f.at.line });
+    findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file)?.[0] || null, code: fileLines.get(f.at.file)?.[1], idx: f.at.line });
   }
 
   if (opt.measures) {
@@ -2268,9 +2274,9 @@ function main() {
     findings.push({ tier: 'soft', id: 'icon-reflex', file: lucide.file, line: lucide.line, match: 'Lucide with no `icon-set:` in DESIGN.md settings', value: 'lucide', hint: 'The shadcn default icon set used by reflex. Pick the set for this bundle\'s type and shape, or record Lucide as `icon-set:` in DESIGN.md settings with a reason (elements/icons.md → Set).', lines: null, idx: -1 });
   }
 
-  for (const f of findings) {
+  const waive = (f) => {
     const why = [];
-    const inline = f.lines ? inlineWaiver(f.lines, f.idx, f.id) : null;
+    const inline = f.lines ? inlineWaiver(f.lines, f.code, f.idx, f.id) : null;
     if (f.tier === 'floor') {
       // a floor can't be chosen: the ledger never waives it, and an inline waiver needs a reason
       if (inline && /[\p{L}\p{N}]/u.test(inline.reason)) why.push(`detector false positive: ${inline.reason}`);
@@ -2284,9 +2290,20 @@ function main() {
         && (f.tier !== 'hard' || /^(user|locked)\b/.test(x.source)));
       if (w) why.push(`ledger: ${w.reason || 'deliberate exception'}`);
     }
-    f.waived = why.length ? why.join('; ') : null;
-    delete f.lines; delete f.idx; delete f.idiom;
-  }
+    return why.length ? why.join('; ') : null;
+  };
+  // a grouped finding is judged match by match, then told again as one finding per answer: open, and each reason
+  const oneByOne = new Set(); // rules where a comment covered some matches and left others open
+  findings.splice(0, Infinity, ...findings.flatMap((f) => {
+    if (!f.group) return [{ ...f, waived: waive(f) }];
+    const { at, say, min } = f.group, answers = new Map();
+    for (const a of at) { const w = waive({ ...f, idx: a.i, match: shown(a.m) }); if (!answers.has(w)) answers.set(w, []); answers.get(w).push(a); }
+    if (answers.size > 1 && [...answers.keys()].some((w) => /^inline/.test(w ?? ''))) oneByOne.add(f.id);
+    return [...answers].filter(([w, list]) => w || list.length >= min).map(([waived, list]) => ({
+      ...f, line: list[0].i + 1, match: shown(say(list)), waived, ...(list.length > 1 && { places: list.map((a) => ({ line: a.i + 1, ...(a.m && { match: shown(a.m) }) })) }),
+    }));
+  }));
+  for (const f of findings) { delete f.lines; delete f.code; delete f.idx; delete f.idiom; delete f.group; }
 
   const live = findings.filter((f) => !f.waived);
   const floor = live.filter((f) => f.tier === 'floor').length;
@@ -2307,10 +2324,13 @@ function main() {
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();
       const id = f.value && f.id !== 'buzzword' ? `${f.id}[${f.value}]` : f.id;
       console.log(`${tag.padEnd(5)}  ${id.padEnd(28)} ${f.file}:${f.line}  ${String(f.match).slice(0, 70)}${f.waived ? `  (waived: ${f.waived})` : ''}`);
+      const more = (f.waived ? [] : f.places ?? []).slice(1), room = more.length > MAX_PLACES ? MAX_PLACES - 1 : MAX_PLACES;
+      for (const p of more.slice(0, room)) console.log(`${' '.repeat(36)}${f.file}:${p.line}${p.match ? `  ${p.match.slice(0, 70)}` : ''}`);
+      if (more.length > room) console.log(`${' '.repeat(36)}and ${more.length - room} more`);
     }
     const seen = new Set();
     const hints = live.filter((f) => !seen.has(f.id) && seen.add(f.id));
-    if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}`); }
+    if (hints.length) { console.log('\nFix hints'); for (const f of hints) console.log(`  ${f.id}: ${f.hint}${oneByOne.has(f.id) ? ' A `slop-ok` comment covers one line; for the whole project, write it under "Deliberate exceptions" in DESIGN.md.' : ''}`); }
     if (stacked.length) { console.log(`\nStacked (${stackLimit}+ different soft tells in one file)`); for (const s of stacked) console.log(`  ${s.file}: ${s.ids.join(', ')}`); }
     console.log(`\nFloor ${floor} · Hard ${hard} · Soft ${soft} · Calibrating ${calibrating} (not counted) · Waived ${findings.length - live.length}${stacked.length ? ` · Stacked files ${stacked.length}` : ''}`);
     console.log('A clean scan is not a verdict: look at the rendered screen and take the second look (checks/quick-check.md).');
