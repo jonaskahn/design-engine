@@ -90,6 +90,8 @@ irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 |
 
 **Full edition, by hand:** download `design-engine-full-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest), unpack it, and put the `design-engine` folder in your agent's skills folder. It has too many files for Gemini uploads; use core there.
 
+**Which version?** On macOS and Linux you get the newest finished release, and the installer shows the change, such as `4.1.0 → 5.4.0`. `--version 5.1.0` takes that one. `--latest` takes `main`, which may be unfinished.
+
 **Core edition.** Add `-g` for all projects.
 
 ```sh

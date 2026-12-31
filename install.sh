@@ -4,8 +4,10 @@
 set -euo pipefail
 
 repo=jonaskahn/design-engine
-ref=main
-kind=heads
+# For tests only: another address in place of GitHub, such as a server on this machine.
+base=${DESIGN_ENGINE_BASE_URL:-https://github.com/$repo}
+ref=''
+kind=tags
 source_set=0
 scope=global
 scope_set=0
@@ -85,7 +87,7 @@ open_screen() {
     row ''
     center 'D E S I G N  E N G I N E'
     center 'I N S T A L L E R'
-    row ''; center "skills · $ref"; row ''
+    row ''; center "skills · $label"; row ''
 }
 fail() { close_screen; printf '%s! %s%s\n' "$tint" "$*" "$reset" >&2; exit 1; }
 prompt() {
@@ -131,14 +133,16 @@ Usage: bash install.sh [options]
   --project         Install for this project
   --target <path>   Project directory (default: current directory)
   --edition <name>  full: core and extras (default); core: the core skill only
-  --branch <name>   Download a branch instead of using the local checkout
+  --version <v>     Download a release (2.6.0 becomes v2.6.0)
   --tag <name>      Download an exact tag
-  --version <v>     Download a release tag (2.6.0 becomes v2.6.0)
-  --latest          Download main
+  --branch <name>   Download a branch
+  --latest          Download main; it may be unfinished
   --yes, -y         Use defaults without prompting
   --list-agents     Show supported ids and paths
   --help, -h        Show this help
 
+Without --version, --tag, --branch or --latest, the newest finished release is
+downloaded; a local checkout installs itself.
 Without --agent, select detected agents, or universal if none are detected.
 Re-running updates only the design-engine skill in the selected locations.
 EOF
@@ -193,6 +197,12 @@ done
 [[ -d $target ]] || fail "Project directory does not exist: $target"
 target=$(cd "$target" && pwd -P)
 
+root=''
+if [[ $source_set == 0 && -n ${BASH_SOURCE[0]:-} && -f ${BASH_SOURCE[0]} ]]; then
+    root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+    if [[ ! -f $root/skills/design-engine/SKILL.md ]]; then root=''; fi
+fi
+if [[ -n $root ]]; then label='local checkout'; else label=${ref:-newest release}; fi
 open_screen
 if [[ ${#agents[@]} == 0 ]]; then
     for i in "${!ids[@]}"; do
@@ -262,22 +272,37 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-root=''
-if [[ $source_set == 0 && -n ${BASH_SOURCE[0]:-} && -f ${BASH_SOURCE[0]} ]]; then
-    root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
-    if [[ ! -f $root/skills/design-engine/SKILL.md ]]; then root=''; fi
-fi
-if [[ -z $root ]]; then
-    download=$(mktemp -d "${TMPDIR:-/tmp}/design-engine-download.XXXXXXXX")
-    url="https://github.com/$repo/archive/refs/$kind/$ref.tar.gz"
-    row "  ▶ Downloading $repo@$ref"
+fetch() {
     if command -v curl >/dev/null 2>&1; then
-        curl --fail --location --silent --show-error --connect-timeout 15 --max-time 120 "$url" -o "$download/source.tar.gz"
+        curl --fail --location --silent --show-error --connect-timeout 15 --max-time 120 "$1" -o "$2"
     elif command -v wget >/dev/null 2>&1; then
-        wget -q --timeout=120 "$url" -O "$download/source.tar.gz"
+        wget -q --timeout=120 "$1" -O "$2"
     else
         fail 'Install curl or wget to download the skill'
     fi
+}
+# GitHub sends releases/latest on to the newest release that is neither a draft nor a pre-release.
+# The address it ends at names the tag, so no API call and no JSON are needed.
+newest_release() {
+    local found=''
+    if command -v curl >/dev/null 2>&1; then
+        found=$(curl --fail --location --silent --show-error --head --connect-timeout 15 --max-time 60 -o /dev/null -w '%{url_effective}' "$base/releases/latest") || found=''
+    elif command -v wget >/dev/null 2>&1; then
+        found=$(wget --spider --server-response --timeout=60 "$base/releases/latest" 2>&1 | sed -n 's/^ *[Ll]ocation: *\([^ ]*\).*/\1/p' | tail -n 1) || found=''
+    else
+        fail 'Install curl or wget to download the skill'
+    fi
+    ref=${found##*/releases/tag/}
+    [[ $ref =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail 'Could not find the newest release. Nothing was changed. Try again later, or name a release with --version.'
+}
+if [[ -z $root ]]; then
+    if [[ $source_set == 0 ]]; then
+        newest_release
+        row "  · Newest release: $ref"
+    fi
+    download=$(mktemp -d "${TMPDIR:-/tmp}/design-engine-download.XXXXXXXX")
+    row "  ▶ Downloading $repo@$ref"
+    fetch "$base/archive/refs/$kind/$ref.tar.gz" "$download/source.tar.gz" || fail "Could not download $ref. Nothing was changed."
     mkdir "$download/source"
     tar -xzf "$download/source.tar.gz" -C "$download/source" --strip-components=1
     root=$download/source
@@ -288,6 +313,8 @@ fi
 source_path=$root/skills/design-engine
 [[ -f $source_path/SKILL.md ]] || fail 'Source has no skills/design-engine/SKILL.md'
 source_path=$(cd "$source_path" && pwd -P)
+version_of() { sed -n 's/^  version: "\([0-9.]*\)".*/\1/p' "$1/SKILL.md" 2>/dev/null || true; }
+new_version=$(version_of "$source_path")
 # extras/ sits beside skills/ in the source and inside the skill folder once installed.
 # Versions before 4.0.0 have no extras/: their skill folder already holds everything.
 extras_source=''
@@ -343,6 +370,11 @@ done
 for i in "${!destinations[@]}"; do
     dest=${destinations[$i]}
     backups[$i]=''
+    change=$new_version
+    if [[ ${kinds[$i]} == skill ]]; then
+        old_version=$(version_of "$dest")
+        if [[ -n $old_version && $old_version != "$new_version" ]]; then change="$old_version → $new_version"; fi
+    fi
     if [[ -e $dest || -L $dest ]]; then
         backups[$i]=${stages[$i]}/previous
         mv -- "$dest" "${backups[$i]}"
@@ -353,7 +385,7 @@ for i in "${!destinations[@]}"; do
     fi
     mv -- "${stages[$i]}/skill" "$dest"
     written[$i]=1
-    row "  ✓ Installed: $dest"
+    row "  ✓ Installed${change:+ $change}: $dest"
 done
 committed=1
 skills=0

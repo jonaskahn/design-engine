@@ -39,6 +39,8 @@ To publish a production release, manually create and push a `vMAJOR.MINOR.PATCH`
 
 Update both plugin manifests, `skills/design-engine/SKILL.md` and the README's version badge in your release pull request. After it merges, create the tag with `git tag -a v<VERSION> <MAIN_COMMIT> -m "Release v<VERSION>"` and push it with `git push origin v<VERSION>`. The optional local helper `bash scripts/release.sh [patch|minor|major]` prepares a version commit and local tag; it does not push anything. Never write `[skip ci]` in a commit that gets a tag: GitHub then skips the release too. If using that helper, merge the version changes first and ensure the tag points to the resulting commit on `main` before pushing it.
 
+Without a source option, `install.sh` takes the release that `releases/latest` leads to, so a draft or a pre-release never reaches a user. When it finds none it stops; it never falls back to `main`. Run from a checkout, it installs the checkout. In tests, `DESIGN_ENGINE_BASE_URL` puts a server on the same machine in place of GitHub (`tests/install.test.mjs`).
+
 Pages takes its displayed version from the latest published release when building the deployment artifact. CI does not commit version changes back to `gh-pages`, avoiding conflicts with site edits.
 
 ## Release ZIPs
