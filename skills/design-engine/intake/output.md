@@ -5,7 +5,7 @@ Decide what the user gets, and make only that.
 | output | is | clear from |
 |---|---|---|
 | **result** | the changed code or screen | fix, build, add, change or restyle, with a project |
-| **mockup** | one HTML page to look at | "mockup", "show me", "preview", "prototype" |
+| **mockup** | one HTML page to look at | "mockup", "show me", "preview", "prototype", "3 versions" (`direction/versions.md`) |
 | **prompt** | a prompt for another tool | "just the prompt", "for Figma", "for v0" |
 | **docs** | DESIGN.md | "design system", "DESIGN.md", "document it" |
 

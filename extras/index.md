@@ -50,6 +50,7 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 | `modes/review.md`, 2. Scope | the level decides instead: `extras/checks/review/context.md` → Level |
 | `modes/review.md`, 3. Check | the gate without its loop; probe files in a temp folder; the context packet (`extras/checks/review/context.md` → Packet); native evidence level (`extras/checks/review/native.md` → Evidence levels) |
 | `modes/review.md`, 4. Report | the gate's score line, level first; native findings and readiness table: `extras/checks/review/native.md` → Report; heavy: the research check's three steps; contract rows not measured, by name |
+| `modes/review.md`, 6. Next round | the reviewers and the cross-check never get the old list; the main chat opens it after the merge. A capture that is blank, of another screen, a sign-in page or in the wrong theme shows nothing: its findings are "not checked" |
 | `modes/review.md`, 5. Learn | facts checked at the source, with link and date: `extras/delivery/user-store.md` → Facts |
 | `rules/build.md` → Screen is the truth | the probe reads the computed result: `extras/checks/verify.md` → Probe |
 | `delivery/handoff.md` | Build Notes also hold level, risk, research status and store writes with the undo line. A full library: one line per file with status, the sheet with its score line. Paste library files only when they couldn't be written and the user asked |

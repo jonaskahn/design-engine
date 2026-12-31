@@ -23,6 +23,7 @@ One call: this file, `rules/base.md`, `rules/numbers.md`, and the project's own 
 | takes input | `elements/forms.md` |
 | moves, opens or closes, and that changes | `elements/motion.md`, `platforms/web/motion.md` (web) |
 | gets another icon | `elements/icons.md` |
+| is a chart | `elements/charts.md` |
 | gets new words | `elements/copy.md` |
 | is a dialog, menu, tab, table or picker whose behavior changes | `elements/components.md` |
 | is native, and no project value covers it | that heading of `platforms/<os>/look.md`: Control metrics or Native parts, not the whole file |

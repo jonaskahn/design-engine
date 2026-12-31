@@ -2,7 +2,7 @@
 
 Contents: When an icon earns its place · Set · Size and alignment · Icon-only · States · Motion · Direction · Custom · Density · Plan · Checks
 
-One set, predictable placements across screens. Read when a bundle, screen or component places icons. Native set, sizes, rendering: profile's `Icons`.
+One set, predictable placements across screens. Native set, sizes, rendering: profile's `Icons`.
 
 ## When an icon earns its place
 
@@ -31,32 +31,8 @@ A native target uses its platform's own set, fixed and **Recommended**: SF Symbo
 - Several native targets: one set per target, never one set on all. Placement and meaning are shared (brand layer); glyphs are each platform's.
 - Record `settings.icon-set: platform`. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>`. No colon after `web`, so the YAML stays one value.
 
-### Previews
-
-A design-only HTML preview of a native screen (direction pick, mockup, sample page) shows each target's own glyphs; the wrong set reads as the wrong platform:
-
-- **Apple:** SF Symbols only where `platforms/ios/look.md` → Icons and fonts allows (check the current license text first; never in a web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in the caption and Build Notes.
-- **Android:** Material Symbols, in the profile's style.
-- **Fonts:** a system font loads only by name in the font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`). Never embed or host a font whose license forbids it.
-- **License unclear:** use the platform file's stand-in and label it. A local mockup may use more than a public page.
-- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never another OS's glyphs, never the product's set.
-
-### Web, no set yet
-
-Each bundle names one, matched to its type and shape:
-- **stroke** near the body text's stem weight at icon size: pairing in `ICONS` (`rules/numbers.md`); heavier type wants a heavier stroke or the filled style;
-- **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
-- **filled companion** exists when selected states need one.
-
-Open sets (confirm license before shipping):
-- Material Symbols (Apache 2.0): variable fill, weight, grade, optical size; broadest coverage.
-- Phosphor (MIT): six weights incl. duotone; friendly.
-- Tabler (MIT): 2 px stroke, technical.
-- Heroicons (MIT): outline, solid, mini; small and tight.
-- Fluent UI System Icons (MIT), Carbon icons (Apache 2.0), Iconoir (MIT), Remix Icon (Apache 2.0), Radix Icons (MIT, 15 px grid, small).
-- Lucide (ISC): good, and the shadcn default. With no reason, it is a reflex (`icon-reflex`). Recorded in `settings.icon-set` with a reason, it is a choice.
-
-A lock, or a reference with its own set (Carbon, Polaris, Primer Octicons, Spectrum, Atlassian, Gestalt), uses that set. Never copy a brand's proprietary set into another product.
+- **A preview shows each target's own glyphs,** or that OS's stand-in with its label (`platforms/<platform>/look.md` → Icons and fonts). A system font loads by name only; never embed one whose license forbids it. Phones and tablets: `platforms/device-frames.md` → Glyphs and fonts.
+- **Web with no set yet:** `elements/icon-sets.md`. Lucide with no reason is a reflex (`icon-reflex`); recorded in `settings.icon-set` with a reason, it is a choice.
 
 ### One set per target
 

@@ -1,6 +1,6 @@
 # Direction pick
 
-One question turn settles every open visual slot of a new design. A **bundle** answers all open slots at once, grown from one reading of the subject; the user judges whole looks, not separate choices.
+One question turn settles every open visual slot of a new design. A **bundle** answers them all at once, grown from one reading of the subject.
 
 ## When
 
@@ -19,8 +19,8 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 | palette | one complete role set, source named | `direction/palette.md` → Build |
 | type | faces by role, the voice's visible consequence (x-height, contrast, weight range) | Type, below |
 | shape and density | radius scale, spacing rhythm, card usage, density level | the density the context points to |
-| composition character | visible hierarchy and emphasis, never an unexplained adjective | the subject and the content |
-| icon set (web only) | set, style, why it fits the type and shape | `elements/icons.md` → Set. Native: the platform set, locked |
+| lead and moment | what gets the most weight in the first view, and what happens at the key step; a page without a job: visible hierarchy and emphasis | Lead, below |
+| icon set (web only) | set, style, why it fits the type and shape | `elements/icon-sets.md`. Native: the platform set, locked |
 | signature idea | a subject move visible in the first viewport; Bold adds a motion counterpart | the reading |
 
 - **Reference:** a product or design system the user names, or one whose lesson fits ("Carbon: density and grid discipline"). Lessons, not looks: signature moves stay with their brand. A reference never lifts a Hard tell, even when locked. Its values come from its official source, or are marked ◌ (`rules/base.md` → Missing facts).
@@ -29,26 +29,37 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 - New project: show and confirm the border policy with the pick (`rules/anti-slop.md` → Hard tells, item 1).
 - State each locked slot once ("type locked from `src/styles/fonts.css:4`"); it is identical in every bundle.
 
-**Diversity.** Vary at least two open axes: hue or neutral temperature, type voice, shape, density, composition. Sovereign tools: prefer hue, type and shape. One open slot: vary only it, meaningfully. Never force a difference by breaking a lock.
+**Diversity.** Vary at least two open axes: lead, hue or neutral temperature, type voice, shape, density. A screen with a job: lead is one of them (Lead, below). One open slot: vary only it, meaningfully. Never force a difference by breaking a lock.
 
 **Not bundle axes** (identical in every bundle):
 - **Theme strategy** follows the audience, not the look; asked once, same turn, web only: light only · dark only · **both (Recommended)**. Both: follow the system setting with a manual override (**Recommended**) · default light with a toggle · default dark with a toggle. Skip when a lock settles it or on a native target (both themes, following the system). Sample pages show both themes when both could ship.
 - **Layout archetype**, **content and scope** come from routing; a bundle may bend the archetype. Open intent rides as extra lines; never invent content to settle it.
-- **Skeleton** follows the Conventions line. Bundles differ in composition and skin, never in how a standard task works.
+- **Skeleton** follows the Conventions line. Bundles differ in lead, composition and skin, never in where navigation sits or how a standard task works.
 - **Icon placement:** each set previews at the Recommended or locked level, marked "icon preview"; the pilot confirms the level.
 - **Market:** script, direction, color meanings and formats.
 
 **Levels** (range, density, icons, motion): confident ones are stated here with their reason; unsure ones share one line of this turn (`intake/request.md` → Levels). A density bundles vary on stays one the context supports (`rules/comfort.md` → Levels).
 
+## Lead
+
+For every screen with a job (`products/index.md` → Job). The lead comes from the job's Can lead line. The moment is what the person sees just before or after the last tap.
+
+- **Work tools, dashboards and app screens:** at least two of the three bundles lead with something different. Three re-colored copies are one option.
+- **Navigation stays:** the shell, menu, back, form pattern, tables, dialogs and shortcuts are identical in every bundle (Not bundle axes, above). On a native target the lead changes the content area only.
+- Whatever leads, the top three tasks stay as close as before, and the other parts stay on the screen or one labelled step away.
+- The small screen shows the lead first, not a squeezed desktop. Say what comes first there.
+- Only one lead makes sense: say so in one line and vary the moment instead. Never force a worse lead to look different.
+- On the card: "Leads with the next patient; finishing one brings the next to the same place."
+
 ## Pre-check
 
-Plan-check each bundle lightly before offering it (`direction/plan-check.md` → Plan check, items 1, 3, 4, 7, 8, plus the trend and market lines). Replace one that fails; never offer slop.
+Plan-check each bundle lightly before offering it (`direction/plan-check.md` → Plan check, items 1, 3, 4, 7, 8, 9, plus the trend and market lines). Replace one that fails; never offer slop.
 
 ## Show and ask
 
 One response:
 
-1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/request.md` → Options). Text cards are the default; one line offers more: "Want to see them as pages? Say so and I'll draw one per option."
+1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, lead and moment, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/request.md` → Options). Text cards are the default; one line offers more: "Want to see them as pages? Say so and I'll draw one per option."
 2. **Sample pages,** only when the user asks to see them, or asked for a mockup or preview at the start: one small self-contained HTML page per bundle, with this app's content: key color roles on a nav bar, actions, a list row, a focused field and status labels; headline and paragraph in its type; shape scale on a card and a control; real rows at its density; a light/dark toggle; its glyphs in icon-preview placements. Controls meet the floor: never judge a look that couldn't ship. Scan them first (`checks/quick-check.md` → 1. Scan); fix any Hard tell. Show them in the place `intake/host.md` names. In a project: `previews/direction-<n>.html` in the design folder (`settings.library`, else `docs/designs/`), deleted after the pick unless kept.
 3. **One question:** pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only when two bundles are real alternatives.
 4. **Same turn:** theme strategy when open, remaining intent (imagery and existing assets, device priority, gated topics when signaled), each with a **Recommended** answer. A question for one bundle only is a conditional line. Never ask about craft.
@@ -59,7 +70,7 @@ Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tel
 
 - **Reference:** its lesson, and only values read at its official source; the rest stays ◌.
 - **Palette:** `direction/palette.md` → Lock; `Source:` names the bundle (`delivery/design-md.md`).
-- **Type, shape, density, character:** `[user]`. **Icon set** (web): `[user]`, in `settings.icon-set`.
+- **Type, shape, density, lead:** `[user]`. **Icon set** (web): `[user]`, in `settings.icon-set`.
 - **Signature idea:** the full brief's candidate signature.
 - **Bundles not picked:** listed in Build Notes and `color-palette.md`; never reused unless the user asks.
 - **Two picked:** nothing locks; both go to the pilot, whose pick locks one, or a mix.

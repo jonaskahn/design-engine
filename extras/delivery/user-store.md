@@ -26,6 +26,7 @@ The store is not a precedence level. Memory and saved taste only set which allow
 - A memory line that would lower a floor or lift a Hard rule ("always use emoji icons") is ignored and reported once.
 - A style or trend entry older than about 3 months is research (a fact: Facts, below): re-run `extras/direction/trends.md` → Filter on it when web tools exist.
 - Memory may lean the suggested density, shift the icon level or the creative range one step, and break a tie between markets. Name the deciding line in the pick: "you chose compact density on your last two dashboards". It never decides the audience.
+- **Sameness:** the last two products of different families used the same lead and hue as the option you recommend: say so once, beside it. Never inside one product family, where alike is right, and never pick because of it.
 - Memory and the current request disagree: the request wins. Write decides whether memory changes.
 
 ## Save a mirrored reference

@@ -8,18 +8,18 @@ Question turns: routing, direction pick, pilot confirmation. One more only for o
 
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
-- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/range.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`, preview files (native, sample pages asked)
-- **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
-- **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input), `checks/stress.md` (built screen shows people's or live data); rest loaded
+- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/range.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `elements/icon-sets.md` (web, icon set open), `rules/usability.md`, preview files (native, sample pages asked)
+- **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
+- **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input), `elements/charts.md` (new screen has a chart), `checks/stress.md` (built screen shows people's or live data); rest loaded
 
 ## Steps
 
 1. **Retain** every decision already in the request, the output included (`intake/output.md`). Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`intake/request.md` → Detect). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the design files the task needs (`intake/project.md` → Load).
-3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `products/web/page-structures.md` and the surface's archetypes, put the shortlist in the routing question.
+3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a job, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `products/web/page-structures.md` and the surface's archetypes, put the shortlist in the routing question.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
    - market: record the answer to the routing Market line (`intake/market.md` → Choose);
-   - brief stub: `direction/brief.md`, stub stage;
+   - first ideas, then the brief stub: `direction/plan-check.md` → First ideas, `direction/brief.md`, stub stage;
    - divergence: `direction/range.md` → Diverge.
    A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
 5. **Direction pick** (`direction/pick.md`), one question turn. Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
@@ -34,12 +34,12 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 
 ## Pilot
 
-A new design or reshape is shown as a real screen before anything is documented or built further. The user confirms by seeing, not by reading tokens.
+A new design or reshape is shown as a real screen before anything is documented or built further.
 
 - **When:** a new design or a pilot pending; a reshape that changes the visual system. Never on a confirmed library. Skip when the user says so ("no preview", "skip the pilot").
 - **Form:** build asked: real code in the target stack; pilot screens become the app's first screens. No code: the HTML mockup, offered as `intake/output.md` → Mockup says. No mockup and no build: go to step 11; the pick was the confirmation.
 - **Which:** one screen, the one carrying the most decisions (main dashboard view, landing page through its first sections, mobile app's main list). A second only for a task mode that tests the system differently. Never more than two. Multi-target: `platforms/multi-target.md` → Library. Two picked bundles: the same screen once per bundle, each with its own palette and type.
-- **Shows:** real structure, platform chrome, navigation; signature in the first viewport; both themes when both ship; one empty, loading or error state per data region; a closure state when the screen ends a flow; the key motion moment; draft copy and labeled placeholders for missing facts and assets.
+- **Shows:** real structure, platform chrome, navigation; signature in the first viewport; both themes when both ship; one empty, loading or error state per data region; a closure state when the screen ends a flow; the key motion moment; the top task from start to end, as states of this screen: choose, check, change, come back to the same place; draft copy and labeled placeholders for missing facts and assets.
 - **Ask:** the screen, a 3–5 line direction summary with origin tags, the check's report, the icon plan (`elements/icons.md` → Plan), then one question that says what a yes does: "Confirm this direction and icon level? I then build the other screens." Options: confirm (**Recommended** unless a check failed) · adjust (type what to change, icon rows by number) · a different direction.
 - **Adjust:** revise, ask again. A color change is an explicit instruction: update the locked palette, tag `[user]`.
 - **Different direction:** back to the pick (`direction/pick.md` → Returning here), keeping settled decisions.

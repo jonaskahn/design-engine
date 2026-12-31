@@ -22,8 +22,8 @@ A starting point, not a limit. A brief that clearly asks for more or less charac
 | marketing, product site, nonprofit | Distinct; Bold for a launch | hero, section rhythm, image treatment |
 | commerce, editorial, docs | Distinct | product presentation, reading type; Safe checkout and docs navigation |
 | AI chat | Distinct | empty state, streaming, thinking, composer |
-| app, dashboard, admin | Safe skin, Distinct moments | data viz, onboarding, empty states, one memorable moment |
-| native mobile | Safe | accent, illustration, first run, one motion moment inside the platform system |
+| app, dashboard, admin | Safe skin, Distinct moments | what leads the screen and its moment (`direction/pick.md` → Lead), data viz, onboarding, empty states |
+| native mobile | Safe | what leads the content, accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |
 

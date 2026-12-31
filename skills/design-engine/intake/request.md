@@ -2,7 +2,7 @@
 
 Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
 
-Contents: Detect · Market signals · State · Lock · Inventory · Intent or craft · Options · Levels · Redesign · Turns · Skipped or "you choose" · Voice
+Contents: Detect · Market signals · State · Continue · Lock · Inventory · Intent or craft · Options · Levels · Redesign · Plain words · Turns · Skipped or "you choose" · Voice
 
 ## Detect
 
@@ -12,7 +12,7 @@ Read only design-bearing files. Never open `.env`, credentials or secrets.
 2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files, don't read them (`intake/project.md → Load`).
 3. **Code**, for what DESIGN.md leaves open: `intake/project.md → Facts first`, then its Scan list, in one more batch.
 4. Components and screens in code that the indexes don't list.
-5. Pilot leftovers: files in `previews/`, or `settings.status: draft`.
+5. Pilot leftovers: files in `previews/` other than `versions-*`, or `settings.status: draft`.
 6. Market signals, below.
 7. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look. None, on a native target: the look is open; read `intake/look.md`.
 
@@ -32,8 +32,19 @@ Signals suggest a market, never decide one (`intake/market.md → Choose`). Each
 |---|---|---|
 | DESIGN.md with `status: confirmed <date>`, no `previews/direction.md` | confirmed library | locked; no direction pick or pilot unless reshape reopens slots |
 | design in code, no DESIGN.md; or a DESIGN.md with no `status` | code-only design | lock it (Lock, below) |
-| `status: draft`, previews without DESIGN.md, or `previews/direction.md` | pilot pending | resume at the pilot with the recorded direction |
+| `status: draft`, pilot previews without DESIGN.md, or `previews/direction.md` | pilot pending | resume at the pilot with the recorded direction |
 | nothing | new design | full `sketch` with a pilot |
+
+## Continue
+
+By the state above; batches follow the resolved mode. A new screen in a confirmed library or code-only design routes here too; `sketch` only if the user gives it its own direction, shell kept unless reopened.
+
+- New design: `sketch` from the start.
+- Code-only design: `tune` on the requested screen.
+- Pilot pending: `sketch` at the pilot, recorded direction; none picked: at the direction pick. A reshape's pilot (`previews/direction.md`, or a draft that says so): `modes/reshape.md` too.
+- Named screen `planned` in the Screens index, or not in it: `tune` (`modes/tune.md → New screen`); build it when asked.
+- Named screen `designed`, `built`, `verified` or `code only`: `tune` to finish or change it.
+- No screen named: `tune`, asking which planned screen (`modes/tune.md → Next screen`).
 
 ## Lock
 
@@ -80,15 +91,15 @@ Example, "add a billing screen" in a SaaS app: (1) plan and invoices · (2) paym
 
 ## Levels
 
-Five choices come in levels: creative range (`direction/range.md`), density (`rules/comfort.md`), icons (`elements/icons.md`), motion (`elements/motion.md`) and review (`checks/quick-check.md` → Review level). No table forces one: the tables there are starting points, the context decides. Read the request, who uses it, how often and for how long, the device, the content, the market and what the project already does.
+Five choices come in levels: creative range (`direction/range.md`), density (`rules/comfort.md`), icons (`elements/icons.md`), motion (`elements/motion.md`) and review (`checks/quick-check.md` → Review level). The tables there are starting points; the context decides: who uses it, how often, how long, on which device, with what content, market and existing design.
 
 - **Named or locked:** use it. State its cost once, when it has one.
 - **Confident:** the signals point to one level and none points elsewhere. Pick it, don't ask, and say it in one line with the reason: `Density: compact — [suggested] a work tool used all day; say regular to change`. A level outside its table's usual row says why.
-- **Unsure:** two levels fit. Suggest one as **Recommended**, with its reason and what the other would change. All unsure levels share one question, which counts as one decision (Turns, below) and rides a question you ask anyway. None left to ride on: ask only when the user would notice the difference, else take the **Recommended** one and say so. Unattended: the **Recommended** one, `[suggested]`, listed as open.
+- **Unsure:** two levels fit. Suggest one as **Recommended**, with its reason and what the other would change. All unsure levels share one question, one decision (Turns, below), and ride one you ask anyway. None to ride on: ask only when the user would notice the difference, else take the **Recommended** one and say so. Unattended: the **Recommended** one, `[suggested]`, listed as open.
 - **Review:** unsure is medium in the full edition, complete in core, without a question. Heavy always waits for a yes, unless the user named it.
-- Name only the levels this task sets. The user can change each one at any time. A level already confirmed stays; when the context has changed, suggest another, never switch in silence.
+- Name only the levels this task sets. A confirmed level stays; the context has changed: suggest another, never switch in silence.
 
-**Never a level to choose:** floors, Hard, Soft and stack tiers, precedence (`rules/base.md`), the severity of a finding (P0 to P3), and how much was proven on a real screen. Being confident lowers none of them. Reduced motion, text scaling, contrast and target size hold at every level.
+**Never a level to choose:** floors, Hard, Soft and stack tiers, precedence (`rules/base.md`), the severity of a finding (P0 to P3), and how much was proven on a real screen. Reduced motion, text scaling, contrast and target size hold at every level.
 
 ## Redesign
 
@@ -99,6 +110,23 @@ Five choices come in levels: creative range (`direction/range.md`), density (`ru
 3. **New look for the whole product** (`reshape`).
 
 **Recommended:** the smallest one that fixes the reason they gave; no reason given: 1. No design docs come with any of them unless the user asks (`intake/output.md`).
+
+## Plain words
+
+Everyday words that name a scope of `tune`.
+
+| they say | scope |
+|---|---|
+| bolder, louder, "too boring", "make it pop" | `louder` |
+| calmer, quieter, "too much" | `quieter` |
+| simpler, cleaner, "too busy", "too crowded" | `simpler` |
+| "ready to ship?", polish, finish, final pass | `finish` |
+| "stress test", "edge cases", "will it hold up?" | `stress` |
+| "it's for Germany" | `market` |
+| "unify our buttons", "make them all the same" | `unify` |
+| "show me 3 versions", options, variants of a part | `versions` |
+
+Said about the whole product: Redesign, above. "Less colorful": `color`. Two rows fit: the one that fixes their reason; say which.
 
 ## Turns
 

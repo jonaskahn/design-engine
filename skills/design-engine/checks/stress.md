@@ -6,7 +6,7 @@ Contents: Run it · Every app · Web · Phone · Desktop · Another device · Re
 
 ## Run it
 
-1. List the values, lists, actions and waits of the screen. Take only the rows that meet one of them; name the groups you left out in the report.
+1. List the values, lists, actions and waits of the screen. Take only the rows that meet one of them; name the groups you left out in the report. Add the Hard case of the screen's job (`products/jobs.md`).
 2. Put the hard value in through the app's own data (fixture, mock, seed, props), never by editing the look. Take it out afterwards. Never against live data, real accounts or a paid service.
 3. Look at the result. Nothing renders: read the code for the case that handles it and report **Not checked on screen**.
 4. A row that breaks is a finding under the rule in its last column, ranked by `checks/quick-check.md` → Severity. Fix inside the scope; the rest is listed.

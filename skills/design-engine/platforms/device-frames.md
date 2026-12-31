@@ -30,7 +30,7 @@ Rules:
 - **Each OS draws only its own system parts** (per-OS list: preview files, Known rows). Never copy one OS's part to the other: no iPad home indicator on an Android tablet, no Dynamic Island on a Pixel.
 - **Content respects insets.** Top bars start at the safe-area top, not the status bar's bottom when they differ. Bottom bars and floating controls sit above home indicator or gesture handle. Imagery may run under bars (edge-to-edge); text and controls may not.
 - **Screen corners** follow the display radius; the bezel adds width outside the screen. Content corners nest concentrically (`platforms/ios/look.md` → Foundations).
-- **System glyphs:** the OS's set (`elements/icons.md` → Previews).
+- **System glyphs:** the OS's set (Glyphs and fonts, below).
 - **Mark the frame:** the screen element carries `data-platform="ios|android"` and `data-device="<name>"`, so the scanner judges its contents by that platform.
 - **Bezel art:** official bezel when on disk; device chrome only, never the app. Apple bezels in marketing follow Apple's marketing guidelines: check before a preview leaves the project. No art: plain neutral frame, no fake reflections.
 
@@ -44,3 +44,13 @@ Change a row there only from a source, with its mark. *(secondary)* and ◌ rows
 
 - Look (`checks/quick-check.md` → 2. Look): fields match the device row, only each OS's own parts, nothing interactive under a cutout or home indicator.
 - Frame from memory, or one OS's part on the other: mobile tell (`checks/app-tells.md`).
+
+## Glyphs and fonts
+
+The wrong set reads as the wrong platform.
+
+- **Apple:** SF Symbols only where `platforms/ios/look.md` → Icons and fonts allows (check the current license text first; never in a web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in the caption and Build Notes.
+- **Android:** Material Symbols, in the profile's style.
+- **Fonts:** a system font loads only by name in the font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`). Never embed or host a font whose license forbids it.
+- **License unclear:** use the platform file's stand-in and label it. A local mockup may use more than a public page.
+- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never another OS's glyphs, never the product's set.

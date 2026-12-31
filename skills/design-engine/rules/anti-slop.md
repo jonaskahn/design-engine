@@ -2,13 +2,7 @@
 
 Contents: Hard tells · Generations · Soft tells · Convention or cliché · Where the result goes. Next defaults, Watch list, Plan check: `direction/plan-check.md`
 
-A tell is a default nobody chose. Banning one look moves a model to its next default, so a ban list alone never holds. Anti-slop is a loop:
-
-1. **Brief.** Stub before any option is offered, full brief before the pilot (`direction/brief.md`).
-2. **Plan check.** Direction against this file, before anything is built (`direction/plan-check.md` → Plan check).
-3. **Rendered gate.** After pilot and every build: scan code, look at screenshots (`checks/quick-check.md`).
-4. **Ledger.** Signature, rejected defaults and every deliberate exception go into DESIGN.md, so later sessions don't slide back.
-5. **Copy.** Words meet the same bar as pixels (`elements/copy.md`).
+A tell is a default nobody chose. Banning one look moves a model to its next default, so a ban list alone never holds. The brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
 
 Usability: `rules/usability.md`, same tiers (`rules/base.md` → Tiers) and gate. Each owns its layer: the skeleton follows convention; composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
 

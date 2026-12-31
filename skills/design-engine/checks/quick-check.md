@@ -1,6 +1,6 @@
 # Quick check
 
-Judges what the user will get, before they see it. Did it slide back to defaults? Does it still work for its user? A passing plan can still slide back: a component from another session, a library default nobody overrode, a reveal added "for polish".
+Judges what the user will get, before they see it. A plan that passed can still slide back: a component from another session, a library default nobody overrode, a reveal added "for polish".
 
 Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
 
@@ -37,7 +37,7 @@ The scanner covers XAML `BorderThickness`, GTK CSS, copy, emoji, fonts, one-side
 
 ## Nothing lost
 
-For every change to a screen that exists, except a `part`. A new look or layout must not drop what the screen could do.
+For every change to a screen that exists, except a `part`.
 
 ```text
 node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files or folder>   before the first edit
@@ -50,7 +50,7 @@ No Node, or the list was not made in time: read the old version (`git show HEAD:
 
 ## 2. Look
 
-Capture: web, first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large; native, simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, text or icons spilling from controls and broken grid alignment.
+Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, text or icons spilling from controls and broken grid alignment.
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
 
@@ -74,11 +74,11 @@ Tests run on images, not code; findings cite them by number.
 
 ## 3. Second look
 
-A builder rationalizes its own choices. Forget why you built it and review the screen here, in this chat.
+Forget why you built it and review the screen here, in this chat.
 
 ### Review level
 
-How many of the four passes run. Picked from the context and said in one line with its reason (`intake/request.md` → Levels); unclear is complete.
+How many of the four passes run, said in one line with its reason (`intake/request.md` → Levels); unclear is complete.
 
 | level | starts for | passes |
 |---|---|---|
@@ -118,7 +118,7 @@ An app's own style is a choice, never a fault by itself. Familiar behavior must 
 
 ### Four questions
 
-Under an own look, ask these for each unusual choice, in order. This skill's own test, built from the owners' guides (repo `docs/SOURCES.md`).
+Under an own look, ask these for each unusual choice, in order.
 
 1. **Is it repeated?** The same part looks and works the same on every screen. No: an inconsistency, P2; on a top task, P1.
 2. **Does it work as people expect?** The user notices it, knows what it does and sees that it worked. No, on a top task: P1.
@@ -128,7 +128,7 @@ Under an own look, ask these for each unusual choice, in order. This skill's own
 - Passes the first three: never a fault. List it under what works and should stay. A soft tell among them counts as a recorded exception for this review.
 - Only one screen to look at: question 1 has no answer. At most P2, and say why.
 - No answer lifts a Floor or a Hard rule (`rules/base.md` → Tiers).
-- Never look taste up on the web: a search cannot settle whether a color suits a brand.
+- Never look taste up on the web.
 
 ## Severity
 

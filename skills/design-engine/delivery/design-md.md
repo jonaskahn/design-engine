@@ -43,7 +43,7 @@ The project's design in one file: every token, `settings:`, conventions and the 
 - Reference tokens as `{colors.primary}`. Outside `components`, a reference points to one value, not a group.
 - Motion has no token group in the spec: keep it out of the YAML. `## Motion` holds the motion token table (durations, easings, springs, or platform token names); `tokens.json` puts it in DTCG `duration` and `cubicBezier`. Per-screen Motion Maps: screen files.
 - `## Components` opens with the Components index; `## Screens` holds the Screens index. Both match files on disk; without a library folder the file column holds `—`.
-- `## Anti-slop ledger`: labeled lists **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Job, Tasks, Posture, Use, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
+- `## Anti-slop ledger`: labeled lists **Signature**, **Rejected defaults** (each with its next default and what replaced it), **Conventions** (Job with its lead, Tasks, Posture, Use, skeleton kept, departures the user picked, skin slots), **Deliberate exceptions**, one per line as `` - `<rule-id>`: <value> — <reason> · <source> · <date> `` (the scanner reads these as waivers). Never an exception without reason and source.
 - `Do's and Don'ts` is the Final Prompt's Avoid list (`rules/anti-slop.md` → Where the result goes).
 - Existing DESIGN.md: output the merged file. Keep every token unless a higher precedence level overrides it. Mark additions `# added`, overrides `# overridden by user instruction`.
 - Both themes ship: `-dark` color keys (`surface-dark`), mapping described under Colors.
@@ -182,7 +182,7 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 - <default> (and its next default: <next>) → <what replaced it>
 
 **Conventions:**
-- Job: <the one thing the primary screen must get done, for whom> · world: <the subject's materials and artifacts>
+- Job: <the one thing the primary screen must get done, for whom> · <its job> · leads with: <lead> · world: <the subject's materials and artifacts>
 - Tasks: <goal; top 3 tasks by frequency>
 - Posture: <sovereign | transient | occasional · expertise>
 - Use: <how often · visit · what interrupts · who shares it · connection>

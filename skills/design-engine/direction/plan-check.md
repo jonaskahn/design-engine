@@ -1,6 +1,18 @@
 # Anti-slop: plan
 
-Load at direction (sketch steps 4–7, reshape) with `rules/anti-slop.md`. Builds, audits and reviews skip it.
+Beside `rules/anti-slop.md`, at direction only.
+
+## First ideas
+
+The first idea for a brief is the one every run has. Write it down, then leave it.
+
+1. Before the readings, note the first that comes to mind for each: headline, typeface, concept, accent color, example data (names, the first row).
+2. Among three options, **at most one** may use a noted headline, typeface or concept, and only with a reason from the subject. The others start somewhere else.
+3. One result and no options (a `tune`, a small job): keep a first idea only with such a reason, else take the next one that passes the plan check.
+4. Example data comes from the subject's own world: real kinds of names, places, units and sizes, the awkward ones too, marked as sample data.
+5. Never by lot: a random draw brings variety and loses fit. Never odd for its own sake: a reason is enough to keep the obvious.
+
+Not counted: what the user named, a lock, the platform's own face and controls, the plain name of a screen ("Invoices").
 
 ## Next defaults
 
@@ -34,7 +46,8 @@ Runs twice: a light pass on each bundle before it is offered (`direction/pick.md
    - Below the stack threshold (`rules/base.md` → Tiers, counted across the direction at plan time): replace each with a choice tied to this audience, content or brand, with a reason. The replacement is not its next default.
    - At or above the threshold: the direction is generic. Reopen the pick with fresh bundles for the generic slots. Unattended: deliver them, stop.
 4. **Wave test.** Two or more traits from one wave: replace with subject-grounded choices.
-5. **Silhouette test.** Could the silhouette belong to any product in the category? Change one composition decision: section order, grid or hero. Never change skeleton to pass it.
+5. **Silhouette test.** A screen with a job: is its lead visible in the block outline? Otherwise: could the silhouette belong to any product in the category? Change one composition decision: section order, grid or hero. Never change skeleton to pass it.
 6. **Distinctiveness.** The signature plus one more choice that only makes sense for this product, each with its reason.
 7. **UX.** The skeleton matches the Conventions line; top tasks need no disclosure (`UX-S8`); data regions have states, flows have closure (`UX-S10`); density fits posture (`UX-S11`); no floor or Hard rule lifted. Fix a failure in the plan; don't reopen the direction.
 8. **Icons and market.** No missing or extra icons against level, exceptions and slots. One set. Navigation keeps platform labels (`UX-H13`). Formats, script, color meanings and legal floor follow the Market line. No cultural costume.
+9. **First ideas** (above): at most one option rests on one. A screen with a job: two of the three differ in lead, and navigation is the same in all.

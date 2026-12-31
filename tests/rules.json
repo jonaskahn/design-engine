@@ -202,6 +202,7 @@
   "",
   "",
   "",
+  "",
   "no not",
   "cannot no"
  ],
@@ -222,6 +223,29 @@
   "yes only yes no nothing",
   "one only no not no never floor never",
   "no"
+ ],
+ "modes/review.md → 6. Next round": [
+  "never",
+  "yes one nothing",
+  "",
+  "",
+  "1 2 never no no",
+  "only not",
+  "never one one",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "not not not",
+  "not",
+  "not never not",
+  "not",
+  "one every p0 p1",
+  "2026 12 31 4 1 2 0 1 not 1",
+  "only yes",
+  "no one nothing"
  ],
  "direction/palette.md → Build": [
   "one",
@@ -244,6 +268,86 @@
   "4.5:1 3:1",
   "never",
   "never"
+ ],
+ "direction/pick.md → Lead": [
+  "every",
+  "two three three one",
+  "every not only",
+  "three one",
+  "not",
+  "only one one never",
+  "one"
+ ],
+ "direction/plan-check.md → First ideas": [
+  "one every",
+  "",
+  "three one only",
+  "one no only one passes",
+  "",
+  "never never",
+  "not"
+ ],
+ "direction/intensity.md → Louder": [
+  "one one",
+  "not",
+  "all nothing",
+  "only one never"
+ ],
+ "direction/intensity.md → Quieter": [
+  "",
+  "never never",
+  "one not"
+ ],
+ "direction/intensity.md → Simpler": [
+  "one",
+  "every two nothing",
+  "yes three never ux-s8",
+  "not"
+ ],
+ "direction/versions.md → Make": [
+  "one three unless five",
+  "no",
+  "one",
+  "two one three one one unless",
+  "one one not",
+  "both one every",
+  "every all passes never one no"
+ ],
+ "elements/charts.md → Honest axes": [
+  "",
+  "never never not one",
+  "one",
+  "one two two one",
+  "no",
+  "3 900 not"
+ ],
+ "elements/charts.md → Rates and comparisons": [
+  "only unless",
+  "every no not 0% not 2 3",
+  "10% 12% 2 20%",
+  "no both",
+  "never",
+  "not always only"
+ ],
+ "elements/unify.md → Steps": [
+  "no nothing",
+  "",
+  "",
+  "",
+  "not only one two one two only never",
+  "one not one floor",
+  "7 64 23 3 12 4 2 yes one nothing",
+  "one nothing one only",
+  "",
+  "only don't",
+  "7 1 3 64 66 2"
+ ],
+ "checks/finish.md → Answer": [
+  "one three never",
+  "no floor hard p0 p1 every",
+  "except must",
+  "not",
+  "not never not"
  ],
  "elements/components.md → Every component": [
   "",

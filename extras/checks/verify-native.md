@@ -9,7 +9,7 @@ Loaded with `extras/checks/verify.md` only for a native target or a design-only 
 
 ## Preview frames
 
-A design-only phone or tablet preview meets `platforms/device-frames.md` → Geometry (fields from the device row, or "approximate frame"; system glyphs: `elements/icons.md` → Previews). Every part native unless the user chose otherwise (`platforms/multi-target.md` → Native by default). Controls match `platforms/<platform>/look.md` → Control metrics; ◌ facts go to Build Notes → Unchecked facts (`rules/base.md` → Origin tags).
+A design-only phone or tablet preview meets `platforms/device-frames.md` → Geometry (fields from the device row, or "approximate frame"; system glyphs: `platforms/device-frames.md` → Glyphs and fonts). Every part native unless the user chose otherwise (`platforms/multi-target.md` → Native by default). Controls match `platforms/<platform>/look.md` → Control metrics; ◌ facts go to Build Notes → Unchecked facts (`rules/base.md` → Origin tags).
 
 ## Probe and comfort
 

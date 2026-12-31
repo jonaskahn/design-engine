@@ -2,6 +2,21 @@
 
 What is being made, and which file knows about it. A name found here loads that one heading or file, nothing else.
 
+## Job
+
+What the person does on the screen, before what industry it is. One per screen, a second at most: read that heading of `products/jobs.md`. In `tune` and `review`: its In view and Hard case. A page that is read or sells (marketing, personal, article) has none.
+
+| they come to | jobs |
+|---|---|
+| get work done | Clear a queue · Find one · Check and decide · Move through stages · Make two sides agree |
+| understand | Find out why · Watch live |
+| commit something | Send or pay · Share a limited amount · Fit into time · Change settings |
+| go on with their day | Follow a route · Make or edit · Talk · Log and see progress · Play or watch |
+
+- Choose by what the person does, never by a word in the request: settings for a project are Change settings, not a board.
+- Several screens: name a job for each and sort the list by how often it is done. The first one is the pilot.
+- It fills the brief's Job line, never a question of its own. Unclear between two: take it from the top tasks.
+
 ## Kind
 
 None or one: the kind that names the product. No match is fine: nothing else changes. Two fit: name both in the routing question. The route line gains `kind: <name>`.

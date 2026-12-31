@@ -8,7 +8,7 @@ Ask at most two of these, when the request leaves them open: Who may change what
 
 ## Page shapes
 
-Most tools need two or three. Name the shape of each screen in the plan.
+Most tools need two or three. Name the shape of each screen in the plan. The last column is the usual lead; the job's heading in `products/jobs.md` holds the others.
 
 | shape | the person comes to | leads |
 |---|---|---|

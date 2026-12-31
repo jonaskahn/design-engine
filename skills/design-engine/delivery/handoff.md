@@ -61,7 +61,7 @@ Only when docs is a chosen output, or a confirmed DESIGN.md exists and this run 
 
 ## 4. Build Notes
 
-Only practical consequences useful outside the prompt; files that add a note give its wording:
+Only practical consequences useful outside the prompt:
 - assets or copy still to supply; privacy placeholders that must stay placeholders;
 - risky responsive or interaction areas; implementation dependencies; validation priorities;
 - reference status; bundles shown, pick or mix; palette source, research URLs, contrast fixes; font licensing;
@@ -87,11 +87,6 @@ One response:
 
 ## Final check
 
-Before responding:
-- every section of the chosen outputs present, no other, Build Notes last; sections agree;
-- DESIGN.md tokens match the prompt's values exactly, motion tokens included; no library file redefines a token;
-- brief exists (or ledger reused), plan check passed, Avoid names specific patterns;
-- after a build, the check ran, or skipped parts are named with reason;
-- one final direction only.
+Every section of the chosen outputs is there, no other, Build Notes last, one direction only. DESIGN.md tokens match the prompt's values exactly, motion tokens included. The plan check passed and Avoid names specific patterns. After a build the check ran, or skipped parts are named with reason.
 
 Asked to build, implement or fix with a prompt or docs beside it: those are a midpoint. Build next (`rules/build.md` → Implement), then the Result report.

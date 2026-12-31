@@ -1,12 +1,13 @@
 # Mode: tune
 
-Change, fix, restyle or add one component, section or screen inside something that exists. Goal: a change that looks like it was always there. One small fix: `modes/part.md`. Not an overhaul: a new look for one screen is `reshape · screen` (`modes/reshape.md`).
+Change, fix, restyle or add one component, section or screen inside something that exists. It should look like it was always there. One small fix: `modes/part.md`. Not an overhaul: a new look for one screen is `reshape · screen` (`modes/reshape.md`).
 
 ## Load
 
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
-- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
+- **2 Scope**: `direction/intensity.md` (louder, quieter, simpler), `checks/finish.md` (finish), `checks/stress.md` (finish, with live data), `elements/unify.md` (unify), `direction/versions.md` (versions)
+- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
 - **4 Verify**: `checks/stress.md` (new screen shows people's or live data); rest loaded
 
 ## Scope
@@ -17,7 +18,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 - Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
 - A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
 - The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/request.md` → Options).
-- **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence.
+- **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence, by its ID (`modes/review.md` → 6. Next round).
 - Inherit the icon level and component slots. Only placements outside the level go into the scope question. Other levels a part sets: `intake/request.md` → Levels.
 
 Scoped tunes:
@@ -28,8 +29,12 @@ Scoped tunes:
 | `tune · density` | `direction/palette-change.md` → Change, scoped to density: tokens first, then only components whose spacing or type uses them | `settings.density` in DESIGN.md (`rules/comfort.md` → Levels) |
 | `tune · motion` | harvest existing motion, then `elements/motion.md` | the part's Motion Map rows |
 | `tune · icons` | only the requested set, level or exceptions, and the slots they touch | persist in DESIGN.md settings and component files |
-| `tune · market` | `intake/market.md` → Choose with the new pick or rejection, then the market note; list what changes (formats, script, color meanings, legal floor, density range) and the cost once | `settings.market`; only the parts the change touches |
+| `tune · market` | `intake/market.md` → Choose with the new pick or rejection; list what changes (formats, script, color meanings, legal floor, density range) and the cost once | `settings.market`; only the parts the change touches |
 | `tune · stress` | `checks/stress.md` on the screens in scope, top tasks first | only what broke: fixed inside the scope, the rest listed; the look stays |
+| `louder`, `quieter`, `simpler` | `direction/intensity.md` → Steps | one move; the shell and the neighbours stay |
+| `finish` | `checks/finish.md` → Order | repairs only: no new feature, no new look |
+| `unify` | `elements/unify.md`: count, ask, move, compare | old versions deleted only at zero uses |
+| `versions` | `direction/versions.md`: one page, code untouched | the picked one is built as a normal `tune` |
 
 ## Harvest and lock
 
@@ -37,7 +42,7 @@ Scoped tunes:
 2. Run `intake/request.md` → Detect for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
 3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: carry the market that product signals show, as `detected`, with no question unless the part is bound to a market (`intake/request.md` → Turns).
 
-The codebase breaks its own system (three button radii, raw hex beside tokens)? Never fix the rest silently.
+The codebase breaks its own system (three button radii, raw hex beside tokens): never fix the rest silently, offer `tune · unify`.
 
 - A Hard tell or Hard UX rule broken inside the scope: offer the fix as part of the change, **Recommended**.
 - A floor failure inside the scope: fix it as part of the change, one line saying so.
@@ -61,14 +66,14 @@ A screen the product doesn't have yet. A `planned` screen already in code is not
 
 1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why. Never a new shell.
 2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
-3. **Content.** Unclear: 2–4 options first (`intake/request.md` → Options).
+3. **Content.** Its job (`products/index.md` → Job) says what stays in view and what leads. Unclear: 2–4 options first (`intake/request.md` → Options).
 4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.
 
 The screen file records `template:` and its Entry line.
 
 ## Next screen
 
-A resumed run ("next screen", "continue") routes here from `SKILL.md → Continue`.
+A resumed run ("next screen", "continue") routes here from `intake/request.md → Continue`.
 
 - No screen named: offer the `planned` screens of the Screens index as options in one question (`intake/request.md` → Options). **Recommended:** the one the others depend on, or the next in the primary flow. Unattended: deliver the question, stop.
 - The picked screen runs as New screen, above.
@@ -98,4 +103,4 @@ Also write down what the screen can do, before the first edit: `node <skill-dir>
 
 ## Breaking on purpose
 
-The user wants the part to break from the system (a promo banner, an experiment): do it. Say once where it now diverges.
+The user wants it (a promo banner, an experiment): do it. Say once where it now diverges.

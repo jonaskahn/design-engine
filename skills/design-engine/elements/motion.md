@@ -2,7 +2,7 @@
 
 Contents: Stance: native first · Read the screen · Pick by relationship · Eye comfort · Elegance · Motion Map
 
-Single source for motion rules. Native APIs, tokens and switches: each profile's `Motion`. Read whenever the result moves: a build, a fix to an interactive part, a mirror of captured motion, an animation request.
+Single source for motion rules. Native APIs, tokens and switches: each profile's `Motion`.
 
 Verified as of: 2026-12-11. Sources: https://developer.apple.com/design/human-interface-guidelines/motion · https://m3.material.io/styles/motion/overview · https://learn.microsoft.com/windows/apps/design/motion/ · https://developer.mozilla.org/docs/Web/API/View_Transition_API · https://www.w3.org/TR/WCAG22/#seizures-and-physical-reactions
 
@@ -87,7 +87,7 @@ Use the platform's switch. Never make reduced motion an in-app setting only.
 
 ## Elegance
 
-- **Motion explains** where something came from, where it went, or what changed. Explains none of these: remove it.
+- **Motion explains** where something came from, where it went, or what changed. None of these: remove it.
 - **One vocabulary.** Same action, same motion everywhere. About five patterns per product.
 - **Continuity.** The same object in two states keeps its identity with a shared element. Not the same object: don't fake a connection.
 - **Physics where hands are.** Anything touched, dragged or interrupted uses springs and retargets mid-flight. Time curves are fine for system-triggered fades. Never queue animations. Never block input during a non-modal transition.
