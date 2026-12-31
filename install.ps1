@@ -245,6 +245,21 @@ function Get-InstalledEdition([string] $Folder) {
     if ((Get-SkillVersion $Folder) -notmatch '^([4-9]|[1-9][0-9]+)\.') { return 'full' }
     return 'core'
 }
+# SKILL.md comes with the description of core. The full edition has its own, in extras/, because the
+# description is all an agent sees when it decides whether to use the skill.
+function Set-FullDescription([string] $Folder) {
+    $from = Join-Path $Folder 'extras/description.txt'
+    if (-not (Test-Path -LiteralPath $from -PathType Leaf)) { return }
+    $text = [string](@([IO.File]::ReadAllLines($from)) | Select-Object -First 1)
+    if (-not $text) { return }
+    $file = Join-Path $Folder 'SKILL.md'
+    $lines = @([IO.File]::ReadAllText($file) -split "`n")
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i].StartsWith('description: ')) { $lines[$i] = "description: $text"; break }
+    }
+    # No byte order mark and no CRLF, as in the list, so that both installers write the same file.
+    [IO.File]::WriteAllText($file, ($lines -join "`n"))
+}
 function Get-Destination([string] $Id) {
     $item = $agents | Where-Object { $_.Id -eq $Id } | Select-Object -First 1
     if (-not $item) { throw "Unknown agent: $Id (see -ListAgents)" }
@@ -537,7 +552,10 @@ try {
         $entries += $entry
         $copy = Join-Path $stage 'skill'
         Copy-Item -LiteralPath $source -Destination $copy -Recurse -Force
-        if ($wanted -eq 'full' -and $extrasSource) { Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $copy 'extras') -Recurse -Force }
+        if ($wanted -eq 'full' -and $extrasSource) {
+            Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $copy 'extras') -Recurse -Force
+            Set-FullDescription $copy
+        }
         $license = Join-Path $root 'LICENSE'
         if (Test-Path -LiteralPath $license -PathType Leaf) { Copy-Item -LiteralPath $license -Destination (Join-Path $copy 'LICENSE') }
         Write-InstallList $copy $newVersion $wanted

@@ -3,7 +3,8 @@
 //   --edition     core (default): what people upload to Claude, ChatGPT or Gemini
 //                 full: core with extras/ inside, the same files install.sh installs
 //   --out         where the ZIP goes (default: dist)
-//   --tar         also write the same files as .tar.gz, which install.sh and install.ps1 download
+//   --tar         also write the same files as .tar.gz, which install.sh and install.ps1 download. SKILL.md keeps the
+//                 description of core there, because an installer can take core out of the full one; it writes the full one itself
 //   --no-scripts  leave the scanner out, for a host that refuses .mjs files; the skill then searches by hand
 // Core fails when it grows past what the strictest host takes, so the limits are never passed by accident. Full has no such limits.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -43,6 +44,11 @@ if (edition === 'core') {
 if (problems.length) fail(`Not packed.\n- ${problems.join('\n- ')}`);
 if (edition === 'full') files.push(...read(join(root, 'extras'), 'extras/'));
 files.sort((a, b) => (a.name < b.name ? -1 : 1));
+const forInstaller = [...files];
+if (edition === 'full') {
+  const at = files.findIndex((f) => f.name === 'SKILL.md'), text = readFileSync(join(root, 'extras/description.txt'), 'utf8').split(/\r?\n/)[0];
+  files[at] = { name: 'SKILL.md', data: Buffer.from(files[at].data.toString('utf8').replace(/^description: .*$/m, () => `description: ${text}`)) };
+}
 
 const table = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc32 = (data) => { let c = 0xffffffff; for (const byte of data) c = table[(c ^ byte) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -69,7 +75,7 @@ const zip = Buffer.concat([...local, directory, end]);
 // The plain ustar format, with the same fixed date and no owner, so these bytes repeat too.
 function archive() {
   const parts = [], pad = (length) => Buffer.alloc((512 - (length % 512)) % 512);
-  for (const f of files) {
+  for (const f of forInstaller) {
     const name = Buffer.from(`design-engine/${f.name}`), head = Buffer.alloc(512);
     if (name.length > 100) fail(`Not packed: the name is over 100 bytes: ${f.name}`);
     const octal = (value, at, digits) => head.write(value.toString(8).padStart(digits, '0'), at, 'latin1');

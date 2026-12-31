@@ -123,7 +123,7 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
   assert.ok(front, 'frontmatter');
   assert.match(front[1], /^name: design-engine$/m);
   const description = /^description: (.+)$/m.exec(front[1]);
-  assert.ok(description && description[1].length <= 480, 'description at most 480 characters');
+  assert.ok(description && description[1].length <= 640, 'description of core at most 640 characters');
   // some hosts cut it after about 60 characters: what starts the skill comes first
   for (const word of ['design', 'redesign', 'fix', 'review', 'UI', 'screen', 'page', 'app']) assert.match(description[1].slice(0, 60), new RegExp(`\\b${word}\\b`, 'i'));
   assert.doesNotMatch(description[1], /: |\s#/, 'the description stays plain YAML: no ": " or " #", or installers skip the skill');
@@ -134,6 +134,24 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
 });
 
 // A skill is its own slash command: a command file with its name would leave two parts answering to one name.
+test('core and full each describe what they hold', () => {
+  const said = /^description: (.+)$/m.exec(skillText)[1], file = readFileSync(join(root, 'extras/description.txt'), 'utf8'), more = file.trimEnd();
+  assert.equal(file, `${more}\n`);
+  assert.match(more, /^[\x20-\x7e]{641,800}$/, 'one line of plain letters, 800 at most (hosts allow 1,024)');
+  assert.doesNotMatch(more, /: |\s#/, 'plain YAML too');
+  assert.equal(more.slice(0, 60), said.slice(0, 60), 'both start with the same words');
+  assert.doesNotMatch(said, /e-?mail|GNOME|KDE|\bQt\b|brand|edition|plugin|extras/i, 'core promises nothing that only the full edition has');
+  // word in the text of full, and the file that keeps the promise
+  for (const [word, path] of [['email', 'products/email.md'], ['GNOME', 'platforms/gnome/look.md'], ['KDE', 'platforms/kde/look.md'], ['Qt', 'platforms/qt/look.md'], ['Live Activities', 'platforms/ios/surfaces.md'], ['widgets', 'platforms/android/surfaces.md'], ['known brand', 'references/index.md'], ['real browser', 'scripts/probe/run.mjs'], ['file for each component', 'delivery/library.md']]) {
+    assert.ok(more.includes(word), word);
+    assert.ok(existsSync(join(root, 'extras', path)), path);
+  }
+  for (const [word, path] of [['TV', 'platforms/tv/look.md'], ['games', 'products/game.md'], ['terminals', 'products/terminal-app.md'], ['browser extensions', 'products/hosted-app.md'], ['next screen', 'modes/tune.md'], ['compare versions', 'direction/versions.md'], ['screenshot', 'modes/mirror.md'], ['new look', 'modes/reshape.md'], ['critique', 'modes/review.md'], ['stress-test', 'checks/stress.md'], ['ready to ship', 'checks/finish.md']]) {
+    for (const text of [said, more]) assert.ok(text.includes(word), word);
+    assert.ok(existsSync(join(core, path)), path);
+  }
+});
+
 test('the plugin declares the skill alone, with no unknown field and no second /design-engine', () => {
   const plugin = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8'));
   assert.deepEqual(Object.keys(plugin).sort(), ['author', 'description', 'displayName', 'name', 'skills', 'version']);

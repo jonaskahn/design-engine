@@ -78,7 +78,11 @@ test('--tar adds a small archive with the same files as the ZIP, for the install
     assert.deepEqual([unpack.status, unpack.stderr], [0, '']);
     const files = entries(zip), found = readdirSync(join(dir, 'out'), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(join(dir, 'out'), join(e.parentPath || e.path, e.name)).split(sep).join('/'));
     assert.deepEqual(found.sort(), [...files.keys()].sort());
-    for (const [name, data] of files) assert.ok(data.equals(readFileSync(join(dir, 'out', name))), name);
+    const describes = /^description: .*$/m, own = readFileSync(join(core, 'SKILL.md'), 'utf8');
+    for (const [name, data] of files) if (name !== 'design-engine/SKILL.md') assert.ok(data.equals(readFileSync(join(dir, 'out', name))), name);
+    assert.equal(readFileSync(join(dir, 'out/design-engine/SKILL.md'), 'utf8'), own, 'the installer writes the description of full itself');
+    const shown = edition === 'core' ? describes.exec(own)[0] : `description: ${readFileSync(join(root, 'extras/description.txt'), 'utf8').trimEnd()}`;
+    assert.equal(files.get('design-engine/SKILL.md').toString(), own.replace(describes, () => shown), 'the ZIP is ready to use');
     const again = pack(join(root, 'scripts/pack.mjs'), '--edition', edition, '--tar', '--out', join(dir, 'again'));
     assert.deepEqual(readFileSync(again.stdout.trim().split('\n')[1]), bytes, 'same files, same archive');
   }

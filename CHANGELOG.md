@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.4.1 — a description for each edition
+
+- **Core:** the description that starts the skill is a little longer, and names only what core has. The line about email, GNOME, KDE and Qt "in the plugin or with the full edition" is gone.
+- **Full:** `install.sh`, `install.ps1` and the full ZIP write a longer one: email, GNOME, KDE and Qt, widgets and Live Activities, known brands, measurements in a real browser, a file for each component. Change the edition and the description changes with it. An update doesn't take our own change for one of yours.
+- **The Claude Code plugin** shows the core text, although it has some extras. Name the skill there when you want an email, GNOME, KDE or Qt.
+- **Tests:** 278. The change in `install.ps1` never ran here either: there is no PowerShell.
+
 ## 5.4.0 — easy to install, lean, easy to trust
 
 - **Finished releases by default:** both installers take the newest release, not `main`, and show the change ("4.1.0 → 5.4.0"). `--latest` still takes `main`. No release found: they stop and say so.

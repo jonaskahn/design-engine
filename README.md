@@ -7,7 +7,7 @@
 
 An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games, terminals and apps inside other apps. Emails with the plugin or the full edition.
 
-[![version](https://img.shields.io/badge/version-5.4.0-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-5.4.1-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -52,6 +52,8 @@ The **Claude Code plugin** is core with three extras: email, GNOME, KDE and Qt, 
 In the full edition, reviews use subagents when your app can create them. If it can't, the same reviews run in your chat, one after another.
 
 Levels (how bold, dense or animated a design is, how many icons, how deep a review goes) come from the context. When it is clear, the skill picks one and tells you why. When it isn't, it suggests one and asks. A heavy review always waits for your yes.
+
+Each has its own description, the text your agent reads to decide when to use the skill: core names only what core has, and the installers and the full ZIP write the longer one. The Claude Code plugin always shows the core text, so name the skill when you want an email, GNOME, KDE or Qt.
 
 Both follow the same rules. Full checks deeper and knows more. `npx` or `--edition core` over a full install removes the extras.
 

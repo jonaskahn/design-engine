@@ -243,6 +243,15 @@ installed_edition() {
     fi
     printf '%s' "$found"
 }
+# SKILL.md comes with the description of core. The full edition has its own, in extras/, because the
+# description is all an agent sees when it decides whether to use the skill.
+full_description() {
+    [[ -s $1/extras/description.txt ]] || return 0
+    awk 'NR == FNR { if (FNR == 1) text = $0; next } !done && /^description: / { $0 = "description: " text; done = 1 } { print }' \
+        "$1/extras/description.txt" "$1/SKILL.md" >"$1/SKILL.md.new"
+    cat "$1/SKILL.md.new" >"$1/SKILL.md"
+    rm -f -- "$1/SKILL.md.new"
+}
 parent_of() {
     if [[ $scope == global ]]; then printf '%s' "${globals[$1]}"; else printf '%s' "$target/${projects[$1]}"; fi
 }
@@ -553,7 +562,7 @@ for id in "${agents[@]}"; do
         wanted=$edition
         if [[ $edition_set == 0 ]]; then wanted=$(installed_edition "$dest"); wanted=${wanted:-full}; fi
         cp -R "$source_path" "$stage/skill"
-        if [[ $wanted == full && -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; fi
+        if [[ $wanted == full && -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; full_description "$stage/skill"; fi
         if [[ -f $root/LICENSE ]]; then cp "$root/LICENSE" "$stage/skill/LICENSE"; fi
         {
             printf '# Written by the Design Engine installer, so that an update can keep your changes.\n'

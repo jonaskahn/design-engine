@@ -231,7 +231,7 @@ test('email is an extra: routed by the index, with no rule for it left in core',
     .filter((f) => /e-?mail|newsletter|outlook|gmail/i.test(readFileSync(join(core, f), 'utf8')));
   assert.deepEqual(named, [], 'core files that still speak of email');
   const skill = readFileSync(join(core, 'SKILL.md'), 'utf8').split('\n').filter((l) => /email/i.test(l));
-  assert.deepEqual(skill.map((l) => /^description:.*\(email, .* with the full edition\)|^\*\*Extras\.\*\*|^- \*\*email\*\*: .*an extra/.test(l)), [true, true, true]);
+  assert.deepEqual(skill.map((l) => /^\*\*Extras\.\*\*|^- \*\*email\*\*: .*an extra/.test(l)), [true, true], 'the description of core names no email');
   for (const f of ['plugin.json', 'marketplace.json']) assert.doesNotMatch(readFileSync(join(root, '.claude-plugin', f), 'utf8'), /email/, `${f} promises email for core`);
 });
 

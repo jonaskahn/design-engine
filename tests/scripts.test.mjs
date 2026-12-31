@@ -233,7 +233,8 @@ test('installer installs, updates and deduplicates project destinations', (t) =>
   assert.match(first.stdout, /1 location\(s\)/);
   const parent = join(project, '.agents/skills');
   const dest = join(parent, 'design-engine');
-  assert.equal(readFileSync(join(dest, 'SKILL.md'), 'utf8'), readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8'));
+  const own = readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8'), words = readFileSync(join(root, 'extras/description.txt'), 'utf8').trimEnd();
+  assert.equal(readFileSync(join(dest, 'SKILL.md'), 'utf8'), own.replace(/^description: .*$/m, () => `description: ${words}`), 'our file, with the description of the full edition');
   writeFileSync(join(dest, 'obsolete.txt'), 'old');
   mkdirSync(join(parent, 'unrelated'));
   const second = run();

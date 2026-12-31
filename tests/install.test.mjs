@@ -187,6 +187,32 @@ test('the install list names the version, the edition and a checksum for each fi
   for (const [sum, file] of files) assert.equal(sum, createHash('sha256').update(readFileSync(skill(dir, file))).digest('hex'), file);
 });
 
+// Releases that carry a description of their own for the full edition, as from 5.4.1 on.
+const worded = (t, version) => {
+  const dir = temporary(t);
+  write(dir, { 'repo/skills/design-engine/SKILL.md': skillText(version).replace('metadata:', `description: core ${version}\nmetadata:`) + 'description: not this line\n', 'repo/extras/index.md': 'extras\n', 'repo/extras/description.txt': `full ${version} with a \\ and an & and "quotes"\n`, 'repo/LICENSE': 'license\n' });
+  assert.equal(spawnSync('tar', ['-czf', 'source.tar.gz', 'repo'], { cwd: dir }).status, 0);
+  return readFileSync(join(dir, 'source.tar.gz'));
+};
+const describes = (dir) => /^description: (.*)$/m.exec(readFileSync(skill(dir, 'SKILL.md'), 'utf8'))[1];
+
+test('the installed description fits the edition, also after a second run, a change of edition and an update', async (t) => {
+  const dir = temporary(t), { url } = await github(t, { files: { [TAG]: worded(t, '5.4.1'), '/archive/refs/tags/v5.5.0.tar.gz': worded(t, '5.5.0') } }), full = (version) => `full ${version} with a \\ and an & and "quotes"`;
+  for (const [args, expected] of [[[], full('5.4.1')], [[], full('5.4.1')], [['--edition', 'core'], 'core 5.4.1'], [[], 'core 5.4.1'], [['--edition', 'full'], full('5.4.1')], [['--version', '5.5.0'], full('5.5.0')], [['--version', '5.5.0', '--edition', 'core'], 'core 5.5.0']]) {
+    const run = await install(dir, url, ['--yes', ...args]);
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(describes(dir), expected, args.join(' '));
+    assert.match(readFileSync(skill(dir, 'SKILL.md'), 'utf8'), /^# 5\.\d\.\d\ndescription: not this line\n$/m, 'only the first one, in the front matter');
+    assert.equal(existsSync(skill(dir, 'extras')), expected.startsWith('full'));
+    assert.deepEqual(readdirSync(skill(dir)).filter((n) => n.startsWith('SKILL')), ['SKILL.md']);
+  }
+  assert.deepEqual(backups(dir), [], 'our own change is not mistaken for one of the user');
+  writeFileSync(skill(dir, 'SKILL.md'), readFileSync(skill(dir, 'SKILL.md'), 'utf8').replace('core 5.5.0', 'my words'));
+  assert.equal((await install(dir, url, ['--yes', '--version', '5.5.0', '--edition', 'full'])).status, 0);
+  assert.equal(describes(dir), full('5.5.0'));
+  assert.match(readFileSync(backup(dir, 0, 'SKILL.md.bak'), 'utf8'), /my words/, "the user's own words are saved");
+});
+
 test('an update keeps the edition, and saves what the user changed or added', async (t) => {
   const dir = temporary(t), { first, next } = await releases(t);
   assert.equal((await first(dir, '--edition', 'core')).status, 0);
@@ -442,6 +468,15 @@ for (const shell of ['pwsh', 'powershell']) {
     assert.deepEqual(listed(skill(dir)), CORE, 'still core');
     assert.deepEqual(listed(backup(dir)), ['SKILL.md.bak', 'mine.md', 'rules/base.md']);
     assert.equal(readFileSync(backup(dir, 0, 'rules/base.md'), 'utf8'), 'my rule\n');
+    // Both editions have their own description, and both installers write the same file.
+    const words = await github(t, { files: { [TAG]: worded(t, '5.4.1') } }), mine = temporary(t), theirs = temporary(t);
+    assert.equal((await run('', words.url, mine)).status, 0);
+    assert.equal((await install(theirs, words.url, ['--yes'])).status, 0);
+    assert.match(describes(mine), /^full 5\.4\.1/);
+    assert.equal(readFileSync(skill(mine, 'SKILL.md'), 'utf8'), readFileSync(skill(theirs, 'SKILL.md'), 'utf8'));
+    assert.equal((await run('-Edition core', words.url, mine)).status, 0);
+    assert.equal(describes(mine), 'core 5.4.1');
+    assert.deepEqual(backups(mine), []);
     // Either installer reads the other's list: nothing changed, so no second backup.
     assert.equal((await install(dir, url, ['--yes'])).status, 0);
     assert.equal((await run('-Version 5.5.0')).status, 0);

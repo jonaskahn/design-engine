@@ -14,6 +14,8 @@ Contents: Editions · Tests · Platform facts · Releases · Release files · Sl
 - `tests/edition.mjs` builds the full edition in a temp folder. Tests check links in both editions, that no file is unreachable, and that core stays under 90 files, 28 KB a file and 1,300 words in `SKILL.md`.
 - `SKILL.md` → Load batches holds stage 1 of each mode; the mode file → Load holds its later stages. `tests/routes.test.mjs` reads both and fails when a kind of job loads more than its limit. A limit is the size that release measured plus 5 KB (a small fix 28 KB, 37 KB when the part takes input, 41 KB when it moves). When a file gets shorter, lower the limit with it. A limit goes up only with a reason in the changelog. A new bracketed condition in a route must be named there.
 
+**Two descriptions.** `skills/design-engine/SKILL.md` has the one for core. The one for the full edition is the single line in `extras/description.txt`: plain letters, 800 at most, the same first 60 as core. Both installers write it into the installed `SKILL.md` before they make the checksums, and `scripts/pack.mjs` into the full ZIP. The small archives keep the core text, because an installer can take core out of the full one. `npx`, uploads and the plugin show the core text. A test holds both against the files they promise.
+
 ## Tests
 
 Run all script regression tests (Node.js 22+ and Bash; no npm dependencies):

@@ -29,6 +29,7 @@ function fixture(t) {
   writeFileSync(join(dir, 'skills/design-engine/SKILL.md'), '---\nmetadata:\n  version: "3.1.1"\n---\n');
   mkdirSync(join(dir, 'extras'));
   writeFileSync(join(dir, 'extras/index.md'), '# Extras\n');
+  writeFileSync(join(dir, 'extras/description.txt'), 'Full.\n');
   writeFileSync(join(dir, 'CHANGELOG.md'), '# Changelog\n\n## 3.1.1\n');
   writeFileSync(join(dir, 'README.md'), '![version](https://img.shields.io/badge/version-3.1.1-226766)\n');
   const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } }).trim();
