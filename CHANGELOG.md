@@ -1,5 +1,37 @@
 # Changelog
 
+## 5.4.5 — our own way
+
+Twenty-three ideas in this skill began with two other design skills, Impeccable and Taste Skill. No text was copied, but the ideas were not ours. Each one went back to the problem of the person who uses the app and was worked out again, built on an official source, or taken out. Fresh comparisons, three rounds in all, then found five more and many single places; they went the same way. `docs/SOURCES.md` says for each where it began, what it is now, and where a relation can still be seen. **Not proven:** nobody has compared designs made with 5.4.4 and 5.4.5.
+
+- **What people compare, not what job they do.** Before people decide, they hold one thing against another: a wish against what is left, today against the usual, the plan against what they meant. Seven such comparisons replace the list of 16 jobs. One sentence finds the right one, and it now decides the first view, the options, the special idea, the chart and the stress test.
+- **Each option answers a different question first:** "Who is still free on Friday?" or "Which shift is one person short?". Cover the rest of the draft, ask the question, and the answer must be there.
+- **The category test:** strike out of a design whatever the word "wallet" alone would have given. Only a fact of your product fills the gap. Our own habits count too: five of our last twelve example apps had a magenta or pink accent.
+- **"Too boring" and "too busy" have one cause:** what is seen first is not what is needed first. `louder`, `quieter` and `simpler` are one scope now, `order`: two lists, one part moves.
+- **A small fix ends where nobody else notices.** New command `project.mjs reach .btn`: which files, components and screens change with it.
+- **A stress test with your own data.** New command `project.mjs edges data`: the longest name, the empty fields, the translation that grows most. Lengths and places only, never a value. The test itself makes the promises of a screen untrue, one by one.
+- **Versions are bets** on how people use a part, so the pick says something about your users.
+- **A finding becomes a test that belongs to the screen:** "do this, bad when that". Whoever works there later, a small change included, tries it again. An old date shows how long nobody did.
+- **An empty place may stay empty.** When a cliché goes, ask what people can't tell now. Mostly nothing. Otherwise something already on the screen says it. Before, a table named the next cliché to avoid.
+- **The task test has no kinds of users any more** (full edition). It takes a fact of your project, "forty orders in a row" or "a guest comes to the desk", and sets it at the step where it changes something. Then the tester looks away and tells what happened and what is true now; a sentence that is wrong is a finding.
+- **Ready to ship** sorts by one question: can we still fix it tomorrow?
+- **Hard moments in words:** what is certain, what is open, what is safe to do. "Pay again" only when the code makes a second try harmless.
+- **Numbers:** the count leads and the rate follows; what nobody knows says so, and says what may still rest on it; after a tap, who else notices.
+- **An empty list asks one question:** who can fill it? The words name that person's next step.
+- **A color in DESIGN.md carries its limit,** measured: "`muted` is 2.8:1 on `surface`: lines, never text".
+- **A reviewer that fails** (full edition) keeps its proven findings; only its open steps are done in the chat, without a question.
+- **First minutes:** two columns, gives and asks. No ask stands above its gift.
+- **Light or dark:** the person's own setting decides, with a switch.
+- **`project.mjs agree`** replaces `stale` and looks both ways: what `DESIGN.md` names and the project lost, and what the code repeats and `DESIGN.md` never named. The scanner counts the same way: a color used again and again is told once, as `design-behind`. An old name with exactly one likely new one is told as moved: `rose #c0305a → #c43a5e ×2`.
+- **`slop-scan.mjs --changed`** shows the lines you just wrote apart from older ones. Both still count.
+- **Text on photos** (full edition) is judged word by word, by the pixels next to the letters. One lost letter in a long text is found now; a bright spot between two lines is no fault any more.
+- **The right screen** (full edition): name one thing that only this screen shows, and the probe refuses every picture without it.
+- **Gone:** the automatic check after each edit, which was never ready, and eleven style notes of the scanner that never counted. Why: `docs/checks.md`.
+- **Old names:** `docs/path-map.md`. `products/jobs.md` is `products/comparison.md`, `direction/intensity.md` is `direction/order.md`.
+- **What a job loads** is written down in `tests/loads.json` now. A new web app loads 0.7 KB more than in 5.4.4, a landing page the same, a small fix 0.4 KB more. No size limit went up, and core has 89 files.
+- **Tests:** 308, two of them skip without PowerShell, and 97 of 97 deliberate rule breaks are caught.
+- **Not checked:** no real browser and no model ran. The new measure for text on photos and the proof met only stand-in pages.
+
 ## 5.4.4 — the first view of a website
 
 The rules for the first view loaded only for app screens, so website pages were built and checked without them. A test page for a guesthouse showed it: no cliff on a laptop, a quiet headline, two equal green buttons, a familiar picture nobody named, and 16 phone screens to scroll. **Not proven:** these rules can stop such faults, but nobody has compared pages made with 5.4.3 and 5.4.4.

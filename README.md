@@ -7,7 +7,7 @@
 
 An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games, terminals and apps inside other apps. Emails with the plugin or the full edition.
 
-[![version](https://img.shields.io/badge/version-5.4.4-226766?style=flat-square)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-5.4.5-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
 [![license](https://img.shields.io/badge/license-GPL--3.0-226766?style=flat-square)](LICENSE)
 
@@ -30,7 +30,7 @@ An agent skill that designs, fixes and reviews screens for web, phones, desktop,
 | It is close, but not right | “Make this card bolder.” “This page is too busy.” | One clear move on that part; the rest stays |
 | You want to compare | “Show me 3 versions of this card.” | One page with all three; your code waits until you pick |
 | You have five kinds of button | “Unify our buttons.” | A count first, then one component after your yes |
-| You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed. Ask again later: what is fixed, still open and new |
+| You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed. Ask again later, and it tries each kept test again |
 | You are about to ship | “Is this ready to ship?” | The last repairs in order, then ready or not, and why |
 | Your data gets messy | “Will this hold up with real data?” | A stress test: long names, empty and huge lists, errors, offline, other languages. Only what broke |
 
