@@ -1,0 +1,5 @@
+name: rounds
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0

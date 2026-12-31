@@ -12,11 +12,11 @@ const samples = ['variants', 'src/Icons.tsx', 'native/Icons.swift', 'native/Icon
 const cases = [
   // invented-proof is a floor; generic-error (UX-H5) and div-button (UX-H3) are hard. The ledger's
   // `confirmshaming` line has source `brief`, so it waives nothing (only user or locked lift a Hard rule).
-  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 17, waived: 7, stacked: 3 } },
+  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 18, waived: 7, stacked: 3 } },
   // the rendered values in measures.json add five calibrating findings: tight-padding, small-text, tight-leading, pure-black-white, group-gap
-  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 22, waived: 7, stacked: 3 } },
+  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 23, waived: 7, stacked: 3 } },
   // the same measures at compact density: the card, the text, the leading, and the pure pair still miss, but the 20px group gap now meets the compact ratio
-  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 21, waived: 7, stacked: 3 } },
+  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 22, waived: 7, stacked: 3 } },
   // Same controls and rows in all four cases. The stack inputs have exactly three and four distinct soft tells.
   { name: 'project defaults', args: samples, expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'balanced', dividers: 0 } },
   { name: 'strict borders', args: [...samples, '--design', 'variants/strict/DESIGN.md'], expected: { floor: 0, hard: 4, soft: 16, stacked: 2, icons: 'essential', dividers: 4 } },
@@ -67,6 +67,11 @@ const cases = [
   { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 16, waived: 0, stacked: 0 },
     ids: ['buzzword', 'cream-page', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'italic-word', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'wavy-cutout'] },
   { name: 'habits, look-alikes', args: ['habits/good', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
+  // 5.3.0: apps made for one screen size, old imports. Each project stands alone, because a rule reads its version and whether
+  // any file has a wide layout. The good folder: a wide rail, a capped form, a game, a video, an icon font, an older Expo and Flutter.
+  { name: 'one fixed screen', args: ['apps/bad', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 9, waived: 0, stacked: 0 },
+    ids: ['layout-from-device', 'locked-screen', 'locked-screen', 'old-import', 'old-import', 'one-transition', 'phone-only-nav', 'stretched-control', 'text-scale-off'] },
+  { name: 'one fixed screen, look-alikes', args: ['apps/good', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: wording in translation files (one finding a key), German where the file says so, and filler text. One key with an
   // English form that was known before is Hard; the new forms are Soft, filler text and German links are reported.
   { name: 'texts', args: ['texts/Localizable.xcstrings', 'texts/app_de.arb', 'texts/Strings.resx', 'texts/messages.po', 'texts/seite.html', '--design', 'texts/DESIGN.md', '--json'], expected: { floor: 0, hard: 1, soft: 7, calibrating: 2, waived: 0, stacked: 0 } },

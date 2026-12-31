@@ -1402,6 +1402,24 @@ function grouped(at, label, min = 1) {
   return at.length >= min ? [{ line: at[0].i, match: say(at), group: { at, say, min } }] : [];
 }
 
+// The folder a file's project starts in, and whether any of its files says `re`. A rule asks only after it found something.
+const GRADLE = ['settings.gradle', 'settings.gradle.kts'], projects = new Map();
+function projectOf(rel, names) {
+  for (let dir = dirname(resolve(rel)), up = 0; up < 12; up++, dir = dirname(dir)) if (names.some((n) => existsSync(join(dir, n)))) return dir;
+  return null;
+}
+function inProject(rel, names, ext, re) {
+  const home = projectOf(rel, names) ?? dirname(resolve(rel)), key = `${home} ${re}`;
+  if (!projects.has(key)) { const files = []; walk(home, files); projects.set(key, files.filter((f) => f.endsWith(ext)).slice(0, 3000).some((f) => re.test(readText(f)))); }
+  return projects.get(key);
+}
+// a call from its opening bracket to the one that closes it
+function callText(text, open) {
+  let depth = 0;
+  for (let i = open; i < text.length && i < open + 3000; i++) if ('([{'.includes(text[i])) depth++; else if (')]}'.includes(text[i]) && !--depth) return text.slice(open, i + 1);
+  return text.slice(open, open + 3000);
+}
+
 // Left and right that read the same in both directions: a box centred with 50% and moved back by half its width, and two
 // sides with one value (`left: 0; right: 0`). A logical property would break the first and change nothing in the second.
 const HALF_BACK = { left: /translate(?:X|3d)?\(\s*-50%/, right: /translate(?:X|3d)?\(\s*50%/ };
@@ -2277,6 +2295,103 @@ const FILE_RULES = [
         if (purple && two) at.push({ i, m: body.replace(/\s+/g, ' ').trim().slice(0, 60) });
       });
       return grouped(at, 'gradients');
+    },
+  },
+  // ---------- one fixed screen, old imports (5.3.0, reported, never counted) ----------
+  {
+    id: 'locked-screen', tier: 'cal', scope: 'native',
+    hint: 'The app locks its rotation, size or shape. Large Android screens ignore the lock, small ones show bars (platforms/android/large.md → Rotation and size locks). Remove it and lay out by window size.',
+    test: (lines, ext, ctx, rel) => {
+      const text = lines.join('\n'), at = [];
+      if (basename(rel) === 'AndroidManifest.xml') {
+        if (/android:appCategory="game"|android:isGame="true"/.test(text) || /android\.software\.leanback"[^>]*required="true"|android\.hardware\.type\.(?:watch|automotive)/.test(text)) return [];
+        for (const tag of text.matchAll(/<(?:activity|application|meta-data)\b[^>]*>/g)) {
+          if (/tools:(?:replace|node)=/.test(tag[0])) continue; // someone else's screen
+          for (const m of tag[0].matchAll(/android:(?:resizeableActivity="false"|screenOrientation="(?:(?:reverse|sensor|user)?(?:portrait|landscape)|nosensor|locked)"|m(?:ax|in)AspectRatio="[\d.]+")|android:name="android\.max_aspect"/gi)) at.push({ i: text.slice(0, tag.index + m.index).split('\n').length - 1, m: m[0] });
+        }
+      } else if (ext === '.kt' && !/SCREEN_ORIENTATION_(?:UNSPECIFIED|(?:FULL_)?(?:SENSOR|USER)\b)/.test(text)) {
+        lines.forEach((l, i) => { const m = l.match(/requestedOrientation\s*=(?!=)\s*(?:\w+\.)*SCREEN_ORIENTATION_\w+|setRequestedOrientation\([^)]*SCREEN_ORIENTATION_\w+/i); if (m) at.push({ i, m: m[0] }); });
+      }
+      return grouped(at, 'locks');
+    },
+  },
+  {
+    id: 'phone-only-nav', tier: 'cal', scope: 'native',
+    hint: 'A bottom navigation bar, and nothing for a wide window. Use `NavigationSuiteScaffold`, or a wide rail from 600 dp (platforms/android/look.md → Structure).',
+    test: (lines, ext, ctx, rel) => {
+      if (ext !== '.kt') return [];
+      const at = lines.flatMap((l, i) => (/(?<![\w.])(?:Short)?NavigationBar\s*[({]/.test(l) && !/^\s*(?:private |internal )?fun /.test(l) ? [{ i, m: l.trim().slice(0, 40) }] : []));
+      return at.length && !inProject(rel, GRADLE, '.kt', /Navigation(?:Rail|SuiteScaffold|Drawer)|\w*NavigationRail|windowSizeClass|WindowSizeClass|WindowAdaptiveInfo/) ? grouped(at, 'bars') : [];
+    },
+  },
+  {
+    id: 'stretched-control', tier: 'cal', scope: 'native',
+    hint: 'A field or button across the full width in an app with a wide layout: on a tablet it runs from edge to edge (platforms/android/large.md → Tablets). Add a maximum, like `widthIn(max = …)`. A sheet keeps its own maximum of 640 dp.',
+    test: (lines, ext, ctx, rel) => {
+      if (ext !== '.kt') return [];
+      const text = lines.join('\n'), at = [];
+      lines.forEach((l, i) => { if (/sheetMaxWidth\s*=\s*Dp\.Unspecified/.test(l)) at.push({ i, m: l.trim() }); });
+      if (!/widthIn\s*\(|sizeIn\s*\(|PaneScaffold|NavigationSuite|AlertDialog|BottomSheet|Dialog\s*[({]/.test(text) && inProject(rel, GRADLE, '.kt', /NavigationRail|NavigationSuiteScaffold|PaneScaffold|WindowAdaptiveInfo|isWidthAtLeastBreakpoint/)) {
+        for (const m of text.matchAll(/(?<![\w.])((?:Outlined|Secure|Basic)?TextField|(?:Filled|Outlined|FilledTonal|Elevated|Tonal)?Button)\s*\(/g)) {
+          const call = callText(text, m.index + m[0].length - 1);
+          if (/\bfillMaxWidth\(\s*\)/.test(call.replace(/\{[\s\S]*\}/g, '')) && !/\.weight\(/.test(call)) at.push({ i: text.slice(0, m.index).split('\n').length - 1, m: `${m[1]} … fillMaxWidth()` });
+        }
+      }
+      return grouped(at, 'controls with no maximum width');
+    },
+  },
+  {
+    id: 'layout-from-device', tier: 'cal', scope: 'native',
+    hint: 'The layout asks which device it runs on, not how much room it has. An app window on iPad and iPhone Duo is smaller than the screen (platforms/ios/look.md → Default rules, rule 14). Use the size class, or the size of the view or scene.',
+    test: (lines, ext) => {
+      if (ext !== '.swift') return [];
+      const at = [];
+      lines.forEach((l, i) => {
+        const screen = l.match(/UIScreen\.main\.(?:nativeB|b)ounds(?:\.\w+)*/);
+        if (screen) return void (/\(frame:\s*UIScreen\.main\.bounds\s*\)/.test(l) || at.push({ i, m: screen[0] })); // a first frame that constraints replace
+        const idiom = l.match(/userInterfaceIdiom\s*==\s*\.\w+/);
+        if (idiom && /\b(?:frame|width|height|padding|columns?|spacing|inset|offset|constraint|HStack|VStack|Grid|Split)\w*/i.test([l.replace(idiom[0], ''), ...lines.slice(i + 1, i + 3)].join(' '))) at.push({ i, m: idiom[0] });
+      });
+      return grouped(at, 'places');
+    },
+  },
+  {
+    id: 'text-scale-off', tier: 'cal', scope: 'native',
+    hint: 'Text that ignores the size the person set (platforms/duties/mobile.md → text). Let it scale. Only an icon font may stay fixed.',
+    test: (lines, ext) => {
+      if (ext !== '.dart') return [];
+      const at = [];
+      lines.forEach((l, i) => {
+        const m = l.match(/TextScaler\.noScaling|TextScaler\.linear\(\s*1(?:\.0)?\s*\)|textScaleFactor:\s*1(?:\.0)?\b/);
+        if (m && !/icon|glyph|emoji|badge|chart|canvas|TextPainter/i.test(lines.slice(Math.max(0, i - 4), i + 4).join(' '))) at.push({ i, m: m[0] });
+      });
+      return grouped(at, 'places');
+    },
+  },
+  {
+    id: 'one-transition', tier: 'cal', scope: 'native',
+    hint: 'One page transition on every system: the back gesture of iOS or Android gets lost (platforms/multi-target.md → Who draws the control?). Leave Flutter\'s default, or set a builder for each platform.',
+    test: (lines, ext) => {
+      if (ext !== '.dart') return [];
+      const text = lines.join('\n'), at = [];
+      for (const m of text.matchAll(/PageTransitionsTheme\s*\(/g)) {
+        const body = callText(text, m.index + m[0].length - 1), builders = [...body.matchAll(/TargetPlatform\.(\w+)\s*:\s*(?:const\s+)?(\w+)/g)], of = (p) => builders.find((b) => b[1] === p)?.[2];
+        if ((of('iOS') && of('iOS') === of('android')) || /TargetPlatform\.values/.test(body)) at.push({ i: text.slice(0, m.index).split('\n').length - 1, m: `${of('iOS') ?? 'one builder'} on iOS and Android` });
+      }
+      return grouped(at, 'themes');
+    },
+  },
+  {
+    id: 'old-import', tier: 'cal', scope: 'all',
+    hint: 'An import that the project\'s own version has replaced (see the framework\'s migration page). Flutter: `material_ui` and `cupertino_ui`, moved with `dart fix --apply --code=migrate_design_widgets`. Expo 58 and later: `expo-router/native-tabs`.',
+    test: (lines, ext, ctx, rel) => {
+      const old = ext === '.dart' ? /^\s*import\s+['"]package:flutter\/(material|cupertino)\.dart['"](?!\s+as\b)/ : /\.[jt]sx?$/.test(ext) ? /from\s+['"]expo-router\/unstable-native-tabs['"]/ : null;
+      const at = old ? lines.flatMap((l, i) => (old.test(l) ? [{ i, m: l.trim() }] : [])) : [];
+      if (!at.length) return [];
+      const home = projectOf(rel, ext === '.dart' ? ['pubspec.yaml'] : ['package.json']);
+      if (!home) return [];
+      if (ext === '.dart') { const has = readText(join(home, 'pubspec.yaml')); return grouped(at.filter(({ m }) => new RegExp(`^\\s+${/material/.test(m) ? 'material' : 'cupertino'}_ui:`, 'm').test(has)), 'imports'); }
+      return +(readText(join(home, 'package.json')).match(/"expo"\s*:\s*"[^\d"]*(\d+)/)?.[1] ?? 0) >= 58 ? grouped(at, 'imports') : [];
     },
   },
   // ---------- habits that rules/anti-slop.md names (5.1.0, reported, never counted) ----------
