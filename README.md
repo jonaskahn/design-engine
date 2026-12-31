@@ -43,7 +43,7 @@ You get only the output you want: the changed screen, an HTML mockup, a prompt f
 | | Core | Full |
 |---|---|---|
 | **For** | Claude, ChatGPT and Gemini uploads, `npx`, the Claude Code plugin (with some extras, below) | `install.sh` and `install.ps1` |
-| **Has** | Every mode, web, iOS, Android, macOS, Windows, TV, games, terminals and apps inside other apps, 16 jobs people do on a screen, 42 kinds of product, rules for work tools and charts, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
+| **Has** | Every mode, web, iOS, Android, macOS, Windows, TV, games, terminals and apps inside other apps, seven kinds of comparison behind a decision, 42 kinds of product, rules for work tools and charts, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
 | **Adds** | | Email, GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
 | **Files** | about 85 | about 270 |
 

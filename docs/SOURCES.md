@@ -23,11 +23,45 @@ No text is copied from these. They shaped which entries, styles and default look
 | [Radix Themes](https://www.radix-ui.com/themes/docs), [Pico CSS](https://picocss.com/docs) | docs read, no code used | the web default look (`platforms/web/look.md`): type, space and radius steps; a close-to-native stance |
 | [GOV.UK Design System](https://design-system.service.gov.uk/), [USWDS](https://designsystem.digital.gov/) | docs read, no code used | the web default look: focus rigour, the spacing unit |
 | [Good Email Code](https://www.goodemailcode.com/), [Litmus](https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers), [caniemail](https://www.caniemail.com/) | docs read, no code used | the email default look (`extras/platforms/email/look.md`): template shape, link button, dark-mode behaviour, client support |
-| [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | the goal of a light path for small fixes, size limits per job held by a build check, trigger words first in the description, the goal of a pass with hard data, scopes for the words people type (louder, quieter, simpler, finish, unify), a review that knows its last round, comparing versions of a part before the code changes, and an automatic check that speaks once and never blocks; design, cases and wording are our own |
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | MIT | the idea that zero, missing and old data are designed apart, that a move shows both sides, a list of what people do on a screen with a hard case for each, one thing that leads the first view, and noting the first idea to see sameness; its random draw and ready-made directions are left out; rules and wording are our own |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | the starting point of several ideas, worked out again in 5.4.5: next table; no text, code or file of theirs is in this repository |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | MIT | the same; its random draw and ready-made directions were never taken |
 | [shadcn skill](https://ui.shadcn.com/docs/skills) | docs read, no code used | the idea of reading a project's real components with a command before designing (`skills/design-engine/scripts/project.mjs`) |
 | [Android skills](https://developer.android.com/tools/agents/android-skills), [Expo Skills](https://docs.expo.dev/skills/), Xcode 27's agent skills *(secondary: [avanderlee.com](https://www.avanderlee.com/ai-development/using-xcode-27s-agent-skills-in-claude-codex-and-cursor/))* | no text used | pointers only, in the handoff and the native build files: they write the code, this skill decides the design. Read 2026-12-31; Apple's own page was not found |
 | [caveman](https://github.com/JuliusBrussee/caveman) skill | Apache-2.0 | wording rules in `docs/STYLE.md`: the check before saving, what stays in full sentences; rewritten |
+
+### Where an idea began, and what it is now
+
+Read in both repositories on 2027-01-01 (Impeccable `98b3a9d`, Taste Skill `033b4aa`). A row stays for as long as somebody who knows the other project would see the relation. **Ours** in the last column means that the mechanism is another one; the aim may still be the same.
+
+| began with | idea there | here since 5.4.5 | built on | now |
+|---|---|---|---|---|
+| Impeccable | a light path for small fixes | who else notices decides, read from the code: `project.mjs reach`, `modes/part.md` | our own test cases | ours |
+| Impeccable | a budget for what a job loads, held by a check | the size of every job stands in `tests/loads.json`, so growth shows in each diff; limits stay | [performance budgets](https://web.dev/articles/performance-budgets-101) | related |
+| Impeccable | what starts the skill comes first in the description | kept | [the host's own page](https://code.claude.com/docs/en/skills) | public practice |
+| Impeccable | bolder, quieter, distill | one scope, `order`: what is seen first against what is needed first | none, our own | ours |
+| Impeccable | polish before shipping | sorted by "can we still fix it tomorrow?" | none, our own | ours |
+| Impeccable | hardening with difficult input | promises made untrue; edges read from the project's own data (`project.mjs edges`) | none, our own | related |
+| Impeccable | variants of a part | bets on how people use it; the kind of bet says what may change | none, our own | related |
+| Impeccable | extract and unify | a difference stays only as a true sentence | [interface inventory](https://bradfrost.com/blog/post/interface-inventory/) | related |
+| Impeccable | a review that knows the last one | findings kept as tests that somebody else can try again | [NN/g, independent evaluators](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/) | related |
+| Impeccable | a design file that drifts from the code; the scanner's off-token findings | both ways, and the count decides which side looks behind (`agree`, `design-behind`) | none, our own | related |
+| Impeccable | a broken screenshot stops the review | a proof named before: one thing only this screen shows | none, our own | related |
+| Impeccable | first minutes of an app | a ledger: no ask above its gift | [Apple, Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding) | related |
+| Impeccable | light or dark from the scene | the person's own setting; fixed only where nobody can choose | [NN/g, dark mode](https://www.nngroup.com/articles/dark-mode/) | ours |
+| Impeccable | a check after each edit | gone; `--changed` once after a round of edits | none, our own | gone |
+| Impeccable | style rules of its detector: nested cards, grid ground, hairline with shadow, cream page and others | eleven notes left the scanner; the one-sided stripe, off-token values and general tells stay | our accuracy readings | related |
+| Impeccable | readings of the subject's world; the obvious one refused | things that make the same comparison, also in other trades; the category word against facts of the brief | none, our own | related |
+| Impeccable | the walkers of the heavy review resemble its personas | not changed in 5.4.5 | NN/g pages below | related |
+| Taste Skill | tasks of a dashboard with a hard case for each | seven comparisons, found by finishing one sentence | our twelve example apps: nearly every signature drew one | related |
+| Taste Skill | one thing leads the first screen; options differ in it | an option answers another question first, tried by covering the rest | none, our own | related |
+| Taste Skill | note the first ideas, refuse sameness | the category test, and our own habits counted (`evals/variety/habits.mjs`) | our twelve example apps | related |
+| Taste Skill | zero, missing, old and pending kept apart | eight states of knowledge, and what may rest on each | [UK Analysis Function, symbols](https://analysisfunction.civilservice.gov.uk/policy-store/symbols-in-tables-definitions-and-help/) | related |
+| Taste Skill | both sides of a move, the neighbours of a change | what is true after the tap, and who notices | [feedforward, 2013](https://documentserver.uhasselt.be/handle/1942/14759) | related |
+| Taste Skill | chart and rate rules | the comparison picks the chart; a rate the reader can work out again | [UK Analysis Function, charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/), [natural frequencies, 2000](https://pubmed.ncbi.nlm.nih.gov/11188724/) | related |
+| Taste Skill | words for unknown and partly failed | certain, open, safe; the code says if a second try does harm | [idempotency key, IETF draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-05) | related |
+| Taste Skill | text on a picture at its worst place | word by word, from the pixels next to the letters (`extras/scripts/probe/words.mjs`) | [WCAG technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18.html) | ours |
+| Taste Skill | covered controls, script errors, large text on a small screen | the checks stay as they were | [Playwright, receives events](https://playwright.dev/docs/actionability), WCAG 1.4.4, 1.4.10, [F110](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110) | related |
+| Taste Skill | a rejected default moves to the next one | not changed in 5.4.5 (`rules/anti-slop.md` → Generations) | | related |
 
 ## Review sources
 

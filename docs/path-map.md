@@ -2,14 +2,31 @@
 
 Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md` files and forks.
 
-Contents: 5.4.2 to 5.4.3 · 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+Contents: 5.4.4 to 5.4.5 · 5.4.2 to 5.4.3 · 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+
+## 5.4.4 to 5.4.5
+
+| 5.4.4 | 5.4.5 |
+| --- | --- |
+| `products/jobs.md` | `products/comparison.md`; which one: `products/index.md` → Comparison |
+| `direction/intensity.md` → Louder, Quieter, Simpler | `direction/order.md` → Raise, Lower, Take out |
+| `tune · louder`, `tune · quieter`, `tune · simpler` | `tune · order` |
+| `direction/first-view.md` → Lead | `direction/first-view.md` → First answer |
+| `direction/plan-check.md` → First ideas | `direction/plan-check.md` → Category test |
+| `modes/part.md` → Is it small | `modes/part.md` → Where it ends |
+| `elements/components.md` → Amounts in a decision | `elements/components.md` → After the tap |
+| `elements/charts.md` → Rates and comparisons | `elements/charts.md` → Counts before rates |
+| `scripts/hook.mjs` | gone; `scripts/slop-scan.mjs --changed` after a round of edits |
+| `scripts/project.mjs stale` | `scripts/project.mjs agree` |
+
+In the brief: Hard part is Compared, First ideas is From the category, Lead is First answer. A saved `review.md` with a status column still reads; the next yes writes it anew.
 
 ## 5.4.2 to 5.4.3
 
 | 5.4.2 | 5.4.3 |
 | --- | --- |
 | `direction/range.md` | `direction/brief.md`, same headings |
-| `direction/pick.md` → Lead | `direction/first-view.md` → Lead |
+| `direction/pick.md` → Lead | `direction/first-view.md` → First answer |
 | `direction/plan-check.md` → Next defaults, Watch list | `rules/anti-slop.md` → Generations; for websites `rules/website-tells.md` → Next defaults |
 | `rules/anti-slop.md` → Soft tells, the lines about landing pages | `rules/website-tells.md` |
 
@@ -32,7 +49,7 @@ New: `direction/first-view.md` · `rules/website-tells.md`
 | `elements/icons.md` → Web, no set yet | `elements/icon-sets.md` |
 | `elements/icons.md` → Previews | `platforms/device-frames.md` → Glyphs and fonts |
 
-New: `products/jobs.md` · `direction/intensity.md` · `direction/versions.md` · `elements/charts.md` · `elements/unify.md` · `checks/finish.md`
+New: `products/jobs.md` (now `products/comparison.md`) · `direction/intensity.md` (now `direction/order.md`) · `direction/versions.md` · `elements/charts.md` · `elements/unify.md` · `checks/finish.md`
 
 ## 4.2.x to 4.3.0
 

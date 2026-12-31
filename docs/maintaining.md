@@ -28,11 +28,15 @@ bash scripts/test.sh
 
 **Key rules.** `tests/rules.test.mjs` compares the floors, precedence, Hard rules, duties and platform numbers with `tests/rules.json`: the numbers, the IDs and the words that turn a meaning (never, only, fails), not the wording. A failing line names the rule and what changed. Meant it? Run `node tests/rules.mjs --write`, read the diff and commit both files.
 
-**Do the tests bite?** `node evals/rules/check.mjs` breaks 82 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 60 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
+**Do the tests bite?** `node evals/rules/check.mjs` breaks 94 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 60 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
 
 GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24. Windows runners are omitted to reduce CI costs. `tests/install.test.mjs` runs `install.ps1` where PowerShell is on the machine and skips it elsewhere; everywhere it checks that both installers have the same options and say the same sentences. Change one, change the other.
 
-**The automatic check stays off** until a round of `evals/accuracy/` reaches 85% (`evals/README.md` → 1h). `tests/hook.test.mjs` fails when the newest number is not the one in `hook.mjs` and `docs/checks.md`, and when the gate is met, so that the wording changes on purpose. Any change to a Floor or Hard rule makes the number old: run a new round before you quote it.
+**What a job loads** stands in `tests/loads.json`, measured from the files. A text that grows changes that file, so the cost shows in the diff of the same commit, long before a limit breaks. Wanted: `node tests/loads.mjs --write`, and a line in the changelog when a job grew by more than 1 KB.
+
+**Our own habits.** After a set of example designs, count them: `node evals/variety/habits.mjs <folder>`. An accent hue or typeface in a quarter of them goes into `direction/plan-check.md` → Category test, 4, and the old line there comes out.
+
+**Accuracy numbers get old.** Any change to a Floor or Hard rule makes the last round of `evals/accuracy/` old (`evals/README.md` → 1h): run a new round before you quote it.
 
 ## Platform facts
 
@@ -91,13 +95,13 @@ skills/design-engine/        # core
 ├── intake/                  # what they want, what the project and the host have, which output
 ├── modes/                   # sketch, part, tune, mirror, reshape, review
 ├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop, website tells
-├── direction/               # how it should look: brief with the range, pick, first view, palette, plan check, louder and quieter, versions
+├── direction/               # how it should look: brief with the range, pick, first view, palette, plan check, order on the screen, versions
 ├── elements/                # how each piece is made: components, forms, icons, motion, copy, charts, unify
-├── products/                # what kind of product: index.md is the map; web surfaces, mobile, desktop, inside another app, game, terminal, jobs, kinds, flows, unknown device
+├── products/                # what kind of product: index.md is the map; web surfaces, mobile, desktop, inside another app, game, terminal, comparisons, kinds, flows, unknown device
 ├── platforms/               # where it runs: one folder per OS, TV and web; duties/ for every look
 ├── checks/                  # is it good: quick check, stress test, finish, app tells
 ├── delivery/                # what we hand over: handoff, DESIGN.md
-└── scripts/                 # the source scanner; project.mjs lists what a project has and what a change lost; hook.mjs is the automatic check, off
+└── scripts/                 # the source scanner; project.mjs lists what a project has, what a change reaches and lost, and the edges of its data
 extras/                      # full edition: same folder names, plus email, index.md, references/ and markets/
 docs/                        # output, checks, this guide, style guide, sources, path map
 evals/                       # release cases, scanner fixtures, fixed prompts, kit/ for blind tests
