@@ -275,6 +275,20 @@ test('the installer gives the full edition by default and core on request', (t) 
   assert.deepEqual(listed(skill), listed(core), 'an unknown edition changes nothing');
 });
 
+test('every piped install command in the README reaches the installer with its options', () => {
+  const readme = readFileSync(join(root, 'README.md'), 'utf8'), script = readFileSync(join(root, 'install.sh'), 'utf8');
+  const piped = [...readme.matchAll(/^curl [^|\n]*install\.sh \| (bash.*)$/gm)].map((m) => m[1]);
+  assert.ok(piped.includes('bash -s -- --edition core'), piped.join(' · '));
+  for (const command of piped) {
+    // --help stops before anything is installed, after every option was read
+    const [bash, ...args] = command.split(' ');
+    const r = spawnSync(bash, args.length ? [...args, '--help'] : ['-s', '--', '--help'], { input: script, encoding: 'utf8' });
+    assert.equal(r.status, 0, `${command}: ${r.stderr}`);
+  }
+  assert.match(readme, /^& \(\[scriptblock\]::Create\(\(irm \S+install\.ps1\)\)\) -Edition core$/m);
+  assert.doesNotMatch(readme, /\| (?:bash|iex) -{1,2}[Ee]dition/);
+});
+
 test('both installers know the same editions', () => {
   const sh = readFileSync(join(root, 'install.sh'), 'utf8'), ps = readFileSync(join(root, 'install.ps1'), 'utf8');
   assert.match(sh, /^edition=full$/m);
