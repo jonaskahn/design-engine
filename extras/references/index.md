@@ -44,7 +44,6 @@ slug | lesson | register: targets | poor fit
 `notion` | text is the interface | warm: content, personal, marketing | dense dashboards, gaming
 `aws-cloudscape` | console density with a toggle | dense: application | consumer marketing, lifestyle
 `sap-horizon` | object pages for enterprise | dense: application | startup marketing, portfolios
-`twilio-paste` | token-only developer UI | quiet: application, content | expressive marketing, luxury
 `cloudflare-kumo` | compact semantic product UI | dense: application | marketing, editorial
 `ant-design` | dense enterprise forms, one blue | dense: application | marketing, consumer mobile
 `shadcn-ui` | copied components, semantic variables | quiet: application, content | native apps, brand-led consumer
@@ -65,30 +64,17 @@ slug | lesson | register: targets | poor fit
 `airbnb` | photography as interface | warm (light): commerce, marketing, mobile | developer docs, industrial
 `spotify-encore` | content colour, achromatic chrome | dark-tech (dark): marketing, mobile, commerce | enterprise, government
 `uber-base` | the product input as hero | quiet: marketing, application, mobile | playful consumer, editorial
-`google-expressive` | rounded expressive type and shape | vivid: marketing, mobile | luxury, brutalist
 `duolingo` | gamified, character-led, pressable | vivid (light): marketing, mobile | finance, health, legal
-`mailchimp` | off-kilter small-business warmth | vivid (light): marketing, email | security, medical
-`klarna` | soft pink consumer fintech | vivid (light): marketing, commerce, mobile | B2B, government
 `nike` | product photography, shouting type | lux (light): commerce, marketing, mobile | enterprise, documentation
 `starbucks` | warm retail greens, loyalty first | warm (light): commerce, mobile, marketing | developer tools, enterprise
 `anthropic` | paper research lab (wave-2 source) | warm (light): marketing, content | anything not Anthropic-adjacent
-`ikea-skapa` | price as hero | vivid (light): commerce, marketing | luxury, dev tools
 `pinterest-gestalt` | image-first discovery | vivid: commerce, mobile | dashboards, text docs
 `xiaohongshu` | user photos lead, one red | vivid: mobile, content, commerce | enterprise, finance tools
 `wechat` | native-feeling mini programs | quiet: mobile, application | marketing sites, luxury
-`aesop` | restraint and literary pacing | lux (light): commerce, marketing | mass retail, high urgency
 `bmw` | engineered understatement | lux: marketing, commerce, mobile | developer docs, community
-`porsche-design-system` | engineered luxury system | lux: marketing, application, commerce | playful, community
-`nothing` | stark industrial monochrome | novelty: marketing, mobile | enterprise dashboards, docs
-`teenage-engineering` | playful industrial instruments | novelty (light): marketing, personal, mobile | enterprise, fintech
-`braun` | less, but better | quiet (light): personal, marketing, commerce | playful social
-`polestar` | one-weight Scandinavian calm | lux: marketing, commerce | playful, content-dense
 `gov-uk` | plain, inclusive public service | quiet (light): application, content | luxury consumer
 `the-verge` | loud colour-block editorial | vivid (dark): content, marketing, personal | enterprise, regulated
 `wise` | plainspoken money, big numbers | vivid: marketing, application, commerce, mobile | luxury, editorial
-`ft-origami` | salmon-paper financial authority | warm (light): content | playful consumer, dev tools
-`guardian-source` | explicit editorial grid | warm (light): content | product UI, luxury
-`nyt` | serif editorial baseline | warm (light): content, personal | SaaS, playful
 `wired` | broadsheet density, lab-notebook labels | warm (light): content, marketing | application UI, luxury
 `kami` | print-grade document typesetting | print and PDF only | any screen UI
 `adwaita` | plain adaptive header bars | quiet: desktop | menubar pro tools, flashy marketing

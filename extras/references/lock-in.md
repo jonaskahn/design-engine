@@ -24,4 +24,4 @@ Tier 1, `extras/references/brands/<slug>.md`: `extras/references/entry-format.md
 
 Tier 2, `extras/references/brands/<slug>.tokens.json`: W3C DTCG 2025.10, only values checked against the owner's source, with `source`, `status` and `verified` under `$extensions["design-engine"]`.
 
-Kind is `brand` (a company's look) except: `style` (themed look) `kami`; `platform` (native default; slugs in `extras/references/index.md` → Choose); `system` (published design system) `ibm-carbon`, `atlassian`, `github-primer`, `shopify-polaris`, `adobe-spectrum-2`, `aws-cloudscape`, `sap-horizon`, `twilio-paste`, `cloudflare-kumo`, `ant-design`, `shadcn-ui`, `uber-base`, `ikea-skapa`, `pinterest-gestalt`, `wechat`, `porsche-design-system`, `gov-uk`, `ft-origami`, `guardian-source`.
+Kind is `brand` (a company's look) except: `style` (themed look) `kami`; `platform` (native default; slugs in `extras/references/index.md` → Choose); `system` (published design system) `ibm-carbon`, `atlassian`, `github-primer`, `shopify-polaris`, `adobe-spectrum-2`, `aws-cloudscape`, `sap-horizon`, `cloudflare-kumo`, `ant-design`, `shadcn-ui`, `uber-base`, `pinterest-gestalt`, `wechat`, `gov-uk`.
