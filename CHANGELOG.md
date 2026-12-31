@@ -1,5 +1,24 @@
 # Changelog
 
+## 5.4.3 — apps with more character
+
+Our screens broke few rules and still looked plain. These changes are about that, for apps most of all. **Not proven yet:** nobody has compared 5.4.2 and 5.4.3 side by side. `evals/briefs/looks.json` holds what would count as better, written before the first change.
+
+- **Start from the hard part.** The special idea of a design now comes from what is hard to see or decide in the work, not from the first object the subject brings to mind. The obvious idea may still be one of the three, named "the familiar one".
+- **One first view.** The value people decide with is large, carries the special idea, and stands whole before the buttons, on a phone too. An empty piece over a quarter of a panel needs an owner, never a filler card.
+- **Every color has a job:** the action, states, kinds people tell apart, and the place of the product's own color. The main button never has the color of the text. Any hue is fine once it has a job, teal too.
+- **Daily tools may look like themselves.** A web app or dashboard no longer starts from the quietest look, only its motion stays calm. Native apps, money, health and public offices stay quiet as before.
+- **Three gray first views** before colors and type, for a new app: you see the difference before you pick.
+- **What a yes changes is drawn,** as an amount before and after. 16 kinds of work now say what people compare.
+- **A look check with five answers,** written from the picture alone: what leads, what a yes changes, what the colors mean, where it is empty, what you remember. A weak answer is fixed on the first screen, twice at most, then shown to you as open.
+- **Two scanner notes,** shown and never counted: `action-is-ink` (the main button in the color of the text) and `faint-layer` (a box almost nobody sees). In 13 public CSS kits the first run gave one false alarm, now fixed.
+- **`measure.mjs --first-view`** (full edition and plugin) prints five facts about the first view on a laptop and a phone. No grade.
+- **Less said twice:** website habits have their own file, apps no longer load it. `direction/range.md` moved into `direction/brief.md`. Old paths: `docs/path-map.md`.
+- **More to read:** a new app loads about 6 KB more than in 5.4.2, near 3%, a color change 3 KB more. The new rules cost more than the clean-up saved, so 12 size limits went up by 3 to 7 KB.
+- **Test pages:** a correct but plain page with five weak points, its better twin, and a loud one (`evals/README.md`, 1e). No model has read them yet.
+- **Tests:** 294, two of them skip without PowerShell, and 76 of 76 deliberate rule breaks are caught.
+- **Not checked:** no real browser ran. `--first-view` met only a stand-in page and boxes from a print engine.
+
 ## 5.4.2 — Linux-only CI and reliable freshness checks
 
 - **CI:** run tests on Ubuntu with Node 22 and 24. Removed the Windows runner and its PowerShell installer job to reduce CI costs. PowerShell tests still run locally when PowerShell is available.
