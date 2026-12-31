@@ -1,165 +1,277 @@
 ---
 version: alpha
 name: Fieldnotes Biomes
-description: Editorial field journal for alpine ecology researchers with structured monographs, an interactive elevation transect diagram, and an indexed specimen archive.
+description: Editorial field journal for alpine ecology, where every claim, plot and specimen has a place on the slope.
 settings:
-  status: confirmed 2026-12-16
+  status: confirmed 2026-12-31
   targets: [web]
-  market: global
-  density: comfortable
-  icon-set: Iconoir, 1.5px stroke outline, MIT — botanical monograph restraint
+  market: global · suggested
+  density: regular
+  icon-set: Phosphor regular, MIT — even stroke and open corners sit well beside Commissioner
   icons: essential
   range: distinct
-  borders: structural
+  borders: strict
   text-direction: ltr
-  breakpoints: [640, 1024, 1280]
-  container: 1360px
+  breakpoints: [760, 1000, 1240]
+  viewports: [320, 360, 768, 1024, 1280, 1536, 1920]
+  container: 1408px
 colors:
-  primary: "#25593B"
-  secondary: "#4E5A52"
-  neutral: "#FAF9F5"
-  surface: "#FDFCF9"
-  tonal: "#F0EFE9"
-  on-surface: "#1B241E"
-  accent: "#25593B"
-  ochre: "#8C5A1E"
-  hairline: "#DCD9CE"
+  surface: "#F0F4F5"
+  surface-dark: "#0D181D"
+  surface-raised: "#FFFFFF"
+  surface-raised-dark: "#182930"
+  sky: "#C6DBE4"
+  sky-dark: "#12222A"
+  sky-deep: "#B3CDD8"
+  sky-deep-dark: "#1C323C"
+  sheet: "#EFF1EA"
+  sheet-dark: "#D9DDD3"
+  sheet-ink: "#22302F"
+  on-surface: "#14242B"
+  on-surface-dark: "#E6EEF0"
+  muted: "#43555C"
+  muted-dark: "#A6B8BE"
+  border: "#63757D"
+  border-dark: "#7E939B"
+  primary: "#B00E4E"
+  primary-dark: "#FF8DB4"
+  primary-hover: "#8E0A3E"
+  primary-hover-dark: "#FFB0CB"
+  primary-pale: "#F8DEE8"
+  primary-pale-dark: "#47202F"
+  on-primary: "#FFFFFF"
+  on-primary-dark: "#2B0413"
+  kind-1: "#88B99D"
+  kind-1-dark: "#2B5A46"
+  kind-2: "#E7C552"
+  kind-2-dark: "#6B5615"
+  kind-3: "#B9A8C4"
+  kind-3-dark: "#544663"
+  kind-4: "#FAFDFE"
+  kind-4-dark: "#3F5560"
+  warning: "#7A4B00"
+  warning-dark: "#EFC06A"
+  error: "#A3201B"
+  error-dark: "#FF9C93"
+  focus: "#B00E4E"
+  focus-dark: "#FF8DB4"
 typography:
   display:
-    fontFamily: Lora
-    fontSize: 36px
-    fontWeight: 600
-    lineHeight: 1.22
-    letterSpacing: -0.01em
-  body:
-    fontFamily: Lora
-    fontSize: 17px
+    fontFamily: Piazzolla
+    fontSize: 68px
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: -0.012em
+  title:
+    fontFamily: Piazzolla
+    fontSize: 44px
+    fontWeight: 650
+    lineHeight: 1.12
+  heading:
+    fontFamily: Piazzolla
+    fontSize: 30px
+    fontWeight: 650
+    lineHeight: 1.12
+  figure:
+    fontFamily: Piazzolla
+    fontSize: 46px
+    fontWeight: 750
+    lineHeight: 1
+  reading:
+    fontFamily: Piazzolla
+    fontSize: 19px
     fontWeight: 400
-    lineHeight: 1.65
-  ui:
-    fontFamily: Work Sans
-    fontSize: 15px
-    fontWeight: 500
+    lineHeight: 1.6
+  body:
+    fontFamily: Commissioner
+    fontSize: 16px
+    fontWeight: 400
     lineHeight: 1.5
-  mono:
-    fontFamily: IBM Plex Mono
-    fontSize: 13px
-    fontWeight: 500
-    lineHeight: 1.4
-    fontFeature: tnum
+  small:
+    fontFamily: Commissioner
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.42
+  label:
+    fontFamily: Commissioner
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.35
 rounded:
-  sm: 2px
-  md: 4px
-  lg: 6px
+  sm: 3px
+  md: 6px
 spacing:
-  xs: 4px
-  sm: 6px
-  md: 8px
-  lg: 10px
-  xl: 12px
-  2xl: 16px
-  3xl: 20px
-  4xl: 24px
-  5xl: 28px
-  6xl: 32px
-  7xl: 40px
+  s2: 2px
+  s4: 4px
+  s6: 6px
+  s8: 8px
+  s12: 12px
+  s16: 16px
+  s20: 20px
+  s24: 24px
+  s32: 32px
+  s40: 40px
+  s44: 44px
+  s48: 48px
+  s64: 64px
+  s96: 96px
 icons:
-  search: "search"
-  book: "book"
-  leaf: "leaf"
-  mountain: "mountain"
-  pin: "map-pin"
-  close: "xmark"
+  search: "magnifying-glass"
+  close: "x"
+  open-list: "caret-down"
+  chosen: "check"
+  save: "bookmark-simple, filled when saved"
+  back: "arrow-left"
+  error: "warning-circle"
+  menu: "list"
+  display: "circle-half"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.md}"
-    padding: 10px 16px
-  monograph-card:
-    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.sm}"
+    padding: 8px 16px
+    height: 44px
+  button-secondary:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
-    padding: 24px
-  specimen-card:
-    backgroundColor: "{colors.tonal}"
+    rounded: "{rounded.sm}"
+    padding: 8px 16px
+    height: 44px
+  field:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
-    padding: 24px
+    rounded: "{rounded.sm}"
+    padding: 8px 12px
+    height: 44px
+  option-active:
+    backgroundColor: "{colors.primary-pale}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.sm}"
+    padding: 8px 12px 8px 8px
+    height: 40px
 ---
 
 ## Overview
-Direction: Fieldnotes Herbarium Monograph
+Direction: Where on the slope is this true?
 
-An academic field journal built for alpine botanists and high-altitude microclimate researchers. A 3-column reading layout anchors the indexed specimen archive on the left, a `62ch` monograph column with an interactive `1800 m – 3200 m` elevation transect diagram in the center, and numbered field margin notes on the right.
+The slope is the page. A section through the mountain fills the first view, the headline stands in its sky, and each plant is a line inside the rock from its lowest to its highest place. The reader is a researcher who doubts a sentence and wants its plot, its number and its sheet. Pictures and data are strong; controls are plain and all of one family.
+
+Details: inline
 
 ## Colors
-Source: brief specification · confirmed 2026-12-16
-Archival parchment (`#FAF9F5`) and warm stone (`#F0EFE9`) recreate field-notebook paper without stark glare. Pine-moss (`#25593B`) marks active elevation bands and botanical highlights, while mineral ochre (`#8C5A1E`) distinguishes thermal/nival thresholds alongside text labels.
+Source: direction 1, built for this subject. Four belts in the flat tints of a printed geological map, on the pale blue of thin air. The one strong hue is the magenta of survey flagging tape.
+Jobs: action and the thing you picked = primary · kinds: kind-1 montane forest, kind-2 tussock grassland, kind-3 superpáramo, kind-4 nival ground, always with the belt's name or its place on the slope · states = warning, error, each with words · place = sky, on the bar, every page head and the footer.
+
+- Magenta never decorates. It marks one plant, one row, one sheet, one action or the keyboard focus.
+- Good and bad have no color here. A plant that gains ground is not good news by itself.
+- Dark is drawn anew: the belts go deep, the names go light, the tube of the first survey turns dark. A sheet of paper stays pale in both.
+- Text on a belt is on-surface in light and near white (#F3F7F8) in dark.
 
 Details: inline
 
 ## Typography
-`Lora` sets monograph headings and long-form ecological prose at `17px` / `1.65` line-height across a `62ch` measure for sustained reading comfort. `Work Sans` handles archive navigation, labels, and tables, while `IBM Plex Mono` formats specimen IDs, GPS coordinates, and elevations in tabular numerals.
+Piazzolla (SIL Open Font License) for headlines, reading text, figures and every Latin plant name, always italic. Its cut, faceted strokes stay sharp from 68 px down to a name set along a line. Commissioner (SIL Open Font License) for controls, tables and notes. Both load from Google Fonts. Fallbacks: Iowan Old Style, Georgia; Segoe UI, Helvetica Neue, Arial.
+
+- A Latin name is set in Piazzolla italic everywhere, in a select, a table and on the slope too.
+- Numbers in columns are tabular and end-aligned; large figures are proportional.
+- Reading text runs to 66 characters. "Large" in Display lifts everything by 18.75%.
 
 Details: inline
 
 ## Layout
-A minimal top journal masthead opens into a 3-column academic layout (`276px` indexed specimen & monograph rail, `minmax(0, 62ch)` primary monograph & interactive transect column, `272px` right margin notes column) within a `1360px` container, stacking cleanly at `1280px`, `1024px`, and `640px`.
+Shell: one sticky bar, 64 px, with Journal, Transects, Specimens, Saved, then Search and Display. Every page starts with a sky-colored head. Content is at most 1408 px wide, the slope on the Journal runs from edge to edge.
+
+| region | phone, up to 760 | tablet, up to 1000 | desktop |
+|---|---|---|---|
+| navigation | menu button, list under the bar | all items | all items |
+| slope on the Journal | under the text, picked plant only | under the text, all plants | behind the text, fills the first view |
+| plant panel in a monograph | above the text, and a sheet when a name is pressed | above the text | beside the text, stays in view; section list from 1240 |
+| slope reader on Transects | under the diagram | under the diagram | at its side |
+| archive | list, then the sheet as its own view | list, then the sheet | list and sheet side by side |
 
 Details: inline
 
 ## Elevation & Depth
-Surfaces separate through `#FAF9F5` parchment canvas, `#F0EFE9` warm stone index/note panels, and `#FDFCF9` specimen cards framed with 4-sided `1px solid #DCD9CE` hairlines.
+Tone first: sky, page, raised white. A shadow only on things that float above the page: open lists, the display panel, dialogs. Dark adds a 1 px ring to them.
 
 Details: inline
 
 ## Shapes
-Crisp herbarium index radii (`2px` specimen badges, `4px` controls, `6px` cards and transect frame) keep focus on botanical data and prose.
+3 px on controls and small pictures, 6 px on panels and dialogs. Round only for radio buttons and the slider's thumb. Herbarium sheets have square corners.
 
 Details: inline
 
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| journal-masthead | — | index.html | built |
-| archive-index-rail | — | index.html | built |
-| elevation-transect-svg | — | index.html | built |
-| specimen-detail-card | — | index.html | built |
-| microclimate-table | — | index.html | built |
-| margin-notes-column | — | index.html | built |
+| slope | — | index.html, `slope()` | built |
+| plant drawing | — | index.html, `PLANTS` | built |
+| select | — | index.html, `sel()` | built |
+| text field, search, textarea | — | index.html, `.inp` | built |
+| checkbox, radio, segmented, slider | — | index.html, `.chk` `.rad` `.seg` | built |
+| button, link button | — | index.html, `.btn` `.link` | built |
+| plant name in text | — | index.html, `.sp` | built |
+| range chart | — | index.html, `rangeFig()` | built |
+| sheet card, sheet row, sheet panel | — | index.html, `sheetCard()` `drawList()` `drawDet()` | built |
+| dialog, toast, display panel | — | index.html, `openDlg()` `toast()` | built |
+
+- **Slope.** Belts are cut square to the surface, so a plant keeps its belt at any depth. Hollow tube = first survey, solid line = second survey, thick magenta = ground gained at the top. One plant stands on the surface at its new upper limit; the change stands beside it in figures.
+- **Fields.** Every control is 44 px high on white with a 1 px border, and turns magenta when open or focused. An open list is white, 6 px round, with 40 px rows, a check on the chosen row, a pale magenta row under the pointer or arrow keys, and an optional number at the end.
+- **Plant drawings** are made from the growth form (tussock, cushion, rosette, spike) and a seed, so two sheets of one plant differ. They stand in for photographs; replace them when real scans exist.
 
 ## Motion
-| token | value | usage |
+| token | value | use |
 |---|---|---|
-| duration-fast | 140ms | band button active state, specimen selection |
-| duration-base | 200ms | transect highlight fill transition |
-| easing | cubic-bezier(0.2, 0, 0, 1) | calm archival settle |
+| xs | 100 ms | hover and press color |
+| sm | 150 ms | lists, display panel, toast |
+| lg | 300 ms | the climb |
+| ease | cubic-bezier(.2, 0, 0, 1) | all |
+
+Signature moment: when a plant is picked, the ground it gained is drawn up the slope once. Nothing else moves by itself. Reduced motion: every change is instant.
+
+Details: inline
 
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| Monograph & Transect | — | index.html | built |
+| Journal | — | `#/` | built |
+| Monograph | — | `#/monograph/shrubs`, `cushion`, `fire`, `skirt` | built |
+| Transects | — | `#/transects/yana`, `quil`, `sucu` | built |
+| Specimens | — | `#/specimens` with `q`, `t`, `y`, `b`, `sort`, `sheet` | built |
+| Saved | — | `#/saved` | built |
 
 ## Anti-slop ledger
-**Signature:** Interactive SVG Alpine Elevation Transect (`1800 m – 3200 m`) synchronized with the left herbarium specimen index, specimen detail card, and aligned right margin notes.
+**Signature:** the mountain as the index. Plant names run inside the rock along the ground where they grow, with then and now on one line.
 
 **Rejected defaults:**
-- Marketing blog card grid with stock photos (and next default: italic-serif drop-cap cliché) → Three-column scholarly monograph with real `62ch` measure and margin sidenotes
-- Static decorative mountain graphic (and next default: chart-library bar widget) → Interactive geological/ecological SVG transect linked to voucher specimens
-- One-sided callout stripe borders → Full 4-sided `#DCD9CE` hairlines and warm stone `#F0EFE9` tonal blocks
+- cream paper with a clay or forest accent (and its next default: near-black with one loud accent) → thin-air blue, map tints, flagging-tape magenta
+- layered mountain silhouettes or contour lines as a backdrop (and its next default: a full-width photo) → a section that carries the data
+- serif headline in Fraunces or Newsreader (and its next default: Space Grotesk) → Piazzolla, chosen for its cut strokes and its italic for Latin names
+- typewriter labels and monospace codes (and their next default: tiny capitals) → plain sentences in the interface face
+- three article cards (and their next default: a bento grid) → rows that end in the finding's own number
 
 **Conventions:**
-- Tasks: Read structured alpine monographs; inspect elevation zones on the transect diagram; look up herbarium specimen vouchers and coordinates.
-- Posture: Occasional · academic ecology researcher
-- Skeleton: Minimal masthead + left archive rail + `62ch` monograph & transect + right margin notes.
-- Skin: Archival parchment palette, Iconoir essential glyphs, tabular specimen coordinates.
+- Job: check a claim about the slope against its plots and sheets · Find out why · leads with: the change in the upper limit, on the slope · world: transect lines, iron pins, press sheets, determination slips
+- Tasks: read a monograph and check its plants; compare two surveys at one height; find a sheet and cite or re-determine it
+- Posture: occasional to weekly · expert
+- Use: long reading at a desk, short look-ups on a phone in the field
+- Skeleton: top navigation, list with detail, browser Back; nothing unusual
+- Skin: the slope, the belts, the drawings, Latin names in italic
+- Words: "sheet", not "record"; "plant" for a species in the interface; "survey", not "campaign"; "belt", not "zone"; "upper limit", not "max elevation"
+
+**Open problems:**
+- plant drawings are stand-ins, not scans
 
 **Deliberate exceptions:**
-- None required.
+- `cream-terracotta`: #F6F3EA + #C4581B — petal and bract colors inside two plant drawings, not interface colors · brief · 2026-12-31
 
 ## Do's and Don'ts
-- Do: Keep monograph paragraphs concise (`<= 80` words) inside `max-width: 62ch`, and keep inline citations underlined.
-- Do: Make every elevation band and specimen archive item a real `<button type="button">` with `aria-pressed` state.
-- Don't: Use one-sided CSS borders outside `tr`/`td`/`th` cells, drop caps, or decorative blur blobs.
-- Don't: Shrink labels or tabular coordinates below `12px` under comfortable density.
+- Do: give every number its height, year and place.
+- Do: show first survey and second survey together, and say what the difference is.
+- Do: keep one magenta thing per region.
+- Don't: use a belt color for anything but its belt.
+- Don't: tint a change green or red.
+- Don't: draw a line or stripe on one side of a box; use tone and space.
+- Don't: use the browser's own closed or open select, checkbox or slider look.
+- Don't: use cream paper, contour-line backgrounds, monospace labels, grain or tilted stamps.

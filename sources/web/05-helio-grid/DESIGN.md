@@ -1,167 +1,246 @@
 ---
 version: alpha
 name: Helio Grid
-description: Architectural hardware launch page and interactive 24-hour load-autonomy simulator for a residential solar microgrid battery system.
+description: Launch page and autonomy calculator for a home battery that is stacked in glazed courses until it clears sunrise.
 settings:
-  status: confirmed 2026-12-16
-  library: docs/designs/
+  status: confirmed 2026-12-31
   targets: [web]
-  market: global
-  density: regular
-  icon-set: Carbon-style inline SVG, 1.75px stroke, Apache-2.0/custom — technical grid, inverter, and battery elevation glyphs
-  icons: balanced
-  range: bold
-  borders: structural
+  market: en-US · suggested
+  density: comfortable
+  icon-set: Tabler Icons, outline 2 px, MIT — square, technical strokes beside a sturdy slab serif
+  icons: essential
+  range: distinct
+  borders: strict
   text-direction: ltr
-  breakpoints: [640, 1024, 1280]
-  container: 1280px
+  breakpoints: [360, 640, 900, 1100, 1180]
+  container: 1440px
 colors:
-  primary: "#A64200"
-  secondary: "#16191D"
-  neutral: "#52565E"
-  surface: "#EFECE6"
-  surface-elevated: "#F9F8F5"
-  surface-carbon: "#16191D"
-  surface-carbon-elevated: "#21252B"
-  on-surface: "#17191C"
-  on-carbon: "#F2F0EB"
-  accent: "#F59E0B"
-  hairline: "#D5D1C8"
-  hairline-dark: "#343A43"
+  surface: "#F1F6EF"
+  surface-raised: "#FBFDFA"
+  field: "#FFFFFF"
+  tint: "#E1EBDE"
+  wall: "#CBDCC9"
+  dado: "#A3BFA7"
+  rail: "#7E9F87"
+  floor: "#1C3228"
+  on-surface: "#14231C"
+  muted: "#43544B"
+  border: "#6C8275"
+  track: "#B9CABB"
+  primary: "#0B5B45"
+  primary-hover: "#084636"
+  on-primary: "#FFFFFF"
+  accent: "#6E1F2B"
+  glaze-bottle: "#1E4D3B"
+  glaze-bone: "#E9E3D3"
+  sun: "#F5B82E"
+  sun-pale: "#FCE7B0"
+  night: "#1D2A3F"
+  night-pale: "#D5DEE6"
+  street: "#3C5F80"
+  error: "#B3261E"
+  error-pale: "#FBE6E3"
+  focus: "#14231C"
 typography:
   display:
-    fontFamily: Archivo
-    fontSize: 44px
+    fontFamily: Besley
+    fontSize: 100px
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: -0.025em
+    lineHeight: 0.98
+    letterSpacing: -0.022em
+  heading:
+    fontFamily: Besley
+    fontSize: 46px
+    fontWeight: 600
+    lineHeight: 1.12
+    letterSpacing: -0.01em
+  title:
+    fontFamily: Besley
+    fontSize: 21px
+    fontWeight: 600
+    lineHeight: 1.3
+  value:
+    fontFamily: Besley
+    fontSize: 64px
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: -0.02em
   body:
-    fontFamily: Work Sans
-    fontSize: 15px
+    fontFamily: Libre Franklin
+    fontSize: 17px
     fontWeight: 400
     lineHeight: 1.55
-  mono:
-    fontFamily: JetBrains Mono
-    fontSize: 13px
-    fontWeight: 500
+    fontFeature: '"tnum" 1, "lnum" 1'
+  label:
+    fontFamily: Libre Franklin
+    fontSize: 15px
+    fontWeight: 600
     lineHeight: 1.4
+  small:
+    fontFamily: Libre Franklin
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
-  sm: 2px
-  md: 4px
-  lg: 6px
+  sm: 4px
+  md: 8px
+  group: 12px
+  lg: 14px
 spacing:
-  xxs: 4px
-  xs: 6px
+  xs: 4px
   sm: 8px
-  sm-md: 12px
+  sm-plus: 12px
   md: 16px
-  md-lg: 20px
+  md-plus: 20px
   lg: 24px
   xl: 32px
   2xl: 48px
-  3xl: 64px
+  section: 112px
 icons:
-  battery: "battery-module-1.75px"
-  solar: "solar-array-1.75px"
-  grid: "microgrid-node-1.75px"
-  bolt: "transfer-switch-1.75px"
-  menu: "menu-1.75px"
+  add: plus
+  remove: minus
+  expand: chevron-down
+  selected: check
+  error: alert-circle
+  reaches-sunrise: sunrise
+  goes-dark: moon
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface-elevated}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-    padding: 12px 20px
-  blueprint-frame:
-    backgroundColor: "{colors.surface-carbon}"
-    textColor: "{colors.on-carbon}"
+    padding: 11px 22px
+    height: 48px
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+  button-outline:
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.md}"
+    padding: 11px 22px
+    height: 48px
+  field:
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.md}"
+    padding: 10px 16px
+    height: 48px
+  panel:
+    backgroundColor: "{colors.surface-raised}"
     rounded: "{rounded.lg}"
     padding: 24px
-  spec-card:
-    backgroundColor: "{colors.surface-carbon-elevated}"
-    textColor: "{colors.on-carbon}"
-    rounded: "{rounded.md}"
-    padding: 20px
 ---
 
 ## Overview
-Direction: Industrial Aluminum & Matte-Carbon Drafting Room
+Direction: The story pole
 
-Helio Grid presents the Helio Core 14.4 kWh residential microgrid storage unit as precision electrical architecture rather than consumer gadgetry. Warm technical aluminum `#EFECE6` pairs with matte carbon `#16191D` engineering sections and an interactive 24-hour state-of-charge curve.
+A mason marks the height of each course on a pole. Here the battery is the pole: every course carries the hour until which it keeps the house on, and sunrise is a line across the wall. The page is for homeowners who meet it once or twice and doubt one thing: will it last the night in my house? It feels like a painted stairwell with one heavy, glossy thing in it. Calm walls, one dark red object, plain words.
 
 ## Colors
-Source: Brief hardware palette confirmed 2026-12-16.
+Source: direction 1, built from the subject: switchgear and stairwell green for walls, oxblood faience for the product. Not taken from a brand.
+Jobs: action `primary` · states `sun-pale` with the sunrise icon (reaches morning), `night` with the moon icon (goes dark first), `error` with the alert icon (forms) · kinds in charts and the house: `sun` solar, `accent` charge in the column, `night` house dark, `street` the street, each named in words · place: the column, in `accent`
 
-Light architectural sections sit on warm aluminum `#EFECE6` with elevated `#F9F8F5` control surfaces and `#17191C` ink. High-contrast hardware blueprints and engineering specification tables invert onto matte carbon `#16191D` and `#21252B`. Signal burnt-orange `#A64200` carries primary actions on light surfaces (`>= 5.8:1` contrast with `#F9F8F5`), while `#F59E0B` marks active telemetry traces on dark carbon (`>= 8.9:1`).
+- Only the column and its charge are oxblood. Buttons are never oxblood; the wall greens are the pale steps of the action green.
+- The glaze is the customer's choice (oxblood, bottle green, bone). It recolors the column in every drawing. Charge in the chart stays `accent`.
+- Yellow means sun or morning, nothing else.
+- Light theme only: on this page light and dark mean day and night, so a dark theme would turn the message over.
 
 Details: inline
 
 ## Typography
-Geometric `Archivo` (`600`–`700`) commands headlines and section architecture; `Work Sans` (`400`–`500`) handles explanatory copy and calculator controls; `JetBrains Mono` renders tabular kWh, kW, ms, and millimeter blueprint callouts.
+Besley (SIL OFL, Google Fonts), a Clarendon like the letters cast in tile on old stations, for headings, hours and amounts. Libre Franklin (SIL OFL) for everything that is read or pressed. Fallbacks: Clarendon, Rockwell, Georgia · Franklin Gothic, Helvetica Neue, Arial. Figures are tabular. The page headline is about twice the largest section heading; a section heading runs 30 to 46 px, the headline 50 to 100 px. Smallest text 12 px, only on the small drawing on a phone.
 
 Details: inline
 
 ## Layout
-A `1280px` structured container organized into four purposeful chapters: top architectural navigation bar, asymmetric 2-column hardware blueprint hero, interactive load-autonomy simulator with live SVG curve, and matte-carbon engineering specification grid + unit reservation configurator. At `<= 1024px` the hero and calculator stack cleanly; at `<= 640px` (`390px` mobile) navigation compresses into a labeled drawer toggle and specification columns collapse to single-column cards.
+Container 1440 px with 20 to 64 px gutters. First view: one wall in elevation, bands at fixed shares of its height (floor 6.67%, skirting to 11.6%, dado to 41.6%, rail to 42.9%), so the drawing, the text above the rail and the controls below it share one set of lines. Sections differ in ground (surface, wall, surface, tint, floor), not in rules between them.
+
+| region | phone | tablet | desktop |
+|---|---|---|---|
+| navigation | Menu button, sheet under the bar | all items from 901 px | all items and Book a survey |
+| first view | text, wall, reading strip | wall cropped at the door | whole wall |
+| calculator | result first, circuits below, sticky reading while circuits are set | result first, two control columns | controls left, result right and sticky |
+| house drawing | cropped to the house, labels in the tiles | whole | whole |
 
 Details: inline
 
 ## Elevation & Depth
-Surfaces separate through aluminum vs matte-carbon polarity, tonal steps (`#EFECE6` → `#F9F8F5` and `#16191D` → `#21252B`), and crisp four-sided `1px solid` structural hairlines (`#D5D1C8` light, `#343A43` dark) with zero drop shadows or glass blur.
+By tone: wall, surface, raised. Shadow only for things that lie over the page: open select, phone menu, sticky reading. In drawings light comes from the left and the shadow falls to the right.
 
 Details: inline
 
 ## Shapes
-Machined industrial radii (`2px` badges, `4px` inputs and spec cells, `6px` main frames and primary CTAs) reflecting anodized enclosure chamfers.
+Square and slightly eased, like tile: 3 to 5 px inside controls, 8 px on controls, 12 px on groups, 14 px on panels. No pills, no circles except the dial on the base.
 
 Details: inline
 
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| top-nav | — | index.html | built |
-| blueprint-hero | — | index.html | built |
-| autonomy-calculator | — | index.html | built |
-| spec-grid | — | index.html | built |
-| reserve-configurator | — | index.html | built |
+| column (elevation, taken apart, standing, plan) | — | index.html `column()`, `drawHardware()` | built |
+| button | — | index.html `.btn` | built |
+| stepper | — | index.html `.stepper` | built |
+| select | — | index.html `makeSelect()` | built |
+| segmented choice | — | index.html `.seg` | built |
+| switch | — | index.html `.circ` | built |
+| slider | — | index.html `.range` | built |
+| text field with error | — | index.html `.input` | built |
+| checkbox | — | index.html `.check` | built |
+| glaze choice | — | index.html `.glaze` | built |
+| charge chart with hour slider and table | — | index.html `drawPlot()` | built |
+| house in section | — | index.html `drawHouse()` | built |
 
-Sheet: inline · synced 2026-12-16
-
-All calculator inputs pair visible `<label for="...">` tags with numeric readouts and accessible `<button type="button">` elevation view switches (Front / Side Elevation).
+All controls are 44 to 48 px high, 1.5 px outlined and 8 px round. Chosen is ink with white text in a segmented choice, wall green with a check in a list, action green on a switch or checkbox. The focus ring is 3 px ink with a 3 px gap. An open list has the same outline, radius and text size as its closed field.
 
 ## Motion
-| token | value | usage |
+| token | value | use |
 |---|---|---|
-| duration-fast | 120ms | elevation toggle, button states |
-| duration-curve | 220ms | SVG polyline & telemetry state update |
-| easing | cubic-bezier(0.2, 0.8, 0.2, 1) | blueprint callout and curve transitions |
+| fast | 100 ms | press, hover, switch |
+| mid | 200 ms | a new course drops into place |
+| slow | 300 ms | sky in the house drawing |
+| ease | cubic-bezier(0.2, 0, 0, 1) | all |
 
-Reduced motion: `@media (prefers-reduced-motion: reduce)` suppresses curve path transitions.
+The one own moment: an added course settles on the column from a short way above. With reduced motion everything changes at once. Nothing moves by itself.
+
+Details: inline
 
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| Helio Core Launch & Autonomy Simulator | — | index.html | built |
+| launch page with calculator, price and survey | — | index.html | built |
 
 ## Anti-slop ledger
-**Signature:** Live dual-view (Front / Side) architectural SVG hardware blueprint coupled directly to a 24-hour solar-plus-storage state-of-charge simulator.
+**Signature:** the column with an hour on each course against the sunrise line; the glass in the back door shows dawn or night with it.
 
 **Rejected defaults:**
-- Centered pill badge hero + logo strip + 3 feature cards + fake testimonials → Asymmetric hardware elevation blueprint + direct telemetry specs
-- Purple/neon dark SaaS glow → Warm technical aluminum `#EFECE6` alternating with matte carbon `#16191D` and `#A64200` / `#F59E0B` signals
-- One-sided accent stripes on spec cards → Full 4-sided structural `1px` hairlines and tonal surface shifts
+- modern house at dusk with a glowing wall box (and its next default: white slab on black) → the product as masonry on a painted wall
+- solar orange or eco green accent (next: near-black with one neon) → oxblood object, green walls, yellow only for the sun
+- "power through any outage" headline (next: "your home, off the grid") → "Stack it to morning."
+- three benefit cards, stats band, testimonials, FAQ (next: bento grid) → drawing set, calculator, section through a house, bill
+- gauge or donut for autonomy (next: big number with sparkline) → height against a line
 
 **Conventions:**
-- Tasks: Inspect Helio Core hardware dimensions and ratings; model 24-hour household backup autonomy; configure unit count and request reservation allocation.
-- Posture: transient · residential architects, solar installers, and homeowners
-- Skeleton: Top architectural bar, asymmetric hardware hero, interactive simulator, matte-carbon spec table, transparent configurator form.
-- Skin: `Archivo` geometric display, `JetBrains Mono` telemetry readouts, dual-elevation technical SVG drafting.
+- Job: show a homeowner until what hour their own house stays on · leads with: headline and column · world: courses, story pole, stairwell dado, faience, breaker directory
+- Tasks: see if it lasts the night; choose circuits and height; book a survey
+- Posture: occasional · novice
+- Use: once or twice, ten minutes, phone in the evening or laptop, often shared by link
+- Skeleton: top navigation, one page with anchors, labels above fields, setup kept in the address and on the device
+- Skin: the wall, the glaze, the drawings, the type
+- Words: course, not module · column, not stack or tower · street, not grid, for the utility · goes dark, not fails · circuit, not load
+- Numbers: every hour, height, weight and price comes from one model; never type one into the page. Course 4.8 kWh usable, 215 mm; base 380 mm; cap 40 mm; $4,900 base, $2,150 a course, $2,600 installation
+
+**Open problems:**
+- All product facts and prices are sample data · whole page · 2026-12-31
 
 **Deliberate exceptions:**
-- None required.
+- `cream-terracotta`: #FBEBDC — glaze lettering and copper bars in the cell drawing, no cream page · brief · 2026-12-31
+- `off-scale-spacing` — half steps (2, 6, 10, 14, 18 px) inside controls and drawing labels, where a full step breaks the 44 to 48 px height; groups and sections stay on the scale · brief · 2026-12-31
+- `huge-heading`: h1 — two lines, and the first action stays in view at 1280 × 720 and 390 × 844 · brief · 2026-12-31
 
 ## Do's and Don'ts
-- Do: Pair every SVG telemetry curve trace with both distinct stroke dash patterns and explicit text legends.
-- Do: Keep every input slider and `<select>` bound to a visible `<label for="...">`.
-- Don't: Add fake stock counts, countdown timers, invented customer logos, or unverified testimonials.
-- Don't: Use `backdrop-filter: blur`, purple gradients, pure `#000000` on `#FFFFFF`, or one-sided CSS borders.
+- Do: let the column show the answer first and words second.
+- Do: say what a change does, before and after, before it is pressed.
+- Do: say plainly when the house goes dark, and offer the smaller column when it is enough.
+- Don't: use one-sided lines, dividers or stripes; separate by tone and space.
+- Don't: use oxblood for buttons, yellow for warnings, or red and green for good and bad.
+- Don't: use native browser menus, checkboxes or sliders with their default look.
+- Don't: add gauges, glow, glass, gradients on type, icon cards, countdowns or invented proof.

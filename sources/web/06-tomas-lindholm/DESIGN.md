@@ -1,162 +1,307 @@
 ---
 version: alpha
-name: Tomas Lindholm — Architectural Acoustics
-description: Editorial portfolio and interactive RT60 acoustic telemetry archive for architectural acoustics designer Tomas Lindholm.
+name: Tomas Lindholm Acoustics
+description: Portfolio web app of an architectural acoustics designer, with nine halls cut open at one scale and decay curves that can be played.
 settings:
-  status: confirmed 2026-12-16
-  library: docs/designs/
+  status: confirmed 2026-12-31
   targets: [web]
-  market: global
+  market: global · suggested
   density: regular
-  icon-set: Minimal hairline directional inline SVG, 1.25px stroke, custom — essential arrows and acoustic axis glyphs only
+  icon-set: Phosphor, regular, MIT — round joins match Familjen Grotesk at 16 px text
   icons: essential
-  range: distinct
+  range: bold
   borders: structural
   text-direction: ltr
-  breakpoints: [640, 1024, 1280]
-  container: 1280px
+  breakpoints: [640, 880, 1100]
+  container: 1500px
 colors:
-  primary: "#8A4B1C"
-  secondary: "#2F4858"
-  neutral: "#57554E"
-  surface: "#F3F2EE"
-  surface-tonal: "#EAE8E1"
-  surface-elevated: "#FAF9F6"
-  on-surface: "#171717"
-  accent: "#8A4B1C"
-  hairline: "#D6D3C9"
+  surface: "#F0F4F1"
+  surface-raised: "#FFFFFF"
+  surface-tint: "#DFE8E3"
+  on-surface: "#10261F"
+  muted: "#4A6058"
+  border: "#B9C6BF"
+  control: "#6F867D"
+  mass: "#0F4A3C"
+  mass-deep: "#0B3A2F"
+  on-mass: "#F3F8F5"
+  on-mass-muted: "#B9D3C8"
+  sound: "#FF9DB8"
+  on-sound: "#1A0A10"
+  level: "#A3154A"
+  primary: "#EF5B8C"
+  primary-hover: "#F7779F"
+  on-primary: "#1A0A10"
+  link: "#A3154A"
+  quiet: "#6B8A7F"
+  error: "#A83200"
+  success: "#0F6A46"
+  focus: "#10261F"
+  surface-dark: "#0B1814"
+  surface-raised-dark: "#14261F"
+  surface-tint-dark: "#1A3028"
+  on-surface-dark: "#E9F2ED"
+  muted-dark: "#9DB5AB"
+  border-dark: "#2F463D"
+  control-dark: "#6C877C"
+  mass-dark: "#1C5546"
+  mass-deep-dark: "#163F34"
+  on-mass-dark: "#F3F8F5"
+  on-mass-muted-dark: "#BCD5CA"
+  sound-dark: "#E9799B"
+  on-sound-dark: "#1A0A10"
+  level-dark: "#FFC2D3"
+  primary-dark: "#F2709A"
+  primary-hover-dark: "#FA8DB0"
+  on-primary-dark: "#1A0A10"
+  link-dark: "#FF9DB8"
+  quiet-dark: "#6F9384"
+  error-dark: "#FF9A8F"
+  success-dark: "#7FD6AE"
+  focus-dark: "#E9F2ED"
 typography:
   display:
-    fontFamily: Cormorant Garamond
-    fontSize: 48px
-    fontWeight: 500
+    fontFamily: Familjen Grotesk
+    fontSize: 60px
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: -0.025em
+  heading:
+    fontFamily: Familjen Grotesk
+    fontSize: 38px
+    fontWeight: 600
     lineHeight: 1.08
-    letterSpacing: -0.02em
-  body:
-    fontFamily: Commissioner
-    fontSize: 15px
+    letterSpacing: -0.012em
+  ui:
+    fontFamily: Familjen Grotesk
+    fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.55
-  mono:
-    fontFamily: IBM Plex Mono
+    lineHeight: 1.5
+  label:
+    fontFamily: Familjen Grotesk
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.35
+  axis:
+    fontFamily: Familjen Grotesk
     fontSize: 13px
     fontWeight: 400
+    lineHeight: 1
+  small:
+    fontFamily: Familjen Grotesk
+    fontSize: 15px
+    fontWeight: 400
     lineHeight: 1.45
+  title:
+    fontFamily: Familjen Grotesk
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.3
+  lead:
+    fontFamily: Familjen Grotesk
+    fontSize: 22px
+    fontWeight: 500
+    lineHeight: 1.35
+  body:
+    fontFamily: Literata
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
-  sm: 2px
-  md: 4px
-  lg: 6px
+  room: 2px
+  sm: 4px
+  md: 8px
 spacing:
-  xxs: 4px
-  xs: 6px
-  sm: 8px
-  sm-md: 12px
-  md: 16px
-  md-lg: 20px
-  lg: 24px
-  xl: 32px
-  2xl: 48px
-  3xl: 64px
+  s2: 2px
+  s4: 4px
+  s6: 6px
+  s8: 8px
+  s10: 10px
+  s12: 12px
+  s16: 16px
+  s20: 20px
+  s24: 24px
+  s28: 28px
+  s32: 32px
+  s40: 40px
+  s48: 48px
+  s56: 56px
+  s64: 64px
+  s72: 72px
+  s80: 80px
+  s88: 88px
+  s96: 96px
+  s120: 120px
+  axis: 44px
 icons:
-  arrow: "arrow-up-right-1.25px"
-  wave: "decay-curve-1.25px"
-  menu: "menu-1.25px"
+  open-list: "caret-down"
+  chosen: "check"
+  back: "arrow-left"
+  sorted: "arrow-up"
+  error: "warning-circle"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface-elevated}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
     padding: 10px 20px
-  hall-row-button:
-    backgroundColor: "transparent"
+    height: 44px
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+  select:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.on-surface}"
+    rounded: "{rounded.md}"
+    height: 44px
+  select-option-active:
+    backgroundColor: "{colors.mass}"
+    textColor: "{colors.on-mass}"
     rounded: "{rounded.sm}"
-    padding: 8px 12px
-  analysis-panel:
-    backgroundColor: "{colors.surface-elevated}"
+  text-field:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: 24px
+    rounded: "{rounded.md}"
+    height: 44px
+  room:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.room}"
 ---
 
 ## Overview
-Direction: Scandinavian Acoustic Monograph & Measurement Notebook
+Direction: What stays in the room (bundle 1)
 
-A quiet, typographically disciplined architectural acoustics portfolio for Tomas Lindholm. Rather than static gallery tiles, the primary artifact is a live Commissioned Halls Index linked to an ISO 3382-1 RT60 reverberation-time curve analyzer and surface absorption ledger.
+For the people who commission a hall: orchestra managers, architects, city clients. They cannot hear a room from a picture, and "2.0 s" says nothing alone. So every hall is shown as a room cut out of one green mass, at one scale, with the sound of the same handclap still standing in it. The same rooms, the same curves and the same clap return on every screen.
+
+Everything pale on the green is a room: the halls, the chart, the result bar. Nothing else is boxed.
+
+Details: inline
 
 ## Colors
-Source: Brief studio paper & oxidized copper palette confirmed 2026-12-16.
+Source: picked on 2026-12-31, direction bundle 1, from the green and magenta felts inside a grand piano, the parts that stop a note
+Jobs: action `primary` · states `error` with icon and text, `success` kept for later use · kinds none, halls differ by shape and word · place `mass`, the cut building; `sound` is the pale step of the action's hue and always means sound that is still there
 
-Studio paper `#F3F2EE` grounds the canvas, warm tonal stone `#EAE8E1` anchors table headers and metadata cells, and light vellum `#FAF9F6` frames the active acoustic analysis panel. Ink `#171717` and muted stone `#57554E` keep long-form reading free of glare. Oxidized copper `#8A4B1C` (`>= 6.1:1` on `#FAF9F6`) plots unoccupied room decay and active selections; deep slate `#2F4858` plots occupied target decay with dashed line encoding.
+- `level` draws the top edge of the sound, the chosen curve and the measured value. It keeps 3:1 where `sound` against a pale room does not.
+- Text inside a room is drawn twice, in `on-surface` and `on-sound`, split at the sound level, so it reads in both themes.
+- Dark theme: the rooms go dark, the mass gets lighter, the sound a little deeper. `-dark` keys hold the values. The theme follows the device, with a Theme select.
 
 Details: inline
 
 ## Typography
-`Cormorant Garamond` (`500`–`600`) carries architectural titles and hall names; `Commissioner` (`400`–`500`) structures navigation, essays, and form controls; `IBM Plex Mono` (`400`–`500`) aligns octave-band frequencies (`63 Hz`–`8 kHz`), volumes (`m³`), and `STI` / `EDT` values.
+Familjen Grotesk (OFL) for headings, controls and all numbers, with tabular figures. Literata (OFL) only for running text, like a concert programme note. Fallbacks: the system sans and the system serif.
+
+Page headline `clamp(38px, min(4.2vw, 6.7vh), 76px)`; headings `clamp(28px, 2.7vw, 38px)`. The number in a room is never larger than the page headline. Labels at 14 px, chart axis at 13 px, nothing smaller. Sentence case everywhere.
 
 Details: inline
 
 ## Layout
-A `1280px` disciplined grid: quiet masthead, asymmetric 2-column introduction, and a split workspace pairing the Commissioned Halls Index on the left with the interactive Acoustic Analysis Panel on the right, followed by Acoustic Notes and Contact inquiry sections. Collapses cleanly at `<= 1024px` and `<= 640px` (`390px` mobile) with zero horizontal overflow.
+Green first view over the full width with 32 px sides (20 px on a phone). Below it a 1500 px container with the same sides. Section padding differs on purpose: index 64/72, own hall 24/96, practice 80/88.
+
+The rooms are packed like one building, in three arrangements: from 1040 px two storeys with the church beside them, from 600 px three storeys, below that a stack of pairs. Widths are shares of the building, so the scale is always the same for all rooms on screen.
+
+| region | phone | tablet | desktop |
+|---|---|---|---|
+| navigation | Menu button, panel with links and theme | links in the bar | links in the bar |
+| first view | headline, clap, rooms, then the chart | headline, clap, chart, rooms | headline and clap beside the chart, rooms below |
+| hall index | room, name, facts, seconds; Sort by select | kind and seats added | all seven columns, sortable headers |
+| own hall | form, then result | form, then result | side by side, result sticks |
+| hall page | rooms, clap, pitches, chart | same, chart before clap | name and rooms left, pitches, chart and clap right |
 
 Details: inline
 
 ## Elevation & Depth
-Surfaces separate through subtle paper-to-vellum tonal shifts (`#F3F2EE` → `#EAE8E1` → `#FAF9F6`) and four-sided `1px solid #D6D3C9` structural hairlines. Zero drop shadows, zero blur glass.
+No shadows. Depth is cut, not stacked: a pale void in the green mass. Open lists and the phone menu are `surface-raised` with a full 1 px border in `control`.
 
 Details: inline
 
 ## Shapes
-Architectural restraint: `2px` table tags, `4px` buttons and inputs, `6px` analysis frames.
+Rooms, chart and result panel 2 px, like cut board. List rows and checkbox 4 px. Buttons, fields, lists 8 px. Switch and slider thumb are round.
+
+Room sections are drawn in decimetres in one table (`SEC`): `v` the void, `a` what stands behind it at 13%, `c` cut masonry in the mass colour, `f` people. People are 1.7 m tall, for scale.
 
 Details: inline
 
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| masthead | — | index.html | built |
-| commissioned-halls-index | — | index.html | built |
-| rt60-analyzer | — | index.html | built |
-| material-absorption-table | — | index.html | built |
-| studio-inquiry-form | — | index.html | built |
+| room (section with sound level) | — | index.html `section()` | built |
+| building (nine rooms) | — | index.html `building()` | built |
+| decay chart with time slider | — | index.html `drawHome()`, `drawHall()` | built |
+| pitch buttons | — | index.html `#bands` | built |
+| select with own list | — | index.html `select()` | built |
+| segmented control | — | index.html `.seg` | built |
+| switch, checkbox, slider, text field | — | index.html | built |
+| hall index table | — | index.html `rows()` | built |
+| measured against asked | — | index.html `metrics()` | built |
+| own hall estimate and brief form | — | index.html `form()`, `calc()` | built |
 
-Sheet: inline · synced 2026-12-16
+- Select, field, button and slider share the 44 px height, the 8 px corner and one focus ring: 3 px, 3 px away. On the green the ring is `on-mass`.
+- The select is one own list for all places, same look open and closed: arrows, Home, End, typing, Enter, Escape. The second column of a list holds the seconds or the count.
+- A row, a bar or a curve always carries its number in text.
+- Values nobody measured say "Not measured" and why, never 0.
 
-Row selection in the Commissioned Halls Index uses accessible `<button type="button">` triggers inside table cells rather than clickable `<tr>` elements.
+Details: inline
 
 ## Motion
-| token | value | usage |
+| token | value | use |
 |---|---|---|
-| duration-fast | 120ms | commission row selection, band focus |
-| duration-curve | 200ms | RT60 SVG curve interpolation |
-| easing | cubic-bezier(0.2, 0.8, 0.2, 1) | curve and absorption bar updates |
+| dur-xs | 100ms | hover and press colour |
+| dur-sm | 150ms | list, menu, switch, crossfade |
+| dur-lg | 300ms | a room growing into its hall page |
+| ease | cubic-bezier(.2, 0, 0, 1) | all of them |
 
-Reduced motion: `@media (prefers-reduced-motion: reduce)` disables all transitions.
+| moment | trigger | pattern | feedback | reduced motion |
+|---|---|---|---|---|
+| clap (signature) | Clap once | every room drains in its own real time, up to 3.1 s | level falls, playhead runs, sound fades, Stop on the button | three steps a second, sound unchanged |
+| scrub | drag slider or chart, arrow keys | follows 1:1 | all rooms and dots | same |
+| open a hall | press a room | shared element | the room grows into the page | crossfade |
+| open a list | press | short scale and fade | list | instant |
+
+Nothing moves until someone presses.
+
+Details: inline
 
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| Tomas Lindholm Portfolio & RT60 Archive | — | index.html | built |
+| Home: rooms, index, own hall, practice | — | index.html `#/`, `#/halls`, `#/your-hall`, `#/practice` | built |
+| Hall page | — | index.html `#/hall/<id>` | built |
+| Hall not found | — | index.html `#/hall/<unknown>` | built |
 
 ## Anti-slop ledger
-**Signature:** Live Commissioned Halls Index wired directly to an interactive 8-band (`63 Hz`–`8 kHz`) RT60 reverberation decay curve comparing Unoccupied vs Occupied room targets and surface material absorption coefficients.
+**Signature:** nine halls cut out of one green mass at one scale, each filled to the sound level left 0.7 s after the same clap. In motion: one clap drains them all in real time, and is heard.
 
 **Rejected defaults:**
-- Cursor-following hover image gallery and generic portfolio grid → Data-backed hall index + live acoustic telemetry panel
-- Pure `#000000` on `#FFFFFF` minimalist cliché → Studio paper `#F3F2EE` + `#171717` ink + oxidized copper `#8A4B1C`
-- One-sided accent lines on pull-quotes or active rows → Tonal `#EAE8E1` selection fills and full 4-sided hairlines
+- dark page with a glowing waveform (and its next default: near-black with one amber accent) → green mass, pale rooms, pink sound
+- photo cards of concert halls (and its next default: a bento grid of stat tiles) → drawn sections at one scale
+- "Rooms that listen" as a headline (and its next default: "Shaping silence") → "I design how long a hall holds a note."
+- Space Grotesk with a monospace for data (and its next default: Instrument Serif headline) → Familjen Grotesk with Literata
+- cream paper and terracotta (and its next default: plain grey) → neutrals tinted to the green
+- radar chart of room metrics (and its next default: percentage rings) → measured value on the range the client asked for
 
 **Conventions:**
-- Tasks: Browse commissioned acoustic spaces by typology; inspect RT60 octave-band decay curves and STI/EDT metrics; review surface material absorption and submit a project inquiry.
-- Posture: occasional · architects, cultural institutions, and studio directors
-- Skeleton: Quiet masthead, asymmetric intro, split index + live analysis panel, acoustic notes, inquiry form.
-- Skin: `Cormorant Garamond` display, `Commissioner` UI, `IBM Plex Mono` Hz/RT60 figures, copper & slate SVG plotting.
+- Job: none, this is a page to be chosen by; it leads with the rooms · world: section drawings, felts, canopies, banners, handclaps
+- Tasks: see and hear how the halls differ; open one hall and check it against its brief; estimate an own hall and send a brief
+- Posture: occasional · novice to expert
+- Use: once or twice before a first call, often on a laptop in a meeting — suggested
+- Skeleton: top bar, index to detail with a back link, one form with labels on top, browser Back returns to the same place
+- Skin: the cut building, the two felts, the programme-note serif
+- Words: hall, not project or venue; clap, not impulse; seconds, not RT60, except where a metric needs its code; "asked for", not target; pitch, not octave band
+
+**Open problems:**
+- All people, halls, firms and values are sample data · index.html · 2026-12-31
 
 **Deliberate exceptions:**
-- None required.
+- `multiple-primary`: Clap once, Send brief, See all nine halls — one filled button per screen height, each in its own region or view · brief · 2026-12-31
+- `fake-select`: own list instead of the native select — open lists must match the app in every browser; cost: the keyboard model is ours to keep · user · 2026-12-31
+- `motion-duration`: up to 3.1 s for the clap — it is the measurement played back at true speed, started and stopped by the visitor · brief · 2026-12-31
 
 ## Do's and Don'ts
-- Do: Distinguish Unoccupied vs Occupied RT60 curves with both color (`#8A4B1C` vs `#2F4858`), dash style (solid vs dashed), and marker shapes (circle vs square).
-- Do: Bind every `<input>` and `<textarea>` to a visible `<label for="...">`.
-- Don't: Invent fake client testimonials, percentage skill bars, or decorative background grid lines.
-- Don't: Use `backdrop-filter: blur`, `opacity: 0` at rest, or one-sided CSS borders outside table `tr`/`td`/`th` separators.
+- Do: keep every room on a screen at one scale, and show the scale on a hall page.
+- Do: put a second hall beside any number of seconds.
+- Do: use pink only for sound that is still in the room.
+- Don't: pictures of halls that do not show their section.
+- Don't: green boxes on green; a panel on the mass is always a pale room.
+- Don't: gauges, percentage rings, waveforms as decoration, glow, one-sided borders, shadows.
+- Don't: move anything before the visitor asks for it.
+- Don't: a number without its unit, or a missing value shown as 0.

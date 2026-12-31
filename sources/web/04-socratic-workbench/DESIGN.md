@@ -1,173 +1,264 @@
 ---
 version: alpha
 name: Socratic Workbench
-description: Citation-linked AI contract review workspace pairing a live redline clause viewer with a structured legal risk assistant.
+description: A contract review workbench that shows which side of our own limit each changed clause lands on, and the words that prove it.
 settings:
-  status: confirmed 2026-12-16
+  status: confirmed 2026-12-31
   library: docs/designs/
   targets: [web]
-  market: global
+  market: global · suggested
   density: regular
-  icon-set: Phosphor-style inline SVG, 1.5px stroke, MIT/custom — scales, document, and clause glyphs without sparkle tropes
+  icon-set: Tabler Icons 3.36, outline, MIT — thin round strokes match Atkinson Hyperlegible Next at 14 to 16 px
   icons: balanced
-  range: distinct
+  range: safe
   borders: structural
   text-direction: ltr
-  breakpoints: [640, 1024, 1280]
-  container: 1440px
+  breakpoints: [640, 900, 1240, 1440, 1680]
+  viewports: [320, 360, 390, 768, 1024, 1280, 1440, 1920]
+  container: fluid
 colors:
-  primary: "#1F4E79"
-  secondary: "#2C3E50"
-  neutral: "#555963"
-  surface: "#F6F6F3"
-  surface-elevated: "#FFFFFF"
-  surface-tonal: "#EDECE6"
-  on-surface: "#181A1F"
-  accent: "#1F4E79"
-  error: "#9B2C2C"
-  warning: "#9A5B13"
-  success: "#1B6535"
-  hairline: "#D9D8D0"
+  desk: "#BDD5EF"
+  surface: "#F4F7FB"
+  surface-raised: "#FFFFFF"
+  on-surface: "#16213A"
+  muted: "#445270"
+  border: "#CBD6E4"
+  control-edge: "#5D6F8C"
+  primary: "#1B4DAA"
+  primary-press: "#133B86"
+  on-primary: "#FFFFFF"
+  primary-pale: "#DDE9F8"
+  error: "#A8240D"
+  past-zone: "#F3B9A9"
+  kind-1: "#0A6456"
+  kind-1-pale: "#CFEDE5"
+  kind-2: "#8A2674"
+  kind-2-pale: "#F4DCEE"
+  focus: "#1B4DAA"
+  desk-dark: "#17304F"
+  surface-dark: "#0E1623"
+  surface-raised-dark: "#1D2A3F"
+  on-surface-dark: "#E7EDF7"
+  muted-dark: "#AAB8CD"
+  border-dark: "#33445E"
+  control-edge-dark: "#7E92B0"
+  primary-dark: "#93BBF7"
+  primary-press-dark: "#B4D0FA"
+  on-primary-dark: "#0D1B33"
+  primary-pale-dark: "#27426B"
+  error-dark: "#FFA48F"
+  past-zone-dark: "#7A3226"
+  kind-1-dark: "#74D6C2"
+  kind-1-pale-dark: "#12443C"
+  kind-2-dark: "#EFA9E0"
+  kind-2-pale-dark: "#512349"
+  focus-dark: "#93BBF7"
 typography:
-  display:
-    fontFamily: Source Serif 4
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 1.25
+  change:
+    fontFamily: Atkinson Hyperlegible Next
+    fontSize: 44px
+    fontWeight: 700
+    lineHeight: 1.08
     letterSpacing: -0.015em
-  clause:
-    fontFamily: Source Serif 4
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.65
+  title:
+    fontFamily: Atkinson Hyperlegible Next
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1.3
   body:
-    fontFamily: IBM Plex Sans
-    fontSize: 14px
+    fontFamily: Atkinson Hyperlegible Next
+    fontSize: 15px
     fontWeight: 400
-    lineHeight: 1.5
-  mono:
-    fontFamily: IBM Plex Mono
-    fontSize: 12px
-    fontWeight: 500
+    lineHeight: 1.45
+  label:
+    fontFamily: Atkinson Hyperlegible Next
+    fontSize: 14px
+    fontWeight: 600
     lineHeight: 1.4
+  small:
+    fontFamily: Atkinson Hyperlegible Next
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.4
+  contract:
+    fontFamily: STIX Two Text
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
-  sm: 4px
-  md: 6px
-  lg: 8px
+  paper: 4px
+  control: 8px
+  panel: 12px
+  full: 999px
 spacing:
-  xxs: 4px
-  xs: 6px
-  sm: 8px
-  sm-md: 12px
-  md: 16px
-  md-lg: 20px
-  lg: 24px
-  xl: 32px
+  c1: 2px
+  c2: 6px
+  c3: 10px
+  s1: 4px
+  s2: 8px
+  s3: 12px
+  s4: 16px
+  s5: 24px
+  s6: 32px
 icons:
-  scales: "scales-1.5px"
-  document: "file-text-1.5px"
-  diff: "git-diff-1.5px"
-  alert: "warning-triangle-1.5px"
-  check: "check-circle-1.5px"
-  send: "paper-plane-1.5px"
-  stop: "stop-square-1.5px"
+  find: "search"
+  open: "chevron-down"
+  previous: "chevron-up"
+  next: "chevron-down"
+  change: "arrow-right"
+  past-limit: "alert-triangle"
+  inside-limit: "check"
+  replied: "circle-check"
+  waiting: "clock"
+  ask: "arrow-up"
+  stop: "player-stop"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface-elevated}"
-    rounded: "{rounded.md}"
-    padding: 8px 16px
-  clause-card:
-    backgroundColor: "{colors.surface-elevated}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+    padding: 10px 16px
+    height: 44px
+  button:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: 20px 24px
-  citation-pill:
-    backgroundColor: "{colors.surface-tonal}"
-    textColor: "{colors.primary}"
-    rounded: "{rounded.sm}"
-    padding: 4px 8px
+    rounded: "{rounded.control}"
+    padding: 8px 12px
+    height: 40px
+  field:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.control}"
+    padding: 8px 12px
+    height: 40px
+  marker:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+    height: 36px
 ---
 
 ## Overview
-Direction: Legal Scholar & Counsel Workbench
+Direction: Which side of our line
 
-Socratic Workbench is an editorial-precision contract review workspace for corporate counsel and legal operations teams. It pairs a high-legibility `Source Serif 4` clause viewer on the left with a structured, citation-linked review assistant on the right so every risk claim jumps directly to the governing contract text.
+For commercial lawyers who check the other side's edits against their own rules, for an hour at a time and with calls in between. The screen says one thing first: from what to what, and whether that is past our limit. The contract lies as a white sheet on a blue desk. The list of changes and the questions stand on quiet panels beside it.
 
 ## Colors
-Source: Brief palette specification confirmed 2026-12-16.
+Source: `index.html`, picked by the user on 2026-12-31 (bundle 1). Built from the subject: blue is the backing sheet that lawyers fold behind a contract, plum the indelible pencil of old corrections. No outside palette was used.
+Jobs: action `primary` · states `error` with `past-zone` = past our limit, every other state is ink with an icon and words · kinds `kind-1` = our wording (square mark, struck or double underline), `kind-2` = their wording (round mark, struck or single underline) · place `desk` = the open clause: its desk, its row in the list, the words an answer points to.
 
-Cool linen `#F6F6F3` forms the primary canvas, white `#FFFFFF` carries editable/readable clause cards and assistant surfaces, and warm stone `#EDECE6` grounds secondary panels and citation chips. Oxford blue `#1F4E79` marks interactive focus and citations; muted burgundy `#9B2C2C`, amber `#9A5B13`, and forest green `#1B6535` encode clause risk paired with explicit icons and text labels.
+One color, one job. Green never means good, and blue never means our side. The desk covers about half of the screen; panels stay near white.
+Dark: its own set, not an inversion. The desk stays the bluest surface, the sheet is lighter than the panels, the action turns pale with dark text. Theme follows the system, with System, Light and Dark in the account menu.
 
 Details: inline
 
 ## Typography
-Clause bodies render in `Source Serif 4` at `16px` (`line-height: 1.65`) for sustained legal reading. Interface controls, risk summaries, and chat responses use `IBM Plex Sans` (`14px` base, `line-height: 1.5`). Section identifiers (`§ 7.4`), citation pills, and delta counts use `IBM Plex Mono` (`12px`–`13px`) with tabular numerals.
+Two faces, one job each. **Atkinson Hyperlegible Next** (SIL Open Font License) speaks for the tool: its 1, l, I and 0, O can't be confused, which matters for references such as 11.1(l). **STIX Two Text** (SIL Open Font License) speaks for the contract and the playbook, wherever their words appear, so a quote never looks like the tool's own sentence. Fallbacks: system sans, Times New Roman. Numbers are tabular. The change is 44 px, 34 px on a phone, and the only text over 20 px, apart from the sent message (28 px). Contract text is 17 px, 18 px from 1680 px, at most 66 characters a line.
 
 Details: inline
 
 ## Layout
-A single-screen sovereign workspace (`1440px` max container) anchored by a compact top document bar and a `56% / 44%` two-column split pane below `1024px` collapsing to a pane-switched mobile layout (`Clauses` | `Review Thread`) so no horizontal overflow occurs at `390px`.
+Three regions: changes, open clause, questions. They scroll apart; the page itself doesn't. The clause region holds, top to bottom: the change, the position scale, your reply, the contract.
+
+| region | phone, below 900 | tablet, 900 to 1239 | from 1240 | from 1680 |
+|---|---|---|---|---|
+| changes | own view, "Changes" in the bottom bar | drawer from "8 changes" | 276 to 280 px | 336 px |
+| open clause | own view, opens first | wide column | wide column | wide column |
+| questions | own view, "Ask" | 340 px | 336 to 384 px | 480 px |
+| compare with | in "Changes" | top bar | top bar | top bar |
+| margin notes in the contract | under the clause, below 640 | beside | beside | beside |
+| reply v5 table | one block per clause | table | table | table |
+
+Spacing runs 4, 8, 12, 16, 24, 32. The steps 2, 6 and 10 are for the inside of controls and scales only. A panel ends where its content ends. The contract shows one part at a time, with a menu for the others and for the whole contract.
 
 Details: inline
 
 ## Elevation & Depth
-Surfaces separate strictly via tonal shifts (`#F6F6F3` → `#EDECE6` → `#FFFFFF`) and full four-sided `1px solid #D9D8D0` hairlines. Active clauses elevate via a `2px solid #1F4E79` full perimeter border and subtle `#F0F5FA` highlight fill rather than drop shadows.
+Tone, not shadow: desk, panel, sheet. Things that float (menus, sources, dialogs) have a full 1 px `control-edge` border and no shadow. The one-line message at the bottom is ink on sheet, inverted.
 
 Details: inline
 
 ## Shapes
-Sharp architectural radii: `4px` on citation pills and inline diff chips, `6px` on buttons and form inputs, and `8px` on clause cards and summary containers.
+Paper 4 px, controls 8 px, dialogs 12 px, bars and round marks full. Our mark is a square bar, theirs a circle, your reply a rounded block: they read without color.
 
 Details: inline
 
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| workspace-bar | — | index.html | built |
-| clause-card | — | index.html | built |
-| risk-summary-card | — | index.html | built |
-| citation-pill | — | index.html | built |
-| assistant-composer | — | index.html | built |
+| position scale | — | `index.html` `.scale`, `.mini` | built |
+| change row | — | `index.html` `.row` | built |
+| contract sheet with redline | — | `index.html` `.paper`, `.cl` | built |
+| question, answer, source link | — | `index.html` `.log`, `.cite`, `.source` | built |
+| button, segmented choice, quick choice | — | `index.html` `.btn`, `.seg`, `.quick` | built |
+| select | — | `index.html` `.sel` | built |
+| text field, text area, checkbox | — | `index.html` `.field`, `.check` | built |
+| dialog, account menu, message with undo | — | `index.html` `dialog`, `.menu`, `.toast` | built |
+| reply table | — | `index.html` `.tbl` | built |
 
-Sheet: inline · synced 2026-12-16
-
-Every interactive control uses native `<button type="button">` or `<a href>`, maintains at least `32px` hit height (`44px` on coarse pointers), and pairs color with an icon and text label.
+- **Position scale.** Steps run from best to worst for us, left to right, on every clause. Our limit is always the middle step, also when the steps are not even. It is a real range input; the marker shows its value. In lists and tables the small form keeps the limit in line across all rows.
+- **Redline.** Struck and colored: words taken out. Single underline on pale plum: theirs. Double underline on pale green: your reply. Moving the marker rewrites the clause at once.
+- **Primary button.** Its words are the reply: "Keep 24 months", "Counter at 18 months", "Accept 12 months", "Ask sign-off for 15 months". One filled button on the screen, dialogs aside.
+- **Fields.** All share 40 px (44 on touch), 1 px `control-edge`, 8 px corners, a 3 px blue focus ring. Open menus use the same border, corners and pale blue row, with a check on the chosen one.
+- **Source link.** Names the place ("11.2", "Playbook 6.1"), not a number. On a wide screen a contract source marks the words in the sheet; rules, deals, and every source on a phone open a small card beside the answer.
 
 ## Motion
-| token | value | usage |
-|---|---|---|
-| duration-fast | 120ms | button hover, pill selection |
-| duration-base | 200ms | clause active ring, view mode transition |
-| easing | cubic-bezier(0.2, 0.8, 0.2, 1) | scroll-to-clause highlight pulse |
+Operating, used all day: level 1.
 
-Reduced motion: `@media (prefers-reduced-motion: reduce)` disables smooth scroll and highlight transitions.
+| what | duration | easing |
+|---|---|---|
+| hover, press | 100 ms | cubic-bezier(.2,0,0,1) |
+| marker moves to a step, menu opens | 150 ms | same |
+| message appears | 200 ms | same |
+
+Answers appear a paragraph at a time and never move what is being read. Reduced motion: no travel, no fades, instant changes.
+
+Details: inline
 
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| Contract Review Workbench | — | index.html | built |
+| Open clause | — | `index.html#11.2` | built |
+| Reply v5, and sent | — | `index.html#reply` | built |
 
 ## Anti-slop ledger
-**Signature:** Citation pills (`[§ 8.2]`) embedded directly in counsel analysis responses that synchronously scroll, activate, and compare baseline vs counterparty redline diffs in the adjacent clause pane.
+**Signature:** the position scale. Our limit stands in the middle, their edit is drawn as a move across it, and dragging your reply rewrites the clause.
 
 **Rejected defaults:**
-- Sparkle AI icons and purple-indigo chat gradients → Phosphor-style scales/document SVGs with Oxford blue `#1F4E79`
-- One-sided accent stripes on clause cards and chat callouts → Full 4-sided perimeter borders and tonal surface steps
-- Floating chat widget over a document → Sovereign 56/44 split-pane workbench with persistent document bar
+- navy with gold (and its next: oxblood on cream) → blue desk, plum and green for the two sides
+- risk score in a ring, 0 to 100 (and its next: a red, amber, green heat map) → the distance from our own limit, in the clause's own unit
+- sparkle assistant with gradient borders (and its next: numbered footnote circles) → plain questions, links that name the clause
+- three gray panes (and its next: near-black with one loud accent) → the open clause owns the color
+- row of number tiles on top → one line, "5 of 8 past our limit"
 
 **Conventions:**
-- Tasks: Review counterparty redlines against playbook; jump from risk finding to governing clause; draft fallback language for escalated clauses.
-- Posture: sovereign · expert corporate counsel
-- Skeleton: Top workspace bar, split document/assistant panes, mobile pane switcher, visible label composer with Stop control.
-- Skin: `Source Serif 4` legal typography, semantic `<del>`/`<ins>` redline comparison, Oxford blue citation pills.
+- Job: judge each clause the other side changed, for a commercial lawyer · Check and decide · leads with: the change against our limit · world: redlines, backing sheets, playbooks, clause references
+- Tasks: get a safe v5 out; 1 judge a changed clause, 2 ask what it means and check the source, 3 set the reply and send it
+- Posture: sovereign · expert
+- Use: daily in deal weeks · 30 to 60 minutes · calls interrupt · replies, place and theme are kept in the browser
+- Skeleton: list, open item, side panel · Back returns to the last clause · decisions have undo, sending is confirmed · primary button last in dialogs
+- Skin: the scale, the desk color, contract type against tool type
+- Words: "reply", for what we decide on a clause, not "answer" · "answer", only for what the assistant writes · "past our limit", not "high risk" · "ours" and "theirs", not "party A" · "sign-off", not "approval" · "playbook", for our own rules
+
+**Open problems:**
+- The questions are a fixed set with word matching, not a model · `index.html` · 2026-12-31
+- On a phone the redline of the open clause starts just below the first view · `index.html` · 2026-12-31
 
 **Deliberate exceptions:**
-- None required.
+- `fake-select`: own listbox in place of the native select — the user asked that every menu match the app, open and closed · user · 2026-12-31
+- `off-scale-spacing`: 40px — room for the search icon and the clear button inside the field, not a gap · brief · 2026-12-31
+- `off-scale-spacing`: 64px — height of the phone's bottom bar, kept free under the page · brief · 2026-12-31
 
 ## Do's and Don'ts
-- Do: Keep every clause status backed by an icon + text badge (`High Risk`, `Needs Review`, `Cleared`).
-- Do: Use full 4-sided borders or tonal shifts to separate clauses and assistant cards.
-- Do: Provide a visible Stop control whenever the assistant is streaming a response.
-- Don't: Use sparkle icons, purple gradients, `backdrop-filter: blur`, or one-sided CSS borders (`border-left`, `border-bottom`, etc.).
-- Don't: Use pure `#000000` on `#FFFFFF` or rely on color alone for redline additions/deletions.
+- Do: put the change first, from what to what, in the clause's own unit.
+- Do: say the consequence in money, time or days, next to the number.
+- Do: keep our limit in the middle of every scale.
+- Do: give every state an icon and words beside its color.
+- Do: say when the contract doesn't hold the answer.
+- Don't: use one-sided colored stripes, on cards, quotes, rows or tabs.
+- Don't: show a risk score, a ring or a heat map.
+- Don't: use sparkles, gradient borders or a chat avatar for the assistant.
+- Don't: fill a second button with the action color.
+- Don't: set the contract's words in the tool's typeface, or the tool's in the contract's.
+- Don't: use the browser's own select menu, or a field without a visible label or heading.
+- Don't: use green for "good" or plum for anything but the other side.

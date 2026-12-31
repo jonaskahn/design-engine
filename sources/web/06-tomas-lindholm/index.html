@@ -1,1481 +1,856 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tomas Lindholm — Architectural Acoustics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #F3F2EE;
-      --tonal: #EAE8E1;
-      --surface: #FAF9F6;
-      --ink: #171717;
-      --muted: #57554E;
-      --copper: #8A4B1C;
-      --copper-hover: #6E3A13;
-      --slate: #2F4858;
-      --hairline: #D6D3C9;
-      --font-display: "Cormorant Garamond", Georgia, serif;
-      --font-body: "Commissioner", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-      --r-sm: 2px;
-      --r-md: 4px;
-      --r-lg: 6px;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    :where(*, *::before, *::after) {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    :where(button, input, textarea, select) {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--copper);
-      outline-offset: 2px;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Quiet Typographic Masthead */
-    .masthead {
-      padding: 20px 0;
-    }
-
-    .masthead-box {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .masthead-brand {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      min-height: 32px;
-    }
-
-    .masthead-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-item {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: var(--r-md);
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-      transition: background-color 120ms var(--ease), color 120ms var(--ease);
-    }
-
-    .nav-item:hover {
-      background-color: var(--tonal);
-      color: var(--ink);
-    }
-
-    .mobile-toggle {
-      display: none;
-      min-height: 44px;
-      padding: 8px 12px;
-      background-color: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    /* Asymmetric Lead Introduction */
-    .intro-section {
-      padding: 16px 0 32px;
-    }
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: end;
-    }
-
-    .intro-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--copper);
-      margin: 0 0 8px;
-    }
-
-    .intro-title {
-      font-family: var(--font-display);
-      font-size: clamp(34px, 4.5vw, 52px);
-      font-weight: 500;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin: 0;
-      color: var(--ink);
-      text-wrap: balance;
-    }
-
-    .intro-aside {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .intro-copy {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-      max-width: 56ch;
-    }
-
-    .practice-facts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .fact-cell {
-      background-color: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .fact-num {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .fact-lbl {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Commissioned Halls + Acoustic Analysis Workspace */
-    .commissions-section {
-      padding: 24px 0 48px;
-    }
-
-    .section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 500;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .typology-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-pill {
-      min-height: 36px;
-      padding: 6px 12px;
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
-    }
-
-    .filter-pill:hover {
-      background-color: var(--tonal);
-      color: var(--ink);
-    }
-
-    .filter-pill[aria-pressed="true"] {
-      background-color: var(--copper);
-      border-color: var(--copper);
-      color: var(--surface);
-    }
-
-    .workbench-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* Commissioned Halls Index Table */
-    .index-card {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .index-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .index-subtitle {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .hall-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .hall-table thead tr {
-      background-color: var(--tonal);
-    }
-
-    .hall-table th {
-      padding: 12px;
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .hall-table tbody tr {
-      border-bottom: 1px solid var(--hairline);
-      transition: background-color 120ms var(--ease);
-    }
-
-    .hall-table tbody tr[data-selected="true"] {
-      background-color: var(--tonal);
-    }
-
-    .hall-table tbody tr[hidden] {
-      display: none;
-    }
-
-    .hall-table td {
-      padding: 12px;
-      vertical-align: middle;
-      font-size: 14px;
-    }
-
-    .hall-select-btn {
-      background-color: transparent;
-      border: 1px solid transparent;
-      border-radius: var(--r-sm);
-      padding: 8px 12px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 100%;
-      min-height: 44px;
-      justify-content: center;
-      transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
-    }
-
-    .hall-select-btn:hover {
-      background-color: var(--paper);
-      border-color: var(--hairline);
-    }
-
-    tr[data-selected="true"] .hall-select-btn {
-      border-color: var(--copper);
-      background-color: var(--surface);
-    }
-
-    .hall-name {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.2;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hall-loc {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .hall-table td.mono-cell {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    /* Interactive Acoustic Analysis Panel */
-    .analysis-panel {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-    }
-
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .panel-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--copper);
-      margin: 0 0 4px;
-    }
-
-    .panel-hall-title {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 600;
-      margin: 0;
-      line-height: 1.15;
-    }
-
-    .panel-hall-desc {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 58ch;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background-color: var(--tonal);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .mode-btn {
-      min-height: 32px;
-      padding: 6px 12px;
-      border: 1px solid transparent;
-      border-radius: var(--r-sm);
-      background-color: transparent;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .mode-btn[aria-pressed="true"] {
-      background-color: var(--surface);
-      border-color: var(--hairline);
-      color: var(--ink);
-    }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .metric-tile {
-      background-color: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .metric-k {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .metric-v {
-      font-family: var(--font-mono);
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    /* RT60 Chart Box */
-    .chart-box {
-      background-color: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .chart-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .chart-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .legend-entry {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .rt60-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .band-inspector {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .band-btn {
-      min-height: 44px;
-      padding: 8px 12px;
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
-    }
-
-    .band-btn:hover {
-      background-color: var(--tonal);
-    }
-
-    .band-btn[aria-pressed="true"] {
-      background-color: var(--copper);
-      border-color: var(--copper);
-      color: var(--surface);
-    }
-
-    .band-val {
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .band-readout {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink);
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      padding: 12px;
-    }
-
-    /* Surface Absorption Table */
-    .absorption-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-      overflow-x: auto;
-    }
-
-    .absorption-heading {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .abs-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .abs-table th,
-    .abs-table td {
-      padding: 8px 12px;
-      text-align: left;
-      font-size: 14px;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .abs-table thead th {
-      border-top: none;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--muted);
-      background-color: var(--tonal);
-    }
-
-    .abs-bar-track {
-      width: 100%;
-      height: 8px;
-      background-color: var(--tonal);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-sm);
-      overflow: hidden;
-    }
-
-    .abs-bar-fill {
-      height: 100%;
-      background-color: var(--copper);
-      transition: width 200ms var(--ease);
-    }
-
-    /* Acoustic Notes Section */
-    .notes-section {
-      padding: 32px 0 48px;
-    }
-
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .note-card {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .note-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--copper);
-    }
-
-    .note-title {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .note-excerpt {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    /* Contact Section */
-    .contact-section {
-      padding: 24px 0 64px;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-      gap: 24px;
-    }
-
-    .contact-card {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .field-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .field-input,
-    .field-textarea {
-      width: 100%;
-      padding: 12px;
-      background-color: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      color: var(--ink);
-      font-size: 15px;
-    }
-
-    .field-input {
-      min-height: 44px;
-    }
-
-    .btn-copper {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 12px 20px;
-      background-color: var(--copper);
-      border: 1px solid var(--copper);
-      border-radius: var(--r-md);
-      color: var(--surface);
-      font-weight: 500;
-      font-size: 15px;
-      transition: background-color 120ms var(--ease);
-    }
-
-    .btn-copper:hover {
-      background-color: var(--copper-hover);
-    }
-
-    .inquiry-feedback {
-      font-size: 14px;
-      color: var(--ink);
-      background-color: var(--tonal);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 12px 16px;
-    }
-
-    .site-footer {
-      padding: 24px 0 32px;
-    }
-
-    .footer-card {
-      background-color: var(--tonal);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-lg);
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Responsive Breakpoints: [640, 1024, 1280] */
-    @media (max-width: 1024px) {
-      .intro-grid,
-      .workbench-grid,
-      .notes-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .metrics-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .band-inspector {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 0 16px;
-      }
-
-      .masthead-box {
-        padding: 12px 16px;
-      }
-
-      .mobile-toggle {
-        display: inline-flex;
-      }
-
-      .masthead-nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .masthead-nav.is-open {
-        display: flex;
-      }
-
-      .practice-facts,
-      .metrics-row {
-        grid-template-columns: 1fr;
-      }
-
-      .index-card,
-      .analysis-panel,
-      .note-card,
-      .contact-card,
-      .intro-aside {
-        padding: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tomas Lindholm Acoustics</title>
+<meta name="description" content="Nine commissioned concert halls, opera houses and studios by acoustic designer Tomas Lindholm, with measured reverberation and decay curves you can play.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<style>
+/* Tokens: DESIGN.md */
+:root{
+  color-scheme:light;
+  --page:#F0F4F1;--raised:#FFFFFF;--ink:#10261F;--muted:#4A6058;--border:#B9C6BF;--control:#6F867D;
+  --mass:#0F4A3C;--mass-deep:#0B3A2F;--on-mass:#F3F8F5;--on-mass-muted:#B9D3C8;
+  --sound:#FF9DB8;--on-sound:#1A0A10;--level:#A3154A;
+  --primary:#EF5B8C;--primary-hover:#F7779F;--on-primary:#1A0A10;--link:#A3154A;
+  --quiet:#6B8A7F;--error:#A83200;--success:#0F6A46;--tint:#DFE8E3;--mini:var(--mass);--focus:#10261F;
+  --display:"Familjen Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --text:"Literata",ui-serif,Georgia,serif;
+  --r-s:4px;--r-m:8px;
+  --dur-xs:100ms;--dur-sm:150ms;--dur-lg:300ms;--ease:cubic-bezier(.2,0,0,1);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0B1814;--raised:#14261F;--ink:#E9F2ED;--muted:#9DB5AB;--border:#2F463D;--control:#6C877C;
+  --mass:#1C5546;--mass-deep:#163F34;--on-mass:#F3F8F5;--on-mass-muted:#BCD5CA;
+  --sound:#E9799B;--on-sound:#1A0A10;--level:#FFC2D3;
+  --primary:#F2709A;--primary-hover:#FA8DB0;--on-primary:#1A0A10;--link:#FF9DB8;
+  --quiet:#6F9384;--error:#FF9A8F;--success:#7FD6AE;--tint:#1A3028;--mini:var(--control);--focus:#E9F2ED;
+}
+:where(*,*::before,*::after){box-sizing:border-box}
+:where(body,h1,h2,h3,p,ul,ol,dl,dd,figure,table){margin:0}
+:where(ul,ol){padding:0;list-style:none}
+:where(button,input,textarea){font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{background:var(--page);color:var(--ink);font:400 16px/1.5 var(--display);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important} /* the attribute must beat any display a component sets */
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+.prose{font-family:var(--text);font-size:17px;line-height:1.6;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-s)}
+.on-mass :focus-visible,.on-mass:focus-visible{outline-color:var(--on-mass)}
+.on-mass{background:var(--mass);color:var(--on-mass)}
+.on-mass a{color:inherit}
+.wrap{max-width:1500px;margin-inline:auto;padding-inline:32px}
+.wide{padding-inline:32px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--raised);color:var(--ink);padding:12px 16px;border-radius:var(--r-m)}
+.skip:focus{top:8px}
+.ic{width:20px;height:20px;fill:currentColor;flex:none}
+.on-mass .ic,.opt.active .ic{fill:var(--on-mass)}
+.sel-btn .ic,.list .opt .ic{fill:var(--ink)}
+.err .ic{fill:var(--error)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Top bar */
+.bar{display:flex;align-items:center;gap:32px;min-height:56px}
+.brand{font-weight:600;font-size:17px;text-decoration:none;letter-spacing:-.01em;margin-inline-end:auto;padding-block:12px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{padding-block:12px;text-decoration-color:transparent}
+.nav a:hover,.nav a[aria-current]{text-decoration-color:currentColor}
+.nav a[aria-current]{font-weight:600}
+.btn.menu-btn{display:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:1px solid transparent;border-radius:var(--r-m);font-weight:600;font-size:16px;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color var(--dur-xs) var(--ease)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--sound)}
+.btn-quiet{background:transparent;color:inherit;border-color:currentColor}
+.btn-quiet:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.btn[aria-disabled="true"]{cursor:progress;opacity:.75}
+.btn-clap{min-width:148px}
+
+/* Fields */
+.field{display:grid;gap:6px;min-width:0;align-content:start}
+.lab{font-size:14px;font-weight:500;line-height:1.35}
+.hint{font-size:14px;color:var(--muted);line-height:1.4}
+.on-mass .hint{color:var(--on-mass-muted)}
+.input,.sel-btn{width:100%;min-height:44px;padding:10px 16px;border:1px solid var(--control);border-radius:var(--r-m);background:var(--raised);color:var(--ink);font-size:16px;line-height:1.5;text-align:start}
+.input:hover,.sel-btn:hover{border-color:var(--ink)}
+.input[aria-invalid="true"]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.err{display:flex;gap:6px;align-items:flex-start;color:var(--error);font-size:14px;line-height:1.4;font-weight:500}
+.err .ic{width:18px;height:18px;margin-top:1px}
+.sel{position:relative}
+.sel-btn{display:flex;align-items:center;gap:12px;cursor:pointer}
+.sel-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel-btn .ic{width:16px;height:16px;transition:transform var(--dur-sm) var(--ease)}
+.sel-btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.sel-btn[aria-expanded="true"]{border-color:var(--ink)}
+.list{position:absolute;z-index:15;inset-inline-start:0;top:calc(100% + 6px);min-width:100%;width:max-content;max-width:min(340px,calc(100vw - 32px));max-height:min(392px,70vh);overflow:auto;padding:6px;background:var(--raised);color:var(--ink);border:1px solid var(--control);border-radius:var(--r-m);overscroll-behavior:contain}
+.list.up{top:auto;bottom:calc(100% + 6px)}
+.list.to-end{inset-inline-start:auto;inset-inline-end:0}
+.opt{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;min-height:40px;padding:8px 12px 8px 8px;border-radius:var(--r-s);cursor:pointer;line-height:1.35}
+.opt .ic{width:16px;height:16px;visibility:hidden}
+.opt[aria-selected="true"]{font-weight:600}
+.opt[aria-selected="true"] .ic{visibility:visible}
+.list .opt.active .ic{fill:var(--on-mass)}
+.opt.active{background:var(--mass);color:var(--on-mass)}
+.opt small{font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.field.sel-bar{display:flex;align-items:center;gap:10px}
+.sel-bar .lab{font-size:15px}
+.sel-bar .sel-btn{background:transparent;color:var(--on-mass);border-color:var(--on-mass-muted);min-height:40px;padding:8px 12px;font-size:15px}
+.sel-bar .sel-btn .ic{fill:var(--on-mass)}
+.sel-bar .sel-btn:hover,.sel-bar .sel-btn[aria-expanded="true"]{border-color:var(--on-mass)}
+
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-size:15px;font-weight:500}
+.switch i{width:44px;height:26px;border-radius:13px;border:2px solid currentColor;position:relative;flex:none}
+.switch i::after{content:"";position:absolute;inset:3px auto 3px 3px;width:16px;border-radius:50%;background:currentColor;transition:transform var(--dur-sm) var(--ease)}
+.switch[aria-checked="true"] i{background:var(--on-mass);border-color:var(--on-mass)}
+.switch[aria-checked="true"] i::after{background:var(--mass);transform:translateX(18px)}
+
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding-block:10px;cursor:pointer;line-height:1.5}
+.check input{appearance:none;width:22px;height:22px;margin:1px 0 0;flex:none;border:1px solid var(--control);border-radius:var(--r-s);background:var(--raised);cursor:pointer;display:grid;place-content:center}
+.check input:hover{border-color:var(--ink)}
+.check input:checked{background:var(--mass);border-color:var(--mass)}
+.check input:checked::after{content:"";width:12px;height:7px;border:solid var(--on-mass);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--tf) var(--p),var(--tr) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--tf) var(--p),var(--tr) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--primary);border:2px solid var(--on-primary)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--primary);border:2px solid var(--on-primary)}
+input[type=range]{--tf:var(--mass);--tr:var(--border)}
+
+/* A room cut out of the mass */
+.sec{display:block;width:100%;height:auto;overflow:visible}
+.sec .void{fill:var(--page)}
+.sec .fill{fill:var(--sound)}
+.sec .elev{fill:var(--ink);opacity:.13}
+.sec .cut{fill:var(--mass)}
+.sec .cutline{stroke:var(--mass);fill:none}
+.sec .fig{fill:var(--ink)}
+.sec .f1{fill:var(--on-sound)}
+.sec .lvl{stroke:var(--level);stroke-width:2.5}
+.sec text{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-anchor:middle;font-variant-numeric:tabular-nums}
+.sec .t0{fill:var(--ink)}
+.sec .t1{fill:var(--on-sound)}
+.sec .edge{fill:none;stroke:var(--primary);stroke-width:0;vector-effect:non-scaling-stroke}
+
+.first{display:flex;flex-direction:column}
+.build{padding:4px 32px 24px}
+.b-row{display:flex;justify-content:space-between;align-items:flex-end}
+.b-col{display:flex;flex-direction:column}
+.b-col>.b-row+.b-row,.b-col>.room+.room,.b-top>*+*{margin-top:10px}
+.room{display:block;text-decoration:none;border-radius:2px}
+.cap{display:flex;gap:8px;align-items:baseline;padding-top:8px;min-height:32px;font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden}
+.cap b{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--on-mass-muted);flex:none}
+.cap span{color:var(--on-mass-muted);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.room:hover .edge,.room:focus-visible .edge,.room.is-on .edge{stroke-width:5}
+.room:hover b{text-decoration-color:currentColor;text-decoration-thickness:2px}
+
+/* Home, first view */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-block:12px 16px;align-items:stretch}
+.lead{display:flex;flex-direction:column;align-items:flex-start}
+h1{font-size:clamp(38px,min(4.2vw,6.7vh),76px);line-height:1.02;letter-spacing:-.025em}
+.lead .prose{margin-top:16px;max-width:58ch}
+.key{display:inline-block;padding:0 .35em;border-radius:3px;background:var(--sound);color:var(--on-sound)}
+.play{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-top:auto;padding-top:20px}
+.play .field{width:248px}
+
+/* Decay chart */
+.chart{background:var(--page);color:var(--ink);border-radius:2px;padding:16px 16px 0;display:flex;flex-direction:column;min-height:0}
+.chart-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:15px;line-height:1.4}
+.chart-h h2,.chart-h h3{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:600}
+.chart-h p{color:var(--muted)}
+.chart-h strong{color:var(--ink);font-weight:600}
+.plot{position:relative;flex:1;min-height:128px;margin:10px 12px 0 44px;touch-action:pan-y;cursor:ew-resize}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.grid{stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
+.ray{stroke:var(--quiet);stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
+.ray.on{stroke:var(--level);stroke-width:3}
+.ray.fit{stroke:var(--level);stroke-width:1.5;stroke-dasharray:5 5}
+.ray.other{stroke:var(--ink);stroke-width:2;stroke-dasharray:2 4}
+.under{fill:var(--sound)}
+.yl,.xl{position:absolute;font-size:13px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.yl{right:calc(100% + 8px);transform:translateY(-50%)}
+.xl{top:calc(100% + 6px);transform:translateX(-50%)}
+.head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.dot{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--quiet);border:1.5px solid var(--page)}
+.dot.on{width:15px;height:15px;margin:-7.5px;background:var(--level)}
+.end{position:absolute;bottom:6px;transform:translateX(8px);font-size:14px;font-weight:600;line-height:1.3;background:var(--page);padding:1px 6px;border-radius:3px;white-space:nowrap;color:var(--level)}
+.end.flip{transform:translateX(calc(-100% - 8px))}
+.end.up{bottom:32px}
+.end.other{color:var(--ink)}
+.time{margin:20px 0 0 32px;width:calc(100% - 32px)}
+
+/* Index */
+.band{padding-block:64px 72px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+h2{font-size:clamp(28px,2.7vw,38px)}
+.filters{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+.filters .field{width:232px}
+.sort-sel{display:none}
+.count{margin:24px 0 8px;color:var(--muted);font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{font-weight:500;font-size:14px;color:var(--muted);text-align:start;padding:0;vertical-align:bottom}
+.tbl th button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:0;background:none;cursor:pointer;font-weight:500;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.25em}
+.tbl th:first-child button{padding-inline-start:0}
+.tbl th button:hover{color:var(--ink);text-decoration-color:currentColor}
+.arrow{fill:var(--ink);width:14px;height:14px;visibility:hidden}
+.tbl th[aria-sort] button{color:var(--ink);font-weight:600}
+.tbl th[aria-sort] .arrow{visibility:visible}
+.tbl th[aria-sort="descending"] .arrow{transform:rotate(180deg)}
+.tbl td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:middle;line-height:1.45}
+.tbl .r{text-align:end}
+.tbl .r button{flex-direction:row-reverse}
+.tbl tbody tr{position:relative;transition:background-color var(--dur-xs) var(--ease)}
+.tbl tbody tr:hover{background:var(--tint)}
+.tbl td:first-child{padding-inline-start:0}
+.tbl td:last-child{padding-inline-end:0}
+.hall{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center;min-height:54px}
+.mini{display:flex;justify-content:center;align-items:flex-end;height:54px}
+.mini svg{height:auto;fill:var(--mini);display:block}
+.hall a{color:var(--ink);font-weight:600;font-size:17px;text-decoration-color:var(--control)}
+.hall a::after{content:"";position:absolute;inset:0}
+.hall a:hover{text-decoration-color:currentColor}
+.hall small{display:block;font-size:15px;color:var(--muted)}
+.hall .more{display:none}
+.hold{display:grid;grid-template-columns:1fr 52px;gap:12px;align-items:center;min-width:240px}
+.hold i{display:block;height:18px;background:var(--sound);border:1px solid var(--level)}
+.hold b{font-size:20px;font-weight:600;text-align:end;font-variant-numeric:tabular-nums}
+.none{padding:48px 0;display:grid;gap:12px;justify-items:start}
+.none h3{font-size:22px}
+
+/* Your hall */
+.yours{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;gap:64px;padding-block:24px 96px}
+.form{display:grid;gap:24px;margin-top:28px}
+.pair{display:grid;grid-template-columns:1fr 132px;gap:0 20px;align-items:center}
+.pair .lab,.pair .err{grid-column:1/-1}
+.pair .unit{position:relative}
+.unit .input{padding-inline-end:44px;text-align:end}
+.unit.seats .input{padding-inline-end:16px}
+.unit span{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:var(--muted);line-height:1;pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.calc{border-radius:2px;padding:40px 40px 40px;position:sticky;top:24px}
+.calc h3{font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4}
+.big{font-size:clamp(56px,6.6vw,92px);font-weight:600;line-height:1;letter-spacing:-.035em;margin-top:8px}
+.big small{font-size:.42em;letter-spacing:-.01em;font-weight:500}
+.say{font-size:22px;line-height:1.35;font-weight:500;margin-top:16px;max-width:34ch;text-wrap:pretty}
+.axis{position:relative;height:74px;margin-top:32px;background:var(--page);color:var(--ink)}
+.axis .want{position:absolute;inset-block:0;background:var(--border)}
+.axis .got{position:absolute;inset-block:0;inset-inline-start:0;background:var(--sound);border:1px solid var(--level);height:30px;top:22px}
+.axis-l{position:relative;height:24px;font-size:14px;margin-top:6px;color:var(--on-mass-muted)}
+.axis-l span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis-l span:first-child{transform:none}
+.calc .foot{margin-top:20px;font-size:15px;line-height:1.5;color:var(--on-mass-muted)}
+.calc .foot a{color:var(--on-mass)}
+.done{margin-top:28px;display:grid;gap:16px;justify-items:start}
+.done h3{font-size:22px}
+
+/* Practice */
+.practice{border-top:0;background:var(--tint);padding-block:80px 88px}
+.practice .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.practice .prose{margin-top:20px}
+.steps{display:grid;gap:28px}
+.steps li{display:grid;grid-template-columns:150px 1fr;gap:24px}
+.steps h3{font-size:20px;line-height:1.3}
+.steps small{display:block;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+
+footer{padding-block:44px 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;align-items:flex-start}
+footer p{line-height:1.55}
+footer .note{max-width:46ch;color:var(--on-mass-muted);font-size:15px}
+footer a{display:inline-block;padding-block:4px}
+
+/* Hall page */
+.h-top{padding-block:6px 32px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.h-left{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.h-left h1{font-size:clamp(36px,min(4.6vw,7.4vh),76px)}
+.facts{margin-top:8px;font-size:17px;color:var(--on-mass-muted)}
+.seg{display:inline-flex;justify-self:start;flex-wrap:wrap;border:1px solid var(--on-mass-muted);border-radius:var(--r-m);padding:4px;gap:4px}
+.seg button{min-height:40px;padding:8px 16px;border:0;border-radius:5px;background:none;cursor:pointer;font-weight:500;font-size:15px}
+.seg button:hover{background:color-mix(in srgb,var(--on-mass) 14%,transparent)}
+.seg button[aria-pressed="true"]{background:var(--on-mass);color:var(--mass-deep);font-weight:600}
+.h-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.h-room{width:100%;margin-top:auto;padding-top:28px}
+.pair-r{display:flex;justify-content:space-between;align-items:flex-end}
+.pair-r .cap{font-weight:600}
+.scale{display:flex;align-items:flex-end;gap:10px;margin-top:16px;font-size:15px;line-height:1}
+.scale i{height:7px;border:2px solid var(--on-mass);border-top:0}
+.h-side{display:flex;flex-direction:column;gap:20px;min-width:0;padding-top:12px}
+.h-side .plot{min-height:180px}
+.bands{display:grid;grid-template-columns:1.25fr repeat(6,1fr);gap:4px}
+.bands button{display:grid;gap:1px;justify-items:center;min-height:54px;padding:8px 4px;border:1px solid var(--on-mass-muted);border-radius:var(--r-m);background:none;cursor:pointer;font-size:14px;line-height:1.3}
+.bands button b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.bands button:hover{background:color-mix(in srgb,var(--on-mass) 14%,transparent)}
+.bands button[aria-pressed="true"]{background:var(--on-mass);color:var(--mass-deep);border-color:var(--on-mass);font-weight:600}
+.h-side .play{margin:0;padding:0}
+.h-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;padding-block:72px 80px;align-items:start}
+.m-list{margin-top:28px;display:grid;gap:24px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 124px;gap:4px 24px;align-items:start}
+.m h3{font-size:17px;letter-spacing:0;line-height:1.35}
+.m p{font-size:15px;color:var(--muted);line-height:1.45}
+.m .trk{position:relative;height:26px;background:var(--tint);border-radius:2px}
+.m .trk .want{position:absolute;inset-block:0;background:var(--control);opacity:.45}
+.m .trk .at{position:absolute;inset-block:-4px;width:4px;margin-left:-2px;background:var(--level);border-radius:2px}
+.m .trk .vs{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border:2px solid var(--ink);border-radius:50%;background:var(--page)}
+.m .val{color:var(--ink);margin-top:-2px;font-size:20px;font-weight:600;text-align:end;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m .val small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.m .st{font-size:14px;line-height:1.4;margin-top:8px}
+.m .out{font-weight:600}
+.notes h2+p,.notes p+p{margin-top:16px}
+.notes h3{font-size:17px;margin-top:32px;letter-spacing:0}
+.credits{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:32px;font-size:16px}
+.credits dt{color:var(--muted)}
+.next{background:var(--tint)}
+.next .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-block:28px}
+.next p{align-self:center}
+.next .last{text-align:end}
+.next a{display:flex;align-items:center;gap:20px;min-height:72px;color:var(--ink);text-decoration-color:var(--control);font-weight:600;font-size:20px}
+.next a:last-child{justify-content:flex-end;text-align:end}
+.next small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.lost{padding-block:72px 120px;display:grid;gap:16px;justify-items:start}
+
+/* Between phone and desktop */
+@media (max-width:1100px){
+  .top{gap:40px}
+  .top .play .field{width:168px}
+  .h-main{grid-template-columns:minmax(0,1fr);gap:28px}
+  .h-side{display:grid}
+  .h-side .plot{min-height:220px}
+  .yours,.practice .wrap,.h-body{gap:48px}
+  .c-vol{display:none}
+}
+@media (max-width:880px){
+  .wrap{padding-inline:32px}
+  .top,.yours,.practice .wrap,.h-body{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(38px,6.4vw,56px)}
+  .chart .plot{min-height:180px}
+  .calc{position:static}
+  .c-c80,.c-year{display:none}
+  .band{padding-block:64px 56px}
+}
+@media (max-width:640px){
+  .wrap{padding-inline:20px}
+  .wide{padding-inline:20px}
+  h1{font-size:clamp(34px,10vw,42px)}
+  .btn.menu-btn{display:inline-flex;min-height:44px;padding:8px 16px;font-size:15px}
+  .bar{position:relative;gap:12px}
+  .nav{display:none;position:absolute;z-index:16;top:52px;inset-inline:0;background:var(--raised);color:var(--ink);border:1px solid var(--control);border-radius:var(--r-m);padding:8px 16px 16px;flex-direction:column;align-items:stretch;gap:0}
+  .nav.open{display:flex}
+  .nav a{padding-block:12px;font-size:17px}
+  .nav .field.sel-bar{display:grid;margin-top:8px}
+  .nav .sel-bar .sel-btn{color:var(--ink);border-color:var(--control);min-height:44px}
+  .nav .sel-bar .sel-btn .ic{fill:var(--ink)}
+  .nav .sel-bar .sel-btn:hover,.nav .sel-bar .sel-btn[aria-expanded="true"]{border-color:var(--ink)}
+  .nav .list{position:static;width:auto;max-width:none;margin-top:6px;border-color:var(--border)}
+  .nav :focus-visible{outline-color:var(--focus)}
+  .top{display:contents}
+  .lead{padding:8px 20px 16px}
+  .build{order:2;padding:4px 20px 20px}
+  .first .chart{order:3;margin:0 0 20px}
+  .lead .prose{font-size:16px;margin-top:12px}
+  .play{gap:12px 16px;width:100%;padding-top:16px}
+  .top .play .field,.play .field{width:auto;flex:1 1 100%}
+  .btn-clap{flex:1}
+  .first .chart{padding-inline:20px;border-radius:0}
+  .chart .plot{min-height:150px}
+  .cap{font-size:14px}
+  .cap span{display:none}
+  .filters{width:100%}
+  .filters .field{width:auto;flex:1 1 140px}
+  .sort-sel{display:grid}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .c-kind,.c-seats{display:none}
+  .hall{grid-template-columns:62px 1fr;gap:16px}
+  .mini svg{max-width:62px}
+  .hall small{font-size:14px}
+  .hall .more{display:block}
+  .hold{min-width:0;grid-template-columns:44px 48px;gap:8px}
+  .hold i{height:12px}
+  .tbl td{padding:12px 6px}
+  .two{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr 116px;gap:0 16px}
+  .calc{margin-inline:-20px;padding:28px 20px 32px}
+  .say{font-size:20px}
+  .steps li{grid-template-columns:1fr;gap:4px}
+  .bands{grid-template-columns:repeat(4,1fr)}
+  .bands button:first-child{grid-column:span 2}
+  .h-side .play{order:-1}
+  .next .mini{width:84px}
+  .next .last{text-align:start}
+  .facts{font-size:16px}
+  .h-body{padding-block:48px 56px}
+  .m{grid-template-columns:1fr auto;gap:8px 16px}
+  .m .trk-w{grid-column:1/-1;grid-row:2}
+  .next .wrap{grid-template-columns:1fr;gap:8px}
+  .next a:last-child{justify-content:flex-start;text-align:start}
+  .next a:last-child .mini{order:-1}
+}
+@media (pointer:coarse){
+  .opt{min-height:48px}
+  .nav a,.hall a{min-height:44px}
+  .seg button,.sel-bar .sel-btn{min-height:44px}
+  footer a{padding-block:10px}
+}
+@media (max-height:480px){.calc{position:static}}
+@media (prefers-reduced-motion:no-preference){
+  .list,.nav.open{animation:pop var(--dur-sm) var(--ease)}
+  @keyframes pop{from{opacity:.4;transform:scale(.97)}}
+  ::view-transition-group(room){animation-duration:var(--dur-lg);animation-timing-function:var(--ease)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-sm)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important} /* one switch for every state change */
+  ::view-transition-group(*){animation-name:none}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--border:var(--control);--on-mass-muted:var(--on-mass)}}
+@media (forced-colors:active){.btn,.seg button[aria-pressed="true"],.bands button[aria-pressed="true"],.opt.active{border:1px solid;outline:2px solid Highlight;outline-offset:-3px}.sec,.plot,.trk,.hold i,.axis,.mini svg{forced-color-adjust:none}}
+</style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead-box">
-        <a href="#practice" class="masthead-brand">TOMAS LINDHOLM · ARCHITECTURAL ACOUSTICS</a>
+<a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('h1').focus()">Skip to content</a>
+<header class="on-mass"><div class="wide bar"><a class="brand" href="#/">Tomas Lindholm Acoustics</a>
+<button class="menu-btn btn btn-quiet" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="#/halls">Halls</a><a href="#/your-hall">Your hall</a><a href="#/practice">Practice</a><div class="sel-bar" id="theme"></div></nav></div></header>
+<main id="view"></main>
+<footer class="on-mass"><div class="wrap"><p>Tomas Lindholm Acoustics<br>Varvsgatan 14, Gothenburg<br><a href="mailto:studio@lindholm-acoustics.example">studio@lindholm-acoustics.example</a></p><p class="note">Sample portfolio. The person, the halls, the firms and every measurement are made up. The sound is made in your browser from the numbers on this page.</p></div></footer>
+<div class="vh" id="live" role="status"></div>
+<script>
+/* Sample data. T = reverberation time in seconds per octave band, 125 Hz to 4 kHz, room full. */
+const BANDS=['125 Hz','250 Hz','500 Hz','1 kHz','2 kHz','4 kHz'],HZ=[125,250,500,1000,2000,4000];
+const HALLS=[
+{id:'strandhallen',name:'Strandhallen',place:'Luleå',land:'Sweden',year:2019,kind:'Concert hall',form:'shoebox',group:'concert',seats:1420,vol:15900,w:220,h:170,
+ architect:'Sund & Alm Arkitekter',client:'Luleå Orchestra',
+ sets:[{T:[2.3,2.1,2.0,2.0,1.8,1.5],edt:2.1,c80:-0.6,g:5.1,lf:.26,nr:14,want:{rt:[1.9,2.2],c80:[-2,1],g:[4,6],lf:[.2,.35],br:[1.05,1.25],nr:15}}],
+ need:'The orchestra moved out of a sports hall that let every note go in under a second. The players had learned to play short, and they wanted room to stop doing it.',
+ did:'We kept the hall narrow, 22 metres between the walls, so the side balconies send sound back across the seats. The walls are 60 mm of pine on concrete. Thinner boards let the double basses out of the room.'},
+{id:'speicher',name:'Philharmonie am Speicher',place:'Bremerhaven',land:'Germany',year:2024,kind:'Concert hall',form:'vineyard',group:'concert',seats:1980,vol:23600,w:420,h:170,
+ architect:'Kaiserhafen Architekten',client:'City of Bremerhaven',
+ sets:[{T:[2.4,2.3,2.2,2.2,2.0,1.7],edt:2.0,c80:-0.4,g:3.6,lf:.17,nr:14,want:{rt:[2.0,2.3],c80:[-2,1],g:[3,6],lf:[.15,.3],br:[1.05,1.25],nr:15}}],
+ need:'The city wanted the audience on all sides of the players. In a round room the early sound from the walls comes late, so people behind the orchestra hear a blur.',
+ did:'Each terrace has a front wall 1.6 metres high that works as a small side wall for the block below it. The disc over the stage hangs at 13 metres and can move by two metres either way.'},
+{id:'marea',name:'Teatro Marea',place:'Trieste',land:'Italy',year:2016,kind:'Opera house',form:'horseshoe, renewed',group:'stage',seats:1050,vol:8700,w:260,h:180,
+ architect:'Studio Ferrante',client:'Fondazione Teatro Marea',
+ sets:[{T:[1.5,1.4,1.3,1.3,1.2,1.0],edt:1.2,c80:2.4,g:3.1,lf:.19,nr:17,want:{rt:[1.2,1.5],c80:[1,4],g:[1,5],lf:[.15,.3],br:[1.05,1.25],nr:18}}],
+ need:'A 1970s refit had put carpet in the boxes and foam on the seats. The words were clear and the voices sounded small.',
+ did:'The carpet went, and the box fronts were rebuilt in hollow poplar as the first drawings show them. Seat backs are bare wood. That gave the voices 0.3 seconds back without hiding the words.'},
+{id:'sankt-elof',name:'Sankt Elof',place:'Visby',land:'Sweden',year:2021,kind:'Church',form:'medieval, converted',group:'church',seats:460,vol:9800,w:180,h:280,
+ architect:'Gråsten Arkitektkontor',client:'Visby Chamber Choir',
+ sets:[{name:'Banners up',T:[3.4,3.3,3.2,3.0,2.6,2.0],edt:3.0,c80:-4.1,g:9.2,lf:.22,nr:16,want:{rt:[2.8,3.3],c80:[-6,-2],g:[6,11],lf:[.15,.3],br:[1,1.2],nr:18}},
+ {name:'Banners down',T:[2.3,2.1,2.0,1.8,1.6,1.3],edt:1.8,c80:-0.9,g:7.4,lf:.2,nr:16,want:{rt:[1.7,2.1],c80:[-2,1],g:[6,10],lf:[.15,.3],br:[1,1.25],nr:18}}],
+ need:'The choir loves the long stone echo. The string quartets that rent the church twelve weeks a year do not.',
+ did:'Fourteen wool banners hide in slots above the arches. Lowered, they take more than a second off. No hole was drilled in medieval stone: everything hangs from the 1890s roof.'},
+{id:'kvarnsalen',name:'Kvarnsalen',place:'Norrköping',land:'Sweden',year:2014,kind:'Chamber hall',form:'former mill',group:'chamber',seats:280,vol:2500,w:140,h:90,
+ architect:'Ström Arkitektur',client:'Norrköping Quartet Society',
+ sets:[{T:[1.7,1.6,1.5,1.5,1.4,1.2],edt:1.5,c80:1.1,g:12.1,lf:.24,nr:15,want:{rt:[1.3,1.6],c80:[0,3],g:[9,14],lf:[.2,.35],br:[1.05,1.25],nr:15}}],
+ need:'A grain loft with a good roof and a river under the floor. Before any music, the water had to be kept out of the slow movements.',
+ did:'The hall floor rests on springs and touches the mill nowhere. The old trusses stayed bare, because their edges scatter sound better than anything we could have added.'},
+{id:'vinga',name:'Studio Vinga',place:'Gothenburg',land:'Sweden',year:2022,kind:'Studio',form:'recording, 65 players',group:'speech',seats:null,vol:1900,w:170,h:80,
+ architect:'Halvö Byggkonst',client:'Vinga Ljud',
+ sets:[{T:[.8,.7,.7,.7,.7,.6],edt:.7,c80:6.4,g:null,lf:null,nr:12,want:{rt:[.6,.8],c80:[4,9],g:null,lf:null,br:[1,1.15],nr:15}}],
+ need:'Film scores are recorded here and get their reverberation later. The room should add very little and never favour one instrument.',
+ did:'No two walls are parallel. Deep slotted boxes hold the bass to the same length as the treble, which is the hard part in a room this size.'},
+{id:'verkstan',name:'Verkstan',place:'Tampere',land:'Finland',year:2018,kind:'Theatre',form:'black box',group:'stage',seats:520,vol:5400,w:200,h:100,
+ architect:'Koskela Partners',client:'Tampere Stage Company',
+ sets:[{name:'Curtains out',T:[1.2,1.1,1.0,1.0,.9,.8],edt:1.0,c80:4.2,g:7.2,lf:null,nr:16,want:{rt:[.9,1.1],c80:[3,7],g:[5,9],lf:null,br:[1,1.2],nr:20}},
+ {name:'Curtains away',T:[1.5,1.5,1.4,1.4,1.3,1.1],edt:1.4,c80:1.5,g:8.8,lf:.21,nr:16,want:{rt:[1.3,1.6],c80:[0,3],g:[7,11],lf:[.15,.3],br:[1,1.2],nr:20}}],
+ need:'Drama on weekdays and concerts on Sundays, with one hour and two people to change the room between them.',
+ did:'Heavy curtains run on tracks behind the lighting bridges and disappear into closets. The change takes 40 minutes and is done from the floor.'},
+{id:'corvin',name:'Salle Corvin',place:'Lyon',land:'France',year:2011,kind:'Chamber hall',form:'recital',group:'chamber',seats:340,vol:3300,w:150,h:90,
+ architect:'Atelier Morel-Lune',client:'Conservatoire Corvin',
+ sets:[{T:[1.8,1.7,1.7,1.7,1.5,1.3],edt:1.6,c80:.3,g:11.6,lf:.25,nr:15,want:{rt:[1.5,1.8],c80:[-1,2],g:[9,14],lf:[.2,.35],br:[1.05,1.25],nr:15}}],
+ need:'One piano, played eight hours a day by students and in the evening for the public.',
+ did:'A plaster ceiling in three waves spreads the piano evenly over the seats. The bass is a little thinner than the brief asked for: the ceiling is lighter than I would build it today.'},
+{id:'lysa',name:'Auditorium Lysa',place:'Gdańsk',land:'Poland',year:2026,kind:'Lecture hall',form:'congress',group:'speech',seats:610,vol:3400,w:190,h:80,
+ architect:'Pracownia Bursztyn',client:'Gdańsk Maritime Institute',
+ sets:[{T:[1.0,.9,.8,.8,.8,.7],edt:.7,c80:6.1,g:8,lf:null,nr:19,want:{rt:[.7,.9],c80:[4,9],g:[6,10],lf:null,br:[1,1.2],nr:20}}],
+ need:'Speakers with six first languages, and a last row that has to follow all of them without strain.',
+ did:'The ceiling steps throw the voice to the back rows first. The rear wall is slotted oak over wool, so nothing comes back late.'}
+];
+const GROUPS=[['all','All kinds'],['concert','Concert halls'],['chamber','Chamber halls'],['stage','Opera and theatre'],['church','Churches'],['speech','Studios and lecture halls']];
+const USES=[['orchestra','Orchestra',1.8,2.2,'an orchestra'],['opera','Opera',1.2,1.5,'opera'],['chamber','Chamber music',1.3,1.7,'chamber music'],['choir','Choir and organ',2.4,3.2,'choir and organ'],['stage','Theatre and amplified music',.8,1.2,'theatre and amplified music'],['speech','Speech',.6,.9,'speech']];
+const mid=T=>Math.round((T[2]+T[3])/2*10)/10;
+const by=id=>HALLS.find(h=>h.id===id);
+const rt=h=>mid(h.sets[0].T);
+/* Sections across each room, in decimetres. v = the room itself, a = drawn behind, c = cut masonry, s = where the number stands */
+const seat=(x,y)=>`<circle cx="${x}" cy="${y-9.5}" r="2.4"/><path d="M${x-3.4} ${y}v-4a3.4 3 0 0 1 6.8 0v4z"/>`;
+const man=(x,y)=>`<circle cx="${x}" cy="${y-15.6}" r="2.3"/><path d="M${x-2.6} ${y}l-.7-9.6a3.3 3.3 0 0 1 6.6 0l-.7 9.6z"/>`;
+const seats=(a,b,y,d=8)=>{let s='';for(let x=a;x<=b;x+=d)s+=seat(x,y);return s};
+const rects=l=>l.map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
+const pipes=(x0,n,w,g,base,f)=>rects(Array.from({length:n},(_,i)=>{const h=f(Math.abs(i-(n-1)/2));return[x0+i*(w+g),base-h,w,h]}));
+const mir=(W,s)=>`${s}<g transform="translate(${W} 0) scale(-1 1)">${s}</g>`;
+const SEC={
+strandhallen:{v:'M0 170V0H220V170Z',
+ a:pipes(77,11,4,2.2,150,i=>44-i*4.4),
+ c:mir(220,rects([[0,70,30,5],[27,61,3,10],[0,114,36,5],[33,105,3,10]]))+rects([[44,158,132,12],[34,0,4,9],[72,0,4,9],[108,0,4,9],[144,0,4,9],[182,0,4,9]])+'<path d="M58 34q12-5 24 0v3q-12-5-24 0zM98 31q12-5 24 0v3q-12-5-24 0zM138 34q12-5 24 0v3q-12-5-24 0z"/>',
+ f:mir(220,seats(6,22,70)+seats(6,30,114)+seats(6,38,170))+man(92,158)+man(110,158)+man(128,158),s:[110,101,46]},
+speicher:{v:'M0 100V62Q120 44 210 0Q300 44 420 62V100H372V116H330V132H290V146H262V158H158V146H130V132H90V116H48V100Z',
+ a:'<path d="M206 8h8v30h-8z"/>',
+ c:mir(420,rects([[46,90,3,12],[88,106,3,12],[128,122,3,12],[156,137,3,10]]))+'<path d="M166 41q44 11 88 0l-6 8q-38 9-76 0z"/>',
+ f:mir(420,seats(6,38,100)+seats(56,82,116)+seats(98,122,132)+seats(138,150,146))+man(184,158)+man(200,158)+man(220,158)+man(236,158),s:[210,112,46]},
+marea:{v:'M0 180V52Q0 44 8 44H34Q60 2 130 0Q200 2 226 44H252Q260 44 260 52V180Z',
+ a:'<path fill-rule="evenodd" d="M64 180V62q0-8 8-8h116q8 0 8 8V180ZM74 168V68q0-4 4-4h104q4 0 4 4V168Z"/><path d="M128 2h4v18h-4zM116 20h28l-6 9h-16z"/>',
+ c:mir(260,rects([[0,68,40,4],[36,60,4,10],[0,95,44,4],[40,87,4,10],[0,122,48,4],[44,114,4,10],[0,149,52,4],[48,141,4,10]]))+rects([[74,168,112,12]]),
+ f:mir(260,seats(24,32,68)+seats(20,36,95)+seats(20,38,122)+seats(20,42,149)+seats(8,48,180))+man(108,168)+man(152,168),s:[130,126,46]},
+'sankt-elof':{v:'M46 280V88C46 56 64 32 90 14C116 32 134 56 134 88V280ZM0 280V122C0 106 8 95 20 86C32 95 40 106 40 122V280ZM180 280V122C180 106 172 95 160 86C148 95 140 106 140 122V280Z',
+ a:'<path d="M68 186V104q0-13 6.500-20q6.500 7 6.500 20v82zM86.500 186V92q0-14 3.500-20q3.500 6 3.500 20v94zM99 186V104q0-13 6.500-20q6.500 7 6.500 20v82zM14 196V132q0-10 6-15q6 5 6 15v64zM154 196V132q0-10 6-15q6 5 6 15v64z"/>',
+ b:'<path d="M52 96h9v84l-4.500 7l-4.500-7zM119 96h9v84l-4.500 7l-4.500-7zM4 128h7v60l-3.500 6l-3.500-6zM169 128h7v60l-3.500 6l-3.500-6z"/>',
+ c:rects([[56,272,68,8],[40,112,6,6],[134,112,6,6]]),
+ f:mir(180,seats(7,34,280))+man(66,272)+man(78,272)+man(90,272)+man(102,272)+man(114,272),s:[90,232,37]},
+kvarnsalen:{v:'M0 90V38L70 0L140 38V90Z',a:mir(140,rects([[8,50,12,24]])),
+ c:'<path d="M14 34h112v3.500H14zM68 3h4v31h-4zM69 20l-34 15h7l28-12zM71 20l34 15h-7l-28-12z"/>'+rects([[36,83,68,7]]),
+ f:mir(140,seats(6,30,90))+man(52,83)+man(64,83)+man(76,83)+man(88,83),s:[70,61,26]},
+vinga:{v:'M7 80L0 15L28 5L50 14L74 3L98 13L124 4L170 17L160 80Z',a:rects([[14,36,5,44],[22,42,5,38],[30,36,5,44],[134,36,5,44],[142,42,5,38],[150,36,5,44]]),
+ c:'<path d="M52 17l20-7v2.500l-20 7zM100 16l20-7v2.500l-20 7z"/>',
+ f:man(48,80)+man(62,80)+man(108,80)+man(122,80),s:[85,58,30]},
+verkstan:{v:'M0 100V0H200V100Z',a:rects([[0,20,8,80],[192,20,8,80]]),
+ c:rects([[0,14,200,3],[30,17,4,6],[62,17,4,6],[98,17,4,6],[134,17,4,6],[166,17,4,6]]),
+ f:mir(200,seats(18,58,100))+man(88,100)+man(112,100),s:[100,68,34]},
+corvin:{v:'M0 90V20Q25 0 50 14Q75 27 100 13Q125 0 150 20V90Z',a:'',c:rects([[34,83,82,7]]),
+ f:mir(150,seats(6,28,90))+man(58,83)+'<path d="M68 83v-9h-2v-3h30q2 0 2 2v1h-3v9h-2v-9h-21v9z"/><path d="M68 70L95 55l2 2.500L75 71z"/>',s:[75,46,27]},
+lysa:{v:'M0 80V26H34V16H72V7H118V16H156V26H190V80Z',a:rects([[60,24,70,34]]),c:rects([[56,74,78,6]]),
+ f:mir(190,seats(8,50,80))+man(95,74)+rects([[100,64,9,10]]),s:[95,51,28]}
+};
+const PAIR={strandhallen:'corvin',speicher:'sankt-elof',marea:'verkstan','sankt-elof':'strandhallen',kvarnsalen:'corvin',vinga:'lysa',verkstan:'lysa',corvin:'kvarnsalen',lysa:'vinga'};
+/* How the rooms are packed at each width. g = rows and columns, W = width of the building in decimetres */
+const PACK={
+ a:{W:1220,t:{row:[{col:[{row:['kvarnsalen','vinga','verkstan','corvin','lysa']},{row:['strandhallen','speicher','marea']}],w:965},'sankt-elof']}},
+ b:{W:760,t:{top:[{row:[{col:[{row:['kvarnsalen','verkstan','corvin']},{row:['speicher']}],w:530},'sankt-elof']},{row:['strandhallen',{col:['vinga','lysa'],w:190},'marea']}]}},
+ c:{W:470,t:{top:[{row:[{col:['kvarnsalen','strandhallen'],w:220},'sankt-elof']},{row:['speicher']},{row:['marea',{col:['corvin','vinga'],w:170}]},{row:['verkstan','lysa']}]}}
+};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f1=n=>n.toFixed(1),int=n=>n.toLocaleString('en-US'),neg=s=>String(s).replace('-','−');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ICON={down:'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
+check:'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+warn:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z',
+up:'M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z',
+left:'M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z'};
+const ic=n=>`<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+const REST=.7,END=3.4;
+const S=Object.assign({kind:'all',adj:false,sort:'rt',dir:-1,focus:'strandhallen',sound:true,y:0},store.get('state')||{});
+const V={hall:null,set:0,band:-1,vs:''};           // the open hall
+let t=REST,playing=null;
+const keep=()=>store.set('state',S);
 
-        <button type="button" class="mobile-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="masthead-nav">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-          <span>Menu</span>
-        </button>
+/* ---------- drawing a room ---------- */
+let uid=0;const LIVE=new Map();
+function section(h,o={}){
+  const s=SEC[h.id],k='r'+(++uid),big=o.big;
+  const val=f1(o.rt??rt(h)),tx=(c,x='')=>`<text class="${c}" x="${s.s[0]}" y="${s.s[1]}" font-size="${big?Math.min(s.s[2],big).toFixed(1):s.s[2]}" ${x}>${val} s</text>`;
+  LIVE.set(k,{h,T:o.T??rt(h)});
+  return `<svg class="sec" data-k="${k}" viewBox="0 0 ${h.w} ${h.h}" ${o.name?`style="view-transition-name:room"`:''} aria-hidden="true" focusable="false">
+<defs><clipPath id="${k}v"><path d="${s.v}"/></clipPath><clipPath id="${k}l"><rect class="lr" x="0" y="0" width="${h.w}" height="0"/></clipPath></defs>
+<path class="void" d="${s.v}"/><g clip-path="url(#${k}v)"><rect class="fill" x="0" y="0" width="${h.w}" height="0"/><line class="lvl" x1="0" x2="${h.w}" y1="0" y2="0"/></g>
+<g class="elev">${s.a}</g><g class="cut">${s.c}${o.set?s.b||"":""}</g><g class="fig">${s.f}</g><g class="fig f1" clip-path="url(#${k}l)">${s.f}</g>${tx('t0')}${tx('t1',`clip-path="url(#${k}l)"`)}<path class="edge" d="${s.v}"/>
+</svg>`;
+}
+/* The open hall, and the one it is compared with, side by side at one scale: at most 26 px a metre and 440 px high */
+function stage(h,o,T,To,set){
+  const gap=o?24:0,W=h.w+(o?o.w+gap:0),px=Math.min(2.6,440/Math.max(h.h,o?o.h:0)),fig=(x,s,cap)=>`<div style="width:${(x.w/W*100).toFixed(2)}%">${s}${o?`<p class="cap">${cap}</p>`:''}</div>`; // widths are the rooms' own measures
+  return `<div class="pair-in" style="max-width:${Math.round(W*px)}px"><div class="pair-r">${fig(h,section(h,{big:68/px,T,rt:T,name:true,set}),h.name)}${o?fig(o,section(o,{big:68/px,T:To,rt:To}),o.name):''}</div><p class="scale"><i style="width:${(100/W*100).toFixed(2)}%"></i>10 metres</p></div>`;
+}
+const down=(T,x)=>Math.min(60,60*x/T);             // dB below the clap, straight fit
+function fillRooms(){
+  $$('svg[data-k]').forEach(s=>{const r=LIVE.get(s.dataset.k);if(!r)return;
+    const lv=1-down(r.T,t)/60,h=r.h.h*lv,y=r.h.h-h;
+    for(const e of s.querySelectorAll('.fill,.lr')){e.setAttribute('y',y.toFixed(2));e.setAttribute('height',h.toFixed(2))}
+    const l=s.querySelector('.lvl');l.setAttribute('y1',y.toFixed(2));l.setAttribute('y2',y.toFixed(2));l.setAttribute('opacity',lv>.004?1:0)});
+}
+const mini=h=>`<svg viewBox="0 0 ${h.w} ${h.h}" style="width:${h.w*.19}px" aria-hidden="true"><path d="${SEC[h.id].v}"/></svg>`; // width is the room at one scale
 
-        <nav class="masthead-nav" id="masthead-nav" aria-label="Studio navigation">
-          <a href="#practice" class="nav-item">Practice</a>
-          <a href="#commissions" class="nav-item">Commissions</a>
-          <a href="#notes" class="nav-item">Acoustic Notes</a>
-          <a href="#contact" class="nav-item">Contact</a>
-        </nav>
-      </div>
-    </div>
-  </header>
+function building(){
+  const p=innerWidth>=1040?PACK.a:innerWidth>=600?PACK.b:PACK.c,I=p.W*.967;
+  const node=(n,P)=>{
+    if(typeof n==='string'){const h=by(n);return `<a class="room" href="#/hall/${n}" data-room="${n}" style="width:${(h.w/P*100).toFixed(3)}%" aria-label="${h.name}, ${h.place}: ${h.kind.toLowerCase()}, ${f1(rt(h))} seconds">${section(h)}<span class="cap" aria-hidden="true"><b>${h.name}</b>${h.w>195?`<span>${h.place}</span>`:''}</span></a>`}
+    const w=n.w?`style="width:${(n.w/P*100).toFixed(3)}%"`:'',Q=n.w||P;
+    if(n.row)return `<div class="b-row" ${w}>${n.row.map(c=>node(c,Q)).join('')}</div>`;
+    return `<div class="${n.col?'b-col':'b-top'}" ${w}>${(n.col||n.top).map(c=>node(c,Q)).join('')}</div>`;
+  };
+  return node(p.t,I);
+}
 
-  <main>
-    <!-- Asymmetric Lead Introduction -->
-    <section class="intro-section" id="practice">
-      <div class="container">
-        <div class="intro-grid">
-          <div>
-            <p class="intro-kicker">STOCKHOLM · ZURICH · ISO 3382-1 CONSULTANCY</p>
-            <h1 class="intro-title">Rooms Tuned for Decay, Timber Mass, and Quiet Resolution.</h1>
-          </div>
+/* ---------- charts ---------- */
+const X=x=>x/END*100,axisHTML=()=>[0,-20,-40,-60].map(d=>`<span class="yl" style="top:${-d/60*100}%">${neg(d)}${d?'':' dB'}</span>`).join('')+[0,1,2,3].map(s=>`<span class="xl" style="left:${X(s)}%">${s} s</span>`).join('');
+const gridSVG=()=>[0,20,40,60].map(d=>`<line class="grid" x1="0" x2="${PW}" y1="${PY(d/60*100)}" y2="${PY(d/60*100)}"/>`).join('');
+const ray=(T,c)=>`<line class="ray ${c}" x1="0" y1="0" x2="${PX(X(T))}" y2="${PH}"/>`;
+/* The chart is drawn in the pixels of its own box, so no line is stretched */
+let PW=600,PH=180;const PX=p=>(p/100*PW).toFixed(1),PY=p=>(p/100*PH).toFixed(1);
+function box(el,w,h){const b=el.getBoundingClientRect();PW=Math.round(b.width)||w;PH=Math.round(b.height)||h;return `<svg viewBox="0 0 ${PW} ${PH}" preserveAspectRatio="none" aria-hidden="true">`}
+const endTag=(T,txt,c='',left=T>2.1)=>`<span class="end ${left?'flip':''} ${c}" style="left:${X(T)}%">${txt}</span>`;
+function drawHome(){
+  const el=$('#plot');if(!el)return;const F=by(S.focus),T=rt(F),W=innerWidth;
+  el.innerHTML=`${box(el,W>880?W*.4835-116:W-100,W>880?172:W>640?180:150)}<path class="under" d="M0 0L${PX(X(T))} ${PH}H0Z"/>${gridSVG()}${HALLS.filter(h=>h!==F).map(h=>ray(rt(h),'')).join('')}${ray(T,'on')}</svg>${axisHTML()}${endTag(T,`${F.name} ${f1(T)} s`)}<i class="head"></i>${HALLS.map(h=>`<i class="dot${h===F?' on':''}" data-t="${rt(h)}"></i>`).join('')}`;
+  $$('.room').forEach(r=>r.classList.toggle('is-on',r.dataset.room===S.focus));
+}
+/* The measured curve wanders around the straight fit and flattens into the background noise. */
+function measured(T,seed){
+  let p='';for(let i=0;i<=110;i++){const x=i/110*T,q=x/T,d=60*q;
+    const w=(Math.sin(q*31+seed)*1.5+Math.sin(q*67+seed*2)*.8)*Math.exp(-q*3)*Math.min(1,q*9)+Math.sin(q*19+seed)*.35*Math.min(1,q*9);
+    const y=Math.max(0,-10*Math.log10(Math.pow(10,-(d+(i?w:0))/10)+Math.pow(10,-6.9)));
+    p+=(i?'L':'M')+PX(X(x))+' '+PY(Math.min(100,y/60*100))}
+  return p}
+const cur=()=>V.hall.sets[V.set],Tof=(set,b)=>b<0?mid(set.T):set.T[b];
+function drawHall(){
+  const el=$('#plot2');if(!el)return;const s=cur(),T=Tof(s,V.band),o=V.vs&&by(V.vs),To=o&&Tof(o.sets[0],V.band);
+  const quiet=V.band<0?s.T:[...s.T.filter((_,i)=>i!==V.band)];
+  const mine=T>2.1||(o&&T<To&&T>.5),his=o&&(To>2.1||(To<T&&To>=.95)),lift=o&&(To<T&&To<.95||(mine&&his&&Math.abs(To-T)<.75)); // the shorter one is named on its left, so the names never meet
+  const W=innerWidth;el.innerHTML=`${box(el,W>1100?W*.43-110:W-110,W>1100?200:W>640?220:180)}<path class="under" d="M0 0L${PX(X(T))} ${PH}H0Z"/>${gridSVG()}${[...new Set(quiet)].map(q=>ray(q,'')).join('')}${ray(T,'fit')}<path class="ray on" d="${measured(T,V.hall.vol%7+V.band)}"/>${o?ray(To,'other'):''}</svg>${axisHTML()}${endTag(T,f1(T)+' s','',mine)}${o?endTag(To,`${o.name} ${f1(To)} s`,lift?'other up':'other',his):''}<i class="head"></i><i class="dot on" data-t="${T}"></i>`;
+}
+function paint(){
+  fillRooms();
+  $$('.head').forEach(h=>h.style.left=X(t)+'%');
+  $$('.dot').forEach(d=>{const T=+d.dataset.t;d.style.left=X(Math.min(t,T))+'%';d.style.top=down(T,t)/60*100+'%'});
+  $$('.time').forEach(r=>{r.value=t;r.style.setProperty('--p',X(t)+'%');r.setAttribute('aria-valuetext',`${f1(t)} seconds after the clap`)});
+  $$('[data-now]').forEach(n=>n.textContent=f1(t)+'\u00a0s');
+  const r=$('#read');if(r){const h=V.hall||by(S.focus),T=V.hall?Tof(cur(),V.band):rt(h);r.innerHTML=t>=T?`<strong>Silent</strong> after ${f1(T)} s`:`After <strong>${f1(t)} s</strong>: ${Math.round(down(T,t))} dB quieter`}
+}
 
-          <div class="intro-aside">
-            <p class="intro-copy">
-              Independent architectural acoustics practice collaborating with structural architects on chamber halls, mastering rooms, and timber pavilions from early volume studies through impulse-response commissioning.
-            </p>
-            <div class="practice-facts">
-              <div class="fact-cell">
-                <span class="fact-num">48 Halls</span>
-                <span class="fact-lbl">Commissioned since 2012</span>
-              </div>
-              <div class="fact-cell">
-                <span class="fact-num">0.42–1.64 s</span>
-                <span class="fact-lbl">Verified RT60 envelope</span>
-              </div>
-              <div class="fact-cell">
-                <span class="fact-num">NC-15</span>
-                <span class="fact-lbl">HVAC noise ceiling</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+/* ---------- the clap ---------- */
+let AC,master;
+function sound(T,only){                              // noise in six bands, each fading 60 dB in its own time
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+  try{AC=AC||new C();AC.resume&&AC.resume();
+    master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);const now=AC.currentTime+.02;
+    HZ.forEach((hz,i)=>{if(only>=0&&i!==only)return;
+      const L=T[i],b=AC.createBuffer(2,Math.ceil(AC.sampleRate*L),AC.sampleRate);
+      for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
+      const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=hz;f.Q.value=1.2;
+      const g=AC.createGain();g.gain.setValueAtTime([.5,.6,.7,.7,.55,.4][i]*(only>=0?1.3:1),now);g.gain.exponentialRampToValueAtTime(.0005,now+L);
+      s.connect(f).connect(g).connect(master);s.start(now)});return true}catch(e){return false}
+}
+function stop(back){
+  if(!playing)return;cancelAnimationFrame(playing.raf);clearTimeout(playing.later);
+  if(master&&AC){try{master.gain.setTargetAtTime(0,AC.currentTime,.02)}catch(e){}}
+  playing=null;const b=$('#clap');if(b)b.textContent='Clap once';if(back){t=REST;paint()}
+}
+function clap(){
+  if(playing){stop(true);say('Stopped.');return}
+  const h=V.hall||by(S.focus),set=V.hall?cur():h.sets[0],own=V.hall?Tof(set,V.band):rt(h);
+  const last=V.hall?Math.max(own,V.vs?Tof(by(V.vs).sets[0],V.band):0):Math.max(...HALLS.map(rt));
+  let heard=true;if(S.sound)heard=sound(set.T,V.hall?V.band:-1);
+  $('#clap').textContent='Stop';if(!heard)say('This browser can’t play sound. The picture still runs.');else say('Clap.');
+  const t0=performance.now();let step=-1;playing={raf:0,later:0};
+  const tick=n=>{if(!playing)return;const x=Math.max(0,(n-t0)/1000);t=Math.min(x,last);
+    const q=Math.floor(x*3);if(!calm.matches||q!==step){step=q;paint()}
+    if(x<last)playing.raf=requestAnimationFrame(tick);
+    else{paint();say(V.hall?`${h.name} fell silent after ${f1(own)} seconds.`:`${h.name} fell silent after ${f1(own)} seconds. Sankt Elof held on longest, ${f1(last)} seconds.`);playing.later=setTimeout(()=>stop(true),1300)}};
+  playing.raf=requestAnimationFrame(tick);
+}
+const say=m=>{$('#live').textContent=m};
+function bindTime(plot){
+  const r=$('.time');r.addEventListener('input',()=>{stop();t=+r.value;paint()});
+  const at=e=>{const b=plot.getBoundingClientRect();if(!b.width)return;stop();t=Math.round(Math.max(0,Math.min(END,(e.clientX-b.left)/b.width*END))*20)/20;paint()};
+  plot.addEventListener('pointerdown',e=>{at(e);plot.setPointerCapture&&plot.setPointerCapture(e.pointerId)});
+  plot.addEventListener('pointermove',e=>{if(e.buttons)at(e)});
+}
+const playRow=extra=>`<div class="play">${extra}<button class="btn btn-primary btn-clap" id="clap" type="button">Clap once</button><button class="switch" id="snd" type="button" role="switch" aria-checked="${S.sound}"><i></i>Sound</button></div>`;
+function bindPlay(){
+  $('#clap').onclick=clap;
+  $('#snd').onclick=e=>{S.sound=!S.sound;keep();e.currentTarget.setAttribute('aria-checked',S.sound);if(!S.sound&&master&&AC)master.gain.setTargetAtTime(0,AC.currentTime,.02)};
+}
+const timeInput=`<input class="time" type="range" min="0" max="${END}" step="0.05" value="${REST}" aria-label="Time after the clap">`;
 
-    <!-- Commissioned Halls Index + Interactive RT60 Analyzer -->
-    <section class="commissions-section" id="commissions">
-      <div class="container">
-        <div class="section-bar">
-          <h2 class="section-title">Commissioned Halls Index</h2>
-          <div class="typology-filters" role="group" aria-label="Filter commissions by typology">
-            <button type="button" class="filter-pill" data-typology="all" aria-pressed="true">All Typologies (4)</button>
-            <button type="button" class="filter-pill" data-typology="chamber" aria-pressed="false">Concert &amp; Chamber</button>
-            <button type="button" class="filter-pill" data-typology="studio" aria-pressed="false">Mastering Studio</button>
-            <button type="button" class="filter-pill" data-typology="timber" aria-pressed="false">Timber Pavilion</button>
-          </div>
-        </div>
+/* ---------- select: one own list, same look open and closed ---------- */
+let sid=0;
+function select(host,{label,options,value,onChange,end}){
+  const id='s'+(++sid);let v=value,open=false,act=0,type='',tt;
+  host.classList.add('field');
+  host.innerHTML=`<span class="lab" id="${id}l">${label}</span><div class="sel"><button type="button" class="sel-btn" id="${id}b" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}u" aria-labelledby="${id}l ${id}v"><span class="sel-val" id="${id}v"></span>${ic('down')}</button><ul class="list${end?' to-end':''}" id="${id}u" role="listbox" aria-labelledby="${id}l" hidden>${options.map((o,i)=>`<li class="opt" role="option" id="${id}o${i}" data-i="${i}">${ic('check')}<span>${o[1]}</span>${o[2]?`<small>${o[2]}</small>`:''}</li>`).join('')}</ul></div>`;
+  const b=$('.sel-btn',host),u=$('.list',host),li=$$('.opt',host);
+  const show=()=>{const i=options.findIndex(o=>o[0]===v);$('.sel-val',host).textContent=options[i][1];li.forEach((l,j)=>l.setAttribute('aria-selected',j===i))};
+  const mark=i=>{act=(i+options.length)%options.length;li.forEach((l,j)=>l.classList.toggle('active',j===act));b.setAttribute('aria-activedescendant',id+'o'+act);li[act].scrollIntoView&&open&&li[act].scrollIntoView({block:'nearest'})};
+  const set=o=>{open=o;u.hidden=!o;b.setAttribute('aria-expanded',o);if(o){u.classList.remove('up');const r=b.getBoundingClientRect();if(r.bottom+u.offsetHeight+12>innerHeight&&r.top>u.offsetHeight+12)u.classList.add('up');mark(options.findIndex(x=>x[0]===v))}else b.removeAttribute('aria-activedescendant')};
+  const pick=i=>{v=options[i][0];show();set(false);onChange(v)};
+  b.onclick=()=>set(!open);
+  b.onkeydown=e=>{const k=e.key;
+    if(!open){if(['ArrowDown','ArrowUp'].includes(k)){e.preventDefault();set(true)}}
+    else if(k==='ArrowDown'){e.preventDefault();mark(act+1)}else if(k==='ArrowUp'){e.preventDefault();mark(act-1)}
+    else if(k==='Home'){e.preventDefault();mark(0)}else if(k==='End'){e.preventDefault();mark(options.length-1)}
+    else if(k==='Enter'||k===' '){e.preventDefault();pick(act);return}
+    else if(k==='Escape'){e.preventDefault();e.stopPropagation();set(false);return}else if(k==='Tab'){pick(act);return}
+    if(k.length===1&&k!==' '&&!e.ctrlKey&&!e.metaKey){if(!open)set(true);type+=k.toLowerCase();clearTimeout(tt);tt=setTimeout(()=>type='',600);const j=options.findIndex(o=>o[1].toLowerCase().startsWith(type));if(j>=0)mark(j)}};
+  u.onpointerdown=e=>e.preventDefault();
+  u.onclick=e=>{const l=e.target.closest('.opt');if(l)pick(+l.dataset.i)};
+  u.onpointermove=e=>{const l=e.target.closest('.opt');if(l&&+l.dataset.i!==act)mark(+l.dataset.i)};
+  b.addEventListener('blur',()=>open&&set(false));
+  show();return{set value(x){v=x;show()}};
+}
 
-        <div class="workbench-grid">
-          <!-- Left: Commissioned Halls Table -->
-          <div class="index-card">
-            <div class="index-header">
-              <span class="index-subtitle">SELECT A COMMISSION TO INSPECT OCTAVE-BAND DECAY</span>
-              <span class="index-subtitle" id="index-count">4 Spaces</span>
-            </div>
+/* ---------- home ---------- */
+const COLS=[['name','Hall',''],['kind','Kind','c-kind'],['year','Opened','c-year r'],['seats','Seats','c-seats r'],['vol','Volume','c-vol r'],['c80','Clarity','c-c80 r'],['rt','Reverberation','c-rt']];
+const key={name:h=>h.name,kind:h=>h.kind,year:h=>h.year,seats:h=>h.seats??0,vol:h=>h.vol,c80:h=>h.sets[0].c80,rt};
+function home(){
+  $('#view').innerHTML=`
+<div class="on-mass first"><section class="wide top" aria-labelledby="h1">
+<div class="lead"><h1 id="h1" tabindex="-1">I design how long a hall holds a note.</h1>
+<p class="prose">Nine commissioned halls, cut open at one scale. <span class="key">Pink</span> is the sound left in each room <span class="num" data-now>0.7&nbsp;s</span> after one handclap. Empty means silent.</p>
+${playRow('<div id="listen"></div>')}</div>
+<figure class="chart" aria-labelledby="ct"><div class="chart-h"><h2 id="ct">Decay after one clap, nine halls</h2><p id="read" class="num"></p></div><div class="plot" id="plot"></div>${timeInput}</figure></section>
+<nav class="build" id="build" aria-label="Halls, cut open"></nav></div>
+<section class="wrap band" id="halls" aria-labelledby="hh"><div class="sec-h"><h2 id="hh" tabindex="-1">Compare the halls by the second</h2><div class="filters"><div id="f-kind"></div><div id="f-sort" class="sort-sel"></div><label class="check"><input type="checkbox" id="f-adj" ${S.adj?'checked':''}>Can be changed between events</label></div></div>
+<p class="count num" id="count" role="status"></p><div id="rows"></div></section>
+<section class="wrap yours" id="your-hall" aria-labelledby="yh"><div><h2 id="yh" tabindex="-1">Put numbers to your own hall</h2><p class="prose" style="margin-top:16px">Three answers give a first guess at the seconds you would get. Send them along and we start from there.</p><div id="formbox"></div></div><aside class="on-mass calc" id="calc"></aside></section>
+<section class="practice" id="practice" aria-labelledby="ph"><div class="wrap"><div><h2 id="ph" tabindex="-1">I stay until the first audience has sat down</h2><p class="prose">Tomas Lindholm trained as a violinist, then as an engineer. Since 2009 he has worked from Gothenburg with three colleagues, on two or three halls at a time. He joins while the hall is still a drawing.</p><p class="prose">Every hall is measured again a year after opening, and the numbers here come from that second visit. Auditorium Lysa opened this year, so its numbers are from the opening week.</p></div>
+<ol class="steps">${[['Brief','2 to 4 months','We agree on the seconds with the people who will play there, and write them into the architect’s contract.'],['Model','4 to 8 months','A 1:20 plywood model, clapped at with ultrasound. Mistakes cost a day here and a year later on.'],['Mock-up','6 weeks','One bay of wall at full size. We knock on it, sing at it and listen for rattles.'],['Tuning','2 weeks','Canopy, banners and seats are set with the players in the room, before anyone buys a ticket.']].map(s=>`<li><h3>${s[0]}<small>${s[1]}</small></h3><p>${s[2]}</p></li>`).join('')}</ol></div></section>`;
+  $('#build').innerHTML=building();
+  select($('#listen'),{label:'Listen in',options:[...HALLS].sort((a,b)=>rt(b)-rt(a)).map(h=>[h.id,h.name,f1(rt(h))+' s']),value:S.focus,onChange:v=>{S.focus=v;keep();stop(true);drawHome();paint()}});
+  select($('#f-kind'),{label:'Kind of hall',options:GROUPS.map(g=>[g[0],g[1],String(HALLS.filter(h=>g[0]==='all'||h.group===g[0]).length)]),value:S.kind,onChange:v=>{S.kind=v;keep();rows()}});
+  select($('#f-sort'),{label:'Sort by',end:true,options:[['rt-','Longest first'],['rt+','Shortest first'],['name+','Name'],['year-','Newest first'],['seats-','Most seats']],value:({'rt-1':'rt-','rt1':'rt+','name1':'name+','year-1':'year-','seats-1':'seats-'})[S.sort+S.dir]||'rt-',onChange:v=>{S.sort=v.slice(0,-1);S.dir=v.endsWith('-')?-1:1;keep();rows()}});
+  $('#f-adj').onchange=e=>{S.adj=e.target.checked;keep();rows()};
+  bindPlay();bindTime($('#plot'));bindBuild();drawHome();rows();form();t=REST;paint();
+}
+function bindBuild(){
+  let was;const on=id=>{if(playing)return;if(was===undefined)was=S.focus;S.focus=id;drawHome();paint()};
+  const off=()=>{if(was===undefined)return;S.focus=was;was=undefined;drawHome();paint()};
+  $$('.room').forEach(r=>{r.onpointerenter=e=>{if(e.pointerType==='mouse')on(r.dataset.room)};r.onpointerleave=off;
+    r.onfocus=()=>{if(r.matches(':focus-visible'))on(r.dataset.room)};r.onblur=off;r.addEventListener('click',()=>{off()})});
+}
+function rows(){
+  const L=HALLS.filter(h=>(S.kind==='all'||h.group===S.kind)&&(!S.adj||h.sets.length>1)).sort((a,b)=>{const x=key[S.sort](a),y=key[S.sort](b);return(typeof x==='string'?x.localeCompare(y):x-y)*S.dir||rt(b)-rt(a)});
+  const n=L.reduce((s,h)=>s+(h.seats||0),0),q=L.filter(h=>!h.seats).length;
+  $('#count').textContent=L.length?`${L.length} ${L.length===1?'hall':'halls'}${n?`, ${int(n)} seats`:''}${q?`, ${n?'plus one studio without seats':'no seats'}`:''}`:'No halls';
+  if(!L.length){$('#rows').innerHTML=`<div class="none"><h3>No ${GROUPS.find(g=>g[0]===S.kind)[1].toLowerCase()} here can be changed between events</h3><p>Two halls can: Sankt Elof with its banners and Verkstan with its curtains.</p><button class="btn btn-quiet" type="button" id="clear">Show all nine halls</button></div>`;
+    $('#clear').onclick=()=>{S.kind='all';S.adj=false;keep();home();const h=$('#hh');h.focus({preventScroll:true})};return}
+  $('#rows').innerHTML=`<table class="tbl num"><thead><tr>${COLS.map(c=>`<th scope="col" class="${c[2]}" ${S.sort===c[0]?`aria-sort="${S.dir>0?'ascending':'descending'}"`:''}><button type="button" data-s="${c[0]}">${c[1]}${ic('up').replace('"ic"','"ic arrow"')}</button></th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr><td><div class="hall"><span class="mini">${mini(h)}</span><span><a href="#/hall/${h.id}">${h.name}</a><small>${h.place}, ${h.land}</small><small class="more">${h.kind}, ${h.seats?int(h.seats)+' seats':'no seats'}</small></span></div></td><td class="c-kind">${h.kind}<br><span class="hint">${h.form}</span></td><td class="r c-year">${h.year}</td><td class="r c-seats">${h.seats?int(h.seats):'<span class="hint">None, studio</span>'}</td><td class="r c-vol">${int(h.vol)} m³</td><td class="r c-c80">${neg((h.sets[0].c80>0?'+':'')+f1(h.sets[0].c80))} dB</td><td class="c-rt"><span class="hold"><span><i style="width:${rt(h)/3.2*100}%"></i></span><b>${f1(rt(h))} s</b></span></td></tr>`).join('')}</tbody></table>`; // bar width is the value
+  $$('.tbl th button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=['name','kind'].includes(k)?1:-1}keep();rows();$(`.tbl th button[data-s="${k}"]`).focus()});
+}
 
-            <div class="table-scroll">
-              <table class="hall-table">
-                <thead>
-                  <tr>
-                    <th>Commission</th>
-                    <th>Year</th>
-                    <th>Volume</th>
-                    <th>Mid RT60</th>
-                  </tr>
-                </thead>
-                <tbody id="hall-tbody">
-                  <tr data-hall="norrmalm" data-typology="chamber" data-selected="true">
-                    <td>
-                      <button type="button" class="hall-select-btn" data-select-hall="norrmalm" aria-pressed="true">
-                        <span class="hall-name">
-                          <span>Norrmalm Chamber Hall</span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"/>
-                            <polyline points="7 7 17 7 17 17"/>
-                          </svg>
-                        </span>
-                        <span class="hall-loc">Stockholm, Sweden · 380 Seats</span>
-                      </button>
-                    </td>
-                    <td class="mono-cell">2025</td>
-                    <td class="mono-cell">3,420 m³</td>
-                    <td class="mono-cell">1.38 s</td>
-                  </tr>
+/* ---------- your hall ---------- */
+const D=Object.assign({use:'orchestra',seats:'1200',vol:'10000',name:'',mail:'',city:'',visit:false},store.get('draft')||{});
+const num=s=>/^\s*\d[\d\s,.’']*$/.test(String(s))?+String(s).replace(/[^\d]/g,''):NaN;
+/* Sabine: 0.6 m² per person, walls and ceiling at 9 %, plus the air */
+const area=(v,n)=>.6*n+.003*v+6.6*Math.pow(v,2/3)*.09,guess=(v,n)=>.161*v/area(v,n);
+const LIM={seats:[50,3000,'seats'],vol:[500,30000,'m³']};
+const bad={
+  seats:v=>{const n=num(v);return n>=50&&n<=3000?'':'Enter 50 to 3,000 seats, for example 1200'},
+  vol:v=>{const n=num(v);return n>=500&&n<=30000?'':'Enter 500 to 30,000 cubic metres, for example 10000'},
+  name:v=>v.trim()?'':'Enter your name, so I know who to answer',
+  mail:v=>/^\S+@\S+\.\S{2,}$/.test(v.trim())?'':v.trim()?'Check the address. It needs an @ and an ending, like anna@hall.se':'Enter an e-mail address for the answer'};
+function form(sent){
+  const box=$('#formbox');
+  if(sent){box.innerHTML=`<div class="done" role="status"><h3 tabindex="-1" id="sent">Brief sent, ${sent.name.replace(/[<&]/g,'')}</h3><p class="prose">Tomas answers within three working days, to ${sent.mail.replace(/[<&]/g,'')}. It helps to have drawings at 1:200 ready by then.</p><p class="hint">This is a sample site, so nothing has left your browser.</p><button class="btn btn-quiet" type="button" id="again">Write another brief</button></div>`;$('#sent').focus();$('#again').onclick=()=>{form();$('#yh').focus()};return}
+  const field=(k,l,at,hint='')=>`<div class="field"><label class="lab" for="d-${k}">${l}</label>${hint?`<span class="hint" id="h-${k}">${hint}</span>`:''}<input class="input" id="d-${k}" data-k="${k}" ${at} value="${String(D[k]).replace(/"/g,'&quot;')}"><p class="err" id="e-${k}" hidden></p></div>`;
+  const pair=(k,l,step,u)=>`<div class="pair"><label class="lab" for="d-${k}">${l}</label><input type="range" id="r-${k}" data-r="${k}" min="${LIM[k][0]}" max="${LIM[k][1]}" step="${step}" aria-label="${l}, slider"><div class="unit ${k}"><input class="input num" id="d-${k}" data-k="${k}" inputmode="numeric" autocomplete="off" value="${int(num(D[k])||0)}">${u?`<span>${u}</span>`:''}</div><p class="err" id="e-${k}" hidden></p></div>`;
+  box.innerHTML=`<form class="form" id="brief" novalidate><div id="d-use"></div>${pair('seats','Seats',10,'')}${pair('vol','Volume of the room',100,'m³')}
+<div class="two">${field('name','Your name','autocomplete="name"')}${field('mail','E-mail','type="email" autocomplete="email" inputmode="email"')}</div>${field('city','City or building (optional)','autocomplete="off"')}
+<label class="check" style="padding-block:0"><input type="checkbox" id="d-visit" ${D.visit?'checked':''}>I would like to visit a finished hall first</label>
+<div><button class="btn btn-primary" type="submit" id="send">Send brief</button></div></form>`;
+  const f=$('#brief'),save=()=>store.set('draft',D);
+  select($('#d-use'),{label:'What will be played there?',options:USES.map(u=>[u[0],u[1],`${f1(u[2])} to ${f1(u[3])} s`]),value:D.use,onChange:v=>{D.use=v;save();calc()}});
+  const err=(k,m)=>{const i=$('#d-'+k),e=$('#e-'+k);e.hidden=!m;e.innerHTML=m?ic('warn')+`<span>${m}</span>`:'';if(m){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby','e-'+k)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}};
+  const sync=k=>{const r=$('#r-'+k),n=Math.max(LIM[k][0],Math.min(LIM[k][1],num(D[k])||0));r.value=n;r.style.setProperty('--p',(n-LIM[k][0])/(LIM[k][1]-LIM[k][0])*100+'%');r.setAttribute('aria-valuetext',`${int(n)} ${LIM[k][2]}`)};
+  f.addEventListener('input',e=>{const i=e.target;if(i.dataset.r){D[i.dataset.r]=i.value;$('#d-'+i.dataset.r).value=int(+i.value);err(i.dataset.r,'');sync(i.dataset.r);calc()}
+    else if(i.dataset.k){D[i.dataset.k]=i.value;if(i.getAttribute('aria-invalid'))err(i.dataset.k,bad[i.dataset.k](i.value));if(LIM[i.dataset.k]&&!bad[i.dataset.k](i.value)){sync(i.dataset.k);calc()}}save()});
+  f.addEventListener('focusout',e=>{const k=e.target.dataset.k;if(LIM[k]||(k==='mail'&&e.target.value)){err(k,bad[k](e.target.value));if(LIM[k]&&!bad[k](e.target.value))e.target.value=int(num(e.target.value))}});
+  $('#d-visit').onchange=e=>{D.visit=e.target.checked;save()};
+  f.onsubmit=e=>{e.preventDefault();const b=$('#send');if(b.getAttribute('aria-disabled'))return;let first;for(const k of['seats','vol','name','mail']){const m=bad[k](String(D[k]));err(k,m);if(m&&!first)first=k}
+    if(first){$('#d-'+first).focus();return}
+    b.setAttribute('aria-disabled','true');b.textContent='Sending brief…';setTimeout(()=>{const s={...D};D.name=D.mail=D.city='';D.visit=false;save();if($('#brief'))form(s)},700)};
+  sync('seats');sync('vol');calc();
+}
+let ct;
+function calc(){
+  const u=USES.find(x=>x[0]===D.use),n=num(D.seats),v=num(D.vol),T=guess(v,n),r=Math.round(T*10)/10,[,,lo,hi,what]=u;
+  let msg,foot='';
+  if(r>hi){const a=Math.round((area(v,n)*(T/hi)-area(v,n))/10)*10;msg=`${f1(r-hi)} s too long for ${what}. It takes about ${int(a)} m² of absorption to bring it down.`}
+  else if(r<lo){let w=v;while(guess(w,n)<lo&&w<200000)w+=50;msg=guess(w,n)<lo?`Too short for ${what}, and more height alone will not fix it. Fewer seats would.`:`${f1(lo-r)} s too short for ${what}. The room needs about ${int(Math.round((w-v)/100)*100)} m³ more air.`}
+  else msg=`Right for ${what}. The shape decides the rest.`;
+  const near=[...HALLS].sort((a,b)=>Math.abs(rt(a)-r)-Math.abs(rt(b)-r))[0],M=5,p=x=>Math.min(100,x/M*100);
+  $('#calc').innerHTML=`<h3>Your hall would hold a note for about</h3><p class="big num">${f1(r)} <small>seconds</small></p><p class="say">${msg}</p>
+<div class="axis" role="img" aria-label="Your hall ${f1(r)} seconds. Wanted for ${what}: ${f1(lo)} to ${f1(hi)} seconds."><i class="want" style="left:${p(lo)}%;width:${p(hi)-p(lo)}%"></i><i class="got" style="width:${p(r)}%"></i></div>
+<div class="axis-l num" aria-hidden="true"><span style="left:0">0 s</span><span style="left:${p((lo+hi)/2)}%">wanted ${f1(lo)} to ${f1(hi)} s</span></div>
+<p class="foot">That is ${f1(v/n)} m³ of air per seat. The closest hall in the index is <a href="#/hall/${near.id}">${near.name}</a> with ${f1(rt(near))} s. Estimated with Sabine’s formula for a full room, before any design.</p>`;
+  clearTimeout(ct);if(document.activeElement&&document.activeElement.closest('#brief'))ct=setTimeout(()=>say(`About ${f1(r)} seconds. ${msg}`),700);
+}
 
-                  <tr data-hall="kunsthalle" data-typology="studio" data-selected="false">
-                    <td>
-                      <button type="button" class="hall-select-btn" data-select-hall="kunsthalle" aria-pressed="false">
-                        <span class="hall-name">
-                          <span>Kunsthalle Tonstudio</span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"/>
-                            <polyline points="7 7 17 7 17 17"/>
-                          </svg>
-                        </span>
-                        <span class="hall-loc">Zurich, Switzerland · Control &amp; Live</span>
-                      </button>
-                    </td>
-                    <td class="mono-cell">2024</td>
-                    <td class="mono-cell">680 m³</td>
-                    <td class="mono-cell">0.42 s</td>
-                  </tr>
+/* ---------- one hall ---------- */
+const METRICS=[
+ ['rt','Reverberation','Time until a clap is 60 dB quieter',0,3.6,x=>f1(x)+' s'],
+ ['edt','Early decay','How long it feels while the music goes on',0,3.6,x=>f1(x)+' s'],
+ ['c80','Clarity, C80','Sound in the first 80 ms against the rest',-8,12,x=>neg((x>0?'+':'')+f1(x))+' dB'],
+ ['g','Strength, G','How loud the room makes an orchestra',0,16,x=>f1(x)+' dB'],
+ ['lf','From the sides','Share of early sound that comes sideways',0,.4,x=>Math.round(x*100)+'%'],
+ ['br','Warmth','Bass length divided by middle length',.8,1.4,x=>x.toFixed(2)],
+ ['nr','Background noise','The empty hall with the air running',5,25,x=>'NR '+x]];
+const val=(s,k)=>k==='rt'?mid(s.T):k==='br'?Math.round((s.T[0]+s.T[1])/(s.T[2]+s.T[3])*100)/100:s[k];
+function metrics(){
+  const s=cur(),o=V.vs&&by(V.vs);let ok=0,all=0;
+  const html=METRICS.map(([k,n,d,a,b,fm])=>{const x=val(s,k),y=o?val(o.sets[0],k):null,w=k==='nr'?[a,s.want.nr]:s.want[k==='edt'?'rt':k],p=q=>Math.max(0,Math.min(100,(q-a)/(b-a)*100));
+    const vs=o?`<small>${o.name.split(' ').pop()} ${y==null?'not measured':fm(y)}</small>`:'';
+    if(x==null)return `<li class="m"><div><h3>${n}</h3><p>${d}</p></div><p class="trk-w">Not measured: ${k==='g'?'a studio has no fixed stage':'it says little in a room for speech'}</p><p class="val">—<span class="vh"> not measured</span>${vs}</p></li>`;
+    all++;const inn=x>=w[0]&&x<=w[1];if(inn)ok++;const wt=k==='nr'?`Asked for ${fm(w[1])} or less`:k==='lf'?`Asked for ${Math.round(w[0]*100)} to ${fm(w[1])}`:`Asked for ${neg(k==='br'?w[0].toFixed(2):(k==='c80'&&w[0]>0?'+':'')+f1(w[0]))} to ${fm(w[1])}`;
+    return `<li class="m"><div><h3>${n}</h3><p>${d}</p></div><div class="trk-w"><div class="trk" aria-hidden="true"><i class="want" style="left:${p(w[0])}%;width:${p(w[1])-p(w[0])}%"></i>${y!=null?`<i class="vs" style="left:${p(y)}%"></i>`:''}<i class="at" style="left:${p(x)}%"></i></div><p class="st num ${inn?'':'out'}">${wt}${inn?'':x<w[0]?', just under':', just over'}</p></div><p class="val">${fm(x)}${vs}</p></li>`}).join('');
+  $('#mets').innerHTML=html;$('#mets-n').textContent=ok===all?`All ${all} measured values are inside what the client asked for.`:`${ok} of ${all} measured values are inside what the client asked for.`;
+  $('#mets-k').textContent=`Pale band: asked for. Line: measured, ${V.hall.year>2025?'in the opening week':'one year after opening'}${o?`. Ring: ${o.name}`:''}.`;
+}
+function hall(id){
+  const h=by(id),i=HALLS.indexOf(h);V.hall=h;V.set=0;V.band=-1;V.vs=PAIR[id]; // a number of seconds says little alone, so another hall stands beside it from the start
+  const order=[...HALLS].sort((a,b)=>rt(b)-rt(a)),j=order.indexOf(h),prev=order[j-1],next=order[j+1];
+  $('#view').innerHTML=`
+<div class="on-mass"><div class="wide h-top"><div class="h-main"><div class="h-left"><a class="back" href="#/">${ic('left')}All nine halls</a><h1 id="h1" tabindex="-1">${h.name}</h1><p class="facts num">${h.kind}, ${h.form}. ${h.place}, ${h.land}, ${h.year}. ${h.seats?int(h.seats)+'&nbsp;seats':'No seats'}, ${int(h.vol)}&nbsp;m³.</p><div class="h-room" id="bigroom"></div></div><div class="h-side">
+${h.sets.length>1?`<div class="field"><span class="lab" id="setl">Room set for the event</span><div class="seg" role="group" aria-labelledby="setl">${h.sets.map((s,k)=>`<button type="button" data-set="${k}" aria-pressed="${!k}">${s.name}</button>`).join('')}</div></div>`:''}
+<div class="field"><span class="lab" id="bl">Pick a pitch, from low to high</span><div class="bands" role="group" aria-labelledby="bl" id="bands"></div></div>
+<figure class="chart" style="flex:1" aria-labelledby="ct2"><div class="chart-h"><h2 id="ct2"></h2><p id="read" class="num"></p></div><div class="plot" id="plot2"></div>${timeInput}</figure>
+${playRow('<div id="vs"></div>')}</div></div></div></div>
+<div class="wrap h-body"><section aria-labelledby="mh"><h2 id="mh">What the room does, and what was asked</h2><p style="margin-top:12px" id="mets-n"></p><p class="hint" id="mets-k" style="margin-top:4px"></p><ul class="m-list" id="mets"></ul></section>
+<section class="notes" aria-labelledby="nh"><h2 id="nh">Why it sounds this way</h2><p class="prose">${h.need}</p><p class="prose">${h.did}</p><dl class="credits"><dt>Client</dt><dd>${h.client}</dd><dt>Architect</dt><dd>${h.architect}</dd><dt>Acoustics</dt><dd>Tomas Lindholm</dd><dt>Measured</dt><dd class="num">${h.year>2025?'Opening week, 2026':h.year+1}, with an audience</dd></dl></section></div>
+<nav class="next" aria-label="Next halls by length"><div class="wrap">${prev?`<a href="#/hall/${prev.id}"><span class="mini">${mini(prev)}</span><span>${prev.name}<small>Holds longer, ${f1(rt(prev))} s</small></span></a>`:'<p class="hint">No hall in the index holds longer.</p>'}${next?`<a href="#/hall/${next.id}"><span>${next.name}<small>Lets go sooner, ${f1(rt(next))} s</small></span><span class="mini">${mini(next)}</span></a>`:'<p class="hint last">No hall in the index lets go sooner.</p>'}</div></nav>`;
+  const refresh=()=>{const s=cur(),T=Tof(s,V.band),o=V.vs&&by(V.vs);stop();t=REST;
+    $('#bigroom').innerHTML=stage(h,o,T,o?Tof(o.sets[0],V.band):0,V.set);
+    $('#bands').innerHTML=[['All',mid(s.T)],...BANDS.map((b,k)=>[b,s.T[k]])].map(([b,x],k)=>`<button type="button" data-b="${k-1}" aria-pressed="${k-1===V.band}">${b}<b>${f1(x)} s</b></button>`).join('');
+    $('#ct2').textContent=V.band<0?'Decay, middle of 500 Hz and 1 kHz':`Decay at ${BANDS[V.band]}`;
+    drawHall();metrics();paint()};
+  $('#bands').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.band=+b.dataset.b;refresh();$(`#bands [data-b="${V.band}"]`).focus()};
+  $$('.seg button').forEach(b=>b.onclick=()=>{V.set=+b.dataset.set;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh();say(`${b.textContent}: ${f1(mid(cur().T))} seconds.`)});
+  select($('#vs'),{label:'Compare with',options:[['','No other hall'],...order.filter(x=>x!==h).map(x=>[x.id,x.name,f1(rt(x))+' s'])],value:V.vs,onChange:v=>{V.vs=v;refresh()}});
+  bindPlay();bindTime($('#plot2'));refresh();
+}
 
-                  <tr data-hall="kamigamo" data-typology="timber" data-selected="false">
-                    <td>
-                      <button type="button" class="hall-select-btn" data-select-hall="kamigamo" aria-pressed="false">
-                        <span class="hall-name">
-                          <span>Kamigamo Timber Pavilion</span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"/>
-                            <polyline points="7 7 17 7 17 17"/>
-                          </svg>
-                        </span>
-                        <span class="hall-loc">Kyoto, Japan · Choral &amp; Gagaku</span>
-                      </button>
-                    </td>
-                    <td class="mono-cell">2024</td>
-                    <td class="mono-cell">1,940 m³</td>
-                    <td class="mono-cell">1.64 s</td>
-                  </tr>
-
-                  <tr data-hall="bjorvika" data-typology="chamber" data-selected="false">
-                    <td>
-                      <button type="button" class="hall-select-btn" data-select-hall="bjorvika" aria-pressed="false">
-                        <span class="hall-name">
-                          <span>Bjørvika Listening Room</span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                            <line x1="7" y1="17" x2="17" y2="7"/>
-                            <polyline points="7 7 17 7 17 17"/>
-                          </svg>
-                        </span>
-                        <span class="hall-loc">Oslo, Norway · 140 Seats</span>
-                      </button>
-                    </td>
-                    <td class="mono-cell">2023</td>
-                    <td class="mono-cell">1,180 m³</td>
-                    <td class="mono-cell">0.86 s</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Right: Interactive Acoustic Analysis Panel -->
-          <div class="analysis-panel" id="analysis-panel" aria-live="polite">
-            <div class="panel-head">
-              <div>
-                <p class="panel-kicker" id="panel-kicker">STOCKHOLM · COMMISSION 01 · CHAMBER HALL</p>
-                <h3 class="panel-hall-title" id="panel-title">Norrmalm Chamber Hall</h3>
-                <p class="panel-hall-desc" id="panel-desc">
-                  Shoebox timber-lined hall tuned for unamplified string quartets and solo piano, using variable mineral-wool banners concealed behind birch battens.
-                </p>
-              </div>
-              <div class="mode-switch" role="group" aria-label="Curve display mode">
-                <button type="button" class="mode-btn" data-curve-mode="both" aria-pressed="true">Both Curves</button>
-                <button type="button" class="mode-btn" data-curve-mode="unoccupied" aria-pressed="false">Unoccupied Only</button>
-                <button type="button" class="mode-btn" data-curve-mode="occupied" aria-pressed="false">Occupied Only</button>
-              </div>
-            </div>
-
-            <div class="metrics-row">
-              <div class="metric-tile">
-                <span class="metric-k">Room Volume</span>
-                <span class="metric-v" id="m-volume">3,420 m³</span>
-              </div>
-              <div class="metric-tile">
-                <span class="metric-k">Mid RT60 (1 kHz)</span>
-                <span class="metric-v" id="m-rt60">1.38 s</span>
-              </div>
-              <div class="metric-tile">
-                <span class="metric-k">Early Decay (EDT)</span>
-                <span class="metric-v" id="m-edt">1.29 s</span>
-              </div>
-              <div class="metric-tile">
-                <span class="metric-k">Speech STI</span>
-                <span class="metric-v" id="m-sti">0.64</span>
-              </div>
-            </div>
-
-            <!-- Interactive SVG RT60 Decay Curve -->
-            <div class="chart-box">
-              <div class="chart-head">
-                <h4 class="chart-title">RT60 Reverberation Time by Octave Band (63 Hz – 8 kHz)</h4>
-                <div class="chart-legend">
-                  <span class="legend-entry">
-                    <svg width="24" height="10" aria-hidden="true">
-                      <line x1="0" y1="5" x2="24" y2="5" stroke="#8A4B1C" stroke-width="2.25"/>
-                      <circle cx="12" cy="5" r="3" fill="#8A4B1C"/>
-                    </svg>
-                    <span>Unoccupied (Measured)</span>
-                  </span>
-                  <span class="legend-entry">
-                    <svg width="24" height="10" aria-hidden="true">
-                      <line x1="0" y1="5" x2="24" y2="5" stroke="#2F4858" stroke-width="2" stroke-dasharray="5 3"/>
-                      <rect x="9.5" y="2.5" width="5" height="5" fill="#2F4858"/>
-                    </svg>
-                    <span>Occupied (Target)</span>
-                  </span>
-                </div>
-              </div>
-
-              <svg class="rt60-svg" id="rt60-svg" viewBox="0 0 640 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive RT60 octave-band decay curve comparing unoccupied and occupied reverberation time">
-                <!-- Y Gridlines (0.0s to 2.2s) -->
-                <line x1="52" y1="22" x2="612" y2="22" stroke="#D6D3C9" stroke-width="1"/>
-                <line x1="52" y1="62" x2="612" y2="62" stroke="#D6D3C9" stroke-width="1"/>
-                <line x1="52" y1="102" x2="612" y2="102" stroke="#D6D3C9" stroke-width="1"/>
-                <line x1="52" y1="142" x2="612" y2="142" stroke="#D6D3C9" stroke-width="1"/>
-                <line x1="52" y1="182" x2="612" y2="182" stroke="#57554E" stroke-width="1.25"/>
-
-                <text x="44" y="26" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">2.2 s</text>
-                <text x="44" y="66" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">1.65 s</text>
-                <text x="44" y="106" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">1.10 s</text>
-                <text x="44" y="146" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">0.55 s</text>
-                <text x="44" y="186" fill="#57554E" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">0.0 s</text>
-
-                <!-- Active Band Guide Line -->
-                <line id="active-band-guide" x1="372" y1="18" x2="372" y2="182" stroke="#8A4B1C" stroke-width="1" stroke-dasharray="3 3"/>
-
-                <!-- Curves -->
-                <path id="curve-occupied" d="" stroke="#2F4858" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
-                <path id="curve-unoccupied" d="" stroke="#8A4B1C" stroke-width="2.5" fill="none"/>
-                <g id="curve-nodes"></g>
-
-                <!-- X Axis Octave Labels -->
-                <g id="x-axis-labels"></g>
-              </svg>
-
-              <div class="band-inspector" id="band-buttons" role="group" aria-label="Select octave band to inspect"></div>
-              <div class="band-readout" id="band-readout">
-                1 kHz Octave Band · Unoccupied: 1.38 s · Occupied Target: 1.24 s (Δ -0.14 s)
-              </div>
-            </div>
-
-            <!-- Surface Material Absorption Breakdown -->
-            <div class="absorption-box">
-              <h4 class="absorption-heading">Surface Material Absorption Breakdown (500 Hz Sabine α)</h4>
-              <table class="abs-table">
-                <thead>
-                  <tr>
-                    <th>Surface Assembly</th>
-                    <th>Area Share</th>
-                    <th>α (500 Hz)</th>
-                    <th>Absorption Profile</th>
-                  </tr>
-                </thead>
-                <tbody id="abs-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Acoustic Notes -->
-    <section class="notes-section" id="notes">
-      <div class="container">
-        <div class="section-bar">
-          <h2 class="section-title">Acoustic Notes</h2>
-        </div>
-        <div class="notes-grid">
-          <article class="note-card">
-            <span class="note-meta">NOTE 01 · TIMBER SHELLS</span>
-            <h3 class="note-title">Low-Frequency Damping in Cross-Laminated Timber</h3>
-            <p class="note-excerpt">
-              Thick CLT wall diaphragms absorb naturally between 63 Hz and 125 Hz when mounted over resilient air cavities, preventing modal boom without heavy fiberglass liners.
-            </p>
-          </article>
-          <article class="note-card">
-            <span class="note-meta">NOTE 02 · CHAMBER GEOMETRY</span>
-            <h3 class="note-title">Early Lateral Energy Fraction in 350-Seat Halls</h3>
-            <p class="note-excerpt">
-              Keeping parallel side walls within 16.5 m preserves strong early lateral reflections (LF80 &gt; 0.24), lending small ensembles warmth without smearing articulation.
-            </p>
-          </article>
-          <article class="note-card">
-            <span class="note-meta">NOTE 03 · FIELD VERIFICATION</span>
-            <h3 class="note-title">ISO 3382-1 Dodecahedron Sweep Protocol</h3>
-            <p class="note-excerpt">
-              Every hall is commissioned across 12 source-receiver pairs with logarithmic sine sweeps prior to seat upholstery handover and after full audience occupancy.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Studio Contact & Inquiry -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-card">
-            <p class="intro-kicker">STUDIO COMMISSIONS</p>
-            <h2 class="section-title">Consult on a Room Brief</h2>
-            <p class="intro-copy">
-              Accepting 2026–2027 architectural acoustic commissions for concert halls, cultural pavilions, and critical listening facilities across Europe and Japan.
-            </p>
-            <div class="practice-facts">
-              <div class="fact-cell">
-                <span class="fact-num">Stockholm</span>
-                <span class="fact-lbl">Sibyllegatan 44</span>
-              </div>
-              <div class="fact-cell">
-                <span class="fact-num">Zurich</span>
-                <span class="fact-lbl">Limmatquai 92</span>
-              </div>
-              <div class="fact-cell">
-                <span class="fact-num">Direct</span>
-                <span class="fact-lbl">studio@lindholm-acoustics.se</span>
-              </div>
-            </div>
-          </div>
-
-          <form class="contact-card" id="inquiry-form">
-            <div class="field-stack">
-              <label for="inq-name" class="field-label">Architect / Institution Name (Required)</label>
-              <input type="text" id="inq-name" name="name" class="field-input" autocomplete="name" required placeholder="Kengo Architectural Studio">
-            </div>
-            <div class="field-stack">
-              <label for="inq-email" class="field-label">Email Address (Required)</label>
-              <input type="email" id="inq-email" name="email" class="field-input" autocomplete="email" required placeholder="briefs@studio.example">
-            </div>
-            <div class="field-stack">
-              <label for="inq-brief" class="field-label">Room Volume &amp; Target RT60 Envelope (Required)</label>
-              <textarea id="inq-brief" name="brief" class="field-textarea" rows="3" required placeholder="Approx. 2,200 m³ timber recital room, target 1.4 s RT60 at 1 kHz..."></textarea>
-            </div>
-            <button type="submit" class="btn-copper">
-              <span>Send Commission Brief</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </button>
-            <div class="inquiry-feedback" id="inquiry-feedback" hidden aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-card">
-        <span>Tomas Lindholm Architectural Acoustics AB · Stockholm &amp; Zurich</span>
-        <span class="index-subtitle">ISO 3382-1 · DIN 18041 · 2026 Archive</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const BANDS = ['63 Hz', '125 Hz', '250 Hz', '500 Hz', '1 kHz', '2 kHz', '4 kHz', '8 kHz'];
-
-      const HALLS = {
-        norrmalm: {
-          kicker: 'STOCKHOLM · COMMISSION 01 · CHAMBER HALL',
-          title: 'Norrmalm Chamber Hall',
-          desc: 'Shoebox timber-lined hall tuned for unamplified string quartets and solo piano, using variable mineral-wool banners concealed behind birch battens.',
-          volume: '3,420 m³',
-          rt60: '1.38 s',
-          edt: '1.29 s',
-          sti: '0.64',
-          unoccupied: [1.62, 1.54, 1.46, 1.41, 1.38, 1.31, 1.14, 0.92],
-          occupied:   [1.56, 1.45, 1.35, 1.28, 1.24, 1.18, 1.02, 0.84],
-          materials: [
-            { name: 'Quarter-sawn Birch Acoustic Battens (28% open)', share: '42%', alpha: 0.28 },
-            { name: 'Lime Plaster Ceiling Reflector Cloud', share: '24%', alpha: 0.06 },
-            { name: 'Upholstered Beech Seating (Occupied equiv.)', share: '22%', alpha: 0.68 },
-            { name: 'Stage Spruce Sprung Floor', share: '12%', alpha: 0.14 }
-          ]
-        },
-        kunsthalle: {
-          kicker: 'ZURICH · COMMISSION 02 · MASTERING STUDIO',
-          title: 'Kunsthalle Tonstudio',
-          desc: 'Reflection-free control room with non-environment front baffle and quadratic residue cedar diffusers tuned for wide-band stereo mastering.',
-          volume: '680 m³',
-          rt60: '0.42 s',
-          edt: '0.36 s',
-          sti: '0.86',
-          unoccupied: [0.58, 0.49, 0.44, 0.43, 0.42, 0.40, 0.36, 0.31],
-          occupied:   [0.56, 0.47, 0.42, 0.41, 0.39, 0.38, 0.34, 0.29],
-          materials: [
-            { name: 'Deep Broadband Membrane Bass Traps (Rear)', share: '36%', alpha: 0.82 },
-            { name: 'QRD-17 Oiled Cedar Diffuser Array', share: '26%', alpha: 0.22 },
-            { name: 'Flush Mineral Concrete Monitor Wall', share: '22%', alpha: 0.04 },
-            { name: 'Acoustic Felt Cloud & Wool Carpet', share: '16%', alpha: 0.56 }
-          ]
-        },
-        kamigamo: {
-          kicker: 'KYOTO · COMMISSION 03 · TIMBER PAVILION',
-          title: 'Kamigamo Timber Pavilion',
-          desc: 'Sugi cedar and hinoki structural pavilion balanced for unaccompanied choral resonance and traditional wind ensembles without electronic reinforcement.',
-          volume: '1,940 m³',
-          rt60: '1.64 s',
-          edt: '1.58 s',
-          sti: '0.57',
-          unoccupied: [1.44, 1.56, 1.68, 1.69, 1.64, 1.51, 1.28, 1.02],
-          occupied:   [1.38, 1.46, 1.52, 1.49, 1.44, 1.32, 1.12, 0.89],
-          materials: [
-            { name: '45 mm Hinoki Shiplap Coffered Ceiling', share: '34%', alpha: 0.12 },
-            { name: 'Ram-Earth Perimeter Acoustic Base', share: '28%', alpha: 0.16 },
-            { name: 'Slatted Sugi Side Diffusion Screens', share: '22%', alpha: 0.24 },
-            { name: 'Woven Tatami & Floor Bench Seating', share: '16%', alpha: 0.44 }
-          ]
-        },
-        bjorvika: {
-          kicker: 'OSLO · COMMISSION 04 · LISTENING ROOM',
-          title: 'Bjørvika Listening Room',
-          desc: 'Intimate 140-seat electro-acoustic and contemporary recital room featuring micro-perforated Nordic ash panels and Helmholtz slot resonators.',
-          volume: '1,180 m³',
-          rt60: '0.86 s',
-          edt: '0.81 s',
-          sti: '0.74',
-          unoccupied: [1.04, 0.96, 0.91, 0.88, 0.86, 0.82, 0.72, 0.61],
-          occupied:   [0.98, 0.89, 0.83, 0.79, 0.77, 0.73, 0.65, 0.55],
-          materials: [
-            { name: 'Micro-perforated Nordic Ash Wall Panels', share: '38%', alpha: 0.46 },
-            { name: 'Helmholtz Corner Slot Absorbers', share: '18%', alpha: 0.72 },
-            { name: 'Cast Terrazzo Parterre Floor', share: '24%', alpha: 0.03 },
-            { name: 'Wool-Draped Removable Side Curtains', share: '20%', alpha: 0.58 }
-          ]
-        }
-      };
-
-      const mobileToggle = document.getElementById('mobile-nav-toggle');
-      const mastheadNav = document.getElementById('masthead-nav');
-      mobileToggle.addEventListener('click', () => {
-        const open = mastheadNav.classList.toggle('is-open');
-        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-
-      const hallRows = Array.from(document.querySelectorAll('#hall-tbody tr'));
-      const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
-      const indexCount = document.getElementById('index-count');
-      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
-
-      const panelKicker = document.getElementById('panel-kicker');
-      const panelTitle = document.getElementById('panel-title');
-      const panelDesc = document.getElementById('panel-desc');
-      const mVolume = document.getElementById('m-volume');
-      const mRt60 = document.getElementById('m-rt60');
-      const mEdt = document.getElementById('m-edt');
-      const mSti = document.getElementById('m-sti');
-
-      const curveUnocc = document.getElementById('curve-unoccupied');
-      const curveOcc = document.getElementById('curve-occupied');
-      const curveNodes = document.getElementById('curve-nodes');
-      const xLabelsGroup = document.getElementById('x-axis-labels');
-      const activeGuide = document.getElementById('active-band-guide');
-      const bandButtonsWrap = document.getElementById('band-buttons');
-      const bandReadout = document.getElementById('band-readout');
-      const absTbody = document.getElementById('abs-tbody');
-
-      let currentHallKey = 'norrmalm';
-      let currentBandIdx = 4; // 1 kHz default
-      let curveMode = 'both';
-
-      const xPos = (i) => 64 + (i / 7) * 532;
-      const yPos = (s) => 182 - Math.min(1, s / 2.2) * 160;
-
-      // Render static X axis labels once
-      BANDS.forEach((b, i) => {
-        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t.setAttribute('x', xPos(i));
-        t.setAttribute('y', '206');
-        t.setAttribute('fill', '#57554E');
-        t.setAttribute('font-family', 'IBM Plex Mono, monospace');
-        t.setAttribute('font-size', '10');
-        t.setAttribute('text-anchor', 'middle');
-        t.textContent = b;
-        xLabelsGroup.appendChild(t);
-      });
-
-      function renderAnalysis() {
-        const h = HALLS[currentHallKey];
-        panelKicker.textContent = h.kicker;
-        panelTitle.textContent = h.title;
-        panelDesc.textContent = h.desc;
-        mVolume.textContent = h.volume;
-        mRt60.textContent = h.rt60;
-        mEdt.textContent = h.edt;
-        mSti.textContent = h.sti;
-
-        const unoccD = h.unoccupied.map((v, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)} ${yPos(v).toFixed(1)}`).join(' ');
-        const occD = h.occupied.map((v, i) => `${i === 0 ? 'M' : 'L'}${xPos(i).toFixed(1)} ${yPos(v).toFixed(1)}`).join(' ');
-
-        curveUnocc.setAttribute('d', curveMode === 'occupied' ? '' : unoccD);
-        curveOcc.setAttribute('d', curveMode === 'unoccupied' ? '' : occD);
-
-        curveNodes.innerHTML = '';
-        BANDS.forEach((_, i) => {
-          const cx = xPos(i);
-          if (curveMode !== 'occupied') {
-            const cyU = yPos(h.unoccupied[i]);
-            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            c.setAttribute('cx', cx);
-            c.setAttribute('cy', cyU);
-            c.setAttribute('r', i === currentBandIdx ? '5.5' : '3.5');
-            c.setAttribute('fill', i === currentBandIdx ? '#FAF9F6' : '#8A4B1C');
-            c.setAttribute('stroke', '#8A4B1C');
-            c.setAttribute('stroke-width', '2');
-            curveNodes.appendChild(c);
-          }
-          if (curveMode !== 'unoccupied') {
-            const cyO = yPos(h.occupied[i]);
-            const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-            const sz = i === currentBandIdx ? 8 : 6;
-            r.setAttribute('x', cx - sz / 2);
-            r.setAttribute('y', cyO - sz / 2);
-            r.setAttribute('width', sz);
-            r.setAttribute('height', sz);
-            r.setAttribute('fill', i === currentBandIdx ? '#FAF9F6' : '#2F4858');
-            r.setAttribute('stroke', '#2F4858');
-            r.setAttribute('stroke-width', '1.75');
-            curveNodes.appendChild(r);
-          }
-        });
-
-        activeGuide.setAttribute('x1', xPos(currentBandIdx));
-        activeGuide.setAttribute('x2', xPos(currentBandIdx));
-
-        // Render interactive octave band buttons
-        bandButtonsWrap.innerHTML = '';
-        BANDS.forEach((b, i) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'band-btn';
-          btn.setAttribute('aria-pressed', i === currentBandIdx ? 'true' : 'false');
-          btn.innerHTML = `<span>${b}</span><span class="band-val">${h.unoccupied[i].toFixed(2)}s</span>`;
-          btn.addEventListener('click', () => {
-            currentBandIdx = i;
-            renderAnalysis();
-          });
-          bandButtonsWrap.appendChild(btn);
-        });
-
-        const uVal = h.unoccupied[currentBandIdx];
-        const oVal = h.occupied[currentBandIdx];
-        const delta = (oVal - uVal).toFixed(2);
-        bandReadout.textContent = `${BANDS[currentBandIdx]} Octave Band · Unoccupied: ${uVal.toFixed(2)} s · Occupied Target: ${oVal.toFixed(2)} s (Δ ${delta} s)`;
-
-        // Render surface absorption table
-        absTbody.innerHTML = '';
-        h.materials.forEach((mat) => {
-          const tr = document.createElement('tr');
-          const pct = Math.round(mat.alpha * 100);
-          tr.innerHTML = `
-            <td>${mat.name}</td>
-            <td class="mono-cell">${mat.share}</td>
-            <td class="mono-cell">${mat.alpha.toFixed(2)}</td>
-            <td>
-              <div class="abs-bar-track" aria-label="Absorption coefficient ${mat.alpha.toFixed(2)}">
-                <div class="abs-bar-fill" style="width: ${pct}%;"></div>
-              </div>
-            </td>
-          `;
-          absTbody.appendChild(tr);
-        });
-      }
-
-      document.querySelectorAll('[data-select-hall]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentHallKey = btn.dataset.selectHall;
-          hallRows.forEach((row) => {
-            const selected = row.dataset.hall === currentHallKey;
-            row.setAttribute('data-selected', selected ? 'true' : 'false');
-            const rowBtn = row.querySelector('.hall-select-btn');
-            if (rowBtn) rowBtn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-          });
-          renderAnalysis();
-        });
-      });
-
-      filterPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const typ = pill.dataset.typology;
-          filterPills.forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
-          let shown = 0;
-          let firstVisibleHall = null;
-          let currentStillVisible = false;
-          hallRows.forEach((row) => {
-            const match = typ === 'all' || row.dataset.typology === typ;
-            row.hidden = !match;
-            if (match) {
-              shown += 1;
-              if (!firstVisibleHall) firstVisibleHall = row.dataset.hall;
-              if (row.dataset.hall === currentHallKey) currentStillVisible = true;
-            }
-          });
-          indexCount.textContent = `${shown} Space${shown === 1 ? '' : 's'}`;
-          if (!currentStillVisible && firstVisibleHall) {
-            currentHallKey = firstVisibleHall;
-            hallRows.forEach((row) => {
-              const selected = row.dataset.hall === currentHallKey;
-              row.setAttribute('data-selected', selected ? 'true' : 'false');
-              const rowBtn = row.querySelector('.hall-select-btn');
-              if (rowBtn) rowBtn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-            });
-            renderAnalysis();
-          }
-        });
-      });
-
-      modeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          curveMode = btn.dataset.curveMode;
-          modeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-          renderAnalysis();
-        });
-      });
-
-      const inquiryForm = document.getElementById('inquiry-form');
-      const inquiryFeedback = document.getElementById('inquiry-feedback');
-      inquiryForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const name = document.getElementById('inq-name').value.trim();
-        inquiryFeedback.hidden = false;
-        inquiryFeedback.textContent = `Commission brief recorded for ${name}. Preliminary acoustic geometry review notes will be sent from studio@lindholm-acoustics.se within three working days.`;
-      });
-
-      renderAnalysis();
-    })();
-  </script>
+/* ---------- address, theme, start ---------- */
+let first=true,here=null;
+const leave=()=>{S.y=scrollY;S.r=here;keep()}; // where the reader was, for Back and reload
+function route(){
+  const r=location.hash.replace(/^#\/?/,''),m=r.match(/^hall\/(.+)$/),was=here;
+  if(!m&&here!==null&&!here.startsWith('hall/')&&['','halls','your-hall','practice'].includes(r)){here=r;land(r,true);return}
+  if(here!==null&&!here.startsWith('hall/'))leave();
+  const go=()=>{stop();LIVE.clear();here=r;document.title='Tomas Lindholm Acoustics';
+    if(m&&by(m[1])){hall(m[1]);document.title=`${by(m[1]).name}, Tomas Lindholm Acoustics`;scrollTo(0,0)}
+    else if(m){V.hall=null;$('#view').innerHTML=`<div class="wrap lost"><h1 id="h1" tabindex="-1">That hall is not in the index</h1><p class="prose">The address may be old or mistyped. All nine commissioned halls are one step away.</p><a class="btn btn-primary" href="#/">See all nine halls</a></div>`;scrollTo(0,0)}
+    else{V.hall=null;home();if((first||was.startsWith('hall/'))&&S.y&&(r===S.r||(!r&&!first)))scrollTo(0,S.y);else land(r)}
+    $$('.nav a').forEach(a=>{const on=m?a.hash==='#/halls':a.hash==='#/'+r;on?a.setAttribute('aria-current',m?'true':'page'):a.removeAttribute('aria-current')});
+    if(!first){const from=was.startsWith('hall/')&&!m&&$(`.room[data-room="${was.slice(5)}"]`);(from||$('#h1')).focus({preventScroll:true})}first=false};
+  const src=m&&$(`.room[data-room="${m[1]}"] svg`);
+  if(document.startViewTransition&&!first&&!calm.matches){if(src)src.style.viewTransitionName='room';document.startViewTransition(go)}else go();
+}
+function land(r,same){
+  $$('.nav a').forEach(a=>a.hash==='#/'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(r){const s=document.getElementById(r);s&&s.scrollIntoView&&s.scrollIntoView();same&&$('h2',s).focus({preventScroll:true})}else scrollTo(0,0);
+}
+const dark=matchMedia('(prefers-color-scheme:dark)');
+let theme='system';try{theme=localStorage.getItem('theme')||'system'}catch(e){}
+const dress=()=>{document.documentElement.dataset.theme=theme==='system'?(dark.matches?'dark':'light'):theme};
+dark.addEventListener&&dark.addEventListener('change',dress);dress();
+select($('#theme'),{label:'Theme',end:true,options:[['system','Same as device'],['light','Light'],['dark','Dark']],value:theme,onChange:v=>{theme=v;try{localStorage.setItem('theme',v)}catch(e){}dress()}});
+const nav=$('.nav'),mb=$('.menu-btn'),menu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>menu(!nav.classList.contains('open'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.bar'))menu(false)});
+$('.brand').onclick=()=>{S.y=0;keep()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a&&a.hash===location.hash&&!location.hash.startsWith('#/hall/')){e.preventDefault();land(a.hash.slice(2),true)}});
+let pack=innerWidth>=1040?1:innerWidth>=600?2:3;
+addEventListener('resize',()=>{const p=innerWidth>=1040?1:innerWidth>=600?2:3;if(p!==pack){pack=p;const b=$('#build');if(b){b.innerHTML=building();bindBuild();drawHome();paint()}}});
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+addEventListener('hashchange',route);addEventListener('pagehide',()=>{stop();if(!here.startsWith('hall/'))leave()});
+route();
+</script>
 </body>
 </html>

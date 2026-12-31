@@ -1,1101 +1,893 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fieldnotes · Alpine Biomes Monograph &amp; Specimen Archive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-parchment: #FAF9F5;
-      --bg-stone: #F0EFE9;
-      --bg-surface: #FDFCF9;
-      --ink: #1B241E;
-      --muted: #4E5A52;
-      --moss: #25593B;
-      --moss-tint: #E5EEE8;
-      --ochre: #8C5A1E;
-      --ochre-tint: #F4ECE1;
-      --hairline: #DCD9CE;
-      --font-editorial: 'Lora', Georgia, serif;
-      --font-ui: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --ease: cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
-      margin: 0;
-    }
-
-    html {
-      background: var(--bg-parchment);
-      color: var(--ink);
-      font-family: var(--font-ui);
-      font-size: 15px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    html, body {
-      overflow-x: hidden;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--bg-parchment);
-      color: var(--ink);
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 16px;
-      top: -64px;
-      z-index: 100;
-      background: var(--moss);
-      color: var(--bg-surface);
-      padding: 10px 16px;
-      border-radius: 4px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .skip-link:focus {
-      top: 16px;
-    }
-
-    button, input, select {
-      font: inherit;
-      color: inherit;
-    }
-
-    button:focus-visible,
-    input:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--moss);
-      outline-offset: 2px;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sep {
-      height: 1px;
-      width: 100%;
-      background: var(--hairline);
-      flex-shrink: 0;
-    }
-
-    .journal-shell {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 20px 24px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      min-width: 0;
-    }
-
-    .journal-shell > *,
-    .journal-grid > *,
-    .monograph-column > * {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    /* Minimal Journal Masthead */
-    .masthead {
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .journal-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .journal-wordmark {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-    }
-
-    .station-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .masthead-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 14px;
-    }
-
-    .masthead-links a {
-      color: var(--moss);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 500;
-    }
-
-    /* 3-Column Academic Layout */
-    .journal-grid {
-      display: grid;
-      grid-template-columns: 288px minmax(0, 62ch) 272px;
-      justify-content: space-between;
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* Left Archive Rail */
-    .archive-rail {
-      background: var(--bg-stone);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .rail-heading {
-      font-family: var(--font-ui);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .search-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .search-stack label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .search-field {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
-      padding: 0 0 0 12px;
-      min-height: 42px;
-    }
-
-    .search-field svg {
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .search-field input {
-      border: 0;
-      background: transparent;
-      padding: 10px 16px;
-      min-width: 0;
-      font-size: 15px;
-      width: 100%;
-      outline: none;
-    }
-
-    .index-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .index-btn {
-      width: 100%;
-      text-align: left;
-      padding: 10px 16px;
-      border-radius: 4px;
-      border: 1px solid var(--hairline);
-      background: var(--bg-surface);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
-    }
-
-    .index-btn:hover {
-      background: var(--bg-parchment);
-    }
-
-    .index-btn[aria-pressed="true"] {
-      background: var(--moss-tint);
-      border-color: var(--moss);
-    }
-
-    .index-btn.is-band-match {
-      border-color: var(--ochre);
-      background: var(--ochre-tint);
-    }
-
-    .index-btn[aria-pressed="true"].is-band-match {
-      background: var(--moss-tint);
-      border-color: var(--moss);
-    }
-
-    .idx-code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .idx-title {
-      font-family: var(--font-editorial);
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    /* Center 62ch Monograph Column */
-    .monograph-column {
-      max-width: 62ch;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .monograph-header {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .catalog-tag {
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 2px;
-      background: var(--moss-tint);
-      border: 1px solid #BBD2C3;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--moss);
-    }
-
-    .monograph-header h1 {
-      font-family: var(--font-editorial);
-      font-size: clamp(28px, 3vw, 36px);
-      font-weight: 600;
-      line-height: 1.22;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      text-wrap: balance;
-    }
-
-    .author-byline {
-      font-family: var(--font-ui);
-      font-size: 14px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Interactive Transect Card */
-    .transect-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .transect-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .transect-head h2 {
-      font-family: var(--font-editorial);
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .transect-svg-wrap {
-      background: var(--bg-parchment);
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
-      padding: 12px;
-      overflow-x: auto;
-    }
-
-    .transect-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .band-selector-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .band-btn {
-      flex: 1 1 160px;
-      padding: 10px 16px;
-      min-height: 44px;
-      border-radius: 4px;
-      border: 1px solid var(--hairline);
-      background: var(--bg-stone);
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
-    }
-
-    .band-btn:hover {
-      background: var(--bg-parchment);
-    }
-
-    .band-btn[aria-pressed="true"] {
-      background: var(--moss);
-      border-color: var(--moss);
-      color: var(--bg-surface);
-    }
-
-    .band-elev {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .band-name {
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    /* Specimen Detail Card */
-    .specimen-card {
-      background: var(--bg-stone);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .specimen-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .specimen-latin {
-      font-family: var(--font-editorial);
-      font-size: 22px;
-      font-style: italic;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .specimen-common {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .voucher-badge {
-      padding: 4px 10px;
-      border-radius: 2px;
-      background: var(--ochre-tint);
-      border: 1px solid #DEC8AD;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ochre);
-    }
-
-    .specimen-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
-      padding: 12px;
-    }
-
-    .meta-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .meta-k {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .meta-v {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    /* Prose & Table */
-    .monograph-prose {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .monograph-prose h2 {
-      font-family: var(--font-editorial);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--ink);
-      margin-top: 8px;
-    }
-
-    .monograph-prose p {
-      font-family: var(--font-editorial);
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--ink);
-      text-wrap: pretty;
-    }
-
-    .monograph-prose a {
-      color: var(--moss);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .table-box {
-      overflow-x: auto;
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
-      background: var(--bg-surface);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--hairline);
-      text-align: left;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
-    th {
-      background: var(--bg-stone);
-      color: var(--muted);
-      font-family: var(--font-ui);
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    tr.is-active-zone td {
-      background: var(--moss-tint);
-    }
-
-    /* Right Margin Notes Column */
-    .margin-notes {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .note-card {
-      background: var(--bg-stone);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .note-card.is-highlighted {
-      background: var(--ochre-tint);
-      border-color: var(--ochre);
-    }
-
-    .note-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ochre);
-    }
-
-    .note-card p {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-
-    .note-jump-btn {
-      align-self: flex-start;
-      margin-top: 4px;
-      padding: 10px 16px;
-      min-height: 40px;
-      border-radius: 4px;
-      border: 1px solid var(--hairline);
-      background: var(--bg-surface);
-      color: var(--moss);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .sr-live {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-    }
-
-    @media (max-width: 1280px) {
-      .journal-grid {
-        grid-template-columns: 260px minmax(0, 1fr);
-      }
-      .margin-notes {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      }
-    }
-
-    @media (max-width: 1024px) {
-      .journal-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .monograph-column {
-        max-width: 100%;
-      }
-      .index-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .journal-shell {
-        padding: 12px 16px 32px;
-      }
-      .index-list {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .specimen-meta-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fieldnotes Biomes</title>
+<meta name="description" content="Field journal of alpine ecology: monographs, elevation transects and the specimen sheets behind them.">
+<meta name="theme-color" id="meta-c" content="#C6DBE4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Piazzolla:ital,opsz,wght@0,8..30,400..800;1,8..30,400..800&display=swap">
+<style>
+:root{
+  --sky:#C6DBE4;--sky-deep:#B3CDD8;--page:#F0F4F5;--raised:#FFFFFF;--sheet:#EFF1EA;--sheet-ink:#22302F;
+  --ink:#14242B;--muted:#43555C;--border:#BECBD0;--border-strong:#63757D;
+  --mark:#B00E4E;--on-mark:#FFFFFF;--mark-hover:#8E0A3E;--mark-pale:#F8DEE8;
+  --belt-1:#88B99D;--belt-2:#E7C552;--belt-3:#B9A8C4;--belt-4:#FAFDFE;--rock-ink:#14242B;--tube:#FFFFFF;
+  --good:#1E6B45;--warn:#7A4B00;--error:#A3201B;--shade:rgba(20,36,43,.42);
+  --pop:0 1px 2px rgba(20,36,43,.18),0 12px 28px -8px rgba(20,36,43,.34);
+  --serif:"Piazzolla","Iowan Old Style","Georgia",serif;
+  --sans:"Commissioner","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --r1:3px;--r2:6px;
+  --t-xs:100ms;--t-sm:150ms;--t-lg:300ms;--ease:cubic-bezier(.2,0,0,1);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --sky:#12222A;--sky-deep:#1C323C;--page:#0D181D;--raised:#182930;--sheet:#D9DDD3;--sheet-ink:#1B2826;
+  --ink:#E6EEF0;--muted:#A6B8BE;--border:#2E444D;--border-strong:#7E939B;
+  --mark:#FF8DB4;--on-mark:#2B0413;--mark-hover:#FFB0CB;--mark-pale:#47202F;
+  --belt-1:#2B5A46;--belt-2:#6B5615;--belt-3:#544663;--belt-4:#3F5560;--rock-ink:#F3F7F8;--tube:#0D181D;
+  --good:#7FCBA0;--warn:#EFC06A;--error:#FF9C93;--shade:rgba(0,0,0,.6);
+  --pop:0 0 0 1px #2E444D,0 14px 30px -8px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+:where(*,*::before,*::after){box-sizing:border-box}
+:where(body,h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,blockquote){margin:0}
+:where(ul,ol){padding:0;list-style:none}
+:where(fieldset){border:0;padding:0;min-width:0}
+:where(button,input,textarea){font:inherit;color:inherit}
+html{font-size:100%;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+:root[data-text=large]{font-size:118.75%}
+body{background:var(--page);color:var(--ink);font:400 1rem/1.5 var(--sans);font-variant-numeric:tabular-nums;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;caret-color:var(--mark)}
+main{flex:1}
+::selection{background:var(--mark);color:var(--on-mark)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;border-radius:var(--r1)}
+h1:focus,main:focus{outline:none}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+i,em.t{font-family:var(--serif);font-style:italic}
+svg{display:block}
+.ic{width:20px;height:20px;fill:var(--ink);flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:1408px;margin-inline:auto;padding-inline:clamp(16px,3.4vw,48px)}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--raised);padding:12px 16px;border-radius:var(--r1)}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.12;text-wrap:balance}
+h2{font-size:1.875rem}
+h3{font-size:1.25rem;line-height:1.25}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--sky)}
+.bar .wrap{display:flex;align-items:center;gap:8px;height:64px}
+.brand{font:700 1.25rem/1 var(--serif);text-decoration:none;margin-right:20px;padding:8px 0;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-right:auto}
+.nav a{padding:8px 12px;border-radius:var(--r1);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--sky-deep)}
+.nav a[aria-current]{background:var(--ink);color:var(--page);font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r1);border:1px solid var(--border-strong);background:var(--raised);font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;transition:background-color var(--t-xs),border-color var(--t-xs)}
+.btn:hover{background:var(--page);border-color:var(--ink)}
+.btn:active{background:var(--sky-deep)}
+.btn.main{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
+.btn.main:hover{background:var(--mark-hover);border-color:var(--mark-hover)}
+.btn.quiet{background:transparent;border-color:transparent;padding-inline:12px;font-weight:500}
+.btn.quiet:hover{background:var(--sky-deep)}
+.btn.menu-b{display:none}
+.btn.icon{width:44px;padding:0}
+.btn[aria-pressed=true]{background:var(--mark-pale);border-color:var(--mark)}
+.link{background:none;border:0;padding:4px 0;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+
+/* fields: one family, open and closed */
+.field{display:grid;gap:6px;min-width:0;align-content:start}
+.lab{font-size:.875rem;font-weight:600;line-height:1.35}
+.hint{font-size:.875rem;color:var(--muted);line-height:1.42}
+.inp,.sel-b{width:100%;min-height:44px;border:1px solid var(--border-strong);border-radius:var(--r1);background:var(--raised);padding:8px 12px;font-size:1rem;line-height:1.5;text-align:left}
+textarea.inp{min-height:88px;resize:vertical;display:block}
+.inp:hover,.sel-b:hover{border-color:var(--ink)}
+.inp:focus-visible,.sel-b:focus-visible{outline:3px solid var(--mark);outline-offset:0;border-color:var(--mark)}
+.inp::placeholder{color:var(--muted);opacity:1}
+.inp[aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.err{display:flex;gap:6px;align-items:flex-start;color:var(--error);font-size:.875rem;font-weight:600;line-height:1.42}
+.err .ic{fill:var(--error);width:18px;height:18px;margin-top:1px}
+.search{position:relative}
+.search .ic{position:absolute;left:13px;top:12px;pointer-events:none}
+.search .inp{padding-left:44px;padding-right:48px}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clr{position:absolute;right:2px;top:2px;width:40px;height:40px;min-height:0;border:0;background:none;display:grid;place-items:center;border-radius:var(--r1);cursor:pointer}
+.search .clr .ic{position:static}
+.search .clr:hover{background:var(--page)}
+.sel{position:relative;min-width:0}
+.sel-b{display:flex;align-items:center;gap:8px;cursor:pointer;padding-right:12px}
+.sel-b .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel-b .ic{width:16px;height:16px;transition:transform var(--t-sm) var(--ease)}
+.sel-b[aria-expanded=true]{border-color:var(--mark)}
+.sel-b[aria-expanded=true] .ic{transform:rotate(180deg)}
+.list{position:absolute;z-index:40;left:0;top:calc(100% + 6px);min-width:100%;width:max-content;max-width:min(380px,calc(100vw - 32px));max-height:min(424px,52vh);overflow:auto;background:var(--raised);border-radius:var(--r2);padding:6px;box-shadow:var(--pop);scrollbar-color:var(--border-strong) transparent;scrollbar-width:thin}
+.list.up{top:auto;bottom:calc(100% + 6px)}
+.list.end{left:auto;right:0}
+.list li{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px 8px 8px;border-radius:var(--r1);cursor:pointer;line-height:1.42}
+.list li .ic{width:16px;height:16px;visibility:hidden}
+.list li[aria-selected=true]{font-weight:600}
+.list li[aria-selected=true] .ic{visibility:visible;fill:var(--mark)}
+.list li.at{background:var(--mark-pale)}
+.list li .side{margin-left:auto;padding-left:20px;color:var(--muted);font-weight:500;white-space:nowrap}
+.seg{justify-self:start;display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--r1);background:var(--raised);padding:4px;gap:2px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:34px;padding:4px 12px;border-radius:2px;font-weight:500;white-space:nowrap}
+.seg label:hover span{background:var(--page)}
+.seg input:checked+span{background:var(--ink);color:var(--page);font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--mark);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;line-height:1.3}
+.chk input,.rad input{appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--border-strong);border-radius:var(--r1);background:var(--raised);flex:none;display:grid;place-items:center;cursor:pointer}
+.chk:hover input,.rad:hover input{border-color:var(--ink)}
+.chk input:checked{background:var(--mark);border-color:var(--mark)}
+.chk input:checked::after{content:"";width:10px;height:5px;border:solid var(--on-mark);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.rad{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.rad input{border-radius:50%}
+.rad input:checked{border-color:var(--mark)}
+.rad input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--mark)}
+.sw{width:14px;height:14px;border:1px solid var(--border-strong);border-radius:2px;flex:none}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--mark) var(--p,50%),var(--border-strong) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--border-strong)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--mark)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--raised);border:6px solid var(--mark);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--raised);border:6px solid var(--mark)}
+
+/* slope drawing */
+.b1{fill:var(--belt-1)}.b2{fill:var(--belt-2)}.b3{fill:var(--belt-3)}.b4{fill:var(--belt-4)}
+.slope text{fill:var(--rock-ink);font-family:var(--sans);font-size:14px}
+.slope .nm{font-family:var(--serif);font-style:italic;font-size:16px;font-weight:500}
+.slope .skytx{fill:var(--ink)}
+.slope .beltn{font-weight:600}
+.slope .ridge{fill:none;stroke:var(--rock-ink);stroke-width:2}
+.st{cursor:pointer}
+.st .hit{fill:none;stroke:transparent;stroke-width:26}
+.st .t0{fill:none;stroke:var(--rock-ink);stroke-width:8}
+.st .t1{fill:none;stroke:var(--tube);stroke-width:5.5}
+.st .now{fill:none;stroke:var(--rock-ink);stroke-width:3}
+.st .gain{fill:none;stroke:var(--mark);stroke-width:0}
+.st:hover .nm{text-decoration:underline}
+.st.on .now{stroke:var(--mark);stroke-width:4.5}
+.st.on .gain{stroke-width:11}
+.st.on .nm{font-weight:800}
+.st:focus-visible{outline:none}.st:focus-visible .t0{stroke:var(--mark);stroke-width:14}
+.lead-l{fill:none;stroke:var(--mark);stroke-width:2}
+.slope .big{font-family:var(--serif);font-weight:750;font-size:46px;font-variation-settings:'opsz' 30;font-variant-numeric:lining-nums proportional-nums;fill:var(--mark)}
+.slope .bigs{font-size:15px;font-weight:500;fill:var(--ink)}
+.plot{fill:var(--rock-ink)}
+.pin{fill:var(--raised);stroke:var(--rock-ink);stroke-width:1.5}
+.pin.on{fill:var(--mark)}
+.k0{fill:var(--tube);stroke:var(--ink);stroke-width:1.4}.k1{fill:none;stroke:var(--ink);stroke-width:3}.k2{fill:none;stroke:var(--ink)}.k3{fill:none;stroke:var(--ink);stroke-width:4}.k4{fill:none;stroke:var(--mark);stroke-width:4}
+.readc{fill:var(--raised);stroke:var(--mark);stroke-width:4}.slope .readt{font-weight:700;font-size:16px}
+.readl{stroke:var(--mark);stroke-width:2;stroke-dasharray:7 5}
+@media (prefers-reduced-motion:no-preference){
+  .st.on .gain{animation:climb var(--t-lg) var(--ease)}
+  @keyframes climb{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
+}
+
+/* home */
+.hero{background:var(--sky);position:relative}
+.hero-in{position:relative;height:calc(100vh - 144px);height:calc(100svh - 144px);min-height:560px;max-height:860px;overflow:hidden}
+.hero-in>.slope{position:absolute;inset:0;width:100%;height:100%}
+.hero-tx{position:relative;pointer-events:none;padding-top:clamp(20px,4.2vh,48px)}
+.hero-tx>*{pointer-events:auto;max-width:660px}
+.hero h1{font-size:clamp(2.5rem,1.2rem + 3.3vw,4.25rem);line-height:1.02;font-weight:700;letter-spacing:-.012em;max-width:11.4em}
+.deck{font:400 1.25rem/1.42 var(--serif);margin-top:16px;max-width:31em;text-wrap:pretty}
+.by{margin-top:8px;color:var(--ink);max-width:36em}
+.hero .acts{display:flex;gap:8px;margin-top:20px}
+.strip{background:var(--raised);position:relative;z-index:5}
+.strip .wrap{display:flex;align-items:center;gap:16px 24px;min-height:80px;padding-block:12px;flex-wrap:wrap}
+.strip .inl{display:flex;align-items:center;gap:12px}
+.strip .sel{width:300px}
+.key{display:flex;gap:20px;font-size:.9375rem;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key svg{flex:none}
+.strip .end{margin-left:auto}
+.sec{padding-block:64px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.monos{display:grid;gap:12px}
+.mono{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:32px;align-items:center;background:var(--raised);border-radius:var(--r2);padding:24px;position:relative}
+.mono:hover{background:var(--mark-pale)}
+.mono:focus-within{outline:3px solid var(--mark);outline-offset:2px}
+.mono h3{font-size:1.5rem;line-height:1.18}
+.mono h3 a{text-decoration:none}.mono h3 a::after{content:"";position:absolute;inset:0}.mono h3 a:focus-visible{outline:none}
+.mono p{margin-top:8px;max-width:58ch}
+.mono .who{color:var(--muted);font-size:.9375rem}
+.mono .thumb{width:200px;height:112px;background:var(--sky);overflow:hidden;border-radius:var(--r1)}
+.val b{display:block;font-variant-numeric:lining-nums proportional-nums;font:700 1.75rem/1.1 var(--serif)}
+.val span{display:block;font-size:.9375rem;margin-top:6px;color:var(--muted);line-height:1.42}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:24px}
+.sc{position:relative}
+.sc .sheet{transition:background-color var(--t-xs)}
+.sc a{text-decoration:none;display:block}
+.sc a:hover i{text-decoration:underline}
+.sc strong{display:block;font-weight:600;margin-top:12px;line-height:1.35}
+.sc strong i{font-size:1.125rem}
+.sc small{display:block;font-size:.9375rem;color:var(--muted);line-height:1.42}
+.sheet{background:var(--sheet);color:var(--sheet-ink);position:relative;aspect-ratio:29/40;overflow:hidden}
+.sheet svg{width:100%;height:100%}
+.foot{margin-top:96px;background:var(--sky);padding-block:32px}
+.foot .wrap{display:flex;gap:16px 48px;flex-wrap:wrap;justify-content:space-between}
+.foot p{max-width:60ch}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot nav a{padding-block:4px}
+
+/* page head */
+.ph{background:var(--sky);padding-block:24px 24px}
+.ph h1{font-size:clamp(2rem,1.4rem + 1.6vw,2.75rem)}
+.ph .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-weight:500;min-height:32px}
+
+/* monograph */
+.mh h1{font-size:clamp(2.25rem,1.3rem + 2.4vw,3.5rem);max-width:15em;line-height:1.05}
+.mh .deck{max-width:36em}
+.mh .row{display:flex;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.mh .acts{display:flex;gap:8px;flex-wrap:wrap}
+.read{display:grid;grid-template-columns:176px minmax(0,680px) minmax(300px,1fr);gap:0 48px;padding-top:40px;align-items:start}
+.toc{position:sticky;top:96px}
+.toc p{font-weight:600;font-size:.9375rem;margin-bottom:6px;padding-left:8px}
+.toc a{display:block;padding:8px 8px;border-radius:var(--r1);text-decoration:none;line-height:1.3;font-size:.9375rem;color:var(--muted)}
+.toc a:hover{background:var(--sky);color:var(--ink)}
+.toc a[aria-current]{background:var(--sky);color:var(--ink);font-weight:600}
+.art{font:400 1.1875rem/1.6 var(--serif);font-variant-numeric:lining-nums proportional-nums}
+.art h2{margin:48px 0 12px;scroll-margin-top:88px}
+.art section:first-child h2{margin-top:0}
+.art p+p,.art p+ul,.art ul+p{margin-top:.9em}
+.art p{text-wrap:pretty;max-width:66ch}
+.art ul.pt li{padding-left:24px;position:relative;margin-top:.45em;max-width:64ch}
+.art ul.pt li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.sp{background:none;border:0;padding:0 2px;margin:0 -2px;font-family:var(--serif);font-size:1em;font-style:italic;font-weight:500;line-height:inherit;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:.2em;cursor:pointer;border-radius:2px;display:inline}
+.sp:hover{background:var(--sky)}
+.sp[aria-pressed=true]{background:var(--mark-pale);text-decoration-style:solid;text-decoration-color:var(--mark)}
+.side-p{position:sticky;top:88px;background:var(--raised);border-radius:var(--r2);overflow:hidden}
+.side-p .mini{background:var(--sky);min-height:236px;position:relative}
+.side-p .mini svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{padding:20px 24px 24px}
+.facts h3 i{font-size:1.375rem}
+.facts .chg{font:700 2.125rem/1.1 var(--serif);color:var(--mark);margin:8px 0 2px}
+.facts dl{display:grid;grid-template-columns:1fr auto auto;gap:8px 20px;margin:16px 0;font-size:.9375rem}
+.facts dl>*{margin:0}
+.facts dt,.facts .hd{color:var(--muted)}
+.facts dd{text-align:right;font-weight:600}
+.fig{margin:32px 0;font:400 1rem/1.5 var(--sans)}
+.fig figcaption{font-weight:600;margin-bottom:12px;font-size:1.0625rem;line-height:1.4}
+.fig .box{background:var(--raised);border-radius:var(--r2);padding:24px}
+.rng{display:grid;gap:4px}.rr{display:grid;grid-template-columns:200px minmax(0,1fr) 64px;gap:0 12px;align-items:center}
+.rng .rn{line-height:1.25;min-height:30px;display:flex;align-items:center}
+.rng .rn button{text-align:left;min-height:30px}
+.rng .rv{text-align:right;font-weight:600}
+.rng svg{width:100%;height:30px;overflow:visible}
+.rng .rt{fill:none;stroke:var(--ink);stroke-width:1}
+.rng .rl{stroke:var(--ink);stroke-width:4}
+.rng .on .rl,.rng svg.on .rl{stroke:var(--mark);stroke-width:7}
+.ax{font-size:.875rem;color:var(--muted);display:flex;justify-content:space-between}
+details.num{margin-top:20px}
+details.num summary{cursor:pointer;font-weight:600;padding:6px 0;text-decoration:underline;text-underline-offset:.18em}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.42}
+th{text-align:right;font-weight:600;padding:8px 12px;vertical-align:bottom}
+td{text-align:right;padding:8px 12px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr:nth-child(odd){background:var(--page)}
+.fig table i,.wtab i{font-size:1.0625rem}
+.art .sheets{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px;font:400 1rem/1.5 var(--sans)}
+
+/* transects */
+.w28{width:300px;max-width:100%}
+.tools{display:flex;gap:16px 24px;align-items:flex-end;flex-wrap:wrap}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:24px;align-items:start;padding-top:24px}
+.canvas{background:var(--sky);border-radius:var(--r2);overflow:hidden}
+.canvas svg{width:100%;height:auto;cursor:crosshair}
+.under{display:flex;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px 4px 0;flex-wrap:wrap}
+.panel{background:var(--raised);border-radius:var(--r2);padding:24px}
+.rh{display:flex;justify-content:space-between;align-items:baseline}.rh output{font:700 1.375rem/1.2 var(--serif)}
+.panel .cnt{font:700 2.75rem/1 var(--serif);margin:20px 0 0;font-variant-numeric:lining-nums proportional-nums}
+.panel .cnt span{font:500 1rem/1.4 var(--sans);display:block;margin-top:8px}
+.who-l{display:grid;gap:2px;margin-top:16px}
+.who-l li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:36px;line-height:1.42}
+.who-l .tag{font-size:.9375rem;white-space:nowrap}
+.tag.a{color:var(--mark);font-weight:600}.tag.l{color:var(--muted)}
+.gone i{text-decoration:line-through;text-decoration-thickness:1px}
+.ends{display:flex;justify-content:space-between;font-size:.875rem;color:var(--muted);margin-top:-6px}
+.wtab{margin-top:48px}
+.wtab .tw{background:var(--raised);border-radius:var(--r2);padding:8px;margin-top:16px}
+.wtab tr.on{background:var(--mark-pale)}
+.wtab td .sp{font-size:1.0625rem}
+
+/* specimens */
+.filters{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(3,minmax(168px,1fr));gap:16px;margin-top:20px;align-items:start}
+.belts{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.belts legend{float:left;padding:0;margin-right:24px;line-height:36px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,436px);gap:24px;padding-top:20px;align-items:start}
+.cnt-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:4px;flex-wrap:wrap}
+.cnt-l b{font-weight:700}
+.rows{display:grid;gap:2px}
+.rowx{display:grid;grid-template-columns:44px minmax(150px,1.3fr) minmax(120px,1fr) 136px;gap:4px 16px;align-items:center;padding:8px 16px 8px 8px;border-radius:var(--r1);text-decoration:none;min-height:64px;background:var(--raised)}
+.rowx:hover{background:var(--sky)}
+.rowx[aria-current]{background:var(--mark-pale);outline:2px solid var(--mark);outline-offset:-2px}
+.rowx .pic{width:44px;height:52px;background:var(--sheet);overflow:hidden}
+.rowx .pic svg{width:100%;height:100%}
+.rowx b{display:block;font-weight:600;line-height:1.3}
+.rowx b i{font-size:1.125rem}
+.rowx small{display:block;font-size:.9375rem;color:var(--muted);line-height:1.35}
+.rowx .el{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600;white-space:nowrap}
+.rowx .el svg{width:12px;height:44px}
+.pages{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-top:16px}
+.det{position:sticky;top:80px;background:var(--raised);border-radius:var(--r2);padding:20px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.det .sheet{aspect-ratio:auto;height:min(340px,38vh)}
+.det .slip{position:absolute;right:10px;bottom:10px;width:46%;background:#FFFFFF;color:#22302F;padding:8px 12px;font-size:.8125rem;line-height:1.4}
+.det .slip b{display:block;font:italic 600 .9375rem/1.25 var(--serif);margin-bottom:4px}
+.det h2{font-size:1.625rem}
+.det .hd2{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.det .hd2 p{color:var(--muted);line-height:1.42}
+.det .acts .btn{padding-inline:12px}
+.det .acts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:.9375rem}
+.det dt{color:var(--muted)}.det dd{margin:0;font-weight:500}
+.det h3{margin:24px 0 8px;font-size:1.125rem}
+.dets li{padding:8px 12px;background:var(--page);border-radius:var(--r1);margin-top:6px;font-size:.9375rem;line-height:1.42}
+.dets li i{font-size:1.0625rem;font-weight:600}
+.wait{color:var(--warn);font-weight:600}
+.det .backl{display:none}
+.empty{background:var(--raised);border-radius:var(--r2);padding:40px 32px}
+.empty p{margin:8px 0 20px;max-width:52ch}
+
+/* overlays */
+.pop{position:absolute;right:0;top:calc(100% + 8px);width:304px;background:var(--raised);border-radius:var(--r2);box-shadow:var(--pop);padding:20px;display:grid;gap:16px;z-index:45}
+.pop .seg{display:flex;justify-self:stretch}.pop .seg label{flex:1}.pop .seg span{padding-inline:8px}
+.anchor{position:relative;display:flex}
+dialog{margin:auto;border:0;border-radius:var(--r2);background:var(--raised);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);box-shadow:var(--pop);overflow:visible}
+dialog::backdrop{background:var(--shade)}
+.dg{padding:24px;display:grid;gap:20px;max-height:calc(100vh - 48px)}
+.dg-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dg-h h2{font-size:1.625rem}
+.dg-h .btn{margin:-6px -8px 0 0}
+.dg-f{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.cite{background:var(--page);border-radius:var(--r1);padding:16px;font-size:1rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.res{display:grid;gap:2px;max-height:46vh;overflow:auto;scrollbar-width:thin}
+.res a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:8px 12px;border-radius:var(--r1);text-decoration:none;line-height:1.35}
+.res a:hover,.res a:focus-visible{background:var(--mark-pale)}
+.res small{color:var(--muted);font-size:.9375rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--page);border-radius:var(--r2);padding:12px 20px;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);width:max-content;font-weight:500;line-height:1.4}
+#toast:empty{display:none}
+#toast button{color:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .pop,.list,#toast{animation:in var(--t-sm) var(--ease)}
+  @keyframes in{from{opacity:.4;translate:0 -4px}to{opacity:1;translate:0 0}}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}} /* user setting beats every transition */
+
+@media (max-width:1240px){
+  .read{grid-template-columns:minmax(0,680px) minmax(280px,1fr);gap:0 40px}
+  .toc{display:none}
+  .arch{grid-template-columns:minmax(0,1fr) 384px}
+  .rowx{grid-template-columns:44px minmax(0,1fr) 128px}
+  .rowx .c3{display:none}
+  .strip .key{display:none}
+}
+@media (max-width:1000px){
+  .hero-in{height:auto;max-height:none;min-height:0;overflow:visible}
+  .hero-in>.slope{position:static;height:auto}
+  .mono{grid-template-columns:140px minmax(0,1fr);gap:16px 24px}
+  .mono .thumb{width:140px;height:96px}
+  .mono .val{grid-column:2}
+  .work,.arch{grid-template-columns:minmax(0,1fr)}
+  .read{grid-template-columns:minmax(0,1fr)}
+  .side-p{position:static;order:-1;margin-bottom:32px;display:grid;grid-template-columns:1fr 1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .det{position:static;max-height:none}
+  .arch.one .lst{display:none}
+  .arch:not(.one) .det{display:none}
+  .det .backl{display:inline-flex}
+  .ph.one form{display:none}
+}
+@media (max-width:1000px){.w-lab{display:none}.bar .btn{width:44px;padding:0}}
+@media (max-width:760px){
+  .bar .wrap{gap:4px}
+  .brand{margin-right:auto}
+  .nav{display:none}
+  .nav.open{display:grid;position:absolute;left:0;right:0;top:64px;background:var(--sky);padding:8px 16px 20px;box-shadow:var(--pop)}
+  .nav.open a{padding:12px;font-size:1.125rem}
+  .btn.menu-b{display:inline-flex}
+  .strip .wrap{display:grid;gap:12px;padding-block:20px}
+  .strip .inl{display:grid;gap:6px}
+  .strip .sel{width:100%}
+  .strip .key{display:flex;gap:8px 20px}
+  .strip .end{margin-left:0}
+  .strip .seg,.tools .seg{display:flex;justify-self:stretch}.strip .seg label,.tools .seg label{flex:1}
+  .sec{padding-top:48px}
+  .foot{margin-top:64px}
+  .mono{grid-template-columns:minmax(0,1fr);padding:20px}
+  .mono .thumb{display:none}.mono .val{grid-column:1;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}.mono .val span{margin:0}
+  .sheets{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .side-p{grid-template-columns:minmax(0,1fr)}
+  .art{font-size:1.125rem}
+  .art h2{margin-top:44px}
+  .h2,h2{font-size:1.625rem}
+  .fig .box{padding:16px}
+  .rr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "s s"}.rr .rn{grid-area:n}.rr .rv{grid-area:v}.rr svg,.axr>div.ax{grid-area:s}
+  .l-names{display:none}
+  .wtab td,.wtab th{padding-inline:6px}.wtab td:first-child{white-space:normal}
+  .tools>*{width:100%}
+  .filters{grid-template-columns:1fr 1fr;gap:12px}
+  .filters>:first-child,.filters>:last-child{grid-column:1/-1}
+  .det .sheet{height:auto;padding-bottom:8px}
+  .det .sheet svg{height:260px}
+  .det .slip{position:static;width:auto;margin:0 8px}
+  .belts{gap:2px 20px}.belts legend{float:none;width:100%;line-height:1.4}
+  .ph .belts{display:grid;grid-template-columns:1fr 1fr}.ph .belts legend{grid-column:1/-1}
+  .rowx{grid-template-columns:44px minmax(0,1fr) auto;padding-right:12px}
+  .rowx .c4s{display:none}
+  .panel{padding:20px}
+  .wtab .opt{display:none}
+  dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:var(--r2) var(--r2) 0 0}
+  .dg{padding:20px 16px 24px}
+}
+.side-p.in{position:static;order:0;display:block;margin:0 -4px}
+@media (pointer:coarse){
+  .link,.toc a,.foot nav a,.chk,.rad,.ph .back,.list li,.seg span,details.num summary{min-height:44px}
+  .link,.foot nav a,.ph .back{display:inline-flex;align-items:center}
+  .search .clr{width:44px;height:44px;right:0;top:0}
+}
+@media (max-height:480px){.bar{position:static}}
+@media (prefers-contrast:more){:root{--border-strong:var(--ink);--muted:var(--ink);--border:var(--ink)}}
+@media (forced-colors:active){
+  .seg input:checked+span,.nav a[aria-current],.list li.at{outline:2px solid Highlight}
+  .chk input:checked,.rad input:checked{forced-color-adjust:none}
+  .rowx[aria-current]{outline-color:Highlight}
+  .slope{forced-color-adjust:none}
+}
+@media print{.bar,.strip,.toc,.side-p,.foot,.acts,#toast{display:none}.read{display:block}}
+</style>
 </head>
 <body>
-  <a href="#monograph-main" class="skip-link">Skip to monograph</a>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="brand" href="#/">Fieldnotes Biomes</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="#/" data-n="home">Journal</a><a href="#/transects" data-n="transects">Transects</a><a href="#/specimens" data-n="specimens">Specimens</a><a href="#/saved" data-n="saved">Saved<span class="sv-n"></span></a></nav>
+<button class="btn quiet" type="button" data-act="search" aria-label="Search" title="Search, key /"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span class="w-lab">Search</span></button>
+<div class="anchor"><button class="btn quiet" type="button" data-act="disp" aria-expanded="false" aria-controls="disp" aria-label="Display"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"/></svg><span class="w-lab">Display</span></button><div class="pop" id="disp" role="group" aria-label="Display settings" hidden></div></div>
+<button class="btn quiet menu-b" type="button" data-act="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"><noscript><p style="padding:48px">Fieldnotes Biomes draws its slopes and sheets with JavaScript. Turn it on to read the journal.</p></noscript></main>
+<footer class="foot"><div class="wrap"><p>Fieldnotes Biomes is a design showcase. The plant names are real. The mountains, people, sheets and measurements are made up.</p><nav aria-label="Footer"><a href="#/">Journal</a><a href="#/transects">Transects</a><a href="#/specimens">Specimens</a><a href="#/saved">Saved</a></nav></div></footer>
+<dialog id="dlg" aria-labelledby="dg-t"></dialog>
+<div id="toast" role="status"></div><div id="live" class="vh" role="status"></div>
+<script>
+(()=>{'use strict';
+/* ---- plants, drawn from their growth form; the seed makes every sheet different ---- */
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f1=n=>Math.round(n*10)/10, R=Math.PI/180;
+class Pen{
+  constructor(){this.k=new Map()}
+  put(z,attr,d){const k=z+'|'+attr;this.k.set(k,(this.k.get(k)||'')+d)}
+  leaf(z,c,x,y,a,len,w,b=0){const X=Math.cos(a*R),Y=Math.sin(a*R),tx=x+X*len-Y*b,ty=y+Y*len+X*b,mx=x+X*len*.42-Y*b*.3,my=y+Y*len*.42+X*b*.3;
+    this.put(z,`fill="${c}"`,`M${f1(x)} ${f1(y)}Q${f1(mx-Y*w)} ${f1(my+X*w)} ${f1(tx)} ${f1(ty)}Q${f1(mx+Y*w)} ${f1(my-X*w)} ${f1(x)} ${f1(y)}`);return[tx,ty]}
+  line(z,c,w,p){let d=`M${f1(p[0][0])} ${f1(p[0][1])}`;if(p.length==3)d+=`Q${f1(p[1][0])} ${f1(p[1][1])} ${f1(p[2][0])} ${f1(p[2][1])}`;else for(const q of p.slice(1))d+=`L${f1(q[0])} ${f1(q[1])}`;this.put(z,`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`,d)}
+  dot(z,c,x,y,rx,ry=rx){this.put(z,`fill="${c}"`,`M${f1(x-rx)} ${f1(y)}a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(rx*2)} 0a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(-rx*2)} 0`)}
+  head(z,x,y,r,n,pc,dc,a0=0,sq=1){for(let i=0;i<n;i++){const a=a0+i*360/n;this.leaf(z,pc,x,y,a,r*(sq<1?1-Math.abs(Math.sin(a*R))*(1-sq):1),r*.2)}this.dot(z+1,dc,x,y,r*.36,r*.36*sq)}
+  out(){return[...this.k].sort((a,b)=>parseInt(a[0])-parseInt(b[0])).map(([k,d])=>`<path ${k.slice(k.indexOf('|')+1)} d="${d}"/>`).join('')}
+}
+const qp=(a,b,c,t)=>[(1-t)**2*a[0]+2*t*(1-t)*b[0]+t*t*c[0],(1-t)**2*a[1]+2*t*(1-t)*b[1]+t*t*c[1]];
+const qa=(a,b,c,t)=>Math.atan2(2*(1-t)*(b[1]-a[1])+2*t*(c[1]-b[1]),2*(1-t)*(b[0]-a[0])+2*t*(c[0]-b[0]))/R;
+const PLANTS={
+  esp(p,r){
+    p.line(1,'#6A5644',15,[[100,264],[99,212]]);
+    for(let i=0;i<16;i++)p.leaf(2,i%2?'#8B7257':'#A48C6C',92+r()*16,206+r()*10,62+r()*56,36+r()*20,3.4,r()*6-3);
+    for(let i=0;i<3;i++){const s=[100,196],e=[64+i*36+r()*10-5,52+Math.abs(i-1)*20+r()*12],m=[100+(i-1)*12,130];p.line(3,'#7F8C6A',2.6,[s,m,e]);
+      for(const[t,sd]of[[.72,-1],[.84,1]]){const q=qp(s,m,e,t),g=[q[0]+sd*(13+r()*5),q[1]-13-r()*6];p.line(3,'#7F8C6A',1.8,[q,g]);p.head(5,g[0],g[1],8,11,'#D9A51F','#8A5A16',r()*30)}
+      p.head(5,e[0],e[1],10.5,13,'#D9A51F','#8A5A16',r()*30)}
+    const n=21;for(let i=0;i<n;i++){const a=-184+i*188/(n-1)+r()*6-3,l=74+r()*24;p.leaf(i%2?6:7,i%3?'#8FA089':'#A9B7A0',100,206,a,l,7.5,(a<-90?-1:1)*(6+r()*8));p.line(8,'#6F806A',.7,[[100+Math.cos(a*R)*10,206+Math.sin(a*R)*10],[100+Math.cos(a*R)*l*.7,206+Math.sin(a*R)*l*.7]])}
+  },
+  cal(p,r){
+    for(let i=0;i<54;i++){const a=(r()-.5)*2,l=90+r()*92,x=100+a*16;p.line(i%3+1,['#A8904A','#8C8A4C','#C2A75C'][i%3],1.5+r()*1.1,[[x,264],[x+a*22,264-l*.75],[x+a*(58+r()*34),264-l+Math.abs(a)*46]])}
+    for(let i=0;i<7;i++){const a=(i-3)/3,s=[100+a*8,262],m=[100+a*20,140],e=[100+a*52+r()*10-5,24+Math.abs(a)*30+r()*14];p.line(4,'#8A7236',1.6,[s,m,e]);
+      for(let k=0;k<15;k++){const t=.68+k*.0225,q=qp(s,m,e,t),g=qa(s,m,e,t),sd=k%2?1:-1;p.leaf(5,k%3?'#A67B45':'#7E5C36',q[0],q[1],g+sd*22,11.5-k*.35,1.9)}}
+  },
+  chu(p,r){
+    const st=(s,m,e,w,h)=>{p.line(1,'#5E4A36',w,[s,m,e]);const L=Math.hypot(e[0]-s[0],e[1]-s[1]),n=Math.round(L/4.6);
+      for(let k=2;k<n;k++){const t=k/n,q=qp(s,m,e,t),g=qa(s,m,e,t);for(const d of[-1,1])p.leaf(k%2?2:3,k%3?'#4F6B45':'#688557',q[0],q[1],g+d*(46+r()*14),10+r()*3,2.7)}
+      if(h){const a=qa(s,m,e,1);for(let k=0;k<9;k++)p.leaf(5,['#C4581B','#E08A28','#D06F1F'][k%3],e[0],e[1],a+(k-4)*8,31-Math.abs(k-4)*2.4,4);for(let k=0;k<7;k++)p.line(6,'#F0B347',1.3,[[e[0]+Math.cos((a+(k-3)*4)*R)*24,e[1]+Math.sin((a+(k-3)*4)*R)*24],[e[0]+Math.cos((a+(k-3)*8)*R)*40,e[1]+Math.sin((a+(k-3)*8)*R)*40]]);for(let k=0;k<5;k++)p.leaf(6,'#A5441A',e[0],e[1],a+(k-2)*17,14,3.6)}};
+    p.line(1,'#5E4A36',7,[[100,266],[99,240],[102,214]]);
+    const j=()=>r()*12-6;
+    st([102,216],[96,150],[98+j(),76],4.4,1);st([101,226],[64,190],[52+j(),118],3.8,1);st([102,222],[142,186],[150+j(),104],3.8,1);
+    st([98,164],[78,132],[74+j(),84],3,0);st([128,178],[128,140],[126+j(),66+j()],3,1);st([72,186],[38,176],[26,150+j()],2.8,0);st([138,170],[168,158],[178,138+j()],2.8,1);
+  },
+  pol(p,r){
+    const s=[70,266],m=[92,150],e=[128,24];p.line(1,'#8E4B32',6.5,[s,m,qp(s,m,e,.75)]);p.line(1,'#7A5240',3.4,[s,m,e]);
+    for(let k=0;k<9;k++){const t=.06+k*.05,q=qp(s,m,e,t);p.line(2,'#C98B6A',1.4,[[q[0]-3,q[1]],[q[0]+3+r()*3,q[1]-5]])}
+    for(let k=0;k<13;k++){const t=.3+k*.056,q=qp(s,m,e,Math.min(t,1)),g=qa(s,m,e,Math.min(t,1)),d=k%2?1:-1,a=g+d*(56-k*2.4)+r()*8-4,l=36-k*.7,X=Math.cos(a*R),Y=Math.sin(a*R);p.line(3,'#56684A',1.4,[q,[q[0]+X*l,q[1]+Y*l]]);
+      for(let u=0;u<2;u++)for(const w of[-1,1])p.leaf(4,(k+u)%3?'#3F5D43':'#5B7957',q[0]+X*l*(.38+u*.32),q[1]+Y*l*(.38+u*.32),a+w*58,17,5.2);
+      p.leaf(4,'#4A6A4B',q[0]+X*l*.9,q[1]+Y*l*.9,a,20,5.8)}
+    for(const t of[.42,.56]){const q=qp(s,m,e,t);p.line(5,'#7C6B3F',1.3,[q,[q[0]+30,q[1]+8],[q[0]+36,q[1]+46]]);for(let u=0;u<8;u++){const c=qp(q,[q[0]+30,q[1]+8],[q[0]+36,q[1]+46],.45+u*.075);p.dot(6,u%2?'#A9A14E':'#8B7E38',c[0]+(u%2?2.5:-2.5),c[1],2.7)}}
+  },
+  azo(p,r){
+    p.line(1,'#6B543F',6,[[100,264],[97,232],[100,200]]);for(const d of[-1,1])p.line(1,'#6B543F',2.4,[[98,236],[98+d*16,246],[98+d*30,262]]);
+    const pts=[];for(let row=0;row<7;row++){const n=13-row*1.5|0,y=206-row*13,w=82-row*row*1.15;for(let i=0;i<n;i++)pts.push([100+(i/(n-1||1)-.5)*2*w+r()*5-2.5,y+Math.abs(i/(n-1||1)-.5)*22+r()*5-2.5,row])}
+    pts.sort((a,b)=>b[2]-a[2]).forEach(([x,y],i)=>{const z=2+Math.floor(i/14);p.dot(z,'#3F5B3A',x,y,8.4,7);const o=r()*60;for(let k=0;k<7;k++)p.leaf(z+.5|0,k%2?'#7D9A58':'#5F8048',x,y,o+k*51.4,10.5,3);if(r()>.62)for(let k=0;k<4;k++)p.dot(20,'#D8C45A',x+Math.cos(k*90*R)*2.2,y+Math.sin(k*90*R)*2.2,1.6)});
+  },
+  lup(p,r){
+    for(let i=0;i<9;i++){const a=-196+i*26+r()*8,l=40+r()*22,x=100+Math.cos(a*R)*l,y=228+Math.sin(a*R)*l*.72;p.line(1,'#7E8A66',2,[[100,240],[x,y]]);for(let k=0;k<8;k++)p.leaf(2+i%2,k%2?'#7C9070':'#93A586',x,y,a-110+k*31.4,23,4)}
+    p.line(3,'#8D9379',10,[[100,264],[100,200]]);
+    const top=26,bot=222;for(let y=bot,i=0;y>top;y-=7.4,i++){const t=(bot-y)/(bot-top),w=22*(1-t**3.2)+3;for(let k=0;k<6;k++){const x=100+(k-2.5)/2.5*w+(i%2?3:-2);p.leaf(4,'#C9CFC2',x,y+3,-90+(k-2.5)*24,14,2.2);p.dot(5,t>.88?'#A9B29B':['#5D5A93','#7772AE','#48467C'][(i+k)%3],x,y,3.7,3)}}
+    for(let i=0;i<34;i++){const y=bot-r()*180,s=r()>.5?1:-1,t=(bot-y)/196,w=22*(1-t**3.2)+3;p.line(6,'#DDE2D6',1,[[100+s*w,y],[100+s*(w+7),y-6]])}
+  },
+  lor(p,r){
+    const br=(x,y,a,l,d)=>{const X=x+Math.cos(a*R)*l,Y=y+Math.sin(a*R)*l,w=[3,4.4,5.4,6.2,7][d];p.line(1,'#4C5B3B',w,[[x,y],[X,Y]]);for(let u=3;u<l;u+=3.6){const q=[x+Math.cos(a*R)*u,y+Math.sin(a*R)*u];for(const s of[-1,1])p.leaf(2,u%7<3.6?'#6F8350':'#5A6E43',q[0],q[1],a+s*34,w+3.2,2.2)}
+      if(d){br(X,Y,a-17-r()*9,l*.82,d-1);br(X,Y,a+17+r()*9,l*.82,d-1);if(d>1&&r()>.45)br(x+(X-x)*.55,y+(Y-y)*.55,a+(r()>.5?1:-1)*40,l*.6,d-2)}else if(r()>.5)p.head(4,X,Y,5.5,8,'#E9E3CF','#A8874A',0)};
+    p.line(1,'#5B4632',7,[[100,266],[100,226]]);br(100,232,-90,48,4);
+  },
+  xen(p,r){
+    p.line(1,'#6D5540',4.4,[[18,226],[98,248],[182,222]]);p.line(1,'#6D5540',2.6,[[98,238],[92,252],[96,268]]);p.line(1,'#6D5540',2,[[120,236],[130,250],[126,264]]);
+    for(let i=0;i<17;i++){const x=22+i*9.8,y=228+Math.sin((x-18)/164*Math.PI)*10,h=36+r()*34+(1-Math.abs(i-8)/8)*36,a=-90+(i-8)*3.4+r()*8-4,X=Math.cos(a*R),Y=Math.sin(a*R);p.line(2,'#7B6A4A',2.4,[[x,y],[x+X*h,y+Y*h]]);
+      for(let u=6;u<h;u+=3.4)for(const s of[-1,1])p.leaf(3+i%2,(u|0)%2?'#4E6A4C':'#6C8860',x+X*u,y+Y*u,a+s*(30+r()*12),12.5,2);
+      if(i%3==1)p.head(7,x+X*(h+5),y+Y*(h+5),13,14,'#F6F3EA','#7D4C6B',r()*20,.8)}
+  },
+  sen(p,r){
+    for(let i=0;i<15;i++){const a=-176+i*12.2+r()*6;p.leaf(1+i%2,i%2?'#A3AE97':'#BAC4AD',100,250,a,62+r()*22,5,(a<-90?-1:1)*8)}
+    for(let i=0;i<4;i++){const s=[100,248],e=[52+i*32+r()*10-5,58+Math.abs(i-1.5)*18+r()*10],m=[100+(i-1.5)*10,150];p.line(3,'#8F8A78',4.2,[s,m,e]);
+      for(let k=0;k<11;k++){const t=.2+k*.066,q=qp(s,m,e,t),g=qa(s,m,e,t),d=k%2?1:-1;p.leaf(4,k%3?'#A9B49C':'#C2CBB6',q[0],q[1],g+d*32,36-k*1.8,3.6)}
+      const d=i<2?-1:1,h=[e[0]+d*9,e[1]+7];p.line(5,'#6E5A66',2.6,[e,[e[0]+d*7,e[1]-6],h]);for(let k=0;k<9;k++)p.leaf(6,k%2?'#4B3346':'#6B4A5F',h[0],h[1]-4,30+k*15,17,3);for(let k=0;k<8;k++)p.leaf(7,'#D9A92E',h[0],h[1]+7,34+k*16,11,2)}
+  },
+  hup(p,r){
+    for(let i=0;i<9;i++){const a=(i-4)/4,s=[100+a*20,262],e=[100+a*70+r()*10-5,62+Math.abs(a)*62+r()*26],m=[100+a*30,170];p.line(1,'#7A3B2C',7,[s,m,e]);const L=Math.hypot(e[0]-s[0],e[1]-s[1]),n=Math.round(L/3.7);
+      for(let k=1;k<n;k++){const t=k/n,q=qp(s,m,e,t),g=qa(s,m,e,t);for(const d of[-1,1])p.leaf(2+i%2,[t>.62?'#B5563A':'#7F7A3E',t>.62?'#D07A4E':'#99914F'][k%2],q[0],q[1],g+d*(26+r()*8),11,2.6)}
+      const g=qa(s,m,e,1);for(let k=-2;k<3;k++)p.leaf(5,'#D88A5A',e[0],e[1],g+k*13,10,2.4)}
+  }
+};
+const plantCache={};
+const plant=(k,seed=7)=>plantCache[k+seed]||=(()=>{const p=new Pen();PLANTS[k](p,rnd(seed*7919+k.charCodeAt(0)*31));return p.out()})();
+/* ---- sample data: mountains, people, sheets and numbers are made up; plant names are real ---- */
+const SP={
+  pol:{n:'Polylepis incana',f:'Rosaceae',c:'Paper-bark tree'},
+  esp:{n:'Espeletia pycnophylla',f:'Asteraceae',c:'Frailejón'},
+  cal:{n:'Calamagrostis intermedia',f:'Poaceae',c:'Tussock grass'},
+  chu:{n:'Chuquiraga jussieui',f:'Asteraceae',c:'Orange-flowered shrub'},
+  lor:{n:'Loricaria thuyoides',f:'Asteraceae',c:'Scale-leaved shrub'},
+  azo:{n:'Azorella pedunculata',f:'Apiaceae',c:'Hard cushion'},
+  lup:{n:'Lupinus alopecuroides',f:'Fabaceae',c:'Woolly lupin'},
+  hup:{n:'Huperzia crassa',f:'Lycopodiaceae',c:'Red clubmoss'},
+  xen:{n:'Xenophyllum humile',f:'Asteraceae',c:'Mat-forming daisy'},
+  sen:{n:'Senecio nivalis',f:'Asteraceae',c:'Snow groundsel'}
+};
+const BELT=['Montane forest','Tussock grassland','Superpáramo','Nival ground'];
+const TR={
+  yana:{n:'Yanarumi, west flank',s:'Yanarumi',y:[1994,2026],plots:44,p:[[0,3400],[1.2,3510],[2.4,3700],[3.4,3920],[4.3,4175],[5.1,4442],[5.7,4640],[6.2,4795],[6.5,4880]],b:[3560,4120,4660],
+    r:{pol:[3420,3790,3460,3850],esp:[3480,3960,3530,4010],cal:[3520,4240,3520,4326],chu:[3700,4330,3760,4442],lor:[3900,4380,3920,4380],azo:[3960,4410,4010,4474],lup:[4060,4450,4130,4520],hup:[4020,4520,4150,4520],xen:[4260,4640,4390,4690],sen:[4420,4720,4560,4802]}},
+  quil:{n:'Quilla Urku, east ridge',s:'Quilla Urku',y:[1998,2026],plots:36,p:[[0,3300],[.9,3480],[1.7,3560],[2.6,3790],[3.5,3930],[4.2,4130],[4.8,4330],[5.2,4480]],b:[3500,4050,9999],
+    r:{pol:[3340,3720,3380,3765],esp:[3420,3900,3440,3930],cal:[3480,4160,3480,4210],chu:[3650,4250,3690,4310],lor:[3880,4300,3890,4300],hup:[4000,4420,4060,4420]}},
+  sucu:{n:'Laguna Sucus, moraine',s:'Laguna Sucus',y:[2008,2026],plots:24,p:[[0,3880],[.5,3925],[1.1,4060],[1.6,4150],[2.1,4330],[2.6,4500],[2.9,4640]],b:[3000,4120,4600],
+    r:{cal:[3880,4290,3880,4325],azo:[3950,4430,3980,4468],lup:[4040,4410,4075,4450],hup:[4030,4500,4090,4505],xen:[4280,4595,4330,4628]}}
+};
+const N=n=>n.toLocaleString('en-US'), M=n=>N(n)+' m', sg=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
+const gain=(t,k)=>TR[t].r[k][3]-TR[t].r[k][1];
+const beltOf=(t,e)=>e==null?-1:TR[t].b.filter(b=>e>=b).length;
+const PEOPLE={1994:['H. Balarezo','M. Tipán'],1998:['H. Balarezo','L. Cusme'],2008:['L. Cusme','R. Obermatt'],2026:['I. Quishpe-Vaca','T. Lindqvist','S. Yumbo']};
+const MON=['Jan','Feb','Mar'];
+const SHEETS=(()=>{const out=[],r=rnd(41),no={1994:204,1998:31,2008:112,2026:391};
+  for(const y of[1994,1998,2008,2026])for(const t in TR){if(!TR[t].y.includes(y))continue;const now=y==2026?2:0;for(const k in TR[t].r){const[lo,hi]=[TR[t].r[k][now],TR[t].r[k][now+1]];
+    const n=t=='yana'?(now?3:2):(now?2:1);for(let i=0;i<n;i++){const e=i==0?hi:i==1?lo:Math.round((lo+(hi-lo)*(.3+r()*.4))/2)*2;const m=r()*2|0;
+      out.push({k,t,y,e,lim:i==0?'upper':i==1?'lower':'',id:`FB-${y}-${String(no[y]++).padStart(4,'0')}`,date:`${3+(r()*24|0)} ${MON[m]} ${y}`,ord:y*100+m*31,by:PEOPLE[y][r()*PEOPLE[y].length|0],fl:r()>.28,hab:['Open slope between boulders','Wet hollow','Gravel, half bare','Lee side of a ridge','Peat bank'][r()*5|0],seed:out.length+3})}}}
+  const fix=(k,y,id)=>{const a=out.find(s=>s.k==k&&s.y==y&&s.t=='yana'&&s.lim=='upper'),b=out.find(s=>s.id==id);if(b&&b!=a)b.id=a.id;a.id=id};
+  fix('chu',1994,'FB-1994-0211');fix('chu',2026,'FB-2026-0417');fix('sen',2026,'FB-2026-0402');
+  const miss=out.find(s=>s.y==1998&&s.k=='esp');miss.e=null;miss.lim='';
+  return out})();
+const sheet=id=>SHEETS.find(s=>s.id==id);
+const topSheet=(t,k,y)=>SHEETS.find(s=>s.t==t&&s.k==k&&s.y==y&&s.lim=='upper').id;
+const nSheets=(t,k)=>SHEETS.filter(s=>s.t==t&&s.k==k).length;
 
-  <div class="journal-shell">
-    <header class="masthead">
-      <a href="#monograph-main" class="journal-brand">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 20h18L14 6l-4 7-3-4-4 11Z" />
-        </svg>
-        <span class="journal-wordmark">FIELDNOTES · ALPINE BIOMES ARCHIVE</span>
-      </a>
+const MO=[
+ {id:'shrubs',t:'yana',k:'chu',title:'The shrubs are climbing into the cushions',by:'Inés Quishpe-Vaca and Tomas Lindqvist',min:9,
+  deck:'<i>Chuquiraga jussieui</i> now flowers 112 m higher on the west flank of Yanarumi than it did in 1994. Three plants above it are losing ground.',
+  v:'+112 m',vl:'upper limit of <i>Chuquiraga jussieui</i>, 1994 to 2026',
+  sheets:['FB-1994-0211','FB-2026-0417','FB-2026-0402'],
+  s:[
+  ['What we found',['In January 1994 a survey party walked the west flank of Yanarumi and wrote down the lowest and the highest plant of ten species. In January 2026 we walked the same 44 plots. Eight of the ten now grow higher. {chu} climbed furthest, from 4,330 m to 4,442 m.',
+   'The climb has a cost further up. {hup}, {xen} and {sen} have each lost more ground at the foot of their range than they gained at its top. The strip of mountain left to them is 58 to 130 m narrower than it was.']],
+  ['The flank',['Yanarumi is an old volcano. Its west flank rises from 3,400 m to 4,880 m over 6.5 km without a cliff, so nothing stops a plant from moving up it. Four belts cross it: montane forest, tussock grassland, superpáramo, and nival ground where most of the surface is bare.',
+   'The belts are not walls. {cal} runs from the upper edge of the forest into the superpáramo, through 806 m of height. {sen} has never been found below 4,420 m.']],
+  ['How we walked it',['The 44 plots lie 34 m of height apart. Each is a square of 5 by 5 m, marked in 1994 with an iron pin. We found 41 pins and set the other three again from the old field sketches.',
+   'A limit is the lowest or highest plot with a rooted adult plant. We noted seedlings but did not count them. Because plots stand 34 m apart, a limit is known to within 17 m either way, and we read any smaller change as no change.',
+   'At every limit we pressed one plant. Anyone who doubts a name can look at the sheet: {s:FB-1994-0211} is the highest <i>Chuquiraga</i> of the first survey, {s:FB-2026-0417} the highest of the second.']],
+  ['Upper limits',['Eight upper limits rose, by 50 to 112 m. Two stayed where they were: {lor} and {hup}.','@fig',
+   'The four plants that gained most are not neighbours. They include the grass that covers half the slope and the groundsel that lives nearest the ice, which suggests a cause that acts along the whole flank and not in one belt.']],
+  ['Lower limits',['The lower edge tells a different story. Four plants start above 4,000 m. The lower edge of three of them moved up by 130 to 140 m. Further down no lower edge moved by more than 60 m.',
+   'Where {xen} grew in 1994, at 4,300 m, we found <i>Chuquiraga</i> as tall as a knee. We can show that one arrived and the other left. We cannot show that the first pushed out the second.']],
+  ['What could be wrong',['Three things would change our reading.',
+   ['Two surveys are two points. They give a difference, not a rate, and say nothing about the years between.','Parts of the grassland burnt between the surveys, and we do not know which plots. Fire may have cleared the way for shrubs. {m:fire} shows what a fire does on Quilla Urku.','The 1994 party had two people and nine days. A small plant they missed would look like an arrival today.']]],
+  ['What to check next',['The upper plots should be walked again within five years, before the snow groundsel has less than 200 m left. The pins are in place and the plot list is in the data file.']]
+ ]},
+ {id:'cushion',t:'sucu',k:'azo',title:'A cushion keeps the frost off its neighbours',by:'Rahel Obermatt',min:6,
+  deck:'Under <i>Azorella pedunculata</i> the soil stays 2.6 °C warmer before dawn than bare gravel an arm’s length away.',v:'+2.6 °C',vl:'soil under a cushion at 5 a.m., mean of 61 nights',sheets:[],
+  s:[
+  ['What we found',['On the moraine of Laguna Sucus the coldest hour comes just before five. At that hour the soil under {azo} was 2.6 °C warmer than open gravel 40 cm away, averaged over 61 nights.','On 48 of those nights the gravel froze. The soil under the cushions froze on nine.']],
+  ['How we measured it',['We buried 24 loggers at a depth of 3 cm, twelve under cushions and twelve in gravel, between 4,010 m and 4,440 m. Each took a reading every ten minutes.','Two gravel loggers were washed out in the second week. Their nights are left out of the averages and marked as missing in the data file.']],
+  ['Who lives there',['Seedlings of {lup} stood in 17 of 40 cushions and in 3 of 40 gravel squares of the same size. {hup} showed no difference.','@fig']],
+  ['What could be wrong',['Seeds may land in a cushion more often than on gravel because the wind drops them there. We measured warmth and seedlings, not the seeds that arrived.']]
+ ]},
+ {id:'fire',t:'quil',k:'cal',title:'The grass fire stopped where the peat was wet',by:'Selma Yumbo and Hernán Balarezo',min:7,
+  deck:'Of 36 plots on Quilla Urku, 14 burnt in 2011. None of them lay above 3,980 m, although the same grass grows 230 m higher.',v:'3,980 m',vl:'the highest burnt plot on Quilla Urku',sheets:[],
+  s:[
+  ['What we found',['The fire of August 2011 ran up the east ridge through {cal} and went out at 3,980 m. The grass does not end there. It grows to 4,210 m, dry leaves and all.','What changes at 3,980 m is the ground. Above it the peat held water in 19 of 22 plots, below it in 2 of 14.']],
+  ['How we read the burn',['Charcoal stays in peat. We took one core of 20 cm from each of the 36 plots and noted the black layer. The grass on {s:'+'QTOP'+'} was cut from a tussock that had grown back from a burnt base.']],
+  ['After the fire',['{esp} had come back in 11 of the 14 burnt plots by 2026. {pol} had come back in none.','@fig']],
+  ['What could be wrong',['The fire also ran out of daylight. The wind on Quilla Urku drops at dusk, and nobody wrote down the hour at which it stopped.']]
+ ]},
+ {id:'skirt',t:'quil',k:'esp',title:'Counting the years on a frailejón’s skirt',by:'Lucía Cusme',min:5,
+  deck:'<i>Espeletia pycnophylla</i> never drops its dead leaves. Measured against tagged plants, the skirt grows 1.4 cm a year.',v:'1.4 cm',vl:'new trunk a year, 58 tagged plants over 28 years',sheets:[],
+  s:[
+  ['What we found',['Dead leaves of {esp} stay on the trunk and pile into a skirt. In 1998 we tagged 90 plants on Quilla Urku. In 2026 we found 58 of them alive, and each had grown 1.4 cm of trunk a year on average.','A plant as tall as a person is therefore about 120 years old.']],
+  ['How we measured it',['We measured from the tag to the lowest green leaf. The slowest plant grew 0.8 cm a year, the fastest 2.1 cm.','Where the skirt had burnt away we left the plant out. That took 7 plants from the count.','@fig']],
+  ['What could be wrong',['Trunks lean and settle. A measurement along the trunk is longer than one straight up, and in 1998 we did not write down which of the two we took.']]
+ ]}
+];
+MO[1].sheets=[topSheet('sucu','azo',2008),topSheet('sucu','azo',2026),topSheet('sucu','lup',2026)];
+MO[2].sheets=[topSheet('quil','cal',1998),topSheet('quil','cal',2026),topSheet('quil','esp',2026)];
+MO[3].sheets=[SHEETS.find(s=>s.y==1998&&s.k=='esp').id,topSheet('quil','esp',2026)];
+MO[2].s[1][1][0]=MO[2].s[1][1][0].replace('QTOP',topSheet('quil','cal',2026));
+const mono=id=>MO.find(m=>m.id==id);
+/* ---- helpers ---- */
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={search:'M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z',x:'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z',caret:'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',check:'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',mark:'M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z',markf:'M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z',back:'M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z',warn:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z',list:'M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z',half:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z'};
+const ic=n=>`<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const store={get(k,d){try{const v=localStorage.getItem('fnb-'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('fnb-'+k,JSON.stringify(v))}catch{}}};
+const it=k=>`<i>${SP[k].n}</i>`;
 
-      <div class="station-meta">
-        <span>Vol. XIV · Jungfraujoch–Aletsch Station</span>
-        <span>46.5475° N, 7.9851° E</span>
-      </div>
+/* ---- slope geometry ---- */
+function elAt(t,d){const p=TR[t].p;let i=1;while(i<p.length-1&&p[i][0]<d)i++;
+  const m=j=>j<=0?(p[1][1]-p[0][1])/(p[1][0]-p[0][0]):j>=p.length-1?(p.at(-1)[1]-p.at(-2)[1])/(p.at(-1)[0]-p.at(-2)[0]):(p[j+1][1]-p[j-1][1])/(p[j+1][0]-p[j-1][0]);
+  const a=p[i-1],b=p[i],h=b[0]-a[0],u=(d-a[0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*h*m(i-1)+(-2*u3+3*u2)*b[1]+(u3-u2)*h*m(i)}
+function distAt(t,e){const p=TR[t].p;let lo=p[0][0],hi=p.at(-1)[0];for(let i=0;i<26;i++){const m=(lo+hi)/2;elAt(t,m)<e?lo=m:hi=m}return(lo+hi)/2}
+const lanes=(t,first)=>{const L=[],ks=Object.keys(TR[t].r).sort((a,b)=>(b==first)-(a==first)||TR[t].r[a][0]-TR[t].r[b][0]),o={};
+  for(const k of ks){const r=TR[t].r[k],lo=Math.min(r[0],r[2])-14,hi=Math.max(r[1],r[3])+14;let i=0;while(L[i]&&L[i].some(q=>lo<q[1]&&hi>q[0]))i++;(L[i]||=[]).push([lo,hi]);o[k]=i}return o};
+/* one drawing for every place: opts W,H,top,bot,names,sel,survey,label,plants,plots,pins,read,act,pitch */
+function slope(t,o){
+  const T=TR[t],W=o.W,H=o.H,p=T.p,e0=p[0][1],e1=p.at(-1)[1],d1=p.at(-1)[0],top=o.top,bot=o.bot;
+  const X=d=>d/d1*W,Y=e=>bot-(e-e0)/(e1-e0)*(bot-top),at=e=>[X(distAt(t,e)),Y(e)];
+  const nrm=d=>{const h=d1/300,a=[X(d-h),Y(elAt(t,Math.max(0,d-h)))],b=[X(d+h),Y(elAt(t,Math.min(d1,d+h)))],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[-(b[1]-a[1])/l,(b[0]-a[0])/l]};
+  const off=(a,b,dp)=>{const da=distAt(t,a),db=distAt(t,b),n=Math.max(3,Math.ceil((db-da)/d1*50));let s='';for(let i=0;i<=n;i++){const d=da+(db-da)*i/n,q=nrm(d);s+=(i?'L':'M')+f1(X(d)+q[0]*dp)+' '+f1(Y(elAt(t,d))+q[1]*dp)}return s};
+  let sf='';for(let i=0;i<=80;i++){const d=d1*i/80;sf+=(i?'L':'M')+f1(X(d))+' '+f1(Y(elAt(t,d)))}
+  const id='c'+(slope.n=(slope.n||0)+1),cuts=[e0-9999,...T.b,99999];
+  let s=`<defs><clipPath id="${id}"><path d="${sf}V${H}H0Z"/></clipPath></defs><g clip-path="url(#${id})">`;
+  /* belts run square to the surface, so a line keeps its belt at every depth */
+  const cut=e=>{const d=distAt(t,e),n=nrm(d),q=[X(d),Y(e)];return`M${f1(q[0]-n[0]*30)} ${f1(q[1]-n[1]*30)}L${f1(q[0]+n[0]*2400)} ${f1(q[1]+n[1]*2400)}H${W*3}V-400H${f1(q[0]-n[0]*30)}Z`};
+  s+=`<rect class="b1" width="${W}" height="${H}"/>`;
+  for(let i=0;i<3;i++)if(T.b[i]<e1)s+=T.b[i]<=e0?`<rect class="b${i+2}" width="${W}" height="${H}"/>`:`<path class="b${i+2}" d="${cut(T.b[i])}"/>`;
+  s+='</g>'+(o.bare?'':`<path class="ridge" d="${sf}"/>`);
+  if(o.beltNames){const L=[0,1,2].filter(i=>T.b[i]>e0&&T.b[i]<e1),xs=L.map(i=>{const d=distAt(t,T.b[i]),n=nrm(d),q=[X(d),Y(T.b[i])],y=H-14;return q[0]+n[0]/n[1]*(y-q[1])});
+    const first=T.b.filter(b=>b<=e0).length;for(let j=0;j<=L.length;j++){const i=first+j,x=j?xs[j-1]+14:o.pad,end=Math.min(W-6,j<L.length?xs[j]:W);if(end-x<118||i>3)continue;s+=`<text x="${f1(x)}" y="${H-14}"><tspan class="beltn">${BELT[i]}</tspan>${end-x>270?`<tspan dx="9">${i==first?`below ${N(T.b[i])} m`:T.b[i]<e1?`${N(T.b[i-1])} to ${N(T.b[i])} m`:`above ${N(T.b[i-1])} m`}</tspan>`:''}</text>`}}
+  if(o.plots)for(let i=0;i<T.plots;i++){const e=e0+(e1-e0)*(i+.5)/T.plots,q=at(e);s+=`<circle class="plot" cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.4"/>`}
+  const Ln=lanes(t,o.first),pt=o.pitch||29,sv=o.survey||'both';
+  for(const k in T.r){const r=T.r[k],dp=(o.d0||18)+(o.only?0:Ln[k]*pt),on=k==o.sel,g=r[3]-r[1];
+    if(o.only&&!on)continue;
+    s+=`<g class="st${on?' on':''}" data-pick="${k}"${o.act?` role="button" tabindex="0" aria-pressed="${on}" aria-label="${SP[k].n}: upper limit ${M(r[1])} in ${T.y[0]}, ${M(r[3])} in ${T.y[1]}"`:''}><path class="hit" d="${off(Math.min(r[0],r[2]),Math.max(r[1],r[3]),dp+5)}"/>`;
+    if(sv!='now')s+=`<path class="t0" d="${off(r[0],r[1],dp)}"/><path class="t1" d="${off(r[0],r[1],dp)}"/>`;
+    if(sv!='then')s+=`<path class="now" d="${off(r[2],r[3],dp)}"/>`;
+    if(sv=='both'&&g>0)s+=`<path class="gain" pathLength="1" d="${off(r[1],r[3],dp)}"/>`;
+    if(o.names){const q=`${id}${k}`,a=Math.min(r[0],r[2]);s+=`<path id="${q}" d="${off(a,Math.max(r[1],r[3])+200>e1?e1:Math.max(r[1],r[3])+200,dp+18)}" fill="none"/><text class="nm"><textPath href="#${q}" startOffset="6">${SP[k].n}</textPath></text>`}
+    s+='</g>'}
+  const stand=(k,h)=>{const q=at(T.r[k][3]),w=h/1.4;return`<svg x="${f1(Math.min(W-w,q[0]-w/2))}" y="${f1(q[1]-h*.945)}" width="${f1(w)}" height="${f1(h)}" viewBox="0 0 200 280" overflow="visible" aria-hidden="true">${plant(k)}</svg>`};
+  const sx=o.sel&&T.r[o.sel]?at(T.r[o.sel][3]):0,ph=sx?Math.min(o.big||0,sx[1]/.945-6):0;
+  if(o.plants)for(const[k,h]of o.plants){if(!T.r[k]||k==o.sel||sx&&Math.abs(at(T.r[k][3])[0]-sx[0])<ph*.36+h*.36)continue;s+=stand(k,h)}
+  if(ph>20)s+=stand(o.sel,ph);
+  if(o.pins)for(const x of SHEETS){if(x.t!=t||x.e==null)continue;if(sv=='then'&&x.y==T.y[1]||sv=='now'&&x.y==T.y[0])continue;const d=distAt(t,x.e),n=nrm(d),q=[X(d)-n[0]*9,Y(x.e)-n[1]*9];s+=`<rect class="pin${x.k==o.sel?' on':''}" x="${f1(q[0]-4)}" y="${f1(q[1]-5.5)}" width="8" height="11"/>`}
+  if(o.read!=null){const q=at(o.read),n=nrm(distAt(t,o.read));s+=`<path class="readl" d="M${f1(q[0])} ${f1(q[1])}L${f1(q[0]+n[0]*(18+pt*6))} ${f1(q[1]+n[1]*(18+pt*6))}M0 ${f1(q[1])}H${f1(q[0])}"/><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="8" class="readc"/><text class="skytx readt" x="12" y="${f1(q[1]-10)}">${M(o.read)}</text>`}
+  if(sx&&o.label){const r=T.r[o.sel],a=at(r[1]),b=sx,g=r[3]-r[1],bw=236,hw=ph*.36;
+    const sy=x=>Y(elAt(t,Math.min(d1,Math.max(0,x/W*d1))));let lx=Math.min(a[0]-14,b[0]-hw)-bw,side=0;if(lx<o.label){side=1;lx=Math.max(o.label,b[0]+hw+16)}
+    let ly=side?Math.min(sy(lx+bw)-100,b[1]-90):Math.min(sy(lx+bw)-104,b[1]-20);ly=Math.max(ly,o.lmin||26);
+    if(g&&!side)s+=`<path class="lead-l" d="M${f1(lx)} ${f1(ly+76)}H${f1(a[0])}V${f1(a[1])}"/>`;
+    s+=`<g><text class="big" x="${f1(lx)}" y="${f1(ly+38)}">${g?sg(g)+' m':'No change'}</text><text class="bigs" x="${f1(lx)}" y="${f1(ly+62)}">${N(r[1])} m in ${T.y[0]}, ${N(r[3])} m in ${T.y[1]}</text></g>`}
+  return s;
+}
+const svgWrap=(t,o,extra='')=>`<svg class="slope" viewBox="0 0 ${o.W} ${o.H}" ${extra}>${slope(t,o)}</svg>`;
 
-      <nav class="masthead-links" aria-label="Journal sections">
-        <a href="#transect-section">Elevation Transect</a>
-        <a href="#microclimate-table">Microclimate Regime</a>
-        <a href="#archive-rail">Specimen Index</a>
-      </nav>
-    </header>
+/* ---- own select: button + listbox, same look open and closed ---- */
+function sel(id,label,opts,val,x={}){const c=opts.find(o=>o[0]==val)||opts[0];
+  return`<div class="${x.inline?'inl':'field'}"><span class="lab" id="${id}-l">${label}</span><div class="sel" data-sel="${id}"><button type="button" class="sel-b" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${id}-l ${id}-v"><span class="v" id="${id}-v">${c[1]}</span>${ic('caret')}</button><ul class="list${x.up?' up':''}${x.end?' end':''}" id="${id}-list" role="listbox" aria-labelledby="${id}-l" hidden>${opts.map((o,i)=>`<li role="option" id="${id}-${i}" data-v="${o[0]}" aria-selected="${o[0]==c[0]}">${ic('check')}<span>${o[1]}</span>${o[2]?`<span class="side">${o[2]}</span>`:''}</li>`).join('')}</ul></div></div>`}
+const onSel={};
+const S={open:null,at:0,buf:'',tm:0,
+  show(b){S.hide();const l=$('#'+b.id+'-list');l.hidden=false;b.setAttribute('aria-expanded','true');S.open=b;S.move(Math.max(0,$$('li',l).findIndex(e=>e.getAttribute('aria-selected')=='true')))},
+  hide(){if(!S.open)return;const b=S.open;S.open=null;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant');const l=$('#'+b.id+'-list');if(l)l.hidden=true},
+  move(i){const L=$$('li',$('#'+S.open.id+'-list'));S.at=Math.max(0,Math.min(L.length-1,i));L.forEach((e,j)=>e.classList.toggle('at',j==S.at));L[S.at].scrollIntoView({block:'nearest'});S.open.setAttribute('aria-activedescendant',L[S.at].id)},
+  pick(){const b=S.open,l=$$('li',$('#'+b.id+'-list')),o=l[S.at];l.forEach(e=>e.setAttribute('aria-selected',e==o));$('#'+b.id+'-v').innerHTML=o.children[1].innerHTML;S.hide();b.focus();b.dataset.value=o.dataset.v;onSel[b.id]?.(o.dataset.v)},
+  key(e,b){const k=e.key,L=$$('li',$('#'+b.id+'-list'));
+    if(!S.open){if(['ArrowDown','ArrowUp','Enter',' ','Home','End'].includes(k)){e.preventDefault();S.show(b);if(k=='Home')S.move(0);if(k=='End')S.move(99);return}}
+    else{if(k=='Escape'){e.preventDefault();e.stopPropagation();return S.hide()}if(k=='Tab')return S.pick();if(k=='Enter'||k==' '){e.preventDefault();return S.pick()}
+      const d={ArrowDown:1,ArrowUp:-1,PageDown:6,PageUp:-6,Home:-99,End:99}[k];if(d){e.preventDefault();return S.move(S.at+d)}}
+    if(k.length==1&&/\S/.test(k)&&!e.ctrlKey&&!e.metaKey){if(!S.open)S.show(b);clearTimeout(S.tm);S.buf+=k.toLowerCase();S.tm=setTimeout(()=>S.buf='',700);const i=L.findIndex(o=>o.children[1].textContent.toLowerCase().startsWith(S.buf));if(i>=0)S.move(i);e.preventDefault();e.stopPropagation()}}};
+const seg=(name,leg,opts,v)=>`<div class="field" role="radiogroup" aria-labelledby="${name}-g"><span class="lab" id="${name}-g">${leg}</span><div class="seg">${opts.map(o=>`<label><input type="radio" name="${name}" value="${o[0]}"${o[0]==v?' checked':''}><span>${o[1]}</span></label>`).join('')}</div></div>`;
 
-    <div class="journal-grid">
-      <aside class="archive-rail" id="archive-rail" aria-label="Monograph and specimen archive">
-        <div class="search-stack">
-          <label for="archive-search">Filter specimen archive</label>
-          <div class="search-field">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17 17l4 4" />
-              <circle cx="11" cy="11" r="7" />
-            </svg>
-            <input id="archive-search" type="search" placeholder="Taxon or ID..." autocomplete="off">
-          </div>
-        </div>
+/* ---- state ---- */
+const st={saved:store.get('saved',[]),det:store.get('det',{}),hero:'chu',work:{t:'yana',k:'chu',sv:'both',e:4250,plots:true,pins:innerWidth>760,names:true},art:{},pos:{}};
+let route={p:[],q:new URLSearchParams()};
+const plantOpts=t=>Object.keys(TR[t].r).sort((a,b)=>gain(t,b)-gain(t,a)).map(k=>[k,`<i>${SP[k].n}</i>`,gain(t,k)?sg(gain(t,k))+' m':'no change']);
+const saveBtn=(id,what)=>{const on=st.saved.includes(id);return`<button class="btn" type="button" data-act="save" data-id="${id}" aria-pressed="${on}">${ic(on?'markf':'mark')}<span>${on?'Saved':('Save '+what).trim()}</span></button>`};
+const sheetSvg=(s,ex='')=>`<svg viewBox="-22 -6 244 296" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing of ${SP[s.k].n}, sheet ${s.id}"${ex}>${plant(s.k,s.seed)}</svg>`;
+const sheetCard=(s,q='')=>`<li class="sc"><a href="#/specimens?${q}sheet=${s.id}"><div class="sheet">${sheetSvg(s)}</div><strong>${it(s.k)}</strong><small>${s.e==null?'Height not recorded':M(s.e)+', '+TR[s.t].s}</small><small>${s.id}</small></a></li>`;
+const fmt=(s,m)=>s.replace(/\{(m:|s:)?([\w-]+)\}/g,(_,a,b)=>a=='s:'?`<a href="#/specimens?sheet=${b}">sheet ${b}</a>`:a=='m:'?`<a href="#/monograph/${b}">${mono(b).title}</a>`:`<button type="button" class="sp" data-act="sp" data-k="${b}" aria-pressed="${st.art[m.id]==b}" aria-label="${SP[b].n}, show on the slope">${SP[b].n}</button>`);
 
-        <div class="sep" role="separator"></div>
+/* ---- views ---- */
+const V={};
+V.home=()=>{const m=MO[0];return{title:'Journal',html:`
+<section class="hero" aria-labelledby="h"><div class="hero-in"><div class="wrap hero-tx"><h1 id="h" tabindex="-1">${m.title}</h1><p class="deck">${m.deck}</p><p class="by">${m.by}. Issue 14, December 2026.</p><div class="acts"><a class="btn main" href="#/monograph/shrubs">Read the monograph</a></div></div><svg class="slope" id="hero" preserveAspectRatio="xMaxYMax slice" role="img" aria-label=""></svg></div>
+<div class="strip"><div class="wrap">${sel('hs','Plant on the slope',plantOpts('yana'),st.hero,{inline:1,up:1})}
+<div class="key" aria-label="Key"><span><svg width="44" height="10" aria-hidden="true"><rect x="1" y="1" width="42" height="8" rx="4" class="k0"/></svg>where it grew in 1994</span><span><svg width="44" height="10" aria-hidden="true"><path d="M2 5H42" class="k1"/></svg>where it grows in 2026</span></div>
+<a class="end" href="#/transects/yana">Open the Yanarumi transect</a></div></div></section>
+<div class="wrap"><section class="sec" aria-labelledby="h-i"><div class="sec-h"><h2 id="h-i">Also in issue 14</h2></div><ul class="monos">${MO.slice(1).map(x=>`<li class="mono"><svg class="thumb slope" viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${slope(x.t,{W:200,H:112,top:22,bot:88,sel:x.k,only:1,d0:9,bare:1,big:62})}</svg><div><h3><a href="#/monograph/${x.id}">${x.title}</a></h3><p>${x.deck}</p><p class="who">${x.by}, ${TR[x.t].n}, ${x.min} min</p></div><div class="val"><b>${x.v}</b><span>${x.vl}</span></div></li>`).join('')}</ul></section>
+<section class="sec" aria-labelledby="h-s"><div class="sec-h"><h2 id="h-s">Pressed at the new upper limits</h2><a href="#/specimens?y=2026&amp;sort=high">See all ${SHEETS.filter(s=>s.y==2026).length} sheets from 2026</a></div><ul class="sheets">${['chu','sen','lup','pol','hup','cal'].map(k=>sheetCard(sheet(topSheet('yana',k,2026)))).join('')}</ul></section></div>`,after:drawHero}};
+const padOf=W=>Math.max(0,(W-1408)/2)+Math.min(48,Math.max(16,W*.034));
+function drawHero(){const el=$('#hero');if(!el)return;const wide=matchMedia('(min-width:1001px)').matches,W=innerWidth;
+  const H=wide?Math.min(860,Math.max(560,innerHeight-144)):W<600?340:Math.round(Math.min(560,W*.64));
+  const o=wide?{W,H,top:Math.round(H*.1),bot:H-Math.round(Math.min(134,H*.19)),sel:st.hero,first:'chu',names:1,beltNames:1,pad:padOf(W),plants:[['pol',H*.17],['esp',H*.14],['lup',H*.12],['sen',H*.11]],big:H*.25,label:padOf(W)+Math.max(540,Math.min(680,W*.47)),lmin:18,pitch:28,d0:18}
+    :{W,H,top:W<600?92:H*.16,bot:W<600?H-58:H-134,sel:st.hero,first:st.hero,only:W<600,names:W>=600,beltNames:1,pad:16,plants:[['pol',58],['esp',50],['sen',40]],big:96,label:16,lmin:6,d0:20};
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=slope('yana',o);
+  const r=TR.yana.r[st.hero];el.setAttribute('aria-label',`Section through the west flank of Yanarumi, 3,400 to 4,880 m. ${SP[st.hero].n}: upper limit ${M(r[1])} in 1994, ${M(r[3])} in 2026.`)}
+onSel.hs=v=>{st.hero=v;drawHero();say(`${SP[v].n}: ${gain('yana',v)?'upper limit moved by '+sg(gain('yana',v))+' metres':'upper limit did not move'}`)};
 
-        <h2 class="rail-heading">Published Monographs</h2>
-        <ul class="index-list" id="monograph-list"></ul>
+function rangeFig(t,on){const T=TR[t],lo=Math.floor(T.p[0][1]/100)*100,hi=Math.ceil(T.p.at(-1)[1]/100)*100,x=e=>f1((e-lo)/(hi-lo)*400);const ks=Object.keys(T.r).sort((a,b)=>T.r[b][3]-T.r[a][3]);
+  return`<figure class="fig"><figcaption>Height range of ${ks.length===10?'ten':['','','','','','five','six'][ks.length]} plants on ${T.s}, ${T.y[0]} and ${T.y[1]}, in metres</figcaption><div class="box"><div class="rng"><div class="rr axr"><span class="rn"></span><div class="ax"><span>${N(lo)} m</span><span>${N((lo+hi)/2)} m</span><span>${N(hi)} m</span></div><span class="ax rv">Top</span></div>${ks.map(k=>{const r=T.r[k];return`<div class="rr"><div class="rn"><button type="button" class="sp" data-act="sp" data-k="${k}" aria-pressed="${k==on}">${SP[k].n}</button></div><svg viewBox="0 0 400 30" preserveAspectRatio="none" class="${k==on?'on':''}" data-row="${k}" aria-hidden="true"><path class="rt" vector-effect="non-scaling-stroke" d="M${x(r[0])} 5H${x(r[1])}V13H${x(r[0])}Z"/><path class="rl" d="M${x(r[2])} 21H${x(r[3])}"/></svg><span class="rv">${gain(t,k)?sg(gain(t,k))+' m':'none'}</span></div>`}).join('')}</div><div class="key" style="margin-top:16px"><span><svg width="32" height="10" aria-hidden="true"><rect x="1" y="1" width="30" height="8" class="k2"/></svg>${T.y[0]}</span><span><svg width="32" height="10" aria-hidden="true"><path d="M0 5H32" class="k3"/></svg>${T.y[1]}</span></div><details class="num"><summary>Show the numbers</summary><div class="tw">${limTable(t)}</div></details></div></figure>`}
+function limTable(t){const T=TR[t];return`<table><thead><tr><th scope="col">Plant</th><th scope="col">Lower ${T.y[0]}</th><th scope="col">Lower ${T.y[1]}</th><th scope="col">Upper ${T.y[0]}</th><th scope="col">Upper ${T.y[1]}</th></tr></thead><tbody>${Object.keys(T.r).sort((a,b)=>T.r[b][3]-T.r[a][3]).map(k=>`<tr><td>${it(k)}</td><td>${N(T.r[k][0])}</td><td>${N(T.r[k][2])}</td><td>${N(T.r[k][1])}</td><td>${N(T.r[k][3])}</td></tr>`).join('')}</tbody></table>`}
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-');
+V.monograph=()=>{const m=mono(route.p[1]);if(!m)return V.lost('monograph');st.art[m.id]||=m.k;const T=TR[m.t];
+  return{title:m.title,nav:'home',html:`<header class="ph mh"><div class="wrap"><a class="back" href="#/">${ic('back')}Issue 14</a><h1 tabindex="-1">${m.title}</h1><p class="deck">${m.deck}</p><div class="row"><p class="by">${m.by}. <a href="#/transects/${m.t}">${T.n}</a>, ${m.min} min.</p><div class="acts"><button class="btn" type="button" data-act="cite" data-id="${m.id}">Cite monograph</button>${saveBtn(m.id,'monograph')}<button class="btn" type="button" data-act="csv" data-t="${m.t}">Download limits (CSV)</button></div></div></div></header>
+<div class="wrap read"><nav class="toc" aria-label="Sections"><p>In this monograph</p>${m.s.map(x=>`<a href="#/monograph/${m.id}?s=${slug(x[0])}" data-sec="${slug(x[0])}">${x[0]}</a>`).join('')}${m.sheets.length?`<a href="#/monograph/${m.id}?s=sheets" data-sec="sheets">Sheets cited</a>`:''}</nav>
+<article class="art">${m.s.map(x=>`<section><h2 id="s-${slug(x[0])}">${x[0]}</h2>${x[1].map(b=>Array.isArray(b)?`<ul class="pt">${b.map(q=>`<li>${fmt(q,m)}</li>`).join('')}</ul>`:b=='@fig'?rangeFig(m.t,st.art[m.id]):`<p>${fmt(b,m)}</p>`).join('')}</section>`).join('')}
+<section><h2 id="s-sheets">Sheets cited</h2><ul class="sheets">${m.sheets.map(i=>sheetCard(sheet(i))).join('')}</ul></section></article>
+<aside class="side-p" id="side" aria-label="Plant on the slope" aria-live="polite"></aside></div>`,after(){drawSide(m);spy()}}};
+function drawSide(m){const k=st.art[m.id],T=TR[m.t],r=T.r[k],g=gain(m.t,k),w0=r[1]-r[0],w1=r[3]-r[2],iw=innerWidth,W=Math.round(iw>1240?360:iw>1000?300:iw>760?iw/2-24:iw-32);
+  $('#side').innerHTML=`<div class="mini"><svg class="slope" viewBox="0 0 ${W} 236" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${SP[k].n} on the slope of ${T.s}">${slope(m.t,{W,H:236,top:26,bot:214,sel:k,first:k,d0:16,pitch:14,big:84})}</svg></div><div class="facts"><h3>${it(k)}</h3><p>${SP[k].c}, ${SP[k].f}</p><p class="chg">${g?sg(g)+' m':'No change'}</p><p>at the upper limit on ${T.s}</p><dl><span class="hd"></span><span class="hd">${T.y[0]}</span><span class="hd">${T.y[1]}</span><dt>Upper limit</dt><dd>${M(r[1])}</dd><dd>${M(r[3])}</dd><dt>Lower limit</dt><dd>${M(r[0])}</dd><dd>${M(r[2])}</dd><dt>Height of range</dt><dd>${M(w0)}</dd><dd>${M(w1)}</dd></dl><a href="#/specimens?q=${encodeURIComponent(SP[k].n)}&amp;t=${m.t}">See the ${nSheets(m.t,k)} sheets of this plant</a></div>`}
+let io;function spy(){io?.disconnect();if(!('IntersectionObserver'in window))return;const L=$$('.toc a');if(!L.length)return;L[0].setAttribute('aria-current','true');io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)L.forEach(a=>a.dataset.sec==e.target.id.slice(2)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-15% 0px -70% 0px'});$$('.art h2').forEach(h=>io.observe(h))}
 
-        <div class="sep" role="separator"></div>
+V.transects=()=>{const w=st.work,t=TR[route.p[1]]?route.p[1]:route.p[1]?null:w.t;if(!t)return V.lost('transect');w.t=t;if(!TR[t].r[w.k])w.k=Object.keys(TR[t].r).sort((a,b)=>gain(t,b)-gain(t,a))[0];const T=TR[t],lo=T.p[0][1],hi=T.p.at(-1)[1];w.e=Math.min(hi,Math.max(lo,w.e));
+  return{title:'Transects',html:`<header class="ph"><div class="wrap"><h1 tabindex="-1">${T.n}</h1><p class="by">${N(lo)} to ${N(hi)} m over ${T.p.at(-1)[0]} km. ${T.plots} plots, walked in ${T.y[0]} and ${T.y[1]}.</p><div class="tools" style="margin-top:20px"><div class="w28">${sel('wt','Transect',Object.keys(TR).map(k=>[k,TR[k].n]),t)}</div>${seg('sv','Survey',[['then',T.y[0]],['now',T.y[1]],['both','Both']],w.sv)}<div class="w28">${sel('wk','Plant',plantOpts(t),w.k)}</div></div></div></header>
+<div class="wrap"><div class="work"><section aria-label="Diagram"><div class="canvas" id="cv"></div><div class="under"><div class="belts" style="margin:0">${[['plots','Plots'],['pins','Sheets'],['names','Plant names']].map(c=>`<label class="chk l-${c[0]}"><input type="checkbox" data-layer="${c[0]}"${w[c[0]]?' checked':''}><span>${c[1]}</span></label>`).join('')}</div><p class="hint" id="vx"></p></div></section>
+<section class="panel" aria-label="Plants at one height"><div class="rh"><label class="lab" for="rg">Read the slope at</label><output id="rv" for="rg"></output></div><input type="range" id="rg" min="${lo}" max="${hi}" step="10" value="${w.e}"><div class="ends"><span>${N(lo)} m</span><span>${N(hi)} m</span></div><div class="cnt" id="rd"></div><div id="who" aria-live="polite"></div></section></div>
+<section class="wtab" aria-labelledby="h-l"><div class="sec-h" style="margin:0"><h2 id="h-l">Limits of every plant</h2><button class="link" type="button" data-act="csv" data-t="${t}">Download limits (CSV)</button></div><div class="tw" id="wtab"></div></section></div>`,after(){drawWork();drawWTab()}}};
+function drawWork(){const w=st.work,T=TR[w.t],cv=$('#cv');if(!cv)return;const iw=Math.min(1408,innerWidth)-2*Math.min(48,Math.max(16,innerWidth*.034)),W=Math.round(iw-(innerWidth>1000?372:0)),small=innerWidth<=760,H=small?Math.round(W*1.02):Math.round(Math.min(620,W*.56));
+  cv.innerHTML=svgWrap(w.t,{W,H,top:small?70:56,bot:H-(small?64:w.names?136:84),sel:w.k,first:plantOpts(w.t)[0][0],survey:w.sv,names:w.names&&!small,only:0,beltNames:!small,pad:16,plots:w.plots,pins:w.pins,read:w.e,act:1,pitch:small?15:w.names?29:16,d0:18,big:H*.2,label:W*.04,lmin:12,...(w.sv!='both'||small?{label:0}:{})},`role="group" aria-label="Section through ${T.n}. Each line is one plant."`);const p=T.p;$('#vx').textContent=`Heights are drawn ${f1((H-(small?64:w.names?136:84)-(small?70:56))/(p.at(-1)[1]-p[0][1])*1000*p.at(-1)[0]/W)} times too steep.`;drawRead()}
+function drawRead(){const w=st.work,T=TR[w.t],g=$('#rg'),e=w.e,has=(k,a)=>e>=T.r[k][a]&&e<=T.r[k][a+1],ks=Object.keys(T.r),a=ks.filter(k=>has(k,0)).length,b=ks.filter(k=>has(k,2)).length;
+  g.style.setProperty('--p',(e-g.min)/(g.max-g.min)*100+'%');g.setAttribute('aria-valuetext',M(e));
+  $('#rv').textContent=M(e);$('#rd').innerHTML=`${a==b?a:`${a} → ${b}`}<span>${a==b?`${a==1?'plant':'plants'} in ${T.y[0]} and in ${T.y[1]}`:`plants, ${T.y[0]} and ${T.y[1]}`}. ${BELT[beltOf(w.t,e)]}.</span>`;
+  const rows=ks.filter(k=>has(k,0)||has(k,2)).sort((x,y)=>T.r[y][3]-T.r[x][3]);
+  $('#who').innerHTML=rows.length?`<ul class="who-l">${rows.map(k=>{const p=has(k,0),q=has(k,2);return`<li class="${q?'':'gone'}"><button type="button" class="sp" data-act="wsp" data-k="${k}" aria-pressed="${k==w.k}">${SP[k].n}</button><span class="tag ${p&&q?'':q?'a':'l'}">${p&&q?'both years':q?'new since '+T.y[0]:'gone since '+T.y[0]}</span></li>`}).join('')}</ul>`:`<p style="margin-top:16px">None of the ${ks.length} surveyed plants grew at this height in either year.</p>`}
+function drawWTab(){const w=st.work,T=TR[w.t];$('#wtab').innerHTML=`<table><thead><tr><th scope="col">Plant</th><th scope="col" class="opt">Lower ${T.y[0]}</th><th scope="col" class="opt">Lower ${T.y[1]}</th><th scope="col">Upper ${T.y[0]}</th><th scope="col">Upper ${T.y[1]}</th><th scope="col">Change at the top</th></tr></thead><tbody>${plantOpts(w.t).map(([k])=>{const r=T.r[k];return`<tr class="${k==w.k?'on':''}"><td><button type="button" class="sp" data-act="wsp" data-k="${k}" aria-pressed="${k==w.k}">${SP[k].n}</button></td><td class="opt">${M(r[0])}</td><td class="opt">${M(r[2])}</td><td>${M(r[1])}</td><td>${M(r[3])}</td><td><b>${gain(w.t,k)?sg(gain(w.t,k))+' m':'none'}</b></td></tr>`}).join('')}</tbody></table>`}
+const pickW=k=>{st.work.k=k;const v=$('#wk-v');if(v)v.innerHTML=it(k);$$('#wk-list li').forEach(l=>l.setAttribute('aria-selected',l.dataset.v==k));drawWork();drawWTab()};
+onSel.wt=v=>go('#/transects/'+v);onSel.wk=pickW;
 
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <h2 class="rail-heading">Indexed Specimens</h2>
-          <span class="mono" id="specimen-count" style="font-size: 12px; color: var(--muted);">8 vouchers</span>
-        </div>
-        <ul class="index-list" id="specimen-list"></ul>
-      </aside>
+/* specimens */
+const PER=12;
+const fq=()=>{const q=route.q;return{q:q.get('q')||'',t:q.get('t')||'all',y:q.get('y')||'all',sort:q.get('sort')||'high',b:q.get('b')?q.get('b').split('').map(Number):[],pg:+q.get('pg')||0,sheet:q.get('sheet')}};
+const found=f=>{const w=f.q.toLowerCase().trim().split(/\s+/).filter(Boolean),L=SHEETS.filter(s=>(f.t=='all'||s.t==f.t)&&(f.y=='all'||s.y==f.y)&&(!f.b.length||f.b.includes(beltOf(s.t,s.e)))&&w.every(x=>`${SP[s.k].n} ${SP[s.k].f} ${SP[s.k].c} ${s.id} ${s.by} ${TR[s.t].n} ${s.hab}`.toLowerCase().includes(x)));
+  const c={high:(a,b)=>(b.e??-1)-(a.e??-1),low:(a,b)=>(a.e??9e9)-(b.e??9e9),name:(a,b)=>SP[a.k].n.localeCompare(SP[b.k].n)||(b.e??0)-(a.e??0),new:(a,b)=>b.ord-a.ord,no:(a,b)=>a.id.localeCompare(b.id)}[f.sort];return L.sort(c)};
+const setQ=(o,push)=>{const q=route.q;for(const k in o)o[k]&&o[k]!='all'?q.set(k,o[k]):q.delete(k);const h='#/specimens'+(q.toString()?'?'+q:'');history[push?'pushState':'replaceState']({},'',h)};
+/* slop-ok: icon-missing — the search glyph is drawn by ic('search') inside the template */
+V.specimens=()=>{const f=fq();return{title:'Specimens',html:`<header class="ph"><div class="wrap"><h1 tabindex="-1">Specimens</h1><form role="search" onsubmit="return false"><div class="filters"><div class="field"><label class="lab" for="sq">Search the archive</label><div class="search">${ic('search')}<input class="inp" type="search" id="sq" value="${esc(f.q)}" placeholder="Azorella, FB-2026-0417, Cusme" autocomplete="off" spellcheck="false"><button type="button" class="clr" data-act="clr" aria-label="Clear search"${f.q?'':' hidden'}>${ic('x')}</button></div></div>${sel('ft','Transect',[['all','All transects'],...Object.keys(TR).map(k=>[k,TR[k].s,String(SHEETS.filter(s=>s.t==k).length)])],f.t)}${sel('fy','Survey',[['all','All years'],...[2026,2008,1998,1994].map(y=>[String(y),String(y),String(SHEETS.filter(s=>s.y==y).length)])],f.y)}${sel('fs','Sort by',[['high','Highest first'],['low','Lowest first'],['name','Plant name'],['new','Newest first'],['no','Sheet number']],f.sort,{end:1})}</div><fieldset class="belts"><legend class="lab">Belt</legend>${BELT.map((b,i)=>`<label class="chk"><input type="checkbox" data-belt="${i}"${f.b.includes(i)?' checked':''}><span class="sw" style="background:var(--belt-${i+1})"></span><span>${b}</span></label>`).join('')}</fieldset></form></div></header><div class="wrap"><div class="arch${f.sheet?' one':''}" id="arch"><section class="lst" id="lst" aria-label="Sheets"></section><section class="det" id="det" aria-label="Open sheet"></section></div></div>`,after(){drawList();drawDet()}}};
+const wideArch=()=>matchMedia('(min-width:1001px)').matches;
+function drawList(){const f=fq(),L=found(f),n=Math.max(1,Math.ceil(L.length/PER)),pg=Math.min(f.pg||Math.floor(Math.max(0,L.findIndex(s=>s.id==f.sheet))/PER)+1,n),cur=f.sheet||(wideArch()?L[0]?.id:'');
+  const anyF=f.q||f.t!='all'||f.y!='all'||f.b.length;
+  $('#lst').innerHTML=L.length?`<div class="cnt-l"><p role="status"><b>${L.length}</b> ${L.length==1?'sheet':'sheets'}${anyF?` of ${SHEETS.length}`:''}</p>${anyF?'<button class="link" type="button" data-act="nofilter">Clear search and filters</button>':''}</div><div class="rows">${L.slice((pg-1)*PER,pg*PER).map(s=>`<a class="rowx" href="#/specimens?${qs({sheet:s.id})}" data-act="open" data-id="${s.id}"${s.id==cur?' aria-current="true"':''}><span class="pic"><svg viewBox="-6 10 212 256" aria-hidden="true">${plant(s.k)}</svg></span><span><b>${it(s.k)}</b><small>${s.id}</small></span><span class="c3">${TR[s.t].s}<small>${s.date}</small></span><span class="el">${s.e==null?'<span style="font-weight:500">Not recorded</span>':M(s.e)+elBar(s)}</span></a>`).join('')}</div>${n>1?`<nav class="pages" aria-label="Pages"><button class="btn" type="button" data-act="pg" data-n="${pg-1}"${pg==1?' disabled style="visibility:hidden"':''}>Previous</button><span aria-current="page">Page ${pg} of ${n}</span><button class="btn" type="button" data-act="pg" data-n="${pg+1}"${pg==n?' disabled style="visibility:hidden"':''}>Next</button></nav>`:''}`
+  :`<div class="empty" role="status"><h2>No sheet matches</h2><p>${f.q?`Nothing in the archive matches “${esc(f.q)}”${f.b.length||f.t!='all'||f.y!='all'?' with these filters':''}. Search looks at plant, family, sheet number, collector and place.`:'No sheet was pressed in this belt on this transect in that survey.'}</p><button class="btn" type="button" data-act="nofilter">Clear search and filters</button></div>`}
+const qs=o=>{const q=new URLSearchParams(route.q);for(const k in o)q.set(k,o[k]);return q.toString().replace(/&/g,'&amp;')};
+const elBar=s=>{const y=44-(s.e-3300)/1600*44;let r='',c=[3300,...TR[s.t].b.map(b=>Math.min(4900,Math.max(3300,b))),4900];for(let i=0;i<4;i++){const a=44-(c[i]-3300)/1600*44,b=44-(c[i+1]-3300)/1600*44;if(a>b)r+=`<rect class="b${i+1}" x="1" y="${f1(b)}" width="10" height="${f1(a-b)}"/>`}return`<svg viewBox="0 0 12 44" aria-hidden="true">${r}<path d="M0 ${f1(y)}H12" class="k4"/></svg>`};
+function drawDet(){const f=fq(),L=found(f),el=$('#det');if(!el)return;const s=f.sheet?sheet(f.sheet):L[0];$('#arch').classList.toggle('one',!!f.sheet);$('.ph').classList.toggle('one',!!f.sheet);
+  if(!s){el.hidden=!f.sheet;el.innerHTML=f.sheet?`<a class="back backl" href="#/specimens">${ic('back')}All sheets</a><h2>No sheet has this number</h2><p style="margin:8px 0 20px">There is no ${esc(f.sheet)} in the archive. Numbers look like FB-2026-0417.</p><a class="btn" href="#/specimens">See all sheets</a>`:'';return}
+  el.hidden=false;const D=[...(st.det[s.id]||[]),{n:SP[s.k].n,by:s.by,d:s.date,first:1}];
+  el.innerHTML=`<a class="link back backl" href="#/specimens" data-act="closesheet">${ic('back')}All sheets</a><div class="hd2"><div><h2>${it(s.k)}</h2><p>${SP[s.k].c}, ${SP[s.k].f}</p></div></div><div class="sheet"><svg viewBox="-30 -8 350 288" role="img" aria-label="Drawing of the plant on sheet ${s.id}">${plant(s.k,s.seed)}</svg><div class="slip"><b>${SP[s.k].n}</b>${TR[s.t].s}, ${s.e==null?'height not recorded':M(s.e)}<br>${s.by}, ${s.date}<br>${s.id}</div></div><div class="acts"><button class="btn main" type="button" data-act="det" data-id="${s.id}">Add determination</button><button class="btn" type="button" data-act="cite" data-id="${s.id}">Cite sheet</button>${saveBtn(s.id,'')}</div><dl><dt>Height</dt><dd>${s.e==null?'Not recorded on the field label':M(s.e)+(s.lim?`, ${s.lim} limit in ${s.y}`:'')}</dd><dt>Belt</dt><dd>${s.e==null?'Unknown without a height':BELT[beltOf(s.t,s.e)]}</dd><dt>Transect</dt><dd><a href="#/transects/${s.t}" data-act="toslope" data-k="${s.k}" data-e="${s.e??''}">${TR[s.t].n}</a></dd><dt>Ground</dt><dd>${s.hab}</dd><dt>Flowers</dt><dd>${s.k=='hup'?'None, it bears spores':s.fl?'Yes':'None on this sheet'}</dd></dl><h3>Determinations</h3><ul class="dets">${D.map(d=>`<li><i>${esc(d.n)}</i>${d.c?' ('+d.c+')':''}<br>${esc(d.by)}, ${d.d}${d.first?', on the field label':'<br><span class="wait">Waiting for the curator</span>'}${d.note?'<br>'+esc(d.note):''}</li>`).join('')}</ul>`}
+onSel.ft=v=>refine({t:v});onSel.fy=v=>refine({y:v});onSel.fs=v=>refine({sort:v});
+function refine(o){setQ({...o,pg:'',sheet:''});drawList();drawDet()}
 
-      <main id="monograph-main" class="monograph-column">
-        <header class="monograph-header">
-          <span class="catalog-tag" id="mono-tag">Monograph FN-014 · Field Season 2026</span>
-          <h1 id="mono-title">High-Altitude Krummholz &amp; Cushion Flora of the Bernese Oberland</h1>
-          <div class="author-byline" id="mono-byline">
-            <span>Dr. M. Haldimann · Alpine Ecology Unit</span>
-            <span class="mono">Transect: 1800 m – 3200 m a.s.l.</span>
-          </div>
-        </header>
+V.saved=()=>{const ms=MO.filter(m=>st.saved.includes(m.id)),ss=SHEETS.filter(s=>st.saved.includes(s.id));return{title:'Saved',html:`<header class="ph"><div class="wrap"><h1 tabindex="-1">Saved</h1><p class="by">Kept in this browser only.</p></div></header><div class="wrap">${ms.length+ss.length?`<section class="sec" style="padding-top:32px"><div class="sec-h"><h2>${ms.length} ${ms.length==1?'monograph':'monographs'}, ${ss.length} ${ss.length==1?'sheet':'sheets'}</h2><button class="btn" type="button" data-act="citeall">Cite everything saved</button></div>${ms.length?`<ul class="monos" style="margin-bottom:40px">${ms.map(x=>`<li class="mono"><svg class="thumb slope" viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${slope(x.t,{W:200,H:112,top:22,bot:88,sel:x.k,only:1,d0:9,bare:1,big:62})}</svg><div><h3><a href="#/monograph/${x.id}">${x.title}</a></h3><p>${x.deck}</p></div><div class="val"><b>${x.v}</b><span>${x.vl}</span></div></li>`).join('')}</ul>`:''}${ss.length?`<ul class="sheets">${ss.map(s=>sheetCard(s)).join('')}</ul>`:''}</section>`:`<div class="empty" style="margin-top:32px"><h2>Nothing saved yet</h2><p>Save a monograph or a sheet to keep it here and to cite several at once.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn main" href="#/monograph/shrubs">Read the lead monograph</a><a class="btn" href="#/specimens">See all sheets</a></div></div>`}</div>`}};
+V.lost=w=>({title:'Not found',html:`<header class="ph"><div class="wrap"><h1 tabindex="-1">There is no ${w||'page'} at this address</h1><p class="by" style="margin-bottom:20px">It may have been typed by hand or come from an older issue.</p><a class="btn main" href="#/">Go to issue 14</a></div></header>`});
 
-        <section class="transect-panel" id="transect-section" aria-labelledby="transect-title">
-          <div class="transect-head">
-            <h2 id="transect-title">Alpine Elevation Transect (1800 m – 3200 m)</h2>
-            <span class="mono" style="font-size: 12px; color: var(--muted);" id="active-band-readout">Band 3 · 2450–2750 m</span>
-          </div>
+/* ---- router ---- */
+const go=h=>{location.hash=h};
+let last=null;
+function render(first){S.hide();closeMenus();const h=location.hash.slice(1)||'/',[p,q]=h.split('?');route={p:p.split('/').filter(Boolean),q:new URLSearchParams(q||'')};
+  const name=route.p[0]||'home',v=(V[name]&&name!='lost'?V[name]:()=>V.lost())();
+  $('#main').innerHTML=v.html;document.title=(name=='home'?'':v.title+' | ')+'Fieldnotes Biomes';
+  $$('.nav a').forEach(a=>a.dataset.n==(v.nav||name)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  v.after?.();const sec=route.q.get('s');
+  if(sec&&$('#s-'+CSS.escape(sec)))$('#s-'+CSS.escape(sec)).scrollIntoView();else scrollTo(0,render.pop?st.pos[location.hash]||0:0);
+  if(!first&&!sec)$('h1')?.focus({preventScroll:true});render.pop=false;last=location.hash}
+addEventListener('hashchange',()=>{const a=(last||'').split('?')[0],b=location.hash.split('?')[0],q=new URLSearchParams(location.hash.split('?')[1]||'');
+  if(a==b&&b.startsWith('#/monograph/')&&q.get('s')){last=location.hash;const h=$('#s-'+CSS.escape(q.get('s')));h?.scrollIntoView();return}render()});
+addEventListener('popstate',()=>{render.pop=true});
+addEventListener('scroll',()=>{if(location.hash==last||!last)st.pos[location.hash]=scrollY},{passive:true});
+try{history.scrollRestoration='manual'}catch{}
 
-          <div class="transect-svg-wrap">
-            <svg id="transect-svg" class="transect-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive alpine elevation profile from 1800 meters subalpine conifer to 3200 meters nival lichen zone"></svg>
-          </div>
+/* ---- messages ---- */
+let tt;const say=m=>{$('#live').textContent=m};
+function toast(m,undo){const t=$('#toast');t.innerHTML=`<span>${m}</span>`;if(undo){const b=document.createElement('button');b.className='link';b.type='button';b.textContent='Undo';b.onclick=()=>{undo();t.innerHTML=''};t.append(b)}
+  const arm=()=>{clearTimeout(tt);tt=setTimeout(()=>t.innerHTML='',undo?8000:4500)};arm();t.onmouseenter=t.onfocusin=()=>clearTimeout(tt);t.onmouseleave=t.onfocusout=arm}
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const citeOf=(id,f)=>{const m=mono(id),s=sheet(id);if(m){const a=m.by.replace(/ and /g,f=='bib'?' and ':' & ');return f=='bib'?`@article{${id}2026,\n  author  = {${m.by}},\n  title   = {${m.title}},\n  journal = {Fieldnotes Biomes},\n  number  = {14},\n  year    = {2026}\n}`:f=='ris'?`TY  - JOUR\n${m.by.split(' and ').map(x=>'AU  - '+x).join('\n')}\nTI  - ${m.title}\nJO  - Fieldnotes Biomes\nIS  - 14\nPY  - 2026\nER  -`:`${a} (2026). ${m.title}. Fieldnotes Biomes, 14.`}
+  const h=s.e==null?'height not recorded':M(s.e),k=SP[s.k].n;return f=='bib'?`@misc{${s.id},\n  author = {${s.by}},\n  title  = {${k}, herbarium sheet ${s.id}},\n  note   = {${TR[s.t].n}, ${h}, ${s.date}},\n  year   = {${s.y}}\n}`:f=='ris'?`TY  - GEN\nAU  - ${s.by}\nTI  - ${k}, herbarium sheet ${s.id}\nN1  - ${TR[s.t].n}, ${h}, ${s.date}\nPY  - ${s.y}\nER  -`:`${k}. ${TR[s.t].n}, ${h}, ${s.date}, ${s.by}. Sheet ${s.id}, Fieldnotes Biomes.`};
+const dlg=$('#dlg');
+function openDlg(html){dlg.innerHTML=`<div class="dg">${html}</div>`;dlg.showModal?.()||dlg.setAttribute('open','')}
+const dgHead=t=>`<div class="dg-h"><h2 id="dg-t">${t}</h2><button class="btn quiet icon" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>`;
+let citing=[];const showCite=ids=>{citing=ids;const f=store.get('cite','txt');openDlg(`${dgHead(ids.length>1?`Cite ${ids.length} saved items`:mono(ids[0])?'Cite this monograph':'Cite sheet '+ids[0])}${sel('cf','Format',[['txt','Reference list'],['bib','BibTeX'],['ris','RIS']],f)}<p class="cite" id="ct" tabindex="0">${esc(ids.map(i=>citeOf(i,f)).join('\n\n'))}</p><div class="dg-f"><button class="btn main" type="button" data-act="copy">Copy citation</button></div>`)};
+onSel.cf=f=>{store.set('cite',f);$('#ct').textContent=citing.map(i=>citeOf(i,f)).join('\n\n')};
+const draft={};
+function showDet(id){const s=sheet(id),d=draft[id]||{};openDlg(`${dgHead('Add a determination')}<p style="margin-top:-12px">Sheet ${id}, filed as ${it(s.k)}. Your slip joins the older ones, and a curator checks it before the sheet moves.</p><form id="df" data-id="${id}" novalidate style="display:grid;gap:20px"><div class="field"><label class="lab" for="dn">Plant name</label><span class="hint" id="dn-h">Genus and species, for example Azorella aretioides</span><input class="inp" id="dn" name="n" required autocomplete="off" spellcheck="false" aria-describedby="dn-h dn-e" value="${esc(d.n||'')}"><span class="err" id="dn-e"></span></div><fieldset class="field"><legend class="lab" style="padding:0;margin-bottom:4px">How sure are you?</legend><div style="display:flex;gap:4px 24px;flex-wrap:wrap"><label class="rad"><input type="radio" name="c" value="" ${d.c?'':'checked'}><span>Certain</span></label><label class="rad"><input type="radio" name="c" value="cf." ${d.c?'checked':''}><span>Probably (cf.)</span></label></div></fieldset><div class="field"><label class="lab" for="db">Determined by</label><input class="inp" id="db" name="by" required autocomplete="name" aria-describedby="db-e" value="${esc(d.by||store.get('me',''))}"><span class="err" id="db-e"></span></div><div class="field"><label class="lab" for="dt">What you looked at (optional)</label><textarea class="inp" id="dt" name="note" rows="2">${esc(d.note||'')}</textarea></div><div class="dg-f"><button class="btn" type="button" data-act="close">Cancel</button><button class="btn main" type="submit">Add determination</button></div></form>`)}
+const rules={n:v=>/^\p{Lu}[\p{L}-]+\s+(×\s*)?\p{Ll}[\p{L}-]+/u.test(v.trim())?'':v.trim()?'Write genus and species, the genus with a capital: Azorella aretioides.':'Enter the name you give this plant.',by:v=>v.trim()?'':'Enter your name, so that others can ask you about it.'};
+const chk=i=>{const m=rules[i.name](i.value),e=$('#'+i.id+'-e');i.setAttribute('aria-invalid',!!m);e.innerHTML=m?ic('warn')+`<span>${m}</span>`:'';return!m};
 
-          <div class="band-selector-row" id="band-buttons" role="group" aria-label="Select elevation zone"></div>
-        </section>
+/* search everywhere */
+/* slop-ok: icon-missing — the search glyph is drawn by ic('search') inside the template */
+const showSearch=()=>{openDlg(`${dgHead('Search')}<div class="field"><label class="lab" for="gq">Plant, monograph, place or sheet number</label><div class="search">${ic('search')}<input class="inp" type="search" id="gq" autocomplete="off" spellcheck="false" autofocus></div></div><nav class="res" id="gr" aria-label="Results"></nav>`);drawRes('');$('#gq').focus()};
+function drawRes(q){const w=q.toLowerCase().trim(),hit=s=>s.toLowerCase().includes(w),strip=s=>s.replace(/<[^>]+>/g,'');let R=[];
+  if(!w)R=[...MO.slice(0,2).map(m=>[`#/monograph/${m.id}`,m.title,'Monograph']),['#/transects/yana',TR.yana.n,'Transect'],['#/specimens',`All ${SHEETS.length} sheets`,'Specimens']];
+  else{for(const m of MO)if(hit(m.title+' '+strip(m.deck)+m.by))R.push([`#/monograph/${m.id}`,m.title,'Monograph']);for(const t in TR)if(hit(TR[t].n))R.push([`#/transects/${t}`,TR[t].n,'Transect']);
+    for(const k in SP)if(hit(SP[k].n+' '+SP[k].c+' '+SP[k].f)){const n=SHEETS.filter(s=>s.k==k).length;R.push([`#/specimens?q=${encodeURIComponent(SP[k].n)}`,it(k),`${n} sheets`])}for(const s of SHEETS)if(hit(s.id)&&R.length<8)R.push([`#/specimens?sheet=${s.id}`,`Sheet ${s.id}`,it(s.k)])}
+  $('#gr').innerHTML=R.length?R.slice(0,8).map(r=>`<a href="${r[0]}">${r[1]}<small>${r[2]}</small></a>`).join(''):`<p role="status" style="padding:8px 0">Nothing matches “${esc(q)}”. Try a genus, a place or a sheet number.</p>`}
 
-        <section class="specimen-card" id="specimen-detail" aria-labelledby="spec-latin">
-          <div class="specimen-top">
-            <div>
-              <h2 class="specimen-latin" id="spec-latin">Silene acaulis (L.) Jacq.</h2>
-              <div class="specimen-common" id="spec-common">Moss Campion · Caryophyllaceae</div>
-            </div>
-            <span class="voucher-badge" id="spec-voucher">Voucher BO-2740</span>
-          </div>
-
-          <div class="specimen-meta-grid">
-            <div class="meta-cell">
-              <span class="meta-k">Elevation</span>
-              <span class="meta-v" id="spec-elev">2,680 m a.s.l.</span>
-            </div>
-            <div class="meta-cell">
-              <span class="meta-k">Coordinates</span>
-              <span class="meta-v" id="spec-coords">46.549° N, 7.981° E</span>
-            </div>
-            <div class="meta-cell">
-              <span class="meta-k">Substrate pH</span>
-              <span class="meta-v" id="spec-ph">6.4 · Calcareous</span>
-            </div>
-          </div>
-
-          <p id="spec-note" style="font-family: var(--font-editorial); font-size: 16px; line-height: 1.6;">Compact hemispherical cushions decouple internal leaf temperatures by up to +11.4 °C above ambient ridge air during clear July insolation.</p>
-        </section>
-
-        <article class="monograph-prose" id="monograph-body"></article>
-      </main>
-
-      <aside class="margin-notes" id="margin-notes" aria-label="Field margin notes"></aside>
-    </div>
-  </div>
-
-  <div id="live-status" class="sr-live" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      const BANDS = [
-        { id: 'b1', range: '1800–2100 m', short: '1800 m', name: 'Subalpine Conifer', dominant: 'Pinus mugo · Larix decidua', tempAir: '11.8 °C', tempCanopy: '14.2 °C', snowFree: '142 d', ph: '5.3', form: 'Erect Krummholz' },
-        { id: 'b2', range: '2100–2450 m', short: '2100 m', name: 'Krummholz Heath', dominant: 'Rhododendron · Loiseleuria', tempAir: '9.4 °C', tempCanopy: '15.6 °C', snowFree: '116 d', ph: '4.9', form: 'Prostrate Shrub' },
-        { id: 'b3', range: '2450–2750 m', short: '2450 m', name: 'Alpine Cushion', dominant: 'Carex curvula · Silene acaulis', tempAir: '6.9 °C', tempCanopy: '18.3 °C', snowFree: '91 d', ph: '6.2', form: 'Hemispherical Cushion' },
-        { id: 'b4', range: '2750–3000 m', short: '2750 m', name: 'Subnival Scree', dominant: 'Saxifraga oppositifolia', tempAir: '4.1 °C', tempCanopy: '14.9 °C', snowFree: '64 d', ph: '6.8', form: 'Mat & Rosette' },
-        { id: 'b5', range: '3000–3200 m', short: '3200 m', name: 'Nival Lichen Zone', dominant: 'Ranunculus · Umbilicaria', tempAir: '1.8 °C', tempCanopy: '10.4 °C', snowFree: '41 d', ph: '7.1', form: 'Crustose & Foliose' }
-      ];
-
-      const SPECIMENS = [
-        { id: 'BO-1840', bandId: 'b1', latin: 'Pinus mugo Turra', common: 'Dwarf Mountain Pine · Pinaceae', elev: '1,920 m a.s.l.', coords: '46.532° N, 7.954° E', ph: '5.4 · Limestone', note: 'Flagged leader shoots align leeward of prevailing northwest winter föhn gusts, forming dense snow-trapping thickets.' },
-        { id: 'BO-2120', bandId: 'b2', latin: 'Rhododendron ferrugineum L.', common: 'Alpenrose · Ericaceae', elev: '2,180 m a.s.l.', coords: '46.538° N, 7.963° E', ph: '4.8 · Siliceous', note: 'Evergreen coriaceous leaves retain winter anthocyanin shielding to prevent photoinhibition under high spring UV flux.' },
-        { id: 'BO-2380', bandId: 'b2', latin: 'Loiseleuria procumbens (L.) Desv.', common: 'Alpine Azalea · Ericaceae', elev: '2,380 m a.s.l.', coords: '46.541° N, 7.970° E', ph: '4.7 · Wind Ridge', note: 'Appressed woody mats hug wind-scoured crystalline crests where winter snow depth rarely exceeds 8 cm.' },
-        { id: 'BO-2590', bandId: 'b3', latin: 'Carex curvula All.', common: 'Curved Sedge · Cyperaceae', elev: '2,590 m a.s.l.', coords: '46.545° N, 7.977° E', ph: '5.8 · Alpine Turf', note: 'Clonal tillers form persistent tussock collars that stabilize frost-heaved gelisol horizons across mid-altitude slopes.' },
-        { id: 'BO-2740', bandId: 'b3', latin: 'Silene acaulis (L.) Jacq.', common: 'Moss Campion · Caryophyllaceae', elev: '2,680 m a.s.l.', coords: '46.549° N, 7.981° E', ph: '6.4 · Calcareous', note: 'Compact hemispherical cushions decouple internal leaf temperatures by up to +11.4 °C above ambient ridge air during clear July insolation.' },
-        { id: 'BO-2890', bandId: 'b4', latin: 'Saxifraga oppositifolia L.', common: 'Purple Mountain Saxifrage · Saxifragaceae', elev: '2,890 m a.s.l.', coords: '46.553° N, 7.989° E', ph: '6.9 · Dolomite Scree', note: 'Calcite-secreting leaf hydathodes and tight imbricate shoots permit floral emergence within six days of snowmelt.' },
-        { id: 'BO-3050', bandId: 'b5', latin: 'Ranunculus glacialis L.', common: 'Glacier Crowfoot · Ranunculaceae', elev: '3,050 m a.s.l.', coords: '46.557° N, 7.994° E', ph: '7.0 · Nival Moraine', note: 'Fleshy palmately divided leaves store soluble carbohydrates over multi-year preformation cycles in permafrost-adjacent talus.' },
-        { id: 'BO-3180', bandId: 'b5', latin: 'Umbilicaria cylindrica (L.) Delise', common: 'Fringed Rock Tripe · Umbilicariaceae', elev: '3,180 m a.s.l.', coords: '46.561° N, 7.998° E', ph: '7.1 · Gneiss Face', note: 'Melanin-rich upper cortex absorbs brief meltwater pulses, sustaining positive net carbon fixation near 0 °C.' }
-      ];
-
-      const MONOGRAPHS = [
-        {
-          id: 'FN-014',
-          tag: 'Monograph FN-014 · Field Season 2026',
-          title: 'High-Altitude Krummholz & Cushion Flora of the Bernese Oberland',
-          byline: 'Dr. M. Haldimann · Alpine Ecology Unit · Transect 1800 m – 3200 m a.s.l.',
-          sections: [
-            {
-              heading: '1. Physiographic Setting & Wind-Exposure Gradient',
-              paras: [
-                'Along the south-southeast spur above Kleine Scheidegg toward the Jungfraujoch saddle, vascular plant cover shifts abruptly across 1,400 vertical meters. Mechanical ice abrasion and nocturnal radiative cooling replace simple air-temperature lapse rates as the primary filter on shoot architecture.',
-                'Between 1800 m and 2450 m, prostrate <a href="#specimen-detail">krummholz thickets</a> intercept drifting snowpack, creating localized lee-slope thermal buffers. Above 2450 m, upright woody stems vanish and aerodynamic boundary-layer coupling governs survival.'
-              ]
-            },
-            {
-              heading: '2. Measured Microclimate & Soil Regime',
-              table: true,
-              paras: [
-                'Tinyloggers mounted 2 cm inside canopy surfaces recorded a consistent decoupling peak in the alpine cushion band (2450–2750 m), where dense foliage traps solar radiation well above free-air sensors.'
-              ]
-            },
-            {
-              heading: '3. Cushion-Plant Thermal Buffering & Nurse Effects',
-              paras: [
-                'Hemispherical cushions of Silene acaulis and Carex curvula turf collars act as thermal islands and moisture reservoirs for secondary colonizers. Seedling survival inside mature cushion interiors measured 3.4 times higher than adjacent bare mineral scree.',
-                'Voucher specimens indexed in the left herbarium rail retain calibrated substrate pH and GPS coordinates so multi-year resurveys can verify upward migration rates across the nival boundary.'
-              ]
-            }
-          ],
-          notes: [
-            { num: 'Note 01', bandId: 'b1', text: 'Krummholz timberline ecotone sits 110 m lower on windward crests than sheltered gullies due to winter desiccation.' },
-            { num: 'Note 02', bandId: 'b3', text: 'Peak canopy-to-air thermal decoupling (+11.4 °C) occurs at 2,680 m under calm solar noon irradiance (> 890 W/m²).' },
-            { num: 'Note 03', bandId: 'b4', text: 'Subnival scree plots show frost-heave displacement up to 4.2 cm per freeze-thaw cycle in late September.' },
-            { num: 'Note 04', bandId: 'b5', text: 'Above 3,050 m, Ranunculus glacialis requires three consecutive growing seasons to mature a single floral primordium.' }
-          ]
-        },
-        {
-          id: 'FN-013',
-          tag: 'Monograph FN-013 · Archive 2025',
-          title: 'Glacial Forefield Bryophyte Succession (Rhonegletscher)',
-          byline: 'Dr. L. Bärtschi · Bryology & Pedogenesis Group · 2150 m – 2600 m a.s.l.',
-          sections: [
-            {
-              heading: '1. Chronosequence & Substrate Stabilization',
-              paras: [
-                'Freshly deglaciated granitic till remains nitrogen-poor and hydrologically unstable for the first twelve years after ice retreat. Pioneer bryophyte mats establish micro-crusts that retain fine silt and cyanobacterial nitrogen fixers.',
-                'Within twenty-five years, Polytrichum piliferum carpets permit <a href="#specimen-detail">Loiseleuria procumbens</a> and dwarf willows to anchor shallow root networks without seasonal washout.'
-              ]
-            },
-            {
-              heading: '2. Measured Microclimate & Soil Regime',
-              table: true,
-              paras: [
-                'Surface temperature profiles across the 1800–3200 m regional reference transect provide baseline thermal boundaries for interpreting forefield moisture evaporation.'
-              ]
-            }
-          ],
-          notes: [
-            { num: 'Note 01', bandId: 'b2', text: 'Early bryophyte biological crusts raise upper 5 mm soil organic carbon from 0.12% to 1.4% within two decades.' },
-            { num: 'Note 02', bandId: 'b4', text: 'Saxifraga oppositifolia colonizes carbonate-veined moraine ridges three years earlier than pure gneiss blocks.' }
-          ]
-        },
-        {
-          id: 'FN-012',
-          tag: 'Monograph FN-012 · Archive 2024',
-          title: 'Snowbed Micro-topography & Nival Lichen Colonization',
-          byline: 'Dr. M. Haldimann & K. Zumstein · 2700 m – 3200 m a.s.l.',
-          sections: [
-            {
-              heading: '1. Melt-Out Timing & Growing Season Compression',
-              paras: [
-                'Concave snowbed hollows retain seasonal drifts up to nine weeks longer than neighboring wind-swept ridges only four meters away. This spatial gradient creates sharp phenological boundaries.',
-                'At the upper nival boundary above 3000 m, crustose and foliose lichens such as <a href="#specimen-detail">Umbilicaria cylindrica</a> dominate vertical rock faces stripped clean of winter snow.'
-              ]
-            },
-            {
-              heading: '2. Measured Microclimate & Soil Regime',
-              table: true,
-              paras: [
-                'Snow-free duration drops from 142 days in the subalpine conifer zone to just 41 days on exposed 3200 m nival ridges.'
-              ]
-            }
-          ],
-          notes: [
-            { num: 'Note 01', bandId: 'b5', text: 'Thallus hydration from morning rime melt sustains photosynthetic electron transport for 2–4 hours post-sunrise.' },
-            { num: 'Note 02', bandId: 'b3', text: 'Snowbed margins accumulate wind-blown organic detritus that feeds saprophytic soil fungi.' }
-          ]
-        }
-      ];
-
-      let state = {
-        monographId: 'FN-014',
-        bandId: 'b3',
-        specimenId: 'BO-2740',
-        search: ''
-      };
-
-      function announce(msg) {
-        document.getElementById('live-status').textContent = msg;
-      }
-
-      function renderMonographList() {
-        const el = document.getElementById('monograph-list');
-        el.innerHTML = MONOGRAPHS.map((m) => `
-          <li>
-            <button type="button" class="index-btn" data-mono="${m.id}" aria-pressed="${state.monographId === m.id}">
-              <span class="idx-code"><span>${m.id}</span><span>${m.id === 'FN-014' ? 'Active Issue' : 'Archive'}</span></span>
-              <span class="idx-title">${m.title}</span>
-            </button>
-          </li>
-        `).join('');
-
-        el.querySelectorAll('[data-mono]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.monographId = btn.dataset.mono;
-            renderAll();
-            announce(`Loaded monograph ${state.monographId}`);
-          });
-        });
-      }
-
-      function renderSpecimens() {
-        const q = state.search.trim().toLowerCase();
-        const filtered = SPECIMENS.filter((s) => {
-          if (!q) return true;
-          return `${s.id} ${s.latin} ${s.common} ${s.elev}`.toLowerCase().includes(q);
-        });
-
-        document.getElementById('specimen-count').textContent = `${filtered.length} vouchers`;
-        const el = document.getElementById('specimen-list');
-
-        if (!filtered.length) {
-          el.innerHTML = `<li style="padding: 12px; color: var(--muted); font-size: 14px;">No archived specimens match "${state.search}".</li>`;
-          return;
-        }
-
-        el.innerHTML = filtered.map((s) => {
-          const active = s.id === state.specimenId;
-          const inBand = s.bandId === state.bandId;
-          return `
-            <li>
-              <button type="button" class="index-btn ${inBand ? 'is-band-match' : ''}" data-spec="${s.id}" aria-pressed="${active}">
-                <span class="idx-code"><span>${s.id}</span><span>${s.elev.replace(' a.s.l.', '')}</span></span>
-                <span class="idx-title" style="font-style: italic;">${s.latin}</span>
-              </button>
-            </li>
-          `;
-        }).join('');
-
-        el.querySelectorAll('[data-spec]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const spec = SPECIMENS.find((x) => x.id === btn.dataset.spec);
-            if (!spec) return;
-            state.specimenId = spec.id;
-            state.bandId = spec.bandId;
-            renderAll();
-            announce(`Selected specimen ${spec.latin} in ${spec.elev}`);
-          });
-        });
-      }
-
-      function renderTransect() {
-        const activeBand = BANDS.find((b) => b.id === state.bandId) || BANDS[2];
-        document.getElementById('active-band-readout').textContent = `${activeBand.name} · ${activeBand.range}`;
-
-        const svg = document.getElementById('transect-svg');
-        const zones = [
-          { id: 'b1', x: 20, w: 112, yTop: 158, yNext: 134, label: '1800 m', sub: 'Conifer' },
-          { id: 'b2', x: 132, w: 112, yTop: 134, yNext: 106, label: '2100 m', sub: 'Krummholz' },
-          { id: 'b3', x: 244, w: 112, yTop: 106, yNext: 78, label: '2450 m', sub: 'Cushion' },
-          { id: 'b4', x: 356, w: 112, yTop: 78, yNext: 50, label: '2750 m', sub: 'Scree' },
-          { id: 'b5', x: 468, w: 112, yTop: 50, yNext: 28, label: '3200 m', sub: 'Nival' }
-        ];
-
-        const gridLines = [40, 80, 120, 160].map((y) =>
-          `<line x1="20" y1="${y}" x2="580" y2="${y}" stroke="#DCD9CE" stroke-width="1" stroke-dasharray="3 3"/>`
-        ).join('');
-
-        const zoneShapes = zones.map((z) => {
-          const isSel = z.id === state.bandId;
-          const fill = isSel ? '#C8DEC9' : '#EAE7DD';
-          const stroke = isSel ? '#25593B' : '#8C887B';
-          const sw = isSel ? '2' : '1.25';
-          const textCol = isSel ? '#1B241E' : '#4E5A52';
-          return `
-            <g data-svg-band="${z.id}" style="cursor: pointer;">
-              <rect x="${z.x}" y="18" width="${z.w}" height="172" fill="${isSel ? 'rgba(37, 89, 59, 0.08)' : 'transparent'}" />
-              <polygon points="${z.x},${z.yTop} ${z.x + z.w},${z.yNext} ${z.x + z.w},188 ${z.x},188" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-              <line x1="${z.x}" y1="18" x2="${z.x}" y2="188" stroke="#DCD9CE" stroke-width="1" />
-              <text x="${z.x + 8}" y="206" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${isSel ? '600' : '400'}" fill="${textCol}">${z.label}</text>
-              <text x="${z.x + 8}" y="${Math.min(z.yTop, z.yNext) - 8}" font-family="Work Sans, sans-serif" font-size="11" font-weight="600" fill="${isSel ? '#25593B' : '#4E5A52'}">${z.sub}</text>
-            </g>
-          `;
-        }).join('');
-
-        svg.innerHTML = `
-          ${gridLines}
-          ${zoneShapes}
-          <line x1="20" y1="188" x2="580" y2="188" stroke="#4E5A52" stroke-width="1.25" />
-          <path d="M510 38 L535 28 L556 36 L580 28" fill="none" stroke="#8C5A1E" stroke-width="1.5" />
-        `;
-
-        svg.querySelectorAll('[data-svg-band]').forEach((g) => {
-          g.addEventListener('click', () => selectBand(g.dataset.svgBand));
-        });
-
-        const btnWrap = document.getElementById('band-buttons');
-        btnWrap.innerHTML = BANDS.map((b) => `
-          <button type="button" class="band-btn" data-band="${b.id}" aria-pressed="${b.id === state.bandId}">
-            <span class="band-elev">${b.range}</span>
-            <span class="band-name">${b.name}</span>
-          </button>
-        `).join('');
-
-        btnWrap.querySelectorAll('[data-band]').forEach((btn) => {
-          btn.addEventListener('click', () => selectBand(btn.dataset.band));
-        });
-      }
-
-      function selectBand(bandId) {
-        state.bandId = bandId;
-        const firstSpec = SPECIMENS.find((s) => s.bandId === bandId);
-        if (firstSpec) state.specimenId = firstSpec.id;
-        renderAll();
-        const b = BANDS.find((x) => x.id === bandId);
-        if (b) announce(`Highlighted ${b.name} (${b.range})`);
-      }
-
-      function renderSpecimenDetail() {
-        const s = SPECIMENS.find((x) => x.id === state.specimenId) || SPECIMENS[0];
-        document.getElementById('spec-latin').textContent = s.latin;
-        document.getElementById('spec-common').textContent = s.common;
-        document.getElementById('spec-voucher').textContent = `Voucher ${s.id}`;
-        document.getElementById('spec-elev').textContent = s.elev;
-        document.getElementById('spec-coords').textContent = s.coords;
-        document.getElementById('spec-ph').textContent = s.ph;
-        document.getElementById('spec-note').textContent = s.note;
-      }
-
-      function renderMonograph() {
-        const m = MONOGRAPHS.find((x) => x.id === state.monographId) || MONOGRAPHS[0];
-        document.getElementById('mono-tag').textContent = m.tag;
-        document.getElementById('mono-title').textContent = m.title;
-        document.getElementById('mono-byline').innerHTML = `<span>${m.byline}</span>`;
-
-        const body = document.getElementById('monograph-body');
-        body.innerHTML = m.sections.map((sec) => {
-          const parasHtml = sec.paras.map((p) => `<p>${p}</p>`).join('');
-          const tableHtml = sec.table ? `
-            <div class="table-box" id="microclimate-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Zone</th>
-                    <th scope="col">Elevation</th>
-                    <th scope="col">July Air T</th>
-                    <th scope="col">Canopy T</th>
-                    <th scope="col">Snow-Free</th>
-                    <th scope="col">Soil pH</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${BANDS.map((b) => `
-                    <tr class="${b.id === state.bandId ? 'is-active-zone' : ''}">
-                      <td>${b.name}</td>
-                      <td class="mono">${b.range}</td>
-                      <td class="mono">${b.tempAir}</td>
-                      <td class="mono">${b.tempCanopy}</td>
-                      <td class="mono">${b.snowFree}</td>
-                      <td class="mono">${b.ph}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          ` : '';
-          return `<h2>${sec.heading}</h2>${parasHtml}${tableHtml}`;
-        }).join('');
-
-        const notesEl = document.getElementById('margin-notes');
-        notesEl.innerHTML = m.notes.map((n) => {
-          const active = n.bandId === state.bandId;
-          const b = BANDS.find((x) => x.id === n.bandId);
-          return `
-            <div class="note-card ${active ? 'is-highlighted' : ''}">
-              <span class="note-num">${n.num} · ${b ? b.range : ''}</span>
-              <p>${n.text}</p>
-              <button type="button" class="note-jump-btn" data-jump-band="${n.bandId}">Inspect ${b ? b.short : 'band'}</button>
-            </div>
-          `;
-        }).join('');
-
-        notesEl.querySelectorAll('[data-jump-band]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            selectBand(btn.dataset.jumpBand);
-            document.getElementById('transect-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          });
-        });
-      }
-
-      document.getElementById('archive-search').addEventListener('input', (e) => {
-        state.search = e.target.value;
-        renderSpecimens();
-      });
-
-      function renderAll() {
-        renderMonographList();
-        renderSpecimens();
-        renderTransect();
-        renderSpecimenDetail();
-        renderMonograph();
-      }
-
-      renderAll();
-    })();
-  </script>
+/* ---- actions ---- */
+const closeMenus=()=>{$('#disp').hidden=true;$('[data-act=disp]').setAttribute('aria-expanded','false');$('.nav').classList.remove('open');$('.menu-b').setAttribute('aria-expanded','false')};
+const A={
+  search:showSearch,close:()=>dlg.close(),
+  disp(b){const p=$('#disp'),o=p.hidden;closeMenus();p.hidden=!o;b.setAttribute('aria-expanded',o)},
+  menu(b){const o=!$('.nav').classList.contains('open');closeMenus();$('.nav').classList.toggle('open',o);b.setAttribute('aria-expanded',o)},
+  save(b){const id=b.dataset.id,on=st.saved.includes(id),set=v=>{st.saved=v;store.set('saved',v);count();$$(`[data-act=save][data-id="${id}"]`).forEach(x=>x.outerHTML=saveBtn(id,mono(id)?'monograph':''))},was=[...st.saved];set(on?was.filter(x=>x!=id):[...was,id]);$(`[data-act=save][data-id="${id}"]`)?.focus();
+    toast(on?`${mono(id)?'Monograph':'Sheet '+id} taken out of Saved`:`${mono(id)?'Monograph':'Sheet '+id} saved`,()=>set(was))},
+  cite:b=>showCite([b.dataset.id]),citeall:()=>showCite(st.saved),
+  copy(b){const t=$('#ct').textContent,ok=()=>{dlg.close();toast('Citation copied')},no=()=>{const r=document.createRange();r.selectNodeContents($('#ct'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl or ⌘ and C'};navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(ok,no):no()},
+  csv(b){const t=b.dataset.t,T=TR[t],c='plant,lower_'+T.y[0]+'_m,upper_'+T.y[0]+'_m,lower_'+T.y[1]+'_m,upper_'+T.y[1]+'_m\n'+Object.keys(T.r).map(k=>[SP[k].n,...T.r[k]].join(',')).join('\n'),a=document.createElement('a');try{a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download=`fieldnotes-biomes-${t}-limits.csv`;a.click();toast(`${T.s}: limits of ${Object.keys(T.r).length} plants downloaded`)}catch{toast('The browser blocked the download. Allow downloads for this page and try again.')}},
+  sp(b){const m=mono(route.p[1]);st.art[m.id]=b.dataset.k;$$('.art .sp').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==b.dataset.k));$$('.rng svg[data-row]').forEach(x=>x.classList.toggle('on',x.dataset.row==b.dataset.k));drawSide(m);if(!wideArch())sheetSide(m)},
+  wsp:b=>{const w=b.closest('#who')?'#who':'#wtab';pickW(b.dataset.k);$(`${w} [data-k=${b.dataset.k}]`)?.focus()},
+  clr(){$('#sq').value='';refine({q:''});$('.clr').hidden=true;$('#sq').focus()},
+  nofilter(){route.q=new URLSearchParams();history.replaceState({},'','#/specimens');last=location.hash;$('#main').innerHTML=V.specimens().html;drawList();drawDet();$('#sq').focus()},
+  pg(b){setQ({pg:b.dataset.n},1);last=location.hash;drawList();$('#lst').scrollIntoView({block:'start'});$('.rowx')?.focus({preventScroll:true})},
+  det:b=>showDet(b.dataset.id),
+  toslope(b){st.work.k=b.dataset.k;if(b.dataset.e)st.work.e=Math.round(b.dataset.e/10)*10}
+};
+/* phone: the plant panel comes to the reader, the reader does not lose the line */
+const sheetSide=m=>{openDlg(`${dgHead('On the slope')}<div class="side-p in">${$('#side').innerHTML}</div>`)};
+const count=()=>{$$('.sv-n').forEach(e=>e.textContent=st.saved.length?` (${st.saved.length})`:'')};
+document.addEventListener('click',e=>{const T=e.target;
+  const li=T.closest('.list li');if(li){S.at=[...li.parentElement.children].indexOf(li);return S.pick()}
+  const sb=T.closest('.sel-b');if(sb){if(S.open==sb)S.hide();else S.show(sb);return}
+  if(S.open&&!T.closest('.list'))S.hide();
+  const a=T.closest('[data-act]');
+  if(a&&a.dataset.act=='open'){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const y=scrollY;setQ({sheet:a.dataset.id},1);last=location.hash;st.pos[last]=wideArch()?y:0;$$('.rowx').forEach(r=>r==a?r.setAttribute('aria-current','true'):r.removeAttribute('aria-current'));drawDet();if(!wideArch()){st.lpos=y;scrollTo(0,0);$('#det .backl').focus({preventScroll:true})}else $('#det').scrollTop=0;say(`Sheet ${a.dataset.id} open`);return}
+  if(a&&a.dataset.act=='closesheet'){e.preventDefault();const id=fq().sheet;setQ({sheet:''},1);last=location.hash;drawList();drawDet();scrollTo(0,st.lpos||0);$(`.rowx[data-id="${id}"]`)?.focus({preventScroll:true});return}
+  if(a&&A[a.dataset.act]){A[a.dataset.act](a,e);return}
+  const p=T.closest('[data-pick]');if(p){const k=p.dataset.pick;if($('#hero')?.contains(p)){st.hero=k;$('#hs-v').innerHTML=it(k);$$('#hs-list li').forEach(l=>l.setAttribute('aria-selected',l.dataset.v==k));drawHero()}else if($('#cv')?.contains(p))pickW(k);return}
+  const cv=T.closest('#cv svg');if(cv){const b=cv.getBoundingClientRect(),t=st.work.t,d=(e.clientX-b.left)/b.width*TR[t].p.at(-1)[0];st.work.e=Math.round(elAt(t,d)/10)*10;$('#rg').value=st.work.e;drawWork();return}
+  if(T==dlg)dlg.close();if(!T.closest('.anchor,.nav'))closeMenus();if(T.closest('.res a'))dlg.close();
+});
+document.addEventListener('pointermove',e=>{const li=e.target.closest?.('.list li');if(li&&S.open)S.moveQuiet?.(li)});
+S.moveQuiet=li=>{const L=[...li.parentElement.children];S.at=L.indexOf(li);L.forEach(x=>x.classList.toggle('at',x==li));S.open.setAttribute('aria-activedescendant',li.id)};
+document.addEventListener('keydown',e=>{const T=e.target;if(T.matches('.sel-b'))return S.key(e,T);
+  if((e.key=='Enter'||e.key==' ')&&T.matches('[data-pick]')){e.preventDefault();const k=T.dataset.pick;pickW(k);$(`#cv [data-pick=${k}]`)?.focus();return}
+  if(e.key=='Escape'){const o=$('[aria-expanded=true][data-act]');closeMenus();o?.focus()}
+  if(e.key=='/'&&!T.matches('input,textarea')&&!dlg.open){e.preventDefault();showSearch()}
+  if(T.closest?.('.res')||T.id=='gq'){const L=$$('.res a'),i=L.indexOf(T);if(e.key=='ArrowDown'){e.preventDefault();L[Math.min(L.length-1,i+1)]?.focus()}if(e.key=='ArrowUp'){e.preventDefault();i>0?L[i-1].focus():$('#gq').focus()}if(e.key=='Enter'&&T.id=='gq'&&!e.isComposing&&L[0]&&T.value.trim()){L[0].click()}}});
+let qt;document.addEventListener('input',e=>{const T=e.target;
+  if(T.id=='sq'){$('.clr').hidden=!T.value;clearTimeout(qt);qt=setTimeout(()=>{if($('#sq'))refine({q:$('#sq').value.trim()});last=location.hash},120)}
+  else if(T.id=='gq')drawRes(T.value);
+  else if(T.id=='rg'){st.work.e=+T.value;drawWork()}
+  else if(T.closest('#df')){const F=T.closest('#df'),id=F.dataset.id;draft[id]=Object.fromEntries(new FormData(F));if(T.getAttribute('aria-invalid')=='true')chk(T)}});
+document.addEventListener('focusout',e=>{if(e.target.id=='dn'&&e.target.value.trim()&&!e.relatedTarget?.closest?.('[data-act=close]'))chk(e.target);if(S.open&&e.target==S.open)setTimeout(()=>{if(S.open&&document.activeElement!=S.open)S.hide()},120)});
+document.addEventListener('change',e=>{const T=e.target;
+  if(T.name=='sv'){st.work.sv=T.value;drawWork()}
+  if(T.dataset.layer){st.work[T.dataset.layer]=T.checked;drawWork()}
+  if(T.dataset.belt)refine({b:$$('[data-belt]:checked').map(x=>x.dataset.belt).join('')});
+  if(T.name=='theme'){store.set('theme',T.value);theme()}
+  if(T.name=='text'){store.set('text',T.value);theme()}});
+document.addEventListener('submit',e=>{if(e.target.id!='df')return;e.preventDefault();const F=e.target.elements,bad=[F.n,F.by].filter(i=>!chk(i));if(bad.length)return bad[0].focus();
+  const id=e.target.dataset.id,v={n:F.n.value.trim().replace(/\s+/g,' '),c:F.c.value,by:F.by.value.trim(),note:F.note.value.trim(),d:today()},was=st.det[id]||[],set=x=>{st.det[id]=x;store.set('det',st.det);if($('#det'))drawDet()};
+  store.set('me',v.by);delete draft[id];set([v,...was]);dlg.close();toast(`Determination added to ${id}`,()=>{set(was);draft[id]=v})});
+dlg.addEventListener('close',()=>{S.hide()});
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function theme(){const t=store.get('theme','system'),d=t=='dark'||t=='system'&&mq.matches;document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.text=store.get('text','regular');$('#meta-c').content=d?'#12222A':'#C6DBE4'}
+mq.addEventListener?.('change',theme);
+let rt,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth==lw&&(innerWidth<=1000||innerHeight==lh))return;lw=innerWidth;lh=innerHeight;drawHero();drawWork()},80)});
+$('#disp').innerHTML=seg('theme','Colors',[['system','System'],['light','Light'],['dark','Dark']],store.get('theme','system'))+seg('text','Text size',[['regular','Regular'],['large','Large']],store.get('text','regular'));
+theme();count();render(true);document.fonts?.ready.then(()=>drawHero());
+})();
+</script>
 </body>
 </html>

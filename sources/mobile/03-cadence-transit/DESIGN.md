@@ -1,191 +1,269 @@
 ---
 version: alpha
 name: Cadence Transit
-description: Dark-mode urban public transit companion featuring NFC pass status, multimodal route schematics, and live departure boards with crowding indicators across iOS and Android phone and tablet.
+description: A dark city transit app that tells people when to leave, not only when the vehicle departs.
 settings:
-  status: confirmed 2026-12-16
-  library: docs/designs/
+  status: confirmed 2026-12-31
   targets: [ios, android]
   look: native
-  market: global
+  look-source: user
+  market: global (en-GB text, 24-hour clock, euro) · suggested
   density: regular
   icon-set: platform
   icons: balanced
-  range: distinct
+  range: distinct     # native mobile starts at Safe; one step up for the sign, the ticket and the schematic
   borders: structural
   text-direction: ltr
   breakpoints: platform
-  preview-devices: [iPhone 18 Pro, iPad Air 11 (M4), Pixel 11, Pixel Tablet]
+  preview-devices: [iPhone 17, iPad Air 11 (M4), Pixel 11, Android tablet 1280x800 dp]
 colors:
-  primary: "#2563EB"
-  primary-tint: "#60A5FA"
-  primary-container: "#1E3A5F"
-  on-primary-container: "#D0E4FF"
-  secondary: "#2DD4BF"
-  secondary-container: "#1E3A5F"
-  neutral: "#A8B6C9"
-  surface: "#0F141C"
-  surface-container-low: "#151B24"
-  surface-container: "#18202C"
-  surface-container-high: "#1B222E"
-  surface-container-lowest: "#1B222E"
-  on-surface: "#EBF1F8"
-  accent: "#FBBF24"
-  error: "#F87171"
+  surface: "#17150E"
+  surface-low: "#1F1C14"
+  surface-raised: "#24211A"
+  surface-high: "#302C22"
+  surface-highest: "#3B372B"
+  sheet: "#2A261D"
+  sheet-card: "#38342A"
+  on-surface: "#F1ECDF"
+  muted: "#C9C2AF"
+  border: "#4B4739"
+  outline: "#969080"
+  primary: "#FFD34D"
+  on-primary: "#2A2200"
+  selected: "#4E472A"
+  on-selected: "#EFE2BC"
+  success: "#9BD8A4"
+  warning: "#FFB07C"
+  error: "#FF9A92"
+  focus: "#F1ECDF"
+  kind-1: "#2B63C9"
+  kind-1-bright: "#86B4FF"
+  kind-2: "#0B7864"
+  kind-2-bright: "#5BD0B5"
+  kind-3: "#7A50C6"
+  kind-3-bright: "#C4A8FF"
+  kind-4: "#B23A6E"
+  kind-4-bright: "#FF9CC4"
+  ticket: "#EFE6D2"
+  on-ticket: "#262117"
+  ticket-muted: "#5D5441"
+  water: "#1D2B31"
 typography:
-  display:
-    fontFamily: -apple-system, Roboto
-    fontSize: 32px
-    fontWeight: 700
-    lineHeight: 1.2
+  lead:
+    fontFamily: Sofia Sans Semi Condensed
+    fontSize: 76px
+    fontWeight: 800
+    lineHeight: 0.92
     letterSpacing: -0.01em
-  body:
-    fontFamily: -apple-system, Roboto
-    fontSize: 15px
+  lead-large-screen:
+    fontFamily: Sofia Sans Semi Condensed
+    fontSize: 104px
+    fontWeight: 800
+    lineHeight: 0.92
+  time:
+    fontFamily: Sofia Sans Semi Condensed
+    fontSize: 34px
+    fontWeight: 700
+    lineHeight: 1
+  row-value:
+    fontFamily: Sofia Sans Semi Condensed
+    fontSize: 28px
+    fontWeight: 800
+    lineHeight: 1
+  badge:
+    fontFamily: Sofia Sans Semi Condensed
+    fontSize: 17px
+    fontWeight: 800
+    lineHeight: 1
+  body-ios:
+    fontFamily: -apple-system
+    fontSize: 17px
     fontWeight: 400
-    lineHeight: 1.47
+    lineHeight: 1.29
+  body-android:
+    fontFamily: Roboto
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
-  xs: 4px
-  sm: 8px
-  md: 12px
-  lg: 16px
-  xl: 20px
-  2xl: 24px
+  ios-panel: 26px
+  ios-sheet: 38px
+  android-item: 4px
+  android-group: 16px
+  android-panel: 28px
   full: 999px
 spacing:
-  none: 0px
-  xxs: 2px
   xs: 4px
-  xs2: 6px
   sm: 8px
-  sm2: 10px
   md: 12px
-  md2: 14px
   lg: 16px
-  xl: 20px
-  xl2: 24px
-  xl3: 28px
-  2xl: 32px
-  3xl: 40px
-  touch-ios: 44px
-  4xl: 48px
-  fab: 56px
-  bar: 64px
-  rail: 96px
+  xl: 24px
 icons:
-  board: "clock / departure_board"
-  lines: "point.topleft.down.curvedto.point.bottomright.up / route"
-  pass: "creditcard / contactless"
-  alerts: "exclamationmark.triangle / notifications"
-  tap-pass: "wave.3.right / qr_code_2"
+  departures: "iOS clock · Android departure_board"
+  routes: "iOS path · Android route"
+  pass: "iOS ticket · Android confirmation_number"
+  walk: "iOS person-simple-walk · Android directions_walk"
+  late: "iOS warning · Android warning"
+  cancelled: "iOS x-circle · Android cancel"
 components:
-  button-primary:
+  button-primary-ios:
     backgroundColor: "{colors.primary}"
-    textColor: "#FFFFFF"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.full}"
-    padding: 12px 20px
+    height: 50px
+    padding: 20px
+  button-primary-android:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.full}"
+    height: 56px
+    padding: 24px
+  line-sign:
+    backgroundColor: "{colors.kind-1}"
+    textColor: "#FFFFFF"
+    padding: 16px
+  ticket:
+    backgroundColor: "{colors.ticket}"
+    textColor: "{colors.on-ticket}"
+    padding: 16px
 ---
 
 ## Overview
-Direction: Nocturnal Signal (Dark Native Platform Shell).
-Cadence Transit is a glanceable urban commuter companion tuned for subway platforms, night trams, and river ferry piers. Deep slate surfaces (`#0F141C` -> `#1B222E`) prevent glare while high-contrast cobalt (`#60A5FA` text/icons, `#2563EB` IC button fill) and semantic multimodal line colors (Metro M2, Tram 14, Ferry F3) anchor every interchange.
+Direction: Can I still make it `[user]` (the Recommended bundle)
+
+A departure time alone does not help someone who is still at home. Cadence subtracts the walk and says "Leave in 3 min". The app feels like a station at night: a warm dark ground, line signs in enamel colours, one lamp-yellow thing to press, and a paper ticket for the pass. Platform structure and controls stay native on iOS 27 and Android 17; the brand lives in the content.
+
+Dark only, because the request says dark `[user]`. Cost: the app does not follow a light system setting, which both platforms ask of most apps.
 
 ## Colors
-Source: Brief specification (`#0F141C` / `#13161C` dark canvas, `#1B222E` elevated surface, `#60A5FA` / `#2563EB` cobalt primary, `#1E3A5F` / `#D0E4FF` M3E dark cobalt containers).
-White text over `#2563EB` achieves 5.17:1 contrast; `#60A5FA` over `#1B222E` achieves 6.1:1; `#D0E4FF` over `#1E3A5F` achieves 8.3:1. Crowding statuses pair distinct glyphs with explicit labels ("Seats available", "Standing room").
+Source: direction bundle 1, built from the subject (enamel line signs, signal lamps, paper tickets) · 2026-12-31
 
-### Platform mapping
-| brand role | token | iOS / iPadOS 27 dark slot | Android 17 (M3 Expressive dark) role |
-|---|---|---|---|
-| Primary fill | `{colors.primary}` | `tint` (`.glassProminent` IC fill `#2563EB`) | `primary` button fill (`#2563EB`) |
-| Primary tint | `{colors.primary-tint}` | `tint` (icons, active tab `#60A5FA`) | `primary` light-on-dark (`#60A5FA`) |
-| Container | `{colors.primary-container}` | Dark cobalt badge (`#1E3A5F`) | `primaryContainer` / `secondaryContainer` (`#1E3A5F`) |
-| On container | `{colors.on-primary-container}` | `#D0E4FF` | `onSecondaryContainer` (`#D0E4FF`) |
-| Canvas | `{colors.surface}` | `systemGroupedBackground` (`#0F141C`) | `surface` (`#0F141C`) |
-| Elevated surface | `{colors.surface-container-high}` | `secondarySystemGroupedBackground` (`#1B222E`) | `surfaceContainerHigh` (`#1B222E`) |
-| Ink | `{colors.on-surface}` | `label` (`#EBF1F8`) | `onSurface` (`#EBF1F8`) |
-| Muted ink | `{colors.neutral}` | `secondaryLabel` (`#A8B6C9`) | `onSurfaceVariant` (`#A8B6C9`) |
+Jobs: action `primary` (one filled button in each view, the selected tab, text actions) · states `warning` = late, `error` = cancelled or wrong, `success` = paid or arrived, always with an icon and a word · kinds `kind-1` = metro (round badge), `kind-2` = tram (square badge), `kind-3` = bus (wide pill), `kind-4` = ferry (hull shape) · place: the open line, as a sign filled with its kind.
+
+- `kind-n` is a fill under white text (5.4:1 or more). `kind-n-bright` is for bars, dots and rings on dark surfaces. Both metro lines share one blue; the badge tells them apart.
+- Neutrals are the dark tones of the yellow, so the iOS and Android surfaces match. Layers differ by tone, not shadow.
+- `ticket` is used for the pass and nowhere else.
+
+| token | iOS slot | Android role |
+|---|---|---|
+| surface | system background | surface |
+| surface-raised | grouped cell background | surfaceContainer, navigation bar |
+| surface-high | search field, segmented track | surfaceContainerHigh, menu, dialog |
+| surface-highest | tonal button | surfaceContainerHighest |
+| muted / outline / border | secondary label / tertiary fill / separator | onSurfaceVariant / outline / outlineVariant |
+| primary / on-primary | app tint / label on the prominent button | primary / onPrimary |
+| selected / on-selected | (selected row: surface-highest) | secondaryContainer / onSecondaryContainer |
+
+Increased contrast, both systems: `muted` #E6DFCD, `border` #8A8371, `outline` #BDB6A4. The iOS switch uses a darker yellow, #AE8500, so that its white knob shows.
 
 Details: inline
 
 ## Typography
-System faces per platform (`-apple-system` SF Pro on Apple; `Roboto` / `Roboto Flex` on Android). Live departure countdowns (`2 min`, `6 min`, `11 min`) and balance currency (`€34.50`) use `tabular-nums` for column alignment.
+Text and controls use the system face: SF Pro text styles on Apple (loaded by name only), Roboto on Android. Sofia Sans Semi Condensed (Google Fonts, listed there as OFL) sets only display moments: the lead number, times, row values, line badges and tick labels. Reason: it was drawn for a city's own public use, and its narrow figures keep "10:13" large on a phone. Always tabular figures.
 
-### Platform mapping
-| role | iOS / iPadOS 27 text style | Android 17 M3 type token |
+| role | iOS | Android |
 |---|---|---|
-| Screen title | Large Title (`32px` Bold) / Title 2 (`22px` Bold) | `Title Large` (`22px` Regular) / `Headline Small` (`24px`) |
-| Section heading | Headline (`17px` Semibold) | `Title Medium` (`16px` Medium) |
-| Departure row | Body (`16px` Semibold) | `Body Large` (`16px` Medium) |
-| Live minutes | Title 3 (`18px` Bold tabular) | `Title Medium` (`18px` Bold tabular) |
-| Tab / chip / crowding | Caption 1 (`12px` Medium) | `Label Medium` (`12px`) / `Label Large` (`14px`) |
+| screen title | Large Title 34 bold | Title Large 22 |
+| line name on the sign | Title 2, 22 semibold | Title Large 22 medium |
+| group heading | Title 3, 20 semibold | Title Small 14 medium, primary |
+| body / second line | Body 17 / Subhead 15 | Body Large 16 / Body Medium 14 |
+
+Sizes are in rem and follow the user's text size. Display numbers stop growing at 96 px (128 px on large screens), because they are large already.
 
 Details: inline
 
 ## Layout
-- **iPhone 18 Pro (`402x874`)**: Dark status bar with Dynamic Island (`118x34`), Large Title `"Cadence"`, NFC Transit Pass card (`MetroCard · Zone 1–3 · €34.50`), interactive SVG Multimodal Route Schematic (`M2`, `14`, `F3`), iOS segmented line filter, Live Departures inset-grouped list with real-time minutes and crowding badges, dark Liquid Glass floating tab bar, and light `134x5` home indicator.
-- **iPad Air 11 M4 (`1180x820`)**: `NavigationSplitView` with `280px` dark Liquid Glass sidebar (NFC Transit Pass card + line selector) and main canvas splitting Interactive Multimodal Schematic + Live Departures board, plus top toolbar with 1 `.prominent` `"Add Value"` capsule button.
-- **Pixel 11 (`412x924`)**: `14x14` punch-hole dark status bar, `64px` M3 `TopAppBar`, NFC Transit Pass `24px` tonal card, Multimodal Route Schematic SVG card, M3 line filter chips (`48px` hit targets), M3 Expressive segmented Live Departures list (`16px` outer / `4px` inner / `2px` gap), single `56px` M3 FAB (`qr_code_2`), `64px` Short Navigation Bar with `56x32` `#1E3A5F` pill indicator, and `108x4` light gesture handle.
-- **Pixel Tablet (`1280x800`)**: `96px` collapsed Wide Navigation Rail (with top `56px` FAB) + `ListDetailPaneScaffold` two-pane dark tonal layout (`#151B24` Live Departures & NFC Pass pane + `#1B222E` `24px`-rounded Interactive Multimodal Schematic & Interchange Detail pane) + `108x4` gesture handle.
+- **Phone:** one column, 16 px margins. Sign, filter, board. A line opens as a sheet; a route opens as a pushed screen.
+- **Tablet:** list 440 px wide, the chosen line or route beside it. Pass: ticket and use on the left, renewal and trips on the right.
+- **Navigation:** iPhone, floating glass tab bar with labels · iPad, tab bar at the top · Android phone, 64 dp navigation bar · Android tablet, 96 dp rail.
+- **One scale:** the bars of a board share 32 minutes from left to right, so rows can be compared. Routes share one clock axis.
+- Spacing steps 4, 8, 12, 16, 24; inside controls and rows also 2, 6, 10 and 14. Targets 44 pt on iOS, 48 dp on Android.
 
 Details: inline
 
 ## Elevation & Depth
-Dark surfaces lift exclusively by tonal steps (`#0F141C` canvas -> `#151B24` list pane -> `#1B222E` elevated card/detail pane) plus dark Liquid Glass on iOS bars (`rgba(24, 32, 44, 0.78)` with `backdrop-filter: blur(22px) saturate(1.8)`). No bright glowing borders or neon drop shadows.
+Tone only. Glass on iOS sits on the tab bar, round bar buttons, menus and the trip bar, never on rows or cards, with a solid colour under reduced transparency. Shadows only on menus, notices and the trip bar.
 
 Details: inline
 
 ## Shapes
-iOS uses capsules (`999px`) for segmented line filters, prominent actions, and floating tab bar, and `20px` continuous corners for cards and pass surfaces. Android uses the M3 shape scale (`4px`, `8px`, `12px`, `16px`, `20px`, `24px`, `full`).
+iOS: 26 px panels, 38 px sheets, capsules for controls. Android: 28 px for the sign, ticket and sheets, 16 px for groups with 4 px items and 2 px gaps, 8 px chips, full round buttons. Badge shape carries the kind of vehicle on both.
 
 Details: inline
 
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| NFC Transit Pass Card | — | inline per screen | verified |
-| Multimodal Route Schematic SVG | — | inline SVG per screen | verified |
-| Live Departures Board | — | inline per screen | verified |
-| Crowding Badges | — | inline per screen | verified |
+| line-sign | — | `sign()` | built |
+| time-bar (walk, time left, vehicles) | — | `lane()` | built |
+| line-badge | — | `badge()` | built |
+| departure-row | — | `row()` | built |
+| route-card, route-bar | — | `optCard()`, `routeLane()` | built |
+| city-schematic | — | `cityMap()` | built |
+| stop-list with vehicle | — | `where()` | built |
+| car-room | — | `room()` | built |
+| ticket with punched days | — | `ticket()` | built |
+| select and menu | — | `select()`, `menu()` | built |
+| segmented control, filter chips, switch, radio rows, checkbox rows | — | `filter()`, `toggle()`, `SH.renew` | built |
+| search field, time wheel (iOS), time fields (Android), slider | — | `SH.stations`, `SH.when`, `slider()` | built |
+| sheet, alert, notice, trip bar | — | `sheetHtml()`, `toast()`, `tripBar()` | built |
 
-Every crowding badge pairs a clear glyph with explicit text ("Seats available", "Standing room"). Every clickable control meets `44x44` (iOS) or `48x48` (Android) hit size.
+- **Time bar.** Grey block = your walk. Solid bar = the time left before you must go. Ring = the vehicle you catch. Small dots = later ones. A cross = cancelled. An open or dashed ring = timetable only, not live. The bar and the number always say the same thing.
+- **One control family.** Every select is a button with a down arrow that opens the same menu, with a check on the chosen row. iOS: accent text and a glass menu. Android: tonal pill and a 4 px menu; several choices use checkboxes. No browser default control is shown.
+- **Buttons:** primary = yellow, tonal = surface-highest, on a sign = 30% black, text = yellow.
 
 ## Motion
-- iOS: Subtle spring detent for NFC tap pass sheet and station pin focus; instant under `prefers-reduced-motion`.
-- Android: `MotionScheme.expressive()` for FAB press and chip selection; `MotionScheme.standard()` on live departure updates; instant under `prefers-reduced-motion`.
+Operating screens, level 1. A sheet rises (340 ms), a route pushes in a short way (300 ms), notices and alerts fade in (200 ms), menus open at once. While the walk slider moves, every bar follows the finger with no easing. Nothing loops except the pay spinner. Reduced motion: all of it appears at once. Native builds use the system's own transitions and springs.
 
 Details: inline
 
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| iOS Phone | [ios-phone.html](ios-phone.html) | `402x874` iPhone 18 Pro | verified |
-| iOS Tablet | [ios-tablet.html](ios-tablet.html) | `1180x820` iPad Air 11 (M4) | verified |
-| Android Phone | [android-phone.html](android-phone.html) | `412x924` Pixel 11 | verified |
-| Android Tablet | [android-tablet.html](android-tablet.html) | `1280x800` Pixel Tablet | verified |
+| Departures | — | `vBoard()` | built |
+| Line detail | — | `SH.line`, right pane on tablets | built |
+| Routes and route detail | — | `vRoutes()` | built |
+| Trip, step by step | — | `SH.trip` | built |
+| Pass, next pass, inspection code | — | `vPass()`, `SH.renew`, `SH.code` | built |
+
+Files: ios-phone.html · ios-tablet.html · android-phone.html · android-tablet.html
 
 ## Anti-slop ledger
-**Signature:** Crisp dark-slate multimodal transit schematic (`M2` Metro, `14` Tram, `F3` River Ferry) paired with live minute countdowns, explicit icon+text crowding badges, and active NFC Transit Pass card.
+**Signature:** the time bar: your walk, then the time you have left, then the vehicle, drawn to scale under the number it explains. On the pass, days used are punched out of the ticket.
 
 **Rejected defaults:**
-- Neon cyan/purple glowing dark UI → Deep slate `#0F141C` / `#1B222E` with IC-compliant cobalt (`#2563EB` / `#60A5FA`) and disciplined line hues.
-- Color-only crowding dots → Icon + text crowding pills ("Seats available", "Standing room") readable in grayscale.
-- One-sided `border-bottom` dividers → `<div class="sep" role="separator">` and M3E `2px` gaps.
+- Amber LED board on black (and its next default: split-flap letters) → enamel line signs on a warm dark ground
+- Plain list of "9 min, 16 min" (and: a countdown ring per row) → "Leave in", with the walk taken off
+- Navy with a neon accent (and: purple gradient) → neutrals from the lamp yellow, colour only where it names a vehicle
+- Street map as the main screen (and: a glowing route line on it) → a schematic with only this city's lines
+- Card with a gradient for the pass (and: a glass wallet card) → a paper ticket
 
 **Conventions:**
-- Tasks: Check live departures & crowding, filter by line/interchange on schematic, tap NFC Transit Pass.
-- Posture: Transient platform-edge utility · regular density.
-- Skeleton: iOS dark Liquid Glass tab bar & `NavigationSplitView`; Android dark Short Navigation Bar / Wide Rail & `ListDetailPaneScaffold`.
-- Skin: Slate tonal elevation, cobalt NFC pass card, vector multimodal interchange map, tabular live minutes.
+- Job: know when to leave to catch the next vehicle, for someone still on the way to the stop · Watch live, Follow a route · leads with: Leave in · world: enamel signs, badges, punched tickets, timetables
+- Tasks: see when to leave · find a way across town · show or renew the pass
+- Posture: transient, intermediate `[suggested]`
+- Use: several times a day · under a minute · walking, one hand, weak signal `[suggested]`
+- Skeleton: three tabs, stop picker from the title, native back, sheets for short tasks, settings apply at once
+- Skin: line sign, time bar, ticket, schematic
+- Words: "leave in" (with a walk) and "departs in" (at the stop) · "stop", not station, for any place to board · "way" for a route result · "pass", not ticket · "timetable" for times that are not live
+- Honest data: a stop without live times says since when, shows open rings, and never says "On time"
+
+**Open problems:**
+- The inspection code is a drawing and holds no data · Pass · 2026-12-31
+- Room on board is sample data; a real product needs a source or must leave it out · Line detail · 2026-12-31
 
 **Deliberate exceptions:**
-- `backdrop-blur` — Dark Liquid Glass tab bar and iPad sidebar on iOS frames · platform · 2026-12-16
-- `font-reflex`: Roboto — native Android system typeface required by M3 Expressive · platform · 2026-12-16
+- `backdrop-blur` — iOS draws its bars and menus in glass; solid fallback included · platform · 2026-12-31
+- `off-scale-spacing` — 2, 6, 10 and 14 px inside controls and rows are Material's own inner steps, used on both systems; large-screen panels use 18 and 20 · platform · 2026-12-31
+- `icon-missing`: search input — false positive: the search icon comes from the icon function beside the field · platform · 2026-12-31
 
 ## Do's and Don'ts
-- Do: Keep crowding status legible in grayscale using both icons and explicit labels ("Seats available", "Standing room").
-- Do: Keep iOS and Android bars, icons, and filters strictly platform-native.
-- Do: Use `tabular-nums` for departure countdowns (`2 min`, `6 min`, `11 min`) and pass balance (`€34.50`).
-- Don't: Use `border-top`, `border-bottom`, `border-left`, or `border-right` anywhere in CSS.
-- Don't: Use glowing neon borders, pure `#000` on `#FFF`, or emojis.
-- Don't: Mix iOS Dynamic Island / Liquid Glass / home indicator with Android punch-hole / M3 nav bars / gesture handle.
+- Do: show the number, the bar and the departure time together, and let them change together.
+- Do: give every kind of vehicle its badge shape as well as its colour.
+- Do: name late, cancelled and timetable-only in words.
+- Don't: use yellow for anything that is not an action, a selection or today.
+- Don't: put a second filled yellow button in one view.
+- Don't: colour one edge of a card or row.
+- Don't: show an old or planned time as live.
+- Don't: mix the two icon sets, or put chips on iOS and segmented vehicle filters on Android.
+- Don't: use Sofia Sans for running text or controls.

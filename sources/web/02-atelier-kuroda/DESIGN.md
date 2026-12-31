@@ -1,163 +1,291 @@
 ---
 version: alpha
 name: Atelier Kuroda
-description: Editorial e-commerce storefront for a Kyoto hand-forged kitchen knife workshop featuring blade steel filters, specification comparison, and a slide-over bag.
+description: Editorial shop for a made-up Kyoto maker of hand-forged kitchen knives, led by the steel and drawn at one scale.
 settings:
-  status: confirmed 2026-12-16
+  status: confirmed 2026-12-31
   targets: [web]
-  market: global
-  density: comfortable
-  icon-set: Heroicons, 1.5px stroke outline, MIT — restrained editorial precision
+  market: global · suggested
+  density: regular
+  icon-set: Material Symbols Sharp, regular, Apache 2.0 — cut corners match the folded paper and the blade tips
   icons: essential
   range: distinct
   borders: structural
   text-direction: ltr
-  breakpoints: [640, 1024, 1280]
-  container: 1280px
+  breakpoints: [374, 680, 900, 1180]
+  viewports: [320, 360, 390, 768, 1280, 1440, 1920]
+  container: 1440px
 colors:
-  primary: "#2B3E50"
-  secondary: "#57534E"
-  neutral: "#F5F4F0"
-  surface: "#FCFBFA"
-  tonal: "#EBE8E0"
-  on-surface: "#1A1918"
-  accent: "#2B3E50"
-  success: "#2F5241"
-  error: "#991B1B"
-  hairline: "#DDD9D0"
+  surface: "#DCE5E1"
+  surface-raised: "#F1F5F3"
+  on-surface: "#15211C"
+  muted: "#475650"
+  border: "#B2C0B9"
+  border-strong: "#64756D"
+  primary: "#0E5A41"
+  primary-hover: "#0A4532"
+  on-primary: "#FFFFFF"
+  primary-pale: "#CBDDD4"
+  error: "#A3231B"
+  error-pale: "#F6DFDB"
+  focus: "#0E5A41"
+  kind-1: "#F2C62B"
+  kind-2: "#A5B0B5"
+  kind-3: "#FBFCFA"
+  kind-4: "#14275C"
+  kind-5: "#2B5FC7"
+  on-kind-light: "#15211C"
+  on-kind-dark: "#FFFFFF"
+  surface-dark: "#121A17"
+  surface-raised-dark: "#1E2925"
+  on-surface-dark: "#E4ECE8"
+  muted-dark: "#A3B3AC"
+  border-dark: "#36443E"
+  border-strong-dark: "#75897F"
+  primary-dark: "#7FD1B0"
+  primary-hover-dark: "#9ADFC3"
+  on-primary-dark: "#0A1F17"
+  primary-pale-dark: "#24423A"
+  error-dark: "#FF9C91"
+  error-pale-dark: "#40221F"
+  focus-dark: "#7FD1B0"
+  kind-1-dark: "#E3B81F"
+  kind-2-dark: "#939FA5"
+  kind-3-dark: "#E6EBE8"
+  kind-4-dark: "#223B85"
+  kind-5-dark: "#3060C2"
 typography:
   display:
-    fontFamily: Newsreader
-    fontSize: 38px
-    fontWeight: 500
-    lineHeight: 1.18
+    fontFamily: Murecho
+    fontSize: 88px
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: -0.03em
+  heading:
+    fontFamily: Murecho
+    fontSize: 46px
+    fontWeight: 800
+    lineHeight: 1.08
     letterSpacing: -0.015em
+  name:
+    fontFamily: Murecho
+    fontSize: 23px
+    fontWeight: 800
+    lineHeight: 1.15
   body:
-    fontFamily: Karla
+    fontFamily: Murecho
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.55
-  mono:
-    fontFamily: IBM Plex Mono
-    fontSize: 13px
-    fontWeight: 500
-    lineHeight: 1.4
-    fontFeature: tnum
+    lineHeight: 1.5
+  label:
+    fontFamily: Murecho
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.5
+  prose:
+    fontFamily: Kaisei Tokumin
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.62
 rounded:
   sm: 2px
-  md: 4px
-  lg: 6px
+  md: 3px
 spacing:
-  xs: 4px
-  sm: 6px
-  md: 8px
-  lg: 10px
-  xl: 12px
-  2xl: 16px
-  3xl: 20px
-  4xl: 24px
-  5xl: 28px
-  6xl: 32px
-  7xl: 40px
-  8xl: 48px
+  s2: 2px
+  s4: 4px
+  s6: 6px
+  s8: 8px
+  s12: 12px
+  s16: 16px
+  s20: 20px
+  s24: 24px
+  s28: 28px
+  s32: 32px
+  s40: 40px
+  s48: 48px
+  s64: 64px
+  s88: 88px
 icons:
-  search: "magnifying-glass"
-  bag: "shopping-bag"
-  close: "x-mark"
-  compare: "scale"
-  check: "check"
-  plus: "plus"
-  minus: "minus"
-  trash: "trash"
+  bag: shopping_bag
+  close: close
+  selected: check
+  more: add
+  less: remove
+  expand: keyboard_arrow_down
+  filter: tune
+  back: arrow_back
+  problem: error
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-    padding: 12px 20px
-  product-card:
-    backgroundColor: "{colors.surface}"
+    padding: 8px 20px
+    height: 44px
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+  button-secondary:
     textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
-    padding: 24px
-  bag-drawer:
-    backgroundColor: "{colors.surface}"
+    padding: 8px 20px
+    height: 44px
+  field:
+    backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
-    padding: 24px
+    padding: 8px 12px
+    height: 44px
+  list-option:
+    rounded: "{rounded.sm}"
+    padding: 8px 12px
+    height: 44px
+  list-option-active:
+    backgroundColor: "{colors.primary-pale}"
+  knife-row:
+    backgroundColor: "{colors.surface-raised}"
+    rounded: "{rounded.md}"
+  bag-panel:
+    backgroundColor: "{colors.surface}"
+    width: 480px
 ---
 
 ## Overview
-Direction: Kuroda Editorial Forge
+Direction: "named by its paper"
 
-An editorial slow-retail storefront for Atelier Kuroda in Kyoto. Rather than promotional hero banners or urgency timers, the page opens with workshop notes on steel heat treatment and bevel geometry, then moves directly into a filterable 3-column catalog with precision vector blade profiles and a live side-by-side specification comparison table.
+Japanese knife steels are known by the colored paper the mill wraps them in. The shop is built on that: five sheets of paper, and a blade standing in or drawn out of each. A visitor picks the paper first, then the shape. The page is calm and cool, the papers carry all the strong color, and the blades are drawn from their own measurements so that lengths can be trusted.
 
 ## Colors
-Source: brief specification · confirmed 2026-12-16
-Cool alabaster (`#F5F4F0`) and warm stone-tinted paper (`#FCFBFA`) avoid stark white glare while `#EBE8E0` tonal panels separate workshop notes from the catalog. Indigo-iron (`#2B3E50`) anchors primary actions and active states with > 10:1 contrast against `#FCFBFA`.
+Source: direction bundle 1, built from the subject (steel wrappers, whetstone grey-green, camellia leaf). Taken as the recommended option, which the brief accepted in advance.
+
+Jobs: action `primary` (camellia leaf green, the oil that keeps a blade from rusting) · states `error`, everything else in plain words · kinds `kind-1` = Yellow No. 2, `kind-2` = Silver No. 3, `kind-3` = White No. 2, `kind-4` = Blue Super, `kind-5` = Blue No. 2, each always with its name in words · place: the papers.
+
+- A paper color never means anything but its steel. It is never used for a button, a state or a band of the page.
+- Green is only for pressing, choosing and focus.
+- Text on yellow, silver and white paper is `on-kind-light`, on the two blues `on-kind-dark`. The folded flap is a 10% lighter step; text that crosses it still passes 4.5:1.
+- Both themes ship. They follow the device, with a switch in the footer. In the dark theme the paper stays paper: slightly toned down, never inverted. Blade metal does not change, only its outline (`#2C3633` light, `#94A59F` dark).
+
+Blade metal (drawings only): forge scale `#262D2B #3B4341 #4A5350` · polished `#8C9896 #B9C4C1 #9DA9A6` · hammered `#75817E #A3AFAC #8D9996` · pear-skin `#7F8A87 #98A3A0 #8A9592` · bare edge `#AAB6B3 #DDE5E2 #C3CECB`. Handles: magnolia `#E3CD9C #D2B67C #C09F62`, burnt chestnut `#5B4436 #46332A #33251F`, walnut `#8A5E3F #74492F #5C3823`.
 
 Details: inline
 
 ## Typography
-`Newsreader` gives blade titles and workshop headlines a quiet editorial voice. `Karla` handles navigation, filters, and body paragraphs at `16px` / `1.55` leading. `IBM Plex Mono` sets Rockwell hardness (`HRC`), spine thickness in millimeters, blade weights, and pricing in tabular numerals.
+Murecho carries headings, labels and data. It is a sans with Latin and Japanese in one design, so "White No. 2" and 白紙二号 sit together like a printed label. Kaisei Tokumin, a serif with cut, chisel-like ends, is for sentences that are read: intros, notes and the workshop text. Both are on Google Fonts, listed there under the SIL Open Font License; check the license file before you ship. Fallbacks: Hiragino Sans, Noto Sans JP, system-ui; Hiragino Mincho, Noto Serif JP, Georgia.
+
+- The first headline runs from 38 to 88 px and is always the largest text in view. Section headings run from 30 to 46 px.
+- Numbers use tabular figures. Prices are whole yen: ¥58,000.
+- Japanese is used only for the real names of the steels and the maker's mark, never as decoration. It is marked `lang="ja"` and always stands beside the English name.
+- Smallest text: 14 px, and 12 px for the short line on the phone papers.
 
 Details: inline
 
 ## Layout
-A `1280px` max-width container holds a single-row editorial masthead, a 2-column asymmetric workshop introduction strip, a unified profile + steel filter bar, a 3-column knife grid (`minmax()` responsive to 2 and 1 columns), an interactive 3-blade specification comparison table, and a native `<dialog>` slide-over shopping bag.
+- Content is at most 1440 px wide with 40 px at the sides (28 under 1180, 16 under 680). The papers of the first view run edge to edge, up to 1920 px.
+- **One scale.** Blades are drawn in millimetres. In the first view `--mm` comes from the window's height; in the rows the picture column is 330 mm wide. Never stretch one blade to fill its place.
+- Two tones separate the page: `surface` and `surface-raised` take turns by section. No lines between sections.
+- Space comes from one scale: 2, 4, 6, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64, 88 px. Sections have 88 px above and below, 64 under 900, 48 on a phone.
+- Breakpoints: 1180 narrower side columns · 900 one column, the steel table turns into one list per question · 680 phone header, filters behind a button, the first five knives and "Show all" · 374 tighter header.
+
+| region | phone | tablet | desktop |
+|---|---|---|---|
+| navigation | Menu button, full-screen list | all links | all links |
+| first view | text above, five blades and papers below | text over the three short blades | the same |
+| filters | papers in two columns, the rest behind "Filter and sort" | all visible | papers in one line, the rest in one bar |
+| knife row | paper at the left edge, blade over name and price | blade row, actions under it | paper, blade, actions side by side |
+| steel table | question by question | question by question | five columns |
+| comparison | knives above their values | two or three columns | two or three columns |
+| bag | full width | 480 px panel | 480 px panel |
 
 Details: inline
 
 ## Elevation & Depth
-Surfaces separate through `#F5F4F0` / `#EBE8E0` / `#FCFBFA` tonal steps and crisp 4-sided `1px solid #DDD9D0` borders. The bag `<dialog>` opens in the browser top layer with a solid `#FCFBFA` surface and full border.
+Tone only: a raised thing is one step lighter. Open lists and the comparison bar add a full 1 px `border-strong`. The bag dims the page behind it. No shadows.
 
 Details: inline
 
 ## Shapes
-Architectural squared geometry (`2px` specimen tags, `4px` buttons and inputs, `6px` cards) mirrors traditional Japanese carpentry and cutlery boxes.
+3 px on controls, rows and panels, 2 px on small parts inside them, a circle only for radio buttons. Paper has a slanted top edge and one diagonal fold. The fold is the only ornament.
 
 Details: inline
 
 ## Components
 | component | file | source | status |
 |---|---|---|---|
-| editorial-masthead | — | index.html | built |
-| filter-bar | — | index.html | built |
-| blade-catalog-card | — | index.html | built |
-| spec-comparison-table | — | index.html | built |
-| slide-over-bag-dialog | — | index.html | built |
+| paper (color, fold, name) | — | index.html | built |
+| knife-row | — | index.html | built |
+| steel-filter | — | index.html | built |
+| select | — | index.html | built |
+| shape-menu (checkboxes) | — | index.html | built |
+| length-slider (two handles) | — | index.html | built |
+| checkbox, radio, segmented | — | index.html | built |
+| text-field with help and error | — | index.html | built |
+| comparison (slots, outlines, table) | — | index.html | built |
+| comparison bar | — | index.html | built |
+| bag panel (bag, delivery, received) | — | index.html | built |
+| question (details) | — | index.html | built |
+
+- **Every control is the shop's own, open and closed.** The select is a button with a list: arrows, Home, End, type to find, Enter, Esc. Its open list, the shape menu and the country list share one panel style and one 44 px option.
+- A chosen filter shows a check mark and a full outline, never color alone.
+- One filled button per view. "Add to bag" is an outline in the rows and filled on the knife's own page.
+- Errors stand under their field with an icon and say what to enter. Input is always kept.
+- Removing a knife offers Undo in the same place.
+- Stock is one of three sentences: "3 ready to ship", "Forged to order, 9 weeks", "None left, next batch March 2027".
 
 ## Motion
-| token | value | usage |
-|---|---|---|
-| duration-fast | 140ms | filter chip selection, button hover |
-| duration-base | 220ms | slide-over bag open settle |
-| easing | cubic-bezier(0.2, 0, 0, 1) | measured tactile stop |
+| moment | what happens | duration, easing | reduced motion |
+|---|---|---|---|
+| point at a row or a standing blade | the blade moves 10 px out of its paper | 200 ms, cubic-bezier(.2,0,0,1) | nothing moves |
+| open a knife | the knife is drawn the last 16 px out of the paper | 300 ms, cubic-bezier(0,0,0,1) | it is there |
+| open and close the bag | slides in from the right | 300 ms in, 220 ms out | appears |
+| open a list | grows from .96 at its button | 150 ms | appears |
+| hover, press | color only | 100 ms | same |
+
+Details: inline
 
 ## Screens
 | screen | file | source | status |
 |---|---|---|---|
-| Storefront & Bag | — | index.html | built |
+| shop: steels, knives, comparison, workshop, care | — | index.html | built |
+| knife | — | index.html#/knife/… | built |
+| bag, delivery details, order received | — | index.html (panel) | built |
+
+Chosen filters live in the address (`?steel=blue&shape=gyuto&sort=low`). Bag, comparison, country and theme are remembered on the device.
 
 ## Anti-slop ledger
-**Signature:** Precision technical SVG blade silhouette profiles paired with a live 3-blade specification comparison ledger and native `<dialog>` slide-over bag.
+**Signature:** a blade standing in, or drawn out of, the colored paper its steel is named after, all at one scale.
 
 **Rejected defaults:**
-- Centered SaaS hero with promotional badge (and next default: lifestyle stock banner) → Asymmetric workshop introduction + steel metallurgy dispatch note
-- Fake star ratings, review counts, and low-stock timers (and next default: "popular" badge rings) → Pure metallurgical specs (HRC, spine taper, cladding, weight)
-- Candle-store cream-and-terracotta palette → Cool alabaster (`#F5F4F0`) and indigo-iron (`#2B3E50`)
+- cream paper, brush serif and a red seal (and its next default: charcoal with an ember glow) → whetstone grey-green, a label sans, paper colors that mean something
+- one knife lying diagonally on black (and: a centered hero with two buttons) → five blades standing at true length, each one a filter
+- photo card grid (and: a bento grid) → rows on a shared ruler
+- star ratings and quotes (and: a row of statistics) → measurements, waiting times and care in plain words
+- five-dot ratings for sharpness (and: a radar chart) → weeks between sharpenings, minutes on the stone
 
 **Conventions:**
-- Tasks: Filter blades by profile or core steel; compare up to 3 blades side-by-side; manage items in the slide-over bag.
-- Posture: Occasional · considered culinary buyer
-- Skeleton: Editorial masthead + filter bar + 3-col grid + comparison ledger + slide-over `<dialog>` bag.
-- Skin: Custom SVG blade silhouettes, tabular steel specifications, Kyoto indigo-iron accents.
+- Job: find the knife whose steel suits how you cook and how you clean up · Find one, then Check and decide · leads with: the five steels · world: steel wrappers, whetstones, magnolia, camellia oil
+- Tasks: choose a steel and narrow the list · compare two or three knives · put one in the bag and send the order
+- Posture: occasional · novice to intermediate
+- Use: a few visits before one purchase, 5 to 15 minutes, laptop first, phone second [suggested]
+- Skeleton: links at the top, bag at the top right, slide-over bag, filters above the list, Back returns to the same place in the list
+- Skin: the papers, the drawn blades, the voice
+- Words: knife, not product · steel, not material · paper, for the color of a steel · bag, not cart · forged to order, not pre-order · letters on the blade, not engraving
+
+**Open problems:**
+- Steel compositions are from general knowledge and were not checked against the mill's data sheets · index.html, `STEELS` · 2026-12-31
+- The knives have no photographs. A real shop needs them beside the drawings · knife page · 2026-12-31
 
 **Deliberate exceptions:**
-- None required.
+- `fake-select`: select — the open list has to match the shop in every browser, and native lists can't be styled in all of them; full keyboard use and roles are built in · user · 2026-12-31
+- `off-scale-spacing`: 148px, 76px — room for the name above the knife, and the phone row text starting 16 px after its 60 px paper · brief · 2026-12-31
+- `small-target`: .chip .box — the check mark is part of a 52 px button, not a control · brief · 2026-12-31
 
 ## Do's and Don'ts
-- Do: Use real `<button type="button">` controls, `<dialog>` for the slide-over bag, and visible `<label>` tags on the search input and steel selector.
-- Do: Keep comfortable density floors (`>= 15px` body, `>= 24px` card padding, `>= 10px 16px` control padding).
-- Don't: Invent scarcity badges, fake ratings, customer testimonials, or decorative `backdrop-blur`.
-- Don't: Use one-sided CSS borders outside `tr`/`td`/`th` cells.
+- Do draw every blade from its measurements, at the scale of its neighbors.
+- Do write a consequence before a number: "Spots within an hour" before "62 HRC".
+- Do say the whole cost before asking for an address.
+- Don't use a paper color for anything but its steel.
+- Don't add cream backgrounds, red seals, brush lettering, waves or ember glow.
+- Don't add shadows, gradients behind text, glass or rounded cards.
+- Don't put a colored line on one side of a box.
+- Don't invent reviews, ratings, counters or deadlines.
+- Don't let a browser's own list, checkbox or slider show through.
+- Don't fill a second button in the same view.
