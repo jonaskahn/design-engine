@@ -8,9 +8,10 @@ The first idea for a brief is the one every run has. Write it down, then leave i
 
 1. Before the readings, note the first that comes to mind for each: headline, typeface, concept, accent color, example data (names, the first row).
 2. Among three options, **at most one** may use a noted headline, typeface or concept, and only with a reason from the subject. The others start somewhere else.
-3. One result and no options (a `tune`, a small job): keep a first idea only with such a reason, else take the next one that passes the plan check.
-4. Example data comes from the subject's own world: real kinds of names, places, units and sizes, the awkward ones too, marked as sample data.
-5. Never by lot: a random draw brings variety and loses fit. Never odd for its own sake: a reason is enough to keep the obvious.
+3. The best-known object of the trade (a planner for leave, a ledger for money, a timetable for a harbor) is a noted concept too, whenever it came to mind. The reply calls it "the familiar one"; people sometimes want exactly that.
+4. One result and no options (a `tune`, a small job): keep a first idea only with such a reason, else take the next one that passes the plan check.
+5. Example data comes from the subject's own world: real kinds of names, places, units and sizes, the awkward ones too, marked as sample data.
+6. Never by lot: a random draw brings variety and loses fit. Never odd for its own sake: a reason is enough to keep the obvious.
 
 Not counted: what the user named, a lock, the platform's own face and controls, the plain name of a screen ("Invoices").
 

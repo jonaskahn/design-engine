@@ -6,8 +6,9 @@ One template, two stages. **Stub** at Ground (`modes/sketch.md` step 4), before 
 
 ```text
 Brief — <product> · <screen, full stage only>
-Subject world   <materials, instruments, artifacts, vernacular>
 Job             <the one thing the primary screen must get done, for whom> · <its job, products/index.md → Job; none for a page>
+Hard part       <one sentence: what makes that difficult, and what they must see. "See who is left, not who is gone.">
+Subject world   <materials, instruments, artifacts, vernacular>
 Tasks           <user goal; top 3 tasks by frequency>
 Posture         <sovereign | transient | occasional · novice | intermediate | expert> — <origin>
 Use             <how often · how long a visit · what interrupts · who shares it · connection> — <origin>
@@ -19,7 +20,7 @@ First ideas     <headline · typeface · concept · accent · example data, as t
 Rejected        <3–6 defaults refused, each with its next default: "centered hero (and split-screenshot hero)"; plus trend-check defaults>
 Range: <level> — <origin and reason, Range, below>
 Readings considered: <count → kept, and why (Diverge, below)>   (stub only)
-Readings        <one per bundle: "the chart table", "the harbour signal board">  (stub only)
+Readings        <one per bundle: "who is still here", "the ship that blocks three others", the familiar one>  (stub only)
 Lead            <deciding value and its size · what leads the first view · the moment · first on a small screen>   (full only; screens with a job, direction/first-view.md)
 Signature       <subject move visible in the first viewport, on the deciding value; Bold adds a motion move>   (full only)
 Silhouette      <5–10 line block outline of the screen, top to bottom>              (full only)
@@ -29,7 +30,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 ## Line sources
 
 - **Tasks:** intent, from the request or the routing question. Never assumed.
-- **Job:** by judgement from the top tasks. **First ideas:** written before the readings (`direction/plan-check.md` → First ideas).
+- **Job, Hard part:** by judgement from the top tasks and the job's Hard case (`products/jobs.md`). A page: what a visitor doubts. Written before the subject's world, because every product of the trade shares that world and only this one has this difficulty. **First ideas:** written before the readings (`direction/plan-check.md` → First ideas).
 - **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning; never assumed.
 - **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
 - **Amount:** from the project's data or the request; else a sensible guess tagged `[suggested]`. The pilot shows the usual amount, the check tries the largest and none.
@@ -39,8 +40,8 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 
 ## Rules
 
-- **Readings, not styles.** "The logbook" is a reading of the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
-- **Signature from the subject.** "The hero *is* a tide table" counts. "Brutalist", "bold typography", fonts or hex codes alone don't.
+- **Readings, not styles.** "Who is still here" is a reading of the hard part, "the logbook" one of the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
+- **Signature from the hard part.** On a screen with a job it draws a relation: against a limit, before and after, one against many, now against normal. Objects of the trade lend words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". It is read without help, or the familiar form wins. "Brutalist", "bold typography", fonts or hex codes alone don't.
 - **Signatures per range** (Range, below). Remove the decoration that adds least.
 - **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default or its next default.
 - The full brief may add rejected defaults. It drops one only when the user chooses it; then it is a deliberate exception.
@@ -56,7 +57,7 @@ Picked or asked as `intake/questions.md` → Levels says, never silent. State it
 
 | | Safe | Distinct | Bold |
 |---|---|---|---|
-| directions | 3; one may be close to the category | 3; none close | 3 distinct + a labelled outlier |
+| directions | 3; one may be close to the category | 3; one may be the familiar object, named as that | 3 distinct + a labelled outlier |
 | signatures | 1 | 1 | 2: one visual, one motion |
 | motion | by context | by context | usually one signature moment (`elements/motion.md` → Read the screen) |
 
@@ -89,7 +90,7 @@ Name the reason, tag the source. An explicit choice wins. Regulated: more than S
 
 ## Diverge
 
-At Ground, 8–12 readings of the subject's world, at least three from outside screens: print, signage, instruments, packaging, architecture, craft tools. Score fit, distinctness, buildability; keep the three that differ most (plus the outlier on Bold). Record only count and shortlist. No extra question.
+At Ground, 8–12 readings of the subject's world, at least three from outside screens: print, signage, instruments, packaging, architecture, craft tools. A screen with a job: at least two of the three kept answer the hard part with a picture of the relation. Score fit, distinctness, buildability; keep the three that differ most (plus the outlier on Bold). Record only count and shortlist. No extra question.
 
 ## Place the moves
 

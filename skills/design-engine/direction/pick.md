@@ -11,7 +11,7 @@ One question turn settles every open visual slot of a new design. A **bundle** a
 
 ## Build bundles
 
-Each stub reading (`direction/brief.md`) becomes one bundle, named for its reading ("the chart table"), never a style label. It carries one value per open slot:
+Each stub reading (`direction/brief.md`) becomes one bundle, named for its reading ("who is still here"), never a style label. It carries one value per open slot:
 
 | slot | bundle carries | options from |
 |---|---|---|
