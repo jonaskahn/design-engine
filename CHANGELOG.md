@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.2.0 — stronger checks on the real screen
+
+- **Your own browser:** the probe and the measurements use the Chrome or Edge you already have when Playwright has no browser of its own. Nothing is downloaded.
+- **A broken picture stops the review:** a blank page, a sign-in page, another address or the wrong theme gives "not checked" (code 3) and says why. It never passes as a review.
+- **Errors and missing files:** script errors, failed requests, pictures and fonts that did not load are listed once each, with a counter. Only an error that leaves the page empty is Hard.
+- **Text on a photo:** measured at its weakest spot. It was "not measured" before. Reported, never counted; text on video is still not measured.
+- **Covered controls:** a toast, a cookie bar or a sticky bar over a control is Hard. An open dialog is fine, and a badge on a corner is only reported.
+- **Large text on a small screen:** one extra run at 320 px with text at 200%.
+- **Stress in the probe:** hard names, offline, slow data and a failing server are steps it can do, and reload.
+- **axe-core:** when your project has it, it runs in every state, with menus and dialogs open too. Its results stay data; our own levels decide.
+- **A task to its real end:** after success, after undo, while a message shows, after going back. Browsing never changes what the user chose (`checks/quick-check.md` → Failure walk).
+- **Dense screens stay dense:** a new look keeps the rows and numbers of the first view, or asks. `measure.mjs` counts them, the scan reports `first-view-loss`.
+- **Duties:** text for pictures and captions for video on the web; on phones, how to take a simulator picture in dark mode with the largest text, and put both settings back.
+- **Load:** up to 1.3 KB more a job, inside the limits of 5.1; a small fix stays as it was.
+- **Tests:** 227, and 66 of 66 deliberate rule breaks are caught.
+- **Not measured:** none of the browser parts ran in a real browser yet, only against a stand-in. `node evals/probe/pages.mjs` runs 21 cases on your machine. The new practice page for reviewers (`evals/review/page-flow-seeded.html`) needs a paid model run.
+
 ## 5.1.0 — a DESIGN.md that stays true
 
 - **Code against DESIGN.md:** the scanner reports colors, corners, text sizes and fonts in the code that `DESIGN.md` does not list, and names the nearest token: "`#ff00aa`, nearest `accent`". It reads CSS, SCSS, Tailwind, styles in code, Swift, Kotlin, Dart and XAML, and the token files your `DESIGN.md` names. Reported, never counted. Silent when no color of the project is in the file.
