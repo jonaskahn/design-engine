@@ -1,11 +1,11 @@
-// The release ZIPs: one folder, SKILL.md at its top. Core stays inside the limits of the strictest host; full is what the installer gives.
+// The files of a release: one folder, SKILL.md at its top. Core stays inside the limits of the strictest host; full is what the installer gives.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
-import { crc32 as zlibCrc, inflateRawSync } from 'node:zlib';
+import { crc32 as zlibCrc, gunzipSync, inflateRawSync } from 'node:zlib';
 import { core, root } from './edition.mjs';
 
 const pack = (script, ...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
@@ -47,7 +47,7 @@ test('the upload ZIP holds core only, with SKILL.md at the top of one folder', (
   assert.match(text.get('design-engine/rules/numbers.md').toString(), /`COMFORT`/, 'the numbers stay when the scripts are left out');
 });
 
-test('the full ZIP is an installed full edition plus the license', (t) => {
+test('the full ZIP is an installed full edition', (t) => {
   const dir = temporary(t), run = pack(join(root, 'scripts/pack.mjs'), '--edition', 'full', '--out', dir);
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /design-engine-full-\d+\.\d+\.\d+\.zip$/m);
@@ -58,10 +58,30 @@ test('the full ZIP is an installed full edition plus the license', (t) => {
   const skill = join(dir, '.agents/skills/design-engine');
   const installed = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name !== '.install-list').map((e) => join(e.parentPath || e.path, e.name));
   const name = (path) => `design-engine/${relative(skill, path).split(sep).join('/')}`;
-  assert.deepEqual([...zip.keys()].sort(), [...installed.map(name), 'design-engine/LICENSE'].sort());
+  assert.deepEqual([...zip.keys()].sort(), installed.map(name).sort());
   for (const path of installed) assert.ok(zip.get(name(path)).equals(readFileSync(path)), name(path));
   assert.equal(pack(join(root, 'scripts/pack.mjs'), '--edition', 'full', '--out', dir, '--no-scripts').status, 2);
   assert.equal(pack(join(root, 'scripts/pack.mjs'), '--edition', 'lite', '--out', dir).status, 2);
+});
+
+test('--tar adds a small archive with the same files as the ZIP, for the installers', (t) => {
+  for (const edition of ['core', 'full']) {
+    const dir = temporary(t), run = pack(join(root, 'scripts/pack.mjs'), '--edition', edition, '--tar', '--out', dir);
+    assert.equal(run.status, 0, run.stderr);
+    const [zip, tar] = run.stdout.trim().split('\n');
+    assert.equal(tar, zip.replace(/\.zip$/, '.tar.gz'));
+    const bytes = readFileSync(tar);
+    assert.ok(bytes.length < 2 * 1024 * 1024, `${edition}: ${bytes.length} bytes`);
+    assert.equal(gunzipSync(bytes).toString('latin1', 100, 107), '0000644', 'readable for everyone after unpacking');
+    mkdirSync(join(dir, 'out'));
+    const unpack = spawnSync('tar', ['-xzf', tar.slice(dir.length + 1), '-C', 'out'], { cwd: dir, encoding: 'utf8' });
+    assert.deepEqual([unpack.status, unpack.stderr], [0, '']);
+    const files = entries(zip), found = readdirSync(join(dir, 'out'), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(join(dir, 'out'), join(e.parentPath || e.path, e.name)).split(sep).join('/'));
+    assert.deepEqual(found.sort(), [...files.keys()].sort());
+    for (const [name, data] of files) assert.ok(data.equals(readFileSync(join(dir, 'out', name))), name);
+    const again = pack(join(root, 'scripts/pack.mjs'), '--edition', edition, '--tar', '--out', join(dir, 'again'));
+    assert.deepEqual(readFileSync(again.stdout.trim().split('\n')[1]), bytes, 'same files, same archive');
+  }
 });
 
 test('packing stops when core grows past the limits', (t) => {

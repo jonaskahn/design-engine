@@ -61,7 +61,7 @@ const skill = (dir, file = '') => join(dir, '.agents/skills/design-engine', file
 const listed = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => !e.isDirectory()).map((e) => relative(dir, join(e.parentPath || e.path, e.name)).split(sep).join('/')).sort();
 const backups = (dir) => readdirSync(join(dir, '.agents/skills')).filter((n) => n.startsWith('design-engine-backup-')).sort();
 const backup = (dir, n = 0, file = '') => join(dir, '.agents/skills', backups(dir)[n], file);
-const CORE = ['.install-list', 'SKILL.md', 'rules/base.md'], FULL = [...CORE.slice(0, 2), 'extras/index.md', 'rules/base.md'];
+const CORE = ['.install-list', 'LICENSE', 'SKILL.md', 'rules/base.md'], FULL = [...CORE.slice(0, 3), 'extras/index.md', 'rules/base.md'];
 const TAG = '/archive/refs/tags/v5.4.0.tar.gz', MAIN = '/archive/refs/heads/main.tar.gz';
 
 // Put before the script: these tools then look as if they are not on the machine.
@@ -126,6 +126,42 @@ test('wget finds and downloads the release where curl is missing', { skip: spawn
   assert.equal((await install(dir, url, ['--yes'], without('curl', 'wget'))).stderr.includes('Install curl or wget'), true);
   assert.equal(run.status, 0, run.stderr);
   assert.match(readFileSync(skill(dir, 'SKILL.md'), 'utf8'), /"5\.4\.0"/);
+});
+
+test('the small archive of the release comes first, and the whole source only where a release has none', async (t) => {
+  const out = temporary(t), version = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8')).version, files = {}, at = (edition) => `/releases/download/v${version}/design-engine-${edition}-${version}.tar.gz`;
+  for (const edition of ['core', 'full']) {
+    const packed = spawnSync(process.execPath, [join(root, 'scripts/pack.mjs'), '--edition', edition, '--tar', '--out', out], { encoding: 'utf8' });
+    assert.equal(packed.status, 0, packed.stderr);
+    files[at(edition)] = readFileSync(packed.stdout.trim().split('\n')[1]);
+  }
+  const { url, asked } = await github(t, { latest: `/releases/tag/v${version}`, files });
+  const dir = temporary(t), checkout = temporary(t);
+  for (const [args, edition] of [[[], 'full'], [['--edition', 'core'], 'core'], [[], 'full']]) {
+    asked.length = 0;
+    const run = await install(dir, url, ['--yes', ...args]);
+    assert.equal(run.status, 0, run.stderr);
+    assert.ok(!asked.some((path) => path.startsWith('/archive/')), 'never the whole source');
+    assert.ok(asked.includes(at(edition)), asked.join());
+    assert.doesNotMatch(run.stderr, /./);
+  }
+  assert.equal(existsSync(skill(dir, 'extras')), false, 'the update kept core, out of the full archive');
+  assert.equal((await install(dir, url, ['--yes', '--edition', 'full'])).status, 0);
+  spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', checkout, '--agent', 'codex', '--yes'], { env: { ...process.env, HOME: checkout } });
+  assert.equal(readFileSync(skill(dir, '.install-list'), 'utf8'), readFileSync(skill(checkout, '.install-list'), 'utf8'), 'a release and a checkout give the same files');
+  // An older release without the archive, with both tools.
+  for (const before of ['', without('curl')]) {
+    const old = temporary(t), server = await github(t, { files: { [TAG]: source(t, '5.4.0') } });
+    const run = await install(old, server.url, ['--yes'], before);
+    assert.equal(run.status, 0, run.stderr);
+    assert.deepEqual(server.asked.slice(-2), ['/releases/download/v5.4.0/design-engine-full-5.4.0.tar.gz', TAG]);
+    // A server in trouble is not a release without the archive.
+    const broken = temporary(t), trouble = await github(t, { status: 403, files: { [TAG]: source(t, '5.4.0') } });
+    const stop = await install(broken, trouble.url, ['--yes'], before);
+    assert.equal(stop.status, 1);
+    assert.match(stop.stderr, /Could not download v5\.4\.0/);
+    assert.ok(!trouble.asked.includes(TAG));
+  }
 });
 
 test('a checkout installs itself and asks the web nothing', async (t) => {
@@ -218,6 +254,8 @@ test('a damaged list, or no tool for checksums: the whole folder is saved', asyn
   }
   const dir = temporary(t);
   await first(dir);
+  assert.equal((await next(dir, [], without('sha256sum'))).status, 0);
+  assert.deepEqual(backups(dir), [], 'shasum, as on a Mac, reads the same list');
   const run = await next(dir, [], without('sha256sum', 'shasum'));
   assert.equal(run.status, 0, run.stderr);
   assert.ok(listed(backup(dir)).includes('rules/base.md'));
@@ -316,7 +354,7 @@ test('uninstall without a tool for checksums saves every file of ours first', as
   const run = await install(dir, 'http://127.0.0.1:1', ['--uninstall', '--yes'], without('sha256sum', 'shasum'));
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(listed(skill(dir)), ['mine.md']);
-  assert.deepEqual(listed(backup(dir)), ['SKILL.md.bak', 'extras/index.md', 'rules/base.md']);
+  assert.deepEqual(listed(backup(dir)), ['LICENSE', 'SKILL.md.bak', 'extras/index.md', 'rules/base.md']);
 });
 
 test('uninstall leaves a folder it did not install', async (t) => {
@@ -371,8 +409,8 @@ for (const shell of ['pwsh', 'powershell']) {
   test(`install.ps1 in ${shell}: install, update and uninstall, as install.sh does them`, { skip: missing }, async (t) => {
     const dir = temporary(t), { url, asked } = await github(t, { files: { [TAG]: source(t, '5.4.0'), [MAIN]: source(t, '9.9.9'), '/archive/refs/tags/v5.5.0.tar.gz': source(t, '5.5.0') } });
     const none = await github(t, { latest: '/releases', files: { [MAIN]: source(t, '9.9.9') } });
-    const run = (options, address = url) => new Promise((done) => {
-      const child = spawn(shell, ['-NoProfile', '-Command', `& ([scriptblock]::Create((Get-Content -Raw '${join(root, 'install.ps1')}'))) -Project -Target '${dir}' -Agent codex -Yes ${options}`], {
+    const run = (options, address = url, target = dir) => new Promise((done) => {
+      const child = spawn(shell, ['-NoProfile', '-Command', `& ([scriptblock]::Create((Get-Content -Raw '${join(root, 'install.ps1')}'))) -Project -Target '${target}' -Agent codex -Yes ${options}`], {
         env: { ...process.env, NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', DESIGN_ENGINE_BASE_URL: address },
       });
       let stdout = '', stderr = '';
@@ -382,6 +420,13 @@ for (const shell of ['pwsh', 'powershell']) {
       child.on('close', (status) => done({ status, stdout, stderr, all: `${stdout}\n${stderr}` }));
     });
     const nothing = await run('', none.url);
+    // The small archive of a release, unpacked by PowerShell.
+    const version = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8')).version, name = `design-engine-core-${version}.tar.gz`, packed = temporary(t), other = temporary(t);
+    spawnSync(process.execPath, [join(root, 'scripts/pack.mjs'), '--tar', '--out', packed]);
+    const small = await github(t, { latest: `/releases/tag/v${version}`, files: { [`/releases/download/v${version}/${name}`]: readFileSync(join(packed, name)) } });
+    const light = await run(`-Edition core`, small.url, other);
+    assert.equal(light.status, 0, light.all);
+    assert.ok(existsSync(skill(other, 'rules/base.md')) && !existsSync(skill(other, 'extras')));
     assert.notEqual(nothing.status, 0);
     assert.match(nothing.all, /Could not find the newest release/);
     assert.deepEqual(readdirSync(dir), []);

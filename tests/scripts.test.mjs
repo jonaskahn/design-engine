@@ -267,13 +267,13 @@ test('the installer gives the full edition by default and core on request', (t) 
   const skill = join(project, '.agents/skills/design-engine');
   const listed = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name).slice(dir.length + 1)).filter((n) => n !== '.install-list').sort();
   assert.equal(run().status, 0);
-  assert.deepEqual(listed(skill), listed(full()), 'full: core with extras/ inside');
+  assert.deepEqual(listed(skill), [...listed(full()), 'LICENSE'].sort(), 'full: core with extras/ inside');
   const verify = node(join(skill, 'extras/scripts/probe/run.mjs'), ['--records', join(skill, 'missing.json')]);
   assert.doesNotMatch(verify.stderr, /Cannot find module/, 'extras find the core scanner once installed');
   assert.equal(run('--edition', 'core').status, 0);
-  assert.deepEqual(listed(skill), listed(core), 'core replaces full, with no extras left behind');
+  assert.deepEqual(listed(skill), [...listed(core), 'LICENSE'].sort(), 'core replaces full, with no extras left behind');
   assert.equal(run('--edition', 'lite').status, 1);
-  assert.deepEqual(listed(skill), listed(core), 'an unknown edition changes nothing');
+  assert.deepEqual(listed(skill), [...listed(core), 'LICENSE'].sort(), 'an unknown edition changes nothing');
 });
 
 test('every piped install command in the README reaches the installer with its options', () => {

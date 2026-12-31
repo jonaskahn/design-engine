@@ -455,14 +455,18 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
+# Returns 4 when the address does not exist, so that only then another one is tried.
 fetch() {
     if command -v curl >/dev/null 2>&1; then
-        curl --fail --location --silent --show-error --connect-timeout 15 --max-time 120 "$1" -o "$2"
+        curl --fail --location --silent --show-error --connect-timeout 15 --max-time 120 "$1" -o "$2" 2>"$2.error" && return
     elif command -v wget >/dev/null 2>&1; then
-        wget -q --timeout=120 "$1" -O "$2"
+        wget --no-verbose --timeout=120 "$1" -O "$2" 2>"$2.error" && return
     else
         fail 'Install curl or wget to download the skill'
     fi
+    if grep -Eiq 'error:?( HTTP/[0-9.]+)? 404' "$2.error"; then return 4; fi
+    cat "$2.error" >&2
+    return 1
 }
 # GitHub sends releases/latest on to the newest release that is neither a draft nor a pre-release.
 # The address it ends at names the tag, so no API call and no JSON are needed.
@@ -485,10 +489,28 @@ if [[ -z $root ]]; then
     fi
     download=$(mktemp -d "${TMPDIR:-/tmp}/design-engine-download.XXXXXXXX")
     row "  ▶ Downloading $repo@$ref"
-    fetch "$base/archive/refs/$kind/$ref.tar.gz" "$download/source.tar.gz" || fail "Could not download $ref. Nothing was changed."
-    mkdir "$download/source"
-    tar -xzf "$download/source.tar.gz" -C "$download/source" --strip-components=1
+    archive=$download/source.tar.gz
     root=$download/source
+    mkdir "$root"
+    # A release has a small archive of each edition; core can be taken out of the full one. Releases before
+    # 5.4.0 have none: then, as for a branch, the whole source is downloaded.
+    got=4
+    if [[ $kind == tags && $ref =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        got=0
+        fetch "$base/releases/download/$ref/design-engine-$edition-${ref#v}.tar.gz" "$archive" || got=$?
+    fi
+    if [[ $got == 0 ]]; then
+        # Lay it out like the source, so that everything below knows one layout.
+        mkdir "$root/skills"
+        tar -xzf "$archive" -C "$root/skills"
+        for part in extras LICENSE; do
+            if [[ -e $root/skills/design-engine/$part ]]; then mv -- "$root/skills/design-engine/$part" "$root/$part"; fi
+        done
+    else
+        if [[ $got == 4 ]]; then got=0; fetch "$base/archive/refs/$kind/$ref.tar.gz" "$archive" || got=$?; fi
+        [[ $got == 0 ]] || fail "Could not download $ref. Nothing was changed."
+        tar -xzf "$archive" -C "$root" --strip-components=1
+    fi
     row '  ✓ Downloaded and unpacked the source'
 else
     row "  · Using the checkout at $root"
@@ -532,6 +554,7 @@ for id in "${agents[@]}"; do
         if [[ $edition_set == 0 ]]; then wanted=$(installed_edition "$dest"); wanted=${wanted:-full}; fi
         cp -R "$source_path" "$stage/skill"
         if [[ $wanted == full && -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; fi
+        if [[ -f $root/LICENSE ]]; then cp "$root/LICENSE" "$stage/skill/LICENSE"; fi
         {
             printf '# Written by the Design Engine installer, so that an update can keep your changes.\n'
             printf '# version: %s\n# edition: %s\n' "$new_version" "$wanted"

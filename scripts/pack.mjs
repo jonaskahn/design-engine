@@ -1,23 +1,25 @@
-// Makes the ZIPs of a release. Each holds one folder, design-engine/, with SKILL.md at its top.
-// Usage: node scripts/pack.mjs [--edition core|full] [--out <folder>] [--no-scripts]
+// Makes the files of a release. Each holds one folder, design-engine/, with SKILL.md at its top.
+// Usage: node scripts/pack.mjs [--edition core|full] [--out <folder>] [--tar] [--no-scripts]
 //   --edition     core (default): what people upload to Claude, ChatGPT or Gemini
 //                 full: core with extras/ inside, the same files install.sh installs
 //   --out         where the ZIP goes (default: dist)
+//   --tar         also write the same files as .tar.gz, which install.sh and install.ps1 download
 //   --no-scripts  leave the scanner out, for a host that refuses .mjs files; the skill then searches by hand
 // Core fails when it grows past what the strictest host takes, so the limits are never passed by accident. Full has no such limits.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { deflateRawSync } from 'node:zlib';
+import { deflateRawSync, gzipSync } from 'node:zlib';
 
 export const LIMITS = { files: 90, textBytes: 28 * 1024 };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-let out = join(root, 'dist'), scripts = true, edition = 'core';
+let out = join(root, 'dist'), scripts = true, tar = false, edition = 'core';
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--out' && args[i + 1]) out = resolve(args[++i]);
   else if (args[i] === '--edition' && ['core', 'full'].includes(args[i + 1])) edition = args[++i];
+  else if (args[i] === '--tar') tar = true;
   else if (args[i] === '--no-scripts') scripts = false;
   else fail(`Unknown option: ${args[i]}`, 2);
 }
@@ -64,9 +66,32 @@ end.write('PK\x05\x06', 'latin1');
 end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10); end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16);
 const zip = Buffer.concat([...local, directory, end]);
 
+// The plain ustar format, with the same fixed date and no owner, so these bytes repeat too.
+function archive() {
+  const parts = [], pad = (length) => Buffer.alloc((512 - (length % 512)) % 512);
+  for (const f of files) {
+    const name = Buffer.from(`design-engine/${f.name}`), head = Buffer.alloc(512);
+    if (name.length > 100) fail(`Not packed: the name is over 100 bytes: ${f.name}`);
+    const octal = (value, at, digits) => head.write(value.toString(8).padStart(digits, '0'), at, 'latin1');
+    name.copy(head);
+    octal(0o644, 100, 7); octal(0, 108, 7); octal(0, 116, 7); octal(f.data.length, 124, 11); octal(Date.UTC(1980, 0, 1) / 1000, 136, 11);
+    head.write('        0', 148, 'latin1'); head.write('ustar\x0000', 257, 'latin1');
+    octal(head.reduce((sum, byte) => sum + byte, 0), 148, 6); head[154] = 0;
+    parts.push(head, f.data, pad(f.data.length));
+  }
+  const packed = gzipSync(Buffer.concat([...parts, Buffer.alloc(1024)]), { level: 9 });
+  packed[9] = 255; // the system it was made on: unknown
+  return packed;
+}
+
 const version = /^ {2}version: "([\d.]+)"$/m.exec(readFileSync(join(core, 'SKILL.md'), 'utf8'))[1];
 const file = join(out, `design-engine-${edition}-${version}${scripts ? '' : '-no-scripts'}.zip`);
 mkdirSync(out, { recursive: true });
 writeFileSync(file, zip);
 console.log(file);
+if (tar) {
+  const small = file.replace(/\.zip$/, '.tar.gz');
+  writeFileSync(small, archive());
+  console.log(small);
+}
 console.error(`${files.length} files, ${Math.round(zip.length / 1024)} KB`);

@@ -450,6 +450,24 @@ function Get-NewestRelease {
     if ($name -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Could not find the newest release. Nothing was changed. Try again later, or name a release with -Version.' }
     return $name
 }
+# False when the address does not exist, so that only then another one is tried.
+function Get-Archive([string] $Address) {
+    try { Invoke-WebRequest -UseBasicParsing -Uri $Address -OutFile (Join-Path $download 'source.tar.gz') -TimeoutSec 120 }
+    catch {
+        $answer = if ($_.Exception.PSObject.Properties['Response']) { $_.Exception.Response } else { $null }
+        if ($answer -and [int]$answer.StatusCode -eq 404) { return $false }
+        Write-Row "  $dot $($_.Exception.Message)"
+        throw "Could not download $ref. Nothing was changed."
+    }
+    return $true
+}
+# Short names, because the tar of Git for Windows reads "C:" as the name of another machine.
+function Expand-Download([string] $Folder, [string[]] $Options = @()) {
+    Push-Location -LiteralPath $download
+    try { & tar -xzf source.tar.gz -C $Folder @Options }
+    finally { Pop-Location }
+    if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the source archive' }
+}
 try {
     if (-not $root) {
         if (-not (Get-Command tar -ErrorAction SilentlyContinue)) { throw 'tar is required to unpack the download' }
@@ -461,17 +479,28 @@ try {
         }
         $download = Join-Path ([IO.Path]::GetTempPath()) ('design-engine-download-' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $download | Out-Null
-        $archive = Join-Path $download 'source.tar.gz'
         $root = Join-Path $download 'source'
         New-Item -ItemType Directory -Path $root | Out-Null
         Write-Row "  $play Downloading $repo@$ref"
-        try { Invoke-WebRequest -UseBasicParsing -Uri "$base/archive/refs/$kind/$ref.tar.gz" -OutFile $archive -TimeoutSec 120 }
-        catch { Write-Row "  $dot $($_.Exception.Message)"; throw "Could not download $ref. Nothing was changed." }
-        # Short names, because the tar of Git for Windows reads "C:" as the name of another machine.
-        Push-Location -LiteralPath $download
-        try { & tar -xzf source.tar.gz -C source --strip-components=1 }
-        finally { Pop-Location }
-        if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the source archive' }
+        # A release has a small archive of each edition; core can be taken out of the full one. Releases before
+        # 5.4.0 have none: then, as for a branch, the whole source is downloaded.
+        $small = $false
+        if ($kind -eq 'tags' -and $ref -cmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') {
+            $small = Get-Archive "$base/releases/download/$ref/design-engine-$Edition-$($ref.Substring(1)).tar.gz"
+        }
+        if ($small) {
+            # Lay it out like the source, so that everything below knows one layout.
+            $skills = Join-Path $root 'skills'
+            New-Item -ItemType Directory -Path $skills | Out-Null
+            Expand-Download 'source/skills'
+            foreach ($part in 'extras', 'LICENSE') {
+                $from = Join-Path $skills "design-engine/$part"
+                if (Test-Path -LiteralPath $from) { Move-Item -LiteralPath $from -Destination (Join-Path $root $part) }
+            }
+        } else {
+            if (-not (Get-Archive "$base/archive/refs/$kind/$ref.tar.gz")) { throw "Could not download $ref. Nothing was changed." }
+            Expand-Download 'source' '--strip-components=1'
+        }
         Write-Row "  $check Downloaded and unpacked the source"
     } else {
         Write-Row "  $dot Using the checkout at $root"
@@ -509,6 +538,8 @@ try {
         $copy = Join-Path $stage 'skill'
         Copy-Item -LiteralPath $source -Destination $copy -Recurse -Force
         if ($wanted -eq 'full' -and $extrasSource) { Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $copy 'extras') -Recurse -Force }
+        $license = Join-Path $root 'LICENSE'
+        if (Test-Path -LiteralPath $license -PathType Leaf) { Copy-Item -LiteralPath $license -Destination (Join-Path $copy 'LICENSE') }
         Write-InstallList $copy $newVersion $wanted
         Save-Edits $dest
         # An earlier version's command file goes, with a backup until every move succeeds.
