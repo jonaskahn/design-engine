@@ -1,6 +1,6 @@
 # Handoff
 
-What the user gets at the end. Give only the chosen outputs (`intake/output.md`), in one response, in the order of the sections below.
+What the user gets at the end. Give only the chosen outputs (`intake/host.md` → Output), in one response, in the order of the sections below.
 
 | output | sections |
 |---|---|
@@ -11,7 +11,7 @@ What the user gets at the end. Give only the chosen outputs (`intake/output.md`)
 
 - Several outputs: each section once. Result report replaces Selected direction when both apply.
 - `tune`: Tune handoff. `mirror`: report and blocking question first (`modes/mirror.md`), then the target mode's handoff. `continue`: the resolved mode's handoff. `review`: `modes/review.md` → 4. Report, never this file.
-- Clear output and nothing extra asked: end with the one question of `intake/output.md` → When to ask.
+- Clear output and nothing extra asked: end with the one question of `intake/host.md` → When to ask.
 
 ## Result report
 

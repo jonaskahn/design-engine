@@ -2,7 +2,13 @@
 
 Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md` files and forks.
 
-Contents: 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+Contents: 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+
+## 5.0.x to 5.1.0
+
+| 5.0.x | 5.1.0 |
+| --- | --- |
+| `intake/output.md` | `intake/host.md` → Output, When to ask, Mockup |
 
 ## 4.3.x to 4.4.0
 

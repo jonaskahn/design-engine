@@ -29,7 +29,7 @@ docs/designs/
 
 ## Write
 
-Only when docs is an output (`intake/output.md`) and the user wants the full library, or when one already exists. Otherwise DESIGN.md alone holds the design (`delivery/design-md.md`). Offer the library in one line when docs is chosen: "DESIGN.md alone (**Recommended** for one or two screens), or with a file per component and screen?"
+Only when docs is an output (`intake/host.md` → Output) and the user wants the full library, or when one already exists. Otherwise DESIGN.md alone holds the design (`delivery/design-md.md`). Offer the library in one line when docs is chosen: "DESIGN.md alone (**Recommended** for one or two screens), or with a file per component and screen?"
 
 | moment | write |
 |---|---|

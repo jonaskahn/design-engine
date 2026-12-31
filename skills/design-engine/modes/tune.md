@@ -94,7 +94,7 @@ Also write down what the screen can do, before the first edit: `node <skill-dir>
 - Handoff: `delivery/handoff.md` → Tune handoff. The prompt covers only the part. It names the files and components to reuse, and the slot. It says what must not change: the shell, the template, the neighbours.
 - Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`platforms/device-frames.md`).
 - Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
-- Design files: keep a DESIGN.md and library files that exist in step (`intake/project.md` → Reuse). None exists: write none, unless the output is docs (`intake/output.md`).
+- Design files: keep a DESIGN.md and library files that exist in step (`intake/project.md` → Reuse). None exists: write none, unless the output is docs (`intake/host.md` → Output).
 - Verify, in order:
   1. `elements/components.md` on every component touched, including states the change needs (a loading state on a button made async).
   2. `checks/quick-check.md` on the containing screen: the changed files, the touched parts in every state, and parts that read a changed token.

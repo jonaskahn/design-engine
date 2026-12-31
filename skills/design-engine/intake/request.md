@@ -109,7 +109,7 @@ Five choices come in levels: creative range (`direction/range.md`), density (`ru
 2. **New look for this screen only** (`reshape · screen`): the other screens stay as they are.
 3. **New look for the whole product** (`reshape`).
 
-**Recommended:** the smallest one that fixes the reason they gave; no reason given: 1. No design docs come with any of them unless the user asks (`intake/output.md`).
+**Recommended:** the smallest one that fixes the reason they gave; no reason given: 1. No design docs come with any of them unless the user asks (`intake/host.md` → Output).
 
 ## Plain words
 
@@ -131,7 +131,7 @@ Said about the whole product: Redesign, above. "Less colorful": `color`. Two row
 ## Turns
 
 - Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
-- **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`intake/look.md`), unsure levels, the output when unclear (`intake/output.md` → When to ask), the web archetype shortlist (structure open).
+- **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks, mode, targets, surface, posture, market, the look (`intake/look.md`), unsure levels, the output when unclear (`intake/host.md` → When to ask), the web archetype shortlist (structure open).
 - Every decision line counts toward the four, the Market line included. The Market line (`intake/market.md → Choose`) takes one on a new design, and on a reshape with no settled market. `tune` asks it only for `tune · market`, or for a part bound to a market (formats, script, payment, color meaning) with no `settings.market`, or one still `detected` or `suggested`. Over four: scope first, then the most consequential; the rest is overflow.
 - **Overflow** intent rides extra lines in the direction pick (mirror: the report question). No pick (tune), or previews need the answer: one short second turn, overflow only.
 - Bundle conditional choices: "if you pick 2: serif display, or headlines only?".

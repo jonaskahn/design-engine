@@ -6,7 +6,7 @@ The project's design in one file: every token, `settings:`, conventions and the 
 
 ## When
 
-- Written when the output is docs (`intake/output.md`), or when a confirmed DESIGN.md exists and the run changed what it records.
+- Written when the output is docs (`intake/host.md` → Output), or when a confirmed DESIGN.md exists and the run changed what it records.
 - First write into a design that lives in code: from the locked inventory, with `file:line` sources; only the components and screens this run touches. The rest of the code: `code only` index rows.
 - Nothing writable: give the block in the response.
 

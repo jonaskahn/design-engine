@@ -59,7 +59,7 @@ Omit any option that would confuse users about origin. Unattended: deliver repor
 
 ## 5. Offer to keep it
 
-Ask once, as the end question of `intake/output.md`: "Save this system as DESIGN.md, so you can use it again?" Skip when docs is already the output, or unattended. Never save logos, brand names as identity, font files, copy or imagery.
+Ask once, as the end question of `intake/host.md` → Output: "Save this system as DESIGN.md, so you can use it again?" Skip when docs is already the output, or unattended. Never save logos, brand names as identity, font files, copy or imagery.
 
 ## Legal and ethical limits
 

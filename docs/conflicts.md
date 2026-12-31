@@ -50,7 +50,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C44 | AI chat: confirm every outside action, or offer undo | as UX-H7: confirm what cannot be undone, undo for the rest | `rules/usability.md` → UX-H7 |
 | C45 | skipped pilot: write the library or not | the handoff only; files when the user asks. The library of files is its own choice, never part of "docs" by itself | `modes/sketch.md` → Design-only |
 | C46 | a reshape's pilot over a confirmed DESIGN.md | the confirmed file stays; brief and bundle wait in `previews/direction.md` | `modes/reshape.md` → Pilot and library |
-| C47 | every run wrote a DESIGN.md, a library and a prompt, or only what was asked | only the chosen outputs; unclear: asked before the work, clear: offered once at the end; the HTML mockup is optional and last | `intake/output.md` |
+| C47 | every run wrote a DESIGN.md, a library and a prompt, or only what was asked | only the chosen outputs; unclear: asked before the work, clear: offered once at the end; the HTML mockup is optional and last | `intake/host.md` → Output |
 | C48 | core and extras: who owns a rule both need | core owns it, extras cite it; core names `extras/` in one line of `SKILL.md` only | `extras/index.md` |
 | C49 | no subagents: fewer checks, or the same ones | the same reviewers and cross-check as passes in the main chat; the level is picked the same way as with subagents; heavy runs there too, and only a missing web makes it medium | `extras/checks/review/fallbacks.md` |
 | C50 | a subagent that fails: no subagents, or a retry | started once more; fails again: the user picks this chat, another try, or skip; unattended: this chat | `extras/checks/review/page.md` → Failed subagent |

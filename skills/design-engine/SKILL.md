@@ -18,7 +18,7 @@ No request: ask in one line what to design, change or review, naming the modes, 
 
 **A small fix** (one existing part, a clear goal, nothing new): `modes/part.md` with its own batch, and none of the steps below.
 
-1. Classify, Mode to Surface, plus scope: screens, features, the part and its boundary (`intake/request.md → Intent or craft`), and the output (`intake/output.md`). Unclear points join the routing question (`intake/request.md → Turns`).
+1. Classify, Mode to Surface, plus scope: screens, features, the part and its boundary (`intake/request.md → Intent or craft`), and the output (`intake/host.md` → Output). Unclear points join the routing question (`intake/request.md → Turns`).
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `intake/request.md → Detect` finds more: one more batch.
 3. Report the inventory (`intake/request.md → Inventory`), then ask.
 
@@ -73,13 +73,13 @@ The inventory's first line. `load N files`: stage 1, without SKILL.md and projec
 
 ```text
 Route: part · web · load 3 files
-Route: tune · color · web · application · confirmed library · output: result · load 14 files
-Route: sketch · web · content · new design · output: unclear · load 12 files
+Route: tune · color · web · application · confirmed library · output: result · load 13 files
+Route: sketch · web · content · new design · output: unclear · load 11 files
 ```
 
 ## Load batches
 
-- A stage is one parallel call at its start, never file by file; over the host's limit (`intake/host.md`): two or three. Stage 1 always adds `rules/base.md`, `rules/numbers.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
+- A stage is one parallel call at its start, never file by file; over the host's limit (`intake/host.md`): two or three. Stage 1 always adds `rules/base.md`, `rules/numbers.md`, `intake/request.md`, `intake/host.md`.
 - `part` takes its own line only: not these additions, the bullets or the cases.
 - **Later stages:** the open mode file → Load.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.

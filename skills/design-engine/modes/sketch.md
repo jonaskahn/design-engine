@@ -14,7 +14,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 
 ## Steps
 
-1. **Retain** every decision already in the request, the output included (`intake/output.md`). Unclear screens, features or top tasks: offer options in the routing question.
+1. **Retain** every decision already in the request, the output included (`intake/host.md` → Output). Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`intake/request.md` → Detect). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the design files the task needs (`intake/project.md` → Load).
 3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a job, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line from detection goes in the routing question. Web with open page structure: read `products/web/page-structures.md` and the surface's archetypes, put the shortlist in the routing question.
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
@@ -37,7 +37,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 A new design or reshape is shown as a real screen before anything is documented or built further.
 
 - **When:** a new design or a pilot pending; a reshape that changes the visual system. Never on a confirmed library. Skip when the user says so ("no preview", "skip the pilot").
-- **Form:** build asked: real code in the target stack; pilot screens become the app's first screens. No code: the HTML mockup, offered as `intake/output.md` → Mockup says. No mockup and no build: go to step 11; the pick was the confirmation.
+- **Form:** build asked: real code in the target stack; pilot screens become the app's first screens. No code: the HTML mockup, offered as `intake/host.md` → Mockup says. No mockup and no build: go to step 11; the pick was the confirmation.
 - **Which:** one screen, the one carrying the most decisions (main dashboard view, landing page through its first sections, mobile app's main list). A second only for a task mode that tests the system differently. Never more than two. Multi-target: `platforms/multi-target.md` → Library. Two picked bundles: the same screen once per bundle, each with its own palette and type.
 - **Shows:** real structure, platform chrome, navigation; signature in the first viewport; both themes when both ship; one empty, loading or error state per data region; a closure state when the screen ends a flow; the key motion moment; the top task from start to end, as states of this screen: choose, check, change, come back to the same place; draft copy and labeled placeholders for missing facts and assets.
 - **Ask:** the screen, a 3–5 line direction summary with origin tags, the check's report, the icon plan (`elements/icons.md` → Plan), then one question that says what a yes does: "Confirm this direction and icon level? I then build the other screens." Options: confirm (**Recommended** unless a check failed) · adjust (type what to change, icon rows by number) · a different direction.
