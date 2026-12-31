@@ -59,7 +59,7 @@ Picked or asked as `intake/questions.md` → Levels says, never silent. State it
 | signatures | 1 | 1 | 2: one visual, one motion |
 | motion | by context | by context | usually one signature moment (`elements/motion.md` → Read the screen) |
 
-The skeleton stays conventional at every range. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
+The skeleton stays conventional at every range, and every range has clear color jobs and one lead: that is clarity, not boldness. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
 
 ## Start from the surface
 
@@ -71,20 +71,20 @@ A starting point, not a limit: a brief that asks for more or less character move
 | marketing, product site, nonprofit | Distinct; Bold for a launch | hero, section rhythm, image treatment |
 | commerce, editorial, docs | Distinct | product presentation, reading type; Safe checkout and docs navigation |
 | AI chat | Distinct | empty state, streaming, thinking, composer |
-| app, dashboard, admin | Safe skin, Distinct moments | what leads the screen and its moment (`direction/pick.md` → Lead), data viz, onboarding, empty states |
+| app, dashboard, admin on the web | Distinct | what leads the screen (`direction/pick.md` → Lead), the color jobs, how data is drawn; then onboarding and empty states |
 | native mobile | Safe | what leads the content, accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |
 
 What usually moves it:
 
-- down for a tool used all day, up for something met once or twice;
+- up for something met once or twice. Used all day: less motion, no surprises in controls; color, type and drawn data keep their strength. A move costs time at every repeat, a color costs nothing;
 - down when the market note documents restraint as a trust signal for this audience;
 - a little toward a taste the user stated before. Taste alone is no reason for Bold.
 
 Name the reason, tag the source. An explicit choice wins. Regulated: more than Safe is offered with its cost (trust, clarity, review effort), never picked alone; a named Bold applies.
 
-**Mixed products** split by surface: Bold for the occasional marketing site, Safe for the daily app shell. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`delivery/design-md.md`).
+**Mixed products** split by surface: Bold for the occasional marketing site, Distinct for the daily web app. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`delivery/design-md.md`).
 
 ## Diverge
 
