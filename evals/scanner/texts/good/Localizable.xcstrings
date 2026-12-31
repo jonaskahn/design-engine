@@ -1,0 +1,8 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Failed to load your orders. Check the connection and try again." : { },
+    "orders.failed" : { "localizations" : { "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Bestellungen konnten nicht geladen werden. Prüfen Sie die Verbindung." } } } }
+  },
+  "version" : "1.0"
+}

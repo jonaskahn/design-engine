@@ -303,3 +303,7 @@ button:focus{outline:none}
   const ids = all(t, { 'DESIGN.md': design, 'page.html': page }).map((f) => f.id).sort();
   for (const id of ['hover-shift', 'low-contrast', 'missing-image', 'no-focus-style', 'off-token-color', 'off-token-font', 'off-token-radius', 'off-token-size', 'skipped-heading', 'table-basics']) assert.ok(ids.includes(id), id);
 });
+test('empty error phrases are found in a page and in a translation file, with the key', (t) => {
+  assert.deepEqual(all(t, { 'm.html': '<p>Something went wrong. Please try again.</p><p>Failed to load</p><p>Lorem ipsum dolor</p>' }).map((f) => f.id).sort(), ['generic-error', 'generic-error', 'lorem-ipsum']);
+  assert.deepEqual(all(t, { 'en.arb': '{"err":"Failed to load","ok":"Failed to load orders"}' }).map((f) => f.match), ['err: Failed to load']);
+});

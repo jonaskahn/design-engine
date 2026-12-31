@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Failed" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Intro" xml:space="preserve"><value>Lorem ipsum dolor sit amet</value></data>
+</root>

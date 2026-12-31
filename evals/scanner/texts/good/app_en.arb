@@ -1,0 +1,5 @@
+{
+  "@@locale": "en",
+  "failed": "We could not save order {number}. Try again, or note it on paper.",
+  "@failed": { "description": "Something went wrong" }
+}

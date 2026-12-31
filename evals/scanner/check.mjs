@@ -63,6 +63,10 @@ const cases = [
   { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 21, waived: 0, stacked: 0 },
     ids: ['buzzword', 'cream-page', 'dark-photo', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'glow-shadow', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'icon-tiles', 'italic-word', 'justified-text', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'pulsing-dot', 'purple-gradient', 'wavy-cutout'] },
   { name: 'habits, look-alikes', args: ['habits/good', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
+  // 5.1.0: wording in translation files (one finding a key), German where the file says so, and filler text. Two keys with a
+  // clear English form are Hard as before; the new forms are reported.
+  { name: 'texts', args: ['texts/Localizable.xcstrings', 'texts/app_de.arb', 'texts/Strings.resx', 'texts/messages.po', 'texts/seite.html', '--design', 'texts/DESIGN.md', '--json'], expected: { floor: 0, hard: 2, soft: 0, calibrating: 8, waived: 0, stacked: 0 } },
+  { name: 'texts, look-alikes', args: ['texts/good', '--design', 'texts/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: code against DESIGN.md. Two files with stray colors, corners, sizes and one font; the good folder holds the same colors in other formats,
   // see-through ones, a dark theme that DESIGN.md does not describe, a chart, a logo, a theme file, inner corners, pills, icon and code fonts.
   { name: 'off DESIGN.md', args: ['drift/orders.css', 'drift/OrderRow.tsx', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 7, waived: 0, stacked: 0 },

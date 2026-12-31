@@ -1,0 +1,3 @@
+#. Something went wrong
+msgid "Failed to load %s"
+msgstr "%s konnte nicht geladen werden"

@@ -1,0 +1,7 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+
+#: src/Orders.tsx:12
+msgid "Failed to load"
+msgstr "Laden fehlgeschlagen"

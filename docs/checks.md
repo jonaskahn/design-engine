@@ -26,6 +26,8 @@ With colors in `DESIGN.md`, the scanner reports a color in the code that the fil
 
 It also reports, and does not count yet: a focus outline taken away with nothing in its place, pictures with no file, pale text on its own background, gray text on color, skipped heading levels, borders that appear on hover, table basics, and purple gradients in Swift, Kotlin and Dart. The habits from `rules/anti-slop.md` that code can show are reported the same way, with the scanner's name in brackets there.
 
+Translation files (`.xcstrings`, `.arb`, `.resx`, `.po`) are read for their wording only, one finding a key, with the key's name in it. German error, link and button phrases are judged where the file says it is German (`lang="de"`, `de` in its name, or the entry's language). Filler text (`lorem-ipsum`) is Hard.
+
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 
 It leaves out test folders, `*.stories.*` files, build output and well-known libraries too. How often its serious alerts are right on code it has never seen: 72 of 96 (75%), measured on 13 public projects on December 31, 2026. Measured with 5.0.0. 5.0.1 moved thin divider lines from Hard to Soft, and nobody has measured the share again. Method and every label: [`evals/README.md`](../evals/README.md) → 1h.

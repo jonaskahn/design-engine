@@ -64,6 +64,7 @@ import { basename, dirname, join, extname, relative, resolve } from 'node:path';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
+const TEXTS = new Set(['.xcstrings', '.arb', '.resx', '.po']); // translation files: only the wording is judged (COPY_RULES), one finding a key
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', '.output', 'coverage', 'vendor', 'Pods', '.build', 'DerivedData', 'target', '.gradle', 'bin', 'obj', 'venv', '.venv', '__pycache__', '.turbo', '.cache']);
 const MAX_BYTES = 1024 * 1024;
 const MAX_PLACES = 5; // lines printed under a finding that groups several matches
@@ -692,6 +693,9 @@ function standsAsIcon(line, m) {
   return !words(before) || (!words(after) && before.trim().length <= 30);
 }
 
+// German wording is judged in files that say they are German: lang="de", a `de` in the name, or the language of the entry
+const german = (at) => (at.lang ? /^de\b/i.test(at.lang) : /(?:^|[\\/._-])(?:values-)?de(?:[-_](?:DE|AT|CH))?(?:\.lproj)?(?=[\\/._-]|$)|\b(?:german|deutsch)\b/i.test(at.rel) || /<html[^>]*\blang=["']de\b/i.test(at.text));
+
 const LINE_RULES = [
   {
     id: 'one-sided-accent', tier: 'hard', scope: 'all',
@@ -795,7 +799,12 @@ const LINE_RULES = [
   {
     id: 'generic-cta', tier: 'soft', scope: 'all',
     hint: 'Name the outcome: "Plan a trip", "Create invoice", not "Get started" / "Learn more".',
-    test: (line) => { const m = line.match(/[>"'`]\s*(Get [Ss]tarted|Learn [Mm]ore|Start [Nn]ow)\s*[<"'`]/); return m ? [{ match: m[1] }] : []; },
+    test: (line, ext, at) => {
+      const m = line.match(/[>"'`]\s*(Get [Ss]tarted|Learn [Mm]ore|Start [Nn]ow)\s*[<"'`]/);
+      if (m) return [{ match: m[1] }];
+      const de = german(at) && line.match(/[>"'`]\s*(Mehr erfahren|Jetzt (?:starten|loslegen|entdecken)|Loslegen)\s*[<"'`]/);
+      return de ? [{ match: de[1], tier: 'cal' }] : [];
+    },
   },  {
     id: 'fake-urgency', tier: 'floor', scope: 'all',
     hint: 'False persuasion (UX-F3). A deadline, stock count, or activity claim must come from real data with its source recorded; otherwise remove it.',
@@ -840,10 +849,12 @@ const LINE_RULES = [
   {
     id: 'vague-link', tier: 'soft', scope: 'all',
     hint: 'Link text that means nothing out of context. Name the destination: "Read the refund policy" (elements/copy.md).',
-    test: (line) => {
+    test: (line, ext, at) => {
       if (!/<a\b|<Link\b|<NavLink\b|href=|HyperlinkButton|<Hyperlink\b/.test(line)) return [];
       const m = line.match(/>\s*(click here|here|read more|more info|this link)\s*</i);
-      return m ? [{ match: m[1] }] : [];
+      if (m) return [{ match: m[1] }];
+      const de = german(at) && line.match(/>\s*(hier klicken|hier|weiterlesen|mehr lesen|mehr (?:Infos?|Informationen)|mehr)\s*</i);
+      return de ? [{ match: de[1], tier: 'cal' }] : [];
     },
   },
   {
@@ -855,7 +866,11 @@ const LINE_RULES = [
       if (/^\.kts?$/.test(ext) && /@\w*Preview/.test(at.lines.slice(Math.max(0, at.i - 15), at.i).join('\n').split(/\n}/).at(-1))) return [];
       if (/\bextends\s+\w*Error\b/.test(at.lines.slice(Math.max(0, at.i - 15), at.i).join('\n'))) return [];
       const m = line.match(/[>"'`]\s*(An error (?:has )?occurred[.!]?|Something went wrong[.!]?|Invalid input[.!]?|Invalid value[.!]?|Oops[,!.]?[^<"'`]{0,30})\s*[<"'`]/i);
-      return m ? [{ match: m[1] }] : [];
+      if (m) return [{ match: m[1] }];
+      // "try again" names no cause either; "Failed to load orders" does, and passes
+      const again = [...line.matchAll(/[>"'`]\s*((?:An (?:unknown |unexpected )?error (?:has )?occurred|Something went wrong|Oops)[^<"'`]{0,4}\s(?:Please\s)?try again(?:\s(?:later|in a (?:few )?(?:moment|minute)s?))?[.!]?|An (?:unknown|unexpected) error (?:has )?occurred[.!]?|(?:Failed|Unable) to load[.!]?)\s*[<"'`]/gi)];
+      if (german(at)) again.push(...line.matchAll(/[>"'`]\s*((?:Es ist )?(?:ein )?(?:unbekannter |unerwarteter )?Fehler (?:ist )?aufgetreten[.!]?(?:\s[^<"'`]{0,20}(?:erneut|noch ?mal)[^<"'`]{0,14})?|(?:Da ist )?etwas (?:ist )?schief ?ge(?:laufen|gangen)[.!]?(?:\s[^<"'`]{0,20}(?:erneut|noch ?mal)[^<"'`]{0,14})?|Ungültige (?:Eingabe|Werte?)[.!]?|Laden fehlgeschlagen[.!]?|(?:Hoppla|Ups)[,!.]?[^<"'`]{0,30})\s*[<"'`]/gi));
+      return again.map((x) => ({ match: x[1], tier: 'cal' }));
     },
   },
   {
@@ -2079,6 +2094,14 @@ const FILE_RULES = [
       return out;
     },
   },
+  {
+    id: 'lorem-ipsum', tier: 'hard', scope: 'all',
+    hint: 'Filler text on a finished screen. Write the real words from the brief; mark a draft with `[draft copy]` (elements/copy.md).',
+    test: (lines, ext, ctx, rel) => {
+      if (OFF_SCREEN.test(rel)) return [];
+      return grouped(lines.map((l, i) => ({ i, m: l.match(/\blorem\s+ipsum\b[^<"'`]{0,24}/i)?.[0].trim() })).filter((x) => x.m && !(ext === '.mdx' && fenced({ lines, i: x.i })) && !/\b(?:import|require|match|includes|test)\b/.test(lines[x.i])), 'filler texts');
+    },
+  },
   // ---------- faults that the code already shows (5.1.0, reported, never counted: evals/accuracy decides) ----------
   {
     id: 'no-focus-style', tier: 'cal', scope: 'web',
@@ -2512,6 +2535,34 @@ function layoutDrift(before, after) {
   return out;
 }
 
+// ---------- translation files ----------
+const COPY_RULES = new Set(['generic-error', 'generic-cta', 'lorem-ipsum', 'buzzword', 'copy-cadence', 'happy-talk', 'fake-urgency', 'confirmshaming']);
+// [{ key, value, lang, i }]: what each entry shows; the key itself where an app uses it as the source text
+function textEntries(text, ext, rel) {
+  const out = [], at = (needle, from = 0) => { const k = text.indexOf(needle, from); return k < 0 ? from : k; };
+  const named = rel.match(/[._/\\-]([a-z]{2})(?:[-_][A-Za-z]{2})?(?:\.lproj[\\/][^\\/]*|[\\/][^\\/]*)?\.\w+$/)?.[1] ?? '';
+  if (ext === '.arb' || ext === '.xcstrings') {
+    let data; try { data = JSON.parse(text); } catch { return out; }
+    if (ext === '.arb') { for (const [key, value] of Object.entries(data)) if (key[0] !== '@' && typeof value === 'string') out.push({ key, value, lang: data['@@locale'] ?? named, i: lineAt(text, at(JSON.stringify(key))) }); return out; }
+    let from = 0;
+    for (const [key, one] of Object.entries(data.strings ?? {})) {
+      from = at(JSON.stringify(key), from);
+      const source = data.sourceLanguage ?? 'en', local = one.localizations ?? {};
+      const units = (o) => (o && typeof o === 'object' ? (typeof o.value === 'string' ? [o.value] : Object.values(o).flatMap(units)) : []);
+      if (!local[source] && /\s/.test(key)) out.push({ key, value: key, lang: source, i: lineAt(text, from) });
+      for (const [lang, l] of Object.entries(local)) for (const value of units(l)) out.push({ key, value, lang, i: lineAt(text, at(JSON.stringify(value), from)) });
+    }
+    return out;
+  }
+  if (ext === '.resx') { for (const m of text.matchAll(/<data\s+name="([^"]+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)) out.push({ key: m[1], value: m[2], lang: named, i: lineAt(text, m.index + m[0].indexOf('<value>')) }); return out; }
+  const lang = text.match(/^"Language:\s*([\w-]+)/m)?.[1] ?? named, one = (s) => [...s.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]).join('');
+  for (const m of text.matchAll(/^msgid((?:\s*"(?:[^"\\]|\\.)*")+)\s*(?:msgid_plural(?:\s*"(?:[^"\\]|\\.)*")+\s*)?((?:msgstr(?:\[\d\])?(?:\s*"(?:[^"\\]|\\.)*")+\s*)+)/gm)) {
+    const key = one(m[1]), value = one(m[2].split(/\bmsgstr/)[1] ?? '');
+    if (key) out.push({ key, value: value || key, lang: value ? lang : 'en', i: lineAt(text, m.index) });
+  }
+  return out;
+}
+
 // ---------- drift: code that leaves DESIGN.md ----------
 // A color, corner, text size or font written straight into the code is compared with what DESIGN.md lists. Quiet for definitions of variables,
 // shadows, masks, drawings, charts and theme files, and for the whole project when none of its colors is a listed one:
@@ -2793,7 +2844,7 @@ function walk(p, out, named = true, onScreen = false) {
     const ext = extname(p).toLowerCase();
     if (/\.min\.|\.map$|package-lock|pnpm-lock|yarn\.lock/.test(p)) return;
     if (!named && TEST_FILE.test(p)) return; // a test file is read only when the caller names it
-    if (WEB.has(ext) || NATIVE.has(ext)) out.push(p);
+    if (WEB.has(ext) || NATIVE.has(ext) || TEXTS.has(ext)) out.push(p);
   }
 }
 
@@ -2806,7 +2857,7 @@ function leftOut(rel) {
     onScreen ||= SCREEN_DIR.test(d);
   }
   const ext = extname(name).toLowerCase();
-  return /\.min\.|\.map$|package-lock/.test(name) || TEST_FILE.test(rel) || !(WEB.has(ext) || NATIVE.has(ext));
+  return /\.min\.|\.map$|package-lock/.test(name) || TEST_FILE.test(rel) || !(WEB.has(ext) || NATIVE.has(ext) || TEXTS.has(ext));
 }
 
 // a waiver id matches the rule id or its family prefix (`one-sided` covers both one-sided rules)
@@ -2925,6 +2976,15 @@ function main() {
     const rawLines = raw.split('\n'), codeLines = code.split('\n');
     const rel = relative(process.cwd(), file) || file;
     const push = (rule, i, hit) => findings.push({ tier: hit.tier || rule.tier, id: rule.id, file: rel, line: i + 1, match: shown(hit.match), value: hit.value || null, hint: rule.hint, idiom: rule.idiom, lines: rawLines, code: codeLines, idx: i, group: hit.group });
+    if (TEXTS.has(ext)) {
+      const said = new Set();
+      for (const { key, value, lang, i } of textEntries(raw, ext, rel)) for (const rule of [...LINE_RULES, ...FILE_RULES]) {
+        if (!COPY_RULES.has(rule.id) || said.has(`${key} ${rule.id}`)) continue;
+        const one = [`"${value.replace(/[\n"]/g, ' ')}"`], [hit] = LINE_RULES.includes(rule) ? rule.test(one[0], '.json', { lines: one, i: 0, borders, text: one[0], ext: '.json', offset: 0, rel, vars, lang }) : rule.test(one, '.json', ctx, rel);
+        if (hit) { said.add(`${key} ${rule.id}`); push(rule, i, { ...hit, match: `${key}: ${hit.group ? hit.group.at[0].m : hit.match}`, group: undefined }); }
+      }
+      continue;
+    }
     if (isWeb) {
       fileLines.set(rel, [rawLines, codeLines]);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
