@@ -1,6 +1,6 @@
 # Flows
 
-A flow is a task that several products share. It adds to the routed surface or app file and never replaces it. Read one heading only: whole in `sketch` and `reshape`, its Required states (Onboarding: its Empty-state catalog) in `tune` and `review`. Choosing one: `products/index.md` → Flow.
+A flow is a task that several products share. It adds to the routed surface or app file and never replaces it. Read one heading only: whole in `sketch` and `reshape`, its Required states (Onboarding: its Empty states) in `tune` and `review`. Choosing one: `products/index.md` → Flow.
 
 Contents: Booking · Community and social · Donation · Event page · First run · Onboarding and empty states
 
@@ -165,7 +165,7 @@ Write the first minutes as two columns, in the order they happen:
 
 ## Onboarding and empty states
 
-Variant of the application surface, or the marketing surface (when signup is the surface). A phone or desktop app: First run, above, and from here only the Empty-state catalog. Adds only what onboarding and empty states adds.
+Variant of the application surface, or the marketing surface (when signup is the surface). A phone or desktop app: First run, above, and from here only Empty states. Adds only what onboarding and empty states adds.
 
 ### Required context
 
@@ -181,12 +181,16 @@ Variant of the application surface, or the marketing surface (when signup is the
 - **Invite and permission placement:** Invite prompted during onboarding · Invite available later from settings, not forced early · No multi-user invite needed
 - **Activation moment:** Define concretely what action marks a user as "activated" — this should drive what the checklist or wizard optimizes for.
 
-### Empty-state catalog
+### Empty states
 
-Empty has a cause, and the cause decides the next step. Ask in this order; the first yes decides:
+An empty list raises one question: who can fill it, and does it need filling? Name who can, and their next step.
 
-1. **Did it fail to load, or is it still loading?** Then it is not empty: an error with a retry, or a placeholder.
-2. **Does a filter or a search hide it?** Name the filter, one tap to drop it.
-3. **Is it there, but not for them?** Say who can open it.
-4. **Did they clear it?** Say that it is done, and offer back what went last where the app can.
-5. **Was there never anything?** What will be here, and the one action that starts it.
+| who | the words give |
+|---|---|
+| nobody needs to: all done, all quiet | that it is done, since when, and where the finished things are |
+| this person, by starting | what will stand here, and the one action that starts it |
+| this person, by going back: a filter, a search, a list just cleared | what hides or removed it, and one tap to undo it, where the app can |
+| somebody else: rights, a colleague, a supplier | who, and what they have to do |
+| time: the first data comes tomorrow | when |
+
+Not empty at all: still loading is a placeholder, a failed load an error with a retry.

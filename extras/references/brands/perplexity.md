@@ -13,6 +13,6 @@ Motion: streaming answer text; sources appear before the answer settles
 Signature: numbered inline citations; a source strip above the answer; one turquoise on warm off-white; follow-up chips
 Do: show sources before claims · one accent hue · warm off-white, not pure white
 Don't: violet as the brand colour · decorative gradients · hide citations behind a toggle
-Slop overlap: teal accent is a Next default elsewhere; here it is the brand
+Slop overlap: a teal accent without a job is a tell elsewhere; here it is the brand
 Licensing: Curious is proprietary and unreleased.
 Conflicts: open-design describes violet `#a855f7` on `#0f0f10`; the brand page wins.

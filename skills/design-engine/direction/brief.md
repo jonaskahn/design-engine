@@ -16,11 +16,11 @@ Amount          <real data on this screen: smallest · usual · largest · longe
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Market          <Market line, intake/market.md → Market line>
 Color jobs      <action · states · kinds people tell apart, 0 or 2–6 · place, one per bundle>  (direction/palette.md → Color jobs)
-From the category  <what the category word alone gives for picture, headline, type, accent, example data> → <the fact that changes each, or "the familiar one">   (stub only; direction/plan-check.md → Category test)
-Rejected        <3–6 defaults refused, each with its next default: "centered hero (and split-screenshot hero)"; plus trend-check defaults>
+Rejected        <3–6 defaults refused, each with what people would miss: "centered hero: what this is → the kiln"; plus trend-check defaults>
 Range: <level> — <origin and reason, Range, below>
 Readings considered: <count → kept, and why (Diverge, below)>   (stub only)
 Readings        <one per bundle: "who is still here", "the ship that blocks three others", the familiar one>  (stub only)
+Struck out      <per reading: what the category word alone gave for picture, headline, type, accent, example data> → <the fact in its place, or "the familiar one">   (stub only; direction/plan-check.md → Category test)
 First answer    <the question the first view answers · deciding value and its size · what follows the answer · what moves down on a small screen>   (full only; direction/first-view.md; a page: picture or headline, what the request names, headline size, rules/website-tells.md)
 Signature       <subject move visible in the first viewport, on the deciding value; Bold adds a motion move>   (full only)
 Silhouette      <5–10 line block outline of the screen, top to bottom>              (full only)
@@ -30,7 +30,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 ## Line sources
 
 - **Tasks:** intent, from the request or the routing question. Never assumed.
-- **Compared:** from the top tasks and the data on the screen. The second half: what the person does today to compare: opens two tabs, counts, asks a colleague, guesses. The design removes that effort. Nothing known: `[suggested]`, never invented. **From the category:** written before the readings.
+- **Compared:** from the top tasks and the data on the screen. The second half: what the person does today to compare: opens two tabs, counts, asks a colleague, guesses. The design removes that effort. Nothing known: `[suggested]`, never invented.
 - **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning.
 - **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
 - **Amount:** from the project's data or the request; else a sensible guess tagged `[suggested]`. The pilot shows the usual amount, the check tries the largest and none.
@@ -42,7 +42,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 
 - **Readings, not styles.** "Who is still here" reads the comparison, "the logbook" the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
 - **The signature is the comparison, drawn** (the Draw line in `products/comparison.md`), in shapes and materials of the subject. Test: cover its numbers. The answer can still be seen, roughly? Then it is a signature. It only sets a mood: decoration. So an object of the trade is the signature only when it does the comparing, as a dipstick does in a tank; else it lends words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". It is read without help, or the familiar form wins.
-- **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default or its next default.
+- **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default, or a filler in its place.
 - The full brief may add rejected defaults. It drops one only when the user chooses it: a deliberate exception.
 - **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids.
 - Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or the locked design.
@@ -88,7 +88,7 @@ An explicit choice wins. Regulated: more than Safe is offered with its cost (tru
 
 ## Diverge
 
-At Ground. People made this comparison long before there was a screen for it: a dipstick holds oil against a mark, a seating plan guests against chairs, pencil lines on a door frame this year against last. Find six to ten such things, at least three from a trade that has nothing to do with the subject. Keep the three that show the answer fastest, can be built and are least alike (plus the outlier on Bold); draw them in the subject's materials. No comparison, as on a page: things people in this subject hold in their hands. Record only count and shortlist. No extra question.
+At Ground. People made this comparison long before there was a screen for it: a dipstick holds oil against a mark, a seating plan guests against chairs, pencil lines on a door frame this year against last. Who makes this comparison without reading? Look in three places: in this trade, done by hand; where a mistake costs a life; at home, with children. What do people look at there? Each place gives one reading or more (Bold adds an outlier). Keep a reading that shows its result at a glance and can be built, and draw it in the subject's materials. A page has no comparison: take its readings from things that people in this subject hold in their hands. Record only count and shortlist. No extra question.
 
 ## Place the moves
 

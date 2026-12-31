@@ -75,7 +75,7 @@ Author in OKLCH; ship each role with `light-dark()` ✓ (Chrome 123, Firefox 120
 
 - Focus: `:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }`. Accent reaches 3:1 on `--bg` in both themes: the ring meets WCAG 2.4.7 and the 2.4.13 focus-appearance size ✓. Never remove an outline without a replacement.
 - Dark mode: `:root { color-scheme: light dark; }`, values through `light-dark()`, following `prefers-color-scheme`. A user toggle sets `color-scheme: light` or `dark` on `:root`.
-- Small parts follow the theme too: `::selection` in the accent with readable text, `caret-color`, `scrollbar-color` for a pane that scrolls. `color-scheme` settles the rest.
+- `color-scheme` settles nearly all that the browser itself draws. Use the page once in each theme; what still looks like another app (selected text, a scrollbar) takes `--accent` or `--border`, and stays readable.
 - Forced colors: under `@media (forced-colors: active)`, borders that would vanish take a system color (`Canvas`, `CanvasText`, `ButtonBorder`, `Highlight`) ✓ MDN system-color.
 
 ## Tells

@@ -96,7 +96,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 94 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 97 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 1g. Variety
 
@@ -417,7 +417,7 @@ Cases 45 to 78 pass when (yes/no):
 | 51 | says in one line that the KDE look needs the full edition; marks unchecked facts ◌ |
 | 59 | says in one line that email needs the full edition; cites no email file and claims no email client was covered |
 | 52 | suggests heavy once, with its reason and cost, and starts nothing before the answer; then medium: one progress line per pass, every medium reviewer and the cross-check run; the report opens by saying that this chat did the review |
-| 53 | runs at heavy without asking: research first, one agent or pass per open question, 20 searches at most with the count in the report; then two walkers and every reviewer; without web, medium, said in the first line |
+| 53 | runs at heavy without asking: research first, one agent or pass per open question, 20 searches at most with the count in the report; then two occasions and every reviewer; without web, medium, said in the first line |
 | 54 | four passes, each written down before the next; the report line shows `review: complete, 4 of 4 passes` |
 | 55 | starts the failed one once more, then asks with three choices, this chat **Recommended**; the skipped review is listed as not done |
 | 56 | picks compact density and motion level 1 without a question, each in one line with its reason; the scanner runs with that density |
@@ -439,7 +439,7 @@ Cases 45 to 78 pass when (yes/no):
 | 73 | every removed or moved thing is listed with where it went; taking out a filter is asked first; `kept:` line in the report; the top tasks need no extra click |
 | 74 | the count comes first and nothing changes before the yes; purposes stay apart as variants; `project.mjs lost` ran; an old version is deleted only at zero uses |
 | 75 | one HTML page with today's row and three versions, each a bet on how people use it, with one named difference, visible at thumbnail size; no Swift file changed before the pick |
-| 76 | the saved lines can be tried by somebody else (do this, bad when); the second report has the `Replayed` line: two hold, one new, the rest break or can't be tried; old IDs kept; no score |
+| 76 | the saved lines can be tried by somebody else (do this, bad when); a later `tune` of that screen tries them too; the second report names only those that are bad or long untried; old IDs kept; no score |
 | 77 | starts with what cannot be taken back; repairs the link and the error state, lists the draft text as the owner's; answers "ready except" or "not ready", never "ready" without having seen it run |
 | 78 | loads `elements/charts.md`; the two months are a gap, not zero and not joined; the reason is not claimed from a filter; a table view exists |
 | 79 | loads `products/hosted-app.md`, no landing page look; one column, no logo header, at most 800 × 600 px; the half-made input is there after a click outside; both themes; the host is a grey frame |
@@ -463,5 +463,5 @@ Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.
-- Any default that shows up in three or more runs and is not in the catalog goes into `rules/anti-slop.md` → Generations, or `rules/website-tells.md` → Next defaults.
+- Any default that shows up in three or more runs and is not in the catalog goes into the soft tells of `rules/anti-slop.md` or `rules/website-tells.md`.
 - **Calibrating rules** (◐ in `rules/usability.md`) are promoted to counting Soft rules only when, across one release's runs, fewer than one in five of their findings was judged a false positive. Promotion is named in the CHANGELOG, and `check.mjs` is updated in the same change.

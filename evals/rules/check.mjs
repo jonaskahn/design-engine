@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 94 in all, and runs the
+// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 97 in all, and runs the
 // rule tests and the scanner check on each copy. A breakage that no test notices is printed as missed.
 // Run from anywhere: node evals/rules/check.mjs [--only <n>]   Exit 1 when fewer than FLOOR are caught.
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -79,9 +79,9 @@ const BREAKAGES = [
   ['the plugin runs the heavy gate', 'extras/index.md', swap('`extras/checks/gate-limits.md` with the check', '`extras/checks/gate.md` with the check')],
   ['three re-colored options for a work tool', 'direction/first-view.md', swap('at least two of the three answer a different one', 'all three may answer the same one')],
   ['each option moves the navigation', 'direction/first-view.md', drop('- **Navigation stays:**')],
-  ['the category fills every option', 'direction/plan-check.md', swap('**Of three options, one** may keep', '**Of three options, any** may keep')],
+  ['the category fills every option', 'direction/plan-check.md', swap('One option of three may be it', 'Every option may be it')],
   ['versions are written into the code', 'direction/versions.md', swap('outside the source', 'inside the source')],
-  ['old findings vanish as fixed', 'modes/review.md', swap('only a test that was tried can hold', 'a fault not seen today holds')],
+  ['old findings vanish as fixed', 'modes/review.md', swap('only a test that was tried can turn good', 'a fault not seen today is good')],
   ['the review list is saved unasked', 'modes/review.md', swap('**Save after a yes,**', '**Save it,**')],
   ['bars may start anywhere', 'elements/charts.md', drop('- Bars and areas start at zero.')],
   ['an old component is deleted while in use', 'elements/unify.md', swap('only at zero uses', 'at once')],
@@ -94,7 +94,7 @@ const BREAKAGES = [
   ['a TV loads the phone look', 'platforms/tv/look.md', swap('No phone look file, no web profile.', 'Also the phone look file.')],
   ['an unknown payment is called failed', 'elements/copy.md', drop('2. **Open:**')],
   ['a second try after an unknown payment', 'elements/copy.md', swap('No, or not known: no such button', 'Not known: the same button')],
-  ['a button may promise more than it does', 'elements/copy.md', swap('what this tap does, no more', 'what this tap does, and more')],
+  ['a button may promise more than it does', 'elements/copy.md', swap('A button names its request, never more.', 'A button may promise what comes later.')],
   ['causes may be guessed', 'elements/copy.md', swap('the words name only what the code has checked', 'the words name a likely cause')],
   ['undo may leave a total behind', 'checks/quick-check.md', drop('- after undo:')],
   ['browsing may change what was chosen', 'elements/components.md', swap('browsing never changes the choice', 'browsing changes the choice')],
@@ -120,7 +120,7 @@ const BREAKAGES = [
   ['an option is a style again', 'products/comparison.md', swap('- **First answer:** Does it fit? · What is left after it? · What stands in the way?', '- **First answer:** Calm · Bold · Editorial')],
   ['a word in the request picks the comparison', 'products/index.md', swap('never from a word in the request', 'or from a word in the request')],
   ['the signature is any nice object', 'direction/brief.md', swap("cover its numbers. The answer can still be seen", 'show it to a friend. It is still liked')],
-  ['a mood replaces the category', 'direction/plan-check.md', swap('**The right column is a fact** from the brief', '**The right column is a mood** for the brief')],
+  ['a mood replaces the category', 'direction/plan-check.md', swap('**Only a fact fills the gap,** from the brief', '**A mood fills the gap,** for the brief')],
   ['a shared button changes everywhere unasked', 'modes/part.md', swap('| other screens too, and nobody asked for that | here, at this part alone;', '| other screens too, and nobody asked for that | here, everywhere;')],
   ['an ask stands above its gift', 'products/flows.md', drop('- **No ask stands above its gift.**')],
   ['the first gift needs an account', 'products/flows.md', swap('**The first gift asks nothing.**', '**The first gift asks for an account.**')],
@@ -128,6 +128,9 @@ const BREAKAGES = [
   ['pay again while the first payment is open', 'elements/components.md', swap('no second try, unless it does no harm', 'a second try')],
   ['a small change that cannot be taken back waits', 'checks/finish.md', swapLines('1. **It is gone.**', '4. **We can change it tomorrow.**')],
   ['decoration counts as an answer to boring', 'direction/order.md', swap('Same order as before: the change was decoration. Undo it', 'Same order as before: fine. Keep it')],
+  ['an empty place gets something new', 'rules/anti-slop.md', swap('A new thing only when nothing there can.', 'A new thing goes in.')],
+  ['a cliche is swapped, not taken out', 'rules/anti-slop.md', swap('1. **Take it out** and close the gap.', '1. **Swap it** for two others.')],
+  ['a page fills its empty places again', 'rules/website-tells.md', swap('what goes is not replaced, unless people miss something', 'what goes is replaced')],
   // numbers
   ['every macOS tracking value wrong', 'extras/platforms/macos/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],

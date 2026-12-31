@@ -12,5 +12,5 @@ Motion: none; output is static
 Signature: parchment page; one ink-blue accent; serif hierarchy by size and space alone; per-language typefaces
 Do: one typeface per language per page · fix line breaks by layout, never by rewording · check every page for orphans
 Don't: synthetic bold · a second accent · alpha tag fills
-Slop overlap: parchment plus serif is wave 2 (`rules/anti-slop.md` → Generations) on screen UI; it fits printed documents only
+Slop overlap: parchment plus serif is wave 2 (`rules/anti-slop.md` → Empty places) on screen UI; it fits printed documents only
 Licensing: kami is MIT; TsangerJinKai02 is free for personal use only.

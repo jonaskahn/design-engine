@@ -2905,10 +2905,10 @@ function voted(strays) {
 }
 const DRIFT_HINT = {
   'design-behind': 'The code uses this value again and again, and DESIGN.md does not list it: the file looks behind the code, not the other way round. Ask the user once: add it to DESIGN.md, or replace it everywhere. Reported, never counted.',
-  'off-token-color': 'A color in the code that DESIGN.md does not list. Use the token it means, or add the color to DESIGN.md with the user\'s yes. Reported, never counted.',
-  'off-token-radius': 'A corner in the code that DESIGN.md does not list. Use a listed one. An inner corner is the outer one minus the padding between them. Reported, never counted.',
-  'off-token-size': 'A text size in the code that is not a step of DESIGN.md. Use the nearest step. Reported, never counted.',
-  'off-token-font': 'A font in the code that DESIGN.md does not name. Use a listed one, or add this one to DESIGN.md with the user\'s yes. Reported, never counted.',
+  'off-token-color': 'The line names the nearest listed color. Same job: use that one. Another job: ask the user to name it in DESIGN.md. Reported, never counted.',
+  'off-token-radius': 'The line names the nearest listed corner. An inner corner is the outer one minus the padding between them; any other uses the listed one. Reported, never counted.',
+  'off-token-size': 'The line names the nearest step. Text beside it with the same job shows which step is right. Reported, never counted.',
+  'off-token-font': 'This font has no job in DESIGN.md. Which listed one does this text\'s job? Use that one. None: ask the user. Reported, never counted.',
 };
 
 // ---------- DESIGN.md waivers ----------

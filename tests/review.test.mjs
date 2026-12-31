@@ -68,7 +68,7 @@ test('every page brief takes the level, and each level has its row in both table
   }
   // who runs has one home, page.md
   const levels = readFileSync(join(prompts, '../context.md'), 'utf8').split('\n').filter((l) => /^\| (light|medium|heavy) \| /.test(l));
-  for (const row of levels) assert.doesNotMatch(row, /UX lens|companions|cross-check|walker/, `context.md repeats who runs: ${row}`);
+  for (const row of levels) assert.doesNotMatch(row, /UX lens|companions|cross-check|occasion/, `context.md repeats who runs: ${row}`);
 });
 
 test('P0 to P3 mean a severity only, so a rubric never maps a law to a principle number', () => {
@@ -84,12 +84,20 @@ test('no DESIGN.md stores a review level', () => {
   }
 });
 
-test('the usability test walks as a picked walker, not always a newcomer', () => {
+test('the usability test plays an occasion from the packet, never a kind of person, and ends with telling it back', () => {
   const context = readFileSync(join(prompts, '../context.md'), 'utf8');
-  for (const w of ['new', 'daily', 'returning', 'unsure', 'stress']) assert.ok(context.includes(`\n| ${w} | `), `no walker ${w}`);
+  const occasions = context.slice(context.indexOf('\n## Occasions'), context.indexOf('\n## Level'));
+  for (const step of ['**Easy visit.**', '**Facts to steps.**', '**Pick**']) assert.ok(occasions.includes(step), step);
+  // every example stands on a line that the packet really has
+  const packet = context.slice(context.indexOf('```text'), context.indexOf('\n## Sources'));
+  const rows = occasions.split('\n').filter((l) => /^\| (?!line|-)/.test(l) && !l.startsWith('|---'));
+  assert.ok(rows.length >= 4);
+  for (const row of rows) assert.match(packet, new RegExp(`^${/^\| (\w+),/.exec(row)[1]} `, 'm'), row);
   const brief = readFileSync(join(prompts, 'page-usability.md'), 'utf8');
-  assert.match(brief, /- Walker: \{walker\}/);
-  assert.doesNotMatch(brief, /for the first time/);
+  assert.match(brief, /\{occasion\}$/m);
+  assert.doesNotMatch(brief + context, /for the first time|walker|personas?\b/i);
+  assert.match(brief, /what did I just do, what is true now, what comes next, who else knows\?/);
+  assert.match(brief, /believes wrong: .*P1 when it is about money/);
 });
 
 test('shops, work apps and AI chats carry a Watch for list, and a review loads it', () => {
@@ -168,16 +176,13 @@ test('heavy stays heavy without subagents; only a missing web lowers it', () => 
   assert.doesNotMatch(research, /no agents/i);
 });
 
-test('a failed subagent is retried once, and is not the same as having none', () => {
+test('a failed subagent keeps its proven findings, only its open steps move to the chat, and it is not the same as having none', () => {
   const page = readFileSync(join(prompts, '../page.md'), 'utf8');
   const failed = page.slice(page.indexOf('### Failed subagent'), page.indexOf('## Cross-check'));
   assert.match(failed, /not "no subagents"/);
-  assert.match(failed, /Start it once more/);
-  assert.match(failed, /ask what to do next/);
-  for (const choice of ['Review it in this chat', 'Try again', 'Skip it']) assert.ok(failed.includes(`**${choice}`), choice);
-  assert.match(failed, /\*\*Recommended\*\*/);
-  assert.match(failed, /Unattended, or no answer: 1/);
-  assert.match(failed, /\*\*not done\*\*/);
+  assert.match(failed, /\*\*Findings with evidence\*\* count/);
+  assert.match(failed, /are done in this chat .*no others and without a question/);
+  assert.match(failed, /\*\*not done\*\*, never a pass/);
 });
 
 test('core reviews in four passes from files core has', () => {

@@ -11,7 +11,7 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 ## Voice
 
 - Say what it does, for whom, with nouns from the subject's world: "Plan tomorrow's crossing around the tide", not "Elevate your sailing experience".
-- **Swap test:** a competitor's name fits the sentence? Rewrite it.
+- **Own word:** in a headline or a claim, underline the word that only this product can say. None: rewrite it.
 - One claim per sentence. Concrete before abstract. A number only when real.
 - Match the audience's register and the user's language. Reuse the product's own terms.
 - Capitalization follows the profile (GNOME: header capitalization for titles and header buttons). Web: sentence case. Title case on every heading is a tell.
@@ -24,7 +24,7 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 
 ## Actions
 
-- Verb + object, naming the outcome: "Create invoice", "Export CSV". Not "Submit", not "OK" where a verb fits.
+- Verb + object, naming the outcome: "Create invoice", "Export CSV". Not "Submit", not "OK" where a verb fits. Another language: the form its buttons have, "Enregistrer" in French.
 - Links make sense out of context: "Read the refund policy", not "Click here". Same text, same destination.
 - One name through the whole flow: "Publish" → toast "Published" → menu "Unpublish".
 - Destructive confirmations name the object, count and consequence: "Delete 3 invoices? This can't be undone." Buttons "Delete invoices" and "Cancel".
@@ -34,21 +34,20 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 ## States
 
 - **Errors:** what happened, why when known, how to fix, in the field's terms ("Enter a date after today"), next to the cause. Input kept. No apology, blame, "Oops" or bare codes (`UX-H5`).
-- **Empty:** why it's empty, plus first action. First run, no results and cleared list each get their own copy.
+- **Empty:** who can fill it, and their next step (`products/flows.md` → Empty states).
 - **Loading:** once a pending state shows (`UX-H6`), name what is loading.
 - **Success:** name the object and what changed. No celebration for routine actions. A flow's end says what happens next.
 
 ## Hard moments
 
-Something went wrong, or nobody knows. Three short sentences at most, in this order; an empty one is left out.
+Something went wrong, or nobody knows. Three short parts, in this order; an empty one is left out.
 
 1. **Certain:** what surely happened. "5 of 7 files are uploaded."
 2. **Open:** what nobody can know yet. "We can't tell yet if the payment arrived." Never "failed" for it: the words name only what the code has checked, so "Check your connection" needs a device that is offline.
-3. **Safe:** what they can do now without harm. May this request run twice and count once? The code says. Yes: offer it, for the open part only: "Upload the last 2 files". No, or not known: no such button, but what not to do and where to look. "Don't pay again. Your bank shows it in about 5 minutes."
+3. **Safe:** what they can do now without harm. May this request run twice and count once? The code says. Yes: offer it. No, or not known: no such button, but what not to do and where to look. "Don't pay again. Your bank shows it in about 5 minutes."
 
-- **Button promise:** what this tap does, no more. Somebody else decides afterwards: "Request refund", not "Refund".
-- **Read later:** an export, a mail or a receipt is opened weeks after, without the screen: full date, the thing's name, where it came from.
-- **Translation:** one whole sentence with a gap for the value, never parts joined in code; plural forms handled. A button takes the form that buttons have in its language, as "Enregistrer" in French.
+- **A button names its request, never more.** The outcome is only a wish while somebody else decides: "Request refund", not "Refund".
+- **Translation:** one whole sentence with a gap for the value, never parts joined in code; plural forms handled.
 - **Word list:** the product's terms stand in DESIGN.md → Conventions, one word per thing.
 
 ## Tells
@@ -56,7 +55,7 @@ Something went wrong, or nobody knows. Three short sentences at most, in this or
 Soft unless marked. Scanner ids in brackets.
 
 - Buzzwords [`buzzword`]: supercharge, unlock (the power / your), seamless, effortless, empower, elevate, streamline, revolutionize, next-level, game-changer, cutting-edge, all-in-one, unleash, harness power, world-class, best-in-class, "for modern teams", "in today's fast-paced world", "build the future".
-- Cadence [`copy-cadence`]: forced contrast ("Not a calendar. A rhythm."), "No forms, no calls, only bread", "It's not just…", em-dash in every sentence, rhetorical openers ("Tired of…?"), "Whether you're X or Y…", "Say goodbye to…", adjective triplets, one claim repeated in a section.
+- Cadence [`copy-cadence`]: forced contrast ("Less app. More evening."), "It's not just…", em-dash in every sentence, rhetorical openers ("Tired of…?"), "Whether you're X or Y…", "Say goodbye to…", adjective triplets, one claim repeated in a section.
 - Generic CTAs [`generic-cta`]: "Get started", "Learn more", "Start now".
 - Vague links [`vague-link`]: "Click here", "here", "Read more".
 - Generic errors (Hard, `UX-H5`) [`generic-error`]: "Invalid input", "Something went wrong", "An error occurred", "Error".
@@ -66,4 +65,4 @@ Soft unless marked. Scanner ids in brackets.
 
 ## Check
 
-Before a pilot or handoff, read every visible string once against this file: swap test, tells, headings and labels, actions, links, errors, states, every fact real or labeled.
+Before a pilot or handoff, read every visible string once against this file: own word (headlines and claims), tells, headings and labels, actions, links, errors, states, hard moments, every fact real or labeled. Does the product send or export? Lay two mails, exports or receipts from different weeks side by side, without the app: which is which, and whose? Not clear: add what is missing.

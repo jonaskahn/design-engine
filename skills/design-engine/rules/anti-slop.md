@@ -1,8 +1,8 @@
 # Anti-slop
 
-Contents: Hard tells · Generations · Soft tells · Convention or cliché · Where the result goes. Web pages that are read or sell: `rules/website-tells.md` too. Plan check: `direction/plan-check.md`
+Contents: Hard tells · Empty places · Soft tells · Convention or cliché · Where the result goes. Web pages that are read or sell: `rules/website-tells.md` too. Plan check: `direction/plan-check.md`
 
-A tell is a default nobody chose. Take it out, and another default stands there, unless the brief gives a reason for what comes instead. So the brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
+A tell is a default nobody chose. The brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
 
 Usability: `rules/usability.md`, same tiers (`rules/base.md` → Tiers) and gate. Each owns its layer: the skeleton follows convention; composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
 
@@ -30,21 +30,28 @@ Instead: spacing and grouping; tonal surface step; full 1px border around contai
 
 **8. Mixed icon sets** (`mixed-icon-sets`): `elements/icons.md` → Set.
 
-## Generations
+## Empty places
 
-Once a look is mocked, its escape becomes the next tell, and a rejected default sends a model to the next most likely one. Name both in the brief stub and skip both, unless the subject asks. Jumping waves is not a fix; ground the direction in the subject.
+Most defaults hold a place and say nothing. Take one away and see who misses it.
 
-| default | slides to | instead |
+1. **Take it out** and close the gap.
+2. **What can people not tell or do now?** Nothing: done. Most places end here.
+3. **Something is missing:** say it in one sentence. What is already on the screen says it now: content, order, size, a color with a job. A new thing only when nothing there can.
+
+| taken out | people may miss | what says it now |
 |---|---|---|
-| **Wave 1 · "2022 look"** (all models): purple-to-blue gradients, glass panels, neon glow, sparkle icons | near-black with one loud accent; another hue nobody gave a job | color jobs first (`direction/palette.md` → Color jobs); theme chosen for the audience |
-| **Wave 2 · "paper editorial"** (Claude family, mirrors Anthropic's brand): cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | neo-brutalism; grain overlays as "human touch" | neutrals and type from the subject |
-| **Wave 3 · "neo-brutal"** (GPT/Codex family): thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | plain gray and hairlines everywhere | strength in the lead and the data, not in the frame |
-| Inter everywhere | Space Grotesk, Geist, Instrument Serif, Fraunces, Google Sans Flex | faces picked by role for this brief, or the system face |
-| three icon cards | bento grid; numbered 01/02/03 rows | let content length set the structure: often prose or a real list |
-| left-stripe callout | top stripe; thick underline under title | tint, full border or leading status icon |
-| rounded-2xl + shadow-lg | zero radius, hard offset shadows | the platform's or brand's shape scale |
+| gradient, glass, glow | where to look first | size and place of what leads |
+| cream page, clay accent, big italic serif | that somebody took care | the words and the pictures themselves |
+| thick frames, hard shadows, stickers | what belongs together | space; the signature carries the character |
+| Inter everywhere | in a tool nothing; on a site, whose page it is | the system face; a face picked by role |
+| three icon cards | what the product does | a sentence each |
+| stripe on a callout | what kind of message it is | its icon and its first word |
 
-The family names help you check your own output harder, never excuse others. A new wave enters this table by a release decision.
+**Waves** are defaults that come as a set; two traits of one set make the screen look like the set.
+
+- **Wave 1, "2022 look"** (all models): purple-to-blue gradients, glass panels, neon glow, sparkle icons.
+- **Wave 2, "paper editorial"** (Claude family, mirrors Anthropic's brand): cream paper, terracotta or clay, oversized italic serif, tiny `01` labels, kickers, broadsheet hairlines.
+- **Wave 3, "neo-brutal"** (GPT and Codex family): thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes.
 
 ## Soft tells
 
@@ -79,12 +86,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 ### Components
 
-Ask of each part that is not content: what does it say? Nothing: out.
+Point at each part that is no content and no control, and that separates nothing. Finish the sentence "this is here because …" with something true about the product. You can't: out.
 
-- a status light with no status behind it; a cursor where nobody types
-- ruled paper, dots or grain under a page that measures nothing
-- a tile around an icon; a line around a box that its shadow already lifts
-- a figure built from circles and boxes where a picture belongs
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
 - thick black frames, hard shadows, stickers, tilted stamps (wave 3)
 
@@ -128,7 +131,7 @@ A convention is something users rely on to operate the interface: back button, t
 ## Where the result goes
 
 - **DESIGN.md `## Anti-slop ledger`**: lists and exception line format in `delivery/design-md.md` (`scripts/slop-scan.mjs` reads it). `: <value>` is optional and narrows it: `` `font-reflex`: Inter ``. Every later session, component and subagent reads the ledger before building.
-- **Final Prompt Avoid list**: Hard tells relevant to this surface, UX Hard rules most at risk on it (form: `UX-H4`, `UX-H5`; delete flow: `UX-H7`), brief's rejected defaults with their next defaults, profile's tells. 12 items at most. "Avoid a generic AI look" doesn't count: name patterns.
+- **Final Prompt Avoid list**: Hard tells relevant to this surface, UX Hard rules most at risk on it (form: `UX-H4`, `UX-H5`; delete flow: `UX-H7`), brief's rejected defaults, profile's tells. 12 items at most. "Avoid a generic AI look" doesn't count: name patterns.
 - **DESIGN.md Do's and Don'ts**: the same list as Avoid, not a second one.
 - **Build Notes**: exceptions added this run; Hard tells found in locked design.
 

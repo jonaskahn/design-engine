@@ -54,18 +54,18 @@ Capture. Web: first viewport at every device-set width (`platforms/web/responsiv
 
 ### Look check
 
-For the first view of every new screen or changed look, laptop and phone, a line for each (laptop: 1280 × 720). Answer from the picture alone, the blurred copy at the size of a stamp first, the brief still closed. Five short answers, written down:
+For the first view of every new screen or changed look, laptop and phone, a line for each (laptop: 1280 × 720); an app for one device: its sizes. Answer from the picture alone, the blurred copy at the size of a stamp first, before you read the brief again. Five short answers, written down:
 
 1. **Leads:** what is seen first, second, third? How many filled buttons? One action dominates (`UX-S1`, `UX-S2`).
 2. **A yes changes:** which value, from what to what? Nothing to decide: what the person does next.
 3. **Colors:** each strong color, and what it means.
 4. **Empty:** the biggest empty piece; inside a panel, how much of it.
-5. **Only here:** which drawn thing tells this screen from four others for the same work? Name it so that somebody could sketch it. A mood, "a gradient" or "cards" is no answer.
+5. **Without words:** all text and numbers covered, what do the shapes and pictures still tell about this work, or this place? "One bar is much shorter than the rest" is an answer. Nothing left: write "nothing".
 
-Then open the brief and compare: 1 and 2 with First answer (a page: `rules/website-tells.md` → First view of a page), 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature, whole in the first view at both sizes, and with the category's own picture: a familiar one is named so in the reply. The full page matches the brief's silhouette, not the stock sequence; the skeleton may be conventional. No brief: compare with what the screen is for.
+Then open the brief and compare: 1 and 2 with First answer (a page: `rules/website-tells.md` → First view of a page), 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature: the shapes tell the deciding value or the subject, whole in the first view at both sizes. They tell only the category: a familiar one is named so in the reply. The full page matches the brief's silhouette, not the stock sequence; the skeleton may be conventional. No brief: compare with what the screen is for.
 
 - **An answer that doesn't match** is P1 at the pilot, so it is repaired inside the two loops, and shown as open after them. On later screens, and in `tune` and `review`, P2; a locked look is never a finding.
-- Nothing named and no tell found: the brief failed, not the build. Revisit its Compared line and signature.
+- Answer 5 is "nothing" and no tell was found: the brief failed, not the build. Revisit its Compared line and signature.
 - **Not answered** for one of the two sizes: the report says "look check not run", never "visible" or a check mark.
 
 ### Tests
@@ -74,9 +74,9 @@ On images; findings cite them by number.
 
 1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass, unless the look is the app's own (Own look, below).
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
-3. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
+3. **Own words:** point at the word in the headline, and the shape in the signature, that only this product could show. None: not specific yet (P2). The plain name of an app screen passes.
 4. **Wave:** two or more traits from one wave.
-5. **Over-correction:** a cliché from de-slopping (hairlines everywhere, hard borders, all gray)? A broken convention (control no longer looks clickable, navigation moved)?
+5. **Empty places:** take away each line, frame and tint in thought: who misses it? Nobody: out. Did a convention go missing (a control that no longer looks clickable, navigation moved)?
 6. **Trunk test** (`UX-H1`) on a non-home screen.
 7. **Clickability map** (`UX-H3`): what looks tappable against real handlers.
 8. **Color independence** (`UX-F2`): every state distinguishable in grayscale.
@@ -116,7 +116,8 @@ In the running build, against `UX-H5`, `UX-H7`, `UX-H8`. Once:
 - submit each form empty, with one invalid field, valid: focus on the first error;
 - one destructive action: undo, or a confirmation as `UX-H7` asks;
 - go back or away mid-task, then return (`platforms/duties/all.md` → Between screens);
-- one action offline or with the server failing: the failure state says what happened, offers a retry.
+- one action offline or with the server failing: the failure state says what happened, offers a retry;
+- each kept test of this screen (`modes/review.md` → Kept tests).
 
 Then walk one top task to its end, not only to "saved":
 - after success: the next useful action is there and can be reached;
@@ -184,8 +185,8 @@ Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · looked at: 1280
 ```
 
 ```text
-Look check, laptop: leads "2 of 5 left on site" · filled buttons 1 · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · only here "the person taken out of the row"
-Look check, phone: leads "2 of 5 left" · filled buttons 1 · a yes changes "5 → 4" · colors the same · empty nothing · only here "the short row"
+Look check, laptop: leads "2 of 5 left on site" · filled buttons 1 · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · without words "one person taken out of a row of five"
+Look check, phone: leads "2 of 5 left" · filled buttons 1 · a yes changes "5 → 4" · colors the same · empty nothing · without words "the short row"
 ```
 
 **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.

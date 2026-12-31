@@ -125,7 +125,7 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 **Signature:** <subject-specific visual move; motion counterpart on Bold>
 
 **Rejected defaults:**
-- <default> (and its next default: <next>) → <what replaced it>
+- <default>: <what people would miss, or "nothing"> → <what says it now>
 
 **Conventions:**
 - Job: <the one thing the primary screen must get done, for whom> · compared: <what against what> · answers first: <question> · world: <the subject's materials and artifacts>

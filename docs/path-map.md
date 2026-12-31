@@ -16,10 +16,13 @@ Contents: 5.4.4 to 5.4.5 · 5.4.2 to 5.4.3 · 5.0.x to 5.1.0 · 4.3.x to 4.4.0 �
 | `modes/part.md` → Is it small | `modes/part.md` → Where it ends |
 | `elements/components.md` → Amounts in a decision | `elements/components.md` → After the tap |
 | `elements/charts.md` → Rates and comparisons | `elements/charts.md` → Counts before rates |
+| `rules/anti-slop.md` → Generations | `rules/anti-slop.md` → Empty places |
+| `rules/website-tells.md` → Next defaults | `rules/website-tells.md` → Empty places on a page |
+| `extras/checks/review/context.md` → Walkers | `extras/checks/review/context.md` → Occasions |
 | `scripts/hook.mjs` | gone; `scripts/slop-scan.mjs --changed` after a round of edits |
 | `scripts/project.mjs stale` | `scripts/project.mjs agree` |
 
-In the brief: Hard part is Compared, First ideas is From the category, Lead is First answer. A saved `review.md` with a status column still reads; the next yes writes it anew.
+In the brief: Hard part is Compared, First ideas is Struck out, Lead is First answer. A saved `review.md` with a status column still reads; the next yes writes it anew.
 
 ## 5.4.2 to 5.4.3
 
@@ -27,7 +30,7 @@ In the brief: Hard part is Compared, First ideas is From the category, Lead is F
 | --- | --- |
 | `direction/range.md` | `direction/brief.md`, same headings |
 | `direction/pick.md` → Lead | `direction/first-view.md` → First answer |
-| `direction/plan-check.md` → Next defaults, Watch list | `rules/anti-slop.md` → Generations; for websites `rules/website-tells.md` → Next defaults |
+| `direction/plan-check.md` → Next defaults, Watch list | `rules/anti-slop.md` → Empty places; for websites `rules/website-tells.md` → Empty places on a page |
 | `rules/anti-slop.md` → Soft tells, the lines about landing pages | `rules/website-tells.md` |
 
 New: `direction/first-view.md` · `rules/website-tells.md`

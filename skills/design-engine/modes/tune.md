@@ -18,7 +18,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 - Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
 - A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
 - The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/questions.md` → Options).
-- **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence, by its ID (`modes/review.md` → 6. Next round).
+- **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence, by its ID (`modes/review.md` → 6. Kept tests).
 - Inherit the icon level and component slots. Only placements outside the level go into the scope question. Other levels a part sets: `intake/questions.md` → Levels.
 
 Scoped tunes:

@@ -115,13 +115,39 @@
   "7 ux-h9 floor ux-f3 not",
   "8"
  ],
+ "rules/anti-slop.md → Empty places": [
+  "nothing one",
+  "",
+  "not nothing",
+  "one only nothing",
+  "",
+  "",
+  "",
+  "hard",
+  "nothing",
+  "three",
+  "",
+  "two one",
+  "1 2022 all",
+  "2 01",
+  "3 hard"
+ ],
  "rules/website-tells.md → First view of a page": [
   "every",
-  "not only",
+  "not only no one",
   "",
-  "one every nothing",
+  "one every",
   "one ux-s1",
   "both"
+ ],
+ "rules/website-tells.md → Empty places on a page": [
+  "not unless",
+  "",
+  "two one",
+  "one no",
+  "every nothing nothing one",
+  "",
+  "only"
  ],
  "rules/build.md → Screen is the truth": [
   "not",
@@ -236,26 +262,23 @@
   "one only no not no never floor never",
   "no"
  ],
- "modes/review.md → 6. Next round": [
+ "modes/review.md → 6. Kept tests": [
   "yes no",
   "must not",
   "",
   "",
   "3 ux-h5 p1 2026 12 31",
-  "can't don't never no",
+  "can't don't one no",
   "yes nothing",
-  "not every",
+  "not",
   "",
   "",
   "not",
+  "one",
+  "no without only nobody",
   "not",
+  "only not never 3 2026 12 31 6 2026 11 02",
   "",
-  "can't not not",
-  "not no only no one",
-  "not",
-  "one every p0 p1 never",
-  "8 2026 12 31 4 1 2 1 1 can't 1",
-  "yes",
   "no one nothing"
  ],
  "direction/palette.md → Color jobs": [
@@ -284,13 +307,13 @@
   "always not 2 3",
   "never two one",
   "every",
-  "never",
-  "not 1 6 only",
-  "one one every never all",
+  "",
+  "every 1 6 only",
+  "all one only not only",
   "not",
   "4.5:1 3:1",
-  "never",
-  "never"
+  "",
+  "never without"
  ],
  "direction/first-view.md → Deciding value": [
   "two yes no",
@@ -326,15 +349,15 @@
  ],
  "direction/plan-check.md → Category test": [
   "one",
-  "two",
+  "",
   "",
   "",
   "nobody not",
   "",
   "",
-  "no no one never never",
-  "three one one",
-  "five",
+  "only no no",
+  "no one one three",
+  "one",
   "only",
   "one no only",
   "not"
@@ -385,19 +408,17 @@
  ],
  "elements/charts.md → Honest axes": [
   "",
-  "never never not one",
+  "never never not one five one four",
   "one",
   "one two two one",
   "no",
   "3 900 not"
  ],
  "elements/charts.md → Counts before rates": [
-  "can't 3 40 7.5% 2000",
+  "can't 30 400 7.5% 2000",
   "100 one nothing no",
   "",
   "both 10% 12% 20% 2 can't",
-  "both",
-  "",
   "not always only"
  ],
  "elements/unify.md → Steps": [
@@ -415,9 +436,8 @@
   "nobody three one",
   "5 7",
   "nobody can't never only",
-  "without yes only 2 no not no not don't 5",
-  "no not",
-  "without",
+  "without yes no not no not don't 5",
+  "never only not",
   "one never",
   "one"
  ],
@@ -507,7 +527,7 @@
  ],
  "elements/components.md → After the tap": [
   "",
-  "one three no 1 none no",
+  "one three 1 none no",
   "28 26",
   "one not",
   "only 20 not 18 always never",
@@ -549,15 +569,15 @@
   "never only"
  ],
  "checks/quick-check.md → Look check": [
-  "every 1280 720 five",
+  "every 1280 720 one five",
   "one ux-s1 ux-s2",
   "yes nothing",
   "",
   "",
-  "only four no",
-  "1 2 3 4 5 both one not no",
+  "without all one nothing nothing",
+  "1 2 3 4 5 both only one not no",
   "p1 two p2 never",
-  "nothing no not",
+  "5 nothing no not",
   "not one two not never"
  ],
  "checks/quick-check.md → Failure walk": [
@@ -566,6 +586,7 @@
   "one ux-h7",
   "all",
   "one",
+  "",
   "one not only",
   "",
   "",
@@ -597,8 +618,8 @@
  "checks/quick-check.md → Report": [
   "nobody one",
   "floor 0 hard 0 soft 1 0 1280 360 4 4 passes 2 2 p0 0 p1 0",
-  "2 5 1 yes 5 4 only",
-  "2 5 1 yes 5 4 nothing only",
+  "2 5 1 yes 5 4 without one five",
+  "2 5 1 yes 5 4 nothing without",
   "not one nobody no not never passes not pass"
  ],
  "platforms/duties/all.md → Rule": [

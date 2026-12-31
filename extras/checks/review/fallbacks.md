@@ -1,6 +1,6 @@
 # Review fallbacks
 
-Loaded with `extras/checks/review/page.md` and `extras/checks/review/component.md` when the host cannot create subagents or does not permit them, or when nothing rendered. One case more: a subagent failed twice and the user chose this chat (`extras/checks/review/page.md` → Failed subagent); then only that reviewer's pass runs here.
+Loaded with `extras/checks/review/page.md` and `extras/checks/review/component.md` when the host cannot create subagents or does not permit them, or when nothing rendered. One case more: a subagent failed (`extras/checks/review/page.md` → Failed subagent); then only the steps it left open run here.
 
 Contents: When the main chat reviews · Passes · Rules for each pass · Research, cross-check, components · Report · Nothing rendered
 
@@ -18,7 +18,7 @@ In this order, only those the level calls for. The least informed eye goes first
 
 | pass | starts from |
 |---|---|
-| Usability test | the packet and the captures alone; no code and no rubric before its log is written. Heavy: one pass per walker |
+| Usability test | the packet and the captures alone; no rubric before its log is written, and code only to check a step after you wrote what you expect. Heavy: one pass per occasion |
 | Perception | the captures, then its rubric |
 | UX lens | the captures, then its rubric; the walk results |
 | Laws of UX | the captures, then its rubric |
@@ -45,7 +45,7 @@ In this order, only those the level calls for. The least informed eye goes first
 
 ## Report
 
-- First line: "Reviewed in this chat, in separate passes, without separate reviewers."
+- The verdict says who judged: "No open P0 or P1, judged in this chat." Some passes by agents: name the ones that were not.
 - Score fields carry `inline` beside their mark (`extras/checks/gate.md` → 5. Score and loop).
 - A pass by the builder is weaker than a fresh reviewer: Build Notes say so once, and never call it independent.
 

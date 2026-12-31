@@ -43,15 +43,15 @@ Read in both repositories on 2027-01-01 (Impeccable `98b3a9d`, Taste Skill `033b
 | Impeccable | hardening with difficult input | promises made untrue; edges read from the project's own data (`project.mjs edges`) | none, our own | related |
 | Impeccable | variants of a part | bets on how people use it; the kind of bet says what may change | none, our own | related |
 | Impeccable | extract and unify | a difference stays only as a true sentence | [interface inventory](https://bradfrost.com/blog/post/interface-inventory/) | related |
-| Impeccable | a review that knows the last one | findings kept as tests that somebody else can try again | [NN/g, independent evaluators](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/) | related |
-| Impeccable | a design file that drifts from the code; the scanner's off-token findings | both ways, and the count decides which side looks behind (`agree`, `design-behind`) | none, our own | related |
+| Impeccable | a review that knows the last one | no second review at all: a finding becomes a test that belongs to the screen, and whoever works there later tries it (`modes/review.md` → Kept tests) | [NN/g, independent evaluators](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/) | related |
+| Impeccable | a design file that drifts from the code; the scanner's off-token findings | both ways; the count decides which side looks behind, and an old name with one likely new one is told as moved (`agree`, `design-behind`). The nearest relation left: both look for names in the file that the code no longer has | none, our own | related |
 | Impeccable | a broken screenshot stops the review | a proof named before: one thing only this screen shows | none, our own | related |
 | Impeccable | first minutes of an app | a ledger: no ask above its gift | [Apple, Onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding) | related |
 | Impeccable | light or dark from the scene | the person's own setting; fixed only where nobody can choose | [NN/g, dark mode](https://www.nngroup.com/articles/dark-mode/) | ours |
 | Impeccable | a check after each edit | gone; `--changed` once after a round of edits | none, our own | gone |
 | Impeccable | style rules of its detector: nested cards, grid ground, hairline with shadow, cream page and others | eleven notes left the scanner; the one-sided stripe, off-token values and general tells stay | our accuracy readings | related |
-| Impeccable | readings of the subject's world; the obvious one refused | things that make the same comparison, also in other trades; the category word against facts of the brief | none, our own | related |
-| Impeccable | the walkers of the heavy review resemble its personas | not changed in 5.4.5 | NN/g pages below | related |
+| Impeccable | readings of the subject's world; the obvious one refused | people who make the same comparison without reading; what the category word gave is struck out of each reading, and only a fact fills the gap. Both allow one familiar option | none, our own | related |
+| Impeccable | users of a fixed kind walk through a screen | no kinds: one fact of the project, set at the step it changes; at the end the task is told back and compared with what is true (`extras/checks/review/context.md` → Occasions) | [AHRQ, teach-back](https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html), [NN/g, two gulfs](https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/) | related |
 | Taste Skill | tasks of a dashboard with a hard case for each | seven comparisons, found by finishing one sentence | our twelve example apps: nearly every signature drew one | related |
 | Taste Skill | one thing leads the first screen; options differ in it | an option answers another question first, tried by covering the rest | none, our own | related |
 | Taste Skill | note the first ideas, refuse sameness | the category test, and our own habits counted (`evals/variety/habits.mjs`) | our twelve example apps | related |
@@ -61,7 +61,7 @@ Read in both repositories on 2027-01-01 (Impeccable `98b3a9d`, Taste Skill `033b
 | Taste Skill | words for unknown and partly failed | certain, open, safe; the code says if a second try does harm | [idempotency key, IETF draft](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-05) | related |
 | Taste Skill | text on a picture at its worst place | word by word, from the pixels next to the letters (`extras/scripts/probe/words.mjs`) | [WCAG technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18.html) | ours |
 | Taste Skill | covered controls, script errors, large text on a small screen | the checks stay as they were | [Playwright, receives events](https://playwright.dev/docs/actionability), WCAG 1.4.4, 1.4.10, [F110](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110) | related |
-| Taste Skill | a rejected default moves to the next one | not changed in 5.4.5 (`rules/anti-slop.md` → Generations) | | related |
+| Taste Skill | a rule against one habit breeds the next | the place stays empty until somebody needs it, and then what is already there takes over (`rules/anti-slop.md` → Empty places) | none, our own | related |
 
 ## Review sources
 
@@ -90,7 +90,7 @@ Official guides behind the native review (3.3.0), read on 2026-12-18. Rules are 
 
 ## Review levels, use and duties
 
-Read on 2026-12-22 for the review levels, the Use line and walkers, the contract files, the look questions and the research rules. The walkers, the four look questions and the level table are this skill's own grouping of these sources; none of them tests it as a set.
+Read on 2026-12-22 for the review levels, the Use line and the occasions of the task walk (walkers until 5.4.4), the contract files, the look questions and the research rules. The occasions, the four look questions and the level table are this skill's own grouping of these sources; none of them tests it as a set.
 
 | source | what we took | used in |
 |---|---|---|

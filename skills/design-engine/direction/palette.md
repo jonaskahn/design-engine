@@ -48,13 +48,13 @@ New design: each bundle carries one palette built here. First read the context: 
 Options differ visibly in hue family, neutral temperature or contrast character; never two shades of one idea.
 
 **Derivation** (every option):
-- Hue from the subject's world or the source product's logic (materials, artifacts, signage, existing marks), never from habit.
-- Roles, not swatches: `surface`, `surface-raised`, `on-surface`, `muted`, `border`, `primary` (action), `on-primary` (its label), `accent` (if different), `success`, `warning`, `error`, `info`, `focus`; `kind-1` to `kind-6`, only for kinds the brief names, each with a pale step when it fills a row or a bar.
-- Say how much of the screen the color covers: a touch (buttons, selection), a part (one band or panel), or most of it. One amount for every screen, and never the same amount in all bundles.
+- The hue has an address: a material, a sign, a mark, or a product you name as its source.
+- Every color gets its role's name: `surface`, `surface-raised`, `on-surface`, `muted`, `border`, `primary` (action), `on-primary` (its label), `accent` (if different), `success`, `warning`, `error`, `info`, `focus`; `kind-1` to `kind-6`, only for kinds the brief names, each with a pale step when it fills a row or a bar.
+- Count the places where the product's color stands in the first view, all for one job. Other screens use it for that job only. The bundles differ in them, not only in the hue.
 - Build in OKLCH. Tint neutrals slightly toward the brand hue. States, kinds and the action stay distinct from each other, also for color-blind eyes: differ in lightness, not in hue alone.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the higher target.
-- Dark theme, when it ships: own neutral ramp, elevation by lighter tone, accent re-tuned; never a mechanical inversion.
-- Check against the Color tells (`rules/anti-slop.md`) and the stub: never a rejected default or its next default; any other color tell needs a reason from the stub, or it changes.
+- Dark theme, when it ships: own neutral ramp, what lies higher is lighter, the accent tuned again and measured.
+- Check against the Color tells (`rules/anti-slop.md`) and the stub: never a rejected default, nor another hue in its place without a job; any other color tell needs a reason from the stub, or it changes.
 
 ## Show
 

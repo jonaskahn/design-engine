@@ -1,6 +1,6 @@
 # Anthropic / Claude
 Lesson: paper research lab (wave-2 source)
-Fit: marketing, content (Anthropic-adjacent) · Poor fit: anything else; this look is the second-generation AI default (`rules/anti-slop.md` → Generations)
+Fit: marketing, content (Anthropic-adjacent) · Poor fit: anything else; this look is the wave-2 AI default (`rules/anti-slop.md` → Empty places)
 Register: warm · Theme: light, warm dark sections
 Source: observed from https://www.anthropic.com and https://claude.com (no public tokens) · Verified: never
 Colour, light: canvas ivory `#faf9f5` (claude.com parchment `#f5f4ed`) · ink slate `#141413` · light surface `#e8e6dc` · mid grey `#b0aea5` · clay `#d97757` · clay interactive `#c96442` · olive `#788c5d` · sky `#6a9bcc` · hover ring `#d1cfc5`, pressed ring `#c2c0b6` · focus `#3898ec`, the only cool hue (observed)

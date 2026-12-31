@@ -19,8 +19,8 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a comparison, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line goes in the routing question, or is only stated (`intake/market.md` → Choose, 3). Web with open page structure: a shortlist from `products/web/page-structures.md` and the surface's layouts goes in the routing question.
 4. **Ground.** Write the Compared line, then the subject's world in one line (`direction/brief.md`). Then:
    - market: record the answer to the routing Market line, or the stated one as `[suggested]` (`intake/market.md` → Choose);
-   - what the category gives, then the brief stub: `direction/plan-check.md` → Category test, `direction/brief.md`, stub stage;
-   - divergence: `direction/brief.md` → Diverge.
+   - the brief stub, its readings from Diverge: `direction/brief.md`, stub stage;
+   - what the category gave is struck out of them: `direction/plan-check.md` → Category test.
    A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
 5. **Direction pick** (`direction/pick.md`), one question turn; a new app's main screen gets three gray drafts first (`direction/first-view.md` → Drafts). Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
 6. **Lock** the pick (`direction/pick.md` → Lock): palette (`direction/palette.md` → Lock), type, shape and density as `[user]`.

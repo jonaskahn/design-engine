@@ -421,7 +421,8 @@ function edges(paths) {
 // ---------- agree ----------
 
 // Two sources, neither right by itself. One way: files, components and colors that DESIGN.md names and the project no
-// longer has. The other: colors and components the code uses again and again, which DESIGN.md does not name.
+// longer has. The other: colors and components the code uses again and again, which DESIGN.md does not name. A name that
+// went and a value that came are often one change: such a pair is told once, as moved.
 function agree(args) {
   const design = /\.md$/i.test(args[0] ?? '') ? args.shift() : ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md'].find(existsSync);
   if (!design || !existsSync(design)) stop(`No DESIGN.md at ${design ?? 'this folder'}`);
@@ -448,7 +449,7 @@ function agree(args) {
     for (const n of names) if (lost.includes(n) || (row && missing.length)) gone.push(['component', n, missing.join(', ') && `${missing.join(', ')} is not there`, i + 1]);
     if (!row) for (const path of missing) gone.push(['file', path, '', i + 1]);
   });
-  for (const t of color) if (!used.includes(t)) gone.push(['color', `${t.name} ${t.raw}`, 'no file uses it', null]);
+  for (const t of color) if (!used.includes(t)) gone.push(['color', `${t.name} ${t.raw}`, 'no file uses it', null, t]);
   const strays = new Map();
   for (const f of files) if (!/\.(?:json|xml|svg)$/.test(f.ext)) for (const m of f.code.matchAll(COLOR)) {
     const v = /var\(/.test(m[0]) ? null : rgbOf(m[0]);
@@ -467,7 +468,20 @@ function agree(args) {
     const named = plain(text);
     for (const [n, c] of most(times, 30)) if (c >= VOTE.uses && own.get(n).size >= VOTE.files && !named.includes(plain(n))) extra.push(['component', n, `×${c} in ${own.get(n).size} files`]);
   }
-  if (!gone.length && !extra.length) { console.log(`${posix(design)} and ${files.length} files agree: what it names is there, and what the code repeats is in it.`); return 0; }
+  const moved = [];
+  for (const g of [...gone]) {
+    const [kind, name, why, line, token] = g;
+    const paths = kind === 'file' ? [name] : why.replace(/ is not there$/, '').split(', ').filter((x) => /[/.]/.test(x));
+    const now = token ? [...strays.values()].filter((s) => s.n > 1 && far(token.value, s.v) < 6000).sort((a, b) => far(token.value, a.v) - far(token.value, b.v)).slice(0, 1).map((s) => `${s.raw} ×${s.n}`)
+      : paths.flatMap((x) => files.filter((f) => basename(f.path) === basename(x)).map((f) => posix(f.name)));
+    if (now.length !== 1) continue; // none, or several that could be meant
+    moved.push([kind, name, now[0], line]); gone.splice(gone.indexOf(g), 1);
+    const twin = token ? extra.findIndex((e) => now[0].startsWith(`${e[1]} `)) : -1;
+    if (twin >= 0) extra.splice(twin, 1);
+  }
+  if (!gone.length && !extra.length && !moved.length) { console.log(`${posix(design)} and ${files.length} files agree: what it names is there, and what the code repeats is in it.`); return 0; }
+  if (moved.length) console.log(`Looks moved, ${posix(design)} still has the old one (${moved.length}):`);
+  for (const [kind, name, now, line] of moved) console.log(`  ${kind.padEnd(9)} ${name} → ${now}${line ? `   ${posix(design)}:${line}` : ''}`);
   if (gone.length) console.log(`${posix(design)} names, the project no longer has (${gone.length}):`);
   for (const [kind, name, why, line] of gone) console.log(`  ${kind.padEnd(9)} ${name}${why ? `   ${why}` : ''}${line ? `   ${posix(design)}:${line}` : ''}`);
   if (extra.length) console.log(`The code repeats, ${posix(design)} does not name (${extra.length}):`);

@@ -11,7 +11,7 @@ Separate agents, because rubrics in one head compete: the reviewer hunting gradi
 | **Anti-slop** | Specific to this product, or a default nobody chose? | `rules/anti-slop.md` (websites: `rules/website-tells.md` too), the ledger, `checks/app-tells.md` (email: `extras/platforms/email/look.md` → Tells) | `extras/checks/review/prompts/page-anti-slop.md` |
 | **UX lens** | Self-evident, scannable, forgiving? | `rules/usability.md`, the profile's UX conventions | `extras/checks/review/prompts/page-ux.md` |
 | **Alignment** | Does it fit what exists, as far as the request says it should? | DESIGN.md, the library files the task touches | `extras/checks/review/prompts/page-alignment.md` |
-| **Usability test** | Can this user finish the top tasks, thinking aloud? | the packet's User, Use and Purpose lines; the walker (`extras/checks/review/context.md` → Walkers) | `extras/checks/review/prompts/page-usability.md` |
+| **Usability test** | Can this user finish the top tasks, and say afterwards what is true now? | the packet; the occasion (`extras/checks/review/context.md` → Occasions) | `extras/checks/review/prompts/page-usability.md` |
 | **Laws of UX** | Where does known psychology predict this user slips? | `extras/rules/psychology.md` | `extras/checks/review/prompts/page-laws.md` |
 | **Perception** | What will this user miss, misread or forget? | `extras/rules/perception.md` | `extras/checks/review/prompts/page-perception.md` |
 | **Research check** | Which choices rest on guesses about the user? | the packet's origin tags | `extras/checks/review/prompts/page-research.md` |
@@ -37,9 +37,9 @@ Wherever the UX lens runs, its companions join by the screen's level (`extras/ch
 
 | level | usability test | Laws of UX | perception | platform contract | research check | cross-check |
 |---|---|---|---|---|---|---|
-| light | builds only, one walker | — | — | native builds only | pilot of a new design or reshape | — |
-| medium | ✓ one walker | ✓ | ✓ | ✓ | pilot of a new design or reshape; risk screen of a build | ✓ |
-| heavy | ✓ two walkers | ✓ | ✓ | ✓ | ✓ | ✓ |
+| light | builds only, one occasion | — | — | native builds only | pilot of a new design or reshape | — |
+| medium | ✓ one occasion | ✓ | ✓ | ✓ | pilot of a new design or reshape; risk screen of a build | ✓ |
+| heavy | ✓ two occasions | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 "Builds only": every mode except `review`. A light `review` runs the anti-slop and UX lens alone, with no component review, and its report names what did not run.
 
@@ -61,15 +61,13 @@ Run in parallel when the host has subagents and permits them; else one after ano
 
 ### Failed subagent
 
-One that starts and then errors, times out, comes back empty or ignores its reply shape has failed. That is not "no subagents": the others go on. Start it once more, fresh, with the same brief. The same rule covers component, cross-check and web research agents.
+One that errors, times out, comes back empty or ignores its reply shape. That is not "no subagents": the others go on, and what it left decides:
 
-It fails again: ask what to do next. Let the others finish first, then one question for all that failed, each with its reason:
+- **Findings with evidence** count like any other.
+- **Steps of its brief without an answer** are done in this chat (`extras/checks/review/fallbacks.md` → Rules for each pass), no others and without a question.
+- The report names the reviewer and those steps. What nobody could do is **not done**, never a pass, also in the score line.
 
-1. **Review it in this chat** (**Recommended**): `extras/checks/review/fallbacks.md` → Rules for each pass.
-2. **Try again** with a new subagent, once more.
-3. **Skip it.** The report lists it as **not done**, never as a pass, and the score line shows `—`.
-
-Unattended, or no answer: 1, and the report says so.
+The same rule covers component, cross-check and web research agents.
 
 ## Cross-check
 

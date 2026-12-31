@@ -12,6 +12,6 @@ Motion: quick; buttons grow slightly on hover (observed)
 Signature: lime on forest green; billboard-size amounts; pill buttons; large rounded cards; direct imperative copy
 Do: money in big clear numerals · forest green for actions, lime for emphasis · plain verbs on every button
 Don't: lime text on white (fails contrast) · decorative gradients · small hedged copy around fees
-Slop overlap: an acid-green accent is a Next default on near-black; here it sits on forest green and white
+Slop overlap: an acid-green accent on near-black is a tell; here it sits on forest green and white
 Licensing: Wise Sans is proprietary; Inter is OFL.
 Conflicts: older snapshot gave radius 4–8 (stale); open-design reports 30–40px cards (observed).

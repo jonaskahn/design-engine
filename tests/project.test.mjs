@@ -176,6 +176,19 @@ test('agree also looks the other way: what the code repeats and DESIGN.md does n
   assert.doesNotMatch(stdout, /no longer has/);
 });
 
+test('agree tells a name that went and a value that came as one move, and guesses nothing when two could be meant', (t) => {
+  const { dir, put, run } = project(t, OLD);
+  rmSync(join(dir, 'src/Badge.tsx'));
+  put({ 'src/ui/Badge.tsx': OLD['src/Badge.tsx'], 'src/theme.css': ':root{--accent:#226766}\n.late{color:#c43a5e}\n.late b{border-color:#c43a5e}\n' });
+  put({ 'src/ui/Badge.tsx': 'export const Badge = () => <b>Late</b>;\n' });
+  const { stdout } = run('agree');
+  assert.match(stdout, /^ {2}component Badge → src\/ui\/Badge\.tsx {3}DESIGN\.md:10$/m);
+  assert.match(stdout, /^ {2}color +rose #c0305a → #c43a5e ×2$/m);
+  assert.doesNotMatch(stdout, /no longer has|The code repeats/);
+  put({ 'src/old/Badge.tsx': 'export const Badge = () => <b>Late</b>;\n' });
+  assert.match(run('agree').stdout, /no longer has \(1\):\n {2}component Badge/);
+});
+
 const REACH = {
   'src/base.css': ':root{--brand:#226766;--action:var(--brand)}\n.btn{background:var(--action)}\n.chip{color:#111}\n',
   'src/Button.tsx': 'export const Button = (p) => <button className="btn" {...p} />;\n',

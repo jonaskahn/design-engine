@@ -53,7 +53,7 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 | `modes/review.md`, 2. Scope | the level decides instead: `extras/checks/review/context.md` → Level |
 | `modes/review.md`, 3. Check | the gate without its loop; probe files in a temp folder; the context packet (`extras/checks/review/context.md` → Packet); native evidence level (`extras/checks/review/native.md` → Evidence levels) |
 | `modes/review.md`, 4. Report | the gate's score line, level first; native findings and readiness table: `extras/checks/review/native.md` → Report; heavy: the research check's three steps; contract rows not measured, by name |
-| `modes/review.md`, 6. Next round | the reviewers and the cross-check never get the old list; the main chat opens it after the merge. A capture that is blank, of another screen, a sign-in page or in the wrong theme shows nothing: its findings are "not checked" |
+| `modes/review.md`, 6. Kept tests | the main chat tries them, not a reviewer. A capture that is blank, of another screen, a sign-in page or in the wrong theme shows nothing: its findings are "not checked" |
 | `modes/review.md`, 5. Learn | facts checked at the source, with link and date: `extras/delivery/user-store.md` → Facts |
 | `checks/stress.md` → Run it | the probe can do four of the tries: a hard text, offline, a slow answer, one server error (`extras/delivery/templates/probe-spec.md`, stress states). Still by hand: the rest of its rows |
 | `rules/build.md` → Screen is the truth | the probe reads the computed result: `extras/checks/verify.md` → Probe |
@@ -94,7 +94,7 @@ In every mode. With the named stage, or beside the file that names it.
 | elevation, shapes or iconography file, or multi-target screen | `extras/delivery/templates/library-files-extra.md` |
 | email target | `extras/checks/gate-limits.md` |
 | comfort finding reported or waived | `extras/rules/comfort-findings.md` |
-| subagents cannot be created or are not permitted, one failed twice and its review moves to the chat, or nothing rendered | `extras/checks/review/fallbacks.md` |
+| subagents cannot be created or are not permitted, one failed and left steps open, or nothing rendered | `extras/checks/review/fallbacks.md` |
 | component sheet asked, or one exists (web) | `extras/elements/component-sheet.md`; outside the pilot also `extras/elements/component-sheet-sync.md`; created, not only updated: also `extras/delivery/templates/component-sheet.md` |
 
 ## By mode

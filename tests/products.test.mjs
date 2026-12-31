@@ -29,7 +29,7 @@ test('the map names every flow, and each flow keeps its states', () => {
   const list = headings('products/flows.md');
   const rows = section(map(), 'Flow').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[1].trim());
   assert.deepEqual(rows, list);
-  for (const name of list) assert.ok(section(read('products/flows.md'), name).some((l) => /^### (?:Required states|Empty-state catalog)$/.test(l)), name);
+  for (const name of list) assert.ok(section(read('products/flows.md'), name).some((l) => /^### (?:Required states|Empty states)$/.test(l)), name);
 });
 
 test('no kind of device is refused, and none gets an invented number', () => {

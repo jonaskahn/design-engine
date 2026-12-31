@@ -36,15 +36,15 @@ test('options of a work tool answer different questions first, and never move th
   assert.match(text('direction/pick.md', 'Pre-check'), /items 1, 3, 4, 7, 8, 9,/);
 });
 
-test('what the category word gives is written down first, and only a fact of the brief replaces it', () => {
+test('what the category word gave is struck out of each reading, and only a fact of the brief fills the gap', () => {
   const cat = text('direction/plan-check.md', 'Category test');
-  assert.match(cat, /\*\*Before the readings,\*\*/);
+  assert.match(cat, /\*\*Take each reading and strike out\*\*/);
   for (const what of ['headline', 'typeface', 'picture', 'accent', 'example data']) assert.ok(cat.includes(what), what);
-  assert.match(cat, /\*\*The right column is a fact\*\* from the brief/);
-  assert.match(cat, /\*\*Of three options, one\*\* may keep the category's own picture/);
-  assert.match(cat, /Never by lot/);
+  assert.match(cat, /\*\*Only a fact fills the gap,\*\* from the brief/);
+  assert.match(cat, /One option of three may be it/);
+  assert.match(cat, /\"to stand out\" is no fact/);
   const stub = read('direction/brief.md');
-  assert.ok(stub.indexOf('\nFrom the category ') > 0 && stub.indexOf('\nFrom the category ') < stub.indexOf('\nReadings '), 'the brief has a line for them, before the readings');
+  assert.ok(stub.indexOf('\nStruck out ') > stub.indexOf('\nReadings '), 'the brief has a line for them, after the readings');
 });
 
 test('the first view: one value decides, the idea sits on it, and room that is left has an owner', () => {
@@ -80,13 +80,13 @@ test('what is compared comes before the subject, the signature draws it, and the
   assert.ok(stub.indexOf('\nCompared ') > 0 && stub.indexOf('\nCompared ') < stub.indexOf('\nSubject world '));
   assert.match(stub, /\*\*The signature is the comparison, drawn\*\*/);
   assert.match(stub, /cover its numbers\. The answer can still be seen/);
-  assert.match(text('direction/plan-check.md', 'Category test'), /the reply calls it "the familiar one"/);
+  assert.match(text('direction/plan-check.md', 'Category test'), /"the familiar one", and the reply calls it so/);
   assert.match(text('direction/first-view.md', 'Drafts'), /Only for the main screen of a new app/);
 });
 
 test('the look check has five answers, for laptop and phone, and none can be skipped in silence', () => {
   const look = text('checks/quick-check.md', 'Look check');
-  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Only here']);
+  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Without words']);
   assert.match(look, /laptop and phone/);
   assert.match(look, /P1 at the pilot/);
   assert.match(look, /"look check not run"/);
@@ -139,13 +139,13 @@ test('versions are shown on a page of their own; the code waits for the pick', (
 });
 
 test('a kept finding is a test that can be tried again; a fresh look comes first, and there is no score', () => {
-  const next = text('modes/review.md', '6. Next round');
+  const next = text('modes/review.md', '6. Kept tests');
   const status = next.split('\n').filter((l) => /^ +\| /.test(l)).map((l) => l.split('|')[1].trim());
-  for (const s of ['holds', 'in part', 'breaks', "can't be tried"]) assert.ok(status.includes(s), s);
+  assert.deepEqual(status.slice(-2), ['good', 'bad']);
   assert.match(next, /\| ID \| do this \| bad when \| rule \| level \| state · date \|/);
-  assert.match(next, /\*\*Next time: fresh look first, tests after\.\*\*/);
+  assert.match(next, /A kept test belongs to the screen, not to the review/);
   assert.match(next, /Never a score/);
-  assert.match(next, /only a test that was tried can hold/);
+  assert.match(next, /only a test that was tried can turn good/);
   assert.match(next, /\*\*Save after a yes,\*\*/);
   const router = read('SKILL.md').split('\n').filter((l) => /^description:|^- `review` /.test(l));
   assert.equal(router.length, 2);

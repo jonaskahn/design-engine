@@ -12,7 +12,7 @@ Defects inside one component are reviewed elsewhere. Report one only if {units_n
 Judge against this brand and this user, not against looking generic alone. Clean but wrong for the user fails.
 
 INPUTS
-- Context (user, purpose, system, design): {context}
+- Context (user, purpose, system; its Design line closed until step 1 is written): {context}
 - Styled captures: {captures}
 - For later, closed until step 1 is written: DESIGN.md with its ledger {design_md}, the brief with its Market line {brief}
 - Icon level, slots and exceptions: {icons}
@@ -21,9 +21,9 @@ INPUTS
 - Level: {level}
 
 TASK, in order:
-1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write five short answers for each size: what leads (first, second, third), and how many filled buttons · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · which drawn thing tells this screen from four others for the same work, so that somebody could sketch it. A mood or "cards" is no answer; say it when there is none. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2; its rule is `look check` and the number of the answer.
+1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write five short answers for each size: what leads (first, second, third), and how many filled buttons · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · with all text and numbers covered, what the shapes and pictures still tell about this work or place; "nothing" is an answer too. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2; its rule is `look check` and the number of the answer.
 2. Risk or heavy only: argue against, as {level} says.
-3. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); swap (3); wave (4); over-correction (5).
+3. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); own words (3); wave (4); empty places (5).
 4. Hierarchy: type sizes and weights form clear steps; on the blurred capture the top task wins and nothing competes with it.
 5. Rhythm: every gap from one scale; groups made by space; one grid; repeated items line up; no stray gap or crowding.
 6. Type: the ramp as DESIGN.md defines it; one or two families; measure and leading fit the density; tabular numerals in data; no fake bold or italic.

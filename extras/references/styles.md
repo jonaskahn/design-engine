@@ -9,7 +9,7 @@ Named looks a user may ask for ("glassy", "brutalist", "retro"). Not references:
 
 ## Styles
 
-Risk: low (no tell alone), medium (Soft tell by reflex), high (a wave, `rules/anti-slop.md` → Generations; or Tier C, `extras/direction/trends.md` → Snapshot).
+Risk: low (no tell alone), medium (Soft tell by reflex), high (a wave, `rules/anti-slop.md` → Empty places; or Tier C, `extras/direction/trends.md` → Snapshot).
 
 style | current form | fits; tell risk
 ---|---|---
@@ -24,7 +24,7 @@ neumorphism | soft extruded controls, one light source; one control family, neve
 claymorphism | soft pastel 3D shapes, inner highlights | kids' products, playful onboarding art; high: Tier C
 skeuomorphism | material cues only where they explain a control (a knob that turns, a page that curls) | music tools, instruments, reading apps, games; medium: texture as decoration
 gradient | one gradient from the subject (sky, material, data range), used once | brand moments, weather, health metrics; high: purple-to-blue, gradient text (wave 1)
-neon | saturated light on dark, signage for one element | nightlife, music, gaming events; high: wave 1, a Next default
+neon | saturated light on dark, signage for one element | nightlife, music, gaming events; high: wave 1
 retro | one researched period and medium (70s print, 90s software), not a mix | music, film, fashion, nostalgia; medium: Y2K gloss is Tier C
 pixel | bitmap fonts, dithering, hard grid, integer scale | games, creative tools, personal sites; medium: keep body text readable
 sci-fi | thin lines, wide tracking, cold palette, purposeful scanning motion | games, film, space and research outreach; medium: decorative 3D, cursor effects are Tier C

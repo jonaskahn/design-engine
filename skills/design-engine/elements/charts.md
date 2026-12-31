@@ -6,11 +6,10 @@ Contents: Chart or not · Which one · Honest axes · Counts before rates · Wor
 
 ## Chart or not
 
-Cover the chart and read only the sentence beside it. What is lost?
+Cover the chart. Can the screen's question be answered from the sentence beside it?
 
-- **Nothing:** leave the chart out. One value stands beside what it is held against.
-- **An exact value** somebody looks up: a table.
-- **Which one, how far, since when:** a chart, with the numbers one step away.
+- **Yes, and nobody would look further:** the chart goes.
+- **No:** what does your eye go looking for? A place in an order, a distance, a turn: a chart, with the numbers one step away. A figure you would copy down: a table, or the figure in the sentence.
 
 ## Which one
 
@@ -29,7 +28,7 @@ No pair: how is it spread: histogram, or dots for few cases · do two things mov
 ## Honest axes
 
 - Bars and areas start at zero. A line may start elsewhere, with the first value readable on the axis.
-- A gap in the data is a gap in the line, never zero and never joined. An unfinished period is marked ("today so far") and not compared with a full one.
+- A gap in the data is a gap in the line, never zero and never joined. An unfinished period is marked ("today so far") and not compared with a full one, and a month with five weekends says so beside one with four.
 - Time runs in even steps, also where data is missing. Charts that are compared share one scale.
 - One scale per chart. Two units: two charts above each other on one time axis.
 - A log scale, an index or a smoothed line says so on the chart. No curve through points that were measured singly.
@@ -37,18 +36,16 @@ No pair: how is it spread: histogram, or dots for few cases · do two things mov
 
 ## Counts before rates
 
-A rate is a claim about cases the reader can't see, so show enough to do the sum again: "3 of 40 orders came back in June (7.5%)". People also judge such counts better (Hoffrage and others, 2000).
+A rate is a claim about cases the reader can't see, so show enough to do the sum again: "30 of 400 orders came back in June (7.5%)". People also judge such counts better (Hoffrage and others, 2000).
 
 - Under 100 cases: the count alone, because one case more moves the rate by over a point. Nothing to divide by: words, "no visits yet".
 - A total line does its own sum from its own counts. The mean of the lines above it is another number.
 - A change shows both ends, 10% → 12%. "20% more" or "2 points" alone can't be checked.
-- Both sides cover the same length of time and the same weekdays, or the chart says what differs.
-- A chart says where and when. The reason needs somebody who knows it.
 - Up is not always good. Words say better or worse; color only supports them.
 
 ## Words on the chart
 
-- **Title:** what, unit, period. It states a finding ("Returns doubled in May") only for fixed data that shows it. Live or filtered data gets a neutral title, because the finding can stop being true.
+- **Title:** what, unit, period. It states a finding ("Returns doubled in May") only for fixed data that shows it, and never a cause. Live or filtered data gets a neutral title, because the finding can stop being true.
 - Name the series at its line or bar. A legend only when there is no room; same order as the series.
 - Few round axis steps, unit once. The value that matters is written on the chart.
 - Source and time of the last reading, when somebody may act on it.

@@ -17,7 +17,7 @@ Context — <product> · <screen> · level: <level> — <reason> · risk: <none 
 User      who; skill (novice | intermediate | expert); setting (desk, on the move, shared screen, interrupted); device and input
 Use       how often (first time | now and then | daily); visit (a glance | a long session | back to unfinished work); what interrupts; who shares it (one person | several roles | one device); connection
 Purpose   this screen's job; top 3 tasks in frequency order; what failure costs the user (money, time, data, trust, safety)
-System    flow before, this screen, after; entry and exit; business rules visible here (limits, statuses, permissions); data states this screen reaches
+System    flow before, this screen, after; entry and exit; business rules visible here (limits, statuses, permissions); data states and amounts this screen reaches
 Design    DESIGN.md and ledger (locked decisions, recorded exceptions); signature; captures list (styled, blurred, grayscale, error, empty, every width and theme)
 Look      <look> [source] · scope · own system: <path> · native targets: evidence E<n>
 Facts     at heavy, web facts with link and date (`extras/intake/research.md` → Heavy research)
@@ -43,19 +43,26 @@ Checks    scan and probe findings on this screen, to confirm or refute, never to
 - **Assumed lines weigh less.** A finding resting only on an `[assumed]` or `[suggested]` line is at most P2, marked *assumed*. The report lists every such line so the user can correct it.
 - **One packet, many reviewers.** A brief may drop lines it names (the UX lens drops signature and boldness). It never adds the builder's reasoning.
 
-## Walkers
+## Occasions
 
-Who walks the top tasks, picked from the Use line. One walker, the best match; heavy takes two. The walker's row fills `{walker}`.
+The same nurse is quick at noon and lost at four in the morning. The person stayed, the occasion changed. So the walk plays no kind of person: it takes a fact from the packet and sets it at the step where it changes something.
 
-| walker | pick for | walks as |
+1. **Easy visit.** The steps of the top task for somebody who knows the screen and whom nothing disturbs, one line each.
+2. **Facts to steps.** Go through the User, Use and System lines. For each fact: at which step does the person now do something else, or know less? No step changes: leave the fact out.
+3. **Pick** the one whose step costs most when it goes wrong (Purpose line). Heavy takes two, the second at another step; no second fact: one.
+4. `{occasion}` gets the easy steps, the fact with its origin tag, and the step.
+
+| line | fact | what it changes |
 |---|---|---|
-| new | first run, marketing, tasks done rarely | meets the product for the first time: is each step clear without help? |
-| daily | work tools, dashboards, editors; sovereign posture | knows the product, does the same task three times in a row. Counts repeated steps. Looks for shortcuts and bulk actions. Expects the last filter, sort and setting kept. Beginner guidance slows them |
-| returning | phones, long forms, carts, documents | leaves in the middle, comes back later. Same place? Input kept? Clear what is done and what is left? |
-| unsure | public services, health, money, a wide public | reads word by word, misses what sits at the side, mistypes, fears a wrong step. Words plain? A wrong entry easy to fix? |
-| stress | real people's data in lists and names; a weak network (field work, travel); tasks that send something | has the longest name, loses the network halfway, waits, gets an error on the first try. Judges the probe's stress states (`extras/scripts/probe/README.md` → Stress actions); no such capture: `not checked` |
+| Use, how often | forty orders in a row | after each one: is the filter still set, is the next one near? |
+| Use, what interrupts | a guest comes to the desk | step 4 of 5, half an hour later: was it sent or not? |
+| User, who | holds a letter with another word for the same thing | finding the field |
+| System, amounts | two customers with almost the same long name | choosing the right one |
+| Use, connection | the lift, no signal | after Send: once, twice or not at all? |
 
-Heavy adds the walker most likely to fail this screen. A walk is simulated: a clean one is never reported as proof that people can use it.
+- **No fact changes a step:** the packet is thin. Take "the last time was a year ago", `[assumed]`.
+- **Waiting, no signal, an error:** judge the probe's stress states (`extras/scripts/probe/README.md` → Stress actions); no such capture: `not checked`.
+- A walk is simulated: a clean one is never reported as proof that people can use it.
 
 ## Level
 

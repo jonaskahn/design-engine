@@ -90,7 +90,7 @@ node skills/design-engine/scripts/project.mjs agree                            #
 
 `edges` reads JSON, CSV and translation files. For each field it prints how short and long the texts are and in which row, how often it is empty, how many digits, how many items a list holds; for translations, which text grows most and how many are missing. It never prints a value, because the data may be about real people. Those edges are what `checks/stress.md` tries first.
 
-`agree` compares both ways. One way: files, components and colors that DESIGN.md names and the project no longer has; rows marked planned, designed or removed are left out. The other way: a color or component that the code uses at least five times in three files, and DESIGN.md does not name. It exits with 1 when there is one, and says nothing when the code uses no color of the file. In the scanner the same count decides: a value used that often is told once, as `design-behind`, and not as a slip in every file.
+`agree` compares both ways, and tells an old name with exactly one likely new one as moved. One way: files, components and colors that DESIGN.md names and the project no longer has; rows marked planned, designed or removed are left out. The other way: a color or component that the code uses at least five times in three files, and DESIGN.md does not name. It exits with 1 when there is one, and says nothing when the code uses no color of the file. In the scanner the same count decides: a value used that often is told once, as `design-behind`, and not as a slip in every file.
 
 ## Rendered measurements
 

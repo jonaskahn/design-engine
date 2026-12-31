@@ -71,7 +71,7 @@ Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
 
 Before the last tap, show what will be true after it, and ask who else notices.
 
-- **Who notices:** the person, the other side, a limit, a date. Show the one to three things that could make them say no: "Tom is free on Friday · the night shift has 1 person left". None: no line.
+- **Who notices:** the person, the other side, a limit, a date. Show the one to three things that could change their mind: "The night shift has 1 person left · Tom is free on Friday". None: no line.
 - **A number** stands with its old value, "28 → 26 days", as text, for a screen reader too.
 - **A limit:** one divided bar: used, this request, left, the limit marked on it. **A minimum** (people on duty, stock): draw what stays, not what goes.
 - **The sentence** gives the reason only, 20 words at most: "Not together with Ana, who is away on the 18th." A risk is always said in words; the drawing never replaces it.
@@ -85,7 +85,7 @@ A value is a claim (`UX-H14`). What do we know, and what may a person do with th
 |---|---|---|
 | zero, counted | `0` with its unit | goes on |
 | too small to show | "under 0.1%", never 0 | goes on; the exact value one step away |
-| nobody has it | "No price yet", or an em dash with that as its accessible name; never 0 | a total says "at least" and names the gap |
+| nobody has it | "No price yet"; in a dense table a dash that the table explains; never 0 | a total says "at least" and names the gap |
 | it does not apply | "Not needed", or no field | nothing; it is no gap |
 | not loaded yet | a placeholder of the same size, never a number | the action waits |
 | sent, not confirmed | the new value, "Waiting for the bank", the old one in reach | no second try, unless it does no harm |
