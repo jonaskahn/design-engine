@@ -10,7 +10,7 @@ import { read, section } from './rules.mjs';
 const map = () => read('products/index.md');
 const headings = (file) => read(file).split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
 
-test('the map names every kind there is, 38 in all, and each kind has its four lines', () => {
+test('the map names every kind there is, 42 in all, and each kind has its four lines', () => {
   const total = [];
   for (const type of ['web', 'mobile', 'desktop']) {
     const file = `products/kinds/${type}.md`, row = map().split('\n').find((l) => l.startsWith(`| \`${file}\``));
@@ -22,7 +22,7 @@ test('the map names every kind there is, 38 in all, and each kind has its four l
     }
     total.push(...list);
   }
-  assert.equal(total.length, 38);
+  assert.equal(total.length, 42);
 });
 
 test('the map names every flow, and each flow keeps its states', () => {

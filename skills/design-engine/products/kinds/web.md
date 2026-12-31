@@ -2,7 +2,7 @@
 
 Verified as of: 2026-12-13. Sources: https://design-system.service.gov.uk/patterns/ · https://www.w3.org/TR/WCAG22/
 
-Contents: Learning and courses · Public service and government forms · Local business · Media and streaming · Public community or forum site · Status page · Sign-in and account pages · Pricing page · Crowdfunding and auctions · Developer portal and API docs · Help center
+Contents: Learning and courses · Public service and government forms · Local business · Media and streaming · Public community or forum site · Status page · Sign-in and account pages · Pricing page · Crowdfunding and auctions · Developer portal and API docs · Help center · Clinical and care
 
 How a kind works: `products/index.md` → Kind. Look up adds to 3–5 shipped products of the same category and market.
 
@@ -82,3 +82,10 @@ How a kind works: `products/index.md` → Kind. Look up adds to 3–5 shipped pr
 - **Look up:** support channels the market expects.
 - **Watch for:** search first, results clear out of context · contact never hidden behind articles (`UX-H9`) · dates on articles that can go stale · screenshots with text alternatives.
 - **Borrow:** content.
+
+## Clinical and care
+
+- **Ask:** Who uses it: doctor, nurse, carer, patient? At a desk, on a ward cart, on a phone? Which decisions rest on this screen?
+- **Look up:** the hospital's or market's rules for patient identity, medicine names and health data; official safety guidance.
+- **Watch for:** two facts name the person (name, date of birth, number) on every screen and before every order, never the room number ✓ · amounts with unit, "0.5 mg" not ".5 mg", no shortened medicine names · allergies always in view · normal, abnormal and critical differ in words, not only in color · a missing value never looks like a normal one · locks fast on a shared computer and opens at the same place · an alert that is always clicked away is a fault.
+- **Borrow:** Work tools (`products/web/line-of-business.md`).

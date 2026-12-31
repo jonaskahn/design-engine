@@ -1,6 +1,6 @@
 # Mobile kinds
 
-Contents: Messaging · Shopping · On-demand: delivery, rides, local services · Money: wallets, banking, payments · Health and fitness · Media player: audio, video, podcasts · Camera and photo · Maps, navigation and travel · News and reading · Learning · Productivity: notes, tasks, calendar · Smart home and devices · Games · AI assistant · Widgets, live updates and companion surfaces
+Contents: Messaging · Shopping · On-demand: delivery, rides, local services · Money: wallets, banking, payments · Health and fitness · Media player: audio, video, podcasts · Camera and photo · Maps, navigation and travel · News and reading · Learning · Productivity: notes, tasks, calendar · Smart home and devices · Games · AI assistant · Kids · Social feed and dating · Field and driver work · Widgets, live updates and companion surfaces
 
 Verified as of: 2026-12-13. Sources: https://developer.apple.com/design/human-interface-guidelines/designing-for-games · https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
 
@@ -103,6 +103,27 @@ How a kind works, Look up adding to 3–5 apps of the same category: `products/i
 - **Look up:** platform assistant and intents integration, privacy prompts.
 - **Watch for:** what it can see, said plainly · actions confirmed first (`UX-H7`) · streaming keeps reading position.
 - **Borrow:** web ai-chat Required context.
+
+## Kids
+
+- **Ask:** Which ages? Used alone or with a parent? Who pays? In a store's kids category?
+- **Look up:** store rules for children, the market's law on children's data and ads.
+- **Watch for:** links out and purchases only behind a check for parents ✓ (Apple 1.3) · no ads or analytics from others in Apple's kids category ✓; Google allows only its certified ad kits, no location, no advertising ID for a children's app ✓ · a mixed audience: a neutral age question ✓ · no streak, guilt or timer that pulls a child back (`UX-F3`) · works without reading, with large targets and spoken words.
+- **Borrow:** Learning.
+
+## Social feed and dating
+
+- **Ask:** Who may post, see and write to whom? Real names? Age limit? Who moderates?
+- **Look up:** store rules for user content, social and dating apps; the market's age and safety law.
+- **Watch for:** report a post and a person, block, filter, and a way to reach you, all inside the app ✓ (Apple 1.2, Google Play) · terms accepted before the first post ✓ · report and block one step from every post, profile and chat, and the other side isn't told · exact place never shown · an end to the feed, no invented likes or visitors (`UX-F3`) · for dating: leaving a match is as easy as making one.
+- **Borrow:** Messaging; flow Community and social.
+
+## Field and driver work
+
+- **Ask:** Gloves, sun, rain, a vehicle? Own phone or company device with a scanner? How long without network? What proves the job is done?
+- **Look up:** the scanner maker's guide, platform pages for offline work, background location and use while driving.
+- **Watch for:** today's list and its details work without a network, and show what isn't sent yet (`UX-H8`) · one next step, large, at the bottom · a wrong scan says what was expected · proof (photo, signature, code) is kept until it is sent · couldn't deliver is a normal way out, with a reason · nothing to type while moving.
+- **Borrow:** Maps, navigation and travel.
 
 ## Widgets, live updates and companion surfaces
 

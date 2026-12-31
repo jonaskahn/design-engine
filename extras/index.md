@@ -15,6 +15,7 @@ The Claude Code plugin keeps this folder beside the skill: two folders above `SK
 | native target | `extras/elements/icons-native.md`, `extras/elements/components-native.md` when parts are drawn or built; the platform's parts and build files as their two rows under Cases say |
 | cross-platform framework in use | `extras/platforms/frameworks.md` |
 | widget, live update or notification card, control, tile, App Clip, App Shortcut | the target's `extras/platforms/ios/surfaces.md`, `extras/platforms/android/surfaces.md` |
+| public kiosk | `extras/products/public-kiosk.md` |
 | a brand, app or style named as the reference; `mirror` | `extras/references/index.md`, then only that `extras/references/brands/<slug>.md`, or `extras/references/styles.md`; picked: `extras/references/lock-in.md` |
 
 Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component sheet, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check and the step is left out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
@@ -83,6 +84,7 @@ In every mode. With the named stage, or beside the file that names it.
 | native build asked, or a native Final Prompt with a Motion Map | `extras/platforms/<os>/build.md` |
 | Qt style other than Fusion or native | `extras/platforms/qt/styles.md` |
 | widget, live update or notification card, control, tile, App Clip, App Shortcut | the target's `extras/platforms/ios/surfaces.md`, `extras/platforms/android/surfaces.md` |
+| public kiosk | `extras/products/public-kiosk.md` |
 | macOS app supports touch | `extras/platforms/macos/changes.md` → Touch input |
 | file refresh or release check (KDE: no file) | `extras/platforms/<os>/changes.md` with `extras/intake/research.md` |
 | build asked | `extras/delivery/build.md` |
