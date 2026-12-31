@@ -94,6 +94,14 @@ irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 |
 
 **Updating** (macOS and Linux). Run the same command again. You keep the edition you have; `--edition` changes it. Files you changed or added in the skill folder are saved beside it first, in `design-engine-backup-<date>`. A saved `SKILL.md` is named `SKILL.md.bak` there, so that no agent loads it as a second skill.
 
+**Removing it** (macOS and Linux). This shows the folders and asks before it removes anything:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash -s -- --uninstall
+```
+
+Only files the installer wrote go. Changed files are saved in the backup folder first, your own files and other skills stay. `--project` looks in this project instead, and `--agent` in the places of one agent. A folder from before this version, or from `npx`, has no list of files, so it is kept: install once more and then uninstall, or delete it by hand. Settings you saved in `~/.design-engine` stay too.
+
 **Core edition.** Add `-g` for all projects.
 
 ```sh

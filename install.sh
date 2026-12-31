@@ -15,6 +15,7 @@ edition=full
 edition_set=0
 target=$PWD
 yes=0
+uninstall=0
 agents=()
 destinations=()
 stages=()
@@ -139,6 +140,7 @@ Usage: bash install.sh [options]
   --tag <name>      Download an exact tag
   --branch <name>   Download a branch
   --latest          Download main; it may be unfinished
+  --uninstall       Remove the files this installer wrote, and nothing else
   --yes, -y         Use defaults without prompting
   --list-agents     Show supported ids and paths
   --help, -h        Show this help
@@ -148,6 +150,7 @@ downloaded; a local checkout installs itself.
 Without --agent, select detected agents, or universal if none are detected.
 Re-running updates only the design-engine skill in the selected locations. It keeps
 the installed edition, and saves files you changed in design-engine-backup-<date>.
+--uninstall looks in every place above, or in those of --agent; it saves changed files too.
 EOF
 }
 add_agents() {
@@ -189,6 +192,7 @@ while [[ $# -gt 0 ]]; do
             [[ $scope_set == 0 || $scope == "$next" ]] || fail 'Choose either --global or --project'
             scope=$next; scope_set=1; shift ;;
         --latest) set_source heads main; shift ;;
+        --uninstall) uninstall=1; shift ;;
         --yes|-y) yes=1; shift ;;
         --list-agents)
             for i in "${!ids[@]}"; do printf '%s\t%s\t%s\n' "${ids[$i]}" "${projects[$i]}" "${globals[$i]}"; done
@@ -281,7 +285,7 @@ save_edits() {
         cp -RPp -- "$dest/." "$keep/"
         defuse_backup
         row '  · No way to tell your changes from our files there.'
-        row "  · The whole old folder is saved beside the skill: ${keep##*/}"
+        row "  · The old folder is saved whole, in ${keep##*/}"
         return
     fi
     paths=$(fingerprints "$dest" | { grep -Fxv -f "$dest/$list" || [[ $? == 1 ]]; } | sed 's/^[0-9a-f]*  //')
@@ -297,12 +301,79 @@ save_edits() {
 report_backup() {
     local count
     count=$(($(wc -l <<<"$1")))
-    row "  · $count file(s) of yours saved beside the skill: ${keep##*/}"
+    row "  · Saved beside the skill, in ${keep##*/}: $count file(s)"
     sed -n '1,8s/^/      /p' <<<"$1" | while IFS= read -r path; do row "$path"; done
     if [[ $count -gt 8 ]]; then row "      and $((count - 8)) more"; fi
 }
+# The paths of $1 that are also in $2. Each path is there once, so a double is in both.
+common() { printf '%s\n' "$1" "$2" | LC_ALL=C sort | uniq -d; }
+# A file goes only when it is in the list and really lies in the folder: fingerprints() follows no link.
+# The list goes last, so a run that was cut off can be repeated.
+remove_folder() {
+    local dest=$1 ours changed now path
+    now=$(fingerprints "$dest")
+    ours=$(common "$(sed -n 's/^[0-9a-f-]*  //p' "$dest/$list")" "$(sed 's/^[0-9a-f-]*  //' <<<"$now")")
+    changed=$ours
+    if comparable "$dest"; then
+        changed=$(grep -Fxv -f "$dest/$list" <<<"$now" || [[ $? == 1 ]])
+        changed=$(common "$ours" "$(sed 's/^[0-9a-f]*  //' <<<"$changed")")
+    fi
+    if [[ -n $changed ]]; then
+        new_backup "$(dirname "$dest")"
+        copy_to_backup "$dest" <<<"$changed"
+        defuse_backup
+        report_backup "$changed"
+    fi
+    while IFS= read -r path; do
+        if [[ -n $path ]]; then rm -f -- "$dest/$path"; fi
+    done <<<"$ours"
+    rm -f -- "$dest/$list"
+    find "$dest" -depth -type d -exec rmdir {} \; 2>/dev/null || true
+    if [[ -d $dest ]]; then row "  ✓ Removed our files; yours stay in: $dest"
+    else row "  ✓ Removed: $dest"; fi
+}
+uninstall_skill() {
+    local id i dest seen=$'\n' kept=0 folders=()
+    if [[ ${#agents[@]} == 0 ]]; then agents=("${ids[@]}"); fi
+    section 'Uninstall Design Engine'
+    for id in "${agents[@]}"; do
+        for i in "${!ids[@]}"; do
+            [[ $id == "${ids[$i]}" ]] || continue
+            dest=$(parent_of "$i")/design-engine
+            [[ -e $dest/SKILL.md || -e $dest/$list || -L $dest ]] || continue
+            dest=$(cd "$(dirname "$dest")" && pwd -P)/design-engine
+            [[ $seen != *$'\n'"$dest"$'\n'* ]] || continue
+            seen+=$dest$'\n'
+            if [[ -L $dest ]]; then kept=1; row "  · Kept, it is a link: $dest"
+            elif ! sound_list "$dest"; then kept=1; row "  · Kept, no usable install list: $dest"
+            else folders+=("$dest"); fi
+        done
+    done
+    if [[ ${#folders[@]} == 0 ]]; then
+        if [[ $kept == 1 ]]; then fail 'Nothing was removed. Without its list, nobody can tell our files from yours: install once more, then uninstall, or delete the folder yourself.'; fi
+        row "  Nothing to remove ($scope). Try --project or --global for the other places."
+        return
+    fi
+    row '  Will be removed:'
+    for dest in "${folders[@]}"; do row "    $dest"; done
+    if [[ $yes == 0 ]]; then
+        [[ -t 1 && -r /dev/tty ]] || fail 'Nothing was removed. Add --yes to remove without a question.'
+        choose 'Remove Design Engine from these folders?' 'Keep it' 'Remove'
+        if [[ $choice == 0 ]]; then row '  Nothing was changed.'; return; fi
+    fi
+    for dest in "${folders[@]}"; do remove_folder "$dest"; done
+    if [[ $kept == 1 ]]; then fail 'Some places were kept, see above.'; fi
+}
+if [[ $uninstall == 1 && ( $edition_set == 1 || $source_set == 1 ) ]]; then fail 'Use --uninstall without an edition or a version'; fi
 [[ -d $target ]] || fail "Project directory does not exist: $target"
 target=$(cd "$target" && pwd -P)
+if [[ $uninstall == 1 ]]; then
+    label=uninstall
+    trap close_screen EXIT
+    open_screen
+    uninstall_skill
+    exit 0
+fi
 
 root=''
 if [[ $source_set == 0 && -n ${BASH_SOURCE[0]:-} && -f ${BASH_SOURCE[0]} ]]; then

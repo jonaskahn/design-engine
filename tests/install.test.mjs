@@ -247,3 +247,83 @@ test('a failed update leaves no backup folder and gives the old copy back', asyn
   assert.deepEqual(readdirSync(join(dir, '.agents/skills')), ['design-engine']);
   assert.equal(readFileSync(skill(dir, 'rules/base.md'), 'utf8'), 'my rule\n');
 });
+
+test('uninstall removes our files only, and saves the changed ones first', async (t) => {
+  const dir = temporary(t), { first } = await releases(t), remove = (...args) => install(dir, 'http://127.0.0.1:1', ['--uninstall', ...args]);
+  await first(dir);
+  await first(dir, '--agent', 'claude-code');
+  write(join(dir, '.agents/skills'), { 'other/SKILL.md': 'another skill\n', 'design-engine/notes/mine.md': 'my note\n', 'design-engine/rules/base.md': 'my rule\n' });
+  const asked = await remove();
+  assert.equal(asked.status, 1);
+  assert.match(asked.stderr, /Nothing was removed.*--yes/);
+  assert.ok(existsSync(skill(dir, 'SKILL.md')), 'nobody said yes');
+  const run = await remove('--agent', 'claude-code', '--yes');
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(run.stdout.indexOf('Will be removed') < run.stdout.indexOf('✓ Removed'), 'the folders are shown first');
+  assert.deepEqual(listed(skill(dir)), ['notes/mine.md'], 'the foreign file stays, all of ours are gone');
+  assert.deepEqual(listed(backup(dir)), ['rules/base.md']);
+  assert.equal(readFileSync(backup(dir, 0, 'rules/base.md'), 'utf8'), 'my rule\n');
+  assert.equal(readFileSync(join(dir, '.agents/skills/other/SKILL.md'), 'utf8'), 'another skill\n');
+  assert.deepEqual(readdirSync(join(dir, '.claude/skills')), [], 'an untouched install leaves no folder');
+  const again = await remove('--yes');
+  assert.equal(again.status, 0);
+  assert.match(again.stdout, /Nothing to remove/);
+});
+
+test('uninstall looks in every known place when no agent is named', async (t) => {
+  const dir = temporary(t), { first } = await releases(t), run = (...args) => spawnSync('bash', ['-s', '--', '--project', '--target', dir, '--uninstall', ...args], { input: script, encoding: 'utf8', env: { ...process.env, HOME: dir } });
+  await first(dir, '--agent', 'windsurf');
+  assert.equal(run('--yes').status, 0);
+  for (const place of ['.agents', '.windsurf']) assert.deepEqual(readdirSync(join(dir, place, 'skills')), []);
+  for (const other of [['--edition', 'core'], ['--latest'], ['--version', '5.4.0']]) assert.notEqual(run('--yes', ...other).status, 0, other[0]);
+});
+
+test('uninstall never leaves the skill folder: no bad path, no link', async (t) => {
+  const { first } = await releases(t), remove = (dir, before) => install(dir, 'http://127.0.0.1:1', ['--uninstall', '--yes'], before);
+  for (const line of ['../../../outside.md', '/outside.md', 'rules/../../../../outside.md']) {
+    const dir = temporary(t);
+    await first(dir);
+    writeFileSync(join(dir, 'outside.md'), 'not ours\n');
+    writeFileSync(skill(dir, '.install-list'), `${readFileSync(skill(dir, '.install-list'), 'utf8')}${'0'.repeat(64)}  ${line}\n`);
+    const run = await remove(dir);
+    assert.equal(run.status, 1, line);
+    assert.match(run.stdout, /Kept, no usable install list/);
+    assert.deepEqual([existsSync(join(dir, 'outside.md')), listed(skill(dir))], [true, FULL]);
+  }
+  // A folder of ours became a link to a folder with the same file names.
+  const dir = temporary(t), other = temporary(t);
+  await first(dir);
+  write(other, { 'base.md': 'rules 5.4.0\n' });
+  rmSync(skill(dir, 'rules'), { recursive: true });
+  symlinkSync(other, skill(dir, 'rules'));
+  assert.equal((await remove(dir)).status, 0);
+  assert.deepEqual([listed(other), readdirSync(skill(dir))], [['base.md'], ['rules']]);
+  // The whole skill folder is a link, as for someone who works on a checkout.
+  const linked = temporary(t);
+  await first(dir);
+  mkdirSync(join(linked, '.agents/skills'), { recursive: true });
+  symlinkSync(join(dir, '.agents/skills/design-engine'), join(linked, '.agents/skills/design-engine'));
+  const run = await remove(linked);
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /Kept, it is a link/);
+  assert.ok(existsSync(skill(dir, 'SKILL.md')));
+});
+
+test('uninstall without a tool for checksums saves every file of ours first', async (t) => {
+  const dir = temporary(t), { first } = await releases(t);
+  await first(dir);
+  write(skill(dir), { 'mine.md': 'mine\n' });
+  const run = await install(dir, 'http://127.0.0.1:1', ['--uninstall', '--yes'], without('sha256sum', 'shasum'));
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(listed(skill(dir)), ['mine.md']);
+  assert.deepEqual(listed(backup(dir)), ['SKILL.md.bak', 'extras/index.md', 'rules/base.md']);
+});
+
+test('uninstall leaves a folder it did not install', async (t) => {
+  const dir = temporary(t);
+  write(skill(dir), { 'SKILL.md': skillText('4.1.0') });
+  const run = await install(dir, 'http://127.0.0.1:1', ['--uninstall', '--yes']);
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /Kept, no usable install list/);
+  assert.deepEqual(listed(skill(dir)), ['SKILL.md']);
+});
