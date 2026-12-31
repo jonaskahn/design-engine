@@ -24,6 +24,7 @@
 //       - `<rule-id>`: <value> — <reason> · <source> · <date>
 //     A Hard finding is waived only when <source> is `user` or `locked` (rules/base.md → Precedence).
 //     (`: <value>` is optional and narrows the waiver, e.g. `font-reflex`: Inter)
+//   - values: colors in the front matter, and in the token files DESIGN.md names, are what ◐ `off-token-color` compares with
 //   - fonts named in DESIGN.md front matter (`fontFamily:`) are recorded choices, never flagged
 //   - project switches come only from the DESIGN.md front matter `settings:` block:
 //       icon-set: <name>       a recorded choice (no `icon-reflex`); `platform` = one native set per target
@@ -58,7 +59,7 @@
 // Exit code 2: a wrong option or path (a --design, --measures, --baseline or --screen file that is not there), or no file to scan. Nothing scanned is never a clean result.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { basename, join, extname, relative, resolve } from 'node:path';
+import { basename, dirname, join, extname, relative, resolve } from 'node:path';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -1174,13 +1175,25 @@ function cascadeFindings(sheets, elements, ctx) {
   return out;
 }
 
-// WCAG relative luminance contrast of two colours (hex or rgb()); null when either can't be read
+// [r, g, b] (0 to 255) of a color written as hex, rgb(), hsl() or oklch(), or as black or white; null for anything else.
+// WCAG contrast of two of them: null when either can't be read
 function rgbOf(v) {
   if (typeof v !== 'string') return null;
-  let m = v.trim().match(/^#([0-9a-f]{3,8})$/i);
+  v = v.trim().toLowerCase();
+  if (v === 'black') return [0, 0, 0];
+  if (v === 'white') return [255, 255, 255];
+  let m = v.match(/^#([0-9a-f]{3,8})$/);
   if (m) { let h = m[1]; if (h.length <= 4) h = h.slice(0, 3).split('').map((c) => c + c).join(''); h = h.slice(0, 6); if (h.length !== 6) return null; return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
-  m = v.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
-  return m ? [+m[1], +m[2], +m[3]] : null;
+  m = v.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/);
+  if (m) return [+m[1], +m[2], +m[3]];
+  m = v.match(/^hsla?\(\s*(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%/);
+  if (m) { const [h, sat, l] = [((+m[1] % 360) + 360) % 360, +m[2] / 100, +m[3] / 100], a = sat * Math.min(l, 1 - l); return [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }); }
+  m = v.match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)(%?)\s+([\d.]+)/);
+  if (!m) return null;
+  const L = +m[1] / (m[2] ? 100 : 1), C = +m[3] * (m[4] ? 0.004 : 1), a = C * Math.cos(+m[5] * Math.PI / 180), b = C * Math.sin(+m[5] * Math.PI / 180);
+  const [x, y, z] = [L + 0.3963377774 * a + 0.2158037573 * b, L - 0.1055613458 * a - 0.0638541728 * b, L - 0.0894841775 * a - 1.291485548 * b].map((n) => n ** 3);
+  return [4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z, -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z, -0.0041960863 * x - 0.7034186147 * y + 1.707614701 * z]
+    .map((n) => Math.round(255 * Math.min(1, Math.max(0, n <= 0.0031308 ? 12.92 * n : 1.055 * n ** (1 / 2.4) - 0.055))));
 }
 function contrastOf(a, b) {
   const lum = (c) => { const [r, g, bl] = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
@@ -2077,6 +2090,58 @@ function layoutDrift(before, after) {
   return out;
 }
 
+// ---------- drift: code that leaves DESIGN.md ----------
+// A color written straight into the code is compared with the ones DESIGN.md lists. Quiet for definitions of variables,
+// shadows, masks, drawings, charts and theme files, and for the whole project when none of its colors is a listed one:
+// then DESIGN.md belongs to something else.
+const COLOR = String.raw`#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^()]*\)|oklch\([^()]*\)`;
+const COLOR_PROP = /^(?:color|background(?:-color)?|border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-color)?|outline(?:-color)?|fill|stroke|caret-color|accent-color|text-decoration(?:-color)?|column-rule(?:-color)?)$/;
+const JS_COLOR = new RegExp(String.raw`\b(?:color|background(?:Color)?|border(?:Top|Right|Bottom|Left)?(?:Color)?|outline(?:Color)?|caretColor|accentColor)["']?\s*:\s*["'\`][^"'\`]*?(${COLOR})`, 'gi');
+const TW_ARBITRARY = new RegExp(String.raw`(?<![\w-])(?:bg|text|border(?:-[lrtbxyse])?|ring|outline|divide|caret|accent|decoration|placeholder|from|via|to)-\[(?:color:)?(${COLOR})\]`, 'gi');
+const THEME_FILE = /(?:^|[\\/._-])(?:(?:design-?)?tokens?|themes?|palettes?|colou?rs?|variables|tailwind\.config|globals?)(?=[._-][\w.-]*$|[\\/])/i;
+const DRAWING = /(?:^|[^a-z])(?:charts?|graphs?|plot|map|illustration|logo|flag|avatar|swatch|syntax|hljs|token|prism)(?:[^a-z]|$)/i;
+const CHART_LIB = /from\s+["'](?:recharts|d3[\w-]*|chart\.js|react-chartjs-2|echarts[\w-]*|@visx\/[\w-]+|@nivo\/[\w-]+|highcharts[\w-]*|victory[\w-]*|apexcharts|plotly[\w.-]*|three|@react-three\/\w+)["']/;
+// [{ kind, value, raw, i, dark }]: every literal of one file that DESIGN.md could own
+function literalsIn(text, lines, ext, rel) {
+  const out = [];
+  if (THEME_FILE.test(rel) || DRAWING.test(basename(rel).replace(/([a-z])([A-Z])/g, '$1-$2')) || CHART_LIB.test(text)) return out;
+  const color = (raw, i, dark = false) => {
+    const value = rgbOf(raw), clear = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})0+$/i.test(raw) || /[,/]\s*0(?:\.0+)?%?\s*\)$/.test(raw);
+    const faint = /^#(?:[0-9a-f]{4}|[0-9a-f]{8})$/i.test(raw) || /(?:rgba|hsla)\(|\/\s*[\d.]+%?\s*\)$/i.test(raw);
+    // see-through black and white shade what lies under them
+    if (value && !clear && !(faint && (value.every((n) => n === 0) || value.every((n) => n === 255)))) out.push({ kind: 'color', value, raw, i, dark });
+  };
+  const read = (ds, i, dark) => {
+    for (const { prop, value } of ds) if (COLOR_PROP.test(prop)) for (const m of value.replace(/\b(?:url|var)\([^)]*\)/gi, '').matchAll(new RegExp(COLOR, 'gi'))) color(m[0], i, dark);
+  };
+  for (const b of cssBlocks(text, ext)) if (!DRAWING.test(b.selector)) read(decls(b.body), b.line, b.dark);
+  if (!MARKUP_EXT.has(ext) && !JS_EXT.has(ext)) return out;
+  if (ext !== '.vue' && ext !== '.svelte') for (const m of text.matchAll(/\sstyle\s*=\s*"([^"{]*)"/g)) if (!/<(?:svg|path|circle|rect|g|line|text)\b[^>]*$/i.test(text.slice(Math.max(0, m.index - 300), m.index))) read(decls(m[1]), lineAt(text, m.index), false);
+  lines.forEach((l, i) => {
+    for (const m of l.matchAll(TW_ARBITRARY)) color(m[1].replaceAll('_', ' '), i, /(?:^|[\s"'`])dark:/.test(l.slice(Math.max(0, m.index - 24), m.index)));
+    if (JS_EXT.has(ext)) for (const m of l.matchAll(JS_COLOR)) color(m[1], i);
+  });
+  return out;
+}
+// does this file hold a listed color at all? Variables and theme files count here
+const usesToken = (text, tokens) => [...text.matchAll(new RegExp(COLOR, 'gi'))].some(([raw]) => { const v = rgbOf(raw); return v && tokens.color.some((t) => sameColor(t.value, v)); });
+const sameColor = (a, b) => a.every((n, k) => Math.abs(n - b[k]) <= 1);
+// one finding per rule and file, `places` holding the rest; tokens: what DESIGN.md lists, by kind
+function designDrift(found, tokens) {
+  const listed = tokens.color;
+  const noDark = !listed.some((t) => /-dark$/.test(t.name));
+  const nearest = (v) => listed.map((t) => ({ t, d: t.value.reduce((n, x, k) => n + [2, 4, 3][k] * (x - v[k]) ** 2, 0) })).sort((a, b) => a.d - b.d)[0].t;
+  const out = [];
+  for (const f of found) {
+    if (f.dark && noDark) continue; // the file says nothing about its dark theme
+    if (!listed.some((t) => sameColor(t.value, f.value))) { const n = nearest(f.value); out.push({ ...f, id: 'off-token-color', m: `${f.raw}, nearest \`${n.name}\` ${n.raw}` }); }
+  }
+  return out;
+}
+const DRIFT_HINT = {
+  'off-token-color': 'A color in the code that DESIGN.md does not list. Use the token it means, or add the color to DESIGN.md with the user\'s yes. Reported, never counted: a DESIGN.md may be behind the code.',
+};
+
 // ---------- DESIGN.md waivers ----------
 
 function findDesign(explicit) {
@@ -2127,6 +2192,7 @@ function readLedger(path) {
     const sp = fm[1].match(/^spacing:\s*\n((?:[ \t]+.*\n?)*)/m);
     if (sp) for (const m of sp[1].matchAll(/:\s*["']?(\d*\.?\d+)(px|rem)\b/g)) spacing.add(toPx(+m[1], m[2]));
   }
+  const tokens = readTokens(fm ? fm[1] : '', text, path);
   let inLedger = false, inExceptions = false;
   for (const raw of text.split('\n')) {
     if (/^##\s+/.test(raw)) { inLedger = /^##\s+Anti-slop ledger/i.test(raw); inExceptions = false; continue; }
@@ -2140,7 +2206,24 @@ function readLedger(path) {
       waivers.push({ id: m[1], value: m[2] ? m[2].trim().toLowerCase() : null, reason, source: source.toLowerCase() });
     }
   }
-  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level, breakpoints, look, lookScope };
+  return { waivers, fonts, spacing, iconSet, icons, borders, range, rtl, level, breakpoints, look, lookScope, tokens };
+}
+// the lines of one front matter group: [name, value]
+function group(fmText, name) {
+  const at = new RegExp(`^${name}:[ \\t]*\\n((?:[ \\t]+.*(?:\\n|$)|[ \\t]*\\n)*)`, 'm').exec(fmText);
+  return at ? [...at[1].matchAll(/^[ \t]+([\w-]+):[ \t]*(?:"([^"\n]*)"|'([^'\n]*)'|(\S.*?))(?:[ \t]+#.*)?[ \t]*$/gm)].map((m) => [m[1], (m[2] ?? m[3] ?? m[4]).trim()]) : [];
+}
+// what DESIGN.md lists, plus the colors of the token files it names
+function readTokens(fmText, text, path) {
+  const color = [];
+  const add = (name, raw) => { const value = rgbOf(raw); if (value) color.push({ name, raw, value }); };
+  for (const [name, value] of group(fmText, 'colors')) add(name, value);
+  if (!color.length) return { color };
+  for (const [, file] of text.matchAll(/(?<![\w/.-])((?:\.{0,2}\/)?[\w./-]+\.(?:css|scss|less|json|[jt]s))\b/g)) {
+    const at = [join(dirname(path), file), file].find((f) => existsSync(f) && statSync(f).isFile() && statSync(f).size <= MAX_BYTES);
+    if (at && THEME_FILE.test(file)) for (const m of readText(at).matchAll(new RegExp(COLOR, 'gi'))) add(basename(file), m[0]);
+  }
+  return { color };
 }
 
 // ---------- icon sets (project-level) ----------
@@ -2255,6 +2338,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
     console.log(`${'cal'.padEnd(5)}  ${'inline-override'.padEnd(26)} An inline style beats the component's own stylesheet value (e.g. style="bottom:…" on a FAB).`);
     console.log(`${'cal'.padEnd(5)}  ${'layer-contrast'.padEnd(26)} A stacked layer under 3:1 against what is behind it. Needs --measures (rendered layers).`);
+    for (const [id, hint] of Object.entries(DRIFT_HINT)) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
@@ -2268,7 +2352,7 @@ function main() {
   }
 
   const designPath = findDesign(opt.design);
-  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope } = readLedger(designPath);
+  const { waivers, fonts, spacing, iconSet, icons, borders, range: designRange, rtl, level: designLevel, breakpoints, look, lookScope, tokens } = readLedger(designPath);
   // idiom is judged only where the look is native (rules/anti-slop.md → Hard tells, item 5)
   const ownLayers = (layers) => look === 'custom' || (look === 'mixed' && layers.some((l) => lookScope.has(l)));
   const platformSets = !!iconSet && /^platform\b/.test(iconSet);
@@ -2307,6 +2391,7 @@ function main() {
   const creams = [], terras = [];
   const iconSets = new Map(); // set name -> first `file:line`
   const sheets = [], elements = [], fileLines = new Map(); // project-wide cascade pass
+  const literals = []; let ours = false; // project-wide drift pass; ours: the code uses at least one color of DESIGN.md
 
   for (const file of sources.keys()) {
     const ext = extname(file).toLowerCase();
@@ -2321,6 +2406,8 @@ function main() {
       fileLines.set(rel, [rawLines, codeLines]);
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
       if (MARKUP_EXT.has(ext)) elements.push(...markupElements(text, rel));
+      ours ||= usesToken(text, tokens);
+      if (tokens.color.length) literals.push(...literalsIn(text, lines, ext, rel).map((l) => ({ ...l, file: rel })));
     }
 
     let offset = 0;
@@ -2351,6 +2438,13 @@ function main() {
   };
   for (const f of cascadeFindings(sheets, elements, { level, platform: opt.platform })) {
     findings.push({ tier: f.tier, id: f.id, file: f.at.file, line: f.at.line + 1, match: f.match, value: null, hint: CASCADE_HINT[f.id], lines: fileLines.get(f.at.file)?.[0] || null, code: fileLines.get(f.at.file)?.[1], idx: f.at.line });
+  }
+
+  const drift = new Map();
+  for (const d of ours ? designDrift(literals, tokens) : []) { const key = `${d.id} ${d.file}`; if (!drift.has(key)) drift.set(key, []); drift.get(key).push(d); }
+  for (const list of drift.values()) {
+    const [hit] = grouped(list, 'not in DESIGN.md'), { id, file } = list[0], at = fileLines.get(file);
+    findings.push({ tier: 'cal', id, file, line: hit.line + 1, match: hit.match, value: null, hint: DRIFT_HINT[id], lines: at[0], code: at[1], idx: hit.line, group: hit.group });
   }
 
   if (opt.measures) {

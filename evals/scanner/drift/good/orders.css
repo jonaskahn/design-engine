@@ -1,0 +1,9 @@
+/* the same colors in other formats, see-through ones, and a dark theme that DESIGN.md does not describe */
+:root { --brand-hover: #1c5554; }
+.page { color: #1B1F23; background: rgb(255 255 255); }
+.link { color: hsl(179, 50%, 27%); border-color: #22676640; }
+.tint { background: rgb(34 103 102 / 12%); }
+.scrim { background: rgba(0, 0, 0, .4); }
+.card { box-shadow: 0 1px 2px #99a1aa; mask-image: linear-gradient(#000, transparent); }
+.field { color: CanvasText; background: var(--field, #eeeeee); }
+@media (prefers-color-scheme: dark) { .page { color: #e8eaed; background: #101314; } }

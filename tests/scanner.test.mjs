@@ -260,3 +260,20 @@ test('a thin line in a border color is Soft; a stripe, an accent color or strict
   assert.deepEqual(say(''), [...hard.map((f) => `hard ${f}`), ...soft.map((f) => `soft ${f}`)]);
   assert.deepEqual(say('---\nsettings:\n  borders: strict\n---\n'), [...hard, ...soft].map((f) => `hard ${f}`).sort());
 });
+
+const DRIFT = '---\ncolors:\n  accent: "#226766"\n  ink: \'#1b1f23\'\n  surface: #ffffff # cards\n---\n';
+const all = (t, files, ...args) => JSON.parse(run(project(t, files), '.', ...args).stdout).findings.filter((f) => !f.waived);
+test('a color that DESIGN.md does not list is reported with the nearest token, once for each file', (t) => {
+  const found = all(t, { 'DESIGN.md': DRIFT, 'a.css': '.a{color:#226766}\n.b{background:#ff00aa}\n.c{color:#1b1f24;border:1px solid #cccccc}\n' });
+  assert.deepEqual(found.map((f) => [f.id, f.tier, f.line, f.places.length]), [['off-token-color', 'cal', 2, 2]]);
+  assert.match(found[0].match, /#ff00aa, nearest `accent` #226766/);
+});
+test('a DESIGN.md that belongs to something else, or lists no color, reports nothing', (t) => {
+  assert.deepEqual(all(t, { 'DESIGN.md': DRIFT, 'a.css': '.b{background:#ff00aa}\n' }), []);
+  assert.deepEqual(all(t, { 'DESIGN.md': '---\nname: x\n---\n', 'a.css': '.b{background:#ff00aa}\n' }), []);
+  assert.equal(all(t, { 'DESIGN.md': DRIFT, 'a.css': ':root{--accent:#226766}\n.b{background:#ff00aa}\n' }).length, 1, 'a variable shows that the file is ours');
+});
+test('the colors of a token file that DESIGN.md names are listed too', (t) => {
+  const files = { 'DESIGN.md': `${DRIFT}\nTokens: \`src/tokens.css\`\n`, 'src/tokens.css': ':root{--accent:#226766;--rose:#ff00aa}\n', 'src/a.css': '.b{background:#ff00aa}\n' };
+  assert.deepEqual(all(t, files), []);
+});

@@ -52,6 +52,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - neon cyan or violet on near-black with glowing card borders; dark-only by reflex
 - second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); near-black with one acid-green or vermilion accent; emerald fallback accent; teal or cyan default accent
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
+- ◐ a value in the code that DESIGN.md does not list (`off-token-color`, never counted)
 
 ### Typography
 

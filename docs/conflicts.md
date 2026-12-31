@@ -80,5 +80,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C74 | one font family: a tell, or normal | a tell on marketing and personal sites only; tools and native apps read better with one | `rules/anti-slop.md` → Typography |
 | C75 | noun titles: banned, or fine | fine as the title of a screen, where people look for a place; headings inside marketing, help and long pages say something | `elements/copy.md` → Headings and labels |
 | C76 | buttons start with a verb, or follow the language | verb and object everywhere; the form is the target language's own (German infinitive at the end) | `elements/copy.md` → Hard moments |
+| C77 | a color that DESIGN.md does not list is an error, or DESIGN.md may be behind the code | reported, never counted; the user says which side is right | `intake/project.md` → Reuse |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

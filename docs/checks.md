@@ -22,6 +22,8 @@ To accept one place, write a comment on its line or the line before: `/* slop-ok
 
 It reads code, not notes about code: comments, log lines and thrown messages are not judged. In a folder it leaves out test files and minified bundles; name a test file to scan it.
 
+With colors in `DESIGN.md`, the scanner reports a color in the code that the file does not list, and names the nearest token (`off-token-color`, reported, never counted). It reads the token files that `DESIGN.md` names too. It says nothing when no color of the project is in the file, because that `DESIGN.md` belongs to something else. See-through versions of a listed color, shadows, drawings, charts and theme files are left out.
+
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 
 It leaves out test folders, `*.stories.*` files, build output and well-known libraries too. How often its serious alerts are right on code it has never seen: 72 of 96 (75%), measured on 13 public projects on December 31, 2026. Measured with 5.0.0. 5.0.1 moved thin divider lines from Hard to Soft, and nobody has measured the share again. Method and every label: [`evals/README.md`](../evals/README.md) → 1h.

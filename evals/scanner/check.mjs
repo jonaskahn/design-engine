@@ -54,6 +54,11 @@ const cases = [
   // Inter picked first on a web page still is.
   { name: 'platform font stack', args: ['targets/gnome.css', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 0, waived: 0, stacked: 0 },
     ids: ['font-reflex'] },
+  // 5.1.0: code against DESIGN.md. Two files with two strays each; the good folder holds the same colors in other formats,
+  // see-through ones, a dark theme that DESIGN.md does not describe, a chart, a logo and a theme file.
+  { name: 'off DESIGN.md', args: ['drift/orders.css', 'drift/OrderRow.tsx', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 2, waived: 0, stacked: 0 },
+    ids: ['off-token-color', 'off-token-color'] },
+  { name: 'on DESIGN.md', args: ['drift/good', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // Responsive web (platforms/web/responsive.md). Static: a 100vh hero with no dvh, row actions shown on hover only, a
   // 520px fixed width and a Tailwind min-w-[640px] with no max width (the 480px search with max-width: 100% passes).
   // The --viewports measures add sideways scroll at 360px, a 142-character line at 1920px and a header label
