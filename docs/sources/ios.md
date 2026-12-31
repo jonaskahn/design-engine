@@ -17,6 +17,7 @@ Maintainer notes for `skills/design-engine/platforms/ios/look.md` and `extras/pl
 - iPad compare: https://www.apple.com/ipad/compare/
 - HIG Buttons (Markdown, read 2026-12-14): https://developer.apple.com/design/human-interface-guidelines/buttons.md
 - HIG Accessibility (Markdown, read 2026-12-14): https://developer.apple.com/design/human-interface-guidelines/accessibility.md
+- HIG Pointing devices (iPadOS pointer effects) and Accessibility (visionOS control size row), read 2026-12-31: https://developer.apple.com/design/human-interface-guidelines/pointing-devices.md
 - HIG pages read as Markdown 2026-12-15: color.md, typography.md, dark-mode.md, alerts.md, segmented-controls.md, toggles.md, sheets.md, search-fields.md, tab-bars.md (all under https://developer.apple.com/design/human-interface-guidelines/)
 - App Store Connect screenshot specifications (device px, Duo inner and outer): https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 - Tech specs: iPhone 18 Pro https://support.apple.com/en-us/148590 · iPhone Air https://support.apple.com/en-us/125092 · iPhone 17e https://support.apple.com/en-us/126470 · iPad mini (A20 Pro) https://support.apple.com/en-us/149482

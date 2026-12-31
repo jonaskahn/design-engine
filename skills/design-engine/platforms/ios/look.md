@@ -179,7 +179,7 @@ Layered icon from Icon Composer, rendered in Default, Dark, Clear and Tinted. Fo
 Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** navigation bar title (large at the top level), back button showing the parent's title, tab bar for top-level sections (sidebar-adaptable on iPad). App identity is implicit: the trunk test drops "which product".
-- **Signifiers:** no hover; system button styles and glass controls with checked label contrast; honor Button Shapes.
+- **Signifiers:** iPhone has no hover. On iPad with a mouse or trackpad the system adds a pointer effect: highlight on bars, tab bars and segmented controls, lift on standalone glass controls; give custom controls the matching one, and never put anything on hover alone, because touch stays the main input. System button styles and glass controls with checked label contrast; honor Button Shapes.
 - **Dialog buttons:** alerts and confirmation dialogs place buttons by role (`.cancel`, `.destructive`). Never hand-order them. A destructive choice from a control uses a confirmation dialog with Cancel present.
 - **Destructive:** `.destructive` role, Cancel always available. Swipe-to-delete asks or offers undo for anything costly.
 - **Undo:** an in-app Undo (button or banner) for deletes and edits. Shake-to-undo (`UndoManager`) is never the only path.

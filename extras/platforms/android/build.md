@@ -29,9 +29,10 @@ APIs and test tools for a Compose or Views build. Load only when a native build 
 
 - **Jetpack Compose:** `androidx.compose.material3:material3:1.5.0`; `MaterialExpressiveTheme`, `MotionScheme`. Still experimental in 1.5.0, needing `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`: `LoadingIndicator`, `ContainedLoadingIndicator`, `MaterialShapes`, `AppBarWithSearch`, carousel parallax, static `BottomSheet`. 1.5.0 breaks: Slider is stateful (`SliderState`); `LocalMotionScheme` becomes `MaterialTheme.motionScheme`; `TopAppBarDefaults.isAtTop` becomes `isAtStart`.
 - **Views/XML:** Material Components for Android. Views are in maintenance mode from Android 17: prefer Compose for new screens.
-- **Compose Multiplatform:** Material3, lags Android releases. Check the version.
-- **Flutter:** M3 Expressive is **not available** officially. Work lives in the separate `material_ui` package (springs merged 2026-11-07; lists in backlog). Community packages (`material_3_expressive`, `material_expressive`): label as third-party imitation.
-- **React Native / web:** imitation via libraries; Material Web is baseline M3.
+- **Compose Multiplatform:** Material3, may lag Android releases (1.13.0 is based on 1.5.0). Check the version.
+- **Flutter:** M3 Expressive is official **in part**, in the separate `material_ui` package, component by component: read its changelog before promising one. `flutter/material.dart` is deprecated since Flutter 3.50 (`extras/platforms/frameworks.md` → Frameworks). Community packages (`material_3_expressive`, `material_expressive`): label as third-party imitation.
+- **React Native:** Expo UI draws real Jetpack Compose controls (stable since SDK 56); other libraries imitate.
+- **Web:** imitation; Material Web is baseline M3.
 - Dynamic color: `dynamicLight/DarkColorScheme(context)` with a fallback scheme. Pointer sizing flag: `isPrecisionPointerComponentSizingEnabled` (`C:PrecisionPointer`).
 
 ## Verification tools

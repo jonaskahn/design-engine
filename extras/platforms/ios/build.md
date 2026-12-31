@@ -31,8 +31,8 @@ Since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. A
 
 - **SwiftUI:** `glassEffect(_:in:)` (default `.regular` in a capsule; `.clear`, `.identity`, `.tint()`, `.interactive()`), `GlassEffectContainer(spacing:)` (glass can't sample glass: group neighbors), `glassEffectID`.
 - **UIKit:** `UIGlassEffect` / `UIGlassContainerEffect` in `UIVisualEffectView`, `cornerConfiguration`.
-- **React Native / .NET MAUI:** native system bars get glass automatically; custom JS or XAML chrome doesn't.
-- **Flutter / Compose Multiplatform / web:** imitation only (`platforms/multi-target.md`).
+- **React Native / .NET MAUI:** native system bars get glass automatically; custom JS or XAML chrome doesn't. React Native: Expo UI draws SwiftUI controls (stable since SDK 56).
+- **Flutter / Compose Multiplatform / web:** imitation only (`platforms/multi-target.md`). Flutter: import `cupertino_ui`; `flutter/cupertino.dart` is deprecated since 3.50.
 
 ## Verification tools
 

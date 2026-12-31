@@ -217,3 +217,14 @@ test('core fits the upload limits', () => {
   const words = skillText.split('---\n').slice(2).join('---\n').split(/\s+/).filter(Boolean).length;
   assert.ok(words <= 1300, `SKILL.md body has ${words} words, limit 1300`);
 });
+
+test('platform facts corrected in 4.1.1 stay corrected', () => {
+  const read = (p) => readFileSync(join(root, p), 'utf8');
+  const target = read('skills/design-engine/rules/usability.md').split('\n').find((l) => l.startsWith('| UX-F1'));
+  assert.match(target, /visionOS: 60 × 60 pt[^.]*28 × 28 pt/);
+  assert.match(target, /iOS, iPadOS touch: 44 × 44 pt/);
+  assert.match(read('skills/design-engine/platforms/ios/look.md'), /\*\*Signifiers:\*\*[^\n]*iPad[^\n]*pointer/);
+  for (const p of ['extras/platforms/frameworks.md', 'extras/platforms/android/build.md']) {
+    assert.match(read(p), /material_ui/); assert.match(read(p), /Expo UI/); assert.doesNotMatch(read(p), /not official|not available/i);
+  }
+});
