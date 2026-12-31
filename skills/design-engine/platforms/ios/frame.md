@@ -25,4 +25,4 @@ Mark the screen element `data-platform="ios"` and `data-device="<name>"`. Rules:
 - 17e: ASC groups it with notch-class iPhones (Face ID, medium display), not Dynamic Island: draw a notch; confirm its shape in the bezel.
 - No plain iPhone 18 exists. iPhone 17 safe area 62/34 and status bar 54 are *(secondary, useyourloaf)* and do not carry to 18 Pro: its Dynamic Island is smaller.
 - iOS draws status bar (time 9:41 ◌), Dynamic Island, home indicator on iPhone. Nothing interactive under the Island or home indicator.
-- iPhone Duo ✓ HIG Duo page: toolbar, tab bar, status bar and Island on the trailing side (outer display; inner in landscape). On the outer display they keep that side in RTL, fixed relative to the camera. Items overflow bottom to top; Back/Close at the top of the axis, then the prominent action. Outer camera: a corner, always visible. Inner under-display camera: reserved region only when active; fold: reserved region when partly open. Grids use an even column count. Split View on the inner display puts each app's controls on its outer edge.
+- iPhone Duo: where its bars, camera and fold go: `platforms/ios/large.md` → iPhone Duo.

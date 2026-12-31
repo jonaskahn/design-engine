@@ -3,6 +3,7 @@
 Maintainer notes for `skills/design-engine/platforms/ios/look.md` and `extras/platforms/ios/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
+- `platforms/ios/large.md`, all read 2026-12-31: HIG Windows, Multitasking, Toolbars and Designing for iPhone Duo (under https://developer.apple.com/design/human-interface-guidelines/) · https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo · https://developer.apple.com/documentation/technologyoverviews/adjusting-bar-behavior-on-iphone-duo · https://developer.apple.com/documentation/uikit/uiview/layoutregion · custom bars beside the window controls: https://developer.apple.com/videos/play/wwdc2025/208/ and https://developer.apple.com/videos/play/wwdc2025/282/. The list "typed text, scroll position, open sheet" is ours: Apple only asks for the same state on both displays.
 - Simulator, dark appearance from the command line (Apple staff, accepted answer), read 2026-12-31: https://developer.apple.com/forums/thread/121115. Not found on a page of Apple: the `io … screenshot` and `content_size` commands (◌ in `platforms/duties/mobile.md` → Look at it).
 - HIG: https://developer.apple.com/design/human-interface-guidelines/
 - HIG Designing for iPhone Duo: https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
@@ -33,6 +34,7 @@ Maintainer notes for `skills/design-engine/platforms/ios/look.md` and `extras/pl
 - *(press)* MacRumors, 2026-06-10: iOS 27 uniform top toolbar when content scrolls under bars (no first-party wording found)
 
 ## Open items
+- Width of the iPad window controls: no page of Apple gives it.
 - Button and icon-button padding and height under iOS 27: `extras/platforms/ios/tokens.json` holds 12 / 7 pt *(secondary)* and 44 pt ◌. Measure a `.bordered` and a `.glassProminent` button at the default Dynamic Type size in the Simulator or read the iOS 27 UI Kit, then mark them ✓.
 - iOS 27 point heights for nav bar, tab bar, fields, switch, slider, segmented control, row, grabber, status bar, home indicator: read from the iOS 27 Figma kit or the Simulator.
 - @3x / @2x scale factors behind every derived pt size: no Apple text states them. Duo inner 669 × 951 is derived from the ASC screenshot size: confirm in the Simulator.

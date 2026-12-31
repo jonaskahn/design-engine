@@ -99,6 +99,7 @@ Route: sketch · web · content · new design · output: unclear · load 12 file
 | web, default look applies (`intake/look.md` → Look question) | `platforms/web/look.md` |
 | `tune · color`, `tune · density`, color the only open slot, or mirror | `direction/palette-change.md` |
 | work tool with records (Surface) | `products/web/line-of-business.md` |
+| iPad, iPhone Duo or a resizable window in scope | `platforms/ios/large.md` |
 | device with no profile | `products/unknown-device.md` |
 | "stress test", "will it hold up", `tune · stress` | `checks/stress.md` |
 | DESIGN.md changed or shown, draft and exception lines too | `delivery/design-md.md`; new: `delivery/design-md-template.md` too |

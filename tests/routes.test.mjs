@@ -50,6 +50,7 @@ const JOBS = {
   'ready to ship, web': { limit: 147, mode: 'tune', surface: surface('application'), on: ['finish', 'finish, with live data', 'spacing or type changes'], cases: ['intake/project.md'] },
   'landing page': { limit: 208, mode: 'sketch', surface: surface('marketing'), kind: true, on: [...NEW, 'web', 'web, page structure open'], cases: ['intake/questions.md'] },
   'new app for two phones': { limit: 251, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md'] },
+  'new app for phone, tablet and foldable': { limit: 260, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md', 'platforms/ios/large.md'] },
   'browser extension': { limit: 208, mode: 'sketch', type: 'hosted', surface: surface('application'), job: true, on: [...NEW.slice(1), DATA[0], 'web'], cases: ['intake/questions.md'] },
   'game menus': { limit: 193, mode: 'sketch', type: 'game', job: true, on: [...NEW.slice(1), DATA[0]], cases: ['intake/questions.md'] },
   'TV app': { limit: 196, mode: 'sketch', type: 'tv', job: true, on: [...NEW.slice(1), DATA[0]], cases: ['intake/questions.md', 'intake/look.md'] },
