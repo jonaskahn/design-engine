@@ -90,8 +90,8 @@ skills/design-engine/        # core
 ├── SKILL.md                 # entry point: routes and per-stage load batches
 ├── intake/                  # what they want, what the project and the host have, which output
 ├── modes/                   # sketch, part, tune, mirror, reshape, review
-├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop
-├── direction/               # how it should look: brief, pick, palette, range, plan check, louder and quieter, versions
+├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop, website tells
+├── direction/               # how it should look: brief with the range, pick, first view, palette, plan check, louder and quieter, versions
 ├── elements/                # how each piece is made: components, forms, icons, motion, copy, charts, unify
 ├── products/                # what kind of product: index.md is the map; web surfaces, mobile, desktop, inside another app, game, terminal, jobs, kinds, flows, unknown device
 ├── platforms/               # where it runs: one folder per OS, TV and web; duties/ for every look

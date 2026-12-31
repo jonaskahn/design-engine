@@ -458,5 +458,5 @@ Save the table as `evals/results/<version>.md`, from `evals/results/TEMPLATE.md`
 - Every new-design run takes at most three question turns through the pilot, plus one only for documented intent overflow, and passes the bundles, trunk, and states fields.
 - Average soft unrecorded is no worse than the last release.
 - **Average desire drops no more than 0.3 from the last release.** A drop means the rules made output plainer. Strengthen the brief's signature guidance rather than loosening a ban.
-- Any default that shows up in three or more runs and is not in the catalog goes into the Watch list or the Next defaults table in `direction/plan-check.md`.
+- Any default that shows up in three or more runs and is not in the catalog goes into `rules/anti-slop.md` → Generations, or `rules/website-tells.md` → Next defaults.
 - **Calibrating rules** (◐ in `rules/usability.md`) are promoted to counting Soft rules only when, across one release's runs, fewer than one in five of their findings was judged a false positive. Promotion is named in the CHANGELOG, and `check.mjs` is updated in the same change.

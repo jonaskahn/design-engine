@@ -8,7 +8,7 @@ Contents: Loads · Which half · Required context · Shared rules · Full screen
 
 Stage 1: this file only as profile and surface. Pixels, fonts, radius, shadow, hover and the duties files of other platforms do not apply; the words, errors, undo and data rules do. Skip `platforms/web/look.md`, `elements/icons.md` and the web motion file. The check: `platforms/duties/all.md` → Rule and Judging, then → Duties here.
 
-Starting range (`direction/range.md`): Safe. Character sits in the layout, one accent of the 16 and the words.
+Starting range (`direction/brief.md`): Safe. Character sits in the layout, one accent of the 16 and the words.
 
 ## Which half
 

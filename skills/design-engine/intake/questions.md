@@ -15,7 +15,7 @@ Example, "add a billing screen": (1) plan and invoices · (2) payment methods ·
 
 ## Levels
 
-Five choices come in levels: creative range (`direction/range.md`), density (`rules/comfort.md`), icons (`elements/icons.md`), motion (`elements/motion.md`) and review (`checks/quick-check.md` → Review level). The tables there are starting points; the context decides: who uses it, how often, how long, on which device, with what content, market and existing design.
+Five choices come in levels: creative range (`direction/brief.md`), density (`rules/comfort.md`), icons (`elements/icons.md`), motion (`elements/motion.md`) and review (`checks/quick-check.md` → Review level). The tables there are starting points; the context decides: who uses it, how often, how long, on which device, with what content, market and existing design.
 
 - **Named or locked:** use it. State its cost once, when it has one.
 - **Confident:** the signals point to one level and none points elsewhere. Pick it, don't ask, and say it in one line with the reason: `Density: compact — [suggested] a work tool used all day; say regular to change`. A level outside its table's usual row says why.

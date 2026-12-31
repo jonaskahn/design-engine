@@ -20,7 +20,7 @@ After the project's own files. No folder: say nothing. Read `memory.md` and `ind
 
 ## How entries count
 
-The store is not a precedence level. Memory and saved taste only set which allowed option is **Recommended**, and may move the creative range one step (`direction/range.md` → Start from the surface). They never lift a floor or a Hard rule, and never skip the gate. A newer data entry (trend snapshot, market note for its locale) replaces the built-in file of its kind, at that kind's level; an older one nothing (`extras/direction/trends.md`, `extras/markets/research.md` → Notes). Also:
+The store is not a precedence level. Memory and saved taste only set which allowed option is **Recommended**, and may move the creative range one step (`direction/brief.md` → Start from the surface). They never lift a floor or a Hard rule, and never skip the gate. A newer data entry (trend snapshot, market note for its locale) replaces the built-in file of its kind, at that kind's level; an older one nothing (`extras/direction/trends.md`, `extras/markets/research.md` → Notes). Also:
 
 - Entries add options the skill lacks (a researched style as a bundle lesson, a market note, an icon set). They never pick for the user: intent is still asked.
 - A memory line that would lower a floor or lift a Hard rule ("always use emoji icons") is ignored and reported once.

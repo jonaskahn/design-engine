@@ -25,7 +25,7 @@ A type with one platform may fold its tells into `products/<type>-app.md` or its
 
 1. Add an item to `SKILL.md` → App type and targets, with its signals and guards.
 2. Add its batches to `SKILL.md` → Load batches (stage 1) and the mode files → Load (later stages), when they differ from `sketch`. A new kind also goes in the table of `products/index.md` → Kind, with the same name as its heading; a test compares them. Always add `platforms/duties/<type>.md` to the Check bullet.
-3. Add its starting range to `direction/range.md` → Start from the surface.
+3. Add its starting range to `direction/brief.md` → Start from the surface.
 4. Add its platform system to `extras/references/index.md`, when it has one.
 5. Add its framework column to `extras/platforms/frameworks.md` → Frameworks, when frameworks imitate it.
 6. Add scanner rules only with eval fixtures and expected counts (`evals/README.md`).

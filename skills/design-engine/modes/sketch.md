@@ -8,7 +8,7 @@ Question turns: routing, direction pick, pilot confirmation. One more only for o
 
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
-- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/range.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `elements/icon-sets.md` (web, icon set open), `rules/usability.md`, preview files (native, sample pages asked)
+- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `elements/icon-sets.md` (web, icon set open), `rules/usability.md`, preview files (native, sample pages asked)
 - **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
 - **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input), `elements/charts.md` (new screen has a chart), `checks/stress.md` (built screen shows people's or live data); rest loaded
 
@@ -20,7 +20,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 4. **Ground.** Name the subject's own world in one line: materials, instruments, artifacts, vernacular. Then:
    - market: record the answer to the routing Market line, or the stated one as `[suggested]` (`intake/market.md` → Choose);
    - first ideas, then the brief stub: `direction/plan-check.md` → First ideas, `direction/brief.md`, stub stage;
-   - divergence: `direction/range.md` → Diverge.
+   - divergence: `direction/brief.md` → Diverge.
    A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
 5. **Direction pick** (`direction/pick.md`), one question turn. Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
 6. **Lock** the pick (`direction/pick.md` → Lock): palette (`direction/palette.md` → Lock), type, shape and density as `[user]`.

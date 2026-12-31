@@ -18,7 +18,7 @@ settings:
   density: regular
   icon-set: <set, style, license — reason>
   icons: balanced
-  range: distinct     # derived from the kind (direction/range.md)
+  range: distinct     # derived from the kind (direction/brief.md)
   borders: structural
   text-direction: ltr
   breakpoints: [640, 1024, 1280]

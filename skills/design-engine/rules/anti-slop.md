@@ -1,6 +1,6 @@
 # Anti-slop
 
-Contents: Hard tells · Generations · Soft tells · Convention or cliché · Where the result goes. Next defaults, Watch list, Plan check: `direction/plan-check.md`
+Contents: Hard tells · Generations · Soft tells · Convention or cliché · Where the result goes. Web pages that are read or sell: `rules/website-tells.md` too. Plan check: `direction/plan-check.md`
 
 A tell is a default nobody chose. Banning one look moves a model to its next default, so a ban list alone never holds. The brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
 
@@ -32,15 +32,19 @@ Instead: spacing and grouping; tonal surface step; full 1px border around contai
 
 ## Generations
 
-Once a look is mocked, its escape becomes the next tell. Waves as of late 2026:
+Once a look is mocked, its escape becomes the next tell, and a rejected default sends a model to the next most likely one. Name both in the brief stub and skip both, unless the subject asks. Jumping waves is not a fix; ground the direction in the subject.
 
-| wave | look | most common in |
+| default | slides to | instead |
 |---|---|---|
-| 1 · "2022 look" | purple-to-blue gradients, glass panels, neon glow, sparkle icons | all models, early tools |
-| 2 · "paper editorial" | cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | Claude-family output (mirrors Anthropic's brand) |
-| 3 · "neo-brutal" | thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | GPT/Codex-family output |
+| **Wave 1 · "2022 look"** (all models): purple-to-blue gradients, glass panels, neon glow, sparkle icons | near-black with one loud accent; another hue nobody gave a job | color jobs first (`direction/palette.md` → Build); theme chosen for the audience |
+| **Wave 2 · "paper editorial"** (Claude family, mirrors Anthropic's brand): cream paper, terracotta or clay accent, oversized italic serif headline, tiny `01` labels, kicker eyebrows, broadsheet hairlines | neo-brutalism; grain overlays as "human touch" | neutrals and type from the subject |
+| **Wave 3 · "neo-brutal"** (GPT/Codex family): thick black borders, hard offset shadows, sticker badges, tilted stamps, marker-font notes | plain gray and hairlines everywhere | strength in the lead and the data, not in the frame |
+| Inter everywhere | Space Grotesk, Geist, Instrument Serif, Fraunces, Google Sans Flex | faces picked by role for this brief, or the system face |
+| three icon cards | bento grid; numbered 01/02/03 rows | let content length set the structure: often prose or a real list |
+| left-stripe callout | top stripe; thick underline under title | tint, full border or leading status icon |
+| rounded-2xl + shadow-lg | zero radius, hard offset shadows | the platform's or brand's shape scale |
 
-Jumping waves is not a fix; ground the direction in the subject. Watch for the next wave (`direction/plan-check.md` → Watch list); promoting one into this table is a release decision. Use *most common in* to check your own family harder, never to excuse others.
+The family names help you check your own output harder, never excuse others. A new wave enters this table by a release decision.
 
 ## Soft tells
 
@@ -49,57 +53,48 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Color
 
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
-- neon cyan or violet on near-black with glowing card borders; dark-only by reflex
-- second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`); near-black with one acid-green or vermilion accent; emerald fallback accent; teal or cyan default accent
+- an accent nobody gave a job (`direction/palette.md` → Build), whatever its hue
+- neon on near-black with glowing card borders; near-black with one loud accent; dark-only by reflex
+- cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`)
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
 
 ### Typography
 
-- one family for everything, no pairing, on marketing and personal sites; normal in tools, native apps and the web default look
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
 - Inter as stand-in for every proprietary brand face (use reference's own open fallback)
-- one italic, serif or accent-colored word in sans headline (`italic-word`)
-- tracked all-caps eyebrow over every section (`eyebrow-everywhere`); monospace labels and `A · B · C` meta strings as decoration
+- monospace labels and `A · B · C` meta strings as decoration
 - font declared in CSS but never loaded
-- oversized hero headline (`huge-heading`) with crushed negative tracking (`letter-spacing`); display weight 700+ by reflex
+- display weight 700+ by reflex. One family for everything is normal in tools and native apps
 - heading stragglers and one-word last lines (`text-wrap: balance` on headings, `pretty` on body)
 - ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
-- fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 ### Layout
 
-- centered hero, pill badge above, two buttons below
-- stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include a section only when the product has its content.
 - bento grids by reflex; decorative "01 / 02 / 03" (`numbered-labels`); everything centered
-- uniform padding and radius on everything (`uniform-section-padding`: every section `py-24`); broadsheet hairline styling
-- hero metric layout: big number, small label, supporting stats, gradient accent
+- uniform padding and radius on everything; broadsheet hairline styling
 - nested cards (`nested-cards`)
 - decorative 1px rule on one side (`one-sided-divider`); row separators in tables, lists and menus are fine
 - grid-line or graph-paper backgrounds on non-canvas pages (`grid-background`, *Codex*)
-- reflex masonry for content of one aspect ratio
 
 ### Components
 
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
-- icons in rounded-square tiles; pill buttons with permanent trailing arrow
-- fake window dots and terminal mockups; stock spotlight, beam, marquee (`marquee-band`) or meteor effects
+- icons in rounded-square tiles
 - purposeless dot-grid or noise-grain backgrounds
 - ghost cards: 1px hairline plus wide soft shadow on one element (`hairline-shadow`, *GPT/Codex*)
 - hard offset shadows (`hard-shadow`), thick black borders, sticker badges, tilted stamps (wave 3)
 - thick colored border on heavily rounded element; 32–44px radius on small cards (*Codex*)
-- repeating-gradient stripes; jagged organic `clip-path` masks; photos under a dark layer or 90%+ color wash; wave dividers (`wavy-cutout`)
+- repeating-gradient stripes; jagged organic `clip-path` masks
 - shape-assembled placeholder illustrations; rough hand-coded SVG mascots
 - pulsing "all systems operational" dot or blinking cursor as decoration
 
 ### Motion
 
-- same fade-up on every section (`fade-up-everywhere`); bounce easing; count-up stats
+- bounce easing; count-up stats
 - lift and scale on every card hover; transform on every image hover (*Gemini*)
-- scroll-driven reveals on every section; parallax (`elements/motion.md` → Eye comfort bans it)
 - staggered page-load cascades before the user can act
 - springs with overshoot on everything, opacity, color and large panels included
-- typewriter headings; magnetic buttons; cursor-following glows; forever-rotating gradient border
 - one slide transition for every navigation
 - skeletons with bright sweeping shimmer, worst in dark themes
 
@@ -109,8 +104,6 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - a missing convention, speed or status glyph that the icon level calls for (`icon-missing`)
 - Lucide with no `icon-set:` record (`icon-reflex`)
 - icons that don't earn their place: every settings row, heading, feature
-- stock feature icons: Sparkles, Zap, Shield, BarChart, Rocket, Globe, Layers (`lucide-five`)
-- grayscale logo walls; decorative avatar stacks (Hard with invented people)
 
 ### Copy
 

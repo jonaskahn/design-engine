@@ -82,4 +82,4 @@ Mode: design-only, every **Recommended** option accepted (`evals/README.md` → 
 
 ## New defaults seen in 3+ runs
 
-<pattern → added to Watch list or Next defaults in `direction/plan-check.md`>
+<pattern → added to Generations in `rules/anti-slop.md` or Next defaults in `rules/website-tells.md`>

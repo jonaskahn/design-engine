@@ -2,7 +2,18 @@
 
 Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md` files and forks.
 
-Contents: 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+Contents: 5.4.2 to 5.4.3 · 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
+
+## 5.4.2 to 5.4.3
+
+| 5.4.2 | 5.4.3 |
+| --- | --- |
+| `direction/range.md` | `direction/brief.md`, same headings |
+| `direction/pick.md` → Lead | `direction/first-view.md` → Lead |
+| `direction/plan-check.md` → Next defaults, Watch list | `rules/anti-slop.md` → Generations; for websites `rules/website-tells.md` → Next defaults |
+| `rules/anti-slop.md` → Soft tells, the lines about landing pages | `rules/website-tells.md` |
+
+New: `direction/first-view.md` · `rules/website-tells.md`
 
 ## 5.0.x to 5.1.0
 

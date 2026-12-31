@@ -114,7 +114,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 **Use when:** buyers choose between known options (plans, models, competitors).
 **Structure:** comparison first (sticky-header table or side-by-side columns, honest differences); explanation after.
 **Seen at:** apple.com/iphone/compare, Tesla model compare pages.
-**Slop guard:** three-tier pricing cards with a "most popular" ring (`rules/anti-slop.md` → Soft tells). Real comparisons: rows that matter, admitted trade-offs.
+**Slop guard:** three-tier pricing cards with a "most popular" ring (`rules/website-tells.md` → Soft tells). Real comparisons: rows that matter, admitted trade-offs.
 
 ### Campaign / poster page
 **Use when:** short-lived launch, event, drop or announcement; one message.
@@ -284,7 +284,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 **Use when:** playful personal brands where exploration is the point.
 **Structure:** windows, icons, dock opening projects; real keyboard and focus support; plain-list fallback for screen readers and small screens.
 **Seen at:** various creative coders' sites; poolsuite.net.
-**Slop guard:** fake window dots (`rules/anti-slop.md` → Soft tells) decorating an otherwise normal site. Commit fully or not at all.
+**Slop guard:** fake window dots (`rules/website-tells.md` → Soft tells) decorating an otherwise normal site. Commit fully or not at all.
 
 ### Now page + writing hub
 **Use when:** people who mostly write, wanting a home that changes.

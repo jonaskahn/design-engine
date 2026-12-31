@@ -8,7 +8,7 @@ Contents: Loads · Not for · Required context · Six questions · Shared rules 
 
 Stage 1: this file, `platforms/web/basics.md` and `products/web/application.md` (States only). The check: `platforms/duties/all.md`, `platforms/duties/web.md`, then → Duties here. `platforms/web/responsive.md`: its widths come from the host row, not from the device set. `platforms/web/look.md`: skipped where the host gives colors and type. The product's own pages outside the host (options page, landing page) are ordinary web.
 
-Starting range (`direction/range.md`): Safe. Character sits in the words, one accent and the empty state.
+Starting range (`direction/brief.md`): Safe. Character sits in the words, one accent and the empty state.
 
 ## Not for
 

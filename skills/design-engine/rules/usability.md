@@ -11,7 +11,7 @@ Order of needs: functional, reliable, usable, then pleasurable. Personality come
 | layer | covers | rule |
 |---|---|---|
 | **Skeleton** | navigation model, back and up, standard flows (search, auth, checkout, settings, forms, delete), control behavior, dialogs, state handling, platform idioms | **Conventional.** Follow the profile and the product's existing patterns. |
-| **Composition** | section order, hero composition, grid rhythm, block arrangement on content and marketing surfaces | **Subject-driven.** Silhouette test and Next defaults apply. |
+| **Composition** | section order, hero composition, grid rhythm, block arrangement on content and marketing surfaces | **Subject-driven.** Look check and next defaults (`rules/website-tells.md`) apply. |
 | **Skin** | type, color, imagery, illustration, voice, real content, motion character | **Specific.** Direction pick, signature and ledger live here. |
 
 Convention vs cliché: `rules/anti-slop.md` → Convention or cliché.

@@ -46,7 +46,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C40 | a review that "writes nothing" left probe files in the project | spec and output go in a temp folder | `extras/checks/verify.md` → Probe |
 | C41 | OS files tagged as duties some rules that no contract row holds (GNOME easing, KDE shortcut form and line length, the Windows focus ring's drawing) | only the duty is tagged; the rest is idiom | `platforms/duties/all.md`, each OS file → Default rules |
 | C42 | control metrics as floors under a custom look | no: contract floors stay, metrics belong to the native look | `platforms/duties/all.md` → Rule |
-| C43 | taste in memory shifted the creative range, though the store only recommends | one step at most, never to Bold on its own, said in the Range line | `direction/range.md` → Start from the surface |
+| C43 | taste in memory shifted the creative range, though the store only recommends | one step at most, never to Bold on its own, said in the Range line | `direction/brief.md` → Start from the surface |
 | C44 | AI chat: confirm every outside action, or offer undo | as UX-H7: confirm what cannot be undone, undo for the rest | `rules/usability.md` → UX-H7 |
 | C45 | skipped pilot: write the library or not | the handoff only; files when the user asks. The library of files is its own choice, never part of "docs" by itself | `modes/sketch.md` → Design-only |
 | C46 | a reshape's pilot over a confirmed DESIGN.md | the confirmed file stays; brief and bundle wait in `previews/direction.md` | `modes/reshape.md` → Pilot and library |

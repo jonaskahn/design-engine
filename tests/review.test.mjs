@@ -191,7 +191,7 @@ test('levels come from the context: picked when clear, asked when unsure, never 
   const read = (f) => readFileSync(join(core, f), 'utf8');
   const request = read('intake/questions.md');
   const rule = request.slice(request.indexOf('## Levels'), request.indexOf('## Redesign'));
-  const homes = ['direction/range.md', 'rules/comfort.md', 'elements/icons.md', 'elements/motion.md', 'checks/quick-check.md'];
+  const homes = ['direction/brief.md', 'rules/comfort.md', 'elements/icons.md', 'elements/motion.md', 'checks/quick-check.md'];
   for (const home of homes) {
     assert.ok(rule.includes(`\`${home}\``), `${home}: not named in the rule`);
     assert.match(read(home), /`intake\/questions\.md` → Levels/, `${home}: does not point to the rule`);

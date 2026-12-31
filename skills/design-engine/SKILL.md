@@ -74,7 +74,7 @@ The inventory's first line. `load N files`: stage 1, without SKILL.md and projec
 ```text
 Route: part · web · load 3 files
 Route: tune · color · web · application · confirmed library · output: result · load 14 files
-Route: sketch · web · content · new design · output: unclear · load 12 files
+Route: sketch · web · content · new design · output: unclear · load 13 files
 ```
 
 ## Load batches
@@ -99,6 +99,7 @@ Route: sketch · web · content · new design · output: unclear · load 12 file
 | web, default look applies (`intake/look.md` → Look question) | `platforms/web/look.md` |
 | `tune · color`, `tune · density`, color the only open slot, or mirror | `direction/palette-change.md` |
 | work tool with records (Surface) | `products/web/line-of-business.md` |
+| personal, marketing, commerce or content page | `rules/website-tells.md` |
 | iPad, iPhone Duo, Android fold, tablet or laptop, or a resizable window in scope | the target's `platforms/ios/large.md`, `platforms/android/large.md` |
 | device with no profile | `products/unknown-device.md` |
 | "stress test", "will it hold up", `tune · stress` | `checks/stress.md` |

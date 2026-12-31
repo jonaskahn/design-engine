@@ -14,27 +14,6 @@ The first idea for a brief is the one every run has. Write it down, then leave i
 
 Not counted: what the user named, a lock, the platform's own face and controls, the plain name of a screen ("Invoices").
 
-## Next defaults
-
-A rejected default sends a model to the next most likely one. Name that one in the brief stub too, and skip it unless the subject asks for it.
-
-| rejected | slides to | instead |
-|---|---|---|
-| purple → blue gradient | teal, cyan or emerald accent; cream and terracotta | hue from the subject (`direction/palette.md` → Build) |
-| Inter everywhere | Space Grotesk, Geist, Instrument Serif, Fraunces, Google Sans Flex | faces picked by role for this brief, or the system face |
-| centered hero + pill + two buttons | left split hero with tilted screenshot; broadsheet hairlines | hero from the subject's own artifact (`products/web/page-structures.md` → Hero) |
-| three icon cards | bento grid; numbered 01/02/03 rows | let content length set the structure: often prose or a real list |
-| glass navbar | solid bar with bottom hairline | solid bar one tonal step off the canvas, no rule |
-| left-stripe callout | top stripe; thick underline under title | tint, full border or leading status icon |
-| rounded-2xl + shadow-lg | zero radius, hard offset shadows (wave 3) | the platform's or brand's shape scale |
-| dark neon on near-black | near-black with one acid-green or vermilion accent | theme chosen for the audience |
-| fade-up on every section | scroll-driven reveal everywhere; staggered load cascade | native motion plus at most one orchestrated moment |
-| "Elevate your workflow" | "Built for teams who…", "Finally, a…" | the user's own words for what it does |
-
-## Watch list
-
-Not tells yet, but heading there. Use only when chosen, with a reason: Google Sans Flex as default face · native scroll-driven storytelling · masonry galleries · web "liquid glass" · neo-brutalism as escape from wave 2 · left split hero with tilted screenshot · grain overlays as "human touch".
-
 ## Plan check
 
 Runs twice: a light pass on each bundle before it is offered (`direction/pick.md` → Pre-check); a full pass on the picked direction and full brief, before the pilot or any build. Repeat until it passes.

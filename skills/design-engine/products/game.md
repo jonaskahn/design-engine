@@ -8,7 +8,7 @@ Contents: Loads · Two layers · Required context · Text · Shell · In play ·
 
 Stage 1: this file, plus `products/focus-app.md` when it takes a controller or keyboard. Then where it runs: the browser `platforms/web/basics.md`; iPhone and Android the look files of their row in `SKILL.md → App type and targets`; PC, console and handheld no OS look: the game draws everything. The check: `platforms/duties/all.md`, → Duties here, and on phones `platforms/duties/mobile.md`. A page that sells the game is marketing.
 
-Starting range (`direction/range.md`): Safe shell; Bold in play, as far as the art allows.
+Starting range (`direction/brief.md`): Safe shell; Bold in play, as far as the art allows.
 
 ## Two layers
 

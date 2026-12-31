@@ -8,7 +8,7 @@ Contents: Loads · Not covered · Shared by both · Numbers · Where they differ
 
 Stage 1: this file and `products/focus-app.md`; also `platforms/multi-target.md` for both systems or a phone app beside it. No phone look file, no web profile. The check: `platforms/duties/all.md` and → Duties here. `settings.look` works as on any platform: native controls by default, brand in pictures, words and accent.
 
-Starting range (`direction/range.md`): Safe controls; Distinct in pictures, the lead of the home screen and the player.
+Starting range (`direction/brief.md`): Safe controls; Distinct in pictures, the lead of the home screen and the player.
 
 ## Not covered
 

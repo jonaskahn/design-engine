@@ -94,7 +94,7 @@ One at a time, in this order. Before each: one short line ("Pass 2 of 4: UX"), t
 
 1. **Walk-through,** before any rule file: be the user of the top tasks, three at most. Say what you see, what you do, what you expect next. Note each stop, wrong turn, doubt and lost input. Then write the strongest case that the screen fails its first task, five sentences at most. A claim that holds on the captures is a finding; drop the rest.
 2. **UX:** `rules/usability.md`, Floor and Hard rules first, then Soft. Each step of the top tasks: clear without explanation? The surface's Watch for.
-3. **Anti-slop:** `rules/anti-slop.md` and `checks/app-tells.md` with tests 1–8 above. Hierarchy, rhythm, type and color: name the weakest, and why.
+3. **Anti-slop:** `rules/anti-slop.md` (a page that is read or sells: `rules/website-tells.md` too) and `checks/app-tells.md` with tests 1–8 above. Hierarchy, rhythm, type and color: name the weakest, and why.
 4. **Platform rules:** `platforms/duties/all.md` and the target's own duties file, row by row: kept, broken, or not checked.
 
 The report gives the level and names a pass that did not run.

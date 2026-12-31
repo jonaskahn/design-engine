@@ -1,6 +1,6 @@
 # Styles
 
-Named looks a user may ask for ("glassy", "brutalist", "retro"). Not references: no owner, no tokens. A Bold outlier may borrow one (`direction/range.md` → Range). A named style stays `[user]` (`extras/direction/trends.md` → When).
+Named looks a user may ask for ("glassy", "brutalist", "retro"). Not references: no owner, no tokens. A Bold outlier may borrow one (`direction/brief.md` → Range). A named style stays `[user]` (`extras/direction/trends.md` → When).
 
 - Build the current form, never the first-wave form. The look carries the subject, never replaces it.
 - A style never lifts a Hard tell (`rules/anti-slop.md` → Hard tells) or a floor.
@@ -9,7 +9,7 @@ Named looks a user may ask for ("glassy", "brutalist", "retro"). Not references:
 
 ## Styles
 
-Risk: low (no tell alone), medium (Soft or Watch-list tell by reflex), high (a wave, `rules/anti-slop.md` → Generations; or Tier C, `extras/direction/trends.md` → Snapshot).
+Risk: low (no tell alone), medium (Soft tell by reflex), high (a wave, `rules/anti-slop.md` → Generations; or Tier C, `extras/direction/trends.md` → Snapshot).
 
 style | current form | fits; tell risk
 ---|---|---

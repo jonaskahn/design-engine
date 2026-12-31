@@ -40,7 +40,7 @@ Highest first:
 
 - An explicit override is applied, its cost stated once. A request that only implies a conflict becomes one question.
 - A Soft rule (soft tell or `UX-S*`) lifts when levels 3–7 chose otherwise, or when the brief records a reason tied to the subject. Record it under Deliberate exceptions. Platform-profile patterns need no record.
-- A taste the user stated before is not a level. It only sets which allowed option is **Recommended**, and may move the creative range one step (`direction/range.md` → Start from the surface). It never lifts a floor or a Hard rule, and never skips a check.
+- A taste the user stated before is not a level. It only sets which allowed option is **Recommended**, and may move the creative range one step (`direction/brief.md` → Start from the surface). It never lifts a floor or a Hard rule, and never skips a check.
 - A locked design that already holds a Hard tell keeps it where it is. `tune` never restyles outside its scope. New components don't adopt it. Report it once in Build Notes, the fix as **Recommended**. The user keeps it: record an exception with `source: locked`.
 
 ## Tiers

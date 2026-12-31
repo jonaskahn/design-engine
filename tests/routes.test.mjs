@@ -48,7 +48,7 @@ const JOBS = {
   'new dashboard with charts': { limit: 220, mode: 'sketch', surface: surface('application'), kind: true, job: true, on: [...NEW, DATA[0], 'web', 'web, page structure open', 'screen has a chart', 'new screen has a chart'], cases: ['intake/questions.md'] },
   'make a part louder, quieter or simpler, web': { limit: 143, mode: 'tune', surface: surface('application'), on: ['louder, quieter, simpler', 'spacing or type changes'], cases: ['intake/project.md'] },
   'ready to ship, web': { limit: 147, mode: 'tune', surface: surface('application'), on: ['finish', 'finish, with live data', 'spacing or type changes'], cases: ['intake/project.md'] },
-  'landing page': { limit: 208, mode: 'sketch', surface: surface('marketing'), kind: true, on: [...NEW, 'web', 'web, page structure open'], cases: ['intake/questions.md'] },
+  'landing page': { limit: 208, mode: 'sketch', surface: surface('marketing'), kind: true, on: [...NEW, 'web', 'web, page structure open'], cases: ['intake/questions.md', 'rules/website-tells.md'] },
   'new app for two phones': { limit: 251, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md'] },
   'new app for phone, tablet and foldable': { limit: 260, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/questions.md', 'intake/look.md', 'platforms/ios/large.md', 'platforms/android/large.md'] },
   'browser extension': { limit: 208, mode: 'sketch', type: 'hosted', surface: surface('application'), job: true, on: [...NEW.slice(1), DATA[0], 'web'], cases: ['intake/questions.md'] },
@@ -154,7 +154,7 @@ test('the example route lines count their files right', () => {
   const want = [
     count(JOBS['small fix']),
     count(JOBS['color change']),
-    count({ mode: 'sketch', surface: surface('content'), on: ['new design or unsettled market', 'web, page structure open'], cases: ['intake/questions.md'] }),
+    count({ mode: 'sketch', surface: surface('content'), on: ['new design or unsettled market', 'web, page structure open'], cases: ['intake/questions.md', 'rules/website-tells.md'] }),
   ];
   assert.deepEqual(lines.map((l) => +/load (\d+) files/.exec(l)[1]), want);
 });

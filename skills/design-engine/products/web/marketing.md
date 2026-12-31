@@ -29,7 +29,7 @@ Page structure open: pick first, `products/web/layouts.md` → Marketing. Cinema
 
 ## Section-level alternatives to the stock sequence
 
-Form from content, not habit (stock sequence: `rules/anti-slop.md` → Soft tells):
+Form from content, not habit (stock sequence: `rules/website-tells.md` → Soft tells):
 
 - **Proof:** one deep case study with real numbers beats logo strip plus three testimonials; own public numbers (status page, open-source stars, docs traffic) beat invented ones.
 - **Features:** show it working (annotated screenshot, short real clip), not icon cards; group by job, not in threes.
