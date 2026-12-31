@@ -58,11 +58,16 @@ test('a stress test has rows for every app, web, phone and desktop, each with it
   for (const name of ['Every app', 'Web', 'Phone', 'Desktop']) {
     const rows = section(read('checks/stress.md'), name).filter((l) => /^\| /.test(l)).slice(1);
     assert.ok(rows.length >= 6, `${name}: ${rows.length} rows`);
-    for (const r of rows) assert.match(r.split('|')[3], /UX-|rules\/|platforms\/|TEXT\.|✓ /, r);
+    for (const r of rows) assert.match(r.split('|')[4], /UX-|rules\/|platforms\/|TEXT\.|✓ /, r);
   }
 });
 
-test('zero, missing, not loaded, waiting and out of date have five looks', () => {
-  const rows = section(read('elements/components.md'), 'Honest data').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[1].split(':')[0].trim());
-  assert.deepEqual(rows, ['zero', 'missing', 'not loaded yet', 'waiting', 'out of date']);
+test('what is not known says so, and says what may still rest on it', () => {
+  const rows = section(read('elements/components.md'), 'Honest data').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|').map((c) => c.trim()));
+  assert.deepEqual(rows.map((r) => r[1]), ['zero, counted', 'too small to show', 'nobody has it', 'it does not apply', 'not loaded yet', 'sent, not confirmed', 'known, maybe old', 'not measured']);
+  for (const r of rows) assert.ok(r[2] && r[3], `${r[1]}: what it looks like, and what rests on it`);
+  assert.match(rows[2][2], /never 0/);
+  assert.match(rows[4][3], /the action waits/);
+  assert.match(rows[5][3], /no second try/);
+  assert.match(rows[6][3], /money, health and safety ask for a fresh value first/);
 });

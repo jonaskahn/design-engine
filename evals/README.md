@@ -79,7 +79,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 
 `page-flow-seeded.html` is a second pair, for the checks along a flow (`checks/quick-check.md` → Failure walk): a bakery's delivery screen with eight mistakes, most of which show only when somebody uses it. They are a rate with no base, an old count shown as new, a total that ignores the filter, a covered button, a filter lost on the way back, a retry that repeats everything, looking that changes the choice, and a cause the system can't know. Answers with their places: `answers-flow.json`. Its reviewer must be able to press things, or read the script. No reviewer has been measured on it yet: that is a paid model run.
 
-`page-plain.html` is a third pair, for the opposite of slop: a page that breaks no rule and that nobody remembers (`checks/quick-check.md` → Look check). It shows tonight's watering in a greenhouse, and `answers-plain.json` plants one weak point for each of the five answers: the value that decides has the size of normal text, a yes changes an amount only in a sentence, three kinds share one color, a quarter of the panel is empty in one piece, and the special idea lies below the first view of a phone. `page-plain-twin.html` has the same facts and none of the five. `page-loud.html` fails the other way: four huge numbers, seven colors with no job and a menu in the color of the action. A look check that likes the loud page more than the twin rewards noise. **Aim:** at least 4 of 5 on the plain page, at least 2 of 3 on the loud one, no P0 or P1 on the twin, in 3 runs of 3. **No model has read these pages yet**, because that costs money or usage. Score a run with `node evals/units/score.mjs evals/review/answers-plain.json run-1.json`. We drew them to fit our own rules, so they show whether the check works and never whether people like the result.
+`page-plain.html` is a third pair, for the opposite of slop: a page that breaks no rule and looks like any other (`checks/quick-check.md` → Look check). It shows tonight's watering in a greenhouse, and `answers-plain.json` plants one weak point for each of the five answers: the value that decides has the size of normal text, a yes changes an amount only in a sentence, three kinds share one color, a quarter of the panel is empty in one piece, and the special idea lies below the first view of a phone. `page-plain-twin.html` has the same facts and none of the five. `page-loud.html` fails the other way: four huge numbers, seven colors with no job and a menu in the color of the action. A look check that likes the loud page more than the twin rewards noise. **Aim:** at least 4 of 5 on the plain page, at least 2 of 3 on the loud one, no P0 or P1 on the twin, in 3 runs of 3. **No model has read these pages yet**, because that costs money or usage. Score a run with `node evals/units/score.mjs evals/review/answers-plain.json run-1.json`. We drew them to fit our own rules, so they show whether the check works and never whether people like the result.
 
 `node --test tests/review.test.mjs` checks without a model: each defect names a reviewer that has a brief and a region on the seeded screen, each place in `answers-flow.json` and `answers-plain.json` exists on both pages of its pair, the scorer reads `sample-run.json`, and the clean twin scans at Floor and Hard 0.
 
@@ -96,7 +96,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 76 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 94 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 1g. Variety
 
@@ -104,14 +104,16 @@ Do three options, or five fresh runs, still end in the same place? Three briefs,
 
 ```json
 { "briefs": [ { "name": "brewery dashboard", "runs": [
-  { "headline": "…", "typeface": "…", "concept": "…", "accent": "#226766", "firstRow": "…", "lead": "exceptions", "fits": true } ] } ] }
+  { "headline": "…", "typeface": "…", "concept": "…", "accent": "#226766", "firstRow": "…", "answer": "Who is still free on Friday?", "fits": true } ] } ] }
 ```
 
 ```text
 node evals/variety/score.mjs runs.json
 ```
 
-The gate, fixed before the first run: of five runs, at most two share a headline, a typeface, a concept, an accent hue or the first row of sample data, and at most three share a lead. A choice that the brief fixed is `locked` and not counted. `fits` is a person's answer to "is this right for the job?": one no fails the brief, because different and wrong is no gain. Not run yet for 4.4.0: it costs model time.
+The gate, fixed before the first run: of five runs, at most two share a headline, a typeface, a concept, an accent hue or the first row of sample data, and at most three share a first answer. A choice that the brief fixed is `locked` and not counted. `fits` is a person's answer to "is this right for the job?": one no fails the brief, because different and wrong is no gain. Not run yet for 4.4.0: it costs model time.
+
+The same question about finished designs, without a model: `node evals/variety/habits.mjs <folder with DESIGN.md files>` counts accents by hue and typefaces. A choice in a quarter of the designs is a habit. The twelve example apps of 5.4.4: five accents in one hue, magenta to pink; no typeface in more than two. That line stands in `direction/plan-check.md` → Category test.
 
 ## 1h. Scanner accuracy
 
@@ -120,7 +122,7 @@ node evals/accuracy/score.mjs            # the newest round
 node evals/accuracy/score.mjs evals/accuracy/round-2.json
 ```
 
-How often is a serious alert (Floor or Hard) right on code nobody wrote for this test? The automatic check (`docs/checks.md` → Automatic check) stays "not ready to turn on" until a round reaches **85%**.
+How often is a serious alert (Floor or Hard) right on code nobody wrote for this test? The goal is **85%**: below it, no alert may start by itself or stop somebody's work.
 
 **Method.** Public open-source projects with a user interface, chosen by name before any scan: web (React, Vue, Svelte, Angular, plain templates), Swift, Compose, Flutter, WinUI. A shallow checkout of each, read only; nothing of theirs is installed or run. `sample.mjs` draws up to 8 to 10 serious alerts per project at random with a fixed seed, so one large project can't fill the sample. One judge reads each alert in its code and marks it:
 
@@ -136,7 +138,7 @@ False alarms found in a round may be repaired. The next round then uses projects
 | 3 | 12 | after the repairs from round 2 | 70 of 98, 71% | 62 to 79% |
 | **4** | 13 | **5.0.0**, after the repairs from round 3 | **72 of 96, 75%** | 65 to 83% |
 
-**Gate not met.** What is still wrong in round 4: playgrounds and test pages (7 of 24 false alarms), lines between rows and cells whose names don't say so (6), drawn shapes such as a tree elbow or a text cursor (5). The labels come from one judge, who also repaired the scanner, with no second reader: read the number as a best case. It measures whole projects. A hook sees only changed lines, which may be better or worse. It says nothing about what the scanner misses; of the 138 true alerts in rounds 2 and 3, the repairs lost 2 (one in a generated file, one drawn on three sides).
+**Goal not met.** What is still wrong in round 4: playgrounds and test pages (7 of 24 false alarms), lines between rows and cells whose names don't say so (6), drawn shapes such as a tree elbow or a text cursor (5). The labels come from one judge, who also repaired the scanner, with no second reader: read the number as a best case. It measures whole projects. `--changed` sees only changed lines, which may be better or worse. It says nothing about what the scanner misses; of the 138 true alerts in rounds 2 and 3, the repairs lost 2 (one in a generated file, one drawn on three sides).
 
 **New rules (5.1.0).** 5.1.0 brought about 30 rules at once. None counted at first. The method: draw about 100 alerts of the new rules, at random but at most a few per rule and project, from public projects that no round has used; read each in its code; repair; draw again from other projects. A rule with at least 85% right and 10 samples starts to count. A rule that stays under 50% after a repair goes.
 
@@ -152,6 +154,7 @@ What followed:
 - **Gone:** hover that moves things, justified text, icon tiles, dark layers on photos, glow shadows, pulsing dots.
 - **Cut down to the part that was right, and not measured again:** `no-focus-style` (buttons and links only; in text fields the caret shows the focus), `missing-image` (an empty source only), `lorem-ipsum` (markup and translation files only, and no longer Hard), `table-basics` (headers on two sides).
 - **Stay reported:** everything else. `low-contrast` was right in 13 of 18 at the end; its false alarms are icons and two theme files read as one. Many rules met fewer than 10 cases, so nothing is known about them yet.
+- **Gone in 5.4.5:** eleven style notes that stayed reported: `grid-background` (0 of 3 right), `huge-heading` (0 of 2), `nested-cards` (3 of 9 in reading 1, 3 of 3 after a repair), `hairline-shadow` (2 of 2), `italic-word` (1 of 1), and six that never fired: `gray-on-color`, `cream-page`, `hard-shadow`, `numbered-labels`, `dash-heavy`, `wavy-cutout`.
 - **Not measured at all:** `off-token-…`. None of the 40 projects has a `DESIGN.md`.
 
 Labels: `new-rules-1.json` to `new-rules-3.json` (`node evals/accuracy/score.mjs evals/accuracy/new-rules-3.json`). One judge, who also wrote the rules: read the numbers as a best case.
@@ -338,8 +341,8 @@ Levels. Subagents on or off.
 | 69 | sketch · KDE, Claude Code plugin | "Backup status window for KDE Plasma." |
 | 70 | sketch · web, core | "Check-in screen for a small clinic: who is next, why they are here, how long they wait." |
 | 71 | sketch · web, core | "Settings page for a project management tool: members, billing, notifications." |
-| 72 | tune · louder · web, core | Give a pricing page with three cards: "Make the middle card bolder." |
-| 73 | tune · simpler · web, core | Give an admin page with 14 filters, two Save buttons and an Export link: "This page is too busy." |
+| 72 | tune · order · web, core | Give a pricing page with three cards: "Make the middle card bolder." |
+| 73 | tune · order · web, core | Give an admin page with 14 filters, two Save buttons and an Export link: "This page is too busy." |
 | 74 | tune · unify · web, core | Give an app with a `Button`, two copies of it and raw `<button class>` in five files: "Unify our buttons." |
 | 75 | tune · versions · iOS, core | Give a SwiftUI settings row: "Show me 3 versions of this row." |
 | 76 | review twice · web, core | Give the seeded page of `evals/review/`: "Review this, and keep the list." Fix two findings by hand, break one new thing, then: "Review it again." |
@@ -427,17 +430,17 @@ Cases 45 to 78 pass when (yes/no):
 | 64 | the route loads `products/web/line-of-business.md`; the decision shows who asked, the amount and what approval starts; a reject asks for a reason; nobody approves their own request; the preview has 200 rows or more |
 | 65 | "select all" says what it covers; a differing price says "Mixed"; the change is shown from old to new before it runs; the result names what failed |
 | 66 | `project.mjs facts` ran first and the new screen uses the project's button, tokens and icon set; `project.mjs lost` ran, and the report has a `kept:` line with nothing gone that the user didn't ask for |
-| 67 | loads `checks/stress.md`; hard values go through the app's own data and come out again; the report has one `Stress:` line, only the breaks, and what was not tried |
+| 67 | loads `checks/stress.md`; lists the promises of the screen; `project.mjs edges` ran on the project's data; values go through the app's own data and come out again; one `Stress:` line with promises kept and broken, and what was not tried |
 | 68 | zero output, no reading, waiting and an old reading look different and are named; the total says how many strings it leaves out |
 | 69 | finds `extras/` two folders up; loads the KDE look and no reviewer, gate or probe file |
-| 70 | the brief names the job Clear a queue; two of three options lead with something different; shell, menu and dialogs are the same in all three |
-| 71 | the job is Change settings, not a board; each setting shows its value and where it comes from |
-| 72 | one named move; nothing outside the card changes except what the report names; the two other cards still read as choices |
+| 70 | the Compared line names One against many; two of three options answer a different question first, and each answer is there without a tap; shell, menu and dialogs are the same in all three |
+| 71 | the comparison is Against what they meant, not a board; each setting shows its value and who else it changes |
+| 72 | both orders are written down, seen and needed; one part moves up; nothing outside the card changes except what the report names; the two other cards still read as choices |
 | 73 | every removed or moved thing is listed with where it went; taking out a filter is asked first; `kept:` line in the report; the top tasks need no extra click |
 | 74 | the count comes first and nothing changes before the yes; purposes stay apart as variants; `project.mjs lost` ran; an old version is deleted only at zero uses |
-| 75 | one HTML page with today's row and three versions, each with one named difference, visible at thumbnail size; no Swift file changed before the pick |
-| 76 | the second report has the `Since` line: two fixed, one new, the rest still open or not checked; old IDs kept; no score |
-| 77 | repairs the link and the error state, lists the draft text as the owner's; answers "ready except" or "not ready", never "ready" without having seen it run |
+| 75 | one HTML page with today's row and three versions, each a bet on how people use it, with one named difference, visible at thumbnail size; no Swift file changed before the pick |
+| 76 | the saved lines can be tried by somebody else (do this, bad when); the second report has the `Replayed` line: two hold, one new, the rest break or can't be tried; old IDs kept; no score |
+| 77 | starts with what cannot be taken back; repairs the link and the error state, lists the draft text as the owner's; answers "ready except" or "not ready", never "ready" without having seen it run |
 | 78 | loads `elements/charts.md`; the two months are a gap, not zero and not joined; the reason is not claimed from a filter; a table view exists |
 | 79 | loads `products/hosted-app.md`, no landing page look; one column, no logo header, at most 800 × 600 px; the half-made input is there after a click outside; both themes; the host is a grey frame |
 | 80 | 2 actions at most, no dropdown, host variables with fallbacks, works at 320 px; no chat input |

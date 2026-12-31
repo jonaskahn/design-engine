@@ -1,5 +1,5 @@
-// What gives a design its own face, and the words people use for it: jobs and leads, first ideas, plain words,
-// versions on one page, a review that remembers, charts.
+// What gives a design its own face, and the words people use for it: what is compared, the first answer, the category
+// test, plain words, versions on one page, a review that can be tried again, charts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read, section } from './rules.mjs';
@@ -8,42 +8,51 @@ import { items, stages } from './routes.mjs';
 const text = (file, title) => section(read(file), title).join('\n');
 const headings = (file) => read(file).split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
 
-test('the map names every job, and each job says what stays, what is compared, what comes before the tap, what is hard and what leads', () => {
-  const rows = section(read('products/index.md'), 'Job').filter((l) => l.startsWith('| ')).slice(1);
-  const named = rows.flatMap((r) => r.split('|')[2].trim().split(' · ')), jobs = headings('products/jobs.md');
-  assert.deepEqual([...named].sort(), [...jobs].sort());
-  assert.equal(jobs.length, 16);
-  for (const j of jobs) {
-    const lines = section(read('products/jobs.md'), j).filter(Boolean);
-    assert.deepEqual(lines.map((l) => /^- \*\*([^*]+):\*\* /.exec(l)?.[1]), ['In view', 'Compare by', 'Before the last tap', 'Hard case', 'Can lead'], j);
-    assert.equal(lines[4].split(' · ').length, 3, `${j}: three leads, one per option`);
+test('the map names every comparison, and each says what stands side by side, how it is drawn, what it hides and what comes first', () => {
+  const rows = section(read('products/index.md'), 'Comparison').filter((l) => l.startsWith('| ')).slice(1);
+  const named = rows.map((r) => r.split('|')[2].trim()), shapes = headings('products/comparison.md');
+  assert.deepEqual([...named].sort(), [...shapes].sort());
+  assert.equal(shapes.length, 7);
+  for (const s of shapes) {
+    const lines = section(read('products/comparison.md'), s).filter((l) => l.startsWith('- '));
+    assert.deepEqual(lines.map((l) => /^- \*\*([^*]+):\*\* /.exec(l)?.[1]), ['Side by side', 'Draw', 'Looks right, is wrong', 'First answer'], s);
+    const asks = lines[3].replace(/^.*?:\*\* /, '').split(' · ');
+    assert.equal(asks.length, 3, `${s}: three first answers, one per option`);
+    for (const a of asks) assert.match(a, /\?$/, `${s}: a question, not a style`);
   }
-  assert.match(text('products/index.md', 'Job'), /never by a word in the request/);
+  assert.match(text('products/index.md', 'Comparison'), /never from a word in the request/);
+  // every kind of comparison has its chart, and the other way round
+  const charts = section(read('elements/charts.md'), 'Which one').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[1].trim());
+  assert.deepEqual(charts, ['one against many', 'something against a limit', 'now against before', 'two that should agree', 'now against the usual']);
 });
 
-test('options of a work tool differ in what leads, and never in the navigation', () => {
-  const lead = text('direction/first-view.md', 'Lead');
-  assert.match(lead, /at least two of the three bundles lead with something different/);
-  assert.match(lead, /\*\*Navigation stays:\*\* the shell, menu, back, .* are identical in every bundle/);
+test('options of a work tool answer different questions first, and never move the navigation', () => {
+  const first = text('direction/first-view.md', 'First answer');
+  assert.match(first, /at least two of the three answer a different one/);
+  assert.match(first, /\*\*Navigation stays:\*\* the shell, menu, back, .* are identical in every bundle/);
+  assert.match(first, /The answer is there without a tap, a hover or a sum in the head/);
   assert.doesNotMatch(read('direction/pick.md'), /prefer hue, type and shape/);
-  assert.match(text('direction/plan-check.md', 'Plan check'), /^9\. \*\*First ideas\*\*/m);
+  assert.match(text('direction/plan-check.md', 'Plan check'), /^9\. \*\*Category test\*\*/m);
   assert.match(text('direction/pick.md', 'Pre-check'), /items 1, 3, 4, 7, 8, 9,/);
 });
 
-test('the first idea is noted before the readings and carries one option at most', () => {
-  const ideas = text('direction/plan-check.md', 'First ideas');
-  assert.match(ideas, /Before the readings/);
-  for (const what of ['headline', 'typeface', 'concept']) assert.ok(ideas.includes(what), what);
-  assert.match(ideas, /\*\*at most one\*\*/);
+test('what the category word gives is written down first, and only a fact of the brief replaces it', () => {
+  const cat = text('direction/plan-check.md', 'Category test');
+  assert.match(cat, /\*\*Before the readings,\*\*/);
+  for (const what of ['headline', 'typeface', 'picture', 'accent', 'example data']) assert.ok(cat.includes(what), what);
+  assert.match(cat, /\*\*The right column is a fact\*\* from the brief/);
+  assert.match(cat, /\*\*Of three options, one\*\* may keep the category's own picture/);
+  assert.match(cat, /Never by lot/);
   const stub = read('direction/brief.md');
-  assert.ok(stub.indexOf('\nFirst ideas ') > 0 && stub.indexOf('\nFirst ideas ') < stub.indexOf('\nReadings '), 'the brief has a line for them, before the readings');
+  assert.ok(stub.indexOf('\nFrom the category ') > 0 && stub.indexOf('\nFrom the category ') < stub.indexOf('\nReadings '), 'the brief has a line for them, before the readings');
 });
 
 test('the first view: one value decides, the idea sits on it, and room that is left has an owner', () => {
   const value = text('direction/first-view.md', 'Deciding value'), space = text('direction/first-view.md', 'Empty space');
   assert.match(value, /`LEAD\.times`/);
   assert.match(value, /whole in the first view at every width, phone included, and stand before the buttons/);
-  assert.match(value, /Never blow up a number/);
+  assert.match(value, /Where the two sides of the comparison meet/);
+  assert.match(text('products/comparison.md', 'Nothing to compare'), /Never blow up a number/);
   assert.match(space, /`LEAD\.empty`/);
   assert.match(space, /Never a new card/);
   for (const m of ['sketch', 'tune']) assert.ok(stages(m).flatMap((s) => items(s.text)).some((i) => i.item === 'direction/first-view.md' && i.when), `${m} opens it in its case`);
@@ -66,16 +75,18 @@ test('daily use lowers motion only; native, money and health stay safe', () => {
   assert.match(rows.join('\n'), /Used all day: less motion/);
 });
 
-test('the hard part comes before the subject, and the familiar object is one option at most', () => {
+test('what is compared comes before the subject, the signature draws it, and the familiar object is one option at most', () => {
   const stub = read('direction/brief.md');
-  assert.ok(stub.indexOf('\nHard part ') < stub.indexOf('\nSubject world '));
-  assert.match(text('direction/plan-check.md', 'First ideas'), /best-known object of the trade.*"the familiar one"/s);
+  assert.ok(stub.indexOf('\nCompared ') > 0 && stub.indexOf('\nCompared ') < stub.indexOf('\nSubject world '));
+  assert.match(stub, /\*\*The signature is the comparison, drawn\*\*/);
+  assert.match(stub, /cover its numbers\. The answer can still be seen/);
+  assert.match(text('direction/plan-check.md', 'Category test'), /the reply calls it "the familiar one"/);
   assert.match(text('direction/first-view.md', 'Drafts'), /Only for the main screen of a new app/);
 });
 
 test('the look check has five answers, for laptop and phone, and none can be skipped in silence', () => {
   const look = text('checks/quick-check.md', 'Look check');
-  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Remembered']);
+  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Only here']);
   assert.match(look, /laptop and phone/);
   assert.match(look, /P1 at the pilot/);
   assert.match(look, /"look check not run"/);
@@ -90,50 +101,75 @@ test('a page has a first view of its own: what the request names is seen, the he
   assert.match(page, /\*\*One filled button in view\*\*/);
   assert.match(text('rules/usability.md', 'Soft'), /a filled button there and one below are two, the same action too/);
   assert.match(read('direction/first-view.md'), /a page has its own: `rules\/website-tells\.md` → First view of a page/);
-  assert.match(read('direction/brief.md'), /^Lead .*a page: picture or headline, what the request names, headline size/m);
+  assert.match(read('direction/brief.md'), /^First answer .*a page: picture or headline, what the request names, headline size/m);
   const look = text('checks/quick-check.md', 'Look check');
   assert.match(look, /How many filled buttons\?/);
   assert.match(look, /a line for each \(laptop: 1280 × 720\)/);
   assert.match(look, /First view of a page/);
 });
 
-test('the familiar picture of a place is noted and named, and a long list never hides its prices', () => {
-  const ideas = text('direction/plan-check.md', 'First ideas');
-  assert.match(ideas, /headline, typeface, concept, picture, accent color/);
-  assert.match(ideas, /the postcard of a place .* are noted too.*"the familiar one"/);
-  assert.match(text('checks/quick-check.md', 'Look check'), /a familiar picture is named so in the reply/);
+test('the postcard of a place counts as the category, our own habits too, and a long list never hides its prices', () => {
+  const cat = text('direction/plan-check.md', 'Category test');
+  assert.match(cat, /For a place, the word also gives its postcard: the best-known color, building, hour/);
+  assert.match(cat, /\*\*Our own habits count as the word\.\*\*/);
+  assert.match(text('checks/quick-check.md', 'Look check'), /a familiar one is named so in the reply/);
   assert.match(text('platforms/web/responsive.md', 'Checks'), /never by hiding prices/);
 });
 
 test('every plain word is a scope of tune, known to the router, with a file that loads', () => {
   const scopes = section(read('intake/request.md'), 'Plain words').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[2].trim().replaceAll('`', ''));
-  assert.deepEqual([...scopes].sort(), ['finish', 'louder', 'market', 'quieter', 'simpler', 'stress', 'unify', 'versions']);
+  assert.deepEqual([...scopes].sort(), ['finish', 'market', 'order', 'stress', 'unify', 'versions']);
   const router = read('SKILL.md').split('\n').find((l) => l.startsWith('- `tune` '));
   const load = stages('tune').flatMap((s) => items(s.text));
   for (const s of scopes) {
     assert.ok(router.includes(`\`${s}\``), `${s}: not in SKILL.md`);
     if (!['market', 'stress'].includes(s)) assert.ok(load.some((i) => i.when?.split(', ').includes(s)), `${s}: no file loads for it`);
   }
-  for (const h of ['Louder', 'Quieter', 'Simpler']) assert.ok(headings('direction/intensity.md').includes(h), h);
+  // one cause, three answers: what is seen first is not what is needed first
+  const gap = section(read('direction/order.md'), 'Two orders').filter((l) => /^\| /.test(l)).slice(1).map((l) => l.split('|')[3].trim());
+  assert.deepEqual(gap.slice(0, 3), ['Raise', 'Lower', 'Take out']);
+  for (const h of gap.slice(0, 3)) assert.ok(headings('direction/order.md').includes(h), h);
+  assert.match(text('direction/order.md', 'Check'), /Same order as before: the change was decoration\. Undo it/);
 });
 
 test('versions are shown on a page of their own; the code waits for the pick', () => {
   assert.match(text('direction/versions.md', 'Make'), /outside the source/);
-  assert.match(text('direction/versions.md', 'Make'), /Each version changes one named thing/);
+  assert.match(text('direction/versions.md', 'Make'), /The kind of bet says what may change/);
   assert.match(text('direction/versions.md', 'Ask'), /Nothing in your code has changed yet/);
 });
 
-test('a second review says what changed, judges before it reads the old list, and gives no score', () => {
+test('a kept finding is a test that can be tried again; a fresh look comes first, and there is no score', () => {
   const next = text('modes/review.md', '6. Next round');
   const status = next.split('\n').filter((l) => /^ +\| /.test(l)).map((l) => l.split('|')[1].trim());
-  for (const s of ['fixed', 'partly', 'still open', 'came back', 'not checked', 'new']) assert.ok(status.includes(s), s);
-  assert.match(next, /\*\*Judge first, then open the old list\.\*\*/);
+  for (const s of ['holds', 'in part', 'breaks', "can't be tried"]) assert.ok(status.includes(s), s);
+  assert.match(next, /\| ID \| do this \| bad when \| rule \| level \| state · date \|/);
+  assert.match(next, /\*\*Next time: fresh look first, tests after\.\*\*/);
   assert.match(next, /Never a score/);
-  assert.match(next, /Missing from today's findings never means fixed/);
-  assert.match(next, /\*\*Keep the list, after a yes\.\*\*/);
+  assert.match(next, /only a test that was tried can hold/);
+  assert.match(next, /\*\*Save after a yes,\*\*/);
   const router = read('SKILL.md').split('\n').filter((l) => /^description:|^- `review` /.test(l));
   assert.equal(router.length, 2);
   for (const l of router) assert.doesNotMatch(l, /score/);
+});
+
+test('a small fix ends where nobody else notices, and the code says who does', () => {
+  const ends = text('modes/part.md', 'Where it ends');
+  assert.match(ends, /project\.mjs reach <\.class \| Component \| --token>/);
+  assert.match(ends, /nobody asked for that \| here, at this part alone/);
+  assert.match(ends, /something is still missing: .* \| `tune` \|/);
+});
+
+test('the first minutes: nothing is asked above its gift, and what comes first asks nothing', () => {
+  const run = text('products/flows.md', 'First run');
+  assert.match(run, /^\| gives \| asks \|$/m);
+  assert.match(run, /\*\*No ask stands above its gift\.\*\*/);
+  assert.match(run, /\*\*The first gift asks nothing\.\*\*/);
+  assert.match(run, /never come back by themselves/);
+});
+
+test('repairs before a release go by what can still be changed tomorrow', () => {
+  const order = section(read('checks/finish.md'), 'Order').filter((l) => /^\d\. /.test(l)).map((l) => /\*\*([^*]+?)\.?\*\*/.exec(l)[1]);
+  assert.deepEqual(order, ['It is gone', 'It stays with the person', 'It waits for a new version', 'We can change it tomorrow']);
 });
 
 test('the chart guide opens only for a chart, in every mode that builds or judges one', () => {
@@ -147,7 +183,7 @@ test('the chart guide opens only for a chart, in every mode that builds or judge
 
 test('the variety gate counts what came back, groups near colors, and refuses a run with a gap', async () => {
   const { score, hue } = await import('../evals/variety/score.mjs');
-  const run = (n, more) => ({ headline: `h${n}`, typeface: `t${n}`, concept: `c${n}`, accent: ['#C96442', '#226766', '#6D28D9', '#33AA33', '#DDCC22'][n], firstRow: `r${n}`, lead: `l${n % 2}`, fits: true, ...more });
+  const run = (n, more) => ({ headline: `h${n}`, typeface: `t${n}`, concept: `c${n}`, accent: ['#C96442', '#226766', '#6D28D9', '#33AA33', '#DDCC22'][n], firstRow: `r${n}`, answer: `a${n % 2}?`, fits: true, ...more });
   const five = (more = () => ({})) => ({ briefs: [{ name: 'b', runs: [0, 1, 2, 3, 4].map((n) => run(n, more(n))) }] });
   assert.equal(hue('#C96442'), hue('#CC6A3F'));
   assert.notEqual(hue('#C96442'), hue('#226766'));
@@ -158,4 +194,14 @@ test('the variety gate counts what came back, groups near colors, and refuses a 
   assert.equal(score(five((n) => ({ fits: n > 0 })))[0].ok, false, 'different but wrong for the job fails too');
   assert.throws(() => score(five((n) => (n ? {} : { headline: '' }))), /no headline/);
   assert.throws(() => score({ briefs: [{ name: 'b', runs: [] }] }), /5 runs needed/);
+});
+
+test('our own habits are counted, not guessed: one in four designs is a habit', async () => {
+  const { choices, habits } = await import('../evals/variety/habits.mjs');
+  const made = (accent, face) => `---\nname: x\ncolors:\n  primary: "#0E5A41"\n  accent: "${accent}"\ntypography:\n  h:\n    fontFamily: ${face}\n  b:\n    fontFamily: ${face}\n  c:\n    fontFamily: -apple-system, sans-serif\n---\n`;
+  assert.deepEqual(choices(made('#A3107C', '"Besley", serif')), { accent: { hex: '#a3107c', hue: 'hue 11' }, faces: ['Besley'] });
+  const list = ['#a3107c', '#b00e4e', '#226766', '#33aa33', '#ddcc22', '#6d28d9', '#c96442', '#1b4daa'].map((c, n) => ({ name: `d${n}`, ...choices(made(c, `Face ${n}`)) }));
+  const { accents, faces } = habits(list);
+  assert.deepEqual([accents[0].key, accents[0].in, accents[0].often], ['hue 11', ['d0', 'd1'], true]);
+  assert.ok(accents.slice(1).every((a) => !a.often) && faces.every((x) => !x.often));
 });
