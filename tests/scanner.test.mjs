@@ -277,3 +277,9 @@ test('the colors of a token file that DESIGN.md names are listed too', (t) => {
   const files = { 'DESIGN.md': `${DRIFT}\nTokens: \`src/tokens.css\`\n`, 'src/tokens.css': ':root{--accent:#226766;--rose:#ff00aa}\n', 'src/a.css': '.b{background:#ff00aa}\n' };
   assert.deepEqual(all(t, files), []);
 });
+test('corners, text sizes and fonts are compared with DESIGN.md too', (t) => {
+  const design = `${DRIFT.slice(0, -4)}rounded:\n  md: 8px\ntypography:\n  body:\n    fontFamily: "Work Sans", sans-serif\n    fontSize: 1rem\n---\n`;
+  const ids = (css) => all(t, { 'DESIGN.md': design, 'a.css': css }).map((f) => f.id).sort();
+  assert.deepEqual(ids('.a{color:#226766;border-radius:13px;font-family:Georgia;font-size:17px}\n'), ['off-token-font', 'off-token-radius', 'off-token-size']);
+  assert.deepEqual(ids('.a{color:#226766;border-radius:8px;font-family:Work Sans;font-size:16px}\n'), []);
+});

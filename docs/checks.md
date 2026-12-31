@@ -22,7 +22,7 @@ To accept one place, write a comment on its line or the line before: `/* slop-ok
 
 It reads code, not notes about code: comments, log lines and thrown messages are not judged. In a folder it leaves out test files and minified bundles; name a test file to scan it.
 
-With colors in `DESIGN.md`, the scanner reports a color in the code that the file does not list, and names the nearest token (`off-token-color`, reported, never counted). It reads the token files that `DESIGN.md` names too. It says nothing when no color of the project is in the file, because that `DESIGN.md` belongs to something else. See-through versions of a listed color, shadows, drawings, charts and theme files are left out.
+With colors in `DESIGN.md`, the scanner reports a color in the code that the file does not list, and names the nearest token (`off-token-color`, reported, never counted). It reads the token files that `DESIGN.md` names too. It says nothing when no color of the project is in the file, because that `DESIGN.md` belongs to something else. See-through versions of a listed color, shadows, drawings, charts and theme files are left out. Corners, text sizes and fonts work the same way (`off-token-radius`, `off-token-size`, `off-token-font`); circles, pills, an inner corner (the outer one minus the padding), relative sizes, and icon or code fonts are fine.
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 

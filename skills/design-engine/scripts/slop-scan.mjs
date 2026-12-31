@@ -2091,9 +2091,9 @@ function layoutDrift(before, after) {
 }
 
 // ---------- drift: code that leaves DESIGN.md ----------
-// A color written straight into the code is compared with the ones DESIGN.md lists. Quiet for definitions of variables,
+// A color, corner, text size or font written straight into the code is compared with what DESIGN.md lists. Quiet for definitions of variables,
 // shadows, masks, drawings, charts and theme files, and for the whole project when none of its colors is a listed one:
-// then DESIGN.md belongs to something else.
+// then DESIGN.md belongs to something else. A font of the list counts as well as a color.
 const COLOR = String.raw`#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^()]*\)|oklch\([^()]*\)`;
 const COLOR_PROP = /^(?:color|background(?:-color)?|border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-color)?|outline(?:-color)?|fill|stroke|caret-color|accent-color|text-decoration(?:-color)?|column-rule(?:-color)?)$/;
 const JS_COLOR = new RegExp(String.raw`\b(?:color|background(?:Color)?|border(?:Top|Right|Bottom|Left)?(?:Color)?|outline(?:Color)?|caretColor|accentColor)["']?\s*:\s*["'\`][^"'\`]*?(${COLOR})`, 'gi');
@@ -2102,6 +2102,8 @@ const THEME_FILE = /(?:^|[\\/._-])(?:(?:design-?)?tokens?|themes?|palettes?|colo
 const DRAWING = /(?:^|[^a-z])(?:charts?|graphs?|plot|map|illustration|logo|flag|avatar|swatch|syntax|hljs|token|prism)(?:[^a-z]|$)/i;
 const CHART_LIB = /from\s+["'](?:recharts|d3[\w-]*|chart\.js|react-chartjs-2|echarts[\w-]*|@visx\/[\w-]+|@nivo\/[\w-]+|highcharts[\w-]*|victory[\w-]*|apexcharts|plotly[\w.-]*|three|@react-three\/\w+)["']/;
 // [{ kind, value, raw, i, dark }]: every literal of one file that DESIGN.md could own
+const GENERIC_FONT = /^(?:inherit|initial|unset|revert|serif|sans-serif|cursive|fantasy|emoji|math|system-ui|ui-[\w-]+|-apple-system|BlinkMacSystemFont)$/i;
+const OTHER_FONT = /icon|symbol|awesome|glyph|emoji|mono|code|consol|menlo|courier|katex/i; // icons and code keep their own face
 function literalsIn(text, lines, ext, rel) {
   const out = [];
   if (THEME_FILE.test(rel) || DRAWING.test(basename(rel).replace(/([a-z])([A-Z])/g, '$1-$2')) || CHART_LIB.test(text)) return out;
@@ -2114,25 +2116,65 @@ function literalsIn(text, lines, ext, rel) {
   const read = (ds, i, dark) => {
     for (const { prop, value } of ds) if (COLOR_PROP.test(prop)) for (const m of value.replace(/\b(?:url|var)\([^)]*\)/gi, '').matchAll(new RegExp(COLOR, 'gi'))) color(m[0], i, dark);
   };
-  for (const b of cssBlocks(text, ext)) if (!DRAWING.test(b.selector)) read(decls(b.body), b.line, b.dark);
+  const REM = /font-size\s*:\s*62\.5%/.test(text) ? 10 : 16, sx = /\bsx=\{/.test(text); // in MUI's sx a bare number counts theme steps
+  // every listed corner may lose the padding between the outer and the inner box
+  const gaps = [...text.matchAll(/\b(?:padding|gap|inset|border)(?:-?(?:Width|top|right|bottom|left|block|inline))?["']?\s*:\s*["']?(\d*\.?\d+)(px|rem)?/gi)].map((m) => (m[2] === 'rem' ? m[1] * REM : +m[1])).filter(Boolean);
+  const shape = (kind, v, i, box = []) => {
+    if (kind === 'font') {
+      const first = v.split(',')[0].trim().replace(/^["']|["']$/g, '');
+      if (first && !/^var\(|[{$]/.test(first) && !GENERIC_FONT.test(first) && !OTHER_FONT.test(first)) out.push({ kind, value: first, raw: first, i });
+      return;
+    }
+    for (const m of v.replace(/\b(?:var|calc|clamp|min|max)\((?:[^()]|\([^()]*\))*\)/g, '').matchAll(/(?<![\w.#-])(\d*\.?\d+)(px|rem)?(?![\w%.])/g)) {
+      const n = m[2] === 'rem' ? m[1] * REM : +m[1];
+      if (!n || (sx && !m[2]) || (kind === 'radius' && (n >= 100 || box.some((side) => n * 2 >= side - 1)))) continue; // 0, a full circle or a pill
+      out.push({ kind, value: n, raw: m[0], i, gaps });
+    }
+  };
+  const shapes = (ds, i) => {
+    const box = ds.filter((d) => /^(?:height|width|block-size|inline-size)$/.test(d.prop)).map((d) => d.value.match(/^(\d*\.?\d+)(px|rem)$/)).filter(Boolean).map((m) => (m[2] === 'rem' ? m[1] * REM : +m[1]));
+    for (const { prop, value } of ds) {
+      if (/^border(?:-\w+)*-radius$/.test(prop)) shape('radius', value, i, box);
+      if (prop === 'font-size') shape('size', value, i);
+      if (prop === 'font-family') shape('font', value, i);
+      const short = prop === 'font' && value.match(/(?<![\w.])([\d.]+(?:px|rem))(?:\s*\/\s*[\w.%]+)?\s+(.+)$/);
+      if (short) { shape('size', short[1], i); shape('font', short[2], i); }
+    }
+  };
+  for (const b of cssBlocks(text, ext)) if (!DRAWING.test(b.selector)) { read(decls(b.body), b.line, b.dark); shapes(decls(b.body), b.line); }
   if (!MARKUP_EXT.has(ext) && !JS_EXT.has(ext)) return out;
-  if (ext !== '.vue' && ext !== '.svelte') for (const m of text.matchAll(/\sstyle\s*=\s*"([^"{]*)"/g)) if (!/<(?:svg|path|circle|rect|g|line|text)\b[^>]*$/i.test(text.slice(Math.max(0, m.index - 300), m.index))) read(decls(m[1]), lineAt(text, m.index), false);
+  if (ext !== '.vue' && ext !== '.svelte') for (const m of text.matchAll(/\sstyle\s*=\s*"([^"{]*)"/g)) if (!/<(?:svg|path|circle|rect|g|line|text)\b[^>]*$/i.test(text.slice(Math.max(0, m.index - 300), m.index))) { read(decls(m[1]), lineAt(text, m.index), false); shapes(decls(m[1]), lineAt(text, m.index)); }
   lines.forEach((l, i) => {
     for (const m of l.matchAll(TW_ARBITRARY)) color(m[1].replaceAll('_', ' '), i, /(?:^|[\s"'`])dark:/.test(l.slice(Math.max(0, m.index - 24), m.index)));
-    if (JS_EXT.has(ext)) for (const m of l.matchAll(JS_COLOR)) color(m[1], i);
+    for (const m of l.matchAll(/(?<![\w-])(?:(rounded)(?:-[a-z]{1,2})?|(text)|(font))-\[(?:length:|family-name:)?([^\]]+)\]/g)) if (!m[2] || /^[\d.]+(?:px|rem)$/.test(m[4])) if (!m[3] || !/^\d/.test(m[4])) shape(m[1] ? 'radius' : m[2] ? 'size' : 'font', m[4].replaceAll('_', ' '), i);
+    if (!JS_EXT.has(ext)) return;
+    for (const m of l.matchAll(JS_COLOR)) color(m[1], i);
+    for (const m of l.matchAll(/\b(?:(border(?:Top|Bottom)?(?:Left|Right|Start|End)?Radius)|(fontSize)|(fontFamily))["']?\s*:\s*(?:(["'`])(.+?)\4|([\d.]+))(?=\s*[,;}\n]|$)/g)) shape(m[1] ? 'radius' : m[2] ? 'size' : 'font', m[5] ?? m[6], i, [...l.matchAll(/\b(?:width|height)\s*:\s*(\d+)/g)].map((b) => +b[1]));
   });
   return out;
 }
 // does this file hold a listed color at all? Variables and theme files count here
-const usesToken = (text, tokens) => [...text.matchAll(new RegExp(COLOR, 'gi'))].some(([raw]) => { const v = rgbOf(raw); return v && tokens.color.some((t) => sameColor(t.value, v)); });
+const usesToken = (text, tokens) => tokens.font.some((t) => text.includes(t.name)) || [...text.matchAll(new RegExp(COLOR, 'gi'))].some(([raw]) => { const v = rgbOf(raw); return v && tokens.color.some((t) => sameColor(t.value, v)); });
 const sameColor = (a, b) => a.every((n, k) => Math.abs(n - b[k]) <= 1);
 // one finding per rule and file, `places` holding the rest; tokens: what DESIGN.md lists, by kind
 function designDrift(found, tokens) {
-  const listed = tokens.color;
+  const listed = tokens.color, plain = (n) => n.toLowerCase().replace(/[^a-z\d]/g, '');
   const noDark = !listed.some((t) => /-dark$/.test(t.name));
   const nearest = (v) => listed.map((t) => ({ t, d: t.value.reduce((n, x, k) => n + [2, 4, 3][k] * (x - v[k]) ** 2, 0) })).sort((a, b) => a.d - b.d)[0].t;
   const out = [];
   for (const f of found) {
+    if (!tokens[f.kind].length) continue;
+    if (f.kind === 'font') {
+      if (!tokens.font.some((t) => plain(f.value).includes(plain(t.name)) || plain(t.name).includes(plain(f.value)))) out.push({ ...f, id: 'off-token-font', m: `${f.raw}, listed: ${tokens.font.map((t) => t.name).join(', ')}` });
+      continue;
+    }
+    if (f.kind !== 'color') {
+      const list = tokens[f.kind], fits = (v) => Math.abs(v - f.value) <= 0.5;
+      if (list.some((t) => fits(t.value) || (f.kind === 'radius' && f.gaps.some((g) => t.value > g && fits(t.value - g))))) continue;
+      const n = [...list].sort((a, b) => Math.abs(a.value - f.value) - Math.abs(b.value - f.value))[0];
+      out.push({ ...f, id: `off-token-${f.kind}`, m: `${f.raw}, nearest \`${n.name}\` ${n.raw}` });
+      continue;
+    }
     if (f.dark && noDark) continue; // the file says nothing about its dark theme
     if (!listed.some((t) => sameColor(t.value, f.value))) { const n = nearest(f.value); out.push({ ...f, id: 'off-token-color', m: `${f.raw}, nearest \`${n.name}\` ${n.raw}` }); }
   }
@@ -2140,6 +2182,9 @@ function designDrift(found, tokens) {
 }
 const DRIFT_HINT = {
   'off-token-color': 'A color in the code that DESIGN.md does not list. Use the token it means, or add the color to DESIGN.md with the user\'s yes. Reported, never counted: a DESIGN.md may be behind the code.',
+  'off-token-radius': 'A corner in the code that DESIGN.md does not list. Use a listed one. An inner corner is the outer one minus the padding between them. Reported, never counted.',
+  'off-token-size': 'A text size in the code that is not a step of DESIGN.md. Use the nearest step. Reported, never counted.',
+  'off-token-font': 'A font in the code that DESIGN.md does not name. Use a listed one, or add this one to DESIGN.md with the user\'s yes. Reported, never counted.',
 };
 
 // ---------- DESIGN.md waivers ----------
@@ -2215,15 +2260,24 @@ function group(fmText, name) {
 }
 // what DESIGN.md lists, plus the colors of the token files it names
 function readTokens(fmText, text, path) {
-  const color = [];
+  const tokens = { color: [], radius: [], size: [], font: [] }, { color, radius, size, font } = tokens;
+  const px = (raw) => [...raw.matchAll(/(\d*\.?\d+)(px|rem)?(?![\w%.])/g)].map((m) => (m[2] === 'rem' ? m[1] * 16 : +m[1])).filter(Boolean);
   const add = (name, raw) => { const value = rgbOf(raw); if (value) color.push({ name, raw, value }); };
   for (const [name, value] of group(fmText, 'colors')) add(name, value);
-  if (!color.length) return { color };
-  for (const [, file] of text.matchAll(/(?<![\w/.-])((?:\.{0,2}\/)?[\w./-]+\.(?:css|scss|less|json|[jt]s))\b/g)) {
+  for (const [name, raw] of group(fmText, 'rounded')) for (const value of px(raw)) radius.push({ name, raw, value });
+  let step = 'text';
+  for (const l of (new RegExp('^typography:[ \\t]*\\n((?:[ \\t]+.*(?:\\n|$)|[ \\t]*\\n)*)', 'm').exec(fmText)?.[1] ?? '').split('\n')) {
+    const m = l.match(/^[ \t]+([\w-]+):[ \t]*["']?([^"'#{}]*)/);
+    if (!m) continue;
+    if (!m[2].trim()) step = m[1];
+    else if (/^font-?size$/i.test(m[1])) for (const value of px(m[2])) size.push({ name: step, raw: m[2].trim(), value });
+    else if (/^font-?family$/i.test(m[1])) { const name = m[2].split(',')[0].trim(); if (name && !font.some((f) => f.name === name)) font.push({ name }); }
+  }
+  if (color.length) for (const [, file] of text.matchAll(/(?<![\w/.-])((?:\.{0,2}\/)?[\w./-]+\.(?:css|scss|less|json|[jt]s))\b/g)) {
     const at = [join(dirname(path), file), file].find((f) => existsSync(f) && statSync(f).isFile() && statSync(f).size <= MAX_BYTES);
     if (at && THEME_FILE.test(file)) for (const m of readText(at).matchAll(new RegExp(COLOR, 'gi'))) add(basename(file), m[0]);
   }
-  return { color };
+  return tokens;
 }
 
 // ---------- icon sets (project-level) ----------
@@ -2407,7 +2461,7 @@ function main() {
       cssBlocks(text, ext).forEach((blk, order) => sheets.push({ ...blk, file: rel, order }));
       if (MARKUP_EXT.has(ext)) elements.push(...markupElements(text, rel));
       ours ||= usesToken(text, tokens);
-      if (tokens.color.length) literals.push(...literalsIn(text, lines, ext, rel).map((l) => ({ ...l, file: rel })));
+      if (tokens.color.length || tokens.font.length) literals.push(...literalsIn(text, lines, ext, rel).map((l) => ({ ...l, file: rel })));
     }
 
     let offset = 0;

@@ -1,0 +1,1 @@
+export const Panel = () => <Box sx={{ borderRadius: 3 }}><p className="rounded-[8px] rounded-full text-[16px] text-base font-[600]" style={{ fontSize: '1rem', borderRadius: 24, fontFamily: 'Work Sans' }}>Late</p></Box>;
