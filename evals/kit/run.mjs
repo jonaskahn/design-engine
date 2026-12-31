@@ -102,6 +102,7 @@ if (isMain(import.meta.url)) {
   if (agent && limit === null) stop('\nNothing was started. This command may cost money or use up your plan.\nTo run it, say how much it may cost: --pay-up-to <dollars>. The plan estimates $40 to $120 for the baseline; nobody has measured it.');
 
   const pinned = {};
+  mkdirSync(out, { recursive: true });
   for (const [name, v] of Object.entries(versions)) {
     const to = join(out, 'skills', name);
     pinned[name] = { sha256: existsSync(to) ? folderHash(to) : pin(v, to), ...(v.commit && { commit: v.commit }), ...v };

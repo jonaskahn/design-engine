@@ -68,12 +68,25 @@ test('a real agent never starts by itself: it needs the cost in dollars', (t) =>
 
 test('the runner: brief, pinned release, clean home, crash and empty page', (t) => {
   const dir = temp(t), versions = join(dir, 'versions.json');
-  const commit = spawnSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
+  const gitRoot = join(dir, 'repository');
+  mkdirSync(gitRoot);
+  cpSync(join(root, 'skills/design-engine'), join(gitRoot, 'skills/design-engine'), { recursive: true });
+  const git = (...args) => {
+    const result = spawnSync('git', ['-C', gitRoot, ...args], { encoding: 'utf8', env: { ...env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  git('init');
+  git('add', '.');
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false', 'commit', '-m', 'Pinned skill');
+  const commit = git('rev-parse', 'HEAD');
   writeFileSync(versions, JSON.stringify({ pinned: { ref: commit, say: 'Use the skill.' }, none: {} }));
   mkdirSync(join(dir, 'briefs'));
   writeFileSync(join(dir, 'briefs/work-1.md'), 'A list of 60 beds for a nurse.\n');
   const agent = ['-e', 'const fs = require("fs"); const skill = fs.existsSync(".claude/skills/design-engine/SKILL.md"); fs.writeFileSync("seen.json", JSON.stringify({ prompt: process.argv[1], home: fs.readdirSync(process.env.HOME), skill })); if (!skill) process.exit(1); console.log(JSON.stringify({ total_cost_usd: 0.5 }))', '{prompt}'];
-  const r = run('run.mjs', '--out', join(dir, 'out'), '--briefs', join(dir, 'briefs'), '--versions', versions, '--pay-up-to', '5', '--unmetered', '--', process.execPath, ...agent);
+  const r = spawnSync(process.execPath, [join(kit, 'run.mjs'), '--out', join(dir, 'out'), '--briefs', join(dir, 'briefs'), '--versions', versions, '--pay-up-to', '5', '--unmetered', '--', process.execPath, ...agent], {
+    encoding: 'utf8', env: { ...env, GIT_DIR: join(gitRoot, '.git'), GIT_WORK_TREE: gitRoot },
+  });
   assert.equal(r.status, 0, r.stderr);
   const seen = (v) => JSON.parse(readFileSync(join(dir, `out/runs/work-1--${v}/work/seen.json`), 'utf8')), state = (v) => JSON.parse(readFileSync(join(dir, `out/runs/work-1--${v}/result.json`), 'utf8')).state;
   assert.match(seen('pinned').prompt, /^Use the skill\. A list of 60 beds for a nurse\.\n\nGive the result as one/);
@@ -86,6 +99,15 @@ test('the runner: brief, pinned release, clean home, crash and empty page', (t) 
   assert.equal(run('run.mjs', '--out', join(dir, 'x'), '--sed', '2').status, 2, 'a typing mistake starts nothing');
   assert.deepEqual(usage('text\n{"total_cost_usd":0.25,"usage":{"input_tokens":2,"cache_read_input_tokens":10,"output_tokens":3}}\n'), { cost: 0.25, tokens: 15 });
   assert.deepEqual(usage('hello'), { cost: null, tokens: null });
+});
+
+test('the runner creates its output when every version has no skill', (t) => {
+  const dir = temp(t), versions = join(dir, 'versions.json'), out = join(dir, 'new/output');
+  writeFileSync(versions, JSON.stringify({ none: {} }));
+  const result = run('run.mjs', '--out', out, '--versions', versions, '--only', 'chat');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(readFileSync(join(out, 'plan.json'), 'utf8')).versions.none.sha256, null);
+  assert.equal(JSON.parse(readFileSync(join(out, 'runs/chat--none/result.json'), 'utf8')).state, 'done');
 });
 
 test('five projects: old tests pass before and after, new tests only after the right repair', async (t) => {
