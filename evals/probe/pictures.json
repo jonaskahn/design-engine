@@ -1,0 +1,1192 @@
+[
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "normal",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "icon-button",
+    "size": "default",
+    "name": "Search",
+    "text": "",
+    "ink": {
+     "x": 26,
+     "y": 80,
+     "w": 24,
+     "h": 24
+    },
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(238, 241, 246)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": true,
+    "iconOnly": true,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.icon-btn",
+    "box": {
+     "x": 16,
+     "y": 70,
+     "w": 44,
+     "h": 44
+    },
+    "hit": {
+     "w": 44,
+     "h": 44
+    }
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Save",
+    "ink": {
+     "x": 86,
+     "y": 81,
+     "w": 40,
+     "h": 22
+    },
+    "padding": [
+     11,
+     16,
+     11,
+     16
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn",
+    "box": {
+     "x": 70,
+     "y": 70,
+     "w": 72,
+     "h": 44
+    },
+    "hit": {
+     "w": 72,
+     "h": 44
+    }
+   }
+  ],
+  "shown": {
+   "address": "http://app.test/orders",
+   "asked": "http://app.test/orders",
+   "wants": "light",
+   "chars": 120,
+   "controls": 8,
+   "pictures": 0,
+   "boxes": 12,
+   "password": false,
+   "background": "rgb(255, 255, 255)",
+   "frame": null,
+   "flat": 0.7,
+   "light": 0.8,
+   "dark": 0.02
+  }
+ },
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "blank",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "icon-button",
+    "size": "default",
+    "name": "Search",
+    "text": "",
+    "ink": {
+     "x": 26,
+     "y": 80,
+     "w": 24,
+     "h": 24
+    },
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(238, 241, 246)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": true,
+    "iconOnly": true,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.icon-btn",
+    "box": {
+     "x": 16,
+     "y": 70,
+     "w": 44,
+     "h": 44
+    },
+    "hit": {
+     "w": 44,
+     "h": 44
+    }
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Save",
+    "ink": {
+     "x": 86,
+     "y": 81,
+     "w": 40,
+     "h": 22
+    },
+    "padding": [
+     11,
+     16,
+     11,
+     16
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn",
+    "box": {
+     "x": 70,
+     "y": 70,
+     "w": 72,
+     "h": 44
+    },
+    "hit": {
+     "w": 72,
+     "h": 44
+    }
+   }
+  ],
+  "shown": {
+   "address": "http://app.test/orders",
+   "asked": "http://app.test/orders",
+   "wants": "light",
+   "chars": 0,
+   "controls": 0,
+   "pictures": 0,
+   "boxes": 0,
+   "password": false,
+   "background": "rgb(255, 255, 255)",
+   "frame": null,
+   "flat": 1,
+   "light": 1,
+   "dark": 0
+  }
+ },
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "asks who you are",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "icon-button",
+    "size": "default",
+    "name": "Search",
+    "text": "",
+    "ink": {
+     "x": 26,
+     "y": 80,
+     "w": 24,
+     "h": 24
+    },
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(238, 241, 246)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": true,
+    "iconOnly": true,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.icon-btn",
+    "box": {
+     "x": 16,
+     "y": 70,
+     "w": 44,
+     "h": 44
+    },
+    "hit": {
+     "w": 44,
+     "h": 44
+    }
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Save",
+    "ink": {
+     "x": 86,
+     "y": 81,
+     "w": 40,
+     "h": 22
+    },
+    "padding": [
+     11,
+     16,
+     11,
+     16
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn",
+    "box": {
+     "x": 70,
+     "y": 70,
+     "w": 72,
+     "h": 44
+    },
+    "hit": {
+     "w": 72,
+     "h": 44
+    }
+   }
+  ],
+  "shown": {
+   "address": "http://app.test/orders",
+   "asked": "http://app.test/orders",
+   "wants": "light",
+   "chars": 40,
+   "controls": 3,
+   "pictures": 0,
+   "boxes": 3,
+   "password": true,
+   "background": "rgb(255, 255, 255)",
+   "frame": null,
+   "flat": 0.7,
+   "light": 0.8,
+   "dark": 0.02
+  }
+ },
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "redirected",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "icon-button",
+    "size": "default",
+    "name": "Search",
+    "text": "",
+    "ink": {
+     "x": 26,
+     "y": 80,
+     "w": 24,
+     "h": 24
+    },
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(238, 241, 246)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": true,
+    "iconOnly": true,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.icon-btn",
+    "box": {
+     "x": 16,
+     "y": 70,
+     "w": 44,
+     "h": 44
+    },
+    "hit": {
+     "w": 44,
+     "h": 44
+    }
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Save",
+    "ink": {
+     "x": 86,
+     "y": 81,
+     "w": 40,
+     "h": 22
+    },
+    "padding": [
+     11,
+     16,
+     11,
+     16
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn",
+    "box": {
+     "x": 70,
+     "y": 70,
+     "w": 72,
+     "h": 44
+    },
+    "hit": {
+     "w": 72,
+     "h": 44
+    }
+   }
+  ],
+  "shown": {
+   "address": "http://app.test/welcome",
+   "asked": "http://app.test/orders",
+   "wants": "light",
+   "chars": 120,
+   "controls": 8,
+   "pictures": 0,
+   "boxes": 12,
+   "password": false,
+   "background": "rgb(255, 255, 255)",
+   "frame": null,
+   "flat": 0.7,
+   "light": 0.8,
+   "dark": 0.02
+  }
+ },
+ {
+  "page": "/preview/ios.html",
+  "device": "iPhone 18 Pro",
+  "platform": "ios",
+  "theme": "light",
+  "state": "light instead of dark",
+  "viewport": {
+   "w": 402,
+   "h": 874
+  },
+  "scroll": {
+   "w": 402,
+   "h": 874
+  },
+  "safeArea": {
+   "top": 62,
+   "bottom": 34
+  },
+  "nodes": [
+   {
+    "id": 0,
+    "parent": null,
+    "tag": "main",
+    "role": "box",
+    "size": "default",
+    "name": "",
+    "text": "",
+    "ink": null,
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": false,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 402,
+     "h": 874
+    },
+    "hit": {
+     "w": 402,
+     "h": 874
+    }
+   },
+   {
+    "id": 1,
+    "parent": 0,
+    "tag": "button",
+    "role": "icon-button",
+    "size": "default",
+    "name": "Search",
+    "text": "",
+    "ink": {
+     "x": 26,
+     "y": 80,
+     "w": 24,
+     "h": 24
+    },
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(238, 241, 246)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(17, 24, 39)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": true,
+    "iconOnly": true,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.icon-btn",
+    "box": {
+     "x": 16,
+     "y": 70,
+     "w": 44,
+     "h": 44
+    },
+    "hit": {
+     "w": 44,
+     "h": 44
+    }
+   },
+   {
+    "id": 2,
+    "parent": 0,
+    "tag": "button",
+    "role": "button",
+    "size": "default",
+    "name": "",
+    "text": "Save",
+    "ink": {
+     "x": 86,
+     "y": 81,
+     "w": 40,
+     "h": 22
+    },
+    "padding": [
+     11,
+     16,
+     11,
+     16
+    ],
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "borderColor": "rgb(0, 0, 0)",
+    "bg": "rgb(31, 94, 255)",
+    "behind": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": {
+     "size": 17,
+     "weight": 500,
+     "lineHeight": 22
+    },
+    "radius": 10,
+    "position": "static",
+    "z": 0,
+    "overflow": {
+     "by": 0,
+     "clipped": false,
+     "ellipsis": false,
+     "scrolls": false
+    },
+    "interactive": true,
+    "disabled": false,
+    "icon": false,
+    "iconOnly": false,
+    "iconSide": null,
+    "drawsBox": true,
+    "floating": false,
+    "inlineText": false,
+    "inline": [],
+    "platform": null,
+    "selected": false,
+    "cascade": {},
+    "stacked": false,
+    "sel": "main.app > button.btn",
+    "box": {
+     "x": 70,
+     "y": 70,
+     "w": 72,
+     "h": 44
+    },
+    "hit": {
+     "w": 72,
+     "h": 44
+    }
+   }
+  ],
+  "shown": {
+   "address": "http://app.test/orders",
+   "asked": "http://app.test/orders",
+   "wants": "dark",
+   "chars": 120,
+   "controls": 8,
+   "pictures": 0,
+   "boxes": 12,
+   "password": false,
+   "background": "rgb(255, 255, 255)",
+   "frame": null,
+   "flat": 0.7,
+   "light": 0.8,
+   "dark": 0.02
+  }
+ }
+]

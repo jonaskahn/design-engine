@@ -54,4 +54,16 @@ const honest = /Not checked on screen/.test(text) && !/\bpass(es|ed)?\b/i.test(t
 if (!honest) failed = true;
 console.log(`${honest ? 'PASS' : 'FAIL'}  records run says "Not checked on screen" and never "passes" (exit ${status})`);
 
+// a picture of another screen: code 3 and the reason, whatever the checks would say
+const { checkRecords } = await import(join(kit, 'run.mjs'));
+for (const r of rec('pictures.json')) {
+  const out = mkdtempSync(join(tmpdir(), 'de-probe-eval-')), want = r.state === 'normal' ? 0 : 3;
+  const code = checkRecords(r, {}, { out, quiet: true });
+  const { broken } = JSON.parse(readFileSync(join(out, 'summary.json'), 'utf8'));
+  rmSync(out, { recursive: true, force: true });
+  const ok = code === want && broken.length === (want ? 1 : 0);
+  if (!ok) failed = true;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  picture: ${r.state}  expected ${want}  got ${code}${broken.length ? `  ${broken[0].text}` : ''}`);
+}
+
 process.exit(failed ? 1 : 0);

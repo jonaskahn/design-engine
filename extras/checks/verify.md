@@ -71,7 +71,7 @@ Checks the rendered screen, not the source (`rules/build.md` → Screen is the t
 - **Not measured:** text on a photo, a gradient or a loose layer. Look at each one in the capture, at its weakest spot, in every theme and width (the crop moves the picture). Hard to read: a contrast finding (`rules/base.md` → Floors). Never report it as passed; still open: say "not measured" in the report.
 - **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`; a `url` that is a file: absolute path), deleted after the report.
 - **Template:** a page that still shows `{{placeholders}}` (a design canvas file, a mail template) is not judged. Probe a copy filled with real values.
-- **Nothing rendered:** exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
+- **Nothing rendered, or another screen** (blank, sign-in, wrong address or theme): exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
 
 ## Rendered comfort
 

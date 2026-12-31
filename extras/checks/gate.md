@@ -21,6 +21,8 @@ Probe the rendered changed screens (`extras/checks/verify.md` → Probe). Its Fl
 
 ## 3. Look
 
+**Broken picture: stop here.** The probe ends with code 3, or a capture shows a blank page, a sign-in page, another screen or the wrong theme. Say why in one line, repair the way to the screen, probe and capture again. No reviewer gets such a picture, no finding rests on it, and the score line says `not checked on screen`.
+
 `checks/quick-check.md` → 2. Look, its captures and its 15 tests. More captures:
 - native, app runs: the settings matrix (`extras/checks/capture-native.md` → Settings matrix), before anything is judged (`extras/checks/review/native.md` → Captures first);
 - contract reviewer on web: 200% zoom, contrast mode and reduced motion (`extras/checks/verify.md` → Visual);

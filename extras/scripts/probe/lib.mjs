@@ -93,11 +93,12 @@ export function over(top, under) {
   const a = t[3];
   return [0, 1, 2].map((i) => Math.round(t[i] * a + u[i] * (1 - a))).concat(1);
 }
-const lum = (c) => { const [r, g, b] = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+// relative luminance of [r, g, b], 0 to 1
+export const luminance = (c) => { const [r, g, b] = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 // WCAG contrast ratio; colours may carry alpha, `under` is what shows through
 export function contrast(fg, bg, under) {
   const b = over(bg, under), f = over(fg, b);
-  const [hi, lo] = [lum(f), lum(b)].sort((x, y) => y - x);
+  const [hi, lo] = [luminance(f), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
 // WCAG large text: 24px, or 18.66px bold (18 pt / 14 pt bold)

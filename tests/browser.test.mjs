@@ -41,7 +41,7 @@ for (const where of ['project', 'global']) {
 }
 
 // a page object that answers evaluate() with what each step expects
-const page = (holes) => `const page = { goto: async () => {}, click: async () => {}, waitForTimeout: async () => {}, close: async () => {},
+const page = (holes) => `const page = { on: () => {}, url: () => '', waitForLoadState: async () => {}, goto: async () => {}, click: async () => {}, waitForTimeout: async () => {}, close: async () => {},
   evaluate: async (fn) => fn.name === 'placeholdersInPage' ? ${holes} : [] };
   return { newPage: async () => page, newContext: async () => ({ newPage: async () => page, close: async () => {} }), close: async () => {} };`;
 

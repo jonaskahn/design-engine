@@ -1,0 +1,11 @@
+/* The clean page every fixture starts from: nothing in it may give a finding. Each fixture adds its one fault. */
+:root { color-scheme: light; --ground: #ffffff; --card: #ffffff; --edge: #767b85; --ink: #1b1b1f; --quiet: #55585f; --main: #1f4fd8; --on-main: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-only=light]) { color-scheme: dark; --ground: #121316; --card: #121316; --edge: #8b909b; --ink: #ececf1; --quiet: #b4b7bf; --main: #a9c1ff; --on-main: #10204a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 96px; }
+h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.25; }
+p { margin: 0 0 16px; }
+.quiet { color: var(--quiet); }
+.card { margin: 0 0 24px; padding: 24px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); }
+.btn { min-height: 48px; padding: 12px 20px; border: 1px solid var(--main); border-radius: 8px; background: var(--main); color: var(--on-main); font: inherit; font-weight: 600; }

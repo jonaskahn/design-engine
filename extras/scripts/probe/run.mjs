@@ -15,8 +15,9 @@
 //
 // Output: <out>/summary.json and <out>/summary.md, where <out> defaults to .design-engine/probes/<name>/ in the
 // project. Raw records go to a temp folder and are deleted after the run unless --keep-raw. Only the summary stays.
-// Exit: 0 nothing Floor or Hard · 1 a Floor or Hard finding · 3 not checked on screen (no Playwright or no browser):
-// the summary then says so at the top and lists every check that did not run. It never says "passes".
+// Exit: 0 nothing Floor or Hard · 1 a Floor or Hard finding · 3 not checked on screen: no Playwright, no browser, or a
+// picture that shows another screen than the one asked for (blank, sign-in, other address, wrong theme: picture.mjs), in
+// any run. The summary then says so at the top and lists what did not run. It never says "passes".
 // Needs Playwright and a browser (its own, or the installed Chrome or Edge) for rendering (web pages and HTML previews of native screens). No native runners.
 import { mkdirSync, writeFileSync, readFileSync, rmSync, mkdtempSync, existsSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,6 +26,8 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { launch, notFilledIn } from '../browser.mjs';
 import { collectInPage } from './collect.mjs';
 import { scannerTables, platformMetrics } from './lib.mjs';
+import { decodePng } from './png.mjs';
+import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
 import * as fit from './invariants/fit.mjs';
@@ -58,6 +61,18 @@ export function checkRecord(rec, spec = {}, { density } = {}) {
   return CHECKS.flatMap((c) => c.check(rec, ctx)).map((f) => ({ ...f, where }));
 }
 
+// a run whose picture nobody may judge: { where, kind, text }, or null
+function brokenRun(rec, spec, state = {}) {
+  const why = whyBroken(rec, { expect: [...(spec.expect || []), ...(state.expect || [])], name: `${spec.name || ''} ${spec.url || ''}` });
+  return why && { ...why, where: [rec.device, rec.theme, rec.state].filter(Boolean).join(' · ') };
+}
+// one line per reason, with every run it holds for
+function byReason(broken) {
+  const by = new Map();
+  for (const b of broken) by.set(b.text, { kind: b.kind, text: b.text, where: [...(by.get(b.text)?.where || []), b.where].filter(Boolean) });
+  return [...by.values()];
+}
+
 // one line per unit for the summary: its finding counts
 const byUnit = (built) => built.manifest.map((m) => ({ id: m.id, fingerprint: m.fingerprint, ...m.findings }));
 
@@ -76,11 +91,15 @@ function summarize(findings, meta) {
 
 function markdown(s) {
   const out = [];
+  const broken = s.broken || [];
+  const pictures = broken.map((b) => `- ${b.text}${b.where.length ? ` (${b.where.join('; ')})` : ''}`);
+  if (broken.length && s.checkedOnScreen) out.push(`**Not checked on screen: ${s.brokenRuns} of ${s.runs + s.brokenRuns} runs.** Give nobody these pictures to judge. Repair the way to the screen and run again:`, ...pictures, '');
   if (!s.checkedOnScreen && s.source === 'records') {
     out.push(`**Not checked on screen.** ${s.reason}`, '');
-    out.push(`The checks (${CHECKS.map((c) => c.id).join(', ')}) ran on ${s.planned}. They are only as true as those records.`, '');
+    if (broken.length) out.push(`${s.brokenRuns} of ${s.planned} shows another screen than the one asked for, so no check ran on it:`, ...pictures, '');
+    out.push(`The checks (${CHECKS.map((c) => c.id).join(', ')}) ran on ${s.runs} of ${s.planned}. They are only as true as those records.`, '');
   } else if (!s.checkedOnScreen) {
-    out.push(`**Not checked on screen.** ${s.reason}`, '');
+    out.push(`**Not checked on screen.** ${s.reason}`, '', ...(pictures.length ? [...pictures, ''] : []));
     out.push(`These checks did not run: ${CHECKS.map((c) => c.id).join(', ')}, for ${s.planned}.`, '');
   } else out.push(`Checked on screen: ${s.runs} run(s) · ${s.planned}${s.browser ? ` · in ${s.browser}` : ''}.`, '');
   if (s.notCovered && s.notCovered.length) out.push(`States not in the spec: ${s.notCovered.join(', ')}. Add how to reach each one, or the reason the screen has none.`, '');
@@ -97,12 +116,12 @@ function markdown(s) {
   return out.join('\n') + '\n';
 }
 
-function write(s, outDir, json) {
+function write(s, outDir, json, quiet = false) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'summary.json'), JSON.stringify(s, null, 2));
   writeFileSync(join(outDir, 'summary.md'), markdown(s));
-  if (json) console.log(JSON.stringify(s, null, 2)); else process.stdout.write(markdown(s));
-  if (!s.checkedOnScreen && s.source !== 'records') return 3;
+  if (quiet) { /* the caller reads the files */ } else if (json) console.log(JSON.stringify(s, null, 2)); else process.stdout.write(markdown(s));
+  if ((s.broken || []).length || (!s.checkedOnScreen && s.source !== 'records')) return 3;
   return s.counts.floor || s.counts.hard ? 1 : 0;
 }
 
@@ -192,20 +211,27 @@ async function sheets(browser, outDir, crops) {
   return made;
 }
 
+// what the picture shows, read before anything is judged: facts from the page, colors from a screenshot of the viewport
+async function lookAt(page, scope) {
+  const facts = await page.evaluate(shownInPage, { scope });
+  const shot = await page.screenshot({ caret: 'hide', scale: 'css' }).catch(() => null);
+  return { ...facts, ...pixelStats(shot && decodePng(shot), facts.frame) };
+}
+
 const toUrl = (u, base) => (/^[a-z]+:\/\//i.test(u) ? u : pathToFileURL(isAbsolute(u) ? u : resolve(base, u)).href);
 
-// render and check; `spec` is the object a generated <app>.probe.mjs exports
-export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd(), units = null } = {}) {
+// render and check; `spec` is the object a generated <app>.probe.mjs exports. `quiet` prints nothing, `start` starts another browser (tests)
+export async function runProbe(spec, { out, keepRaw = false, json = false, density, base = process.cwd(), units = null, quiet = false, start = launch } = {}) {
   const d = defaults(spec);
   const outDir = resolve(out || join(process.cwd(), '.design-engine', 'probes', d.name));
   const planned = `${d.devices.length} device(s) × ${d.themes.length} theme(s) × ${d.states.length} state(s)`;
   const notCovered = STATES.filter((s) => !d.states.some((x) => x.name === s) && !(spec.noStates || {})[s]);
   const meta = { name: d.name, url: spec.url, planned, notCovered, density: density || spec.density || 'regular', when: new Date().toISOString() };
-  const { browser, name: browserName, reason } = await launch();
+  const { browser, name: browserName, reason } = await start();
   if (browser) meta.browser = browserName;
-  if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json);
+  if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json, quiet);
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
-  const findings = [], records = [], crops = [];
+  const findings = [], records = [], crops = [], broken = [];
   const only = Array.isArray(units) ? units : [];
   let runs = 0, template = '';
   try {
@@ -213,14 +239,32 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
       const context = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, deviceScaleFactor: dev.scale || 1, colorScheme: theme.colorScheme || 'light', hasTouch: !!dev.touch });
       const page = await context.newPage();
       try {
-        await page.goto(toUrl(dev.url || spec.url, base), { waitUntil: 'load' });
+        let asked = toUrl(dev.url || spec.url, base), address = null;
+        await page.goto(asked, { waitUntil: 'load' });
         for (const a of theme.actions || []) await act(page, a);
-        for (const a of state.actions || []) await act(page, a);
+        for (const a of state.actions || []) {
+          // from the first click on, the state itself may lead to another address: judge the one it started from
+          if (a.url) { asked = a.url; address = null; } else if ((a.click || a.key) && address === null) address = page.url();
+          await act(page, a);
+        }
+        // the first picture: let late data, and the way to a sign-in page, happen before anything is read
+        if (!(state.actions || []).length) await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
         const holes = await notFilledIn(page);
         if (holes) { template = holes; continue; }
-        const rec = await page.evaluate(collectInPage, { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {} });
-        Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
-        if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
+        const collect = { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {} };
+        const wants = spec.themes && spec.themes.length ? wantedTone(theme) : null;
+        let rec, bad;
+        for (let tries = 0; tries < 4; tries++) {
+          rec = await page.evaluate(collectInPage, collect);
+          Object.assign(rec, { device: dev.name, theme: theme.name, state: state.name, safeArea: dev.safeArea || null });
+          if (dev.touch || dev.pointer === 'coarse') rec.pointer = 'coarse';
+          rec.shown = { ...await lookAt(page, collect.scope), asked, ...(address ? { address } : {}), wants };
+          bad = brokenRun(rec, spec, state);
+          // an app may still be drawing its first picture, or fading to its theme
+          if (!bad || !['flat', 'empty', 'theme'].includes(bad.kind)) break;
+          if (tries < 3) await page.waitForTimeout(500);
+        }
+        if (bad) { broken.push(bad); continue; }
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
         runs++;
@@ -228,7 +272,7 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
           records.push(rec);
           await cropUnits(page, rec, outDir, only, crops);
           if (state.name === 'default') {
-            const ctx = { collect: { roles: spec.roles || {}, scope: dev.frame || spec.scope || null, platform: dev.platform || spec.platform || 'web', units: spec.units || {} },
+            const ctx = { collect,
               meta: { device: dev.name, theme: theme.name, safeArea: dev.safeArea || null, ...(rec.pointer === 'coarse' ? { pointer: 'coarse' } : {}) } };
             for (const r of await unitStates(page, spec, ctx, only, outDir, crops)) {
               if (r.error) { findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: r.error, where: [dev.name, theme.name, r.state].join(' · ') }); continue; }
@@ -254,12 +298,15 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   }
   // a run on an unfilled page never counts as checked; next to runs that did work it is a state nobody reached
   if (template && runs) findings.push({ tier: 'hard', check: 'run', el: null, role: null, msg: `could not reach every state: ${template}`, where: '' });
-  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, reason: runs ? '' : template ? `${template}.` : 'No run reached its page.' }), outDir, json);
+  const reason_ = runs ? '' : template ? `${template}.` : broken.length ? 'No run showed the screen it should. Give nobody these pictures to judge; repair the way to the screen and run again.' : 'No run reached its page.';
+  return write(summarize(findings, { ...meta, checkedOnScreen: runs > 0, source: 'rendered', runs, broken: byReason(broken), brokenRuns: broken.length, reason: reason_ }), outDir, json, quiet);
 }
 
 // check records collected elsewhere; the summary says plainly that the probe did not render them
-export function checkRecords(records, spec = {}, { out, json = false, density, units = null } = {}) {
-  const list = Array.isArray(records) ? records : [records];
+export function checkRecords(records, spec = {}, { out, json = false, density, units = null, quiet = false } = {}) {
+  const given = Array.isArray(records) ? records : [records];
+  const why = given.map((r) => brokenRun(r, spec, (spec.states || []).find((s) => s.name === r.state)));
+  const broken = why.filter(Boolean), list = given.filter((r, i) => !why[i]);
   const d = defaults(spec);
   const outDir = resolve(out || join(process.cwd(), '.design-engine', 'probes', d.name));
   const findings = list.flatMap((r) => checkRecord(r, spec, { density }));
@@ -270,7 +317,7 @@ export function checkRecords(records, spec = {}, { out, json = false, density, u
     writeUnits(outDir, built, { name: d.name, when: new Date().toISOString(), checkedOnScreen: false, source: 'records' });
     units_ = byUnit(built);
   }
-  return write(summarize(findings, { ...(units_ ? { byUnit: units_ } : {}), name: d.name, planned: `${list.length} given record(s)`, notCovered: [], checkedOnScreen: false, source: 'records', reason: 'These records were given to the probe; it did not render the page itself.', runs: list.length, when: new Date().toISOString() }), outDir, json);
+  return write(summarize(findings, { ...(units_ ? { byUnit: units_ } : {}), name: d.name, planned: `${given.length} given record(s)`, broken: byReason(broken), brokenRuns: broken.length, notCovered: [], checkedOnScreen: false, source: 'records', reason: 'These records were given to the probe; it did not render the page itself.', runs: list.length, when: new Date().toISOString() }), outDir, json, quiet);
 }
 
 async function main(argv) {

@@ -1,4 +1,4 @@
-// Writes before.json and after.json: hand-written records in the probe's node format (extras/scripts/probe/README.md),
+// Writes before.json, after.json, android.json and pictures.json: hand-written records in the probe's node format (extras/scripts/probe/README.md),
 // shaped after the "icon buttons touch the edge" bug. Run once after changing a fixture; check.mjs reads the JSON.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -92,7 +92,21 @@ function android() {
   };
 }
 
+// What the picture shows, on the fixed screen: the right one, and four that nobody may judge (extras/scripts/probe/picture.mjs)
+function pictures() {
+  const right = { address: 'http://app.test/orders', asked: 'http://app.test/orders', wants: 'light', chars: 120, controls: 8, pictures: 0, boxes: 12, password: false, background: 'rgb(255, 255, 255)', frame: null, flat: 0.7, light: 0.8, dark: 0.02 };
+  const run = (state, shown) => ({ ...after(), nodes: after().nodes.slice(0, 3), state, shown: { ...right, ...shown } });
+  return [
+    run('normal'),
+    run('blank', { chars: 0, controls: 0, boxes: 0, flat: 1, light: 1, dark: 0 }),
+    run('asks who you are', { chars: 40, controls: 3, boxes: 3, password: true }),
+    run('redirected', { address: 'http://app.test/welcome' }),
+    run('light instead of dark', { wants: 'dark' }),
+  ];
+}
+
+writeFileSync(join(here, 'pictures.json'), JSON.stringify(pictures(), null, 1));
 writeFileSync(join(here, 'android.json'), JSON.stringify(android(), null, 1));
 writeFileSync(join(here, 'before.json'), JSON.stringify(before(), null, 1));
 writeFileSync(join(here, 'after.json'), JSON.stringify(after(), null, 1));
-console.log('wrote android.json, before.json and after.json');
+console.log('wrote android.json, before.json, after.json and pictures.json');

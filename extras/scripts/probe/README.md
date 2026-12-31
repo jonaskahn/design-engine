@@ -1,6 +1,6 @@
 # Probe kit
 
-Contents: Per screen, at run time · Checks · Units · Record format (v1)
+Contents: Per screen, at run time · The right picture · Checks · Units · Record format (v1)
 
 The rendered check. The screen is the truth (`rules/build.md` → Screen is the truth): every check here reads
 computed values from the rendered page, in every state, theme and device the probe spec names. `slop-scan.mjs`
@@ -11,6 +11,7 @@ stays the fast static pre-check before it.
 | `collect.mjs` | runs in the page; returns one **record**: every visible node that is interactive, draws a box, holds its own text, floats, or matches a role in the spec, with the rule that won each property |
 | `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts a browser: Playwright's own, else the installed Chrome, else Edge. It never downloads one |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
+| `picture.mjs`, `png.mjs` | is this the screen that was asked for; reads a screenshot's pixels in Node, without a package |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
 | `invariants/*.mjs` | one check each, pure functions of a record: `inset`, `fit`, `target`, `contrast`, `consistency`, `floating`, `cascade` |
@@ -46,7 +47,27 @@ a native screen is checked through its HTML preview, or through records the user
 A page that still shows `{{placeholders}}` is a template: it is not judged, same line, same exit. Code samples don't
 count. `measure.mjs` does the same for both.
 
-Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 not checked on screen.
+Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 not checked on screen, also when only one
+run was. 3 wins over 1: get the right picture first.
+
+**Try the kit itself:** `node evals/probe/pages.mjs` in the repo runs it on small pages in your browser and prints the
+expected code beside the real one.
+
+## The right picture
+
+Before any check, each run is compared with what was asked for. A run that fails here gets no check, no crop and no
+reviewer, and the exit code is 3:
+
+| kind | the run shows |
+|---|---|
+| `address` | another host or path than the one in the spec, or another hash route. Not compared after a click or a key in the state's own actions |
+| `password` | a password field, on a screen whose name, state or address doesn't say sign-in |
+| `flat` | one flat color in the whole view |
+| `empty` | almost no text, no control, no picture, and the pixels agree |
+| `theme` | light where the spec names a dark theme, or the other way round: page color and most pixels |
+
+`flat`, `empty` and `theme` get up to 1.5 s more before they count: an app may still be drawing. A screen that is meant to be
+so says it in the spec or in one state: `expect: ['password']`. A page inside a closed shadow root or a frame counts as a picture.
 
 ## Checks
 
@@ -106,6 +127,7 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 
 | field | meaning |
 |---|---|
+| `shown` (record) | what the picture shows, for the section above: `asked`, `address`, `wants` (`light` or `dark`), `chars`, `controls`, `pictures`, `boxes`, `password`, `background`, `frame`, and the shares `flat`, `light`, `dark` of its pixels. Left out: not judged |
 | `id`, `parent` | index in `nodes`; nearest collected ancestor, or null |
 | `sel` | a short path (up to three steps) used in findings and exceptions |
 | `tag`, `role`, `size` | element; role from the spec's `roles` map, else inferred (`button`, `icon-button`, `chip`, `fab`, `toast`, `sheet`, `dialog`, `tab`, `tab-bar`, `input`, `link`, `list-row`, `card`, `badge`, `box`, `text`); size from `data-size` or a size class, else `default` |

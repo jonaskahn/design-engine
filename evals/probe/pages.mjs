@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// The probe on small pages in a real browser: what each page must give, and what it gives.
+// Run on a machine with Playwright and a browser (its own, Chrome or Edge), before a release:
+//   node evals/probe/pages.mjs                 every page
+//   node evals/probe/pages.mjs blank sign      only the cases whose name holds one of these words
+//   --keep                                     keeps the summaries and prints their folder
+// Serves evals/probe/pages/ on this machine only. Exit: 0 as expected · 1 something differs · 3 no browser.
+import { createServer } from 'node:http';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const { runProbe } = await import('../../extras/scripts/probe/run.mjs');
+const { launch } = await import('../../extras/scripts/browser.mjs');
+
+const LIGHT = { name: 'light', colorScheme: 'light' }, DARK = { name: 'dark', colorScheme: 'dark' };
+// code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture
+const CASES = [
+  { name: 'normal', themes: [LIGHT, DARK], code: 0 },
+  { name: 'blank', code: 3, broken: 'flat' },
+  { name: 'sign-in', page: 'account', code: 3, broken: 'password' },
+  { name: 'redirected', code: 3, broken: 'address' },
+  { name: 'light instead of dark', page: 'light-only', themes: [DARK], code: 3, broken: 'theme' },
+];
+
+const argv = process.argv.slice(2);
+const keep = argv.includes('--keep') && argv.splice(argv.indexOf('--keep'), 1);
+const wanted = CASES.filter((c) => !argv.length || argv.some((w) => c.name.includes(w)));
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
+const server = createServer((req, res) => {
+  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (path === '/api/orders') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('["Order 1042","Order 1043"]'); }
+  try { const body = readFileSync(join(here, 'pages', basename(path))); res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }); res.end(body); } catch { res.writeHead(404); res.end(); }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const root = `http://127.0.0.1:${server.address().port}/`;
+
+const { browser, name, reason } = await launch();
+if (!browser) { console.log(`Not checked on screen: ${reason}. None of the ${wanted.length} pages ran.`); process.exit(3); }
+console.log(`In ${name}:`);
+const outDir = mkdtempSync(join(tmpdir(), 'de-probe-pages-'));
+let failed = 0;
+for (const c of wanted) {
+  const { name: title, page = title, code, has = {}, broken = null, ...spec } = c;
+  const out = join(outDir, title.replace(/\W+/g, '-'));
+  let got, s;
+  try {
+    // one browser for all pages; each run closes only its own pages
+    got = await runProbe({ name: 'fixture', url: `${root}${page}.html`, ...spec }, { out, quiet: true, start: async () => ({ browser: { newContext: (o) => browser.newContext(o), newPage: (o) => browser.newPage(o), close: async () => {} }, name, reason: '' }) });
+    s = JSON.parse(readFileSync(join(out, 'summary.json'), 'utf8'));
+  } catch (e) { failed++; console.log(`FAIL  ${title}  the probe stopped: ${e.message.split('\n')[0]}`); continue; }
+  const found = {};
+  for (const f of [...s.findings, ...s.notMeasured]) { const k = `${f.tier} ${f.check}`; found[k] = (found[k] || 0) + 1; }
+  const why = s.broken.map((b) => b.kind).join(', ') || null;
+  const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  const ok = got === code && why === broken && same(found, has);
+  if (!ok) failed++;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${title}  expected code ${code}${broken ? ` (${broken})` : ''} ${JSON.stringify(has)}  got ${got}${why ? ` (${why})` : ''} ${JSON.stringify(found)}`);
+  if (!ok) for (const f of [...s.findings, ...s.notMeasured]) console.log(`        ${f.tier} ${f.check} · ${f.el}: ${f.msg}`);
+}
+await browser.close();
+server.close();
+if (keep) console.log(`Summaries: ${outDir}`); else rmSync(outDir, { recursive: true, force: true });
+console.log(failed ? `${failed} of ${wanted.length} differ` : `All ${wanted.length} as expected`);
+process.exit(failed ? 1 : 0);
