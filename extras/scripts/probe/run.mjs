@@ -17,7 +17,7 @@
 // project. Raw records go to a temp folder and are deleted after the run unless --keep-raw. Only the summary stays.
 // Exit: 0 nothing Floor or Hard · 1 a Floor or Hard finding · 3 not checked on screen (no Playwright or no browser):
 // the summary then says so at the top and lists every check that did not run. It never says "passes".
-// Needs Playwright with a browser for rendering (web pages and HTML previews of native screens). No native runners.
+// Needs Playwright and a browser (its own, or the installed Chrome or Edge) for rendering (web pages and HTML previews of native screens). No native runners.
 import { mkdirSync, writeFileSync, readFileSync, rmSync, mkdtempSync, existsSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname, isAbsolute, basename } from 'node:path';
@@ -82,7 +82,7 @@ function markdown(s) {
   } else if (!s.checkedOnScreen) {
     out.push(`**Not checked on screen.** ${s.reason}`, '');
     out.push(`These checks did not run: ${CHECKS.map((c) => c.id).join(', ')}, for ${s.planned}.`, '');
-  } else out.push(`Checked on screen: ${s.runs} run(s) · ${s.planned}.`, '');
+  } else out.push(`Checked on screen: ${s.runs} run(s) · ${s.planned}${s.browser ? ` · in ${s.browser}` : ''}.`, '');
   if (s.notCovered && s.notCovered.length) out.push(`States not in the spec: ${s.notCovered.join(', ')}. Add how to reach each one, or the reason the screen has none.`, '');
   // no counts when nothing ran: "Hard 0" would read as a result
   if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}${s.notMeasured.length ? ` · Not measured ${s.notMeasured.length}` : ''}`, '');
@@ -201,7 +201,8 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
   const planned = `${d.devices.length} device(s) × ${d.themes.length} theme(s) × ${d.states.length} state(s)`;
   const notCovered = STATES.filter((s) => !d.states.some((x) => x.name === s) && !(spec.noStates || {})[s]);
   const meta = { name: d.name, url: spec.url, planned, notCovered, density: density || spec.density || 'regular', when: new Date().toISOString() };
-  const { browser, reason } = await launch();
+  const { browser, name: browserName, reason } = await launch();
+  if (browser) meta.browser = browserName;
   if (!browser) return write(summarize([], { ...meta, checkedOnScreen: false, source: 'none', reason: `${reason}, so no page was rendered.` }), outDir, json);
   const raw = mkdtempSync(join(tmpdir(), 'de-probe-'));
   const findings = [], records = [], crops = [];

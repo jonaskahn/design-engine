@@ -19,11 +19,25 @@ async function findChromium() {
   return null;
 }
 
-// { browser, reason }: `reason` says in plain words why there is no browser
+// Playwright's own browser first, then the Chrome or Edge the user already has. Nothing is ever downloaded.
+const BROWSERS = [[null, "Playwright's own browser"], ['chrome', 'the installed Chrome'], ['msedge', 'the installed Edge']];
+const ABSENT = /executable doesn't exist|distribution .+ is not found|is not supported on/i;
+
+// { browser, name, reason }: `name` says which browser runs, `reason` in plain words why there is none
 export async function launch() {
   const chromium = await findChromium();
-  if (!chromium) return { browser: null, reason: 'Playwright is not installed in the skill, the project or the global packages' };
-  try { return { browser: await chromium.launch(), reason: '' }; } catch (e) { return { browser: null, reason: `Playwright is installed but no browser could start (${String(e.message).split('\n')[0]})` }; }
+  if (!chromium) return { browser: null, name: null, reason: 'Playwright is not installed in the skill, the project or the global packages' };
+  let broken = null; // the first browser that is there and still fails: the one worth naming
+  for (const [channel, name] of BROWSERS) {
+    try {
+      const browser = await chromium.launch(channel ? { channel } : {});
+      return { browser, name: browser.version ? `${name} (${browser.version()})` : name, reason: '' };
+    } catch (e) {
+      const says = String(e.message).split('\n')[0].replace(/^browserType\.launch: /, '');
+      if (!broken && !ABSENT.test(says)) broken = `${name} is there but did not start (${says})`;
+    }
+  }
+  return { browser: null, name: null, reason: `Playwright is installed but no browser could start: ${broken || 'its own browser was never downloaded, and neither Chrome nor Edge is installed'}` };
 }
 
 // Runs in the page: placeholders like {{title}} still shown or still in an attribute. Code samples don't count.

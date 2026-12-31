@@ -9,7 +9,7 @@ stays the fast static pre-check before it.
 | file | does |
 |---|---|
 | `collect.mjs` | runs in the page; returns one **record**: every visible node that is interactive, draws a box, holds its own text, floats, or matches a role in the spec, with the rule that won each property |
-| `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts the browser |
+| `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts a browser: Playwright's own, else the installed Chrome, else Edge. It never downloads one |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
@@ -35,6 +35,8 @@ node <skill-dir>/extras/scripts/probe/run.mjs --records records.json        # ch
 
 Raw records go to a temp folder and are deleted after the run (`--keep-raw` keeps them for a debug session). Only
 `summary.json` and `summary.md` in `.design-engine/probes/<screen>/` stay, plus `units.json` after a unit run.
+
+The summary names the browser it used.
 
 **Honest report.** With no Playwright or no browser, `run.mjs` renders nothing, exits 3, and the summary opens
 with **Not checked on screen**, the reason, and every check that did not run. It never says "passes". Records
