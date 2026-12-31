@@ -42,6 +42,7 @@ const RULES = {
   'direction/versions.md': ['Make'],
   'elements/charts.md': ['Honest axes', 'Rates and comparisons'],
   'elements/unify.md': ['Steps'],
+  'elements/copy.md': ['Hard moments'],
   'checks/finish.md': ['Answer'],
   'elements/components.md': ['Every component'],
   'elements/motion.md': ['Eye comfort'],

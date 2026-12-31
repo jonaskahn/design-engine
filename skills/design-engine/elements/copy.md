@@ -38,6 +38,16 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 - **Loading:** once a pending state shows (`UX-H6`), name what is loading.
 - **Success:** name the object and what changed. No celebration for routine actions. A flow's end says what happens next.
 
+## Hard moments
+
+- **Unknown result:** say that you don't know yet and what is safe to do: "We can't confirm the payment. Don't pay again, check in 5 minutes." Never "failed".
+- **Partly failed:** name only what failed: "Retry 3 uploads", not "Retry".
+- **Button promise:** a button never promises more than the tap does: "Request refund", not "Refund".
+- **Alone in the world:** an export, notification or receipt makes sense without the screen: who, what, when.
+- **Causes:** never name a cause the system can't know. "Check your connection" only when it is offline.
+- **Translation:** whole sentences, never glued pieces; plural forms handled. Buttons use the language's own button form: "Rechnung erstellen" in German.
+- **Word list:** the product's terms stand in DESIGN.md → Conventions, one word per thing.
+
 ## Tells
 
 Soft unless marked. Scanner ids in brackets.

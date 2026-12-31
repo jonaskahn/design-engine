@@ -84,7 +84,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 61 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 52. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 64 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 52. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 1g. Variety
 

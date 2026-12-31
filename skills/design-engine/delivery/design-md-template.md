@@ -132,6 +132,7 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 - Use: <how often · visit · what interrupts · who shares it · connection>
 - Skeleton: <nav model, back, form pattern, dialog order, settings apply model; departures picked by the user, with date>
 - Skin: <where distinctiveness goes>
+- Words: <term, not its rival; one line per thing, e.g. "order", not "purchase">
 
 **Open problems:**
 - <fault> · <file:line or screen> · <date>
