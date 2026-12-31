@@ -49,7 +49,7 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Color
 
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
-- neon cyan or violet on near-black with glowing card borders (`glow-shadow`); dark-only by reflex
+- neon cyan or violet on near-black with glowing card borders; dark-only by reflex
 - second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`); near-black with one acid-green or vermilion accent; emerald fallback accent; teal or cyan default accent
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
@@ -82,15 +82,15 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Components
 
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
-- icons in rounded-square tiles (`icon-tiles`); pill buttons with permanent trailing arrow
+- icons in rounded-square tiles; pill buttons with permanent trailing arrow
 - fake window dots and terminal mockups; stock spotlight, beam, marquee (`marquee-band`) or meteor effects
 - purposeless dot-grid or noise-grain backgrounds
 - ghost cards: 1px hairline plus wide soft shadow on one element (`hairline-shadow`, *GPT/Codex*)
 - hard offset shadows (`hard-shadow`), thick black borders, sticker badges, tilted stamps (wave 3)
 - thick colored border on heavily rounded element; 32–44px radius on small cards (*Codex*)
-- repeating-gradient stripes; jagged organic `clip-path` masks; photos under a dark layer or 90%+ color wash (`dark-photo`); wave dividers (`wavy-cutout`)
+- repeating-gradient stripes; jagged organic `clip-path` masks; photos under a dark layer or 90%+ color wash; wave dividers (`wavy-cutout`)
 - shape-assembled placeholder illustrations; rough hand-coded SVG mascots
-- pulsing "all systems operational" dot (`pulsing-dot`) or blinking cursor as decoration
+- pulsing "all systems operational" dot or blinking cursor as decoration
 
 ### Motion
 

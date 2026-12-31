@@ -1,0 +1,720 @@
+{
+ "reading": 2,
+ "seed": 20261231,
+ "scanner": "after the repairs from reading 1",
+ "projects": [
+  {
+   "name": "Infomaniak/android-kMail",
+   "commit": "5d1dbe47a70a"
+  },
+  {
+   "name": "Leantime/leantime",
+   "commit": "d3c57599f22e"
+  },
+  {
+   "name": "TandoorRecipes/recipes",
+   "commit": "5fe79d43ff61"
+  },
+  {
+   "name": "appwrite/console",
+   "commit": "843f17e6e0eb"
+  },
+  {
+   "name": "bigcapitalhq/bigcapital",
+   "commit": "6b6ff42835d7"
+  },
+  {
+   "name": "firefly-iii/firefly-iii",
+   "commit": "37a3ffe413ac"
+  },
+  {
+   "name": "humhub/humhub",
+   "commit": "ca109b283f27"
+  },
+  {
+   "name": "ixartz/Next-JS-Landing-Page-Starter-Template",
+   "commit": "cd6694e6c69e"
+  },
+  {
+   "name": "koel/koel",
+   "commit": "f832b9539d08"
+  },
+  {
+   "name": "medama-io/medama",
+   "commit": "7e4132b57a21"
+  },
+  {
+   "name": "monicahq/monica",
+   "commit": "3668173b99ec"
+  },
+  {
+   "name": "onwidget/astrowind",
+   "commit": "14e1a691f805"
+  },
+  {
+   "name": "opf/openproject",
+   "commit": "cb866a97b153"
+  },
+  {
+   "name": "signalapp/Signal-iOS",
+   "commit": "8bbac7867195"
+  },
+  {
+   "name": "tremorlabs/template-dashboard-oss",
+   "commit": "a20f619680e4"
+  }
+ ],
+ "alerts": [
+  {
+   "repo": "koel",
+   "rule": "dark-photo",
+   "at": "resources/assets/js/components/profile-preferences/QRLogin.vue:17",
+   "label": "false",
+   "why": "a button over a QR code while it is paused"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "drawn-stripe",
+   "at": "packages/webapp/src/containers/Homepage/TasksWidgetCard/TasksWidgetCard.module.css:48",
+   "label": "true"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "generic-cta",
+   "at": "Signal/translations/de.lproj/Localizable.strings:5750",
+   "label": "true"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "generic-cta",
+   "at": "Signal/translations/de.lproj/Localizable.strings:5615",
+   "label": "true"
+  },
+  {
+   "repo": "recipes",
+   "rule": "generic-cta",
+   "at": "vue3/src/locales/de.json:400",
+   "label": "true"
+  },
+  {
+   "repo": "android-kMail",
+   "rule": "generic-cta",
+   "at": "app/src/main/res/values-de/strings.xml:475",
+   "label": "true"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "generic-cta",
+   "at": "Signal/translations/de.lproj/Localizable.strings:7241",
+   "label": "true"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "generic-cta",
+   "at": "Signal/translations/de.lproj/Localizable.strings:5405",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/pt/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/vi/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/th/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "generic-error",
+   "at": "Signal/translations/de.lproj/Localizable.strings:10802",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/sr/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "generic-error",
+   "at": "packages/webapp/src/lang/en/index.json:270",
+   "label": "true"
+  },
+  {
+   "repo": "firefly-iii",
+   "rule": "generic-error",
+   "at": "resources/assets/v3/js/pages/profile/oauth.js:167",
+   "label": "true"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "generic-error",
+   "at": "Signal/translations/en.lproj/Localizable.strings:4346",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/hr/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/it/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/nb-NO/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "console",
+   "rule": "generic-error",
+   "at": "src/lib/stores/stripe.ts:302",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/ar/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/bg/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "generic-error",
+   "at": "packages/webapp/src/lang/es/index.json:2904",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/resources/js/humhub/humhub.ui.modal.js:33",
+   "label": "true"
+  },
+  {
+   "repo": "monica",
+   "rule": "generic-error",
+   "at": "lang/de_DE.json:5319",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "generic-error",
+   "at": "protected/humhub/messages/sk/archive.json:1",
+   "label": "false",
+   "why": "the text is a key of the translation file"
+  },
+  {
+   "repo": "koel",
+   "rule": "generic-error",
+   "at": "resources/assets/js/composables/useAiChat.ts:47",
+   "label": "true"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "generic-error",
+   "at": "packages/webapp/src/lang/ar/index.json:3207",
+   "label": "true"
+  },
+  {
+   "repo": "koel",
+   "rule": "generic-error",
+   "at": "resources/assets/js/composables/useErrorHandler.ts:14",
+   "label": "true"
+  },
+  {
+   "repo": "console",
+   "rule": "glow-shadow",
+   "at": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte:2129",
+   "label": "false",
+   "why": "marks the edge of an empty table"
+  },
+  {
+   "repo": "console",
+   "rule": "glow-shadow",
+   "at": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte:2110",
+   "label": "false",
+   "why": "marks the edge of an empty table"
+  },
+  {
+   "repo": "leantime",
+   "rule": "hover-shift",
+   "at": "public/assets/css/components/forms.css:1593",
+   "label": "false",
+   "why": "the resting state has the border, or library code"
+  },
+  {
+   "repo": "recipes",
+   "rule": "hover-shift",
+   "at": "cookbook/static/pdfjs/web/viewer.css:2126",
+   "label": "false",
+   "why": "the resting state has the border, or library code"
+  },
+  {
+   "repo": "astrowind",
+   "rule": "icon-tiles",
+   "at": "src/components/widgets/Steps2.astro:57",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "justified-text",
+   "at": "public/assets/css/components/tiptap-editor.css:416",
+   "label": "false",
+   "why": "the writer picked it in an editor"
+  },
+  {
+   "repo": "recipes",
+   "rule": "letter-spacing",
+   "at": "vue3/src/components/inputs/StepMarkdownEditor.vue:129",
+   "label": "false",
+   "why": "library code"
+  },
+  {
+   "repo": "Next-JS-Landing-Page-Starter-Template",
+   "rule": "lorem-ipsum",
+   "at": "src/templates/VerticalFeatures.tsx:24",
+   "label": "true"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "lorem-ipsum",
+   "at": "SignalServiceKit/TestUtils/Factories.swift:1576",
+   "label": "false",
+   "why": "a test, a debug screen or a loading shape"
+  },
+  {
+   "repo": "astrowind",
+   "rule": "lorem-ipsum",
+   "at": "src/pages/contact.astro:76",
+   "label": "true"
+  },
+  {
+   "repo": "astrowind",
+   "rule": "lorem-ipsum",
+   "at": "src/pages/about.astro:208",
+   "label": "true"
+  },
+  {
+   "repo": "Next-JS-Landing-Page-Starter-Template",
+   "rule": "lorem-ipsum",
+   "at": "src/templates/Banner.tsx:10",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "lorem-ipsum",
+   "at": "accessibility-mockup.html:785",
+   "label": "false",
+   "why": "a test, a debug screen or a loading shape"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "lorem-ipsum",
+   "at": "SignalUI/Views/Toast.swift:529",
+   "label": "false",
+   "why": "a test, a debug screen or a loading shape"
+  },
+  {
+   "repo": "recipes",
+   "rule": "lorem-ipsum",
+   "at": "vue3/src/components/dialogs/MessageListDialog.vue:168",
+   "label": "false",
+   "why": "a test, a debug screen or a loading shape"
+  },
+  {
+   "repo": "astrowind",
+   "rule": "lorem-ipsum",
+   "at": "src/pages/services.astro:179",
+   "label": "true"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "lorem-ipsum",
+   "at": "packages/webapp/src/containers/TransactionsLocking/components.tsx:148",
+   "label": "false",
+   "why": "a test, a debug screen or a loading shape"
+  },
+  {
+   "repo": "Signal-iOS",
+   "rule": "lorem-ipsum",
+   "at": "Signal/src/ViewControllers/DebugUI/LineWrappingStackViewTestController.swift:102",
+   "label": "false",
+   "why": "a test, a debug screen or a loading shape"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/webapp/src/containers/Drawers/NotificationsDrawer/NotificationsDrawer.module.scss:140",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/libs/uppy.css:2364",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/webapp/src/components/PricingPlan/PricingPlan.module.scss:35",
+   "label": "true"
+  },
+  {
+   "repo": "medama",
+   "rule": "low-contrast",
+   "at": "dashboard/app/components/DatePicker.module.css:377",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/libs/uppy/dashboard.css:671",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/webapp/src/style/pages/CashFlow/CashFlowAccounts/List.scss:39",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/components/report-deck.css:482",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/components/reverse-wizard.css:324",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "humhub",
+   "rule": "low-contrast",
+   "at": "protected/humhub/resources/js/highlight.js/styles/github-gist.css:59",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/server/static/mail/UserInvite.html:164",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "low-contrast",
+   "at": "protected/humhub/resources/js/highlight.js/styles/solarized-light.css:7",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/webapp/src/style/objects/form.scss:285",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/components/resource-allocation.css:1648",
+   "label": "true"
+  },
+  {
+   "repo": "recipes",
+   "rule": "low-contrast",
+   "at": "vue3/src/components/inputs/StepMarkdownEditor.vue:129",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "humhub",
+   "rule": "low-contrast",
+   "at": "protected/humhub/modules/ui/content/resources/css/humhub.ui.imageset.css:22",
+   "label": "true"
+  },
+  {
+   "repo": "medama",
+   "rule": "low-contrast",
+   "at": "dashboard/app/components/stats/Filter.module.css:213",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/libs/fontawesome-free/css/svg-with-js.css:80",
+   "label": "false",
+   "why": "library code, a logo or a mix of two themes"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/webapp/src/style/components/DataTable/DataTableEditable.scss:50",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/components/tiptap-editor.css:3466",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "low-contrast",
+   "at": "public/assets/css/components/style.default.css:909",
+   "label": "true"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/server/static/mail/SignupVerifyEmail.html:166",
+   "label": "true"
+  },
+  {
+   "repo": "medama",
+   "rule": "low-contrast",
+   "at": "dashboard/app/components/login/Login.module.css:22",
+   "label": "true"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "low-contrast",
+   "at": "packages/server/static/mail/ResetPassword.html:166",
+   "label": "true"
+  },
+  {
+   "repo": "humhub",
+   "rule": "low-contrast",
+   "at": "protected/humhub/resources/resources/user/authChoice.css:48",
+   "label": "true"
+  },
+  {
+   "repo": "recipes",
+   "rule": "low-contrast",
+   "at": "vue3/src/components/display/MealPlanView.vue:248",
+   "label": "true"
+  },
+  {
+   "repo": "astrowind",
+   "rule": "marquee-band",
+   "at": "src/components/widgets/Brands.astro:112",
+   "label": "true"
+  },
+  {
+   "repo": "koel",
+   "rule": "marquee-band",
+   "at": "resources/assets/js/components/ui/Loading.vue:13",
+   "label": "false",
+   "why": "a loading bar"
+  },
+  {
+   "repo": "monica",
+   "rule": "missing-image",
+   "at": "specs/186-smart-lists/design/Smart Lists.dc.html:512",
+   "label": "false",
+   "why": "`:src` in short form, filled by a script, or a design file"
+  },
+  {
+   "repo": "koel",
+   "rule": "missing-image",
+   "at": "resources/assets/js/components/layout/app-footer/UpNext.vue:4",
+   "label": "false",
+   "why": "`:src` in short form, filled by a script, or a design file"
+  },
+  {
+   "repo": "monica",
+   "rule": "missing-image",
+   "at": "specs/186-mark-contact-deceased/design/Mark as Deceased.dc.html:26",
+   "label": "false",
+   "why": "`:src` in short form, filled by a script, or a design file"
+  },
+  {
+   "repo": "monica",
+   "rule": "missing-image",
+   "at": "specs/186-smart-lists/design/Smart Lists.dc.html:36",
+   "label": "false",
+   "why": "`:src` in short form, filled by a script, or a design file"
+  },
+  {
+   "repo": "astrowind",
+   "rule": "missing-image",
+   "at": "src/components/widgets/Gallery.astro:107",
+   "label": "false",
+   "why": "`:src` in short form, filled by a script, or a design file"
+  },
+  {
+   "repo": "koel",
+   "rule": "missing-image",
+   "at": "resources/assets/js/components/embed/widget/EmbedWidgetThumbnail.vue:3",
+   "label": "false",
+   "why": "`:src` in short form, filled by a script, or a design file"
+  },
+  {
+   "repo": "console",
+   "rule": "nested-cards",
+   "at": "src/routes/(console)/project-[region]-[project]/sites/(components)/siteCard.svelte:91",
+   "label": "true"
+  },
+  {
+   "repo": "console",
+   "rule": "nested-cards",
+   "at": "src/routes/(console)/project-[region]-[project]/databases/database-[database]/backups/policy.svelte:142",
+   "label": "true"
+  },
+  {
+   "repo": "template-dashboard-oss",
+   "rule": "no-focus-style",
+   "at": "src/components/ui/navigation/SidebarWorkspacesDropdown.tsx:156",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/libs/uppy.css:1924",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/jqueryUi/mobil.jquery-ui-1.7.2.custom.css:136",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "koel",
+   "rule": "no-focus-style",
+   "at": "resources/assets/js/components/ui/form/FolderSelect.vue:7",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "template-dashboard-oss",
+   "rule": "no-focus-style",
+   "at": "src/components/Calendar.tsx:43",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/libs/jstree/style.css:163",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "koel",
+   "rule": "no-focus-style",
+   "at": "resources/assets/js/components/ui/form/TagInput.vue:23",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/components/forms.css:1731",
+   "label": "true"
+  },
+  {
+   "repo": "bigcapital",
+   "rule": "no-focus-style",
+   "at": "packages/webapp/src/style/containers/Dashboard/Sidebar.scss:316",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/jqueryUi/mobil.jquery-ui-1.7.2.custom.css:168",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "template-dashboard-oss",
+   "rule": "no-focus-style",
+   "at": "src/components/Input.tsx:109",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/libs/uppy/dashboard.css:1700",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/components/structure.css:4",
+   "label": "true"
+  },
+  {
+   "repo": "leantime",
+   "rule": "no-focus-style",
+   "at": "public/assets/css/jqueryUi/mobil.jquery-ui-1.7.2.custom.css:153",
+   "label": "false",
+   "why": "library code, or the ring comes from a shared list of classes"
+  },
+  {
+   "repo": "koel",
+   "rule": "pulsing-dot",
+   "at": "resources/assets/js/remote/components/Scanner.vue:5",
+   "label": "false",
+   "why": "it marks something that is running"
+  },
+  {
+   "repo": "monica",
+   "rule": "skipped-heading",
+   "at": "specs/186-mark-contact-deceased/design/Mark as Deceased.dc.html:230",
+   "label": "false",
+   "why": "a design file, not a page"
+  },
+  {
+   "repo": "recipes",
+   "rule": "skipped-heading",
+   "at": "cookbook/templates/system.html:201",
+   "label": "true"
+  },
+  {
+   "repo": "recipes",
+   "rule": "skipped-heading",
+   "at": "cookbook/templates/system.html:38",
+   "label": "true"
+  }
+ ]
+}

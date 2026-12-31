@@ -1,0 +1,555 @@
+{
+ "reading": 3,
+ "seed": 20270102,
+ "scanner": "after the repairs from reading 2",
+ "projects": [
+  {
+   "name": "BookStackApp/BookStack",
+   "commit": "173fd868bc41"
+  },
+  {
+   "name": "Budibase/budibase",
+   "commit": "e4b578263f38"
+  },
+  {
+   "name": "DevCloudFE/ng-devui-admin",
+   "commit": "c05f8a0ca1e3"
+  },
+  {
+   "name": "NangoHQ/nango",
+   "commit": "1db71da9ca2a"
+  },
+  {
+   "name": "bitwarden/android",
+   "commit": "7cec4c3c1617"
+  },
+  {
+   "name": "chatwoot/chatwoot",
+   "commit": "1c3094e97425"
+  },
+  {
+   "name": "invoiceninja/ui",
+   "commit": "3805597198e9"
+  },
+  {
+   "name": "kimai/kimai",
+   "commit": "b0dda458b5a7"
+  },
+  {
+   "name": "nextcloud/deck",
+   "commit": "a5e4022a3187"
+  },
+  {
+   "name": "pixelfed/pixelfed",
+   "commit": "e8ee67394375"
+  },
+  {
+   "name": "snipe/snipe-it",
+   "commit": "eae02071d4e2"
+  },
+  {
+   "name": "woocommerce/woocommerce-ios",
+   "commit": "8b1ec9efd181"
+  },
+  {
+   "name": "zulip/zulip",
+   "commit": "f334a0b13542"
+  }
+ ],
+ "alerts": [
+  {
+   "repo": "budibase",
+   "rule": "buzzword",
+   "at": "packages/server/src/integrations/mongodb.ts:49",
+   "label": "false",
+   "why": "describes another product, kept as data"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "dark-photo",
+   "at": "resources/js/components/ComposeMedia.vue:274",
+   "label": "false",
+   "why": "covers sensitive or unfinished media on purpose"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "dark-photo",
+   "at": "resources/js/components/RemoteVideoPlayer.vue:161",
+   "label": "false",
+   "why": "covers sensitive or unfinished media on purpose"
+  },
+  {
+   "repo": "zulip",
+   "rule": "drawn-stripe",
+   "at": "web/styles/recent_view.css:540",
+   "label": "true"
+  },
+  {
+   "repo": "ui",
+   "rule": "drawn-stripe",
+   "at": "src/components/Notifications.tsx:684",
+   "label": "false",
+   "why": "an unread dot"
+  },
+  {
+   "repo": "zulip",
+   "rule": "generic-cta",
+   "at": "locale/de/LC_MESSAGES/django.po:988",
+   "label": "true"
+  },
+  {
+   "repo": "deck",
+   "rule": "generic-cta",
+   "at": "l10n/de.json:113",
+   "label": "true"
+  },
+  {
+   "repo": "deck",
+   "rule": "generic-cta",
+   "at": "l10n/de.js:115",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-cta",
+   "at": "app/javascript/dashboard/i18n/locale/de/integrations.json:571",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-error",
+   "at": "app/javascript/dashboard/i18n/locale/no/macros.json:12",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "generic-error",
+   "at": "packages/builder/src/pages/builder/workspace/[workspaceId]/agent/[agentId]/knowledge/sharepoint/SelectSharePointFilesModal.svelte:120",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-error",
+   "at": "app/javascript/dashboard/i18n/locale/bn/onboarding.json:39",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-error",
+   "at": "app/javascript/dashboard/i18n/locale/uz/macros.json:12",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-error",
+   "at": "app/javascript/dashboard/i18n/locale/ms/onboarding.json:39",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-error",
+   "at": "app/javascript/dashboard/i18n/locale/sl/macros.json:12",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "generic-error",
+   "at": "app/javascript/dashboard/i18n/locale/ro/contact.json:280",
+   "label": "true"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "generic-error",
+   "at": "resources/js/i18n/locales/mk-MK.json:19",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "generic-error",
+   "at": "locale/en_GB/translations.json:225",
+   "label": "true"
+  },
+  {
+   "repo": "deck",
+   "rule": "generic-error",
+   "at": "l10n/de.json:368",
+   "label": "true"
+  },
+  {
+   "repo": "deck",
+   "rule": "generic-error",
+   "at": "l10n/de_DE.json:429",
+   "label": "true"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "generic-error",
+   "at": "resources/js/i18n/locales/en-US.json:323",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "hover-shift",
+   "at": "web/styles/lightbox.css:107",
+   "label": "false",
+   "why": "the resting state has the border"
+  },
+  {
+   "repo": "ui",
+   "rule": "icon-tiles",
+   "at": "src/pages/documents/join/Join.tsx:92",
+   "label": "false",
+   "why": "one icon, not a row"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "icon-tiles",
+   "at": "app/javascript/dashboard/routes/dashboard/settings/inbox/components/WhatsappManualMigrationDialog.vue:482",
+   "label": "false",
+   "why": "one icon, not a row"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "icon-tiles",
+   "at": "resources/js/components/StoryComposer.vue:1054",
+   "label": "false",
+   "why": "one icon, not a row"
+  },
+  {
+   "repo": "zulip",
+   "rule": "italic-word",
+   "at": "templates/corporate/role/engineers.html:282",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "justified-text",
+   "at": "packages/client/src/components/app/deprecated/Text.svelte:102",
+   "label": "false",
+   "why": "the writer picked it in an editor"
+  },
+  {
+   "repo": "budibase",
+   "rule": "justified-text",
+   "at": "packages/client/src/components/app/deprecated/Heading.svelte:103",
+   "label": "false",
+   "why": "the writer picked it in an editor"
+  },
+  {
+   "repo": "BookStack",
+   "rule": "justified-text",
+   "at": "resources/sass/_content.scss:39",
+   "label": "false",
+   "why": "the writer picked it in an editor"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "letter-spacing",
+   "at": "resources/js/components/alt-text/AltTextSplit.vue:51",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "letter-spacing",
+   "at": "web/styles/app_components.css:252",
+   "label": "false",
+   "why": "closes the gap between joined buttons"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "letter-spacing",
+   "at": "resources/js/pages/admin/overview.vue:176",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "lorem-ipsum",
+   "at": "packages/string-templates/src/manifest.json:822",
+   "label": "false",
+   "why": "documentation or sample data"
+  },
+  {
+   "repo": "budibase",
+   "rule": "lorem-ipsum",
+   "at": "packages/string-templates/src/manifest.json:823",
+   "label": "false",
+   "why": "documentation or sample data"
+  },
+  {
+   "repo": "BookStack",
+   "rule": "lorem-ipsum",
+   "at": "dev/api/responses/shelves-read.json:70",
+   "label": "false",
+   "why": "documentation or sample data"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/portico/legacy_landing_page.css:1130",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/portico/activity.css:334",
+   "label": "true"
+  },
+  {
+   "repo": "snipe-it",
+   "rule": "low-contrast",
+   "at": "resources/assets/less/overrides.less:1249",
+   "label": "false",
+   "why": "an icon, a radio button, a page for developers, or a mix of two themes"
+  },
+  {
+   "repo": "kimai",
+   "rule": "low-contrast",
+   "at": "templates/emails/css/emails.css:1254",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/app_components.css:543",
+   "label": "false",
+   "why": "an icon, a radio button, a page for developers, or a mix of two themes"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/widgets.css:197",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/portico/hello.css:7",
+   "label": "true"
+  },
+  {
+   "repo": "BookStack",
+   "rule": "low-contrast",
+   "at": "resources/sass/_forms.scss:589",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/message_edit_history.css:22",
+   "label": "true"
+  },
+  {
+   "repo": "BookStack",
+   "rule": "low-contrast",
+   "at": "resources/sass/_codemirror.scss:63",
+   "label": "false",
+   "why": "an icon, a radio button, a page for developers, or a mix of two themes"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/portico/marketing_page.css:3144",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "low-contrast",
+   "at": "packages/builder/src/pages/builder/workspace/[workspaceId]/design/[workspaceAppId]/[screenId]/_components/AppPreview.svelte:396",
+   "label": "false",
+   "why": "an icon, a radio button, a page for developers, or a mix of two themes"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/zulip.css:1611",
+   "label": "true"
+  },
+  {
+   "repo": "zulip",
+   "rule": "low-contrast",
+   "at": "web/styles/portico/email_log.css:8",
+   "label": "false",
+   "why": "an icon, a radio button, a page for developers, or a mix of two themes"
+  },
+  {
+   "repo": "budibase",
+   "rule": "low-contrast",
+   "at": "packages/frontend-core/src/components/Chatbox/EscalationCard.svelte:192",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "low-contrast",
+   "at": "packages/bbui/src/FancyForm/ErrorMessage.svelte:12",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "low-contrast",
+   "at": "packages/builder/src/components/common/CodeEditor/CodeEditor.svelte:797",
+   "label": "true"
+  },
+  {
+   "repo": "BookStack",
+   "rule": "low-contrast",
+   "at": "resources/sass/_buttons.scss:64",
+   "label": "true"
+  },
+  {
+   "repo": "budibase",
+   "rule": "nested-cards",
+   "at": "packages/builder/src/pages/builder/workspace/[workspaceId]/agent/[agentId]/TestComponents/TestDetail.svelte:231",
+   "label": "true"
+  },
+  {
+   "repo": "ui",
+   "rule": "no-focus-style",
+   "at": "src/components/Feedback.tsx:213",
+   "label": "true"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "no-focus-style",
+   "at": "resources/js/components/groups/GroupYoursList.vue:79",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "budibase",
+   "rule": "no-focus-style",
+   "at": "packages/bbui/src/Form/Core/Slider.svelte:49",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "no-focus-style",
+   "at": "resources/js/components/groups/GroupComposer.vue:546",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "no-focus-style",
+   "at": "app/javascript/dashboard/components-next/captain/assistant/AssistantPlayground.vue:260",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "no-focus-style",
+   "at": "app/javascript/dashboard/components-next/combobox/ComboBoxDropdown.vue:88",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "no-focus-style",
+   "at": "resources/js/components/every-color/EveryColorStory.vue:324",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "no-focus-style",
+   "at": "app/javascript/dashboard/components-next/AssignmentPolicy/components/InboxCapacityLimits.vue:149",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "budibase",
+   "rule": "no-focus-style",
+   "at": "packages/frontend-core/src/components/grid/cells/TextCell.svelte:114",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "no-focus-style",
+   "at": "app/javascript/dashboard/components-next/Contacts/ContactsSidebar/ContactCustomAttributes.vue:132",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "no-focus-style",
+   "at": "app/javascript/dashboard/assets/scss/_base.scss:61",
+   "label": "true"
+  },
+  {
+   "repo": "snipe-it",
+   "rule": "no-focus-style",
+   "at": "resources/assets/less/overrides.less:4410",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "no-focus-style",
+   "at": "resources/js/components/groups/GroupCommentEditor.vue:161",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "no-focus-style",
+   "at": "resources/js/components/ReactionsModal.vue:119",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "no-focus-style",
+   "at": "resources/js/pages/groups/search.vue:206",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "BookStack",
+   "rule": "no-focus-style",
+   "at": "resources/sass/_codemirror.scss:67",
+   "label": "true"
+  },
+  {
+   "repo": "chatwoot",
+   "rule": "no-focus-style",
+   "at": "app/javascript/portal/components/PublicSearchInput.vue:78",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "zulip",
+   "rule": "no-focus-style",
+   "at": "web/styles/message_row.css:541",
+   "label": "false",
+   "why": "a text field: the caret shows the focus, or the color changes"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "pulsing-dot",
+   "at": "resources/js/components/FeedSwitcher.vue:157",
+   "label": "false",
+   "why": "a loading shape, or a timer that is running"
+  },
+  {
+   "repo": "ui",
+   "rule": "pulsing-dot",
+   "at": "src/pages/tasks/weekly/Weekly.tsx:301",
+   "label": "false",
+   "why": "a loading shape, or a timer that is running"
+  },
+  {
+   "repo": "pixelfed",
+   "rule": "pulsing-dot",
+   "at": "resources/js/components/HashtagStrip.vue:77",
+   "label": "false",
+   "why": "a loading shape, or a timer that is running"
+  },
+  {
+   "repo": "budibase",
+   "rule": "skipped-heading",
+   "at": "hosting/proxy/error.html:167",
+   "label": "true"
+  }
+ ]
+}

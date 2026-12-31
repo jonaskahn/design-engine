@@ -301,7 +301,7 @@ button:focus{outline:none}
 `;
   const design = '---\ncolors:\n  accent: "#226766"\n  ink: "#1b1f23"\nrounded:\n  md: 8px\ntypography:\n  body:\n    fontFamily: Work Sans\n    fontSize: 16px\n---\n';
   const ids = all(t, { 'DESIGN.md': design, 'page.html': page }).map((f) => f.id).sort();
-  for (const id of ['hover-shift', 'low-contrast', 'missing-image', 'no-focus-style', 'off-token-color', 'off-token-font', 'off-token-radius', 'off-token-size', 'skipped-heading', 'table-basics']) assert.ok(ids.includes(id), id);
+  for (const id of ['drawn-stripe', 'low-contrast', 'missing-image', 'no-focus-style', 'off-token-color', 'off-token-font', 'off-token-radius', 'off-token-size', 'skipped-heading']) assert.ok(ids.includes(id), id);
 });
 test('empty error phrases are found in a page and in a translation file, with the key', (t) => {
   assert.deepEqual(all(t, { 'm.html': '<p>Something went wrong. Please try again.</p><p>Failed to load</p><p>Lorem ipsum dolor</p>' }).map((f) => f.id).sort(), ['generic-error', 'generic-error', 'lorem-ipsum']);

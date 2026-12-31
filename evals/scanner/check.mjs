@@ -12,11 +12,11 @@ const samples = ['variants', 'src/Icons.tsx', 'native/Icons.swift', 'native/Icon
 const cases = [
   // invented-proof is a floor; generic-error (UX-H5) and div-button (UX-H3) are hard. The ledger's
   // `confirmshaming` line has source `brief`, so it waives nothing (only user or locked lift a Hard rule).
-  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 16, waived: 7, stacked: 3 } },
+  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 17, waived: 7, stacked: 3 } },
   // the rendered values in measures.json add five calibrating findings: tight-padding, small-text, tight-leading, pure-black-white, group-gap
-  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 21, waived: 7, stacked: 3 } },
+  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 22, waived: 7, stacked: 3 } },
   // the same measures at compact density: the card, the text, the leading, and the pure pair still miss, but the 20px group gap now meets the compact ratio
-  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 20, waived: 7, stacked: 3 } },
+  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 21, waived: 7, stacked: 3 } },
   // Same controls and rows in all four cases. The stack inputs have exactly three and four distinct soft tells.
   { name: 'project defaults', args: samples, expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'balanced', dividers: 0 } },
   { name: 'strict borders', args: [...samples, '--design', 'variants/strict/DESIGN.md'], expected: { floor: 0, hard: 4, soft: 16, stacked: 2, icons: 'essential', dividers: 4 } },
@@ -55,17 +55,17 @@ const cases = [
   { name: 'platform font stack', args: ['targets/gnome.css', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 0, waived: 0, stacked: 0 },
     ids: ['font-reflex'] },
   // 5.1.0: faults the code already shows, each with its look-alikes in the good folder: focus given back another way, large
-  // or switched-off text, a resting border, pictures that a script or a template fills, a part that starts at h4, a scrim.
-  { name: 'clear faults', args: ['faults/orders.css', 'faults/orders.html', 'faults/Orders.tsx', 'faults/Hero.swift', 'faults/hero.dart', 'faults/Close.kt', '--design', 'faults/DESIGN.md', '--json'], expected: { floor: 1, hard: 0, soft: 0, calibrating: 15, waived: 0, stacked: 0 },
-    ids: ['gray-on-color', 'hover-shift', 'hover-shift', 'icon-no-name', 'low-contrast', 'low-contrast', 'missing-image', 'native-gradient', 'native-gradient', 'no-focus-style', 'no-focus-style', 'off-token-color', 'skipped-heading', 'table-basics', 'table-basics', 'table-basics'] },
+  // or switched-off text, pictures that a script or a template fills, a part that starts at h4, a scrim.
+  { name: 'clear faults', args: ['faults/orders.css', 'faults/orders.html', 'faults/Orders.tsx', 'faults/Hero.swift', 'faults/hero.dart', 'faults/Close.kt', '--design', 'faults/DESIGN.md', '--json'], expected: { floor: 1, hard: 0, soft: 0, calibrating: 13, waived: 0, stacked: 0 },
+    ids: ['gray-on-color', 'icon-no-name', 'low-contrast', 'low-contrast', 'missing-image', 'native-gradient', 'native-gradient', 'no-focus-style', 'no-focus-style', 'off-token-color', 'skipped-heading', 'table-basics', 'table-basics', 'table-basics'] },
   { name: 'their look-alikes', args: ['faults/good', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: habits that rules/anti-slop.md names. The good folder: tabs, tree lines, focus, dialogs, canvases, a comic button, an account number.
-  { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 21, waived: 0, stacked: 0 },
-    ids: ['buzzword', 'cream-page', 'dark-photo', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'glow-shadow', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'icon-tiles', 'italic-word', 'justified-text', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'pulsing-dot', 'purple-gradient', 'wavy-cutout'] },
+  { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 16, waived: 0, stacked: 0 },
+    ids: ['buzzword', 'cream-page', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'italic-word', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'wavy-cutout'] },
   { name: 'habits, look-alikes', args: ['habits/good', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
-  // 5.1.0: wording in translation files (one finding a key), German where the file says so, and filler text. Two keys with a
-  // clear English form are Hard as before; the new forms are reported.
-  { name: 'texts', args: ['texts/Localizable.xcstrings', 'texts/app_de.arb', 'texts/Strings.resx', 'texts/messages.po', 'texts/seite.html', '--design', 'texts/DESIGN.md', '--json'], expected: { floor: 0, hard: 2, soft: 0, calibrating: 8, waived: 0, stacked: 0 } },
+  // 5.1.0: wording in translation files (one finding a key), German where the file says so, and filler text. One key with an
+  // English form that was known before is Hard; the new forms are Soft, filler text and German links are reported.
+  { name: 'texts', args: ['texts/Localizable.xcstrings', 'texts/app_de.arb', 'texts/Strings.resx', 'texts/messages.po', 'texts/seite.html', '--design', 'texts/DESIGN.md', '--json'], expected: { floor: 0, hard: 1, soft: 7, calibrating: 2, waived: 0, stacked: 0 } },
   { name: 'texts, look-alikes', args: ['texts/good', '--design', 'texts/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: code against DESIGN.md. Two files with stray colors, corners, sizes and one font; the good folder holds the same colors in other formats,
   // see-through ones, a dark theme that DESIGN.md does not describe, a chart, a logo, a theme file, inner corners, pills, icon and code fonts.

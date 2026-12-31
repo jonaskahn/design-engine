@@ -126,6 +126,24 @@ False alarms found in a round may be repaired. The next round then uses projects
 
 **Gate not met.** What is still wrong in round 4: playgrounds and test pages (7 of 24 false alarms), lines between rows and cells whose names don't say so (6), drawn shapes such as a tree elbow or a text cursor (5). The labels come from one judge, who also repaired the scanner, with no second reader: read the number as a best case. It measures whole projects. A hook sees only changed lines, which may be better or worse. It says nothing about what the scanner misses; of the 138 true alerts in rounds 2 and 3, the repairs lost 2 (one in a generated file, one drawn on three sides).
 
+**New rules (5.1.0).** 5.1.0 brought about 30 rules at once. None counted at first. The method: draw about 100 alerts of the new rules, at random but at most a few per rule and project, from public projects that no round has used; read each in its code; repair; draw again from other projects. A rule with at least 85% right and 10 samples starts to count. A rule that stays under 50% after a repair goes.
+
+| reading | projects | alerts | right |
+|---|---|---|---|
+| 1 | 12 | the first draft | 38 of 116, 33% |
+| 2 | 15 | after repairs | 49 of 100, 49% |
+| 3 | 13 | after repairs | 38 of 76, 50% |
+
+What followed:
+
+- **Count now, Soft:** the new empty error phrases (`generic-error`, 12 of 12 in reading 3) and German button phrases (`generic-cta`, 15 of 15 in all).
+- **Gone:** hover that moves things, justified text, icon tiles, dark layers on photos, glow shadows, pulsing dots.
+- **Cut down to the part that was right, and not measured again:** `no-focus-style` (buttons and links only; in text fields the caret shows the focus), `missing-image` (an empty source only), `lorem-ipsum` (markup and translation files only, and no longer Hard), `table-basics` (headers on two sides).
+- **Stay reported:** everything else. `low-contrast` was right in 13 of 18 at the end; its false alarms are icons and two theme files read as one. Many rules met fewer than 10 cases, so nothing is known about them yet.
+- **Not measured at all:** `off-token-…`. None of the 40 projects has a `DESIGN.md`.
+
+Labels: `new-rules-1.json` to `new-rules-3.json` (`node evals/accuracy/score.mjs evals/accuracy/new-rules-3.json`). One judge, who also wrote the rules: read the numbers as a best case.
+
 **Next round:** repair, pick new projects, freeze the scanner, sample, label, add `round-5.json` and its row.
 
 ## 2. Prompt set

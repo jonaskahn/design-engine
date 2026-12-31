@@ -1,0 +1,831 @@
+{
+ "reading": 1,
+ "seed": 20261231,
+ "scanner": "the first draft of the rules",
+ "projects": [
+  {
+   "name": "Ashinch/ReadYou",
+   "commit": "d2b979ccad9a"
+  },
+  {
+   "name": "Stirling-Tools/Stirling-PDF",
+   "commit": "affceefd8c75"
+  },
+  {
+   "name": "TriliumNext/Trilium",
+   "commit": "019b897f5a7c"
+  },
+  {
+   "name": "cruip/open-react-template",
+   "commit": "9da36763df21"
+  },
+  {
+   "name": "directus/directus",
+   "commit": "7ef25318fc81"
+  },
+  {
+   "name": "ghostfolio/ghostfolio",
+   "commit": "d2f598689e22"
+  },
+  {
+   "name": "lichess-org/mobile",
+   "commit": "eb8ff7ffd190"
+  },
+  {
+   "name": "mastodon/mastodon",
+   "commit": "aa681189f3ef"
+  },
+  {
+   "name": "mickasmt/next-saas-stripe-starter",
+   "commit": "c6df229ae73c"
+  },
+  {
+   "name": "shadcn-ui/taxonomy",
+   "commit": "298a8857c712"
+  },
+  {
+   "name": "wallabag/wallabag",
+   "commit": "861b9f66424b"
+  },
+  {
+   "name": "wikimedia/wikipedia-ios",
+   "commit": "d66122b86613"
+  }
+ ],
+ "alerts": [
+  {
+   "repo": "ghostfolio",
+   "rule": "buzzword",
+   "at": "libs/common/src/lib/personal-finance-tools.ts:2651",
+   "label": "false",
+   "why": "the slogan of another product, kept as data"
+  },
+  {
+   "repo": "open-react-template",
+   "rule": "buzzword",
+   "at": "components/features.tsx:43",
+   "label": "true"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "buzzword",
+   "at": "libs/common/src/lib/personal-finance-tools.ts:4499",
+   "label": "false",
+   "why": "the slogan of another product, kept as data"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "drawn-stripe",
+   "at": "apps/client/src/widgets/react/Admonition.css:19",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "generic-cta",
+   "at": "Wikipedia/Localizations/de.lproj/Localizable.strings:1782",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "generic-cta",
+   "at": "apps/website/src/translations/de/translation.json:3",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "generic-cta",
+   "at": "ci_scripts/Wikipedia/Localizations/de.lproj/Localizable.strings:1782",
+   "label": "true"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "generic-cta",
+   "at": "app/javascript/mastodon/locales/de.json:1035",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "generic-cta",
+   "at": "apps/client/src/translations/de/translation.json:2472",
+   "label": "true"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "generic-error",
+   "at": "app/javascript/mastodon/locales/en.json:275",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "generic-error",
+   "at": "ci_scripts/Wikipedia/Localizations/de.lproj/Localizable.strings:726",
+   "label": "true"
+  },
+  {
+   "repo": "directus",
+   "rule": "generic-error",
+   "at": "api/src/controllers/assets.ts:141",
+   "label": "false",
+   "why": "an API answer, or the title beside it names what failed"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "generic-error",
+   "at": "Wikipedia/Localizations/de.lproj/Localizable.strings:870",
+   "label": "false",
+   "why": "an API answer, or the title beside it names what failed"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "generic-error",
+   "at": "app/javascript/mastodon/locales/en-GB.json:274",
+   "label": "true"
+  },
+  {
+   "repo": "directus",
+   "rule": "generic-error",
+   "at": "api/src/services/graphql/utils/process-error.ts:46",
+   "label": "false",
+   "why": "an API answer, or the title beside it names what failed"
+  },
+  {
+   "repo": "mobile",
+   "rule": "generic-error",
+   "at": "translation/dest/mobile/de-DE.xml:145",
+   "label": "true"
+  },
+  {
+   "repo": "mobile",
+   "rule": "generic-error",
+   "at": "lib/l10n/l10n_de.dart:450",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "generic-error",
+   "at": "WMFLocalizations/Sources/WMFNativeLocalizations/CommonStrings.swift:269",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "generic-error",
+   "at": "Wikipedia/Localizations/en.lproj/Localizable.strings:710",
+   "label": "true"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "generic-error",
+   "at": "app/javascript/mastodon/actions/alerts.ts:20",
+   "label": "true"
+  },
+  {
+   "repo": "directus",
+   "rule": "generic-error",
+   "at": "packages/errors/src/errors/internal.ts:5",
+   "label": "false",
+   "why": "an API answer, or the title beside it names what failed"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "glow-shadow",
+   "at": "frontend/src/editor/core/components/tools/compare/compareView.css:255",
+   "label": "false",
+   "why": "a highlight that marks something for a moment"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "glow-shadow",
+   "at": "frontend/src/editor/core/components/tools/validateSignature/reportView/styles.css:113",
+   "label": "false",
+   "why": "a highlight that marks something for a moment"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "grid-background",
+   "at": "packages/pdfjs-viewer/viewer/viewer.css:1107",
+   "label": "false",
+   "why": "a divider, a swatch or a text field"
+  },
+  {
+   "repo": "directus",
+   "rule": "grid-background",
+   "at": "app/src/views/private/components/comparison/comparison-modal.vue:460",
+   "label": "false",
+   "why": "a divider, a swatch or a text field"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "grid-background",
+   "at": "apps/client/src/widgets/type_widgets/options/appearance.css:71",
+   "label": "false",
+   "why": "a divider, a swatch or a text field"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "hairline-shadow",
+   "at": "components/marketing/modules-showcase.tsx:262",
+   "label": "true"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "hairline-shadow",
+   "at": "components/marketing/panel-demo.tsx:348",
+   "label": "true"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "hover-shift",
+   "at": "app/javascript/styles/mastodon/components.scss:4006",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "directus",
+   "rule": "hover-shift",
+   "at": "app/src/views/private/components/user-popover.vue:161",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "hover-shift",
+   "at": "apps/client/src/stylesheets/tree.css:273",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "hover-shift",
+   "at": "app/javascript/styles/mastodon/admin.scss:678",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "hover-shift",
+   "at": "app/javascript/styles/mastodon/polls.scss:120",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "hover-shift",
+   "at": "app/javascript/styles/mastodon/polls.scss:160",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "hover-shift",
+   "at": "apps/client/src/stylesheets/menus.css:147",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "hover-shift",
+   "at": "apps/client/src/stylesheets/buttons.css:111",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "hover-shift",
+   "at": "app/javascript/styles/mastodon/polls.scss:149",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "hover-shift",
+   "at": "packages/pdfjs-viewer/viewer/viewer.css:2005",
+   "label": "false",
+   "why": "nested CSS was read wrongly, or the resting state has a border"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "huge-heading",
+   "at": "apps/showcase/templates/appstore-screenshot.html:110",
+   "label": "false",
+   "why": "a template for a store picture"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "huge-heading",
+   "at": "apps/showcase/templates/appstore-screenshot.html:140",
+   "label": "false",
+   "why": "a template for a store picture"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "icon-tiles",
+   "at": "components/dev/modules-panel.tsx:299",
+   "label": "true"
+  },
+  {
+   "repo": "open-react-template",
+   "rule": "icon-tiles",
+   "at": "components/workflows.tsx:37",
+   "label": "false",
+   "why": "an arrow that shows on hover"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "icon-tiles",
+   "at": "components/dev/modules-panel.tsx:558",
+   "label": "false",
+   "why": "an arrow that shows on hover"
+  },
+  {
+   "repo": "open-react-template",
+   "rule": "icon-tiles",
+   "at": "components/workflows.tsx:131",
+   "label": "false",
+   "why": "an arrow that shows on hover"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "justified-text",
+   "at": "apps/client/src/print.css:29",
+   "label": "false",
+   "why": "print styles"
+  },
+  {
+   "repo": "taxonomy",
+   "rule": "lorem-ipsum",
+   "at": "content/pages/terms.mdx:10",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "lorem-ipsum",
+   "at": "WikipediaUnitTests/Fixtures/notifications-userTalkMessages.json:278",
+   "label": "false",
+   "why": "a test, a preview or a demo"
+  },
+  {
+   "repo": "taxonomy",
+   "rule": "lorem-ipsum",
+   "at": "content/guides/using-next-auth-next-13.mdx:81",
+   "label": "true"
+  },
+  {
+   "repo": "taxonomy",
+   "rule": "lorem-ipsum",
+   "at": "content/blog/preview-mode-headless-cms.mdx:78",
+   "label": "true"
+  },
+  {
+   "repo": "taxonomy",
+   "rule": "lorem-ipsum",
+   "at": "content/blog/deploying-next-apps.mdx:78",
+   "label": "true"
+  },
+  {
+   "repo": "taxonomy",
+   "rule": "lorem-ipsum",
+   "at": "content/docs/documentation/style-guide.mdx:75",
+   "label": "true"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "lorem-ipsum",
+   "at": "WMFComponents/Sources/WMFComponents/Components/Shared/Onboarding/WMFOnboardingCell.swift:54",
+   "label": "false",
+   "why": "a test, a preview or a demo"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "lorem-ipsum",
+   "at": "apps/edit-docs/demo/root/Trilium Demo/Scripting examples/Render note with JSX/JSX.jsx:13",
+   "label": "false",
+   "why": "a test, a preview or a demo"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "lorem-ipsum",
+   "at": "docs/User Guide/User Guide/Scripting/Frontend Basics/Preact/Built-in components/Widget showcase.jsx:17",
+   "label": "false",
+   "why": "a test, a preview or a demo"
+  },
+  {
+   "repo": "directus",
+   "rule": "low-contrast",
+   "at": "app/src/interfaces/input-block-editor/input-block-editor.vue:226",
+   "label": "true"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "low-contrast",
+   "at": "frontend/src/editor/cloud/components/shared/config/configSections/Payg.css:325",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "low-contrast",
+   "at": "apps/client/src/widgets/type_widgets/options/components/SettingsNavigation.css:26",
+   "label": "false",
+   "why": "two theme files mixed, or an icon"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "low-contrast",
+   "at": "apps/client/src/widgets/Toast.css:51",
+   "label": "false",
+   "why": "two theme files mixed, or an icon"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "low-contrast",
+   "at": "frontend/src/editor/core/components/tools/sign/createSignature/SignatureStylePicker.module.css:49",
+   "label": "false",
+   "why": "two theme files mixed, or an icon"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "low-contrast",
+   "at": "frontend/src/processor/proprietary/views/Sources.css:282",
+   "label": "true"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "low-contrast",
+   "at": "frontend/src/editor/cloud/components/shared/config/configSections/UpgradeModal.css:155",
+   "label": "false",
+   "why": "two theme files mixed, or an icon"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "low-contrast",
+   "at": "frontend/src/processor/proprietary/components/AssistantPanel.css:117",
+   "label": "true"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "low-contrast",
+   "at": "frontend/src/editor/core/components/fileEditor/FileEditor.module.css:254",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "low-contrast",
+   "at": "apps/client/src/stylesheets/table.css:68",
+   "label": "false",
+   "why": "two theme files mixed, or an icon"
+  },
+  {
+   "repo": "ReadYou",
+   "rule": "low-contrast",
+   "at": "app/src/main/java/me/ash/reader/ui/component/webview/reeder.html:230",
+   "label": "true"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "marquee-band",
+   "at": "components/marketing/stack-marquee.tsx:23",
+   "label": "true"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "missing-image",
+   "at": "apps/client/src/app/pages/blog/2022/10/hacktoberfest-2022/hacktoberfest-2022-page.html:8",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "missing-image",
+   "at": "apps/client/src/app/pages/blog/2023/11/hacktoberfest-2023-debriefing/hacktoberfest-2023-debriefing-page.html:8",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "missing-image",
+   "at": "apps/client/src/app/pages/blog/2023/08/ghostfolio-joins-oss-friends/ghostfolio-joins-oss-friends-page.html:8",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "missing-image",
+   "at": "apps/client/src/app/pages/blog/2023/07/exploring-the-path-to-fire/exploring-the-path-to-fire-page.html:11",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "missing-image",
+   "at": "apps/client/src/app/pages/blog/2022/12/the-importance-of-tracking-your-personal-finances/the-importance-of-tracking-your-personal-finances-page.html:10",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "missing-image",
+   "at": "apps/edit-docs/demo/root/Trilium Demo/Tech/Linux/Bash scripting/Bash startup modes.html:79",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "missing-image",
+   "at": "apps/website/public/hero.html:973",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "missing-image",
+   "at": "apps/showcase/templates/flathub.html:282",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "missing-image",
+   "at": "apps/showcase/templates/preview.html:298",
+   "label": "false",
+   "why": "copied there by the build, or filled by a script"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "nested-cards",
+   "at": "frontend/src/editor/core/components/shared/config/configSections/preferences/PreferencesSection.tsx:93",
+   "label": "false",
+   "why": "a part whose name ends in Card, or a drawing"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "nested-cards",
+   "at": "frontend/src/editor/core/components/tools/ToolPanelModePrompt.tsx:158",
+   "label": "false",
+   "why": "a part whose name ends in Card, or a drawing"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "nested-cards",
+   "at": "frontend/src/editor/proprietary/components/shared/config/configSections/security/AdminIntegrationsPage.tsx:198",
+   "label": "false",
+   "why": "a part whose name ends in Card, or a drawing"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "nested-cards",
+   "at": "frontend/src/editor/proprietary/components/shared/config/configSections/security/AdminLegalPrivacyPage.tsx:129",
+   "label": "false",
+   "why": "a part whose name ends in Card, or a drawing"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "nested-cards",
+   "at": "frontend/src/editor/proprietary/components/shared/config/configSections/advanced/AdminAdvancedPage.tsx:207",
+   "label": "false",
+   "why": "a part whose name ends in Card, or a drawing"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "nested-cards",
+   "at": "components/dashboard/settings/general-settings-form.tsx:104",
+   "label": "false",
+   "why": "a part whose name ends in Card, or a drawing"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "nested-cards",
+   "at": "apps/client/src/widgets/dialogs/import/import_dialog.tsx:76",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "nested-cards",
+   "at": "apps/client/src/widgets/collections/legacy/ListOrGridView.tsx:87",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "nested-cards",
+   "at": "apps/client/src/widgets/type_widgets/options/llm/AddProviderModal.tsx:550",
+   "label": "true"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "no-focus-style",
+   "at": "frontend/src/editor/core/ui/Input.css:41",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "no-focus-style",
+   "at": "apps/client/src/stylesheets/theme-next/notes/text.css:1012",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "no-focus-style",
+   "at": "apps/website/public/hero-mobile.html:218",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "no-focus-style",
+   "at": "frontend/src/editor/core/components/shared/textInput/TextInput.module.css:39",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "no-focus-style",
+   "at": "app/javascript/styles/mastodon/forms.scss:925",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "no-focus-style",
+   "at": "frontend/src/editor/core/components/onboarding/InitialOnboardingModal/InitialOnboardingModal.module.css:152",
+   "label": "true"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "no-focus-style",
+   "at": "frontend/src/editor/core/components/shared/pageSelection/BulkSelectionPanel.module.css:275",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "wallabag",
+   "rule": "no-focus-style",
+   "at": "assets/scss/share.scss:192",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "no-focus-style",
+   "at": "apps/client/src/widgets/type_widgets/handwriting/Handwriting.css:282",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "directus",
+   "rule": "no-focus-style",
+   "at": "app/src/components/v-date-picker/v-date-picker.vue:403",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "no-focus-style",
+   "at": "app/javascript/styles/mastodon/components.scss:2694",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "no-focus-style",
+   "at": "packages/ckeditor5/src/theme/vim.css:52",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "mastodon",
+   "rule": "no-focus-style",
+   "at": "app/javascript/mastodon/features/compose/styles.module.scss:182",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "no-focus-style",
+   "at": "apps/client/src/widgets/react/Card.css:384",
+   "label": "false",
+   "why": "the box around the field shows the focus, or nobody lands there"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "pulsing-dot",
+   "at": "frontend/src/editor/core/ui/PanelHeader.css:95",
+   "label": "false",
+   "why": "it marks something that is running"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "skipped-heading",
+   "at": "apps/edit-docs/demo/root/Trilium Demo/Introducing Trilium Notes/I. Introduction/What is Trilium.html:13",
+   "label": "true"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "skipped-heading",
+   "at": "apps/edit-docs/demo/root/Trilium Demo/Tech/Linux/Bash scripting/Bash startup modes.html:13",
+   "label": "true"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "apps/client/src/app/components/admin-users/admin-users.html:163",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "libs/ui/src/lib/accounts-table/accounts-table.component.html:157",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "libs/ui/src/lib/account-balances/account-balances.component.html:38",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "apps/client/src/app/components/user-detail-dialog/user-detail-dialog.html:277",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "Stirling-PDF",
+   "rule": "table-basics",
+   "at": "frontend/src/editor/proprietary/components/shared/config/configSections/plan/FeatureComparisonTable.tsx:40",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "table-basics",
+   "at": "WikipediaUnitTests/Fixtures/ArticleControls/de/CanisMobileHTML.html:52",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "libs/ui/src/lib/benchmark/benchmark.component.html:22",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "apps/client/src/app/pages/resources/personal-finance-tools/product-page.html:65",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "table-basics",
+   "at": "apps/web-clipper/entrypoints/options/main.tsx:176",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "ghostfolio",
+   "rule": "table-basics",
+   "at": "apps/client/src/app/components/admin-overview/admin-overview.html:186",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "wikipedia-ios",
+   "rule": "table-basics",
+   "at": "WikipediaUnitTests/Fixtures/ArticleControls/vi/GoldenJackalMobileHTML.html:23",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "next-saas-stripe-starter",
+   "rule": "table-basics",
+   "at": "components/dashboard/pro/members-preview.tsx:69",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "table-basics",
+   "at": "apps/edit-docs/demo/root/Trilium Demo/Introducing Trilium Notes/I. Introduction/What is Trilium.html:18",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "table-basics",
+   "at": "apps/client/src/widgets/dialogs/revisions.tsx:886",
+   "label": "false",
+   "why": "headers on one side only are clear without scope (W3C), or a test file"
+  },
+  {
+   "repo": "Trilium",
+   "rule": "vague-link",
+   "at": "apps/client/src/translations/de/translation.json:2028",
+   "label": "true"
+  }
+ ]
+}

@@ -1,10 +1,6 @@
 body { background: #faf3e6; }
 .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #226766; }
-.plan { box-shadow: 0 0 40px #22d3ee80; }
-.hero-glow { background: radial-gradient(circle, #a855f7, transparent 60%); }
-.dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 2s infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.about { text-align: justify; }
 h2 { letter-spacing: -0.07em; }
 .lede:lang(ar) { letter-spacing: 0.02em; }
 .page { background-image: linear-gradient(#0001 1px, transparent 1px), linear-gradient(90deg, #0001 1px, transparent 1px); }
@@ -13,4 +9,3 @@ h2 { letter-spacing: -0.07em; }
 .b { border: 1px solid #e5e7eb; box-shadow: 0 12px 40px #0000001a; }
 .c { border: 1px solid #e5e7eb; box-shadow: 0 12px 40px #0000001a; }
 .hero h1 { font-size: clamp(3rem, 10vw, 8rem); }
-.cover { background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)), url(cover.jpg); }
