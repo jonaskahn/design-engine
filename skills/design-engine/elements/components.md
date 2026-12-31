@@ -39,8 +39,8 @@ Role and keyboard per component. On a native target the platform's own part come
 | `top-bar`, `bottom-bar`, `sidebar`, `drawer` | `navigation` landmark, `aria-current="page"` | tab or bottom bar: platform's destination count (`platforms/<os>/look.md`); menus and sidebars uncapped (`rules/usability.md` → Rulings); modal drawer traps focus |
 | `dialog` (dialog, sheet) | `dialog` + `aria-modal`, labelled | focus in, returns on close; Esc closes; not obscured; sheets have grabber and detents; buttons in platform order via its own button box; a destructive confirmation (`UX-H7`) repeats the verb on its button |
 | `menu` | `menu` / `menuitem`; trigger `aria-haspopup`, `aria-expanded` | arrows, Home/End, type-ahead; Esc returns focus |
-| `toast` | `status` (polite) or `alert` | never the sole carrier of critical info; long enough or pausable (pauses on hover and focus); action keyboard-reachable; an Undo toast lasts at least the platform default; a costly delete stays recoverable elsewhere |
-| `table`, `list` | `table` or `grid` with headers; `listbox` when selectable | grid arrow navigation; sortable headers expose `aria-sort` |
+| `toast` | `status` (polite) or `alert` | never the sole carrier of critical info; long enough or pausable (pauses on hover and focus); action keyboard-reachable; an Undo toast lasts at least the platform default; a costly delete stays recoverable elsewhere; never over the next control |
+| `table`, `list` | `table` or `grid` with headers; `listbox` when selectable | grid arrow navigation; sortable headers expose `aria-sort`; what the user chose is not what they are looking at: browsing never changes the choice, and both show |
 | `date-picker` | text input + `dialog` holding a `grid` | typing a date is always allowed; arrows by day, PgUp/PgDn by month |
 | `search` | `search` landmark, `searchbox` | labelled clear button; result count announced |
 | `tooltip` | `tooltip` via `aria-describedby` | hoverable, dismissible (Esc), persistent; never the only label |

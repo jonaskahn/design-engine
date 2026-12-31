@@ -107,6 +107,12 @@ In the running build, against `UX-H5`, `UX-H7`, `UX-H8`. Once:
 - go back or away mid-task, then return (`platforms/duties/all.md` → Between screens);
 - one action offline or with the server failing: the failure state says what happened, offers a retry.
 
+Then walk one top task to its end, not only to "saved":
+- after success: the next useful action is there and can be reached;
+- after undo: everything is as before, totals and counts too;
+- while a message shows: it covers no control the user needs next;
+- after going back: same place, same filter, same focus.
+
 ## Own look
 
 An app's own style is a choice, never a fault by itself. Familiar behavior must stay. A kit or framework with its default colors, radius and type is stock, not an own look.

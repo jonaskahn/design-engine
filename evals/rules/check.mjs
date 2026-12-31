@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 64 in all, and runs the
+// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 66 in all, and runs the
 // rule tests and the scanner check on each copy. A breakage that no test notices is printed as missed.
 // Run from anywhere: node evals/rules/check.mjs [--only <n>]   Exit 1 when fewer than FLOOR are caught.
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -95,6 +95,8 @@ const BREAKAGES = [
   ['an unknown payment is called failed', 'elements/copy.md', drop('- **Unknown result:**')],
   ['a button may promise more than it does', 'elements/copy.md', swap('a button never promises more', 'a button promises more')],
   ['causes may be guessed', 'elements/copy.md', swap("never name a cause the system can't know", 'name a likely cause')],
+  ['undo may leave a total behind', 'checks/quick-check.md', drop('- after undo:')],
+  ['browsing may change what was chosen', 'elements/components.md', swap('browsing never changes the choice', 'browsing changes the choice')],
   // numbers
   ['every Windows token wrong', 'extras/platforms/windows/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],
