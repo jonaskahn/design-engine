@@ -25,6 +25,20 @@ test('every seeded defect names a reviewer with a brief and a region on the seed
   }
 });
 
+test('every mistake planted along the flow has its place on the page, and the clean twin differs there', () => {
+  const flow = JSON.parse(readFileSync(join(dir, 'answers-flow.json'), 'utf8')), [seeded, clean] = ['page-flow-seeded.html', 'page-flow-clean.html'].map((f) => readFileSync(join(dir, f), 'utf8'));
+  assert.equal(flow.defects.length, 8);
+  for (const d of flow.defects) {
+    assert.ok(existsSync(join(prompts, `page-${d.reviewer}.md`)), `${d.id}: no brief for ${d.reviewer}`);
+    assert.ok(regions('page-flow-seeded.html').has(d.unit), `${d.id}: no data-region ${d.unit}`);
+    for (const page of [seeded, clean]) assert.equal(page.split(`id="${d.place.slice(1)}"`).length, 2, `${d.id}: ${d.place}`);
+  }
+  // the lines that make each mistake: all of them stand on the seeded page only
+  const planted = ['<strong>92%</strong></p>', '14 sacks</strong></p>', 'bottom: 16px', 'orders.reduce', "$('supplier').value = ''", 'Send all again', 'chosen.clear(); chosen.add', 'out of paper'];
+  for (const line of planted) assert.ok(seeded.includes(line) && !clean.includes(line), line);
+  for (const page of [seeded, clean]) assert.doesNotThrow(() => new Function(/<script>([\s\S]*)<\/script>/.exec(page)[1]));
+});
+
 test('the scorer reads a page review run', () => {
   const s = scoreRun(answers, JSON.parse(readFileSync(join(dir, 'sample-run.json'), 'utf8')));
   assert.equal(s.recall, 1);
@@ -33,11 +47,13 @@ test('the scorer reads a page review run', () => {
 });
 
 test('the clean twin scans at Floor and Hard 0', () => {
-  const scan = spawnSync(process.execPath, [join(root, 'skills/design-engine/scripts/slop-scan.mjs'), '--json',
-    '--design', join(dir, 'DESIGN.md'), join(dir, 'page-clean.html')], { encoding: 'utf8' });
-  const out = JSON.parse(scan.stdout);
-  assert.equal(out.floor, 0);
-  assert.equal(out.hard, 0);
+  for (const page of ['page-clean.html', 'page-flow-clean.html']) {
+    const scan = spawnSync(process.execPath, [join(root, 'skills/design-engine/scripts/slop-scan.mjs'), '--json',
+      '--design', join(dir, 'DESIGN.md'), join(dir, page)], { encoding: 'utf8' });
+    const out = JSON.parse(scan.stdout);
+    assert.equal(out.floor, 0, page);
+    assert.equal(out.hard, 0, page);
+  }
 });
 
 test('every page brief takes the level, and each level has its row in both tables', () => {

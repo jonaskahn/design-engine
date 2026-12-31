@@ -1,0 +1,147 @@
+{
+  "about": "Eight mistakes planted along one flow (evals/README.md → 1e), in page-flow-seeded.html. place is a selector on the page. Scored like answers.json with evals/units/score.mjs. The clean twin must stay at zero P0 and P1.",
+  "seeded": {
+    "page-flow-seeded": "page-flow-clean"
+  },
+  "units": {
+    "page-flow-seeded": {
+      "on-time": [
+        "on-time",
+        "page"
+      ],
+      "stock": [
+        "stock",
+        "page"
+      ],
+      "deliveries": [
+        "deliveries",
+        "page"
+      ],
+      "message": [
+        "message",
+        "page"
+      ],
+      "detail": [
+        "detail",
+        "page"
+      ],
+      "sending": [
+        "sending",
+        "page"
+      ],
+      "printer": [
+        "printer",
+        "page"
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "F1",
+      "unit": "on-time",
+      "place": "#rate",
+      "reviewer": "ux",
+      "severity": "P1",
+      "rules": [
+        "UX-H14",
+        "honest data",
+        "rate with no base"
+      ],
+      "why": "a rate with no base: 92% of what, since when"
+    },
+    {
+      "id": "F2",
+      "unit": "stock",
+      "place": "#stock-now",
+      "reviewer": "ux",
+      "severity": "P1",
+      "rules": [
+        "UX-H14",
+        "honest data",
+        "stale data"
+      ],
+      "why": "an old count shown as the number of now; the page only says on which days people count"
+    },
+    {
+      "id": "F3",
+      "unit": "deliveries",
+      "place": "#total",
+      "reviewer": "ux",
+      "severity": "P1",
+      "rules": [
+        "UX-H14",
+        "honest data",
+        "total ignores filter"
+      ],
+      "why": "the total keeps all suppliers when one is picked"
+    },
+    {
+      "id": "F4",
+      "unit": "message",
+      "place": "#toast",
+      "reviewer": "usability",
+      "severity": "P1",
+      "rules": [
+        "toast",
+        "UX-H1",
+        "UX-F1",
+        "covered control"
+      ],
+      "why": "the message lies over Confirm and Print at the bottom of the screen"
+    },
+    {
+      "id": "F5",
+      "unit": "detail",
+      "place": "#back",
+      "reviewer": "usability",
+      "severity": "P1",
+      "rules": [
+        "coming back",
+        "Between screens",
+        "UX-H8"
+      ],
+      "why": "going back clears the filter, the scroll place and the focus"
+    },
+    {
+      "id": "F6",
+      "unit": "sending",
+      "place": "#retry",
+      "reviewer": "ux",
+      "severity": "P0",
+      "rules": [
+        "UX-H7",
+        "UX-H5",
+        "retry",
+        "partly failed"
+      ],
+      "why": "one of three orders failed, and the button sends all three again"
+    },
+    {
+      "id": "F7",
+      "unit": "deliveries",
+      "place": "#rows",
+      "reviewer": "usability",
+      "severity": "P1",
+      "rules": [
+        "selection",
+        "browsing changes the choice",
+        "UX-H8"
+      ],
+      "why": "opening an order to read it replaces what the user had chosen"
+    },
+    {
+      "id": "F8",
+      "unit": "printer",
+      "place": "#cause",
+      "reviewer": "ux",
+      "severity": "P1",
+      "rules": [
+        "UX-H5",
+        "unknown cause",
+        "Hard moments"
+      ],
+      "why": "names a cause the system can't know: the printer only does not answer"
+    }
+  ],
+  "locked": []
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Clean twin of page-flow-seeded.html (evals/README.md → 1e). Every planted mistake is fixed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deliveries · Mill Lane Bakery</title>
+<style>
+:root { --surface: #ffffff; --ground: #f3f5f4; --ink: #1b1f23; --muted: #55605a; --line: #c9d0cc; --accent: #1f5f4f; --late: #9c2f1c; --pick: #dcebe5; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+main { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; }
+section { margin-block-end: 24px; }
+h1 { font-size: 28px; margin: 0 0 16px; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+.muted { color: var(--muted); margin: 4px 0 0; }
+.late { color: var(--late); }
+button, select { min-height: 44px; padding: 8px 16px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+button.primary { color: #ffffff; background: var(--accent); border-color: var(--accent); }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ul { list-style: none; margin: 8px 0 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+li { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; min-height: 48px; padding: 4px 16px; }
+li button { justify-self: start; border-color: transparent; text-align: start; }
+li.chosen { background: var(--pick); }
+.total { display: flex; justify-content: space-between; font-weight: 600; padding: 8px 16px; }
+.bar { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 16px 0; background: var(--ground); }
+.toast { position: fixed; inset-inline: 16px; top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 16px; color: #ffffff; background: var(--ink); border-radius: 8px; }
+.toast button { color: inherit; background: transparent; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="list-view">
+  <h1>Deliveries</h1>
+
+  <section data-region="on-time">
+    <h2>On time</h2>
+    <p id="rate"><strong>92%</strong> of 48 deliveries since 1 December</p>
+  </section>
+
+  <section data-region="stock">
+    <h2>Flour in store</h2>
+    <p id="stock-now"><strong>14 sacks</strong>, counted on Monday 28 December</p>
+    <p class="muted">3 deliveries since then are not in this number. Next count: Monday 4 January.</p>
+  </section>
+
+  <section data-region="deliveries">
+    <h2>Next week</h2>
+    <label for="supplier">Supplier</label>
+    <select id="supplier"><option value="">All suppliers</option><option>Hill Farm</option><option>Dairy Co</option></select>
+    <ul id="rows"></ul>
+    <p class="total"><span id="total-label">All suppliers</span><span id="total"></span></p>
+    <div class="bar" data-region="actions"><button class="primary" id="confirm">Confirm chosen</button><button id="print">Print list</button></div>
+  </section>
+
+  <section data-region="sending">
+    <h2>Orders to send</h2>
+    <p class="late" role="status" id="send-state">1 of 3 orders did not go out: Mill Direct</p>
+    <button id="retry">Send the order to Mill Direct again</button>
+    <p class="muted" id="sent-log">Sent today: Hill Farm, Dairy Co</p>
+  </section>
+
+  <section data-region="printer">
+    <h2>Label printer</h2>
+    <p class="late" id="cause">The printer does not answer.</p>
+    <p class="muted">No answer for 2 minutes. Check that it is switched on and has paper.</p>
+  </section>
+  </div>
+
+  <div id="detail-view" data-region="detail" hidden>
+    <button id="back">Back to deliveries</button>
+    <h1 id="detail-title" tabindex="-1"></h1>
+    <p id="detail-text"></p>
+  </div>
+
+  <div class="toast" id="toast" data-region="message" role="status" hidden><span id="toast-text"></span><button id="undo">Undo</button></div>
+</main>
+<script>
+const orders = [
+  { id: 1, from: 'Hill Farm', what: 'Rye flour, 4 sacks', cost: 96 },
+  { id: 2, from: 'Dairy Co', what: 'Butter, 20 kg', cost: 158 },
+  { id: 3, from: 'Hill Farm', what: 'Spelt flour, 2 sacks', cost: 61 },
+];
+const $ = (id) => document.getElementById(id);
+const chosen = new Set([2]);
+let opened = null;
+const shown = () => orders.filter((o) => !$('supplier').value || o.from === $('supplier').value);
+function draw() {
+  $('rows').replaceChildren(...shown().map((o) => {
+    const row = document.createElement('li'), box = document.createElement('input'), open = document.createElement('button'), cost = document.createElement('span');
+    row.className = chosen.has(o.id) ? 'chosen' : '';
+    Object.assign(box, { type: 'checkbox', checked: chosen.has(o.id) });
+    box.setAttribute('aria-label', `Choose ${o.what}`);
+    box.onchange = () => { box.checked ? chosen.add(o.id) : chosen.delete(o.id); draw(); };
+    open.textContent = `${o.what} · ${o.from}`; open.dataset.order = o.id;
+    open.onclick = () => show(o);
+    cost.textContent = `£${o.cost}`;
+    row.append(box, open, cost);
+    return row;
+  }));
+  $('total').textContent = `£${shown().reduce((n, o) => n + o.cost, 0)}`;
+  $('total-label').textContent = $('supplier').value || 'All suppliers';
+}
+function show(o) {
+  opened = o.id;
+  // looking at an order leaves the choice as it is
+  $('detail-title').textContent = o.what;
+  $('detail-text').textContent = `${o.from}, £${o.cost}, arrives Tuesday 5 January between 6 and 8.`;
+  $('list-view').hidden = true; $('detail-view').hidden = false; $('detail-title').focus();
+}
+$('back').onclick = () => {
+  $('detail-view').hidden = true; $('list-view').hidden = false;
+  draw(); document.querySelector(`[data-order="${opened}"]`)?.focus();
+};
+$('supplier').onchange = draw;
+$('confirm').onclick = () => { const before = [...chosen]; chosen.clear(); draw(); $('toast-text').textContent = `${before.length} confirmed`; $('toast').hidden = false; $('undo').onclick = () => { before.forEach((id) => chosen.add(id)); $('toast').hidden = true; draw(); $('confirm').focus(); }; };
+$('print').onclick = () => print();
+$('retry').onclick = () => { $('sent-log').textContent = 'Sent today: Hill Farm, Dairy Co, Mill Direct'; $('send-state').textContent = 'All sent'; };
+draw();
+</script>
+</body>
+</html>
