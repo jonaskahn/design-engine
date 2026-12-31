@@ -142,7 +142,7 @@ In Claude Code you can also call it by name:
 /design-engine review the checkout screen
 ```
 
-**3. Choose, then build.** The skill reads your existing design and code, lists the components, colors and icons you really have, and asks only what is still open. It never guesses in silence: say “you choose” and it tells you what it chose. For a new design, you pick a direction from short cards, or from sample pages if you ask for them, and confirm one screen. It builds the rest only when you ask, then checks it and tells you what it could not check.
+**3. Choose, then build.** The skill reads your existing design and code, lists the components, colors and icons you really have, and asks only what is still open. It never guesses in silence: say “you choose” and it tells you what it chose. For a new design, you pick a direction from short cards, one of them with a small picture (all of them if you ask), and confirm one screen. It builds the rest only when you ask, then checks it and tells you what it could not check.
 
 ## What you keep
 

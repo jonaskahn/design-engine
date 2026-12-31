@@ -81,5 +81,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C75 | noun titles: banned, or fine | fine as the title of a screen, where people look for a place; headings inside marketing, help and long pages say something | `elements/copy.md` → Headings and labels |
 | C76 | buttons start with a verb, or follow the language | verb and object everywhere; the form is the target language's own (German infinitive at the end) | `elements/copy.md` → Hard moments |
 | C77 | a color that DESIGN.md does not list is an error, or DESIGN.md may be behind the code | reported, never counted; the user says which side is right | `intake/project.md` → Reuse |
+| C78 | the market: always asked on a new design, or only when it matters | asked when money, addresses, law, script or language depend on it; else stated in one line, tagged `[suggested]`, and the user can change it | `intake/market.md` → Choose, 3 |
+| C79 | direction cards: text only, or a picture | the recommended one gets a small sample, with a line that a picture pulls the choice and an offer to draw all; full sample pages only when asked | `direction/pick.md` → Show and ask |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

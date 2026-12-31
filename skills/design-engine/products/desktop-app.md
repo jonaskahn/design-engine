@@ -22,7 +22,7 @@ Posture leans sovereign; confirm by task frequency. Every frequent action gets a
 
 **Density:** platform metrics; comfortable for consumer, compact for pro tools (macOS compact control metrics, WinUI compact density).
 
-**First start:** a new app: flow First run (`products/index.md` → Flow). Create or open, never a tour first.
+**First start:** a new app: flow First run (`products/index.md` → Flow).
 
 ## Required states
 

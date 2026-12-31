@@ -15,11 +15,12 @@ Detected, suggested, confirmed by the user. Never locked: the user can reject th
    - only an environment signal: that country for local delivery, booking, payments, clinics, government, local commerce and community services; global for SaaS, developer tools and B2B platforms, the country next;
    - no signal: global (`en-US`, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings).
    A market habit the user stated before can break a tie, never decide the audience.
-3. **One Market line in routing**, when `intake/request.md` → Turns calls for it, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global always listed, never applied in silence. The basis names the signal, never where the user lives. A reply that skips the line: `intake/questions.md` → Skipped or "you choose".
-4. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`; never suggested again from the same signal, but a new product signal may bring it back once, named.
-5. **Until answered:** `[detected: <basis>]`. Options and previews may show it; nothing market-bound is built on it.
-6. **Unattended:** `rules/base.md` → Unattended. The market never stops a run.
-7. **Never locked.** A confirmed library states its market with its origin; the user changes it with `tune · market` (`modes/tune.md`). Detection disagreeing with the library: mentioned once in the inventory (`intake/request.md` → Inventory), never applied on its own.
+3. **Ask only when the market changes the result:** money, addresses, law, script or the language of the product depend on it (a shop, booking, delivery, payment, tax, health, government). Else state the suggestion in one line and go on: `Market: global (en-US), nothing here depends on a country. Say so if it does.` It is tagged `[suggested]`.
+4. **One Market line in routing** when it is asked, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global always listed, never applied in silence. The basis names the signal, never where the user lives. A reply that skips the line: `intake/questions.md` → Skipped or "you choose".
+5. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`; never suggested again from the same signal, but a new product signal may bring it back once, named.
+6. **Until answered:** `[detected: <basis>]`. Options and previews may show it; nothing market-bound is built on it.
+7. **Unattended:** `rules/base.md` → Unattended. The market never stops a run.
+8. **Never locked.** A confirmed library states its market with its origin; the user changes it with `tune · market` (`modes/tune.md`). Detection disagreeing with the library: mentioned once in the inventory (`intake/request.md` → Inventory), never applied on its own.
 
 ## Market line
 
