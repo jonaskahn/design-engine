@@ -8,12 +8,12 @@ Ask at most two of these, when the request leaves them open: Who may change what
 
 ## Page shapes
 
-Most tools need two or three. Name the shape of each screen in the plan. The last column is the usual lead; the job's heading in `products/jobs.md` holds the others.
+Most tools need two or three. Name the shape of each screen in the plan. The last column usually comes first in view; the other ways to begin are the First answer line of its comparison (`products/index.md` → Comparison).
 
 | shape | the person comes to | leads |
 |---|---|---|
 | **Find** | get to one of many | search and filters, then the table |
-| **Clear** | empty a queue | reason, age and owner of each item, how many are left |
+| **Clear** | empty a queue | what gets worse if it waits, and how many are left |
 | **Record** | understand and change one | identity, state, what is due next; related lists below |
 | **Enter** | put in a document with lines (order, invoice, claim) | header fields, a grid of lines, a running total |
 | **Overview** | see what needs them today | exceptions with a link to the list behind each number |

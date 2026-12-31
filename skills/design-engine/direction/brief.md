@@ -6,8 +6,8 @@ One template, two stages. **Stub** at Ground (`modes/sketch.md` step 4), before 
 
 ```text
 Brief — <product> · <screen, full stage only>
-Job             <the one thing the primary screen must get done, for whom> · <its job, products/index.md → Job; none for a page>
-Hard part       <one sentence: what makes that difficult, and what they must see. "See who is left, not who is gone.">
+Job             <the one thing the primary screen must get done, for whom>
+Compared        <they look at …, hold it against …, before they …> · <what they can't see today, and pay for>   (products/index.md → Comparison; a page: what a visitor doubts)
 Subject world   <materials, instruments, artifacts, vernacular>
 Tasks           <user goal; top 3 tasks by frequency>
 Posture         <sovereign | transient | occasional · novice | intermediate | expert> — <origin>
@@ -16,12 +16,12 @@ Amount          <real data on this screen: smallest · usual · largest · longe
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Market          <Market line, intake/market.md → Market line>
 Color jobs      <action · states · kinds people tell apart, 0 or 2–6 · place, one per bundle>  (direction/palette.md → Color jobs)
-First ideas     <headline · typeface · concept · picture · accent · example data, as they first came to mind> → <the one option that keeps one, or dropped>   (stub only)
+From the category  <what the category word alone gives for picture, headline, type, accent, example data> → <the fact that changes each, or "the familiar one">   (stub only; direction/plan-check.md → Category test)
 Rejected        <3–6 defaults refused, each with its next default: "centered hero (and split-screenshot hero)"; plus trend-check defaults>
 Range: <level> — <origin and reason, Range, below>
 Readings considered: <count → kept, and why (Diverge, below)>   (stub only)
 Readings        <one per bundle: "who is still here", "the ship that blocks three others", the familiar one>  (stub only)
-Lead            <deciding value and its size · what leads the first view · the moment · first on a small screen>   (full only; direction/first-view.md; a page: picture or headline, what the request names, headline size, rules/website-tells.md)
+First answer    <the question the first view answers · deciding value and its size · what follows the answer · what moves down on a small screen>   (full only; direction/first-view.md; a page: picture or headline, what the request names, headline size, rules/website-tells.md)
 Signature       <subject move visible in the first viewport, on the deciding value; Bold adds a motion move>   (full only)
 Silhouette      <5–10 line block outline of the screen, top to bottom>              (full only)
 Boldness        <where the permitted signatures go; everything else stays quiet>     (full only)
@@ -30,7 +30,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 ## Line sources
 
 - **Tasks:** intent, from the request or the routing question. Never assumed.
-- **Job, Hard part:** by judgement from the top tasks and the job's Hard case (`products/jobs.md`); on a page, what a visitor doubts. Before the subject's world: the whole trade shares that world, the difficulty is this product's. **First ideas:** written before the readings (`direction/plan-check.md` → First ideas).
+- **Compared:** from the top tasks and the data on the screen. The second half: what the person does today to compare: opens two tabs, counts, asks a colleague, guesses. The design removes that effort. Nothing known: `[suggested]`, never invented. **From the category:** written before the readings.
 - **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning.
 - **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
 - **Amount:** from the project's data or the request; else a sensible guess tagged `[suggested]`. The pilot shows the usual amount, the check tries the largest and none.
@@ -40,12 +40,11 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 
 ## Rules
 
-- **Readings, not styles.** "Who is still here" is a reading of the hard part, "the logbook" one of the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
-- **Signature from the hard part.** On a screen with a job it draws a relation: against a limit, before and after, one against many, now against normal. Objects of the trade lend words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". It is read without help, or the familiar form wins. "Brutalist", "bold typography", fonts or hex codes alone don't.
+- **Readings, not styles.** "Who is still here" reads the comparison, "the logbook" the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
+- **The signature is the comparison, drawn** (the Draw line in `products/comparison.md`), in shapes and materials of the subject. Test: cover its numbers. The answer can still be seen, roughly? Then it is a signature. It only sets a mood: decoration. So an object of the trade is the signature only when it does the comparing, as a dipstick does in a tank; else it lends words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". It is read without help, or the familiar form wins.
 - **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default or its next default.
 - The full brief may add rejected defaults. It drops one only when the user chooses it: a deliberate exception.
-- **Self-test.** "Would I make this for any similar product?" Yes: the signature or the silhouette is generic. Change one, ask again.
-- **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids. Remove the decoration that adds least.
+- **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids.
 - Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or the locked design.
 
 The full brief goes into the pilot response and, on confirmation, the DESIGN.md ledger. The silhouette goes in the screen file's Structure.
@@ -60,7 +59,7 @@ Picked or asked as `intake/questions.md` → Levels says, never silent: `Range: 
 | signatures | 1 | 1 | 2: one visual, one motion |
 | motion | by context | by context | usually one signature moment (`elements/motion.md` → Read the screen) |
 
-The skeleton stays conventional at every range, and every range has clear color jobs and one lead: that is clarity, not boldness. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
+The skeleton stays conventional at every range, and every range has clear color jobs and one first answer: that is clarity, not boldness. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
 
 ## Start from the surface
 
@@ -72,15 +71,15 @@ A starting point, not a limit: the brief moves it, with the reason in the Range 
 | marketing, product site, nonprofit | Distinct; Bold for a launch | hero, section rhythm, image treatment |
 | commerce, editorial, docs | Distinct | product presentation, reading type; Safe checkout and docs navigation |
 | AI chat | Distinct | empty state, streaming, thinking, composer |
-| app, dashboard, admin on the web | Distinct | what leads the screen (`direction/first-view.md`), the color jobs, how data is drawn; then onboarding and empty states |
+| app, dashboard, admin on the web | Distinct | which question the screen answers first (`direction/first-view.md`), the color jobs, how data is drawn; then onboarding and empty states |
 | native mobile | Safe | what leads the content, accent, illustration, first run, one motion moment inside the platform system |
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |
 
 What usually moves it:
 
-- up: met once or twice. Used all day: less motion, no surprises in controls; color, type and drawn data keep their strength. A move costs time at every repeat, a color costs nothing;
-- down when the market note documents restraint as a trust signal for this audience;
+- up: met once or twice. Used all day: less motion, no surprises in controls; color, type and drawn data keep their strength;
+- down when the market note documents restraint as a trust signal here;
 - a little toward a taste the user stated before. Taste alone is no reason for Bold.
 
 An explicit choice wins. Regulated: more than Safe is offered with its cost (trust, clarity, review effort), never picked alone; a named Bold applies.
@@ -89,7 +88,7 @@ An explicit choice wins. Regulated: more than Safe is offered with its cost (tru
 
 ## Diverge
 
-At Ground, 8–12 readings of the subject's world, at least three from outside screens: print, signage, instruments, packaging, architecture, craft tools. A screen with a job: at least two of the three kept answer the hard part with a picture of the relation. Score fit, distinctness, buildability; keep the three that differ most (plus the outlier on Bold). Record only count and shortlist. No extra question.
+At Ground. People made this comparison long before there was a screen for it: a dipstick holds oil against a mark, a seating plan guests against chairs, pencil lines on a door frame this year against last. Find six to ten such things, at least three from a trade that has nothing to do with the subject. Keep the three that show the answer fastest, can be built and are least alike (plus the outlier on Bold); draw them in the subject's materials. No comparison, as on a page: things people in this subject hold in their hands. Record only count and shortlist. No extra question.
 
 ## Place the moves
 

@@ -128,32 +128,40 @@ Draw the page's look from the event's own phenomenon, not from a festival templa
 
 The first minutes in a phone or desktop app. Adds only what starting for the first time adds. A web product with accounts and teams: Onboarding and empty states, below.
 
+A new person owes the app nothing. So the app gives first, and every thing it asks for is paid by something it gave.
+
 ### Required context
 
-- the first useful result: the one thing that makes a person say "it works" (first expense added, first photo edited);
-- what that result really needs: which data, which permission, an account or not;
-- what the app can show before the person has typed anything.
+- what the app can give before it knows anything: a result, a look inside, a blank page that works;
+- everything it asks for: an account, a name, a permission, a payment, a choice, time to read;
+- which of those the law or the store wants before the start (age, consent).
 
 Never invent: people, records or results that look like the person's own.
 
 ### Decisions
 
-- **Way to the first result:** count the taps and fields from the icon to it, and write the number down. Every step that isn't needed for it moves to later.
-- **Start:** Phone: try it first, sign in when something has to be saved or shared · Sign in first, only when nothing works without an account, with the reason on the screen. Desktop: Create or open, with recent files as soon as there are some · Straight into an empty document
-- **Asking:** at the moment a step uses the answer, never in a block at the start. System permissions the same way (`platforms/duties/mobile.md` → Between screens).
-- **Explaining:** Nothing, the first screen explains itself (**Recommended**) · One tip beside the part it is about · A short tour, only when the way of working is new to people
-- **First screen without data:** says what will be here, why it is empty, and one action. A sample is labelled as a sample and goes away in one step.
+Write the first minutes as two columns, in the order they happen:
 
-Tips can be skipped, all at once, and never come back by themselves. Help keeps them.
+| gives | asks |
+|---|---|
+| the app opens in a working editor | nothing |
+| the first photo is better in two taps | photo access, at the tap on "Open photo" |
+| the picture is ready to send | nothing |
+| the edits are on the iPad too | an account, at the tap on "Use on my iPad" |
+
+- **No ask stands above its gift.** Each one comes at the tap that needs it and names what they get for it. An ask with no gift beside it goes; one that serves the company only (ratings, news, a survey) waits until the app has given twice.
+- **The first gift asks nothing.** Not possible without an account, as in a bank: say on that screen why, and show what waits behind it. Desktop: Create or open, with recent files as soon as there are some · Straight into an empty document
+- **System permissions** the same way (`platforms/duties/mobile.md` → Between screens). Defaults stand in for choices they can't judge yet.
+- **Explaining is an ask too,** it costs time: Nothing, the first screen explains itself (**Recommended**) · One tip beside the part it is about · A short tour, only when the way of working is new to people. All can be skipped at once, never come back by themselves, and stay in Help.
+- **First screen without data:** what will be here, why it is empty, one action. A sample is labelled as a sample and goes away in one step.
 
 ### Required states
 
-- Skipped
+- An ask refused: the way on without it, and where to change their mind
 - Stopped in the middle, then opened again: goes on at the same step, with what was typed
-- Came back days later without a first result
+- Came back days later with nothing made yet: the first gift again, not the asks
 - No network at the first start
-- Permission refused: the way without it
-- Signed in on a second device: no first run again
+- Signed in on a second device: nothing is asked twice
 
 ## Onboarding and empty states
 
@@ -175,12 +183,10 @@ Variant of the application surface, or the marketing surface (when signup is the
 
 ### Empty-state catalog
 
-Each empty state must specify what happened, why, and one clear next action:
+Empty has a cause, and the cause decides the next step. Ask in this order; the first yes decides:
 
-- First-use empty state (nothing created yet)
-- User-cleared empty state (user deleted everything)
-- Filtered-empty state (results exist but the current filter hides them)
-- Permission-limited empty state (content exists but the user cannot see it)
-- Error-driven empty state (data failed to load, distinct from genuinely empty)
-
-Distinguish loading state from empty state explicitly — never show an empty-state message while data is still loading.
+1. **Did it fail to load, or is it still loading?** Then it is not empty: an error with a retry, or a placeholder.
+2. **Does a filter or a search hide it?** Name the filter, one tap to drop it.
+3. **Is it there, but not for them?** Say who can open it.
+4. **Did they clear it?** Say that it is done, and offer back what went last where the app can.
+5. **Was there never anything?** What will be here, and the one action that starts it.

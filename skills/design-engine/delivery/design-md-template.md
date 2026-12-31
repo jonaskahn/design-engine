@@ -128,7 +128,7 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 - <default> (and its next default: <next>) → <what replaced it>
 
 **Conventions:**
-- Job: <the one thing the primary screen must get done, for whom> · <its job> · leads with: <lead> · world: <the subject's materials and artifacts>
+- Job: <the one thing the primary screen must get done, for whom> · compared: <what against what> · answers first: <question> · world: <the subject's materials and artifacts>
 - Tasks: <goal; top 3 tasks by frequency>
 - Posture: <sovereign | transient | occasional · expertise>
 - Use: <how often · visit · what interrupts · who shares it · connection>

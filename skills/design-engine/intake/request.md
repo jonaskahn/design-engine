@@ -85,9 +85,7 @@ Everyday words that name a scope of `tune`.
 
 | they say | scope |
 |---|---|
-| bolder, louder, "too boring", "make it pop" | `louder` |
-| calmer, quieter, "too much" | `quieter` |
-| simpler, cleaner, "too busy", "too crowded" | `simpler` |
+| too boring, too much, too busy; bolder, calmer, simpler, "make it pop" | `order` |
 | "ready to ship?", polish, finish, final pass | `finish` |
 | "stress test", "edge cases", "will it hold up?" | `stress` |
 | "it's for Germany" | `market` |

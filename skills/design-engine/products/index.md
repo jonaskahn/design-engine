@@ -2,20 +2,27 @@
 
 A name found here loads that one heading or file, nothing else.
 
-## Job
+## Comparison
 
-What the person does on the screen, before what industry it is. One per screen, a second at most: read that heading of `products/jobs.md`. In `tune` and `review`: its In view and Hard case. A page that is read or sells (marketing, personal, article) has none.
+What people hold against what, before they act. It decides first view, options, signature and charts. Finish this sentence for the screen:
 
-| they come to | jobs |
+> They look at **what is on the screen** and hold it against ___ before they ___.
+
+| the gap holds | read in `products/comparison.md` |
 |---|---|
-| get work done | Clear a queue · Find one · Check and decide · Move through stages · Make two sides agree |
-| understand | Find out why · Watch live |
-| commit something | Send or pay · Share a limited amount · Fit into time · Change settings |
-| go on with their day | Follow a route · Make or edit · Talk · Log and see progress · Play or watch |
+| the other rows, to take the right one | One against many |
+| what there is: time, money, stock, people, a goal | Against a limit |
+| how it was | Against before |
+| a second source that should say the same | Two that should agree |
+| how it normally is | Against the usual |
+| what they had in mind | Against what they meant |
+| nothing: the work is the point | Nothing to compare |
 
-- Choose by what the person does, never by a word in the request: settings for a project are Change settings, not a board.
-- Several screens: name a job for each and sort the list by how often it is done. The first one is the pilot.
-- It fills the brief's Job line, never a question of its own. Unclear between two: take it from the top tasks.
+- Fill it from the top task and the data, never from a word in the request: a "board" for shifts is Against a limit when the question is who is still free.
+- Two fit: which one, if it goes wrong, costs more? That one.
+- Several screens: one sentence each. The screen used most is the pilot.
+- `tune` and `review`: its Side by side, and Looks right, is wrong. A page that is read or sells (marketing, personal, article) has none.
+- It fills the brief's Compared line. Never a question to the user.
 
 ## Kind
 

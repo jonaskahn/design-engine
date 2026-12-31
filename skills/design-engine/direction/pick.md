@@ -19,9 +19,9 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 | palette | one complete role set, source named | `direction/palette.md` → Build |
 | type | faces by role, the voice's visible consequence (x-height, contrast, weight range) | Type, below |
 | shape and density | radius scale, spacing rhythm, card usage, density level | the density the context points to |
-| lead and moment | what gets the most weight in the first view, and what happens at the key step; a page without a job: hierarchy and emphasis | `direction/first-view.md` |
+| first answer | the question the first view answers, and what follows; a page without a comparison: hierarchy and emphasis | `direction/first-view.md` |
 | icon set (web only) | set, style, why it fits the type and shape | `elements/icon-sets.md`. Native: the platform set, locked |
-| signature idea | a subject move visible in the first viewport; on a screen with a job it shows the deciding value; Bold adds a motion counterpart | the reading |
+| signature idea | a subject move visible in the first viewport; on a screen with a comparison it draws that; Bold adds a motion counterpart | the reading |
 
 - **Reference:** a product or design system the user names, or one whose lesson fits ("Carbon: density and grid discipline"). Lessons, not looks: signature moves stay with their brand. A reference never lifts a Hard tell, even when locked. Its values come from its official source, or are marked ◌ (`rules/base.md` → Missing facts).
 - **Type:** pairing (one sans · serif display with sans body · sans with monospace for technical content) and voice. Name a typeface only when the user supplied it, a lock or reference uses it, or licensing is understood and the target provides it. Never default to the reflex faces in `rules/anti-slop.md`. Proprietary or unlicensed face: an open fallback, never Inter by reflex.
@@ -30,12 +30,12 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 - New project: show and confirm the border policy with the pick (`rules/anti-slop.md` → Hard tells, item 1).
 - State each locked slot once ("type locked from `src/styles/fonts.css:4`"); it is identical in every bundle.
 
-**Diversity.** Vary at least two open axes: lead, hue or neutral temperature, where the color lives, type voice, shape, density. A screen with a job: lead is one of them (`direction/first-view.md` → Lead). One open slot: vary only it, meaningfully. Never force a difference by breaking a lock.
+**Diversity.** Vary at least two open axes: first answer, hue or neutral temperature, where the color lives, type voice, shape, density. A screen with a comparison: the first answer is one of them (`direction/first-view.md` → First answer). One open slot: vary only it, meaningfully. Never force a difference by breaking a lock.
 
 **Not bundle axes** (identical in every bundle):
-- **Theme strategy** follows the scene, not the look: who uses it, where, in what light ("a cook, bright kitchen": light); asked once, same turn, web only: light only · dark only · **both (Recommended)**. Both: follow the system setting with a manual override (**Recommended**) · default light with a toggle · default dark with a toggle. Skip when a lock settles it or on a native target (both themes, following the system). Sample pages show both themes when both could ship.
+- **Theme strategy** is the person's, not the look's: their device already says it. Asked once, same turn, web only: **both, following the system setting, with a switch (Recommended)** · light only · dark only. One theme alone needs a reason: nobody there can change it (a wall screen, a till), or pictures are judged on a dark surround. Then: mostly text is light, which most people read faster (NN/g). Never dark because the product is technical. Skip when a lock settles it or on a native target (both themes, following the system). Sample pages show both themes when both could ship.
 - **Layout archetype**, **content and scope** come from routing; a bundle may bend the archetype. Open intent rides as extra lines; never invent content to settle it.
-- **Skeleton** follows the Conventions line. Bundles differ in lead, composition and skin, never in where navigation sits or how a standard task works.
+- **Skeleton** follows the Conventions line. Bundles differ in first answer, composition and skin, never in where navigation sits or how a standard task works.
 - **Icon placement:** each set previews at the Recommended or locked level, marked "icon preview"; the pilot confirms the level.
 - **Market:** script, direction, color meanings and formats.
 
@@ -49,10 +49,10 @@ Plan-check each bundle lightly before offering it (`direction/plan-check.md` →
 
 One response:
 
-1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, lead and moment, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/questions.md` → Options). A new app's main screen: the three gray first views beside the cards (`direction/first-view.md` → Drafts), the recommended one in color too. Else a small sample of the recommended one: the part that shows its lead, no frame around it. Say that color pulls the choice: "I colored the one I'd pick, which makes it look stronger. Want all three in color?" No place to show a picture: cards only.
-2. **Sample pages** of every bundle, only when the user asks to see them, or asked for a mockup or preview at the start: one small self-contained HTML page per bundle, with this app's content: key color roles on a nav bar, actions, a list row, a focused field and status labels; headline and paragraph in its type; shape scale on a card and a control; real rows at its density; a light/dark toggle; its glyphs in icon-preview placements. Controls meet the floor: never judge a look that couldn't ship. Scan them first (`checks/quick-check.md` → 1. Scan); fix any Hard tell. Show them in the place `intake/host.md` names. In a project: `previews/direction-<n>.html` in the design folder (`settings.library`, else `docs/designs/`), deleted after the pick unless kept; the drafts the same, as `previews/drafts.html`.
-3. **One question:** pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only when two bundles are real alternatives.
-4. **Same turn:** theme strategy when open, remaining intent (imagery and existing assets, device priority, gated topics when signaled), each with a **Recommended** answer. A question for one bundle only is a conditional line. Never ask about craft.
+1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, first answer, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/questions.md` → Options). A new app's main screen: the three gray first views beside the cards (`direction/first-view.md` → Drafts), the recommended one in color too. Else a small sample of the recommended one: the part that shows its first answer, no frame around it. Say that color pulls the choice: "I colored the one I'd pick, which makes it look stronger. Want all three in color?" No place to show a picture: cards only.
+2. **Sample pages** of every bundle, only when the user asks to see them, or asked for a mockup or preview at the start: one small self-contained HTML page per bundle, with this app's content: key color roles on a nav bar, actions, a focused field and status labels; headline and paragraph in its type; a card and a control; real rows at its density; a light/dark toggle; its glyphs in icon-preview placements. Controls meet the floor: never judge a look that couldn't ship. Scan them first (`checks/quick-check.md` → 1. Scan); fix any Hard tell. Show them in the place `intake/host.md` names. In a project: `previews/direction-<n>.html` in the design folder (`settings.library`, else `docs/designs/`), deleted after the pick unless kept; the drafts the same, as `previews/drafts.html`.
+3. **One question:** pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only for real alternatives.
+4. **Same turn:** theme strategy when open, remaining intent (imagery and existing assets, device priority, gated topics when signaled), each with a **Recommended** answer. Never ask about craft.
 
 Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tell stack. Failing: say so in one line, offer the closest passing mix.
 
@@ -60,7 +60,7 @@ Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tel
 
 - **Reference:** its lesson, and only values read at its official source; the rest stays ◌.
 - **Palette:** `direction/palette.md` → Lock; `Source:` names the bundle (`delivery/design-md.md`).
-- **Type, shape, density, lead:** `[user]`. **Icon set** (web): `[user]`, in `settings.icon-set`.
+- **Type, shape, density, first answer:** `[user]`. **Icon set** (web): `[user]`, in `settings.icon-set`.
 - **Signature idea:** the full brief's candidate signature.
 - **Bundles not picked:** listed in Build Notes and `color-palette.md`; never reused unless the user asks.
 - **Two picked:** nothing locks; both go to the pilot, whose pick locks one, or a mix.

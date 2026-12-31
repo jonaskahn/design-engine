@@ -1,29 +1,32 @@
 # First view
 
-For a screen with a job (`products/index.md` → Job; a page has its own: `rules/website-tells.md` → First view of a page): what people see before they scroll, at every width. The part they decide with is the part they remember.
+For a screen with a comparison (`products/index.md` → Comparison; a page has its own: `rules/website-tells.md` → First view of a page): what people see before they scroll, at every width. The part they decide with is the part they remember.
 
-Contents: Deciding value · Lead · Empty space · Drafts
+Contents: Deciding value · First answer · Empty space · Drafts
 
 ## Deciding value
 
-Name the one fact that turns a yes into a no: who is left on the day, the amount, the distance from normal. The job's Compare by and Hard case (`products/jobs.md`) point to it.
+Where the two sides of the comparison meet (its Side by side line): what is left, the gap, the distance from normal. It turns a yes into a no.
 
 - **Size:** clearly larger than its label, at least `LEAD.times` the body text. The page title only names the place, so it may be smaller.
 - **One per screen.** In a list each row shows its value at row size, in its own aligned place; only the open item gets the large one. A dense screen keeps its rows (`modes/tune.md` → Baseline).
-- **The signature shows this value** or sits directly on it. An idea beside the lead doesn't count.
+- **The signature shows this value** or sits directly on it. An idea beside it doesn't count.
 - **In view:** value and signature are whole in the first view at every width, phone included, and stand before the buttons. Large text or 320 px: they come first, even when the rest scrolls.
-- Nothing to decide here (Make or edit, Play or watch, Talk): the work itself leads, at its natural size. Never blow up a number to fill the place.
+- **Nothing to compare:** the work itself comes first, at its natural size.
 
-## Lead
+## First answer
 
-The lead comes from the job's Can lead line and shows the deciding value. The moment is what the person sees just before or after the last tap.
+People open a screen with a question. An option decides which one it answers before they touch anything; style comes after that.
 
-- **Work tools, dashboards and app screens:** at least two of the three bundles lead with something different. Three re-colored copies are one option.
-- **Navigation stays:** the shell, menu, back, form pattern, tables, dialogs and shortcuts are identical in every bundle (`direction/pick.md` → Build bundles). On a native target the lead changes the content area only.
-- Whatever leads, the top three tasks stay as close as before, and the other parts stay on the screen or one labelled step away.
-- The small screen shows the lead first, not a squeezed desktop. Say what comes first there.
-- Only one lead makes sense: say so in one line and vary the moment instead. Never force a worse lead to look different.
-- On the card: "Leads with the next patient; finishing one brings the next to the same place."
+1. Take the questions from the comparison's First answer line, then add one that only this product's people ask.
+2. **Each bundle answers one of them first,** and at least two of the three answer a different one. A shift plan: "Who is still free on Friday?" · "Which shift is one person short?" · "What changed since yesterday?" Three looks, one answer: one option.
+3. **Try it on the draft:** cover everything but the first view and ask the question. The answer is there without a tap, a hover or a sum in the head. No answer: redraw it, or name the question it does answer.
+4. The other questions stay on the screen or one labelled step away, and the top three tasks as close as before.
+
+- **Navigation stays:** the shell, menu, back, form pattern, tables, dialogs and shortcuts are identical in every bundle (`direction/pick.md` → Build bundles). On a native target only the content changes.
+- The small screen answers the same question first.
+- Only one question matters here: say so, and let the bundles differ in how the answer is drawn.
+- On the card: "Answers first: who is still free on Friday? Tapping a name plans them."
 
 ## Empty space
 
@@ -36,7 +39,7 @@ The lead comes from the job's Can lead line and shows the deciding value. The mo
 Only for the main screen of a new app. Not for one more screen, `tune` or a small job.
 
 1. Draw the first view of all three bundles in gray, before any color or typeface: real data at the usual amount, real sizes, laptop and phone (or the target's own size). One small HTML page (`intake/host.md` → Mockup), no shadow, no icon, one plain face.
-2. Look at them at the size of a stamp. Two look alike: replace one. The deciding value can't be found: redraw it.
+2. Put each one to its question (First answer, 3), then look at them at the size of a stamp. Two look alike: replace one. The deciding value can't be found: redraw it.
 3. Only now recommend, with a reason that can be seen on the draft.
 4. The recommended one gets its colors and type; the others stay gray and say so.
 

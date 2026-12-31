@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RUNS = 5;
-// most runs of one brief that may share a value; the lead has few good answers, so it may repeat more
-const MOST = { headline: 2, typeface: 2, concept: 2, accent: 2, firstRow: 2, lead: 3 };
+// most runs of one brief that may share a value; there are few good first answers, so it may repeat more
+const MOST = { headline: 2, typeface: 2, concept: 2, accent: 2, firstRow: 2, answer: 3 };
 
 const word = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 // #C96442 and #CC6A3F are one accent to the eye: twelve hue groups, and one for greys

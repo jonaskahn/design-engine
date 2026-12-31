@@ -8,7 +8,7 @@ Question turns: routing, direction pick, pilot confirmation. One more only for o
 
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
-- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/first-view.md` (screen with a job), `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `elements/icon-sets.md` (web, icon set open), `rules/usability.md`, preview files (native, sample pages asked)
+- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/first-view.md` (screen with a comparison), `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `elements/icon-sets.md` (web, icon set open), `rules/usability.md`, preview files (native, sample pages asked)
 - **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
 - **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input), `elements/charts.md` (new screen has a chart), `checks/stress.md` (built screen shows people's or live data); rest loaded
 
@@ -16,10 +16,10 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
 
 1. **Retain** every decision already in the request, the output included (`intake/host.md` → Output). Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`intake/request.md` → Detect). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the design files the task needs (`intake/project.md` → Load).
-3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a job, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line goes in the routing question, or is only stated (`intake/market.md` → Choose, 3). Web with open page structure: a shortlist from `products/web/page-structures.md` and the surface's layouts goes in the routing question.
-4. **Ground.** Name the hard part in one sentence, then the subject's world in one line (`direction/brief.md`). Then:
+3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a comparison, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line goes in the routing question, or is only stated (`intake/market.md` → Choose, 3). Web with open page structure: a shortlist from `products/web/page-structures.md` and the surface's layouts goes in the routing question.
+4. **Ground.** Write the Compared line, then the subject's world in one line (`direction/brief.md`). Then:
    - market: record the answer to the routing Market line, or the stated one as `[suggested]` (`intake/market.md` → Choose);
-   - first ideas, then the brief stub: `direction/plan-check.md` → First ideas, `direction/brief.md`, stub stage;
+   - what the category gives, then the brief stub: `direction/plan-check.md` → Category test, `direction/brief.md`, stub stage;
    - divergence: `direction/brief.md` → Diverge.
    A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
 5. **Direction pick** (`direction/pick.md`), one question turn; a new app's main screen gets three gray drafts first (`direction/first-view.md` → Drafts). Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.

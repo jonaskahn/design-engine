@@ -31,7 +31,7 @@ A small internal tool may waive a line with a reason; records about people, mone
 - An action on many items says which worked, which failed and why, and keeps the selection (`UX-S10`).
 - Two people on one record: the second is warned before anyone's change is lost (`UX-H8`).
 - Filters, sort, columns and position kept on return to a list.
-- A setting shows the value in use, where it comes from (you, the team, the default) and how to go back to the default.
+- A setting shows the value in use. Somebody else set it, or nobody did: say who, and whom a change here would reach. The way back is one step.
 - Frequent actions have a shortcut, shown beside the command (`UX-S11`).
 - Only critical alerts interrupt; the rest wait in place and lead to the action.
 
