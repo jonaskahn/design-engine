@@ -70,7 +70,7 @@ test('the hard part comes before the subject, and the familiar object is one opt
   const stub = read('direction/brief.md');
   assert.ok(stub.indexOf('\nHard part ') < stub.indexOf('\nSubject world '));
   assert.match(text('direction/plan-check.md', 'First ideas'), /best-known object of the trade.*"the familiar one"/s);
-  assert.match(text('direction/pick.md', 'Drafts'), /Only for the main screen of a new app, when it has a job/);
+  assert.match(text('direction/first-view.md', 'Drafts'), /Only for the main screen of a new app/);
 });
 
 test('the look check has five answers, for laptop and phone, and none can be skipped in silence', () => {

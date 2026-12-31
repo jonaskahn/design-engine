@@ -255,7 +255,7 @@
   "two one always ux-f2 nobody",
   "only three",
   "one one every no two nobody",
-  "one without",
+  "without one",
   "one",
   ""
  ],
@@ -282,14 +282,6 @@
   "never",
   "never"
  ],
- "direction/pick.md → Drafts": [
-  "only not one",
-  "all three one no no one",
-  "two one one can't",
-  "only",
-  "one",
-  "nothing three nobody"
- ],
  "direction/first-view.md → Deciding value": [
   "one yes no hard",
   "only",
@@ -311,6 +303,14 @@
   "two no",
   "every never",
   "one no"
+ ],
+ "direction/first-view.md → Drafts": [
+  "only not one",
+  "all three one no no one",
+  "two one can't",
+  "only",
+  "one",
+  "nothing three nobody"
  ],
  "direction/plan-check.md → First ideas": [
   "one every",
@@ -474,7 +474,7 @@
   "never only"
  ],
  "checks/quick-check.md → Look check": [
-  "every every one five",
+  "every five",
   "one ux-s1 ux-s2",
   "yes nothing",
   "",

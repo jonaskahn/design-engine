@@ -16,7 +16,7 @@ Native target with system colors as-is: locked as "platform default"; only the a
 
 ## Color jobs
 
-Before any hue: what must people tell apart? The brief's Color jobs line answers with up to four jobs, and the number of colors follows from it.
+Before any hue: what must people tell apart? Up to four jobs, and the number of colors follows from them.
 
 1. **Action:** the one thing to press. Never the color of the text, or of a filled bar or menu. Alone as the only filled thing on the screen, it may be.
 2. **States:** good, warning, wrong, info. Beside anything else they win.
@@ -24,7 +24,7 @@ Before any hue: what must people tell apart? The brief's Color jobs line answers
 4. **Place:** where the product's own color lives. First the content: the open item, the lead or the data; the menu only with a reason. The three bundles differ in it.
 
 - One color, one job, on every screen. No two jobs share a color, but the place may take a pale step of the action's hue. A job nobody needs stays empty.
-- Any hue is fine once it has a job. One without a job turns gray.
+- Any hue is fine once it has a job; without one it turns gray.
 - Look at it in grayscale: kinds and states still read by their second sign, and one thing still leads.
 - **Native:** kinds and states take the system's own colors, the accent is the action, its tint the place. A page that is read or sells: action and place are usually enough.
 

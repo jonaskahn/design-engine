@@ -104,7 +104,7 @@ const BREAKAGES = [
   ['the idea waits below the buttons on a phone', 'direction/first-view.md', swap('at every width, phone included, and stand before the buttons', 'on a large screen')],
   ['a hole gets a new card', 'direction/first-view.md', swap('Never a new card, a tip or a picture', 'A new card, a tip or a picture')],
   ['a native app starts bold', 'direction/brief.md', swap('| native mobile | Safe |', '| native mobile | Bold |')],
-  ['drafts for every small job', 'direction/pick.md', swap('Only for the main screen of a new app', 'For every screen')],
+  ['drafts for every small job', 'direction/first-view.md', swap('Only for the main screen of a new app', 'For every screen')],
   ['a skipped look check reads as seen', 'checks/quick-check.md', drop('- **Not answered** for one')],
   ['a drawing replaces the risk in words', 'elements/components.md', swap('the drawing never replaces it', 'the drawing may replace it')],
   ['the reviewer reads the brief first', 'extras/checks/review/prompts/page-anti-slop.md', swap('- For later, closed until step 1 is written: ', '- ')],

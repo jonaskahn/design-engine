@@ -30,8 +30,8 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 ## Line sources
 
 - **Tasks:** intent, from the request or the routing question. Never assumed.
-- **Job, Hard part:** by judgement from the top tasks and the job's Hard case (`products/jobs.md`). A page: what a visitor doubts. Written before the subject's world, because every product of the trade shares that world and only this one has this difficulty. **First ideas:** written before the readings (`direction/plan-check.md` → First ideas).
-- **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning; never assumed.
+- **Job, Hard part:** by judgement from the top tasks and the job's Hard case (`products/jobs.md`); on a page, what a visitor doubts. Before the subject's world: the whole trade shares that world, the difficulty is this product's. **First ideas:** written before the readings (`direction/plan-check.md` → First ideas).
+- **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning.
 - **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
 - **Amount:** from the project's data or the request; else a sensible guess tagged `[suggested]`. The pilot shows the usual amount, the check tries the largest and none.
 - **Conventions:** from the profile, never asked. A departure the user picked (`UX-H12`) is recorded here.
@@ -42,18 +42,17 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 
 - **Readings, not styles.** "Who is still here" is a reading of the hard part, "the logbook" one of the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
 - **Signature from the hard part.** On a screen with a job it draws a relation: against a limit, before and after, one against many, now against normal. Objects of the trade lend words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". It is read without help, or the familiar form wins. "Brutalist", "bold typography", fonts or hex codes alone don't.
-- **Signatures per range** (Range, below). Remove the decoration that adds least.
 - **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default or its next default.
-- The full brief may add rejected defaults. It drops one only when the user chooses it; then it is a deliberate exception.
+- The full brief may add rejected defaults. It drops one only when the user chooses it: a deliberate exception.
 - **Self-test.** "Would I make this for any similar product?" Yes: the signature or the silhouette is generic. Change one, ask again.
-- **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids.
+- **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids. Remove the decoration that adds least.
 - Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or the locked design.
 
 The full brief goes into the pilot response and, on confirmation, the DESIGN.md ledger. The silhouette goes in the screen file's Structure.
 
 ## Range
 
-Picked or asked as `intake/questions.md` → Levels says, never silent. State it at Ground and in the pick with its reason: `Range: Bold — [suggested] portfolio`. The user changes it by naming a level. A confirmed range holds on later screens unless the surface changes.
+Picked or asked as `intake/questions.md` → Levels says, never silent: `Range: Bold — [suggested] portfolio`, at Ground and in the pick. The user changes it by naming a level. Confirmed, it holds on later screens unless the surface changes.
 
 | | Safe | Distinct | Bold |
 |---|---|---|---|
@@ -65,7 +64,7 @@ The skeleton stays conventional at every range, and every range has clear color 
 
 ## Start from the surface
 
-A starting point, not a limit: a brief that asks for more or less character moves it, with the reason in the Range line.
+A starting point, not a limit: the brief moves it, with the reason in the Range line.
 
 | kind | starting range | where character goes |
 |---|---|---|
@@ -80,11 +79,11 @@ A starting point, not a limit: a brief that asks for more or less character move
 
 What usually moves it:
 
-- up for something met once or twice. Used all day: less motion, no surprises in controls; color, type and drawn data keep their strength. A move costs time at every repeat, a color costs nothing;
+- up: met once or twice. Used all day: less motion, no surprises in controls; color, type and drawn data keep their strength. A move costs time at every repeat, a color costs nothing;
 - down when the market note documents restraint as a trust signal for this audience;
 - a little toward a taste the user stated before. Taste alone is no reason for Bold.
 
-Name the reason, tag the source. An explicit choice wins. Regulated: more than Safe is offered with its cost (trust, clarity, review effort), never picked alone; a named Bold applies.
+An explicit choice wins. Regulated: more than Safe is offered with its cost (trust, clarity, review effort), never picked alone; a named Bold applies.
 
 **Mixed products** split by surface: Bold for the occasional marketing site, Distinct for the daily web app. Baseline: DESIGN.md `settings.range`; a screen file's `range:` overrides it (`delivery/design-md.md`).
 
@@ -94,7 +93,7 @@ At Ground, 8–12 readings of the subject's world, at least three from outside s
 
 ## Place the moves
 
-- Use the "where character goes" column. Never spend boldness on navigation, standard flows, forms or dialogs.
+- As the table says. Never spend boldness on navigation, standard flows, forms or dialogs.
 - A signature is recognizable without changing how anyone completes a task.
 - Motion gets a reduced-motion equivalent. No motion where the surface forbids it.
 

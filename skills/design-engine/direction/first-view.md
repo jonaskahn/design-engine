@@ -2,7 +2,7 @@
 
 For a screen with a job (`products/index.md` → Job): what people see before they scroll, at every width. The part they decide with is the part they remember.
 
-Contents: Deciding value · Lead · Empty space
+Contents: Deciding value · Lead · Empty space · Drafts
 
 ## Deciding value
 
@@ -30,3 +30,14 @@ The lead comes from the job's Can lead line and shows the deciding value. The mo
 - A panel ends where its content ends, at the usual amount of the brief. Two panels side by side: no equal height by default (`align-items: start`).
 - Room left over gets an owner, in this order: the next fact people need for this decision · the next item · quiet space outside every panel. Never a new card, a tip or a picture to fill it.
 - **A hole:** over `LEAD.empty` of a panel is empty in one piece at the usual amount. Space between groups is no hole, nor is a canvas, an editor or a chat that waits for content.
+
+## Drafts
+
+Only for the main screen of a new app. Not for one more screen, `tune` or a small job.
+
+1. Draw the first view of all three bundles in gray, before any color or typeface: real data at the usual amount, real sizes, laptop and phone (or the target's own size). One small HTML page (`intake/host.md` → Mockup), no shadow, no icon, one plain face.
+2. Look at them at the size of a stamp. Two look alike: replace one. The deciding value can't be found: redraw it.
+3. Only now recommend, with a reason that can be seen on the draft.
+4. The recommended one gets its colors and type; the others stay gray and say so.
+
+Nothing here can show a page: compare three block outlines in text, and say that nobody saw them drawn.

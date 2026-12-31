@@ -22,7 +22,7 @@ Stage 1 and the words profile, surface, check and preview files: `SKILL.md → L
    - first ideas, then the brief stub: `direction/plan-check.md` → First ideas, `direction/brief.md`, stub stage;
    - divergence: `direction/brief.md` → Diverge.
    A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
-5. **Direction pick** (`direction/pick.md`), one question turn; a new app's main screen gets three gray drafts first (→ Drafts). Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
+5. **Direction pick** (`direction/pick.md`), one question turn; a new app's main screen gets three gray drafts first (`direction/first-view.md` → Drafts). Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
 6. **Lock** the pick (`direction/pick.md` → Lock): palette (`direction/palette.md` → Lock), type, shape and density as `[user]`.
 7. **Leftovers.** Intent still open after step 5: options (`intake/questions.md` → Options). Usually nothing: it rides the pick turn as a conditional line.
 8. **Motion** (`elements/motion.md`): a profile per screen, transitions by relationship, native first. Deliver a Motion Map. Never ask the user to design motion.

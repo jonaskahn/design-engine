@@ -57,7 +57,7 @@ Capture. Web: first viewport at every device-set width (`platforms/web/responsiv
 
 ### Look check
 
-For the first view of every new screen and every changed look, laptop and phone. You built it and know what you meant, so answer from the picture alone: the blurred copy at the size of a stamp first, then the sharp one, the brief still closed. Five short answers, written down:
+For the first view of every new screen or changed look, laptop and phone. You know what you meant, so answer from the picture alone, the blurred copy at the size of a stamp first, the brief still closed. Five short answers, written down:
 
 1. **Leads:** what is seen first, second, third? One action dominates (`UX-S1`, `UX-S2`).
 2. **A yes changes:** which value, from what to what? Nothing to decide: what the person does next.
