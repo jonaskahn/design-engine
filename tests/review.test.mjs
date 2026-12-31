@@ -70,7 +70,7 @@ test('no DESIGN.md stores a review level', () => {
 
 test('the usability test walks as a picked walker, not always a newcomer', () => {
   const context = readFileSync(join(prompts, '../context.md'), 'utf8');
-  for (const w of ['new', 'daily', 'returning', 'unsure']) assert.ok(context.includes(`\n| ${w} | `), `no walker ${w}`);
+  for (const w of ['new', 'daily', 'returning', 'unsure', 'stress']) assert.ok(context.includes(`\n| ${w} | `), `no walker ${w}`);
   const brief = readFileSync(join(prompts, 'page-usability.md'), 'utf8');
   assert.match(brief, /- Walker: \{walker\}/);
   assert.doesNotMatch(brief, /for the first time/);

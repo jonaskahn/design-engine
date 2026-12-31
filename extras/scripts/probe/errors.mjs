@@ -27,12 +27,13 @@ export async function brokenFilesInPage() {
   return out;
 }
 
-// what the browser reports while the page lives, in order; call it before the first goto
-export function listen(page) {
+// what the browser reports while the page lives, in order; call it before the first goto.
+// `net`: what the probe itself switched off or made fail (run.mjs → act), which is no fault of the page
+export function listen(page, net = { offline: false, failed: new Set() }) {
   const heard = [];
   page.on('pageerror', (e) => heard.push({ kind: 'script error', text: String((e && e.message) || e), from: String((e && e.stack) || '') }));
-  page.on('requestfailed', (r) => heard.push({ kind: r.resourceType(), url: r.url(), why: (r.failure() && r.failure().errorText) || '' }));
-  page.on('response', (r) => { if (r.status() >= 400) heard.push({ kind: r.request().resourceType(), url: r.url(), why: String(r.status()) }); });
+  page.on('requestfailed', (r) => { if (!net.offline) heard.push({ kind: r.resourceType(), url: r.url(), why: (r.failure() && r.failure().errorText) || '' }); });
+  page.on('response', (r) => { if (r.status() >= 400 && !(r.status() === 500 && net.failed.has(r.url()))) heard.push({ kind: r.request().resourceType(), url: r.url(), why: String(r.status()) }); });
   return heard;
 }
 

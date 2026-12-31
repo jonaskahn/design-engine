@@ -36,7 +36,7 @@ Contents: Run it · Every app · Web · Phone · Desktop · Another device · Re
 | open an old address of a deleted item | says it is gone and offers the way on, not a blank page | `UX-H5` |
 | reload, Back and open in a new tab in the middle of a task | same view, same filters, input kept | `platforms/duties/web.md` → Between screens |
 | let go of a drag outside its area, or cancel it | the item returns; nothing half done | `UX-H8` |
-| type with an input method (Japanese, Chinese, Vietnamese) in search and in a field where Enter sends | choosing a suggestion with Enter does not send | ◌ |
+| type with an input method (Japanese, Chinese, Vietnamese) in search and in a field where Enter sends | choosing a suggestion with Enter does not send | ✓ MDN |
 | the font or a picture does not load | text shows at once, the space stays | `platforms/duties/web.md` → Between screens |
 
 ## Phone
@@ -46,7 +46,7 @@ Contents: Run it · Every app · Web · Phone · Desktop · Another device · Re
 | let the system close the app in the background, then return | same place, draft kept | `platforms/duties/mobile.md` → Between screens |
 | take a permission away in system settings | the rest works; the feature says how to turn it on | `platforms/duties/mobile.md` → Between screens |
 | a call or a lock in the middle of a payment, recording or upload | paused or finished, and said | `UX-H8` |
-| change from Wi-Fi to mobile data during an upload | goes on, or can be started again without choosing the file anew | ◌ |
+| change from Wi-Fi to mobile data during an upload | goes on, or can be started again without choosing the file anew | `UX-H8` ✓ Apple |
 | keyboard open on the smallest phone | the active field and the main action can be reached | `UX-H2` |
 | rotate, fold or resize with a sheet open | sheet, selection and input survive | `platforms/duties/mobile.md` |
 
@@ -61,8 +61,6 @@ Contents: Run it · Every app · Web · Phone · Desktop · Another device · Re
 | remove the second display, change its scale | the window is on a visible screen and sharp | `platforms/duties/desktop.md` |
 | paste 10,000 rows | progress and cancel past the limit; undone as one step | `UX-H6`, `UX-H7` |
 | the smallest window, then full screen on a wide display | nothing cut, lines not endless | `platforms/duties/desktop.md` |
-
-Rows marked ◌ come from practice, not from a guide: a break there is at most P2.
 
 ## Another device
 

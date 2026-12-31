@@ -1,6 +1,6 @@
 # Probe kit
 
-Contents: Per screen, at run time · The right picture · Checks · Units · Record format (v1)
+Contents: Per screen, at run time · The right picture · Checks (Stress actions) · Units · Record format (v1)
 
 The rendered check. The screen is the truth (`rules/build.md` → Screen is the truth): every check here reads
 computed values from the rendered page, in every state, theme and device the probe spec names. `slop-scan.mjs`
@@ -109,6 +109,17 @@ requests a new page cut off are left out.
 
 Exceptions live in the spec, each with a reason: `{ check, sel | match, reason, source }`. Without a reason it lifts
 nothing. A Hard finding lifts only with `source: user` or `locked` (`rules/base.md` → Precedence). Floors take none.
+
+### Stress actions
+
+Four tries of `checks/stress.md` as actions of a state (`extras/delivery/templates/probe-spec.md`): `text`, `offline`, `slow`, `fail`.
+
+- `slow` and `fail` touch only what scripts ask for (`fetch`, XHR), never the page's own files. A request that a service worker
+  answers is not caught.
+- `text` changes the element on screen, not the data. It shows if the layout holds. That the app cuts, sorts or searches such a
+  name well needs the value in the data.
+- What the probe itself broke, a request while offline or the error 500 it answered, is not listed as an error of the page. A script
+  error it causes is.
 
 ## Units
 

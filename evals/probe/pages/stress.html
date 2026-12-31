@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orders</title><link rel="stylesheet" href="app.css">
+<style>.name { width: 200px; } .is-offline, .is-waiting, .is-failed { color: #b5b8bf; }</style>
+<main><h1>Orders</h1><p class="name">Anna Berg</p><button class="btn">Load the orders</button><p class="state">Nothing loaded yet</p></main>
+<script>
+const say = document.querySelector('.state'), show = (name, text) => { say.className = name; say.textContent = text; };
+document.querySelector('.btn').onclick = async () => {
+  show('is-waiting', 'Loading the orders');
+  try {
+    const r = await fetch('/api/orders', { cache: 'no-store' });
+    if (r.ok) show('state', (await r.json()).join(', ')); else show('is-failed', 'The server did not answer. Try again.');
+  } catch { show('is-offline', 'You are offline. Try again later.'); }
+};
+</script></html>

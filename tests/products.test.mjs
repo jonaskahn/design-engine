@@ -58,7 +58,7 @@ test('a stress test has rows for every app, web, phone and desktop, each with it
   for (const name of ['Every app', 'Web', 'Phone', 'Desktop']) {
     const rows = section(read('checks/stress.md'), name).filter((l) => /^\| /.test(l)).slice(1);
     assert.ok(rows.length >= 6, `${name}: ${rows.length} rows`);
-    for (const r of rows) assert.match(r.split('|')[3], /UX-|rules\/|platforms\/|TEXT\.|◌/, r);
+    for (const r of rows) assert.match(r.split('|')[3], /UX-|rules\/|platforms\/|TEXT\.|✓ /, r);
   }
 });
 

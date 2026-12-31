@@ -53,6 +53,7 @@ Who walks the top tasks, picked from the Use line. One walker, the best match; h
 | daily | work tools, dashboards, editors; sovereign posture | knows the product, does the same task three times in a row. Counts repeated steps. Looks for shortcuts and bulk actions. Expects the last filter, sort and setting kept. Beginner guidance slows them |
 | returning | phones, long forms, carts, documents | leaves in the middle, comes back later. Same place? Input kept? Clear what is done and what is left? |
 | unsure | public services, health, money, a wide public | reads word by word, misses what sits at the side, mistypes, fears a wrong step. Words plain? A wrong entry easy to fix? |
+| stress | real people's data in lists and names; a weak network (field work, travel); tasks that send something | has the longest name, loses the network halfway, waits, gets an error on the first try. Judges the probe's stress states (`extras/scripts/probe/README.md` → Stress actions); no such capture: `not checked` |
 
 Heavy adds the walker most likely to fail this screen. A walk is simulated: a clean one is never reported as proof that people can use it.
 

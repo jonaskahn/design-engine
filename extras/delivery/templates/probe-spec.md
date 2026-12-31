@@ -54,6 +54,11 @@ export const spec = {
     { name: 'after undo', actions: [{ click: '.btn.save' }, { wait: 300 }, { click: '.toast button' }, { wait: 300 }] },
     { name: 'sheet open', actions: [{ click: '.btn.filter' }, { wait: 400 }] },
     { name: 'menu open', actions: [{ click: '[aria-haspopup=menu]' }] },
+    // stress (checks/stress.md): keep the ones this screen can meet
+    { name: 'long text', actions: [{ text: ['.customer-name', 'long'] }] },       // or 'german', 'arabic', any text
+    { name: 'offline', actions: [{ offline: true }, { click: '.btn.save' }, { wait: 500 }] },
+    { name: 'slow answer', actions: [{ slow: true }, { click: '.btn.save' }, { wait: 500 }] },
+    { name: 'server error', actions: [{ fail: '**/api/orders' }, { click: '.btn.save' }, { wait: 500 }] },
   ],
   noStates: { /* 'menu open': 'the screen has no menu' */ },
   roles: { /* '.sug': 'chip', '.pile > *': 'layer' */ },
@@ -78,4 +83,6 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(HERE)) {
 }
 ```
 
-Actions: `click`, `hover`, `press` (mouse held down: pressed state), `key`, `fill: [sel, text]`, `attr: [sel, name, value]` (`null` removes it), `class: [sel, name]`, `url`, `wait` (ms, alone or with another).
+Actions: `click`, `hover`, `press` (mouse held down: pressed state), `key`, `fill: [sel, text]`, `attr: [sel, name, value]` (`null` removes it), `class: [sel, name]`, `url`, `reload: true`, `wait` (ms, alone or with another).
+
+Stress actions, written before the action that asks for the data: `text: [sel, 'long' | 'german' | 'arabic' | '<text>']` into one element · `offline: true` or `false` · `slow: true`, `slow: <ms>` or `slow: [pattern, ms]`, 3 s when no time is given · `fail: true` or `fail: pattern`, the next matching request answers with error 500, the one after it with the real answer. For the data of the first load add `{ reload: true }` after it. Each state starts online, on a fresh page. Only against test data (`checks/stress.md` → Run it).

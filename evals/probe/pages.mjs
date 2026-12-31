@@ -18,7 +18,7 @@ const { launch } = await import('../../extras/scripts/browser.mjs');
 const LIGHT = { name: 'light', colorScheme: 'light' }, DARK = { name: 'dark', colorScheme: 'dark' };
 const PHONE = { name: 'phone', width: 390, height: 844 };
 // code: the exit code · has: the only findings allowed, as "tier check" → how many · broken: why nobody may judge the picture · errors: how many are listed · only: the one
-// state or run every finding must come from
+// state or run every finding must come from · from: the state each element's finding must come from
 const CASES = [
   { name: 'normal', themes: [LIGHT, DARK], code: 0 },
   { name: 'blank', code: 3, broken: 'flat' },
@@ -40,6 +40,14 @@ const CASES = [
   { name: 'large text in a fixed button', page: 'large-fixed', devices: [PHONE], code: 0, has: { 'cal fit': 1 }, only: '320 px, text at 200% · light · default' },
   { name: 'large text in a button that grows', page: 'large-grows', devices: [PHONE], code: 0 },
   { name: 'large text, a price and a lost action', page: 'large-price', devices: [PHONE], code: 0, has: { 'cal fit': 2 }, only: '320 px, text at 200% · light · default' },
+  // the page writes each of its states in a color that fails, so the finding proves that the state was on screen, there only
+  { name: 'stress actions', page: 'stress', code: 1, has: { 'floor contrast': 3, 'hard fit': 1 },
+    from: { 'p.is-offline': 'offline', 'p.is-waiting': 'slow answer', 'p.is-failed': 'server error', 'p.name': 'long text' },
+    states: [{ name: 'default' }, { name: 'long text', actions: [{ text: ['.name', 'german'] }] },
+      { name: 'offline', actions: [{ offline: true }, { click: '.btn' }, { wait: 500 }] }, { name: 'online again', actions: [{ click: '.btn' }, { wait: 500 }] },
+      { name: 'slow answer', actions: [{ slow: true }, { click: '.btn' }, { wait: 500 }] },
+      { name: 'server error', actions: [{ fail: '**/api/orders' }, { click: '.btn' }, { wait: 500 }] },
+      { name: 'try again', actions: [{ fail: '**/api/orders' }, { click: '.btn' }, { wait: 300 }, { click: '.btn' }, { wait: 500 }] }] },
 ];
 
 const argv = process.argv.slice(2);
@@ -61,7 +69,7 @@ console.log(`In ${name}:`);
 const outDir = mkdtempSync(join(tmpdir(), 'de-probe-pages-'));
 let failed = 0;
 for (const c of wanted) {
-  const { name: title, page = title, code, has = {}, broken = null, errors = 0, only = null, ...spec } = c;
+  const { name: title, page = title, code, has = {}, broken = null, errors = 0, only = null, from = {}, ...spec } = c;
   const out = join(outDir, title.replace(/\W+/g, '-'));
   let got, s;
   try {
@@ -73,7 +81,8 @@ for (const c of wanted) {
   for (const f of [...s.findings, ...s.notMeasured]) { const k = `${f.tier} ${f.check}`; found[k] = (found[k] || 0) + 1; }
   const why = s.broken.map((b) => b.kind).join(', ') || null;
   const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
-  const ok = got === code && why === broken && same(found, has) && s.errors.length === errors && (!only || s.findings.every((f) => f.where.every((w) => w.endsWith(only))));
+  const ok = got === code && why === broken && same(found, has) && s.errors.length === errors && (!only || s.findings.every((f) => f.where.every((w) => w.endsWith(only))))
+    && Object.entries(from).every(([el, state]) => s.findings.some((f) => f.el && f.el.endsWith(el) && f.where.every((w) => w.endsWith(state))));
   if (!ok) failed++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${title}  expected code ${code}${broken ? ` (${broken})` : ''} ${JSON.stringify(has)}${errors ? ` errors ${errors}` : ''}  got ${got}${why ? ` (${why})` : ''} ${JSON.stringify(found)}${s.errors.length ? ` errors ${s.errors.length}` : ''}`);
   if (!ok) for (const e of s.errors) console.log(`        ${e.kind}: ${e.msg} ×${e.count}`);

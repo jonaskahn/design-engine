@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { runProbe } from '../extras/scripts/probe/run.mjs';
+import { act, putTextInPage, runProbe } from '../extras/scripts/probe/run.mjs';
 import { decodePng } from '../extras/scripts/probe/png.mjs';
 import { pixelStats, wantedTone, whyBroken } from '../extras/scripts/probe/picture.mjs';
 import { faults } from '../extras/scripts/probe/errors.mjs';
@@ -164,4 +164,64 @@ test('an error that leaves the page empty is Hard; an empty page without one was
   const other = await probe(t, {}, nothing, (page, step) => { if (step === 'goto') page.emit('response', answered('http://app.test/a.png', 'image', 404)); });
   assert.equal(other.code, 3);
   assert.equal(other.summary.errors.length, 1);
+});
+
+const route = (type, url, headers = {}) => {
+  const did = [];
+  return { did, request: () => ({ resourceType: () => type, url: () => url, headers: () => headers }), fallback: async () => { did.push('real answer'); }, fulfill: async (o) => { did.push(o.status); } };
+};
+
+test('the stress actions: a hard text, offline and back, a slow answer, one error 500', async () => {
+  const { calls, start } = fakeBrowser();
+  const page = await (await (await start()).browser.newContext()).newPage(), net = { offline: false, failed: new Set() };
+  const last = () => calls[calls.length - 1];
+  await act(page, { text: ['.name', 'long'] }, net);
+  assert.deepEqual([last()[0], last()[1]], ['$eval', '.name']);
+  assert.ok([...last()[3]].length >= 100);
+  await act(page, { text: ['.name', 'O’Neil'] }, net);
+  assert.equal(last()[3], 'O’Neil');
+  await act(page, { offline: true }, net);
+  assert.deepEqual([last(), net.offline], [['offline', true], true]);
+  await act(page, { offline: false }, net);
+  assert.deepEqual([last(), net.offline], [['offline', false], false]);
+
+  await act(page, { slow: ['**/api/**', 30] }, net);
+  const [, where, wait] = last();
+  assert.equal(where, '**/api/**');
+  const data = route('fetch', 'http://app.test/api/orders'), file = route('image', 'http://app.test/api/a.png');
+  const began = performance.now();
+  await wait(file);
+  assert.ok(performance.now() - began < 25, 'the page’s own files are not slowed down');
+  await wait(data);
+  assert.ok(performance.now() - began >= 28);
+  assert.deepEqual([data.did, file.did], [['real answer'], ['real answer']]);
+
+  await act(page, { fail: true }, net);
+  assert.equal(last()[1], '**/*');
+  const broken = last()[2], first = route('xhr', 'http://app.test/api/save'), again = route('xhr', 'http://app.test/api/save'), css = route('stylesheet', 'http://app.test/a.css');
+  for (const r of [css, first, again]) await broken(r);
+  assert.deepEqual([css.did, first.did, again.did], [['real answer'], [500], ['real answer']], 'a retry gets the real answer');
+  assert.ok(net.failed.has('http://app.test/api/save'));
+});
+
+test('the hard text goes into the longest text of the element, and an icon beside it stays', () => {
+  const nodes = [{ textContent: ' ' }, { textContent: 'home' }, { textContent: 'Anna Berg' }];
+  let i = 0;
+  Object.assign(globalThis, { NodeFilter: { SHOW_TEXT: 4 }, document: { createTreeWalker: () => ({ nextNode: () => nodes[i++] || null }) } });
+  try { putTextInPage({ tagName: 'P' }, 'X'); } finally { delete globalThis.NodeFilter; delete globalThis.document; }
+  assert.deepEqual(nodes.map((n) => n.textContent), [' ', 'home', 'X']);
+});
+
+test('what the probe broke itself is no error of the page; each state starts on a fresh page, a reload keeps the theme', async (t) => {
+  const theme = { name: 'dark', actions: [{ attr: ['html', 'data-theme', 'dark'] }] };
+  const states = [{ name: 'offline', actions: [{ offline: true }, { click: '.save' }] }, { name: 'after it', actions: [{ reload: true }] }];
+  const r = await probe(t, { themes: [theme], states, expect: ['theme'] }, {}, (page, step) => {
+    if (step === 'click') { page.emit('requestfailed', failed('http://app.test/api/save', 'fetch', 'net::ERR_INTERNET_DISCONNECTED')); page.emit('pageerror', thrown('no answer')); }
+  });
+  assert.equal(r.code, 0, r.text);
+  assert.deepEqual(r.summary.errors.map((e) => e.msg), ['no answer'], 'the script error it caused is listed');
+  assert.equal(r.calls.filter(([n]) => n === 'context').length, 2);
+  assert.deepEqual(r.calls.filter(([n]) => n === 'offline').map(([, on]) => on), [true]);
+  const steps = r.calls.map(([n]) => n);
+  assert.equal(steps.indexOf('$$eval', steps.indexOf('reload')) - steps.indexOf('reload'), 1);
 });

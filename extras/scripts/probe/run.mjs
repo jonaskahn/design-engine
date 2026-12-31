@@ -153,7 +153,32 @@ function write(s, outDir, json, quiet = false) {
   return s.counts.floor || s.counts.hard ? 1 : 0;
 }
 
-async function act(page, a) {
+// the hard values of checks/stress.md that a state may ask for by name; any other string is used as it is
+export const VALUES = {
+  long: 'Maria-Magdalena Anna Alexandrowna Konstantinopolskaja-Featherstonehaugh von und zu Hohenlohe-Waldenburg',
+  german: 'Donaudampfschifffahrtsgesellschaftskapitänsmütze',
+  arabic: 'عبد الرحمن بن محمد الأنصاري الشافعي',
+};
+// Runs in the page: the value goes into the longest text of the element, so an icon or a counter beside it stays
+export function putTextInPage(el, value) {
+  if (/^(INPUT|TEXTAREA)$/.test(el.tagName)) {
+    // past a framework's own setter, or it would not notice the change
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, value);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
+  const texts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.textContent.trim()) texts.push(n);
+  const longest = texts.sort((a, b) => b.textContent.trim().length - a.textContent.trim().length)[0];
+  if (longest) longest.textContent = value; else el.textContent = value;
+}
+
+// data the page asks for, not its own files; `where`: true for all of it, else an address pattern
+const isData = (route) => ['fetch', 'xhr'].includes(route.request().resourceType());
+const pattern = (where) => (where === true || typeof where === 'number' ? '**/*' : where);
+
+// one action of a state or a theme; `net` remembers what the probe broke itself, so that errors.mjs doesn't list it
+export async function act(page, a, net = { offline: false, failed: new Set() }) {
   if (a.click) await page.click(a.click);
   else if (a.hover) await page.hover(a.hover);
   else if (a.press) { await page.hover(a.press); await page.mouse.down(); }
@@ -162,6 +187,28 @@ async function act(page, a) {
   else if (a.attr) await page.$$eval(a.attr[0], (els, [n, v]) => els.forEach((e) => (v === null ? e.removeAttribute(n) : e.setAttribute(n, v))), [a.attr[1], a.attr.length > 2 ? a.attr[2] : '']);
   else if (a.class) await page.$$eval(a.class[0], (els, c) => els.forEach((e) => e.classList.add(c)), a.class[1]);
   else if (a.url) await page.goto(a.url);
+  else if (a.reload) await page.reload({ waitUntil: 'load' });
+  else if (a.text) await page.$eval(a.text[0], putTextInPage, VALUES[a.text[1]] || a.text[1]);
+  else if (a.offline !== undefined) {
+    net.offline = !!a.offline;
+    await page.context().setOffline(net.offline);
+  } else if (a.slow) {
+    const [where, ms] = Array.isArray(a.slow) ? a.slow : [a.slow, typeof a.slow === 'number' ? a.slow : 3000];
+    await page.route(pattern(where), async (route) => {
+      if (isData(route)) await new Promise((r) => setTimeout(r, ms || 3000));
+      // the page may be closed by now: then nobody waits for the answer
+      await route.fallback().catch(() => {});
+    });
+  } else if (a.fail) {
+    let left = 1; // one request: a retry gets the real answer
+    await page.route(pattern(a.fail), async (route) => {
+      if (!left || !isData(route)) return route.fallback().catch(() => {});
+      left--;
+      const from = route.request().headers().origin;
+      net.failed.add(route.request().url());
+      return route.fulfill({ status: 500, contentType: 'application/json', headers: from ? { 'access-control-allow-origin': from, 'access-control-allow-credentials': 'true' } : {}, body: '{"error":"stress test"}' }).catch(() => {});
+    });
+  }
   if (a.wait) await page.waitForTimeout(a.wait);
 }
 
@@ -277,16 +324,19 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
     for (const { dev, theme, state } of jobs) {
       const context = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, deviceScaleFactor: dev.scale || 1, colorScheme: theme.colorScheme || 'light', hasTouch: !!dev.touch });
       const page = await context.newPage();
-      const heard = listen(page), where = [dev.name, theme.name, state.name].join(' · ');
+      const net = { offline: false, failed: new Set() };
+      const heard = listen(page, net), where = [dev.name, theme.name, state.name].join(' · ');
       let files = [];
       try {
         let asked = toUrl(dev.url || spec.url, base), address = null;
         await page.goto(asked, { waitUntil: 'load' });
-        for (const a of theme.actions || []) await act(page, a);
+        for (const a of theme.actions || []) await act(page, a, net);
         for (const a of state.actions || []) {
           // from the first click on, the state itself may lead to another address: judge the one it started from
           if (a.url) { asked = a.url; address = null; } else if ((a.click || a.key) && address === null) address = page.url();
-          await act(page, a);
+          await act(page, a, net);
+          // a new load forgets a theme that was set by hand
+          if (a.reload) for (const t of (theme.actions || []).filter((x) => !x.url)) await act(page, t, net);
         }
         // the first picture: let late data, and the way to a sign-in page, happen before anything is read
         if (!(state.actions || []).length) await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
