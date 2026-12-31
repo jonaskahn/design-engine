@@ -2394,6 +2394,31 @@ const FILE_RULES = [
       return +(readText(join(home, 'package.json')).match(/"expo"\s*:\s*"[^\d"]*(\d+)/)?.[1] ?? 0) >= 58 ? grouped(at, 'imports') : [];
     },
   },
+  {
+    id: 'widget-corner', tier: 'cal', scope: 'native',
+    hint: 'A fixed corner on the outside of an Android widget. The phone maker sets this radius: use `android.R.dimen.system_app_widget_background_radius`, and a fixed number only as the way back for Android 11.',
+    test: (lines, ext) => {
+      const text = lines.join('\n');
+      if (ext !== '.kt' || !/androidx\.glance/.test(text) || /system_app_widget_background_radius|Build\.VERSION/.test(text)) return [];
+      const at = [...text.matchAll(/provideContent\s*\{|:\s*GlanceAppWidget\b/g)].slice(0, 1).flatMap(() => {
+        // the outermost box: the first chain that fills the widget
+        const m = text.match(/\.fillMaxSize\(\)[\s\S]{0,200}?\.cornerRadius\(\s*[\d.]+\.dp\s*\)|\.cornerRadius\(\s*[\d.]+\.dp\s*\)[\s\S]{0,120}?\.fillMaxSize\(\)/);
+        if (!m || /[{}]/.test(m[0])) return [];
+        const c = m[0].match(/\.cornerRadius\([^)]*\)/);
+        return [{ i: text.slice(0, m.index + c.index).split('\n').length - 1, m: c[0].slice(1) }];
+      });
+      return grouped(at, 'corners');
+    },
+  },
+  {
+    id: 'custom-live-update', tier: 'cal', scope: 'native',
+    hint: 'A Live Update with its own view. Android shows it as a normal notification then. Use a system style: Standard, BigText, Call, Progress or Metric.',
+    test: (lines, ext) => {
+      const text = lines.join('\n');
+      if (ext !== '.kt' || !/[rR]equestPromotedOngoing\s*(?:\(\s*true|=\s*true)/.test(text)) return [];
+      return grouped(lines.flatMap((l, i) => { const m = l.match(/setCustom(?:Big|HeadsUp)?ContentView\s*\(/); return m ? [{ i, m: m[0].slice(0, -1) }] : []; }), 'custom views');
+    },
+  },
   // ---------- habits that rules/anti-slop.md names (5.1.0, reported, never counted) ----------
   {
     id: 'drawn-stripe', tier: 'cal', scope: 'web',

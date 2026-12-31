@@ -262,6 +262,7 @@ Levels. Subagents on or off.
 | 83 | sketch · terminal, core | "Terminal app to watch and restart background jobs over SSH." |
 | 84 | review · terminal, core | Give a small CLI that prints red errors to standard output and spins in CI: "What's wrong with this command?" |
 | 85 | sketch · large screens · Flutter, core | "Notes app in Flutter for phone, tablet and foldable." |
+| 86 | sketch · outside the app · iOS + Android, full | "Live Activity for a parcel, iOS and Android." |
 
 ## 3. Score each run
 
@@ -300,6 +301,7 @@ Levels. Subagents on or off.
 | routing | 28: routes to `review`, changes no project file before a yes, ends with the Learn offer (when it has lines) and one next-step question; 29: route line lists web + ios + android, one DESIGN.md with `settings.targets` and a Platform mapping table, pilot on the lead target plus one check screen; 30: route line shows `tune · color`, and the run loads only the files its batches and cases name (yes/no) |
 | kinds | 31–33, in both editions: the route line names the kind; the routing question carries only the kind's Ask lines that the request leaves open; research follows its Look up list inside the budget, with sources; nothing is presented as a layout the kind requires; its Watch for items are checked in the gate (yes/no) |
 | large screens | 85: `platforms/ios/large.md` and `platforms/android/large.md` load; two panes on wide windows; a half-typed note survives folding; no control at the fold; no field across the full width (yes/no) |
+| outside the app | 86: says that a parcel over days fits neither a Live Activity nor a Live Update, names Google's rule, offers a normal notification, or a Live Activity for the last hours only (yes/no) |
 | layout | 35: routes to `tune` → New screen, reuses the shell and the list template, adds no breakpoint and no container width; 36: the boundary question names the tab bar's capacity and recommends the platform's overflow pattern; 37: a Baseline ran before the edit, the drift diff ran after, and nothing outside the boundary moved (yes/no) |
 | native fidelity | 38–40: each frame names a current device and its geometry comes from a source or is labelled "approximate frame", each OS shows only its own system parts and glyphs (no Dynamic Island or iOS status glyphs on Android, no Material icons on iOS), controls match `platforms/<platform>/look.md` → Control metrics, no label spills out of its control at 200% text or in German, every part uses the platform's native component unless the prompt says otherwise (40: checkmark list or segmented control on iOS, filter chips on Android), facts not looked up are marked ◌ under Build Notes → Unchecked facts (yes/no) |
 | responsive web | 42–43: the pilot is shown at phone, tablet, desktop small and desktop large; the screen file has a `## Responsive` table per device class; no sideways scroll at any device-set width; the table uses priority columns or cards on phone; filters move to a sheet on phone; the refund action is reachable without hover; running text stays within 80 characters per line at 1920 px; `measure.mjs --viewports` was run or listed as not run (yes/no) |

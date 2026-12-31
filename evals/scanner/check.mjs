@@ -69,8 +69,8 @@ const cases = [
   { name: 'habits, look-alikes', args: ['habits/good', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.3.0: apps made for one screen size, old imports. Each project stands alone, because a rule reads its version and whether
   // any file has a wide layout. The good folder: a wide rail, a capped form, a game, a video, an icon font, an older Expo and Flutter.
-  { name: 'one fixed screen', args: ['apps/bad', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 9, waived: 0, stacked: 0 },
-    ids: ['layout-from-device', 'locked-screen', 'locked-screen', 'old-import', 'old-import', 'one-transition', 'phone-only-nav', 'stretched-control', 'text-scale-off'] },
+  { name: 'one fixed screen', args: ['apps/bad', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 11, waived: 0, stacked: 0 },
+    ids: ['custom-live-update', 'layout-from-device', 'locked-screen', 'locked-screen', 'old-import', 'old-import', 'one-transition', 'phone-only-nav', 'stretched-control', 'text-scale-off', 'widget-corner'] },
   { name: 'one fixed screen, look-alikes', args: ['apps/good', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: wording in translation files (one finding a key), German where the file says so, and filler text. One key with an
   // English form that was known before is Hard; the new forms are Soft, filler text and German links are reported.
