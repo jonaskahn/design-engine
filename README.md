@@ -10,7 +10,7 @@ docs/               usage guide: getting started, modes, platforms, output, chec
 sources/            interactive HTML demos, separated Cover Flow previews, and DESIGN.md specs
 assets/css/site.css one stylesheet, light and dark
 assets/js/site.js   menu, copy buttons, tabs, demo coverflow, screenshot viewer, docs contents
-assets/img/         logo, favicon, demo screenshots (WebP, resized from assets/demo on main)
+assets/img/         logo, favicon, demo screenshots (WebP)
 ```
 
 Preview locally: `python3 -m http.server -d .` and open http://localhost:8000.
