@@ -1,6 +1,6 @@
 # Evals
 
-Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 1h. Scanner accuracy · 2. Prompt set · 3. Score each run · 4. Release bar
+Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 1h. Scanner accuracy · 1i. Start test · 1j. Better, same or worse · 2. Prompt set · 3. Score each run · 4. Release bar
 
 Maintainer checks, run before each release. Not part of the skill: nothing here is loaded at run time.
 
@@ -155,6 +155,51 @@ What followed:
 Labels: `new-rules-1.json` to `new-rules-3.json` (`node evals/accuracy/score.mjs evals/accuracy/new-rules-3.json`). One judge, who also wrote the rules: read the numbers as a best case.
 
 **Next round:** repair, pick new projects, freeze the scanner, sample, label, add `round-5.json` and its row.
+
+## 1i. Start test
+
+Does the skill start when it should, and stay away when it should not? `evals/trigger/prompts.json` holds 30 prompts that should start it and 20 that should not, in eleven languages. The 20 are near misses on purpose: "design a REST API", a finished spec, a slide deck. Fixed on 2026-12-31. **Not run yet: it costs model time.**
+
+- One new, empty session per prompt, with the skill installed as users get it, no other design skill, same model for all.
+- The prompt goes in alone, word for word. Never name the skill.
+- Count **started** when the agent opens the skill before its first answer or edit. Talking about design is not a start. Stop the session there.
+- One try per prompt. A crash of the machine may be repeated, an unwanted result never.
+
+**Good enough:** at least 27 of 30 start, and at most 2 of 20 start by mistake. **Better or worse than another version:** look only at the prompts where the two versions differ, and let the 5% rule of 1j decide who got more of them right. A prompt is never edited after the first run: a new set gets a new file and date.
+
+A prompt in a language you don't speak was written by a model. Let a speaker read it before the first run.
+
+## 1j. Better, same or worse
+
+The rule for every blind comparison of two versions, for example with and without the skill. **Fixed on 2026-12-31, before any run.** The numbers stand in `evals/briefs/baseline.json` → `verdict`, and the kit reads them there. Whoever wants another rule writes it down with a new date before the next run, never after one.
+
+**Baseline:** ten prompts of the prompt set below, cases 2, 3, 6, 9, 10, 11, 13, 16, 20 and 32. Eight come from the research plan. Case 2 was added because a short prompt without any skill already does well there, and case 13 because a flow can break. Each brief gets one build per version. Both versions get the same words.
+
+How to count:
+
+1. **One brief, one result.** At least three votes for each pair, from people who didn't work on the skill. The version with more votes wins the brief. A tie leaves it undecided, and so does "no difference" or "both are bad" from most people. Votes of the makers are shown apart and never count.
+2. **A build that crashed or shows an empty page loses its brief.** Only a failure of the test machine may be repeated, for both versions.
+3. **Faults apart.** Neutral faults and broken project tests are counted per brief, each kind once however often it is there. The version with fewer wins that brief, equal is undecided. Nobody adds looks and faults to one score.
+
+How to read it, for votes and for faults alike:
+
+- **Better:** at least 60% of the decided briefs, and a result that luck alone gives in at most 5% of tests (exact sign test, both directions). For votes, at least half of the briefs must be decided too.
+- **Worse:** the same, the other way round.
+- **Same:** everything else. Write "no clear difference", never "slightly better".
+
+| decided briefs | wins needed for better |
+|---|---|
+| under 6 | not possible |
+| 6 | 6 |
+| 10 | 9 |
+| 20 | 15 |
+| 40 | 27 |
+
+**The answer for a release:** worse when votes or faults say worse. Better when the votes say better and the faults don't say worse. Else same. Cost and time stand beside it and change nothing.
+
+Ten briefs show only a very large difference. If people prefer one version 7 times out of 10, ten briefs with three votes each notice it in about 3 of 10 tests (tried with made-up votes). So a baseline that says "same" proves little, and only "better" or "worse" is news.
+
+**Sealed briefs:** the ten above are public, and the skill was tuned with them. A real proof also needs briefs that nobody on the project has seen. [`briefs/sealed.md`](briefs/sealed.md) is the letter to the person who writes them. Send it, and don't ask for more than the fingerprint. If open and sealed briefs disagree, trust the sealed ones.
 
 ## 2. Prompt set
 

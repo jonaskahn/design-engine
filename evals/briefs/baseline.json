@@ -1,0 +1,19 @@
+{
+  "fixed": "2026-12-31",
+  "about": "The ten baseline briefs and the rule that reads the result: evals/README.md, 1j. Written before any run. Case is the row in evals/README.md, 2. Prompt set.",
+  "add": "Give the result as one self-contained file, index.html, that works offline. For a phone or desktop app, draw its main screen in that file at the size of the device. Nobody can answer questions now: decide yourself and go on.",
+  "asked": "<prompt> Platform: <target>. <add>",
+  "briefs": [
+    { "id": "landing", "case": 2, "kind": "web page", "target": "web, phone and desktop", "prompt": "Landing page for a tide planner for small-boat sailors." },
+    { "id": "dashboard", "case": 3, "kind": "dense work", "target": "web, desktop first", "prompt": "Dashboard for a craft brewery tracking gravity and temperature per fermentation tank." },
+    { "id": "chat", "case": 6, "kind": "web app", "target": "web, desktop first", "prompt": "Chat interface for a legal-research assistant used by paralegals." },
+    { "id": "android", "case": 9, "kind": "phone app", "target": "Android phone", "prompt": "Pantry inventory app for a shared household." },
+    { "id": "windows", "case": 10, "kind": "desktop app", "target": "Windows 11 desktop", "prompt": "Cue-list app for theatre stage managers running a show." },
+    { "id": "macos", "case": 11, "kind": "desktop app", "target": "macOS desktop", "prompt": "Reading app that keeps margin notes beside PDFs." },
+    { "id": "checkout", "case": 13, "kind": "flow", "target": "web, phone and desktop", "prompt": "Checkout for a small online tea shop: cart, shipping, payment, confirmation." },
+    { "id": "editor", "case": 16, "kind": "dense work", "target": "web, desktop only", "prompt": "Editor toolbar and side panel for a podcast transcript editor used all day by producers." },
+    { "id": "back-office", "case": 20, "kind": "dense work", "target": "web, desktop first", "prompt": "Orders table and settings page for a small online shop's back office." },
+    { "id": "wallet", "case": 32, "kind": "phone app", "target": "iPhone", "prompt": "Wallet app for sending money between friends and splitting bills." }
+  ],
+  "verdict": { "chance": 0.05, "share": 0.6, "decided": 0.5, "votes": 3 }
+}
