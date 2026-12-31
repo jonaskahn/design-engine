@@ -2,7 +2,7 @@
 
 Read when a preview, mockup or screenshot draws a phone or tablet. Native builds skip it: simulator or emulator draws the real device.
 
-Verified as of: 2026-12-14. Sources: https://developer.apple.com/design/resources/ · https://developer.apple.com/design/human-interface-guidelines/layout · https://developer.android.com/design/ui/mobile/guides/foundations/system-bars · https://developer.android.com/develop/ui/compose/layouts/insets · https://useyourloaf.com/blog/iphone-17-screen-sizes/ *(secondary)* · https://useyourloaf.com/blog/ipad-2024-screen-sizes *(secondary)*
+Verified as of: 2026-12-14. Sources: docs/sources/ios.md, docs/sources/android.md (maintainer notes, not installed).
 
 ## Pick the devices
 
