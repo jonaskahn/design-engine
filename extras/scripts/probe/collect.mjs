@@ -181,7 +181,36 @@ export function collectInPage(opts = {}) {
   const stateOf = (el) => { const s = el.closest('[data-state]'); return s ? s.getAttribute('data-state') : null; };
   const sizeOf = (el) => el.getAttribute('data-size') || ((typeof el.className === 'string' && el.className.match(/(?:^|[-_\s])(xs|sm|small|md|medium|lg|large|xl)(?:$|[-_\s])/i)) || [])[1] || 'default';
 
-  const nodes = [], ids = new Map();
+  // ---- what the later steps in the page need: the element of each node, and the part of the view it can show in ----
+  // the view cut by every box around it that clips; null when it can't be seen there at all
+  const sightOf = (el) => {
+    let v = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }, pos = getComputedStyle(el).position;
+    if (+getComputedStyle(el).opacity === 0) return null;
+    for (let e = el.parentElement; e; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (+cs.opacity === 0) return null;
+      // a fixed box leaves every box around it, an absolute one all up to the first that is positioned
+      const holds = cs.transform !== 'none' || (pos === 'fixed' ? false : pos === 'absolute' ? cs.position !== 'static' : true);
+      if (!holds) continue;
+      if (e !== document.body && e !== document.documentElement && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible')) {
+        const r = e.getBoundingClientRect();
+        v = { left: Math.max(v.left, r.left), top: Math.max(v.top, r.top), right: Math.min(v.right, r.right), bottom: Math.min(v.bottom, r.bottom) };
+      }
+      pos = cs.position;
+    }
+    return v.right - v.left > 1 && v.bottom - v.top > 1 ? v : null;
+  };
+  // scrolls a part to the middle, and remembers where everything around it was; putBack() undoes all of it
+  const was = new Map();
+  const bring = (el) => {
+    for (let e = el.parentElement; e; e = e.parentElement) if (!was.has(e)) was.set(e, [e.scrollLeft, e.scrollTop]);
+    const doc = document.scrollingElement || document.documentElement;
+    if (!was.has(doc)) was.set(doc, [doc.scrollLeft, doc.scrollTop]);
+    el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+  };
+  const putBack = () => { for (const [e, [left, top]] of was) if (e.scrollLeft !== left || e.scrollTop !== top) e.scrollTo({ left, top, behavior: 'instant' }); was.clear(); };
+
+  const nodes = [], ids = new Map(), els = [];
   const all = [scope, ...scope.querySelectorAll('*')];
   for (const el of all) {
     if (nodes.length >= (opts.max || 1500)) break;
@@ -242,6 +271,7 @@ export function collectInPage(opts = {}) {
     n.unit = u.unit; n.unitRoot = u.root; n.stateLabel = stateOf(el);
     n.role = roleOf(el, cs, { interactive, iconOnly, drawsBox, text });
     ids.set(el, n.id);
+    els.push(el);
     nodes.push(n);
   }
   // a box that overlaps an earlier sibling box is a stacked layer (a pile of cards, a sheet over content)
@@ -249,6 +279,8 @@ export function collectInPage(opts = {}) {
     if (!n.drawsBox) continue;
     n.stacked = nodes.some((m) => m.id < n.id && m.parent === n.parent && m.drawsBox && m.box.x < n.box.x + n.box.w && n.box.x < m.box.x + m.box.w && m.box.y < n.box.y + n.box.h && n.box.y < m.box.y + m.box.h);
   }
+  // for the steps after this one (ground.mjs); a page keeps no trace of it once it closes
+  globalThis[Symbol.for('design-engine.probe')] = { els, sightOf, bring, putBack, textRects };
   return {
     page: location.pathname + location.search, viewport: { w: innerWidth, h: innerHeight },
     scroll: { w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight },

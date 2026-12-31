@@ -12,6 +12,7 @@ stays the fast static pre-check before it.
 | `../browser.mjs` | finds Playwright in the skill, the project or the global packages, and starts a browser: Playwright's own, else the installed Chrome, else Edge. It never downloads one |
 | `run.mjs` | renders the spec's devices × themes × states with Playwright, collects, runs the checks, writes the summary; `--records` checks records collected elsewhere |
 | `picture.mjs`, `png.mjs` | is this the screen that was asked for; reads a screenshot's pixels in Node, without a package |
+| `ground.mjs` | what lies behind text on a picture: hides the text, takes a picture, judges the weak end |
 | `errors.mjs` | script errors and files that did not load |
 | `lib.mjs` | colours and contrast, the metric loader, the role → COMFORT kind map, exceptions |
 | `units.mjs` | groups records by review unit: nodes, findings, instances to crop, fingerprints, contact-sheet HTML (Units below) |
@@ -48,7 +49,7 @@ a native screen is checked through its HTML preview, or through records the user
 A page that still shows `{{placeholders}}` is a template: it is not judged, same line, same exit. Code samples don't
 count. `measure.mjs` does the same for both.
 
-Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 not checked on screen, also when only one
+Exit (◐ and Soft never change it): 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 not checked on screen, also when only one
 run was. 3 wins over 1: get the right picture first.
 
 **Try the kit itself:** `node evals/probe/pages.mjs` in the repo runs it on small pages in your browser and prints the
@@ -78,15 +79,21 @@ so says it in the spec or in one state: `expect: ['password']`. A page inside a 
 | `inset-balance` | Soft | left and right within `CONSIST` (`px` or `share`, the larger) of each other; the icon side may be smaller only by the platform table's difference (Android button: 24 sides, 16 icon side) |
 | `fit` | Hard | no clipped text without an ellipsis, no child sticking out of its control or box, no sideways page scroll |
 | `target` | Floor | hit area ≥ the platform's `TARGET` row; web under a coarse pointer (a device with `touch: true`, or a record with `pointer: "coarse"`): `TARGET.coarse`. WCAG 2.5.8 exceptions hold: a link in running text; on the web under a fine pointer, a small target with enough space around it |
-| `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt. On a picture, a gradient, a loose layer or a color it can't read: **not measured** (below) |
+| `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt. On a picture, a gradient or a loose layer: ◐, read from the pixels, or **not measured** (below). A color it can't read: not measured |
 | `layer-contrast` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
 | `consistency` | Soft | grouped by role, size, platform and icon/label shape; groups under 3 skipped; a group whose usual padding is under the floor is left to `inset` |
 | `floating` | Hard; bottom line Soft | FAB, toast, bottom bars and sheets never overlap each other or the system bars; the spec's `bottomLine` groups share one bottom edge |
 | `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor (native: at the edge) is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-important`), Soft: fix the base layer |
 
-**Not measured.** Text on a photo has no single color behind it, so the probe works out no ratio. It lists the text under
-`notMeasured` in `summary.json` and **Not measured** in `summary.md`: not a finding, not a pass, and no change to the exit
-code. Someone must look (`extras/checks/verify.md` → Probe).
+**Text on a picture.** The probe hides all text, takes a picture of what is behind each line, and shows the text again. It
+judges the weak end: the 5% of those pixels closest to the text color. Under 4.5:1 (3:1 large) it reports ◐ with the number and
+the place, never counted. A soft shadow behind the letters stays in the picture, so it helps where it reaches.
+
+**Not measured.** What the probe can't look at is listed under `notMeasured` in `summary.json` and **Not measured** in
+`summary.md`, with the reason: not a finding, not a pass, and no change to the exit code. That is video, a ground that moves
+within a quarter of a second or runs an animation, letters filled with a picture, text blended with its ground, icons on a
+picture, the edge of a layer over one, more than 12 views of such text, and every record given with `--records`. A slideshow is measured
+on the picture that shows at that moment. Someone must look (`extras/checks/verify.md` → Probe).
 
 **Errors on the page.** Script errors, failed requests (4xx and 5xx too), pictures and fonts that did not load are listed under
 `errors` and **Errors on the page**, each different message once with a counter. They don't count. One does: a script error, or a
@@ -142,6 +149,7 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 | `padding`, `border` | computed `[top, right, bottom, left]` in px |
 | `bg`, `behind`, `color`, `borderColor` | computed colours, as `rgb()` where the browser can turn them; `behind` is what the ancestors paint together, null over a picture or gradient |
 | `ground`, `behindGround` | what the text, or the whole box, is painted on: `color`, `picture`, `gradient` or `layer` (a loose element with no text). Left out: flat colors |
+| `weakest` | text on a picture, after `ground.mjs` looked: `{ ratio, line, of, side }`, or `{ why }` when it could not be measured |
 | `font` | `{ size, weight, lineHeight }` in px |
 | `radius`, `position`, `z` | top-left radius in px; computed position; z-index |
 | `overflow` | `{ by, clipped, ellipsis, scrolls }`: how far its text runs past its box, and how the box handles it |

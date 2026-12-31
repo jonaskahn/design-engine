@@ -51,7 +51,7 @@ No Node, or the list was not made in time: read the old version (`git show HEAD:
 
 ## 2. Look
 
-Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, spilling text or icons, broken alignment.
+Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, spilling text or icons, broken alignment. Text on a picture: look at the lightest and the darkest place behind it.
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, or Pillow).
 

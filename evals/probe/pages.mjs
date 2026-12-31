@@ -25,6 +25,11 @@ const CASES = [
   { name: 'light instead of dark', page: 'light-only', themes: [DARK], code: 3, broken: 'theme' },
   { name: 'three errors', page: 'errors', code: 0, errors: 3 },
   { name: 'crash', code: 1, has: { 'hard script': 1 }, errors: 1 },
+  { name: 'white and dark text on a dark photo', page: 'photo', code: 0, has: { 'cal contrast': 1 } },
+  { name: 'the same under a strict content security policy', page: 'photo-csp', code: 0, has: { 'cal contrast': 1 } },
+  { name: 'white text on a photo with a bright cloud', page: 'cloud', code: 0, has: { 'cal contrast': 1 } },
+  { name: 'dark text on a photo below the first view', page: 'below', code: 0, has: { 'cal contrast': 1 } },
+  { name: 'text on a ground that moves on a photo', page: 'drift', code: 0, has: { 'unmeasured contrast': 1 } },
 ];
 
 const argv = process.argv.slice(2);

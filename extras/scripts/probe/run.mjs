@@ -29,6 +29,7 @@ import { scannerTables, platformMetrics } from './lib.mjs';
 import { decodePng } from './png.mjs';
 import { shownInPage, pixelStats, wantedTone, whyBroken } from './picture.mjs';
 import { listen, brokenFilesInPage, faults } from './errors.mjs';
+import { measureGround } from './ground.mjs';
 import { buildUnits, writeUnits, unitNodes, rootsOf, pickInstances, padded, contactSheets, unitSelector, slug } from './units.mjs';
 import * as inset from './invariants/inset.mjs';
 import * as fit from './invariants/fit.mjs';
@@ -41,7 +42,8 @@ import * as cascade from './invariants/cascade.mjs';
 export const CHECKS = [inset, fit, target, contrast, consistency, floating, cascade];
 // the states every screen is asked for (extras/delivery/templates/probe-spec.md); the spec says how to reach each one, or why it has none
 export const STATES = ['default', 'pressed', 'selected', 'disabled', 'empty', 'loading', 'error', 'toast open', 'sheet open', 'menu open'];
-const TIERS = ['floor', 'hard', 'soft'];
+// `cal` is ◐: shown, never counted (rules/base.md → Tiers)
+const TIERS = ['floor', 'hard', 'soft', 'cal'];
 // what a check could not work out (text on a photo): listed on its own, never a finding, never a pass
 const UNMEASURED = 'unmeasured';
 
@@ -115,9 +117,9 @@ function markdown(s) {
   } else out.push(`Checked on screen: ${s.runs} run(s) · ${s.planned}${s.browser ? ` · in ${s.browser}` : ''}.`, '');
   if (s.notCovered && s.notCovered.length) out.push(`States not in the spec: ${s.notCovered.join(', ')}. Add how to reach each one, or the reason the screen has none.`, '');
   // no counts when nothing ran: "Hard 0" would read as a result
-  if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}${s.notMeasured.length ? ` · Not measured ${s.notMeasured.length}` : ''}`, '');
+  if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}${s.counts.cal ? ` · ◐ ${s.counts.cal}` : ''}${s.notMeasured.length ? ` · Not measured ${s.notMeasured.length}` : ''}`, '');
   const line = (f, name) => `- ${name}${f.check} · ${f.el || 'the page'}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`;
-  for (const f of s.findings) out.push(line(f, `${f.tier.toUpperCase()} `));
+  for (const f of s.findings) out.push(line(f, `${f.tier === 'cal' ? '◐' : f.tier.toUpperCase()} `));
   if (!s.findings.length && s.checkedOnScreen) out.push('No findings in the runs above. This covers only the devices, themes and states listed.');
   if (s.notMeasured.length) out.push('', '**Not measured** (neither right nor wrong until someone looks):', ...s.notMeasured.map((f) => line(f, '')));
   if (s.errors && s.errors.length) out.push('', '**Errors on the page** (listed, not counted):', ...s.errors.map((e) => `- ${e.kind}: ${e.msg}${e.count > 1 ? ` ×${e.count}` : ''} (${e.where.join('; ')})`));
@@ -278,17 +280,19 @@ export async function runProbe(spec, { out, keepRaw = false, json = false, densi
           if (!bad || !['flat', 'empty', 'theme'].includes(bad.kind)) break;
           if (tries < 3) await page.waitForTimeout(500);
         }
-        files = await page.evaluate(brokenFilesInPage);
+        if (bad) files = await page.evaluate(brokenFilesInPage);
         const stop = bad && ['flat', 'empty'].includes(bad.kind) && faults(heard, files, asked).find((f) => f.stops);
         // seen on screen, and the fault is the app's: a finding, not a picture of something else
         if (stop) { findings.push({ tier: 'hard', check: 'script', el: null, role: null, msg: `the page stays empty: ${stop.msg} · nothing else was checked in this run`, where }); runs++; continue; }
         if (bad) { broken.push(bad); continue; }
+        // what may be gone in a moment (a toast) comes first
+        if (units) { records.push(rec); await cropUnits(page, rec, outDir, only, crops); }
+        files = await page.evaluate(brokenFilesInPage);
+        await measureGround(page, rec);
         writeFileSync(join(raw, `${runs}.json`), JSON.stringify(rec));
         findings.push(...checkRecord(rec, spec, { density }));
         runs++;
         if (units) {
-          records.push(rec);
-          await cropUnits(page, rec, outDir, only, crops);
           if (state.name === 'default') {
             const ctx = { collect,
               meta: { device: dev.name, theme: theme.name, safeArea: dev.safeArea || null, ...(rec.pointer === 'coarse' ? { pointer: 'coarse' } : {}) } };

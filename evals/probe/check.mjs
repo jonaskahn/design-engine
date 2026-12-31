@@ -39,7 +39,7 @@ for (const c of cases) {
   const out = checkRecord(rec(c.file), c.spec || {});
   const got = { floor: 0, hard: 0, soft: 0 };
   const byCheck = {};
-  for (const f of out) { got[f.tier]++; byCheck[f.check] = (byCheck[f.check] || 0) + 1; }
+  for (const f of out) { got[f.tier] = (got[f.tier] || 0) + 1; byCheck[f.check] = (byCheck[f.check] || 0) + 1; }
   const ok = ['floor', 'hard', 'soft'].every((t) => got[t] === c.expected[t]) && Object.entries(c.checks).every(([k, v]) => (byCheck[k] || 0) === v);
   if (!ok) failed = true;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${c.name}  expected ${JSON.stringify(c.expected)}  got ${JSON.stringify(got)}${ok ? '' : `  by check ${JSON.stringify(byCheck)}`}`);

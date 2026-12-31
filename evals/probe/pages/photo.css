@@ -1,0 +1,7 @@
+.photo { max-width: 640px; margin: 0 0 24px; padding: 32px 24px; border-radius: 12px; background: url(night.svg) center / cover; }
+.photo p { margin: 0 0 16px; font-size: 18px; }
+.white { color: #ffffff; }
+.dark { color: #14181f; }
+.cloud { background: url(cloud.svg) center / 100% 100%; }
+.drift { background: linear-gradient(90deg, #0b1524, #35507a, #0b1524) 0 0 / 300% 100%; animation: drift 2s linear infinite; }
+@keyframes drift { to { background-position: 300% 0; } }
