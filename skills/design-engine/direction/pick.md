@@ -45,12 +45,23 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 
 Plan-check each bundle lightly before offering it (`direction/plan-check.md` → Plan check, items 1, 3, 4, 7, 8, 9, plus the trend and market lines). Replace one that fails; never offer slop.
 
+## Drafts
+
+Only for the main screen of a new app, when it has a job. Not for one more screen, `tune`, a page that sells or a small job.
+
+1. Draw the first view of all three bundles in gray, before any color or typeface: real data at the usual amount, real sizes, laptop and phone. One small HTML page (`intake/host.md` → Mockup), no shadow, no icon, one plain face.
+2. Look at them at the size of a stamp. Two that look alike: replace one. One whose deciding value you can't find: redraw it.
+3. Only now recommend, with a reason that can be seen on the draft.
+4. Then the recommended one gets its colors and type; the others stay gray and say so.
+
+Nothing here can show a page: compare three block outlines in text, and say that nobody saw them drawn.
+
 ## Show and ask
 
 One response:
 
-1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, lead and moment, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/questions.md` → Options). The recommended one also comes as a small sample: one part of the screen that shows its lead, with palette, type and shape, no frame around it. Say that a picture pulls the choice: "I drew the one I'd pick, which makes it look stronger. Want all three drawn?" No place to show a picture: cards only.
-2. **Sample pages** of every bundle, only when the user asks to see them, or asked for a mockup or preview at the start: one small self-contained HTML page per bundle, with this app's content: key color roles on a nav bar, actions, a list row, a focused field and status labels; headline and paragraph in its type; shape scale on a card and a control; real rows at its density; a light/dark toggle; its glyphs in icon-preview placements. Controls meet the floor: never judge a look that couldn't ship. Scan them first (`checks/quick-check.md` → 1. Scan); fix any Hard tell. Show them in the place `intake/host.md` names. In a project: `previews/direction-<n>.html` in the design folder (`settings.library`, else `docs/designs/`), deleted after the pick unless kept.
+1. **Bundle cards,** as text: name, lesson (with its source), palette with roles, hex and contrast pass or fail, lead and moment, type pair, shape and density, web icon set, signature idea. One **Recommended** (`intake/questions.md` → Options). With drafts: the three gray first views beside the cards, the recommended one in color too. Without: a small sample of the recommended one, the part that shows its lead with palette, type and shape, no frame around it. Say that color pulls the choice: "I colored the one I'd pick, which makes it look stronger. Want all three in color?" No place to show a picture: cards only.
+2. **Sample pages** of every bundle, only when the user asks to see them, or asked for a mockup or preview at the start: one small self-contained HTML page per bundle, with this app's content: key color roles on a nav bar, actions, a list row, a focused field and status labels; headline and paragraph in its type; shape scale on a card and a control; real rows at its density; a light/dark toggle; its glyphs in icon-preview placements. Controls meet the floor: never judge a look that couldn't ship. Scan them first (`checks/quick-check.md` → 1. Scan); fix any Hard tell. Show them in the place `intake/host.md` names. In a project: `previews/direction-<n>.html` in the design folder (`settings.library`, else `docs/designs/`), deleted after the pick unless kept; the drafts the same, as `previews/drafts.html`.
 3. **One question:** pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only when two bundles are real alternatives.
 4. **Same turn:** theme strategy when open, remaining intent (imagery and existing assets, device priority, gated topics when signaled), each with a **Recommended** answer. A question for one bundle only is a conditional line. Never ask about craft.
 
@@ -65,7 +76,7 @@ Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tel
 - **Bundles not picked:** listed in Build Notes and `color-palette.md`; never reused unless the user asks.
 - **Two picked:** nothing locks; both go to the pilot, whose pick locks one, or a mix.
 
-Locked slots are never re-picked on their own (`intake/request.md` → Lock); the user changes one at the pilot (`modes/sketch.md` → Pilot) or later through `tune`. Unattended (`rules/base.md` → Unattended): deliver cards and same-turn questions without the sample, then stop.
+Locked slots are never re-picked on their own (`intake/request.md` → Lock); the user changes one at the pilot (`modes/sketch.md` → Pilot) or later through `tune`. Unattended (`rules/base.md` → Unattended): deliver cards, drafts and same-turn questions without the color sample, then stop.
 
 ## Returning here
 
