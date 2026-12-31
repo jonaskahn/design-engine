@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.2.0 — lighter for small jobs, safer to change
+
+- **Small fixes:** "fix this button" has its own route, `part` (`modes/part.md`). It opens 4 skill files, 22 KB, where it used to open 20 files and 135 KB: 31 KB when the part takes input, 36 KB when it moves. It finds the cause, fixes it there, scans the file and reports in three lines. A job that turns out larger goes on as `tune`. In the full edition a small fix stays as light: it opens no extras.
+- **Neighbours:** when the right fix also changes a neighbour, and only brings back a style your project already wrote for it, the skill goes ahead and names that neighbour. It still asks before it changes a look somebody chose (`modes/tune.md` → Fix the source first).
+- **Room in `SKILL.md`:** it holds what loads first; each mode file holds what loads later (→ Load). It went from 1,281 to 1,105 words, with a mode added.
+- **Numbers as text:** `rules/numbers.md` holds the sizes, spacing, line lengths and motion steps, made from the scanner tables by `scripts/numbers.mjs`. An upload without scripts has them too. The web motion tokens now show real values.
+- **Description:** shorter, with design, redesign, fix, review and UI in the first 60 characters, because some apps cut the rest.
+- **Rule tests:** deleting, turning around or renumbering a key rule fails a test (`tests/rules.json`). `evals/rules/check.mjs` breaks 43 key rules one at a time: 43 are caught, 5 were in 4.1.1.
+- **Size limits:** a test adds up what 11 kinds of job load and fails above their limit. Jobs other than a small fix load about as much as before.
+
 ## 4.1.1 — a scanner you can believe
 
 - **False alarms:** the scanner no longer judges comments, log lines or thrown messages. Tooltip arrows, spinners and full borders with one tinted side are not stripes. A session's `expiresAt`, "Only 3 remaining steps", a closed menu, a wrapped label and a handler that only stops an event are quiet too. In a folder it leaves out test files and minified bundles; name a test file to scan it.
