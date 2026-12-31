@@ -66,6 +66,10 @@ const cases = [
   // 5.1.0: habits that rules/anti-slop.md names. The good folder: tabs, tree lines, focus, dialogs, canvases, a comic button, an account number.
   { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 16, waived: 0, stacked: 0 },
     ids: ['buzzword', 'cream-page', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'italic-word', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'wavy-cutout'] },
+  // 5.4.4: a headline of 51 px over section headings of 56 px on a small laptop, out of sight behind two variables, a clamp() and a width.
+  // The good folder: a clear step, a large quote, a dialog, sizes for print and for very wide windows, an app title of 20 px.
+  { name: 'flat headline', args: ['habits/headline.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 1, waived: 0, stacked: 0 },
+    ids: ['flat-headline'] },
   { name: 'habits, look-alikes', args: ['habits/good', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.3.0: apps made for one screen size, old imports. Each project stands alone, because a rule reads its version and whether
   // any file has a wide layout. The good folder: a wide rail, a capped form, a game, a video, an icon font, an older Expo and Flutter.

@@ -322,3 +322,38 @@ test('--changed reads what git reports as changed, and --github prints it beside
   assert.equal(JSON.parse(scan('--changed=HEAD~1', '--json').stdout).files, 1);
   assert.equal(scan('--changed=nope').status, 2);
 });
+// 5.4.4: the largest h1 against the largest h2 of a page, from its CSS
+const flat = (t, files, ...args) => all(t, files, ...args).filter((f) => f.id === 'flat-headline').map((f) => f.match);
+const pageOf = (css, body = '<h1>Bread</h1><h2>Today</h2>', head = '') => `<!doctype html><html lang="en"><head>${head}<style>\n${css}\n</style></head><body>${body}</body></html>`;
+test('a headline that its section headings overtake between two clamp ends is found, with sizes and widths', (t) => {
+  const css = 'h1{font-size:clamp(2rem,4vw,3.6rem)}\nh2{font-size:3.5rem}\n@media (width < 700px){h2{font-size:34px}}';
+  assert.deepEqual(flat(t, { 'a.html': pageOf(css) }), ['h1 51px, h2 56px at 1280px (0.91 ×), too flat at 390 and 1440px too']);
+  assert.deepEqual(flat(t, { 'a.html': pageOf('html{font-size:62.5%}h1{font-size:calc(2.5rem + 2vw)}h2{font-size:4rem}') }), ['h1 33px, h2 40px at 390px (0.82 ×)']);
+  assert.deepEqual(flat(t, { 'a.html': pageOf('.lead{font-size:20px}.lead h1{font-size:2em}h2{font-size:36px}', '<div class="lead"><h1>Bread</h1></div><h2>Today</h2>') }), ['h1 40px, h2 36px at 390px (1.11 ×), too flat at 1280 and 1440px too']);
+});
+test('the winner is the rule the browser takes: weight, order, layers, the largest words inside', (t) => {
+  assert.deepEqual(flat(t, { 'a.html': pageOf('.hero h1{font-size:60px}h1{font-size:40px}h2{font-size:40px}', '<div class="hero"><h1>Bread</h1></div><h2>Today</h2>') }), []);
+  assert.deepEqual(flat(t, { 'a.html': pageOf('h1{font-size:60px}@layer base{h1{font-size:40px}}h2{font-size:40px}') }), []);
+  assert.deepEqual(flat(t, { 'a.html': pageOf('h1{font-size:30px}h1 b{font-size:64px}h2{font-size:40px}', '<h1>Our <b>bread</b></h1><h2>Today</h2>') }), []);
+  assert.equal(flat(t, { 'a.html': pageOf('h1,h2{font-size:40px}', '<!-- slop-ok: flat-headline — one size on purpose -->\n<h1>Bread</h1>\n<h2>Today</h2>') }).length, 0);
+});
+test('it reads the sheets a page links, and stays silent about whatever it can\'t work out', (t) => {
+  const link = '<link rel="stylesheet" href="css/site.css">', site = 'h1{font-size:40px}h2{font-size:40px}';
+  assert.equal(flat(t, { 'a.html': pageOf('', undefined, link), 'css/site.css': site }).length, 1);
+  assert.equal(flat(t, { 'App.jsx': "import './css/site.css';\nexport default () => <main><h1>Bread</h1><h2>Today</h2></main>;\n", 'css/site.css': site }).length, 1);
+  const silent = {
+    'a sheet that is not there': pageOf(site, undefined, '<link rel="stylesheet" href="other.css">'),
+    'a sheet from elsewhere': pageOf(site, undefined, '<link rel="stylesheet" href="https://cdn.example.com/kit.css">'),
+    'a container unit': pageOf('h1{font-size:12cqi}h2{font-size:40px}'),
+    'a size that depends on a container': pageOf('h1{font-size:40px}h2{font-size:40px}@container (width > 40rem){h1{font-size:80px}}'),
+    'a width nobody knows': pageOf('h1{font-size:40px}h2{font-size:40px}@media (min-aspect-ratio: 1/3){h1{font-size:80px}}'),
+    'a class for the size': pageOf(site, '<h1 class="text-7xl">Bread</h1><h2>Today</h2>'),
+    'no size for the headline': pageOf('h2{font-size:40px}'),
+    'a headline only for screen readers': pageOf(site, '<h1 class="sr-only">Bread</h1><h2>Today</h2>'),
+    'an unknown name': pageOf('h1{font-size:var(--gone)}h2{font-size:40px}'),
+    'the name of a screen': pageOf('h1{font-size:24px}h2{font-size:22px}'),
+    'fonts are no unknown sheet, and the step is fine': pageOf('h1{font-size:60px}h2{font-size:40px}', undefined, '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">'),
+  };
+  for (const [why, page] of Object.entries(silent)) assert.deepEqual(flat(t, { 'a.html': page }), [], why);
+  assert.equal(flat(t, { 'a.html': pageOf(site, undefined, '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">') }).length, 1);
+});

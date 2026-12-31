@@ -1005,14 +1005,14 @@ function cssBlocks(text, ext) {
 }
 
 // the same for nested CSS and SCSS: `&` and nesting are written out, and each block holds only its own declarations.
-// Keyframes and font faces are left out.
+// Keyframes and font faces are left out. `at`: the @media, @supports and @layer lines around a block, outermost first.
 function flatBlocks(text, ext) {
   const out = [];
   for (const { src: whole, offset } of cssChunks(text, ext)) {
     const src = whole.replace(/#\{[^{}]*\}/g, (m) => '_'.repeat(m.length)), stack = [];
     let from = 0;
     const own = (to) => { const top = stack.at(-1), d = src.slice(from, to).trim(); if (top && !top.skip && top.selector && d) top.body.push(d); };
-    const close = () => { const b = stack.pop(); if (b && !b.skip && b.own && b.body.length) out.push({ selector: b.selector, body: b.body.join(';'), dark: b.dark, line: b.line }); return b; };
+    const close = () => { const b = stack.pop(); if (b && !b.skip && b.own && b.body.length) out.push({ selector: b.selector, body: b.body.join(';'), dark: b.dark, at: b.at, line: b.line }); return b; };
     for (const m of src.matchAll(/[{};]/g)) {
       if (m.index < from || (m[0] === ';' && /\([^)]*$/.test(src.slice(from, m.index)))) continue;
       if (m[0] === ';') own(m.index);
@@ -1022,7 +1022,7 @@ function flatBlocks(text, ext) {
         const parents = up ? splitTop(up.selector, /,/).slice(0, 4) : [''];
         const selector = at ? up?.selector ?? '' : parents.flatMap((q) => splitTop(head, /,/).map((x) => (x.includes('&') ? x.replaceAll('&', q) : `${q} ${x}`).replace(/\s+/g, ' ').trim())).slice(0, 24).join(', ');
         // `@include focus {`, `@media … {`: the declarations inside still belong to the selector around them
-        const b = { selector, own: !!selector, body: [], skip, dark: DARK.test(head) || !!stack.at(-1)?.dark, line: lineAt(text, offset + from + raw.length - raw.trimStart().length) };
+        const b = { selector, own: !!selector, body: [], skip, dark: DARK.test(head) || !!stack.at(-1)?.dark, at: [...(stack.at(-1)?.at ?? []), ...(at ? [head] : [])], line: lineAt(text, offset + from + raw.length - raw.trimStart().length) };
         stack.push(b);
       } else { own(m.index); close(); }
       from = m.index + 1;
@@ -1156,6 +1156,191 @@ function plainFindings(sheets, elements, vars, tokens) {
     const c = ground(r.ds), ratio = c && ground0 ? contrastOf(c, ground0) : null;
     // the same lightness in another hue is still a step
     if (ratio > 1.004 && ratio < LAYER.min && near(c, ground0, 11)) out.push({ id: 'faint-layer', name, b: r.b, m: `.${name} ${c} on ${ground0}, ${ratio.toFixed(2)}:1` });
+  }
+  return out;
+}
+
+// ---------- flat headline (page by page: rules/website-tells.md → First view of a page, rules/numbers.md → LEAD) ----------
+// The largest h1 against the largest h2 of one page, worked out from its CSS at a phone and two laptops. Two sizes that each look
+// fine can still meet between their `clamp()` ends, and nobody sees that in the code. It reads the page's own <style> and the sheets it
+// links or imports, when they are in the scan. Whatever it can't work out keeps it silent: Tailwind sizes, container
+// units, class names built in code, a sheet it can't read. Under FLAT.app the h1 is the name of a screen, and there the value leads.
+const FLAT = { app: 28, views: [[390, 844], [1280, 720], [1440, 900]] };
+const FLAT_HINT = { 'flat-headline': 'The page headline is less than `LEAD.headline` (rules/numbers.md) times the largest section heading at this width, so both seem equally important. Make the section headings smaller or the headline larger, also between the ends of a clamp(). Reported, never counted.' };
+const NOT_SHOWN = /^(?:dialog|template|noscript|script|style|svg|head)$/, UNSEEN_CLASS = /^(?:sr-only|(?:visually|screen-reader)-(?:hidden|text|only)|visuallyhidden|hidden)$/;
+
+// 1rem, 5vw, clamp(…), calc(…) in px; NaN for anything else. No eval: a scanned file never runs.
+function lengthOf(text, { w, h, rem, em }) {
+  const tokens = text.toLowerCase().match(/\d*\.?\d+(?:e[+-]?\d+)?(?:[a-z]+|%)?|[a-z-]+\(|[()+*\/,-]|\S/g) ?? [];
+  const unit = { '': 1, px: 1, rem, em, '%': em / 100, vw: w / 100, vi: w / 100, vh: h / 100, vb: h / 100, vmin: Math.min(w, h) / 100, vmax: Math.max(w, h) / 100, pt: 4 / 3 };
+  let at = 0;
+  const sum = () => { let n = product(); while (tokens[at] === '+' || tokens[at] === '-') n = tokens[at++] === '+' ? n + product() : n - product(); return n; };
+  const product = () => { let n = one(); while (tokens[at] === '*' || tokens[at] === '/') n = tokens[at++] === '*' ? n * one() : n / one(); return n; };
+  const one = () => {
+    const t = tokens[at++] ?? '';
+    if (t === '-') return -one();
+    const call = /^(?:(clamp|min|max|calc)?)\($/.exec(t);
+    if (call) {
+      const args = [sum()];
+      while (tokens[at] === ',') { at++; args.push(sum()); }
+      if (tokens[at++] !== ')') return NaN;
+      if (call[1] === 'clamp') return args.length === 3 ? Math.max(args[0], Math.min(args[1], args[2])) : NaN;
+      return call[1] === 'min' ? Math.min(...args) : call[1] === 'max' ? Math.max(...args) : args.length === 1 ? args[0] : NaN;
+    }
+    const m = /^([\d.]+(?:e[+-]?\d+)?)([a-z]*|%)$/.exec(t);
+    return m ? +m[1] * (unit[m[2].replace(/^[dsl](?=v)/, '')] ?? NaN) : NaN;
+  };
+  const n = sum();
+  return at === tokens.length ? n : NaN;
+}
+const allOf = (list) => (list.includes(false) ? false : list.includes(null) ? null : true), someOf = (list) => (list.includes(true) ? true : list.includes(null) ? null : false);
+// does an @media line hold on a plain light screen of this size? null: a feature this doesn't know
+function mediaHolds(head, [w, h]) {
+  return someOf(splitTop(head.replace(/^@media\s*/i, ''), /,/).map((query) => {
+    if (/^(?:only\s+)?(?:print|speech)\b/i.test(query)) return false;
+    if (/\bor\b|\bnot\b/i.test(query)) return null;
+    return allOf([...query.matchAll(/\(([^()]+)\)/g)].map(([, f]) => {
+      const side = /height/.test(f) ? h : w, px = (v, u) => toPx(+v, u);
+      const old = /^\s*(min|max)-(?:width|height)\s*:\s*([\d.]+)(px|r?em)\s*$/.exec(f);
+      if (old) return old[1] === 'min' ? side >= px(old[2], old[3]) : side <= px(old[2], old[3]);
+      const range = /^\s*(?:([\d.]+)(px|r?em)\s*(<=?)\s*)?(?:width|height)\s*(?:([<>]=?)\s*([\d.]+)(px|r?em))?\s*$/.exec(f);
+      if (range && (range[1] || range[4])) {
+        const holds = (a, sign, b) => (sign === '<' ? a < b : sign === '<=' ? a <= b : sign === '>' ? a > b : a >= b);
+        return (!range[1] || holds(px(range[1], range[2]), range[3], side)) && (!range[4] || holds(side, range[4], px(range[5], range[6])));
+      }
+      if (/^\s*orientation\s*:/.test(f)) return /portrait/.test(f) === h >= w;
+      if (/^\s*(?:any-)?(?:hover|pointer)\s*:/.test(f)) return /:\s*(?:hover|fine)/.test(f) === w > 1024;
+      if (/^\s*prefers-[\w-]+\s*:/.test(f)) return /no-preference|:\s*light/.test(f);
+      return null;
+    }));
+  }));
+}
+// the elements of a page as a tree: { tag, classes, id, attrs, up, text (letters of its own), line, open (its look is built in code) }
+function pageTree(text) {
+  const html = { tag: 'html', classes: [], id: null, attrs: '', up: null, inside: [] }, body = { ...html, tag: 'body', up: html, inside: [] }, all = [];
+  let now = body, from = 0;
+  for (const t of tagsIn(text)) {
+    if (t.index < from) continue; // a tag inside an attribute
+    if (!/^(?:script|style)$/.test(now.tag) && text.slice(from, t.index).trim()) now.text = true;
+    from = t.end + 1;
+    const tag = t.tag.toLowerCase();
+    if (/^(?:script|style)$/.test(now.tag) && !(t.close && tag === now.tag)) continue;
+    if (t.close) { for (let n = now; n; n = n.up) if (n.tag === tag && n !== html && n !== body) { now = n.up; break; } continue; }
+    const cls = /(?<![\w:.-])class(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`$]*)["'`]\s*\})/.exec(t.attrs), attr = (n) => new RegExp(`(?<![\\w:.-])${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`).exec(t.attrs);
+    const node = { tag, attrs: t.attrs, classes: (cls?.[1] ?? cls?.[2] ?? cls?.[3] ?? '').split(/\s+/).filter(Boolean), id: attr('id')?.slice(1).find(Boolean) ?? null, line: lineAt(text, t.index), inside: [],
+      style: decls(attr('style')?.slice(1).find(Boolean) ?? ''), open: /(?:\bclass(?:Name|:[\w-]+)?|\bstyle)\s*=\s*\{|(?:^|\s)(?:v-bind)?:(?:class|style)\s*=|\{\.\.\.|\{\{/.test(t.attrs) && !(cls && !/\bstyle\s*=\s*\{/.test(t.attrs) && cls[3] !== undefined) };
+    if (tag === 'html' || tag === 'body') { Object.assign(tag === 'html' ? html : body, { ...node, up: tag === 'html' ? null : html, inside: (tag === 'html' ? html : body).inside }); continue; }
+    node.up = now; now.inside.push(node); all.push(node);
+    if (!t.self && !VOID_TAG.test(tag)) now = node;
+  }
+  return all;
+}
+// true, false, or null: this selector asks something the source can't answer
+function selects(sel, node) {
+  const parts = splitTop(sel.replace(/\s*([>+~])\s*(?![^(]*\))/g, ' $1 '), /\s/), last = parts.pop();
+  const own = [];
+  const rest = last.replace(/:(where|is|not|global)\(((?:[^()]|\([^()]*\))*)\)/g, (_, how, inner) => { const got = someOf(splitTop(inner, /,/).map((x) => selects(x, node))); own.push(how === 'not' ? (got === null ? null : !got) : got); return ''; })
+    .replace(/\[\s*([\w-]+)\s*(?:=\s*["']?([^"'\]]*)["']?\s*)?\]/g, (_, name, value) => { own.push(new RegExp(`(?:^|\\s)${name}${value === undefined ? '(?![\\w-])' : `\\s*=\\s*["']?${value.replace(/[^\w-]/g, '\\$&')}["'\\s]?(?=$|["'\\s])`}`).test(node.attrs)); return ''; });
+  if (/::|:(?:before|after|first-line|first-letter|hover|focus|active|visited|target|checked|disabled|invalid|placeholder)/.test(rest)) return false;
+  for (const [, mark, name] of rest.matchAll(/(^|[.#:])([\w-]+|\*)(?:\([^)]*\))?/g)) own.push(mark === '.' ? node.classes.includes(name) : mark === '#' ? node.id === name : mark === ':' ? (name === 'root' ? node.tag === 'html' : null) : name === '*' || node.tag === name.toLowerCase());
+  if (/[[&%$@]/.test(rest)) own.push(null);
+  const here = allOf(own);
+  if (here === false || !parts.length) return here;
+  const how = /^[>+~]$/.test(parts.at(-1)) ? parts.pop() : ' ', left = parts.join(' ');
+  if (how === '+' || how === '~') return null;
+  const above = []; for (let n = node.up; n; n = how === '>' ? null : n.up) above.push(selects(left, n));
+  return allOf([here, someOf(above)]);
+}
+// what a page shows at one size: size(node) in px (null: nobody set it, NaN: can't tell) and hidden(node)
+function pageAt(rules, view) {
+  const [w, h] = view, live = rules.map((r) => ({ ...r, on: allOf(r.at.map((a) => (/^@media/i.test(a) ? mediaHolds(a, view) : /^@(?:container|scope)/i.test(a) ? null : !/^@supports\s+not|^@starting-style/i.test(a)))) })).filter((r) => r.on !== false);
+  const wins = (node, prop) => {
+    let best = null;
+    const rank = (r) => [+r.important, r.layer ? 0 : 1, ...r.spec];
+    for (const r of live) {
+      const d = r.ds.findLast((x) => prop.test(x.prop));
+      if (!d) continue;
+      const important = /!\s*important\s*$/i.test(d.value), next = { value: d.value, important, layer: r.layer, spec: r.spec };
+      if (best && rank(next).map((n, i) => n - rank(best)[i]).find((n) => n) < 0) continue;
+      const hit = allOf([r.on, selects(r.sel, node)]);
+      if (hit !== false) best = { ...next, value: hit ? d.value : null };
+    }
+    const inline = node.style?.findLast((x) => prop.test(x.prop));
+    if (inline && !best?.important) return { value: inline.value };
+    return best;
+  };
+  // the variables of a value, read from the element up; null when a name has no value
+  const filled = (value, node, deep = 0) => {
+    if (value === null || !/\bvar\(/.test(value)) return value;
+    if (deep > 8) return null;
+    let known = true;
+    const v = value.replace(/\bvar\(\s*(--[\w-]+)\s*(?:,((?:[^()]|\((?:[^()]|\([^()]*\))*\))*))?\)/g, (_, name, fallback) => {
+      for (let n = node; n; n = n.up) { const got = wins(n, new RegExp(`^${name}$`, 'i')); if (got) { if (got.value === null) known = false; return got.value ?? ''; } }
+      if (fallback === undefined) known = false;
+      return fallback ?? '';
+    });
+    return known ? filled(v, node, deep + 1) : null;
+  };
+  const sizes = new Map();
+  const size = (node) => {
+    if (sizes.has(node)) return sizes.get(node);
+    const up = node.up ? size(node.up) : null, around = up ?? 16, set = wins(node, /^font(?:-size)?$/);
+    let px = up;
+    if (set) {
+      const value = filled(set.value, node)?.replace(/!\s*important\s*$/i, '').trim(), rem = node.tag === 'html' ? 16 : size(rootOf(node)) ?? 16, scale = { w, h, rem, em: around };
+      // the size in a `font` shorthand: the first part that has a unit or is a formula
+      const parts = value ? splitTop(value.replace(/\s*\/\s*(?![^(]*\))/g, ' / '), /\s/) : [];
+      const said = parts.length > 1 && !/^[\w-]+\($/.test(value) ? parts.find((p) => /^(?:clamp|min|max|calc)\(|^[\d.]+(?:[a-z]+|%)$/i.test(p)) : value;
+      px = /^(?:inherit|unset|100%|1em)$/i.test(value ?? '') ? up : said ? lengthOf(said, scale) : NaN;
+    } else if (/^h[1-6]$/.test(node.tag)) px = NaN; // the browser's own size, or a sheet nobody showed us
+    if (node.open || node.classes.some((c) => /(?:^|:)text-/.test(c) && !live.some((r) => r.sel.includes(`.${c}`)))) px = NaN;
+    sizes.set(node, px);
+    return px;
+  };
+  const hidden = (node) => { for (let n = node; n?.up; n = n.up) if (NOT_SHOWN.test(n.tag) || n.classes.some((c) => UNSEEN_CLASS.test(c)) || /(?:^|\s)(?:hidden(?![\w-])|aria-hidden\s*=\s*["']?true)/.test(n.attrs) || /^none\b/i.test(wins(n, /^display$/)?.value ?? '') || /inset\(\s*50%|rect\(\s*0/i.test(wins(n, /^clip(?:-path)?$/)?.value ?? '')) return true; return false; };
+  return { size, hidden };
+}
+const rootOf = (node) => { let n = node; while (n.up) n = n.up; return n; };
+const FONTS_ONLY = /^(?:https?:)?\/\/(?:fonts\.(?:googleapis|bunny)\.\w+|use\.typekit\.net|api\.fontshare\.com|rsms\.me\/inter)\b|^@fontsource/i;
+// sources: path → { code } of everything in the scan. Returns [{ file, line, m }]
+function flatHeadlines(sources) {
+  const out = [], sheets = new Map();
+  const rulesOf = (path, code) => flatBlocks(code, path).filter((b) => !b.dark).flatMap((b) => { const ds = decls(b.body); return ds.some((d) => /^(?:font|font-size|display|clip|clip-path|--.*)$/.test(d.prop)) ? splitTop(b.selector, /,/).map((sel) => ({ sel, ds, at: b.at, layer: b.at.some((a) => /^@layer/i.test(a)), spec: specificity(sel) })) : []; });
+  // the rules of a stylesheet and of those it imports; null when one of them is not in the scan
+  const sheet = (file, seen = []) => {
+    if (seen.includes(file)) return [];
+    if (!sources.has(file) || !STYLE_EXT.has(extname(file).toLowerCase())) return null;
+    if (sheets.has(file)) return sheets.get(file);
+    const code = sources.get(file).code, got = [named(code, dirname(file), [...seen, file]), rulesOf(extname(file).toLowerCase(), code)];
+    sheets.set(file, got[0] && [...got[0], ...got[1]]);
+    return sheets.get(file);
+  };
+  const linked = (href, dir, seen) => (FONTS_ONLY.test(href) ? [] : /^(?:https?:)?\/\/|^[\w@][^.]*$|\btailwind/i.test(href) ? null : sheet(resolve(dir, href.replace(/[?#].*$/, '').replace(/^\//, '')), seen));
+  const joined = (list) => (list.includes(null) ? null : list.flat());
+  const named = (css, dir, seen) => joined([...css.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/g)].map((m) => linked(m[1], dir, seen)));
+  for (const [file, { code }] of sources) {
+    const ext = extname(file).toLowerCase();
+    if (!MARKUP_EXT.has(ext) || !/<h1\b/i.test(code) || !/<h2\b/i.test(code) || NATIVE_FRAME.test(code)) continue;
+    const links = [...code.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).filter((l) => /\brel\s*=\s*["']?stylesheet/i.test(l) && !/\bmedia\s*=\s*["']?print/i.test(l)).map((l) => /\bhref\s*=\s*["']?([^"'\s>]+)/i.exec(l)?.[1] ?? '');
+    const imports = [...code.matchAll(/^\s*import\s+["']([^"']+\.(?:css|scss|sass|less))["']/gm)].map((m) => m[1]);
+    const own = cssChunks(code, ext).map((c) => c.src).join('\n');
+    const rules = joined([...links, ...imports].map((href) => linked(href, dirname(file), [])).concat([named(own, dirname(file), []), rulesOf(ext, code)]));
+    if (!rules?.length) continue;
+    const all = pageTree(code), at = [];
+    const texts = (node) => [...(node.text ? [node] : []), ...node.inside.flatMap(texts)];
+    for (const view of FLAT.views) {
+      const { size, hidden } = pageAt(rules, view), largest = (tag, sure) => {
+        const list = all.filter((n) => n.tag === tag && !hidden(n)).map((n) => ({ n, px: texts(n).map(size) }));
+        // an h1 nobody can work out may be the largest; an h2 nobody can work out only makes the step smaller
+        if (sure && (!list.length || list.some((x) => !x.px.length || x.px.some((p) => !(p > 0))))) return null;
+        return list.map((x) => ({ n: x.n, px: Math.max(0, ...x.px.filter((p) => p > 0)) })).sort((a, b) => b.px - a.px)[0] ?? null;
+      };
+      const h1 = largest('h1', true), h2 = largest('h2', false);
+      if (h1 && h2?.px && h1.px >= FLAT.app && h1.px / h2.px < LEAD.headline - 0.005) at.push({ w: view[0], h1: h1.px, h2: h2.px, line: h1.n.line });
+    }
+    if (!at.length) continue;
+    const worst = [...at].sort((a, b) => a.h1 / a.h2 - b.h1 / b.h2)[0], others = at.filter((a) => a !== worst).map((a) => a.w);
+    out.push({ file, line: worst.line, m: `h1 ${Math.round(worst.h1)}px, h2 ${Math.round(worst.h2)}px at ${worst.w}px (${(worst.h1 / worst.h2).toFixed(2)} ×)${others.length ? `, too flat at ${others.join(' and ')}px too` : ''}` });
   }
   return out;
 }
@@ -3069,7 +3254,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
     console.log(`${'cal'.padEnd(5)}  ${'inline-override'.padEnd(26)} An inline style beats the component's own stylesheet value (e.g. style="bottom:…" on a FAB).`);
     console.log(`${'cal'.padEnd(5)}  ${'layer-contrast'.padEnd(26)} A stacked layer under 3:1 against what is behind it. Needs --measures (rendered layers).`);
-    for (const [id, hint] of Object.entries({ ...PLAIN_HINT, ...DRIFT_HINT })) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
+    for (const [id, hint] of Object.entries({ ...PLAIN_HINT, ...FLAT_HINT, ...DRIFT_HINT })) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
@@ -3196,6 +3381,11 @@ function main() {
     findings.push({ tier: 'cal', id, file, line: hit.line + 1, match: hit.match, value: null, hint: PLAIN_HINT[id], lines: at[0], code: at[1], idx: hit.line, group: hit.group });
   }
 
+  if (opt.platform === 'web') for (const f of flatHeadlines(sources)) {
+    const rel = relative(process.cwd(), f.file) || f.file, at = fileLines.get(rel);
+    if (at) findings.push({ tier: 'cal', id: 'flat-headline', file: rel, line: f.line + 1, match: f.m, value: null, hint: FLAT_HINT['flat-headline'], lines: at[0], code: at[1], idx: f.line });
+  }
+
   const drift = new Map();
   const strays = designDrift(literals, tokens);
   // one file rarely shows whose DESIGN.md it is: look at the rest of its folder before staying quiet
@@ -3316,7 +3506,7 @@ function main() {
       for (const rule of l.match(SLOP_OK)?.[1].split(/\s*,\s*/) ?? []) if (!spent.has(`${at} ${rule}`)) unused.push(`${at}  ${rule}`);
     });
     // a ledger line may name a rule that only a reviewer checks: say nothing about those
-    const known = [...LINE_RULES, ...FILE_RULES].map((r) => r.id).concat(Object.keys(DRIFT_HINT), Object.keys(CASCADE_HINT), 'mixed-icon-sets', 'cream-terracotta', 'icon-reflex');
+    const known = [...LINE_RULES, ...FILE_RULES].map((r) => r.id).concat(Object.keys(PLAIN_HINT), Object.keys(FLAT_HINT), Object.keys(DRIFT_HINT), Object.keys(CASCADE_HINT), 'mixed-icon-sets', 'cream-terracotta', 'icon-reflex');
     for (const w of waivers) if (!spent.has(w) && known.some((id) => idMatches(id, w.id)) && !(w.id === 'font-reflex' && w.value && [...fonts].some((x) => x.includes(w.value)))) unused.push(`${designPath}  ${w.id}${w.value ? `: ${w.value}` : ''}`);
     if (opt.json) console.log(JSON.stringify({ files: sources.size, unused }, null, 2));
     else console.log(unused.length ? `Exceptions that match nothing in ${sources.size} files:\n${unused.map((u) => `  ${u}`).join('\n')}` : `Every exception still matches something (${sources.size} files).`);
