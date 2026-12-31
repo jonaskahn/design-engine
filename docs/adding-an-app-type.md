@@ -17,6 +17,8 @@ A type can ship in the full edition only, as email does: its files sit in `extra
 | `extras/platforms/<os>/tokens.json` per platform | the Control metrics numbers, for the probe |
 | `platforms/<os>/frame.md` per platform (when previews draw a frame) | preview metrics and the device or window frame, loaded only for previews |
 
+A type can also live in one file: `products/hosted-app.md`, `products/game.md`, `products/terminal-app.md` and `platforms/tv/look.md` hold scope, structure, states, `## Duties`, `## Preview` and `## Loads`, which says what stands in for the profile, the surface and the check. Name it in `SKILL.md` → App type and targets, add its row to `OWN` in `tests/routes.test.mjs` with a job and a limit, and its key sections to `tests/rules.mjs`. That keeps core small, and costs other jobs nothing.
+
 A type with one platform may fold its tells into `products/<type>-app.md` or its platform file under `## Tells` (as `extras/platforms/email/look.md` does). The load batches then skip `checks/app-tells.md` for it.
 
 ## Wiring

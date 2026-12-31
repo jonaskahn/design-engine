@@ -9,8 +9,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const FLOOR = 46;
-const TESTS = ['rules', 'routes', 'skill-refs', 'numbers', 'pack', 'units', 'products', 'character'].map((n) => `tests/${n}.test.mjs`);
+const FLOOR = 52;
+const TESTS = ['rules', 'routes', 'skill-refs', 'numbers', 'pack', 'units', 'products', 'character', 'targets'].map((n) => `tests/${n}.test.mjs`);
 const S = 'skills/design-engine/';
 
 // Each breakage: name, file, what changes. `drop` deletes every line that holds the text.
@@ -85,6 +85,13 @@ const BREAKAGES = [
   ['the review list is saved unasked', 'modes/review.md', swap('**Keep the list, after a yes.**', '**Keep the list.**')],
   ['bars may start anywhere', 'elements/charts.md', drop('- Bars and areas start at zero.')],
   ['an old component is deleted while in use', 'elements/unify.md', swap('only at zero uses', 'at once')],
+  ['an extension draws its own header', 'products/hosted-app.md', drop('- No logo, app name or main menu')],
+  ['six actions on a card in Claude', 'products/hosted-app.md', swap('2 actions at most and 4 to 5 data points', '6 actions at most and 4 to 5 data points')],
+  ['focus may vanish', 'products/focus-app.md', drop('1. **One item has focus, always.**')],
+  ['console text at desk size', 'products/game.md', swap('26 px high at 1080p', '14 px high at 1080p')],
+  ['TV content at the very edge', 'platforms/tv/look.md', swap('60 top and bottom, 80 sides', '6 top and bottom, 8 sides')],
+  ['color always on in a terminal', 'products/terminal-app.md', drop('- Off when `NO_COLOR` is set')],
+  ['a TV loads the phone look', 'platforms/tv/look.md', swap('No phone look file, no web profile.', 'Also the phone look file.')],
   // numbers
   ['every Windows token wrong', 'extras/platforms/windows/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],

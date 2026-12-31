@@ -1,6 +1,6 @@
 # Multi-target
 
-Any native target, or one product on several app types or OS targets. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Say which and why. Verified as of: 2026-12-11.
+A native target, or one product on several. Desktop Linux: GTK/libadwaita for GNOME-first, Kirigami for KDE-first; neither looks native on the other desktop. Verified as of: 2026-12-11.
 
 ## Brand layer vs platform layer
 

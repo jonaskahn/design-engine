@@ -5,6 +5,7 @@ Duties every app keeps on its platform, whatever it looks like. OS files hold th
 - `platforms/duties/mobile.md`: iOS, iPadOS, Android.
 - `platforms/duties/desktop.md`: macOS, Windows, GNOME, KDE.
 - `platforms/duties/web.md`: any browser.
+- TV, game, terminal, inside another app: → Duties in its own file.
 
 Marks: `rules/base.md` → Origin tags.
 

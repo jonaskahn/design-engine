@@ -1,6 +1,6 @@
 ---
 name: design-engine
-description: Design, redesign, fix or review a UI, screen, page or app for web, iOS, Android, macOS and Windows (email, GNOME, KDE and Qt in the plugin or with the full edition). Use it to sketch something new, fix or restyle one part, match a URL, screenshot or app, give a product a new look, or critique a design. Gives only the output the user wants, such as the changed code, a mockup, a prompt or a DESIGN.md. Not for implementing a complete spec as written.
+description: Design, redesign, fix or review a UI, screen, page or app for web, iOS, Android, macOS, Windows, TV, games, terminals and browser extensions (email, GNOME, KDE and Qt in the plugin or with the full edition). Use it to sketch something new, fix or restyle a part, match a URL or screenshot, give a product a new look, or critique a design. Gives only the output wanted, such as changed code, a mockup, a prompt or a DESIGN.md. Not for implementing a complete spec as written.
 license: GPL-3.0
 metadata:
   version: "4.4.0"
@@ -38,35 +38,38 @@ No request: ask in one line what to design, change or review, naming the modes, 
 
 ## App type and targets
 
-One or more; several types or OS targets: multi-target.
+One or more.
 
-- **web**: browser page or app, PWA, any web framework: `platforms/web/basics.md`, `platforms/web/responsive.md`.
+- **web**: browser page or app, PWA: `platforms/web/basics.md`, `platforms/web/responsive.md`.
 - **mobile**: iPhone, iPad, Android phone, tablet or foldable, native or hybrid: `products/mobile-app.md`, `platforms/ios/look.md` and/or `platforms/android/look.md`.
 - **desktop**: native window on macOS or Windows: `products/desktop-app.md`, per target `platforms/macos/look.md`, `platforms/windows/look.md`.
 - **email**: marketing, newsletter or transactional: an extra (Start).
-- **anything else** (watch, TV, car, kiosk, a device nobody listed): `products/unknown-device.md`. Never refused, never an invented number.
+- **inside another app**: browser extension, Shopify, Claude, ChatGPT or mini app, site widget: `products/hosted-app.md`.
+- **game**: `products/game.md`. **TV**: `platforms/tv/look.md`. Both: `products/focus-app.md`.
+- **terminal**: full-screen or command line: `products/terminal-app.md`.
+- **anything else** (watch, car, kiosk): `products/unknown-device.md`. Never refused, never an invented number.
 
 Guards:
-- Responsive web on a phone: web, mobile-first, not mobile. Browser dashboard: web, not desktop.
-- Electron or Tauri: desktop for window and chrome, web for content; both profiles.
-- Language and framework never change the type. Flutter, React Native, Compose Multiplatform, MAUI: targets shipped decide.
+- Responsive web on a phone, browser dashboard: web.
+- Electron or Tauri: desktop chrome, web content; both profiles.
+- Framework never changes the type (Flutter, React Native, MAUI): targets shipped decide.
 
 ## Surface
 
 Web only, exactly one.
 
-- `products/web/personal.md`: personal site, portfolio.
-- `products/web/marketing.md`: marketing, product or conversion site.
+- `products/web/personal.md`: portfolio, personal site.
+- `products/web/marketing.md`: marketing or product site.
 - `products/web/application.md`: web app, dashboard, admin panel, internal tool. No hero questions unless the screen holds a product intro. Work with records all day (ERP, CRM, HR, finance, stock, cases): `products/web/line-of-business.md` too.
-- `products/web/commerce.md`: e-commerce, marketplace, real estate, job board, directory.
+- `products/web/commerce.md`: shop, marketplace, real estate, job board, directory.
 - `products/web/content.md`: blog, editorial, docs, knowledge base, changelog.
-- `products/web/ai-chat.md`: AI chat, assistant, agent interface. A page about an AI product: marketing.
+- `products/web/ai-chat.md`: AI chat, agent interface. A page about one: marketing.
 
-Two surfaces: use the one governing the designed surface, say so; borrow only the other's Required context, never its catalog.
+Two surfaces: use the one that governs the design, say so; borrow only the other's Required context, never its catalog.
 
 ## Route line
 
-The inventory's first line, a statement. `load N files`: stage 1, without SKILL.md and project files.
+The inventory's first line. `load N files`: stage 1, without SKILL.md and project files.
 
 ```text
 Route: part · web · load 3 files
@@ -76,11 +79,11 @@ Route: sketch · web · content · new design · output: unclear · load 12 file
 
 ## Load batches
 
-- A stage is one parallel call at its start, never file by file; over the host's read limit (`intake/host.md`): two or three calls. Stage 1 always adds `rules/base.md`, `rules/numbers.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
+- A stage is one parallel call at its start, never file by file; over the host's limit (`intake/host.md`): two or three. Stage 1 always adds `rules/base.md`, `rules/numbers.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
 - `part` takes its own line only: not these additions, the bullets or the cases.
 - **Later stages:** the open mode file → Load.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
-- **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` for a native target or several targets. **Surface:** the routed file, plus the Required context of a borrowed surface.
+- **Profile:** every target's profile files, whatever the look (inside another app, game, TV, terminal: that file → Loads decides surface and check too), plus `platforms/multi-target.md` for a native target or several targets. **Surface:** the routed file, plus the Required context of a borrowed surface.
 - **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md` or `platforms/duties/desktop.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>/frame.md` per target; `platforms/device-frames.md` for a device frame.
 - **Job, kind and flow:** match them in `products/index.md`, then read only that heading of `products/jobs.md`, `products/kinds/web.md`, `products/kinds/mobile.md`, `products/kinds/desktop.md` or `products/flows.md`.
@@ -94,7 +97,7 @@ Route: sketch · web · content · new design · output: unclear · load 12 file
 | web, default look applies (`intake/look.md` → Look question) | `platforms/web/look.md` |
 | `tune · color`, `tune · density`, color the only open slot, or mirror | `direction/palette-change.md` |
 | work tool with records (Surface) | `products/web/line-of-business.md` |
-| target with no profile (App type) | `products/unknown-device.md` |
+| device with no profile | `products/unknown-device.md` |
 | "stress test", "will it hold up", `tune · stress` | `checks/stress.md` |
 | DESIGN.md written or shown, its draft and exception lines included | `delivery/design-md.md` |
 

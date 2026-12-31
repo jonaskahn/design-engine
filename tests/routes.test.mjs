@@ -11,6 +11,13 @@ import { MODES, always, cases, items, size, stages } from './routes.mjs';
 const WEB = ['platforms/web/basics.md', 'platforms/web/responsive.md'];
 const PHONES = ['products/mobile-app.md', 'platforms/ios/look.md', 'platforms/android/look.md', 'platforms/multi-target.md'];
 const FRAMES = ['platforms/ios/frame.md', 'platforms/android/frame.md', 'platforms/device-frames.md'];
+// types with their own file: its → Loads says what stands in for the profile, the surface and the duties
+const OWN = {
+  hosted: { profile: ['products/hosted-app.md', 'platforms/web/basics.md'], duties: ['platforms/duties/all.md', 'platforms/duties/web.md'] },
+  game: { profile: ['products/focus-app.md', 'products/game.md'], duties: ['platforms/duties/all.md'] },
+  tv: { profile: ['products/focus-app.md', 'platforms/tv/look.md'], duties: ['platforms/duties/all.md'] },
+  terminal: { profile: ['products/terminal-app.md'], duties: ['platforms/duties/all.md'] },
+};
 const surface = (name) => [`products/web/${name}.md`];
 const NEW = ['web, icon set open', 'new design or unsettled market', 'pilot screen takes input', 'new screen takes input', 'At confirmation, or with no pilot'];
 const DATA = ["built screen shows people's or live data", "new screen shows people's or live data", "a judged screen shows people's or live data"];
@@ -39,6 +46,10 @@ const JOBS = {
   'ready to ship, web': { limit: 150, mode: 'tune', surface: surface('application'), on: ['finish', 'finish, with live data', 'spacing or type changes'], cases: ['intake/project.md'] },
   'landing page': { limit: 205, mode: 'sketch', surface: surface('marketing'), kind: true, on: [...NEW, 'web', 'web, page structure open'], cases: [] },
   'new app for two phones': { limit: 245, mode: 'sketch', type: 'mobile', surface: [], kind: true, job: true, on: [...NEW.slice(1), DATA[0], 'native'], cases: ['intake/look.md'] },
+  'browser extension': { limit: 210, mode: 'sketch', type: 'hosted', surface: surface('application'), job: true, on: [...NEW.slice(1), DATA[0], 'web'], cases: [] },
+  'game menus': { limit: 190, mode: 'sketch', type: 'game', job: true, on: [...NEW.slice(1), DATA[0]], cases: [] },
+  'TV app': { limit: 195, mode: 'sketch', type: 'tv', job: true, on: [...NEW.slice(1), DATA[0]], cases: ['intake/look.md'] },
+  'terminal app': { limit: 190, mode: 'sketch', type: 'terminal', job: true, on: [...NEW.slice(1), DATA[0]], cases: [] },
   'review, web': { limit: 145, mode: 'review', surface: surface('application'), kind: true, job: true, on: ['States only', DATA[2], 'a judged screen takes input'], cases: ['intake/project.md'] },
   'review of a dashboard': { limit: 150, mode: 'review', surface: surface('application'), kind: true, job: true, on: ['States only', DATA[2], 'a judged screen has a chart'], cases: ['intake/project.md'] },
   'review, two phones': { limit: 175, mode: 'review', type: 'mobile', surface: [], kind: true, job: true, on: ['States only', DATA[2], 'a judged screen takes input'], cases: ['intake/project.md'] },
@@ -49,7 +60,7 @@ const OFF = ['native, sample pages asked', 'Resumed here without stage 2', 'part
   'icon choice', 'unsettled market', 'its steps 4–13', 'Web structure reopened', 'gets another icon', 'cannot be scanned', 'is a chart', 'unify', 'versions', 'is a dialog, menu, tab, table or picker whose behavior changes'];
 
 function load({ mode, type = 'web', surface: own = [], on, duties = true, cases: extra = [] }, last = 9) {
-  const words = { profile: type === 'web' ? WEB : PHONES, surface: own, check: ['checks/quick-check.md', ...(duties ? ['platforms/duties/all.md', `platforms/duties/${type}.md`] : [])], 'preview files': FRAMES };
+  const words = { profile: OWN[type]?.profile ?? (type === 'web' ? WEB : PHONES), surface: own, check: ['checks/quick-check.md', ...(duties ? OWN[type]?.duties ?? ['platforms/duties/all.md', `platforms/duties/${type}.md`] : [])], 'preview files': FRAMES };
   const out = new Set(mode === 'part' ? [] : [...always(), ...extra]);
   for (const s of stages(mode)) if (s.stage <= last) for (const { item, when } of items(s.text)) if (!when || when === 'States only' || on.includes(when)) for (const f of words[item] ?? [item]) out.add(f);
   return [...out];

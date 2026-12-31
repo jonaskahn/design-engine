@@ -24,6 +24,7 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 - **desktop, GNOME or KDE:** `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, beside `products/desktop-app.md`. GNOME keeps standard Adwaita metrics at every density: `.compact` is for status pages only. KDE settings follow its own apply model.
 - **Qt**, mobile or desktop: also `extras/platforms/qt/look.md`; its → Detect joins `intake/project.md` → Scan list.
 - Desktop Linux preview: `extras/platforms/<os>/frame.md`.
+- **Inside another app, game, TV, terminal:** core files hold the whole profile. The gate judges by → Duties of that file. The probe reads their HTML preview, but its web text and target numbers don't judge a TV, a game or a terminal: write those rows `Not measured`.
 
 ## Every mode
 

@@ -5,7 +5,7 @@
 
 **Interfaces that feel at home on each platform.**
 
-An agent skill that designs, fixes and reviews web, mobile and desktop screens, and emails with the full edition.
+An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games, terminals and apps inside other apps. Emails with the plugin or the full edition.
 
 [![version](https://img.shields.io/badge/version-4.4.0-226766?style=flat-square)](.claude-plugin/plugin.json)
 [![format](https://img.shields.io/badge/format-agent_skill-226766?style=flat-square)](https://agentskills.io)
@@ -43,9 +43,9 @@ You get only the output you want: the changed screen, an HTML mockup, a prompt f
 | | Core | Full |
 |---|---|---|
 | **For** | Claude, ChatGPT and Gemini uploads, `npx`, the Claude Code plugin (with some extras, below) | `install.sh` and `install.ps1` |
-| **Has** | Every mode, web, iOS, Android, macOS and Windows, 16 jobs people do on a screen, 38 kinds of product, rules for work tools and charts, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
+| **Has** | Every mode, web, iOS, Android, macOS, Windows, TV, games, terminals and apps inside other apps, 16 jobs people do on a screen, 38 kinds of product, rules for work tools and charts, a stress test, the source scanner, a review in four short passes | Core, plus the `extras/` folder |
 | **Adds** | | Email, GNOME, KDE and Qt, medium and heavy reviews with eight reviewers, the rendered probe, brand references, market notes, a file per component, the component sheet, a memory between projects |
-| **Files** | about 80 | about 260 |
+| **Files** | about 85 | about 270 |
 
 The **Claude Code plugin** is core with three extras: email, GNOME, KDE and Qt, and brand references. Its reviews stay as light as in core.
 
@@ -62,9 +62,13 @@ Both follow the same rules. Full checks deeper and knows more. Installing core o
 | **Web** | Sites, stores, web apps, dashboards and AI chats, from phone to wide desktop |
 | **Mobile** | iPhone, iPad, Android phones and tablets |
 | **Desktop** | macOS and Windows; GNOME, KDE Plasma and Qt with the plugin or the full edition |
+| **Inside another app** | Browser extensions, Shopify, apps in Claude and ChatGPT, Telegram mini apps, widgets on other sites |
+| **TV** | Apple TV and Google TV |
+| **Games** | Menus, settings, subtitles and what shows during play, on phone, PC, console and handheld |
+| **Terminal** | Full-screen terminal apps and plain commands |
 | **Email** | Marketing, newsletters and transactional mail, with the plugin or the full edition |
 
-One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. A device that isn't in the table, such as a watch, a TV or a kiosk, has no checked profile yet: the skill says so, works from the maker's own guide and gives no size without a source.
+One product can target several platforms: the brand stays the same, and each app keeps its native navigation and controls. A device that isn't in the table, such as a watch, a car or a kiosk, has no checked profile yet: the skill says so, works from the maker's own guide and gives no size without a source.
 
 It runs inside your coding agent: Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, or any agent that reads [Agent Skills](https://agentskills.io).
 
@@ -154,7 +158,7 @@ docs/designs/      # full edition, if you want it: a file per foundation, compon
 ## More
 
 - **See it:** [live demos and their DESIGN.md files](https://jonaskahn.github.io/design-engine/sources/) · [full-size screenshots](assets/demo/README.md)
-- **Learn it:** [usage guide](https://jonaskahn.github.io/design-engine/docs/) · [run the checks yourself](docs/checks.md)
+- **Learn it:** [usage guide](https://jonaskahn.github.io/design-engine/docs/) · [run the checks yourself](docs/checks.md), and how often the scanner is right
 - **Work on it:** [maintainer guide](docs/maintaining.md) · [release checks](evals/README.md) · [changelog](CHANGELOG.md)
 
 [GPL-3.0](LICENSE)

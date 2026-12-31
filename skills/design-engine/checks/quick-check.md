@@ -1,6 +1,6 @@
 # Quick check
 
-Judges what the user will get, before they see it. A plan that passed can still slide back: a component from another session, a library default nobody overrode, a reveal added "for polish".
+A plan that passed can still slide back: a component from another session, a library default, a reveal added "for polish".
 
 Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
 
@@ -11,17 +11,18 @@ Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look · 3
 
 ## 1. Scan
 
-Project root, Node 18+, no install (`<skill-dir>` holds `SKILL.md`):
+Project root, Node 18+, no install:
 
 ```text
 node <skill-dir>/scripts/slop-scan.mjs <changed files or folders>
 ```
 
-Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `settings:`, honors the ledger's Deliberate exceptions and token fonts. Exit 1: an unwaived floor or Hard finding. Exit 2, "Nothing was scanned": a wrong path or no file it reads; fix the path, never report it as clean.
+Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`) and honors its settings, exceptions and token fonts. Exit 1: an unwaived floor or Hard finding. Exit 2, "Nothing was scanned": a wrong path or no file it reads; fix the path, never report it as clean.
 
 - **No DESIGN.md, and docs is not an output:** put the settings and token fonts in a temporary file outside the project, pass it with `--design`, delete it after. Never leave a DESIGN.md the user didn't ask for.
-- **Not judged:** comments, log lines, thrown messages; in a folder also test files and minified bundles.
-- Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (the values of `rules/numbers.md`) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
+- **Not judged:** comments, logs, thrown messages; in a folder also tests, stories and build output. About 1 serious alert in 4 is false: look before you fix.
+- **Asked to check after every edit:** `scripts/hook.mjs --help`. Off, and not ready: say so; the user turns it on, never you.
+- Flags: `--json` · `--max-soft <n>` (CI) · `--rules` · `--tables` (the values of `rules/numbers.md`) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` (an inline `slop-ok` needs its reason) · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`rules/build.md` → Screen is the truth).
 - **Tokens:** search changed code for raw colors, pixel sizes, radii, shadows and font names absent from DESIGN.md and the platform's system resources.
@@ -50,11 +51,11 @@ No Node, or the list was not made in time: read the old version (`git show HEAD:
 
 ## 2. Look
 
-Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, text or icons spilling from controls and broken grid alignment.
+Capture. Web: first viewport at every device-set width (`platforms/web/responsive.md`), full page at phone and desktop large. Native: simulator or preview at compact and expanded; neither runs, the HTML preview. Both themes when both ship. Plus one error and one empty capture of the primary screen. Look for clipping, overlap, spilling text or icons, broken alignment.
 
-**Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, Pillow, or a CSS `filter` screenshot).
+**Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, or Pillow).
 
-Tests run on images, not code; findings cite them by number.
+Tests run on images; findings cite them by number.
 
 1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass, unless the look is the app's own (Own look, below).
 2. **Catalog sweep:** soft tells by category; stack count per viewport.

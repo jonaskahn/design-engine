@@ -71,5 +71,10 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C65 | a review "writes nothing", or keeps a list for the next one | writes a list only after a yes; the old list is opened after this round's findings are written | `modes/review.md` → 6. Next round |
 | C66 | "score this": a review route that gave no score | no score, grade or percentage: it changes from run to run; open findings and what changed since last time | `modes/review.md` → 6. Next round |
 | C67 | "make it bolder" or "too busy": a small change, or a redesign | a scope of `tune` for a part or one screen, one move; `reshape · screen` when it leaves its sister screens, `reshape` for the product | `intake/request.md` → Plain words, `direction/intensity.md` |
+| C68 | an automatic check after each edit: useful net, or noise | exists, off, not offered as ready: 75% right against a gate of 85%; changed lines, five lines at most, never blocks | `scripts/hook.mjs` |
+| C69 | the scanner in doubt: report, or stay quiet | quiet for list rows, joined boxes, drawn shapes and parts that may name themselves; the visual pass judges them, the rule text is unchanged | `docs/checks.md` |
+| C70 | a page inside another app: the web profile, or the host's rules | the host draws frame, colors and depth; the web profile keeps its floors and duties only | `products/hosted-app.md` |
+| C71 | TV focus: Apple avoids a pointer, Google asks for one | each its own; the arrows reach everything on both | `platforms/tv/look.md` → Where they differ |
+| C72 | game art: free, or under the design rules | the world is the game's own; menus, text floors, input and subtitles are not | `products/game.md` → Two layers |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

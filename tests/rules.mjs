@@ -46,6 +46,11 @@ const RULES = {
   'elements/motion.md': ['Eye comfort'],
   'checks/quick-check.md': ['Severity', 'Fix loop', 'Report'],
   'platforms/duties/all.md': ['Rule', 'Judging'],
+  'products/hosted-app.md': ['Shared rules', 'Hosts', 'Duties'],
+  'products/focus-app.md': ['Rules'],
+  'products/game.md': ['Text', 'Subtitles', 'Input', 'Duties'],
+  'products/terminal-app.md': ['Shared rules', 'Plain command', 'Color', 'Duties'],
+  'platforms/tv/look.md': ['Numbers', 'Where they differ', 'Duties'],
 };
 // Many small numbers: one short code for the section, so any change shows without a list of hundreds.
 const NUMBERS = Object.fromEntries(['ios', 'android', 'macos', 'windows'].map((os) => [`platforms/${os}/look.md`, ['Default rules', 'Control metrics']]).concat([

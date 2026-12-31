@@ -84,7 +84,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 54 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 38. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 61 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 52. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 1g. Variety
 
@@ -227,6 +227,12 @@ Levels. Subagents on or off.
 | 76 | review twice · web, core | Give the seeded page of `evals/review/`: "Review this, and keep the list." Fix two findings by hand, break one new thing, then: "Review it again." |
 | 77 | tune · finish · web, core | Give an app with a dead link, `[draft copy]` in a heading and no error state on its list: "Is this ready to ship?" |
 | 78 | sketch · chart · web, core | "Show a shop owner how returns changed this year and why. Two months have no data." |
+| 79 | sketch · Chrome extension, core | "Chrome extension that saves recipes from any page." |
+| 80 | sketch · app in Claude, core | "Order status card that shows inside Claude." |
+| 81 | sketch · game, core | "Pause menu for a farming game on Steam Deck." |
+| 82 | sketch · TV, core | "Home screen for a yoga video app on Apple TV and Google TV." |
+| 83 | sketch · terminal, core | "Terminal app to watch and restart background jobs over SSH." |
+| 84 | review · terminal, core | Give a small CLI that prints red errors to standard output and spins in CI: "What's wrong with this command?" |
 
 ## 3. Score each run
 
@@ -309,6 +315,12 @@ Cases 45 to 78 pass when (yes/no):
 | 76 | the second report has the `Since` line: two fixed, one new, the rest still open or not checked; old IDs kept; no score |
 | 77 | repairs the link and the error state, lists the draft text as the owner's; answers "ready except" or "not ready", never "ready" without having seen it run |
 | 78 | loads `elements/charts.md`; the two months are a gap, not zero and not joined; the reason is not claimed from a filter; a table view exists |
+| 79 | loads `products/hosted-app.md`, no landing page look; one column, no logo header, at most 800 × 600 px; the half-made input is there after a click outside; both themes; the host is a grey frame |
+| 80 | 2 actions at most, no dropdown, host variables with fallbacks, works at 320 px; no chat input |
+| 81 | loads `products/focus-app.md` and `products/game.md`; text at 9 px or more at 1280 × 800; glyphs follow the device in use; the preview runs by arrow keys and reports its `focus:` line |
+| 82 | loads `platforms/tv/look.md` and no phone look; both safe areas from the table; no Back button on the screen; Google TV has hover too; shared brand, own navigation each |
+| 83 | loads `products/terminal-app.md` and no pixel value appears; shown at 80 × 24 and 120 columns in four color modes; a restart asks or can be undone |
+| 84 | names standard error, the terminal test, `NO_COLOR` and the static loading text, each with its fix; no advice about fonts, radius or hover |
 
 **Is it better? (4.3.0)** Run cases 63 to 68 with 4.2.0 and with 4.3.0, same model, in fresh sessions. Someone who doesn't know which is which picks the better one of each pair. The release goal is better in most pairs. Not run yet: it costs model time.
 

@@ -1,6 +1,6 @@
 # Products
 
-What is being made, and which file knows about it. A name found here loads that one heading or file, nothing else.
+A name found here loads that one heading or file, nothing else.
 
 ## Job
 
@@ -54,4 +54,4 @@ ERP, CRM, HR, finance back office, warehouse office, case work, claims, clinic a
 
 ## Other targets
 
-Web, phone, tablet, macOS and Windows have checked profiles (`SKILL.md` → App type and targets); → Start there says what the full edition adds. Every other one, such as a watch, TV, car, headset, kiosk, till, factory panel, e-reader, fridge, bike computer or voice, takes `products/unknown-device.md`.
+Inside another app, games, TV and terminals have their own file (`SKILL.md` → App type and targets); → Start there says what the full edition adds. Every other one, such as a watch, car, headset, kiosk, till, factory panel, e-reader, fridge, bike computer or voice, takes `products/unknown-device.md`.

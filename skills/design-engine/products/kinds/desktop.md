@@ -60,7 +60,7 @@ How a kind works, Look up adding to 3–5 tools of the same category: `products/
 - **Ask:** Terminal, git client, database tool, API client? Who uses it, how often?
 - **Look up:** OS guidance on tabs, split views, shortcuts.
 - **Watch for:** selectable, copyable text · shortcuts not fighting shell or OS · destructive commands confirmed (`UX-H7`).
-- **Borrow:** `products/desktop-app.md`, sovereign posture.
+- **Borrow:** `products/desktop-app.md`, sovereign posture. An app that runs inside a terminal: `products/terminal-app.md`.
 
 ## Launcher and command palette
 

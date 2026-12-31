@@ -95,7 +95,7 @@ How a kind works, Look up adding to 3–5 apps of the same category: `products/i
 - **Ask:** Genre; touch, controller, both? Session length? Free with purchases, ads or paid?
 - **Look up:** Apple's "Designing for games" (above) and its per-platform default input table; Android game and controller guidance.
 - **Watch for:** menus and settings follow the platform even when the game world doesn't · remappable controls, text size · purchases and loot within market rules · no buying pressure (`UX-H9`).
-- **Borrow:** nothing from web; platform profile carries menus and settings.
+- **Borrow:** `products/game.md` holds text sizes, menus, input and subtitles.
 
 ## AI assistant
 
