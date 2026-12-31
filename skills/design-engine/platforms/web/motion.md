@@ -4,15 +4,15 @@ Lazy part of `platforms/web/basics.md`: read with `elements/motion.md`, whenever
 
 Rungs: `elements/motion.md` → Stance: native first. Rung 1 APIs: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, forwards and backwards types via `:active-view-transition-type()` (Baseline 2026), `view-transition-name: match-element` for lists; `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`; `<details>` via `::details-content`. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris); none: these defaults (Material's standard easing family).
 
-Durations come from scanner table `MOTION.web` (`node <skill-dir>/scripts/slop-scan.mjs --tables`), never this file. `xs`–`lg` stay inside `MOTION.timing` for the surface. `xl` is page-level spatial motion, full-screen only, never past `MOTION.fullScreen`.
+Durations are `MOTION.web` (`rules/numbers.md`); the block below is filled from it. `xs`–`lg` stay inside `MOTION.timing` for the surface. `xl` is page-level spatial motion, full-screen only, never past `MOTION.fullScreen`.
 
 ```css
 :root {
-  --motion-duration-xs: /* MOTION.web.xs: press, hover color */;
-  --motion-duration-sm: /* MOTION.web.sm: menus, tooltips, small enters */;
-  --motion-duration-md: /* MOTION.web.md: expand, toasts, crossfades */;
-  --motion-duration-lg: /* MOTION.web.lg: panels, sheets, view transitions */;
-  --motion-duration-xl: /* MOTION.web.xl: page-level spatial, full-screen only */;
+  --motion-duration-xs: 100ms; /* press, hover color */
+  --motion-duration-sm: 150ms; /* menus, tooltips, small enters */
+  --motion-duration-md: 200ms; /* expand, toasts, crossfades */
+  --motion-duration-lg: 300ms; /* panels, sheets, view transitions */
+  --motion-duration-xl: 400ms; /* page-level spatial, full-screen only */
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-enter: cubic-bezier(0, 0, 0, 1);
   --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);

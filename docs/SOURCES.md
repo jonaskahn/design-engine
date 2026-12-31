@@ -23,6 +23,7 @@ No text is copied from these. They shaped which entries, styles and default look
 | [Radix Themes](https://www.radix-ui.com/themes/docs), [Pico CSS](https://picocss.com/docs) | docs read, no code used | the web default look (`platforms/web/look.md`): type, space and radius steps; a close-to-native stance |
 | [GOV.UK Design System](https://design-system.service.gov.uk/), [USWDS](https://designsystem.digital.gov/) | docs read, no code used | the web default look: focus rigour, the spacing unit |
 | [Good Email Code](https://www.goodemailcode.com/), [Litmus](https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers), [caniemail](https://www.caniemail.com/) | docs read, no code used | the email default look (`extras/platforms/email/look.md`): template shape, link button, dark-mode behaviour, client support |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | the goal of a light path for small fixes, size limits per job held by a build check, and trigger words first in the description; design and wording are our own |
 | [caveman](https://github.com/JuliusBrussee/caveman) skill | Apache-2.0 | wording rules in `docs/STYLE.md`: the check before saving, what stays in full sentences; rewritten |
 
 ## Review sources

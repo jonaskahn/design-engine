@@ -22,7 +22,7 @@ A type with one platform may fold its tells into `products/<type>-app.md` or its
 ## Wiring
 
 1. Add an item to `SKILL.md` → App type and targets, with its signals and guards.
-2. Add its batches to `SKILL.md` → Load batches, when they differ from `sketch`. A kinds file needs no router change: `extras/index.md` → Kind reads its `## ` headings. Always add `platforms/duties/<type>.md` to the Check bullet.
+2. Add its batches to `SKILL.md` → Load batches (stage 1) and the mode files → Load (later stages), when they differ from `sketch`. A kinds file needs no router change: `extras/index.md` → Kind reads its `## ` headings. Always add `platforms/duties/<type>.md` to the Check bullet.
 3. Add its starting range to `direction/range.md` → Start from the surface.
 4. Add its platform system to `extras/references/index.md`, when it has one.
 5. Add its framework column to `extras/platforms/frameworks.md` → Frameworks, when frameworks imitate it.

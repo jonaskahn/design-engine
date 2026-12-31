@@ -42,7 +42,9 @@ test('the upload ZIP holds core only, with SKILL.md at the top of one folder', (
   const again = pack(join(root, 'scripts/pack.mjs'), '--out', join(dir, 'again'));
   assert.deepEqual(readFileSync(again.stdout.trim()), readFileSync(run.stdout.trim()), 'same files, same ZIP');
   const bare = pack(join(root, 'scripts/pack.mjs'), '--out', dir, '--no-scripts');
-  assert.ok(![...entries(bare.stdout.trim()).keys()].some((n) => n.endsWith('.mjs')));
+  const text = entries(bare.stdout.trim());
+  assert.ok(![...text.keys()].some((n) => n.endsWith('.mjs')));
+  assert.match(text.get('design-engine/rules/numbers.md').toString(), /`COMFORT`/, 'the numbers stay when the scripts are left out');
 });
 
 test('the full ZIP is an installed full edition plus the license', (t) => {

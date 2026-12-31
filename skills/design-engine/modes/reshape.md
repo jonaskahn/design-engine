@@ -2,6 +2,12 @@
 
 A new look. One bounded change is `tune`. Depth unclear: `intake/request.md` → Redesign.
 
+## Load
+
+Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
+
+- **2–4**: stages 2–4 of `modes/sketch.md` → Load (its steps 4–13), reopened slots only. Web structure reopened: `products/web/page-structures.md` joins stage 2
+
 ## One screen or the whole product
 
 - **`reshape · screen`:** one screen gets a new look; the rest of the product stays. New values live in that screen only, never in tokens or components other screens share. No new library or DESIGN.md; an existing one keeps its tokens, and only the screen's own row says that its look departs. Say once: "This screen will look different from the others until they follow."

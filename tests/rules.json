@@ -178,9 +178,44 @@
  ],
  "modes/tune.md → Fix the source first": [
   "no never one",
-  "floor nothing one",
+  "floor",
+  "nothing one",
+  "only",
+  "",
   "",
   "every nothing not never"
+ ],
+ "modes/part.md → Is it small": [
+  "all",
+  "one",
+  "",
+  "no",
+  "one one 1 without",
+  "no no no"
+ ],
+ "modes/part.md → Load": [
+  "one only",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "no not",
+  "cannot no"
+ ],
+ "modes/part.md → Steps": [
+  "",
+  "no",
+  "never one never never",
+  "nothing",
+  "only",
+  "nobody",
+  "never except 3 one not",
+  "every 200% all every never only",
+  "no floor hard one not never pass",
+  "not not never",
+  "no never one"
  ],
  "modes/review.md → 5. Learn": [
   "yes only yes no nothing",

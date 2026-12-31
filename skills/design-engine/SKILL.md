@@ -1,6 +1,6 @@
 ---
 name: design-engine
-description: Design user interfaces for web, mobile and desktop. Use it to sketch a new page, screen or app; change, restyle or add one part of an existing product; make a design look like a URL, screenshot or app; give a screen or a whole product a new look; or critique and score a UI. Covers browsers, iOS, Android, macOS and Windows (email, GNOME, KDE and Qt with the full edition). Reads the request and the project first, asks only what changes the result, then gives only the output the user wants, such as the changed screen, an HTML mockup, a prompt for another tool, or a DESIGN.md. Not for implementing a complete spec as written.
+description: Design, redesign, fix or review a UI, screen, page or app for web, iOS, Android, macOS and Windows (email, GNOME, KDE and Qt with the full edition). Use it to sketch something new, fix or restyle one part, match a URL, screenshot or app, give a product a new look, or critique and score a design. Gives only the output the user wants, such as the changed code, a mockup, a prompt or a DESIGN.md. Not for implementing a complete spec as written.
 license: GPL-3.0
 metadata:
   version: "4.1.1"
@@ -16,15 +16,18 @@ Contents: Start · Mode · Continue · App type and targets · Surface · Route 
 
 No request: ask in one line what to design, change or review, naming the modes, and load nothing first. A brief from another skill is the request: `intake/host.md → Called by another skill`.
 
+**A small fix** (one existing part, a clear goal, nothing new): `modes/part.md` with its own batch, and none of the steps below.
+
 1. Classify, Mode to Surface, plus scope: screens, features, the part and its boundary (`intake/request.md → Intent or craft`), and the output (`intake/output.md`). Unclear points join the routing question (`intake/request.md → Turns`).
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `intake/request.md → Detect` finds more: one more batch.
 3. Report the inventory (`intake/request.md → Inventory`), then ask.
 
-**Extras.** `extras/index.md` exists: read it in stage 1; it adds files to the batches below. Not there: this is the core edition. A request that needs an extra (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best that core can do.
+**Extras.** `extras/index.md` exists: read it in stage 1, except for `part`; it adds files to the batches below. Not there: this is the core edition. A request that needs an extra (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best that core can do.
 
 ## Mode
 
 - `sketch` (`modes/sketch.md`): new page, screen or app, no design yet. "Just the prompt" or "just a DESIGN.md": design-only, stop after the handoff.
+- `part` (`modes/part.md`): "fix this button", "more space in this card". Unsure if it is small: `tune`.
 - `tune` (`modes/tune.md`): change, fix, restyle or add one component, section or screen in an existing product. Scopes: `tune · color`, `tune · motion`, `tune · density`, `tune · icons`, `tune · market` ("it's for Germany").
 - `mirror` (`modes/mirror.md`): "make it look like <URL / screenshot / app>", "extract this design".
 - `continue` (Continue): "continue", "next screen", "add the X screen", a pending pilot.
@@ -77,13 +80,16 @@ Two surfaces: use the one governing the designed surface, say so; borrow only th
 The inventory's first line; a statement, not a question. `load N files`: stage 1, without SKILL.md and project files.
 
 ```text
-Route: tune · color · web · application · confirmed library · output: result · load 11 files
-Route: sketch · web · content · new design · output: unclear · load 10 files
+Route: part · web · load 3 files
+Route: tune · color · web · application · confirmed library · output: result · load 14 files
+Route: sketch · web · content · new design · output: unclear · load 11 files
 ```
 
 ## Load batches
 
-- A stage is one parallel call at its start, never file by file; over the host's read limit (`intake/host.md`): two or three calls. Stage 1 always adds `rules/base.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
+- A stage is one parallel call at its start, never file by file; over the host's read limit (`intake/host.md`): two or three calls. Stage 1 always adds `rules/base.md`, `rules/numbers.md`, `intake/request.md`, `intake/host.md`, `intake/output.md`.
+- `part` takes its own line only: not these additions, the bullets or the cases.
+- **Later stages:** the open mode file → Load.
 - No skill file outside the route's batches; none twice. Brackets limit a file to that case.
 - **Profile:** every target's profile files, whatever the look, plus `platforms/multi-target.md` for a native target or several targets. **Surface:** the routed file, plus the Required context of a borrowed surface.
 - **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md` or `platforms/duties/desktop.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
@@ -99,31 +105,11 @@ Route: sketch · web · content · new design · output: unclear · load 10 file
 | `tune · color`, `tune · density`, color the only open slot, or mirror | `direction/palette-change.md` |
 | DESIGN.md written or shown, its draft and exception lines included | `delivery/design-md.md` |
 
-### sketch
+### Stage 1
 
-- **1 Route** (steps 1–3): `modes/sketch.md`, profile, surface, `intake/market.md` (new design or unsettled market), `products/web/page-structures.md` (web, page structure open)
-- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/range.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`, preview files (native, sample pages asked)
-- **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
-- **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input); rest loaded
-
-### tune
-
-- **1 Route**: `modes/tune.md`, profile, surface (States only), `elements/components.md` (part adds to the shell), the scope's file: `direction/palette.md`, `rules/anti-slop.md` and `rules/usability.md` (color), `rules/comfort.md` (density), `elements/motion.md` and `platforms/web/motion.md` (motion), `elements/icons.md` (icons), `intake/market.md` (market, or a market-bound part whose market the user has not settled). After DESIGN.md: the target's design files, one batch (`intake/project.md → Load`)
-- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
-- **4 Verify**: rest loaded
-
-### mirror
-
-- **1 Route**: `modes/mirror.md`
-- **2 Extract and report**: `platforms/web/responsive.md` (live URL), `elements/motion.md` (Motion Map), `direction/palette.md`, `rules/anti-slop.md`, `rules/usability.md`, `checks/app-tells.md`, check, profile (native app screenshot)
-- **3–4**: after both picks: the next mode's batches from its stage 1, minus files already loaded
-
-### reshape
-
-- **1 Route**: `modes/reshape.md`, `modes/sketch.md`, profile, surface, `elements/icons.md` (icon choice), `intake/market.md` (unsettled market)
-- **2–4**: sketch stages 2–4 (its steps 4–13), reopened slots only. Web structure reopened: `products/web/page-structures.md` joins stage 2
-
-### review
-
-- **1 Route**: `modes/review.md`, profile, surface (States only)
-- **3–4 Check and report**: `checks/app-tells.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/copy.md`, `elements/forms.md` (a judged screen takes input), `elements/icons.md`, check
+- **part**: `modes/part.md`, `rules/base.md`, `rules/numbers.md`
+- **sketch** (steps 1–3): `modes/sketch.md`, profile, surface, `intake/market.md` (new design or unsettled market), `products/web/page-structures.md` (web, page structure open)
+- **tune**: `modes/tune.md`, profile, surface (States only), `elements/components.md` (part adds to the shell), the scope's file: `direction/palette.md` and `rules/anti-slop.md` and `rules/usability.md` (color), `rules/comfort.md` (density), `elements/motion.md` and `platforms/web/motion.md` (motion), `elements/icons.md` (icons), `intake/market.md` (market, or a market-bound part whose market the user has not settled). After DESIGN.md: the target's design files, one batch (`intake/project.md → Load`)
+- **mirror**: `modes/mirror.md`
+- **reshape**: `modes/reshape.md`, `modes/sketch.md`, profile, surface, `elements/icons.md` (icon choice), `intake/market.md` (unsettled market)
+- **review**: `modes/review.md`, profile, surface (States only)

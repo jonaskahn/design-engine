@@ -83,7 +83,7 @@ test('shops, work apps and AI chats carry a Watch for list, and a review loads i
   const review = readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8');
   assert.match(review, /surface \(States only\)/);
   assert.match(review, /\*\*States only:\*\* the surface's Required states, Watch for/);
-  assert.match(review, /elements\/forms\.md/);
+  assert.match(readFileSync(join(root, 'skills/design-engine/modes/review.md'), 'utf8'), /\*\*3–4 Check and report\*\*.*elements\/forms\.md/);
 });
 
 test('every app type has a contract file, named in the index and in the load batches', () => {

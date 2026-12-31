@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -15,7 +15,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C9 | pass rule vs reviewer P1 vs loop limit | one loop table, at most two loops; Floor, Hard, P0 fixed past it | `checks/quick-check.md` → Fix loop |
 | C10 | stack threshold restated in the gate | one home | `rules/base.md` → Tiers |
 | C11 | component sheet had no review owner | per-component review owns it (gate step 4b) | `extras/checks/review/component.md` |
-| C12 | router lists missed files the modes call | load batches follow the mode files; tests check that every cited file loads and that no file is unreachable | `SKILL.md` → Load batches |
+| C12 | router lists missed files the modes call | load batches follow the mode files; tests check that every cited file loads and that no file is unreachable | `SKILL.md` → Load batches, later stages in each mode file → Load |
 | C13 | routing-question cap vs kind Ask lines | every decision line counts toward four, Market and kind Ask lines included | `intake/request.md` → Turns |
 | C14 | palette option count | always 2–3, one **Recommended** | `direction/palette.md` |
 | C15 | look question asked three ways | one question | `intake/look.md` |
@@ -23,7 +23,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C17 | `[suggested]` meaning, and silent defaults in a chat | applied without the user's answer: in a chat only after the skipped line came back once as a statement; silently only when unattended. "You choose" is `[delegated]` | `rules/base.md` → Origin tags |
 | C18 | streaming granularity | whole words or lines | `elements/motion.md` |
 | C19 | Bold motion ceiling (a usual level since C51) | one home | `elements/motion.md` |
-| C20 | motion numbers outside the MOTION table | web durations live in the scanner tables (`MOTION.web`) | `elements/motion.md` |
+| C20 | motion numbers outside the MOTION table | web durations live in the scanner tables (`MOTION.web`), written out for hosts without scripts by `scripts/numbers.mjs` | `rules/numbers.md` |
 | C21 | platform icon leak: Hard or ◐ | Hard (idiom leakage) | `rules/anti-slop.md` → Hard tells |
 | C22 | Notion reference: emoji in UI | a reference never lifts a Hard tell; entry names the compliant equivalent | `extras/references/index.md` → Choose |
 | C23 | Raycast reference: window blur everywhere | same rule: system material on macOS and Windows, solid elsewhere | `extras/references/index.md` → Choose |
@@ -60,5 +60,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C54 | called by another skill: unattended (nothing locks), or a user who answers | the user answers through the caller: questions go back, their confirmation locks, the outputs and places in the brief win; unattended stays for runs nobody can answer | `intake/host.md` → Called by another skill |
 | C55 | heavy research: three agents with 4 pages each, or as many as needed | one agent per open question; 20 web searches at most in the whole run, checks included | `extras/intake/research.md` → Heavy research |
 | C56 | iPad: "no hover", or pointer support | touch is the main input, so nothing is on hover alone; the system's pointer effects apply when a mouse or trackpad is connected | `platforms/ios/look.md` → UX conventions |
+| C57 | a fix at the source also changes a neighbour: ask first, or go ahead | go ahead when the neighbour only gets back a style the project already wrote for it, and name it; ask when a look somebody chose would change | `modes/tune.md` → Fix the source first; short form in `modes/part.md` → Steps |
+| C58 | a small fix follows the whole `tune` route, or a lighter one | its own route, `part`: floors, numbers, the scanner's hints as rule text; grows into `tune` when one condition fails | `modes/part.md` → Is it small |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

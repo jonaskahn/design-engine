@@ -2,6 +2,12 @@
 
 Critique, audit or score an existing interface. No build, no direction pick. Writes nothing, except what the user accepts in Learn.
 
+## Load
+
+Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
+
+- **3–4 Check and report**: `checks/app-tells.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/copy.md`, `elements/forms.md` (a judged screen takes input), `elements/icons.md`, check
+
 ## 1. Inputs
 
 - Judged: files, a running build, a URL or screenshots. On a project, run detection (`intake/request.md` → Detect).

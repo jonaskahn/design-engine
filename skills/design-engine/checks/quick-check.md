@@ -21,7 +21,7 @@ Finds DESIGN.md at root, `docs/` or `design/` (or `--design <path>`), reads `set
 
 - **No DESIGN.md, and docs is not an output:** put the settings and token fonts in a temporary file outside the project, pass it with `--design`, delete it after. Never leave a DESIGN.md the user didn't ask for.
 - **Not judged:** comments, log lines, thrown messages; in a folder also test files and minified bundles.
-- Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (taste-number tables) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
+- Flags: `--json` · `--max-soft <n>` (CI gate) · `--rules` (every rule) · `--tables` (the values of `rules/numbers.md`) · `--density <level>` · `--platform <name>` (native preview) · `--screen <screens/<name>.md>` (its `range:`) · `--range <safe|distinct|bold>`. One surface per scan.
 - Tiers: `FLOOR` (no ledger waiver; inline `slop-ok: <id> — <reason>` only records a detector false positive) · `HARD` (an inline `slop-ok` needs its reason) · `SOFT` · `CAL` (◐, shown, never counted; comfort rules report measured value, expected value, level).
 - **Cascade:** `cascade-floor` (Hard) names the reset or global rule that won and the padding it took. Fix that rule, not the component (`rules/build.md` → Screen is the truth).
 - **Tokens:** search changed code for raw colors, pixel sizes, radii, shadows and font names absent from DESIGN.md and the platform's system resources.

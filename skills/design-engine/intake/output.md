@@ -15,7 +15,7 @@ Outputs combine. `review` gives its report, nothing else. A project that already
 
 - **Unclear:** one line in the routing question, before the work, with a **Recommended** answer. It counts toward the four (`intake/request.md` → Turns). Example, a screenshot and "redesign this": "What should I give you: a mockup to look at (**Recommended**, you have no code here), a prompt for another tool, or a DESIGN.md?"
 - **Clear:** do not ask first. Do the task, then ask once at the end, naming only what they don't have yet: "Done. Do you also want an HTML mockup, a prompt for another tool, or this saved as DESIGN.md?" With a **Recommended** answer when one helps their next step, "none" otherwise.
-- **Never at the end:** they chose at the start, said "only" or "just", the run is unattended, or in `review`.
+- **Never at the end:** they chose at the start, said "only" or "just", the run is unattended, or the mode is `part` or `review`.
 - No answer means no. Never ask twice, never make an extra output "to be helpful".
 
 ## Mockup

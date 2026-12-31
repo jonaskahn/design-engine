@@ -1,6 +1,13 @@
 # Mode: tune
 
-Change, fix, restyle or add one component, section or screen inside something that exists. Goal: a change that looks like it was always there. Not an overhaul: a new look for one screen is `reshape · screen` (`modes/reshape.md`).
+Change, fix, restyle or add one component, section or screen inside something that exists. Goal: a change that looks like it was always there. One small fix: `modes/part.md`. Not an overhaul: a new look for one screen is `reshape · screen` (`modes/reshape.md`).
+
+## Load
+
+Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
+
+- **3 Build**: `rules/build.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
+- **4 Verify**: rest loaded
 
 ## Scope
 
@@ -40,7 +47,10 @@ The codebase breaks its own system (three button radii, raw hex beside tokens)? 
 
 Fix a wrong-looking part (no side padding, a lost background, a misplaced button) where the wrong value comes from, never with one more rule on top.
 
-1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` names the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope. Nothing outside the boundary changes on screen: fix it, one line saying so. Something does: ask once first (Scope), fixing the reset **Recommended**.
+1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` names the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope. Then the reach decides:
+   - nothing outside the boundary changes on screen: fix it, one line saying so;
+   - a neighbour changes, only back to a style the project already wrote for it (its own rule was losing, or DESIGN.md gives the value): fix it, and name each neighbour that changes;
+   - a look somebody chose would change: ask once first (Scope).
 2. **Override budget:** `rules/build.md` → Screen is the truth. Over it: stop and fix the base layer.
 3. **Check on screen.** Look at the part in every state it has (`rules/build.md` → Screen is the truth). Nothing renders: say **Not checked on screen**, never "fixed".
 

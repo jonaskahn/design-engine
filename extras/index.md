@@ -95,7 +95,9 @@ In every mode. With the named stage, or beside the file that names it.
 
 ## By mode
 
-Added to the same stage in `SKILL.md` → Load batches.
+Added to the same stage in `SKILL.md` → Load batches and in each mode file → Load.
+
+- **part.** Nothing: a small fix stays as light as in core.
 
 - **sketch, reshape.** 1: `extras/delivery/library.md` (library exists). 2: `extras/direction/trends.md`, `extras/direction/option-lists.md`, `extras/references/index.md`, market note. 3: `extras/delivery/pilot.md`, `extras/checks/gate.md`, `extras/checks/verify.md`, `extras/checks/review/page.md`, `extras/checks/review/context.md`, `extras/checks/review/component.md` (web, email). At confirmation: `extras/delivery/user-store.md`, `extras/delivery/library.md` (docs with a full library). 4: `extras/checks/review/page-later.md` (remaining screens).
 - **tune.** 1: `extras/delivery/library.md` (library exists), market note (`tune · market`, or a market-bound part). 3: `extras/checks/verify.md` (before any edit, for the baseline), `extras/checks/layout-drift.md`. 4: `extras/checks/gate.md`, `extras/checks/review/page.md`, `extras/checks/review/context.md`, `extras/checks/review/page-later.md`, `extras/checks/review/component.md` (web, email).

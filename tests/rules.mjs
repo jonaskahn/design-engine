@@ -32,6 +32,7 @@ const RULES = {
   'intake/request.md': ['Detect', 'Lock', 'Turns', 'Skipped or "you choose"'],
   'intake/host.md': ['Called by another skill'],
   'modes/tune.md': ['Harvest and lock', 'Fix the source first'],
+  'modes/part.md': ['Is it small', 'Load', 'Steps'],
   'modes/review.md': ['5. Learn'],
   'direction/palette.md': ['Build'],
   'elements/components.md': ['Every component'],

@@ -1,8 +1,16 @@
 # Mode: sketch
 
-New page, screen or app. Also runs the reopened slots of `reshape`. Files load in one batch per stage (`SKILL.md → Load batches`); each step names the file it uses. Skip a step whose decisions are already settled.
+New page, screen or app. Also runs the reopened slots of `reshape`. Files load in one batch per stage; each step names the file it uses. Skip a step whose decisions are already settled.
 
 Question turns: routing, direction pick, pilot confirmation. One more only for overflow (`intake/request.md` → Turns).
+
+## Load
+
+Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
+
+- **2 Direction** (steps 4–7): `direction/brief.md`, `direction/range.md`, `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`, preview files (native, sample pages asked)
+- **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `checks/app-tells.md`, check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
+- **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input); rest loaded
 
 ## Steps
 

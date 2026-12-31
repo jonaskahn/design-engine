@@ -2,6 +2,13 @@
 
 "Make it look like <URL / screenshot / app>", "extract this design". Output: a reusable design system *inspired by* the source. Copy the system (scales, roles, rhythm), never the pixels, never protected assets.
 
+## Load
+
+Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
+
+- **2 Extract and report**: `platforms/web/responsive.md` (live URL), `elements/motion.md` (Motion Map), `direction/palette.md`, `rules/anti-slop.md`, `rules/usability.md`, `checks/app-tells.md`, check, profile (native app screenshot)
+- **3–4**: after both picks: the next mode's batches from its stage 1, minus files already loaded
+
 ## 1. Settle the source
 
 More than one source: ask which one leads. Not reachable: ask for a screenshot. How close to stay is asked later, with the palette (step 4).

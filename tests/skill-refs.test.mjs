@@ -1,8 +1,9 @@
 // Every path a skill file cites must resolve from the skill root, every `path → Heading`
-// anchor must name a real heading, and SKILL.md's load batches must name real files that
-// agree with what each mode file uses.
+// anchor must name a real heading, and the load batches (SKILL.md for stage 1, each mode file for the rest)
+// must name real files that agree with what each mode file uses.
 import test from 'node:test';
 import { core, full, root } from './edition.mjs';
+import { MODES, stages } from './routes.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -122,7 +123,9 @@ test('SKILL.md keeps its frontmatter and size limits', () => {
   assert.ok(front, 'frontmatter');
   assert.match(front[1], /^name: design-engine$/m);
   const description = /^description: (.+)$/m.exec(front[1]);
-  assert.ok(description && description[1].length <= 1024, 'description at most 1024 characters');
+  assert.ok(description && description[1].length <= 480, 'description at most 480 characters');
+  // some hosts cut it after about 60 characters: what starts the skill comes first
+  for (const word of ['design', 'redesign', 'fix', 'review', 'UI', 'screen', 'page', 'app']) assert.match(description[1].slice(0, 60), new RegExp(`\\b${word}\\b`, 'i'));
   assert.doesNotMatch(description[1], /: |\s#/, 'the description stays plain YAML: no ": " or " #", or installers skip the skill');
   assert.match(front[1], /^license: \S+/m);
   assert.match(front[1], /^ {2}version: "\d+\.\d+\.\d+"$/m);
@@ -142,14 +145,16 @@ test('the plugin declares the skill alone, with no unknown field and no second /
 
 // The shared part of Load batches: bullets and case table, which count for every mode.
 const shared = batches.split('\n### ')[0];
+// one mode's batches: its stage 1 line and the Load section of its own file
+const modeBatch = (mode) => pathsIn(stages(mode).map((s) => s.text).join('\n'));
 
 // Placeholders (`platforms/<os>/look.md`, `extras/references/brands/<slug>.md`) match any one name.
 const extrasIndex = readFileSync(join(skill, 'extras/index.md'), 'utf8');
-const routedPatterns = [...prose(skillText), ...prose(extrasIndex)].flatMap(({ line }) => [...line.matchAll(/`([^`]+)`/g)]).map((m) => m[1].split(ARROW)[0].trim())
+const routedPatterns = [...prose(skillText), ...prose(extrasIndex), ...MODES.flatMap((m) => stages(m).map((s) => ({ line: s.text })))].flatMap(({ line }) => [...line.matchAll(/`([^`]+)`/g)]).map((m) => m[1].split(ARROW)[0].trim())
   .filter((p) => /^[\w<>./-]+\.md$/.test(p))
   .map((p) => new RegExp(`^${p.replace(/[.]/g, '\\.').replace(/<[^>]+>/g, '[\\w-]+')}$`));
 
-test('SKILL.md or the extras index names every skill file, so none is unreachable', () => {
+test('SKILL.md, a mode\'s Load list or the extras index names every skill file, so none is unreachable', () => {
   const lost = files.map((f) => relative(skill, f))
     .filter((f) => f !== 'SKILL.md' && f !== 'extras/index.md' && !f.startsWith('extras/checks/review/prompts/'))
     .filter((f) => !routedPatterns.some((p) => p.test(f)));
@@ -173,8 +178,8 @@ test('a case file named per OS exists for every OS its row takes', () => {
   assert.deepEqual(missing, []);
 });
 
-test('every file in the SKILL.md batch and profile tables exists', () => {
-  const missing = [...new Set([...pathsIn(batches), ...pathsIn(profiles)])]
+test('every file in the batches and the profile tables exists', () => {
+  const missing = [...new Set([...pathsIn(batches), ...MODES.flatMap(modeBatch), ...pathsIn(profiles)])]
     .filter((p) => !existsSync(join(skill, p)));
   assert.deepEqual(missing, []);
 });
@@ -185,10 +190,9 @@ test('every file in the SKILL.md batch and profile tables exists', () => {
 test('each mode file cites only files its load batches name', () => {
   const routed = new Set(pathsIn(profiles).concat(pathsIn(section(skillText, 'Surface')),
     pathsIn(shared), ['SKILL.md']));
-  const modeBatch = (mode) => pathsIn(section(batches.replace(/\n### /g, '\n## '), mode));
-  const handoff = { reshape: ['sketch'], mirror: ['sketch', 'tune', 'reshape'] };
+  const handoff = { part: ['tune'], reshape: ['sketch'], mirror: ['sketch', 'tune', 'reshape'] };
   const outside = [];
-  for (const mode of ['sketch', 'tune', 'mirror', 'reshape', 'review']) {
+  for (const mode of MODES) {
     const allowed = new Set([...routed, ...modeBatch(mode), ...(handoff[mode] || []).flatMap(modeBatch)]);
     for (const r of refs(join(skill, `modes/${mode}.md`))) {
       if (r.path.startsWith('modes/') || /^(extras\/)?scripts\//.test(r.path)) continue;

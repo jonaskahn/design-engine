@@ -11,6 +11,7 @@ Contents: Editions · Tests · Releases · Release ZIPs · Slash command · Proj
 - Paths in every file are written from the skill root of a full install, so `extras/checks/gate.md` is right after an install. In the repo, `extras/` sits at the root; its scripts look in both places.
 - Core never names `extras/`, except one line in `SKILL.md`. A rule both editions need lives in core, and extras cite it. `extras/index.md` says when each extra file loads.
 - `tests/edition.mjs` builds the full edition in a temp folder. Tests check links in both editions, that no file is unreachable, and that core stays under 90 files, 28 KB a file and 1,300 words in `SKILL.md`.
+- `SKILL.md` → Load batches holds stage 1 of each mode; the mode file → Load holds its later stages. `tests/routes.test.mjs` reads both and fails when a kind of job loads more than its limit: a small fix 30 KB, 45 KB when the part takes input or moves. A new bracketed condition in a route must be named there.
 
 ## Tests
 
@@ -19,6 +20,8 @@ Run all script regression tests (Node.js 22+ and Bash; no npm dependencies):
 ```sh
 bash scripts/test.sh
 ```
+
+**Numbers.** Taste numbers are edited in the tables at the top of `slop-scan.mjs`. Then run `node scripts/numbers.mjs`: it writes `rules/numbers.md` and the duration steps in `platforms/web/motion.md`. A test fails when they disagree.
 
 **Key rules.** `tests/rules.test.mjs` compares the floors, precedence, Hard rules, duties and platform numbers with `tests/rules.json`: the numbers, the IDs and the words that turn a meaning (never, only, fails), not the wording. A failing line names the rule and what changed. Meant it? Run `node tests/rules.mjs --write`, read the diff and commit both files.
 
@@ -59,7 +62,7 @@ Never add a command file named `design-engine`: Claude Code could then run the w
 skills/design-engine/        # core
 ├── SKILL.md                 # entry point: routes and per-stage load batches
 ├── intake/                  # what they want, what the project and the host have, which output
-├── modes/                   # sketch, tune, mirror, reshape, review
+├── modes/                   # sketch, part, tune, mirror, reshape, review
 ├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop
 ├── direction/               # how it should look: brief, pick, palette, range, plan check
 ├── elements/                # how each piece is made: components, forms, icons, motion, copy

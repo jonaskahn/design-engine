@@ -12,7 +12,7 @@ Run on every component designed, built or touched. Skip rows that don't apply; n
 - **Tokens:** every color, size, radius and spacing value from DESIGN.md or platform resources. No raw values.
 - **Target size:** `UX-F1`. Native: drawn control follows `platforms/<platform>/look.md` → Control metrics; the hit area is larger than the drawn control only where the platform's own control does that. State is never shown by color alone (`UX-F2`).
 - **Spacing:** `UX-S6`, judged on the rendered value, not the rule that set it.
-- **Text:** survives 200% text, Dynamic Type accessibility sizes and Android font scale, no clipping or overlap. Long and localized strings (`TEXT.expansion`, scanner tables) wrap or truncate on purpose.
+- **Text:** survives 200% text, Dynamic Type accessibility sizes and Android font scale, no clipping or overlap. Long and localized strings (`TEXT.expansion`, `rules/numbers.md`) wrap or truncate on purpose.
 - **Fit:** content stays inside its control at every text size in the matrix. Plan each label's longest real or localized string: wrap (list rows, alerts, body), ellipsis with the full text in the accessible name (bars, buttons, chips, tabs), or more room (stacked buttons, a sheet footer turning vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding come from the control's metric and stay fixed: the label gives way, not the padding. The probe's fit check runs in every state.
 - **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and glass slider extremes.
 - **Motion:** native where the component has one; custom motion per `elements/motion.md` → Eye comfort (tokens, interruptible, enter and exit, reduced-motion replacement).

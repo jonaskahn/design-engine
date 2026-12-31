@@ -40,7 +40,7 @@ Contract rules (every look): 17 (animations off). The rest are idiom: judged whe
 16. Status with InlineMessage, empty views with PlaceholderMessage, deletes followed by a passive notification with Undo. Destructive delete uses red `edit-delete`.
 17. Animate only with Units durations; they follow the Animation speed slider. With animations off, every transition is instant or static.
 18. Shortcuts are modifier + alphanumeric, never a bare function key.
-19. Lines of text stay within the KDE measure in the scanner's MEASURE table (`MEASURE.maxChBy.kde`, `scripts/slop-scan.mjs --tables`); leave 50 % room for translated strings.
+19. Lines of text stay within the KDE measure (`MEASURE.maxChBy.kde`, `rules/numbers.md`); leave 50 % room for translated strings.
 20. Dialog buttons in the KDE order: Help and Reset at the left, then right-aligned Yes, No, actions, OK, Apply, destructive, Cancel last. Let `QDialogButtonBox` or `standardButtons` place them.
 
 ## Foundations

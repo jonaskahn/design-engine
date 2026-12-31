@@ -74,7 +74,7 @@ Detect: S = `scripts/slop-scan.mjs` · V = screenshot test (`checks/quick-check.
 | UX-S10 | **State coverage.** Design these states for every data view: empty (with next action), loading, error (with retry), partial and success. Every flow ends in closure. A missing error state on async data is Hard (UX-H6). | A | — |
 | UX-S11 | ◐ **Density fits posture.** Sovereign tools may be compact with keyboard paths. Transient tools are quick in and out. Occasional and marketing surfaces may be comfortable. The context decides (`rules/comfort.md` → Levels). | A | — |
 | UX-S12 | **Engagement mechanics justified.** Streaks, variable rewards, notifications, autoplay, infinite feeds: each needs a Manipulation Matrix note in the brief (would the makers use it; does it improve users' lives) and a visible way to limit it. | A | — |
-| UX-S13 | ◐ **Comfortable inside** (`rules/comfort.md`; numbers: scanner `COMFORT` table). Content clear of the edge on every side; text size and leading fit the density level; no pure black on pure white. Labels and icons stay inside their control at every text size (`elements/components.md` → Every component, Fit). | S + V | ◐ `tight-padding`, ◐ `small-text`, ◐ `tight-leading`, ◐ `pure-black-white`, ◐ `nowrap-no-overflow`, ◐ `content-overflow` |
+| UX-S13 | ◐ **Comfortable inside** (`rules/comfort.md`; numbers: `COMFORT` in `rules/numbers.md`). Content clear of the edge on every side; text size and leading fit the density level; no pure black on pure white. Labels and icons stay inside their control at every text size (`elements/components.md` → Every component, Fit). | S + V | ◐ `tight-padding`, ◐ `small-text`, ◐ `tight-leading`, ◐ `pure-black-white`, ◐ `nowrap-no-overflow`, ◐ `content-overflow` |
 
 ## Platform conventions
 

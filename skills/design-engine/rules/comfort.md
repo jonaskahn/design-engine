@@ -1,6 +1,6 @@
 # Comfort
 
-How a screen feels after an hour: space, text size and leading, contrast without glare. Principles and vocabulary only. **No taste numbers here.** They live in tables atop `scripts/slop-scan.mjs` (`COMFORT`, `MEASURE`; all: `--tables`). The scanner measures the build against them. Most are this skill's opinion; a comment beside each table says which are not. Standards keep their own numbers (target size, contrast, text spacing).
+How a screen feels after an hour: space, text size and leading, contrast without glare. Principles and vocabulary only. **No taste numbers here.** They live in `rules/numbers.md` (`COMFORT`, `MEASURE`). The scanner measures the build against them. Most are this skill's opinion; the comments beside the scanner tables say which are not. Standards keep their own numbers (target size, contrast, text spacing).
 
 ## Levels
 

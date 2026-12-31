@@ -23,13 +23,13 @@ An agent skill that designs, fixes and reviews web, mobile and desktop screens, 
 | When | Say | You get |
 |---|---|---|
 | You start from nothing | “Design a habit tracker for web, iOS, and Android.” | A direction to pick, then the screen or mockup you want |
-| One part looks wrong | “Fix the spacing on our SwiftUI settings screen.” | A small fix that fits the rest of the app |
+| One part looks wrong | “Fix the spacing on our SwiftUI settings screen.” | A small fix that fits the rest of the app, reported in three lines |
 | You like how something looks | “Make our pricing page look like this screenshot.” | A design system inspired by it, not a copy |
 | The whole product needs a new look | “Give this product a new look.” | A redesign that studies the current one first |
 | You need the next screen | “Build the billing screen using our DESIGN.md.” | A new screen that matches the saved design |
 | You want a second opinion | “What's wrong with this screen?” | Ranked findings, no files changed |
 
-The skill picks the mode from your words. You can also name it, in the order above: `sketch`, `tune`, `mirror`, `reshape`, `continue` or `review`.
+The skill picks the mode from your words. You can also name it, in the order above: `sketch`, `part` (a small fix) or `tune` (a larger change), `mirror`, `reshape`, `continue` or `review`.
 
 You get only the output you want: the changed screen, an HTML mockup, a prompt for another tool, or a `DESIGN.md`. If it is not clear, the skill asks first and suggests one. If it is clear, it does the work and asks once at the end if you want anything else.
 
