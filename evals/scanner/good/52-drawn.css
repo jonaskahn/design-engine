@@ -1,0 +1,8 @@
+.route .start { border-bottom: 3px solid var(--line); border-left: 3px solid var(--line); border-bottom-left-radius: 100%; }
+.panel-handle::after { border-right: 2px solid #888; border-bottom: 2px solid #888; }
+.text-field { border-bottom: 1px solid var(--line); }
+.amount { border: 1px solid var(--line); border-left: 0; }
+kbd { border: 1px solid var(--line); box-shadow: inset 0 -1px 0 var(--line); }
+.hint { border-bottom: 1px dotted currentColor; }
+.theme { --alert-border-left-width: 1px; }
+.attachment + .attachment { border-top: 1px solid var(--line); }

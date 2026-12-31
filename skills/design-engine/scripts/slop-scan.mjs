@@ -10,8 +10,9 @@
 //                      [--range safe|distinct|bold] [--screen <docs/designs/screens/x.md>]
 //                      [--baseline <before.json>] [--platform web|ios|android|macos|windows|gnome|kde]
 //
-// Read as code: comments, log calls and thrown messages are never judged. In a folder, test files (*.test.*, __tests__/)
-// and minified bundles are left out; name a test file to scan it.
+// Read as code: comments, log calls and thrown messages are never judged. In a folder, test files (*.test.*, __tests__/,
+// tests/, *.stories.*) and build output are left out; name a test file to scan it. In doubt it stays quiet: a list row,
+// a joined box or a part that may name itself is left to the visual pass. How often it is right: evals/accuracy in the repo.
 //
 // Tiers: floor (rules/base.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -187,6 +188,7 @@ const DEV_MESSAGE = new RegExp([
   String.raw`\b(?:console|log|logger|logging|Log|Logger|Timber|slog|tracing|winston|pino)(?:\.|::)(?:log|info|debug|warn|warning|error|trace|verbose|fatal|critical|exception|notice|success|assert|group|groupCollapsed|table|[deivw]|wtf)!?\s*\(`,
   String.raw`\b(?:NSLog|os_log|debugPrint|println!?|eprintln!|fmt\.\w*[Pp]rint\w*|Console\.Write(?:Line)?|Debug\.\w+|g_(?:print|warning|message|debug|critical))\s*\(`,
   String.raw`\b(?:throw|raise)\s+(?:new\s+)?[\w.]+\s*\(`,
+  String.raw`\b[A-Z]\w*(?:Error|Exception)\s*\(`,
   String.raw`\b(?:fatalError|preconditionFailure|panic!?)\s*\(`,
 ].join('|'), 'g');
 const PRINT = /(?<![\w.])print\s*\(/g; // the console in these languages; window.print() elsewhere
@@ -262,8 +264,17 @@ function markTags(text) {
 }
 
 // tests describe a screen, they are not one; a minified bundle is somebody else's build output
-const TEST_FILE = /(?:^|[\\/])(?:__tests__|__mocks__)[\\/]|\.(?:test|spec|cy)\.[cm]?[jt]sx?$|_test\.(?:dart|go|py)$|(?:^|[\\/])test_[^\\/]*\.py$|[a-z]Tests?\.(?:kt|swift|cs)$/;
-const isBundle = (text, ext) => /^\.m?js$/.test(ext) && (/^\s*(?:\/\*[\s\S]*?\*\/\s*)?!function\s*\(/.test(text) || (text.length > 2000 && text.length / text.split('\n').length > 500));
+const TEST_FILE = /(?:^|[\\/])(?:__tests__|__mocks__)[\\/]|\.(?:test|spec|cy|stories)\.[cm]?[jt]sx?$|_test\.(?:dart|go|py)$|(?:^|[\\/])test_[^\\/]*\.py$|[a-z]Tests?\.(?:kt|swift|cs)$/;
+// folders that hold tests; `components/test/` in a testing tool is a screen, so under a screen folder the plain words stay in
+const TEST_DIRS = new Set(['e2e', 'fixtures', '__fixtures__', 'androidTest', 'commonTest', 'jvmTest']);
+const TEST_WORDS = new Set(['test', 'tests', 'testing', 'Tests']);
+const SCREEN_DIR = /^(?:components|pages|routes|views|screens|features)$/;
+// server code, build scripts and sample data show nothing on this product's screens
+const OFF_SCREEN = /(?:^|[\\/])(?:server|backend|scripts?|bin|cli|tools|build-logic|extra|migrations|notification-providers)[\\/][^\n]*\.(?:[cm]?[jt]s|kts?|dart|py|swift)$|(?:^|[\\/])src[\\/]debug[\\/]|(?:^|[\\/])(?:examples?|samples?|playground|catalog|storybook)[\\/][^\n]*\.(?:ts|js|kts?|dart|swift)$|(?:^|[\\/])[^\\/]*-(?:server|backend|cli)[\\/][^\n]*\.[cm]?[jt]s$|(?:Preview(?:Parameter)?Provider|[Ss]ample-?[Dd]ata|[Mm]ock-?[Dd]ata|[Ss]eed|[Ss]torybook\w*|[_-]mocked)\w*\.\w+$/;
+// a stylesheet or page of one long line per rule set is build output or a saved page, and a known library is not this project's
+const LIBRARY = /(?:^|[\\/])(?:bootstrap|leaflet|jquery|font-?awesome|swagger-ui|ckeditor|tinymce|mathjax|katex|highlight(?:js)?|prism|normalize)(?:[-.\w]*\.(?:s?css|less|js)$|[\\/])/i;
+const longLines = (text) => text.length > 2000 && text.length / text.split('\n').length > 400;
+const isBundle = (text, ext, rel = '') => LIBRARY.test(rel) || (/^\.(?:css|html?|xml)$/.test(ext) && longLines(text)) || (ext === '.css' && /--tw-divide-y-reverse|\/\*! tailwindcss v/.test(text)) || /\.(?:g|generated)\.\w+$/.test(rel) || /^\.m?js$/.test(ext) && (/^\s*(?:\/\*[\s\S]*?\*\/\s*)?!function\s*\(/.test(text) || (text.length > 2000 && text.length / text.split('\n').length > 500));
 
 const NEUTRAL_VALUE = /^\s*['"]?\s*(none|0|0px|0rem|hidden|transparent|initial|unset|inherit)\s*['"]?\s*(!important)?\s*$/i;
 
@@ -458,7 +469,7 @@ function oneSidedBorders(line, ext) {
   const hits = [];
   if (WEB.has(ext) || ext === '.ui' || ext === '.qml') {
     // CSS / SCSS / GTK CSS / inline style attributes
-    for (const m of line.matchAll(/\bborder-(?:left|right|top|bottom|inline|block|inline-start|inline-end|block-start|block-end)(-(?:width|style|color))?\s*:\s*([^;}{"]+)/gi)) {
+    for (const m of line.matchAll(/(?<![\w-])border-(?:left|right|top|bottom|inline|block|inline-start|inline-end|block-start|block-end)(-(?:width|style|color))?\s*:\s*([^;}{"]+)/gi)) {
       if (NEUTRAL_VALUE.test(m[2]) || seeThrough(m[2])) continue;
       hits.push({ match: m[0].trim(), at: m.index, side: m[0].match(/border-(\w+)/i)[1].toLowerCase(), only: m[1] && m[1] !== '-width' ? m[1].slice(1) : null, width: m[1] && m[1] !== '-width' ? null : borderWidth(m[2]) });
     }
@@ -498,7 +509,7 @@ function oneSidedBorders(line, ext) {
 // Unless Borders is strict, a row separator in a table, list, or menu is structure (rules/anti-slop.md → Hard tells).
 const STRUCT_TAG = /<(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd)\b|<(?:[A-Z]\w*\.)?(?:Table(?:Row|Cell|Head|Header|Body|Footer)?|DataRow|Tr|Td|Th|(?:List|Menu|Command)Item)\b|\brole=["'{]*(?:row|cell|listitem|menuitem|option|treeitem|gridcell|columnheader)/i;
 const STRUCT_LIST = /<(?:ul|ol|table|tbody|menu|dl)\b|\brole=["'{]*(?:list|table|grid|listbox|menu|tree)/i;
-const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|item)(?=$|[\s,:.[>+~_-])|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
+const STRUCT_SEL = /(?:^|[\s,>+~.#-])(?:tr|td|th|li|thead|tbody|tfoot|table|dt|dd|row|cell|list|list-item|menu-item|table-row|table-cell|table-header|[\w-]*[a-z](?:Row|Cell|Item)|(?:dropdown|menu)-(?:divider|separator)|item)(?=$|[\s,:.[>+~_-])|[+~]\s*[.&\w]|:not\(:(?:last|first)-child\)|:(?:last|first)-child|\[role=["']?(?:row|cell|listitem|menuitem|option)/i;
 // the innermost tag whose attributes hold this column
 const tagAround = (at, col) => (MARKUP_EXT.has(at.ext) || JS_EXT.has(at.ext) ? tagsIn(at.text).findLast((t) => !t.close && t.index < at.offset + col && t.end > at.offset + col) : undefined);
 // the declarations or classes that style the same element: its tag, else the text between the nearest braces
@@ -513,10 +524,40 @@ function styleAround(at, col) {
 const ZERO_BOX = [/(?:^|[\s;{,"'])width\s*:\s*["']?0(?:px)?\s*(?:["';,}]|$)/, /(?:^|[\s;{,"'])height\s*:\s*["']?0(?:px)?\s*(?:["';,}]|$)/];
 // Borders can draw a thing instead of a line: a tooltip arrow (an empty box, or sides that meet two transparent
 // ones) and a spinner (a turning circle). These are not stripes or dividers.
+const selectorBefore = (at, col) => { const s = at.text.slice(0, at.offset + col), open = s.lastIndexOf('{'); return /resiz|handle|chevron|caret|check/i.test(s.slice(Math.max(0, s.lastIndexOf('}', open)), open)) ? ' rotate(' : ''; };
+// a text field's own line, a key cap, a drag handle and a marked word are drawn with borders on purpose
+const DRAWN = /(?:^|[\s,>+~.#&_-])(?:input|textarea|text-?(?:box|field)|field|underline|kbd|key|resize\w*|handle|grip|changed|mark|highlight\w*|ins|del|hr|divider|separator)(?![a-z])/i;
+function drawnOnPurpose(at, col) {
+  const tag = tagAround(at, col), next = tag && at.text.slice(tag.end + 1, tag.end + 12);
+  // an empty box is a separator somebody placed; `styled(Input)` and `const Separator = styled.div` say what they are
+  if (tag && !tag.self && new RegExp(`^\\s*</${tag.tag}`).test(next)) return true;
+  const styled = JS_EXT.has(at.ext) && /(?:const|let)\s+(\w+)\s*=\s*styled(?:\.\w+|\([^`]*?\))[^`]*`[^`]*$/.exec(at.text.slice(Math.max(0, at.offset + col - 1500), at.offset + col));
+  if (styled && /(?:Input|Textarea|TextField|Separator|Divider|Hr)$/.test(styled[1])) return true;
+  if (tag) return /^(?:input|textarea|hr|kbd|mark|ins|del)$/i.test(tag.tag) || (tag.self && /menu|dropdown|options/i.test(at.rel)) || /\b(?:depth|indent|level)\b/.test(tag.attrs);
+  if (!CSS_EXT.has(at.ext) && !IN_PAGE.test(at.rel)) return false;
+  const s = at.text.slice(0, at.offset + col), open = s.lastIndexOf('{'), from = Math.max(s.lastIndexOf('}', open), s.lastIndexOf(';', open), s.lastIndexOf('{', open - 1));
+  const last = s.slice(from + 1, open).split(',')[0].trim().split(/\s+/).at(-1);
+  return DRAWN.test(last) || /^\.(?:border|divide)-(?:start|end|top|bottom|left|right|[lrtbsexy])$/.test(last); // the second: a utility class defined, not used
+}
 function drawsShape(at, col) {
   const css = styleAround(at, col);
+  if (drawnOnPurpose(at, col)) return true;
+  const sides = new Set([...css.matchAll(/\bborder-?(left|right|top|bottom)(?:-?width)?["']?\s*:\s*["']?(?!0|none)/gi)].map((m) => m[1].toLowerCase()));
+  if (sides.size === 3) return true;
+  const small = (name) => { const m = new RegExp(`(?:^|[\\s;{])${name}\\s*:\\s*(\\d*\\.?\\d+)(px|r?em)`).exec(css); return m && +m[1] * (m[2] === 'px' ? 1 : 16) <= 16; };
+  if (sides.size === 2 && sides.has('left') !== sides.has('right') && small('width') && small('height')) return true;
+  // three sides, or one side given to the neighbour (`border-left: 0`), are a box joined to the next one
+  if (/(?<![\w-])border-x(?![\w-])/.test(css) && /(?<![\w-])border-[tb](?![\w-])/.test(css)) return true;
+  if (/\bborder\s*:\s*(?!0|none)[^;]+;/.test(css) && /\bborder-(?:left|right|top|bottom)\s*:\s*(?:0|none)/.test(css)) return true;
+  const reset = /\bborder-(left|right|top|bottom)\s*:\s*(?:0|none)\b/.exec(css), drawnSide = /\bborder-(left|right|top|bottom)\s*:\s*(?!0|none)/.exec(css);
+  if (reset && drawnSide && { left: 'right', right: 'left', top: 'bottom', bottom: 'top' }[reset[1]] === drawnSide[1]) return true;
+  if (/\bborder\s*:\s*(?!0|none)[^;]+;/.test(css) && /\binset\b/.test(css.slice(css.indexOf('shadow')))) return true;
   if (ZERO_BOX.every((re) => re.test(css)) || (/\bw-0\b/.test(css) && /\bh-0\b/.test(css)) || /(?<![\w-])size-0\b/.test(css)) return true;
   if (/border-radius\s*:\s*(?:50%|9{3,}px)|borderRadius\s*:\s*["']?(?:50%|9{3,})|\brounded-full\b/.test(css) && /\banimation(?:-name)?\s*:|\banimate-/.test(css)) return true;
+  // two sides that meet in a round corner or a turned box draw a connector, a check mark or a chevron
+  const drawn = new Set([...css.matchAll(/\bborder-(left|right|top|bottom)(?:-width)?\s*:\s*(?!0|none)/gi)].map((m) => m[1].toLowerCase()));
+  if (drawn.size === 2 && drawn.has('left') !== drawn.has('right') && /border-(?:top|bottom)-(?:left|right)-radius\s*:|\brotate(?:Z)?\s*[(:]/i.test(css + selectorBefore(at, col))) return true;
+  if (/\bborder-?(?:left|right|top|bottom)[^;}\n]*var\(--[\w-]*(?:connector|line-color|edge)/i.test(css)) return true;
   let clear = 0;
   for (const m of css.matchAll(/\bborder-?(left|right|top|bottom|inline|block)(?:-?(?:start|end))?\s*:\s*([^;}]*?)(?=[;}\n,]|$)/gi)) if (seeThrough(m[2]) && borderWidth(m[2])) clear += /^(?:inline|block)$/i.test(m[1]) && !/start|end/i.test(m[0]) ? 2 : 1;
   for (const m of css.matchAll(/\bborder-([lrtbsexy])-transparent\b/g)) clear += /[xy]/.test(m[1]) ? 2 : 1;
@@ -528,20 +569,33 @@ function paintsClearSide(at, hit) {
   for (const m of at.text.matchAll(re)) if (seeThrough(m[1]) && borderWidth(m[1]) && !drawsShape({ ...at, offset: 0 }, m.index)) return true;
   return false;
 }
-const oneSided = (line, ext, at) => oneSidedBorders(line, ext).filter((h) => (!h.only || (h.only === 'color' && paintsClearSide(at, h))) && !drawsShape(at, h.at));
+const oneSided = (line, ext, at) => oneSidedBorders(line, ext).filter((h) => !/var\(--[\w-]*(?:text-?(?:box|field)|input)/i.test(h.match) && (!h.only || (h.only === 'color' && paintsClearSide(at, h))) && !drawsShape(at, h.at));
 
+const ROW_NAME = /(?:class(?:Name)?|data-testid|data-slot)\s*=\s*[{"'`]*[^>"'`]*["'`]?[^>"'`]*(?<![\w-])(?:[\w-]+-)?(?:table-(?:row|header|head|cell)|list-item|menu-item|group\/(?:row|item))(?![\w-])/i;
+// one of many: the element is drawn once per item, so a line under it separates rows
+const repeated = (at, tag) => /(?:^|\s)(?::?key\s*=|v-for\s*=|\*ngFor)/.test(tag.attrs) || /\{#each\b[^\n]*\}\s*$/.test(at.text.slice(Math.max(0, tag.index - 200), tag.index));
+// drawn for all but the first or last of many: `i > 0 && …`, `last:border-0`
+const BETWEEN = /\b(?:i|idx|index|col|row|n)\s*(?:>|!==?)\s*0\b|!\s*(?:is)?(?:last|first)\b|\b(?:last|first):border-(?:\w-)?(?:0|none)\b|\b(?:last|first):hidden\b/i;
+const ITEM_NAME = /(?:const|function)\s+\w*(?:option|row|item|cell)\w*\s*[=(][^;]{0,400}$/i;
 function structuralContext(line, at, col = 0) {
+  if (/(?<![\w-])divide-y(?![\w-])/.test(line.slice(col, col + 40).split(/[\s"'`]/)[0])) return true;
   if (STRUCT_TAG.test(line)) return true;
   if (/\bdivide-[xy]\b/.test(line) && STRUCT_LIST.test(line)) return true;
   if (!at) return false;
   const tag = tagAround(at, col);
-  if (tag) return STRUCT_TAG.test(at.text.slice(tag.index, tag.end));
+  if (tag) return STRUCT_TAG.test(at.text.slice(tag.index, tag.end)) || ROW_NAME.test(tag.attrs) || repeated(at, tag) || (/hover:|cursor-pointer/.test(tag.attrs) && ITEM_NAME.test(at.text.slice(Math.max(0, tag.index - 400), tag.index)));
+  if (/:\s*\w*row\w*\s*,?\s*$/i.test(line)) return true; // borderBottom: rowBorder
   // CSS: look back for the selector that opens the block this declaration sits in
   for (let j = at.i; j >= Math.max(0, at.i - 12); j--) {
     const l = at.lines[j];
     if (j < at.i && /[}]/.test(l)) break;
     const m = l.match(/^\s*([^{};]+)\{/);
-    if (m && !/^\s*@/.test(m[1])) return STRUCT_SEL.test(m[1]);
+    if (m && !/^\s*@/.test(m[1])) {
+      if (STRUCT_SEL.test(m[1]) || !m[1].includes('&')) return STRUCT_SEL.test(m[1]);
+      // `.dark & { … }`: the block around it names the element
+      const depth = l.search(/\S/), up = at.lines.slice(Math.max(0, j - 60), j).findLast((x) => /\{\s*$/.test(x) && x.search(/\S/) < depth);
+      return !!up && STRUCT_SEL.test(up);
+    }
   }
   return false;
 }
@@ -551,11 +605,27 @@ const UI_TOOLKIT = /\b(?:gi\.repository|gtk\d*|adw|libadwaita|relm4|PyQt\d|PySid
 // "only 3 left" and "ends in" sell only where something is sold
 const SELLS = /\b(?:offers?|sale|deals?|discounts?|promo\w*|coupons?|checkout|cart|hurry|limited)\b|countdown/i;
 
+// inside ``` … ``` of a page written in MDX
+const fenced = (at) => at.lines.slice(0, at.i).filter((l) => /^\s*(?:```|~~~)/.test(l)).length % 2 === 1;
+const EMOJI = /\p{Emoji_Presentation}|(?![©®™])\p{Extended_Pictographic}\uFE0F/gu;
+// a file with a hundred emoji, or a script with forty, is a picker's table, not a screen
+let emojiCount = { text: null, n: 0 };
+function emojiTable(text, ext) {
+  if (emojiCount.text !== text) emojiCount = { text, n: [...text.matchAll(EMOJI)].length };
+  return emojiCount.n >= (/^\.m?[jt]s$/.test(ext) ? 40 : 100);
+}
+// An icon opens its text or closes a short one ("✨ Browse", "Saved ✅"). Inside a sentence, or after a long one, it is what somebody wrote.
+function standsAsIcon(line, m) {
+  const before = line.slice(0, m.index).split(/["'`>]/).at(-1), after = line.slice(m.index + m[0].length).split(/["'`<]/)[0];
+  const words = (v) => /[\p{L}\p{N}]/u.test(v.replace(/\$?\{[^}]*\}/g, ' '));
+  return !words(before) || (!words(after) && before.trim().length <= 30);
+}
+
 const LINE_RULES = [
   {
     id: 'one-sided-accent', tier: 'hard', scope: 'all',
     hint: 'A stripe on one side (>1px, or an inset single-side shadow). Use a full border, a tinted surface, a leading icon, or type weight.',
-    test: (line, ext, at) => oneSided(line, ext, at).filter((h) => h.width !== null && h.width > 1).map(({ match }) => ({ match })),
+    test: (line, ext, at) => oneSided(line, ext, at).filter((h) => h.width !== null && h.width > 1 && h.width < 12 && !(h.width <= 2 && at.borders !== 'strict' && /(?:border|divide)-(?:b|t|y|bottom|top)/.test(h.match) && structuralContext(line, at, h.at) && /<t(?:r|h|d|head|body|foot)\b/.test(line + (tagAround(at, h.at) ? `<${tagAround(at, h.at).tag} ` : '')))).map(({ match }) => ({ match })),
   },
   {
     id: 'one-sided-divider', tier: 'hard', scope: 'all',
@@ -563,18 +633,22 @@ const LINE_RULES = [
     test: (line, ext, at) => {
       const hits = oneSided(line, ext, at).filter((h) => h.width === null || h.width <= 1);
       if (!hits.length) return [];
+      // a dotted or dashed underline marks a word that explains itself, as a browser draws <abbr>
+      const mark = (h) => /^border-?bottom[^,;]*\b(?:dashed|dotted)\b/i.test(h.match);
       const structural = (h) => at.borders !== 'strict' && structuralContext(line, at, h.at);
-      return hits.filter((h) => !structural(h) || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match)).map(({ match }) => ({ match }));
+      return hits.filter((h) => !mark(h) && !BETWEEN.test(line) && (!structural(h) || !/(?:border|divide)-?(?:b|t|y|bottom|top|block)|border-(?:bottom|top)|border(?:Bottom|Top)/.test(h.match))).map(({ match }) => ({ match }));
     },
   },
   {
     id: 'emoji-icon', tier: 'hard', scope: 'all',
     hint: 'Use the platform icon set (SF Symbols, Material Symbols, Fluent, Adwaita, Breeze) or the project set. Real user content (chat messages, reactions) gets `slop-ok: emoji-icon — <reason>`.',
     test: (line, ext, at) => {
-      const hits = [...line.matchAll(/\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu)];
-      if (!hits.length || ext === '.json' || (['.py', '.go', '.rs'].includes(ext) && !UI_TOOLKIT.test(at.text))) return [];
+      const hits = [...line.matchAll(EMOJI)];
+      if (!hits.length || ext === '.json' || (['.py', '.go', '.rs'].includes(ext) && !UI_TOOLKIT.test(at.text)) || OFF_SCREEN.test(at.rel) || /emoji/i.test(at.rel) || /\b(?:name|id|key)\s*=\s*["'][^"']*sample/i.test(line) || (ext === '.mdx' && fenced(at)) || emojiTable(at.text, ext) || hits.length >= 6) return [];
       // `value: "👍"`, `reaction="🎉"`: the emoji is the data, picked by a user
-      return hits.filter((m) => !/\b(?:value|reactions?)["']?\s*[:=]\s*[[{]*\s*["'`]$/i.test(line.slice(0, m.index))).map((m) => ({ match: m[0] }));
+      // and so is a key: `"👍": "thumbs up"`
+      const hit = hits.find((m) => !/^["']\s*:/.test(line.slice(m.index + m[0].length)) && !/\b(?:value|reactions?)["']?\s*[:=]\s*[[{]*\s*["'`]$/i.test(line.slice(0, m.index)) && standsAsIcon(line, m));
+      return hit ? [{ match: hit[0] }] : []; // one a line: two in a label are one repair
     },
   },
   {
@@ -670,7 +744,7 @@ const LINE_RULES = [
       const timer = line.match(/\b(?:deadline|endsAt|endTime|expiresAt|expiry|countdown|timerEnd)\w*\s*[:=]\s*(?:new Date\(\s*)?Date\.now\(\)\s*\+/i);
       const out = [];
       for (const p of pats) { const m = line.match(p); if (m) out.push({ match: m[0] }); }
-      if (timer && SELLS.test(at.text)) out.push({ match: timer[0] });
+      if (timer && !/\.[cm]?[jt]s$/.test(at.rel) && SELLS.test(at.text)) out.push({ match: timer[0] });
       return out;
     },
   },
@@ -717,7 +791,11 @@ const LINE_RULES = [
   {
     id: 'generic-error', tier: 'hard', scope: 'all',
     hint: 'An error with no next step (UX-H5). Say what happened and how to fix it, next to the cause.',
-    test: (line) => {
+    test: (line, ext, at) => {
+      if (OFF_SCREEN.test(at.rel) || (/["']?title["']?\s*[:=]/i.test(line) && /["']?(?:description|message|body|detail)[\w-]*["']?\s*[:=]/i.test(`${at.lines[at.i - 1] ?? ''}${at.lines[at.i + 1] ?? ''}`))) return [];
+      if (ext === '.json') line = line.replace(/^\s*"(?:[^"\\]|\\.)*"\s*:/, '');
+      if (/^\.kts?$/.test(ext) && /@\w*Preview/.test(at.lines.slice(Math.max(0, at.i - 15), at.i).join('\n').split(/\n}/).at(-1))) return [];
+      if (/\bextends\s+\w*Error\b/.test(at.lines.slice(Math.max(0, at.i - 15), at.i).join('\n'))) return [];
       const m = line.match(/[>"'`]\s*(An error (?:has )?occurred[.!]?|Something went wrong[.!]?|Invalid input[.!]?|Invalid value[.!]?|Oops[,!.]?[^<"'`]{0,30})\s*[<"'`]/i);
       return m ? [{ match: m[1] }] : [];
     },
@@ -765,7 +843,7 @@ function cssBlocks(text, ext) {
   else if (STYLE_IN_MARKUP.has(ext)) for (const m of text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) chunks.push({ src: m[1], offset: m.index + m[0].indexOf(m[1]), local: ext === '.vue' ? /^<style\b[^>]*\b(?:scoped|module)\b/i.test(m[0]) : !/^<style\b[^>]*\b(?:is:global|global)\b/i.test(m[0]) });
   const out = [];
   for (const { src, offset, local = false } of chunks) {
-    for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    for (const m of src.matchAll(/(?<=^|[{}])([^{}]+)\{([^{}]*)\}/g)) {
       const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
       if (!selector || selector.startsWith('@')) continue;
       out.push({ selector, body: m[2], local: local && !/:global\b/.test(selector), line: lineAt(text, offset + m.index + m[0].indexOf(m[1].trim())) });
@@ -1096,6 +1174,40 @@ function missingIcons(lines, ext, { icons }) {
 // a component that brings its own words: by its name, or by a prop that carries them
 const WORDS = /^(?:[A-Z][\w.]*)?(?:Text|Label|Title|Message|Trans|Translate|Translation|Name|Caption|VisuallyHidden|ScreenReaderOnly)\b|^[A-Z][\w.]* (?:[\s\S]*\s)?(?:aria-label|label|text|title|alt|i18nKey|defaultMessage|children)\s*=/;
 
+// `<X/>` from an icon package, or a name that says icon; a component this file never imports counts as one
+const ICON_FROM = /icon|lucide|phosphor|tabler|feather|remix|awesome|glyph|svg/i;
+function isGlyph(name, text) {
+  if (/icon|svg|glyph|spinner|loader/i.test(name)) return true;
+  const from = [...text.matchAll(/\bimport\s+(?:type\s+)?([^;'"]*?)\s+from\s+["']([^"']+)["']/g)].find((m) => new RegExp(`\\b${name.split('.')[0]}\\b`).test(m[1]));
+  return !from || ICON_FROM.test(from[2]);
+}
+// the name of the call whose brackets hold an index: Tooltip(message: …, child: | )
+function callAround(text, index) {
+  let depth = 0;
+  for (let i = index - 1; i >= Math.max(0, index - 3000); i--) {
+    if (/[)\]}]/.test(text[i])) depth++;
+    else if (/[([{]/.test(text[i]) && depth-- === 0) return text[i] === '(' ? /([\w.]+)\s*$/.exec(text.slice(Math.max(0, i - 80), i))?.[1] ?? '' : '';
+  }
+  return '';
+}
+// s from `name(` to its closing bracket, with a trailing `{ … }` block
+function callAt(text, from) {
+  const open = text.indexOf('(', from), end = open < 0 ? -1 : closing(text, open);
+  if (end < 0) return text.slice(from, from + 600);
+  const block = /^\s*\{/.exec(text.slice(end + 1, end + 40)), last = block ? closing(text, end + block[0].length) : end;
+  return text.slice(from, (last < 0 ? end : last) + 1);
+}
+// tags still open at an index, innermost last
+function openAround(tags, index) {
+  const open = [];
+  for (const t of tags) {
+    if (t.index >= index) break;
+    if (t.close) { const k = open.findLastIndex((x) => x.tag === t.tag); if (k >= 0) open.length = k; }
+    else if (!t.self && !VOID_TAG.test(t.tag)) open.push(t);
+  }
+  return open;
+}
+
 const FILE_RULES = [
   {
     id: 'div-button', tier: 'hard', scope: 'web',
@@ -1107,6 +1219,10 @@ const FILE_RULES = [
         if (t.close || !/^(?:div|span|li|img|p|td|tr)$/.test(t.tag) || /\brole\s*=/.test(t.attrs)) continue;
         const m = t.attrs.match(/(?:^|\s)(?:onClick|@click|on:click|v-on:click|\(click\))\s*=\s*/);
         if (!m) continue;
+        // a scrim closes what lies over it, and a control with its own keys is reachable (its role is the reviewer's)
+        if (/backdrop|overlay|scrim|(?:fixed|absolute)\s[^"'`]*\binset-0\b/i.test(t.attrs) || /(?:onKey|@key|on:key|onkey|\(key)\w+/i.test(t.attrs)) continue;
+        // `<div @click="close">` around menu items: the items are the controls, the wrapper only closes after them
+        if (!/\bclass(?:Name)?\s*=|\bstyle\s*=/.test(t.attrs) && /=\s*["'{]+\s*close(?:\(\))?\s*["'}]/.test(t.attrs)) continue;
         // a handler that only stops the event from reaching a parent is not an action
         if (/^[{"'\s]*\(?\s*(\w+)\s*\)?\s*=[>\uE000]\s*\{?\s*\1\.(?:stopPropagation|preventDefault)\(\)\s*;?\s*\}?\s*[}"']/.test(t.attrs.slice(m.index + m[0].length))) continue;
         out.push({ line: lineAt(text, t.index), match: `<${t.tag} … click handler>` });
@@ -1178,6 +1294,7 @@ const FILE_RULES = [
     test: (lines, ext) => {
       const out = [];
       const text = lines.join('\n');
+      const starts = []; lines.reduce((n, l) => (starts.push(n), n + l.length + 1), 0);
       if (WEB.has(ext)) {
         const tags = tagsIn(text);
         for (const [k, t] of tags.entries()) {
@@ -1186,11 +1303,13 @@ const FILE_RULES = [
           const end = tags.slice(k + 1).find((x) => x.close && x.tag === tag);
           if (!end) continue;
           const inner = text.slice(t.end + 1, end.index);
-          if (/\b(?:aria-label|aria-labelledby|title)\s*=|[:[](?:attr\.)?aria-label\]?\s*=|\{\s*\.\.\./i.test(attrs)) continue;
+          if (/\b(?:aria-label|aria-labelledby|title)\s*=|\baria-hidden\s*=\s*["'{]+true|[:[](?:attr\.)?aria-label\]?\s*=|\{\s*\.\.\./i.test(attrs)) continue;
           if (!/<svg\b|<i\b|<[A-Z][\w.]*\b[^>]*\/>|<img\b/.test(inner)) continue;
           // a component that renders words (<FormattedMessage id="…"/>, <Trans/>) is a label, not a glyph
           if (tagsIn(text).some((x) => x.index > t.end && x.index < end.index && WORDS.test(x.tag + ' ' + x.attrs))) continue;
-          if (/<img\b[^>]*\balt\s*=\s*["'][^"']+["']/.test(inner)) continue;
+          if (/<img\b[^>]*\balt\s*=\s*(?:["'][^"']+["']|\{)/.test(inner) || /<(?:img|svg|i)\b[^>]*\btitle\s*=/.test(inner) || /<title\b/.test(inner)) continue;
+          // a part of the project (<Logo/>, <Avatar/>, <SearchBar/>) may bring its own name: only a glyph surely has none
+          if ([...inner.matchAll(/<([A-Z][\w.]*)/g)].some(([, name]) => !isGlyph(name, text))) continue;
           const rest = inner.replace(/<svg\b[\s\S]*?<\/svg>/g, ' ').replace(/<i\b[^>]*>[\s\S]*?<\/i>/g, ' ').replace(/<[^>]+>/g, ' ');
           if (/[\p{L}\p{N}{]/u.test(rest)) continue;
           out.push({ line: lineAt(text, t.index), match: `<${tag}> icon only, no accessible name` });
@@ -1198,14 +1317,17 @@ const FILE_RULES = [
       } else if (ext === '.kt' || ext === '.kts') {
         lines.forEach((l, i) => {
           if (!/\bIconButton\s*\(/.test(l)) return;
-          const win = windowAt(lines, i, 8, /\bIconButton\s*\(/);
-          if (/contentDescription\s*=\s*null/.test(win)) out.push({ line: i, match: 'IconButton with contentDescription = null' });
+          const win = callAt(text, starts[i] + l.search(/\bIconButton\s*\(/));
+          if (/contentDescription\s*=\s*null/.test(win) && !/contentDescription\s*=\s*(?!null)\S|\bText\s*\(/.test(win)) out.push({ line: i, match: 'IconButton with contentDescription = null' });
         });
       } else if (ext === '.dart') {
         lines.forEach((l, i) => {
           if (!/\bIconButton\s*\(/.test(l)) return;
-          const win = windowAt(lines, i, 10, /\bIconButton\s*\(/);
-          if (!/\btooltip\s*:|\bsemanticLabel\s*:/.test(win) && !/\bSemantics\s*\(/.test(lines.slice(Math.max(0, i - 3), i).join('\n'))) out.push({ line: i, match: 'IconButton without tooltip or semanticLabel' });
+          const win = callAt(text, starts[i] + l.search(/\bIconButton\s*\(/));
+          const at = starts[i] + l.search(/\bIconButton\s*\(/), glyph = /\bicon\s*:\s*(?:const\s+)?([\w.]+)\s*\(/.exec(win)?.[1];
+          // named by the Tooltip or Semantics it sits in; an icon part of the project may name itself
+          if (/^(?:\w*Tooltip|Semantics)$/.test(callAround(text, at)) || (glyph && /^[A-Z]/.test(glyph) && !/^(?:\w*Icon|FaIcon|SvgPicture\.\w+|Image\.\w+)$/.test(glyph)) || (glyph && /^(?!Icon$|FaIcon$|AdaptiveIcon$)\w+Icon$/.test(glyph) && !/\bIcons\.|[Ii]con\s*:.*\bicon\s*:/s.test(win))) return;
+          if (!/\btooltip\s*:|\bsemanticLabel\s*:|\blabel\s*:/.test(win) && !/\b(?:Tooltip|Semantics)\s*\([^()]*$/.test(text.slice(Math.max(0, starts[i] - 300), starts[i]))) out.push({ line: i, match: 'IconButton without tooltip or semanticLabel' });
         });
       }
       return out;
@@ -1297,7 +1419,7 @@ const FILE_RULES = [
       const hasCue = /error[-_]?(?:message|text|hint)|field[-_]?error|helper|aria-describedby|::(?:before|after)/i.test(text);
       for (const b of cssBlocks(text, ext)) {
         const ds = decls(b.body);
-        if (/(?:^|[\s,])(?:p|li|article|main|blockquote|\.prose|\.content|\.body)\s+a(?=$|[\s,:])/.test(b.selector) && ds.some((d) => d.prop === 'text-decoration' && /^none\b/.test(d.value))) {
+        if (/(?:^|[\s,])(?:p|li|article|main|blockquote|\.prose|\.content|\.body)\s+a(?=$|[\s,:])/.test(b.selector) && !/nav|menu|sidebar|toc|chapter|breadcrumb|pagination|footer|header|tabs?\b/i.test(b.selector) && ds.some((d) => d.prop === 'text-decoration' && /^none\b/.test(d.value))) {
           out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { text-decoration: none }` });
           continue;
         }
@@ -1340,8 +1462,15 @@ const FILE_RULES = [
         if (attr(f.attrs, 'aria-label') !== null || attr(f.attrs, 'aria-labelledby') !== null) continue;
         const id = attr(f.attrs, 'id');
         if (id && forIds.has(id)) continue;
+        if (attr(f.attrs, 'label') !== null || attr(f.attrs, 'accessibilityLabel') !== null || /(?:^|\s):?read[Oo]nly(?=[\s=/>]|$)/.test(f.attrs)) continue;
+        // `placeholder={placeholder}`: a reusable field, named where it is used
+        if (/^(?:\$?props\.|this\.)?placeholder$/.test((attr(f.attrs, 'placeholder') || '').trim()) && /[:{]/.test(f.attrs)) continue;
+        if (openAround(tagsIn(text), f.index).some((t) => /Field|FormItem|FormControl|FormGroup|FormRow|Setting|Label/.test(t.tag) && /(?:^|\s):?(?:label|title)\s*=/.test(t.attrs))) continue;
+        // a label right before it is seen, even when it is not tied to the field
+        const near = tagsIn(text).findLast((t) => t.index < f.index && t.close && /(?:^|\.)\w*label$/i.test(t.tag));
+        if (near && f.index - near.end < 400 && !/<(?:input|textarea|select)\b/i.test(text.slice(near.end, f.index))) continue;
         // a wrapper that passes its props on gets its label from the caller; register("email") brings none
-        if (/\{\s*\.\.\.\w+\s*\}/.test(f.attrs)) continue;
+        if (/\{\s*\.\.\.[\w$.]+\s*\}|\bv-bind\s*=\s*["']\$attrs/.test(f.attrs)) continue;
         const label = tagsIn(text).findLast((t) => t.index < f.index && /^label$/i.test(t.tag) && !t.self);
         if (label && !label.close) continue;
         out.push({ line: f.line, match: `<${f.tag} placeholder="${(attr(f.attrs, 'placeholder') || '').slice(0, 30)}">` });
@@ -1359,7 +1488,7 @@ const FILE_RULES = [
       if (!fallback) {
         for (const b of cssBlocks(text, ext)) {
           if (!/reveal|fade|animate|aos|appear|in-?view|on-?scroll|data-animate/i.test(b.selector)) continue;
-          if (/-(?:enter|leave|exit|appear)(?:-from|-to|-active|-done)?(?![\w-])|-(?:from|to)(?![\w-])|data-state|\.is-hidden|:hover|:focus|\[hidden\]/.test(b.selector)) continue;
+          if (/-(?:enter|leave|exit|appear)(?:-from|-to|-active|-done)?(?![\w-])|-(?:from|to)(?![\w-])|data-state|(?:^|[.\w-])[-_.]?hid(?:e|den)\b|:hover|:focus|\[hidden\]/.test(b.selector)) continue;
           // a menu, scrim or toast is closed at rest; it opens on an action, not on a reveal script
           if (/overlay|backdrop|scrim|menu|dropdown|modal|dialog|tooltip|popover|toast|drawer/i.test(b.selector) || decls(b.body).some((d) => d.prop === 'pointer-events' && /^none\b/.test(d.value))) continue;
           if (decls(b.body).some((d) => d.prop === 'opacity' && /^0(?:\.0+)?\s*(?:!important)?$/.test(d.value))) out.push({ line: b.line, match: `${b.selector.slice(0, 40)} { opacity: 0 }` });
@@ -1908,13 +2037,13 @@ function iconSetsIn(text) {
 
 // ---------- scan ----------
 
-function walk(p, out, named = true) {
+function walk(p, out, named = true, onScreen = false) {
   let st;
   try { st = statSync(p); } catch { return; }
   if (st.isDirectory()) {
     for (const name of readdirSync(p)) {
-      if (SKIP_DIRS.has(name) || (name.startsWith('.') && name !== '.')) continue;
-      walk(join(p, name), out, false);
+      if (SKIP_DIRS.has(name) || TEST_DIRS.has(name) || (TEST_WORDS.has(name) && !onScreen) || (name.startsWith('.') && name !== '.')) continue;
+      walk(join(p, name), out, false, onScreen || SCREEN_DIR.test(name));
     }
   } else if (st.isFile() && st.size <= MAX_BYTES) {
     const ext = extname(p).toLowerCase();
@@ -2010,7 +2139,7 @@ function main() {
   const sources = new Map();
   for (const file of files) {
     const raw = readText(file), ext = extname(file).toLowerCase();
-    if (!isBundle(raw, ext)) sources.set(file, { raw, code: codeOf(raw, ext) });
+    if (!isBundle(raw, ext, relative(process.cwd(), file))) sources.set(file, { raw, code: codeOf(raw, ext) });
   }
   if (files.length && !sources.size) { console.error(`Nothing was scanned: only minified bundles in ${opt.paths.join(', ')}.`); return 2; }
 
@@ -2038,7 +2167,7 @@ function main() {
     lines.forEach((line, i) => {
       for (const rule of LINE_RULES) {
         if (!inScope(rule, isWeb)) continue;
-        for (const hit of rule.test(line, ext, { lines, i, borders, text, ext, offset })) push(rule, i, hit);
+        for (const hit of rule.test(line, ext, { lines, i, borders, text, ext, offset, rel })) push(rule, i, hit);
       }
       offset += line.length + 1;
       for (const c of colorsIn(line)) {
@@ -2048,7 +2177,7 @@ function main() {
     });
     for (const rule of FILE_RULES) {
       if (!inScope(rule, isWeb)) continue;
-      for (const hit of rule.test(lines, ext, ctx)) push(rule, hit.line, hit);
+      for (const hit of rule.test(lines, ext, ctx, rel)) push(rule, hit.line, hit);
     }
     // with `icon-set: platform`, native previews draw each platform's own set (elements/icons.md → Per target); web files are still checked
     const nativePreview = opt.platform !== 'web' || NATIVE_FRAME.test(text);

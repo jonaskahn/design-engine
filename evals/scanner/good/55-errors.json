@@ -1,0 +1,7 @@
+{
+  "error": {
+    "title": "Something went wrong",
+    "description": "Your draft is saved. Reload the page to try again."
+  },
+  "Invalid value": "Enter a number from 1 to 99"
+}

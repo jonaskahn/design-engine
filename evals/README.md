@@ -1,6 +1,6 @@
 # Evals
 
-Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 2. Prompt set · 3. Score each run · 4. Release bar
+Contents: 1. Scanner regression · 1b. Probe · 1c. Component sheet · 1d. Component review · 1e. Page review · 1f. Broken rules · 1g. Variety · 1h. Scanner accuracy · 2. Prompt set · 3. Score each run · 4. Release bar
 
 Maintainer checks, run before each release. Not part of the skill: nothing here is loaded at run time.
 
@@ -100,6 +100,33 @@ node evals/variety/score.mjs runs.json
 ```
 
 The gate, fixed before the first run: of five runs, at most two share a headline, a typeface, a concept, an accent hue or the first row of sample data, and at most three share a lead. A choice that the brief fixed is `locked` and not counted. `fits` is a person's answer to "is this right for the job?": one no fails the brief, because different and wrong is no gain. Not run yet for 4.4.0: it costs model time.
+
+## 1h. Scanner accuracy
+
+```text
+node evals/accuracy/score.mjs            # the newest round
+node evals/accuracy/score.mjs evals/accuracy/round-2.json
+```
+
+How often is a serious alert (Floor or Hard) right on code nobody wrote for this test? The automatic check (`docs/checks.md` → Automatic check) stays "not ready to turn on" until a round reaches **85%**.
+
+**Method.** Public open-source projects with a user interface, chosen by name before any scan: web (React, Vue, Svelte, Angular, plain templates), Swift, Compose, Flutter, WinUI. A shallow checkout of each, read only; nothing of theirs is installed or run. `sample.mjs` draws up to 8 to 10 serious alerts per project at random with a fixed seed, so one large project can't fill the sample. One judge reads each alert in its code and marks it:
+
+- **true:** the code does what the rule names, on a screen a user sees, and none of the rule's own exceptions applies. Whether the project's team would change it is not asked: a hairline under a header is a true `one-sided-divider`, because the skill forbids it.
+- **false:** everything else, with the reason. Test pages, playgrounds, generated and third-party files count as false.
+
+False alarms found in a round may be repaired. The next round then uses projects that no earlier round has seen. All labels are in `round-*.json`, with project, commit, file and line.
+
+| round | projects | scanner | right | 95% interval |
+|---|---|---|---|---|
+| 1 | 10 | 4.4.0 | 43 of 90, 48% | 38 to 58% |
+| 2 | 12 | after the repairs from round 1 | 68 of 108, 63% | 54 to 71% |
+| 3 | 12 | after the repairs from round 2 | 70 of 98, 71% | 62 to 79% |
+| **4** | 13 | **5.0.0**, after the repairs from round 3 | **72 of 96, 75%** | 65 to 83% |
+
+**Gate not met.** What is still wrong in round 4: playgrounds and test pages (7 of 24 false alarms), lines between rows and cells whose names don't say so (6), drawn shapes such as a tree elbow or a text cursor (5). The labels come from one judge, who also repaired the scanner, with no second reader: read the number as a best case. It measures whole projects. A hook sees only changed lines, which may be better or worse. It says nothing about what the scanner misses; of the 138 true alerts in rounds 2 and 3, the repairs lost 2 (one in a generated file, one drawn on three sides).
+
+**Next round:** repair, pick new projects, freeze the scanner, sample, label, add `round-5.json` and its row.
 
 ## 2. Prompt set
 

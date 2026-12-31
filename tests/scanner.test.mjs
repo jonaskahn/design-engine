@@ -154,3 +154,43 @@ test('a large folder is scanned in seconds', (t) => {
   assert.equal(out.findings.filter((f) => f.id === 'cascade-override').length, 9000);
   assert.ok(took < 20000, `${took} ms`);
 });
+
+// The false alarms found on 34 public projects (evals/accuracy): each is quiet, and the real defect beside it still counts.
+test('rows, joined boxes and drawn shapes are not stripes; a panel edge and a quote bar are', (t) => {
+  assert.deepEqual(serious(t, {
+    'a.tsx': 'export const A = () => <><div key={x.id} className="border-b p-2">{x.name}</div><aside className="border-l p-4">{x.more}</aside></>\n',
+    'b.css': '.start { border-left: 3px solid var(--c); border-bottom: 3px solid var(--c); border-bottom-left-radius: 100%; }\nblockquote { border-left: 3px solid var(--c); }\n.header { border-bottom: 1px solid var(--c); }\n',
+    'c.tsx': 'const Search = styled(TextInput)`\n  border-bottom: 1px solid red;\n`\nconst SearchInput = styled.input`\n  border-bottom: 1px solid red;\n`\nconst Bar = styled.div`\n  border-bottom: 1px solid red;\n`\n',
+    'd.css': '.border-end { border-right: 1px solid red; }\n.sheet { border-right: 1px solid red; }\n',
+  }), ['one-sided-accent b.css:2', 'one-sided-divider a.tsx:1', 'one-sided-divider b.css:3', 'one-sided-divider c.tsx:2', 'one-sided-divider c.tsx:8', 'one-sided-divider d.css:2']);
+});
+
+test('an emoji that is data, content or a message to elsewhere is quiet; one used as an icon is found once', (t) => {
+  const table = Array.from({ length: 45 }, (_, i) => `["${String.fromCodePoint(0x1F400 + i)}", "animal ${i}"],`).join('\n');
+  assert.deepEqual(serious(t, {
+    'data.ts': `export const animals = [\n${table}\n]\n`,
+    'a.tsx': 'export const A = () => <><p>We answered all of your questions 🎉 and then some more of them</p><h2>🚀 Launch 🚀</h2></>\n',
+    'server/mail.ts': 'export const title = "🚀 Deployed"\n',
+    'b.ts': 'export const names = { "👍": "thumbs up" }\nexport const saved = "Saved ✅"\n',
+    'tests/fixture.ts': 'export const x = "🚀 Launch"\n',
+    'src/components/test/Result.tsx': 'export const R = () => <p>🚀 Passed</p>\n',
+  }), ['emoji-icon a.tsx:1', 'emoji-icon b.ts:2', 'emoji-icon src/components/test/Result.tsx:1']);
+});
+
+test('a control that gets its name from around it is quiet; one with no name is found', (t) => {
+  assert.deepEqual(serious(t, {
+    'a.dart': 'final a = Tooltip(\n  message: t(\n    context,\n  ).add,\n  child: IconButton(icon: const Icon(Icons.add), onPressed: add),\n);\nfinal b = IconButton(icon: const Icon(Icons.close), onPressed: close);\n',
+    'b.tsx': 'import { Trash } from "lucide-react"\nimport { Avatar } from "./Avatar"\nexport const B = () => <><button onClick={open}><Avatar /></button><button onClick={del}><Trash /></button></>\n',
+    'c.tsx': 'export const C = () => <><Field label="Name"><Input placeholder="Ada" /></Field><Input placeholder="City" /></>\n',
+    'd.kt': 'IconButton(onClick = up) {\n  Icon(Icons.Default.Add, contentDescription = null)\n  Text("Add")\n}\nIconButton(onClick = up) {\n  Icon(Icons.Default.Add, contentDescription = null)\n}\n',
+    'e.tsx': 'export const E = () => <><div className="fixed inset-0" onClick={close} /><div className="card" onClick={open}>Open</div></>\n',
+  }), ['div-button e.tsx:1', 'icon-no-name a.dart:7', 'icon-no-name b.tsx:3', 'icon-no-name d.kt:5', 'placeholder-label c.tsx:1']);
+});
+
+test('build output and known libraries are left out, and a long stylesheet with no block is read at once', (t) => {
+  const rule = '.x { border-left: 4px solid red; }\n';
+  assert.deepEqual(serious(t, { 'site.g.css': rule, 'scss/bootstrap/_type.scss': rule, 'tw.css': `/*! tailwindcss v4.0.0 */\n${rule}`, 'own.css': rule }), ['one-sided-accent own.css:1']);
+  const dir = project(t, { 'font.scss': `$range: (${'U+2600c, '.repeat(12000)});\n` }), from = Date.now();
+  assert.equal(run(dir, '.').status, 0);
+  assert.ok(Date.now() - from < 5000, `${Date.now() - from} ms`);
+});
