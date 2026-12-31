@@ -56,7 +56,7 @@ test('the full ZIP is an installed full edition plus the license', (t) => {
   const install = spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', 'codex', '--yes'], { encoding: 'utf8', env: { ...process.env, HOME: dir } });
   assert.equal(install.status, 0, install.stderr);
   const skill = join(dir, '.agents/skills/design-engine');
-  const installed = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name));
+  const installed = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name !== '.install-list').map((e) => join(e.parentPath || e.path, e.name));
   const name = (path) => `design-engine/${relative(skill, path).split(sep).join('/')}`;
   assert.deepEqual([...zip.keys()].sort(), [...installed.map(name), 'design-engine/LICENSE'].sort());
   for (const path of installed) assert.ok(zip.get(name(path)).equals(readFileSync(path)), name(path));

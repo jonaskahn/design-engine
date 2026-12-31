@@ -21,6 +21,8 @@ stages=()
 backups=()
 written=()
 kinds=()
+editions=()
+keeps=()
 download=''
 committed=0
 xdg=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -144,7 +146,8 @@ Usage: bash install.sh [options]
 Without --version, --tag, --branch or --latest, the newest finished release is
 downloaded; a local checkout installs itself.
 Without --agent, select detected agents, or universal if none are detected.
-Re-running updates only the design-engine skill in the selected locations.
+Re-running updates only the design-engine skill in the selected locations. It keeps
+the installed edition, and saves files you changed in design-engine-backup-<date>.
 EOF
 }
 add_agents() {
@@ -194,6 +197,110 @@ while [[ $# -gt 0 ]]; do
         *) fail "Unknown option: $1" ;;
     esac
 done
+
+# What this installer put into a skill folder: version, edition and a checksum for each file.
+list=.install-list
+sum=()
+if command -v sha256sum >/dev/null 2>&1; then sum=(sha256sum)
+elif command -v shasum >/dev/null 2>&1; then sum=(shasum -a 256)
+fi
+# One line a file: checksum, two spaces, path. Without a checksum tool, "-" stands in its place.
+fingerprints() (
+    export LC_ALL=C
+    cd "$1" || exit 1
+    if [[ ${#sum[@]} == 0 ]]; then find . -type f ! -path "./$list" ! -name .DS_Store | sed 's#^\./#-  #'
+    else find . -type f ! -path "./$list" ! -name .DS_Store -exec "${sum[@]}" {} + | sed 's#^\([0-9a-f]*\) [ *]\./#\1  #'
+    fi | sort -k 2
+)
+# The list lies in a folder that anyone can edit. One line that this installer would not write, such as
+# a path that leads out of the folder, and none of it is used.
+sound_list() {
+    [[ -f $1/$list && -r $1/$list && ! -L $1/$list ]] || return 1
+    if LC_ALL=C grep -Evq '^#|^([0-9a-f]{64}|-)  [^/\:]+(/[^/\:]+)*$' "$1/$list"; then return 1; fi
+    if LC_ALL=C grep -Eq '(  |/)\.\.?(/|$)' "$1/$list"; then return 1; fi
+}
+# Can the user's files be told from ours? Names with a line break or a backslash would be misread.
+comparable() {
+    sound_list "$1" && [[ ${#sum[@]} -gt 0 ]] || return 1
+    if grep -q '^-' "$1/$list"; then return 1; fi
+    [[ -z $(find "$1" -name '*\\*' -o -name $'*\n*') ]]
+}
+version_of() { sed -n 's/^  version: "\([0-9.]*\)".*/\1/p' "$1/SKILL.md" 2>/dev/null || true; }
+# Prints nothing where the skill is not installed. Without a list: extras/ means full, and so does a
+# version before 4.0.0, which had only one edition.
+installed_edition() {
+    local found=''
+    [[ -f $1/SKILL.md ]] || return 0
+    if sound_list "$1"; then found=$(sed -n 's/^# edition: //p' "$1/$list"); fi
+    if [[ $found != core && $found != full ]]; then
+        found=core
+        if [[ -d $1/extras || ! $(version_of "$1") =~ ^([4-9]|[1-9][0-9]+)\. ]]; then found=full; fi
+    fi
+    printf '%s' "$found"
+}
+parent_of() {
+    if [[ $scope == global ]]; then printf '%s' "${globals[$1]}"; else printf '%s' "$target/${projects[$1]}"; fi
+}
+any_installed() {
+    local id i
+    for id in "${agents[@]}"; do
+        for i in "${!ids[@]}"; do
+            if [[ $id == "${ids[$i]}" && -n $(installed_edition "$(parent_of "$i")/design-engine") ]]; then return 0; fi
+        done
+    done
+    return 1
+}
+# An empty backup folder beside the skill. A second one on the same day gets a number.
+new_backup() {
+    local name n=1
+    name=$1/design-engine-backup-$(date +%Y-%m-%d)
+    keep=$name
+    while [[ -e $keep || -L $keep ]]; do n=$((n + 1)); keep=$name-$n; done
+    mkdir -- "$keep"
+    keeps+=("$keep")
+}
+copy_to_backup() {
+    local path
+    while IFS= read -r path; do
+        mkdir -p -- "$(dirname "$keep/$path")"
+        cp -RPp -- "$1/$path" "$keep/$path"
+    done
+}
+# Agents load every folder that has a SKILL.md, so a backup must not have one.
+defuse_backup() {
+    local file
+    find "$keep" ! -type d -name '[Ss][Kk][Ii][Ll][Ll].[Mm][Dd]' | while IFS= read -r file; do mv -- "$file" "$file.bak"; done
+}
+# Save what the user changed or added before the folder is replaced. When nobody can tell, save all of it.
+# Behind a link nothing is lost: only the link goes.
+save_edits() {
+    local dest=$1 paths links count
+    [[ -d $dest && ! -L $dest && -n $(ls -A "$dest") ]] || return 0
+    if ! comparable "$dest"; then
+        new_backup "$2"
+        cp -RPp -- "$dest/." "$keep/"
+        defuse_backup
+        row '  · No way to tell your changes from our files there.'
+        row "  · The whole old folder is saved beside the skill: ${keep##*/}"
+        return
+    fi
+    paths=$(fingerprints "$dest" | { grep -Fxv -f "$dest/$list" || [[ $? == 1 ]]; } | sed 's/^[0-9a-f]*  //')
+    links=$(cd "$dest" && find . -type l | sed 's#^\./##')
+    if [[ -n $paths && -n $links ]]; then paths+=$'\n'; fi
+    paths+=$links
+    [[ -n $paths ]] || return 0
+    new_backup "$2"
+    copy_to_backup "$dest" <<<"$paths"
+    defuse_backup
+    report_backup "$paths"
+}
+report_backup() {
+    local count
+    count=$(($(wc -l <<<"$1")))
+    row "  · $count file(s) of yours saved beside the skill: ${keep##*/}"
+    sed -n '1,8s/^/      /p' <<<"$1" | while IFS= read -r path; do row "$path"; done
+    if [[ $count -gt 8 ]]; then row "      and $((count - 8)) more"; fi
+}
 [[ -d $target ]] || fail "Project directory does not exist: $target"
 target=$(cd "$target" && pwd -P)
 
@@ -221,16 +328,18 @@ if [[ $yes == 0 && -t 1 && -r /dev/tty ]]; then
         choose 'Where should the skill go?' 'All projects' 'This project'
         if [[ $choice == 1 ]]; then scope=project; fi
     fi
-    if [[ $edition_set == 0 ]]; then
-        choose 'Which edition?' 'Full: core and extras' 'Core only'
-        if [[ $choice == 1 ]]; then edition=core; fi
-    fi
     row "  Selected agents: ${agents[*]}"
     choose 'Which agents?' 'Use selected' 'Enter ids'
     if [[ $choice == 1 ]]; then
         row "  Available: ${ids[*]}"
         prompt 'Agent ids (comma-separated):'
         if [[ -n $answer ]]; then agents=(); add_agents "$answer"; fi
+    fi
+    if [[ $edition_set == 0 ]]; then
+        if any_installed; then choose 'Which edition?' 'Keep the installed one' 'Full: core and extras' 'Core only'
+        else choose 'Which edition?' 'Full: core and extras' 'Core only'; choice=$((choice + 1)); fi
+        if [[ $choice != 0 ]]; then edition_set=1; fi
+        if [[ $choice == 2 ]]; then edition=core; fi
     fi
     choose 'Ready to install?' 'Install' 'Cancel'
     if [[ $choice == 1 ]]; then row '  Setup canceled. Nothing was changed.'; exit 0; fi
@@ -240,7 +349,8 @@ else
 fi
 row "  · Agents: ${agents[*]}"
 row "  · Scope: $scope"
-row "  · Edition: $edition"
+if [[ $edition_set == 0 ]] && any_installed; then row '  · Edition: the installed one; full in a new place'
+else row "  · Edition: $edition"; fi
 section 'Install Design Engine'
 
 cleanup() {
@@ -256,6 +366,7 @@ cleanup() {
                 fi
             fi
         done
+        for i in "${!keeps[@]}"; do rm -rf -- "${keeps[$i]}"; done
     else
         for i in "${!backups[@]}"; do
             if [[ -n ${backups[$i]} ]]; then rm -rf -- "${backups[$i]}"; fi
@@ -313,12 +424,11 @@ fi
 source_path=$root/skills/design-engine
 [[ -f $source_path/SKILL.md ]] || fail 'Source has no skills/design-engine/SKILL.md'
 source_path=$(cd "$source_path" && pwd -P)
-version_of() { sed -n 's/^  version: "\([0-9.]*\)".*/\1/p' "$1/SKILL.md" 2>/dev/null || true; }
 new_version=$(version_of "$source_path")
 # extras/ sits beside skills/ in the source and inside the skill folder once installed.
 # Versions before 4.0.0 have no extras/: their skill folder already holds everything.
 extras_source=''
-if [[ $edition == full ]]; then
+if [[ $edition == full || $edition_set == 0 ]]; then
     if [[ -d $root/extras ]]; then extras_source=$(cd "$root/extras" && pwd -P)
     else row '  · No extras/ in the source; installing the skill folder as it is'; fi
 fi
@@ -334,7 +444,7 @@ own_command() {
 for id in "${agents[@]}"; do
     for i in "${!ids[@]}"; do
         [[ $id == "${ids[$i]}" ]] || continue
-        if [[ $scope == global ]]; then parent=${globals[$i]}; else parent=$target/${projects[$i]}; fi
+        parent=$(parent_of "$i")
         mkdir -p -- "$parent"
         parent=$(cd "$parent" && pwd -P)
         dest=$parent/design-engine
@@ -346,10 +456,19 @@ for id in "${agents[@]}"; do
         [[ $source_path != "$dest" && $source_path != "$dest/"* ]] || fail "Destination contains the source: $dest"
         stage=$(mktemp -d "$parent/.design-engine-stage.XXXXXXXX")
         stages+=("$stage")
+        wanted=$edition
+        if [[ $edition_set == 0 ]]; then wanted=$(installed_edition "$dest"); wanted=${wanted:-full}; fi
         cp -R "$source_path" "$stage/skill"
-        if [[ -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; fi
+        if [[ $wanted == full && -n $extras_source ]]; then cp -R "$extras_source" "$stage/skill/extras"; fi
+        {
+            printf '# Written by the Design Engine installer, so that an update can keep your changes.\n'
+            printf '# version: %s\n# edition: %s\n' "$new_version" "$wanted"
+            fingerprints "$stage/skill"
+        } >"$stage/skill/$list"
+        save_edits "$dest" "$parent"
         destinations+=("$dest")
         kinds+=(skill)
+        editions+=("$wanted")
         # An earlier version's command file goes, with a backup until every move succeeds.
         command_dir=$(dirname "$parent")/commands
         command=$command_dir/design-engine.md
@@ -365,6 +484,7 @@ for id in "${agents[@]}"; do
         stages+=("$stage")
         destinations+=("$command")
         kinds+=(retired)
+        editions+=('')
     done
 done
 for i in "${!destinations[@]}"; do
@@ -385,13 +505,13 @@ for i in "${!destinations[@]}"; do
     fi
     mv -- "${stages[$i]}/skill" "$dest"
     written[$i]=1
-    row "  ✓ Installed${change:+ $change}: $dest"
+    row "  ✓ Installed${change:+ $change} (${editions[$i]}): $dest"
 done
 committed=1
 skills=0
 for kind in "${kinds[@]}"; do if [[ $kind == skill ]]; then skills=$((skills + 1)); fi; done
 section 'Ready'
-row "  ✓ Installed 1 skill in $skills location(s) ($scope, $edition)."
+row "  ✓ Installed 1 skill in $skills location(s) ($scope)."
 row '  Describe a UI to your agent to begin.'
 row ''
 close_screen

@@ -3,10 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { root } from './edition.mjs';
 
 const script = readFileSync(join(root, 'install.sh'), 'utf8');
@@ -57,6 +58,10 @@ function install(dir, url, args = [], before = '') {
   });
 }
 const skill = (dir, file = '') => join(dir, '.agents/skills/design-engine', file);
+const listed = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => !e.isDirectory()).map((e) => relative(dir, join(e.parentPath || e.path, e.name)).split(sep).join('/')).sort();
+const backups = (dir) => readdirSync(join(dir, '.agents/skills')).filter((n) => n.startsWith('design-engine-backup-')).sort();
+const backup = (dir, n = 0, file = '') => join(dir, '.agents/skills', backups(dir)[n], file);
+const CORE = ['.install-list', 'SKILL.md', 'rules/base.md'], FULL = [...CORE.slice(0, 2), 'extras/index.md', 'rules/base.md'];
 const TAG = '/archive/refs/tags/v5.4.0.tar.gz', MAIN = '/archive/refs/heads/main.tar.gz';
 
 // Put before the script: these tools then look as if they are not on the machine.
@@ -128,4 +133,117 @@ test('a checkout installs itself and asks the web nothing', async (t) => {
   const run = spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', 'codex', '--yes'], { encoding: 'utf8', env: { ...process.env, HOME: dir, DESIGN_ENGINE_BASE_URL: 'http://127.0.0.1:1' } });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /Using the checkout/);
+});
+
+// Two finished releases, and an update from the first to the second.
+async function releases(t) {
+  const { url } = await github(t, { files: { [TAG]: source(t, '5.4.0'), '/archive/refs/tags/v5.5.0.tar.gz': source(t, '5.5.0') } });
+  return { first: (dir, ...args) => install(dir, url, ['--yes', ...args]), next: (dir, args = [], before = '') => install(dir, url, ['--yes', '--version', '5.5.0', ...args], before) };
+}
+
+test('the install list names the version, the edition and a checksum for each file', async (t) => {
+  const dir = temporary(t), { first } = await releases(t);
+  assert.equal((await first(dir)).status, 0);
+  const lines = readFileSync(skill(dir, '.install-list'), 'utf8').trimEnd().split('\n');
+  assert.ok(lines.includes('# version: 5.4.0') && lines.includes('# edition: full'));
+  const files = lines.filter((l) => !l.startsWith('#')).map((l) => l.split('  '));
+  assert.deepEqual(files.map((f) => f[1]).sort(), FULL.slice(1));
+  for (const [sum, file] of files) assert.equal(sum, createHash('sha256').update(readFileSync(skill(dir, file))).digest('hex'), file);
+});
+
+test('an update keeps the edition, and saves what the user changed or added', async (t) => {
+  const dir = temporary(t), { first, next } = await releases(t);
+  assert.equal((await first(dir, '--edition', 'core')).status, 0);
+  writeFileSync(skill(dir, 'rules/base.md'), 'my rule\n');
+  write(skill(dir), { 'notes/mine.md': 'my note\n' });
+  const run = await next(dir);
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /✓ Installed 5\.4\.0 → 5\.5\.0 \(core\)/);
+  assert.deepEqual(listed(skill(dir)), CORE, 'still core');
+  assert.equal(readFileSync(skill(dir, 'rules/base.md'), 'utf8'), 'rules 5.5.0\n');
+  assert.equal(backups(dir).length, 1);
+  assert.match(backups(dir)[0], /^design-engine-backup-\d{4}-\d\d-\d\d$/);
+  assert.deepEqual(listed(backup(dir)), ['notes/mine.md', 'rules/base.md'], 'nothing that is still ours');
+  assert.equal(readFileSync(backup(dir, 0, 'rules/base.md'), 'utf8'), 'my rule\n');
+  for (const name of [backups(dir)[0], 'rules/base.md', 'notes/mine.md']) assert.ok(run.stdout.includes(name), name);
+  assert.equal((await next(dir)).status, 0);
+  assert.equal(backups(dir).length, 1, 'nothing changed since: no second backup');
+  assert.equal((await next(dir, ['--edition', 'full'])).status, 0);
+  assert.deepEqual(listed(skill(dir)), FULL, 'a named edition wins');
+});
+
+test('each place keeps its own edition', async (t) => {
+  const dir = temporary(t), { first, next } = await releases(t);
+  assert.equal((await first(dir, '--edition', 'core')).status, 0);
+  const run = await next(dir, ['--agent', 'claude-code']);
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(listed(skill(dir)), CORE);
+  assert.deepEqual(listed(join(dir, '.claude/skills/design-engine')), FULL, 'a new place gets the full edition');
+});
+
+test('two updates on one day never touch the older backup, and no backup can load as a skill', async (t) => {
+  const dir = temporary(t), { first, next } = await releases(t);
+  await first(dir);
+  for (const text of ['one', 'two']) {
+    writeFileSync(skill(dir, 'SKILL.md'), text);
+    assert.equal((await next(dir)).status, 0);
+  }
+  assert.deepEqual(backups(dir).map((n) => n.slice(31)), ['', '-2']);
+  assert.deepEqual([0, 1].map((n) => listed(backup(dir, n))), [['SKILL.md.bak'], ['SKILL.md.bak']]);
+  assert.deepEqual([0, 1].map((n) => readFileSync(backup(dir, n, 'SKILL.md.bak'), 'utf8')), ['one', 'two']);
+});
+
+test('a folder without a list: the edition is read from its files, and the whole folder is saved once', async (t) => {
+  for (const [version, files, expected] of [['4.1.0', { 'extras/index.md': 'x' }, FULL], ['4.1.0', {}, CORE], ['3.4.2', {}, FULL]]) {
+    const dir = temporary(t), { first, next } = await releases(t);
+    write(skill(dir), { 'SKILL.md': skillText(version), 'rules/old.md': 'old', ...files });
+    const run = await first(dir);
+    assert.equal(run.status, 0, run.stderr);
+    assert.deepEqual(listed(skill(dir)), expected, `${version} ${Object.keys(files)}`);
+    assert.deepEqual(listed(backup(dir)), ['SKILL.md.bak', 'rules/old.md', ...Object.keys(files)].sort());
+    await next(dir);
+    assert.equal(backups(dir).length, 1);
+  }
+});
+
+test('a damaged list, or no tool for checksums: the whole folder is saved', async (t) => {
+  const { first, next } = await releases(t);
+  for (const line of ['../../../outside.md', '/outside.md', 'rules/../../x.md', 'C:\\x.md', 'not a line']) {
+    const dir = temporary(t);
+    await first(dir);
+    writeFileSync(skill(dir, '.install-list'), `# version: 5.4.0\n# edition: core\n${line === 'not a line' ? line : `${'0'.repeat(64)}  ${line}`}\n`);
+    const run = await next(dir);
+    assert.equal(run.status, 0, run.stderr);
+    assert.ok(listed(backup(dir)).includes('rules/base.md') && listed(backup(dir)).includes('SKILL.md.bak'), line);
+  }
+  const dir = temporary(t);
+  await first(dir);
+  const run = await next(dir, [], without('sha256sum', 'shasum'));
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(listed(backup(dir)).includes('rules/base.md'));
+  assert.match(readFileSync(skill(dir, '.install-list'), 'utf8'), /^- {2}rules\/base\.md$/m);
+  assert.equal((await next(dir)).status, 0);
+  assert.equal(backups(dir).length, 2, 'a list without checksums proves nothing');
+});
+
+test('a linked skill folder is replaced, and the files behind the link stay', async (t) => {
+  const dir = temporary(t), other = temporary(t), { first } = await releases(t);
+  write(other, { 'SKILL.md': skillText('5.0.0') });
+  mkdirSync(join(dir, '.agents/skills'), { recursive: true });
+  symlinkSync(other, join(dir, '.agents/skills/design-engine'));
+  const run = await first(dir);
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(listed(skill(dir)), CORE);
+  assert.deepEqual(listed(other), ['SKILL.md']);
+  assert.deepEqual(backups(dir), []);
+});
+
+test('a failed update leaves no backup folder and gives the old copy back', async (t) => {
+  const dir = temporary(t), { first, next } = await releases(t);
+  await first(dir);
+  writeFileSync(skill(dir, 'rules/base.md'), 'my rule\n');
+  const run = await next(dir, [], 'mv() { case "$*" in *stage*/skill\\ *) return 1 ;; esac; command mv "$@"; }\n');
+  assert.notEqual(run.status, 0);
+  assert.deepEqual(readdirSync(join(dir, '.agents/skills')), ['design-engine']);
+  assert.equal(readFileSync(skill(dir, 'rules/base.md'), 'utf8'), 'my rule\n');
 });

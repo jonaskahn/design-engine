@@ -53,7 +53,7 @@ In the full edition, reviews use subagents when your app can create them. If it 
 
 Levels (how bold, dense or animated a design is, how many icons, how deep a review goes) come from the context. When it is clear, the skill picks one and tells you why. When it isn't, it suggests one and asks. A heavy review always waits for your yes.
 
-Both follow the same rules. Full checks deeper and knows more. Installing core over full removes the extras.
+Both follow the same rules. Full checks deeper and knows more. `npx` or `--edition core` over a full install removes the extras.
 
 ## Where it works
 
@@ -91,6 +91,8 @@ irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 |
 **Full edition, by hand:** download `design-engine-full-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest), unpack it, and put the `design-engine` folder in your agent's skills folder. It has too many files for Gemini uploads; use core there.
 
 **Which version?** On macOS and Linux you get the newest finished release, and the installer shows the change, such as `4.1.0 → 5.4.0`. `--version 5.1.0` takes that one. `--latest` takes `main`, which may be unfinished.
+
+**Updating** (macOS and Linux). Run the same command again. You keep the edition you have; `--edition` changes it. Files you changed or added in the skill folder are saved beside it first, in `design-engine-backup-<date>`. A saved `SKILL.md` is named `SKILL.md.bak` there, so that no agent loads it as a second skill.
 
 **Core edition.** Add `-g` for all projects.
 

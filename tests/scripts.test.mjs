@@ -239,7 +239,8 @@ test('installer installs, updates and deduplicates project destinations', (t) =>
   const second = run();
   assert.equal(second.status, 0, second.stderr);
   assert.equal(existsSync(join(dest, 'obsolete.txt')), false);
-  assert.deepEqual(readdirSync(parent).sort(), ['design-engine', 'unrelated']);
+  const [saved, ...others] = readdirSync(parent).filter((n) => n !== 'unrelated' && n !== 'design-engine');
+  assert.deepEqual([readdirSync(join(parent, saved)), others], [['obsolete.txt'], []], 'a file we never installed is saved, not lost');
 });
 
 test('a saved probe spec finds the skill again after it moved, and says so', (t) => {
@@ -264,7 +265,7 @@ test('the installer gives the full edition by default and core on request', (t) 
   const project = temporary(t);
   const run = (...args) => spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', project, '--agent', 'codex', '--yes', ...args], { encoding: 'utf8' });
   const skill = join(project, '.agents/skills/design-engine');
-  const listed = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name).slice(dir.length + 1)).sort();
+  const listed = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath || e.path, e.name).slice(dir.length + 1)).filter((n) => n !== '.install-list').sort();
   assert.equal(run().status, 0);
   assert.deepEqual(listed(skill), listed(full()), 'full: core with extras/ inside');
   const verify = node(join(skill, 'extras/scripts/probe/run.mjs'), ['--records', join(skill, 'missing.json')]);
