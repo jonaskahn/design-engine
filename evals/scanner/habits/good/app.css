@@ -1,0 +1,24 @@
+/* tabs, quotes, shadows, focus and patterns that do a job */
+body { background: #f8f9fa; }
+.tab[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #226766; }
+.tree-line::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #226766; }
+.divided::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: #d1d5db; }
+.field:focus { box-shadow: 0 0 24px #226766; }
+.menu { box-shadow: 0 0 24px #0000001f; }
+.key { box-shadow: 0 0 0 3px #22d3ee; }
+.spinner { width: 12px; height: 12px; border-radius: 50%; animation: spin 1s linear infinite; }
+.recording-dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 2s infinite; }
+.book { text-align: justify; hyphens: auto; }
+.vertical:lang(ja) { text-align: justify; }
+h1 { letter-spacing: -0.02em; font-size: clamp(2rem, 5vw, 4rem); }
+.wordmark { letter-spacing: -0.08em; }
+.lede:lang(ar) { letter-spacing: 0; }
+.canvas { background-image: linear-gradient(#0001 1px, transparent 1px), linear-gradient(90deg, #0001 1px, transparent 1px); }
+.slot--disabled { background: repeating-linear-gradient(45deg, #eee 0 4px, #fff 4px 8px); }
+.fade { background: linear-gradient(#fff, transparent); }
+.btn-comic { box-shadow: 4px 4px 0 #111111; }
+.sheet { box-shadow: 0 2px 0 #111111; }
+.dialog { border: 1px solid #e5e7eb; box-shadow: 0 12px 40px #0000001a; }
+.popover { border: 1px solid #e5e7eb; box-shadow: 0 12px 40px #0000001a; }
+.dropdown { border: 1px solid #e5e7eb; box-shadow: 0 12px 40px #0000001a; }
+.photo { background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0)), url(cover.jpg); }

@@ -59,6 +59,10 @@ const cases = [
   { name: 'clear faults', args: ['faults/orders.css', 'faults/orders.html', 'faults/Orders.tsx', 'faults/Hero.swift', 'faults/hero.dart', 'faults/Close.kt', '--design', 'faults/DESIGN.md', '--json'], expected: { floor: 1, hard: 0, soft: 0, calibrating: 15, waived: 0, stacked: 0 },
     ids: ['gray-on-color', 'hover-shift', 'hover-shift', 'icon-no-name', 'low-contrast', 'low-contrast', 'missing-image', 'native-gradient', 'native-gradient', 'no-focus-style', 'no-focus-style', 'off-token-color', 'skipped-heading', 'table-basics', 'table-basics', 'table-basics'] },
   { name: 'their look-alikes', args: ['faults/good', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
+  // 5.1.0: habits that rules/anti-slop.md names. The good folder: tabs, tree lines, focus, dialogs, canvases, a comic button, an account number.
+  { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 1, calibrating: 21, waived: 0, stacked: 0 },
+    ids: ['buzzword', 'cream-page', 'dark-photo', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'glow-shadow', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'icon-tiles', 'italic-word', 'justified-text', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'pulsing-dot', 'purple-gradient', 'wavy-cutout'] },
+  { name: 'habits, look-alikes', args: ['habits/good', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
   // 5.1.0: code against DESIGN.md. Two files with stray colors, corners, sizes and one font; the good folder holds the same colors in other formats,
   // see-through ones, a dark theme that DESIGN.md does not describe, a chart, a logo, a theme file, inner corners, pills, icon and code fonts.
   { name: 'off DESIGN.md', args: ['drift/orders.css', 'drift/OrderRow.tsx', '--design', 'drift/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 7, waived: 0, stacked: 0 },

@@ -10,7 +10,7 @@ Usability: `rules/usability.md`, same tiers (`rules/base.md` → Tiers) and gate
 
 **1. One-sided stripes.** Color or weight on one side of a box:
 
-- `one-sided-accent`: stripe over 1px, or any line in the accent color, on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge; a colored underline, drawn as a border, under a heading or an active tab.
+- `one-sided-accent`: stripe over 1px, or any line in the accent color, on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge (the scanner reports it as ◐ `drawn-stripe` until it has proved itself); a colored underline, drawn as a border, under a heading or an active tab.
 - `borders: strict` makes every one-sided line Hard, row separators too: use zebra tint, tonal hover or spacing. A memory line against one-sided borders and row dividers makes strict **Recommended** for new projects; show it with the direction. Never change a locked value.
 - `one-sided-native`: same rule on native targets.
 
@@ -49,8 +49,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Color
 
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
-- neon cyan or violet on near-black with glowing card borders; dark-only by reflex
-- second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); near-black with one acid-green or vermilion accent; emerald fallback accent; teal or cyan default accent
+- neon cyan or violet on near-black with glowing card borders (`glow-shadow`); dark-only by reflex
+- second-generation "tasteful" defaults: cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone (`cream-page`); near-black with one acid-green or vermilion accent; emerald fallback accent; teal or cyan default accent
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
 
@@ -59,10 +59,10 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 - one family for everything, no pairing, on marketing and personal sites; normal in tools, native apps and the web default look
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
 - Inter as stand-in for every proprietary brand face (use reference's own open fallback)
-- one italic, serif or accent-colored word in sans headline
+- one italic, serif or accent-colored word in sans headline (`italic-word`)
 - tracked all-caps eyebrow over every section (`eyebrow-everywhere`); monospace labels and `A · B · C` meta strings as decoration
 - font declared in CSS but never loaded
-- oversized hero headline with crushed negative tracking; display weight 700+ by reflex
+- oversized hero headline (`huge-heading`) with crushed negative tracking (`letter-spacing`); display weight 700+ by reflex
 - heading stragglers and one-word last lines (`text-wrap: balance` on headings, `pretty` on body)
 - ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
@@ -71,26 +71,26 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 - centered hero, pill badge above, two buttons below
 - stock sequence: hero, logo strip, three feature cards, stats, testimonials, three-tier pricing with a "most popular" ring, FAQ, CTA band, four-column footer. Include a section only when the product has its content.
-- bento grids by reflex; decorative "01 / 02 / 03"; everything centered
+- bento grids by reflex; decorative "01 / 02 / 03" (`numbered-labels`); everything centered
 - uniform padding and radius on everything (`uniform-section-padding`: every section `py-24`); broadsheet hairline styling
 - hero metric layout: big number, small label, supporting stats, gradient accent
-- nested cards
+- nested cards (`nested-cards`)
 - decorative 1px rule on one side (`one-sided-divider`); row separators in tables, lists and menus are fine
-- grid-line or graph-paper backgrounds on non-canvas pages (*Codex*)
+- grid-line or graph-paper backgrounds on non-canvas pages (`grid-background`, *Codex*)
 - reflex masonry for content of one aspect ratio
 
 ### Components
 
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
-- icons in rounded-square tiles; pill buttons with permanent trailing arrow
-- fake window dots and terminal mockups; stock spotlight, beam, marquee or meteor effects
+- icons in rounded-square tiles (`icon-tiles`); pill buttons with permanent trailing arrow
+- fake window dots and terminal mockups; stock spotlight, beam, marquee (`marquee-band`) or meteor effects
 - purposeless dot-grid or noise-grain backgrounds
-- ghost cards: 1px hairline plus wide soft shadow on one element (*GPT/Codex*)
-- hard offset shadows, thick black borders, sticker badges, tilted stamps (wave 3)
+- ghost cards: 1px hairline plus wide soft shadow on one element (`hairline-shadow`, *GPT/Codex*)
+- hard offset shadows (`hard-shadow`), thick black borders, sticker badges, tilted stamps (wave 3)
 - thick colored border on heavily rounded element; 32–44px radius on small cards (*Codex*)
-- repeating-gradient stripes; jagged organic `clip-path` masks; photos under 90%+ color wash
+- repeating-gradient stripes; jagged organic `clip-path` masks; photos under a dark layer or 90%+ color wash (`dark-photo`); wave dividers (`wavy-cutout`)
 - shape-assembled placeholder illustrations; rough hand-coded SVG mascots
-- pulsing "all systems operational" dot or blinking cursor as decoration
+- pulsing "all systems operational" dot (`pulsing-dot`) or blinking cursor as decoration
 
 ### Motion
 
