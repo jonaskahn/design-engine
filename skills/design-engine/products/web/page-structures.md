@@ -1,6 +1,6 @@
 # Web archetypes
 
-Page structures beyond the stock template: `products/web/layouts.md`. **Seen at**: observed, not endorsed; verify first. **Slop guard**: how it becomes a tell. Native: the profile.
+Page structures beyond the stock template: `products/web/layouts.md`. **Seen at**: observed, not endorsed; verify first. **Slop guard**: how it becomes a tell.
 
 ## When
 

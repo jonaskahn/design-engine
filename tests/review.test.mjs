@@ -63,7 +63,7 @@ test('P0 to P3 mean a severity only, so a rubric never maps a law to a principle
 });
 
 test('no DESIGN.md stores a review level', () => {
-  for (const f of ['skills/design-engine/delivery/design-md.md', 'evals/review/DESIGN.md']) {
+  for (const f of ['skills/design-engine/delivery/design-md.md', 'skills/design-engine/delivery/design-md-template.md', 'evals/review/DESIGN.md']) {
     assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /^\s*review:/m, f);
   }
 });

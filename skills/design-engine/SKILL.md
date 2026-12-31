@@ -87,13 +87,13 @@ Route: sketch · web · content · new design · output: unclear · load 12 file
 - **Check:** `checks/quick-check.md`, `platforms/duties/all.md` and the target's `platforms/duties/web.md`, `platforms/duties/mobile.md` or `platforms/duties/desktop.md`. A mirror report and a `tune` of color, copy or icons alone: no duties.
 - **Preview files**, when a preview draws a native screen: `platforms/<os>/frame.md` per target; `platforms/device-frames.md` for a device frame.
 - **Job, kind and flow:** match them in `products/index.md`, then read only that heading of `products/jobs.md`, `products/kinds/web.md`, `products/kinds/mobile.md`, `products/kinds/desktop.md` or `products/flows.md`.
-- **Layouts**, web with the page structure open: the surface's heading of `products/web/layouts.md`.
+- **Layouts**, page structure open: the surface's heading of `products/web/layouts.md`.
 - **States only:** the surface's Required states and Watch for, whichever it has.
 
 | case | files |
 |---|---|
 | DESIGN.md, a library folder or design in code found | `intake/project.md` |
-| a choice still open: options, a level, the depth of a redesign | `intake/questions.md` |
+| a choice still open: options, level, redesign depth | `intake/questions.md` |
 | native target with an open look, or reshape reopens it; never in `review` | `intake/look.md` |
 | look question answered with a reference | `modes/mirror.md` |
 | web, default look applies (`intake/look.md` → Look question) | `platforms/web/look.md` |
@@ -101,7 +101,7 @@ Route: sketch · web · content · new design · output: unclear · load 12 file
 | work tool with records (Surface) | `products/web/line-of-business.md` |
 | device with no profile | `products/unknown-device.md` |
 | "stress test", "will it hold up", `tune · stress` | `checks/stress.md` |
-| DESIGN.md written or shown, its draft and exception lines included | `delivery/design-md.md` |
+| DESIGN.md changed or shown, draft and exception lines too | `delivery/design-md.md`; new: `delivery/design-md-template.md` too |
 
 ### Stage 1
 

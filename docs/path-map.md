@@ -10,6 +10,7 @@ Contents: 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 �
 | --- | --- |
 | `intake/output.md` | `intake/host.md` → Output, When to ask, Mockup |
 | `intake/request.md` → Options, Levels, Redesign, Skipped or "you choose" | `intake/questions.md` |
+| `delivery/design-md.md` → Skeleton | `delivery/design-md-template.md` |
 | `products/web/<surface>.md` → Archetypes | `products/web/layouts.md` → the surface |
 
 ## 4.3.x to 4.4.0
