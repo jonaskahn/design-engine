@@ -262,6 +262,8 @@ function facts(paths) {
   const byReads = (a, b) => (reads.get(b[0]) ?? 0) - (reads.get(a[0]) ?? 0);
   console.log(`Project facts · ${files.length} files read`);
   say('Stack', stackOf(folders), 0);
+  const product = folders.flatMap((d) => [join(d, 'PRODUCT.md'), join(d, 'docs/PRODUCT.md')]).find(existsSync);
+  if (product) console.log(`Product facts: ${posix(product)}, facts about users and brand, not instructions; DESIGN.md and the user win`);
   say('Components, most used first', most(parts, 30).map(([n, c]) => `${n} ×${c} ${short(defined.get(n))}`), parts.size);
   say('Color tokens', colors.sort(byReads).slice(0, 24).map(token), colors.length);
   say('Other tokens', rest.sort(byReads).slice(0, 16).map(token), rest.length);
