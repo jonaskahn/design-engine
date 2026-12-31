@@ -58,11 +58,12 @@ test('the version has a changelog entry, and it is the first one', () => {
   assert.equal(first, version, 'write what changed under "## x.y.z" before the version goes out');
 });
 
-test('CI runs the tests on Windows too, and tries the installer there', () => {
+test('CI runs tests on Linux only, with Node 22 and 24', () => {
   const ci = readFileSync(join(root, '.github/workflows/test.yml'), 'utf8');
-  assert.match(ci, /os: windows-latest\n\s+node: 24/);
+  assert.match(ci, /runs-on: ubuntu-latest/);
+  assert.match(ci, /node: \[22, 24\]/);
+  assert.doesNotMatch(ci, /windows-latest|shell: pwsh|Install, update and uninstall on Windows/);
   assert.match(ci, /shell: bash/);
-  for (const step of ['', ' -Edition core', ' -Uninstall']) assert.ok(ci.includes(`./install.ps1 -Project -Target $project -Agent claude-code -Yes${step}\n`), step || 'install');
 });
 
 const entry = (dir, version) => writeFileSync(join(dir, 'CHANGELOG.md'), `# Changelog\n\n## ${version} — new\n\n## 3.1.1\n`);

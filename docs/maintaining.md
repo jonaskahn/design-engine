@@ -30,7 +30,7 @@ bash scripts/test.sh
 
 **Do the tests bite?** `node evals/rules/check.mjs` breaks 66 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 52 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
 
-GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24, and Windows with Node.js 24. The Windows job also installs, updates and uninstalls with `install.ps1` in a temporary folder. `tests/install.test.mjs` runs `install.ps1` where PowerShell is on the machine and skips it elsewhere; everywhere it checks that both installers have the same options and say the same sentences. Change one, change the other.
+GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24. Windows runners are omitted to reduce CI costs. `tests/install.test.mjs` runs `install.ps1` where PowerShell is on the machine and skips it elsewhere; everywhere it checks that both installers have the same options and say the same sentences. Change one, change the other.
 
 **The automatic check stays off** until a round of `evals/accuracy/` reaches 85% (`evals/README.md` → 1h). `tests/hook.test.mjs` fails when the newest number is not the one in `hook.mjs` and `docs/checks.md`, and when the gate is met, so that the wording changes on purpose. Any change to a Floor or Hard rule makes the number old: run a new round before you quote it.
 

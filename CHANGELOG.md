@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.4.2 — Linux-only CI and reliable freshness checks
+
+- **CI:** run tests on Ubuntu with Node 22 and 24. Removed the Windows runner and its PowerShell installer job to reduce CI costs. PowerShell tests still run locally when PowerShell is available.
+- **Freshness checks:** running `fresh.mjs` through a symlinked path now executes its CLI correctly, including macOS temporary folders. The 120-day boundary and source-link tests run instead of returning no output.
+
 ## 5.4.1 — a description for each edition
 
 - **Core:** the description that starts the skill is a little longer, and names only what core has. The line about email, GNOME, KDE and Qt "in the plugin or with the full edition" is gone.

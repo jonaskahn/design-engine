@@ -3,7 +3,7 @@
 //   --today  the day to count from (default: today, UTC)
 //   --all    every link of a file, not only the first four, and the files that were never checked
 // It only warns: old facts end with code 0, so a release is never blocked. Code 2: a wrong option.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,7 +36,7 @@ export function check(root, today) {
   return { dated, old: dated.filter((f) => f.days > DAYS), never };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   let today = new Date().toISOString().slice(0, 10), all = false;
   for (let i = 0; i < args.length; i++) {
