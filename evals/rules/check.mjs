@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 76 in all, and runs the
+// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 82 in all, and runs the
 // rule tests and the scanner check on each copy. A breakage that no test notices is printed as missed.
 // Run from anywhere: node evals/rules/check.mjs [--only <n>]   Exit 1 when fewer than FLOOR are caught.
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -108,6 +108,13 @@ const BREAKAGES = [
   ['a skipped look check reads as seen', 'checks/quick-check.md', drop('- **Not answered** for one')],
   ['a drawing replaces the risk in words', 'elements/components.md', swap('the drawing never replaces it', 'the drawing may replace it')],
   ['the reviewer reads the brief first', 'extras/checks/review/prompts/page-anti-slop.md', swap('- For later, closed until step 1 is written: ', '- ')],
+  // the first view of a page
+  ['the place stands only in the words', 'rules/website-tells.md', swap('**What the request names is seen,** not only read', '**What the request names is read,** not always seen')],
+  ['a section heading as big as the headline', 'rules/website-tells.md', swap('at least `LEAD.headline` × the largest section heading', 'about as large as the largest section heading')],
+  ['a second filled button in the bar', 'rules/usability.md', swap('a filled button there and one below are two, the same action too', 'a filled button there may repeat the one below')],
+  ['a postcard nobody names', 'direction/plan-check.md', swap(' and the postcard of a place (its best-known color, building or hour) are noted too', ' is a noted concept too')],
+  ['a shorter list hides the prices', 'platforms/web/responsive.md', swap('never by hiding prices', 'also by hiding prices')],
+  ['nobody counts the buttons', 'checks/quick-check.md', swap(' How many filled buttons?', '')],
   // numbers
   ['every macOS tracking value wrong', 'extras/platforms/macos/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],

@@ -83,6 +83,28 @@ test('the look check has five answers, for laptop and phone, and none can be ski
   assert.match(text('checks/quick-check.md', 'Report'), /^Look check, laptop: leads .*filled buttons \d.*\nLook check, phone: leads .*filled buttons \d/m);
 });
 
+test('a page has a first view of its own: what the request names is seen, the headline has its step, one button is filled', () => {
+  const page = text('rules/website-tells.md', 'First view of a page');
+  assert.match(page, /\*\*What the request names is seen,\*\* not only read/);
+  assert.match(page, /at least `LEAD\.headline` × the largest section heading, at every width/);
+  assert.match(page, /\*\*One filled button in view\*\*/);
+  assert.match(text('rules/usability.md', 'Soft'), /a filled button there and one below are two, the same action too/);
+  assert.match(read('direction/first-view.md'), /a page has its own: `rules\/website-tells\.md` → First view of a page/);
+  assert.match(read('direction/brief.md'), /^Lead .*a page: picture or headline, what the request names, headline size/m);
+  const look = text('checks/quick-check.md', 'Look check');
+  assert.match(look, /How many filled buttons\?/);
+  assert.match(look, /a line for each \(laptop: 1280 × 720\)/);
+  assert.match(look, /First view of a page/);
+});
+
+test('the familiar picture of a place is noted and named, and a long list never hides its prices', () => {
+  const ideas = text('direction/plan-check.md', 'First ideas');
+  assert.match(ideas, /headline, typeface, concept, picture, accent color/);
+  assert.match(ideas, /the postcard of a place .* are noted too.*"the familiar one"/);
+  assert.match(text('checks/quick-check.md', 'Look check'), /a familiar picture is named so in the reply/);
+  assert.match(text('platforms/web/responsive.md', 'Checks'), /never by hiding prices/);
+});
+
 test('every plain word is a scope of tune, known to the router, with a file that loads', () => {
   const scopes = section(read('intake/request.md'), 'Plain words').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[2].trim().replaceAll('`', ''));
   assert.deepEqual([...scopes].sort(), ['finish', 'louder', 'market', 'quieter', 'simpler', 'stress', 'unify', 'versions']);

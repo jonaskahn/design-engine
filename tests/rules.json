@@ -115,6 +115,14 @@
   "7 ux-h9 floor ux-f3 not",
   "8"
  ],
+ "rules/website-tells.md → First view of a page": [
+  "every",
+  "not only",
+  "",
+  "one every nothing",
+  "one ux-s1",
+  "both"
+ ],
  "rules/build.md → Screen is the truth": [
   "not",
   "every floor every",
@@ -539,6 +547,29 @@
   "pass not",
   "one passes passes",
   "both"
+ ],
+ "platforms/web/responsive.md → Patterns": [
+  "",
+  "",
+  "5 all",
+  "3 5",
+  "only all",
+  "one one two two only",
+  "",
+  "",
+  "one 6 one two three never",
+  "",
+  "",
+  "320 floor",
+  "200%"
+ ],
+ "platforms/web/responsive.md → Checks": [
+  "every",
+  "no floor only",
+  "don't",
+  "every",
+  "",
+  "10 never"
  ],
  "products/hosted-app.md → Shared rules": [
   "one no no",
