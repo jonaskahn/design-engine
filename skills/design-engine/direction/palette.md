@@ -36,6 +36,7 @@ Options differ visibly in hue family, neutral temperature or contrast character;
 **Derivation** (every option):
 - Hue from the subject's world or the source product's logic (materials, artifacts, signage, existing marks), never from habit.
 - Roles, not swatches: `surface`, `surface-raised`, `on-surface`, `muted`, `border`, `primary` (action), `on-primary` (its label), `accent` (if different), `success`, `warning`, `error`, `info`, `focus`.
+- Say how much of the screen the color covers: a touch (buttons, selection), a part (one band or panel), or most of it. One amount for every screen, and never the same amount in all bundles.
 - Build in OKLCH. Tint neutrals slightly toward the brand hue. Semantic colors stay distinct from the action color.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the higher target.
 - Dark theme, when it ships: own neutral ramp, elevation by lighter tone, accent re-tuned; never a mechanical inversion.

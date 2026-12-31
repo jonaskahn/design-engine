@@ -36,11 +36,11 @@ Rules:
 
 ## One sheet for a screen that folds or resizes
 
-The same screen with the same content, five times, each with its size in the caption: **closed** · **open** · **half open**, the fold drawn as a line, no control on it · **narrow window** · **wide window**. Leave out a state the device doesn't have: a three-part fold is never half open, a tablet only has windows. Look at what moves, what disappears and what gets stretched.
+One screen, same content, size in each caption: closed · open · half open, the fold drawn as a line · narrow window · wide window. Leave out a state the device doesn't have. Look at what moves, disappears or gets stretched.
 
 ## Known rows
 
-Device rows and each OS's system parts live in the preview files: `platforms/ios/frame.md` → Frame (iPhone 18 Pro, 18 Pro Max, Duo, Air, 17, 17e, current iPads) · `platforms/android/frame.md` → Frame (Pixel 11 reference phone).
+Device rows and each OS's system parts: `platforms/ios/frame.md` → Frame · `platforms/android/frame.md` → Frame.
 
 Change a row there only from a source, with its mark. *(secondary)* and ◌ rows serve a draft frame; refresh from bezels, Simulator or emulator before a pilot is confirmed. A row without a size is looked up before drawing, or drawn plainly and marked ◌.
 

@@ -6,7 +6,7 @@ Current: iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Gl
 
 Facts marked *(press)* come from secondary reporting: re-verify before encoding numbers.
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
+Contents: When this is the default · Default · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -94,7 +94,7 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 
 ✓ Adopting Liquid Glass, HIG Toolbars. Three shapes: fixed, capsule, concentric with the container (radius = parent radius minus padding; `ConcentricRectangle`, `rect(corners:isUniform:)`, `cornerConfiguration`). Anything that may stand alone is concentric with a fallback radius (`.rect(corner: .containerConcentric)`). Toolbar buttons, fields, headers and footers are concentric with bar corners by default. No radius scale in pt is published.
 - Capsule radius = half the container height. iPhone: capsules with extra margin near the screen edge; iPad: concentric with the window edge ✓ WWDC25 356. Bordered buttons are capsules by default ✓ WWDC25 323.
-- Continuous corners ✓ API: rule 11. HTML previews: CSS `border-radius` draws a circular arc. Where `corner-shape` is supported, `corner-shape: superellipse(1.38)` with `border-radius` at 1.24 × r approximates it *(secondary, BDEfvox)*. Support ✓ MDN browser-compat-data: Chrome 139+, Safari 27.3 (beta), Firefox preview only. Keep plain `border-radius` as the fallback.
+- Continuous corners ✓ API: rule 11. HTML previews: plain `border-radius` (a circular arc). Closer, where supported (Chrome 139+ ✓ MDN): `corner-shape: superellipse(1.38)` with `border-radius` at 1.24 × r *(secondary, BDEfvox)*.
 
 ### Density
 

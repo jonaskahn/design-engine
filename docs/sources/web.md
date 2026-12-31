@@ -3,6 +3,7 @@
 Maintainer notes for `skills/design-engine/platforms/web/look.md`. Verified as of 2026-12-15. The look is a set of design defaults chosen for this skill; the sources back the scales it borrows and the browser facts it states.
 
 ## Sources
+- Starting points for type (`direction/pick.md` → Build bundles), license field `OFL` read 2026-12-31 in https://github.com/google/fonts, folder `ofl/<name>/METADATA.pb`: Source Sans 3, Nunito Sans, Literata, IBM Plex Sans, Public Sans, Atkinson Hyperlegible Next, Alegreya Sans, Bitter, Vollkorn, Archivo, Big Shoulders, Anybody.
 
 - Radix Themes type, spacing and radius scales (type steps, 4px space steps): https://www.radix-ui.com/themes/docs/theme/typography · https://www.radix-ui.com/themes/docs/theme/spacing · https://www.radix-ui.com/themes/docs/theme/radius
 - Pico CSS variables (system stack, 0.25rem radius, close-to-native approach): https://picocss.com/docs/css-variables

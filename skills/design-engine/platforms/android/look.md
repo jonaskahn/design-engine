@@ -140,7 +140,6 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | Divider | 1; list dividers inset 16 | - | - | - | - | ✓ `T:DividerTokens` |
 | Touch target | 48 × 48, every clickable `Surface` (button, chip, FAB, card), checkbox, radio, switch, icon button | - | - | - | 48 | ✓ `C:InteractiveComponentSize` (`LocalMinimumInteractiveComponentSize`), Accessibility guide |
 
-- Less common parts (Button L and XL, split button, connected button group, segmented button, extended FAB, legacy navigation bar, expanded rail, docked toolbar, tooltips, loading indicator) have no numbers here: next line.
 - Outlined button stroke: 1 for XS–M, 2 for L, 3 for XL ✓. Button labels ✓: Label Large (default, XS, S), Title Medium (M), Headline Small (L), Headline Large (XL).
 - Active indicator ✓ `T:NavigationBarTokens`, `T:NavigationRailColorTokens`: `secondaryContainer`; active icon `onSecondaryContainer`, inactive `onSurfaceVariant` (nav bar and rail).
 
@@ -161,7 +160,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | List item | headline Body Large · supporting Body Medium · overline and trailing text Label Small · avatar letter Title Medium |
 | Search bar | input and supporting Body Large |
 
-- A part not listed: look it up (`rules/base.md` → Missing facts) or draw it as approximate.
+- A part not listed (split button, button group, expanded rail, tooltip and others): look it up (`rules/base.md` → Missing facts) or draw it as approximate.
 
 ## Structure
 

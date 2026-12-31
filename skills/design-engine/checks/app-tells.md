@@ -26,6 +26,7 @@ App-type tells; catalog and tiers: `rules/anti-slop.md`. Read your type's sectio
 
 - KPI card row with invented green up-arrow percentages; sparkline per card
 - decorative donut charts; sidebar of identical icon-and-label rows, no hierarchy
+- a normal tool dressed as a terminal, a cockpit or a control room (monospace everywhere, scan lines, gauges): a costume, unless that is where its users really work
 
 ### AI chat
 

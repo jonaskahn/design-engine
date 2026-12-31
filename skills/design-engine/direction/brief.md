@@ -9,6 +9,7 @@ Job             <the one thing the primary screen must get done, for whom> · <i
 Tasks           <user goal; top 3 tasks by frequency>
 Posture         <sovereign | transient | occasional · novice | intermediate | expert> — <origin>
 Use             <how often · how long a visit · what interrupts · who shares it · connection> — <origin>
+Amount          <real data on this screen: smallest · usual · largest · longest name> — <origin>
 Conventions     <skeleton kept: nav model, back, form pattern, dialog order, settings apply · skin slots where distinctiveness goes>
 Market          <Market line, intake/market.md → Market line>
 First ideas     <headline · typeface · concept · accent · example data, as they first came to mind> → <the one option that keeps one, or dropped>   (stub only)
@@ -28,6 +29,7 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 - **Job:** by judgement from the top tasks. **First ideas:** written before the readings (`direction/plan-check.md` → First ideas).
 - **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning; never assumed.
 - **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
+- **Amount:** from the project's data or the request; else a sensible guess tagged `[suggested]`. The pilot shows the usual amount, the check tries the largest and none.
 - **Conventions:** from the profile, never asked. A departure the user picked (`UX-H12`) is recorded here.
 - **Market:** `intake/market.md` → Choose. Never locked.
 - The stub reaches the user only as bundle names (its readings) and one line on what the direction refuses.
