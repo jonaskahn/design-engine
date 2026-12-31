@@ -50,6 +50,19 @@ test('manifests, skill and README badge carry one version', () => {
   assert.ok(read('README.md').includes(`badge/version-${version}-`));
 });
 
+test('the version has a changelog entry, and it is the first one', () => {
+  const version = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8')).version;
+  const first = /^## (\d+\.\d+\.\d+)\b/m.exec(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'))?.[1];
+  assert.equal(first, version, 'write what changed under "## x.y.z" before the version goes out');
+});
+
+test('CI runs the tests on Windows too, and tries the installer there', () => {
+  const ci = readFileSync(join(root, '.github/workflows/test.yml'), 'utf8');
+  assert.match(ci, /os: windows-latest\n\s+node: 24/);
+  assert.match(ci, /shell: bash/);
+  assert.match(ci, /\.\/install\.ps1 -Project -Target/);
+});
+
 for (const [increment, expected] of [[undefined, '3.1.2'], ['minor', '3.2.0'], ['major', '4.0.0']]) {
   test(`release ${increment || 'default patch'} updates metadata and creates a tag`, (t) => {
     const { dir, git } = fixture(t);
