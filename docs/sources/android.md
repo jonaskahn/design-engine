@@ -3,6 +3,7 @@
 Maintainer notes for `skills/design-engine/platforms/android/look.md` and `extras/platforms/android/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
+- `platforms/android/large.md`, all read 2026-12-31 under https://developer.android.com/: develop/adaptive-apps/guides/foldables/make-your-app-fold-aware · …/foldables/learn-about-foldables · …/foldables/trifolds-and-landscape-foldables · design/ui/mobile/guides/layout-and-content/postures-and-orientation · docs/quality-guidelines/adaptive-app-quality (tier-2 and tier-3) · develop/adaptive-apps/quality-guidelines/adaptive-app-quality/experiences/desktop · develop/adaptive-apps/guides/support-desktop-windowing · develop/adaptive-apps/guides/googlebook/overview · design/ui/desktop/guides/interaction/pointer-interactions · design/ui/desktop/guides/foundations/get-started · develop/adaptive-apps/guides/app-orientation-aspect-ratio-resizability · about/versions/17/changes/ff-restrictions-ignored · develop/adaptive-apps/guides/adaptive-dos-and-donts. Sheet maximum of 640 dp: `C:SheetDefaults`. Ours, not Google's: the open sheet that survives a fold, "keep the pane's own margin" beside a fold.
 - adb, `screencap` over `exec-out`, read 2026-12-31: https://developer.android.com/tools/adb. Not on that page: `cmd uimode night` and `font_scale` (◌ in `platforms/duties/mobile.md` → Look at it).
 - Compose Material3 releases: https://developer.android.com/jetpack/androidx/releases/compose-material3
 - Compose Nov 2026 release: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
@@ -23,6 +24,7 @@ Maintainer notes for `skills/design-engine/platforms/android/look.md` and `extra
 - Material Symbols: https://developers.google.com/fonts/docs/material_symbols
 
 ## Open items
+- Not published: a distance to keep from a fold, the height of the header bar in a desktop window, a maximum width for text fields (m3.material.io could not be read).
 - ◌ Status bar height, cutout size and position, display corner radius for Pixel 11 family: read from the Android Studio device definition or emulator.
 - Pixel 11 dp viewport is derived; Pixel 11 Pro and Pro XL default densities unknown.
 - Conflicts (Compose renders the Defaults): outlined field focused border 2 (Defaults) vs 3 (token); plain tooltip max width 200 (Defaults) vs 320 (token); default button icon 18 (`ButtonDefaults.IconSize`, still marked TODO) vs 20 (`BaselineButtonTokens.IconSize`); chip icon-label gap 8 (`ChipContent`) vs 4 (`ChipsTokens` Expressive draft).

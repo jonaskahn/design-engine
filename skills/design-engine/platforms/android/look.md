@@ -6,7 +6,7 @@ Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); A
 
 Compose Material 2 is deprecated. Android 17 is "Compose-first": new UI APIs only for Compose, Views in maintenance mode.
 
-Contents: When this is the default · Default · What changed vs baseline M3 · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
+Contents: When this is the default · Default · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
@@ -19,9 +19,6 @@ Contents: When this is the default · Default · What changed vs baseline M3 · 
 Deviate:
 - Dense productivity or data screens: baseline (non-emphasized) type, with `MotionScheme.standard()` as on every operating or reading screen. Expressive overshoot hurts scanning.
 - A brand that must not shift with wallpaper: disable dynamic color, generate a fixed scheme from the brand seed. Cost: the app stops matching the user's system palette.
-
-## What changed vs baseline M3
-
 
 ## Default rules
 
@@ -173,13 +170,13 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | Compact | < 600 dp | short navigation bar (3–5 destinations, stacked items), FAB where a primary action exists |
 | Medium | 600–839 dp | collapsed wide navigation rail; short bar with horizontal items in tabletop posture or compact height |
 | Expanded | 840–1199 dp | wide navigation rail (expanded rail replaces the drawer), list-detail |
-| Large / Extra-large | 1200–1599 / ≥ 1600 dp | wide rail + list-detail or supporting pane (needs `supportLargeAndXLargeWidth = true`) |
+| Large / Extra-large | 1200–1599 / ≥ 1600 dp | wide rail + list-detail or supporting pane |
 
 Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Checks: rule 18.
 
-`NavigationSuiteScaffold` picks this by default. Older `NavigationBar`, `NavigationRail` and `NavigationDrawer` remain, but the code steers to the short bar and wide rail. Handle fold posture and avoid the hinge.
+`NavigationSuiteScaffold` picks this by default. Older `NavigationBar`, `NavigationRail` and `NavigationDrawer` remain, but the code steers to the short bar and wide rail. A fold, a tablet, a laptop window: `platforms/android/large.md`.
 
-- **Adaptive is mandatory:** at target 37 on sw ≥ 600 dp, Android 17 ignores orientation, resizability and aspect-ratio opt-outs (games exempt).
+- **Adaptive is mandatory** on a smallest width of 600 dp or more: `platforms/duties/mobile.md`, row "chrome".
 - **Edge-to-edge is mandatory:** enforced from target 35; at target 36 on Android 16+ the opt-out is disabled (rule 15).
 - **Predictive back is on:** at target 36 on Android 16+ the system back-to-home, cross-task and cross-activity animations run by default and `onBackPressed` is not called.
 

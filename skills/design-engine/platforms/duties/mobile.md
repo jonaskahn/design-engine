@@ -9,7 +9,7 @@ Duties on iOS, iPadOS and Android. Rule and judging: `platforms/duties/all.md`. 
 | contrast | 4.5:1 text, 3:1 at 18 pt or 14 pt bold, 3:1 non-text and control states ✓; Increase Contrast gives a higher scheme when defaults miss ✓ | 4.5:1 small text, 3:1 large text and non-text ✓ |
 | color settings | follows light and dark; dark-only fine for immersive media ✓; color never the only signal ✓ | light and dark both work ✓; color never the only signal ✓ |
 | back | visible back control on pushed screens plus edge swipe; no custom gesture replaces either ✓ | system back works everywhere; predictive back on target SDK 36, `onBackPressed` no longer called ✓ |
-| chrome | content and controls inside safe areas; backgrounds may bleed ✓ | edge-to-edge with insets handled (target SDK 35+) ✓; no letterbox, state kept on rotation, fold and resize ✓; on target SDK 37, sw ≥ 600 dp ignores orientation and resize locks, games exempt ✓ |
+| chrome | content and controls inside safe areas; backgrounds may bleed ✓ | edge-to-edge with insets handled (target SDK 35+) ✓; no letterbox, state kept on rotation, fold and resize ✓; on target SDK 37, a smallest width of 600 dp or more ignores orientation, size and aspect-ratio locks, games exempt ✓ |
 | keyboard | Full Keyboard Access reaches every control; standard shortcuts keep their meaning (iPad) ✓ | Tab and arrows reach every control, focus visible on custom drawables, Esc works (large screens) ✓ |
 | screen reader | VoiceOver: name, trait, value on every control ✓ | TalkBack: role, name, state, merged semantics, click labels ✓ |
 | motion | Reduce Motion and Reduce Transparency honored ✓ | Remove animations (animator scale 0): nothing stuck mid-state or hidden ✓ |
