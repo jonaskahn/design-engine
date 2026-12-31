@@ -896,7 +896,7 @@ function render() {
   $$('[data-step]').forEach(b => { const d = +b.dataset.step, end = S.courses + d < 1 || S.courses + d > MAX; b.setAttribute('aria-disabled', end); });
   $$('#circ input').forEach(e => { e.checked = S.on.includes(e.dataset.circ); e.toggleAttribute('checked', e.checked); });
   $$('#circ .kwh').forEach((e, i) => { e.textContent = n1(CIRC[i][S.season]) + ' kWh'; });
-  const key = CIRC.filter(c => S.on.includes(c.id)).map(c => c.id).join(); 
+  const key = CIRC.filter(c => S.on.includes(c.id)).map(c => c.id).join();
   $$('#preset input').forEach(e => { e.checked = CIRC.filter(c => PRESET[e.value].includes(c.id)).map(c => c.id).join() === key; e.toggleAttribute('checked', e.checked); });
   /* the attribute follows the property, so a printed or saved copy shows the choice */
   for (const k of ['view', 'unit', 'mode']) $$(`input[name=${k}]`).forEach(e => { e.checked = e.value === S[k]; e.toggleAttribute('checked', e.checked); });

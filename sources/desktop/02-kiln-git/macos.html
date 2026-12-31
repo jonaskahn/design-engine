@@ -389,7 +389,7 @@ const P = {
 const WORK_SRC = [
 ['src/board/delay.rs','M',`@8 8 shown_delay
  use chrono::Duration;
- 
+
  /// What a passenger reads next to the planned time.
 -pub fn shown_delay(late: Duration) -> Option<i64> {
 -    let min = late.num_minutes();
@@ -402,7 +402,7 @@ const WORK_SRC = [
      Some(min)
  }
 @21 25 label
- 
+
  pub fn label(min: i64) -> String {
 +    eprintln!("label called with {min}");
      match min {
@@ -435,7 +435,7 @@ const WORK_SRC = [
 +refresh_seconds = 15
  language = "en"`,[0]],
 ['tests/delay.rs','M',`@31 31 tests
- 
+
 +#[test]
 +fn sixty_one_seconds_reads_as_two_minutes() {
 +    let late = Duration::seconds(61);
