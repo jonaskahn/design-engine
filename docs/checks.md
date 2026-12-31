@@ -105,6 +105,14 @@ node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --me
 
 `--platform` takes `web`, `ios`, `android`, `macos`, `windows`, `gnome` or `kde`.
 
+`--first-view` prints five facts about what shows before scrolling, on a laptop and a phone. You name the value people decide with and the special idea of the design:
+
+```sh
+node extras/scripts/measure.mjs http://localhost:3000 m.json --first-view --lead '.days-left' --idea '.who-stays'
+```
+
+They are facts, not a grade, and none has a target: a number is a reason to look. This part was tested with stand-ins only, not in a real browser yet.
+
 ## Rendered probe
 
 The rendered probe checks what the screen shows after the cascade: inset and balance, fit, target, contrast, consistency, floating items, covered controls and cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser, its own or the installed Chrome or Edge:

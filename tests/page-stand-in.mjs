@@ -17,6 +17,7 @@ export function h(name, { style = {}, box = [0, 0, 400, 200], before = null, ...
     const node = typeof k === 'string' ? { nodeType: 3, textContent: k, rects: [rect([box[0] + 10, box[1] + 10, box[2] - 20, 20])] } : k;
     node.parentElement = el; el.childNodes.push(node);
   }
+  Object.defineProperty(el, 'children', { get: () => el.childNodes.filter((n) => n.nodeType === 1) });
   const one = (s) => {
     const m = s.trim().match(/^([a-z]+|\*)?((?:\.[\w-]+|\[[^\]]+\]|:not\([^)]*\))*)$/i);
     if (!m) return false;

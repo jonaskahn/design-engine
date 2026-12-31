@@ -4,7 +4,7 @@
 // text and background colors, group gaps) from a running page and writes measures.json for
 // `slop-scan.mjs --measures measures.json` (rules/comfort.md, extras/checks/verify.md → Rendered comfort).
 //
-// Usage: node measure.mjs <url|file.html> [out.json] [--width 1280] [--viewports [320,360,...]] [--regions] [--widths 320,768,1280] [--scope <css selector>]
+// Usage: node measure.mjs <url|file.html> [out.json] [--width 1280] [--viewports [320,360,...]] [--regions] [--widths 320,768,1280] [--scope <css selector>] [--first-view [--lead <selector>] [--idea <selector>]]
 //   --width    the viewport width for the comfort, target and overflow measures (a preview of a native screen:
 //              its device width, e.g. 402). Default 1280.
 // Also records, for slop-scan's ◐ rendered-target and content-overflow:
@@ -19,9 +19,14 @@
 //   --regions  also records the boxes of the page regions (header, nav, main, aside, footer, landmark roles,
 //              [data-region]) at each width, for `slop-scan.mjs --baseline` (extras/checks/verify.md → Layout drift),
 //              and counts the rows, numbers and actions that are whole in the first view (◐ first-view-loss).
+//   --first-view prints and records five facts about what shows before scrolling, laptop 1440 × 900 and phone 390 × 844:
+//              the size of the deciding value (--lead <selector>), whether the special idea is in view (--idea <selector>),
+//              the biggest empty piece in a panel, and the strong colors with their share. Facts, no grade (first-view.mjs).
 //   --scope    the part being changed: regions inside it are marked `inside`, regions holding it `contains`.
 // Needs Playwright and a browser: its own, or the installed Chrome or Edge (browser.mjs). Without one it says so and exits 3. The scanner itself needs nothing.
 import { launch, notFilledIn } from './browser.mjs';
+import { facts, inPage, say, strongColors } from './first-view.mjs';
+import { decodePng } from './probe/png.mjs';
 import { writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -31,6 +36,8 @@ const flag = (name) => { const i = argv.indexOf(name); return i < 0 ? null : arg
 const regionsOn = argv.includes('--regions') && argv.splice(argv.indexOf('--regions'), 1);
 const widths = (flag('--widths') || '320,768,1280').split(',').map(Number).filter(Boolean);
 const scope = flag('--scope');
+const firstView = argv.includes('--first-view') && argv.splice(argv.indexOf('--first-view'), 1);
+const lead = flag('--lead'), idea = flag('--idea');
 const width0 = Number(flag('--width')) || 1280;
 // the web device set (platforms/web/responsive.md → Device set): reflow floor, phone, tablet portrait and landscape,
 // desktop small, medium and large, and a wide check
@@ -172,6 +179,16 @@ if (regionsOn) {
       });
       return out;
     }, { width, scope }));
+  }
+}
+if (firstView) {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(250);
+    const f = facts(await page.evaluate(inPage, { lead, idea })), img = decodePng(await page.screenshot()), colors = img && strongColors(img);
+    items.push({ kind: 'first-view', width, height, ...f, colors });
+    console.log(say(width, f, colors));
   }
 }
 writeFileSync(out, JSON.stringify({ page: url, items }, null, 2));
