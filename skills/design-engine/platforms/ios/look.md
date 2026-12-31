@@ -150,9 +150,9 @@ No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `but
 
 ## Accessibility settings
 
-Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. On 27, Reduce Transparency or Increase Contrast may need to be off before the slider applies ◌ (not on official pages): test all four states of rule 1, slider fully clear and fully tinted.
+Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. Test all four states of rule 1, slider fully clear and fully tinted.
 
-Review: the nine App Store Accessibility Nutrition Labels (VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduced Motion, Captions, Audio Descriptions) are the readiness table. Judge each against the app's common tasks; claim a label only when every common task works with that feature ✓.
+Review: the nine App Store Accessibility Nutrition Labels (VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduced Motion, Captions, Audio Descriptions) are the readiness table. Claim a label only when every common task works with that feature ✓.
 
 ## Motion
 
