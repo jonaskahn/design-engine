@@ -54,11 +54,15 @@ Exit: 0 no Floor or Hard finding in what ran · 1 a Floor or Hard finding · 3 n
 | `inset-balance` | Soft | left and right within `CONSIST` (`px` or `share`, the larger) of each other; the icon side may be smaller only by the platform table's difference (Android button: 24 sides, 16 icon side) |
 | `fit` | Hard | no clipped text without an ellipsis, no child sticking out of its control or box, no sideways page scroll |
 | `target` | Floor | hit area ≥ the platform's `TARGET` row; web under a coarse pointer (a device with `touch: true`, or a record with `pointer: "coarse"`): `TARGET.coarse`. WCAG 2.5.8 exceptions hold: a link in running text; on the web under a fine pointer, a small target with enough space around it |
-| `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt |
+| `contrast` | Floor | text 4.5:1 (3:1 large); the glyph of an icon-only control 3:1; disabled exempt. On a picture, a gradient, a loose layer or a color it can't read: **not measured** (below) |
 | `layer-contrast` | Soft | a stacked layer (pile, sheet, toast, menu) 3:1 against what is behind it, by fill or edge |
 | `consistency` | Soft | grouped by role, size, platform and icon/label shape; groups under 3 skipped; a group whose usual padding is under the floor is left to `inset` |
 | `floating` | Hard; bottom line Soft | FAB, toast, bottom bars and sheets never overlap each other or the system bars; the spec's `bottomLine` groups share one bottom edge |
 | `cascade` | Hard / Soft | a reset or global rule that beats a component and leaves a drawn box under its floor (native: at the edge) is Hard; any other value it takes, Soft; an inline style over a component rule (`cascade-inline`), Soft; a win by `!important` (`cascade-important`), Soft: fix the base layer |
+
+**Not measured.** Text on a photo has no single color behind it, so the probe works out no ratio. It lists the text under
+`notMeasured` in `summary.json` and **Not measured** in `summary.md`: not a finding, not a pass, and no change to the exit
+code. Someone must look (`extras/checks/verify.md` → Probe).
 
 Exceptions live in the spec, each with a reason: `{ check, sel | match, reason, source }`. Without a reason it lifts
 nothing. A Hard finding lifts only with `source: user` or `locked` (`rules/base.md` → Precedence). Floors take none.
@@ -103,10 +107,11 @@ One record per page × device × theme × state. `safeArea` is looked up per dev
 | `id`, `parent` | index in `nodes`; nearest collected ancestor, or null |
 | `sel` | a short path (up to three steps) used in findings and exceptions |
 | `tag`, `role`, `size` | element; role from the spec's `roles` map, else inferred (`button`, `icon-button`, `chip`, `fab`, `toast`, `sheet`, `dialog`, `tab`, `tab-bar`, `input`, `link`, `list-row`, `card`, `badge`, `box`, `text`); size from `data-size` or a size class, else `default` |
-| `name`, `text` | accessible name; its own visible text (icon-font ligatures left out) |
+| `name`, `text`, `ownText` | accessible name; its visible text (icon-font ligatures left out); false when all of that text belongs to nodes inside it |
 | `box`, `ink` | border box `{x,y,w,h}` in CSS px; the union of what it draws inside (text glyph boxes and icons), or null |
 | `padding`, `border` | computed `[top, right, bottom, left]` in px |
-| `bg`, `behind`, `color`, `borderColor` | computed colours; `behind` is the nearest painted ancestor's background |
+| `bg`, `behind`, `color`, `borderColor` | computed colours, as `rgb()` where the browser can turn them; `behind` is what the ancestors paint together, null over a picture or gradient |
+| `ground`, `behindGround` | what the text, or the whole box, is painted on: `color`, `picture`, `gradient` or `layer` (a loose element with no text). Left out: flat colors |
 | `font` | `{ size, weight, lineHeight }` in px |
 | `radius`, `position`, `z` | top-left radius in px; computed position; z-index |
 | `overflow` | `{ by, clipped, ellipsis, scrolls }`: how far its text runs past its box, and how the box handles it |

@@ -38,6 +38,8 @@ export const CHECKS = [inset, fit, target, contrast, consistency, floating, casc
 // the states every screen is asked for (extras/delivery/templates/probe-spec.md); the spec says how to reach each one, or why it has none
 export const STATES = ['default', 'pressed', 'selected', 'disabled', 'empty', 'loading', 'error', 'toast open', 'sheet open', 'menu open'];
 const TIERS = ['floor', 'hard', 'soft'];
+// what a check could not work out (text on a photo): listed on its own, never a finding, never a pass
+const UNMEASURED = 'unmeasured';
 
 const defaults = (spec) => ({
   name: spec.name || 'screen',
@@ -69,7 +71,7 @@ function summarize(findings, meta) {
   }
   const list = [...merged.values()].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.check.localeCompare(b.check));
   const counts = Object.fromEntries(TIERS.map((t) => [t, list.filter((f) => f.tier === t).length]));
-  return { ...meta, counts, findings: list };
+  return { ...meta, counts, findings: list.filter((f) => f.tier !== UNMEASURED), notMeasured: list.filter((f) => f.tier === UNMEASURED) };
 }
 
 function markdown(s) {
@@ -83,9 +85,11 @@ function markdown(s) {
   } else out.push(`Checked on screen: ${s.runs} run(s) · ${s.planned}.`, '');
   if (s.notCovered && s.notCovered.length) out.push(`States not in the spec: ${s.notCovered.join(', ')}. Add how to reach each one, or the reason the screen has none.`, '');
   // no counts when nothing ran: "Hard 0" would read as a result
-  if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}`, '');
-  for (const f of s.findings) out.push(`- ${f.tier.toUpperCase()} ${f.check} · ${f.el}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`);
+  if (s.checkedOnScreen || s.source === 'records') out.push(`Floor ${s.counts.floor} · Hard ${s.counts.hard} · Soft ${s.counts.soft}${s.notMeasured.length ? ` · Not measured ${s.notMeasured.length}` : ''}`, '');
+  const line = (f, name) => `- ${name}${f.check} · ${f.el}: ${f.msg}${f.where && f.where.length ? ` (${f.where.join('; ')})` : ''}`;
+  for (const f of s.findings) out.push(line(f, `${f.tier.toUpperCase()} `));
   if (!s.findings.length && s.checkedOnScreen) out.push('No findings in the runs above. This covers only the devices, themes and states listed.');
+  if (s.notMeasured.length) out.push('', '**Not measured** (neither right nor wrong until someone looks):', ...s.notMeasured.map((f) => line(f, '')));
   if (s.byUnit && s.byUnit.length) {
     out.push('', 'By unit (units.json):');
     for (const u of s.byUnit) out.push(`- ${u.id}: Floor ${u.floor} · Hard ${u.hard} · Soft ${u.soft} · fingerprint ${u.fingerprint}`);

@@ -82,7 +82,62 @@ export function collectInPage(opts = {}) {
   const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
   const textOf = (el) => { let t = ''; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (n.parentElement && n.parentElement.closest('svg') ) continue; if (n.parentElement && iconFont(n.parentElement)) continue; t += n.textContent; } return t.replace(/\s+/g, ' ').trim(); };
   const draws = (cs) => !transparent(cs.backgroundColor) || cs.backgroundImage !== 'none' || (px(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none' && !transparent(cs.borderTopColor)) || (cs.boxShadow !== 'none' && !/^rgba\([^)]*,\s*0\)/.test(cs.boxShadow));
-  const behindOf = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!transparent(c)) return c; } return 'rgb(255, 255, 255)'; };
+  // ---- what a node is painted on ----
+  // Only a flat color can be read from styles. A picture, a gradient or a loose layer over the ground can't: the node
+  // then names it (`ground`, `behindGround`), and the contrast check says "not measured" instead of guessing.
+  // Colors in oklch(), lab() or color() are turned into rgb() by the browser's own canvas; one it can't turn stays as it is.
+  const canvas = (() => { try { return Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }); } catch { return null; } })();
+  const plain = (c) => {
+    if (!c || /^rgba?\(/.test(c) || transparent(c) || !canvas) return c;
+    try {
+      canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = 'rgba(1, 2, 3, 0.5)'; const before = canvas.fillStyle; canvas.fillStyle = c;
+      if (canvas.fillStyle === before) return c;
+      canvas.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data;
+      return a === 255 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${Math.round((a / 255) * 1000) / 1000})`;
+    } catch { return c; }
+  };
+  const parts = (c) => { const m = String(c).match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?/); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : m[5] ? m[4] / 100 : +m[4]] : null; };
+  const paint = (cs) => (!cs.backgroundImage || cs.backgroundImage === 'none' ? null : /url\(|image-set\(|element\(|paint\(/.test(cs.backgroundImage) ? 'picture' : 'gradient');
+  const loose = (cs) => cs.position === 'absolute' || cs.position === 'fixed';
+  const PICTURE = /^(IMG|VIDEO|CANVAS|PICTURE|OBJECT|IFRAME)$/;
+  // pictures and loose layers with no text of their own: they can lie under text without being its ancestor
+  const painters = [...document.querySelectorAll('*')].flatMap((e) => {
+    if (!visible(e) || (e.closest('svg') && e.tagName.toLowerCase() !== 'svg')) return [];
+    const cs = getComputedStyle(e);
+    const kind = PICTURE.test(e.tagName) ? 'picture' : !loose(cs) || textOf(e) ? null : paint(cs) || (transparent(cs.backgroundColor) ? null : 'layer');
+    return kind ? [{ e, kind, r: e.getBoundingClientRect() }] : [];
+  });
+  const textRects = (el) => { const rs = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n && rs.length < 40; n = w.nextNode()) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); rs.push(...[...rg.getClientRects()].filter((r) => r.width > 0)); } return rs; };
+  const meets = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+  // from `start` up to the first solid color: { color, ground } where ground is 'color', 'picture', 'gradient' or 'layer'.
+  // `own`: a box whose own parts don't count. `whole`: judge the box against the page, so an empty card beside it in a pile doesn't count
+  const paintedOn = (start, rects, { own = null, whole = false } = {}) => {
+    const layers = [];
+    let solid = [255, 255, 255, 1], stop = null, known = true;
+    for (let e = start; e; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      let kind = paint(cs);
+      const host = e.getBoundingClientRect();
+      for (const p of ['::before', '::after']) {
+        const ps = getComputedStyle(e, p);
+        if (kind || !ps || ps.content === 'none' || ps.content === 'normal' || !loose(ps) || +ps.opacity === 0 || px(ps.width) * px(ps.height) < (host.width * host.height) / 2) continue;
+        kind = paint(ps) || (transparent(ps.backgroundColor) ? null : 'layer');
+      }
+      if (kind) return { color: null, ground: kind };
+      const color = plain(cs.backgroundColor);
+      if (transparent(color)) continue;
+      const c = parts(color);
+      if (!c) { known = false; layers.push(color); stop = e; break; }
+      if (c[3] >= 1) { solid = c; stop = e; break; }
+      layers.push(c);
+    }
+    const under = painters.find((p) => p.e !== own && !(whole && p.kind === 'layer') && !(own && own.contains(p.e)) && !p.e.contains(start) && (!stop || stop.contains(p.e)) && rects.some((r) => meets(r, p.r)));
+    if (under) return { color: null, ground: under.kind };
+    if (!known) return { color: layers.pop(), ground: 'color' };
+    const mix = layers.reverse().reduce((u, t) => [0, 1, 2].map((i) => t[i] * t[3] + u[i] * (1 - t[3])), solid);
+    return { color: `rgb(${mix.slice(0, 3).map(Math.round).join(', ')})`, ground: 'color' };
+  };
   // the edges of what the node draws inside: text glyph boxes and icons
   const inkOf = (el) => {
     const rs = [];
@@ -160,15 +215,18 @@ export function collectInPage(opts = {}) {
       if (ir && ink) { const left = ir.left - ink.x < ink.x + ink.w - ir.right; iconSide = (left !== (cs.direction === 'rtl')) ? 'start' : 'end'; }
     }
     const fs = px(cs.fontSize);
+    const behind = el.parentElement ? paintedOn(el.parentElement, [r], { own: el, whole: true }) : { color: 'rgb(255, 255, 255)', ground: 'color' };
+    // text is judged where its letters are; an icon-only control by its box, its own glyph left out
+    const on = iconOnly ? paintedOn(el, [r], { own: el }) : interactive || own ? paintedOn(el, textRects(el)) : { ground: 'color' };
     let p = null; for (let e = el.parentElement; e; e = e.parentElement) if (ids.has(e)) { p = ids.get(e); break; }
     const scrollX = el.scrollWidth - el.clientWidth;
     const n = {
       id: nodes.length, parent: p, sel: path(el), tag: el.tagName.toLowerCase(), role: null, size: sizeOf(el),
-      name: el.getAttribute('aria-label') || (text || '').slice(0, 60), text: (text || '').slice(0, 80),
+      name: el.getAttribute('aria-label') || (text || '').slice(0, 60), text: (text || '').slice(0, 80), ownText: !!own,
       box: rect(r), ink: interactive || drawsBox ? inkOf(el) : null,
       padding: ['Top', 'Right', 'Bottom', 'Left'].map((s) => round(px(cs[`padding${s}`]))),
       border: ['Top', 'Right', 'Bottom', 'Left'].map((s) => round(cs[`border${s}Style`] === 'none' ? 0 : px(cs[`border${s}Width`]))),
-      borderColor: cs.borderTopColor, bg: cs.backgroundColor, behind: behindOf(el), color: cs.color,
+      borderColor: plain(cs.borderTopColor), bg: plain(cs.backgroundColor), behind: behind.color, color: plain(cs.color), ground: on.ground, behindGround: behind.ground,
       font: { size: fs, weight: +cs.fontWeight || 400, lineHeight: cs.lineHeight === 'normal' ? round(fs * 1.2) : px(cs.lineHeight) },
       radius: px(cs.borderTopLeftRadius), position: cs.position, z: cs.zIndex === 'auto' ? 0 : +cs.zIndex,
       overflow: { by: scrollX > 1 && el.clientWidth ? scrollX : 0, clipped: /hidden|clip/.test(cs.overflowX), ellipsis: cs.textOverflow === 'ellipsis', scrolls: /auto|scroll/.test(cs.overflowX) },

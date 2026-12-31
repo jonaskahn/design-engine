@@ -51,7 +51,8 @@ const holes = await notFilledIn(page);
 if (holes) { console.error(`Not checked on screen: ${holes}. Nothing was measured.`); await browser.close(); process.exit(3); }
 const items = await page.evaluate(() => {
   const px = (v) => parseFloat(v) || 0;
-  const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+  // null over a picture or a gradient: there is no one color to compare with
+  const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const { backgroundColor: c, backgroundImage: i } = getComputedStyle(e); if (i && i !== 'none') return null; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
   const label = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '');
   const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const box = (cs) => cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || ['Top', 'Right', 'Bottom', 'Left'].some((s) => px(cs[`border${s}Width`]) > 0);

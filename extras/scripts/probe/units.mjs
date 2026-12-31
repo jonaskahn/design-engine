@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // fields a reviewer gets in its probe slice (extras/checks/review/component.md → Packet)
-export const SLICE = ['sel', 'tag', 'role', 'size', 'box', 'ink', 'padding', 'border', 'bg', 'behind', 'color', 'borderColor',
+export const SLICE = ['sel', 'tag', 'role', 'size', 'box', 'ink', 'padding', 'border', 'bg', 'behind', 'ground', 'behindGround', 'color', 'borderColor',
   'font', 'radius', 'hit', 'overflow', 'disabled', 'selected', 'cascade', 'unitRoot', 'stateLabel'];
 // fields the fingerprint reads: the computed look, not the position on the page or the live text
 const PRINT = ['tag', 'role', 'size', 'padding', 'border', 'bg', 'color', 'borderColor', 'font', 'radius', 'hit', 'disabled', 'selected', 'stateLabel'];
