@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.1.1 — a scanner you can believe
+
+- **False alarms:** the scanner no longer judges comments, log lines or thrown messages. Tooltip arrows, spinners and full borders with one tinted side are not stripes. A session's `expiresAt`, "Only 3 remaining steps", a closed menu, a wrapped label and a handler that only stops an event are quiet too. In a folder it leaves out test files and minified bundles; name a test file to scan it.
+- **Misses:** one tag reader understands quotes and braces, so `<button onClick={() => close()}><X /></button>` is found as an unnamed button. Small targets, click handlers on a `div` and placeholder-only fields get the same fix, also over several lines.
+- **Windows files:** settings and exceptions in a `DESIGN.md` with Windows line endings are read. So are the component sheet's tokens.
+- **Large folders:** a scan of the shadcn/ui app (about 5,000 files) went from 157 to 11 seconds. A `<style>` block no longer "beats" a button on another page.
+- **Contrast on photos (full):** the rendered probe says **Not measured** for text on a picture, a gradient or a loose layer, and for a color it can't read. It used to compare with white. A see-through layer is mixed with the color under it, and a box is no longer judged for the text of the parts inside it.
+- **Facts:** Vision Pro targets are 60 × 60 pt by default, 28 × 28 pt at least. An iPad with a mouse or trackpad has pointer effects. Flutter 3.50 moves Material and Cupertino into packages. Expo UI draws real SwiftUI and Jetpack Compose controls.
+- **README:** the command for core with the installer works (`bash -s -- --edition core`).
+- **Checks:** `evals/scanner/good/` is a folder of good code that must give 0 Floor and 0 Hard, and each repaired bug has its own test.
+
 ## 4.1.0 — research follows the open questions
 
 - **Research by need:** heavy reviews and "research first" designs use one research agent per open question, instead of always three. Questions can cover platform guides, users, similar apps or a product-specific law, payment step, market or device. Without subagents, the same questions run one after another in the main chat.
