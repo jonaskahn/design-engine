@@ -1,0 +1,19 @@
+{
+  "fixed": "2026-12-31",
+  "about": "The promise for 5.4.3, written before its first change: what would show that apps look better, and what must not get worse. How a result is read: evals/README.md, 1j.",
+  "compare": { "old": "v5.4.2", "new": "v5.4.3", "builds": 1, "words": "the same for both" },
+  "briefs": ["landing", "dashboard", "chat", "android", "windows", "macos", "checkout", "editor", "back-office", "wallet"],
+  "better": "The verdict in baseline.json, read from the votes: 9 wins when all ten briefs are decided. Prettier with more faults is no win.",
+  "not_worse": [
+    "Floor and Hard findings of the scanner",
+    "neutral faults and project tests of the kit",
+    "the risk of each decision, said in words beside it",
+    "android, windows, macos and wallet still look native",
+    "landing changes little: the work is about apps"
+  ],
+  "never_proof": [
+    "The leave page of a small HR tool: the plan was made from it.",
+    "The greenhouse pages in evals/review: they were built to fit these rules, so they test the check and not the look."
+  ],
+  "state": "not run: it costs money or usage, and nobody has said yes to that"
+}

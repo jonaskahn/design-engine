@@ -48,7 +48,15 @@ test('baseline: ten prompts, word for word from the prompt set, and one rule for
   for (const part of ['Fixed on 2026-12-31', '**Better:**', '**Worse:**', '**Same:**', '60%', '5%', 'half of the briefs', 'three votes']) assert.ok(rule.includes(part), `1j does not say: ${part}`);
 });
 
+test('the promise for better-looking apps names known briefs, what must not get worse, and no proof yet', () => {
+  const looks = json('evals/briefs/looks.json'), known = json('evals/briefs/baseline.json').briefs.map((b) => b.id);
+  assert.deepEqual([...looks.briefs].sort(), [...known].sort());
+  assert.match(looks.compare.old, /^v\d+\.\d+\.\d+$/);
+  assert.ok(looks.not_worse.length >= 4 && looks.never_proof.length >= 2);
+  if (looks.state.startsWith('not run')) for (const f of ['README.md', 'CHANGELOG.md']) assert.doesNotMatch(text(f), /proven better|proved better|looks? better than (?:before|5\.)/i, `${f} claims what nobody measured`);
+});
+
 test('the sealed briefs are only asked for, never here', () => {
-  assert.deepEqual(readdirSync(join(root, 'evals/briefs')).sort(), ['baseline.json', 'sealed.md']);
+  assert.deepEqual(readdirSync(join(root, 'evals/briefs')).sort(), ['baseline.json', 'looks.json', 'sealed.md']);
   assert.match(text('evals/briefs/sealed.md'), /Don't send us the briefs/);
 });

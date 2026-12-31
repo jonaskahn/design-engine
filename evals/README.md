@@ -199,6 +199,8 @@ How to read it, for votes and for faults alike:
 
 Ten briefs show only a very large difference. If people prefer one version 7 times out of 10, ten briefs with three votes each notice it in about 3 of 10 tests (tried with made-up votes). So a baseline that says "same" proves little, and only "better" or "worse" is news.
 
+**Do apps look better?** The promise for 5.4.3 stands in [`briefs/looks.json`](briefs/looks.json): which two versions, the ten briefs, what must not get worse, and what never counts as proof. It was committed before the first change of that release. Not run yet: until then nobody may say that designs are better.
+
 **Sealed briefs:** the ten above are public, and the skill was tuned with them. A real proof also needs briefs that nobody on the project has seen. [`briefs/sealed.md`](briefs/sealed.md) is the letter to the person who writes them. Send it, and don't ask for more than the fingerprint. If open and sealed briefs disagree, trust the sealed ones.
 
 ## 1k. Test kit
