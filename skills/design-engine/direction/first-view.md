@@ -1,6 +1,6 @@
 # First view
 
-For a screen with a job (`products/index.md` → Job): what people see before they scroll, at every width. The part they decide with is the part they remember.
+For a screen with a job (`products/index.md` → Job; a page has its own: `rules/website-tells.md` → First view of a page): what people see before they scroll, at every width. The part they decide with is the part they remember.
 
 Contents: Deciding value · Lead · Empty space · Drafts
 

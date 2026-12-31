@@ -2,8 +2,17 @@
 
 For personal, marketing, shop and content pages, beside `rules/anti-slop.md`: same tiers, same count, same ledger. App screens never load it.
 
-## Soft tells
+## First view of a page
 
+What `direction/first-view.md` is for a screen with a job. It holds at every width, a small laptop and a phone included; the brief's Lead line says it before the page is built.
+
+- **What the request names is seen,** not only read: "on a cliff", "hand-forged". It fits the window's height too; below the edge it doesn't count.
+- **A picture people choose by shows what they choose:** the bed, the view, the blade. A pattern or a mood is decoration.
+- **One leads:** picture, headline or the product at work. The page headline is at least `LEAD.headline` × the largest section heading, at every width (◐ `flat-headline`). Nothing else leads: the headline is the largest thing in view.
+- **One filled button in view** (`UX-S1`). The bar repeats the action as a text link or an outline.
+- The signature is whole at both sizes.
+
+## Soft tells
 **Typography**
 - one family for everything, no pairing, on marketing and personal sites
 - one italic, serif or accent-colored word in sans headline (`italic-word`)

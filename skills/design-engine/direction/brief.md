@@ -21,7 +21,7 @@ Rejected        <3–6 defaults refused, each with its next default: "centered h
 Range: <level> — <origin and reason, Range, below>
 Readings considered: <count → kept, and why (Diverge, below)>   (stub only)
 Readings        <one per bundle: "who is still here", "the ship that blocks three others", the familiar one>  (stub only)
-Lead            <deciding value and its size · what leads the first view · the moment · first on a small screen>   (full only; screens with a job, direction/first-view.md)
+Lead            <deciding value and its size · what leads the first view · the moment · first on a small screen>   (full only; direction/first-view.md; a page: picture or headline, what the request names, headline size, rules/website-tells.md)
 Signature       <subject move visible in the first viewport, on the deciding value; Bold adds a motion move>   (full only)
 Silhouette      <5–10 line block outline of the screen, top to bottom>              (full only)
 Boldness        <where the permitted signatures go; everything else stays quiet>     (full only)
@@ -95,7 +95,6 @@ At Ground, 8–12 readings of the subject's world, at least three from outside s
 
 - As the table says. Never spend boldness on navigation, standard flows, forms or dialogs.
 - A signature is recognizable without changing how anyone completes a task.
-- Motion gets a reduced-motion equivalent. No motion where the surface forbids it.
 
 ## Guardrails
 
