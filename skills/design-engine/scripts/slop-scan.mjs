@@ -56,7 +56,7 @@
 // Exit code 2: a wrong option or path, or no file to scan. Nothing scanned is never a clean result.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, extname, relative, resolve } from 'node:path';
+import { basename, join, extname, relative, resolve } from 'node:path';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -2177,4 +2177,6 @@ function main() {
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }
 
-process.exitCode = main();
+// scripts/project.mjs borrows these readers; importing them must not start a scan
+export { walk, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE };
+if (basename(process.argv[1] ?? '') !== 'project.mjs') process.exitCode = main();

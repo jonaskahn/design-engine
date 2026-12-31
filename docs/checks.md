@@ -22,6 +22,18 @@ It reads code, not notes about code: comments, log lines and thrown messages are
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 
+## Project facts, and what a change lost
+
+Needs Node.js, nothing else. It writes nothing in the project; the list goes in a file you name.
+
+```sh
+node skills/design-engine/scripts/project.mjs facts .                      # components by use, tokens, icons, screens
+node skills/design-engine/scripts/project.mjs keep /tmp/kept.json src/orders   # before a change
+node skills/design-engine/scripts/project.mjs lost /tmp/kept.json              # after it
+```
+
+`lost` compares links, form fields, actions and the names other code uses (`id`, test ids). It exits with 1 when something is gone. A rename shows as one gone and one new. It reads HTML, React, Vue, Svelte, Astro, SwiftUI, Compose, Flutter, XAML and QML source. It doesn't see menus built at run time.
+
 ## Rendered measurements
 
 Needs Playwright:
