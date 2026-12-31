@@ -6,7 +6,7 @@ Verified as of: 2026-12-14. Sources: https://developer.apple.com/design/resource
 
 ## Pick the devices
 
-- One named, current device per target and form factor: `iPhone 18 Pro`, `iPad Air 11 (M4)`, `Pixel 11`, `Pixel Tablet`. Never "an iPhone" or a remembered size.
+- One named, current device per target and form factor: `iPhone 18 Pro`, `iPad Air 11 (M4)`, `Pixel 11`. An Android fold, tablet or laptop is drawn at Google's test size. Never "an iPhone" or a remembered size.
 - Lead size first; add the smallest supported phone only when layout is tight.
 - Record in DESIGN.md `settings.preview-devices`, e.g. `[iPhone 18 Pro, Pixel 11]`; continue and tune reuse them unasked.
 - A user-named device wins. A device newer than this file: look it up; never reuse an older row.
@@ -34,11 +34,15 @@ Rules:
 - **Mark the frame:** the screen element carries `data-platform="ios|android"` and `data-device="<name>"`, so the scanner judges its contents by that platform.
 - **Bezel art:** official bezel when on disk; device chrome only, never the app. Apple bezels in marketing follow Apple's marketing guidelines: check before a preview leaves the project. No art: plain neutral frame, no fake reflections.
 
+## One sheet for a screen that folds or resizes
+
+The same screen with the same content, five times, each with its size in the caption: **closed** · **open** · **half open**, the fold drawn as a line, no control on it · **narrow window** · **wide window**. Leave out a state the device doesn't have: a three-part fold is never half open, a tablet only has windows. Look at what moves, what disappears and what gets stretched.
+
 ## Known rows
 
 Device rows and each OS's system parts live in the preview files: `platforms/ios/frame.md` → Frame (iPhone 18 Pro, 18 Pro Max, Duo, Air, 17, 17e, current iPads) · `platforms/android/frame.md` → Frame (Pixel 11 reference phone).
 
-Change a row there only from a source, with its mark. *(secondary)* and ◌ rows serve a draft frame; refresh from bezels, Simulator or emulator before a pilot is confirmed. A "look up" row is looked up before drawing, or drawn plainly and marked ◌.
+Change a row there only from a source, with its mark. *(secondary)* and ◌ rows serve a draft frame; refresh from bezels, Simulator or emulator before a pilot is confirmed. A row without a size is looked up before drawing, or drawn plainly and marked ◌.
 
 ## Checks
 
