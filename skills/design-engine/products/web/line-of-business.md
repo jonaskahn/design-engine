@@ -52,6 +52,8 @@ Pick one save model per screen and show it. Never mix two.
 ## Approvals
 
 - In view for the decision: who asked, when, the amount or change, the limit it crosses, attachments, and what this approval starts.
+- In the list, the size of each request has its own aligned column. Its age shows only on the ones that waited too long.
+- A row says its problem in the words of the decision ("leaves 1 of 3 in the warehouse", not "conflict"), with the same strength for every kind of problem.
 - A reject or a return needs a reason, and the reason reaches the person who asked.
 - Show the chain: who has decided, who is next, since when. Say what happens when someone is away.
 - Nobody approves their own request, unless the business says so. The button is absent, with the reason in its place.

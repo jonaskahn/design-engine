@@ -8,15 +8,15 @@ import { items, stages } from './routes.mjs';
 const text = (file, title) => section(read(file), title).join('\n');
 const headings = (file) => read(file).split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
 
-test('the map names every job, and each job says what stays, what comes before the tap, what is hard and what leads', () => {
+test('the map names every job, and each job says what stays, what is compared, what comes before the tap, what is hard and what leads', () => {
   const rows = section(read('products/index.md'), 'Job').filter((l) => l.startsWith('| ')).slice(1);
   const named = rows.flatMap((r) => r.split('|')[2].trim().split(' · ')), jobs = headings('products/jobs.md');
   assert.deepEqual([...named].sort(), [...jobs].sort());
   assert.equal(jobs.length, 16);
   for (const j of jobs) {
     const lines = section(read('products/jobs.md'), j).filter(Boolean);
-    assert.deepEqual(lines.map((l) => /^- \*\*([^*]+):\*\* /.exec(l)?.[1]), ['In view', 'Before the last tap', 'Hard case', 'Can lead'], j);
-    assert.equal(lines[3].split(' · ').length, 3, `${j}: three leads, one per option`);
+    assert.deepEqual(lines.map((l) => /^- \*\*([^*]+):\*\* /.exec(l)?.[1]), ['In view', 'Compare by', 'Before the last tap', 'Hard case', 'Can lead'], j);
+    assert.equal(lines[4].split(' · ').length, 3, `${j}: three leads, one per option`);
   }
   assert.match(text('products/index.md', 'Job'), /never by a word in the request/);
 });

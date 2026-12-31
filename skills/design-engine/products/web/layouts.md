@@ -8,7 +8,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 
 ### List + detail (master–detail)
 **Use when:** triaging many items of one type: issues, tickets, messages, orders.
-**Structure:** resizable list pane with keyboard navigation (j/k, arrows), detail pane, optional inspector pane; detail opens in place, not as a modal; URL reflects selection.
+**Structure:** resizable list pane with keyboard navigation (j/k, arrows), detail pane, optional inspector pane; detail opens in place, not as a modal; URL reflects selection. In each row the compared value (`products/jobs.md`, Compare by) stands at the end edge. The detail pane ends where its content ends (`direction/first-view.md` → Empty space).
 **Seen at:** linear.app, Gmail, GitHub notifications.
 **Slop guard:** cards in the list. Rows stay rows: dense, aligned, scannable.
 

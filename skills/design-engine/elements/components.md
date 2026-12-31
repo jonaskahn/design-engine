@@ -67,6 +67,16 @@ Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
 - **overflow:** long names, many items, huge numbers, missing values, each with a planned treatment (wrap, truncate with full text available, paginate or virtualize, em dash for empty);
 - a flow that ends here ends in a closure state.
 
+### Amounts in a decision
+
+When a yes changes a number, show both values. Nobody should have to do the sum in their head.
+
+- **Before and after** side by side: "28 → 26 days". Always readable as text, for a screen reader too.
+- **A limit:** one divided bar: used, this request, left, the limit as a mark on it. **A minimum** (people on duty, stock): draw what stays, not what goes.
+- **The sentence** gives the reason only, 20 words at most: "Not together with Ana, who is away on the 18th." A risk is always said in words; the drawing never replaces it.
+- Parts that are zero leave the sum; the full calculation is one step away.
+- Only for a number that this decision changes. No bar for decoration, and none without a limit or a minimum.
+
 ### Honest data
 
 What a screen says about a value must be true (`UX-H14`). Five states, five looks:
