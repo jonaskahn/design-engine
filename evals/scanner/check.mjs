@@ -12,11 +12,11 @@ const samples = ['variants', 'src/Icons.tsx', 'native/Icons.swift', 'native/Icon
 const cases = [
   // invented-proof is a floor; generic-error (UX-H5) and div-button (UX-H3) are hard. The ledger's
   // `confirmshaming` line has source `brief`, so it waives nothing (only user or locked lift a Hard rule).
-  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 18, waived: 7, stacked: 3 } },
+  { name: 'source only', args: ['src', 'native', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 17, waived: 7, stacked: 3 } },
   // the rendered values in measures.json add five calibrating findings: tight-padding, small-text, tight-leading, pure-black-white, group-gap
-  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 23, waived: 7, stacked: 3 } },
+  { name: 'with --measures', args: ['src', 'native', '--measures', 'measures.json', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 22, waived: 7, stacked: 3 } },
   // the same measures at compact density: the card, the text, the leading, and the pure pair still miss, but the 20px group gap now meets the compact ratio
-  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 22, waived: 7, stacked: 3 } },
+  { name: 'compact density', args: ['src', 'native', '--measures', 'measures.json', '--density', 'compact', '--json'], expected: { floor: 17, hard: 22, soft: 51, calibrating: 21, waived: 7, stacked: 3 } },
   // Same controls and rows in all four cases. The stack inputs have exactly three and four distinct soft tells.
   { name: 'project defaults', args: samples, expected: { floor: 0, hard: 0, soft: 20, stacked: 2, icons: 'balanced', dividers: 0 } },
   { name: 'strict borders', args: [...samples, '--design', 'variants/strict/DESIGN.md'], expected: { floor: 0, hard: 4, soft: 16, stacked: 2, icons: 'essential', dividers: 4 } },
@@ -60,12 +60,12 @@ const cases = [
     ids: ['font-reflex'] },
   // 5.1.0: faults the code already shows, each with its look-alikes in the good folder: focus given back another way, large
   // or switched-off text, pictures that a script or a template fills, a part that starts at h4, a scrim.
-  { name: 'clear faults', args: ['faults/orders.css', 'faults/orders.html', 'faults/Orders.tsx', 'faults/Hero.swift', 'faults/hero.dart', 'faults/Close.kt', '--design', 'faults/DESIGN.md', '--json'], expected: { floor: 1, hard: 0, soft: 0, calibrating: 13, waived: 0, stacked: 0 },
-    ids: ['gray-on-color', 'icon-no-name', 'low-contrast', 'low-contrast', 'missing-image', 'native-gradient', 'native-gradient', 'no-focus-style', 'no-focus-style', 'off-token-color', 'skipped-heading', 'table-basics', 'table-basics', 'table-basics'] },
+  { name: 'clear faults', args: ['faults/orders.css', 'faults/orders.html', 'faults/Orders.tsx', 'faults/Hero.swift', 'faults/hero.dart', 'faults/Close.kt', '--design', 'faults/DESIGN.md', '--json'], expected: { floor: 1, hard: 0, soft: 0, calibrating: 12, waived: 0, stacked: 0 },
+    ids: ['icon-no-name', 'low-contrast', 'low-contrast', 'missing-image', 'native-gradient', 'native-gradient', 'no-focus-style', 'no-focus-style', 'off-token-color', 'skipped-heading', 'table-basics', 'table-basics', 'table-basics'] },
   { name: 'their look-alikes', args: ['faults/good', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: 0 } },
-  // 5.1.0: habits that rules/anti-slop.md names. The good folder: tabs, tree lines, focus, dialogs, canvases, a comic button, an account number.
-  { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 16, waived: 0, stacked: 0 },
-    ids: ['buzzword', 'cream-page', 'dash-heavy', 'drawn-stripe', 'drawn-stripe', 'grid-background', 'hairline-shadow', 'hard-shadow', 'huge-heading', 'italic-word', 'letter-spacing', 'long-capitals', 'marquee-band', 'nested-cards', 'numbered-labels', 'wavy-cutout'] },
+  // 5.1.0, 5.4.5: habits that rules/anti-slop.md names and that showed they can be found; the page also holds eleven others, for eyes only. The good folder: tabs, tree lines, focus, dialogs, canvases, a comic button, an account number.
+  { name: 'habits', args: ['habits/landing.css', 'habits/landing.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 6, waived: 0, stacked: 0 },
+    ids: ['buzzword', 'drawn-stripe', 'drawn-stripe', 'letter-spacing', 'long-capitals', 'marquee-band'] },
   // 5.4.4: a headline of 51 px over section headings of 56 px on a small laptop, out of sight behind two variables, a clamp() and a width.
   // The good folder: a clear step, a large quote, a dialog, sizes for print and for very wide windows, an app title of 20 px.
   { name: 'flat headline', args: ['habits/headline.html', '--design', 'habits/DESIGN.md', '--json'], expected: { floor: 0, hard: 0, soft: 0, calibrating: 1, waived: 0, stacked: 0 },

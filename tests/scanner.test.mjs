@@ -322,6 +322,30 @@ test('--changed reads what git reports as changed, and --github prints it beside
   assert.equal(JSON.parse(scan('--changed=HEAD~1', '--json').stdout).files, 1);
   assert.equal(scan('--changed=nope').status, 2);
 });
+test('--changed tells the lines you just wrote from older ones, and counts both', (t) => {
+  const stripe = (n) => `.${n}{border-left:4px solid teal}\n`, dir = project(t, { 'a.css': `${stripe('old')}.b{color:red}\n\n\n\n\n.e{color:red}\n` });
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+  const git = (...args) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { cwd: dir, env }).status, 0, args.join(' '));
+  const scan = (...args) => spawnSync(process.execPath, [scanner, '--changed', ...args], { cwd: dir, env, encoding: 'utf8' });
+  git('init', '-q'); git('add', '.'); git('commit', '-qm', 'a');
+  // the old line moves down by one: git says it is no new line, and neither do we
+  writeFileSync(join(dir, 'a.css'), `.top{color:red}\n${stripe('old')}.b{color:red}\n\n\n\n\n${stripe('fresh')}.e{color:red}\n`);
+  writeFileSync(join(dir, 'new file.css'), stripe('n'));
+  const { findings, hard } = JSON.parse(scan('--json').stdout);
+  assert.deepEqual(findings.filter((f) => f.id === 'one-sided-accent').map((f) => [f.file, f.line, f.yours]), [['a.css', 2, false], ['a.css', 8, true], ['new file.css', 1, true]]);
+  assert.equal(hard, 3);
+  const out = scan().stdout;
+  assert.ok(out.indexOf('On lines this change wrote (2)') < out.indexOf('a.css:8') && out.indexOf('a.css:8') < out.indexOf('Older, in the same files (1)') && out.indexOf('Older, in') < out.indexOf('a.css:2'), out);
+  assert.doesNotMatch(spawnSync(process.execPath, [scanner, 'a.css'], { cwd: dir, env, encoding: 'utf8' }).stdout, /this change wrote/);
+});
+test('the same unlisted color again and again is told once, as a DESIGN.md that is behind', (t) => {
+  const design = '---\ncolors:\n  accent: "#226766"\n  ink: "#1b1f23"\n---\n', two = (n, c) => `.${n}{color:${c}}\n.${n} b{border-color:${c}}\n.${n} i{color:#226766}\n`;
+  const drift = (files) => all(t, { 'DESIGN.md': design, ...files }).filter((f) => /^off-token|^design-behind/.test(f.id)).map((f) => [f.id, f.file, f.match]);
+  const often = { 'a.css': two('a', '#d9480f'), 'b.css': two('b', '#D9480F'), 'c.css': `${two('c', '#d9480f')}.c u{color:#7048e8}\n` };
+  assert.deepEqual(drift(often), [['design-behind', 'DESIGN.md', '1 repeated in the code (#d9480f ×6 in 3 files)'], ['off-token-color', 'c.css', '1 not in DESIGN.md (#7048e8, nearest `accent` #226766)']]);
+  delete often['c.css'];
+  assert.deepEqual(drift(often).map((d) => d[0]), ['off-token-color', 'off-token-color'], 'two files are no decision yet');
+});
 // 5.4.4: the largest h1 against the largest h2 of a page, from its CSS
 const flat = (t, files, ...args) => all(t, files, ...args).filter((f) => f.id === 'flat-headline').map((f) => f.match);
 const pageOf = (css, body = '<h1>Bread</h1><h2>Today</h2>', head = '') => `<!doctype html><html lang="en"><head>${head}<style>\n${css}\n</style></head><body>${body}</body></html>`;

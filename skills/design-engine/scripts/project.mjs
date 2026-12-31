@@ -4,14 +4,16 @@
 //   node project.mjs facts [folder ...]          what the project already has: components, tokens, icons, screens
 //   node project.mjs keep <list.json> <path ...>  before a change: writes down every link, field, action and name
 //   node project.mjs lost <list.json> [path ...]  after it: what of that list is gone (default: the same paths)
-//   node project.mjs stale [DESIGN.md] [folder ...]  what DESIGN.md names and the project no longer has
+//   node project.mjs reach <.class|Name|--token> [folder ...]  who else changes when this one changes, up to the screens
+//   node project.mjs edges <folder or file ...>  the awkward ends of real data: longest, empty, none, most; no values
+//   node project.mjs agree [DESIGN.md] [folder ...]  where DESIGN.md and the code say different things, both ways
 //
 // Put <list.json> in a temp folder. `lost` exits 1 when something is gone, 0 when all is there; a wrong call or a
-// path with no file it reads exits 2. `stale` exits 1 when it lists something. Gone is not wrong: a rename shows as one gone and one new. Read both lists.
+// path with no file it reads exits 2. `agree` exits 1 when it lists something. Gone is not wrong: a rename shows as one gone and one new. Read both lists.
 // It reads names in the code, not behavior: menus built at run time and handlers bound from another file are not seen.
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, sep } from 'node:path';
-import { walk, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE, readTokens, usesToken } from './slop-scan.mjs';
+import { walk, readText, codeOf, tagsIn, closing, iconSetsIn, rgbOf, sameColor, classesOf, VOTE, TEST_FILE, readTokens, usesToken } from './slop-scan.mjs';
 
 const MARKUP = new Set(['.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx', '.xaml', '.axaml']);
 const SCRIPT = new Set(['.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.html', '.htm', '.mdx']);
@@ -277,10 +279,150 @@ function facts(paths) {
   return 0;
 }
 
-// ---------- stale ----------
+// ---------- reach ----------
 
-// what DESIGN.md names and the project no longer has: files, components, colors
-function stale(args) {
+// Follows one name from the place that sets it to the screens that show it: token -> rules that read it -> classes ->
+// components -> the components and screens that use those.
+function reach([name, ...paths]) {
+  if (!name || !/^(?:\.[\w-]+|--[\w-]+|[A-Z]\w*)$/.test(name)) stop('usage: node project.mjs reach <.class | Component | --token> [folder ...]');
+  const folders = paths.length ? paths : ['.'], files = sources(folders).filter((f) => !TEST_FILE.test(f.name));
+  if (!files.length) stop(`Nothing was read: no source file at ${folders.join(', ')}`);
+  const safe = (n) => n.replace(/[$\\.*+?^{}()|[\]]/g, '\\$&'), at = (f, i) => `${f.name}:${lineOf(f.code, i)}`;
+  const set = [], uses = new Map(), use = (f, n = 1) => uses.set(f, (uses.get(f) ?? 0) + n);
+  const classes = new Set(), tokens = new Set(), parts = new Set();
+  if (name[0] === '.') classes.add(name.slice(1)); else if (name[0] === '-') tokens.add(name); else parts.add(name);
+  // a token may be read by another token, and both by rules: the classes in their selectors carry it on
+  for (let grown = tokens.size > 0; grown;) {
+    grown = false;
+    for (const f of files) if (STYLE.has(f.ext)) for (const m of f.code.matchAll(/([^{};]*)\{([^{}]*)\}/g)) for (const d of m[2].matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) {
+      if (![...d[2].matchAll(/var\(\s*(--[\w-]+)/g)].some((v) => tokens.has(v[1]))) continue;
+      if (d[1].startsWith('--')) { if (!tokens.has(d[1])) { tokens.add(d[1]); grown = true; } } else for (const c of m[1].matchAll(/\.([A-Za-z_][\w-]*)/g)) classes.add(c[1]);
+    }
+  }
+  for (const f of files) {
+    if (STYLE.has(f.ext)) {
+      if (name[0] === '-') for (const m of f.code.matchAll(new RegExp(`(?<![\\w-])${safe(name)}\\s*:`, 'g'))) set.push(at(f, m.index));
+      if (name[0] === '.') for (const m of f.code.matchAll(new RegExp(`${safe(name)}(?![\\w-])(?=[^{};]*\\{)`, 'g'))) set.push(at(f, m.index));
+    }
+    if (tokens.size) for (const t of tokens) use(f, [...f.code.matchAll(new RegExp(`var\\(\\s*${safe(t)}(?![\\w-])|\\((?:--color-)?${safe(t)}\\)`, 'g'))].length);
+    if (classes.size && MARKUP.has(f.ext)) for (const t of tagsIn(f.code)) {
+      if (t.close) continue;
+      const own = attributes(t.attrs).filter((a) => /^:?class(?:Name)?$/.test(a.name)).map((a) => a.value).join(' ');
+      if (own.split(/[^\w-]+/).some((c) => classes.has(c))) use(f);
+    }
+    for (const p of parts) if (componentsIn(f).includes(p)) set.push(f.name);
+  }
+  const has = new Map(files.map((f) => [f, new Set(componentsIn(f))]));
+  const usersOf = (part) => files.map((f) => [f, (MARKUP.has(f.ext) ? tagsIn(f.code).filter((t) => !t.close && t.tag.split(/[.:]/).pop() === part).length : 0) + (CLOSURE.has(f.ext) && !has.get(f).has(part) ? [...f.code.matchAll(new RegExp(`(?<![\\w.])${part}\\s*[({]`, 'g'))].length : 0)]).filter(([, n]) => n);
+  const isScreen = (f) => SCREEN.test(f.name) || SHELL.test(f.name) || /\.html?$/.test(f.name);
+  for (const p of parts) for (const [f, n] of usersOf(p)) use(f, n);
+  for (const [f, n] of uses) if (!n) uses.delete(f);
+  const screens = new Set(), through = new Set(), queue = [...uses.keys()].filter((f) => !['.css', '.scss', '.sass', '.less'].includes(f.ext)), seen = new Set(queue);
+  while (queue.length) {
+    const f = queue.shift();
+    if (isScreen(f)) { screens.add(f.name); continue; }
+    for (const part of has.get(f)) { if (part !== name) through.add(part); for (const [g] of usersOf(part)) if (!seen.has(g)) { seen.add(g); queue.push(g); } }
+  }
+  const list = (l, n = 12) => `${l.slice(0, n).map(short).join(' · ')}${l.length > n ? ` · and ${l.length - n} more` : ''}`;
+  const total = [...uses.values()].reduce((n, x) => n + x, 0);
+  console.log(`${name}${set.length ? ` · set in ${list([...new Set(set)], 6)}` : ' · not set in these files'}`);
+  if (!total) { console.log(`Nothing here uses it (${files.length} files read). A name built at run time is not seen: search for a part of it before you delete it.`); return 0; }
+  console.log(`Used ${total} ${total === 1 ? 'time' : 'times'} in ${uses.size} ${uses.size === 1 ? 'file' : 'files'}: ${most(new Map([...uses].map(([f, n]) => [f.name, n])), 12).map(([f, n]) => `${short(f)} ×${n}`).join(' · ')}`);
+  console.log(screens.size ? `Reaches ${screens.size} ${screens.size === 1 ? 'screen' : 'screens'}: ${list([...screens].sort())}${through.size ? `   (through ${list([...through].sort(), 6)})` : ''}` : 'Reaches no file that looks like a screen: look for the entry by hand.');
+  return 0;
+}
+
+// ---------- edges ----------
+
+const LOCALE = /(?:^|[\/._-])([a-z]{2}(?:[-_][A-Za-z]{2,4})?)(?=[\/._-])/g, NO_DATA = /^(?:package(?:-lock)?|tsconfig.*|jsconfig|components|composer|manifest|vercel|firebase|turbo|nx|lerna|\.?eslintrc|.*\.config|.*\.schema|.*\.tokens)\.json$/;
+function dataFiles(p, out = []) {
+  const st = statSync(p, { throwIfNoEntry: false });
+  if (st?.isDirectory()) { for (const n of readdirSync(p).sort()) if (!/^(?:node_modules|dist|build|out|coverage|vendor)$|^\./.test(n)) dataFiles(join(p, n), out); }
+  else if (st?.isFile() && /\.(?:json|csv|tsv|arb)$/i.test(p) && !NO_DATA.test(basename(p)) && st.size <= 5 << 20) out.push(p);
+  return out;
+}
+function rowsOf(text, split) { // quoted cells may hold the separator and line ends
+  const rows = [[]];
+  let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += c; i++; } else quoted = false; } else cell += c; }
+    else if (c === '"' && !cell) quoted = true;
+    else if (c === split) { rows.at(-1).push(cell); cell = ''; }
+    else if (c === '\n') { rows.at(-1).push(cell.replace(/\r$/, '')); cell = ''; rows.push([]); }
+    else cell += c;
+  }
+  if (cell || rows.at(-1).length) rows.at(-1).push(cell);
+  const [head, ...rest] = rows.filter((r) => r.some(Boolean));
+  return (rest ?? []).map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), /^-?\d+(?:\.\d+)?$/.test(r[i] ?? '') && !/^-?0\d/.test(r[i]) ? +r[i] : r[i] ?? ''])));
+}
+const size = (s) => [...s].length;
+// what a list of records does to a screen; lengths and places only, because the values may be about real people
+function fieldsOf(rows) {
+  const names = [...new Set(rows.flatMap(Object.keys))], out = [];
+  for (const n of names) {
+    const all = rows.map((r) => r[n]), empty = all.filter((v) => v === null || v === undefined || v === '').length, say = [];
+    const texts = all.map((v, i) => [v, i + 1]).filter(([v]) => typeof v === 'string' && v), nums = all.filter((v) => typeof v === 'number'), lists = all.filter(Array.isArray);
+    if (texts.length && !texts.every(([v]) => /^\d{4}-\d\d-\d\d/.test(v))) {
+      const [long, row] = texts.reduce((a, b) => (size(b[0]) > size(a[0]) ? b : a)), word = Math.max(...texts.map(([v]) => Math.max(...v.split(/\s+/).map(size)))), other = texts.filter(([v]) => /[^\p{Script=Latin}\p{N}\p{P}\p{S}\p{Z}\p{M}\p{C}]/u.test(v)).length;
+      const least = Math.min(...texts.map(([v]) => size(v)));
+      say.push(least === size(long) ? `text of ${least} characters` : `text of ${least} to ${size(long)} characters, the longest in row ${row}`);
+      if (word >= 20) say.push(`a word of ${word}`);
+      if (texts.some(([v]) => v.includes('\n'))) say.push('line breaks');
+      if (other) say.push(`another script in ${other}`);
+    }
+    if (nums.length) {
+      const whole = Math.max(...nums.map((v) => String(Math.trunc(Math.abs(v))).length)), after = Math.max(...nums.map((v) => (String(v).split('.')[1] ?? '').length));
+      say.push(`number, up to ${whole} ${whole === 1 ? 'digit' : 'digits'}${after ? ` and ${after} after the point` : ''}`);
+      for (const [word, k] of [['zero', nums.filter((v) => v === 0).length], ['below zero', nums.filter((v) => v < 0).length]]) if (k) say.push(`${word} in ${k}`);
+    }
+    if (lists.length) say.push(`list of ${Math.min(...lists.map((l) => l.length))} to ${Math.max(...lists.map((l) => l.length))}`);
+    if (empty) say.push(`empty in ${empty} of ${rows.length}`);
+    if (say.length) out.push([n, say.join(' · ')]);
+  }
+  return out;
+}
+const isRow = (v) => v && typeof v === 'object' && !Array.isArray(v);
+function lists(v, path, out, deep = 0) {
+  if (Array.isArray(v)) { if (v.length && v.every(isRow)) out.push([path || 'the list', v]); else if (!v.length) out.push([path || 'the list', v]); }
+  else if (isRow(v) && deep < 4) for (const [k, x] of Object.entries(v)) lists(x, path ? `${path}.${k}` : k, out, deep + 1);
+  return out;
+}
+const leaves = (v, path = '', out = new Map()) => { for (const [k, x] of Object.entries(v)) { const p = path ? `${path}.${k}` : k; if (typeof x === 'string') { if (!/^@/.test(k)) out.set(p, x); } else if (isRow(x) && !/^@/.test(k)) leaves(x, p, out); } return out; };
+function edges(paths) {
+  if (!paths.length) stop('usage: node project.mjs edges <folder or file ...>');
+  const files = paths.flatMap((p) => dataFiles(p)), said = [], tongues = new Map();
+  for (const path of files) {
+    let raw = readFileSync(path, 'utf8').replace(/^\uFEFF/, ''), found = [];
+    if (/\.[ct]sv$/i.test(path)) { const line = raw.split('\n', 1)[0]; found = [['', rowsOf(raw, /\.tsv$/i.test(path) ? '\t' : line.split(';').length > line.split(',').length ? ';' : ',')]]; }
+    else {
+      let data; try { data = JSON.parse(raw); } catch { said.push(`${posix(path)}\n  not read: it is not valid JSON`); continue; }
+      const code = [...posix(path).matchAll(LOCALE)].at(-1), words = isRow(data) ? leaves(data) : new Map();
+      found = lists(data, '', []);
+      if (code && !found.length && words.size >= 2) { const group = posix(path).slice(0, code.index) + '*' + posix(path).slice(code.index + code[0].length); if (!tongues.has(group)) tongues.set(group, new Map()); tongues.get(group).set(code[1], words); continue; }
+    }
+    for (const [where, rows] of found) { const f = fieldsOf(rows); said.push(`${posix(path)}${where ? ` → ${where}` : ''}: ${rows.length} ${rows.length === 1 ? 'row' : 'rows'}${f.map(([n, v]) => `\n  ${n.padEnd(16)} ${v}`).join('')}`); }
+  }
+  for (const [group, by] of tongues) {
+    if (by.size < 2) continue;
+    const base = [...by.keys()].find((l) => /^en/i.test(l)) ?? [...by.keys()][0], home = by.get(base), rest = [];
+    for (const [lang, words] of by) {
+      if (lang === base) continue;
+      const grown = [...home].filter(([k, v]) => size(v) >= 4 && words.get(k)).map(([k, v]) => [k, size(v), size(words.get(k))]).sort((a, b) => b[2] / b[1] - a[2] / a[1])[0], gone = [...home.keys()].filter((k) => !words.get(k)).length;
+      rest.push(`\n  ${lang.padEnd(16)} ${grown ? `${grown[0]} grows most: ${grown[1]} to ${grown[2]} characters` : 'nothing to compare'}${gone ? ` · ${gone} of ${home.size} missing` : ''}`);
+    }
+    said.push(`${group}, against ${base}: ${home.size} texts${rest.join('')}`);
+  }
+  if (!said.length) stop(`No JSON, CSV or translation file with records at ${paths.join(', ')}`);
+  console.log(`Edges of the data · ${files.length} ${files.length === 1 ? 'file' : 'files'} read · lengths and places only, no value is printed\n${said.join('\n')}`);
+  return 0;
+}
+
+// ---------- agree ----------
+
+// Two sources, neither right by itself. One way: files, components and colors that DESIGN.md names and the project no
+// longer has. The other: colors and components the code uses again and again, which DESIGN.md does not name.
+function agree(args) {
   const design = /\.md$/i.test(args[0] ?? '') ? args.shift() : ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md'].find(existsSync);
   if (!design || !existsSync(design)) stop(`No DESIGN.md at ${design ?? 'this folder'}`);
   const folder = dirname(design), files = sources(args.length ? args : [folder]);
@@ -307,10 +449,30 @@ function stale(args) {
     if (!row) for (const path of missing) gone.push(['file', path, '', i + 1]);
   });
   for (const t of color) if (!used.includes(t)) gone.push(['color', `${t.name} ${t.raw}`, 'no file uses it', null]);
-  if (!gone.length) { console.log(`${posix(design)} is up to date with ${files.length} files: every file, component and color it names is there.`); return 0; }
-  console.log(`${posix(design)} names ${gone.length} ${gone.length === 1 ? 'thing' : 'things'} the project no longer has (${files.length} files read):`);
+  const strays = new Map();
+  for (const f of files) if (!/\.(?:json|xml|svg)$/.test(f.ext)) for (const m of f.code.matchAll(COLOR)) {
+    const v = /var\(/.test(m[0]) ? null : rgbOf(m[0]);
+    if (!v || color.some((t) => sameColor(t.value, v)) || (Math.max(...v) - Math.min(...v) < 3 && (v[0] < 3 || v[0] > 252))) continue; // plain black and white are no decision
+    const s = strays.get(String(v)) ?? { raw: m[0].toLowerCase(), v, n: 0, files: new Set() };
+    s.n++; s.files.add(f.name); strays.set(String(v), s);
+  }
+  const far = (a, b) => a.reduce((n, x, k) => n + [2, 4, 3][k] * (x - b[k]) ** 2, 0);
+  const extra = [...strays.values()].filter((s) => s.n >= VOTE.uses && s.files.size >= VOTE.files).sort((a, b) => b.n - a.n).slice(0, 8).map((s) => {
+    const near = [...color].sort((a, b) => far(a.value, s.v) - far(b.value, s.v))[0];
+    return ['color', s.raw, `×${s.n} in ${s.files.size} files${near && far(near.value, s.v) < 6000 ? `, close to ${near.name} ${near.raw}` : ''}`];
+  });
+  if (/^\s*\|\s*component\b/im.test(text)) {
+    const own = new Map(files.flatMap((f) => componentsIn(f).filter(() => !SCREEN.test(f.name) && !SHELL.test(f.name)).map((n) => [n, new Set()]))), times = new Map();
+    for (const f of files) if (MARKUP.has(f.ext)) for (const t of tagsIn(f.code)) { const n = t.tag.split(/[.:]/).pop(); if (!t.close && own.has(n)) { own.get(n).add(f.name); count(times, n); } }
+    const named = plain(text);
+    for (const [n, c] of most(times, 30)) if (c >= VOTE.uses && own.get(n).size >= VOTE.files && !named.includes(plain(n))) extra.push(['component', n, `×${c} in ${own.get(n).size} files`]);
+  }
+  if (!gone.length && !extra.length) { console.log(`${posix(design)} and ${files.length} files agree: what it names is there, and what the code repeats is in it.`); return 0; }
+  if (gone.length) console.log(`${posix(design)} names, the project no longer has (${gone.length}):`);
   for (const [kind, name, why, line] of gone) console.log(`  ${kind.padEnd(9)} ${name}${why ? `   ${why}` : ''}${line ? `   ${posix(design)}:${line}` : ''}`);
-  console.log('Say so in one line. Do not repair DESIGN.md during other work.');
+  if (extra.length) console.log(`The code repeats, ${posix(design)} does not name (${extra.length}):`);
+  for (const [kind, name, why] of extra) console.log(`  ${kind.padEnd(9)} ${name}   ${why}`);
+  console.log('Which side is right is the user\'s to say: one line now, one question when this work touches it. Never repaired during other work.');
   return 1;
 }
 
@@ -319,7 +481,9 @@ const [command, ...rest] = process.argv.slice(2);
 if (command === 'facts') process.exitCode = facts(rest);
 else if (command === 'keep') process.exitCode = keep(rest);
 else if (command === 'lost') process.exitCode = lost(rest);
-else if (command === 'stale') process.exitCode = stale(rest);
+else if (command === 'reach') process.exitCode = reach(rest);
+else if (command === 'edges') process.exitCode = edges(rest);
+else if (command === 'agree') process.exitCode = agree(rest);
 else {
   const head = readText(new URL(import.meta.url)).split('\n').slice(1);
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));

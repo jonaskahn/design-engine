@@ -16,7 +16,8 @@
 // a joined box or a part that may name itself is left to the visual pass. How often it is right: evals/accuracy in the repo.
 //
 // `--changed` reads only the files that git reports as changed or new (`--changed=origin/main` in a pull request), inside
-// the given paths. `--github` prints Floor and Hard as `::error`, Soft as `::warning`, so GitHub shows them beside the code.
+// the given paths. Findings on the lines that change wrote come first; older ones in the same files follow under their
+// own heading. Both count, and in --json each finding says `yours`: true or false. `--github` prints Floor and Hard as `::error`, Soft as `::warning`, so GitHub shows them beside the code.
 //
 // Tiers: floor (rules/base.md → Floors, never lifted) · hard · soft · cal (calibrating: reported,
 // never counted toward soft, the stack, or --max-soft).
@@ -714,7 +715,7 @@ const german = (at) => {
 const LINE_RULES = [
   {
     id: 'one-sided-accent', tier: 'hard', scope: 'all',
-    hint: 'A stripe on one side (over 1px, in the accent color, or an inset single-side shadow). Use a full border, a tinted surface, a leading icon, or type weight.',
+    hint: 'A stripe on one side (over 1px, in the accent color, or an inset single-side shadow). Group with space, or give the whole box one quiet tone; a status gets a word or an icon.',
     test: (line, ext, at) => [
       ...oneSided(line, ext, at).filter((h) => h.width !== null && h.width > 1 && h.width < 12 && !(h.width <= 2 && at.borders !== 'strict' && /(?:border|divide)-(?:b|t|y|bottom|top)/.test(h.match) && structuralContext(line, at, h.at) && /<t(?:r|h|d|head|body|foot)\b/.test(line + (tagAround(at, h.at) ? `<${tagAround(at, h.at).tag} ` : '')))),
       ...thinLines(line, ext, at).filter((h) => inAccentColor(line, h, at)),
@@ -2449,22 +2450,6 @@ const FILE_RULES = [
     },
   },
   {
-    id: 'gray-on-color', tier: 'cal', scope: 'web',
-    hint: 'Gray text on a colored background looks washed out and is hard to read. Use a light or dark step of the background\'s own hue, or the "on" color of the palette.',
-    test: (lines, ext) => {
-      if (!MARKUP_EXT.has(ext)) return [];
-      const text = lines.join('\n'), at = [];
-      for (const t of tagsIn(text)) {
-        const c = t.close ? null : classesOf(t.attrs, true);
-        for (const one of c ?? []) {
-          const fg = one.match(/(?:^|\s)text-(?:gray|slate|zinc|neutral|stone)-([3-7]00)(?=\s|$)/), bg = one.match(/(?:^|\s)bg-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-([3-7]00)(?=\s|$)/);
-          if (fg && bg) { at.push({ i: lineAt(text, t.index), m: `${fg[0].trim()} ${bg[0].trim()}` }); break; }
-        }
-      }
-      return grouped(at, 'gray on color');
-    },
-  },
-  {
     id: 'skipped-heading', tier: 'cal', scope: 'web',
     hint: 'A heading level is skipped (h2, then h4): people who move by headings think a part is missing (UX-S3). Use the next level and style it as you like.',
     test: (lines, ext) => {
@@ -2649,7 +2634,7 @@ const FILE_RULES = [
   // ---------- habits that rules/anti-slop.md names (5.1.0, reported, never counted) ----------
   {
     id: 'drawn-stripe', tier: 'cal', scope: 'web',
-    hint: 'The one-sided stripe again, drawn with ::before, ::after or an empty element (rules/anti-slop.md → Hard tells, item 1). Use a full border, a tinted surface or an icon.',
+    hint: 'The one-sided stripe again, drawn with ::before, ::after or an empty element (rules/anti-slop.md → Hard tells, item 1). Same way out: space, one quiet tone for the whole box, a word or an icon.',
     test: (lines, ext, ctx) => {
       const text = lines.join('\n'), at = [];
       const FINE = /active|selected|current|state|timeline|tree|step|progress|indicator|thumb|track|scroll|resiz|handle|caret|cursor|quote|connector|rail|marker|line-|divider|separator|tab(?:s|-|\b)|nav|menu/i;
@@ -2707,118 +2692,6 @@ const FILE_RULES = [
       if (MARKUP_EXT.has(ext)) for (const t of tagsIn(text)) if (!t.close && /\blang=["'](?:ar|fa|ur)\b/.test(t.attrs) && /(?:^|\s)tracking-(?:wide|wider|widest)(?=\s|$)/.test(classesOf(t.attrs) ?? '')) at.push({ i: lineAt(text, t.index), m: 'Arabic, tracking-wide' });
       return grouped(at, 'faults');
     },
-  },
-  {
-    id: 'grid-background', tier: 'cal', scope: 'web',
-    hint: 'Graph paper or stripes behind a page that has nothing to measure. Leave the ground plain, or use a pattern from the subject.',
-    test: (lines, ext) => {
-      const text = lines.join('\n'), at = [], FINE = /canvas|editor|board|graph|chart|timeline|calendar|schedule|gantt|ruler|map|skeleton|progress|disabled|transparent|checker|barber|blueprint|flow|diagram|grid-lines/i;
-      const ruled = (v) => (v.match(/linear-gradient\((?:(?!linear-gradient)[\s\S])*?\b1(?:\.\d+)?px\s*,\s*transparent\s+1/g) ?? []).length >= 2 || /repeating-linear-gradient\(/.test(v);
-      for (const b of flatBlocks(text, ext)) { const v = decls(b.body).filter((d) => /^background(?:-image)?$/.test(d.prop)).map((d) => d.value).join(); if (ruled(v) && !FINE.test(b.selector) && /(?:^|[\s,>.#_-])(?:html|body|main|section|page|hero|landing|app|root|background|bg|grid|backdrop|container|wrapper|layout)\b/i.test(b.selector) && !decls(b.body).some((d) => /^(?:width|height|inline-size|block-size)$/.test(d.prop) && /^\d+px/.test(d.value))) at.push({ i: b.line, m: b.selector.slice(0, 40) }); }
-      lines.forEach((l, i) => { const m = l.match(/bg-\[(?:linear-gradient|repeating-linear-gradient)\([^\]]*\]/); if (m && ruled(m[0].replaceAll('_', ' ')) && !FINE.test(l.replace(m[0], ''))) at.push({ i, m: m[0].slice(0, 60) }); });
-      return grouped(at, 'patterned grounds');
-    },
-  },
-  {
-    id: 'hard-shadow', tier: 'cal', scope: 'web',
-    hint: 'A hard shadow moved right and down on boxes: the third default wave. On a button it can be a chosen style; on every card it is a costume.',
-    test: (lines, ext) => {
-      const at = [], hard = (v) => splitTop(v, /,/).some((one) => { const n = one.trim().match(/^(\d+)px\s+(\d+)px\s+0(?:px)?(?:\s+0(?:px)?)?\s+(?:#|rgb|hsl|var|black|\w)/); return n && +n[1] >= 3 && +n[2] >= 3; });
-      for (const b of flatBlocks(lines.join('\n'), ext)) { if (/btn|button|:hover|:active|\bkbd\b|key/i.test(b.selector)) continue; const d = decls(b.body).find((x) => x.prop === 'box-shadow' && hard(x.value)); if (d) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { box-shadow: ${d.value.slice(0, 40)} }` }); }
-      lines.forEach((l, i) => { const m = l.match(/(?<![\w:-])shadow-\[(\d+)px_(\d+)px_0(?:px)?(?:_0(?:px)?)?_[^\]]+\]/); if (m && +m[1] >= 3 && +m[2] >= 3 && !/<(?:button|Button|a)\b/.test(l)) at.push({ i, m: m[0] }); });
-      return grouped(at, 'hard shadows');
-    },
-  },
-  {
-    id: 'nested-cards', tier: 'cal', scope: 'web',
-    hint: 'A card inside a card: two frames for one thing. Keep the outer one and separate the inside with space, a heading or a hairline.',
-    test: (lines, ext) => {
-      if (!MARKUP_EXT.has(ext)) return [];
-      const text = lines.join('\n'), at = [], open = [];
-      const isCard = (t) => t.tag === 'Card' || /(?:^|\s)(?:(?!bg-|text-|border-|ring-|from-|to-|fill-|mini)[\w]+[-_])?card(?=\s|$)/i.test(/^[A-Z]/.test(t.tag) ? '' : classesOf(t.attrs) ?? '');
-      for (const t of tagsIn(text)) {
-        if (t.close) { const k = open.findLastIndex((o) => o.tag === t.tag); if (k >= 0) open.length = k; continue; }
-        const card = isCard(t);
-        // a grid named "cards" or a flip card's faces hold no second frame
-        if (card && open.some((o) => o.card) && !/face|front|back|flip|stack|preview|aria-hidden/i.test(t.attrs)) at.push({ i: lineAt(text, t.index), m: `<${t.tag}> in <${open.findLast((o) => o.card).tag}>` });
-        if (!t.self && !/^(?:img|input|br|hr|meta|link|source|area|col|embed|track|wbr|path|circle|rect)$/.test(t.tag)) open.push({ tag: t.tag, card });
-      }
-      return grouped(at, 'nested cards');
-    },
-  },
-  {
-    id: 'hairline-shadow', tier: 'cal', scope: 'web',
-    hint: 'Three or more boxes with a thin border and a wide soft shadow together. One of the two is enough to lift a box.',
-    test: (lines, ext) => {
-      const at = [];
-      for (const b of flatBlocks(lines.join('\n'), ext)) {
-        const ds = decls(b.body);
-        if (/dialog|modal|popover|menu|dropdown|tooltip|toast|sheet|drawer/i.test(b.selector)) continue;
-        if (ds.some((d) => d.prop === 'border' && /^1px\s+solid/.test(d.value) && !/transparent/.test(d.value)) && ds.some((d) => d.prop === 'box-shadow' && splitTop(d.value, /,/).some((x) => +(x.trim().match(/^-?[\d.]+(?:px)?\s+-?[\d.]+(?:px)?\s+([\d.]+)px/)?.[1] ?? 0) >= 20))) at.push({ i: b.line, m: b.selector.slice(0, 40) });
-      }
-      lines.forEach((l, i) => { for (const m of l.matchAll(/\bclass(?:Name)?=["'{`]+([^"'`}]+)/g)) if (/(?:^|\s)border(?=\s|$)/.test(m[1]) && /(?:^|\s)shadow-(?:lg|xl|2xl)(?=\s|$)/.test(m[1]) && /(?:^|\s)rounded/.test(m[1]) && !/absolute|fixed|z-/.test(m[1])) at.push({ i, m: m[1].slice(0, 50) }); });
-      return grouped(at, 'boxes', 3);
-    },
-  },
-  {
-    id: 'cream-page', tier: 'cal', scope: 'web',
-    hint: 'A cream page color with nothing in the subject that asks for it: the second default wave (rules/anti-slop.md → Generations). Name where the color comes from, or use a neutral.',
-    test: (lines, ext, ctx) => {
-      const text = lines.join('\n'), at = [];
-      for (const b of flatBlocks(text, ext)) {
-        if (b.dark || !/^(?:html|body|:root|html\s*,\s*body)$/.test(b.selector)) continue;
-        for (const d of decls(b.body)) { if (!/^background(?:-color)?$|^--(?:bg|background|surface|page|paper|canvas)$/.test(d.prop)) continue; const v = lookUp(d.value, 'light', ctx.vars) ?? '', c = colorsIn(v)[0]; if (c && isCream(c)) { at.push({ i: b.line, m: `${b.selector} { ${d.prop}: ${d.value} }` }); break; } }
-      }
-      lines.forEach((l, i) => { const m = l.match(/<body\b[^>]*\bbg-(\[#[0-9a-f]{6}\]|(?:amber|orange|yellow)-50)\b/i); if (m && (m[1][0] !== '[' || isCream(hexToHsl(m[1].slice(1, -1))))) at.push({ i, m: `bg-${m[1]}` }); });
-      return grouped(at, 'cream grounds');
-    },
-  },
-  {
-    id: 'italic-word', tier: 'cal', scope: 'web',
-    hint: 'One italic, serif or colored word inside the main heading. Let the words carry the stress.',
-    test: (lines, ext) => {
-      if (!MARKUP_EXT.has(ext)) return [];
-      const text = lines.join('\n'), at = [];
-      for (const m of text.matchAll(/<h1\b[^>]*>([\s\S]{0,600}?)<\/h1>/g)) {
-        const w = m[1].match(/<(em|i|span)\b([^>]*)>\s*([^<{]{2,40}?)\s*<\/\1>/), plain = m[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
-        if (w && plain - w[3].split(/\s+/).length >= 2 && w[3].split(/\s+/).length <= 3 && (w[1] === 'em' || (w[1] === 'i' && !/class/.test(w[2])) || /\bitalic\b|font-serif|text-(?:primary|accent|brand|[a-z]+-[4-7]00)/.test(w[2])) && !/sr-only|hidden/.test(w[2])) at.push({ i: lineAt(text, m.index), m: w[3] });
-      }
-      return grouped(at, 'marked words');
-    },
-  },
-  {
-    id: 'numbered-labels', tier: 'cal', scope: 'web',
-    hint: 'Sections marked 01, 02, 03 that are no steps. Keep numbers for things people do in order.',
-    test: (lines, ext) => {
-      if (!MARKUP_EXT.has(ext)) return [];
-      const text = lines.join('\n'), at = [...text.matchAll(/>\s*\(?(0[1-9])\)?\s*(?:[—–\/·.]\s*[^<]{0,30})?<\/(?:span|p|div|small|h\d)>/g)].map((m) => ({ i: lineAt(text, m.index), m: m[1], n: +m[1] }));
-      const run = at.length >= 3 && at.some((a) => a.n === 1) && at.some((a) => a.n === 2) && at.some((a) => a.n === 3);
-      return run && !/\bstep|how it works|schritt|lesson|chapter|track|episode/i.test(text) ? grouped(at, 'numbers') : [];
-    },
-  },
-  {
-    id: 'huge-heading', tier: 'cal', scope: 'web',
-    hint: 'A main heading of 96px or more: it pushes what people came for below the first screen. Size it so that the heading and the first action fit together.',
-    test: (lines, ext) => {
-      const text = lines.join('\n'), at = [];
-      for (const b of flatBlocks(text, ext)) { if (!/(?:^|[\s,>])(?:h1|\.(?:hero|display)[\w-]*(?:title|heading|headline))$/.test(b.selector)) continue; const v = decls(b.body).findLast((d) => d.prop === 'font-size')?.value; const max = Math.max(0, ...[...(v ?? '').matchAll(/([\d.]+)(px|rem)/g)].map((m) => toPx(+m[1], m[2]))); if (max >= 96) at.push({ i: b.line, m: `${b.selector.slice(0, 30)} { font-size: ${v} }` }); }
-      if (MARKUP_EXT.has(ext)) for (const t of tagsIn(text)) { const m = !t.close && t.tag === 'h1' && (classesOf(t.attrs) ?? '').match(/\S*text-(?:8xl|9xl|\[(?:9[6-9]|\d{3,})px\]|\[(?:[6-9]|\d\d)(?:\.\d+)?rem\])/); if (m) at.push({ i: lineAt(text, t.index), m: m[0] }); }
-      return grouped(at, 'headings');
-    },
-  },
-  {
-    id: 'dash-heavy', tier: 'cal', scope: 'web',
-    hint: 'A long dash in sentence after sentence is a habit of generated text. Use a full stop or a comma (elements/copy.md → Tells).',
-    test: (lines, ext) => {
-      if (!MARKUP_EXT.has(ext)) return [];
-      const text = lines.join('\n'), at = [...text.matchAll(/>([^<>{}]*[\p{L},]\s?—\s?[\p{L}][^<>{}]*)</gu)].filter((m) => m[1].trim().split(/\s+/).length >= 6).map((m) => ({ i: lineAt(text, m.index), m: m[1].trim().slice(0, 40) }));
-      return grouped(at, 'sentences with a long dash', 5);
-    },
-  },
-  {
-    id: 'wavy-cutout', tier: 'cal', scope: 'web',
-    hint: 'A wave cut into the edge of a section: a stock divider. End the section with space or a change of tone.',
-    test: (lines) => grouped(lines.map((l, i) => ({ i, m: /<svg\b[^>]*viewBox=["']0 0 (?:1440|1200|1000|100) \d+(?:\.\d+)?["']/.test(l) && /preserveAspectRatio=["']none["']/.test(`${l}${lines[i + 1] ?? ''}`) && /\bd=["']M[^"']*[CQSc]/.test(lines.slice(i, i + 6).join(' ')) ? 'svg wave' : l.match(/\b(?:wave|curve)-divider\b/)?.[0] })).filter((x) => x.m), 'waves'),
   },
 ];
 
@@ -3023,8 +2896,16 @@ function designDrift(found, tokens) {
   }
   return out;
 }
+// One stray value is a slip. The same one again and again is a decision that the code took and DESIGN.md missed.
+const VOTE = { uses: 5, files: 3 };
+function voted(strays) {
+  const by = new Map();
+  for (const s of strays) { const key = `${s.kind} ${s.value}`; if (!by.has(key)) by.set(key, []); by.get(key).push(s); }
+  return [...by.values()].filter((l) => l.length >= VOTE.uses && new Set(l.map((s) => s.file)).size >= VOTE.files).sort((a, b) => b.length - a.length);
+}
 const DRIFT_HINT = {
-  'off-token-color': 'A color in the code that DESIGN.md does not list. Use the token it means, or add the color to DESIGN.md with the user\'s yes. Reported, never counted: a DESIGN.md may be behind the code.',
+  'design-behind': 'The code uses this value again and again, and DESIGN.md does not list it: the file looks behind the code, not the other way round. Ask the user once: add it to DESIGN.md, or replace it everywhere. Reported, never counted.',
+  'off-token-color': 'A color in the code that DESIGN.md does not list. Use the token it means, or add the color to DESIGN.md with the user\'s yes. Reported, never counted.',
   'off-token-radius': 'A corner in the code that DESIGN.md does not list. Use a listed one. An inner corner is the outer one minus the padding between them. Reported, never counted.',
   'off-token-size': 'A text size in the code that is not a step of DESIGN.md. Use the nearest step. Reported, never counted.',
   'off-token-font': 'A font in the code that DESIGN.md does not name. Use a listed one, or add this one to DESIGN.md with the user\'s yes. Reported, never counted.',
@@ -3173,7 +3054,7 @@ function walk(p, out, named = true, onScreen = false) {
   }
 }
 
-// true for a file that walk() would leave out of a folder: scripts/hook.mjs asks it about one edited file
+// true for a file that walk() would leave out of a folder: `--changed` asks it about each file git names
 function leftOut(rel) {
   const parts = rel.split(/[\\/]/), name = parts.pop();
   let onScreen = false;
@@ -3197,7 +3078,18 @@ function changedFiles(ref) {
   // against a branch: what this side added since the two parted
   const base = ref === 'HEAD' ? ref : git('merge-base', ref, 'HEAD').stdout.trim() || ref;
   const lists = [known ? git('-C', root, 'diff', '--name-only', '--diff-filter=ACMR', '-z', base) : git('-C', root, 'ls-files', '-z'), git('-C', root, 'ls-files', '--others', '--exclude-standard', '-z')];
-  return [...new Set(lists.flatMap((r) => r.stdout.split('\0')).filter(Boolean))].map((f) => resolve(root, f)).filter((f) => existsSync(f));
+  const files = [...new Set(lists.flatMap((r) => r.stdout.split('\0')).filter(Boolean))].map((f) => resolve(root, f)).filter((f) => existsSync(f));
+  // the lines (from 1) each file got; a file that is all new has no entry
+  const fresh = new Map(), names = known ? git('-C', root, 'diff', '-U0', '--no-color', '--no-ext-diff', '--diff-filter=MR', '--dst-prefix=b/', base).stdout.split('\n') : [];
+  let at = null, inBody = 0;
+  for (const l of names) {
+    const h = inBody <= 0 && /^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(l);
+    if (h) { const n = +(h[3] ?? 1); for (let k = 0; at && k < n; k++) at.add(+h[2] + k); inBody = +(h[1] ?? 1) + n; }
+    else if (inBody > 0) { if (l[0] !== '\\') inBody--; }
+    else if (l.startsWith('+++ b/')) fresh.set(resolve(root, l.slice(6).replace(/\t$/, '')), at = new Set());
+    else if (l.startsWith('+++ ')) at = null;
+  }
+  return { files, fresh };
 }
 
 const idMatches = (id, w) => id === w || id.startsWith(`${w}-`);
@@ -3289,7 +3181,8 @@ function main() {
   if (opt.changed) {
     const named = opt.paths.filter((p) => existsSync(p)).map((p) => resolve(p)), changed = changedFiles(opt.changed);
     if (typeof changed === 'string') { console.error(`Nothing was scanned: --changed: ${changed}`); return 2; }
-    opt.paths = changed.filter((f) => named.some((p) => f === p || f.startsWith(p.endsWith(sep) ? p : p + sep)) && !leftOut(relative(process.cwd(), f)));
+    opt.fresh = changed.fresh;
+    opt.paths = changed.files.filter((f) => named.some((p) => f === p || f.startsWith(p.endsWith(sep) ? p : p + sep)) && !leftOut(relative(process.cwd(), f)));
     if (!opt.paths.length) { if (opt.json) console.log(JSON.stringify({ files: 0, floor: 0, hard: 0, soft: 0, calibrating: 0, waived: 0, stacked: [], findings: [] }, null, 2)); else console.log('design-engine slop-scan · no changed file that the scanner reads'); return 0; }
   }
   for (const p of opt.paths) {
@@ -3390,7 +3283,12 @@ function main() {
   const strays = designDrift(literals, tokens);
   // one file rarely shows whose DESIGN.md it is: look at the rest of its folder before staying quiet
   if (strays.length && !ours) { const near = []; walk(dirname(designPath), near); ours = near.slice(0, 600).some((f) => usesToken(readText(f), tokens, extname(f).toLowerCase())); }
-  for (const d of ours ? strays : []) { const key = `${d.id} ${d.file}`; if (!drift.has(key)) drift.set(key, []); drift.get(key).push(d); }
+  const votes = ours ? voted(strays) : [], settled = new Set(votes.flat());
+  if (votes.length) {
+    const list = votes.map((v) => ({ i: 0, m: `${v[0].raw} ×${v.length} in ${new Set(v.map((s) => s.file)).size} files` })), [hit] = grouped(list, 'repeated in the code');
+    findings.push({ tier: 'cal', id: 'design-behind', file: relative(process.cwd(), designPath) || designPath, line: 1, match: hit.match, value: null, hint: DRIFT_HINT['design-behind'], lines: null, idx: -1, places: list.map((l) => ({ line: 1, match: l.m })) });
+  }
+  for (const d of ours ? strays.filter((s) => !settled.has(s)) : []) { const key = `${d.id} ${d.file}`; if (!drift.has(key)) drift.set(key, []); drift.get(key).push(d); }
   for (const list of drift.values()) {
     const [hit] = grouped(list, 'not in DESIGN.md'), { id, file } = list[0], at = fileLines.get(file);
     findings.push({ tier: 'cal', id, file, line: hit.line + 1, match: hit.match, value: null, hint: DRIFT_HINT[id], lines: at[0], code: at[1], idx: hit.line, group: hit.group });
@@ -3512,6 +3410,8 @@ function main() {
     else console.log(unused.length ? `Exceptions that match nothing in ${sources.size} files:\n${unused.map((u) => `  ${u}`).join('\n')}` : `Every exception still matches something (${sources.size} files).`);
     return 0;
   }
+  // on a line this change wrote? A finding with no place in a changed file (a whole-project rule) counts as older
+  if (opt.changed) for (const f of findings) { const mine = opt.fresh.get(resolve(f.file)); f.yours = sources.has(resolve(f.file)) && (!mine || (f.places ?? [f]).some((p) => mine.has(p.line))); }
   for (const f of findings) { delete f.lines; delete f.code; delete f.idx; delete f.idiom; delete f.group; }
 
   const live = findings.filter((f) => !f.waived);
@@ -3533,7 +3433,10 @@ function main() {
   } else {
     console.log(`design-engine slop-scan · ${sources.size} files${designPath ? ` · ledger: ${designPath}` : ' · no DESIGN.md found'} · density: ${level} · icons: ${icons} · borders: ${borders}${opt.measures ? ' · measures' : ''}${opt.platform !== 'web' ? ` · platform: ${opt.platform}` : ''}`);
     const order = (f) => ({ floor: 0, hard: 1, soft: 2, cal: 3 })[f.tier];
-    for (const f of [...findings].sort((a, b) => order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
+    const age = (f) => (opt.changed && !f.yours ? 1 : 0), old = findings.filter(age).length;
+    let part = null;
+    for (const f of [...findings].sort((a, b) => age(a) - age(b) || order(a) - order(b) || a.file.localeCompare(b.file) || a.line - b.line)) {
+      if (opt.changed && part !== age(f)) { part = age(f); console.log(part ? `\nOlder, in the same files (${old})` : `\nOn lines this change wrote (${findings.length - old})`); }
       const tag = f.waived ? 'ok' : f.tier.toUpperCase();
       const id = f.value && f.id !== 'buzzword' ? `${f.id}[${f.value}]` : f.id;
       console.log(`${tag.padEnd(5)}  ${id.padEnd(28)} ${f.file}:${f.line}  ${String(f.match).slice(0, 70)}${f.waived ? `  (waived: ${f.waived})` : ''}`);
@@ -3551,6 +3454,6 @@ function main() {
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }
 
-// scripts/project.mjs and scripts/hook.mjs borrow these; importing them must not start a scan
-export { walk, leftOut, readTokens, usesToken, readText, codeOf, tagsIn, closing, iconSetsIn, TEST_FILE };
-if (!['project.mjs', 'hook.mjs'].includes(basename(process.argv[1] ?? ''))) process.exitCode = main();
+// scripts/project.mjs borrows these; importing them must not start a scan
+export { walk, readTokens, usesToken, readText, codeOf, tagsIn, closing, iconSetsIn, rgbOf, sameColor, classesOf, VOTE, TEST_FILE };
+if (basename(process.argv[1] ?? '') !== 'project.mjs') process.exitCode = main();

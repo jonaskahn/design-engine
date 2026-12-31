@@ -145,21 +145,74 @@ const OLD = {
   'src/OrderRow.tsx': 'export const OrderRow = () => <li><Badge /></li>;\n',
   'src/Badge.tsx': 'export const Badge = () => <span className="rose">Late</span>;\n',
 };
-test('stale names exactly the component that was deleted, and nothing once it is back', (t) => {
+test('agree names exactly the component that was deleted, and nothing once it is back', (t) => {
   const { dir, put, run } = project(t, OLD);
-  assert.equal(run('stale').status, 0, run('stale').stdout);
+  assert.equal(run('agree').status, 0, run('agree').stdout);
   rmSync(join(dir, 'src/Badge.tsx'));
-  const old = run('stale');
+  const old = run('agree');
   assert.equal(old.status, 1);
   assert.deepEqual(old.stdout.split('\n').filter((l) => /^ {2}\w/.test(l)).map((l) => l.trim().replace(/ +/g, ' ')), ['component Badge src/Badge.tsx is not there DESIGN.md:10']);
   put({ 'src/Badge.tsx': OLD['src/Badge.tsx'] });
-  assert.equal(run('stale').status, 0);
+  assert.equal(run('agree').status, 0);
 });
-test('stale stays quiet when the code uses no color of the file, and names an unused color', (t) => {
-  const other = project(t, { ...OLD, 'src/theme.css': ':root{--brand:#000}\n' }).run('stale');
+test('agree stays quiet when the code uses no color of the file, and names an unused color', (t) => {
+  const other = project(t, { ...OLD, 'src/theme.css': ':root{--brand:#000}\n' }).run('agree');
   assert.equal(other.status, 0);
   assert.match(other.stdout, /may belong to something else/);
-  const one = project(t, { ...OLD, 'src/theme.css': ':root{--accent:#226766}\n', 'src/Badge.tsx': 'export const Badge = () => <b>Late</b>;\n' }).run('stale');
+  const one = project(t, { ...OLD, 'src/theme.css': ':root{--accent:#226766}\n', 'src/Badge.tsx': 'export const Badge = () => <b>Late</b>;\n' }).run('agree');
   assert.match(one.stdout, /color +rose #c0305a +no file uses it/);
-  assert.equal(project(t, { 'a.css': 'a{}' }).run('stale').status, 2);
+  assert.equal(project(t, { 'a.css': 'a{}' }).run('agree').status, 2);
+});
+test('agree also looks the other way: what the code repeats and DESIGN.md does not name', (t) => {
+  const tile = (n) => ({ [`src/${n}.css`]: `.${n}{color:#d9480f}\n.${n} b{border-color:#D9480F}\n` });
+  const { put, run } = project(t, { ...OLD, ...tile('a'), ...tile('b') });
+  assert.equal(run('agree').status, 0, 'four uses in two files are no decision yet');
+  put({ ...tile('c'), 'src/Panel.tsx': 'export const Panel = () => <div />;\n', ...Object.fromEntries([1, 2, 3].map((n) => [`src/Page${n}.tsx`, `export const Part${n} = () => <><Panel /><Panel /></>;\n`])) });
+  const { status, stdout } = run('agree');
+  assert.equal(status, 1);
+  assert.match(stdout, /^ {2}color +#d9480f +×6 in 3 files/m);
+  assert.match(stdout, /^ {2}component Panel +×6 in 3 files/m);
+  assert.match(stdout, /Which side is right is the user's to say/);
+  assert.doesNotMatch(stdout, /no longer has/);
+});
+
+const REACH = {
+  'src/base.css': ':root{--brand:#226766;--action:var(--brand)}\n.btn{background:var(--action)}\n.chip{color:#111}\n',
+  'src/Button.tsx': 'export const Button = (p) => <button className="btn" {...p} />;\n',
+  'src/Card.tsx': 'export const Card = () => <div><Button /></div>;\n',
+  'src/pages/orders.tsx': 'export default function Orders() { return <main><Card /></main>; }\n',
+  'src/pages/stock.tsx': 'export default function Stock() { return <main><Button /><Button /></main>; }\n',
+  'src/pages/help.tsx': 'export default function Help() { return <main className="chip">Help</main>; }\n',
+};
+test('reach follows a class, a component and a token up to the screens', (t) => {
+  const { run } = project(t, REACH), out = (n) => run('reach', n).stdout;
+  assert.match(out('.btn'), /set in src\/base\.css:2/);
+  assert.match(out('.btn'), /Used 1 time in 1 file: src\/Button\.tsx ×1/);
+  for (const n of ['.btn', 'Button', '--brand']) assert.match(out(n), /Reaches 2 screens: src\/pages\/orders\.tsx · src\/pages\/stock\.tsx {3}\(through .*Card/, n);
+  assert.match(out('.chip'), /Reaches 1 screen: src\/pages\/help\.tsx/);
+  assert.match(out('.chi'), /not set in these files\nNothing here uses it/);
+  assert.equal(run('reach').status, 2);
+  assert.equal(run('reach', 'btn').status, 2, 'a bare word could be anything');
+});
+
+test('edges reads lengths and places from data, and never prints a value', (t) => {
+  const { run } = project(t, {
+    'data/orders.json': JSON.stringify({ orders: [{ name: 'Ana Secret', total: 0, tags: [] }, { name: 'Bartholomew-Maximilian Featherstonehaugh', total: -1234.5, tags: ['a', 'b'] }, { name: null, total: 7, tags: [] }] }),
+    'data/people.csv': 'name;city\n"Li; Wei";北京\nJo;\n',
+    'locales/en.json': '{"approve":"Approve","menu":{"file":"File","help":"Help me"}}',
+    'locales/de.json': '{"approve":"Genehmigen lassen","menu":{"file":"Datei"}}',
+    'data/package.json': '{"a":[{"b":"never read"}]}',
+  });
+  const { stdout, status } = run('edges', 'data', 'locales');
+  assert.equal(status, 0);
+  assert.match(stdout, /data\/orders\.json → orders: 3 rows/);
+  assert.match(stdout, /name +text of 10 to 40 characters, the longest in row 2 · a word of 22 · empty in 1 of 3/);
+  assert.match(stdout, /total +number, up to 4 digits and 1 after the point · zero in 1 · below zero in 1/);
+  assert.match(stdout, /tags +list of 0 to 2/);
+  assert.match(stdout, /name +text of 2 to 7 characters, the longest in row 1/);
+  assert.match(stdout, /city .*another script in 1 · empty in 1 of 2/);
+  assert.match(stdout, /de +approve grows most: 7 to 17 characters · 1 of 3 missing/);
+  assert.doesNotMatch(stdout, /Secret|Bartholomew|1234|北京|Li; Wei|Genehmigen|never read/);
+  assert.equal(run('edges', 'locales/en.json').status, 2, 'one language alone has nothing to grow against');
+  assert.equal(run('edges').status, 2);
 });

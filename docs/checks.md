@@ -40,7 +40,7 @@ It leaves out test folders, `*.stories.*` files, build output and well-known lib
 
 ### In a pull request
 
-`--changed` reads only the files that git reports as changed or new. `--changed=origin/main` compares with a branch. `--github` prints the findings so that GitHub shows them beside the code: Floor and Hard as errors, Soft as warnings. Only Floor and Hard fail the job.
+`--changed` reads only the files that git reports as changed or new. `--changed=origin/main` compares with a branch. `--github` prints the findings so that GitHub shows them beside the code: Floor and Hard as errors, Soft as warnings. Only Floor and Hard fail the job, on old lines too.
 
 ```yaml
 # .github/workflows/design.yml
@@ -61,19 +61,17 @@ jobs:
 
 The path is where the skill sits in your repository. It is a text check: a green run says nothing about the rendered page.
 
-## Automatic check (experimental, off)
+### After a round of edits
 
-`scripts/hook.mjs` can run the scanner after each edit in Claude Code. **It is not ready to turn on for everyday work.** The gate is 85% right alerts, and the last round reached 72 of 96 (75%): one alert in four would send your agent after nothing. Nothing installs it, not even the plugin.
+`--changed` alone compares with the last commit. The findings come in two groups: first those on lines you just wrote, then older ones in the same files. The first group is yours to fix now, the second is a fact about the file. With `--json`, each finding says `yours: true` or `false`.
 
-What it does, if you want to try it: it looks only at the lines the edit changed, names Floor and Hard findings, says each one once per session in at most five lines, and says nothing when the lines are clean. It never blocks an edit; any error means silence. It leaves out test files, build output, files over 128 KB and files outside the project. It reads the nearest `DESIGN.md`, so your settings and exceptions count. It keeps hashes of what it said in your temp folder and writes nothing in the project.
+There was an automatic check after every single edit, off and marked as not ready. It is gone since 5.4.5: one alert in four was false, and a half-finished edit is the worst moment to judge a file. One look at the end of a round says the same with less noise.
 
-```sh
-node skills/design-engine/scripts/hook.mjs --help     # the entry for .claude/settings.json, and how to turn it off
-```
+## Style notes that went
 
-Tested with recorded input only (`tests/hook.test.mjs`), not in a live Claude Code session. Other agents: not supported.
+Eleven notes about style were shown and never counted: gray text on color, grid backgrounds, hard shadows, cards in cards, hairline with a soft shadow, a cream page, one italic word, 01/02/03 labels, very large headings, many dashes, wave dividers. In three readings of 40 public projects six of them never fired, two were always wrong (0 of 5), and the last three were right in 6 of 6 places after a repair: too rare to be worth a rule, and pure taste, which nobody is harmed by. Notes that say little hide the ones that count. The habits themselves stay in `rules/anti-slop.md` and `rules/website-tells.md`, for eyes. Gray text on a color that is really hard to read is still found, by its measured contrast (`low-contrast`).
 
-## Project facts, and what a change lost
+## Project facts, reach, edges, and what a change lost
 
 Needs Node.js, nothing else. It writes nothing in the project; the list goes in a file you name.
 
@@ -81,12 +79,18 @@ Needs Node.js, nothing else. It writes nothing in the project; the list goes in 
 node skills/design-engine/scripts/project.mjs facts .                      # components by use, tokens, icons, screens
 node skills/design-engine/scripts/project.mjs keep /tmp/kept.json src/orders   # before a change
 node skills/design-engine/scripts/project.mjs lost /tmp/kept.json              # after it
-node skills/design-engine/scripts/project.mjs stale                            # what DESIGN.md names and the project no longer has
+node skills/design-engine/scripts/project.mjs reach .btn src                   # who else changes: files, components, screens
+node skills/design-engine/scripts/project.mjs edges data locales               # longest, empty, most: the awkward ends of your data
+node skills/design-engine/scripts/project.mjs agree                            # where DESIGN.md and the code say different things
 ```
 
 `lost` compares links, form fields, actions and the names other code uses (`id`, test ids). It exits with 1 when something is gone. A rename shows as one gone and one new. It reads HTML, React, Vue, Svelte, Astro, SwiftUI, Compose, Flutter, XAML and QML source. It doesn't see menus built at run time.
 
-`stale` lists files, components and colors, and exits with 1 when there is one. Table rows marked planned, designed or removed are left out. It says nothing when the code uses no color of the file.
+`reach` takes a class, a component or a token, and follows it to the screens: a token to the rules that read it, a class to the components that wear it, a component to the screens that hold it. A name put together at run time is not seen.
+
+`edges` reads JSON, CSV and translation files. For each field it prints how short and long the texts are and in which row, how often it is empty, how many digits, how many items a list holds; for translations, which text grows most and how many are missing. It never prints a value, because the data may be about real people. Those edges are what `checks/stress.md` tries first.
+
+`agree` compares both ways. One way: files, components and colors that DESIGN.md names and the project no longer has; rows marked planned, designed or removed are left out. The other way: a color or component that the code uses at least five times in three files, and DESIGN.md does not name. It exits with 1 when there is one, and says nothing when the code uses no color of the file. In the scanner the same count decides: a value used that often is told once, as `design-behind`, and not as a slip in every file.
 
 ## Rendered measurements
 
