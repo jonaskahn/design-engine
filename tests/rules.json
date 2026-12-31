@@ -446,6 +446,14 @@
   "without",
   ""
  ],
+ "elements/components.md → Amounts in a decision": [
+  "yes both nobody",
+  "28 26 always",
+  "one not",
+  "only 20 not 18 always never",
+  "one",
+  "only no none without"
+ ],
  "elements/motion.md → Eye comfort": [
   "all",
   "only",
@@ -464,6 +472,18 @@
   "without",
   "",
   "never only"
+ ],
+ "checks/quick-check.md → Look check": [
+  "every every one five",
+  "one ux-s1 ux-s2",
+  "yes nothing",
+  "",
+  "",
+  "nothing",
+  "1 2 3 4 5 both not no",
+  "p1 two p2 never",
+  "nothing no not hard",
+  "not one two not never"
  ],
  "checks/quick-check.md → Failure walk": [
   "ux-h5 ux-h7 ux-h8",
@@ -502,7 +522,8 @@
  ],
  "checks/quick-check.md → Report": [
   "nobody one",
-  "floor 0 hard 0 soft 1 0 five 1280 360 4 4 passes 2 2 p0 0 p1 0",
+  "floor 0 hard 0 soft 1 0 1280 360 4 4 passes 2 2 p0 0 p1 0",
+  "2 5 yes 5 4",
   "not one nobody no not never passes not pass"
  ],
  "platforms/duties/all.md → Rule": [

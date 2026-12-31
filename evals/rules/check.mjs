@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 66 in all, and runs the
+// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 76 in all, and runs the
 // rule tests and the scanner check on each copy. A breakage that no test notices is printed as missed.
 // Run from anywhere: node evals/rules/check.mjs [--only <n>]   Exit 1 when fewer than FLOOR are caught.
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const FLOOR = 52;
+const FLOOR = 60;
 const TESTS = ['rules', 'routes', 'skill-refs', 'numbers', 'pack', 'units', 'products', 'character', 'targets'].map((n) => `tests/${n}.test.mjs`);
 const S = 'skills/design-engine/';
 
@@ -97,6 +97,17 @@ const BREAKAGES = [
   ['causes may be guessed', 'elements/copy.md', swap("never name a cause the system can't know", 'name a likely cause')],
   ['undo may leave a total behind', 'checks/quick-check.md', drop('- after undo:')],
   ['browsing may change what was chosen', 'elements/components.md', swap('browsing never changes the choice', 'browsing changes the choice')],
+  // the look of an app
+  ['two jobs share a color', 'direction/palette.md', swap('No two jobs share a color', 'Two jobs may share a color')],
+  ['a dozen colored kinds', 'direction/palette.md', swap('two to six, one color each', 'two to twelve, one color each')],
+  ['the signature sits anywhere', 'direction/first-view.md', drop('- **The signature shows this value**')],
+  ['the idea waits below the buttons on a phone', 'direction/first-view.md', swap('at every width, phone included, and stand before the buttons', 'on a large screen')],
+  ['a hole gets a new card', 'direction/first-view.md', swap('Never a new card, a tip or a picture', 'A new card, a tip or a picture')],
+  ['a native app starts bold', 'direction/brief.md', swap('| native mobile | Safe |', '| native mobile | Bold |')],
+  ['drafts for every small job', 'direction/pick.md', swap('Only for the main screen of a new app', 'For every screen')],
+  ['a skipped look check reads as seen', 'checks/quick-check.md', drop('- **Not answered** for one')],
+  ['a drawing replaces the risk in words', 'elements/components.md', swap('the drawing never replaces it', 'the drawing may replace it')],
+  ['the reviewer reads the brief first', 'extras/checks/review/prompts/page-anti-slop.md', swap('- For later, closed until step 1 is written: ', '- ')],
   // numbers
   ['every macOS tracking value wrong', 'extras/platforms/macos/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],

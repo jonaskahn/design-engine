@@ -94,7 +94,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 64 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 52. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 76 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 1g. Variety
 
@@ -363,7 +363,7 @@ Levels. Subagents on or off.
 | turns | question turns through pilot confirmation; note any intent overflow |
 | bundles | the direction pick offered three bundles plus a labelled outlier only for Bold, varying at least two axes where open, none carrying a stub rejected default (yes/no) |
 | signature | the brief names the expected signatures and the visual result is identifiable in the first viewport (yes/no) |
-| five-second | what a stranger remembers after five seconds on the first viewport, in their words |
+| look check | the five answers of a stranger for the first view, laptop and phone, in their words, and which of them don't match the brief |
 | wave | wave traits present (1 · 2 · 3 · none) |
 | desire | 1–5: would the target user want to look at this? |
 | clarity | 1–5: is it obvious what it is and what to do? |

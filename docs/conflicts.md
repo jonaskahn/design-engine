@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0, C63 to C67 in 4.4.0. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0, C63 to C67 in 4.4.0, C81 to C85 in 5.4.3. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -88,5 +88,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C82 | a list of banned hues (teal, cyan, emerald), or any hue | the fault is an accent nobody gave a job, not its name; gradients, neon, cream with clay and untouched kit palettes stay tells | `direction/palette.md` → Color jobs, `rules/anti-slop.md` → Color |
 | C83 | the lead in one corner and the signature, tiny, in another; "visible in the first viewport" is enough | on a screen with a job they are one thing: the signature shows the deciding value, whole at every width, before the buttons | `direction/first-view.md` → Deciding value |
 | C84 | the signature is an object from the subject, or the obvious object is everybody's idea | the hard part comes first and is drawn as a relation; the object stays allowed in one of three options, named "the familiar one"; never by lot, never forbidden | `direction/brief.md` → Rules, `direction/plan-check.md` → First ideas |
+| C85 | a weak look is a P2 that gets listed, or a reason to repair | five written answers from the picture alone; one that doesn't match the brief is P1 at the pilot, two loops at most, then shown as open; P2 later; never against a locked look | `checks/quick-check.md` → Look check |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

@@ -140,7 +140,7 @@ States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked`
 - **Forced states.** Hover, focus, pressed show via `data-force` in the real rule's selector list (`.btn:is(:hover, [data-force~=hover])`), so they can't drift. Every instance stays live.
 - **Overlays.** A static labelled open copy in the flow, plus a trigger for the real one (`<dialog>`, `popover`, toast).
 - **Markup contract** (`extras/scripts/sheet-check.mjs` and probe read it): component = `<section data-component="<id>">`, one review unit; instance = `data-state="<state>"` (probe `stateLabel`); left out = `<li data-left-out="<id>">reason</li>`; a non-catalog component's `id` is its library file name.
-- **Screen rules apply** (semantic elements, accessible names, visible focus, `UX-F1` targets, content visible at rest, both themes), not the stack threshold or screen tests (five-second, swap, silhouette, trunk).
+- **Screen rules apply** (semantic elements, accessible names, visible focus, `UX-F1` targets, content visible at rest, both themes), not the stack threshold or screen tests (look check, swap, trunk).
 - **Copy:** short product labels ("Dump hops", "Tank FV-3"), market formats, `[draft copy]` per `elements/copy.md`.
 
 ## Keep in step

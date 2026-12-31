@@ -3,7 +3,7 @@
 Model: <model name and version> · Date: <YYYY-MM-DD> · Runner: <who ran it>
 Mode: design-only, every **Recommended** option accepted (`evals/README.md` → Prompt set).
 
-| # | hard | floor | soft unrecorded | stack | turns | bundles | signature | trunk | ux hard | states | agents | five-second | wave | desire | clarity | icons | market | trends | comfort | case | creativity range | icon level | closeness | market option | routing | kinds | layout | units | native fidelity | responsive web | component sheet | default look |
+| # | hard | floor | soft unrecorded | stack | turns | bundles | signature | trunk | ux hard | states | agents | look check | wave | desire | clarity | icons | market | trends | comfort | case | creativity range | icon level | closeness | market option | routing | kinds | layout | units | native fidelity | responsive web | component sheet | default look |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | — |  |  |  |  |  |  | — |  | — | — | — | — |
 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | — |  |  |  |  |  |  | — |  | — | — | — | — |

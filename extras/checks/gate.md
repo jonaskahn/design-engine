@@ -23,7 +23,7 @@ Probe the rendered changed screens (`extras/checks/verify.md` → Probe). Its Fl
 
 **Broken picture: stop here.** The probe ends with code 3, or a capture shows a blank page, a sign-in page, another screen or the wrong theme. Say why in one line, repair the way to the screen, probe and capture again. No reviewer gets such a picture, no finding rests on it, and the score line says `not checked on screen`.
 
-`checks/quick-check.md` → 2. Look, its captures and its 15 tests. More captures:
+`checks/quick-check.md` → 2. Look, its captures, the look check and its 11 tests. A reviewer that has not opened the brief answers the look check (`extras/checks/review/prompts/page-anti-slop.md`, step 1); the builder compares. More captures:
 - native, app runs: the settings matrix (`extras/checks/capture-native.md` → Settings matrix), before anything is judged (`extras/checks/review/native.md` → Captures first);
 - contract reviewer on web: 200% zoom, contrast mode and reduced motion (`extras/checks/verify.md` → Visual);
 - usability test: each step of the top tasks.
@@ -40,13 +40,13 @@ Isolated, read-only reviewers; triggers: `extras/checks/review/page.md` → When
 ## 5. Score and loop
 
 ```text
-Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · signature visible ✓ · five-second: "<answer>" · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · level: medium · risk: money · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
+Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · look check: 5 of 5, laptop and phone · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · level: medium · risk: money · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
 ```
 
 - Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` beside the mark: the main chat ran it (`ux ✓ inline`) · — not triggered. `check`: the cross-check ran and its verdicts were applied. `research`: guesses the research check found; never fails the gate. `level` and `risk`: `extras/checks/review/context.md` → Level. `evidence`: native targets only (`extras/checks/review/native.md` → Evidence levels). `units`: `extras/checks/review/component.md` → Gate step 4b.
 - Probe and visual: ✓ ran on screen, nothing open · ✗ open findings · `not checked on screen` nothing rendered (`checks/quick-check.md` → Report); never ✓ by default, and the line never reads as a pass.
 
-Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger); counts Hard tells and `UX-H*`; an agent's Hard finding counts only with evidence · **Soft and stack** inside the stack rule (`rules/base.md` → Tiers, the threshold's one home) · **signature** visible in the first viewport, named by the five-second answer · trunk and clickability pass where they apply · probe and visual ran on screen · no open P0 or P1.
+Passes when: **Floor** 0 anywhere, always · **Hard** 0 anywhere, except a pattern the user explicitly asked for (recorded in the ledger); counts Hard tells and `UX-H*`; an agent's Hard finding counts only with evidence · **Soft and stack** inside the stack rule (`rules/base.md` → Tiers, the threshold's one home) · **look check** answered at both sizes, by a reviewer where one ran, with no open mismatch at the pilot · trunk and clickability pass where they apply · probe and visual ran on screen · no open P0 or P1.
 
 ### Severity and fix loop
 

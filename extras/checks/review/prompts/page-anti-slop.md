@@ -14,24 +14,24 @@ Judge against this brand and this user, not against looking generic alone. Clean
 INPUTS
 - Context (user, purpose, system, design): {context}
 - Styled captures: {captures}
-- DESIGN.md and its ledger: {design_md}
-- Brief with its Market line: {brief}
+- For later, closed until step 1 is written: DESIGN.md with its ledger {design_md}, the brief with its Market line {brief}
 - Icon level, slots and exceptions: {icons}
 - Rubric: {anti_slop_md} and {tells_md}
 - Look rules: {look}
 - Level: {level}
 
 TASK, in order:
-1. Risk or heavy only: argue against first, as {level} says.
-2. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); five-second (3); swap (4); silhouette, composition only (5); wave (6); desire (7); over-correction (8).
-3. Hierarchy: type sizes and weights form clear steps; on the blurred capture the top task wins and nothing competes with it.
-4. Rhythm: every gap from one scale; groups made by space; one grid; repeated items line up; no stray gap or crowding.
-5. Type: the ramp as DESIGN.md defines it; one or two families; measure and leading fit the density; tabular numerals in data; no fake bold or italic.
-6. Color: each role means one thing (the accent marks one kind of thing); state colors keep their meaning; the dark theme is designed, not inverted; contrast supports the hierarchy.
-7. Fit: the look suits this user, setting and stakes. A playful skin on a money or health screen, or a dense one for a novice on a phone, is a finding.
-Craft findings (3 to 7): P1 when they hide the primary action or confuse a top task; else P2; P3 polish. Never re-pick a locked value: fix inside it.
+1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write five short answers: what leads (first, second, third) · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · what you would remember tomorrow. "Clean" or "modern" is nothing. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2.
+2. Risk or heavy only: argue against, as {level} says.
+3. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); swap (3); wave (4); over-correction (5).
+4. Hierarchy: type sizes and weights form clear steps; on the blurred capture the top task wins and nothing competes with it.
+5. Rhythm: every gap from one scale; groups made by space; one grid; repeated items line up; no stray gap or crowding.
+6. Type: the ramp as DESIGN.md defines it; one or two families; measure and leading fit the density; tabular numerals in data; no fake bold or italic.
+7. Color: each color has one job (`Jobs:` line under Colors in DESIGN.md, or the brief's Color jobs); state colors keep their meaning; the dark theme is designed, not inverted; contrast supports the hierarchy.
+8. Fit: the look suits this user, setting and stakes. A playful skin on a money or health screen, or a dense one for a novice on a phone, is a finding.
+Craft findings (4 to 8): P1 when they hide the primary action or confuse a top task; else P2; P3 polish. Never re-pick a locked value: fix inside it.
 Own style: when the context reads the look as custom, put each unusual choice through the four questions before you report it. A choice that passes is listed as working, not as a finding.
 Severity: {severity}
 
-Reply, in order: ranked findings (rule or craft area, severity, element, capture region, fix); own style choices that passed; your five-second answer; the weakest of hierarchy, rhythm, type and color, with why; the one change that would make the screen more memorable.
+Reply, in order: ranked findings (rule or craft area, severity, element, capture region, fix); own style choices that passed; your five look answers for each size; the weakest of hierarchy, rhythm, type and color, with why; the one change that would make the screen more memorable.
 ```

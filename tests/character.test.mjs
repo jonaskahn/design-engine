@@ -39,6 +39,50 @@ test('the first idea is noted before the readings and carries one option at most
   assert.ok(stub.indexOf('\nFirst ideas ') > 0 && stub.indexOf('\nFirst ideas ') < stub.indexOf('\nReadings '), 'the brief has a line for them, before the readings');
 });
 
+test('the first view: one value decides, the idea sits on it, and room that is left has an owner', () => {
+  const value = text('direction/first-view.md', 'Deciding value'), space = text('direction/first-view.md', 'Empty space');
+  assert.match(value, /`LEAD\.times`/);
+  assert.match(value, /whole in the first view at every width, phone included, and stand before the buttons/);
+  assert.match(value, /Never blow up a number/);
+  assert.match(space, /`LEAD\.empty`/);
+  assert.match(space, /Never a new card/);
+  for (const m of ['sketch', 'tune']) assert.ok(stages(m).flatMap((s) => items(s.text)).some((i) => i.item === 'direction/first-view.md' && i.when), `${m} opens it in its case`);
+});
+
+test('a color has a job before it has a hue', () => {
+  const jobs = text('direction/palette.md', 'Color jobs');
+  for (const j of ['Action', 'States', 'Kinds', 'Place']) assert.match(jobs, new RegExp(`^\\d\\. \\*\\*${j}`, 'm'), j);
+  assert.match(jobs, /two to six, one color each, always with a second sign/);
+  assert.match(read('direction/brief.md'), /^Color jobs /m);
+  // names of hues are no fault: only what is done with them
+  assert.doesNotMatch(text('rules/anti-slop.md', 'Color'), /teal|cyan|emerald/);
+  assert.match(read('delivery/design-md-template.md'), /^  kind-1: /m);
+});
+
+test('daily use lowers motion only; native, money and health stay safe', () => {
+  const rows = section(read('direction/brief.md'), 'Start from the surface');
+  assert.match(rows.find((l) => l.startsWith('| app, dashboard, admin')), /\| Distinct \|/);
+  for (const k of ['native mobile', 'native desktop', 'regulated']) assert.match(rows.find((l) => l.startsWith(`| ${k}`)), /\| Safe \|/, k);
+  assert.match(rows.join('\n'), /Used all day: less motion/);
+});
+
+test('the hard part comes before the subject, and the familiar object is one option at most', () => {
+  const stub = read('direction/brief.md');
+  assert.ok(stub.indexOf('\nHard part ') < stub.indexOf('\nSubject world '));
+  assert.match(text('direction/plan-check.md', 'First ideas'), /best-known object of the trade.*"the familiar one"/s);
+  assert.match(text('direction/pick.md', 'Drafts'), /Only for the main screen of a new app, when it has a job/);
+});
+
+test('the look check has five answers, for laptop and phone, and none can be skipped in silence', () => {
+  const look = text('checks/quick-check.md', 'Look check');
+  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Remembered']);
+  assert.match(look, /laptop and phone/);
+  assert.match(look, /P1 at the pilot/);
+  assert.match(look, /"look check not run"/);
+  assert.match(read('extras/checks/review/prompts/page-anti-slop.md'), /closed until step 1 is written: DESIGN\.md with its ledger \{design_md\}, the brief/);
+  assert.match(text('checks/quick-check.md', 'Report'), /^Look check: leads /m);
+});
+
 test('every plain word is a scope of tune, known to the router, with a file that loads', () => {
   const scopes = section(read('intake/request.md'), 'Plain words').filter((l) => l.startsWith('| ')).slice(1).map((l) => l.split('|')[2].trim().replaceAll('`', ''));
   assert.deepEqual([...scopes].sort(), ['finish', 'louder', 'market', 'quieter', 'simpler', 'stress', 'unify', 'versions']);

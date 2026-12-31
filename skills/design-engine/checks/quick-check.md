@@ -2,7 +2,7 @@
 
 A plan that passed can still slide back: a component from another session, a library default, a reveal added "for polish".
 
-Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
+Contents: Runs · 1. Scan (No Node, Native code) · Nothing lost · 2. Look (Look check, Tests) · 3. Second look (Review level, Four passes, Failure walk) · Own look (Free and fixed, Four questions) · Severity · Fix loop · Report
 
 **Runs:**
 - first screen of a new direction: after the build, before it is shown;
@@ -55,23 +55,37 @@ Capture. Web: first viewport at every device-set width (`platforms/web/responsiv
 
 **Derived:** from first-viewport captures, a blurred copy (about 8 px Gaussian) and a grayscale copy. Transforms, never new renders (ImageMagick `-blur 0x8`, `-colorspace Gray`, or Pillow).
 
-Tests run on images; findings cite them by number.
+### Look check
+
+For the first view of every new screen and every changed look, laptop and phone. You built it and know what you meant, so answer from the picture alone: the blurred copy at the size of a stamp first, then the sharp one, the brief still closed. Five short answers, written down:
+
+1. **Leads:** what is seen first, second, third? One action dominates (`UX-S1`, `UX-S2`).
+2. **A yes changes:** which value, from what to what? Nothing to decide: what the person does next.
+3. **Colors:** each strong color, and what it means.
+4. **Empty:** the biggest empty piece; inside a panel, how much of it.
+5. **Remembered:** what is still there tomorrow? "Clean", "modern", "a gradient", "cards" count as nothing.
+
+Then open the brief and compare: 1 and 2 with Lead, 3 with Color jobs, 4 with `direction/first-view.md` → Empty space, 5 with the Signature, whole in the first view at both sizes. The full page matches the brief's silhouette, not the stock sequence; the skeleton may look conventional. No brief: compare with what the screen is for.
+
+- **An answer that doesn't match** is P1 at the pilot, so it is repaired inside the two loops, and shown as open after them. On later screens, and in `tune` and `review`, P2; a locked look is never a finding.
+- Nothing remembered and no tell found: the brief failed, not the build. Revisit its hard part and signature.
+- **Not answered** for one of the two sizes: the report says "look check not run", never "visible" or a check mark.
+
+### Tests
+
+On images; findings cite them by number.
 
 1. **Hard tells drawn any way:** stripes from pseudo-elements, overlays or images; emoji; proof never supplied; idiom leakage and wrong glass, unless the look is the app's own (Own look, below).
 2. **Catalog sweep:** soft tells by category; stack count per viewport.
-3. **Five-second:** first viewport only. What is it, for whom, what is remembered? The third answer should be the signature. "A gradient", "clean", "modern" fail.
-4. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
-5. **Silhouette:** blurred full page matches the brief's silhouette, not the stock sequence. Skeleton exempt: it should look conventional.
-6. **Wave:** two or more traits from one wave.
-7. **Desire:** would this user want to look? At least one moment of craft: signature, real data rendered well, a type detail. Zero tells and no pull: the brief failed; revisit its signature and boldness.
-8. **Over-correction:** a cliché from de-slopping (grain or hairlines everywhere, hard brutal borders, all gray and left-aligned)? A broken convention (control no longer looks clickable, navigation moved)?
-9. **Trunk test** (`UX-H1`) on a non-home screen.
-10. **Clickability map** (`UX-H3`): what looks tappable against real handlers. A miss either way is a finding.
-11. **Hierarchy** (`UX-S2`, `UX-S1`): on blurred and grayscale copies, the top three focal points are title, primary content, primary action; one action dominates.
-12. **Color independence** (`UX-F2`): every state distinguishable in grayscale.
-13. **States** (`UX-S10`, `UX-H5`): error and empty captures say what happened and what to do, beside the cause.
-14. **Icons:** missing and extra glyphs against level, slots and exceptions (proposed values at the pilot); one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); RTL mirrors directional glyphs, not media glyphs.
-15. **Market:** Market line's formats, script, color meanings. No cultural costume.
+3. **Swap:** still works with a competitor's name? Copy and signature aren't specific yet.
+4. **Wave:** two or more traits from one wave.
+5. **Over-correction:** a cliché from de-slopping (grain or hairlines everywhere, hard brutal borders, all gray and left-aligned)? A broken convention (control no longer looks clickable, navigation moved)?
+6. **Trunk test** (`UX-H1`) on a non-home screen.
+7. **Clickability map** (`UX-H3`): what looks tappable against real handlers. A miss either way is a finding.
+8. **Color independence** (`UX-F2`): every state distinguishable in grayscale.
+9. **States** (`UX-S10`, `UX-H5`): error and empty captures say what happened and what to do, beside the cause.
+10. **Icons:** missing and extra glyphs against level, slots and exceptions (proposed values at the pilot); one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); RTL mirrors directional glyphs, not media glyphs.
+11. **Market:** Market line's formats, script, color meanings. No cultural costume.
 
 ## 3. Second look
 
@@ -94,7 +108,7 @@ One at a time, in this order. Before each: one short line ("Pass 2 of 4: UX"), t
 
 1. **Walk-through,** before any rule file: be the user of the top tasks, three at most. Say what you see, what you do, what you expect next. Note each stop, wrong turn, doubt and lost input. Then write the strongest case that the screen fails its first task, five sentences at most. A claim that holds on the captures is a finding; drop the rest.
 2. **UX:** `rules/usability.md`, Floor and Hard rules first, then Soft. Each step of the top tasks: clear without explanation? The surface's Watch for.
-3. **Anti-slop:** `rules/anti-slop.md` (a page that is read or sells: `rules/website-tells.md` too) and `checks/app-tells.md` with tests 1–8 above. Hierarchy, rhythm, type and color: name the weakest, and why.
+3. **Anti-slop:** `rules/anti-slop.md` (a page that is read or sells: `rules/website-tells.md` too) and `checks/app-tells.md` with the look check and tests 1–5 above. Hierarchy, rhythm, type and color: name the weakest, and why.
 4. **Platform rules:** `platforms/duties/all.md` and the target's own duties file, row by row: kept, broken, or not checked.
 
 The report gives the level and names a pass that did not run.
@@ -142,7 +156,7 @@ Under an own look, ask these for each unusual choice, in order.
 | level | means | scanner tier |
 |---|---|---|
 | P0 | a Floor or Hard rule broken, or a contract duty whose loss blocks a task, with evidence | Floor, Hard |
-| P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic | — |
+| P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic; an open look check at the pilot | — |
 | P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified* | Soft |
 | P3 | polish | — |
 
@@ -172,7 +186,11 @@ The check never blocks silently and never passes silently.
 What was checked, with which tool; what failed and was fixed; what stays open; what nobody checked, and why. One line first:
 
 ```text
-Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · five-second: "<answer>" · looked at: 1280, 360, dark · review: complete, 4 of 4 passes, 2 found, 2 fixed · P0 0 · P1 0
+Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · looked at: 1280, 360, dark · review: complete, 4 of 4 passes, 2 found, 2 fixed · P0 0 · P1 0
+```
+
+```text
+Look check: leads "2 of 5 left on site" · a yes changes "5 → 4" · colors "green = approve, blue, violet, sand = kinds" · empty "a tenth of the panel" · remembered "the person taken out of the row" · phone: the same, whole
 ```
 
 **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list as manual steps what did not run: states, themes, devices and the tests above. Never write "passes" or "done" for what was not seen, or report a visual pass that didn't happen.
