@@ -1218,6 +1218,31 @@ function grouped(at, label, min = 1) {
   return at.length >= min ? [{ line: at[0].i, match: say(at), group: { at, say, min } }] : [];
 }
 
+// Left and right that read the same in both directions: a box centred with 50% and moved back by half its width, and two
+// sides with one value (`left: 0; right: 0`). A logical property would break the first and change nothing in the second.
+const HALF_BACK = { left: /translate(?:X|3d)?\(\s*-50%/, right: /translate(?:X|3d)?\(\s*50%/ };
+function mirrored(ds, { prop, value }) {
+  const side = /(?:^|-)(left|right)(?=$|-)/.exec(prop)?.[1];
+  if (!side) return false;
+  const get = (name) => ds.findLast((d) => d.prop === name)?.value;
+  if (get(prop.replace(side, side === 'left' ? 'right' : 'left')) === value) return true;
+  const centred = (s) => /^50%/.test(get(s) ?? '') && (HALF_BACK[s].test(get('transform') ?? '') || (s === 'left' ? /^-50%/ : /^50%/).test(get('translate') ?? '') || /^-\d/.test(get(`margin-${s}`) ?? ''));
+  return prop === side ? centred(side) : prop === `margin-${side}` && centred(side);
+}
+const TW_CENTRED = [[/^left-(?:1\/2|\[50%\])$/, /^(?:-translate-x-1\/2|translate-x-\[-50%\])$/], [/^right-(?:1\/2|\[50%\])$/, /^translate-x-(?:1\/2|\[50%\])$/]];
+const TW_PAIR = { left: 'right', ml: 'mr', pl: 'pr' };
+function withoutMirrored(line) {
+  return line.replace(/(?<=["'`]|@apply\s)[^"'`;]*/g, (text) => {
+    const list = text.split(/\s+/), drop = new Set();
+    for (const [side, back] of TW_CENTRED) if (list.some((c) => back.test(c))) for (const c of list) if (side.test(c)) drop.add(c);
+    for (const c of list) {
+      const other = c.replace(/^((?:[\w-]+:)*-?)(left|ml|pl)(?=-)/, (_, before, k) => before + TW_PAIR[k]);
+      if (other !== c && list.includes(other)) drop.add(c).add(other);
+    }
+    return drop.size ? text.replace(/\S+/g, (c) => (drop.has(c) ? ' '.repeat(c.length) : c)) : text;
+  });
+}
+
 const FILE_RULES = [
   {
     id: 'div-button', tier: 'hard', scope: 'web',
@@ -1383,12 +1408,16 @@ const FILE_RULES = [
       if (!ctx.rtl) return [];
       const at = [];
       const text = lines.join('\n');
-      for (const b of cssBlocks(text, ext)) for (const d of decls(b.body)) {
-        if (/^(?:margin|padding|border)-(?:left|right)(?:-[\w-]+)?$|^(?:left|right)$/.test(d.prop) || (/^(?:text-align|float|clear)$/.test(d.prop) && /\b(?:left|right)\b/.test(d.value))) at.push({ i: b.line, m: `${d.prop}: ${d.value}` });
+      for (const b of cssBlocks(text, ext)) {
+        const ds = decls(b.body);
+        for (const d of ds) {
+          if (mirrored(ds, d)) continue;
+          if (/^(?:margin|padding|border)-(?:left|right)(?:-[\w-]+)?$|^(?:left|right)$/.test(d.prop) || (/^(?:text-align|float|clear)$/.test(d.prop) && /\b(?:left|right)\b/.test(d.value))) at.push({ i: b.line, m: `${d.prop}: ${d.value}` });
+        }
       }
       lines.forEach((l, i) => {
         if (!/\bclass(?:Name)?\s*=|@apply\b/.test(l)) return;
-        const m = l.match(/(?<![\w-])(?:[\w-]+:)*(?:-?m[lr]-[\w.[\]-]+|p[lr]-[\w.[\]-]+|(?:left|right)-[\w.[\]-]+|rounded-[lr](?:-[\w-]+)?|border-[lr](?:-[\w-]+)?|text-(?:left|right)|float-(?:left|right))(?![\w-])/);
+        const m = withoutMirrored(l).match(/(?<![\w-])(?:[\w-]+:)*(?:-?m[lr]-[\w.[\]-]+|p[lr]-[\w.[\]-]+|(?:left|right)-[\w.[\]-]+|rounded-[lr](?:-[\w-]+)?|border-[lr](?:-[\w-]+)?|text-(?:left|right)|float-(?:left|right))(?![\w-])/);
         if (m) at.push({ i, m: m[0] });
       });
       return grouped(at, 'physical');

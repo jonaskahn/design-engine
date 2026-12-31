@@ -207,8 +207,19 @@ test('one comment waives one match, also where a rule groups its matches', (t) =
   assert.match(text, /covers one line; for the whole project, write it under "Deliberate exceptions" in DESIGN\.md/);
   // blank lines and other comments are stepped over, code is not
   const at = project(t, { 'b.css': '/* slop-ok: small-text — print */\n\n/* the legal line */\n.a{font-size:9px}\n.x{color:#333}\n.b{font-size:8px}\n' });
-  assert.deepEqual(found(run(at, 'b.css')).map((f) => f.slice(0, 17)), ['ok small-text 4 1', 'cal small-text 6 '.slice(0, 17)]);
+  assert.deepEqual(found(run(at, 'b.css')).map((f) => f.split(' (')[0]), ['ok small-text 4 1 small', 'cal small-text 6 1 small']);
   // a pattern needs its number of open matches
   const eyebrow = '.e{text-transform:uppercase}\n', four = project(t, { 'c.css': `/* slop-ok: eyebrow-everywhere — kept */\n${eyebrow.repeat(4)}`, 'd.css': eyebrow.repeat(4) });
   assert.deepEqual(JSON.parse(run(four, '.').stdout).findings.filter((f) => !f.waived).map((f) => `${f.id} ${f.file}`), ['eyebrow-everywhere d.css']);
+});
+
+test('centring and equal sides are fine in right-to-left pages; a lonely left is not', (t) => {
+  const rtl = (files) => found(run(project(t, { 'DESIGN.md': '---\nsettings:\n  text-direction: ltr + rtl\n---\n', ...files }), '.')).filter((f) => f.includes('rtl-physical'));
+  assert.deepEqual(rtl({
+    'a.css': '.a{position:absolute;left:50%;transform:translateX(-50%)}\n.b{left:0;right:0}\n.c{right:50%;transform:translate(50%,-50%)}\n',
+    'b.tsx': 'export const A = () => <div className="left-1/2 -translate-x-1/2" /> \nexport const B = () => <div className="left-0 right-0 ml-auto mr-auto" />\n',
+  }), []);
+  assert.deepEqual(rtl({ 'a.css': '.a{margin-left:12px}\n' }), ['soft rtl-physical 1 1 physical (margin-left: 12px)']);
+  assert.deepEqual(rtl({ 'a.css': '.a{left:50%}\n.b{left:12px;transform:translateX(-50%)}\n.c{left:0;right:12px}\n' }).map((f) => f.split(' (')[0]), ['soft rtl-physical 1 4 physical']);
+  assert.deepEqual(rtl({ 'b.tsx': 'export const A = () => <div className="left-1/2 ml-2" />\n' }).map((f) => f.split(' (')[0]), ['soft rtl-physical 1 1 physical']);
 });

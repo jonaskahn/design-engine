@@ -1,0 +1,5 @@
+.dialog { position: fixed; left: 50%; transform: translateX(-50%); }
+.toast { position: fixed; left: 50%; translate: -50% 0; }
+.menu { position: absolute; right: 50%; transform: translate(50%, 8px); }
+.bar { position: sticky; left: 0; right: 0; }
+.column { margin-left: auto; margin-right: auto; }
