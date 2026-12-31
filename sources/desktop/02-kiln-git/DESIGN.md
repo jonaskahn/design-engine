@@ -139,8 +139,10 @@ Jobs: action `primary` · states `success` (added), `error` (removed, failed), `
 
 - Ember is the only warm hue in the window. It means "this goes into the next commit": ring, dashed line, ticked checkboxes, staged hunk headers, Commit. Branch lanes are all cool, so nothing competes with it.
 - A lane color always has a second sign: the branch name in the label and in the sidebar. `main` is also thicker than the others.
+- Lane hues are each system's own cool colors, dealt out in the order the branches were made. `kind-2` is the system purple: the first one after gray that stays apart from ember and from the green and red of a diff. It has no meaning of its own.
 - Added and removed lines carry `+` and `−` beside the tint.
 - Dark: own neutral ramp, layers by lighter tone, lanes and ember one step brighter. The app follows the system setting and has no switch of its own.
+- Limits, macOS light / dark: `accent` is 3.4:1 / 7.4:1 on `surface`: ring and line, never text and never under a white label; labels stand on `primary` (4.6:1). Open ring segments are 1.6:1 / 2.2:1: pale on purpose, so that staged ones differ in grayscale too; the count beside the ring carries the value. `kind-gone` is 3.3:1 on light: lines, never text. `kind-3`, `kind-4` and `kind-6` are 4.6:1 on light: no paler step under text.
 
 Platform mapping (light / dark):
 
@@ -179,7 +181,7 @@ Details: inline
 ## Layout
 Three columns: sidebar (branches, origin, tags, stashes), graph, diff. The next commit is pinned on top of the graph column, the history scrolls under it. The divider between graph and diff can be dragged or moved with the arrow keys; neither side goes under 360 px (graph) or 420 px (diff).
 
-The title is what people read in the list, so it gets the width first. On macOS and Windows, while the graph column is under 590 px (macOS) or 620 px (Windows), labels say only what is new and the author is two plain initials; from that width on, labels are full and the author is a first name. The start width is set so that a title of 45 to 50 characters fits next to a short label. To pay for it, the line numbers in the diff are only as wide as the file's longest number.
+The title is what people read in the list, so it gets the width first. While the graph column is under 590 px (macOS), 620 px (Windows) or 560 px (GNOME), labels say only what is new and the author is two plain initials (GNOME keeps the full name in its second line); from that width on, labels are full and the author is a first name. The start width is set so that a title of 45 to 50 characters fits next to a short label. To pay for it, the line numbers in the diff are only as wide as the file's longest number.
 
 | | macOS | Windows | GNOME |
 |---|---|---|---|
@@ -252,28 +254,28 @@ Details: inline
 **Signature:** the next commit as an open, segmented ring on your branch's lane, with the form that closes it beside it.
 
 **Rejected defaults:**
-- The railway-map graph with thick colored lines (next default: a neon graph on near-black) → thin lanes in quiet cool colors, one warm node
-- A commit panel in the bottom corner (next default: a right-hand inspector) → the commit is written where it will land
-- Avatar circles in every row (next default: initials in colored circles) → the author's first name, or two plain letters in a narrow list, never in a circle
-- Dark only, "for developers" → both themes, following the system
-- One accent used for links, icons and selection → ember only for what goes into the next commit
+- The railway-map graph with thick colored lines: which line is which branch → thin lanes in quiet cool colors, the name in the label, one warm node
+- A commit panel in the bottom corner: where to write the message → the commit is written where it will land
+- Avatar circles in every row: who wrote it → the author's first name, or two plain letters in a narrow list
+- Dark only, "for developers": nothing → both themes, following the system
+- One accent for links, icons and selection: what can be pressed → the system's own controls; ember only for the next commit
 
 **Conventions:**
-- Job: decide what goes into the next commit, for a developer after a day of mixed edits · Check and decide · leads with: "3 of 7 hunks" and its ring · world: commits, branches, hunks
+- Job: decide what goes into the next commit, for a developer after a day of mixed edits · compared: the staged hunks against the one change they mean to commit · answers first: what goes into the next commit, and on which branch? · world: commits, branches, hunks
 - Tasks: stage hunks and commit; see where branches stand; read an old change
 - Posture: sovereign · expert
 - Use: all day, many short visits, interrupted by reviews and builds; remembers the draft summary
 - Skeleton: sidebar, list, detail; dialogs and button order as each system has them; settings apply at once
 - Skin: the ring, lane colors, branch labels, the ember tint of staged work
 - Words: "changes" for what is not committed; "hunk", not "chunk"; "stage", not "add"; "origin" for the remote; "stash", not "shelf"; "discard", not "revert", for throwing a hunk away
+- Departures: gray glyphs in the macOS sidebar, not the accent, because ember is kept for the next commit. Ember is the color the name suggests; it stays because lanes, added and removed lines leave only this hue free
+- Remote: the origin group says when it was last fetched. After a fetch, Undo still works; after a pull or a push it doesn't, and the message says so
 
 **Deliberate exceptions:**
 - `one-sided-divider` — toolbar, pane and list edges: the split view, header bar and boxed list draw these lines themselves · platform · 2026-12-31
-- `one-sided-accent` — 3 × 16 selection pill on Windows only: NavigationView, ListView and ComboBox draw it · platform · 2026-12-31
 - `off-scale-spacing` — paddings and heights are each system's own control metrics, not one shared scale · platform · 2026-12-31
 - `font-reflex`: Inter — upstream of Adwaita Sans, only a web stand-in in the GNOME preview · platform · 2026-12-31
-- `sidebar-tint`: gray glyphs in the macOS sidebar, not the accent — ember is kept for the next commit · brief · 2026-12-31
-- `familiar-color`: ember is the first color the name suggests — it is also the one hue that lanes, added and removed lines leave free · brief · 2026-12-31
+- `icon-missing` — the search field carries its search icon, the scanner reads only the input · platform · 2026-12-31
 
 ## Do's and Don'ts
 - Do: keep ember for what goes into the next commit.

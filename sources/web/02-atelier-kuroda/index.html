@@ -419,7 +419,7 @@ dialog::backdrop{background:var(--veil)}
 <main id="main" tabindex="-1">
 <div id="home">
   <section class="hero" id="top" aria-labelledby="h1">
-    <div class="say"><h1 id="h1">Choose the steel first.</h1>
+    <div class="say"><h1 id="h1">Choose the paper first.</h1>
       <p class="prose">In Kyoto we forge kitchen knives by hand, and name each steel by the paper the mill wraps it in. The paper tells you how the edge behaves, and what it asks of you.</p></div>
     <div class="bench" id="stand"></div>
   </section>
@@ -743,7 +743,7 @@ function detail(k){const s=S[k.s];opt={id:k.id,handle:'magnolia',hand:'right',ma
 }
 const cmpBtn='<div><button class="btn wide" type="button" id="cmpD"></button><p class="fine" id="cmpDN" role="status" style="margin-top:8px"></p></div>';
 const buyForm=k=>`<div class="sum"><span class="t" id="unit"></span></div><div id="handleS"></div>${k.one?`<fieldset><legend class="lab">Ground for</legend><div style="display:flex;gap:4px 24px;flex-wrap:wrap"><label class="check"><input type="radio" name="hand" value="right" checked><span>The right hand</span></label><label class="check"><input type="radio" name="hand" value="left"><span>The left hand <span class="sub">+ ¥12,000</span></span></label></div></fieldset>`:''}
-  <div class="field"><label for="mark">Letters on the blade (optional)</label><p class="help" id="markH">Up to 8 letters or numbers, cut by hand next to our name. No extra cost.</p><input id="mark" maxlength="14" autocomplete="off" spellcheck="false" aria-describedby="markH markE"><p class="err" id="markE" role="alert"></p></div>
+  <div class="field"><label for="mark">Letters on the blade (optional)</label><p class="help" id="markH">Up to 8 letters or numbers, cut by hand next to our name. No extra cost, 5 days more. A knife with letters can’t be sent back.</p><input id="mark" maxlength="14" autocomplete="off" spellcheck="false" aria-describedby="markH markE"><p class="err" id="markE" role="alert"></p></div>
   <button class="btn main wide" type="submit">Add to bag</button><p class="fine" id="when"></p>${cmpBtn}`;
 const buyNone=k=>`<div class="sum"><span class="t">${yen(k.p)}</span></div><p>All of this batch have found a kitchen. The next one leaves the workshop in ${k.d}.</p><div class="field"><label for="ask">Your email</label><p class="help" id="askH">We write once, when the batch is ready. You get two days to decide.</p><input id="ask" type="email" autocomplete="email" inputmode="email" aria-describedby="askH askE"><p class="err" id="askE" role="alert"></p></div><button class="btn main wide" type="submit">Write to me in ${k.d.split(' ')[0]}</button>${cmpBtn}`;
 const unit=o=>K[o.id].p+H[o.handle].add+(o.hand==='left'?LEFT_ADD:0);

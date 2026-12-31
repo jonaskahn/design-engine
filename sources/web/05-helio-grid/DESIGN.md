@@ -142,6 +142,7 @@ Jobs: action `primary` · states `sun-pale` with the sunrise icon (reaches morni
 - Only the column and its charge are oxblood. Buttons are never oxblood; the wall greens are the pale steps of the action green.
 - The glaze is the customer's choice (oxblood, bottle green, bone). It recolors the column in every drawing. Charge in the chart stays `accent`.
 - Yellow means sun or morning, nothing else.
+- Limits: `muted` is 4.0:1 on `dado`: use `on-surface` there. `border` is 2.9:1 on `wall`: control edges only on `surface`, `tint` or white (3.4 to 4.1:1). `track` is 1.7:1 on `surface-raised`: the empty part of a slider, never the only sign. `sun` is 1.7:1 on `surface-raised` and 1.2:1 on `wall`: fills only, with an outline or a word, never text. `sun-pale` is a ground for `on-surface` (13.4:1). `accent` is 1.3:1 on `night`: the hour is written beside it. `rail` is 2.0:1 on `wall`: decoration.
 - Light theme only: on this page light and dark mean day and night, so a dark theme would turn the message over.
 
 Details: inline
@@ -156,7 +157,7 @@ Container 1440 px with 20 to 64 px gutters. First view: one wall in elevation, b
 
 | region | phone | tablet | desktop |
 |---|---|---|---|
-| navigation | Menu button, sheet under the bar | all items from 901 px | all items and Book a survey |
+| navigation | Menu button, sheet under the bar | all items from 901 px | all items and Request a survey |
 | first view | text, wall, reading strip | wall cropped at the door | whole wall |
 | calculator | result first, circuits below, sticky reading while circuits are set | result first, two control columns | controls left, result right and sticky |
 | house drawing | cropped to the house, labels in the tiles | whole | whole |
@@ -212,29 +213,29 @@ Details: inline
 **Signature:** the column with an hour on each course against the sunrise line; the glass in the back door shows dawn or night with it.
 
 **Rejected defaults:**
-- modern house at dusk with a glowing wall box (and its next default: white slab on black) → the product as masonry on a painted wall
-- solar orange or eco green accent (next: near-black with one neon) → oxblood object, green walls, yellow only for the sun
-- "power through any outage" headline (next: "your home, off the grid") → "Stack it to morning."
-- three benefit cards, stats band, testimonials, FAQ (next: bento grid) → drawing set, calculator, section through a house, bill
-- gauge or donut for autonomy (next: big number with sparkline) → height against a line
+- modern house at dusk with a glowing wall box: that it belongs in a home → the painted hall, the door and the column in it
+- solar orange or eco green accent: that it is about the sun → yellow for sun and morning only
+- "power through any outage" headline: what it does → "Stack it to morning."
+- three benefit cards, stats band, testimonials, FAQ: what it is and what it costs → drawing set, calculator, house in section, bill
+- gauge or donut for autonomy: whether it is enough → height against the sunrise line
 
 **Conventions:**
-- Job: show a homeowner until what hour their own house stays on · leads with: headline and column · world: courses, story pole, stairwell dado, faience, breaker directory
-- Tasks: see if it lasts the night; choose circuits and height; book a survey
+- Job: show a homeowner until what hour their own house stays on · compared: the column's hours against sunrise · answers first: does it last until morning? · world: courses, story pole, stairwell dado, faience, breaker directory
+- Tasks: see if it lasts the night; choose circuits and height; request a survey
 - Posture: occasional · novice
 - Use: once or twice, ten minutes, phone in the evening or laptop, often shared by link
 - Skeleton: top navigation, one page with anchors, labels above fields, setup kept in the address and on the device
 - Skin: the wall, the glaze, the drawings, the type
-- Words: course, not module · column, not stack or tower · street, not grid, for the utility · goes dark, not fails · circuit, not load
+- Words: course, not module · column, not stack or tower · street, not grid, for the utility · goes dark, not fails · circuit, not load · survey: requested, not booked, until a day is agreed
 - Numbers: every hour, height, weight and price comes from one model; never type one into the page. Course 4.8 kWh usable, 215 mm; base 380 mm; cap 40 mm; $4,900 base, $2,150 a course, $2,600 installation
 
 **Open problems:**
 - All product facts and prices are sample data · whole page · 2026-12-31
+- One theme only: light and dark mean day and night in the drawings, so the visitor's own dark setting is not followed · whole page · 2027-01-01
 
 **Deliberate exceptions:**
 - `cream-terracotta`: #FBEBDC — glaze lettering and copper bars in the cell drawing, no cream page · brief · 2026-12-31
 - `off-scale-spacing` — half steps (2, 6, 10, 14, 18 px) inside controls and drawing labels, where a full step breaks the 44 to 48 px height; groups and sections stay on the scale · brief · 2026-12-31
-- `huge-heading`: h1 — two lines, and the first action stays in view at 1280 × 720 and 390 × 844 · brief · 2026-12-31
 
 ## Do's and Don'ts
 - Do: let the column show the answer first and words second.

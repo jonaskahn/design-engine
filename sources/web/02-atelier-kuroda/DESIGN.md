@@ -162,6 +162,7 @@ Jobs: action `primary` (camellia leaf green, the oil that keeps a blade from rus
 - A paper color never means anything but its steel. It is never used for a button, a state or a band of the page.
 - Green is only for pressing, choosing and focus.
 - Text on yellow, silver and white paper is `on-kind-light`, on the two blues `on-kind-dark`. The folded flap is a 10% lighter step; text that crosses it still passes 4.5:1.
+- Limits: `border` is 1.5:1 on `surface`: lines only, never the edge of a control. `border-strong` is 3.8:1 on `surface` and 4.4:1 on `surface-raised`: edges, never text. `kind-1`, `kind-2` and `kind-3` are 1.1 to 2.0:1 on both surfaces: areas that carry their name, never text, a line or a small mark alone. `kind-4-dark` is 1.7:1 on `surface-dark`: the same. `muted` is 5.5:1 or more on every light surface: text.
 - Both themes ship. They follow the device, with a switch in the footer. In the dark theme the paper stays paper: slightly toned down, never inverted. Blade metal does not change, only its outline (`#2C3633` light, `#94A59F` dark).
 
 Blade metal (drawings only): forge scale `#262D2B #3B4341 #4A5350` · polished `#8C9896 #B9C4C1 #9DA9A6` · hammered `#75817E #A3AFAC #8D9996` · pear-skin `#7F8A87 #98A3A0 #8A9592` · bare edge `#AAB6B3 #DDE5E2 #C3CECB`. Handles: magnolia `#E3CD9C #D2B67C #C09F62`, burnt chestnut `#5B4436 #46332A #33251F`, walnut `#8A5E3F #74492F #5C3823`.
@@ -254,29 +255,30 @@ Chosen filters live in the address (`?steel=blue&shape=gyuto&sort=low`). Bag, co
 **Signature:** a blade standing in, or drawn out of, the colored paper its steel is named after, all at one scale.
 
 **Rejected defaults:**
-- cream paper, brush serif and a red seal (and its next default: charcoal with an ember glow) → whetstone grey-green, a label sans, paper colors that mean something
-- one knife lying diagonally on black (and: a centered hero with two buttons) → five blades standing at true length, each one a filter
-- photo card grid (and: a bento grid) → rows on a shared ruler
-- star ratings and quotes (and: a row of statistics) → measurements, waiting times and care in plain words
-- five-dot ratings for sharpness (and: a radar chart) → weeks between sharpenings, minutes on the stone
+- cream paper, brush serif and a red seal: that it comes from Kyoto → the real names of the steels, and the address
+- one knife lying diagonally on black: what the shop sells → five blades standing at true length, each one a filter
+- photo card grid: how the knives differ in size → rows on a shared ruler
+- star ratings and quotes: whether to trust it → measurements, waiting times and care in plain words
+- five-dot ratings for sharpness: how the steels differ → weeks between sharpenings, minutes on the stone
 
 **Conventions:**
-- Job: find the knife whose steel suits how you cook and how you clean up · Find one, then Check and decide · leads with: the five steels · world: steel wrappers, whetstones, magnolia, camellia oil
+- Job: find the knife whose steel suits how you cook and how you clean up · compared: the five steels against each other, then two or three knives · answers first: which steel is mine? · world: steel wrappers, whetstones, magnolia, camellia oil
 - Tasks: choose a steel and narrow the list · compare two or three knives · put one in the bag and send the order
 - Posture: occasional · novice to intermediate
 - Use: a few visits before one purchase, 5 to 15 minutes, laptop first, phone second [suggested]
 - Skeleton: links at the top, bag at the top right, slide-over bag, filters above the list, Back returns to the same place in the list
 - Skin: the papers, the drawn blades, the voice
 - Words: knife, not product · steel, not material · paper, for the color of a steel · bag, not cart · forged to order, not pre-order · letters on the blade, not engraving
+- Select: an own list in place of the native one, open and closed, because the user asked that every menu match the shop; full keyboard use and roles are built in
 
 **Open problems:**
 - Steel compositions are from general knowledge and were not checked against the mill's data sheets · index.html, `STEELS` · 2026-12-31
 - The knives have no photographs. A real shop needs them beside the drawings · knife page · 2026-12-31
 
 **Deliberate exceptions:**
-- `fake-select`: select — the open list has to match the shop in every browser, and native lists can't be styled in all of them; full keyboard use and roles are built in · user · 2026-12-31
-- `off-scale-spacing`: 148px, 76px — room for the name above the knife, and the phone row text starting 16 px after its 60 px paper · brief · 2026-12-31
-- `small-target`: .chip .box — the check mark is part of a 52 px button, not a control · brief · 2026-12-31
+- `off-scale-spacing`: 148px — room for the name above the knife on its own page · brief · 2026-12-31
+- `off-scale-spacing`: 76px — the phone row's text starts 16 px after its 60 px paper · brief · 2026-12-31
+- `off-scale-spacing`: 24px 24px 24px max — the paper runs to the screen edge, its text keeps to the 1440 px page · brief · 2027-01-01
 
 ## Do's and Don'ts
 - Do draw every blade from its measurements, at the scale of its neighbors.

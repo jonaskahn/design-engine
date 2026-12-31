@@ -160,13 +160,14 @@ The slope is the page. A section through the mountain fills the first view, the 
 Details: inline
 
 ## Colors
-Source: direction 1, built for this subject. Four belts in the flat tints of a printed geological map, on the pale blue of thin air. The one strong hue is the magenta of survey flagging tape.
+Source: direction 1, built for this subject. Four belts in the flat tints of a printed geological map, on the pale blue of thin air. The one strong hue is magenta, the tape the surveyors tie at the highest and lowest plant ("How we walked it"). So it marks the picked plant and the thing to press.
 Jobs: action and the thing you picked = primary · kinds: kind-1 montane forest, kind-2 tussock grassland, kind-3 superpáramo, kind-4 nival ground, always with the belt's name or its place on the slope · states = warning, error, each with words · place = sky, on the bar, every page head and the footer.
 
 - Magenta never decorates. It marks one plant, one row, one sheet, one action or the keyboard focus.
 - Good and bad have no color here. A plant that gains ground is not good news by itself.
 - Dark is drawn anew: the belts go deep, the names go light, the tube of the first survey turns dark. A sheet of paper stays pale in both.
 - Text on a belt is on-surface in light and near white (#F3F7F8) in dark.
+- Limits, light: `primary` is 3.1:1 on `kind-1` and `kind-3` and 4.1:1 on `kind-2`: on a belt only thick lines, never text; on `sky` 4.9:1, text too. `kind-1` to `kind-3` are 1.2 to 1.6:1 on `sky`: the dark ridge line divides them, not the tint. `kind-4` is 1.0:1 on white: always with an outline. `border` is 3.4:1 on `sky`: edges, never text. `sky` is 1.3:1 on `surface`: a ground, never a line. Dark: `primary-dark` is 3.3 to 4.0:1 on the belts: lines only.
 
 Details: inline
 
@@ -245,14 +246,14 @@ Details: inline
 **Signature:** the mountain as the index. Plant names run inside the rock along the ground where they grow, with then and now on one line.
 
 **Rejected defaults:**
-- cream paper with a clay or forest accent (and its next default: near-black with one loud accent) → thin-air blue, map tints, flagging-tape magenta
-- layered mountain silhouettes or contour lines as a backdrop (and its next default: a full-width photo) → a section that carries the data
-- serif headline in Fraunces or Newsreader (and its next default: Space Grotesk) → Piazzolla, chosen for its cut strokes and its italic for Latin names
-- typewriter labels and monospace codes (and their next default: tiny capitals) → plain sentences in the interface face
-- three article cards (and their next default: a bento grid) → rows that end in the finding's own number
+- cream paper with a clay or forest accent: nothing → thin-air blue and map tints, because the belts need them
+- layered mountain silhouettes or contour lines as a backdrop: that this is about a mountain → a section that carries the data
+- serif headline in Fraunces or Newsreader: that somebody edited this → Piazzolla, for its italic in the Latin names
+- typewriter labels and monospace codes: nothing → plain sentences in the interface face
+- three article cards: what the other articles found → rows that end in the finding's own number
 
 **Conventions:**
-- Job: check a claim about the slope against its plots and sheets · Find out why · leads with: the change in the upper limit, on the slope · world: transect lines, iron pins, press sheets, determination slips
+- Job: check a claim about the slope against its plots and sheets, for alpine ecologists · compared: a plant's limits in the first survey against the second · answers first: how far did its upper limit move? · world: transect lines, iron pins, magenta tape, press sheets, determination slips
 - Tasks: read a monograph and check its plants; compare two surveys at one height; find a sheet and cite or re-determine it
 - Posture: occasional to weekly · expert
 - Use: long reading at a desk, short look-ups on a phone in the field
@@ -261,7 +262,7 @@ Details: inline
 - Words: "sheet", not "record"; "plant" for a species in the interface; "survey", not "campaign"; "belt", not "zone"; "upper limit", not "max elevation"
 
 **Open problems:**
-- plant drawings are stand-ins, not scans
+- plant drawings are stand-ins, not scans · index.html, `PLANTS` · 2026-12-31
 
 **Deliberate exceptions:**
 - `cream-terracotta`: #F6F3EA + #C4581B — petal and bract colors inside two plant drawings, not interface colors · brief · 2026-12-31

@@ -58,7 +58,7 @@ main.scroll{padding:var(--sb) var(--m) var(--pb)}
 /* badge: the shape says the kind of vehicle, the colour repeats it */
 .badge{display:inline-grid;place-items:center;flex:none;min-width:2.1em;height:2.1em;padding:0 .3em;font:800 var(--t-badge)/1 var(--num);color:#fff;font-variant-numeric:tabular-nums}
 .badge.b-metro{border-radius:50%}.badge.b-tram{border-radius:.35em}.badge.b-bus{border-radius:99px;min-width:2.6em}.badge.b-ferry{border-radius:.3em .3em 1em 1em}
-.badge.b-metro,.seg-r.b-metro,.mix .b-metro{background:var(--metro)}.badge.b-tram,.seg-r.b-tram,.mix .b-tram{background:var(--tram)}.badge.b-bus,.seg-r.b-bus,.mix .b-bus{background:var(--bus)}.badge.b-ferry,.seg-r.b-ferry,.mix .b-ferry{background:var(--ferry)}
+.badge.b-metro,.seg-r.b-metro{background:var(--metro)}.badge.b-tram,.seg-r.b-tram{background:var(--tram)}.badge.b-bus,.seg-r.b-bus{background:var(--bus)}.badge.b-ferry,.seg-r.b-ferry{background:var(--ferry)}
 .b-metro{--k:var(--metro-b);--kf:var(--metro)}.b-tram{--k:var(--tram-b);--kf:var(--tram)}.b-bus{--k:var(--bus-b);--kf:var(--bus)}.b-ferry{--k:var(--ferry-b);--kf:var(--ferry)}
 .k-metro{--kf:var(--metro)}.k-tram{--kf:var(--tram)}.k-bus{--kf:var(--bus)}.k-ferry{--kf:var(--ferry)}
 .badge.inv{background:#fff!important;color:var(--kf)} /* the sign's own fill is the badge colour, so the badge swaps */
@@ -114,7 +114,7 @@ main.scroll{padding:var(--sb) var(--m) var(--pb)}
 .mk.cut .i,.mk.cut .ms{font-size:14px}
 .lane.big{height:62px;margin:0 6px 0 0}
 .lane.big .rail{inset:16px 0 auto;height:2px;background:rgba(255,255,255,.45)}
-.lane.big .walk{top:0;bottom:auto;height:34px;background:rgba(0,0,0,.34);border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;gap:2px;font-size:var(--t-cap);font-weight:600;white-space:nowrap}
+.lane.big .walk{top:0;bottom:auto;height:34px;background:color-mix(in srgb,var(--kf) 66%,#000);border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;gap:2px;font-size:var(--t-cap);font-weight:600;white-space:nowrap}
 .lane.big .edge{bottom:auto;height:34px;width:3px;margin-left:-3px;background:#fff}
 .lane.big .walk em{font-style:normal}
 .lane.big .walk .i,.lane.big .walk .ms{font-size:18px}
@@ -159,7 +159,7 @@ main.scroll{padding:var(--sb) var(--m) var(--pb)}
 .sub{color:var(--dim);font-size:var(--t-sub);line-height:var(--l-sub)}
 .sub.center{text-align:center}
 .stops{--s:2.75rem;position:relative;margin-top:8px}
-.stops .line{position:absolute;left:11px;width:6px;top:calc(var(--s)/2);bottom:calc(var(--s)/2);background:var(--kf);border-radius:3px}
+.stops .line{position:absolute;left:11px;width:6px;top:calc(var(--s)/2);bottom:calc(var(--s)/2);background:var(--k);border-radius:3px}
 .stops li{position:relative;display:flex;align-items:center;gap:10px;height:var(--s);padding-left:40px;font-variant-numeric:tabular-nums}
 .stops li i{position:absolute;left:8px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
 .stops li b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -274,7 +274,7 @@ main.scroll{padding:var(--sb) var(--m) var(--pb)}
 .s-v{text-align:right;white-space:nowrap;color:var(--dim)}
 .s-lead b{font-weight:700}
 .mix{display:flex;gap:3px;height:20px;margin:14px 0 10px}
-.mix span{border-radius:4px}
+.mix span{border-radius:4px;background:var(--k)}
 .mix-k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:var(--t-sub)}
 .mix-k li{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .mix-k b{font-weight:700}
@@ -781,7 +781,7 @@ function liveLine() {
   return !S.online ? 'Offline' : l ? 'No live times' : `Live, read at ${hm(now())}`;
 }
 function notice() {
-  if (!S.online) return `<div class="notice" role="status">${ic('offline')}<p><b>You are offline.</b> These are timetable times, so delays are missing.</p>${btn('text', 'Try again', 'retry')}</div>`;
+  if (!S.online) return `<div class="notice" role="status">${ic('offline')}<p><b>You are offline.</b> These are timetable times, so delays and cancellations are missing.</p>${btn('text', 'Try again', 'retry')}</div>`;
   const l = FEED_LOST[S.st];
   return l ? `<div class="notice" role="status">${ic('warn')}<p><b>${ST[S.st].n} last sent live times at ${hm(l)}.</b> You see the timetable until it is back.</p></div>` : '';
 }
@@ -828,7 +828,7 @@ const LEV = ['Plenty of seats', 'Some seats', 'Standing room', 'Full'];
 const PART = { bus: ['Front', 'Middle', 'Back'], ferry: ['Inside', 'Deck'] };
 function room(r) {
   const c = ROOM[r.mode], min = Math.min(...c), best = c.map((x, i) => x === min ? i + 1 : 0).filter(Boolean), rail = !PART[r.mode], part = r.mode === 'metro' ? 'Car' : 'Section', name = i => rail ? part + ' ' + (i + 1) : PART[r.mode][i];
-  const txt = rail ? `${part}${best.length > 1 ? 's' : ''} ${best.join(' and ')} ${best.length > 1 ? 'have' : 'has'} seats. Wait at the ${best[0] > c.length / 2 ? 'back' : 'front'} of ${r.plat}.` : r.mode === 'bus' ? 'The back usually has seats. The front fills up first.' : 'The deck usually has plenty of seats.';
+  const txt = rail ? `${part}${best.length > 1 ? 's' : ''} ${best.join(' and ')} usually ${best.length > 1 ? 'have' : 'has'} seats. Wait at the ${best[0] > c.length / 2 ? 'back' : 'front'} of ${r.plat}.` : r.mode === 'bus' ? 'The back usually has seats. The front fills up first.' : 'The deck usually has plenty of seats.';
   return `<section class="block"><h3>${rail ? 'Where to wait' : 'Where there is room'}</h3><p class="sub">${txt}</p>
     <div class="cars" role="img" aria-label="${c.map((x, i) => name(i) + ': ' + LEV[x].toLowerCase()).join(', ')}">${c.map((x, i) => `<span class="car${x === min ? ' best' : ''}"><i style="height:${[34, 48, 72, 100][x]}%"></i><b>${rail ? i + 1 : PART[r.mode][i]}</b></span>`).join('')}</div>
     ${rail ? '<div class="cars-k"><span>Front</span><span>Back</span></div>' : ''}<p class="foot">An estimate from the same time last week.</p></section>`;
@@ -892,7 +892,7 @@ function mapMenu(s) {
   return menu(q.n, [{ v: 'b#' + s, n: 'Departures at ' + q.n, icon: 'board' }, { v: 'f#' + s, n: 'Route from here', icon: 'go' }, { v: 't#' + s, n: 'Route to here', icon: 'place' }], null, 'mapdo', false, false, `style="position:absolute;${left ? `right:${(100 - q.x / 4 - 3).toFixed(1)}%;left:auto` : `left:${(q.x / 4 - 3).toFixed(1)}%`};${up ? `bottom:${(100 - q.y / 3.12 + 5).toFixed(1)}%;top:auto` : `top:${(q.y / 3.12 + 5).toFixed(1)}%`}"`);
 }
 function vRoutes() {
-  const r = results(), l = r.list || [], o = l[Math.min(S.opt, l.length - 1)], left = `${topBar('<h1>Routes</h1>', '', '')}${form()}${optList(r)}`;
+  const r = results(), l = r.list || [], o = l[Math.min(S.opt, l.length - 1)], left = `${topBar('<h1>Routes</h1>', S.online ? '' : 'Offline', '')}${S.online ? '' : notice()}${form()}${optList(r)}`;
   if (TAB) return `<main class="panes"><section class="pane p-list scroll" data-scroll="opts" aria-label="Ways to go">${left}</section><section class="pane p-main scroll" data-scroll="route" aria-label="Chosen way">${o ? routeLead(o) + `<div class="r-body"><section class="block map-b">${cityMap(o)}</section><section class="block">${itinerary(o)}</section></div>` : `<section class="block map-b">${cityMap(null)}</section>`}</section></main>`;
   if (S.openRoute && o) return `<main class="scroll push" data-scroll="route">${backBar('Routes', `${placeName(S.plan.from)} to ${placeName(S.plan.to)}`, 'closeroute')}${routeLead(o)}<section class="block map-b">${cityMap(o)}</section><section class="block">${itinerary(o)}</section></main>`;
   return `<main class="scroll" data-scroll="opts">${left}<div class="b-head map-h"><h2>City schematic</h2></div><section class="block map-b">${cityMap(null)}</section></main>`;
@@ -912,7 +912,7 @@ const PAST = [['T4', 'Old Quay to Harbour Square', 'Today, 8:12', 0], ['M2', 'Ha
 function vPass() {
   const p = S.pass, nx = p.next && PER[p.next];
   const end = `<section class="grp"><h2>When it ends</h2><div class="card">
-    ${rowLine('Renew by itself', p.auto ? `${nx ? 'After ' + nx.until : 'On Sat 24 Oct'}, €58.00 for 30 days` : nx ? `No. It ends on ${nx.until}` : 'No. It ends on Fri 23 Oct', toggle(p.auto, 'Renew by itself', 'auto'))}
+    ${rowLine('Renew by itself', p.auto ? `${nx ? 'After ' + nx.until : 'On Sat 24 Oct'}, €58.00 for 30 days` : nx ? `No. It ends on ${nx.until}` : 'Off. If on, €58.00 on Sat 24 Oct for 30 days', toggle(p.auto, 'Renew by itself', 'auto'))}
     ${rowLine('Pay with', '', select('pay', 'Pay with', Object.entries(PAY).map(([v, x]) => ({ v, n: x.n, sub: x.sub, off: x.off })), p.pay, 'pay', { cls: 'right' }))}
     ${nx ? rowLine('Next pass', `${nx.n}, from 24 Oct until ${nx.until}`, `<span class="st ok">${ic('okay')}Paid</span>`) : `<button class="s-row tap" data-a="renew" aria-haspopup="dialog"><span class="s-t">Buy the next pass<small>It starts when this one ends</small></span>${ic('right')}</button>`}</div></section>`;
   const use = `<section class="grp"><h2>Since 24 Sep</h2><div class="card pad"><p class="s-lead"><b>31 trips.</b> One by one they would cost €74.40. Your pass was €58.00, so you are €16.40 ahead.</p>
@@ -958,6 +958,7 @@ const SH = {
     <div class="ba"><p><span>Now valid until</span><b>Fri 23 Oct</b></p>${ic('go')}<p><span>Then until</span><b>${x.until}</b></p></div>
     <div class="card">${rowLine('Pay with', '', select('pay2', 'Pay with', Object.entries(PAY).map(([v, y]) => { const no = y.off && y.off < x.p; return { v, n: y.n, sub: y.off ? (no ? '€12.40, not enough for this pass' : '€12.40') : '', off: no }; }), p.pay, 'pay', { cls: 'right', up: 1 }))}</div>
     ${p.pay === 'bal' && 1240 < x.p ? `<p class="err" role="alert">${ic('warn')}Your balance is €12.40. Choose a card for this pass.</p>` : ''}
+    ${p.fail ? `<p class="err" role="alert">${ic('offline')}<span>Not paid. You are offline, so nothing was sent. Your pass runs until Fri 23 Oct.</span></p>` : ''}
     <button class="btn primary wide" data-a="buy" ${p.busy ? 'aria-busy="true"' : ''}>${p.busy ? '<span class="spin"></span>' : ''}<span>${p.busy ? 'Paying…' : 'Pay ' + euro(x.p)}</span></button>` };
   },
   trip() {
@@ -1080,6 +1081,7 @@ const A = {
   renew() { open('renew'); return 1; },
   buy() {
     const p = S.pass; if (p.busy || (p.pay === 'bal' && 1240 < PER[p.per].p)) return;
+    p.fail = !S.online; if (p.fail) return;
     p.busy = true; setTimeout(() => { p.busy = false; p.next = p.per; S.fresh = false; draw(); const f = $('#layer .done .btn'); if (f) f.focus(); }, 900);
   },
   code() { open('code'); return 1; },

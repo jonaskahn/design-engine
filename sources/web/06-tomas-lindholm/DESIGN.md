@@ -178,12 +178,14 @@ Everything pale on the green is a room: the halls, the chart, the result bar. No
 Details: inline
 
 ## Colors
-Source: picked on 2026-12-31, direction bundle 1, from the green and magenta felts inside a grand piano, the parts that stop a note
-Jobs: action `primary` · states `error` with icon and text, `success` kept for later use · kinds none, halls differ by shape and word · place `mass`, the cut building; `sound` is the pale step of the action's hue and always means sound that is still there
+Source: picked on 2026-12-31, direction bundle 1. Green is the mass the halls are cut from
+Jobs: sound `sound`, with `level` for its edge and `primary` for what makes or moves it, Clap once and the time slider · other actions `mass` with `on-mass` · states `error` with icon and text, `success` kept for later use · kinds none, halls differ by shape and word · place `mass`, the cut building
 
 - `level` draws the top edge of the sound, the chosen curve and the measured value. It keeps 3:1 where `sound` against a pale room does not.
 - Text inside a room is drawn twice, in `on-surface` and `on-sound`, split at the sound level, so it reads in both themes.
 - Dark theme: the rooms go dark, the mass gets lighter, the sound a little deeper. `-dark` keys hold the values. The theme follows the device, with a Theme select.
+- Limits, light: `sound` is 1.8:1 on `surface`: always with its `level` edge (6.8:1). `level` is 1.3:1 on `mass`: only inside a room. `primary` is 2.9:1 on `surface`, 3.2:1 on `mass`: a fill under `on-primary` text (6.0:1), never text or a line. `quiet` is 3.4:1 on `surface`, 1.9:1 on `sound`: lines outside the pink only; inside it `mass` (5.2:1). `control` is 2.6:1 on `mass`: never an edge on the green. `border` is 1.6:1: quiet lines only.
+- Limits, dark: `quiet` 1.2:1 and `level` 1.8:1 on `sound`; `mass` on `sound` 3.1:1; `on-surface` 2.4:1 on `sound`: text over the sound uses `on-sound` (7.0:1).
 
 Details: inline
 
@@ -272,34 +274,38 @@ Details: inline
 **Signature:** nine halls cut out of one green mass at one scale, each filled to the sound level left 0.7 s after the same clap. In motion: one clap drains them all in real time, and is heard.
 
 **Rejected defaults:**
-- dark page with a glowing waveform (and its next default: near-black with one amber accent) → green mass, pale rooms, pink sound
-- photo cards of concert halls (and its next default: a bento grid of stat tiles) → drawn sections at one scale
-- "Rooms that listen" as a headline (and its next default: "Shaping silence") → "I design how long a hall holds a note."
-- Space Grotesk with a monospace for data (and its next default: Instrument Serif headline) → Familjen Grotesk with Literata
-- cream paper and terracotta (and its next default: plain grey) → neutrals tinted to the green
-- radar chart of room metrics (and its next default: percentage rings) → measured value on the range the client asked for
+- dark page with a glowing waveform: that it is about sound → the level still standing in each room
+- photo cards of concert halls: what the halls look like → drawn sections at one scale
+- "Rooms that listen" as a headline: what he does → "I design how long a hall holds a note."
+- Space Grotesk with a monospace for data: nothing → tabular figures
+- cream paper and terracotta: nothing → neutrals tinted to the green
+- radar chart of room metrics: whether the hall does what was asked → the measured value on the range the client asked for
 
 **Conventions:**
-- Job: none, this is a page to be chosen by; it leads with the rooms · world: section drawings, felts, canopies, banners, handclaps
+- Job: let someone who will commission a hall see and hear how long each one holds a sound · compared: nothing on the page as a whole; index: one hall against the others; own hall: its seconds against the wanted range · answers first: how long does each hall hold a sound? · world: section drawings, canopies, banners, handclaps
 - Tasks: see and hear how the halls differ; open one hall and check it against its brief; estimate an own hall and send a brief
 - Posture: occasional · novice to expert
 - Use: once or twice before a first call, often on a laptop in a meeting — suggested
 - Skeleton: top bar, index to detail with a back link, one form with labels on top, browser Back returns to the same place
-- Skin: the cut building, the two felts, the programme-note serif
+- Skin: the cut building, the green and the pink, the programme-note serif
 - Words: hall, not project or venue; clap, not impulse; seconds, not RT60, except where a metric needs its code; "asked for", not target; pitch, not octave band
+- Select: an own list in place of the native one, the user's wish; the clap plays at true speed, up to 3.1 s, because it is the measurement
 
 **Open problems:**
 - All people, halls, firms and values are sample data · index.html · 2026-12-31
+- The pink has a job but no fact of this practice behind it · Colors · 2027-01-01
 
 **Deliberate exceptions:**
-- `multiple-primary`: Clap once, Send brief, See all nine halls — one filled button per screen height, each in its own region or view · brief · 2026-12-31
-- `fake-select`: own list instead of the native select — open lists must match the app in every browser; cost: the keyboard model is ours to keep · user · 2026-12-31
-- `motion-duration`: up to 3.1 s for the clap — it is the measurement played back at true speed, started and stopped by the visitor · brief · 2026-12-31
+- `multiple-primary` — Clap once, Send brief and See all nine halls each stand alone in their own region or view · brief · 2026-12-31
+- `off-scale-spacing`: -9px — centers a 24 px slider thumb on its 6 px track · brief · 2027-01-01
+- `off-scale-spacing`: -4.5px — centers a 9 px chart dot on its point · brief · 2027-01-01
+- `off-scale-spacing`: -7.5px — centers the 15 px chart dot on its point · brief · 2027-01-01
+- `off-scale-spacing`: -7px — centers the ring of the compared hall on its value · brief · 2027-01-01
 
 ## Do's and Don'ts
 - Do: keep every room on a screen at one scale, and show the scale on a hall page.
 - Do: put a second hall beside any number of seconds.
-- Do: use pink only for sound that is still in the room.
+- Do: use pink only for sound: what is still in the room, and the clap that makes it.
 - Don't: pictures of halls that do not show their section.
 - Don't: green boxes on green; a panel on the mass is always a pale room.
 - Don't: gauges, percentage rings, waveforms as decoration, glow, one-sided borders, shadows.

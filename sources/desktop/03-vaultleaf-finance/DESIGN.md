@@ -122,9 +122,9 @@ Details: inline
 
 ## Colors
 Source: built for this product. Kinds from the paper colors of multi-part receipt forms, action from bottle-green bank ink. Direction 1, picked by the user on 2026-12-31.
-Jobs: action petrol · states system green, amber and red, always with icon and word · kinds kind-1 = Home, kind-2 = Food, kind-3 = Transit, kind-4 = Care, kind-5 = Later, always with the group's name · place petrol tint on the open item, the selected month and money still free
+Jobs: action petrol · states system green, amber and red, always with icon and word · kinds kind-1 = Home, kind-2 = Food, kind-3 = Transit, kind-4 = Care, kind-5 = Later, always with the group's name · place petrol tint on the open item and money still free
 - Accounts and income are slate, never a kind color.
-- Kinds keep the same value in light and dark. They hold 3:1 against both grounds and carry dark ink at 5.6:1 or more.
+- Kinds keep the same value in light and dark. Limits: 3.1 to 3.3:1 on white, 3.8 to 5.2:1 on the dark grounds, 2.98 to 3.1:1 on GNOME's #fafafb: bars and dots, never text. On the petrol tint they fall to 2.6:1, so the chosen month gets an outline, not a tint. Dark ink on them is 5.6:1 or more.
 - Money that is free or kept is an outlined pale petrol segment: dashed while it waits for a job, solid once it is kept.
 - Negative amounts carry a minus sign (U+2212). Red only when an envelope is over.
 - Both themes follow the system. No switch in the app.
@@ -146,7 +146,7 @@ The user's own system accent replaces `primary` where the system offers it. Kind
 Details: inline
 
 ## Typography
-Every word is set in the system's own face. One brand face, for amounts that decide something: Besley 600 (SIL OFL), a slab in the tradition of bank and ledger printing. It is used for the lead figure and the amount in the details, nowhere else. Fallback: Georgia.
+Every word is set in the system's own face. One brand face, for amounts that decide something: Besley 600 (SIL OFL), a slab, the familiar choice for a ledger and picked by the user. It marks the one amount that decides. It is used for the lead figure and the amount in the details, nowhere else. Fallback: Georgia.
 
 | style | macOS | Windows | GNOME |
 |---|---|---|---|
@@ -244,13 +244,13 @@ Every file holds all four main screens; `#env`, `#ledger`, `#recon` and `#flow` 
 **Signature:** two bars of the same length, slate for where, paper colors for what for; a gap is money or a line without a twin.
 
 **Rejected defaults:**
-- green as the color of money (and its next default: bank blue) → petrol for actions only
-- ruled cream ledger page with a serif (and its next default: monospace numbers) → system type, one slab for the deciding figure
-- row of key-figure cards with arrows (and its next default: sparklines in cards) → one figure and its two bars
-- donut of spending (and its next default: a flow diagram with ribbons) → paired bars and stacked columns
+- green as the color of money: nothing → petrol for actions only
+- ruled cream ledger page with a serif: that the numbers are kept with care → both sides drawn at one length, tabular figures, one slab for the deciding amount
+- row of key-figure cards with arrows: how the month went → one figure and its two bars
+- donut of spending: what share went where → paired bars and stacked columns
 
 **Conventions:**
-- Job: see what is really free and get the ledger to agree with the bank, for a household · Share a limited amount, Make two sides agree · leads with: the amount still free, apart or kept · world: multi-part forms, envelopes, statements
+- Job: see what is really free and get the ledger to agree with the bank, for a household · compared: the money in the accounts against what it is promised to (Envelopes), the ledger against the bank (Reconcile), one month against the others (Cash Flow) · answers first: what is still free? · what does not match? · how much was kept? · world: multi-part forms, envelopes, statements
 - Tasks: cover and fill envelopes · enter and check entries · settle a statement
 - Posture: sovereign, intermediate
 - Use: a few times a week, ten minutes; the statement once a month; two people, one computer, no connection needed
@@ -266,7 +266,7 @@ Every file holds all four main screens; `#env`, `#ledger`, `#recon` and `#flow` 
 **Deliberate exceptions:**
 - `font-reflex`: Inter — fallback name only, the upstream of Adwaita Sans and the stand-in when a system face is missing · platform · 2026-12-31
 - `one-sided-divider` — the split-view, status-line and dialog separators each system draws · platform · 2026-12-31
-- `cream-terracotta`: #fff4ce + #c42b1c — WinUI's own caution background and critical color · platform · 2026-12-31
+- `cream-terracotta` — the pale yellow is each system's caution background, used only behind a warning · platform · 2026-12-31
 - `icon-missing` — the search field carries its search icon, the scanner reads only the input · brief · 2026-12-31
 - `off-scale-spacing` — controls take each system's own padding (WinUI 11/5, GNOME 6 px grid, macOS 24 px rows); the spacing tokens cover the space between parts · platform · 2026-12-31
 

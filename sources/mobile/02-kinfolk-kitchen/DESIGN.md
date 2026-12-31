@@ -149,10 +149,12 @@ Source: direction bundle 1, built from the kitchen itself: waxed mustard tablecl
 Jobs: action `primary` (beet) · states `success` (a switch that is on, iOS), `error` · place `cloth` (tonight's table, the open day, what is on the heat) · no kinds: nothing on these screens needs sorting by color.
 
 - `cloth` appears once per screen region and never on a button. `cloth-pale` is its small echo: the number of people in a phone row.
+- Why beet: it is the user's pick, and it stays readable on the cloth (5.6:1), which a yellow or orange action would not. `error` is a clearer red and always comes with an icon and words.
 - `primary` marks the one thing to press, the selected tab and a ticked box. One filled button per view.
-- Time left is drawn in `on-enamel` on the rim. A finished timer inverts to `on-cloth` and says "Ready", so it never rests on color.
+- Time left is drawn in `on-enamel` on the rim. A finished timer inverts to `on-cloth` and reads "0:00, time is up", so it never rests on color. It never says "Ready": the app knows the time, not the food.
 - Dark follows the system: the cloth turns to dark mustard, enamel to warm ivory, beet to pink. Surfaces rise by tone.
-- Lowest text contrast: 5.1:1 (`on-cloth-muted-dark` on `cloth-dark`).
+- Limits, light: `border` 1.4:1 on `surface-raised`, `enamel-well` 1.2:1 on `cloth`: lines and rims, never text. `cloth` 1.4:1 and `fill-quiet` 1.1:1 on `surface`: areas, never the only sign of a control. `on-cloth-muted` 5.5:1 on `cloth` and `muted` 5.4:1 or more: text.
+- Limits, dark: `cloth-dark` 2.9:1 on `surface-dark`: area only. `border-dark` 1.3:1: lines. `on-cloth-muted-dark` 5.1:1 on `cloth-dark`: text, the lowest of all.
 
 Details: inline
 
@@ -211,7 +213,7 @@ Details: inline
 - One menu part serves every choice: units, eating time, shopping range, aisle, filters. It opens beside its trigger in the platform's own form. No browser select, checkbox or number spinner anywhere.
 - An amount stands before its ingredient, in bold, in its own column. When it was scaled, the written amount follows in the quiet line: "2¼ lb · 1½ lb for 4".
 - Rounding is said: whole things round up in a recipe ("rounded up"), and the shopping list never asks for half a lemon.
-- A finished vessel inverts and reads "Ready". A paused one reads "paused".
+- A finished vessel inverts and reads "0:00, time is up". A paused one reads "paused".
 
 ## Motion
 | token | iOS | Android |
@@ -247,14 +249,14 @@ Details: inline
 **Signature:** the table from above. One plate per person sits on the number that sizes everything; on Cook the plates become vessels with the time left on the rim.
 
 **Rejected defaults:**
-- cream paper with terracotta or sage (and its next default: near-black with one loud accent) → mustard cloth, white enamel, beet
-- recipe cards with large food photos (and: gray picture placeholders) → the dish name in its own face, no picture where there is none
-- a plain row of circular countdown rings (and: a list of progress bars) → the pan, pot and tray that stand in the kitchen
-- servings stepper beside the title (and: a slider) → the people themselves
-- warm high-contrast serif headings (and: Fraunces) → Sansita, from food packaging
+- cream paper with terracotta or sage: that it is a kitchen → mustard cloth, white enamel, beet
+- recipe cards with large food photos: which dish it is → the dish name in its own face, no picture where there is none
+- a plain row of circular countdown rings: which pan is meant → the pan, pot and tray that stand in the kitchen
+- servings stepper beside the title: who is coming → the people themselves
+- warm high-contrast serif headings: nothing → Sansita, from food packaging, for dish names only
 
 **Conventions:**
-- Job: cook the right amount for whoever turns up tonight, and get it to the table on time · Fit into time (Week), Follow a route (Cook) · leads with: the number at the table · world: waxed cloth, enamel, pans on the heat
+- Job: cook the right amount for whoever turns up tonight, and get it to the table on time · compared: Week, dinner and Shopping, the people at the table against the number the recipe is written for; Cook, nothing, the work leads · answers first: Week, how many tonight and when do I start? Dinner, how much for this many? Cook, what needs me next? Shopping, what is still to buy? · world: waxed cloth, enamel, pans on the heat
 - Tasks: see tonight and start on time; get the amounts out for this many people; follow steps with several timers; shop for the rest of the week
 - Posture: transient · intermediate
 - Use: every evening, wet hands, often interrupted, the tablet stands on the counter
@@ -268,8 +270,9 @@ Details: inline
 - Status bar height, corner and inset sizes are approximate · 2026-12-31
 
 **Deliberate exceptions:**
-- `backdrop-blur`: tab bar, toolbar buttons, menus, running-timer bar — iOS functional layer only, solid under Reduce Transparency · platform · 2026-12-31
-- `off-scale-spacing`: control insides — taken from each platform's control metrics · platform · 2026-12-31
+- `backdrop-blur` — Liquid Glass on the tab bar, toolbar buttons, menus and the running-timer bar only, solid under Reduce Transparency · platform · 2026-12-31
+- `off-scale-spacing` — inside controls only, from each platform's control metrics · platform · 2026-12-31
+- `icon-missing` — the search field carries its search icon, the scanner reads only the input · platform · 2026-12-31
 
 ## Do's and Don'ts
 - Do: change amounts everywhere at once when a person comes or goes.

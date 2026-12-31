@@ -359,7 +359,7 @@ footer :focus-visible{outline-color:#fff}
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#hardware">Hardware</a><a href="#autonomy">Autonomy</a><a href="#house">In the house</a><a href="#price">Price and survey</a>
   </nav>
-  <a class="btn slim book-link" href="#survey">Book a survey</a>
+  <a class="btn slim book-link" href="#survey">Request a survey</a>
   <button class="btn slim menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
 
@@ -438,7 +438,7 @@ footer :focus-visible{outline-color:#fff}
         <div class="plot"><svg id="plot" viewBox="0 0 720 190" preserveAspectRatio="none" role="img"></svg><span class="ytick" data-out="ymax"></span></div>
         <div class="axis" id="axis" aria-hidden="true"></div>
         <div class="probe"><label class="vh" for="probe">Look at one hour</label><input class="range" id="probe" type="range" min="0" max="72" step="1"><output for="probe" data-out="probe"></output></div>
-        <div class="key"><span><i style="background:#6E1F2B"></i>Charge in the column</span><span><i style="background:#F5B82E"></i>Sun on the panels</span><span><i style="background:#D5DEE6"></i>Night</span><span><i style="background:#1D2A3F"></i>House dark</span></div>
+        <div class="key"><span><i style="background:#6E1F2B"></i>Charge in the column</span><span><i style="background:#F5B82E"></i>Sun on the panels, <span id="sunpk"></span></span><span><i style="background:#D5DEE6"></i>Night</span><span><i style="background:#1D2A3F"></i>House dark</span></div>
         <details class="tbl"><summary>Show the hours as a table<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></summary><div id="tbl"></div></details>
         <div class="after"><a class="btn" href="#price">See the price of this column</a><button class="btn" type="button" id="copy">Copy a link to this setup</button><span class="small" id="copied" role="status"></span></div>
       </div>
@@ -467,7 +467,7 @@ footer :focus-visible{outline-color:#fff}
       <div class="stepper" style="margin:0" role="group" aria-labelledby="pc"><button type="button" data-step="-1" aria-label="Remove a course"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output data-out="courses"></output><button type="button" data-step="1" aria-label="Add a course"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><span style="font-size:16px" data-out="priceuntil"></span></div>
   </div>
   <div class="panel" id="survey" style="scroll-margin-top:88px">
-    <div id="formbox"><h3 style="font-size:26px">Book a wall survey</h3>
+    <div id="formbox"><h3 style="font-size:26px">Request a wall survey</h3>
     <p style="margin-top:6px">A builder and an electrician visit for about 90 minutes, check the wall, the floor and your breaker panel, and leave a fixed price. The visit is free.</p>
     <form id="form" novalidate>
       <div class="field"><label class="lbl" for="name">Name</label><input class="input" id="name" name="name" autocomplete="name" type="text"></div>
@@ -745,7 +745,7 @@ function drawPlot(r) {
   let from = null; r.pts.forEach((p, i) => { if (p.dark && from === null) from = p.h; if (from !== null && (!p.dark || i === r.pts.length - 1)) { s += `<rect x="${X(from)}" y="0" width="${X(p.h) - X(from)}" height="190" fill="#1D2A3F"/>`; from = null; } });
   const pts = r.pts.filter((_, i) => i % 3 === 0 || i === r.pts.length - 1);
   s += `<path d="M0 ${B}L${pts.map(p => X(p.h).toFixed(1) + ' ' + Y(p.left).toFixed(1)).join('L')}L720 ${B}Z" fill="#6E1F2B"/>`;
-  const mx = 6;
+  const pk = Math.max(...pts.map(p => p.sun)), mx = Math.max(6, pk); $('#sunpk').textContent = pk > 0.05 ? `up to ${n1(pk)} kW` : 'none';
   s += `<path d="M0 190L${pts.map(p => X(p.h).toFixed(1) + ' ' + (190 - Math.min(26, p.sun / mx * 26)).toFixed(1)).join('L')}L720 190Z" fill="#F5B82E"/><rect y="${B}" width="720" height="1.5" fill="#6C8275"/>`;
   s += `<rect id="cur" x="${S.hour * 10 - 1.25}" y="0" width="2.5" height="190" fill="#14231C"/><rect id="cur2" x="${S.hour * 10 + 1.25}" y="0" width="1.5" height="190" fill="#fff"/>`;
   const svg = $('#plot'); svg.innerHTML = s;
@@ -776,7 +776,7 @@ function drawMoves(now) {
     if (val(best[1]) > now) { const c = CIRC.find(c => c.id === best[0]); moves.push([`Leave ${c.id === 'car' ? 'the car charger' : (['lights', 'net', 'water'].includes(c.id) ? '' : 'the ') + c.name.toLowerCase()} off`, '', best[1], 'Switch off', { on: S.on.filter(x => x !== best[0]) }]); }
   }
   if (now === null) { let k = S.courses; while (k > 1 && run(S, k - 1).first === null) k--; if (k < S.courses) moves.push([`${plural(k, 'course')} would do the same`, '', null, `Set ${k}`, { courses: k }]); }
-  $('#moves').innerHTML = moves.length ? moves.map((m, i) => `<div class="move"><b>${m[0]}</b><span>${now === null ? 'Still 3 days and on' : `${when(now)} → ${when(m[2])}`}</span><button class="btn slim" type="button" data-move="${i}">${m[3]}</button></div>`).join('') : `<p style="font-size:16px">${S.on.length ? 'Nothing to add or take away: the sun refills this column every day.' : 'No circuit is kept on. Switch one on to see how long it lasts.'}</p>`;
+  $('#moves').innerHTML = moves.length ? moves.map((m, i) => `<div class="move"><b>${m[0]}</b><span>${now === null ? `Still 3 days and on, ${usd(PRICE.course * (S.courses - m[4].courses))} less` : `${when(now)} → ${when(m[2])}${m[4].courses ? `, ${usd(PRICE.course * (m[4].courses - S.courses))} more` : ''}`}</span><button class="btn slim" type="button" data-move="${i}">${m[3]}</button></div>`).join('') : `<p style="font-size:16px">${S.on.length ? 'Nothing to add or take away: the sun refills this column every day.' : 'No circuit is kept on. Switch one on to see how long it lasts.'}</p>`;
 }
 
 const SEL = {
@@ -818,7 +818,7 @@ function makeSelect(host) {
 const MODES = {
   day: { t: 'Midday: the roof feeds everything', p: 'The house takes what it needs, the column takes most of the rest, and the street buys what is left over.', v: [['Roof', '#F5B82E', 6.8, 'gives'], ['Column', '#6E1F2B', 4.0, 'takes and stores'], ['House', '#5E8A6C', 1.4, 'uses'], ['Street', '#3C5F80', 1.4, 'takes the surplus']] },
   evening: { t: 'Evening: the column feeds the house', p: 'The roof is dark and the price of street power is at its highest. The column carries dinner, lights and heating.', v: [['Roof', '#F5B82E', 0, 'gives nothing after sunset'], ['Column', '#6E1F2B', 2.9, 'gives'], ['House', '#5E8A6C', 2.9, 'uses'], ['Street', '#3C5F80', 0, 'connected, standing by']] },
-  outage: { t: 'Street dark: the house lets go', p: 'The switch in the base opens, so nothing flows back to the street and crews can work safely. The rooms you chose stay lit.', v: [['Roof', '#F5B82E', 0, 'gives nothing until sunrise'], ['Column', '#6E1F2B', 1.6, 'gives'], ['House', '#5E8A6C', 1.6, 'uses'], ['Street', '#3C5F80', null, 'cut off by the switch']] }
+  outage: { t: 'Street dark: the house lets go', p: 'The switch in the base opens, so nothing flows back to the street and crews can work safely. Only the circuits you keep stay on.', v: [['Roof', '#F5B82E', 0, 'gives nothing until sunrise'], ['Column', '#6E1F2B', 1.6, 'gives'], ['House', '#5E8A6C', 1.6, 'uses'], ['Street', '#3C5F80', null, 'cut off by the switch']] }
 };
 function drawHouse() {
   const m = S.mode, M = MODES[m], lit = m === 'day' ? '#E3ECDF' : '#FCE7B0', off = m === 'day' ? '#D3DFD0' : '#46586B', pc = '#F6FAF4', ln = m === 'day' ? '#6C8275' : '#A98B45', G = 460, out2 = m === 'outage';

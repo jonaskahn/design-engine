@@ -229,7 +229,7 @@ textarea.field{height:auto}
 .sh:hover{background:var(--sub1)}
 .sr,.setb{position:relative;display:flex;align-items:center;min-height:32px;margin:2px 4px;border-radius:4px}
 .sr.sel,.setb.sel{background:var(--sub2)}
-.sr.sel::before,.setb.sel::before{content:"";position:absolute;left:0;top:8px;width:3px;height:16px;border-radius:2px;background:var(--accent)} /* slop-ok: one-sided-accent — WinUI NavigationView draws this selection pill itself */
+.sr.sel::before,.setb.sel::before{content:"";position:absolute;left:0;top:8px;width:3px;height:16px;border-radius:2px;background:var(--accent)}
 .sb,.setb{flex:1;min-width:0;min-height:32px;display:flex;align-items:center;gap:12px;padding:0 6px 0 12px;text-align:left;border-radius:4px;outline-offset:-2px}
 .setb{flex:none;min-height:36px;margin:0 4px}.setb:hover{background:var(--sub1)}
 .noside .setb span{display:none}
@@ -273,7 +273,7 @@ textarea.field{height:auto}
 .ck{min-height:32px}
 .row:hover{background:var(--sub1)}
 .row.sel{background:var(--sub2)}
-.row.sel::before{content:"";position:absolute;left:3px;top:8px;width:3px;height:16px;border-radius:1.5px;background:var(--accent)} /* slop-ok: one-sided-accent — WinUI ListView draws this selection indicator itself */
+.row.sel::before{content:"";position:absolute;left:3px;top:8px;width:3px;height:16px;border-radius:1.5px;background:var(--accent)}
 .nf{gap:4px}.nf .btn.quiet{padding:3px 8px 4px}
 .who{width:48px}.when{width:42px;text-align:right}.tight .row .who{width:20px}
 .who,.when{font-size:12px}
@@ -318,7 +318,7 @@ textarea.field{height:auto}
 .menu.list .tick{display:none}
 .menu.list .mi{position:relative}
 .menu.list .mi[aria-selected=true]{background:var(--sub1)}
-.menu.list .mi[aria-selected=true]::before{content:"";position:absolute;left:0;top:8px;width:3px;height:16px;border-radius:1.5px;background:var(--accent)} /* slop-ok: one-sided-accent — WinUI ComboBox draws this item pill itself */
+.menu.list .mi[aria-selected=true]::before{content:"";position:absolute;left:0;top:8px;width:3px;height:16px;border-radius:1.5px;background:var(--accent)}
 .modal{left:36px;top:32px;width:1208px;height:736px;border-radius:8px;overflow:hidden;background:var(--smoke);place-items:center}
 .win.zoom~.modal{left:0;top:0;width:1280px;height:800px;border-radius:0}
 .dlg{width:440px;border-radius:8px;overflow:hidden;background:var(--dlg);box-shadow:0 0 0 1px var(--flyline),var(--shadow)}
@@ -605,6 +605,7 @@ let G = {
   lines: {main: 0, 'delay-rounding': 1, 'feed-retry': 2, 'led-panel-v2': 3, 'quiet-hours': 4, 'hotfix-2.4.1': 9}
 };
 const U = {
+  seen: '12:10', lost: false,
   sel: {k: 'work'}, branch: null, msg: 'Round delays up, after one minute of grace', desc: '', descOpen: false, amend: false, draft: null, err: '',
   query: '', filter: 'all', shut: {}, busy: null, notice: null, side: true, page: null, zoom: false, gone: null, fresh: null, find: false,
   opt: {size: P.code, context: '3', words: true, spaces: false, wrap: false, names: true, limit: '72'}
@@ -613,7 +614,7 @@ let past = [], future = [];
 const snap = () => JSON.stringify([G, {sel: U.sel, branch: U.branch, msg: U.msg, desc: U.desc, descOpen: U.descOpen, amend: U.amend, draft: U.draft}]);
 function change(name, fn, note) { past.push([name, snap()]); future = []; fn(); render(); if (note) notify(note); }
 const put = s => { const [g, u] = JSON.parse(s); G = g; Object.assign(U, u, {err: ''}); };
-const forget = () => { past = []; future = []; };
+const forget = () => { U.lost = !!past.length; past = []; future = []; };
 
 const tip = b => G.branches[b].tip, head = () => G.commits[tip(G.head)];
 function reach(ids) { const s = new Set(), q = [...ids]; while (q.length) { const i = q.pop(); if (s.has(i)) continue; s.add(i); q.push(...G.commits[i].parents); } return s; }
@@ -809,7 +810,7 @@ function sideModel() {
   const mark = (n, o) => ({name: n, sel: U.branch === n && !o.far, ...o});
   return [
     {id: 'b', label: 'Branches', rows: Object.keys(G.branches).map(n => { const a = ahead(n), b = behind(n).length; return mark(n, {act: 'branch', arg: n, k: color(G.branches[n].line), cur: n === G.head, up: a?.length || 0, down: b, fresh: a === null, menu: 'branch-menu'}); })},
-    {id: 'r', label: 'origin', rows: Object.keys(G.remotes).map(n => mark(n, {act: 'remote', arg: n, k: color(n), far: 1, sel: U.sel.k === 'commit' && U.farSel === n}))},
+    {id: 'r', label: `origin, fetched ${U.seen}`, rows: Object.keys(G.remotes).map(n => mark(n, {act: 'remote', arg: n, k: color(n), far: 1, sel: U.sel.k === 'commit' && U.farSel === n}))},
     {id: 't', label: 'Tags', rows: Object.entries(G.tags).map(([n, t]) => ({name: n, act: 'tag', arg: n, icon: 'tag', sel: U.sel.k === 'commit' && U.tagSel === n}))},
     {id: 's', label: 'Stashes', rows: G.stashes.map(s => ({name: s.msg, act: 'stash-open', arg: s.id, icon: 'stash', sel: U.sel.k === 'stash' && U.sel.id === s.id}))}
   ].filter(s => s.rows.length);
@@ -851,7 +852,7 @@ const pick = keep => clone(G.work).map(f => ({...f, hunks: f.hunks.filter(keep).
 function mergeFiles(base, add) { add.forEach(f => { const e = base.find(x => x.path === f.path); e ? (e.hunks.push(...f.hunks), e.hunks.sort((a, b) => a.n - b.n)) : base.push(f); }); }
 function addCommit(o) { const b = G.branches[G.head], id = newId(); G.commits[id] = {id, line: b.line, author: ME, when: 'Now', full: 'Today, just now', desc: '', files: [], parents: [b.tip], t: G.clock += 10, ...o}; G.lines[b.line] ??= nextColor(); b.tip = id; U.fresh = id; return id; }
 const wait = (name, ms, fn) => { if (U.busy) return; U.busy = name; notify(null); render(); setTimeout(() => { U.busy = null; fn(); render(); }, ms); };
-function arrive() { if (G.fetched) return false; G.fetched = true; const c = mk(INCOMING, 1000.5); G.commits[c.id] = c; G.remotes['delay-rounding'] = c.id; forget(); return true; }
+function arrive() { U.seen = '14:06'; if (G.fetched) return false; G.fetched = true; const c = mk(INCOMING, 1000.5); G.commits[c.id] = c; G.remotes['delay-rounding'] = c.id; const keep = ([n, s]) => { const [g, u] = JSON.parse(s); g.fetched = true; g.commits[c.id] = c; g.remotes['delay-rounding'] = c.id; return [n, JSON.stringify([g, u])]; }; past = past.map(keep); future = future.map(keep); return true; }
 function rebase() {
   const b = G.head, mine = diffCount(tip(b), G.remotes[b]).map(i => G.commits[i]).sort((x, y) => x.t - y.t), theirs = behind(b).map(i => G.commits[i]);
   const line = G.branches[b].line; theirs.forEach((c, i) => { c.line = line; if (mine[0]) c.t = mine[0].t - 1 - i * .1; });
@@ -877,11 +878,11 @@ const C = {
   undo: {n: () => past.length ? `Undo ${past.at(-1)[0].toLowerCase()}` : 'Undo', k: 'mod+z', icon: 'undo', off: () => !past.length, run() { const [n, s] = past.pop(); future.push([n, snap()]); put(s); render(); notify({text: `Undone: ${n.toLowerCase()}`, act: ['redo', 'Redo']}); }},
   redo: {n: () => future.length ? `Redo ${future.at(-1)[0].toLowerCase()}` : 'Redo', k: P.os === 'mac' ? 'shift+mod+z' : P.os === 'win' ? 'mod+y' : 'shift+mod+z', off: () => !future.length, run() { const [n, s] = future.pop(); past.push([n, snap()]); put(s); render(); notify({text: `Done again: ${n.toLowerCase()}`, act: UNDO}); }},
   fetch: {n: 'Fetch', k: 'shift+mod+f', icon: 'fetch', off: () => !!U.busy, run: () => wait('fetch', 1100, () => notify(arrive() ? {kind: 'info', text: 'Noor pushed 1 commit to delay-rounding.', act: G.head === 'delay-rounding' ? ['pull', 'Pull'] : null} : {text: 'Nothing new on origin.'}))},
-  pull: {n: 'Pull', k: 'shift+mod+p', icon: 'pull', off: () => !!U.busy, run: () => wait('pull', 1200, () => { if (G.head === 'delay-rounding') arrive(); if (!behind(G.head).length) return notify({text: `${G.head} is up to date.`}); const [t, m, who] = rebase(); notify({text: `Pulled ${pl(t, 'commit')} from ${who}.`, more: m ? `Your ${pl(m, 'commit')} now ${m === 1 ? 'sits' : 'sit'} on top.` : '', act: m ? ['push', 'Push'] : null}); })},
+  pull: {n: 'Pull', k: 'shift+mod+p', icon: 'pull', off: () => !!U.busy, run: () => wait('pull', 1200, () => { U.seen = '14:06'; if (G.head === 'delay-rounding') arrive(); if (!behind(G.head).length) return notify({text: `${G.head} is up to date.`}); const [t, m, who] = rebase(); notify({text: `Pulled ${pl(t, 'commit')} from ${who}.`, more: m ? `Your ${pl(m, 'commit')} now ${m === 1 ? 'sits' : 'sit'} on top.${U.lost ? ' Earlier steps can’t be undone now.' : ''}` : '', act: m ? ['push', 'Push'] : null}); })},
   push: {n: 'Push', k: 'mod+p', icon: 'push', off: () => !!U.busy, run: () => wait('push', 1300, () => {
     if ((G.head === 'delay-rounding' && !G.fetched && ahead(G.head)?.length) || behind(G.head).length) return notify({kind: 'error', text: 'Push rejected.', more: 'origin has a commit you don’t have yet. Pull it first; your own commits are safe.', act: ['pullpush', 'Pull, then push']});
     if (ahead(G.head)?.length === 0) return notify({text: `Nothing to push. ${G.head} is already on origin.`});
-    const fresh = !G.remotes[G.head], n = pushNow(); notify({text: fresh ? `${G.head} is now on origin.` : `Pushed ${pl(n, 'commit')} to origin.`}); })},
+    const fresh = !G.remotes[G.head], n = pushNow(); notify({text: fresh ? `${G.head} is now on origin.` : `Pushed ${pl(n, 'commit')} to origin.`, more: U.lost ? 'Earlier steps can’t be undone now.' : ''}); })},
   pullpush: {n: 'Pull, then push', run: () => wait('push', 1700, () => { if (G.head === 'delay-rounding') arrive(); if (behind(G.head).length) rebase(); const n = pushNow(); notify({text: `Pulled 1 commit and pushed ${n}.`, more: `${G.head} is the same here and on origin.`}); })},
   commit: {n: () => U.amend ? 'Amend commit' : staged().length ? `Commit ${pl(staged().length, 'hunk')}` : 'Commit', k: 'mod+enter', off: () => !staged().length && !U.amend, run() {
     const el = $('#msg'); if (!U.msg.trim()) { U.err = 'Write a summary: what does this commit change?'; render(); return el && $('#msg').focus(); }
@@ -937,7 +938,7 @@ const A = {
   discard(id) { const f = G.work.find(f => f.hunks.some(h => h.id === id)), all = $$('#dbody .hk input'), i = all.findIndex(e => e.dataset.arg === id); change('Discard', () => drop(h => h.id !== id), {text: `Discarded a hunk in ${f.path.split('/').pop()}.`, act: UNDO}); const l = $$('#dbody .hk input'); (l[i] || l.at(-1) || $('#dbody')).focus(); },
   fold(k) { U.shut[k] = !U.shut[k]; render(); }, 'show-all'() { U.filter = 'all'; render(); }, filter(v) { U.filter = v; render(); },
   desc() { U.descOpen = true; render(); $('#desc').focus(); }, 'clear-search'() { U.query = ''; $('#q').value = ''; render(); count(); $('#q').focus(); },
-  'notice-close'() { notify(null); }, copy(id) { navigator.clipboard?.writeText(id).catch(() => {}); notify({text: `Copied ${id}.`}); },
+  'notice-close'() { notify(null); }, copy(id) { const no = () => notify({kind: 'error', text: 'Not copied.', more: `The browser did not allow it. Select it here: ${id}`}); try { navigator.clipboard.writeText(id).then(() => notify({text: `Copied ${id}.`}), no); } catch { no(); } },
   opt(k) { U.opt[k] = !U.opt[k]; render(); drawPage(); }, back() { U.gone = null; render(); $('#log').focus({preventScroll: true}); },
   switch(b) { const n = hunks().length; if (!n) return doSwitch(b); dialog({kind: 'alert', title: P.os === 'win' ? `Switch to ${b}?` : `Switch to “${b}”?`, text: `You have ${pl(n, 'open hunk')} on ${G.head}. Take them with you, or put them aside in a stash.`, buttons: [{label: lab('Take them along'), primary: 1, run: () => doSwitch(b, 'carry')}, {label: lab('Stash and switch'), run: () => doSwitch(b, 'stash')}, {label: 'Cancel', cancel: 1}]}); },
   'branch-menu'(n, el) { menu(branchItems(n), el); }, 'commit-menu'(id, el) { menu(commitItems(id), el); },
@@ -949,7 +950,7 @@ const A = {
 const as = (it, label) => ({...it, label: lab(label)});
 function branchItems(n) { const cur = n === G.head; return [
   {label: lab('Switch to branch'), off: cur, run: () => A.switch(n)}, {label: P.titleCase ? `Merge into “${G.head}”` : `Merge into ${G.head}`, off: cur || isAnc(tip(n), tip(G.head)), run: () => C.merge.run(n)}, {label: lab('New branch from here…'), run: () => newBranch(tip(n), n)}, '-',
-  {label: lab('Copy name'), run() { navigator.clipboard?.writeText(n).catch(() => {}); notify({text: `Copied ${n}.`}); }}, '-', {label: lab('Delete branch…'), off: cur, danger: 1, run: () => delBranch(n)}]; }
+  {label: lab('Copy name'), run: () => A.copy(n)}, '-', {label: lab('Delete branch…'), off: cur, danger: 1, run: () => delBranch(n)}]; }
 function commitItems(id) { const c = G.commits[id], on = isAnc(id, tip(G.head)), one = c.parents.length === 1; return [
   {label: lab('New branch here…'), run: () => newBranch(id)}, {label: lab('Cherry-pick onto') + ' ' + G.head, off: on || !one, run: () => C.cherry.run(id)}, {label: lab('Revert commit'), off: !on || !one, run: () => C.revert.run(id)}, '-', {label: lab('Copy hash'), run: () => A.copy(id)}]; }
 function delBranch(n) {

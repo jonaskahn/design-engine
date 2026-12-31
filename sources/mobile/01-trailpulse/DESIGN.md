@@ -155,7 +155,7 @@ components:
 ## Overview
 Direction: "What is still above you" [user]
 
-For people already on the path, one hand free, in glare or rain, often without signal. They ask one thing again and again: what is left, and is there light enough for it? The first screen answers with one large number, the climb left, and draws it: the route's profile is cut at the walker's own height, and everything above that line is filled. The same height is drawn on the map as a line, with a light tint over the ground above it.
+For people already on the path, one hand free, in glare or rain, often without signal. They ask one thing again and again: what is left, and is there light enough for it? The first screen answers with one large number, the climb left, and draws it: the route's profile is cut at the walker's own height, and what is still to climb to the chosen place is filled, with a pale step for the ground beyond it. The same height is drawn on the map as a line, with a light tint over the ground above it.
 
 Passed over: "The trail, unrolled" (the route as a vertical strip of places) and "Home before dark" (the familiar full map, led by the daylight to spare). Its daylight sentence was kept.
 
@@ -163,6 +163,9 @@ Passed over: "The trail, unrolled" (the route as a vertical strip of places) and
 Source: picked by the user on 2026-12-31, direction bundle 1, built from map printing. Red-violet is the overprint color on orienteering maps because nothing on the ground has it. No web research was done for the palette.
 Jobs: action {colors.primary} · route and climb left {colors.route}, a shade of the same ink, because the route is what you act on · states {colors.success} saved, {colors.warning} not saved or after dark, {colors.error} mistake · kinds kind-1 = water with a drop, kind-2 = shelter with a house, kind-3 = viewpoint, kind-4 = junction with a signpost, kind-5 = hazard with a triangle · place: the ground above you and the selected row, in a pale step of the ink.
 Both themes follow the system. Dark re-tunes the ink lighter with dark labels, the hill shading weaker and the ground dark green-gray; it is not an inversion. Map colors belong to the map and are never used for controls.
+
+Limits, light: `border` 1.4:1 on `surface-raised`, `profile-ground` 1.6:1, `profile-past` 1.3:1: lines and areas, never text or the only sign. `route` 5.6:1 on `map-ground`, 3.8:1 on `profile-ground`: line and fill. `map-contour` 4.0:1 and `map-water` 4.2:1 on `map-ground`: lines, never small text. `muted` 5.3:1 or more on every surface: text.
+Limits, dark: `border-dark` 1.5:1, `profile-ground-dark` 1.7:1: lines and areas only. White on `kind-1-dark` to `kind-5-dark` is 4.1:1 to 4.7:1: glyphs, never small text. `route-dark` 3.3:1 on `profile-ground-dark`: fill only.
 
 ## Platform mapping
 | token | iOS, iPadOS | Android |
@@ -271,17 +274,17 @@ Details: inline
 States drawn: look-ahead · hike ended · paused · log empty, no match · name missing · route not saved offline · download running, stopped, new version · back after dark.
 
 ## Anti-slop ledger
-**Signature:** your own height as a line across profile and map, with everything above it filled: what is still to climb.
+**Signature:** your own height as a line across profile and map. What is still to climb to the chosen place is filled in full ink, the ground above you beyond it in a pale step.
 
 **Rejected defaults:**
-- full map with a small statistics row (and its next default: a dark map with one neon line) → the climb left leads, the map serves it
-- forest green or safety orange as the accent (and cream paper with terracotta) → overprint red-violet, which the ground never has
-- contour lines as decoration → contours only where they are the map
-- a wall of trail photos with star ratings → each hike as its profile, all drawn to one scale
-- streaks, badges and records → none
+- full map with a small statistics row: what is left → the climb left leads, the map serves it
+- forest green or safety orange as the accent: the route against the ground → overprint red-violet, which the ground never has
+- contour lines as decoration: nothing → contours only where they are the map
+- a wall of trail photos with star ratings: how hard a hike is → each hike as its profile, all on one scale
+- streaks, badges and records: nothing
 
 **Conventions:**
-- Job: tell a walker what is left and whether there is light for it · Follow a route · leads with: climb left · world: contour, spot height, overprint, signpost, spring, col
+- Job: tell a walker what is left and whether there is light for it · compared: the climb and time left against the daylight left · answers first: how much climb is left to the next place? · world: contour, spot height, overprint, signpost, spring, col
 - Tasks: see what is left (many times an hour); log a spring, fork or hazard (a few times a day); check that the map is saved (before leaving)
 - Posture: transient · intermediate
 - Use: seconds at a time, outdoors, gloves and glare, often no signal [suggested]
@@ -294,8 +297,9 @@ States drawn: look-ahead · hike ended · paused · log empty, no match · name 
 - system parts drawn from published or approximate metrics; iOS control heights, status bar and window insets need a check on a device · all files · 2026-12-31
 
 **Deliberate exceptions:**
-- `backdrop-blur`: Liquid Glass on floating controls — the platform's own material on the control layer, solid under Reduce Transparency · platform · 2026-12-31
-- `small-target`: 18 and 20 px glyphs — they sit inside buttons of 44 pt and 48 dp · platform · 2026-12-31
+- `backdrop-blur` — Liquid Glass on floating controls, menus and the section bar only, solid under Reduce Transparency · platform · 2026-12-31
+- `off-scale-spacing` — 3, 5, 7, 9, 13 and 18 px sit inside controls and beside glyphs, from each platform's control metrics · platform · 2026-12-31
+- `icon-missing` — the search field carries its search icon, the scanner reads only the input · platform · 2026-12-31
 
 ## Do's and Don'ts
 - Do: keep the number, the profile and the daylight sentence together and before the buttons.

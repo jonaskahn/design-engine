@@ -105,9 +105,10 @@ Direction: How far each voice sits from the line
 For podcasters who are not sound engineers. The target loudness is one straight line across the window. Everything the app knows hangs from it: each stretch of the episode is a bar in the speaker's color, above or below the line, with the original recording pale behind the mastered one. The big reading rides at its own height and lands on the line when the episode is on target. Chrome is the system's own and stays gray, so the voices are the only strong color.
 
 ## Colors
-Source: direction bundle 1, built from the platform system colors · confirmed by user, 2026-12-31
+Source: direction bundle 1, built from the platform system colors · confirmed by user, 2026-12-31. Kind hues are each system's own blue, purple, brown and grays. Purple is the guest because it stays apart from the host's blue and from the amber of a warning, not for its mood.
 Jobs: action primary (Export, selection, sliders, switches) · states success, warning, error, each with its own icon and words · kinds kind-1 = host, kind-2 = guest, kind-3 = third voice, kind-4 = place recording, kind-5 = music, each with its track name · place: the loudness chart and the waveforms
-Both themes follow the system. The pale step of a kind is always the original recording, the full step the mastered one. Color covers a part of the window: chart, waveforms and meters.
+Both themes follow the system. In the loudness chart the pale step is the original recording and the full step the mastered one. In the waveforms the pale shape is the peaks and the full shape the average level. Color covers a part of the window: chart, waveforms and meters.
+Limits, macOS light / dark: pale steps are 1.3 to 1.7:1 / 1.6 to 2.0:1 on `surface` (Windows 1.3 to 1.9, GNOME 1.4 to 2.1): only behind a full bar, never the only place a value stands. `kind-5` is 3.3:1 on light: marks, never text. `primary-dark` is 3.5:1 on `surface-dark`: fills under white labels (4.6:1), never text. `border` is 1.2:1: hairlines only.
 
 | token | macOS light / dark | Windows light / dark | GNOME light / dark |
 |---|---|---|---|
@@ -207,13 +208,13 @@ Details: inline
 **Signature:** the level line: target as a line, voices as bars that hang from it, the reading at its own height on the same scale.
 
 **Rejected defaults:**
-- near-black studio window with a neon accent (and its next default: near-black with one loud accent) → the system's own light and dark themes, color only in the voices
-- round gauges and drawn knobs (and its next default: a rack of glowing meters) → plain bars on the chart's own scale
-- row of number cards (and its next default: a sparkline in each) → one reading on the line, four quiet values below
-- purple waveform gradients (and its next default: one accent for all tracks) → one flat color per voice
+- near-black studio window with a neon accent: nothing → the system's own light and dark themes, color only in the voices
+- round gauges and drawn knobs: how far a value is from its limit → plain bars on the chart's own scale
+- row of number cards: the four technical values → one reading on the line, four quiet values below
+- purple waveform gradients: whose voice it is → one flat color per voice, with the name beside it
 
 **Conventions:**
-- Job: get an episode even and on target before it goes out, for a podcaster · Make or edit, then Check and decide · leads with: the episode drawn against its target · world: tape, faders, level meters, a workshop show
+- Job: get an episode even and on target before it goes out, for a podcaster · compared: each voice's loudness against the target line · answers first: which passages still stand in the way? · world: tape, faders, level meters, a workshop show
 - Hard part: the average can be right while one voice is still too quiet, and the average hides it
 - Tasks: see what is uneven and fix it; compare original and mastered; export for a platform
 - Posture: sovereign · intermediate

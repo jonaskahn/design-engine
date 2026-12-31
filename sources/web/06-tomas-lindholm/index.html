@@ -67,6 +67,8 @@ a:hover{text-decoration-thickness:2px}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:1px solid transparent;border-radius:var(--r-m);font-weight:600;font-size:16px;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color var(--dur-xs) var(--ease)}
 .btn-primary{background:var(--primary);color:var(--on-primary)}
+#send,.lost .btn-primary{background:var(--mass);color:var(--on-mass)}
+#send:hover,.lost .btn-primary:hover{background:var(--mass-deep)}
 .btn-primary:hover{background:var(--primary-hover)}
 .btn-primary:active{background:var(--sound)}
 .btn-quiet{background:transparent;color:inherit;border-color:currentColor}
@@ -123,6 +125,8 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;ba
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--tf) var(--p),var(--tr) var(--p))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--primary);border:2px solid var(--on-primary)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--primary);border:2px solid var(--on-primary)}
+#brief input[type=range]::-webkit-slider-thumb{background:var(--mass);border-color:var(--on-mass)}
+#brief input[type=range]::-moz-range-thumb{background:var(--mass);border-color:var(--on-mass)}
 input[type=range]{--tf:var(--mass);--tr:var(--border)}
 
 /* A room cut out of the mass */
@@ -171,6 +175,7 @@ h1{font-size:clamp(38px,min(4.2vw,6.7vh),76px);line-height:1.02;letter-spacing:-
 .plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .grid{stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
 .ray{stroke:var(--quiet);stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
+.ray.in{stroke:var(--mass)}
 .ray.on{stroke:var(--level);stroke-width:3}
 .ray.fit{stroke:var(--level);stroke-width:1.5;stroke-dasharray:5 5}
 .ray.other{stroke:var(--ink);stroke-width:2;stroke-dasharray:2 4}
@@ -294,7 +299,7 @@ footer a{display:inline-block;padding-block:4px}
 .m-list{margin-top:28px;display:grid;gap:24px}
 .m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 124px;gap:4px 24px;align-items:start}
 .m h3{font-size:17px;letter-spacing:0;line-height:1.35}
-.m p{font-size:15px;color:var(--muted);line-height:1.45}
+.m p{font-size:15px;color:var(--muted);line-height:1.45;text-wrap:balance}
 .m .trk{position:relative;height:26px;background:var(--tint);border-radius:2px}
 .m .trk .want{position:absolute;inset-block:0;background:var(--control);opacity:.45}
 .m .trk .at{position:absolute;inset-block:-4px;width:4px;margin-left:-2px;background:var(--level);border-radius:2px}
@@ -587,7 +592,7 @@ function box(el,w,h){const b=el.getBoundingClientRect();PW=Math.round(b.width)||
 const endTag=(T,txt,c='',left=T>2.1)=>`<span class="end ${left?'flip':''} ${c}" style="left:${X(T)}%">${txt}</span>`;
 function drawHome(){
   const el=$('#plot');if(!el)return;const F=by(S.focus),T=rt(F),W=innerWidth;
-  el.innerHTML=`${box(el,W>880?W*.4835-116:W-100,W>880?172:W>640?180:150)}<path class="under" d="M0 0L${PX(X(T))} ${PH}H0Z"/>${gridSVG()}${HALLS.filter(h=>h!==F).map(h=>ray(rt(h),'')).join('')}${ray(T,'on')}</svg>${axisHTML()}${endTag(T,`${F.name} ${f1(T)} s`)}<i class="head"></i>${HALLS.map(h=>`<i class="dot${h===F?' on':''}" data-t="${rt(h)}"></i>`).join('')}`;
+  el.innerHTML=`${box(el,W>880?W*.4835-116:W-100,W>880?172:W>640?180:150)}<path class="under" d="M0 0L${PX(X(T))} ${PH}H0Z"/>${gridSVG()}${HALLS.filter(h=>h!==F).map(h=>ray(rt(h),rt(h)<T?'in':'')).join('')}${ray(T,'on')}</svg>${axisHTML()}${endTag(T,`${F.name} ${f1(T)} s`)}<i class="head"></i>${HALLS.map(h=>`<i class="dot${h===F?' on':''}" data-t="${rt(h)}"></i>`).join('')}`;
   $$('.room').forEach(r=>r.classList.toggle('is-on',r.dataset.room===S.focus));
 }
 /* The measured curve wanders around the straight fit and flattens into the background noise. */
@@ -599,10 +604,10 @@ function measured(T,seed){
   return p}
 const cur=()=>V.hall.sets[V.set],Tof=(set,b)=>b<0?mid(set.T):set.T[b];
 function drawHall(){
-  const el=$('#plot2');if(!el)return;const s=cur(),T=Tof(s,V.band),o=V.vs&&by(V.vs),To=o&&Tof(o.sets[0],V.band);
+  const el=$('#plot2');if(!el)return;const s=cur(),T=Tof(s,V.band),o=V.vs&&by(V.vs),To=o&&Tof(o.sets[0],V.band);$('#key2').textContent=`Thick: measured. Dashed: straight fit. Thin: the other pitches.${o?` Dotted: ${o.name}.`:''}`;
   const quiet=V.band<0?s.T:[...s.T.filter((_,i)=>i!==V.band)];
   const mine=T>2.1||(o&&T<To&&T>.5),his=o&&(To>2.1||(To<T&&To>=.95)),lift=o&&(To<T&&To<.95||(mine&&his&&Math.abs(To-T)<.75)); // the shorter one is named on its left, so the names never meet
-  const W=innerWidth;el.innerHTML=`${box(el,W>1100?W*.43-110:W-110,W>1100?200:W>640?220:180)}<path class="under" d="M0 0L${PX(X(T))} ${PH}H0Z"/>${gridSVG()}${[...new Set(quiet)].map(q=>ray(q,'')).join('')}${ray(T,'fit')}<path class="ray on" d="${measured(T,V.hall.vol%7+V.band)}"/>${o?ray(To,'other'):''}</svg>${axisHTML()}${endTag(T,f1(T)+' s','',mine)}${o?endTag(To,`${o.name} ${f1(To)} s`,lift?'other up':'other',his):''}<i class="head"></i><i class="dot on" data-t="${T}"></i>`;
+  const W=innerWidth;el.innerHTML=`${box(el,W>1100?W*.43-110:W-110,W>1100?200:W>640?220:180)}<path class="under" d="M0 0L${PX(X(T))} ${PH}H0Z"/>${gridSVG()}${[...new Set(quiet)].map(q=>ray(q,q<T?'in':'')).join('')}${ray(T,'fit')}<path class="ray on" d="${measured(T,V.hall.vol%7+V.band)}"/>${o?ray(To,'other'):''}</svg>${axisHTML()}${endTag(T,f1(T)+' s','',mine)}${o?endTag(To,`${o.name} ${f1(To)} s`,lift?'other up':'other',his):''}<i class="head"></i><i class="dot on" data-t="${T}"></i>`;
 }
 function paint(){
   fillRooms();
@@ -693,12 +698,12 @@ function home(){
 <div class="lead"><h1 id="h1" tabindex="-1">I design how long a hall holds a note.</h1>
 <p class="prose">Nine commissioned halls, cut open at one scale. <span class="key">Pink</span> is the sound left in each room <span class="num" data-now>0.7&nbsp;s</span> after one handclap. Empty means silent.</p>
 ${playRow('<div id="listen"></div>')}</div>
-<figure class="chart" aria-labelledby="ct"><div class="chart-h"><h2 id="ct">Decay after one clap, nine halls</h2><p id="read" class="num"></p></div><div class="plot" id="plot"></div>${timeInput}</figure></section>
+<figure class="chart" aria-labelledby="ct"><div class="chart-h"><h2 id="ct">Decay after one clap, straight fit, nine halls</h2><p id="read" class="num"></p></div><div class="plot" id="plot"></div>${timeInput}</figure></section>
 <nav class="build" id="build" aria-label="Halls, cut open"></nav></div>
 <section class="wrap band" id="halls" aria-labelledby="hh"><div class="sec-h"><h2 id="hh" tabindex="-1">Compare the halls by the second</h2><div class="filters"><div id="f-kind"></div><div id="f-sort" class="sort-sel"></div><label class="check"><input type="checkbox" id="f-adj" ${S.adj?'checked':''}>Can be changed between events</label></div></div>
 <p class="count num" id="count" role="status"></p><div id="rows"></div></section>
 <section class="wrap yours" id="your-hall" aria-labelledby="yh"><div><h2 id="yh" tabindex="-1">Put numbers to your own hall</h2><p class="prose" style="margin-top:16px">Three answers give a first guess at the seconds you would get. Send them along and we start from there.</p><div id="formbox"></div></div><aside class="on-mass calc" id="calc"></aside></section>
-<section class="practice" id="practice" aria-labelledby="ph"><div class="wrap"><div><h2 id="ph" tabindex="-1">I stay until the first audience has sat down</h2><p class="prose">Tomas Lindholm trained as a violinist, then as an engineer. Since 2009 he has worked from Gothenburg with three colleagues, on two or three halls at a time. He joins while the hall is still a drawing.</p><p class="prose">Every hall is measured again a year after opening, and the numbers here come from that second visit. Auditorium Lysa opened this year, so its numbers are from the opening week.</p></div>
+<section class="practice" id="practice" aria-labelledby="ph"><div class="wrap"><div><h2 id="ph" tabindex="-1">I stay until the first audience has sat down</h2><p class="prose">Tomas Lindholm trained as a violinist, then as an engineer. Since 2009 he has worked from Gothenburg with three colleagues, on two or three halls at a time. He joins while the hall is still a drawing.</p><p class="prose">Every hall is measured again a year after opening, and the numbers here come from that second visit. Auditorium Lysa opened in 2026, so its numbers are still from the opening week.</p></div>
 <ol class="steps">${[['Brief','2 to 4 months','We agree on the seconds with the people who will play there, and write them into the architect’s contract.'],['Model','4 to 8 months','A 1:20 plywood model, clapped at with ultrasound. Mistakes cost a day here and a year later on.'],['Mock-up','6 weeks','One bay of wall at full size. We knock on it, sing at it and listen for rattles.'],['Tuning','2 weeks','Canopy, banners and seats are set with the players in the room, before anyone buys a ticket.']].map(s=>`<li><h3>${s[0]}<small>${s[1]}</small></h3><p>${s[2]}</p></li>`).join('')}</ol></div></section>`;
   $('#build').innerHTML=building();
   select($('#listen'),{label:'Listen in',options:[...HALLS].sort((a,b)=>rt(b)-rt(a)).map(h=>[h.id,h.name,f1(rt(h))+' s']),value:S.focus,onChange:v=>{S.focus=v;keep();stop(true);drawHome();paint()}});
@@ -742,7 +747,7 @@ function form(sent){
   box.innerHTML=`<form class="form" id="brief" novalidate><div id="d-use"></div>${pair('seats','Seats',10,'')}${pair('vol','Volume of the room',100,'m³')}
 <div class="two">${field('name','Your name','autocomplete="name"')}${field('mail','E-mail','type="email" autocomplete="email" inputmode="email"')}</div>${field('city','City or building (optional)','autocomplete="off"')}
 <label class="check" style="padding-block:0"><input type="checkbox" id="d-visit" ${D.visit?'checked':''}>I would like to visit a finished hall first</label>
-<div><button class="btn btn-primary" type="submit" id="send">Send brief</button></div></form>`;
+<div><p class="hint" id="goes" style="margin-bottom:8px"></p><button class="btn btn-primary" type="submit" id="send">Send brief</button></div></form>`;
   const f=$('#brief'),save=()=>store.set('draft',D);
   select($('#d-use'),{label:'What will be played there?',options:USES.map(u=>[u[0],u[1],`${f1(u[2])} to ${f1(u[3])} s`]),value:D.use,onChange:v=>{D.use=v;save();calc()}});
   const err=(k,m)=>{const i=$('#d-'+k),e=$('#e-'+k);e.hidden=!m;e.innerHTML=m?ic('warn')+`<span>${m}</span>`:'';if(m){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby','e-'+k)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}};
@@ -768,6 +773,7 @@ function calc(){
 <div class="axis" role="img" aria-label="Your hall ${f1(r)} seconds. Wanted for ${what}: ${f1(lo)} to ${f1(hi)} seconds."><i class="want" style="left:${p(lo)}%;width:${p(hi)-p(lo)}%"></i><i class="got" style="width:${p(r)}%"></i></div>
 <div class="axis-l num" aria-hidden="true"><span style="left:0">0 s</span><span style="left:${p((lo+hi)/2)}%">wanted ${f1(lo)} to ${f1(hi)} s</span></div>
 <p class="foot">That is ${f1(v/n)} m³ of air per seat. The closest hall in the index is <a href="#/hall/${near.id}">${near.name}</a> with ${f1(rt(near))} s. Estimated with Sabine’s formula for a full room, before any design.</p>`;
+  const g=$('#goes');if(g)g.textContent=`Tomas gets: ${what}, ${int(n)} seats, ${int(v)} m³, about ${f1(r)} s.`;
   clearTimeout(ct);if(document.activeElement&&document.activeElement.closest('#brief'))ct=setTimeout(()=>say(`About ${f1(r)} seconds. ${msg}`),700);
 }
 
@@ -798,7 +804,7 @@ function hall(id){
 <div class="on-mass"><div class="wide h-top"><div class="h-main"><div class="h-left"><a class="back" href="#/">${ic('left')}All nine halls</a><h1 id="h1" tabindex="-1">${h.name}</h1><p class="facts num">${h.kind}, ${h.form}. ${h.place}, ${h.land}, ${h.year}. ${h.seats?int(h.seats)+'&nbsp;seats':'No seats'}, ${int(h.vol)}&nbsp;m³.</p><div class="h-room" id="bigroom"></div></div><div class="h-side">
 ${h.sets.length>1?`<div class="field"><span class="lab" id="setl">Room set for the event</span><div class="seg" role="group" aria-labelledby="setl">${h.sets.map((s,k)=>`<button type="button" data-set="${k}" aria-pressed="${!k}">${s.name}</button>`).join('')}</div></div>`:''}
 <div class="field"><span class="lab" id="bl">Pick a pitch, from low to high</span><div class="bands" role="group" aria-labelledby="bl" id="bands"></div></div>
-<figure class="chart" style="flex:1" aria-labelledby="ct2"><div class="chart-h"><h2 id="ct2"></h2><p id="read" class="num"></p></div><div class="plot" id="plot2"></div>${timeInput}</figure>
+<figure class="chart" style="flex:1" aria-labelledby="ct2"><div class="chart-h"><h2 id="ct2"></h2><p id="read" class="num"></p></div><div class="plot" id="plot2"></div>${timeInput}<p class="hint" id="key2"></p></figure>
 ${playRow('<div id="vs"></div>')}</div></div></div></div>
 <div class="wrap h-body"><section aria-labelledby="mh"><h2 id="mh">What the room does, and what was asked</h2><p style="margin-top:12px" id="mets-n"></p><p class="hint" id="mets-k" style="margin-top:4px"></p><ul class="m-list" id="mets"></ul></section>
 <section class="notes" aria-labelledby="nh"><h2 id="nh">Why it sounds this way</h2><p class="prose">${h.need}</p><p class="prose">${h.did}</p><dl class="credits"><dt>Client</dt><dd>${h.client}</dd><dt>Architect</dt><dd>${h.architect}</dd><dt>Acoustics</dt><dd>Tomas Lindholm</dd><dt>Measured</dt><dd class="num">${h.year>2025?'Opening week, 2026':h.year+1}, with an audience</dd></dl></section></div>

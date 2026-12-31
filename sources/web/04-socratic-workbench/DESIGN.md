@@ -148,12 +148,16 @@ Source: `index.html`, picked by the user on 2026-12-31 (bundle 1). Built from th
 Jobs: action `primary` · states `error` with `past-zone` = past our limit, every other state is ink with an icon and words · kinds `kind-1` = our wording (square mark, struck or double underline), `kind-2` = their wording (round mark, struck or single underline) · place `desk` = the open clause: its desk, its row in the list, the words an answer points to.
 
 One color, one job. Green never means good, and blue never means our side. The desk covers about half of the screen; panels stay near white.
+Limits, light: `border` is 1.4:1 on `surface`: quiet lines, never a control's edge. `control-edge` is 3.4:1 on `desk`, 4.7:1 on `surface`: edges, never text. `error` is 4.2:1 on `past-zone`: no text there. `past-zone` is 1.1:1 on `desk` and 1.7:1 on white: never without the outline and the limit mark. `kind-1` 4.7:1 and `kind-2` 5.3:1 on `desk`: text is fine. `kind-2` and `error` differ by only 1.1:1: always with their mark or icon.
+Limits, dark: `border` 1.5:1 on `surface-raised`, `past-zone` 1.5:1 on `desk`, `control-edge` 4.2:1 on `desk`: the same rules.
 Dark: its own set, not an inversion. The desk stays the bluest surface, the sheet is lighter than the panels, the action turns pale with dark text. Theme follows the system, with System, Light and Dark in the account menu.
 
 Details: inline
 
 ## Typography
 Two faces, one job each. **Atkinson Hyperlegible Next** (SIL Open Font License) speaks for the tool: its 1, l, I and 0, O can't be confused, which matters for references such as 11.1(l). **STIX Two Text** (SIL Open Font License) speaks for the contract and the playbook, wherever their words appear, so a quote never looks like the tool's own sentence. Fallbacks: system sans, Times New Roman. Numbers are tabular. The change is 44 px, 34 px on a phone, and the only text over 20 px, apart from the sent message (28 px). Contract text is 17 px, 18 px from 1680 px, at most 66 characters a line.
+
+The gap to our limit is 24 px bold, the change above it 34 px; `change` at its full 44 px stands alone on the reply page.
 
 Details: inline
 
@@ -196,7 +200,7 @@ Details: inline
 | dialog, account menu, message with undo | — | `index.html` `dialog`, `.menu`, `.toast` | built |
 | reply table | — | `index.html` `.tbl` | built |
 
-- **Position scale.** Steps run from best to worst for us, left to right, on every clause. Our limit is always the middle step, also when the steps are not even. It is a real range input; the marker shows its value. In lists and tables the small form keeps the limit in line across all rows.
+- **Position scale.** Steps run from best to worst for us, left to right, on every clause. Our limit is always the middle step, also when the steps are not even; uneven steps say "not to scale" beside the limit, and rows name the distance in the clause's own unit. It is a real range input; the marker shows its value. In lists and tables the small form keeps the limit in line across all rows.
 - **Redline.** Struck and colored: words taken out. Single underline on pale plum: theirs. Double underline on pale green: your reply. Moving the marker rewrites the clause at once.
 - **Primary button.** Its words are the reply: "Keep 24 months", "Counter at 18 months", "Accept 12 months", "Ask sign-off for 15 months". One filled button on the screen, dialogs aside.
 - **Fields.** All share 40 px (44 on touch), 1 px `control-edge`, 8 px corners, a 3 px blue focus ring. Open menus use the same border, corners and pale blue row, with a check on the chosen one.
@@ -225,27 +229,27 @@ Details: inline
 **Signature:** the position scale. Our limit stands in the middle, their edit is drawn as a move across it, and dragging your reply rewrites the clause.
 
 **Rejected defaults:**
-- navy with gold (and its next: oxblood on cream) → blue desk, plum and green for the two sides
-- risk score in a ring, 0 to 100 (and its next: a red, amber, green heat map) → the distance from our own limit, in the clause's own unit
-- sparkle assistant with gradient borders (and its next: numbered footnote circles) → plain questions, links that name the clause
-- three gray panes (and its next: near-black with one loud accent) → the open clause owns the color
-- row of number tiles on top → one line, "5 of 8 past our limit"
+- navy with gold: nothing → the desk color marks the open clause
+- risk score in a ring, 0 to 100: how bad it is → the distance from our own limit, in the clause's own unit
+- sparkle assistant with gradient borders: that a machine answers → "Answers can be wrong. Check the cited words." and links that name the clause
+- three gray panes: which part is being worked on → the open clause owns the color
+- row of number tiles on top: how much is left → one line, "5 of 8 past our limit"
 
 **Conventions:**
-- Job: judge each clause the other side changed, for a commercial lawyer · Check and decide · leads with: the change against our limit · world: redlines, backing sheets, playbooks, clause references
+- Job: judge each clause the other side changed, for a commercial lawyer · compared: their edit against our own limit · answers first: which side of our limit is it, and by how much? · world: redlines, backing sheets, playbooks, clause references
 - Tasks: get a safe v5 out; 1 judge a changed clause, 2 ask what it means and check the source, 3 set the reply and send it
 - Posture: sovereign · expert
 - Use: daily in deal weeks · 30 to 60 minutes · calls interrupt · replies, place and theme are kept in the browser
-- Skeleton: list, open item, side panel · Back returns to the last clause · decisions have undo, sending is confirmed · primary button last in dialogs
+- Skeleton: list, open item, side panel · Back returns to the last clause · decisions have undo, sending is confirmed · primary button last in dialogs · own listbox for every select, open and closed, the user's wish
 - Skin: the scale, the desk color, contract type against tool type
 - Words: "reply", for what we decide on a clause, not "answer" · "answer", only for what the assistant writes · "past our limit", not "high risk" · "ours" and "theirs", not "party A" · "sign-off", not "approval" · "playbook", for our own rules
 
 **Open problems:**
 - The questions are a fixed set with word matching, not a model · `index.html` · 2026-12-31
 - On a phone the redline of the open clause starts just below the first view · `index.html` · 2026-12-31
+- The send dialog offers to show our reason under each counter, but nobody can write such a reason yet · `index.html`, send dialog · 2027-01-01
 
 **Deliberate exceptions:**
-- `fake-select`: own listbox in place of the native select — the user asked that every menu match the app, open and closed · user · 2026-12-31
 - `off-scale-spacing`: 40px — room for the search icon and the clear button inside the field, not a gap · brief · 2026-12-31
 - `off-scale-spacing`: 64px — height of the phone's bottom bar, kept free under the page · brief · 2026-12-31
 

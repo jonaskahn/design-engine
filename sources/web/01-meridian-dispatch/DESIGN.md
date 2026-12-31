@@ -131,6 +131,7 @@ spacing:
   md: 12px
   lg: 16px
   xl: 24px
+  room: 32px
 icons:
   search: "search"
   close: "x"
@@ -206,7 +207,9 @@ Details: inline
 Source: derived from printed sea charts for this product, direction bundle 1; the recommended option was taken as agreed in advance.
 Jobs: action primary, also the outline of a proposal · states error (does not fit, held), warning (waiting for papers, no positions), success (fits) · kinds none: in port, planned and proposed differ by fill and outline · place water, the ground of the plan, with its pale step for the selected item
 
-Charts print everything that is not a physical thing in magenta, so magenta is what a planner proposes and presses. Red-orange is only ever a problem. Ships in port are the solid dark hull; planned ones are white. The bay yellow appears only on the hull picture, for containers still on board.
+Sea charts use magenta for what is not physically there: routes, limits, places where a pilot boards. So magenta is what a planner proposes and presses. Red-orange is only ever a problem. Ships in port are the solid dark hull; planned ones are white. The bay yellow appears only on the hull picture, for containers still on board. `tide-ok` marks the hours with enough water, and the legend names it.
+
+Limits, light theme: `border` is 1.5:1 on `surface-raised` and `water-line` 1.2:1 on `water`: lines only, never the edge of a control. `border-strong` is 3.8:1 on `surface-raised` and 2.6:1 on `water`: an edge, never text; on water always beside a name. `ship-planned` is 1.5:1 on `water`: its outline and its name carry it. `error` is 3.9:1 on `water`: blocks and large text only, small text stands on white (5.7:1). `muted` is 4.6:1 on `water` and 4.8:1 on `quay`: text, but never fainter. `bay` is 2.0:1 on white: only on `hull` (5.7:1).
 
 Dark theme: its own ramp. Water turns deep, hulls turn pale so that "in port" stays the strongest shape, magenta turns to pink with dark text. It follows the device, with a menu to override.
 
@@ -222,7 +225,7 @@ Top bar with product, three sections, search, theme and sample data. One screen 
 
 The plan fills the window height: one hour is (window − 234 px) ÷ hours shown, never under 13 px. North quay 820 m and south quay 600 m share one time axis with the tide beside it.
 
-## Responsive
+### Responsive
 | region | phone, under 640 | tablet, to 900 | small desktop, to 1240 | desktop |
 |---|---|---|---|---|
 | navigation | bottom bar with labels | bottom bar with labels | top bar | top bar |
@@ -295,15 +298,15 @@ Details: inline
 **Signature:** the quay drawn to scale with time running down from it: hull above, next ship below, the overlap as a red block that carries its own length.
 
 **Rejected defaults:**
-- dark navy control room (and its next default: near-black with one loud colour) → light chart water, dark as an equal second theme
-- row of figure cards (and its next default: bento grid) → the list of calls that don't fit
-- one row per berth with coloured bars (and its next default: a colour per ship type) → quay in metres, time downwards, ships at true length
-- world map with ship dots (and its next default: a globe) → arrival against slot on one time line
-- IBM Plex Sans (and its next default: Space Grotesk) → Archivo, used by width
-- teal or orange accent → chart magenta
+- dark navy control room: nothing → dark is an equal second theme that follows the device
+- row of figure cards: how many calls need work → the list of calls that don't fit, each with its length
+- one row per berth with coloured bars: which ship lies where → the quay in metres, time downwards, ships at true length
+- world map with ship dots: whether a ship comes in time → arrival against slot on one time line
+- IBM Plex Sans: nothing → Archivo, because ship names are painted wide
+- teal or orange accent: what can be pressed → chart magenta, for proposals and presses only
 
 **Conventions:**
-- Job: find the ship that no longer fits its berth and give it a slot that works, for berth planners · Watch live, Fit into time · leads with: the length of the clash, in the panel and on the plan · world: quay metres, tide, hulls, chart overprint
+- Job: find the ship that no longer fits its berth and give it a slot that works, for berth planners · compared: the time and water a ship needs against what its berth has left · answers first: which call doesn't fit, and by how much? · world: quay metres, tide, hulls, chart overprint
 - Tasks: settle a clash · follow arrivals against their slots · clear stopped containers before the first lift
 - Posture: sovereign, expert
 - Use: all day and night, interrupted by radio and phone, handed over at shift change; keyboard for the box list (R, H, A), last state kept
@@ -317,6 +320,9 @@ Details: inline
 **Deliberate exceptions:**
 - `off-scale-breakpoint`: 44 — false positive, a touch target size inside a pointer query · platform · 2026-12-31
 - `icon-missing`: search input — false positive, the search icon is written by the I() helper · platform · 2026-12-31
+- `off-scale-spacing`: 34px — the clear button inside a search field needs it · brief · 2027-01-01
+- `off-scale-spacing`: 48px — an empty list keeps some height · brief · 2027-01-01
+- `off-scale-spacing`: 84px — the page ends above the fixed bottom bar · platform · 2027-01-01
 
 ## Do's and Don'ts
 - Do: keep ships and quay to scale; say every length of time in hours and minutes; put the reason beside a blocked action.

@@ -162,10 +162,12 @@ textarea.field{resize:vertical;min-height:64px}
 .move .ar{width:34px;height:34px;align-self:center}
 .move small{font-size:20px;font-weight:600;letter-spacing:0}
 .why{margin-top:var(--s2);max-width:78ch}
-.why .st{font-weight:700;margin-right:2px;vertical-align:top}
+.why .st{display:flex;font-size:24px;line-height:1.25;font-weight:700}
+.lead .move{font-size:34px}
 .scale{position:relative;margin:var(--s4) 0 var(--s3);padding:24px 0 24px}
 .scale .lab{position:absolute;font-size:14px;font-weight:600;white-space:nowrap;line-height:20px}
 .scale .up{top:0}
+.scale .ns{font-weight:400;color:var(--muted)}
 .scale .lab.l-end{transform:translateX(-100%)}
 .scale .dn{bottom:0;left:50%;transform:translateX(-50%)}
 .track{position:relative;height:44px;border-radius:var(--r-control);background:var(--sheet);box-shadow:0 0 0 1px var(--edge)}
@@ -316,7 +318,7 @@ dialog .go{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--
 }
 @media (max-width:1239px){
   .work{grid-template-columns:minmax(0,1fr) 340px;position:relative}
-  .changes{position:absolute;inset:0 auto 0 0;width:300px;z-index:15;display:none;border-right:1px solid var(--edge)} /* slop-ok: one-sided-divider — edge of an overlay drawer */
+  .changes{position:absolute;inset:0 auto 0 0;width:300px;z-index:15;display:none;border-right:1px solid var(--edge)}
   body.drawer .changes{display:flex}
   .only-t{display:inline-flex}
   .top{gap:var(--s4)}
@@ -557,7 +559,7 @@ function status(c){
  const d=S.done[c.id],l=d&&c.l(c.steps[d.i]);
  if(d&&d.ask==='wait')return{t:'Waiting for sign-off',i:'clock'};
  if(d)return{t:({accept:'Accepted ',keep:'Kept ',counter:'Countered at '})[kind(c,d.i)]+l,i:'circle-check'};
- if(isPast(c,vi(c,'v4')))return{t:'Past our limit',i:'alert-triangle',past:1};
+ if(isPast(c,vi(c,'v4')))return{t:c.gap(V(c,'v4')),i:'alert-triangle',past:1};
  return{t:vi(c,'v4')===c.lim?'At our limit':'Inside our limit',i:'check'};
 }
 const stat=(s,x='')=>`<span class="st ${s.past?'past':''} ${x}">${ic(s.i,'s')}${esc(s.t)}</span>`;
@@ -570,7 +572,7 @@ const SEL={
  filter:{label:'Show',get:()=>S.filter,opts:()=>[['all','All 8 changes'],['past','Past our limit'],['in','Inside our limit'],['done','Replied']],set:v=>{S.filter=v;drawList()}},
  scope:{label:'Answer from',up:1,get:()=>S.scope,opts:()=>[['both','Contract, playbook, deals','Also your rules and two signed deals'],['contract','Contract only','Leaves out rules and earlier deals']],set:v=>{S.scope=v;drawThread()}},
  who:{label:'Who signs off',get:()=>F.who,opts:()=>[['Marit Solheim','Marit Solheim','Head of Legal'],['Priya Venkatesan','Priya Venkatesan','Finance director']],set:v=>{F.who=v}},
- to:{label:'Send to',get:()=>F.to,opts:()=>[['Dana Achterberg','Dana Achterberg','Counsel, Corvane Data'],['Corvane legal desk','Corvane legal desk','Shared inbox, 4 people']],set:v=>{F.to=v}}
+ to:{label:'Send to',get:()=>F.to,opts:()=>[['Dana Achterberg','Dana Achterberg','Counsel, Corvane Data'],['Corvane legal desk','Corvane legal desk','Shared inbox, 4 people']],set:v=>{F.to=v;const n=$('#note');if(n)n.value=n.value.replace(/^(Dana|Corvane legal team), /,v==='Dana Achterberg'?'Dana, ':'Corvane legal team, ')}}
 };
 const F={who:'Marit Solheim',to:'Dana Achterberg'};
 function sel(n,o={}){const s=SEL[n],cur=s.opts().find(x=>x[0]===s.get()),id=`s-${n}${o.k||''}`;
@@ -631,10 +633,11 @@ function lead(){
  <p class="move"><span class="${B.by}">${c.s(b)}</span> ${ic('arrow-right','ar')}<span class="vh"> to </span><span class="th">${c.s(t)}</span>${c.u?` <small>${c.u}</small>`:''}</p>
  <p class="why"><span class="st ${isPast(c,i4)?'past':''}">${ic(isPast(c,i4)?'alert-triangle':'check')}${c.gap(t)}.</span> ${same?`Corvane has not moved since ${S.base}.`:c.why(b,t)}</p>
  <div class="scale">${same?lab(pt,false,'th',`${S.base} and v4 ${c.s(t)}`):lab(po,first,B.by,`${B.n} ${B.who} ${c.s(b)}`)+lab(pt,!first,'th',`v4 theirs ${c.s(t)}`)}
- <span class="lab dn">Our limit ${c.s(c.steps[c.lim])}</span>
+ <span class="lab dn">Our limit ${c.s(c.steps[c.lim])}${UNEVEN.includes(c.id)?'<span class="ns">, steps not to scale</span>':''}</span>
  <div class="track"><input type="range" id="pos" data-k="pos" min="0" max="${c.steps.length-1}" step="1" value="${i}" ${d?'disabled':''} aria-label="Your reply on ${c.id}, from best to worst for us" aria-valuetext="${c.l(c.steps[i])}, ${c.gap(c.steps[i])}"><span class="safe"></span><span class="zone"></span>${c.steps.map((s,k)=>`<span class="dot" style="left:${x(k)}"></span>`).join('')}<span class="shift" style="left:${x(Math.min(c.v[S.base],i4))};width:calc((100% - 64px)*${Math.abs(pt-po).toFixed(4)})"></span><span class="lim"></span><span class="mk ${B.by}" style="left:${x(c.v[S.base])}"></span><span class="mk th" style="left:${x(i4)}"></span><span class="pill" id="pill" style="left:${x(i)}">${c.s(c.steps[i])}</span></div></div>
  <div class="answer" id="answer">${answer(c)}</div>`;
 }
+const UNEVEN=['5.1','7.2','9.4','11.3','13.1','14.2'];
 const primary=(c,i)=>{const l=c.l(c.steps[i]);if(isPast(c,i))return `Ask sign-off for ${l}`;return({accept:'Accept ',keep:'Keep ',counter:'Counter at '})[kind(c,i)]+l};
 function answer(c){const i=reply(c),v=c.steps[i],d=S.done[c.id];
  if(d){const s=status(c);return `<p class="say"><b>${stat(s)}</b><span>${d.ask==='wait'?`${esc(d.who)} has your reason. v5 can go once they agree.`:d.ask==='ok'?`${esc(d.who)} signed off. In draft v5.`:`In draft v5, ${d.at}. ${c.e(v)}.`}</span></p>${S.sent?'':`<button class="btn" data-do="redo" data-k="redo">${ic('pencil','s')}Change this reply</button>`}${left().length&&!S.sent?`<button class="btn main" data-do="nextopen" data-k="go">Reply to ${left()[0].id} next</button>`:S.sent?'':`<button class="btn main" data-do="v5" data-k="go">Check reply v5</button>`}`}
@@ -663,7 +666,7 @@ function words(c,mode,open){
   return mode==='redline'||p.c?`<mark data-m="${c.id}|${id}">${h}</mark>`:h}).join('').replace(/ (<\/(?:ins|mark)>)?([,.])/g,'$1$2')}
 const edits=c=>{const n=V(c,S.base)!==V(c,'v4'),w=VER[S.base].by==='o'&&c.x.some(p=>p.t);return n&&w?'2 edits: the number and the wording':n?'1 edit: the number':w?'1 edit: the wording':'No edit since '+S.base};
 function clause(c){const o=c.id===S.open,m=S.view,B=VER[S.base],mine=c.steps&&(o||S.done[c.id]);
- const side=!c.steps||m!=='redline'?'':`<div class="nt">${o?`<span class="muted">${edits(c)}</span>`:stat(status(c))}${o?'':`<button class="btn small" data-open="${c.id}" data-k="o${c.id}">Open ${c.id}</button>`}</div>`;
+ const side=!c.steps||m!=='redline'?'':`<div class="nt">${o?`<span class="muted">${edits(c)}</span>`:stat({...status(c),...(!S.done[c.id]&&isPast(c,vi(c,'v4'))?{t:'Past our limit'}:{})})}${o?'':`<button class="btn small" data-open="${c.id}" data-k="o${c.id}">Open ${c.id}</button>`}</div>`;
  const body=m==='side'&&c.steps?`<div class="pair"><div><p class="hd ${B.by}">${B.n} ${B.who}</p><p>${words(c,'base',o)}</p></div><div><p class="hd th">v4 theirs</p><p>${words(c,'v4',o)}</p></div></div>`:`<p>${words(c,m==='clean'?'v5':'redline',o)}</p>`;
  return `${c.art&&S.art==='all'?`<h2>${c.art}</h2>`:''}<section class="cl ${o?'open':''}" id="c${c.id}" aria-label="${c.id} ${c.t}"><span class="no">${c.id}</span>${body}${side}</section>`}
 function legend(){const B=VER[S.base];
@@ -728,7 +731,7 @@ function nosrc(f){const p=$('#source');if(p.hidden)return;p.hidden=true;hitk=nul
 /* reply v5 */
 function drawV5(){const L=left(),W=CH.filter(c=>S.done[c.id]&&S.done[c.id].ask==='wait'),p4=pastNow(),p5=pastNow(1),el=$('#v5');
  if(S.sent){el.innerHTML=`<div class="v5-in"><div class="done"><h1 id="h1" tabindex="-1" class="vh">Reply v5 sent</h1><h2>v5 is with ${esc(S.sent.to)}</h2><p>Sent ${S.sent.at}. It holds ${CH.filter(c=>kind(c,reply(c))==='accept').length} accepted, ${CH.filter(c=>kind(c,reply(c))==='counter').length} countered and ${CH.filter(c=>kind(c,reply(c))==='keep').length} kept clauses${S.sent.why?', with a reason under each counter':''}. ${p5} of 8 ${p5===1?'is':'are'} still past our limit, down from ${p4}.</p><p class="muted">When Corvane answers, their v6 opens here next to v5.</p><div class="answer"><button class="btn main" data-do="dl">${ic('download','s')}Download issues list</button><button class="btn" data-do="back">Back to the contract</button></div></div></div>`;return}
- el.innerHTML=`<div class="v5-in"><h1 id="h1" tabindex="-1">Reply v5 to Corvane</h1><p class="move"><span class="th">${p4}</span> ${ic('arrow-right','ar')}<span class="vh"> to </span>${p5} <small>of 8 changes past our limit</small></p><p>${L.length?`${L.length} ${L.length===1?'change has':'changes have'} no reply yet and would go back as v4 wrote ${L.length===1?'it':'them'}.`:W.length?`Waiting for ${esc(S.done[W[0].id].who)} on ${W.map(c=>c.id).join(' and ')}. v5 can go once they agree.`:'Every change has a reply. Nothing has gone to Corvane yet.'}</p>
+ el.innerHTML=`<div class="v5-in"><h1 id="h1" tabindex="-1">Reply v5 to Corvane</h1><p class="move">${p5===p4?p4:`<span class="th">${p4}</span> ${ic('arrow-right','ar')}<span class="vh"> to </span>${p5}`} <small>of 8 changes past our limit</small></p><p>${L.length?`${L.length} ${L.length===1?'change has':'changes have'} no reply yet and would go back as v4 wrote ${L.length===1?'it':'them'}.`:W.length?`Waiting for ${esc(S.done[W[0].id].who)} on ${W.map(c=>c.id).join(' and ')}. v5 can go once they agree.`:'Every change has a reply. Nothing has gone to Corvane yet.'}</p>
  <div class="v5-act">${L.length?`<button class="btn main" data-do="nextopen" data-k="go">Reply to ${L[0].id} ${L[0].t.toLowerCase()}</button>`:W.length?`<button class="btn main" data-open="${W[0].id}" data-k="go">Open ${W[0].id}</button>`:`<button class="btn main" data-do="send" data-k="go">${ic('send','s')}Send v5 to Corvane</button>`}<button class="btn" data-do="dl" data-k="dl">${ic('download','s')}Download issues list</button></div>
  <table class="tbl"><caption class="vh">All 8 changes with both versions, our limit and your reply</caption><thead><tr><th scope="col">Clause</th><th scope="col" class="r">${S.base}</th><th scope="col" class="r">v4</th><th scope="col" class="sc">Our limit</th><th scope="col">Your reply</th><th scope="col">What it means</th><th scope="col"><span class="vh">Open</span></th></tr></thead><tbody>${CH.map(c=>{const d=S.done[c.id];return `<tr><td><b>${c.id} ${c.t}</b></td><td class="r" data-l="${S.base}">${c.s(V(c,S.base))}</td><td class="r" data-l="v4">${c.s(V(c,'v4'))}</td><td class="sc">${mini(c)}<span class="vh">Our limit is ${c.s(c.steps[c.lim])}</span></td><td>${stat(d?status(c):{t:isPast(c,vi(c,'v4'))?'No reply, past limit':'No reply yet',i:isPast(c,vi(c,'v4'))?'alert-triangle':'clock',past:isPast(c,vi(c,'v4'))})}</td><td class="muted">${c.e(c.steps[d?d.i:vi(c,'v4')])}</td><td><button class="btn small" data-open="${c.id}" data-k="t${c.id}">${d?'Change':'Reply'}<span class="vh"> ${c.id}</span></button></td></tr>`}).join('')}</tbody></table></div>`}
 function issues(){return ['Issues list, reply v5','Cloud Hosting and Support Agreement, Halden Bay Clinics and Corvane Data, Inc.','Made '+new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+' · sample data','',...CH.map(c=>{const d=S.done[c.id];return `${c.id} ${c.long||c.t}\n  v3 ours: ${c.l(V(c,'v3'))} | v4 theirs: ${c.l(V(c,'v4'))} | our limit: ${c.l(c.steps[c.lim])}\n  Reply: ${d?status(c).t:'no reply yet'}${d&&d.why?'\n  Reason: '+d.why:''}\n`})].join('\n')}
@@ -756,14 +759,14 @@ function shut(d){d.close?d.close():d.removeAttribute('open')}
 function askSign(){const c=by(S.open),v=c.steps[reply(c)],d=$('#d-sign');
  d.innerHTML=`<form novalidate data-f="sign"><h2>Ask sign-off for ${c.l(v)}</h2><p>${c.gap(v)}. ${c.e(v)}.</p><div class="f"><span class="lbl" id="who-l">Who signs off</span>${sel('who')}</div><div class="f"><label class="lbl" for="why">Reason</label><textarea class="field" id="why" rows="3" aria-describedby="why-e"></textarea><p class="err" id="why-e" hidden>${ic('alert-triangle','s')}<span>Write why ${c.l(v)} is acceptable here. The person signing off reads it.</span></p></div><div class="go"><button type="button" class="btn" data-do="shut">Cancel</button><button class="btn main">Ask for sign-off</button></div></form>`;dlg('#d-sign');$('#why').focus()}
 function askSend(){const d=$('#d-send');
- d.innerHTML=`<form novalidate data-f="send"><h2>Send v5 to Corvane?</h2><p>They get the redline with your 8 replies. It can’t be taken back once sent.</p><div class="f"><span class="lbl">Send to</span>${sel('to')}</div><div class="f"><label class="lbl" for="note">Message</label><textarea class="field" id="note" rows="4" aria-describedby="note-e">Dana, our reply to v4 is attached. The points that matter most to us are 11.2 and 11.3.</textarea><p class="err" id="note-e" hidden>${ic('alert-triangle','s')}<span>Write a line to go with the contract.</span></p></div><div class="f"><label class="check"><input type="checkbox" id="reasons"><span class="bx">${ic('check','s')}</span><span>Show our reason under each counter</span></label></div><div class="go"><button type="button" class="btn" data-do="shut">Cancel</button><button class="btn main" id="send-b">Send v5</button></div></form>`;dlg('#d-send')}
+ d.innerHTML=`<form novalidate data-f="send"><h2>Send v5 to Corvane?</h2><p>They get the redline: ${['accept','counter','keep'].map(k=>[CH.filter(c=>kind(c,reply(c))===k).length,{accept:'accepted',counter:'countered',keep:'kept'}[k]]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ')}. ${pastNow(1)} of 8 still past our limit. It can’t be taken back once sent.</p><div class="f"><span class="lbl">Send to</span>${sel('to')}</div><div class="f"><label class="lbl" for="note">Message</label><textarea class="field" id="note" rows="4" aria-describedby="note-e">Dana, our reply to v4 is attached. The points that matter most to us are 11.2 and 11.3.</textarea><p class="err" id="note-e" hidden>${ic('alert-triangle','s')}<span>Write a line to go with the contract.</span></p></div><div class="f"><label class="check"><input type="checkbox" id="reasons"><span class="bx">${ic('check','s')}</span><span>Show our reason under each counter</span></label></div><div class="go"><button type="button" class="btn" data-do="shut">Cancel</button><button class="btn main" id="send-b">Send v5</button></div></form>`;dlg('#d-send')}
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
  if(f==='ask')return ask($('#ask-t').value);
  const t=f==='sign'?$('#why'):$('#note'),er=f==='sign'?$('#why-e'):$('#note-e');
  if(!t.value.trim()){er.hidden=false;t.setAttribute('aria-invalid','true');t.focus();return}
  if(f==='sign'){shut($('#d-sign'));record({ask:'wait',who:F.who,why:t.value.trim()})}
  else{const b=$('#send-b');if(b.getAttribute('aria-disabled'))return;b.setAttribute('aria-disabled','true');b.textContent='Sending v5…';const why=$('#reasons').checked;
-  setTimeout(()=>{shut($('#d-send'));S.sent={to:F.to,why,at:'today at '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};page5();live('v5 sent')},900)}});
+  setTimeout(()=>{if(navigator.onLine===false){b.removeAttribute('aria-disabled');b.textContent='Send v5';const n=$('#note-e');n.lastElementChild.textContent='You are offline, so v5 was not sent. Your message is kept.';n.hidden=false;return}shut($('#d-send'));S.sent={to:F.to,why,at:'today at '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};page5();live('v5 sent')},900)}});
 const DO={
  artback:()=>{S.art='auto';hit=null;hitk=null;drawPaper()},v5:page5,back:()=>go(S.open),prev:()=>step(-1),next:()=>step(1),nextopen:()=>go(left()[0].id),
  decide:()=>isPast(by(S.open),reply(by(S.open)))?askSign():record(),

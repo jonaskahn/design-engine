@@ -140,7 +140,8 @@ Source: direction bundle 1, built from the subject (enamel line signs, signal la
 
 Jobs: action `primary` (one filled button in each view, the selected tab, text actions) · states `warning` = late, `error` = cancelled or wrong, `success` = paid or arrived, always with an icon and a word · kinds `kind-1` = metro (round badge), `kind-2` = tram (square badge), `kind-3` = bus (wide pill), `kind-4` = ferry (hull shape) · place: the open line, as a sign filled with its kind.
 
-- `kind-n` is a fill under white text (5.4:1 or more). `kind-n-bright` is for bars, dots and rings on dark surfaces. Both metro lines share one blue; the badge tells them apart.
+- Why these four hues: yellow, orange, red and green are taken by the action and the states. Blue, teal, violet and red-violet are what is left to tell four vehicles apart; the ferry takes red-violet because it is the farthest from the metro's blue.
+- Limits: `kind-n` 5.4:1 or more under white text, but only 2.9:1 on `surface-raised`: badges and signs with a label, never a bare bar or line. `kind-n-bright` 7.6:1 or more on `surface-raised`: bars, dots, rings, lines. `border` 1.7:1 on `surface-raised`: separators, never text. `outline` 5.1:1 on `surface-raised`, 3.7:1 on `surface-highest`: edges, no small text on `surface-highest`. `primary` 3.9:1 on `kind-1`: a filled button there, never yellow text. `ticket-muted` 6.0:1 on `ticket`: text. Both metro lines share one blue; the badge tells them apart.
 - Neutrals are the dark tones of the yellow, so the iOS and Android surfaces match. Layers differ by tone, not shadow.
 - `ticket` is used for the pass and nowhere else.
 
@@ -232,14 +233,14 @@ Files: ios-phone.html · ios-tablet.html · android-phone.html · android-tablet
 **Signature:** the time bar: your walk, then the time you have left, then the vehicle, drawn to scale under the number it explains. On the pass, days used are punched out of the ticket.
 
 **Rejected defaults:**
-- Amber LED board on black (and its next default: split-flap letters) → enamel line signs on a warm dark ground
-- Plain list of "9 min, 16 min" (and: a countdown ring per row) → "Leave in", with the walk taken off
-- Navy with a neon accent (and: purple gradient) → neutrals from the lamp yellow, colour only where it names a vehicle
-- Street map as the main screen (and: a glowing route line on it) → a schematic with only this city's lines
-- Card with a gradient for the pass (and: a glass wallet card) → a paper ticket
+- amber LED board on black: that it is a departure board → enamel line signs on a warm dark ground
+- plain list of "9 min, 16 min": whether you can still make it → "Leave in", with the walk taken off
+- navy with a neon accent: nothing → neutrals from the lamp yellow, color only where it names a vehicle
+- street map as the main screen: how the lines connect → a schematic with only this city's lines
+- card with a gradient for the pass: how long it lasts → a paper ticket with the used days punched out
 
 **Conventions:**
-- Job: know when to leave to catch the next vehicle, for someone still on the way to the stop · Watch live, Follow a route · leads with: Leave in · world: enamel signs, badges, punched tickets, timetables
+- Job: know when to leave to catch the next vehicle, for someone still on the way to the stop · compared: the walk against the time until it departs · answers first: when must I leave? · world: enamel signs, badges, punched tickets, timetables
 - Tasks: see when to leave · find a way across town · show or renew the pass
 - Posture: transient, intermediate `[suggested]`
 - Use: several times a day · under a minute · walking, one hand, weak signal `[suggested]`
@@ -251,6 +252,7 @@ Files: ios-phone.html · ios-tablet.html · android-phone.html · android-tablet
 **Open problems:**
 - The inspection code is a drawing and holds no data · Pass · 2026-12-31
 - Room on board is sample data; a real product needs a source or must leave it out · Line detail · 2026-12-31
+- A payment that gets no answer has no words yet: say that nobody knows, not to pay again, and where to look · Pass · 2027-01-01
 
 **Deliberate exceptions:**
 - `backdrop-blur` — iOS draws its bars and menus in glass; solid fallback included · platform · 2026-12-31

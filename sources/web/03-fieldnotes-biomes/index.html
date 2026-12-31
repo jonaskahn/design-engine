@@ -366,8 +366,8 @@ dialog::backdrop{background:var(--shade)}
   .arch{grid-template-columns:minmax(0,1fr) 384px}
   .rowx{grid-template-columns:44px minmax(0,1fr) 128px}
   .rowx .c3{display:none}
-  .strip .key{display:none}
 }
+@media (min-width:1001px) and (max-width:1240px){.hero-tx>*{max-inline-size:440px} .strip .wrap{column-gap:16px} .strip .sel{width:230px} .strip .key{column-gap:16px}}
 @media (max-width:1000px){
   .hero-in{height:auto;max-height:none;min-height:0;overflow:visible}
   .hero-in>.slope{position:static;height:auto}
@@ -579,7 +579,7 @@ const topSheet=(t,k,y)=>SHEETS.find(s=>s.t==t&&s.k==k&&s.y==y&&s.lim=='upper').i
 const nSheets=(t,k)=>SHEETS.filter(s=>s.t==t&&s.k==k).length;
 
 const MO=[
- {id:'shrubs',t:'yana',k:'chu',title:'The shrubs are climbing into the cushions',by:'Inés Quishpe-Vaca and Tomas Lindqvist',min:9,
+ {id:'shrubs',t:'yana',k:'chu',title:'One shrub is climbing into the cushions',by:'Inés Quishpe-Vaca and Tomas Lindqvist',min:9,
   deck:'<i>Chuquiraga jussieui</i> now flowers 112 m higher on the west flank of Yanarumi than it did in 1994. Three plants above it are losing ground.',
   v:'+112 m',vl:'upper limit of <i>Chuquiraga jussieui</i>, 1994 to 2026',
   sheets:['FB-1994-0211','FB-2026-0417','FB-2026-0402'],
@@ -590,7 +590,7 @@ const MO=[
    'The belts are not walls. {cal} runs from the upper edge of the forest into the superpáramo, through 806 m of height. {sen} has never been found below 4,420 m.']],
   ['How we walked it',['The 44 plots lie 34 m of height apart. Each is a square of 5 by 5 m, marked in 1994 with an iron pin. We found 41 pins and set the other three again from the old field sketches.',
    'A limit is the lowest or highest plot with a rooted adult plant. We noted seedlings but did not count them. Because plots stand 34 m apart, a limit is known to within 17 m either way, and we read any smaller change as no change.',
-   'At every limit we pressed one plant. Anyone who doubts a name can look at the sheet: {s:FB-1994-0211} is the highest <i>Chuquiraga</i> of the first survey, {s:FB-2026-0417} the highest of the second.']],
+   'At every limit we tied a strip of magenta tape and pressed one plant. Anyone who doubts a name can look at the sheet: {s:FB-1994-0211} is the highest <i>Chuquiraga</i> of the first survey, {s:FB-2026-0417} the highest of the second.']],
   ['Upper limits',['Eight upper limits rose, by 50 to 112 m. Two stayed where they were: {lor} and {hup}.','@fig',
    'The four plants that gained most are not neighbours. They include the grass that covers half the slope and the groundsel that lives nearest the ice, which suggests a cause that acts along the whole flank and not in one belt.']],
   ['Lower limits',['The lower edge tells a different story. Four plants start above 4,000 m. The lower edge of three of them moved up by 130 to 140 m. Further down no lower edge moved by more than 60 m.',
@@ -677,7 +677,7 @@ function slope(t,o){
   if(o.read!=null){const q=at(o.read),n=nrm(distAt(t,o.read));s+=`<path class="readl" d="M${f1(q[0])} ${f1(q[1])}L${f1(q[0]+n[0]*(18+pt*6))} ${f1(q[1]+n[1]*(18+pt*6))}M0 ${f1(q[1])}H${f1(q[0])}"/><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="8" class="readc"/><text class="skytx readt" x="12" y="${f1(q[1]-10)}">${M(o.read)}</text>`}
   if(sx&&o.label){const r=T.r[o.sel],a=at(r[1]),b=sx,g=r[3]-r[1],bw=236,hw=ph*.36;
     const sy=x=>Y(elAt(t,Math.min(d1,Math.max(0,x/W*d1))));let lx=Math.min(a[0]-14,b[0]-hw)-bw,side=0;if(lx<o.label){side=1;lx=Math.max(o.label,b[0]+hw+16)}
-    let ly=side?Math.min(sy(lx+bw)-100,b[1]-90):Math.min(sy(lx+bw)-104,b[1]-20);ly=Math.max(ly,o.lmin||26);
+    let ly=side?Math.min(sy(lx+bw)-100,b[1]-90):Math.min(sy(lx+bw)-104,b[1]-20);ly=Math.max(ly,o.lmin||26);if(o.corner){side=1;lx=o.label;ly=o.lmin}
     if(g&&!side)s+=`<path class="lead-l" d="M${f1(lx)} ${f1(ly+76)}H${f1(a[0])}V${f1(a[1])}"/>`;
     s+=`<g><text class="big" x="${f1(lx)}" y="${f1(ly+38)}">${g?sg(g)+' m':'No change'}</text><text class="bigs" x="${f1(lx)}" y="${f1(ly+62)}">${N(r[1])} m in ${T.y[0]}, ${N(r[3])} m in ${T.y[1]}</text></g>`}
   return s;
@@ -721,14 +721,14 @@ V.home=()=>{const m=MO[0];return{title:'Journal',html:`
 const padOf=W=>Math.max(0,(W-1408)/2)+Math.min(48,Math.max(16,W*.034));
 function drawHero(){const el=$('#hero');if(!el)return;const wide=matchMedia('(min-width:1001px)').matches,W=innerWidth;
   const H=wide?Math.min(860,Math.max(560,innerHeight-144)):W<600?340:Math.round(Math.min(560,W*.64));
-  const o=wide?{W,H,top:Math.round(H*.1),bot:H-Math.round(Math.min(134,H*.19)),sel:st.hero,first:'chu',names:1,beltNames:1,pad:padOf(W),plants:[['pol',H*.17],['esp',H*.14],['lup',H*.12],['sen',H*.11]],big:H*.25,label:padOf(W)+Math.max(540,Math.min(680,W*.47)),lmin:18,pitch:28,d0:18}
+  const o=wide?{W,H,top:Math.round(H*.1),bot:H-Math.round(Math.min(134,H*.19)),sel:st.hero,first:'chu',names:1,beltNames:1,pad:padOf(W),plants:[['pol',H*.17],['esp',H*.14],['lup',H*.12],['sen',H*.11]],big:H*.25,label:padOf(W)+(W<=1240?460:Math.max(540,Math.min(680,W*.47))),lmin:18,pitch:28,d0:18}
     :{W,H,top:W<600?92:H*.16,bot:W<600?H-58:H-134,sel:st.hero,first:st.hero,only:W<600,names:W>=600,beltNames:1,pad:16,plants:[['pol',58],['esp',50],['sen',40]],big:96,label:16,lmin:6,d0:20};
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=slope('yana',o);
   const r=TR.yana.r[st.hero];el.setAttribute('aria-label',`Section through the west flank of Yanarumi, 3,400 to 4,880 m. ${SP[st.hero].n}: upper limit ${M(r[1])} in 1994, ${M(r[3])} in 2026.`)}
 onSel.hs=v=>{st.hero=v;drawHero();say(`${SP[v].n}: ${gain('yana',v)?'upper limit moved by '+sg(gain('yana',v))+' metres':'upper limit did not move'}`)};
 
 function rangeFig(t,on){const T=TR[t],lo=Math.floor(T.p[0][1]/100)*100,hi=Math.ceil(T.p.at(-1)[1]/100)*100,x=e=>f1((e-lo)/(hi-lo)*400);const ks=Object.keys(T.r).sort((a,b)=>T.r[b][3]-T.r[a][3]);
-  return`<figure class="fig"><figcaption>Height range of ${ks.length===10?'ten':['','','','','','five','six'][ks.length]} plants on ${T.s}, ${T.y[0]} and ${T.y[1]}, in metres</figcaption><div class="box"><div class="rng"><div class="rr axr"><span class="rn"></span><div class="ax"><span>${N(lo)} m</span><span>${N((lo+hi)/2)} m</span><span>${N(hi)} m</span></div><span class="ax rv">Top</span></div>${ks.map(k=>{const r=T.r[k];return`<div class="rr"><div class="rn"><button type="button" class="sp" data-act="sp" data-k="${k}" aria-pressed="${k==on}">${SP[k].n}</button></div><svg viewBox="0 0 400 30" preserveAspectRatio="none" class="${k==on?'on':''}" data-row="${k}" aria-hidden="true"><path class="rt" vector-effect="non-scaling-stroke" d="M${x(r[0])} 5H${x(r[1])}V13H${x(r[0])}Z"/><path class="rl" d="M${x(r[2])} 21H${x(r[3])}"/></svg><span class="rv">${gain(t,k)?sg(gain(t,k))+' m':'none'}</span></div>`}).join('')}</div><div class="key" style="margin-top:16px"><span><svg width="32" height="10" aria-hidden="true"><rect x="1" y="1" width="30" height="8" class="k2"/></svg>${T.y[0]}</span><span><svg width="32" height="10" aria-hidden="true"><path d="M0 5H32" class="k3"/></svg>${T.y[1]}</span></div><details class="num"><summary>Show the numbers</summary><div class="tw">${limTable(t)}</div></details></div></figure>`}
+  return`<figure class="fig"><figcaption>Height range of ${ks.length===10?'ten':['','','','','','five','six'][ks.length]} plants on ${T.s}, ${T.y[0]} and ${T.y[1]}, in metres</figcaption><div class="box"><div class="rng"><div class="rr axr"><span class="rn"></span><div class="ax"><span>${N(lo)} m</span><span>${N((lo+hi)/2)} m</span><span>${N(hi)} m</span></div><span class="ax rv" style="display:block">Rise</span></div>${ks.map(k=>{const r=T.r[k];return`<div class="rr"><div class="rn"><button type="button" class="sp" data-act="sp" data-k="${k}" aria-pressed="${k==on}">${SP[k].n}</button></div><svg viewBox="0 0 400 30" preserveAspectRatio="none" class="${k==on?'on':''}" data-row="${k}" aria-hidden="true"><path class="rt" vector-effect="non-scaling-stroke" d="M${x(r[0])} 5H${x(r[1])}V13H${x(r[0])}Z"/><path class="rl" d="M${x(r[2])} 21H${x(r[3])}"/></svg><span class="rv">${gain(t,k)?sg(gain(t,k))+' m':'none'}</span></div>`}).join('')}</div><div class="key" style="margin-top:16px"><span><svg width="32" height="10" aria-hidden="true"><rect x="1" y="1" width="30" height="8" class="k2"/></svg>${T.y[0]}</span><span><svg width="32" height="10" aria-hidden="true"><path d="M0 5H32" class="k3"/></svg>${T.y[1]}</span></div><details class="num"><summary>Show the numbers</summary><div class="tw">${limTable(t)}</div></details></div></figure>`}
 function limTable(t){const T=TR[t];return`<table><thead><tr><th scope="col">Plant</th><th scope="col">Lower ${T.y[0]}</th><th scope="col">Lower ${T.y[1]}</th><th scope="col">Upper ${T.y[0]}</th><th scope="col">Upper ${T.y[1]}</th></tr></thead><tbody>${Object.keys(T.r).sort((a,b)=>T.r[b][3]-T.r[a][3]).map(k=>`<tr><td>${it(k)}</td><td>${N(T.r[k][0])}</td><td>${N(T.r[k][2])}</td><td>${N(T.r[k][1])}</td><td>${N(T.r[k][3])}</td></tr>`).join('')}</tbody></table>`}
 const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-');
 V.monograph=()=>{const m=mono(route.p[1]);if(!m)return V.lost('monograph');st.art[m.id]||=m.k;const T=TR[m.t];
@@ -747,7 +747,7 @@ V.transects=()=>{const w=st.work,t=TR[route.p[1]]?route.p[1]:route.p[1]?null:w.t
 <section class="panel" aria-label="Plants at one height"><div class="rh"><label class="lab" for="rg">Read the slope at</label><output id="rv" for="rg"></output></div><input type="range" id="rg" min="${lo}" max="${hi}" step="10" value="${w.e}"><div class="ends"><span>${N(lo)} m</span><span>${N(hi)} m</span></div><div class="cnt" id="rd"></div><div id="who" aria-live="polite"></div></section></div>
 <section class="wtab" aria-labelledby="h-l"><div class="sec-h" style="margin:0"><h2 id="h-l">Limits of every plant</h2><button class="link" type="button" data-act="csv" data-t="${t}">Download limits (CSV)</button></div><div class="tw" id="wtab"></div></section></div>`,after(){drawWork();drawWTab()}}};
 function drawWork(){const w=st.work,T=TR[w.t],cv=$('#cv');if(!cv)return;const iw=Math.min(1408,innerWidth)-2*Math.min(48,Math.max(16,innerWidth*.034)),W=Math.round(iw-(innerWidth>1000?372:0)),small=innerWidth<=760,H=small?Math.round(W*1.02):Math.round(Math.min(620,W*.56));
-  cv.innerHTML=svgWrap(w.t,{W,H,top:small?70:56,bot:H-(small?64:w.names?136:84),sel:w.k,first:plantOpts(w.t)[0][0],survey:w.sv,names:w.names&&!small,only:0,beltNames:!small,pad:16,plots:w.plots,pins:w.pins,read:w.e,act:1,pitch:small?15:w.names?29:16,d0:18,big:H*.2,label:W*.04,lmin:12,...(w.sv!='both'||small?{label:0}:{})},`role="group" aria-label="Section through ${T.n}. Each line is one plant."`);const p=T.p;$('#vx').textContent=`Heights are drawn ${f1((H-(small?64:w.names?136:84)-(small?70:56))/(p.at(-1)[1]-p[0][1])*1000*p.at(-1)[0]/W)} times too steep.`;drawRead()}
+  cv.innerHTML=svgWrap(w.t,{W,H,top:small?110:56,bot:H-(small?64:w.names?136:84),sel:w.k,first:plantOpts(w.t)[0][0],survey:w.sv,names:w.names&&!small,only:0,beltNames:!small,pad:16,plots:w.plots,pins:w.pins,read:w.e,act:1,pitch:small?15:w.names?29:16,d0:18,big:H*.2,label:W*.04,lmin:12,corner:small,...(w.sv!='both'?{label:0}:{})},`role="group" aria-label="Section through ${T.n}. Each line is one plant."`);const p=T.p;$('#vx').textContent=`Heights are drawn ${f1((H-(small?64:w.names?136:84)-(small?110:56))/(p.at(-1)[1]-p[0][1])*1000*p.at(-1)[0]/W)} times too steep.`;drawRead()}
 function drawRead(){const w=st.work,T=TR[w.t],g=$('#rg'),e=w.e,has=(k,a)=>e>=T.r[k][a]&&e<=T.r[k][a+1],ks=Object.keys(T.r),a=ks.filter(k=>has(k,0)).length,b=ks.filter(k=>has(k,2)).length;
   g.style.setProperty('--p',(e-g.min)/(g.max-g.min)*100+'%');g.setAttribute('aria-valuetext',M(e));
   $('#rv').textContent=M(e);$('#rd').innerHTML=`${a==b?a:`${a} → ${b}`}<span>${a==b?`${a==1?'plant':'plants'} in ${T.y[0]} and in ${T.y[1]}`:`plants, ${T.y[0]} and ${T.y[1]}`}. ${BELT[beltOf(w.t,e)]}.</span>`;

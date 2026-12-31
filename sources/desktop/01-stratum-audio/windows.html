@@ -28,7 +28,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}
 .now>b{position:absolute;left:0;top:-17px;height:34px;line-height:34px;font:var(--big);white-space:nowrap;display:flex;align-items:center;gap:5px}
 .now>b small{font:var(--small);color:var(--fg2)}
 .now::after{content:"";position:absolute;right:0;top:-1px;width:var(--tie);height:2px;background:var(--mark)}
-.verdict{position:absolute;left:0;top:18px;display:flex;align-items:center;gap:5px;font:var(--small);white-space:nowrap}
+.verdict{position:absolute;left:0;top:18px;display:flex;align-items:center;gap:5px;font:600 13px/18px var(--font);white-space:nowrap}
 .verdict .ic{width:14px;height:14px}
 #reads{position:absolute;left:var(--gut);right:14px;bottom:4px;font:var(--small)}
 #reads div{display:flex;justify-content:space-between;line-height:var(--rl)}
@@ -175,7 +175,7 @@ button:disabled{color:var(--off);--icon:var(--off)}
 .pop{background:var(--raised);border:1px solid var(--stroke);border-radius:8px;padding:3px;box-shadow:0 0 2px rgb(0 0 0/.12),0 8px 16px rgb(0 0 0/.14);color:var(--fg);font:var(--body)}
 .mi{height:32px;padding:0 11px;border-radius:4px;gap:32px}.mi kbd{font:var(--small);color:var(--fg2)}
 .oi{height:32px;padding:0 11px;border-radius:3px;gap:10px;position:relative}.oi small{font:var(--small);color:var(--fg2);margin-left:14px}
-.oi .ck{display:none}.oi[aria-selected=true]{background:var(--hov)}.oi[aria-selected=true]::before{content:"";position:absolute;left:0;top:8px;width:3px;height:16px;border-radius:1.5px;background:var(--accent)} /* slop-ok: one-sided — WinUI ComboBox draws this pill itself */
+.oi .ck{display:none}.oi[aria-selected=true]{background:var(--hov)}.oi[aria-selected=true]::before{content:"";position:absolute;left:0;top:8px;width:3px;height:16px;border-radius:1.5px;background:var(--accent)}
 .mi:not([aria-disabled]):hover,.oi:hover{background:var(--hov)}.mi:focus-visible,.oi:focus-visible{outline-offset:-2px}
 .list{min-width:100%}.pop .sep{height:1px;background:var(--stroke);margin:3px -3px}
 .pop.card{padding:15px;width:304px}
@@ -363,8 +363,8 @@ function verdict(ep) {
   if (UI.view === 'before') return { s: 'info', short: `${num(Math.abs(m.o.I - m.tgt))} LU ${m.o.I < m.tgt ? 'under' : 'over'}`, t: 'This is the original recording. No mastering step is applied.', c: 'ab', l: 'Back to mastered' };
   if (m.tp > m.limit + .05) return { s: 'err', short: 'Peaks too high', t: `Peaks reach ${num(m.tp, 1, 1)} dBTP, over the ${num(m.limit)} limit. ${!on('lim') ? 'The Limiter is off.' : last ? 'The ceiling is set too high.' : 'The Limiter is not the last step.'}`, c: 'fixpeak', l: !on('lim') ? 'Turn on Limiter' : last ? 'Lower the ceiling' : 'Move Limiter last' };
   if (Math.abs(m.I - m.tgt) > .5) return { s: 'warn', short: `${num(Math.abs(m.I - m.tgt))} LU ${m.I < m.tgt ? 'under' : 'over'}`, t: `The episode is ${num(Math.abs(m.I - m.tgt))} LU ${m.I < m.tgt ? 'under' : 'over'} the target. ${on('loud') ? 'A step after Loudness changes it.' : 'The Loudness step is off.'}`, c: 'fixloud', l: on('loud') ? 'Move Loudness to the end' : 'Turn on Loudness' };
-  const f = m.flags; if (f.length) { const one = new Set(f.map(x => x.k)).size === 1, low = f.every(x => x.dev < 0); return { s: 'warn', short: 'On target, uneven', t: `${plural(f.length, 'passage')} ${one ? `where ${ep.tr[f[0].k].name} ${low ? 'sits' : 'strays'}` : f.length === 1 ? 'sits' : 'sit'} more than ${m.tol} LU ${low ? 'under' : 'off'} the line`, c: 'raise', l: raiseWord(f) }; }
-  return { s: 'ok', short: 'On target', t: `Ready to export. Every voice stays within ${m.tol} LU of the line.` };
+  const f = m.flags; if (f.length) { const one = new Set(f.map(x => x.k)).size === 1, low = f.every(x => x.dev < 0); return { s: 'warn', short: low ? `On target, ${f.length} too quiet` : 'On target, uneven', t: `${plural(f.length, 'passage')} ${one ? `where ${ep.tr[f[0].k].name} ${low ? 'sits' : 'strays'}` : f.length === 1 ? 'sits' : 'sit'} more than ${m.tol} LU ${low ? 'under' : 'off'} the line`, c: 'raise', l: raiseWord(f) }; }
+  return { s: 'ok', short: 'On target', t: `Ready to export. No voice is more than ${m.tol} LU off for 12 seconds or longer. Music and workshop are not checked.` };
 }
 
 /* ---------- State ---------- */
@@ -426,7 +426,7 @@ function paintHead() { /* playhead, clock and the live meters */
   const i = clamp(Math.floor(e.t / BIN), 0, e.n - 1), k = e.who[i], L = UI.view === 'before' ? e.L0 : e.m.L, off = !e.m.use(i) || (UI.solo != null && UI.solo !== k); let s = 0, c = 0; for (let j = Math.max(0, i - 1); j <= Math.min(e.n - 1, i + 1); j++) { s += L[j]; c++; }
   const wob = UI.play ? Math.sin(e.t * 9.1) * 1.1 + Math.sin(e.t * 23.7) * .8 : .6, M = L[i] + wob, S = s / c, g = SH.chart, H = 15 * g.px;
   for (const [id, v] of [['mM', M], ['mS', S]]) { const f = $('#' + id); f.style.height = (off ? 0 : clamp((v - e.m.tgt + 11) * g.px, 2, H)).toFixed(1) + 'px'; f.className = 'fill ' + e.tr[k].k; }
-  $('#mv').textContent = off ? '\u2013' : num(S); $('#mv').setAttribute('aria-label', off ? 'No signal at the playhead' : `Short-term loudness at the playhead ${num(S)} LUFS`);
+  $('#mv').textContent = off ? '\u2013' : 'S ' + num(S); $('#mv').setAttribute('aria-label', off ? 'No signal at the playhead' : `Short-term loudness at the playhead ${num(S)} LUFS`);
   e.tr.forEach((t, j) => { const f = $(`#tm${j}`), on = j === k && !off; f.style.height = (on ? clamp((M + 36) / 30 * 100, 4, 100) : 3) + '%'; });
   $$('[data-r=time]').forEach(n => n.textContent = clock(e.t, UI.set.tenth)); $$('[data-r=dur]').forEach(n => n.textContent = clock(e.dur)); $$('[data-seek]').forEach(n => { if (n !== document.activeElement || UI.play) n.value = e.t; fillRange(n); });
   const r = $('#ruler'); r.setAttribute('aria-valuenow', Math.round(e.t)); r.setAttribute('aria-valuetext', `${clock(e.t)} of ${clock(e.dur)}, ${e.tr[k].name}`);
@@ -445,7 +445,7 @@ function editor() {
     <div class="meter" role="group" aria-label="Meters at the playhead"><span id="mv" class="mv"></span>${lab.map(v => `<span class="ax" style="top:${y0 - v * g.px}px">${v ? num(v, 0, 1) : '0'}</span>`).join('')}
       <i class="mline" style="top:${y0 - 1}px"></i><span class="bar" data-tip="Momentary, 0.4 s" style="top:${g.top}px;height:${15 * g.px}px"><i id="mM"></i></span><span class="bar b2" data-tip="Short-term, 3 s" style="top:${g.top}px;height:${15 * g.px}px"><i id="mS"></i></span><span class="ml" style="top:${g.top + 15 * g.px + 4}px">M</span><span class="ml b2" style="top:${g.top + 15 * g.px + 4}px">S</span></div>
   </section>
-  <div class="rulerrow"><span class="rl">${plural(e.tr.length, 'track')}</span><div class="ruler seek" id="ruler" role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0" aria-valuemax="${Math.round(e.dur)}" style="width:${pw}px"><div id="ticks"></div><i class="playhead head"></i></div><span class="re"></span></div>
+  <div class="rulerrow"><span class="rl">${plural(e.tr.length, 'track')}, pale: peaks</span><div class="ruler seek" id="ruler" role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0" aria-valuemax="${Math.round(e.dur)}" style="width:${pw}px"><div id="ticks"></div><i class="playhead head"></i></div><span class="re"></span></div>
   <section class="tracks" aria-label="Tracks">${e.tr.map((t, k) => `<div class="track" role="group" aria-label="${esc(t.name)}" style="height:${th}px"><div class="th"><div class="tn"><i class="sw ${t.k}"></i><span class="nm">${esc(t.name)}</span><span class="dv" id="dv${k}"></span></div><div class="tc"><button class="ms" data-cmd="mute" data-a="${k}" aria-pressed="false" aria-label="Mute ${esc(t.name)}" data-tip="Mute">M</button><button class="ms" data-cmd="solo" data-a="${k}" aria-pressed="false" aria-label="Solo ${esc(t.name)}" data-tip="Solo">S</button><input type="range" class="rng" min="-12" max="12" step="0.5" data-gain="${k}" aria-label="Gain, ${esc(t.name)}" data-tip="Gain in dB"><output class="gv" id="gv${k}"></output></div></div>
     <div class="lane seek" style="width:${pw}px"><svg id="w${k}" width="${pw}" height="${th}" viewBox="0 0 ${pw} ${th}" role="img" aria-label="Waveform, ${esc(t.name)}"></svg><i class="playhead"></i></div><div class="tm"><span class="tb ${t.k}"><i id="tm${k}"></i></span></div></div>`).join('')}</section>`;
 }
@@ -529,7 +529,7 @@ const CMD = {
   settings: { l: 'Settings\u2026', k: 'Mod+,', f() { openDlg('settings'); } },
   about: { l: 'About Stratum Audio', f() { openDlg('about'); } },
   keys: { l: 'Keyboard shortcuts', k: 'Mod+/', f() { openDlg('keys'); } },
-  report: { l: 'Copy loudness report', k: 'Mod+Shift+C', on: has, f() { const e = ep(), m = e.m, t = `${SHOW}, episode ${e.id}: ${e.title}\nIntegrated ${num(m.I ?? 0)} LUFS (target ${num(m.tgt)}, original ${num(m.o.I ?? 0)})\nTrue peak ${num(m.tp, 1, 1)} dBTP\nLoudness range ${num(m.lra)} LU\n` + e.tr.map((x, i) => `${x.name}: ${m.avg[i] == null ? 'muted' : num(m.avg[i] - m.tgt, 1, 1) + ' LU from target'}`).join('\n'); const no = () => say('The browser did not allow copying. Click in the page and try again.'); try { navigator.clipboard.writeText(t).then(() => say('Loudness report copied.'), no); } catch (x) { no(); } } },
+  report: { l: 'Copy loudness report', k: 'Mod+Shift+C', on: has, f() { const e = ep(), m = e.m, t = `${SHOW}, episode ${e.id}: ${e.title}\nMeasured ${new Date().toLocaleDateString('en-GB', { dateStyle: 'long' })}\n${plural(m.flags.length, 'passage')} more than ${m.tol} LU off the line\nIntegrated ${num(m.I ?? 0)} LUFS (target ${num(m.tgt)}, original ${num(m.o.I ?? 0)})\nTrue peak ${num(m.tp, 1, 1)} dBTP\nLoudness range ${num(m.lra)} LU\n` + e.tr.map((x, i) => `${x.name}: ${m.avg[i] == null ? 'muted' : num(m.avg[i] - m.tgt, 1, 1) + ' LU from target'}`).join('\n'); const no = () => say('The browser did not allow copying. Click in the page and try again.'); try { navigator.clipboard.writeText(t).then(() => say('Loudness report copied.'), no); } catch (x) { no(); } } },
   newep: { l: 'New episode', k: 'Mod+N', f() { let e = EPS.find(x => !x.tr); if (!e) { const id = String(Math.max(...EPS.map(x => +x.id)) + 1); e = { id, title: 'Untitled', dur: 1, z: 1, s: 0, t: 0, hist: [], fut: [], doc: newDoc([]) }; EPS.unshift(e); } run('ep', e.id); } },
   add: { l: 'Add tracks\u2026', on: () => !has() && !UI.busy, f() { UI.busy = true; refresh(); const e = ep(); setTimeout(() => { UI.busy = false; Object.assign(e, { title: 'A drawer that sticks', dur: 1740, tracks: [['Bettina', 'host', -17.5], ['Ferran', 'guest', -20.9], ['Music', 'music', -18.1]] }); build(e); e.doc = newDoc(e.tracks); e.t = 0; e.m = null; detailKey = ''; refresh(true); say('Added 3 tracks and measured them.'); }, 900); } },
   ep: { f(id) { const e = EPS.find(x => x.id === id); closePop(); if (!UI.open.includes(id)) UI.open.push(id); UI.play = false; UI.ep = e; UI.solo = null; bars = null; gesture = null; SH.onep && SH.onep(); refresh(true); } },
