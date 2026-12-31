@@ -3,7 +3,7 @@
 
 # Design Engine
 
-**Interfaces that feel at home on each platform.**
+**Real apps, web and native, that fit their platform.**
 
 An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games, terminals and apps inside other apps. Emails with the plugin or the full edition.
 
