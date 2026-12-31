@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.1.0 — a DESIGN.md that stays true
+
+- **Code against DESIGN.md:** the scanner reports colors, corners, text sizes and fonts in the code that `DESIGN.md` does not list, and names the nearest token: "`#ff00aa`, nearest `accent`". It reads CSS, SCSS, Tailwind, styles in code, Swift, Kotlin, Dart and XAML, and the token files your `DESIGN.md` names. Reported, never counted. Silent when no color of the project is in the file.
+- **An old DESIGN.md:** `project.mjs stale` lists files, components and colors it names that are gone. `slop-scan.mjs --waivers` lists exceptions that cover nothing any more. The skill says so in one line and never repairs it during other work.
+- **Faults and habits:** about 20 new rules for things the code already shows, from a lost focus outline on a button to pale text on its own background, a skipped heading, a stripe drawn with `::before` or graph paper behind a page.
+- **Words:** empty error phrases with "please try again", German error, button and link phrases, and translation files (`.xcstrings`, `.arb`, `.resx`, `.po`), one finding a key.
+- **How often the new rules are right:** read by hand, 292 alerts in 40 public projects. First draft 33%, then 49%, then 50% after repairs. So nearly all of them are only reported and never counted. Two groups held and count as Soft: the empty error phrases (12 of 12 in the last reading) and the German button phrases (15 of 15). Six rules were taken out again. The rules that compare with `DESIGN.md` could not be measured: none of the 40 projects has one (`evals/README.md` → 1h).
+- **Pull requests:** `--changed` scans only what git reports as changed, `--github` shows findings beside the code. A ready workflow stands in `docs/checks.md`. Only Floor and Hard fail the job.
+- **Hard moments:** words for "we don't know", "it partly worked" and "this can't be undone", and how buttons read in other languages (`elements/copy.md` → Hard moments). One word for one thing, kept in `DESIGN.md`.
+- **Faults are not house rules:** when the skill writes a `DESIGN.md` from existing code, a fault goes under **Open problems**, not under the rules.
+- **Room:** example layouts, the questions and the `DESIGN.md` form are files of their own, so changes and reviews load 2 to 7 KB less. New designs load about 1.5 KB more than in 5.0.1, for the words above. All size limits are new: what a job loads today plus 5 KB. Most went down; for a color change, a new web app, a new work tool, a new dashboard, a landing page, an app for two phones, game menus, a TV app and a terminal app they went up by 1 to 6 KB, because the old limits left no room at all.
+- **Not done:** `platforms/web/basics.md` and `responsive.md` stay two files, because apps inside other apps load only the first.
+- **Speed:** a scan of a large project takes about a quarter longer than in 5.0.1.
+- **Tests:** 188, and 64 of 64 deliberate rule breaks are caught.
+
 ## 5.0.1 — small repairs
 
 - **Comments that accept a finding:** one `slop-ok` comment now covers one place: its own line and the next line of code. It used to hide every match of that rule in the file. **Old projects may see findings that were hidden before.** For a whole project, write the exception in `DESIGN.md` under "Deliberate exceptions".
