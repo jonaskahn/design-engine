@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.0.1 — small repairs
+
+- **Comments that accept a finding:** one `slop-ok` comment now covers one place: its own line and the next line of code. It used to hide every match of that rule in the file. **Old projects may see findings that were hidden before.** For a whole project, write the exception in `DESIGN.md` under "Deliberate exceptions".
+- **Every place is named:** a finding that groups several matches prints up to five more lines, and `--json` has them all (`places`).
+- **Right to left:** a box centred with `left: 50%` and `translateX(-50%)`, `left: 0` with `right: 0`, and equal margins on both sides are no longer reported. A lonely `margin-left` still is.
+- **Missing files:** `--design`, `--measures`, `--baseline` or `--screen` with a file that is not there stops with exit code 2. It used to scan without your rules and say "clean".
+- **Color variables:** `color: var(--ink)` is judged by the color behind the name, in light and dark, up to three steps deep. Used by pure black on white and by purple gradients. A name with two values, or with none, stays silent. The scan of a large folder takes about 3% longer.
+- **Less strict:** a thin line on one side in a border color is Soft now. A stripe over 1px, or any line in the accent color, stays Hard, and `borders: strict` makes all of them Hard. One font family is normal in tools and native apps. A noun may be the title of a screen ("Invoices").
+- **No downloads:** the slop gate no longer offers `npx impeccable detect`, and the DESIGN.md tool runs only when your project already has it.
+- **Tests:** 177, now on Windows too (that part runs only on GitHub, and has not run yet). A version without a changelog entry fails.
+- **Not measured again:** how often the scanner's serious alerts are right (75% in 5.0.0). Thin lines no longer count as serious, so the number will differ.
+
 ## 5.0.0 — wider reach
 
 - **Apps inside other apps:** `products/hosted-app.md` for browser extensions, Shopify, apps in Claude and ChatGPT, Telegram mini apps and widgets on other sites. Six questions decide the frame, the box, the colors, the next level, the permissions and the store's rules; one row per host holds its numbers and its link. Zalo's row is empty: its guide could not be opened.
