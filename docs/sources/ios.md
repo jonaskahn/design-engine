@@ -3,6 +3,7 @@
 Maintainer notes for `skills/design-engine/platforms/ios/look.md` and `extras/platforms/ios/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
+- Simulator, dark appearance from the command line (Apple staff, accepted answer), read 2026-12-31: https://developer.apple.com/forums/thread/121115. Not found on a page of Apple: the `io … screenshot` and `content_size` commands (◌ in `platforms/duties/mobile.md` → Look at it).
 - HIG: https://developer.apple.com/design/human-interface-guidelines/
 - HIG Designing for iPhone Duo: https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
 - HIG SF Symbols: https://developer.apple.com/design/human-interface-guidelines/sf-symbols

@@ -26,3 +26,16 @@ Duties on iOS, iPadOS and Android. Rule and judging: `platforms/duties/all.md`. 
 | notifications | urgency is honest; marketing only after a clear opt-in, never time sensitive; choices inside the app ✓ | one channel per kind, honest priority, grouped; no ads or cross-promotion ✓ |
 | offline | loaded content stays readable, a failed send is kept ◌ | reading stored content works; a failed send is kept or retried ✓ |
 | sharing, filling in | system share sheet ◌ | system share sheet, autofill hints ✓ |
+
+## Look at it
+
+Read each setting first, and write it down. Put it back after the picture, also when the check fails: it belongs to the user's machine.
+
+| step | iOS Simulator | Android emulator or device |
+|---|---|---|
+| picture | `xcrun simctl io booted screenshot <temp>/a.png` ◌ | `adb exec-out screencap -p > <temp>/a.png` ✓ |
+| dark | `xcrun simctl ui booted appearance dark` ✓ | `adb shell cmd uimode night yes` ◌ |
+| largest text | `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large` ◌ | `adb shell settings put system font_scale 2.0` ◌ |
+| read it, put it back | the same command with no value reads it ◌; then set what it said | `adb shell cmd uimode night`, `adb shell settings get system font_scale` ◌; `null` means never set: `settings delete system font_scale` ◌ |
+
+◌ here: the command answers with an error, use the settings screen instead.

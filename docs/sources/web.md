@@ -9,6 +9,7 @@ Maintainer notes for `skills/design-engine/platforms/web/look.md`. Verified as o
 - GOV.UK focus states (focus rigour): https://design-system.service.gov.uk/get-started/focus-states/
 - USWDS spacing units and settings (scale and focus rigour): https://designsystem.digital.gov/design-tokens/spacing-units/ · https://designsystem.digital.gov/documentation/settings/
 - shadcn/ui theming (rejected as default: stock kit counts as unset, ring below 3:1): https://ui.shadcn.com/docs/theming
+- WCAG 2.2, 1.1.1 Non-text Content and 1.2.2 Captions (Prerecorded), both level A, read 2026-12-31: https://www.w3.org/TR/WCAG22/
 - WCAG 2.2 target size minimum (2.5.8): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 - WCAG 2.2 focus appearance (2.4.13): https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html
 - MDN system colors, accent-color, font-family: https://developer.mozilla.org/en-US/docs/Web/CSS/system-color · https://developer.mozilla.org/en-US/docs/Web/CSS/accent-color · https://developer.mozilla.org/en-US/docs/Web/CSS/font-family

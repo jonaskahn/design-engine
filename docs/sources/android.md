@@ -3,6 +3,7 @@
 Maintainer notes for `skills/design-engine/platforms/android/look.md` and `extras/platforms/android/tokens.json`. Verified as of 2026-12-15. Refresh the rows these sources back when you re-check, then bump the date in both files.
 
 ## Sources
+- adb, `screencap` over `exec-out`, read 2026-12-31: https://developer.android.com/tools/adb. Not on that page: `cmd uimode night` and `font_scale` (◌ in `platforms/duties/mobile.md` → Look at it).
 - Compose Material3 releases: https://developer.android.com/jetpack/androidx/releases/compose-material3
 - Compose Nov 2026 release: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
 - Android 17 is here: https://developer.android.com/blog/posts/android-17-is-here

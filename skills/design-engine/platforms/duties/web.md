@@ -13,6 +13,7 @@ Duties in a browser, beside the accessibility floor (`rules/base.md` → Floors)
 | user settings | reduced motion, more contrast and forced colors are honored ✓ MDN: `prefers-reduced-motion`, `prefers-contrast`, `forced-colors` |
 | time limits | the user can turn off, change or extend a limit (2.2.1) ✓ |
 | screen reader | name, role and state on every control (4.1.2) ✓; results, errors and progress are announced without moving focus (4.1.3) ✓ |
+| pictures, video | a picture with meaning has a text alternative that says the same; a decorative one has an empty `alt` (1.1.1) ✓; recorded video with sound has captions (1.2.2) ✓ |
 | filling in | fields about the user carry `autocomplete` (1.3.5) ✓; nothing is asked twice in one process (3.3.7) ✓; sign-in lets password managers fill and paste work (3.3.8) ✓ |
 | consistency | navigation, help and the names of repeated functions stay the same across pages (3.2.3, 3.2.4, 3.2.6) ✓ |
 | browser parts | a link is a link: it opens in a new tab and its address can be copied; text can be selected and found in page; browser shortcuts keep their meaning ◌ |
