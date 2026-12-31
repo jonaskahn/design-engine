@@ -8,7 +8,7 @@ Demos: twelve made-up products, with full-size screenshots for every platform. N
 
 - **TrailPulse** — offline topo hiking & elevation companion: [iPhone](mobile-01-trailpulse-ios-phone.png) · [iPad](mobile-01-trailpulse-ios-tablet.png) · [Android](mobile-01-trailpulse-android-phone.png) · [Android tablet](mobile-01-trailpulse-android-tablet.png)
 - **Kinfolk Kitchen** — weekly meal planner & scalable prep: [iPhone](mobile-02-kinfolk-kitchen-ios-phone.png) · [iPad](mobile-02-kinfolk-kitchen-ios-tablet.png) · [Android](mobile-02-kinfolk-kitchen-android-phone.png) · [Android tablet](mobile-02-kinfolk-kitchen-android-tablet.png)
-- **Cadence Transit** — multimodal transit & NFC pass, dark: [iPhone](mobile-03-cadence-transit-ios-phone.png) · [iPad](mobile-03-cadence-transit-ios-tablet.png) · [Android](mobile-03-cadence-transit-android-phone.png) · [Android tablet](mobile-03-cadence-transit-android-tablet.png)
+- **Cadence Transit** — multimodal transit & pass, dark: [iPhone](mobile-03-cadence-transit-ios-phone.png) · [iPad](mobile-03-cadence-transit-ios-tablet.png) · [Android](mobile-03-cadence-transit-android-phone.png) · [Android tablet](mobile-03-cadence-transit-android-tablet.png)
 
 ## Web
 
