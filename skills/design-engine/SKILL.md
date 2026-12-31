@@ -3,7 +3,7 @@ name: design-engine
 description: Design, redesign, fix or review a UI, screen, page or app for web, iOS, Android, macOS and Windows (email, GNOME, KDE and Qt in the plugin or with the full edition). Use it to sketch something new, fix or restyle one part, match a URL, screenshot or app, give a product a new look, or critique and score a design. Gives only the output the user wants, such as the changed code, a mockup, a prompt or a DESIGN.md. Not for implementing a complete spec as written.
 license: GPL-3.0
 metadata:
-  version: "4.2.0"
+  version: "4.3.0"
 ---
 
 # Design Engine

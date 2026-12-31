@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.3.0 — every kind of app
+
+- **One map of products (core):** `products/index.md` names all 38 kinds (11 web, 15 mobile, 12 desktop) and 5 flows, from a status page to a wallet or a file manager. They used to be in the full edition only. The skill reads the one heading that fits, under 1 KB.
+- **Unknown devices:** a watch, a TV, a kiosk or a bike computer is no longer "not supported". `products/unknown-device.md` settles frame, input, distance, limits, size and what happens when it is left alone. Every size has a link, or stands as an open placeholder. Never a made-up number.
+- **Work tools:** `products/web/line-of-business.md` for ERP, CRM, HR, finance, stock and case work: tables, editing, bulk changes, approvals, history, import, export, roles and keyboard.
+- **Plugin:** the Claude Code plugin now also has email, GNOME, KDE, Qt and brand references. The files were already on disk and never found. Medium and heavy reviews, the probe, the library and the user store stay with the full edition.
+- **Project facts first:** `scripts/project.mjs facts` lists the components a project has, by use, with its tokens, icons, fonts and screens. It only reads. A plan may name only what is there (`intake/project.md` → Facts first).
+- **Nothing lost:** `project.mjs keep` before a change and `lost` after it compare links, fields, actions and test names, in web code, SwiftUI, Compose, Flutter, XAML and QML. The report says `kept: 14 of 14 links`. A small fix (`part`) skips it.
+- **Stress test:** `checks/stress.md` tries long names, empty and huge lists, server errors, offline and four hard languages, with its own rows for web, phone and desktop. Say "will this hold up?" or `tune · stress`. New screens with real data and reviews get it too.
+- **Honest data:** zero, missing, not loaded, waiting and out of date must look different (`UX-H14`, a new Hard rule, judged by eye).
+- **Cost:** a new web app loads 205 KB (191 before), a review 139 KB (126), a color change 139 KB (133). A small fix stays at 23 KB.
+- **Not measured:** whether the results are better. Cases 63 to 68 in `evals/README.md` are ready for a blind comparison with 4.2.0.
+
 ## 4.2.0 — lighter for small jobs, safer to change
 
 - **Small fixes:** "fix this button" has its own route, `part` (`modes/part.md`). It opens 4 skill files, 22 KB, where it used to open 20 files and 135 KB: 31 KB when the part takes input, 36 KB when it moves. It finds the cause, fixes it there, scans the file and reports in three lines. A job that turns out larger goes on as `tune`. In the full edition a small fix stays as light: it opens no extras.
