@@ -1,0 +1,1 @@
+Design the email a small bicycle repair shop sends when a repair is ready: what was done, what it costs, photos drawn as simple illustrations, when to collect, and what to watch for.

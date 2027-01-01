@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today · Hiveward</title>
+<meta name="description" content="Which of a beekeeping cooperative's 140 hives need a visit today, why, and the drive that reaches them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Stencil:opsz,wght@10..72,700..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20,600,0,0&icon_names=ac_unit,arrow_back,arrow_downward,arrow_upward,check,close,dark_mode,expand_more,graphic_eq,keyboard_arrow_down,keyboard_arrow_up,search,sensors_off,warning&display=block" rel="stylesheet">
+<style>
+/* Tokens. Field steps run from the farthest yard (north) to the nearest (south). */
+:root{
+  color-scheme:light;
+  --surface:#f3f7f4; --raised:#ffffff; --sunk:#e3ebe6; --ink:#10261c; --muted:#4d6359; --line:#c3d0c9; --edge:#73887e;
+  --action:#1d4ed0; --on-action:#ffffff; --action-pale:#e0e8fc; --focus:#1d4ed0;
+  --error:#b3261e; --ok:#1c6b45;
+  --sky:#c9e2ec; --on-sky:#10261c; --sky-muted:#3a5146; --sky-edge:#5d7a82;
+  --far:#3f7f69; --f0:#2b6b53;--f1:#28654e;--f2:#245f49;--f3:#215844;--f4:#1d523f;--f5:#1a4c39;--f6:#164634;--f7:#13402f;--f8:#0f3a2a;
+  --hive:#f4f8f5; --hive-gap:#8fa89c; --on-field:#f4f8f5; --on-field-2:#d3e3da;
+  --road:#26302c; --on-road:#f1f5f2; --on-road-2:#b9c6bf; --road-line:#e8eeea;
+  --k-swarm:#ffd02e; --k-hungry:#ff9466; --k-cold:#86e3f2; --k-full:#c3a8ff; --k-silent:#cfd8d3; --k-check:#f4f8f5; --on-kind:#14211b;
+  --usual:#d5e2db;
+  --display:"Big Shoulders Stencil","Arial Narrow",Impact,sans-serif;
+  --text:Barlow,"Segoe UI",system-ui,sans-serif;
+  --r:4px; --ease:cubic-bezier(.2,0,0,1);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --surface:#121d19; --raised:#1a2823; --sunk:#0c1512; --ink:#e6eeea; --muted:#a3b8ae; --line:#31433b; --edge:#7d958a;
+  --action:#9db8ff; --on-action:#0b1540; --action-pale:#24304f; --focus:#9db8ff;
+  --error:#ff9c8f; --ok:#85d3a6;
+  --sky:#101b26; --on-sky:#e6eeea; --sky-muted:#a9bac4; --sky-edge:#6d8590;
+  --far:#2b574b; --f0:#234d42;--f1:#20473d;--f2:#1c4137;--f3:#193a32;--f4:#16342c;--f5:#122e27;--f6:#0f2822;--f7:#0b221c;--f8:#081c17;
+  --hive:#c9d8d0; --hive-gap:#5d7469; --on-field:#eef4f0; --on-field-2:#b7cabf;
+  --road:#050a08; --on-road:#e6eeea; --on-road-2:#a3b3ab; --road-line:#bccac2;
+  --k-swarm:#f2c52c; --k-hungry:#f48d61; --k-cold:#7cd6e5; --k-full:#b99df5; --k-silent:#a9b6af; --k-check:#c9d8d0;
+  --usual:#2a3d35;
+}
+*,*::before,*::after{box-sizing:border-box}
+:where(body,h1,h2,h3,p,ul,ol,dl,dd,figure,table){margin:0;padding:0}
+:where(ul,ol){list-style:none}
+:where(button,input){font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%}
+body{font:500 15px/1.42 var(--text);font-feature-settings:"tnum";color:var(--ink);background:var(--surface)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{font:600 20px/1 "Material Symbols Sharp";width:20px;height:20px;overflow:hidden;flex:none;display:block;white-space:nowrap;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:90;background:var(--raised);padding:8px 16px;border-radius:var(--r)}
+.skip:focus{top:8px}
+
+/* Buttons: a flat painted box */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:var(--r);border:1px solid var(--edge);background:var(--raised);color:var(--ink);font-weight:600;cursor:pointer;text-align:center}
+.btn:hover{background:var(--sunk)}
+.btn:active{background:var(--line)}
+.btn.main{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.btn.main:hover{background:color-mix(in oklab,var(--action) 88%,var(--ink))}
+.btn.icon{padding:0;width:36px;min-height:36px}
+.btn[aria-disabled=true]{color:var(--muted);border-color:var(--line);background:transparent;cursor:default}
+.link{background:none;border:0;padding:6px 0;font-weight:600;color:var(--action);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+
+/* Select: one control for the whole app, closed and open */
+.sel{position:relative;display:grid;gap:4px;min-width:0}
+.sel-l{white-space:nowrap;font-size:13px;font-weight:600;color:var(--muted)}
+.sel-b,.field{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 8px 8px 12px;border:1px solid var(--edge);border-radius:var(--r);background:var(--raised);font-weight:600;text-align:left;cursor:pointer}
+.sel-b:hover{background:var(--sunk)}
+.sel-b span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel-b[aria-expanded=true]{border-color:var(--action);background:var(--action-pale)}
+.sel-list{position:absolute;z-index:60;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:300px;max-height:324px;overflow:auto;padding:4px;background:var(--raised);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 10px 28px rgba(8,28,20,.28)}
+.sel-list.end{left:auto;right:0}
+.sel-list li{display:flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px 8px 8px;border-radius:2px;cursor:pointer;font-weight:500}
+.sel-list li .i{visibility:hidden;color:var(--action)}
+.sel-list li[aria-selected=true]{font-weight:700}
+.sel-list li[aria-selected=true] .i{visibility:visible}
+.sel-list li.at{background:var(--action-pale)}
+.field{cursor:text;font-weight:500;padding:0 4px 0 8px}
+.field .i{color:var(--muted)}
+.field input{flex:1;min-width:0;width:100%;min-height:38px;border:0;background:none;padding:0;outline:0;font-weight:600}
+.field input::placeholder{color:var(--muted);font-weight:500}
+.field:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.field button{width:32px;height:32px;display:grid;place-items:center;border:0;background:none;border-radius:2px;cursor:pointer}
+.field button:hover{background:var(--sunk)}
+
+/* Checkbox */
+.chk{position:relative;display:grid;place-items:center;width:32px;height:32px;flex:none;cursor:pointer}
+.chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chk .box{width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--edge);border-radius:3px;background:var(--raised);color:transparent}
+.chk .box .i{font-size:18px;width:18px;height:18px}
+.chk input:checked+.box{background:var(--ink);border-color:var(--ink);color:var(--raised)}
+.chk:hover .box{border-color:var(--ink)}
+.chk input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Top bar */
+.top{display:flex;align-items:center;gap:28px;min-height:56px;padding:0 20px;background:var(--surface);position:relative;z-index:40}
+.brand{display:flex;align-items:center;gap:8px;font:800 26px/1 var(--display);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.brand svg{width:22px;height:26px;display:block}
+.top nav{display:flex;gap:4px;flex:1}
+.top nav a{display:flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:var(--r);font-weight:600;color:var(--ink);text-decoration:none}
+.top nav a:hover{background:var(--sunk)}
+.top nav a[aria-current=page]{background:var(--ink);color:var(--surface)}
+.top .sel{display:flex;align-items:center;gap:8px}
+.top .sel-b{min-height:36px;padding-block:4px}
+.tools{display:flex;gap:16px}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 408px;height:calc(100vh - 56px);height:calc(100dvh - 56px);min-height:640px}
+.left{min-width:0;display:flex;flex-direction:column;min-height:0}
+.panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--surface)}
+
+/* Land: sky, distant hill, nine yards */
+.land{--rh:clamp(47px,calc((100dvh - 276px)/9.56),92px);--u:calc(var(--rh)/10);--cap:calc(var(--u)*1.7);--x0:20.5%;--px:3.1%;--w:calc(var(--u)*3.1);--wf:calc(var(--u)*4.7);flex:1;display:flex;flex-direction:column;background:var(--sky);position:relative;min-height:0}
+.sky{height:108px;padding:12px 20px 0;color:var(--on-sky);display:flex;justify-content:space-between;gap:24px}
+.lead{display:flex;align-items:center;gap:16px;align-self:flex-start}
+.lead b{font:900 80px/.84 var(--display)}
+.lead h1{font-size:24px;line-height:1.1;font-weight:700}
+.lead p{font-size:14px;color:var(--sky-muted);margin-top:4px;text-wrap:balance}
+.key{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-content:flex-start;max-width:620px}
+.key button{display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 12px 4px 4px;border:1px solid var(--sky-edge);border-radius:var(--r);background:transparent;font-size:14px;font-weight:600;cursor:pointer}
+.key button:hover{background:color-mix(in oklab,var(--sky) 88%,var(--ink))}
+.key button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tile{width:24px;height:24px;border-radius:2px;display:grid;place-items:center;flex:none;background:var(--k);color:var(--on-kind)}
+.tile .i{font-size:18px;width:18px;height:18px}
+.k-swarm{--k:var(--k-swarm)}.k-hungry{--k:var(--k-hungry)}.k-cold{--k:var(--k-cold)}.k-full{--k:var(--k-full)}.k-silent{--k:var(--k-silent)}.k-check{--k:var(--k-check)}
+.distant{height:calc(var(--u)*5.5);flex:none;position:relative;color:var(--far)}
+.distant svg{position:absolute;inset:0;width:100%;height:calc(100% + var(--cap))}
+.yard{position:relative;height:var(--rh);flex:none}
+.yard:last-of-type{flex:1 0 var(--rh)}.yard:last-of-type .body{bottom:0}
+.cap{position:absolute;left:0;top:0;width:100%;height:var(--cap);display:block;fill:var(--f)}
+.body{position:absolute;left:0;right:0;top:calc(var(--cap) - 1px);bottom:calc(var(--cap)*-1 - 1px);background:var(--f)}
+.mark{position:absolute;right:1.2%;width:calc(var(--u)*8.4);height:calc(var(--u)*6);fill:var(--f);display:block}
+.yname{position:absolute;left:12px;top:calc(var(--u)*2.1);width:17%;min-height:36px;padding:0 6px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:8px;align-items:center;text-align:left;border:0;background:none;color:var(--on-field);cursor:pointer;border-radius:var(--r);line-height:1.2}
+.yname:hover .n{text-decoration:underline;text-underline-offset:3px}
+.yname .no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;grid-row:span 2}
+.yname .no.on{background:var(--road-line);color:#10261c}
+.yname .n{font-weight:700;font-size:16px;white-space:nowrap}
+.yname .s{font-size:13px;color:var(--on-field-2);white-space:nowrap}
+.hv{position:absolute;padding:0;border:0;background:none;cursor:pointer;left:calc(var(--x0) + var(--px)*var(--n));width:max(24px,var(--w));height:max(24px,calc(var(--u)*var(--h)));display:flex;align-items:flex-end;justify-content:center;top:calc(var(--cap)*var(--y) + var(--u)*var(--d) - max(24px,calc(var(--u)*var(--h))));margin-left:-12px}
+.hv svg{position:absolute;bottom:0;left:50%;margin-left:calc(var(--w)*-.5);width:var(--w);height:calc(var(--u)*var(--h))}
+.hv .wood{fill:var(--hive)}.hv .gap{fill:var(--hive-gap)}
+.hv.watch .roof{fill:var(--k)}
+.hv.silent .wood{fill:none;stroke:var(--hive);stroke-width:1.6;stroke-dasharray:3 2.4}
+.hv:hover svg{filter:brightness(1.12)}
+.hv:focus-visible{outline-color:var(--on-field)}
+.hv.out{width:max(24px,var(--wf));z-index:2;margin-left:calc(var(--wf)*-.5)}
+.hv.out svg{width:var(--wf);margin-left:calc(var(--wf)*-.5)}
+.hv.out .wood{fill:var(--k)}
+.hv.out .gap{fill:var(--on-kind);opacity:.55}
+.hv .i{position:absolute;left:50%;margin-left:calc(var(--u)*-1.25);bottom:calc(var(--u)*.95);width:calc(var(--u)*2.5);height:calc(var(--u)*2.5);font-size:calc(var(--u)*2.5);color:var(--on-kind)}
+.hv .t{position:absolute;left:calc(100% + 6px);bottom:0;white-space:nowrap;color:var(--on-field);font-size:14px;line-height:1.15;font-weight:500;text-align:left}
+.hv .t b{font-weight:700}
+.hv.off .wood{fill:var(--f);stroke:var(--k);stroke-width:1.8}
+.hv.off .gap{fill:var(--k)}
+.hv.off .i{color:var(--k)}
+.hv.sel-on::after{content:"";position:absolute;inset:-4px;border:2px solid var(--on-field);border-radius:3px}
+.hv.dim,.worn.dim{opacity:.28}
+.worn{position:absolute;left:calc(var(--x0) + var(--px)*var(--n) - var(--w)*.5);width:var(--w);height:calc(var(--u)*.55);top:calc(var(--cap)*var(--y) - var(--u)*.3);background:rgba(0,0,0,.42);border-radius:1px}
+.note{position:absolute;right:20px;bottom:8px;font-size:13px;color:var(--on-field-2);text-align:right;white-space:nowrap}
+
+/* Road: the drive against the hour the van must be back */
+.road{background:var(--road);color:var(--on-road);display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:center;min-height:108px;padding:12px 20px}
+.road .spare b{display:block;color:var(--on-road);font:900 44px/.95 var(--display)}
+.road .spare{font-size:14px;color:var(--on-road-2);line-height:1.25}
+.road.over .spare b{color:var(--k-hungry)}
+.lane{position:relative;height:74px}
+.lane .dash{position:absolute;top:28px;height:4px;background:repeating-linear-gradient(90deg,var(--road-line) 0 9px,transparent 9px 17px)}
+.lane .stop{position:absolute;top:13px;height:34px;display:flex;border:0;padding:0;gap:1px;background:none;cursor:pointer;color:var(--on-kind)}
+.lane .stop:focus-visible{outline-color:var(--on-road)}
+.lane .stop i{display:block;height:100%;background:var(--k)}
+.lane .stop .num{background:var(--road-line);display:grid;place-items:center;font:800 17px/1 var(--display);color:#10261c;height:100%;min-width:16px}
+.lane .stop:hover{filter:brightness(1.1)}
+.lane .lim{position:absolute;top:0;bottom:12px;width:3px;background:var(--on-road)}
+.lane .lim span{position:absolute;top:-4px;right:9px;white-space:nowrap;font-size:13px;font-weight:600}
+.lane .rest{position:absolute;top:13px;height:34px;border:2px dashed var(--on-road-2)}
+.lane .late{position:absolute;top:13px;height:34px;background:repeating-linear-gradient(135deg,var(--k-hungry) 0 5px,transparent 5px 10px)}
+.lane .tick{position:absolute;bottom:0;font-size:13px;color:var(--on-road-2);transform:translateX(-50%);line-height:1}
+.road .btn{min-height:44px;white-space:nowrap}
+.road .btn:not(.main){background:transparent;color:var(--on-road);border-color:var(--on-road-2)}
+.road .btn:not(.main):hover{background:rgba(255,255,255,.12)}
+.road .btn.main{--action:#9db8ff;--on-action:#0b1540}
+.road .btn:focus-visible{outline-color:var(--on-road)}
+
+/* Panel */
+.tabs{display:flex;gap:4px;padding:12px 16px 0}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:var(--r);background:var(--sunk);font-weight:600;cursor:pointer;padding:6px 8px}
+.tabs button:hover{background:var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--surface)}
+.scroll{flex:1;min-height:0;overflow:auto;padding:12px 16px 20px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.scroll h2{font-size:18px;line-height:1.25;font-weight:700}
+.sub{font-size:14px;color:var(--muted)}
+.visit{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px;align-items:center;margin:0 -8px;padding:0 0 0 2px;border-radius:var(--r)}
+.visit:hover{background:var(--sunk)}
+.visit .go{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px;align-items:center;text-align:left;border:0;background:none;padding:8px 8px 8px 2px;cursor:pointer;border-radius:var(--r);min-height:56px}
+.visit .tile{width:34px;height:34px}
+.visit .tile .i{font-size:22px;width:22px;height:22px}
+.visit .a{font-weight:700;line-height:1.25}
+.visit .a span{font-weight:500;color:var(--muted)}
+.visit .w{font-size:14px;line-height:1.25;color:var(--muted);display:block}
+.visit .v{font-weight:700;font-size:16px;white-space:nowrap}
+.visit.no .a,.visit.no .v{color:var(--muted)}
+.grp{margin:16px 0 4px;font-size:14px;font-weight:700;color:var(--ink)}
+.empty{padding:28px 8px;display:grid;gap:8px;justify-items:start}
+
+/* One hive */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0}
+.bar .pn{display:flex;gap:6px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px 4px 4px;border:0;background:none;font-weight:600;cursor:pointer;border-radius:var(--r)}
+.back:hover{background:var(--sunk)}
+.who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:end;margin-bottom:16px}
+.big{position:relative;width:104px}
+.big svg{display:block;width:104px;height:auto}
+.big .wood{fill:var(--k)}.big .gap{fill:var(--on-kind);opacity:.55}
+.big.k-check .wood,.big.k-silent .wood{stroke:var(--edge);stroke-width:.7}
+.big b{position:absolute;left:0;right:0;bottom:15px;text-align:center;font:900 46px/.8 var(--display);color:var(--on-kind)}
+.who .val{font:900 50px/.9 var(--display);white-space:nowrap}
+.who h2{font-size:20px;margin-top:6px}
+.why{margin-bottom:4px}
+.facts{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--muted);margin:8px 0 12px}
+.facts span{display:inline-flex;align-items:center;gap:6px}
+.q{width:12px;height:12px;border-radius:50%;border:1px solid var(--edge)}
+.seg{display:flex;gap:2px;background:var(--sunk);border-radius:var(--r);padding:4px}
+.seg button{min-height:30px;padding:4px 12px;border:0;border-radius:2px;background:none;font-size:14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--raised);box-shadow:0 0 0 1px var(--edge)}
+.chead{display:flex;justify-content:space-between;align-items:center;margin:6px 0 8px}
+.chart{margin-bottom:8px;border-radius:var(--r)}
+.chart .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.chart .h b{font-weight:700;font-size:15px}
+.chart .h .rd{font-weight:700}
+.plot{position:relative;height:62px;background:var(--raised);border-radius:2px;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.plot svg{position:absolute;left:0;top:0;width:calc(100% - 40px);height:100%}
+.plot .b{fill:var(--usual)}.plot .d{fill:var(--k)}.plot .l{fill:none;stroke:var(--ink);stroke-width:1.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.plot .cur{position:absolute;top:0;bottom:0;width:2px;background:var(--action)}
+.plot .y{position:absolute;right:6px;font-size:12px;line-height:1;color:var(--muted);font-weight:600}
+.xt{padding-right:40px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:-4px 0 6px}
+.act{display:grid;gap:6px;padding:12px 16px 16px;background:var(--sunk)}
+.mini{width:100%;border-collapse:collapse;font-size:14px;background:var(--raised);border-radius:var(--r)}
+.mini th,.mini td{padding:6px 8px;text-align:right}
+.mini th:first-child,.mini td:first-child{text-align:left}
+
+/* Drive panel */
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.map{width:100%;display:block;border-radius:var(--r);margin:12px 0 4px}
+.map .g1{fill:var(--f3)}.map .g2{fill:var(--f4)}.map .g3{fill:var(--f6)}.map .rd{stroke:var(--road-line)}.map .disc{fill:var(--road-line)}.map .idle{stroke:var(--on-field-2)}.map .tx{fill:var(--on-field)}.map .tx2{fill:var(--on-field-2)}
+.panel ol{margin-top:8px}
+.stopli{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0}
+.stopli .no{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:700}
+.stopli .a{font-weight:700;line-height:1.25}
+.stopli .ud{display:flex;gap:4px}
+.leg{font-size:13px;color:var(--muted);padding-left:40px;line-height:1.1}
+.pack{display:grid;gap:4px;font-size:15px}
+.pack li{display:grid;grid-template-columns:44px 1fr;gap:8px}
+.pack b{text-align:right}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* All hives */
+.all{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--raised)}
+.filters{display:grid;grid-template-columns:minmax(0,190px) minmax(0,210px) minmax(0,210px) 1fr;gap:16px;align-items:end;padding:16px 20px}
+.filters .lab{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.filters .field{color:var(--ink);font-size:15px}
+.filters>*{min-width:0}.filters .lab{min-width:0}.filters .field{min-width:0;width:100%}
+.filters p{text-align:right;color:var(--muted);font-size:14px;padding-bottom:8px}
+.tw{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;position:relative}
+table.tbl{width:100%;border-collapse:collapse}
+.tbl th{position:sticky;top:0;background:var(--sunk);z-index:3;font-size:14px;text-align:right;padding:0;font-weight:600}
+.tbl th button{border:0;background:none;width:100%;min-height:36px;padding:6px 12px;font-weight:600;cursor:pointer;text-align:inherit;display:flex;align-items:center;justify-content:flex-end;gap:2px;white-space:nowrap}
+.tbl th button:hover{background:var(--line)}
+.tbl th .i{font-size:18px;width:18px;height:18px}
+.tbl th.l,.tbl td.l{text-align:left}.tbl th.l button{justify-content:flex-start}
+.tbl td{padding:2px 12px;height:38px;text-align:right;white-space:nowrap}
+.tbl tbody tr:nth-child(even){background:var(--surface)}
+.tbl tbody tr:hover{background:var(--sunk)}
+.tbl tbody tr.now{background:var(--action-pale)}
+.tbl .hl{font-weight:700;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px;min-width:44px;text-align:left}
+.tbl .st{display:inline-flex;align-items:center;gap:8px}
+.tbl .chk{margin:auto}
+.tbl .odd{font-weight:700}
+
+.toast{position:fixed;z-index:80;right:428px;bottom:120px;display:flex;align-items:center;gap:16px;max-width:min(480px,calc(100vw - 24px));padding:8px 8px 8px 16px;background:var(--ink);color:var(--surface);border-radius:var(--r);box-shadow:0 10px 28px rgba(8,28,20,.35)}
+.toast .btn{background:transparent;color:inherit;border-color:currentColor;min-height:36px;padding-block:4px}
+.toast .btn:hover{text-decoration:underline}
+.toast .x{width:36px;height:36px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.warn{display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--error);margin:8px 0 0}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn,.hv svg,.tabs button,.sel-b,.top nav a,.visit{transition:background-color 120ms var(--ease),filter 120ms var(--ease)}
+  .toast,.sel-list{animation:in 150ms var(--ease)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:var(--edge);--on-field-2:var(--on-field)}}
+@media (forced-colors:active){.hv svg,.tile,.lane{forced-color-adjust:none}}
+@media (pointer:coarse){
+  .btn,.sel-b,.tabs button,.back,.seg button,.key button,.top nav a,.top .sel-b,.link,.sel-list li{min-height:44px}
+  .btn.icon,.chk,.field button{width:44px;min-height:44px}
+  .tbl .hl{min-height:44px}
+}
+@media (max-width:1280px){.shell{grid-template-columns:minmax(0,1fr) 384px}.key{width:22em}.lead h1{font-size:21px}.road{gap:16px}.hide-m{display:none}.toast{right:404px}.hv .t{font-size:13px}}
+@media (max-width:1099px){
+  .shell{display:block;height:auto}
+  .land{--rh:62px}
+  .panel{min-height:0}
+  .scroll{overflow:visible;padding-inline:20px}
+  .tabs,.bar,.act{padding-inline:20px}
+  .tabs{padding-top:16px}
+  .tw{max-height:70vh;max-height:70dvh}
+  .toast{bottom:20px;right:auto;left:20px}
+  .act{position:sticky;bottom:0}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top{gap:8px;padding:0 12px}
+  .brand svg{display:none}.brand{font-size:23px}
+  .top nav{gap:0}.top nav a{padding:6px 8px;font-size:15px;white-space:nowrap}
+  /* who is on duty and the theme move to the foot of the page */
+  body{position:relative;padding-bottom:92px}.top{position:static}
+  .tools{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .top .sel{display:grid;gap:4px}.tools .sel-list{top:auto;bottom:calc(100% + 4px)}.tools>:first-child .sel-list{right:auto;left:0}
+  .land{--rh:46px;--cap:5px;--x0:36%;--px:2.72%;--w:7px;--wf:17px}
+  .sky{height:auto;display:block;padding:12px 16px 8px}
+  .lead b{font-size:68px}.lead h1{font-size:20px}
+  .key{justify-content:flex-start;margin-top:8px;max-width:none}
+  .key button{font-size:14px;padding-right:8px}
+  .distant{height:24px}
+  .mark,.hv .t,.note,.yname .s{display:none}
+  .hv{pointer-events:none;width:var(--w);margin-left:calc(var(--w)*-.5);height:calc(var(--u)*var(--h));top:calc(var(--cap)*var(--y) + var(--u)*var(--d) - var(--u)*var(--h))}
+  .hv.out{width:var(--wf)}
+  .hv .i{width:12px;height:12px;font-size:12px;margin-left:-6px;bottom:4px}
+  .yname{left:0;width:100%;top:0;height:100%;padding:8px 6px 0 12px;align-content:center;z-index:3;grid-template-columns:24px 1fr;column-gap:6px}
+  .yname .n{font-size:14px}.yname .no{width:24px;height:24px;font-size:14px}
+  .road{grid-template-columns:1fr auto;gap:8px 16px;padding:16px 16px}
+  .lane{grid-column:1/-1;order:3}
+  .scroll,.tabs,.bar,.act{padding-inline:16px}
+  .filters{grid-template-columns:1fr 1fr;padding:16px 16px}
+  .filters .lab{grid-column:1/-1}.filters p{grid-column:1/-1;text-align:left;padding:0}
+  .field input{font-size:16px}
+  .hide-s{display:none}
+  .tbl td,.tbl th button{padding-inline:8px}
+  .toast{left:12px;bottom:12px}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#visits">Skip to the visits</a>
+<header class="top">
+  <a class="brand" href="#today"><svg viewBox="0 0 32 37" aria-hidden="true" fill="currentColor"><path d="M0 0h32v6H0zM2 8h28v8H2zM2 18h28v8H2zM2 28h28v9H21v-3H11v3H2z"/></svg>Hiveward</a>
+  <nav aria-label="Main"><a href="#today">Today</a><a href="#hives">All hives</a></nav>
+  <div class="tools"><div id="s-duty"></div><div id="s-theme"></div></div>
+</header>
+<main class="shell">
+  <div class="left" id="left"></div>
+  <aside class="panel" id="panel" aria-label="Visits and drive"></aside>
+</main>
+<div id="toast"></div>
+<div class="sr" role="status" aria-live="polite" id="say"></div>
+
+<script>
+/* ---------- Sample data: everything below is made up ---------- */
+const NOW='07:40';
+const YARDS=[ // north to south; x, y in km from the Honey House; rg = ridge line shape
+ {n:'Weir Meadow',lb:[15,-8,'start'],c:22,x:-8,y:13,rg:[.55,.4],m:'weir'},
+ {n:'Long Orchard',lb:[8,27,'end'],c:18,x:-1,y:12,rg:[.7,2.2],m:'orchard'},
+ {n:'Quarry Bank',lb:[15,4,'start'],c:16,x:6,y:10,rg:[.5,4],m:'quarry'},
+ {n:'Chapel Lane',lb:[-15,4,'end'],c:14,x:10,y:5.5,rg:[.8,1],m:'chapel'},
+ {n:'Heath Gate',lb:[15,-7,'start'],c:20,x:-10,y:5,rg:[.6,3.1],m:'gate',late:'05:55'},
+ {n:'Larch Ride',lb:[15,4,'start'],c:12,x:2.5,y:4,rg:[.75,5.2],m:'larch'},
+ {n:'Mill Ford',lb:[0,26,'middle'],c:15,x:-6,y:-2,rg:[.5,1.6],m:'mill'},
+ {n:'Railway Cutting',lb:[0,25,'middle'],c:13,x:9,y:-3,rg:[.7,3.6],m:'bridge'},
+ {n:'Sedge End',lb:[15,16,'start'],c:10,x:3,y:-7,rg:[.55,0],m:'sedge'}];
+const KIND={
+ swarm:{w:'Swarming',i:'graphic_eq',min:30,act:'Split the colony or take the swarm.',pack:{'swarm box':1,'empty frames':6}},
+ cold:{w:'Cold brood',i:'ac_unit',min:25,act:'Look for the queen, narrow the entrance, add a brood frame.',pack:{'brood frame from a strong hive':1,'entrance block':1}},
+ hungry:{w:'Hungry',i:'arrow_downward',min:15,act:'Feed syrup.',pack:{'kg of syrup':4}},
+ full:{w:'Full',i:'arrow_upward',min:12,act:'Add a box on top.',pack:{'empty honey box':1}},
+ silent:{w:'Silent',i:'sensors_off',min:12,act:'Change the battery and look inside.',pack:{'sensor battery':1}},
+ check:{w:'In line',i:'check',min:12,act:'Ordinary look inside.',pack:{}}};
+const SET_UP=10; // suit, smoker, gate: once per yard
+const rnd=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(4711);
+const H=[];
+YARDS.forEach((y,yi)=>{y.first=H.length+1;for(let k=0;k<y.c;k++){
+ const boxes=2+(rnd()>.35)+(rnd()>.72);
+ H.push({id:H.length+1,y:yi,k,boxes,kind:'check',st:'ok',off:+(rnd()*1.2-.6).toFixed(1),w:+(boxes*11.5+6+rnd()*7).toFixed(1),t:+(34.6+rnd()*.7).toFixed(1),s:Math.round(200+rnd()*40),q:2023+Math.floor(rnd()*4),far:0})}});
+const hive=id=>H[id-1];
+const put=(id,st,kind,far,o)=>Object.assign(hive(id),{st,kind,far},o,o.boxes?{w:+(o.boxes*11.5+6+far*5).toFixed(1)}:{});
+put(47,'visit','swarm',1,{boxes:3,s:455,val:'455 Hz',since:'05:10 today',why:'A new queen has been calling since 05:10. The swarm usually leaves on the next warm noon, and today reaches 19 °C.',short:'Queen calling since 05:10',wait:'The swarm will probably be gone by tomorrow.'});
+put(31,'visit','swarm',.8,{boxes:3,s:438,val:'438 Hz',since:'21:30 yesterday',why:'A new queen was heard at 21:30 yesterday and again at dawn. Today reaches 19 °C, warm enough to swarm.',short:'Queen calling since last night',wait:'The swarm will probably be gone by tomorrow.'});
+put(7,'visit','swarm',.55,{boxes:4,s:412,val:'412 Hz',since:'04:30 today',why:'The hum rose from 226 to 412 Hz before dawn. One short call was heard, so this one is less certain.',short:'One queen call at 04:30',wait:'It may swarm at noon today or tomorrow.'});
+put(52,'visit','cold',.85,{boxes:2,t:31.2,val:'31.2 °C',since:'Monday',why:'The brood nest has lost 3.5 °C since Monday. Young bees die if it stays below 32 °C.',short:'Brood nest cooling since Monday',wait:'Brood below 32 °C does not survive another night.'});
+put(88,'visit','cold',.5,{boxes:2,t:32.6,val:'32.6 °C',since:'Tuesday',why:'The brood nest has been cooling since Tuesday. The queen may have stopped laying.',short:'Brood nest cooling since Tuesday',wait:'It reaches 32 °C tonight if it cools at the same pace.'});
+put(74,'visit','hungry',.9,{boxes:2,off:-2.9,val:'−2.9 kg',since:'Saturday',why:'It lost weight while the other 19 hives at Heath Gate gained. About two days of food are left.',short:'About two days of food left',wait:'Food runs out on Saturday.'});
+put(36,'visit','hungry',.65,{boxes:3,off:-2.2,val:'−2.2 kg',since:'Sunday',why:'It has eaten from its stores since Sunday while its neighbours brought in lime nectar.',short:'Eating its stores since Sunday',wait:'Food lasts until about Sunday.'});
+put(81,'visit','hungry',.5,{boxes:2,off:-1.8,val:'−1.8 kg',since:'Sunday',why:'It brings in less than it eats. About three days of food are left.',short:'About three days of food left',wait:'Food lasts until about Sunday.'});
+put(110,'visit','full',.85,{boxes:4,off:4.1,val:'+4.1 kg',since:'Monday',why:'The top box is full and nectar is still coming in. With no room left, the bees get ready to swarm.',short:'No room left in the top box',wait:'With no room, it may start to swarm this week.'});
+put(15,'visit','full',.65,{boxes:3,off:3.4,val:'+3.4 kg',since:'Monday',why:'It gained more than a kilo a day since Monday. The top box fills up today.',short:'The top box fills up today',wait:'One more day is usually fine.'});
+put(134,'visit','full',.5,{boxes:3,off:3,val:'+3.0 kg',since:'Tuesday',why:'It gained a kilo a day since Tuesday. The top box fills up today.',short:'The top box fills up today',wait:'One more day is usually fine.'});
+put(19,'watch','full',.2,{off:1.6,val:'+1.6 kg',since:'Wednesday',why:'It gains faster than its neighbours. There is room for about three more days.',short:'Room for about three days',wait:'It can wait until Sunday.'});
+put(27,'watch','hungry',.2,{off:-1.1,val:'−1.1 kg',since:'Wednesday',why:'It is a little lighter than its neighbours. Enough food for about six days.',short:'Food for about six days',wait:'It can wait until Monday.'});
+put(63,'watch','swarm',.2,{s:288,val:'288 Hz',since:'02:00 today',why:'The hum is a little higher than usual. No queen call so far.',short:'Hum a little high, no queen call',wait:'It can wait; listen again tonight.'});
+put(95,'watch','cold',.2,{t:33.8,val:'33.8 °C',since:'Wednesday',why:'The brood nest is half a degree under its usual range.',short:'Half a degree under usual',wait:'It can wait; look again tomorrow.'});
+put(105,'watch','full',.2,{off:1.4,val:'+1.4 kg',since:'Wednesday',why:'It gains faster than its neighbours. There is room for about three more days.',short:'Room for about three days',wait:'It can wait until Sunday.'});
+put(128,'watch','hungry',.2,{off:-1.2,val:'−1.2 kg',since:'Wednesday',why:'It is a little lighter than its neighbours. Enough food for about five days.',short:'Food for about five days',wait:'It can wait until Monday.'});
+for(const [id,t] of [[84,'Tue 18:40'],[121,'Wed 03:15']])put(id,'silent','silent',0,{val:'No signal',last:t,why:`Nothing has arrived since ${t}. Nobody knows how this hive is.`,short:`Nothing since ${t}`,wait:'Nobody knows how this hive is until someone looks.'});
+const RANK=[47,31,52,7,74,110,88,36,81,15,134];
+const PEOPLE=['Maren Holt','Tobias Renn','Ida Falk','Jonah Pryce'];
+
+/* ---------- State ---------- */
+const store={get(k){try{return sessionStorage.getItem('hw-'+k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem('hw-'+k,v)}catch(e){}}};
+const saved=JSON.parse(store.get('state')||'{}');
+const S=Object.assign({plan:[...RANK],order:null,leave:540,by:960,set:false,duty:PEOPLE[0],theme:'System'},saved,{view:'today',tab:'visits',open:null,kind:null,span:'7',cur:null,table:false,q:'',fy:'all',fk:'all',sort:['state',1],extra:0});
+const keep=()=>store.set('state',JSON.stringify({plan:S.plan,order:S.order,leave:S.leave,by:S.by,set:S.set,duty:S.duty,theme:S.theme}));
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=n=>`<span class="i" aria-hidden="true">${n}</span>`;
+const clock=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.round(m)%60).padStart(2,'0')}`;
+const dur=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?`${h} h ${m%60?m%60+' min':''}`.trim():`${m} min`};
+const big=m=>m<120?Math.round(m)+' min':Math.floor(m/60)+' h '+String(Math.round(m)%60).padStart(2,'0');
+const pl=(n,a,b)=>`${n} ${n===1?a:b||a+'s'}`;
+const say=t=>{$('#say').textContent=t};
+const sgn=v=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(1);
+
+/* ---------- The drive ---------- */
+const P=i=>i<0?{x:0,y:0}:YARDS[i];
+const leg=(a,b)=>Math.round(3+1.55*Math.hypot(P(a).x-P(b).x,P(a).y-P(b).y));
+const yardsIn=()=>[...new Set(S.plan.map(id=>hive(id).y))];
+function shortest(ys){ // exact: tries every order, remembers sub-tours
+ const memo={};const go=(at,left)=>{const k=at+'|'+left.join();if(memo[k])return memo[k];
+  if(!left.length)return memo[k]=[leg(at,-1),[]];let best=[1e9];
+  for(const n of left){const r=go(n,left.filter(x=>x!==n));const c=leg(at,n)+r[0];if(c<best[0])best=[c,[n,...r[1]]]}return memo[k]=best};
+ const o=go(-1,[...ys].sort((a,b)=>a-b))[1];
+ const first=RANK.find(id=>S.plan.includes(id));if(first){const at=o.indexOf(hive(first).y);if(at>o.length-1-at)o.reverse()}
+ return o}
+const driveOf=o=>o.length?[-1,...o,-1].reduce((s,v,i,a)=>i?s+leg(a[i-1],v):0,0):0;
+function drive(){
+ const ys=yardsIn();let o;
+ if(S.order){o=S.order.filter(y=>ys.includes(y));for(const y of ys)if(!o.includes(y)){let b=[1e9,0];for(let i=0;i<=o.length;i++){const t=[...o.slice(0,i),y,...o.slice(i)],c=driveOf(t);if(c<b[0])b=[c,i]}o.splice(b[1],0,y)}S.order=o}
+ else o=shortest(ys);
+ let t=S.leave,at=-1,work=0,road=0;const stops=o.map(y=>{const l=leg(at,y),hs=S.plan.filter(id=>hive(id).y===y).sort((a,b)=>a-b),w=SET_UP+hs.reduce((s,id)=>s+KIND[hive(id).kind].min,0);
+  const st={y,leg:l,arr:t+l,hs,work:w};t+=l+w;work+=w;road+=l;at=y;return st});
+ const home=o.length?leg(at,-1):0;t+=home;road+=home;
+ const best=o.length?driveOf(shortest(ys)):0;
+ return {stops,home,back:t,work,road,spare:S.by-t,longer:road-best}}
+function changePlan(fn,msg){
+ const before=JSON.stringify([S.plan,S.order,S.set,S.leave,S.by]);fn();const was=S.set;S.set=false;keep();draw();
+ const d=drive();const tail=d.stops.length?` Back at ${clock(d.back)}.`:'';
+ toast(msg+tail+(was?' Set the drive again.':''),()=>{[S.plan,S.order,S.set,S.leave,S.by]=JSON.parse(before);keep();draw();say('Undone.')})}
+function toggle(id){const h=hive(id),on=S.plan.includes(id);
+ changePlan(()=>{S.plan=on?S.plan.filter(x=>x!==id):[...S.plan,id]},on?`Hive ${id} is off the drive.`:`Hive ${id} is on the drive.`)}
+let tt;function toast(msg,undo){clearTimeout(tt);const el=$('#toast');
+ el.innerHTML=`<div class="toast"><span>${esc(msg)}</span>${undo?'<button class="btn" data-key="undo">Undo</button>':''}<button class="x" aria-label="Close message">${ic('close')}</button></div>`;say(msg);
+ const box=el.firstChild,off=()=>{el.innerHTML=''};const go=()=>{clearTimeout(tt);tt=setTimeout(off,9000)};go();
+ box.onmouseenter=box.onfocusin=()=>clearTimeout(tt);box.onmouseleave=go;box.addEventListener('focusout',go);
+ $('.x',box).onclick=off;if(undo)$('.btn',box).onclick=()=>{off();undo()}}
+
+/* ---------- Select: one listbox for the whole app ---------- */
+let sid=0;
+function select(host,{label,options,value,end,onChange}){
+ if(!host)return;const id='sel'+(++sid),n=Math.max(0,options.findIndex(o=>o[0]===value));
+ host.className='sel';host.innerHTML=`<span class="sel-l" id="${id}l">${label}</span><button class="sel-b" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-labelledby="${id}l ${id}v" data-key="sel-${label}"><span id="${id}v">${esc(options[n][1])}</span>${ic('expand_more')}</button><ul class="sel-list${end?' end':''}" role="listbox" id="${id}" aria-labelledby="${id}l" hidden>${options.map((o,i)=>`<li role="option" id="${id}-${i}" aria-selected="${i===n}">${ic('check')}<span>${esc(o[1])}</span></li>`).join('')}</ul>`;
+ const b=$('button',host),ul=$('ul',host),li=[...ul.children];let at=n,buf='',bt;
+ const mark=i=>{at=Math.max(0,Math.min(li.length-1,i));li.forEach((e,j)=>e.classList.toggle('at',j===at));b.setAttribute('aria-activedescendant',li[at].id);li[at].scrollIntoView&&li[at].scrollIntoView({block:'nearest'})};
+ const show=()=>{ul.hidden=false;b.setAttribute('aria-expanded','true');mark(n)};
+ const hide=()=>{ul.hidden=true;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant')};
+ const pick=i=>{hide();if(i!==n){onChange(options[i][0]);refocus('sel-'+label)}};
+ b.onclick=()=>ul.hidden?show():hide();b.addEventListener('blur',()=>setTimeout(hide,120));
+ li.forEach((e,i)=>{e.onmousedown=ev=>ev.preventDefault();e.onclick=()=>pick(i);e.onmousemove=()=>at!==i&&mark(i)});
+ b.onkeydown=e=>{const open=!ul.hidden,k=e.key;
+  if(k==='Tab')return hide();
+  if(k==='Escape'&&open){e.preventDefault();e.stopPropagation();return hide()}
+  if(open&&(k==='Enter'||(k===' '&&!buf))){e.preventDefault();return pick(at)}
+  const mv={ArrowDown:at+1,ArrowUp:at-1,Home:0,End:li.length-1,PageDown:at+8,PageUp:at-8}[k];
+  if(mv!==undefined){e.preventDefault();return open?mark(mv):show()}
+  if(k.length===1&&k!==' '&&!e.ctrlKey&&!e.metaKey){if(!open)show();buf+=k.toLowerCase();clearTimeout(bt);bt=setTimeout(()=>buf='',600);const f=options.findIndex(o=>o[1].toLowerCase().startsWith(buf));if(f>=0)mark(f)}}}
+const refocus=k=>{const e=document.querySelector(`[data-key="${k}"]`);e&&e.focus({preventScroll:true})};
+
+/* ---------- Drawing ---------- */
+function hiveSvg(n){const h=n*10+5;let s=`<svg viewBox="0 0 32 ${h}" aria-hidden="true"><rect class="wood roof" x="0" y="0" width="32" height="5"/>`;
+ for(let i=0;i<n;i++){const y=6+i*10;s+=`<rect class="wood" x="2" y="${y}" width="28" height="9"/>`}
+ return s+`<rect class="gap" x="10" y="${h-2.4}" width="12" height="2.4"/></svg>`}
+const ridge=(rg,x)=>.5+.5*Math.sin(x*Math.PI*2*rg[0]+rg[1]);
+const cap=rg=>{let d='M0 101';for(let i=0;i<=40;i++)d+=`L${i*2.5} ${(ridge(rg,i/40)*100).toFixed(1)}`;return d+'L100 101Z'};
+const MARK={ // what people look for when they turn in at each yard
+ weir:'M0 60V34h14v8h14v8h14v10zM46 60V40h4v20zM54 60V36h4v24zM44 46h18v3H44z',
+ orchard:'M8 60V46a10 10 0 1 1 6 0v14zM34 60V44a11 11 0 1 1 6 0v16zM62 60V47a10 10 0 1 1 6 0v13z',
+ quarry:'M0 60V44h12V30h16V14h22v12h14v16h12v18z',
+ chapel:'M6 60V36L26 20 46 36v24zM46 60V12h4V4h10v8h4v48z',
+ gate:'M6 60V22h6v6h52v-6h6v38h-6V52H12v8zM12 33v5h52v-5zM12 42v5h52v-5z',
+ larch:'M14 60V50H2l8-10H5l7-10H8L16 8l8 22h-4l7 10h-5l8 10H18v10zM52 60V48H38l9-12h-6l8-11h-4L54 2l9 23h-4l8 11h-6l9 12H56v12z',
+ mill:'M4 60V28L22 14l18 14v32zM44 60a15 15 0 1 1 30 0h-5a10 10 0 1 0-20 0zM57 46h4v14h-4z',
+ bridge:'M0 60V26h84v34H70V52a10 10 0 0 0-20 0v8H34V52a10 10 0 0 0-20 0v8z',
+ sedge:'M4 60 2 30l6 30L12 18l2 42 8-34-3 34 12-26-7 26zM44 60l-4-28 8 28 2-44 4 44 9-36-4 36 12-24-7 24z'};
+const shown=h=>!S.kind||h.kind===S.kind;
+function hiveBtn(h,y,d){
+ const out=h.st==='visit'||(h.st!=='ok'&&S.plan.includes(h.id))||(h.st==='ok'&&S.plan.includes(h.id)),on=S.plan.includes(h.id);
+ const x=.205+.031*h.k,r=ridge(y.rg,x).toFixed(3),sc=out?1.42:1,hh=((h.boxes+.5)*sc).toFixed(2);
+ // the further off its usual, the further it stands out of the row
+ const dist=out?3+h.far*2.2:0;
+ const lab=`Hive ${h.id}, ${h.st==='ok'?'in line':KIND[h.kind].w.toLowerCase()+', '+h.val.replace('−','minus ')}${h.st==='watch'?', can wait':''}${on?', on the drive':out?', not on the drive':''}`;
+ const v=`style="--n:${h.k};--y:${r};--h:${hh};--d:${dist.toFixed(2)}"`;
+ return (out?`<span class="worn${shown(h)?'':' dim'}" ${v}></span>`:'')+
+ `<button class="hv k-${h.kind} ${h.st}${out?' out':''}${out&&!on?' off':''}${S.open===h.id?' sel-on':''}${(S.kind&&!shown(h)&&h.st!=='ok')?' dim':''}" ${v} data-h="${h.id}" data-key="h${h.id}" tabindex="${h.id===(S.roving||47)?0:-1}" aria-label="${lab}" title="${lab}">${hiveSvg(h.boxes)}${out?ic(KIND[h.kind].i)+`<span class="t" aria-hidden="true"><b>${h.id}</b> ${!on?'not today':h.st==='visit'?h.val:''}</span>`:''}</button>`}
+function land(){
+ const d=drive(),vis=H.filter(h=>h.st==='visit'),cnt=k=>H.filter(h=>h.kind===k&&(h.st==='visit'||k==='silent')).length,w=H.filter(h=>h.st==='watch').length;
+ const left=vis.filter(h=>!S.plan.includes(h.id)).length,ys=new Set(vis.map(h=>h.y)).size;
+ return `<section class="land" aria-label="The nine yards, north to south">
+ <div class="sky"><div class="lead"><b>${vis.length}</b><div><h1>hives need a visit today</h1><p>${left?`${left} of them ${left===1?'is':'are'} not on the drive. `:`In ${ys} of 9 yards. `}${w} more can wait.<br>Thursday 13 May, 19 °C at noon, light wind</p></div></div>
+ <div class="key" role="group" aria-label="Show one reason">${['swarm','cold','hungry','full','silent'].map(k=>`<button data-kind="${k}" data-key="k-${k}" aria-pressed="${S.kind===k}"><span class="tile k-${k}">${ic(KIND[k].i)}</span>${cnt(k)} ${KIND[k].w.toLowerCase()}</button>`).join('')}</div></div>
+ <div class="distant" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="currentColor"><path d="M0 101V50Q12 8 30 34T58 30 80 12 100 44V101Z"/></svg></div>
+ ${YARDS.map((y,i)=>{const st=d.stops.findIndex(s=>s.y===i),hs=H.filter(h=>h.y===i),wa=hs.filter(h=>h.st==='watch').length,si=hs.filter(h=>h.st==='silent').length;
+  const sub=st>=0?`${clock(d.stops[st].arr)}, ${pl(y.c,'hive')}`:wa?`${wa} can wait`:si?`${si} silent`:'All in line';
+  return `<div class="yard" role="group" aria-label="${y.n}" style="--f:var(--f${i})"><svg class="mark" viewBox="0 0 84 60" aria-hidden="true" style="top:calc(var(--cap)*${ridge(y.rg,.95).toFixed(2)} - var(--u)*5.6)"><path d="${MARK[y.m]}"/></svg><svg class="cap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${cap(y.rg)}"/></svg><div class="body"></div>
+  <button class="yname" data-yard="${i}" data-key="y${i}" aria-label="${y.n}, ${st>=0?`stop ${st+1}, `:''}${sub}. Show its hives" ><span class="no${st>=0?' on':''}">${st>=0?st+1:''}</span><span class="n">${y.n}</span><span class="s">${sub}</span></button>${hs.map(h=>hiveBtn(h,y)).join('')}${i===8?`<p class="note">The further a hive stands out of its row, the further it is from its usual.</p>`:''}</div>`}).join('')}
+ </section>`}
+function road(){
+ const d=drive(),n=d.stops.length,end=Math.max(d.back,S.by)+14,span=end-S.leave,pc=m=>((m-S.leave)/span*100).toFixed(2);let t=S.leave,o='';
+ d.stops.forEach((s,i)=>{o+=`<span class="dash" style="left:${pc(t)}%;width:${(s.leg/span*100).toFixed(2)}%"></span>`;
+  o+=`<button class="stop" data-stop="${s.y}" data-key="st${s.y}" style="left:${pc(s.arr)}%;width:${(s.work/span*100).toFixed(2)}%" aria-label="Stop ${i+1}, ${YARDS[s.y].n}, ${clock(s.arr)}, ${dur(s.work)}" title="${YARDS[s.y].n}, ${clock(s.arr)}"><span class="num" style="flex:${SET_UP} 0 0">${i+1}</span>${s.hs.map(id=>`<i class="k-${hive(id).kind}" style="flex:${KIND[hive(id).kind].min} 1 0"></i>`).join('')}</button>`;t=s.arr+s.work});
+ if(n)o+=`<span class="dash" style="left:${pc(t)}%;width:${(d.home/span*100).toFixed(2)}%"></span>`;
+ if(n&&d.spare>0)o+=`<span class="rest" style="left:${pc(d.back)}%;width:calc(${(d.spare/span*100).toFixed(2)}% - 2px)"></span>`;
+ if(d.spare<0)o+=`<span class="late" style="left:${pc(S.by)}%;width:${(-d.spare/span*100).toFixed(2)}%"></span>`;
+ o+=`<span class="lim" style="left:${pc(S.by)}%"><span>${d.spare<0?`Should be back ${clock(S.by)}`:`Back by ${clock(S.by)}`}</span></span>`;
+ const step=span>420?120:60;for(let h=Math.ceil(S.leave/60)*60;h<end-8;h+=step)o+=`<span class="tick" style="left:${Math.max(2,pc(h))}%">${clock(h)}</span>`;
+ const sp=n?(d.spare>=0?`<b>${big(d.spare)}</b>left over, back at ${clock(d.back)}`:`<b>${big(-d.spare)}</b>too long, back at ${clock(d.back)}`):'<b>No stops</b>put a hive on the drive';
+ const b=S.set?`<button class="btn" data-key="setb" data-act="change">Change drive</button>`:d.spare<0?`<button class="btn" data-key="setb" data-tab="drive">Shorten drive</button>`:n?`<button class="btn main" data-key="setb" data-act="set">Set this drive</button>`:'';
+ return `<section class="road${d.spare<0?' over':''}" aria-label="The drive, ${S.set?'set':'not set yet'}"><div class="spare">${S.set?`<b>Set</b>${esc(S.duty.split(' ')[0])} leaves ${clock(S.leave)}, back ${clock(d.back)}`:sp}</div><div class="lane">${o}</div><div>${b}</div></section>`}
+
+function visitRow(h){const on=S.plan.includes(h.id);
+ return `<li class="visit${on?'':' no'}"><label class="chk" title="On the drive"><input type="checkbox" data-plan="${h.id}" data-key="c${h.id}" ${on?'checked':''} aria-label="Hive ${h.id} on the drive"><span class="box">${ic('check')}</span></label><button class="go" data-h="${h.id}" data-key="r${h.id}"><span class="tile k-${h.kind}">${ic(KIND[h.kind].i)}</span><span><span class="a">Hive ${h.id} <span>${YARDS[h.y].n}</span></span><span class="w"><span class="sr">${KIND[h.kind].w}: </span>${h.short||'Added by you, nothing unusual'}</span></span><span class="v">${h.st==='silent'?'?':h.val||''}</span></button></li>`}
+const tabs=()=>`<div class="tabs" role="tablist" aria-label="Plan">${[['visits','Visits'],['drive','Drive']].map(([k,t])=>`<button role="tab" id="t-${k}" data-tab="${k}" data-key="t-${k}" aria-selected="${S.tab===k}" aria-controls="pbody" tabindex="${S.tab===k?0:-1}">${t}</button>`).join('')}</div>`;
+function visits(){
+ const f=h=>shown(h),need=RANK.map(hive).filter(f),wait=H.filter(h=>h.st==='watch'&&f(h)),sil=H.filter(h=>h.st==='silent'&&f(h)),own=H.filter(h=>h.st==='ok'&&S.plan.includes(h.id)&&!S.kind);
+ const sec=(t,l)=>l.length?`<h3 class="grp">${t}</h3><ul>${l.map(visitRow).join('')}</ul>`:'';
+ const off=need.filter(h=>!S.plan.includes(h.id)).length;
+ return `<div class="row2"><h2>${S.kind?KIND[S.kind].w:'Most urgent first'}</h2>${S.kind?`<button class="link" data-kind="${S.kind}" data-key="allk">Show every reason</button>`:`<span class="sub">Ticked hives are on the drive</span>`}</div>${need.length?`<ul>${need.map(visitRow).join('')}</ul>`:''}${sec('Added by you',own)}${sec('Silent: nobody knows',sil)}${sec('Can wait',wait)}<p class="sub" style="margin-top:14px">Readings from ${NOW}. Heath Gate last sent at 05:55.</p>`}
+
+function drivePanel(){
+ const d=drive(),opt=(a,b)=>{const r=[];for(let m=a;m<=b;m+=15)r.push([m,clock(m)]);return r};
+ const pack={};S.plan.forEach(id=>Object.entries(KIND[hive(id).kind].pack).forEach(([k,v])=>pack[k]=(pack[k]||0)+v));
+ const plural=(k,n)=>n===1||/^kg/.test(k)||k==='empty frames'?k:k==='swarm box'?'swarm boxes':k==='empty honey box'?'empty honey boxes':k==='sensor battery'?'sensor batteries':k.replace('frame from','frames from').replace(/block$/,'blocks');
+ const body=d.stops.length?`${map(d)}
+ <div class="row2"><p class="sub">${dur(d.work)} at the hives, ${dur(d.road)} on the road</p>${d.longer>0?`<button class="link" data-act="short" data-key="short">Use the shortest order, saves ${d.longer} min</button>`:''}</div>
+ <ol>${d.stops.map((s,i)=>`<li><p class="leg">${s.leg} min drive</p><div class="stopli"><span class="no">${i+1}</span><div><p class="a">${YARDS[s.y].n}, ${clock(s.arr)}</p><p class="sub">${s.hs.length===1?'Hive':'Hives'} ${s.hs.join(', ')}. ${dur(s.work)}</p></div><div class="ud"><button class="btn icon" data-mv="${i},-1" data-key="u${s.y}" aria-label="Move ${YARDS[s.y].n} earlier" title="Earlier" ${i?'':'aria-disabled="true"'}>${ic('keyboard_arrow_up')}</button><button class="btn icon" data-mv="${i},1" data-key="d${s.y}" aria-label="Move ${YARDS[s.y].n} later" title="Later" ${i<d.stops.length-1?'':'aria-disabled="true"'}>${ic('keyboard_arrow_down')}</button></div></div></li>`).join('')}<li><p class="leg">${d.home} min drive</p><p class="a" style="padding:6px 0 0 40px;font-weight:700">Honey House, ${clock(d.back)}</p></li></ol>
+ ${Object.keys(pack).length?`<h3 class="grp">Load the van</h3><ul class="pack">${Object.entries(pack).map(([k,v])=>`<li><b>${v}</b><span>${plural(k,v)}</span></li>`).join('')}</ul>`:''}`
+ :`<div class="empty"><h2>No stops on the drive</h2><p class="sub">Tick a hive under Visits, or start again with all 11.</p><button class="btn" data-act="all" data-key="all">Put all 11 on the drive</button></div>`;
+ return `<div class="times"><div id="s-leave"></div><div id="s-by"></div></div>${d.spare<0?`<p class="warn">${ic('warning')}<span>${dur(-d.spare)} too long. Take a hive off, leave earlier or come back later.</span></p>`:''}${body}`}
+function map(d){
+ const X=x=>188+x*15.2,Y=y=>126-y*8.1,r=[-1,...d.stops.map(s=>s.y),-1];
+ const path=r.map((v,i)=>{const p=P(v),x=X(p.x),y=Y(p.y);if(!i)return`M${x} ${y}`;const q=P(r[i-1]),a=X(q.x),b=Y(q.y),mx=(a+x)/2+(y-b)*.13,my=(b+y)/2-(x-a)*.13;return`Q${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}`}).join('');
+ return `<svg class="map" viewBox="0 0 376 206" role="img" aria-label="Map of the drive: Honey House, ${d.stops.map(s=>YARDS[s.y].n).join(', ')}, Honey House"><rect width="376" height="206" class="g1"/><path d="M0 60Q90 20 190 52T376 40V206H0Z" class="g2"/><path d="M0 130Q120 96 210 128T376 112V206H0Z" class="g3"/><path d="${path}" fill="none" class="rd" stroke-width="4" stroke-linejoin="round"/>${YARDS.map((y,i)=>{const n=d.stops.findIndex(s=>s.y===i),x=X(y.x),yy=Y(y.y),L=`x="${x+y.lb[0]}" y="${yy+y.lb[1]}" text-anchor="${y.lb[2]}" font-size="12" font-family="Barlow,sans-serif"`;return n>=0?`<circle cx="${x}" cy="${yy}" r="11" class="disc"/><text x="${x}" y="${yy+4.6}" text-anchor="middle" font-size="13" font-family="Barlow,sans-serif" font-weight="700" fill="#10261c">${n+1}</text><text ${L} font-weight="600" class="tx">${y.n}</text>`:`<circle cx="${x}" cy="${yy}" r="4" fill="none" stroke-width="2" class="idle"/><text ${L} font-weight="500" class="tx2">${y.n}</text>`}).join('')}<rect x="${X(0)-9}" y="${Y(0)-8}" width="18" height="16" class="tx"/><path d="M${X(0)-13} ${Y(0)-7}l13-10 13 10z" class="tx"/><text x="${X(0)+17}" y="${Y(0)+12}" font-size="12" font-family="Barlow,sans-serif" font-weight="600" class="tx">Honey House</text></svg>`}
+
+/* Sensor lines: t in hours before now. Every point comes with its usual range. */
+const SENS=[['w','Weight','kg',1],['t','Brood nest','°C',1],['s','Sound','Hz',0]];
+function series(h,key,span){
+ const n=span==='1'?48:84,tot=span==='1'?24:168,seed=h.id*7.3+key.charCodeAt(0),pts=[],lag=h.st==='silent'?(h.id===84?61:28.4):YARDS[h.y].late?1.75:0;
+ const from={swarm:{47:2.5,31:10,7:3.2,63:5.7}[h.id]||5,cold:{52:70,88:46}[h.id]||22,hungry:{74:115,36:90,81:88}[h.id]||22,full:{110:68,15:68,134:46}[h.id]||22}[h.kind]||1;
+ const hit={swarm:'s',cold:'t',hungry:'w',full:'w'}[h.kind]===key;
+ for(let i=0;i<=n;i++){const t=-tot+tot*i/n,hr=((t+7.67)%24+24)%24,day=Math.sin((hr-8)/24*Math.PI*2),j=Math.sin(seed+i*1.7)*.5+Math.sin(seed*2+i*.63)*.5;
+  const up=Math.max(0,Math.min(1,(t+from)/from));let c,b,off,nz;
+  if(key==='w'){const r=x=>-.35*Math.sin((x-8)/24*Math.PI*2);c=h.w-h.off+t*.014+r(hr)-r(7.67);b=.9;off=hit?h.off*up:h.off*.9;nz=.08}
+  if(key==='t'){c=35;b=.65;off=hit?(h.t-35)*up:(h.t-35)*.6;nz=.16}
+  if(key==='s'){c=224+day*10;b=34;const e=h.s-(224+Math.sin((7.67-8)/24*Math.PI*2)*10);off=hit?e*Math.min(1,up*2.2)*(t>-from?1:0):e*.5;nz=9}
+  const last=i===n;let v=c+off+(last?0:j*nz);if(last)v=h[key];if(t>-lag)v=null;pts.push({t,v,lo:c-b,hi:c+b})}
+ return pts}
+const when=(t)=>{let m=460+t*60,d=4;while(m<0){m+=1440;d--}return `${['Thu','Fri','Sat','Sun','Mon','Tue','Wed','Thu'][(d+3+70)%7]} ${clock(Math.floor(m/10)*10)}`};
+function chart(h,[key,name,unit,dec]){
+ const p=series(h,key,S.span),ok=p.filter(q=>q.v!==null),vals=p.flatMap(q=>q.v===null?[q.lo,q.hi]:[q.v,q.lo,q.hi]);let a=Math.min(...vals),b=Math.max(...vals);const pad=(b-a)*.1;a-=pad;b+=pad;
+ const n=p.length-1,x=i=>(i/n*340).toFixed(1),y=v=>((b-v)/(b-a)*62).toFixed(1);
+ const band='M'+p.map((q,i)=>`${x(i)} ${y(q.hi)}`).join('L')+'L'+p.map((q,i)=>[i,q]).reverse().map(([i,q])=>`${x(i)} ${y(q.lo)}`).join('L')+'Z';
+ const line='M'+p.map((q,i)=>q.v===null?null:`${x(i)} ${y(q.v)}`).filter(Boolean).join('L');
+ const gap=side=>'M'+p.map((q,i)=>q.v===null?null:`${x(i)} ${y(side>0?Math.max(q.v,q.hi):Math.min(q.v,q.lo))}`).filter(Boolean).join('L')+'L'+p.map((q,i)=>q.v===null?null:`${x(i)} ${y(side>0?q.hi:q.lo)}`).filter(Boolean).reverse().join('L')+'Z';
+ const e=p[n],lastV=ok[ok.length-1],cu=S.cur===null?null:Math.round(S.cur*n),q=cu===null?lastV:p[cu],f=v=>v.toFixed(dec);
+ const rd=q.v===null?'No reading':`${f(q.v)} ${unit}`;
+ return `<div class="chart" data-chart="${key}"><div class="h"><span><b>${name}</b> <span class="sub">usual ${f(q.lo)} to ${f(q.hi)}</span></span><span class="rd">${rd}</span></div><div class="plot" tabindex="0" role="slider" aria-label="${name}, move through time" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${cu===null?n:cu}" aria-valuetext="${when(q.t)}: ${rd}, usual ${f(q.lo)} to ${f(q.hi)}" data-key="p-${key}"><svg viewBox="0 0 340 62" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="${band}"/><path class="d" d="${gap(1)}"/><path class="d" d="${gap(-1)}"/><path class="l" d="${line}"/></svg><span class="y" style="top:4px">${f(b)}</span><span class="y" style="bottom:4px">${f(a)}</span>${cu===null?'':`<span class="cur" style="left:calc((100% - 40px)*${(cu/n).toFixed(3)})"></span>`}</div></div>`}
+function oneHive(){
+ const h=hive(S.open),on=S.plan.includes(h.id),y=YARDS[h.y],K=KIND[h.kind],ix=RANK.indexOf(h.id);
+ const qc={2023:'#d8352a',2024:'#2f9a57',2025:'#2b6fd6',2026:'#ffffff'}[h.q],qn={2023:'red',2024:'green',2025:'blue',2026:'white'}[h.q];
+ const title={swarm:h.st==='watch'?'Humming high':'About to swarm',cold:h.st==='watch'?'Brood a little cool':'The brood is getting cold',hungry:h.st==='watch'?'A little light':'Running out of food',full:h.st==='watch'?'Filling fast':'Running out of room',silent:'Sends nothing',check:'In line with its neighbours'}[h.kind];
+ // what a change does, before the tap
+ const d=drive(),sv=[...S.plan],so=S.order;S.plan=on?sv.filter(i=>i!==h.id):[...sv,h.id];if(so)S.order=[...so];const e=drive();S.plan=sv;S.order=so;
+ const eff=S.plan.length&&e.stops.length?`Back at ${clock(d.back)} → ${clock(e.back)}${e.spare<0?`, ${dur(-e.spare)} too late`:''}. `:'';
+ const tbl=()=>{const s=SENS.map(k=>series(h,k[0],S.span)),n=s[0].length-1,ix=[0,1,2,3,4,5,6,7].map(i=>Math.round(n*i/7)).reverse();return `<table class="mini"><thead><tr><th>Time</th><th>kg</th><th>°C</th><th>Hz</th></tr></thead><tbody>${ix.map(i=>`<tr><td>${when(s[0][i].t)}</td>${s.map((a,j)=>`<td>${a[i].v===null?'none':a[i].v.toFixed(SENS[j][3])}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+ return `<div class="bar"><button class="back" data-act="back" data-key="back">${ic('arrow_back')}${S.view==='hives'?'Close hive':'All visits'}</button>${ix>=0?`<div class="pn"><button class="btn icon" data-h="${RANK[(ix+10)%11]}" data-key="prev" aria-label="Previous visit, hive ${RANK[(ix+10)%11]}" title="Previous visit">${ic('keyboard_arrow_up')}</button><button class="btn icon" data-h="${RANK[(ix+1)%11]}" data-key="next" aria-label="Next visit, hive ${RANK[(ix+1)%11]}" title="Next visit">${ic('keyboard_arrow_down')}</button></div>`:''}</div>
+ <div class="scroll" id="pbody"><div class="who"><div class="big k-${h.kind}">${hiveSvg(h.boxes)}<b>${h.id}</b></div><div><p class="val">${h.val||sgn(h.off)+' kg'}</p><h2 id="htitle" tabindex="-1"><span class="sr">Hive ${h.id}: </span>${title}</h2><p class="sub">${y.n}${y.late?`, read ${y.late}`:h.st==='silent'?'':`, read ${NOW}`}</p></div></div>
+ <p class="why">${h.why||'Weight, brood temperature and sound are all inside their usual range.'}</p>
+ <p class="facts"><span><span class="q" style="background:${qc}"></span>Queen ${h.q}, ${qn} dot</span><span>${h.boxes} boxes</span><span>${K.act} ${K.min} min</span></p>
+ <div class="chead"><div class="seg" role="group" aria-label="Time span">${[['1','24 hours'],['7','7 days']].map(([k,t])=>`<button data-span="${k}" data-key="sp${k}" aria-pressed="${S.span===k}">${t}</button>`).join('')}</div><button class="link" data-act="table" data-key="table">${S.table?'Show as lines':'Show as table'}</button></div>
+ ${S.table?tbl():`<div id="charts" class="k-${h.kind}">${charts(h)}</div>`}</div>
+ <div class="act"><p class="sub">${eff}${on?h.st==='ok'?'':h.wait:h.st==='visit'?'It needs a visit today.':h.wait||'Nothing asks for a visit.'}</p><button class="btn" data-plan-b="${h.id}" data-key="planb">${on?'Take off the drive':'Put on the drive'}</button></div>`}
+const charts=h=>SENS.map(s=>chart(h,s)).join('')+`<div class="xt"><span>${S.span==='1'?'Wed 07:40':'Thu 6 May'}</span><span>${S.cur===null?'Tinted: usual for this hive':when(-(S.span==='1'?24:168)*(1-S.cur))}</span><span>Now</span></div>`;
+
+const COLS=[['id','Hive','l'],['yard','Yard','l hide-s'],['state','State','l'],['w','Weight, kg','hide-s'],['off','Against usual, kg','hide-s'],['t','Brood, °C','hide-s'],['s','Sound, Hz','hide-s'],['q','Queen','hide-s hide-m']];
+const ord={visit:0,silent:1,watch:2,ok:3};
+function rows(){const q=S.q.trim().replace(/^hive\s*/i,'');let r=H.filter(h=>(S.fy==='all'||h.y===S.fy)&&(S.fk==='all'||(S.fk==='visit'?h.st==='visit':S.fk==='wait'?h.st==='watch':h.kind===S.fk))&&(!q||String(h.id).startsWith(q)||YARDS[h.y].n.toLowerCase().includes(q.toLowerCase())));
+ const [k,dir]=S.sort,v=h=>k==='yard'?h.y:k==='state'?ord[h.st]*1000+(h.st==='visit'?RANK.indexOf(h.id):h.id):h.st==='silent'&&['w','off','t','s'].includes(k)?1e6*dir:h[k];return r.sort((a,b)=>(v(a)-v(b))*dir||a.id-b.id)}
+function allHives(){
+ return `<section class="all" aria-label="All hives"><h1 class="sr">All hives</h1><div class="filters"><label class="lab">Hive number or yard<span class="field">${ic('search')}<input type="search" id="q" inputmode="search" autocomplete="off" value="${esc(S.q)}" data-key="q"><button type="button" aria-label="Clear search" data-act="clearq" ${S.q?'':'hidden'}>${ic('close')}</button></span></label><div id="s-yard"></div><div id="s-state"></div><p id="count" role="status"></p></div><div class="tw" id="tw" tabindex="0" role="region" aria-label="Hive table"></div></section>`}
+function table(){
+ const r=rows(),f=(h,k,d)=>h.st==='silent'?'<span class="sub">none</span>':h[k].toFixed(d),odd=(h,k)=>({swarm:'s',cold:'t',hungry:'off',full:'off'}[h.kind]===k&&h.st!=='ok'?' odd':'');
+ $('#count').textContent=r.length===140?'All 140 hives':`${r.length} of 140 hives`;
+ $('#tw').innerHTML=r.length?`<table class="tbl"><thead><tr>${COLS.map(([k,t,c])=>`<th scope="col" class="${c}" aria-sort="${S.sort[0]===k?S.sort[1]>0?'ascending':'descending':'none'}"><button data-sort="${k}" data-key="so-${k}">${t}${S.sort[0]===k?ic(S.sort[1]>0?'keyboard_arrow_up':'keyboard_arrow_down'):''}</button></th>`).join('')}<th scope="col" style="padding:0 12px;text-align:center">Drive</th></tr></thead><tbody>${r.map(h=>`<tr class="${S.open===h.id?'now':''}"><td class="l"><button class="hl" data-h="${h.id}" data-key="tr${h.id}" aria-label="Open hive ${h.id}">${h.id}</button></td><td class="l hide-s">${YARDS[h.y].n}</td><td class="l"><span class="st">${h.st==='ok'?'<span class="sub">In line</span>':`<span class="tile k-${h.kind}">${ic(KIND[h.kind].i)}</span>${KIND[h.kind].w}${h.st==='watch'?', can wait':''}`}</span></td><td class="hide-s">${f(h,'w',1)}</td><td class="hide-s${odd(h,'off')}">${h.st==='silent'?'<span class="sub">none</span>':sgn(h.off)}</td><td class="hide-s${odd(h,'t')}">${f(h,'t',1)}</td><td class="hide-s${odd(h,'s')}">${f(h,'s',0)}</td><td class="hide-s hide-m">${h.q}</td><td><label class="chk"><input type="checkbox" data-plan="${h.id}" data-key="tc${h.id}" ${S.plan.includes(h.id)?'checked':''} aria-label="Hive ${h.id} on the drive"><span class="box">${ic('check')}</span></label></td></tr>`).join('')}</tbody></table>`
+ :`<div class="empty" style="padding:28px 20px"><h2>No hive matches</h2><p class="sub">Numbers run from 1 to 140. ${S.fy!=='all'?`${YARDS[S.fy].n} has hives ${YARDS[S.fy].first} to ${YARDS[S.fy].first+YARDS[S.fy].c-1}.`:''}</p><button class="btn" data-act="clearf" data-key="clearf">Clear all filters</button></div>`}
+
+function drawLeft(){
+ const tw=$('#tw'),top=tw?tw.scrollTop:0;
+ $('#left').innerHTML=(S.view==='hives'?allHives():land())+road();
+ if(S.view==='hives'){
+  select($('#s-yard'),{label:'Yard',value:S.fy,options:[['all','All nine yards'],...YARDS.map((y,i)=>[i,y.n])],onChange:v=>{S.fy=v;drawLeft()}});
+  select($('#s-state'),{label:'State',value:S.fk,options:[['all','Every state'],['visit','Needs a visit today'],['wait','Can wait'],...['swarm','cold','hungry','full','silent'].map(k=>[k,KIND[k].w])],onChange:v=>{S.fk=v;drawLeft()}});
+  table();$('#tw').scrollTop=top;$('#q').oninput=e=>{S.q=e.target.value;$('[data-act=clearq]').hidden=!S.q;table()}}
+ document.querySelectorAll('.top nav a').forEach(a=>{const on=a.hash==='#'+S.view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=(S.open?`Hive ${S.open}`:S.view==='hives'?'All hives':'Today')+' · Hiveward'}
+function drawPanel(){
+ const el=$('#panel'),o=$('#pbody'),top=o?o.scrollTop:0,was=el.dataset.k,k=S.open?'h'+S.open:S.tab;el.dataset.k=k;
+ el.innerHTML=S.open?oneHive():`${tabs()}<div class="scroll" id="pbody" role="tabpanel" aria-labelledby="t-${S.tab}"><div id="visits" tabindex="-1" style="outline:0">${S.tab==='visits'?visits():drivePanel()}</div></div>`;
+ if(!S.open&&S.tab==='drive'){const opt=(a,b)=>{const r=[];for(let m=a;m<=b;m+=15)r.push([m,clock(m)]);return r};
+  select($('#s-leave'),{label:'Leave at',value:S.leave,options:opt(420,720),onChange:v=>changePlan(()=>S.leave=v,`Leaving at ${clock(v)}.`)});
+  select($('#s-by'),{label:'Be back by',value:S.by,options:opt(780,1170),end:true,onChange:v=>changePlan(()=>S.by=v,`Back by ${clock(v)} at the latest.`)})}
+ if(was===k)$('#pbody').scrollTop=top}
+function draw(){const a=document.activeElement,k=a&&a.dataset?a.dataset.key:null;drawLeft();drawPanel();if(k)refocus(k)}
+function theme(){const dark=S.theme==='Dark'||(S.theme==='System'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light'}
+function topbar(){
+ select($('#s-duty'),{label:'On duty',value:S.duty,end:true,options:PEOPLE.map(p=>[p,p]),onChange:v=>{S.duty=v;keep();topbar();draw();toast(`${v} is on duty today.`)}});
+ select($('#s-theme'),{label:'Theme',value:S.theme,end:true,options:[['System','System'],['Light','Light'],['Dark','Dark']],onChange:v=>{S.theme=v;keep();theme();topbar()}})}
+
+/* ---------- Addresses: #today, #hives, #drive, #hive-47 ---------- */
+let from=null;
+function route(){const h=location.hash.slice(1),m=/^hive-(\d+)$/.exec(h);
+ if(h==='visits'){S.open=null;S.tab='visits';draw();$('#visits').focus();return}
+ if(m&&hive(+m[1])){if(S.open!==+m[1])S.span=hive(+m[1]).kind==='swarm'?'1':'7';S.open=+m[1];S.cur=null}
+ else{S.open=null;if(h==='hives')S.view='hives';else if(h==='drive'){S.tab='drive'}else if(h==='today'||!h){S.view='today';S.tab='visits'}}
+ draw();
+ if(S.open&&from){const t=$('#htitle');t&&t.focus({preventScroll:true});if(window.innerWidth<1100)$('#panel').scrollIntoView&&$('#panel').scrollIntoView()}
+ else if(from&&!S.open){refocus(from);from=null}}
+const go=h=>{if(location.hash!=='#'+h)history.pushState(null,'','#'+h);route()};
+addEventListener('hashchange',route);
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-h],[data-yard],[data-kind],[data-tab],[data-act],[data-mv],[data-span],[data-sort],[data-stop],[data-plan-b]');if(!t)return;const D=t.dataset;
+ if(D.h){if(!['prev','next'].includes(D.key))from=D.key;S.roving=+D.h;const k=D.key;go('hive-'+D.h);if(k==='prev'||k==='next')refocus(k)}
+ else if(D.yard!==undefined){S.fy=+D.yard;S.fk='all';S.q='';S.kind=null;S.sort=['id',1];from='y'+D.yard;go('hives');if(S.view==='hives'&&window.innerWidth<1100)window.scrollTo&&window.scrollTo(0,0)}
+ else if(D.kind){S.kind=S.kind===D.kind?null:D.kind;S.tab='visits';S.open=null;history.replaceState(null,'','#'+S.view);draw();say(S.kind?`Showing ${KIND[S.kind].w.toLowerCase()} only`:'Showing every reason')}
+ else if(D.tab){S.tab=D.tab;S.open=null;history.replaceState(null,'',D.tab==='drive'?'#drive':'#'+S.view);draw();refocus('t-'+D.tab);if(window.innerWidth<1100&&D.key==='setb')$('#panel').scrollIntoView()}
+ else if(D.stop!==undefined){S.tab='drive';S.open=null;history.replaceState(null,'','#drive');draw();const u=$(`[data-key="u${D.stop}"]`);if(u){u.scrollIntoView&&u.scrollIntoView({block:'center'});u.focus({preventScroll:true})}}
+ else if(D.mv){if(t.getAttribute('aria-disabled'))return;const [i,s]=D.mv.split(',').map(Number),o=drive().stops.map(x=>x.y);[o[i],o[i+s]]=[o[i+s],o[i]];changePlan(()=>S.order=o,`${YARDS[o[i+s]].n} is now stop ${i+s+1}.`)}
+ else if(D.span){S.span=D.span;S.cur=null;drawPanel();refocus(D.key)}
+ else if(D.sort){S.sort=S.sort[0]===D.sort?[D.sort,-S.sort[1]]:[D.sort,1];table();refocus(D.key)}
+ else if(D.planB)toggle(+D.planB);
+ else ({back(){go(S.view);},table(){S.table=!S.table;drawPanel();refocus('table')},
+  set(){S.set=true;keep();draw();const d=drive();toast(`Drive set. ${S.duty} leaves at ${clock(S.leave)} for ${pl(d.stops.length,'yard')}.`,()=>{S.set=false;keep();draw()})},
+  change(){S.set=false;S.tab='drive';S.open=null;history.replaceState(null,'','#drive');keep();draw()},
+  short(){changePlan(()=>S.order=null,'Shortest order.');refocus('t-drive')},
+  all(){changePlan(()=>{S.plan=[...RANK];S.order=null},'All 11 visits are on the drive.')},
+  clearq(){S.q='';drawLeft();refocus('q')},clearf(){S.q='';S.fy=S.fk='all';drawLeft();refocus('q')}})[D.act]?.()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.plan)toggle(+d.plan)});
+document.addEventListener('keydown',e=>{
+ const a=e.target,D=a.dataset||{};
+ if(a.classList&&a.classList.contains('hv')){const id=+D.h,h=hive(id);let n={ArrowRight:id+1,ArrowLeft:id-1}[e.key];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){const y=YARDS[h.y+(e.key==='ArrowDown'?1:-1)];if(y)n=y.first+Math.min(h.k,y.c-1)}
+  if(n&&hive(n)){e.preventDefault();a.tabIndex=-1;S.roving=n;const b=$(`.hv[data-h="${n}"]`);b.tabIndex=0;b.focus()}}
+ else if(a.classList&&a.classList.contains('plot')){const n=+a.getAttribute('aria-valuemax'),c=+a.getAttribute('aria-valuenow'),v={ArrowLeft:c-1,ArrowRight:c+1,Home:0,End:n,PageUp:c+8,PageDown:c-8,ArrowUp:c+1,ArrowDown:c-1}[e.key];if(v!==undefined){e.preventDefault();cursor(Math.max(0,Math.min(n,v))/n,D.key)}}
+ else if(D.tab&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&a.getAttribute('role')==='tab')$(`#t-${D.tab==='visits'?'drive':'visits'}`).click();
+ if(e.key==='Escape'&&S.open&&!e.defaultPrevented)go(S.view)});
+function cursor(c,key){S.cur=c;const el=$('#charts');if(!el)return;el.innerHTML=charts(hive(S.open));if(key)refocus(key)}
+document.addEventListener('pointermove',e=>{const p=e.target.closest&&e.target.closest('.plot');if(p){const r=p.getBoundingClientRect();if(r.width){const c=Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width-40)));if(S.cur===null||Math.abs(c-S.cur)>.008)cursor(c)}}else if(S.cur!==null&&S.open&&!(document.activeElement&&document.activeElement.classList.contains('plot')))cursor(null)});
+window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',theme);
+theme();topbar();route();
+</script>
+</body>
+</html>

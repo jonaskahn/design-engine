@@ -1,0 +1,1 @@
+Design an Apple TV app that streams concerts recorded in small music venues. Viewers browse by venue and evening, play a set, jump between songs and save evenings. Remote control only.

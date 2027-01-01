@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>emberwatch on bellows-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#a9b4b4;--bar:#c3cccb;--bar-ink:#2b3336;--page:#d9dfde;--ink:#1f2528;--focus:#0b5f6b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:1280px;height:800px;overflow:hidden;background:var(--desk);color:var(--bar-ink);font-family:"Red Hat Mono",ui-monospace,Menlo,Consolas,monospace}
+body.dark{--desk:#3a4345;--bar:#2a3133;--bar-ink:#d5dcdb;--focus:#7fd3dd}
+#stage{width:1280px;height:800px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px}
+#mid{flex:1;display:flex;align-items:center}
+#win{border-radius:8px;overflow:hidden;background:var(--page);box-shadow:0 6px 18px rgba(15,25,28,.28)}
+#title{height:28px;line-height:28px;text-align:center;font-size:13px;background:var(--bar);color:var(--bar-ink)}
+#pad{padding:6px 12px 8px;background:var(--page)}
+#term{position:relative;overflow:hidden;outline:none;font-size:16.6667px;line-height:20px;color:var(--ink);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+#art,#rows,#hits{position:absolute;left:0;top:0;width:100%;height:100%}
+#art{pointer-events:none}
+.row{position:absolute;left:0;height:20px;width:100%}
+.row span{position:absolute;top:0;height:20px;white-space:pre;overflow:visible}
+.row .b{font-weight:700}
+.row .u{text-decoration:underline;text-underline-offset:3px}
+.row .a{color:transparent;overflow:hidden}
+#hits{pointer-events:none}
+#hits button{position:absolute;pointer-events:auto;background:transparent;border:0;padding:0;margin:0;cursor:pointer;border-radius:0}
+#hits button:hover{box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}
+#hits button.back{cursor:default}
+#hits button.back:hover{box-shadow:none}
+#strip{height:32px;display:flex;gap:28px;align-items:center;font-size:13px}
+#strip div{display:flex;gap:4px;align-items:center}
+#strip span{margin-right:6px}
+#strip button{font:inherit;color:var(--bar-ink);background:transparent;border:1px solid transparent;border-radius:3px;height:26px;padding:0 9px;cursor:pointer}
+#strip button:hover{border-color:var(--bar-ink)}
+#strip button[aria-pressed=true]{background:var(--bar-ink);color:var(--bar);font-weight:700}
+#strip button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main id="stage">
+  <h1 class="sr">emberwatch, training runs on bellows-02</h1>
+  <div id="mid"><div id="win">
+    <div id="title"></div>
+    <div id="pad"><div id="term" tabindex="0" role="application" aria-label="emberwatch. Arrow keys choose a run, question mark lists the keys.">
+      <svg id="art" aria-hidden="true"></svg><div id="rows" aria-hidden="true"></div><div id="hits"></div>
+    </div></div>
+  </div></div>
+  <div id="strip" role="group" aria-label="The terminal around the app">
+    <div><span>Window</span><button data-k="size" data-v="120">120 × 35</button><button data-k="size" data-v="80">80 × 24</button></div>
+    <div><span>Background</span><button data-k="theme" data-v="light">Light</button><button data-k="theme" data-v="dark">Dark</button></div>
+    <div><span>Colors</span><button data-k="color" data-v="full">Full</button><button data-k="color" data-v="16">16</button><button data-k="color" data-v="none">None</button></div>
+  </div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+<script>
+"use strict";
+/* ---------- terminal: size, colors ---------- */
+const CW=10,CH=20,$=id=>document.getElementById(id);
+const env={size:"120",theme:"light",color:"full"};
+const PAL={
+ light:{page:"#d9dfde",raised:"#f0f4f3",ink:"#1f2528",muted:"#525d60",faint:"#727f82",bed:"#1f2528",bedink:"#e6ebea",bedmuted:"#a3afb1",cold:"#69757a",
+  e0:"#d84015",e1:"#ee5a12",e2:"#ff8b26",e3:"#ffc24d",dead:"#8d4a3c",hotline:"#b93c08",act:"#0b5f6b",onact:"#f0f7f7",trouble:"#a10f45",ontrouble:"#fff1f5",bedtrouble:"#ff9db8",mem:"#3b464a",mem2:"#5a676b",onmem:"#f0f4f3"},
+ dark:{page:"#20272a",raised:"#364145",ink:"#dfe5e4",muted:"#a0acae",faint:"#6d7c80",bed:"#0c0f10",bedink:"#e6ebea",bedmuted:"#9aa6a8",cold:"#5f6b6f",
+  e0:"#d84015",e1:"#ee5a12",e2:"#ff8b26",e3:"#ffc24d",dead:"#8d4a3c",hotline:"#ff8b26",act:"#7fd3dd",onact:"#0c1f22",trouble:"#ff9db8",ontrouble:"#3a0418",bedtrouble:"#ff9db8",mem:"#aab5b6",mem2:"#7f8b8d",onmem:"#14191b"},
+ light16:{page:"#ffffff",raised:"#e5e5e5",ink:"#1c1c1c",muted:"#555555",faint:"#8a8a8a",bed:"#1c1c1c",bedink:"#ffffff",bedmuted:"#b2b2b2",cold:"#6a6a6a",
+  e0:"#e0442f",e1:"#e0442f",e2:"#e6b422",e3:"#e6b422",dead:"#a0301f",hotline:"#b32a18",act:"#0a6c7a",onact:"#ffffff",trouble:"#9c1f86",ontrouble:"#ffffff",bedtrouble:"#f08be0",mem:"#1c1c1c",mem2:"#555555",onmem:"#ffffff"},
+ dark16:{page:"#1c1c1c",raised:"#3a3a3a",ink:"#e5e5e5",muted:"#a8a8a8",faint:"#6a6a6a",bed:"#000000",bedink:"#ffffff",bedmuted:"#a8a8a8",cold:"#5a5a5a",
+  e0:"#e0442f",e1:"#e0442f",e2:"#e6b422",e3:"#e6b422",dead:"#a0301f",hotline:"#e6b422",act:"#4fc4d4",onact:"#000000",trouble:"#f08be0",ontrouble:"#000000",bedtrouble:"#f08be0",mem:"#a8a8a8",mem2:"#e5e5e5",onmem:"#000000"}};
+function palette(){
+  if(env.color==="full")return PAL[env.theme];
+  if(env.color==="16")return PAL[env.theme+"16"];
+  const d=env.theme==="dark",p=d?"#1c1c1c":"#ffffff",i=d?"#e5e5e5":"#1c1c1c",o={};
+  for(const k in PAL.light)o[k]=i;
+  for(const k of ["page","raised","bed","onact","ontrouble","onmem"])o[k]=p;
+  return o;
+}
+let W=120,H=35,G=[],HIT=[];
+function clear(){G=Array.from({length:H},()=>Array.from({length:W},()=>({c:" ",f:"ink",b:"page",w:0,u:0})));HIT=[]}
+function put(x,y,s,f,o){o=o||{};if(y<0||y>=H)return;let i=0;for(const ch of String(s)){const X=x+i++;if(X<0||X>=W)continue;const c=G[y][X];c.c=ch;if(f)c.f=f;if(o.b)c.b=o.b;c.w=o.w?1:0;c.u=o.u?1:0}}
+function fill(x,y,w,h,b){for(let r=y;r<y+h;r++)put(x,r," ".repeat(Math.max(0,w)),"ink",{b})}
+function hit(x,y,w,h,label,fn,cls){HIT.push({x,y,w,h,label,fn,cls})}
+const clip=(s,n)=>s.length<=n?s:s.slice(0,n-1)+"…";
+const padL=(s,n)=>String(s).padStart(n),padR=(s,n)=>String(s).padEnd(n);
+/* glyphs the app draws cell-exact, as modern terminals do */
+const BLK="▁▂▃▄▅▆▇█";
+function art(ch,x,y){
+  const X=x*CW,Y=y*CH,c=ch.codePointAt(0),R=(a,b,w,h)=>`M${X+a} ${Y+b}h${w}v${h}h${-w}z`;
+  const k=BLK.indexOf(ch); if(k>=0){const h=(k+1)*CH/8;return R(0,CH-h,CW,h)}
+  if(c>=0x2801&&c<=0x28ff){const m=c-0x2800,P=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[0,3],[1,3]];let s="";for(let i=0;i<8;i++)if(m>>i&1)s+=R(P[i][0]*5+.5,P[i][1]*5+.5,4,4);return s}
+  switch(ch){
+    case "■":return R(0,2,CW,CH-4);                 /* ember or memory cell */
+    case "░":return R(1,5,2,2)+R(6,5,2,2)+R(3.5,9,2,2)+R(8,9,2,2)+R(1,13,2,2)+R(6,13,2,2);
+    case "▒":return R(0,4,4,4)+R(5,4,4,4)+R(0,12,4,4)+R(5,12,4,4);
+    case "│":return R(4.25,0,1.5,CH);
+    case "╵":return R(4,2,2,CH-4);
+    case "─":return R(0,9.25,CW,1.5);
+    case "┌":return R(4.25,9.25,5.75,1.5)+R(4.25,9.25,1.5,10.75);
+    case "┐":return R(0,9.25,5.75,1.5)+R(4.25,9.25,1.5,10.75);
+    case "└":return R(4.25,9.25,5.75,1.5)+R(4.25,0,1.5,10.75);
+    case "┘":return R(0,9.25,5.75,1.5)+R(4.25,0,1.5,10.75);
+    case "▸":return `M${X+2} ${Y+5}l6 5l-6 5z`;
+    case "▾":return `M${X+1} ${Y+8}h8l-4 5z`;
+    case "◆":return `M${X+5} ${Y+4}l5 6l-5 6l-5 -6z`;
+    case "●":return `M${X+1.5} ${Y+10}a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z`;
+    case "×":return "";
+  }
+  return null;
+}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let rowCache=[],hitCache="";
+function flush(){
+  const P=palette(),paths={},bgs={};
+  const rows=$("rows");
+  if(rows.children.length!==H){rows.innerHTML="";rowCache=[];for(let y=0;y<H;y++){const d=document.createElement("div");d.className="row";d.style.top=y*CH+"px";rows.appendChild(d)}}
+  for(let y=0;y<H;y++){
+    let h="",x=0;
+    while(x<W){const c=G[y][x],col=P[c.b];let n=1;while(x+n<W&&P[G[y][x+n].b]===col)n++;if(col!==P.page)bgs[col]=(bgs[col]||"")+`M${x*CW} ${y*CH}h${n*CW}v${CH}h${-n*CW}z`;x+=n}
+    x=0;
+    while(x<W){
+      const c=G[y][x];if(c.c===" "&&!c.u){x++;continue}
+      const a=art(c.c,x,y);
+      if(a){paths[P[c.f]]=(paths[P[c.f]]||"")+a;let s=c.c,n=1;while(x+n<W){const q=G[y][x+n],b=q.c===" "?null:art(q.c,x+n,y);if(!b)break;paths[P[q.f]]=(paths[P[q.f]]||"")+b;s+=q.c;n++}
+        h+=`<span class="a" style="left:${x*CW}px;width:${n*CW}px">${s}</span>`;x+=n;continue}
+      let s=c.c,n=1;const plain=c.c.charCodeAt(0)<256;
+      if(plain)while(x+n<W){const q=G[y][x+n];if(q.f!==c.f||q.w!==c.w||q.u!==c.u||q.c.charCodeAt(0)>255||(q.c===" "&&!q.u&&(x+n+1>=W||G[y][x+n+1].c===" ")))break;s+=q.c;n++}
+      h+=`<span${c.w||c.u?` class="${c.w?"b":""}${c.u?" u":""}"`:""} style="left:${x*CW}px;color:${P[c.f]}">${esc(s)}</span>`;x+=n;
+    }
+    if(rowCache[y]!==h){rowCache[y]=h;rows.children[y].innerHTML=h}
+  }
+  let s="";for(const k in bgs)s+=`<path fill="${k}" d="${bgs[k]}" shape-rendering="crispEdges"/>`;for(const k in paths)s+=`<path fill="${k}" d="${paths[k]}"/>`;
+  const svg=$("art");svg.setAttribute("viewBox",`0 0 ${W*CW} ${H*CH}`);svg.innerHTML=s;
+  const hh=HIT.map((q,i)=>`<button type="button" tabindex="-1" data-i="${i}" class="${q.cls||""}" aria-label="${esc(q.label).replace(/"/g,"&quot;")}" style="left:${q.x*CW}px;top:${q.y*CH}px;width:${q.w*CW}px;height:${q.h*CH}px"></button>`).join("");
+  if(hh!==hitCache){hitCache=hh;$("hits").innerHTML=hh}
+}
+/* ---------- the machine (made-up sample data) ---------- */
+const ME="ines",T0=14*3600+32*60+7;let tick=0;
+const now=()=>T0+tick;
+const two=n=>String(n).padStart(2,"0");
+const clock=(s,sec)=>{const d=Math.floor(s/86400);s=((s%86400)+86400)%86400;return two(Math.floor(s/3600))+":"+two(Math.floor(s%3600/60))+(sec?":"+two(Math.floor(s%60)):"")+(d>0&&!sec?(d===1?" tomorrow":" in "+d+" days"):"")};
+const num=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,",");
+const M=60;
+const mk=(id,name,owner,gpus,state,o)=>Object.assign({id,name,owner,gpus,state,every:20,rate:90,step:0,total:0,need:20,base:.4,amp:2,saves:[],from:T0-400*M,end:null},o);
+const runs=[
+ mk("aer","aerial-seg-large",ME,[0,1],"training",{every:20,ago:14,rate:92,step:41288,total:60000,need:61,base:.352,amp:1.9,prev:"May try"}),
+ mk("emb","multilingual-sentence-embeddings-distil-seed1337",ME,[7],"training",{every:30,ago:72,rate:140,step:88920,total:120000,need:44,base:.61,amp:2.2,rising:46,prev:"seed 42",saveFail:true}),
+ mk("rus","rust-translate-7b","mira",[3,4,5],"training",{every:60,ago:41,rate:11,step:9214,total:16000,need:73,base:1.12,amp:3.1,prev:"3b model"}),
+ mk("pro","protein-loops-tiny","tomas",[6],"training",{every:15,ago:6,rate:310,step:201730,total:250000,need:35,base:.083,amp:.9,prev:"no dropout"}),
+ mk("bir","birdcall-asr-small",ME,[2],"training",{every:10,ago:3,rate:205,step:30115,total:80000,need:22,base:.27,amp:2.4,prev:"8 kHz"}),
+ mk("voi","voice-clean-diffusion",ME,[],"failed",{every:20,ago:60,endAgo:51,rate:70,step:8112,total:40000,need:83,base:.198,amp:1.3,prev:"half width",why:"out of memory: asked for 83 GB, a GPU has 80"}),
+ mk("gla","glacier-melt-unet",ME,[],"paused",{every:15,ago:27,endAgo:27,rate:120,step:17640,total:50000,need:31,base:.146,amp:1.1,prev:"2 m grid"}),
+ mk("ske","sketch-to-cad-vae","oke",[],"paused",{every:30,ago:1140,endAgo:1140,rate:88,step:22000,total:45000,need:38,base:.51,amp:1.7,prev:"beta 4"}),
+ mk("tid","tide-forecast-lstm","mira",[],"waiting",{every:10,ago:0,rate:400,step:0,total:30000,need:12,base:.09,amp:1,why:"wants 2 empty GPUs"}),
+ mk("han","handwriting-cyrillic-v3",ME,[],"finished",{every:20,ago:38,endAgo:38,rate:130,step:70000,total:70000,need:27,base:.118,amp:1.6,prev:"v2"})];
+for(const r of runs){r.last=T0-r.ago*M;r.end=r.endAgo!=null?T0-r.endAgo*M:null;if(r.step)for(let t=r.last,k=0;k<8;k++,t-=r.every*M)r.saves.push(t);r.step0=r.step}
+const gpuHeat=[71,69,58,76,78,77,88,67],gpuWatt=[388,379,214,402,411,407,436,352];
+let disk=.4;
+const byId=id=>runs.find(r=>r.id===id);
+const live=r=>["training","saving","stopping"].includes(r.state);
+const endT=r=>r.end!=null?r.end:now();
+const unsaved=r=>r.state==="waiting"||r.state==="paused"||r.state==="finished"?0:Math.max(0,endT(r)-r.last);
+const mins=s=>Math.floor(s/60);
+const stepNow=r=>r.step;
+const hash=n=>{let h=Math.imul(n^0x9e3779b9,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return((h^h>>>16)>>>0)/4294967296};
+function lossAt(r,t,prev){
+  if(r.gap&&t<=r.gap[1])t=Math.min(t,r.gap[0])+(r.gap[1]-r.gap[0]);
+  const st=Math.max(0,r.step-r.rate*(endT(r)-t)/60),f=st/r.total,seed=r.id.charCodeAt(0)*977+r.id.charCodeAt(2);
+  let v=r.base*(1+r.amp*Math.exp(-f*5.5)),n=Math.floor(t/60);
+  if(prev)return v*1.07*(1+(hash(n*7+seed+5)-.5)*.03);
+  if(r.rising){const k=(t-(T0-r.rising*M))/M;if(k>0)v*=1+Math.min(.45,k*.0042)}
+  return v*(1+(hash(n+seed)-.5)*.045);
+}
+const fmtLoss=v=>v.toFixed(v<1?3:2);
+function verdict(r){if(!r.step)return"";const e=endT(r),w=(a,b)=>{let s=0;for(let i=0;i<8;i++)s+=lossAt(r,a+(b-a)*i/8);return s/8};const a=w(e-90*M,e-74*M),b=w(e-16*M,e);return `${fmtLoss(a)} to ${fmtLoss(b)}, ${b>a*1.03?"rising":b<a*.995?"falling":"flat"}`}
+const isRising=r=>live(r)&&!!r.rising;
+function memOn(g){return runs.filter(r=>r.gpus.includes(g)).map(r=>({r,gb:r.need}))}
+const usedOn=g=>memOn(g).reduce((a,b)=>a+b.gb,0);
+const heatOf=g=>usedOn(g)?Math.round(gpuHeat[g]+(hash(g*31+Math.floor(now()/20))-.5)*2):Math.max(34,Math.round(gpuHeat[g]-30));
+function heatAgo(g,m){if(!usedOn(g)&&m<1)return 36;return Math.round(gpuHeat[g]-(g===6?m*.22:0)+(hash(g*101+Math.floor((now()/60-m)/2))-.5)*5)}
+/* ---------- log ---------- */
+const LV={i:"info",w:"warn",e:"error",s:"save"};
+function seedLog(r){
+  const L=[];if(!r.step){L.push([T0-22*M,"i","queued: wants 2 empty GPUs, 0 are empty now"]);return L}
+  for(let k=150;k>0;k--){const t=endT(r)-k*41;const st=Math.max(1,r.step-r.rate*(endT(r)-t)/60);
+    if(k%23===0)L.push([t,"i",`validation on 2,048 samples: loss ${fmtLoss(lossAt(r,t)*1.04)}`]);
+    else if(k%37===5)L.push([t,"w",`data loader waited ${(hash(k)*3+1).toFixed(1)} s for shard ${Math.floor(hash(k+9)*400)}`]);
+    else L.push([t,"i",`step ${num(st)}  loss ${fmtLoss(lossAt(r,t))}  ${Math.round(r.rate*(.96+hash(k)*.08))} steps/min`])}
+  for(const t of r.saves)if(t>endT(r)-103*M)L.push([t,"s",`saved step ${num(r.step-r.rate*(endT(r)-t)/60)} to /ckpt/${clip(r.name,24)}`]);
+  if(r.saveFail){L.push([r.last+30*M,"e","save failed: /ckpt is full, 2.1 GB needed, 0.4 GB free"],[r.last+60*M,"e","save failed: /ckpt is full, 2.1 GB needed, 0.4 GB free"]);L.push([T0-31*M,"w","loss above its usual range for 15 min"])}
+  if(r.id==="voi")L.push([r.end,"e",r.why]);
+  if(r.id==="pro")L.push([T0-9*M,"w","GPU 6 above 85°C, clock lowered by 4%"]);
+  if(r.id==="han")L.push([r.end+1,"s","finished all 70,000 steps"]);
+  return L.sort((a,b)=>a[0]-b[0]);
+}
+for(const r of runs)r.log=seedLog(r);
+const addLog=(r,l,m)=>r.log.push([now(),l,m]);
+/* ---------- app state ---------- */
+const SORTS=["Most to lose","Name","GPU number"],LEVELS=["Every line","Warnings and errors","Saves"];
+const ui={view:1,sel:"aer",sort:0,find:"",finding:false,zoom:false,gsel:0,level:0,logfind:"",logfinding:false,follow:true,off:0,modal:null,menu:null,msg:null,alarm:85,bell:false,bellSave:true,out:false};
+function say(t,bad){ui.msg={t,bad,at:tick};$("live").textContent=t}
+function list(){
+  const q=ui.find.toLowerCase();let L=runs.filter(r=>!q||r.name.includes(q)||r.owner.includes(q)||r.state.includes(q));
+  const rank=r=>live(r)?0:r.state==="failed"?1:r.state==="paused"?2:r.state==="waiting"?3:4;
+  const k=[(a,b)=>rank(a)-rank(b)||b.last*-1+a.last,(a,b)=>a.name<b.name?-1:1,(a,b)=>(a.gpus[0]??99)-(b.gpus[0]??99)||rank(a)-rank(b)][ui.sort];
+  return L.sort(k);
+}
+function cur(){const L=list();return L.find(r=>r.id===ui.sel)||L[0]||null}
+/* ---------- doing things ---------- */
+function startSave(r,then){
+  r.state=then?"stopping":"saving";r.job={at:tick+4,then};addLog(r,"i",then?"asked to save, then stop":"asked to save now");
+  say(then?`Saving ${clip(r.name,34)}, then it stops. About 4 s.`:`Saving ${clip(r.name,34)}. About 4 s.`);
+}
+function freeGpus(r){const g=r.gpus;r.gpus=[];return g}
+function halt(r,lost){
+  const g=freeGpus(r),b=lost?r.last:now();if(lost)r.step-=r.rate*unsaved(r)/60;
+  r.state="paused";r.end=b;const gs=g.length>1?`GPUs ${g.slice(0,-1).join(", ")} and ${g.at(-1)} are`:`GPU ${g[0]} is`;
+  addLog(r,"i",`stopped by ${ME}`);say(`Stopped. ${lost?`${lost} min of work is gone. `:"Nothing was lost. "}${gs} free. Press r to resume.`);
+}
+function saved(r){r.last=now();r.saves.unshift(now());addLog(r,"s",`saved step ${num(r.step)} to /ckpt/${clip(r.name,24)}`)}
+function step(){
+  tick++;
+  for(const r of runs){
+    if(live(r)){r.step=Math.min(r.total,r.step+r.rate/60);
+      if(r.state==="training"&&!r.saveFail&&now()-r.last>=r.every*M){saved(r);if(r.stopNext){r.stopNext=false;halt(r)}}
+      if(tick%9===r.id.charCodeAt(0)%9)addLog(r,"i",`step ${num(r.step)}  loss ${fmtLoss(lossAt(r,now()))}  ${Math.round(r.rate*(.96+hash(tick)*.08))} steps/min`)}
+    if(r.job&&tick>=r.job.at){const then=r.job.then;r.job=null;
+      if(r.saveFail&&disk<2.1){r.state="training";addLog(r,"e","save failed: /ckpt is full, 2.1 GB needed, 0.4 GB free");
+        if(ui.bellSave)ui.rang=tick;say("Not saved: /ckpt is full (needs 2.1 GB, has 0.4). The run goes on. Press m to make room.",true)}
+      else{if(r.saveFail){r.saveFail=false;disk-=2.1}saved(r);r.state="training";if(then)halt(r);else say(`Saved step ${num(r.step)}. A stop now loses nothing.`)}}
+  }
+  if(ui.msg&&tick-ui.msg.at>14&&!ui.msg.bad)ui.msg=null;
+}
+function doSave(){const r=cur();if(!r)return;
+  if(r.owner!==ME)return noteModal(r);
+  if(r.state!=="training")return say(live(r)?"Already saving.":`${clip(r.name,34)} is ${r.state}. There is nothing new to save.`);startSave(r,false)}
+function doStop(){const r=cur();if(!r)return;
+  if(r.owner!==ME)return noteModal(r);
+  if(r.state==="stopping"||r.state==="saving"){r.job=null;r.state="training";addLog(r,"i","save cancelled");return say("Cancelled. The run goes on as before.")}
+  if(r.stopNext){r.stopNext=false;return say("It will not stop at the next save. The run goes on.")}
+  if(!live(r))return say(r.state==="waiting"?"It has not started, so there is nothing to stop.":`${clip(r.name,34)} is ${r.state} already.`);
+  stopModal(r)}
+function doResume(){const r=cur();if(!r)return;
+  if(r.owner!==ME)return noteModal(r);
+  if(live(r))return say("It is running. Press s to stop it.");
+  if(r.state==="finished")return say("All 70,000 steps are done. There is nothing to resume.");
+  resumeModal(r)}
+/* ---------- dialogs: one small form engine ---------- */
+/* field: {t:radio|check|select|text|slider|info|gap, ...}; buttons at the end */
+function open(m){m.i=m.start??0;ui.menu=null;ui.modal=m}
+const close=()=>{ui.modal=null;ui.menu=null};
+const stops=m=>[...m.f.filter(f=>!["info","gap"].includes(f.t)&&!(f.hide&&f.hide())),...m.b()];
+function stopModal(r){
+  const left=()=>mins(unsaved(r)),v={how:0};
+  const next=r.saveFail?null:r.last+r.every*M;
+  const opts=[["Save, then stop",r.saveFail&&disk<2.1?"will fail: /ckpt is full, press m first":"loses nothing, takes about 4 s"]];
+  if(next)opts.push(["Stop at the next save",`loses nothing, stops at ${clock(next)}`]);
+  opts.push(["Stop now",`loses ${left()} min, ${num(r.rate*left())} steps`]);
+  const bad=()=>v.how===opts.length-1&&left()>0;
+  open({title:"Stop this run?",w:66,f:[{t:"info",s:()=>clip(r.name,58),w:1},{t:"gap"},{t:"radio",label:"How",opts,get:()=>v.how,set:i=>v.how=i}],
+    b:()=>[{s:bad()?`Stop and lose ${left()} min`:v.how===0?"Save and stop":v.how===1&&next?"Stop at next save":"Stop now",kind:bad()?"trouble":"act",fn:()=>{close();
+      if(v.how===0)startSave(r,true);else if(next&&v.how===1){r.stopNext=true;say(`It saves and stops at ${clock(next)}. Press s again to take that back.`)}else halt(r,left())}},{s:"Keep running",fn:close}]});
+}
+function resumeModal(r){
+  const v={sv:0,g:-1,half:false},full=r.need,need=()=>v.half?44:full;const sv=r.saves.slice(0,4);
+  const gp=[...Array(8).keys()];const free=g=>80-usedOn(g);v.g=gp.slice().sort((a,b)=>free(b)-free(a))[0];
+  const fits=()=>free(v.g)>=need();
+  open({title:"Resume this run?",w:66,f:[{t:"info",s:()=>clip(r.name,58),w:1},{t:"gap"},
+    {t:"select",label:"From save",w:42,opts:sv.map((t,i)=>`Step ${num(r.step-(r.state==="failed"?r.rate*(r.end-r.last)/60:0)-i*r.every*r.rate)}, ${now()-t>86400?"yesterday":"saved "+clock(t)}`),get:()=>v.sv,set:i=>v.sv=i},
+    {t:"gap"},{t:"select",label:"On",w:42,get opts(){return gp.map(g=>`GPU ${g}   ${padL(free(g),2)} GB free   ${free(g)>=need()?"fits":"too small"}`)},get:()=>v.g,set:i=>v.g=i},
+    ...(full>80?[{t:"gap"},{t:"check",label:"Halve the batch, it then needs 44 GB",get:()=>v.half,set:b=>v.half=b}]:[]),{t:"gap"},{t:"info",s:()=>fits()?`Needs ${need()} GB. Leaves ${free(v.g)-need()} GB free on GPU ${v.g}.`:`Needs ${need()} GB, GPU ${v.g} has ${free(v.g)}. ${full>80?"Halve the batch to fit.":"Choose another GPU."}`,bad:()=>!fits()},
+    {t:"info",s:()=>memOn(v.g).length?`Shares GPU ${v.g} with ${clip(memOn(v.g).map(m=>m.r.name+" ("+m.r.owner+")").join(", "),38)}`:`GPU ${v.g} is empty.`}],
+    b:()=>[{s:"Resume run",kind:"act",fn:()=>{if(!fits())return say(`Does not fit: needs ${need()} GB, GPU ${v.g} has ${free(v.g)} free.`,true);
+      const lostSteps=v.sv*r.every*r.rate+(r.state==="failed"?r.rate*(r.end-r.last)/60:0);close();r.step-=lostSteps;r.gpus=[v.g];r.need=need();r.state="training";r.gap=[r.end,now()];r.end=null;r.last=now();r.saves=[now(),...sv];addLog(r,"i",`resumed on GPU ${v.g} by ${ME}`);say(`Running again on GPU ${v.g} from step ${num(r.step)}.`)}},{s:"Cancel",fn:close}]});
+}
+function noteModal(r){
+  const v={s:""},first=r.owner[0].toUpperCase()+r.owner.slice(1);
+  open({title:`This run belongs to ${r.owner}`,w:66,f:[{t:"info",s:()=>clip(r.name,58),w:1},{t:"gap"},{t:"info",s:()=>`Only ${r.owner} can stop, save or resume it.`},{t:"gap"},
+    {t:"text",label:`Note for ${r.owner}`,w:42,get:()=>v.s,set:s=>{v.s=s;v.e=null},err:()=>v.e}],
+    b:()=>[{s:"Leave note",kind:"act",fn:()=>{if(!v.s.trim()){v.e="Write the note first.";ui.modal.i=0;return}close();say(`Note left. ${first} sees it at the next login.`)}},{s:"Close",fn:close}]});
+}
+function roomModal(){
+  if(disk>2.1)return say(`/ckpt has ${disk.toFixed(1)} GB free. There is enough room.`);
+  const v=[false,false,false],o=[["glacier-melt-unet, 12 older saves",18.2],["handwriting-cyrillic-v3, 9 older saves",7.4],["voice-clean-diffusion, 3 older saves",5.1]];
+  const sum=()=>o.reduce((a,x,i)=>a+(v[i]?x[1]:0),0);
+  open({title:"Make room on /ckpt",w:66,f:[{t:"info",s:()=>"Your old saves. The newest 3 of each run stay."},{t:"gap"},
+    ...o.map((x,i)=>({t:"check",label:x[0],side:x[1].toFixed(1)+" GB",get:()=>v[i],set:b=>v[i]=b})),{t:"gap"},
+    {t:"info",s:()=>`Free now 0.4 GB. After this ${(sum()+.4).toFixed(1)} GB. A save needs 2.1 GB.`}],
+    b:()=>{const n=v.reduce((a,b,i)=>a+(b?[12,9,3][i]:0),0);return[{s:n?`Delete ${n} saves for good`:"Delete saves",kind:n?"trouble":"off",fn:()=>{if(!n)return say("Tick the saves that can go.");disk+=sum();close();say(`${n} old saves deleted. /ckpt has ${disk.toFixed(1)} GB free. Press c to save now.`)}},{s:"Cancel",fn:close}]}});
+}
+function optModal(){open({title:"Options",w:66,f:[
+  {t:"slider",label:"Call a GPU hot from",min:70,max:95,unit:"°C",get:()=>ui.alarm,set:n=>ui.alarm=n},{t:"gap"},
+  {t:"select",label:"Sort runs by",w:30,opts:SORTS,get:()=>ui.sort,set:i=>ui.sort=i},{t:"gap"},
+  {t:"check",label:"Ring the terminal bell when a run fails",get:()=>ui.bell,set:b=>ui.bell=b},
+  {t:"check",label:"Ring it when a save fails",get:()=>ui.bellSave,set:b=>ui.bellSave=b},{t:"gap"},
+  {t:"info",s:()=>"Kept in ~/.config/emberwatch. Changes count at once."}],b:()=>[{s:"Done",kind:"act",fn:close}]})}
+const KEYS=[["↑ ↓","choose a run, GPU or log line"],["Enter","open the log of the run"],["1 2 3","Runs, GPUs, Log"],["s","stop the run, or take a stop back"],["c","save the run now"],["r","resume a stopped run"],["m","make room on /ckpt"],["/","find"],["o","sort runs, or choose log lines"],["z","loss of 90 min or of the whole run"],[",","options"],["q","leave, the runs go on"]];
+function helpModal(){open({title:"Keys",w:58,f:KEYS.map(k=>({t:"info",s:()=>padR(k[0]==="↑ ↓"?"Up Down":k[0],10)+k[1]})),b:()=>[{s:"Close",kind:"act",fn:close}]})}
+/* ---------- drawing ---------- */
+const EM=["e0","e1","e2","e3"];
+/* embers cool with age: newest cells are yellow, older ones red, each lump a little different */
+const ember=(age,seed)=>EM[Math.max(0,Math.min(3,Math.round(3.1-age*3.2+(hash(seed)-.5)*1.5)))];
+const btn=(x,y,key,s,kind,fn,bed)=>{const t=key?` ${key} ${s} `:` ${s} `;const st=kind==="act"?["onact","act"]:kind==="trouble"?["ontrouble","trouble"]:kind==="off"?["muted","page"]:bed?["bed","bedmuted"]:["page","muted"];
+  const quiet=!["act","trouble"].includes(kind);
+  put(x,y,t,quiet?(bed?"bedink":"ink"):st[0],{b:quiet?(bed?"bed":"page"):st[1],w:1});
+  if(quiet){if(key){put(x+1,y,key,bed?"bedink":"ink",{b:bed?"bed":"page",w:1,u:1})}else{put(x,y,"[",null,{b:bed?"bed":"page"});put(x+t.length-1,y,"]",null,{b:bed?"bed":"page"})}}
+  hit(x,y,t.length,1,s,fn);return x+t.length};
+const D3=["111101101101111","010110010010111","111001111100111","111001111001111","101101111001001","111100111001111","111100111101111","111001001001001","111101111101111","111101111001111"];
+function big(x,y,n,cold){const s=String(n);[...s].forEach((d,k)=>{const m=D3[+d];for(let i=0;i<15;i++)if(m[i]==="1"){const px=x+k*8+(i%3)*2,py=y+Math.floor(i/3);const f=cold?"bedmuted":EM[1+Math.floor(hash(px*13+py*71+n*7)*2.99)];put(px,py,"██",f,{b:"bed"})}});return x+s.length*8-1}
+function head(){
+  const tabs=["Runs","GPUs","Log"];put(1,0,"emberwatch","ink",{w:1});let x=14;
+  tabs.forEach((t,i)=>{const on=ui.view===i+1,s=` ${i+1} ${t} `;put(x,0,s,on?"bedink":"ink",{b:on?"bed":"page",w:on});hit(x,0,s.length,1,"Show "+t,()=>go(i+1));x+=s.length+1});
+  const hot=[...Array(8).keys()].filter(g=>heatOf(g)>=ui.alarm),c=clock(now(),true);
+  let rx=W-1-c.length;put(rx,0,c,"ink");if(W>100){rx-=12;put(rx,0,"bellows-02","ink");
+    const d=`/ckpt ${disk.toFixed(1)} GB free`;if(disk<2.1){rx-=d.length+4;put(rx,0," "+d+" ","ontrouble",{b:"trouble",w:1});hit(rx,0,d.length+2,1,"Make room on /ckpt",roomModal)}else{rx-=d.length+2;put(rx,0,d,"muted")}
+    if(hot.length){const h=`GPU ${hot.join(", ")} hot`;rx-=h.length+4;if(rx>x){put(rx,0," "+h+" ","trouble",{w:1});hit(rx,0,h.length+2,1,"Show hot GPU",()=>{ui.gsel=hot[0];go(2)})}}}
+}
+function go(v){ui.view=v;ui.off=0;ui.finding=ui.logfinding=false}
+function field(x,y,w,val,on,ph){ /* the one text field of the app */
+  put(x,y," ".repeat(w),"ink",{b:"raised",u:env.color==="none"});const s=val.length>w-2?val.slice(-(w-2)):val;
+  put(x,y,s||(on?"":ph||""),val?"ink":"muted",{b:"raised",u:env.color==="none"});if(on)put(x+s.length,y," ","page",{b:"ink"})}
+function drop(x,y,w,val,on){ /* the one select of the app, closed */
+  put(x,y,padR(" "+clip(val,w-4),w),"ink",{b:"raised",w:on,u:env.color==="none"});put(x+w-2,y,"▾","ink",{b:"raised"})}
+function openMenu(x,y,w,opts,i,pick){ui.menu={x,y,w,opts,i,was:i,pick}}
+function menuDraw(){const m=ui.menu;HIT=[];hit(0,0,W,H,"Close list",()=>ui.menu=null,"back");
+  const h=m.opts.length,y=m.y+h+1<=H-1?m.y:m.y-h-1;
+  m.opts.forEach((o,k)=>{const on=k===m.i;put(m.x,y+k,padR((on?"▸":" ")+(k===m.was?"● ":"  ")+clip(o,m.w-4),m.w),on?"ink":"onmem",{b:on?"raised":"mem",w:on});hit(m.x,y+k,m.w,1,o,()=>{m.pick(k);ui.menu=null})});
+}
+const MINW=()=>W>100?{bx:60,cells:45,per:2}:{bx:39,cells:30,per:3};
+function stateWord(r){const hot=r.gpus.some(g=>heatOf(g)>=ui.alarm);
+  if(r.state==="stopping")return["stopping…","ink"];if(r.state==="saving")return["saving…","ink"];
+  if(r.state==="failed")return["failed","trouble"];
+  if(r.state==="training")return r.stopNext?["stops "+clock(r.last+r.every*M),"ink"]:isRising(r)?["loss rising","trouble"]:hot?["GPU hot","trouble"]:["training","ink"];
+  return[r.state,"muted"]}
+function costWord(r){const u=mins(unsaved(r));if(r.state==="failed")return[`${u} min gone`,"bedmuted"];if(live(r))return[`${u} min`,u?"e2":"bedink"];return[r.state==="waiting"?"not started":"nothing","bedmuted"]}
+function runsView(){
+  const wide=W>100,{bx,cells,per}=MINW(),L=list(),r=cur();let y=wide?2:1;
+  /* tools row */
+  if(wide||ui.finding||ui.find){ put(1,y,"/","ink",{w:1,u:1});put(3,y,"Find","ink");field(8,y,wide?22:18,ui.find,ui.finding,"name, owner, state");hit(1,y,wide?29:25,1,"Find a run",()=>{ui.finding=true});
+    if(ui.find&&!ui.finding){put(wide?58:27,y,"Esc clears","muted");hit(wide?58:27,y,10,1,"Clear find",()=>{ui.find=""})}}
+  const sortAt=wide?33:0;
+  if(wide){put(sortAt-1,y,"o","ink",{w:1,u:1});put(sortAt+1,y,"Sort","ink");}
+  const sw=17;{const X=wide?39:61;drop(X,y,sw,SORTS[ui.sort],false);if(!wide)put(X-7,y,"o Sort","ink");hit(X,y,sw,1,"Sort runs",sortMenu)}
+  const hy=wide?3:2;
+  put(2,hy,"Run","muted");if(wide){put(35,hy,"Owner","muted");put(42,hy,"GPU","muted");put(47,hy,"State","muted")}else put(26,hy,"State","muted");
+  fill(bx-1,hy,W-bx,1,"bed");put(bx,hy,`${per*cells} min ago`,"bedmuted",{b:"bed"});
+  if(wide){put(bx+13,hy,"░","bedmuted",{b:"bed"});put(bx+15,hy,"saved","bedmuted",{b:"bed"});put(bx+22,hy,"■■","e2",{b:"bed"});put(bx+25,hy,"not saved","bedink",{b:"bed"})}
+  put(bx+cells-3,hy,"now","bedmuted",{b:"bed"});put(W-2-(wide?8:7),hy,wide?"stop now":"at risk","bedmuted",{b:"bed"});
+  let ly=hy+1;
+  if(!L.length){put(2,ly+1,`No run matches "${ui.find}".`,"ink",{w:1});put(2,ly+2,"Try an owner, a state or part of a name. Esc clears.","muted");}
+  L.forEach((q,i)=>{const Y=ly+i,on=q===r,bg=on?"raised":"page";fill(0,Y,bx-1,1,bg);
+    const mine=q.owner===ME,o={b:bg,w:on};put(0,Y,on?"▸":" ","ink",{b:bg});
+    put(2,Y,clip(q.name,wide?32:22),"ink",o);
+    const [sw2,sc]=stateWord(q);
+    if(wide){put(35,Y,mine?"you":q.owner,mine?"ink":"muted",{b:bg});put(42,Y,q.gpus.length>2?q.gpus[0]+"-"+q.gpus.at(-1):q.gpus.join(" ")||"none",q.gpus.length?"ink":"muted",{b:bg});put(47,Y,clip(sw2,11),sc,{b:bg,w:sc==="trouble"})}
+    else put(26,Y,clip(sw2,11),sc,{b:bg,w:sc==="trouble"});
+    tail(q,Y,bx,cells,per);
+    const [cw,cc]=costWord(q);put(W-2-cw.length,Y,cw,cc,{b:"bed",w:live(q)});
+    hit(0,Y,W-1,1,`${q.name}, ${sw2}, ${cw}`,()=>{ui.sel=q.id});
+  });
+  for(let i=Math.max(L.length,0);i<runs.length;i++)fill(bx-1,ly+i,W-bx,1,"bed");
+  if(!r)return;
+  detail(r,ly+runs.length+1,wide);
+}
+function tail(q,Y,bx,cells,per){
+  fill(bx-1,Y,W-bx,1,"bed");if(!q.step)return;
+  for(let k=0;k<cells;k++){const t1=now()-(cells-1-k)*per*M,t0=t1-per*M;
+    if(q.end!=null&&t0>=q.end-1)continue;
+    if(q.gap&&t1>q.gap[0]&&t1<=q.gap[1])continue;
+    const mark=q.saves.some(t=>t>t0&&t<=t1),risk=!mark&&unsaved(q)>=60&&t1>q.last;
+    if(risk){const age=(now()-t1)/(per*M*cells);put(bx+k,Y,q.state==="failed"?"▒":"■",q.state==="failed"?"dead":ember(age*1.3,k*17+q.id.charCodeAt(1)*3),{b:"bed"})}
+    else{const s=mark;put(bx+k,Y,s?"╵":"░",s?"bedmuted":"cold",{b:"bed"})}}
+}
+function wrapName(n,w){if(n.length<=w)return[n];let c=n.lastIndexOf("-",w-1)+1||w;return[n.slice(0,c),clip(n.slice(c),w)]}
+function detail(r,y,wide){
+  const pw=wide?49:37,ph=wide?13:8,u=mins(unsaved(r)),b={b:"bed"},mine=r.owner===ME;
+  fill(0,y,pw,ph,"bed");let Y=y+(wide?1:0);
+  const nm=wide?wrapName(r.name,pw-4):[clip(r.name,pw-3)];nm.forEach((s,i)=>put(2,Y+i,s,"bedink",{b:"bed",w:1}));
+  Y+=wide?2:1;
+  const t=live(r)?(u?"Stop it now and lose":"Stop it now and lose nothing"):{failed:"It failed and lost",paused:"Stopped with everything saved",waiting:"Waiting. Nothing to lose yet",finished:"Finished and saved"}[r.state];
+  put(2,Y,t,"bedmuted",b);Y+=wide?2:1;
+  const cold=!live(r)||!u;const x=big(2,Y,u,cold);put(x+1,Y+4,"min","bedink",{b:"bed",w:1});
+  const fx=wide?24:22,fs=[];
+  if(live(r)){fs.push(num(r.rate*unsaved(r)/60)+" steps","since the save","at "+clock(r.last));if(r.saveFail)fs.push("","");else fs.push("",wide?`next save ${clock(r.last+r.every*M)}`:`next ${clock(r.last+r.every*M)}`)}
+  else if(r.state==="waiting")fs.push("wants 2 empty","GPUs, none is","empty now");
+  else if(r.state==="failed")fs.push("out of memory",`at ${clock(r.end)}`,"last save "+clock(r.last));
+  else fs.push(`step ${num(r.step)}`,now()-r.last>80000?"saved yesterday":now()-r.last>43200?"saved "+clock(r.last):"saved at "+clock(r.last));
+  fs.forEach((s,i)=>put(fx,Y+i,clip(s,pw-fx),i?"bedmuted":"bedink",b));
+  if(r.saveFail&&live(r)){put(fx,Y+3,clip(disk<2.1?"saving fails:":"room again:",pw-fx-1),"bedtrouble",{b:"bed",w:1});put(fx,Y+4,disk<2.1?"/ckpt is full":"save it now","bedtrouble",{b:"bed",w:1})}
+  Y+=wide?6:5;
+  let bxn=2;
+  if(!mine){btn(bxn,Y,"n",`Leave ${r.owner} a note`,"act",()=>noteModal(r),true)}
+  else if(r.state==="saving"||r.state==="stopping"){btn(bxn,Y,"s",r.state==="saving"?"Cancel save":"Keep running","act",doStop,true)}
+  else if(live(r)){if(r.saveFail&&disk<2.1){bxn=btn(bxn,Y,"m","Make room","act",roomModal,true)+1;btn(bxn,Y,"s","Stop","",doStop,true)}
+    else{bxn=btn(bxn,Y,"s",r.stopNext?"Keep running":"Stop safely","act",doStop,true)+1;btn(bxn,Y,"c","Save now","",doSave,true)}}
+  else if(r.state==="paused"||r.state==="failed")btn(bxn,Y,"r","Resume","act",doResume,true);
+  else btn(bxn,Y,"","Open log","",()=>go(3),true);
+  if(wide){
+    let fy=y+ph+1;const left=(r.total-r.step)/r.rate*60,F=[["Step",r.step?`${num(r.step)} of ${num(r.total)}`:`0 of ${num(r.total)}`],[live(r)?"Ends":"Speed",live(r)?`${clock(now()+left)}, at ${num(r.rate)} steps/min`:r.step?`${num(r.rate)} steps/min when it ran`:"not known yet"]];
+    F.forEach((f,i)=>{put(2,fy+i,f[0],"muted");put(9,fy+i,f[1],"ink")});
+    const l=r.log.at(-1);put(2,fy+2,"Log","muted");put(9,fy+2,clip(clock(l[0])+" "+l[2].replace(/ {2}.*steps\/min/,m=>m.split("  ")[1]?"  "+m.split("  ")[1]:""),39),l[1]==="e"?"trouble":"ink");hit(2,fy+2,46,1,"Open the log",()=>go(3));
+    chart(r,52,y,6,true);gpuStrip(r,y+9);
+  }else chart(r,39,y,6,false);
+}
+function chart(r,x,y,h,wide){
+  const {bx,cells,per}=wide?MINW():{bx:45,cells:33,per:90/33};
+  put(x,y,wide?"Loss":"Loss","ink",{w:1});
+  if(!r.step){put(bx,y+2,"No loss yet: the run has not started.","muted");return}
+  const v=verdict(r),z=ui.zoom?"whole run":"90 min";
+  put(bx,y,ui.zoom?`step 0 to ${num(r.step)}`:v,!ui.zoom&&isRising(r)?"trouble":"ink",{w:!ui.zoom&&isRising(r)});
+  const zx=W-1-(z.length+4);if(wide){put(zx,y,"z","ink",{w:1,u:1});put(zx+2,y,z,"ink");hit(zx,y,z.length+3,1,ui.zoom?"Show the last 90 min":"Show the whole run",()=>ui.zoom=!ui.zoom)}
+  const e=endT(r),n=cells*2,span=ui.zoom?r.step/r.rate*60:90*M,A=[],B=[];
+  const at=(i,p)=>{const t=e-span+(i+1)*span/n;return r.gap&&!ui.zoom&&t>r.gap[0]&&t<=r.gap[1]?null:lossAt(r,t,p)};
+  for(let i=0;i<n;i++){A.push(at(i));B.push(at(i,true))}
+  let lo=Math.min(...A.concat(B).filter(v=>v!=null)),hi=Math.max(...A.concat(B).filter(v=>v!=null));const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const H4=h*4,row=v=>Math.max(0,Math.min(H4-1,Math.round((hi-v)/(hi-lo)*(H4-1))));
+  const mk=()=>Array.from({length:h},()=>new Array(cells).fill(0)),BIT=[[1,2,4,64],[8,16,32,128]];
+  const plot=(S,dots)=>{const m=mk();let p=null;for(let i=0;i<n;i++){if(dots&&i%3)continue;if(S[i]==null){p=null;continue}const q=row(S[i]);let a=q,b=q;if(!dots&&p!=null){a=Math.min(p,q);b=Math.max(p,q);if(b-a>1){if(p<q)a++;else b--}}for(let k=a;k<=b;k++)m[k>>2][i>>1]|=BIT[i&1][k&3];p=q}return m};
+  const Z=A[n-1]??lossAt(r,e),ZB=B[n-1]??lossAt(r,e,true),a=plot(A),b=plot(B,true);
+  const cut=(live(r)||r.state==="failed")?e-r.last:0;
+  for(let j=0;j<h;j++)for(let k=0;k<cells;k++){const un=cut>=60&&(cells-k-.5)*span/cells<cut;
+    if(a[j][k])put(bx+k,y+1+j,String.fromCodePoint(0x2800+a[j][k]),un?(r.state==="failed"?"dead":"hotline"):"ink");else if(b[j][k])put(bx+k,y+1+j,String.fromCodePoint(0x2800+b[j][k]),"faint")}
+  put(bx-7,y+1,padL(fmtLoss(hi),6),"muted");put(bx-7,y+h,padL(fmtLoss(lo),6),"muted");
+  const ax=y+1+h;if(ui.zoom){put(bx,ax,"start","muted");}else put(bx,ax,clock(e-90*M),"muted");const es=live(r)?"now":r.state==="finished"?"end":clock(e);put(bx+cells-es.length,ax,es,"muted");
+  if(cut>=60&&!ui.zoom){const k=Math.round(cells-cut/span*cells),s="saved "+clock(r.last);const sx=Math.max(bx+6,Math.min(bx+cells-es.length-s.length-1,k+bx-3));if(k>8||1)put(sx,ax,s,"ink")}
+  if(wide){const lx=bx+cells+1,ya=y+1+(row(Z)>>2);let yb=y+1+(row(ZB)>>2);if(Math.abs(yb-ya)<2)yb=ya+(row(ZB)>=row(Z)?2:-2);yb=Math.max(y+1,Math.min(y+h,yb));if(yb===ya)yb=ya>y+2?ya-2:ya+2;
+    put(lx,ya,clip("this "+fmtLoss(Z),12),"ink",{w:1});put(lx,yb,clip(r.prev,12),"muted")}
+}
+function memBar(g,x,y,w,hl){const per=80/w;let k=0;
+  memOn(g).forEach((m,i)=>{const n=Math.max(1,Math.round(m.gb/per)),on=hl===m.r,f=runs.indexOf(m.r)%2?"mem2":"mem";put(x+k,y,padR(" "+clip(m.r.name,n-2),n),"onmem",{b:f,w:on});k+=n});
+  for(;k<w;k++)put(x+k,y,"░","faint")}
+function gpuStrip(r,y){
+  put(52,y,"Memory of 80 GB","ink",{w:1});put(103,y,"used","muted");put(109,y,"heat","muted");
+  for(let g=0;g<8;g++){const Y=y+1+g,on=r.gpus.includes(g),h=heatOf(g),hot=h>=ui.alarm;put(52,Y,on?"▸":" ","ink");put(54,Y,"GPU "+g,"ink",{w:on});memBar(g,60,Y,41,r);
+    put(101,Y,padL(usedOn(g),3)+" GB","ink",{w:on});put(109,Y,h+"°C",hot?"trouble":"ink",{w:hot||on});if(hot)put(114,Y,"hot","trouble",{w:1});
+    hit(52,Y,66,1,`GPU ${g}, ${usedOn(g)} of 80 GB, ${h} degrees`,()=>{ui.gsel=g;go(2)})}
+}
+function gpusView(){
+  const wide=W>100,y0=2,per=wide?(H>30?4:3):2;
+  put(2,y0,"Memory of 80 GB","muted");const hx=wide?70:0;if(wide){put(hx,y0,"Heat 30 to 100°C","muted");put(hx+18,y0,"◆","ink");put(hx+20,y0,"now","muted");put(hx+25,y0,"■■","mem2");put(hx+28,y0,"in 90 min","muted");put(hx+39,y0,"│","ink");put(hx+41,y0,"mark","muted")}else put(61,y0,"heat","muted");
+  for(let g=0;g<8;g++){
+    const Y=y0+1+g*per-(wide?0:0),on=ui.gsel===g,bg=on?"raised":"page",h=heatOf(g),hot=h>=ui.alarm,o={b:bg};if(wide&&Y+2>=H-2+1)break;
+    const rows=wide?2:1;fill(0,Y,W,rows,bg);put(0,Y,on?"▸":" ","ink",o);put(2,Y,"GPU "+g,"ink",{b:bg,w:1});
+    const names=memOn(g),free=80-usedOn(g);
+    if(wide){put(10,Y,`${usedOn(g)} GB used, ${free} GB free`,"ink",o);memBar(g,2,Y+1,62);if(!names.length)put(40,Y,"empty","muted",o);
+      const ow=names.map(m=>m.r.owner===ME?"you":m.r.owner).join(", ");put(64-ow.length,Y,ow,"muted",o);
+      put(hx,Y,`${h}°C`,hot?"trouble":"ink",{b:bg,w:1});const lv=hot?`${h-ui.alarm}° over your mark of ${ui.alarm}°`:`${ui.alarm-h}° below your mark of ${ui.alarm}°`;put(hx+6,Y,hot&&h===ui.alarm?`at your mark of ${ui.alarm}°`:lv,hot?"trouble":"muted",{b:bg,w:hot});
+      const at=t=>Math.max(0,Math.min(44,Math.round((t-30)/70*44))),past=[...Array(45).keys()].map(k=>heatAgo(g,k*2)).concat(h),a=at(Math.min(...past)),z=at(Math.max(...past)),mk=at(ui.alarm);
+      for(let k=0;k<45;k++)put(hx+k,Y+1,k>=a&&k<=z?"■":"─",k>=a&&k<=z?(k>=mk?"trouble":"mem2"):"faint",o);put(hx+mk,Y+1,"│","ink",o);put(hx+at(h),Y+1,"◆",hot?"trouble":"ink",{b:hot?"page":bg});
+      put(W-3-4,Y,padL((usedOn(g)?gpuWatt[g]:61)+" W",5),"ink",o)}
+    else{memBar(g,9,Y,44);put(54,Y,padL(usedOn(g),2)+" GB","ink",o);put(61,Y,h+"°C",hot?"trouble":"ink",{b:bg,w:hot});if(hot)put(66,Y,"hot","trouble",{b:bg,w:1});}
+    hit(0,Y,W,rows,`GPU ${g}, ${usedOn(g)} of 80 GB used, ${h} degrees`,()=>{if(ui.gsel===g)openGpu();else ui.gsel=g});
+  }
+}
+function openGpu(){const m=memOn(ui.gsel);if(!m.length)return say(`GPU ${ui.gsel} is empty. Resume a stopped run to use it.`);ui.sel=m[0].r.id;ui.find="";go(1)}
+function logLines(r){const q=ui.logfind.toLowerCase();return r.log.filter(l=>(ui.level===0||(ui.level===1?"we".includes(l[1]):l[1]==="s"))&&(!q||l[2].toLowerCase().includes(q)))}
+const logH=()=>H-8;
+function logView(){
+  const r=cur();if(!r){put(2,3,"No run is chosen. Press 1 and choose one.","ink");return}
+  const wide=W>100;put(2,2,clip(r.name,wide?40:30),"ink",{w:1});const[sw,sc]=stateWord(r);put(2+Math.min(r.name.length,wide?40:30)+2,2,sw,sc,{w:sc==="trouble"});
+  const fx=wide?60:46;
+  if(wide){put(58,2,"/","ink",{w:1,u:1});put(60,2,"Find","ink");field(65,2,22,ui.logfind,ui.logfinding,"word in a line");hit(58,2,29,1,"Find in the log",()=>ui.logfinding=true);put(88,2,"o","ink",{w:1,u:1});put(90,2,"Show","ink")}
+  else put(48,2,"o Show","ink");
+  const dx=wide?95:55;drop(dx,2,24,LEVELS[ui.level],false);hit(dx,2,24,1,"Choose log lines",levelMenu);
+  const L=logLines(r),h=logH(),max=Math.max(0,L.length-h);ui.off=Math.max(0,Math.min(max,ui.off));if(ui.off===0)ui.follow=true;
+  const s=L.slice(Math.max(0,L.length-h-ui.off),L.length-ui.off);
+  if(!L.length){put(2,4,ui.logfind?`No line has "${ui.logfind}".`:ui.level===2?"No save yet.":"No warnings or errors. ","ink",{w:1});put(2,5,ui.logfind?"Try another word. Esc clears.":"Press o for every line.","muted");return}
+  s.forEach((l,i)=>{const e=l[1]==="e",w=l[1]==="w",sv=l[1]==="s",c=e?"trouble":"ink";put(2,4+i,clock(l[0]%86400,true),"muted");
+    if(e)put(12,4+i," error ","ontrouble",{b:"trouble",w:1});else put(13,4+i,LV[l[1]],w||sv?"ink":"muted",{w:w||sv});
+    put(20,4+i,clip(l[2],W-23),c,{w:e||sv});
+    const q=ui.logfind.toLowerCase(),p=q?l[2].toLowerCase().indexOf(q):-1;if(p>=0&&p+q.length<W-23)put(20+p,4+i,l[2].substr(p,q.length),c,{u:1,w:1})});
+  for(let i=0;i<h;i++){const a=Math.floor((1-(ui.off+h)/L.length)*h),b=Math.ceil((1-ui.off/L.length)*h);if(L.length>h)put(W-1,4+i,i>=a&&i<b?"█":"│",i>=a&&i<b?"muted":"faint")}
+  put(2,H-3+0,ui.off?`${ui.off} newer lines below. End goes to the newest.`:live(r)?"Newest line. New ones appear here.":`The log ends here, ${clock(r.end??now())}.`,"muted");if(ui.off)hit(2,H-3,47,1,"Go to the newest line",()=>ui.off=0);
+}
+function sortMenu(){const wide=W>100;ui.menu=null;openMenu(wide?39:61,wide?3:2,17,SORTS,ui.sort,k=>ui.sort=k)}
+function levelMenu(){const wide=W>100;openMenu(wide?95:55,3,24,LEVELS,ui.level,k=>{ui.level=k;ui.off=0});}
+function foot(){
+  const y=H-1,wide=W>100;let F;
+  if(ui.menu)F=[["↑↓","choose"],["Enter","take it",()=>key("Enter")],["Esc","close",()=>key("Escape")]];
+  else if(ui.modal)F=[["Tab","next",()=>key("Tab")],["↑↓","change"],["Enter","press",()=>key("Enter")],["Esc","close",()=>key("Escape")]];
+  else if(ui.finding||ui.logfinding)F=[["Enter","keep this filter",()=>key("Enter")],["Esc","clear",()=>key("Escape")]];
+  else if(ui.view===1)F=[["↑↓","choose"],["s","stop",doStop],["c","save",doSave],["r","resume",doResume],["Enter","log",()=>go(3)],["/","find",()=>ui.finding=true],...(wide?[["m","make room",roomModal],[",","options",optModal]]:[])];
+  else if(ui.view===2)F=[["↑↓","choose"],["Enter","show its run",openGpu],["1","runs",()=>go(1)],[",","options",optModal]];
+  else F=[["↑↓","scroll"],["End","newest",()=>ui.off=0],["/","find",()=>ui.logfinding=true],["o","lines",levelMenu],["Esc","back to runs",()=>go(1)]];
+  if(!ui.modal&&!ui.menu&&!ui.finding&&!ui.logfinding)F.push(["?","keys",helpModal],["q","leave",leave]);
+  let x=1;for(const [k,s,fn] of F){put(x,y,k==="↑↓"?"":k,"ink",{w:1,u:!!fn});let n=k.length;if(k==="↑↓"){put(x,y,"Up/Down","ink",{w:1});n=7}put(x+n+1,y,s,"muted");if(fn)hit(x,y,n+1+s.length,1,s,fn);x+=n+s.length+(wide?4:3)}
+  if(ui.msg){const s=" "+clip(ui.msg.t,W-4)+" ";put(1,H-2,s,ui.msg.bad?"ontrouble":"ink",{b:ui.msg.bad?"trouble":"raised",w:1})}
+}
+function modalDraw(){
+  const m=ui.modal,w=Math.min(m.w,W-4),B=m.b(),st=stops(m),on=st[m.i],fs=m.f.filter(f=>!(f.hide&&f.hide()));
+  /* everything behind a dialog goes quiet */
+  for(const row of G)for(const c of row){c.w=0;if(env.color==="none")continue;
+    if(c.b==="bed")c.f="cold";else{c.f="faint";c.b=c.b==="mem"||c.b==="mem2"?"raised":"page"}}
+  HIT=[];
+  const hOf=f=>f.t==="radio"?f.opts.length*2-0:f.t==="text"?(f.err()?2:1):1,h=fs.reduce((a,f)=>a+hOf(f),0)+6;
+  const x=Math.floor((W-w)/2),y=Math.max(1,Math.floor((H-h)/2));
+  fill(x-1,y,w+2,h,"raised");if(env.color==="none"){for(let r=y+1;r<y+h-1;r++){put(x-1,r,"│");put(x+w,r,"│")}put(x-1,y+h-1,"└"+"─".repeat(w)+"┘")}
+  put(x-1,y,padR("  "+m.title,w+2),env.color==="none"?"onact":"bedink",{b:env.color==="none"?"ink":"bed",w:1});
+  let Y=y+2;const lx=x+1,vx=x+20;
+  for(const f of fs){const act=f===on,o={b:"raised"};const idx=st.indexOf(f);
+    if(f.t==="info")put(lx,Y,clip(f.s(),w-2),f.bad&&f.bad()?"trouble":"ink",{b:"raised",w:f.w||(f.bad&&f.bad())});
+    if(f.t==="radio")f.opts.forEach((p,k)=>{const c=f.get()===k,q=act&&c;put(lx,Y+k*2,q?"▸":" ","ink",o);put(lx+2,Y+k*2,c?"(●)":"( )","ink",o);put(lx+6,Y+k*2,p[0],"ink",{b:"raised",w:c});put(lx+6,Y+k*2+1,p[1],/will fail|loses \d/.test(p[1])?"trouble":"muted",o);hit(lx,Y+k*2,w-2,2,p[0],()=>{m.i=idx;f.set(k)})});
+    if(f.t==="check"){const c=f.get();put(lx,Y,act?"▸":" ","ink",o);put(lx+2,Y,c?"[x]":"[ ]","ink",o);put(lx+6,Y,f.label,"ink",{b:"raised",w:act});if(f.side)put(x+w-2-f.side.length,Y,f.side,"ink",o);hit(lx,Y,w-2,1,f.label,()=>{m.i=idx;f.set(!f.get())})}
+    if(f.t==="select"){const fw=Math.min(f.w,w-21);put(lx,Y,act?"▸":" ","ink",o);put(lx+2,Y,f.label,"ink",{b:"raised",w:act});put(vx,Y,padR(" "+clip(f.opts[f.get()],fw-4),fw),"ink",{b:"page",w:act,u:env.color==="none"});put(vx+fw-2,Y,"▾","ink",{b:"page"});const yy=Y;f.open=()=>{openMenu(vx,yy+1,fw,f.opts,f.get(),f.set)};hit(lx,Y,w-2,1,f.label,()=>{m.i=idx;f.open()})}
+    if(f.t==="text"){const fw=Math.min(f.w,w-21);put(lx,Y,act?"▸":" ","ink",o);put(lx+2,Y,f.label,"ink",{b:"raised",w:act});const s=f.get(),v=s.length>fw-3?s.slice(-(fw-3)):s;put(vx,Y,padR(" "+v,fw),"ink",{b:"page",u:env.color==="none"});if(act)put(vx+1+v.length,Y," ","page",{b:"ink"});if(f.err())put(vx,Y+1,f.err(),"trouble",{b:"raised",w:1});hit(lx,Y,w-2,1,f.label,()=>m.i=idx)}
+    if(f.t==="slider"){const n=f.max-f.min,sx=x+26,v=f.get()-f.min;put(lx,Y,act?"▸":" ","ink",o);put(lx+2,Y,f.label,"ink",{b:"raised",w:act});for(let k=0;k<=n;k++)put(sx+k,Y,k===v?"◆":k<v?"■":"─",k===v?"act":k<v?"mem2":"muted",o);put(sx+n+2,Y,f.get()+f.unit,"ink",{b:"raised",w:1});for(let k=0;k<=n;k++)hit(sx+k,Y,1,1,`${f.label} ${f.min+k}${f.unit}`,()=>{m.i=idx;f.set(f.min+k)})}
+    Y+=hOf(f)}
+  Y=y+h-2;let bx=lx;
+  B.forEach((b,k)=>{const act=st.length-B.length+k===m.i,s=` ${b.s} `,F=b.kind==="act"?["onact","act"]:b.kind==="trouble"?["ontrouble","trouble"]:["ink","raised"];
+    put(bx,Y,act?"▸":" ","ink",{b:"raised"});put(bx+1,Y,(F[1]==="raised"?"[":" ")+s+(F[1]==="raised"?"]":" "),F[0],{b:F[1],w:act||F[1]!=="raised",u:act&&F[1]==="raised"});hit(bx+1,Y,s.length+2,1,b.s,b.fn);bx+=s.length+5});
+}
+function leave(){ui.out=true;ui.modal=ui.menu=null;ui.msg=null;$("live").textContent="You left emberwatch. The runs go on."}
+function shell(){const n=runs.filter(live).length;put(1,0,"ines@bellows-02:~$ emberwatch","ink");put(1,1,`Left at ${clock(now(),true)}. ${n} runs go on without it.`,"muted");put(1,2,"ines@bellows-02:~$ ","ink");put(20,2," ","page",{b:"ink"});put(1,4,"Enter","ink",{w:1,u:1});put(7,4,"starts emberwatch again","muted");hit(1,4,30,1,"Start emberwatch again",()=>ui.out=false)}
+function draw(){clear();if(ui.out)shell();else{head();[runsView,gpusView,logView][ui.view-1]();foot();if(ui.modal){const F=HIT;modalDraw();const keep=HIT;foot();HIT=keep.concat(HIT.slice(keep.length));}if(ui.menu){menuDraw();foot()}}flush()}
+/* ---------- keys ---------- */
+function move(d){
+  if(ui.view===1){const L=list();if(!L.length)return;const i=L.indexOf(cur());ui.sel=L[Math.max(0,Math.min(L.length-1,i+d))].id}
+  else if(ui.view===2)ui.gsel=Math.max(0,Math.min(7,ui.gsel+d));else ui.off=Math.max(0,ui.off-d)}
+function typed(get,set,k){if(k==="Backspace")set(get().slice(0,-1));else if(k.length===1)set((get()+k).slice(0,120));else return false;return true}
+function key(k,shift){
+  if(ui.out){if(k==="Enter")ui.out=false;return k==="Enter"}
+  if(ui.menu){const m=ui.menu,n=m.opts.length;if(k==="ArrowDown"||k==="j")m.i=(m.i+1)%n;else if(k==="ArrowUp"||k==="k")m.i=(m.i+n-1)%n;else if(k==="Enter"||k===" "){m.pick(m.i);ui.menu=null}else if(k==="Escape"||k==="Tab")ui.menu=null;else return false;return true}
+  if(ui.modal){const m=ui.modal,st=stops(m),f=st[m.i],isB=!f.t;
+    if(k==="Escape"){close();return true}
+    if(k==="Tab"){m.i=(m.i+(shift?st.length-1:1))%st.length;return true}
+    if(f.t==="text"&&(k.length===1||k==="Backspace"))return typed(f.get,f.set,k);
+    const dir=k==="ArrowDown"||k==="ArrowRight"?1:k==="ArrowUp"||k==="ArrowLeft"?-1:0;
+    if(dir){if(f.t==="radio"){const n=f.get()+dir;if(n>=0&&n<f.opts.length)f.set(n);else m.i=(m.i+dir+st.length)%st.length}
+      else if(f.t==="slider"&&/Left|Right/.test(k))f.set(Math.max(f.min,Math.min(f.max,f.get()+dir)));else m.i=(m.i+dir+st.length)%st.length;return true}
+    if(k==="Enter"||k===" "){if(isB)f.fn();else if(f.t==="check")f.set(!f.get());else if(f.t==="select")f.open();else m.i=Math.min(st.length-1,m.i+1);return true}
+    return false}
+  if(ui.finding||ui.logfinding){const a=ui.finding?"find":"logfind";if(k==="Escape"){ui[a]="";ui.finding=ui.logfinding=false}else if(k==="Enter"||k==="ArrowDown")ui.finding=ui.logfinding=false;else return typed(()=>ui[a],s=>{ui[a]=s;ui.off=0},k);return true}
+  switch(k){
+    case "ArrowDown":case "j":move(1);break;case "ArrowUp":case "k":move(-1);break;
+    case "PageDown":move(ui.view===3?logH():5);break;case "PageUp":move(ui.view===3?-logH():-5);break;
+    case "Home":move(-999);break;case "End":move(999);break;
+    case "1":case "2":case "3":go(+k);break;case "Tab":return false;
+    case "Enter":ui.view===2?openGpu():ui.view===1?go(3):0;break;
+    case "Escape":if(ui.msg)ui.msg=null;else if(ui.view===1&&ui.find)ui.find="";else if(ui.view===3&&ui.logfind)ui.logfind="";else if(ui.view>1)go(1);else return false;break;
+    case "/":if(ui.view===3)ui.logfinding=true;else{go(1);ui.finding=true}break;
+    case "o":if(ui.view===3)levelMenu();else if(ui.view===1)sortMenu();break;
+    case "z":if(ui.view===1)ui.zoom=!ui.zoom;break;
+    case "s":if(ui.view!==2)doStop();break;case "c":if(ui.view!==2)doSave();break;case "r":if(ui.view!==2)doResume();break;
+    case "n":{const r=cur();if(ui.view===1&&r&&r.owner!==ME)noteModal(r);break}
+    case "m":roomModal();break;case ",":optModal();break;case "?":helpModal();break;case "q":leave();break;
+    default:return false}
+  return true}
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("#strip"))return;
+  if(e.ctrlKey&&e.key==="c"&&!String(getSelection())){leave();draw();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(key(e.key,e.shiftKey)){e.preventDefault();draw()}});
+document.addEventListener("paste",e=>{const s=(e.clipboardData.getData("text")||"").replace(/\s+/g," ");if(!s)return;const m=ui.modal;if(m&&stops(m)[m.i].t==="text")[...s].forEach(c=>key(c));else if(ui.finding||ui.logfinding)[...s].forEach(c=>key(c));else return;e.preventDefault();draw()});
+$("hits").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=HIT[+b.dataset.i];if(h){h.fn();$("term").focus({preventScroll:true});draw()}});
+$("term").addEventListener("wheel",e=>{if(ui.modal||ui.menu||ui.out)return;if(ui.view===3){move(e.deltaY>0?3:-3);e.preventDefault();draw()}},{passive:false});
+function setEnv(){
+  W=+env.size;H=W===120?35:24;const P=palette(),b=document.body;b.classList.toggle("dark",env.theme==="dark");
+  b.style.setProperty("--page",P.page);b.style.setProperty("--ink",P.ink);$("term").style.width=W*CW+"px";$("term").style.height=H*CH+"px";
+  $("title").textContent=`ines@bellows-02: emberwatch (${W} × ${H})`;
+  document.querySelectorAll("#strip button").forEach(q=>q.setAttribute("aria-pressed",String(env[q.dataset.k]===q.dataset.v)));ui.menu=null;draw()}
+$("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b){env[b.dataset.k]=b.dataset.v;setEnv()}});
+setEnv();$("term").focus({preventScroll:true});
+setInterval(()=>{step();draw();const t=`${ui.rang!=null&&tick-ui.rang<4?"(bell) ":""}ines@bellows-02: emberwatch (${W} × ${H})`;if($("title").textContent!==t)$("title").textContent=t},1000);
+</script>
+</body>
+</html>

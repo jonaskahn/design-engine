@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater for Google TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#14453a; --floor:#0e342c; --raised:#1f5a4b; --raised-2:#2c6c5b; --rest-range:#37796a;
+  --on:#f7f2e4; --muted:#bcd5ca; --ink:#0c2720;
+  --range:#f5c945; --on-range:#2b2204; --sore:#ffa396; --on-sore:#3b0f09;
+  --t:1;
+  --r-control:20px; --r-card:28px;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--floor);overflow:hidden}
+body{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Roboto,sans-serif;color:var(--on)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--wall)}
+#stage.big{--t:1.14}
+.screen{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.floor{position:absolute;left:0;right:0;bottom:0;background:var(--floor)}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+svg{display:block;overflow:visible}
+button{font:inherit;color:inherit;border:0;background:none;text-align:left;cursor:pointer}
+button:focus{outline:none}
+
+/* focus: a light plate, a gap and a ring, slightly larger. Same everywhere. */
+.f{transition:transform 150ms var(--ease),background-color 150ms var(--ease),box-shadow 150ms var(--ease)}
+.f.at{background:var(--on);color:var(--ink);box-shadow:0 0 0 6px var(--wall),0 0 0 12px var(--on);transform:scale(1.025);z-index:3}
+.f:active{transform:scale(.985)}
+#stage.calm .f{transition:none}
+
+.top{position:absolute;left:116px;right:116px;top:54px;height:72px;display:flex;align-items:center}
+.name{font-size:38px;font-weight:700;margin-right:56px}
+.tabs{display:flex;gap:20px}
+.tab{height:72px;padding:0 32px;border-radius:36px;font-size:32px;font-weight:600;color:var(--muted)}
+.tab[aria-current]{background:var(--raised);color:var(--on)}
+.tab.at{color:var(--ink);background:var(--on)}
+.clock{margin-left:auto;font-size:32px;color:var(--muted)}
+
+.btn{min-height:92px;padding:0 40px;border-radius:var(--r-control);background:var(--raised);font-size:calc(34px*var(--t));font-weight:700;display:inline-flex;align-items:center;gap:18px;white-space:nowrap}
+.btn svg{width:40px;height:40px;fill:currentColor;flex:none}
+.row{display:flex;gap:28px;align-items:center}
+
+/* Today */
+#fig-today{position:absolute;left:0;top:0;width:820px;height:1080px}
+.ask{position:absolute;left:776px;top:166px;width:420px}
+.ask h1,.long h2{font-size:54px;line-height:1.08;font-weight:700}
+.ask .note,.long .note{font-size:calc(28px*var(--t));line-height:1.3;color:var(--muted);margin-top:12px}
+.parts{position:absolute;left:776px;top:350px;width:372px;display:flex;flex-direction:column;gap:20px}
+.part{height:72px;border-radius:var(--r-control);background:var(--raised);padding:0 26px;font-size:calc(34px*var(--t));font-weight:600;display:flex;align-items:center;justify-content:space-between;width:100%}
+.part .tag{display:flex;align-items:center;gap:10px;font-size:calc(28px*var(--t));font-weight:700}
+.part .tag svg{width:32px;height:32px;fill:currentColor}
+.part[aria-pressed=true]{background:var(--sore);color:var(--on-sore)}
+.part[aria-pressed=true].at{background:var(--sore);color:var(--on-sore);box-shadow:0 0 0 6px var(--wall),0 0 0 12px var(--on)}
+.part.none.at{background:var(--on);color:var(--ink)}
+.long{position:absolute;left:1224px;top:166px;width:580px}
+.mins{display:flex;gap:24px;margin-top:24px}
+.min{flex:1;height:96px;border-radius:var(--r-control);background:var(--raised);font-size:44px;font-weight:700;text-align:center;padding:0}
+.min[aria-checked=true]{background:var(--range);color:var(--on-range)}
+.min[aria-checked=true].at{background:var(--range);color:var(--on-range);box-shadow:0 0 0 6px var(--wall),0 0 0 12px var(--on)}
+.fits{position:absolute;left:1224px;top:382px;width:580px}
+.fits>p{font-size:calc(30px*var(--t));color:var(--muted);margin-bottom:18px}
+.lead,.also{display:block;width:100%;background:var(--raised);border-radius:var(--r-card);position:relative;overflow:hidden}
+.lead{height:300px;padding:28px 30px;margin-bottom:24px}
+.lead b{display:block;font-size:46px;line-height:1.08;font-weight:700;width:310px}
+.lead span.sub,.also span.sub{display:block;font-size:calc(28px*var(--t));line-height:1.25;margin-top:10px;color:var(--muted)}
+.lead span.sub{width:290px}
+.lead.at .sub,.also.at .sub,.card.at .sub{color:#36564b}
+.lead .pic{position:absolute;right:0;top:0;width:272px;height:300px}
+.also{height:104px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.also b{display:block;font-size:calc(34px*var(--t));font-weight:700;line-height:1.1}
+.also .sub{margin-top:4px!important}
+.empty{background:var(--raised);border-radius:var(--r-card);padding:36px}
+.empty h3{font-size:42px;font-weight:700;line-height:1.12;margin-bottom:14px}
+.empty p{font-size:calc(30px*var(--t));line-height:1.35;color:var(--muted);margin-bottom:28px}
+.empty .btn{background:var(--raised-2)}
+.empty .btn.at{background:var(--on)}
+
+/* All classes */
+.shelf{position:absolute;left:0;top:150px;width:1920px;height:930px;overflow:hidden}
+.shelf-in{position:absolute;left:0;top:0;width:1920px;transition:transform 300ms var(--ease)}
+#stage.calm .shelf-in{transition:none}
+.shelf h2{font-size:42px;font-weight:700;margin:26px 116px 22px}
+.cards{display:flex;gap:40px;padding:0 116px}
+.card{width:392px;border-radius:var(--r-card);background:var(--raised);overflow:hidden;padding:0;flex:none}
+.card .pic{display:block;height:232px;background:var(--raised-2);overflow:hidden;position:relative}
+.card .tx{display:block;padding:18px 24px 22px}
+.card b{display:block;font-size:calc(33px*var(--t));font-weight:700;line-height:1.15}
+.card .sub{display:block;font-size:calc(28px*var(--t));color:var(--muted);margin-top:6px;line-height:1.25}
+
+/* Class page */
+.info{position:absolute;left:116px;top:104px;width:1100px}
+.info h1{font-size:92px;line-height:1.02;font-weight:700}
+.info .facts{font-size:calc(36px*var(--t));margin-top:20px;font-weight:600}
+.info .about{font-size:calc(34px*var(--t));line-height:1.35;color:var(--muted);margin-top:16px;max-width:860px}
+.info .row{margin-top:36px}
+.moves{position:absolute;left:116px;right:116px;top:712px;display:flex;gap:24px}
+.move{flex:1 1 0;min-width:0}
+.move .pic{display:block;height:214px;position:relative;background:var(--raised);border-radius:var(--r-card);overflow:hidden}
+.move b{display:block;font-size:calc(30px*var(--t));line-height:1.15;font-weight:700;margin-top:16px}
+.move span{display:block;font-size:calc(28px*var(--t));line-height:1.2;color:var(--muted);margin-top:4px}
+.move span.less{color:var(--sore);font-weight:600}
+.move.out .pic svg{opacity:.35}
+.moves-h{position:absolute;left:116px;top:650px;font-size:calc(34px*var(--t));font-weight:700}
+
+/* Class running */
+.strip{position:absolute;left:116px;top:58px;display:flex;gap:16px;align-items:center}
+.strip svg{width:58px;height:58px}
+.strip .now{background:var(--raised);border-radius:20px;padding:10px 16px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}
+.left{position:absolute;left:116px;bottom:186px;font-size:calc(32px*var(--t));color:var(--muted);font-weight:600}
+.say{position:absolute;left:116px;top:196px;width:740px}
+.say h1{font-size:96px;line-height:1;font-weight:700;letter-spacing:-.01em}
+.count{font-size:150px;line-height:1;font-weight:800;margin-top:44px;display:flex;align-items:baseline;gap:22px;font-variant-numeric:tabular-nums}
+.count small{font-size:44px;font-weight:600;color:var(--muted)}
+.cap{font-size:calc(42px*var(--t));line-height:1.3;margin-top:36px;max-width:680px;font-weight:500}
+.bar{position:absolute;left:116px;bottom:60px;display:flex;gap:28px}
+.ring{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.panel{position:absolute;left:116px;top:196px;width:640px}
+.panel h1{font-size:84px;line-height:1.02;font-weight:700}
+.panel .p{font-size:calc(36px*var(--t));line-height:1.35;color:var(--muted);margin-top:18px;max-width:600px}
+.stack{display:flex;flex-direction:column;gap:20px;margin-top:40px;width:580px}
+.stack .btn{width:100%;white-space:normal;padding-top:14px;padding-bottom:14px}
+.stack .btn small{font-size:calc(28px*var(--t));font-weight:500;display:block;margin-top:2px}
+
+.count.mid{font-size:100px}
+.panel .up{margin:0 0 8px}
+.endpad{height:90px}
+/* After class */
+.panel.end{width:860px;top:150px}
+.askend{font-size:calc(44px*var(--t));font-weight:700;margin-top:54px}
+.panel .then{min-height:100px;margin:34px 0 22px;max-width:720px;color:var(--on)}
+.feel{display:flex;gap:24px;margin-top:30px}
+.feel .btn[aria-checked=true]{background:var(--range);color:var(--on-range)}
+.feel .btn[aria-checked=true].at{background:var(--range);box-shadow:0 0 0 6px var(--wall),0 0 0 12px var(--on)}
+
+/* Settings */
+.sets{position:absolute;left:116px;top:176px;width:1010px;display:flex;flex-direction:column;gap:18px}
+.set{min-height:116px;border-radius:var(--r-card);background:var(--raised);padding:14px 34px;display:flex;align-items:center;justify-content:space-between;gap:30px;width:100%}
+.set b{display:block;font-size:calc(34px*var(--t));font-weight:700;line-height:1.15}
+.set i{display:block;font-style:normal;font-size:calc(28px*var(--t));color:var(--muted);margin-top:4px;line-height:1.2}
+.set.at i{color:#36564b}
+.set.open{box-shadow:0 0 0 4px var(--muted)}
+.val{font-size:calc(32px*var(--t));font-weight:700;display:flex;align-items:center;gap:14px;flex:none}
+.val svg{width:44px;height:44px;fill:currentColor}
+.sw{width:112px;height:60px;border-radius:30px;border:5px solid currentColor;position:relative;flex:none}
+.sw::after{content:"";position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;background:currentColor;transition:transform 150ms var(--ease)}
+.sw.y{background:var(--range);border-color:var(--range)}
+.set.at .sw.y{border-color:var(--ink)}
+.sw.y::after{background:var(--on-range);transform:translateX(52px)}
+.sl{width:300px;height:60px;position:relative;flex:none}
+.sl .tr{position:absolute;left:0;right:0;top:22px;height:16px;border-radius:8px;background:var(--rest-range);overflow:hidden}
+.set.at .sl .tr{background:#a9bdb2}
+.sl .tr u{position:absolute;left:0;top:0;bottom:0;background:var(--range)}
+.set.at .sl .tr u{background:var(--wall)}
+.sl .kn{position:absolute;top:8px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:currentColor}
+.menu{position:absolute;z-index:20;width:440px;background:var(--floor);border-radius:var(--r-card);padding:30px;display:flex;flex-direction:column;gap:20px;box-shadow:0 0 0 4px var(--raised-2)}
+.opt{height:88px;border-radius:var(--r-control);padding:0 28px;font-size:calc(32px*var(--t));font-weight:600;display:flex;align-items:center;justify-content:space-between;width:100%}
+.opt svg{width:40px;height:40px;fill:currentColor}
+.opt[aria-checked=true]{background:var(--raised)}
+.opt.at{background:var(--on);box-shadow:0 0 0 6px var(--floor),0 0 0 12px var(--on)}
+.closed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:var(--floor)}
+.closed p{font-size:44px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div id="stage"><main id="app"></main><div id="live" class="sr" role="status" aria-live="polite"></div></div>
+<script>
+(()=>{"use strict";
+/* ---------- the figure: a jointed person on a chair, seen from the side ----------
+   Angles are degrees from straight down, turning towards the front: 0 down, 90 forward, 180 up. */
+const D=Math.PI/180, L={thigh:210,shin:200,torso:205,up:138,fore:122};
+const at=(p,a,r)=>[p[0]+Math.sin(a*D)*r,p[1]+Math.cos(a*D)*r];
+const P=p=>p[0].toFixed(1)+" "+p[1].toFixed(1);
+function ik(a,b,l1,l2,side){            // middle joint between a and b
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5);
+  const c=(l1*l1+d*d-l2*l2)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-c*c)),q=Math.hypot(dx,dy)||1;
+  return [a[0]+dx/q*c-dy/q*h*side,a[1]+dy/q*c+dx/q*h*side];
+}
+const SIT={hx:0,hy:-240,t:2,n:0,a1:16,b1:78,a2:22,b2:82,h1:90,k1:0,f1:0,h2:90,k2:8,f2:0,chair:1};
+const STAND={hx:0,hy:-444,t:2,n:0,a1:8,b1:14,a2:0,b2:0,h1:0,k1:0,f1:0,h2:0,k2:0,f2:0,chair:-1,hold:1};
+const PEOPLE={
+  Maren:{skin:"#b9785a",skin2:"#9c6047",hair:"#f2eee6",top:"#c9b5ea",top2:"#b49cdd",top3:"#8f78bd",leg:"#f3e7cd",leg2:"#cdbf9f",shoe:"#7f62b5",head:"bun"},
+  Desmond:{skin:"#7a4a34",skin2:"#5f3725",hair:"#ece8e0",top:"#f3e7cd",top2:"#e0d0ae",top3:"#b6a684",leg:"#9db7e0",leg2:"#7790bd",shoe:"#f3e7cd",head:"beard"},
+  Ilse:{skin:"#e6b595",skin2:"#cb9473",hair:"#cfd3d6",top:"#8fc7e0",top2:"#74b0cc",top3:"#4f88a5",leg:"#e9dcf5",leg2:"#bfaed3",shoe:"#4f88a5",head:"curls"}
+};
+function joints(o){
+  const hip=[o.hx,o.hy],sh=at(hip,180-o.t,L.torso),nk=at(hip,180-o.t,L.torso+22),J={hip,sh,nk};
+  for(const s of [1,2]){
+    let kn=at(hip,o["h"+s],L.thigh),an=at(kn,o["k"+s],L.shin);
+    if(o["foot"+s]){an=o["foot"+s];kn=ik(hip,an,L.thigh,L.shin,-1)}
+    let el=at(sh,o["a"+s],L.up),ha=at(el,o["b"+s],L.fore);
+    if(o.hold&&s==2){ha=[o.hx+178,-506];el=ik(sh,ha,L.up,L.fore,1)}
+    J["kn"+s]=kn;J["an"+s]=an;J["el"+s]=el;J["ha"+s]=ha;
+  }
+  return J;
+}
+function chair(dir,x){
+  const w="#cf9252",w2="#a46d37";
+  return `<g transform="translate(${x} 0) scale(${dir} 1)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-52 -190L-66 -10M128 -190L142 -10" stroke="${w2}" stroke-width="20"/>
+  <path d="M-58 -96L134 -96" stroke="${w2}" stroke-width="12"/>
+  <path d="M-64 -186C-76 -300 -84 -400 -104 -500" stroke="${w}" stroke-width="24"/>
+  <path d="M-64 -186L140 -186" stroke="${w}" stroke-width="28"/></g>`;
+}
+function limb(pts,w,c){return `<path d="M${pts.map(P).join("L")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function leg(J,s,o,c){
+  const kn=J["kn"+s],an=J["an"+s],col=s==1?c.leg:c.leg2,sk=s==1?c.skin:c.skin2;
+  const cut=[kn[0]+(an[0]-kn[0])*.8,kn[1]+(an[1]-kn[1])*.8];
+  return limb([kn,an],36,sk)+limb([J.hip,kn],84,col)+
+    `<path d="M${P(kn)}L${P(cut)}" stroke="${col}" stroke-width="68" stroke-linecap="butt"/><circle cx="${kn[0]}" cy="${kn[1]}" r="39" fill="${col}"/>`+
+    `<g transform="translate(${P(an)}) rotate(${-o["f"+s]})"><path d="M-31 -18Q-38 34 -22 34L82 34Q97 34 92 16Q84 -2 46 -7L24 -24Q-4 -14 -31 -18Z" fill="${c.shoe}"/><path d="M-27 34L84 34" stroke="${s==1?"#fff8":"#fff4"}" stroke-width="9" stroke-linecap="round"/></g>`;
+}
+function arm(J,s,c){
+  const col=s==1?c.top2:c.top3,sk=s==1?c.skin:c.skin2,el=J["el"+s],ha=J["ha"+s];
+  const cut=[el[0]+(ha[0]-el[0])*.72,el[1]+(ha[1]-el[1])*.72];
+  const tip=[el[0]+(ha[0]-el[0])*1.16,el[1]+(ha[1]-el[1])*1.16];
+  return limb([cut,ha],30,sk)+limb([ha,tip],40,sk)+limb([J.sh,el,cut],54,col);
+}
+function head(J,o,c){
+  const h=c.head,hair=c.hair;
+  const back=h=="bun"?`<circle cx="-44" cy="-158" r="31" fill="${hair}"/>`:h=="curls"?[[-44,-96],[-54,-130],[-38,-162],[-6,-182],[28,-178]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="27" fill="${hair}"/>`).join(""):"";
+  const cap=h=="beard"
+    ?`<path d="M-44 -116Q-44 -76 -20 -62L-4 -84L-10 -116Z" fill="${hair}"/><path d="M4 -84Q24 -88 40 -84L74 -84Q78 -42 46 -34Q8 -34 0 -66Z" fill="${hair}"/>`
+    :`<path d="M-42 -84Q-54 -174 18 -178Q62 -176 68 -138Q34 -146 20 -124Q8 -104 -2 -92Q-10 -62 -28 -66Q-38 -70 -42 -84Z" fill="${hair}"/>`;
+  return `<g transform="translate(${P(J.nk)}) rotate(${(o.t*.6+o.n).toFixed(1)})">${back}
+  <path d="M0 14L6 -62" stroke="${c.skin2}" stroke-width="46" stroke-linecap="round"/>
+  <ellipse cx="18" cy="-112" rx="55" ry="63" fill="${c.skin}"/><path d="M66 -126Q92 -100 82 -94Q74 -90 64 -92Z" fill="${c.skin}"/>${cap}
+  <circle cx="0" cy="-106" r="12" fill="${c.skin2}"/>
+  <path d="M6 -118L36 -120" stroke="#0c2720" stroke-width="5"/><circle cx="53" cy="-119" r="17" fill="#fff6" stroke="#0c2720" stroke-width="5"/><circle cx="56" cy="-118" r="5" fill="#0c2720"/>
+  <path d="M44 -76Q56 -66 68 -76" fill="none" stroke="${h=="beard"?c.skin2:"#0c2720"}" stroke-width="5" stroke-linecap="round"/></g>`;
+}
+function torso(J,o,c){
+  return `<g transform="translate(${P(J.hip)}) rotate(${o.t})"><path d="M-48 34Q-60 -60 -56 -150Q-54 -226 -14 -236L18 -236Q52 -226 56 -150Q72 -70 58 34Q4 48 -48 34Z" fill="${c.top}"/>
+  <path d="M-49 16Q4 30 60 16" fill="none" stroke="${c.top3}" stroke-width="10"/><path d="M-20 -232Q4 -218 26 -232" fill="none" stroke="${c.top3}" stroke-width="16" stroke-linecap="round"/></g>`;
+}
+function person(o,who){
+  const c=PEOPLE[who],J=joints(o);
+  return (o.chair?chair(o.chair,o.chair>0?(o.cx||0):o.hx+74):"")+arm(J,2,c)+leg(J,2,o,c)+leg(J,1,o,c)+head(J,o,c)+torso(J,o,c)+arm(J,1,c);
+}
+/* the fan: how far a joint goes. Dim = its whole way, yellow = today's way. */
+function wedge(p,r,a,b){
+  const s=at(p,a,r),e=at(p,b,r);
+  return `M${P(p)}L${P(s)}A${r} ${r} 0 ${Math.abs(b-a)>180?1:0} ${b>a?0:1} ${P(e)}Z`;
+}
+function fan(p,r,a,b,k,hurts,edge){
+  const today=a+(b-a)*k;let s=`<path d="${wedge(p,r,a,b)}" fill="var(--rest-range)" stroke="${edge}" stroke-width="6" stroke-linejoin="round"/>`;
+  if(k>.02)s+=`<path d="${wedge(p,r,a,today)}" fill="var(--range)" stroke="${edge}" stroke-width="6" stroke-linejoin="round"/>`;
+  if(k<.98)s+=`<path d="M${P(at(p,b,r*.2))}L${P(at(p,b,r))}" stroke="var(--on)" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" fill="none"/>`;
+  return s;
+}
+const pin=(p,r,big)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="var(--sore)" stroke="#3b0f09" stroke-width="6"/><path d="M${p[0]-r*.42} ${p[1]}H${p[0]+r*.42}M${p[0]} ${p[1]-r*.42}V${p[1]+r*.42}" stroke="#3b0f09" stroke-width="${big?8:7}" stroke-linecap="round"/>`;
+
+/* ---------- moves ---------- */
+const PARTS=[["neck","Neck"],["shoulders","Shoulders"],["back","Back"],["hips","Hips"],["knees","Knees"],["ankles","Ankles"]];
+const YOUR={neck:"neck",shoulders:"shoulders",back:"back",hips:"hips",knees:"knees",ankles:"ankles"};
+const mix=(a,b,u)=>a+(b-a)*u;
+/* part, name, cue, fan(from,to), pose(u,side) with u = 0..today */
+const M={
+  nod:{part:"neck",name:"Slow nod",cue:"Chin down towards your chest. Then back to level.",fan:[178,143],r:232,j:"nk",pose:u=>({...SIT,n:35*u})},
+  reach:{part:"shoulders",name:"Reach up",cue:"Both arms forward, then up. Breathe in as they rise.",fan:[20,170],r:292,j:"sh",pose:u=>{const a=mix(20,170,u);return{...SIT,a1:a,b1:mix(a+34,a,Math.min(1,u*2)),a2:a+5,b2:mix(a+38,a+5,Math.min(1,u*2)),n:-7*u}}},
+  row:{part:"shoulders",name:"Pull back",cue:"Hands in front, then draw your elbows behind you.",fan:[72,-42],r:170,j:"sh",pose:u=>{const a=mix(72,-42,u);return{...SIT,a1:a,b1:90,a2:a+8,b2:92}}},
+  lean:{part:"back",name:"Lean forward",cue:"Hands slide along your thighs. Come up slowly.",fan:[178,140],r:400,j:"hip",pose:u=>({...SIT,t:2+38*u,a1:16-12*u,b1:78-22*u,a2:22-12*u,b2:82-22*u,n:-10*u})},
+  tall:{part:"back",name:"Sit up tall",cue:"Let your back go round, then grow towards the ceiling.",fan:[166,186],r:440,j:"hip",pose:u=>({...SIT,t:mix(12,-4,u),n:mix(18,-4,u)})},
+  knee:{part:"hips",name:"Lift one knee",cue:"Foot off the floor, as if stepping over a doorstep.",fan:[90,122],r:264,j:"hip",legs:1,pose:(u,s)=>({...SIT,["h"+s]:90+32*u,["k"+s]:-4*u,["f"+s]:-8*u})},
+  straight:{part:"knees",name:"Straighten a leg",cue:"Slide your heel forward and lift. Hold for one breath.",fan:[0,84],r:236,j:"kn",legs:1,pose:(u,s)=>({...SIT,["k"+s]:mix(0,84,u),["f"+s]:mix(0,70,u)})},
+  toes:{part:"ankles",name:"Toes up",cue:"Heels stay down. Lift your toes, then let them go.",fan:[90,122],r:150,j:"an",pose:u=>({...SIT,f1:32*u,f2:30*u,k2:4})},
+  rise:{part:"knees",also:"hips",hard:1,name:"Stand and sit",cue:"Lean forward, push through your heels, and stand.",fan:[-92,-172],r:330,j:"kn",pose:u=>{
+    const e=u*u*(3-2*u);return{...SIT,hx:mix(0,150,e),hy:mix(-240,-440,e),t:2+34*Math.sin(Math.PI*Math.min(1,u*1.05)),a1:mix(16,58,e),b1:mix(78,84,e),a2:mix(22,62,e),b2:mix(82,88,e),foot1:[160,-34],foot2:[176,-34],cx:0}}},
+  tiptoe:{part:"ankles",hard:1,name:"Up on your toes",cue:"Hold the chair. Heels up, then down without a bump.",fan:[-90,-120],r:190,j:"toe",pose:u=>({...STAND,hy:-443-34*u,foot1:[2,-34-34*u],foot2:[14,-34-34*u],f1:-27*u,f2:-27*u})},
+  swing:{part:"hips",also:"knees",hard:1,name:"Leg behind you",cue:"Hold the chair. One leg goes back, your body stays up.",fan:[0,-30],r:440,j:"hip",legs:1,pose:(u,s)=>{const o=s==1?2:1;return{...STAND,["h"+s]:-30*u,["k"+s]:-34*u,["f"+s]:-20*u,["foot"+o]:[6,-34]}}},
+  breathe:{part:null,name:"Breathe",cue:"Hands on your belly. In through the nose, slowly out.",fan:[180,176],r:0,j:"sh",pose:u=>({...SIT,t:2-3*u,n:-4*u,a1:-4,b1:86,a2:2,b2:88})}
+};
+const C=[
+ {id:"m1",t:"Morning joints",m:5,who:"Maren",how:"Sitting",about:"Every joint once, before breakfast.",mv:["nod","reach","knee","toes","breathe"]},
+ {id:"m2",t:"Feet awake",m:5,who:"Ilse",how:"Sitting",about:"Ankles and knees, after a long time in the armchair.",mv:["toes","straight","knee","tall"]},
+ {id:"m3",t:"Desk shoulders",m:5,who:"Desmond",how:"Sitting",about:"For after crosswords, sewing or the computer.",mv:["row","reach","nod","breathe"]},
+ {id:"t1",t:"From chair to door",m:10,who:"Maren",how:"Sitting",about:"Legs for getting up and walking to the door when it rings.",mv:["toes","knee","straight","lean","reach","breathe"]},
+ {id:"t2",t:"Kettle arms",m:10,who:"Desmond",how:"Sitting",about:"Lifting, reaching a shelf, and setting things down gently.",mv:["reach","row","tall","nod","lean","breathe"]},
+ {id:"t3",t:"Steady at the sink",m:10,who:"Ilse",how:"Standing, holding a chair",about:"Balance for standing while you wash up.",mv:["toes","tall","tiptoe","swing","breathe"]},
+ {id:"w1",t:"A whole quiet one",m:20,who:"Maren",how:"Sitting",about:"From head to feet, with long breaths between.",mv:["nod","tall","reach","lean","knee","toes","breathe"]},
+ {id:"w2",t:"Stairs, kindly",m:20,who:"Desmond",how:"Sitting and standing",about:"The moves that stairs ask of you, one at a time.",mv:["toes","knee","straight","rise","tiptoe","breathe"]},
+ {id:"w3",t:"Back of the week",m:20,who:"Ilse",how:"Sitting",about:"For a back that is stiff from the garden.",mv:["tall","lean","row","nod","reach","breathe"]},
+ {id:"l1",t:"Long way round",m:30,who:"Desmond",how:"Sitting and standing",about:"Everything once, and time to rest in the middle.",mv:["nod","reach","row","lean","knee","rise","breathe"]},
+ {id:"l2",t:"Rainy afternoon",m:30,who:"Ilse",how:"Sitting",about:"Half an hour that never leaves the chair.",mv:["tall","reach","lean","knee","straight","toes","breathe"]},
+ {id:"l3",t:"Garden ready",m:30,who:"Maren",how:"Sitting and standing",about:"Bending, reaching and getting up again.",mv:["lean","row","knee","swing","tiptoe","breathe"]}
+];
+const SHELVES=[["Sitting all the way",["t1","m1","t2","w3"]],["Standing, with a chair to hold",["t3","w2","l3","l1"]],["Short, for a tired day",["m2","m3","m1"]],["When you have the time",["w1","l2"]]];
+const PICK={m1:"nod",m2:"straight",m3:"row",t1:"knee",t2:"reach",t3:"tiptoe",w1:"reach",w2:"rise",w3:"lean",l1:"lean",l2:"straight",l3:"swing"};
+const byId=id=>C.find(c=>c.id==id);
+
+/* ---------- state ---------- */
+const KEY="stillwater-1";
+const S={view:"today",sore:["knees"],far:{},kept:true,min:10,resume:null,set:{big:false,pace:"Usual",rest:20,words:true,calm:matchMedia("(prefers-reduced-motion: reduce)").matches,face:"Right"}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){Object.assign(S,o,{view:"today"})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({sore:S.sore,far:S.far,kept:S.kept,min:S.min,resume:S.resume,set:S.set}))}catch(e){}};
+const isSore=p=>S.sore.includes(p);
+/* today's share of the whole way: 1, half for a sore part, 0 = left out */
+function share(key){
+  const m=M[key];if(!m.part)return 1;
+  const hurt=[m.part,m.also].filter(p=>p&&isSore(p));
+  if(!hurt.length)return 1;if(m.hard)return 0;
+  return Math.min(...hurt.map(p=>S.far[p]===undefined?.5:S.far[p]));
+}
+const kept=c=>c.mv.filter(k=>share(k)>0);
+const changed=c=>c.mv.filter(k=>share(k)<1).length;
+function fits(min){
+  return C.filter(c=>c.m==min&&c.mv.filter(k=>share(k)==0).length<=1&&changed(c)<=c.mv.length/2)
+    .sort((a,b)=>changed(a)-changed(b)||0);
+}
+const soreWords=()=>{const a=PARTS.filter(p=>isSore(p[0])).map(p=>YOUR[p[0]]);return a.length>2?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a.join(" and ")};
+function changeLine(c){
+  const out=c.mv.filter(k=>share(k)==0).length,less=changed(c)-out;
+  if(!out&&!less)return "Full reach today";
+  return [less?`${less} ${less>1?"moves":"move"} made smaller`:"",out?`${out} ${less?"":out>1?"moves ":"move "}left out`:""].filter(Boolean).join(", ");
+}
+const I={play:"M8 5v14l11-7z",pause:"M6 19h4V5H6v14zm8-14v14h4V5h-4z",check:"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",next:"M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z",down:"M7 10l5 5 5-5z"};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${I[n]}"/></svg>`;
+
+/* ---------- pictures ---------- */
+const jOf=(m,J,s)=>m.j=="toe"?[92,-2]:J[m.j]||J[m.j+(s||1)];
+function movePic(key,who,k,edge,u,plain){
+  const m=M[key],use=k===undefined?1:k,o=m.pose((u===undefined?1:u)*(use||.6),1),p=jOf(m,joints(m.pose(0,1)));
+  const a=m.fan[0],b=m.fan[1];
+  return (m.part?fan(p,m.r,a,b,use,0,edge||"var(--raised)"):"")+person(o,who)+(!plain&&m.part&&(isSore(m.part)||m.also&&isSore(m.also))?pin(p,26):"");
+}
+function pic(key,who,w,h,k,opt={}){
+  const st=M[key].pose(0,1).hold||key=="rise",H=st?960:key=="reach"?810:key=="tall"||key=="lean"?740:key=="nod"?790:720,W=H*w/h,cx=opt.cx!==undefined?opt.cx:70;
+  return `<svg width="${w}" height="${h}" viewBox="${cx-W/2} ${-H+30} ${W} ${H}" aria-hidden="true">${movePic(key,who,k,opt.edge,undefined,opt.plain)}</svg>`;
+}
+function glyph(key,state){                // one small fan per move
+  const m=M[key];if(!m.part)return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="26" fill="${state=="todo"?"var(--rest-range)":"var(--range)"}"/></svg>`;
+  let [a,b]=m.fan;if(Math.abs(b-a)<46){const c=(a+b)/2,d=b>a?24:-24;a=c-d;b=c+d}
+  const mid=(a+b)/2,wide=Math.abs(b-a),off=at([0,0],mid,wide>120?-14:-32),k=share(key);
+  const full=`<path d="${wedge(off,wide>120?50:76,a,b)}" fill="var(--rest-range)" stroke="var(--rest-range)" stroke-width="5" stroke-linejoin="round"/>`;
+  const now=k>0&&state!="todo"?`<path d="${wedge(off,wide>120?50:76,a,a+(b-a)*k)}" fill="var(--range)" stroke="var(--range)" stroke-width="5" stroke-linejoin="round"/>`:"";
+  const c=k<1?`<circle cx="${off[0]}" cy="${off[1]}" r="13" fill="var(--sore)"/>`:"";
+  return `<svg viewBox="-50 -50 100 100" aria-hidden="true">${full}${now}${c}</svg>`;
+}
+function todayFigure(hot){
+  const o={...SIT,k1:0},J=joints(o),e="var(--wall)";
+  const A=[["hips",J.hip,264,90,122],["shoulders",J.sh,292,20,170],["back",J.hip,330,178,140],["knees",J.kn1,232,0,84],["ankles",J.an1,150,90,122],["neck",J.nk,206,178,143]];
+  const k=p=>isSore(p)?(S.far[p]===undefined?.5:S.far[p]):1;
+  const pos={neck:[J.nk[0]+4,J.nk[1]-34],shoulders:J.sh,back:at(J.hip,178,110),hips:J.hip,knees:J.kn1,ankles:J.an1};
+  let s=A.map(a=>fan(a[1],a[2],a[3],a[4],k(a[0]),0,e)).join("")+person(o,"Maren");
+  s+=PARTS.filter(p=>isSore(p[0])).map(p=>pin(pos[p[0]],32,1)).join("");
+  const i=PARTS.findIndex(p=>p[0]==hot);
+  if(i>=0){                                // a line from the row to the place on the body
+    const q=pos[hot],sc=1.07,x=(776-206-4)/sc,y=(350+i*92+36-948)/sc;
+    s+=`<path d="M${x} ${y}L${q[0]+50} ${q[1]}" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/><path d="M${x} ${y}L${q[0]+50} ${q[1]}" fill="none" stroke="var(--on)" stroke-width="6" stroke-linecap="round"/><circle cx="${q[0]}" cy="${q[1]}" r="50" fill="none" stroke="var(--ink)" stroke-width="15"/><circle cx="${q[0]}" cy="${q[1]}" r="50" fill="none" stroke="var(--on)" stroke-width="8"/>`;
+  }
+  return `<svg width="820" height="1080" viewBox="0 0 820 1080" role="img" aria-label="Maren on a chair. Yellow shows how far each joint goes today${S.sore.length?", half way for your "+soreWords():""}."><g transform="translate(206 948) scale(1.07)">${s}</g></svg>`;
+}
+
+/* ---------- screens ---------- */
+const app=document.getElementById("app"),stage=document.getElementById("stage");
+const say=t=>{document.getElementById("live").textContent=t};
+function top(cur){
+  const d=new Date(),c=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  return `<header class="top"><div class="name">Stillwater</div><nav class="tabs" data-g="tabs" aria-label="Main">${[["today","Today"],["all","All classes"],["settings","Settings"]].map(t=>`<button class="tab f" id="tab-${t[0]}" data-do="go:${t[0]}" ${cur==t[0]?'aria-current="page"':""}>${t[1]}</button>`).join("")}</nav><div class="clock">${c}</div></header>`;
+}
+function vToday(){
+  const list=fits(S.min),n=list.length,w=soreWords();
+  let r;
+  if(!n){
+    const alt=[5,10,20,30].filter(m=>m!=S.min&&fits(m).length).sort((a,b)=>Math.abs(a-S.min)-Math.abs(b-S.min))[0];
+    r=`<div class="empty"><h3>No ${S.min}-minute class is gentle enough for all of that</h3><p>${alt?`There ${fits(alt).length>1?"are":"is"} ${fits(alt).length} at ${alt} minutes.`:"On a day like this, sitting and breathing is plenty."}</p>${alt?`<button class="btn f" id="alt" data-do="min:${alt}">Show ${alt} minutes</button>`:`<button class="btn f" id="alt" data-do="breathe">${ic("play")}Breathe for 3 minutes</button>`}</div>`;
+  }else{
+    const c=list[0],main=c.mv.find(k=>share(k)==1&&M[k].part&&k!="toes"&&k!="tall")||c.mv[0],res=S.resume&&S.resume.id==c.id;
+    r=`<p>${S.sore.length?`Gentle on your ${w.length>24?"sore places":w}`:"Good for today"}</p><button class="lead f" id="c-${c.id}" data-do="open:${c.id}"><b>${c.t}</b><span class="sub">${res?`Go on from move ${S.resume.i+1}`:`With ${c.who}`}</span><span class="sub">${changeLine(c)}</span><span class="pic">${pic(main,c.who,272,300,share(main),{cx:150})}</span></button>`
+    +list.slice(1,3).map(c=>`<button class="also f" id="c-${c.id}" data-do="open:${c.id}"><span><b>${c.t}</b><span class="sub">${changeLine(c)}</span></span></button>`).join("");
+  }
+  return `<section class="screen"><div class="floor" style="height:170px"></div><div id="fig-today">${todayFigure()}</div>${top("today")}
+  <div class="ask"><h1>What hurts today?</h1><p class="note">${S.kept&&S.sore.length?"From yesterday. Still sore?":S.sore.length?"Sore places move less.":"Nothing marked as sore."}</p></div>
+  <div class="parts" data-g="parts">${PARTS.map(p=>`<button class="part f" id="p-${p[0]}" data-hot="${p[0]}" data-do="sore:${p[0]}" aria-pressed="${isSore(p[0])}">${p[1]}${isSore(p[0])?`<span class="tag">${ic("check")}Sore</span>`:""}</button>`).join("")}<button class="part none f" id="p-none" data-do="sore:none">Nothing hurts</button></div>
+  <div class="long"><h2>How many minutes?</h2><div class="mins" data-g="mins" role="radiogroup" aria-label="Minutes">${[5,10,20,30].map(m=>`<button class="min f" id="n-${m}" role="radio" aria-checked="${m==S.min}" data-do="min:${m}" aria-label="${m} minutes">${m}</button>`).join("")}</div></div>
+  <div class="fits">${r}</div></section>`;
+}
+function vAll(){
+  return `<section class="screen">${top("all")}<div class="shelf"><div class="shelf-in">${SHELVES.map((s,i)=>`<h2>${s[0]}</h2><div class="cards" data-g="shelf${i}">${s[1].map(id=>{const c=byId(id),k=PICK[id]||c.mv[0];return `<button class="card f" id="s${i}-${id}" data-do="open:${id}"><span class="pic">${pic(k,c.who,392,232,1,{edge:"var(--raised-2)",plain:1})}</span><span class="tx"><b>${c.t}</b><span class="sub">${c.m} minutes, ${c.who}</span></span></button>`}).join("")}</div>`).join("")}<div class="endpad"></div></div></div></section>`;
+}
+function vClass(){
+  const c=byId(S.cls),res=S.resume&&S.resume.id==c.id;
+  const k=c.mv.find(k=>share(k)==1&&M[k].part&&!["toes","tall","nod"].includes(k))||c.mv[0],st=M[k].pose(0,1).hold||k=="rise";
+  return `<section class="screen"><div class="floor" style="height:460px"></div><svg class="ring" viewBox="0 0 1920 1080" aria-hidden="true"><g transform="translate(${k=="straight"?1290:1400} 644) scale(${st?.62:.76})">${movePic(k,c.who,share(k),"var(--wall)")}</g></svg><div class="info"><h1>${c.t}</h1><p class="facts">${c.m} minutes with ${c.who}. ${c.how}.</p><p class="about">${c.about} You need a firm chair without wheels.</p>
+  <div class="row" data-g="acts">${res?`<button class="btn f" id="go" data-do="start:resume">${ic("play")}Go on from move ${S.resume.i+1}</button><button class="btn f" id="go0" data-do="start:new">Start again</button>`:`<button class="btn f" id="go" data-do="start:new">${ic("play")}Start class</button>`}<button class="btn f" id="chg" data-do="hurts">Change what hurts</button></div></div>
+  <div class="moves-h">${kept(c).length} moves${changed(c)?". "+changeLine(c)+" for your "+(soreWords().length>28?"sore places":soreWords()):""}</div>
+  <div class="moves">${c.mv.map(k=>{const q=share(k);return `<div class="move ${q?"":"out"}"><span class="pic">${pic(k,c.who,220,214,q)}</span><b>${M[k].name}</b>${q==0?`<span class="less">Left out today</span>`:q<1?`<span class="less">${q<=.5?"Half way":"Most of the way"}</span>`:""}</div>`}).join("")}</div></section>`;
+}
+
+/* ---------- the class itself ---------- */
+let run=null,raf=0,last=0;
+const CYC={Slower:8,Usual:6,Quicker:4.5};
+function startRun(c,i){
+  const list=kept(c);run={c,list,i:Math.min(i,list.length-1),mode:"move",t:1.6,rep:0,less:{},done:0,moved:0,rested:0};
+  S.view="run";render("b-pause");
+}
+const reps=()=>Math.max(4,Math.round((run.c.m*60/run.list.length-S.set.rest)/CYC[S.set.pace]));
+const runShare=()=>share(run.list[run.i])*(run.less[run.i]?.5:1);
+function timeLeft(){
+  const per=run.c.m*60/run.list.length,inMove=Math.min(per,run.rep*CYC[S.set.pace]+(run.mode=="next"?per:0));
+  const s=Math.max(0,(run.list.length-run.i)*per-inMove),m=Math.ceil(s/60);return m<=1?"About a minute left":`About ${m} minutes left`;
+}
+function curU(){
+  const c=CYC[S.set.pace],x=(run.t%c)/c,tri=x<.42?x/.42:x<.58?1:x<1?1-(x-.58)/.42:0;
+  return S.set.calm?(tri>.5?1:0):tri*tri*(3-2*tri);
+}
+function runFigure(){
+  const k=run.list[run.i],m=M[k],side=m.legs&&run.rep>=reps()/2?2:1,resting=run.mode=="rest"||run.mode=="next";
+  let inner;
+  if(resting){
+    const b=S.set.calm?.5:(1-Math.cos(run.rested*Math.PI/4))/2,o={...M.breathe.pose(b),chair:1};
+    inner=`<circle cx="30" cy="-380" r="${330+50*b}" fill="var(--raised)"/><circle cx="30" cy="-380" r="${255+38*b}" fill="var(--rest-range)"/>`+person(o,run.c.who);
+  }else{
+    const q=runShare(),o=m.pose(curU()*q,side),base=m.pose(0,side),p=jOf(m,joints(base),side);
+    inner=(m.part?fan(p,m.r+14,m.fan[0],m.fan[1],q,0,"var(--wall)"):`<circle cx="30" cy="-380" r="${280+60*curU()}" fill="var(--range)"/>`)+person(o,run.c.who)+(m.part&&q<1&&share(k)<1?pin(p,26):"");
+  }
+  const st=!resting&&(M[k].pose(0,1).hold||k=="rise"),sc=st?1:!resting&&k=="straight"?1.05:!resting&&k=="reach"?1.14:1.24;
+  const f=S.set.face=="Left"?-1:1,x0=f>0?(k=="straight"&&!resting?1290:1340):1650;
+  return `<g transform="translate(${x0} 965) scale(${sc*f} ${sc})">${inner}</g>`;
+}
+function caption(){
+  const k=run.list[run.i],m=M[k];
+  if(run.less[run.i])return "Smaller now. Stop where it still feels easy.";
+  if(m.legs&&run.rep>=reps()/2)return "Now the other leg. Same slow pace.";
+  if(run.rep>=reps()-1)return "Last one. No hurry.";
+  return share(k)<1?`Half way is enough for your ${YOUR[isSore(m.part)?m.part:m.also]}. ${m.cue.split(". ")[0]}.`:m.cue;
+}
+function vRun(){
+  const k=run.list[run.i],m=M[k],n=run.list.length;let left;
+  const strip=`<div class="strip" aria-label="Move ${run.i+1} of ${n}">${run.list.map((x,j)=>j==run.i?`<span class="now">${glyph(x)}Move ${j+1} of ${n}</span>`:glyph(x,j>run.i?"todo":"")).join("")}</div>${run.mode=="move"?`<div class="left" id="tl">${timeLeft()}</div>`:""}`;
+  if(run.mode=="move")left=`<div class="say"><h1>${m.name}</h1><div class="count"><span id="rep">${Math.min(run.rep+1,reps())}</span><small>of ${reps()} times</small></div>${S.set.words?`<p class="cap" id="cap">${caption()}</p>`:""}</div>
+    <div class="bar" data-g="bar"><button class="btn f" id="b-pause" data-do="pause">${ic("pause")}Pause</button><button class="btn f" id="b-rest" data-do="rest">Rest</button><button class="btn f" id="b-hurt" data-do="less">${run.less[run.i]?"Still hurts":"That hurts"}</button><button class="btn f" id="b-next" data-do="next">${ic("next")}${run.i+1<n?"Next move":"Finish"}</button></div>`;
+  if(run.mode=="pause")left=`<div class="panel" role="dialog" aria-label="Paused"><h1>Paused</h1><p class="p">${m.name}, ${Math.min(run.rep+1,reps())} of ${reps()}</p><div class="stack" data-g="stack"><button class="btn f" id="b-on" data-do="on">${ic("play")}Go on</button><button class="btn f" id="b-rest" data-do="rest">Rest first</button><button class="btn f" id="b-again" data-do="again">Start this move again</button><button class="btn f" id="b-leave" data-do="leave"><span>Leave class<small>We keep your place at move ${run.i+1}</small></span></button></div></div>`;
+  if(run.mode=="hurt")left=`<div class="panel" role="dialog" aria-label="Still hurts"><h1>Then leave this one</h1><p class="p">A sharp pain, or a new one, is a reason to stop for today and ask your doctor.</p><div class="stack" data-g="stack"><button class="btn f" id="b-skip" data-do="next">${ic("next")}${run.i+1<n?"Go to the next move":"Finish the class"}</button><button class="btn f" id="b-rest" data-do="rest">Rest first</button><button class="btn f" id="b-leave" data-do="leave"><span>Stop for today<small>We keep your place at move ${run.i+1}</small></span></button></div></div>`;
+  if(run.mode=="rest")left=`<div class="panel"><h1>Rest as long as you like</h1><p class="p">The class waits for you. Breathe with ${run.c.who}.</p><p class="count mid"><span id="rs">${clock(run.rested)}</span></p><div class="stack" data-g="stack"><button class="btn f" id="b-on" data-do="on">${ic("play")}Go on</button><button class="btn f" id="b-leave" data-do="leave"><span>Leave class<small>We keep your place at move ${run.i+1}</small></span></button></div></div>`;
+  if(run.mode=="next"){const q=run.list[run.i+1];left=`<div class="panel"><p class="p up">Next</p><h1>${M[q].name}</h1><p class="p">${M[q].cue}</p><p class="count mid"><span id="nx">${Math.ceil(S.set.rest-run.rested)}</span><small>seconds to rest</small></p><div class="stack" data-g="stack"><button class="btn f" id="b-longer" data-do="rest">I need longer</button><button class="btn f" id="b-go" data-do="next">${ic("play")}Start now</button></div></div>`}
+  return `<section class="screen"><div class="floor" style="height:150px"></div><svg class="ring" viewBox="0 0 1920 1080" role="img" aria-label="${run.c.who} shows the move: ${m.name}" id="fig">${runFigure()}</svg>${strip}${left}</section>`;
+}
+const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function tick(now){
+  raf=requestAnimationFrame(tick);const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(S.view=="settings"){setDemo(dt);return}
+  if(S.view!="run"||!run||document.hidden)return;
+  if(run.mode=="move"){
+    run.t+=dt;run.moved+=dt;const r=Math.floor(run.t/CYC[S.set.pace]);
+    if(r!=run.rep){run.rep=r;if(r>=reps()){endMove();return}
+      txt("rep",r+1);txt("cap",caption());txt("tl",timeLeft())}
+  }else if(run.mode=="rest"||run.mode=="next"){
+    run.rested+=dt;txt("rs",clock(run.rested));
+    if(run.mode=="next"){const l=S.set.rest-run.rested;if(l<=0){nextMove();return}txt("nx",Math.ceil(l))}
+  }else return;
+  const g=document.getElementById("fig");if(g)g.innerHTML=runFigure();
+}
+const txt=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!=v)e.textContent=v};
+function endMove(){run.done++;if(run.i+1>=run.list.length)return finish();run.mode="next";run.rested=0;render("b-longer")}
+function nextMove(){
+  if(run.i+1>=run.list.length)return finish();
+  run.i++;run.mode="move";run.t=0;run.rep=0;run.rested=0;S.resume={id:run.c.id,i:run.i};save();render("b-pause");say(M[run.list[run.i]].name);
+}
+function finish(){S.resume=null;S.end={c:run.c,done:run.done,all:run.list.length,sec:run.moved,part:S.sore.find(p=>run.c.mv.some(k=>M[k].part==p))||null,feel:null,was:{...S.far}};save();S.view="end";render("e-same")}
+
+function vEnd(){
+  const e=S.end,c=e.c,p=e.part,mins=Math.round(e.sec/60),f=e.feel;
+  const key=p&&(c.mv.find(k=>M[k].part==p&&!M[k].hard)||Object.keys(M).find(k=>M[k].part==p&&!M[k].hard)),m=key&&M[key];
+  const was=p?(e.was[p]===undefined?.5:e.was[p]):1,now=p&&f?nextShare(was,f):was;
+  const label=q=>q<=.05?"left out":q<.45?"a third of the way":q<.6?"half way":q<.9?"most of the way":"all the way";
+  const mvName=key?({nod:"slow nod",reach:"reach",lean:"lean",knee:"knee lift",straight:"leg",toes:"toe lift",row:"pull",tall:"sit up"})[key]:"";
+  let fig;
+  if(m){const o=m.pose(now||.02,1),J=joints(o),q=jOf(m,joints(m.pose(0,1)));
+    fig=fan(q,m.r+14,m.fan[0],m.fan[1],now,0,"var(--wall)")+person(o,c.who)+pin(q,26)+(f&&now!=was?`<path d="M${P(at(q,mix(m.fan[0],m.fan[1],was),m.r*.3))}L${P(at(q,mix(m.fan[0],m.fan[1],was),m.r+44))}" stroke="var(--on)" stroke-width="8" stroke-linecap="round"/>`:"")}
+  else if(c.id=="b0")fig=`<circle cx="30" cy="-380" r="330" fill="var(--range)"/>`+person(M.breathe.pose(1),c.who);
+  else{const o=M.reach.pose(1),J=joints(o);fig=fan(J.sh,306,20,170,1,0,"var(--wall)")+person(o,c.who)}
+  return `<section class="screen"><div class="floor" style="height:150px"></div><svg class="ring" viewBox="0 0 1920 1080" aria-hidden="true"><g transform="translate(${key=="straight"?1290:1320} 965) scale(${key=="straight"?1.1:key?1.24:1.14})">${fig}</g></svg>
+  <div class="panel end"><h1>${e.done==e.all?"All "+e.all+" moves done":"Enough for today"}</h1><p class="p">${c.t} with ${c.who}. You moved for ${mins<1?"less than a minute":mins==1?"1 minute":mins+" minutes"}${e.done<e.all?`, ${e.done} of ${e.all} moves to the end`:""}.</p>
+  <p class="askend">${p?`How ${p=="neck"||p=="back"?"is":"are"} your ${YOUR[p]} now?`:"How do you feel now?"}</p>
+  <div class="feel" data-g="feel" role="radiogroup" aria-label="How it feels">${[["better","Better"],["same","The same"],["worse","Worse"]].map(x=>`<button class="btn f" id="e-${x[0]}" role="radio" aria-checked="${f==x[0]}" data-do="feel:${x[0]}">${x[1]}</button>`).join("")}</div>
+  <p class="p then">${!f?(p?"Your answer sets how far tomorrow goes.":""):p?(f=="same"?`Then the ${mvName} stays at ${label(now)} tomorrow.`:f=="better"?`Then tomorrow the ${mvName} goes a little further: ${label(was)} becomes ${label(now)}.`:`Then tomorrow goes easier: the ${mvName} is ${label(now)}. If it is still worse in the morning, ask your doctor.`):f=="worse"?"Take it easy. Mark what hurts tomorrow, and the class gets smaller.":"Good. See you tomorrow."}</p>
+  <div><button class="btn f" id="e-home" data-do="go:today">Back to Today</button></div></div></section>`;
+}
+const nextShare=(w,f)=>f=="better"?Math.min(.95,w+.2):f=="worse"?(w<=.35?0:w-.2):w;
+
+/* ---------- settings ---------- */
+let demoT=1.9;
+const SETS=[["big","Larger words","Names, captions and buttons","sw"],["pace","Pace","How quickly each move repeats","menu",["Slower","Usual","Quicker"]],["rest","Rest between moves","Left and right to change","sl"],["words","Words on screen","What the teacher says, written out","sw"],["calm","Less movement","Two still pictures instead of a moving one","sw"],["face","Teacher faces","Match the way your chair points","menu",["Right","Left"]]];
+function vSet(){
+  const ctl=s=>{const v=S.set[s[0]];
+    if(s[3]=="sw")return `<span class="val">${v?"On":"Off"}<span class="sw ${v?"y":""}"></span></span>`;
+    if(s[3]=="menu")return `<span class="val">${v}${ic("down")}</span>`;
+    const p=(v-10)/50*100;return `<span class="val">${v} seconds<span class="sl"><span class="tr"><u style="width:${p}%"></u></span><span class="kn" style="left:${p*.86+7}%"></span></span></span>`};
+  return `<section class="screen"><div class="floor" style="height:150px"></div>${top("settings")}<svg class="ring" viewBox="0 0 1920 1080" aria-hidden="true" id="sfig">${setFigure()}</svg>
+  <div class="sets" data-g="sets">${SETS.map(s=>`<button class="set f ${S.menu==s[0]?"open":""}" id="set-${s[0]}" data-do="set:${s[0]}" ${s[3]=="sw"?`role="switch" aria-checked="${S.set[s[0]]}"`:s[3]=="sl"?`role="slider" aria-valuemin="10" aria-valuemax="60" aria-valuenow="${S.set.rest}" aria-valuetext="${S.set.rest} seconds"`:`aria-haspopup="menu" aria-expanded="${S.menu==s[0]}"`}><span><b>${s[1]}</b><i>${s[2]}</i></span>${ctl(s)}</button>`).join("")}</div>
+  ${S.menu?menu():""}</section>`;
+}
+function menu(){const s=SETS.find(x=>x[0]==S.menu),i=SETS.indexOf(s),h=s[4].length*108+40;
+  return `<div class="menu" role="menu" aria-label="${s[1]}" style="left:1150px;top:${Math.min(176+i*134,1020-h)}px">${s[4].map(o=>`<button class="opt f" role="menuitemradio" id="o-${o}" aria-checked="${S.set[s[0]]==o}" data-do="opt:${o}">${o}${S.set[s[0]]==o?ic("check"):""}</button>`).join("")}</div>`}
+function setFigure(){
+  const c=CYC[S.set.pace],x=(demoT%c)/c,tri=x<.42?x/.42:x<.58?1:1-(x-.58)/.42,u=S.set.calm?(tri>.5?1:0):tri*tri*(3-2*tri),o=M.reach.pose(u),J=joints(o),f=S.set.face=="Left"?-1:1;
+  return `<g transform="translate(${1500-60*f} 965) scale(${1.02*f} 1.02)">${fan(J.sh,306,20,170,1,0,"var(--wall)")}${person(o,"Ilse")}</g>`}
+function setDemo(dt){demoT+=dt;const e=document.getElementById("sfig");if(e)e.innerHTML=setFigure()}
+
+/* ---------- drawing and focus ---------- */
+const mem={};let focusId=null;
+function render(want){
+  stage.classList.toggle("big",S.set.big);stage.classList.toggle("calm",S.set.calm);
+  app.innerHTML=({today:vToday,all:vAll,cls:vClass,run:vRun,end:vEnd,settings:vSet,closed:()=>`<section class="screen closed"><p>Stillwater is closed</p><button class="btn f" id="reopen" data-do="go:today">Open Stillwater</button></section>`})[S.view]();
+  setFocus(document.getElementById(want)||document.getElementById(focusId)||app.querySelector(".f:not(.tab)"));
+}
+function setFocus(e,still){
+  if(!e)return;app.querySelectorAll(".at").forEach(x=>x.classList.remove("at"));e.classList.add("at");focusId=e.id;e.focus({preventScroll:true});
+  const g=e.closest("[data-g]");if(g)mem[g.dataset.g]=e.id;
+  if(S.view=="today"){document.getElementById("fig-today").innerHTML=todayFigure(e.dataset.hot)}
+  if(S.view=="all"&&!still){const b=app.querySelector(".shelf-in"),r=e.closest(".cards");let y=0;if(r){const i=[...app.querySelectorAll(".cards")].indexOf(r);const h=r.previousElementSibling;y=i>0?Math.min(h.offsetTop-26,b.offsetHeight-930):0}b.style.transform=`translateY(${-Math.max(0,y)}px)`}
+}
+document.addEventListener("focusin",e=>{if(e.target.classList.contains("f")&&e.target.id!=focusId)setFocus(e.target)});
+function pool(){return [...app.querySelectorAll(S.menu?".opt":".f")]}
+function move(dir){
+  const cur=document.getElementById(focusId);if(!cur||!app.contains(cur)){render();return}
+  if(focusId=="set-rest"&&(dir=="left"||dir=="right")&&!S.menu){S.set.rest=Math.max(10,Math.min(60,S.set.rest+(dir=="left"?-5:5)));save();render();say(S.set.rest+" seconds");return}
+  const box=e=>{let x=0,y=0,n=e;while(n&&n!=stage){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{l:x,t:y,r:x+e.offsetWidth,b:y+e.offsetHeight}};
+  const a=box(cur),h=dir=="left"||dir=="right",s=dir=="left"||dir=="up"?-1:1,g0=cur.closest("[data-g]");let best=null,bs=1e9;
+  for(const e of pool()){if(e==cur)continue;const b=box(e);
+    const gap=h?(s>0?b.l-a.r:a.l-b.r):(s>0?b.t-a.b:a.t-b.b);if(gap<-4)continue;
+    const o=h?Math.max(0,Math.max(a.t,b.t)-Math.min(a.b,b.b)):Math.max(0,Math.max(a.l,b.l)-Math.min(a.r,b.r));
+    const same=g0&&e.closest("[data-g]")==g0;
+    if(h&&!same&&g0&&/^(shelf|tabs)/.test(g0.dataset.g))continue;
+    const sc=gap+o*(h?1.2:.35)+(same?-60:0);if(sc<bs){bs=sc;best=e}}
+  if(!best)return;
+  const g=best.closest("[data-g]");
+  if(g&&g!=g0&&/^(mins|shelf|tabs|bar|feel)/.test(g.dataset.g)){const k=g.dataset.g=="tabs"?g.querySelector("[aria-current]"):g.dataset.g=="mins"?g.querySelector("[aria-checked=true]"):document.getElementById(mem[g.dataset.g]);if(k&&g.contains(k))best=k}
+  setFocus(best);
+}
+const stackFrom={};
+function back(){
+  if(S.menu){const m=S.menu;S.menu=null;render("set-"+m);return}
+  if(S.view=="run"){if(run.mode=="move"||run.mode=="next"){if(run.mode=="next"){nextMove()}run.mode="pause";render("b-on")}else if(run.mode=="pause")act("leave");else{run.mode="pause";render("b-on")}return}
+  if(S.view=="cls"){S.view=stackFrom.view||"today";render(stackFrom.id);return}
+  if(S.view=="end"){act("go:today");return}
+  if(S.view=="closed")return;
+  const on=document.activeElement;
+  if(!(on&&on.classList.contains("tab"))){setFocus(document.getElementById("tab-"+S.view));return}
+  if(S.view!="today"){S.view="today";render("tab-today");return}
+  S.view="closed";render("reopen");
+}
+function act(a){
+  const [k,v]=a.split(":");
+  if(k=="go"){const from=S.view;S.view=v;S.menu=null;render(from=="end"||from=="closed"?(fits(S.min)[0]?"p-"+(S.sore[0]||"none"):null):"tab-"+v)}
+  if(k=="sore"){if(v=="none")S.sore=[];else S.sore=isSore(v)?S.sore.filter(x=>x!=v):[...S.sore,v];S.kept=false;save();render(v=="none"?"p-none":"p-"+v);const n=fits(S.min).length;say(`${n} ${n==1?"class fits":"classes fit"}`)}
+  if(k=="min"){S.min=+v;save();render("n-"+v)}
+  if(k=="open"){stackFrom.view=S.view;stackFrom.id=focusId;S.cls=v;S.view="cls";render("go")}
+  if(k=="hurts"){const b=byId(S.cls);S.min=b.m;S.view="today";render("p-"+(S.sore[0]||"neck"))}
+  if(k=="breathe"){startRun({id:"b0",t:"Just breathing",m:3,who:"Maren",mv:["breathe"]},0)}
+  if(k=="start"){const c=byId(S.cls);startRun(c,v=="resume"&&S.resume?S.resume.i:0);S.resume={id:c.id,i:run.i};save()}
+  if(k=="pause"){run.mode="pause";render("b-on")}
+  if(k=="on"){if(run.pend){run.pend=false;nextMove();return}run.mode="move";render("b-pause")}
+  if(k=="again"){run.t=0;run.rep=0;run.mode="move";render("b-pause")}
+  if(k=="rest"){if(run.mode=="next")run.pend=true;run.mode="rest";run.rested=0;render("b-on")}
+  if(k=="less"){if(run.less[run.i]||!M[run.list[run.i]].part){run.mode="hurt";render("b-skip")}else{run.less[run.i]=1;render("b-hurt");say("Smaller now")}}
+  if(k=="next"){nextMove()}
+  if(k=="leave"){const c=run.c;run.mode="pause";if(run.pend&&run.i+1<run.list.length)run.i++;if(byId(c.id)){S.resume={id:c.id,i:run.i};save();S.cls=c.id;S.view="cls";render("go")}else{S.view="today";render()}run=null}
+  if(k=="feel"){S.end.feel=v;if(S.end.part){const w=S.end.was[S.end.part];S.far[S.end.part]=nextShare(w===undefined?.5:w,v);save()}render("e-"+v)}
+  if(k=="set"){const s=SETS.find(x=>x[0]==v);if(s[3]=="sw"){S.set[v]=!S.set[v];save();render("set-"+v)}else if(s[3]=="menu"){if(S.menu==v){S.menu=null;render("set-"+v)}else{S.menu=v;render("o-"+S.set[v])}}else{S.set.rest=S.set.rest>=60?10:S.set.rest+5;save();render("set-"+v)}}
+  if(k=="opt"){const m=S.menu;S.set[m]=v;S.menu=null;save();render("set-"+m)}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b){setFocus(b,1);if(b.id=="set-rest"&&e.clientX){const t=b.querySelector(".sl").getBoundingClientRect();if(e.clientX>t.left-20){S.set.rest=Math.round(Math.max(0,Math.min(1,(e.clientX-t.left)/t.width))*10)*5+10;save();render("set-rest");return}}act(b.dataset.do)}else if(S.menu)back()});
+document.addEventListener("mousemove",e=>{if(!e.movementX&&!e.movementY)return;const b=e.target.closest&&e.target.closest(S.menu?".opt":".f");if(b&&b.id!=focusId)setFocus(b,1)});
+document.addEventListener("keydown",e=>{
+  const d={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];
+  if(d){e.preventDefault();move(d)}
+  else if(e.key=="Escape"||e.key=="Backspace"||e.key=="GoBack"){e.preventDefault();back()}
+  else if(e.key=="Enter"||e.key==" "||e.key=="MediaPlayPause"){e.preventDefault();if(e.repeat)return;
+    if(S.view=="run"&&run&&(e.key!="Enter")){act(run.mode=="move"?"pause":"on");return}
+    const b=document.getElementById(focusId);if(b)act(b.dataset.do)}
+});
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener("resize",fit);fit();
+render("p-"+(S.sore[0]||"neck"));
+raf=requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

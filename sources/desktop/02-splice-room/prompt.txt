@@ -1,0 +1,1 @@
+Design a desktop app for an oral history archive: play an interview, correct the transcript line by line, mark speakers and places, and hold back passages the speaker asked to keep closed. macOS, Windows and GNOME.

@@ -1,0 +1,1 @@
+Design a tablet app that runs the night shift of a small bakery: the doughs in progress, their timers and temperatures, what goes in which oven next, and the orders due at opening. iPad and Android tablet.

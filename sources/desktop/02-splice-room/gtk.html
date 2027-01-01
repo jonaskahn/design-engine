@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en-GB" data-os="gtk"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><title>Splice Room on GNOME</title>
+<!-- Splice Room, a made-up product. Icons stand in for Adwaita symbolic icons. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+<style>
+:root{--bench:#bcd7ee;--ink:#14263a;--act:#1c4f9c;--on-act:#fff;--act-tx:#1c4f9c;--act-pale:#e6eff9;--lead:#f7c92e;--cut:#fdf0c2;--on-cut:#3b2c00;--warn:#8a4b00;--bad:#b3261e;--v0:#c79a55;--v1:#4d9e5b;--v2:#3f86c6;--ring:#1c4f9c;--spoken:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",var(--ui)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:var(--fz)/1.38 var(--ui);color:var(--fg);background:var(--desk);display:grid;place-items:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:where(button){border:0;background:none;padding:0;text-align:inherit}
+:where(h2,p,ol,ul,dl,dd,figure,blockquote){margin:0;padding:0;list-style:none}
+[hidden]{display:none!important}/* wins over display on custom parts */
+button:disabled{opacity:.42}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.ico{flex:none}
+[data-rate],[data-sides]{display:inline-flex}
+.stage{position:relative;width:1280px;height:800px;overflow:hidden;background:var(--desk)}
+.window{position:absolute;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.window.full{inset:0!important;width:auto;height:auto;border-radius:0}
+.tnum,.now,.tm,kbd,output{font-variant-numeric:tabular-nums}
+/* bench */
+#bench{flex:none;background:var(--bench);color:var(--ink);padding:10px 20px 2px}
+.bhead{display:flex;align-items:center;gap:12px;height:46px}
+.big{font:800 46px/48px var(--spoken);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.what{display:flex;flex-direction:column;line-height:18px}.what b{font:700 17px/21px var(--spoken)}.what span{font-size:12px}
+.sp1{flex:1}
+.chit{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;background:var(--lead);color:#2b2000;border-radius:var(--r);font-weight:600;font-size:12.5px}
+.chit:hover{background:#ffd84f}
+.allin{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px}
+#strip{display:block;width:100%;height:auto;overflow:visible;cursor:default;touch-action:none}
+#strip .tk,#strip .pl{fill:var(--ink)}#strip text{font-family:var(--spoken)}
+#strip .tk{font-size:11px}#strip .pl{font-size:12px;font-weight:600}
+#strip .ld{font-size:11.5px;font-weight:700;fill:#2b2000}
+.lifted:hover path:last-child{opacity:.9}
+.lifted:focus-visible,#ph:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* body */
+.work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 308px;position:relative}
+.noinsp .work{grid-template-columns:minmax(0,1fr)}.noinsp .side{display:none}
+#script{overflow:auto;min-height:0;padding:8px 20px 0 12px;background:var(--view);scrollbar-width:thin;scrollbar-color:var(--line2) transparent;outline-offset:-2px}
+.tail{height:64px}
+.fold{display:flex;align-items:center;gap:8px;width:100%;height:30px;padding:0 10px;border-radius:var(--r);color:var(--dim)}.fold:hover{background:var(--hover)}.fold .tnum{margin-left:auto}
+.ln{display:grid;grid-template-columns:44px 86px minmax(0,1fr) 28px;column-gap:10px;padding:5px 6px 5px 10px;border-radius:var(--r);align-items:start}
+.ln:hover{background:var(--hover)}.ln.sel{background:var(--act-pale)}
+.ln.on{background:var(--act-pale);padding-top:9px;padding-bottom:10px;margin:3px 0}
+.tm{height:24px;padding:0 4px;color:var(--dim);font-size:12px;text-align:right;border-radius:4px}.tm:hover{color:var(--act-tx);text-decoration:underline}
+.ln.on .tm{color:var(--act-tx);font-weight:600}
+.who{display:flex;align-items:center;gap:7px;height:24px;font-size:12px;font-weight:600}.voice{flex:none}
+.who.same span{display:none}
+.tx{font:400 var(--tx,15px)/1.5 var(--spoken);border-radius:4px;padding:0 4px;margin:0 -4px;min-height:24px;overflow-wrap:anywhere;cursor:text}
+.ln.on .tx{font-size:calc(var(--tx,15px) + 2px)}
+.tx:focus-visible{outline:2px solid var(--ring);outline-offset:2px;background:var(--view)}
+.place{text-decoration:underline solid 1.5px;text-decoration-color:var(--v2);text-underline-offset:3px;font-weight:600}
+.unsure{background:color-mix(in srgb,var(--lead) 45%,transparent);border-radius:3px;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+.plain .unsure{background:none;text-decoration:none}
+::highlight(said){background:#bcd7ee;color:#14263a}::highlight(found){background:#f7c92e;color:#2b2000}
+.ck{justify-self:end;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent}
+.ck:hover{border-color:var(--act-tx)}.ck[aria-checked=true]{border-color:transparent;color:var(--act-tx)}
+.ex{grid-column:3/5}.strip{margin-top:8px;cursor:pointer}.strip svg{display:block;width:100%;height:36px}
+.acts{display:flex;align-items:center;gap:8px;margin-top:9px;white-space:nowrap}
+.heard{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+/* a closed passage: cut out on the slant and pulled aside */
+.cut{margin:4px -6px 6px 30px;padding:18px 8px 18px 0;background:var(--cut);color:var(--on-cut);clip-path:polygon(0 14px,100% 0,100% calc(100% - 14px),0 100%)}
+.cut header{display:flex;align-items:center;gap:7px;padding:0 6px 4px 16px;font-size:12.5px}.cut header .btn{margin-left:auto}
+.cut .tm,.cut .who{color:inherit}.cut .ln:hover{background:#0000000d}.cut .ln.on{background:var(--view);color:var(--fg)}.cut .ln.on .tm,.cut .ln.on .who{color:var(--fg)}
+.cut .ck[aria-checked=true]{color:inherit}
+.gone{display:flex;align-items:center;gap:8px;margin:8px 0;height:38px;padding:0 24px;background:var(--lead);color:#2b2000;font-weight:600;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.blank{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:400px;margin:84px auto 0;text-align:center}.blank h2{font:700 19px/1.3 var(--spoken)}.blank p{color:var(--dim);margin-bottom:6px;text-wrap:balance}
+.bar{width:300px;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.bar i{display:block;height:100%;background:var(--act-tx)}
+/* side panel */
+.side{display:flex;flex-direction:column;min-height:0;background:var(--sidebg);color:var(--fg)}
+#tabs{display:flex;flex:none}
+#panel{flex:1;min-height:0;overflow:auto;padding:4px 16px 64px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.lead{font-size:12px;color:var(--dim);margin-bottom:8px}.none{color:var(--dim);padding:8px 0}
+.reqs li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0}
+.reqs .todo{background:var(--cut);color:var(--on-cut);margin:4px -8px;padding:12px 8px;border-radius:var(--rc)}
+.num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--hover2)}.todo .num{background:var(--lead);color:#2b2000}
+q{quotes:none;display:block;font:400 14.5px/1.42 var(--spoken);text-wrap:pretty}
+small{display:block;font-size:12px;color:var(--dim)}
+.link{display:inline-flex;align-items:center;gap:5px;min-height:24px;color:var(--act-tx);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;border-radius:4px}.link:hover{text-decoration:underline}
+.st{display:flex;align-items:flex-start;gap:6px;margin:5px 0 9px;font-size:12.5px;font-weight:600;color:var(--warn)}.st .ico{margin-top:1px}
+.todo .st{color:inherit}
+.two{display:flex;flex-wrap:wrap;gap:8px}
+.map{display:block;width:100%;height:auto;border-radius:var(--rc)}.map .land{fill:var(--land)}.map .hill{fill:none;stroke:var(--line2);stroke-width:1.5}.map .water{fill:var(--bench)}.map .river{fill:none;stroke:#6fa5d2;stroke-width:1.5}
+.map text{font-family:var(--spoken);font-size:11px;font-weight:600;fill:var(--ink)}.map .dry{fill:#4b2529}.map .wet{fill:#fff;stroke:#4b2529;stroke-width:2}
+figcaption{font-size:12px;color:var(--dim);margin:6px 0 8px}
+.plist li{display:flex;align-items:center;gap:10px;min-height:46px}.plist li>div{flex:1}.plist b{font-weight:600}.times{display:flex;gap:10px}
+.voices li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:8px 0 10px}.voices .voice{margin-top:23px}.voices label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}.voices .fld{width:100%}
+.talk{height:6px;margin:9px 0 5px;border-radius:3px;background:var(--hover2)}.talk i{display:block;height:100%;border-radius:3px}.voices small{display:inline}.voices .link{float:right;margin-top:-3px}
+/* controls: skins are in each system's file */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:none}
+.sel{display:inline-flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}.sel span{overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.seg{display:inline-flex}.seg button{display:grid;place-items:center;white-space:nowrap}
+.rng{appearance:none;-webkit-appearance:none;width:100%;margin:0;background:none;height:24px}
+.rr{display:grid;grid-template-columns:1fr 40px;gap:10px;align-items:center}.rr output{text-align:right}
+.vol{display:flex;align-items:center;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:24px}.chk i{display:grid;place-items:center;flex:none;color:transparent}.chk[aria-checked=true] i{color:var(--on-act)}
+.pop{position:absolute;z-index:60;overflow:auto;max-height:330px;max-width:460px;scrollbar-width:thin}.pop.inl{top:100%;left:0;margin-top:4px;width:max-content}
+.pop button{display:flex;align-items:center;gap:8px;width:100%;white-space:nowrap}.pop .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:pre}.pop .tick{width:14px;flex:none;display:grid}.pop [aria-selected=false] .tick{visibility:hidden}
+.pop kbd{font:inherit;color:var(--dim);margin-left:22px}.pop hr{border:0;height:1px;background:var(--line)}.pop button:focus{outline:none}
+.scrim{position:absolute;inset:0;z-index:40;display:grid}
+.dlg h2{text-wrap:balance}.dlg{display:flex;flex-direction:column;color:var(--fg);max-height:100%}.dbody small{margin-top:3px}
+.err{display:flex;gap:6px;color:var(--bad);font-size:12.5px;margin-top:5px}
+.result svg{display:block;width:100%;height:auto;margin:4px 0 8px}.result b{font-weight:700;font-variant-numeric:tabular-nums}.soft{color:var(--dim)}
+blockquote{font:400 15px/1.5 var(--spoken);padding:8px 12px;background:var(--hover);border-radius:var(--r);margin-bottom:12px}
+.keys{display:grid;grid-template-columns:1fr auto;gap:9px 28px}.keys kbd{font:inherit;font-weight:600}
+.about{display:grid;justify-items:center;gap:12px;text-align:center;text-wrap:balance}
+#say{position:absolute;z-index:30;display:flex;align-items:center;gap:10px;right:12px;bottom:12px;width:284px}#say span{flex:1}
+.wx{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;flex:none}.wx:hover{background:var(--hover2)}
+#tip{position:absolute;z-index:80;pointer-events:none;white-space:pre}
+#reopen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:10px;padding:18px 26px;border-radius:16px;background:var(--bg);color:var(--fg);font-weight:600}
+@media (prefers-color-scheme:dark){:root{--bench:#2c5172;--ink:#eef5fb;--act:#8fc0f0;--on-act:#0c2136;--act-tx:#9cc8f3;--act-pale:#24384c;--cut:#4a3c10;--on-cut:#fdf0c2;--warn:#f3b665;--bad:#ff9d94;--ring:#9cc8f3}.map .river{stroke:#8fc0e8}.map .dry{fill:#f7e8cf}.map .wet{fill:#14263a;stroke:#f7e8cf}.cut .ln:hover{background:#ffffff14}#strip #ph path:last-child{fill:#fff}}
+@media (prefers-reduced-motion:no-preference){.seg button,.btn,.switch i,.ck{transition:background-color .12s,color .12s}.scrim .dlg{animation:in .18s ease-out}@keyframes in{from{translate:0 -8px;opacity:.3}}.lifted>g{animation:up .28s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{translate:0 24px}}}
+@media (prefers-contrast:more){:root{--dim:var(--fg);--line:var(--fg);--line2:var(--fg)}}
+@media (forced-colors:active){.ck,.btn,.sel,.fld{border:1px solid ButtonText}.cut{clip-path:none;border:1px solid CanvasText}}
+:root{--ui:"Adwaita Sans",Inter,sans-serif;--fz:14.5px;--r:9px;--rc:12px;--desk:#9fa8a6;--bg:#fafafb;--view:#fff;--sidebg:#f3f3f5;--fg:#323237;--dim:#68686d;--line:#dedee1;--line2:#a3a3a8;--hover:#00000608;--hover2:#00000619;--land:#e3e7df;--ctl:#e6e6e8;--pop:#fff}
+.window{left:20px;top:16px;width:1240px;height:768px;border-radius:15px;box-shadow:0 0 14px 5px #00000026,0 0 5px 2px #0000001a,0 0 0 1px #0000000d}
+.bar1{flex:none;height:46px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 7px;background:#fff}.bar1>div{display:flex;gap:6px;align-items:center}.bar1>div:last-child{justify-content:flex-end}
+.tb{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;flex:none}.tb:hover:not(:disabled),.tb.open{background:var(--hover2)}.tb[aria-pressed=true]{background:var(--hover2)}
+.cls{width:34px;height:34px;display:grid;place-items:center}.cls i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--hover2)}.cls:hover i{background:#00000626}
+.ttl{font-weight:700;padding-left:10px;white-space:nowrap}
+.seg{height:34px;padding:3px;gap:3px;border-radius:9px;background:var(--hover2)}.seg button{height:28px;padding:0 14px;border-radius:6px;font-weight:700}.seg button:hover{background:#0000060f}.seg [aria-checked=true]{background:#fff;color:#323237;box-shadow:0 1px 3px #00000630}
+#bench .seg{background:#14263a24}@media (prefers-color-scheme:dark){#bench .seg{background:#0000004d}}
+#tabs{margin:10px 12px 8px;height:34px;padding:3px;gap:3px;border-radius:9px;background:var(--hover2)}#tabs button{flex:1;text-align:center;border-radius:6px;font-weight:700}#tabs button:hover{background:#0000060f}#tabs [aria-selected=true]{background:var(--tabon,#fff);box-shadow:0 1px 3px #00000630}
+.findbar{display:none;flex:none;justify-content:center;padding:6px;background:#fff}.finding .findbar{display:flex}
+.search{display:flex;align-items:center;gap:6px;height:34px;width:380px;padding:0 9px;border-radius:9px;background:var(--ctl)}.search input{flex:1;min-width:0;border:0;background:none;outline:0}.search:focus-within{outline:2px solid color-mix(in srgb,var(--ring) 60%,transparent);outline-offset:-2px}.search ::placeholder{color:var(--dim)}.fcount{font-size:12px;color:var(--dim)}
+.foot{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--bg)}.foot .now{min-width:50px;text-align:center;font-weight:700}.foot .vol{width:150px;margin-left:10px}.count{margin:0 auto;font-size:13px;color:var(--dim)}.foot .sel{width:92px}
+.playb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--hover2)}.playb:hover{background:#00000626}
+.btn{height:34px;padding:0 14px;border-radius:9px;background:var(--ctl);color:var(--fg);font-weight:700}.btn:hover{background:color-mix(in srgb,var(--ctl) 92%,#000)}.btn.sm{height:28px;padding:0 12px}
+.cut header .btn{background:#3b2c001f;color:inherit}
+.two .btn,.acts .btn{font-size:13.5px;padding:0 11px}
+.btn.pri{background:var(--act);color:var(--on-act)}.btn.pri:hover{background:color-mix(in srgb,var(--act) 90%,#fff)}.btn.bad{background:#c01c28;color:#fff}
+.sel{height:34px;padding:0 10px 0 12px;border-radius:9px;background:var(--ctl);font-weight:700}.sel:hover{background:color-mix(in srgb,var(--ctl) 92%,#000)}
+.fld{height:34px;padding:0 9px;border:0;border-radius:9px;background:var(--ctl)}.fld:focus{outline:2px solid color-mix(in srgb,var(--ring) 60%,transparent);outline-offset:-2px}
+.switch{width:46px;height:26px;padding:3px;border-radius:14px;background:#00000640;display:block}.switch i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}.switch[aria-checked=true]{background:var(--act)}.switch[aria-checked=true] i{margin-left:20px}
+.rng::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--act-tx) var(--p),var(--hover2) var(--p))}.rng::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0000061a,0 1px 4px #0004}
+.rng::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--act-tx) var(--p),var(--hover2) var(--p))}.rng::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004}
+.pop{padding:6px;border-radius:15px;background:var(--pop);color:var(--fg);box-shadow:0 0 0 1px #0000000d,0 1px 5px 1px #00000017,0 2px 14px 3px #0000000d}.pop button{height:32px;padding:0 12px;border-radius:9px}.pop button:hover:not(:disabled),.pop button:focus{background:var(--hover2)}.pop hr{margin:6px 0}.list .tick{order:2}.pop .t{flex:1 0 auto}.list .t{flex:1}.menu .tick:empty{display:none}
+.scrim{background:#00000640;place-items:center}
+.dlg{width:460px;border-radius:15px;background:var(--bg);box-shadow:0 2px 24px 4px #0004}.dlg.wide{width:560px}.dhb{height:46px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 7px}.dhb h2{font-size:14.5px;font-weight:700;grid-column:2;grid-row:1}.dhb .btn[data-d=no]{justify-self:start;grid-row:1}.dhb .btn[data-d=ok],.dhb .wx{justify-self:end;grid-column:3;grid-row:1}
+.dhb .wx{width:28px;height:28px;background:var(--hover2)}
+.dbody{padding:8px 18px 20px}.field{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,1.05fr);align-items:center;gap:12px;min-height:50px;padding:7px 12px;background:var(--card,#fff);box-shadow:0 0 0 1px #00000608,0 1px 3px 1px #00000612}.field .ctl{justify-self:stretch}.field .sel,.field .fld{width:100%}.field .switch{margin-left:auto}.field small{display:none}
+.field{border-radius:0}.dbody>.field:first-child,blockquote+.field{border-radius:12px 12px 0 0}.dbody>.field:last-of-type{border-radius:0 0 12px 12px}
+#cres{margin-top:14px}
+.dlg.alert{width:340px;border-radius:18px;text-align:center}.dlg.alert h2{font-size:20px;line-height:26px;font-weight:800;padding:30px 24px 10px}.alert .dbody{padding:0 24px}.alert footer{display:flex;gap:12px;padding:24px}.alert footer .btn{flex:1;height:44px;border-radius:12px}
+#say{min-height:42px;padding:7px 8px 7px 18px;border-radius:24px;font-size:13.5px;background:#505053;color:#fff}#say .btn{background:#ffffff26;color:#fff;border-radius:99px}#say .wx:hover{background:#ffffff26}
+#tip{padding:6px 10px;border-radius:9px;background:#000006cc;color:#fff;font-size:13px}
+#script{padding-top:10px}
+@media (prefers-color-scheme:dark){:root{--tabon:#55555a;--card:#434347;--desk:#39413f;--bg:#222226;--view:#1d1d20;--sidebg:#28282c;--fg:#fff;--dim:#b3b3b8;--line:#47474b;--line2:#77777d;--hover:#ffffff0c;--hover2:#ffffff1c;--land:#3a4138;--ctl:#414146;--pop:#36363a}.bar1,.findbar{background:#2e2e32}.dlg{background:#36363a}.btn:hover,.sel:hover{background:#4d4d53}.cut header .btn{background:#ffffff26}.cls:hover i,.playb:hover{background:#ffffff33}.switch{background:#ffffff40}}
+.wide .field{grid-template-columns:minmax(130px,1fr) 320px}
+</style></head><body><div class="stage">
+<main class="window" aria-label="Thorley reel 4">
+<div class="bar1" data-drag><div><button class="tb" data-cmd="undo" data-tip data-ico="undo"></button><button class="tb" data-cmd="redo" data-tip data-ico="redo"></button><button class="tb" data-cmd="find" data-tip data-ico="find"></button><span class="ttl">Thorley reel 4</span></div><div data-sides></div><div><button class="tb" data-cmd="insp" data-tip data-ico="panel"></button><button class="tb" data-menu="main" aria-label="Main menu" aria-haspopup="menu" aria-expanded="false" data-ico="menu"></button><button class="cls" data-cmd="bye" aria-label="Close"><i data-ico="x" data-s="14"></i></button></div></div>
+<div class="findbar"><label class="search"><span data-ico="find"></span><input id="find" placeholder="Find in transcript" aria-label="Find in transcript" autocomplete="off"><span class="fcount" role="status"></span></label></div>
+<section id="bench" aria-label="The tape"></section>
+<div class="work"><div id="script" role="list" aria-label="Transcript" tabindex="-1"></div><aside class="side" aria-label="Side panel"><div id="tabs" role="tablist" aria-label="Side panel"></div><div id="panel" role="tabpanel" aria-label="Side panel content"></div></aside><div id="say" role="status" hidden></div></div>
+<div class="foot" role="toolbar" aria-label="Playback"><button class="tb" data-cmd="back" data-tip data-ico="back"></button><button class="playb" data-cmd="play" data-tip data-ico="play"></button><span class="now">0:00</span><span data-rate></span><span class="vol" data-vol></span><span class="count"></span><button class="btn" data-cmd="export">Export Open Copy…</button></div></main>
+<button id="reopen" hidden><span data-logo="64"></span>Open Splice Room</button><div id="tip" role="tooltip" hidden></div></div>
+<script>
+// Sample data. People, places and the reservoir are made up.
+const SPK={
+ A:{name:'Agnes Thorley',role:'Narrator, born 1934',lane:0},
+ R:{name:'Ruth Thorley',role:'Sister, in the room',lane:1},
+ P:{name:'Peter Wendell',role:'Interviewer',lane:2}};
+const PLACES={
+ mill:{name:'Mill Row',note:'Under water since 1961',x:112,y:82,wet:1},
+ chapel:{name:'St Anne’s chapel',note:'Under water since 1961',x:150,y:60,wet:1},
+ bridge:{name:'Hollin Bridge',note:'Under water since 1961',x:88,y:108,wet:1},
+ fell:{name:'Carrow Fell',note:'Above the waterline',x:214,y:38},
+ ashe:{name:'Kirkby Ashe',note:'Above the waterline',x:26,y:132},
+ tarn:{name:'Tarn Head',note:'Above the waterline',x:236,y:128}};
+// {p:id:words} marks a place, {u:words} are words the machine was not sure of
+const A_LINES=`P|This is reel four, side A. Fourteenth of May 1987, and I’m with Agnes Thorley at her kitchen table in {p:ashe:Kirkby Ashe}. Her sister Ruth is here too.
+R|Only to pour the tea.
+A|She says that. She’ll be correcting me before you’ve turned that tape over.
+P|We stopped last time at the letter. Nineteen fifty-eight, you said, the autumn.
+A|October. It came to every house on {p:mill:Mill Row} the same morning, all in the one brown envelope, so the postman knew before any of us did.
+A|Mother put it behind the clock. She’d not open it till Father was in from the top field, and he’d not open it till he’d washed.
+P|And what did it say?
+A|That there’d be a reservoir. It said the valley was surplus. I’d never heard a valley called surplus before.
+R|Surplus to requirements.
+A|Surplus to requirements, thank you, Ruth.
+P|Did your father talk about it, that evening?
+A|Not about the valley. He talked about the money. You see, he owed on the tractor, and he owed the feed merchant at {p:bridge:Hollin Bridge} for two winters.
+A|He’d told nobody. Mother found out that night, because he started adding it up out loud.
+A|Three hundred and forty pounds. You could have bought a cottage. I don’t want his name against that. He was ashamed of it till he died.
+P|We can leave that out. Who spoke for the village, then, when the Corporation came?
+A|Well, it was Dennis Garrick that signed. He was clerk to the {u:perish} and he signed for the lot of us, and not one house had asked him to.
+A|He had a new van by Easter. I’ll say no more than that, and his daughter still lives on this street.
+R|Two doors down, Agnes.
+P|Was there a meeting?
+A|In St Anne’s, yes, because it had the only stove that drew. Two men came up from the Corporation with a map on {u:an easel}.
+A|They’d coloured the water in already. Blue, right up past the school, and our house was under the blue.
+R|You could see the pencil marks where they’d changed their minds.
+P|Where had they changed it?
+A|At Carrow Fell. The line went round the Fell Farm instead of through it. Somebody had spoken to somebody.
+P|When did people begin to leave?
+A|The {u:met calves} went first, in the spring of fifty-nine. They took the doors with them. Good oak doors, and they walked them down over {p:bridge:Hollin Bridge} on a handcart.
+A|After that you’d lie in bed and count the chimneys. Eleven smoking, then nine. By harvest it was us and the chapel.
+P|Was Ruth still at home then?
+A|Ruth was in the sanatorium. From the February.
+R|Fourteen months. You can say it.
+A|You asked me not to, love. She’d write and ask was the house still there, and I’d write back that it was, and for the last three letters it wasn’t.
+R|I knew. The postmark changed.
+P|That one stays closed until Ruth says otherwise. What was the last day like?
+A|Wet. It was a Thursday. The lorry was for half past eight and it came at seven, so we’d no breakfast, and I’ve never forgiven that driver.
+A|Father locked the door. I said, what are you locking it for? He put the key in his waistcoat, and it’s in that drawer behind you.
+P|May I see it?
+A|You may. Mind, it’s heavy. That’s the sound of it, there, on the table. You’ve got that on your tape now.
+P|Did you ever go back and look?
+A|In seventy-six, the dry summer. The water went down and {p:mill:Mill Row} came up. Walls to about here, and the {u:pomp} still standing.
+R|And half the county there with ice creams.
+A|I found our step. I stood on our step in my good shoes, and a lad asked me to move, because I was in his photograph.
+P|And the chapel bell? People still ask about it.
+A|Ah. Now that never went under. Four of them had it out the night before, up the {p:tarn:Tarn Head} track on a hay sledge.
+A|It’s in a barn, and I know whose, and it’ll stay there till they’re all past being asked. You can shut that bit off.
+P|It’s shut off. We’ll stop there and turn over.
+R|There’s tea in the pot still.`;
+const B_LINES=`P|Reel four, side B. Agnes, you wanted to go back to the school.
+A|I did. I had it wrong last time. It was Miss Ormerod took the register, not her sister.
+A|She took it on the last day as well. Six of us. She read out all the names, the ones that had gone too, and nobody laughed.
+R|I’d have laughed.
+A|You’d have been sent out. And then she gave us each a slate to keep.
+P|Do you still have yours?
+A|It’s the one by the door. I write the milk on it.
+P|I’ve been looking at that slate since February.
+A|Well, now you know what you’ve been looking at.`;
+const REQS=[
+ {n:1,short:'What Father owed',text:'What Father owed. Not while either of us is living.',until:'living'},
+ {n:2,short:'Ruth’s fourteen months',text:'Ruth’s fourteen months away, unless Ruth says yes.',until:'ruth'},
+ {n:3,short:'Who signed for the village',text:'Who signed for the village. His daughter is a neighbour.',until:'2040',hint:'signed'},
+ {n:4,short:'Where the bell is',text:'Where the chapel bell is.',until:'2037'}];
+const UNTIL={living:'While Agnes or Ruth is living',ruth:'Until Ruth Thorley agrees',2037:'Until 1 January 2037',2040:'Until 1 January 2040',2050:'Until 1 January 2050',review:'Until the archive reviews it'};
+const MENUS={main:()=>[{cmd:'close'},{cmd:'reopen'},{cmd:'place'},{cmd:'ok'},'-',{cmd:'export'},'-',{cmd:'prefs'},{cmd:'keys'},{cmd:'about'}]};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const OS=document.documentElement.dataset.os,MAC=OS==='mac',WIN=OS==='win',GTK=OS==='gtk';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SMALL=/^(a|an|and|as|at|by|for|in|into|of|on|or|the|to|with)$/;
+const tc=s=>WIN?s:s.split(' ').map((w,i)=>i&&SMALL.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+const mmss=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const K=s=>MAC?s.replace('Mod+Shift+','⇧⌘').replace('Mod+Alt+','⌥⌘').replace('Mod+','⌘').replace('Shift+','⇧').replace('Enter','↩'):s.replace('Mod+','Ctrl+');
+/* ---------- icons (stand-ins for each system's own set) ---------- */
+const I={
+ play:'<path fill="currentColor" stroke-width="1" d="M7 4.6v14.8L19 12z"/>',pause:'<path fill="currentColor" stroke-width="1" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/>',
+ back:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.6v4.8h4.8"/>',
+ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+ find:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',
+ lock:'<rect class="g" x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+ pin:'<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ panel:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/>',
+ export:'<path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="m16 7-4-4-4 4M12 3v12"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',updown:'<path d="m7.5 9 4.5-4.5L16.5 9M7.5 15l4.5 4.5 4.5-4.5"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',more:'<path fill="currentColor" stroke-width="1" d="M4 10.4h3.2v3.2H4zM10.4 10.4h3.2v3.2h-3.2zM16.8 10.4H20v3.2h-3.2z"/>',
+ warn:'<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.3"/>',
+ max:'<rect x="5" y="5" width="14" height="14" rx="1"/>',min:'<path d="M5 12h14"/>',vol:'<path class="g" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'};
+const ico=(n,s=16)=>`<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${MAC?1.7:WIN?1.45:2.2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n].replace('class="g"',GTK?'fill="currentColor"':'')}</svg>`;
+const LANE=['#f7e8cf','#a5dcae','#8fc8f5'],OX='#4b2529';
+const voice=s=>{const l=SPK[s].lane;return `<svg class="voice" viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><path d="M4 0h18l-4 16H0z" fill="${OX}"/>${[0,1,2].map(i=>`<path d="M${7-i} ${4+i*4}h11" stroke="${i===l?LANE[i]:'#8a6164'}" stroke-width="${i===l?3:1}"/>`).join('')}</svg>`};
+/* ---------- documents ---------- */
+const MARK=/\{(p):(\w+):([^}]+)\}|\{(u):([^}]+)\}/g;
+const plain=t=>t.replace(MARK,(m,p,id,a,u,b)=>a||b);
+function makeDoc(src,side){let t=2.5;const lines=src.split('\n').map((r,i)=>{const sp=r[0],tx=r.slice(2),n=plain(tx).split(/\s+/).length,d=1.3+n*.5;const l={sp,tx,heard:plain(tx),t0:t,t1:t+d,ok:false};t+=d+.35;return l});
+ return{side,T:t+1.5,lines,cuts:[],reqs:side==='A'?REQS:[],cur:0,sel:[0,0],t:0,fold:0,undo:[],redo:[],has:true}}
+const docs={A:makeDoc(A_LINES,'A'),B:makeDoc(B_LINES,'B')};
+{const a=docs.A;a.lines.forEach((l,i)=>l.ok=i<15);a.cuts=[{id:1,a:11,b:13,req:1,until:'living',len:true},{id:2,a:28,b:31,req:2,until:'ruth',len:true},{id:3,a:42,b:43,req:4,until:'2037',len:true}];a.cur=15;a.sel=[15,15];a.t=a.lines[15].t0+4.2;a.fold=11;docs.B.has=false}
+const ui={side:'A',open:false,tab:'req',insp:true,find:'',hit:-1,playing:false,rate:'1',job:0};
+const pref={end:'go',unsure:true,size:15,vol:40,step:'3'};
+const D=()=>docs[ui.side];
+const range=c=>{const L=D().lines;return[L[c.a].t0-.17,L[c.b].t1+.17]};
+const len=c=>{const[a,b]=range(c);return b-a};
+const closedT=(cs=D().cuts)=>cs.reduce((s,c)=>s+len(c),0);
+const cutAt=i=>D().cuts.find(c=>i>=c.a&&i<=c.b);
+const reqCut=n=>D().cuts.find(c=>c.req===n);
+const missing=()=>D().reqs.filter(r=>!reqCut(r.n));
+const lineAt=t=>{const L=D().lines;let i=L.findIndex(l=>t<l.t1+.17);return i<0?L.length-1:i};
+/* ---------- undo ---------- */
+const snap=()=>JSON.stringify({l:D().lines,c:D().cuts,n:Object.values(SPK).map(s=>s.name),p:PLACES});
+const put=s=>{const o=JSON.parse(s);D().lines=o.l;D().cuts=o.c;Object.values(SPK).forEach((x,i)=>x.name=o.n[i]);for(const k in PLACES)if(!o.p[k])delete PLACES[k];Object.assign(PLACES,o.p)};
+function mark(name){D().undo.push([name,snap()]);D().redo=[]}
+function step(from,to,word){commit();const e=D()[from].pop();if(!e)return;D()[to].push([e[0],snap()]);put(e[1]);render();say(word+': '+e[0].toLowerCase())}
+/* ---------- the tape ---------- */
+const rnd=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const amp=t=>{const k=Math.floor(t*4),syl=.35+.65*rnd(k),w=rnd(Math.floor(t*1.35)+900)<.13?.12:1;return Math.max(.08,syl*w*(.6+.4*rnd(Math.floor(t*31))))};
+let uid=0;
+function tape({w,h,t0=0,t1,cuts=[],pend=null,lift=0,top=0,step=3,leaders=true,open=false,solo=false}){
+ const doc=D(),L=doc.lines,m=leaders?24:solo?0:10,sl=h*.3,X=t=>m+(t-t0)*(w-2*m)/(t1-t0),id='t'+(++uid),has=doc.has;let defs='',out='';
+ const all=[...cuts,...(pend?[{...pend,pend:1}]:[])].map(c=>({c,r:range(c)})).sort((a,b)=>a.r[0]-b.r[0]);
+ const shape=(x0,x1,s0,s1)=>`M${x0+(s0?sl/2:0)} 0H${x1+(s1?sl/2:0)}L${x1-(s1?sl/2:0)} ${h}H${x0-(s0?sl/2:0)}Z`;
+ const bars=(x0,x1)=>{const p={};for(let x=Math.ceil((x0-sl)/step)*step;x<x1+sl;x+=step){if(x<m+1||x>w-m-1)continue;const t=t0+(x-m)*(t1-t0)/(w-2*m);let i=L.findIndex(l=>t<l.t1);if(i<0||t<L[i].t0)continue;const l=L[i],lane=has?SPK[l.sp].lane:1,ok=has&&l.ok,lh=h/3-4,a=Math.max(1.5,amp(t)*(solo?h*.78:has?lh:h*.6)),y=has&&!solo?h/6+lane*h/3+(1-lane)*2:h/2,k=(has?lane:3)+(ok?'':'u');p[k]=(p[k]||'')+`M${x} ${(y-a/2).toFixed(1)}v${a.toFixed(1)}`}
+  return Object.entries(p).map(([k,d])=>`<path d="${d}" fill="none" stroke="${k[0]==='3'?'#b98f8d':LANE[+k[0]]}" stroke-width="2" opacity="${k[1]&&k[0]!=='3'?.55:1}"/>`).join('')};
+ const piece=(x0,x1,s0,s1)=>{const c=id+'c'+(++uid);defs+=`<clipPath id="${c}"><path d="${shape(x0,x1,s0,s1)}"/></clipPath>`;return `<path d="${shape(x0,x1,s0,s1)}" fill="${OX}"/><g clip-path="url(#${c})"><path d="M0 1.5H${w}" stroke="#8a5a5c" stroke-width="1"/>${bars(x0,x1)}</g>`};
+ let x=m;const joints=[];
+ for(const{c,r}of all){const a=X(Math.max(r[0],t0)),b=X(Math.min(r[1],t1));if(a>x)out+=piece(x,a,x>m,true);
+  if(c.pend)out+=`<g opacity=".45">${piece(a,b,true,true)}</g><path d="${shape(a,b,1,1)}" fill="none" stroke="#f7c92e" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  else{out+=`<path d="${shape(a,b,1,1)}" fill="#f7c92e"/>`;joints.push(a,b);
+   if(lift&&!open){const cx=(a+b)/2,n=c.req||'–';out+=`<g class="lifted" role="button" tabindex="0" data-cut="${c.id}" aria-label="Closed passage, ${mmss(r[0])} to ${mmss(r[1])}. Go to it"><g transform="translate(0 ${-lift}) rotate(-1.6 ${cx} ${h/2})"><path d="${shape(a,b,1,1)}" transform="translate(3 6)" fill="#14263a" opacity=".22"/>${piece(a,b,1,1)}</g></g>`;
+    }
+   if(lift){const cx=(a+b)/2,y=open?h/2:h-11;out+=`<text x="${cx-sl*.28*(open?0:1)}" y="${y+4}" text-anchor="middle" class="ld">${b-a>84?'closed '+mmss(r[1]-r[0]):mmss(r[1]-r[0])}</text>`}}
+  x=b}
+ if(x<w-m)out+=piece(x,w-m,x>m,false);
+ joints.forEach(j=>out+=`<path d="M${j+sl/2-4} 0h8l${-sl} ${h}h-8z" fill="#eef6fd" opacity=".72" pointer-events="none"/>`);
+ const lead=leaders?`<path d="M0 0H${m-2}V${h}H0z" fill="#2f8f5b"/><path d="M${w-m+2} 0H${w}V${h}H${w-m+2}z" fill="#c8402f"/>`:'';
+ return{svg:`<defs>${defs}</defs><g transform="translate(0 ${top})">${lead}${out}</g>`,X}}
+/* ---------- the bench ---------- */
+const BW=1176,BT=32,BH=64;let benchX=t=>0;
+function bench(pend){const d=D(),b=$('#bench'),c=closedT(),out=d.T-c,n=d.cuts.length,mis=missing();
+ const {svg,X}=tape({w:BW,h:BH,t1:d.T,cuts:d.cuts,pend,lift:25,top:BT,open:ui.open});benchX=X;
+ let ticks='',names='',last=-99,seen={};for(let t=60;t<d.T-8;t+=60)ticks+=`<path d="M${X(t)} 98v5" stroke="currentColor" stroke-width="1"/><text x="${X(t)}" y="114" text-anchor="middle" class="tk">${mmss(t)}</text>`;
+ if(d.has)d.lines.forEach(l=>{for(const m of l.tx.matchAll(MARK)){if(!m[2]||seen[m[2]])continue;seen[m[2]]=1;const x=X(l.t0+(l.t1-l.t0)*m.index/l.tx.length),nm=PLACES[m[2]]?.name||m[3];if(x<last)continue;last=x+nm.length*6.4+24;names+=`<path d="M${x} 98v31" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/><text x="${x+6}" y="130" class="pl">${esc(nm)}</text>`}});
+ const head=!d.has?`<p class="big">${mmss(d.T)}</p><p class="what"><b>on side B, no transcript yet</b><span>Nothing can go out before it is read.</span></p>`
+  :`<p class="big">${mmss(out)}</p><p class="what"><b>goes out</b><span>${mmss(d.T)} on tape${n?`, ${mmss(c)} kept closed in ${n} passage${n>1?'s':''}`:', nothing closed'}</span></p>`;
+ b.innerHTML=`<div class="bhead">${head}<span class="sp1"></span>${mis.length?`<button class="chit" data-act="miss">${ico('warn')}<span>Request ${mis.map(r=>r.n).join(' and ')} not on the tape yet</span></button>`:d.reqs.length?`<span class="allin">${ico('check')}All ${d.reqs.length} requests are on the tape</span>`:''}${seg('view',[['whole','Whole tape'],['open','Open copy']],ui.open?'open':'whole','What to show')}</div>
+ <svg id="strip" viewBox="0 0 ${BW} 134" role="group" aria-label="The tape"><rect class="hit" x="0" y="${BT}" width="${BW}" height="${BH}" fill="#000" opacity="0" />${svg}<g class="scale">${ticks}${names}</g><g id="ph" role="slider" tabindex="0" aria-label="Position on the tape" aria-valuemin="0" aria-valuemax="${Math.round(d.T)}"><path d="M0 20V104" stroke="#fff" stroke-width="4"/><path d="M0 20V104" stroke="#14263a" stroke-width="2"/><path d="M-7 11H7V19L0 27L-7 19Z" fill="#14263a" stroke="#fff" stroke-width="1.5"/></g></svg>`;
+ heads()}
+function heads(){const d=D(),p=$('#ph');if(p){p.setAttribute('transform',`translate(${benchX(d.t).toFixed(1)} 0)`);p.setAttribute('aria-valuenow',Math.round(d.t));p.setAttribute('aria-valuetext',mmss(d.t))}
+ $$('.now').forEach(e=>e.textContent=mmss(d.t));const q=$('#sph');if(q&&d.lines[d.cur]){const l=d.lines[d.cur],f=Math.min(1,Math.max(0,(d.t-l.t0)/(l.t1-l.t0)));q.setAttribute('transform',`translate(${(1+f*598).toFixed(1)} 0)`);word(f)}}
+function word(f){if(typeof Highlight==='undefined'||!CSS.highlights)return;const el=$('.ln.on .tx');CSS.highlights.delete('said');if(!el||!ui.playing)return;const txt=el.textContent,at=Math.floor(f*txt.length);let a=txt.lastIndexOf(' ',at)+1,b=txt.indexOf(' ',at);if(b<0)b=txt.length;const r=rangeIn(el,a,b);if(r)CSS.highlights.set('said',new Highlight(r))}
+function rangeIn(el,a,b){const w=document.createTreeWalker(el,4);let n,p=0,r=document.createRange(),s=0;while(n=w.nextNode()){const e=p+n.length;if(!s&&a<e){r.setStart(n,a-p);s=1}if(s&&b<=e){r.setEnd(n,b-p);return r}p=e}}
+/* ---------- the transcript ---------- */
+const html=t=>{let o='',k=0;for(const m of t.matchAll(MARK)){o+=esc(t.slice(k,m.index));o+=m[1]?`<span class="place" data-p="${m[2]}">${esc(m[3])}</span>`:`<span class="unsure">${esc(m[5])}</span>`;k=m.index+m[0].length}return o+esc(t.slice(k))};
+const read=el=>[...el.childNodes].map(n=>n.nodeType===3?n.data.replace(/[{}]/g,''):n.classList?.contains('place')&&n.textContent?`{p:${n.dataset.p}:${n.textContent}}`:n.classList?.contains('unsure')&&n.textContent?`{u:${n.textContent}}`:n.nodeType===1?read(n):'').join('').replace(/\u00a0|\n/g,' ');
+function row(l,i,prev){const d=D(),on=i===d.cur;
+ return `<div class="ln${on?' on':''}${i>=d.sel[0]&&i<=d.sel[1]&&d.sel[0]!==d.sel[1]?' sel':''}" data-i="${i}" role="listitem"><button class="tm" aria-label="Play from ${mmss(l.t0)}">${mmss(l.t0)}</button><div class="who${prev&&prev.sp===l.sp&&!on?' same':''}">${voice(l.sp)}<span>${esc(SPK[l.sp].name.split(' ')[0])}</span></div><div class="tx" contenteditable="true" spellcheck="false" role="textbox" aria-label="Line at ${mmss(l.t0)}, ${esc(SPK[l.sp].name)}">${html(l.tx)}</div><button class="ck" role="checkbox" aria-checked="${l.ok}" aria-label="Checked against the tape">${ico('check',14)}</button></div>`}
+function extras(){$$('.ex').forEach(e=>e.remove());const d=D(),r=$(`.ln[data-i="${d.cur}"]`);if(!r)return;const l=d.lines[d.cur],n=d.sel[1]-d.sel[0]+1,c=cutAt(d.cur);
+ const s=document.createElement('div');s.className='ex strip';const{svg}=tape({w:600,h:36,t0:l.t0,t1:l.t1,step:4,leaders:false,solo:true});
+ s.innerHTML=`<svg viewBox="0 0 600 36" preserveAspectRatio="none" role="img" aria-label="Sound of this line">${svg}<g id="sph"><path d="M0 0V36" stroke="#14263a" stroke-width="5"/><path d="M0 0V36" stroke="#fff" stroke-width="2"/></g></svg>`;
+ const a=document.createElement('div');a.className='ex acts';const now=plain(l.tx).trim();
+ a.innerHTML=`<button class="btn" data-act="speaker" aria-haspopup="menu" aria-expanded="false">${esc(SPK[l.sp].name)}${ico(MAC?'updown':'down',12)}</button><button class="btn" data-cmd="place">${ico('pin')}${tc('Mark place…')}</button>${c?`<button class="btn" data-act="reopen" data-id="${c.id}">${tc('Reopen passage…')}</button>`:`<button class="btn" data-cmd="close">${ico('lock')}${tc(n>1?`Close ${n} lines…`:'Close passage…')}</button>`}${now!==l.heard?`<span class="heard">Machine heard “${esc(diff(l.heard,now))}”</span>`:''}`;
+ r.append(s,a);sync();heads()}
+function diff(a,b){const x=a.split(' '),y=b.split(' ');let i=0,j=0;while(i<x.length&&x[i]===y[i])i++;while(j<x.length-i&&j<y.length-i&&x[x.length-1-j]===y[y.length-1-j])j++;const s=x.slice(i,x.length-j).join(' ')||'nothing here';return s.length>34?s.slice(0,33)+'…':s}
+function script(){const d=D(),box=$('#script'),y=box.scrollTop;
+ if(!d.has){box.innerHTML=ui.job?`<div class="blank"><h2>Listening to side B</h2><div class="bar" role="progressbar" aria-label="Transcribing" aria-valuenow="${ui.job}"><i style="width:${ui.job}%"></i></div><p>${Math.round(ui.job*d.T/100/60*10)/10} of ${(d.T/60).toFixed(1)} minutes. You can go on working on side A.</p><button class="btn" data-act="stopjob">Cancel</button></div>`
+  :`<div class="blank">${ico('play',32)}<h2>Side B has no transcript yet</h2><p>You can play it now. A first transcript is made on this computer, and you correct it line by line.</p><button class="btn pri" data-act="transcribe">${tc('Transcribe side B')}</button></div>`;return}
+ let o='';if(d.fold)o+=`<button class="fold" data-act="unfold">${ico('down',14)}<span>Show the first ${d.fold} lines, all checked</span><span class="tnum">0:00 to ${mmss(d.lines[d.fold-1].t1)}</span></button>`;
+ for(let i=d.fold;i<d.lines.length;i++){const c=cutAt(i);if(c&&c.a===i){const q=d.reqs.find(r=>r.n===c.req);
+   if(ui.open){o+=`<div class="gone" role="listitem">${ico('lock',14)}<span>Passage closed${c.len?', '+mmss(len(c)):''}. ${UNTIL[c.until]}.</span></div>`;i=c.b;continue}
+   o+=`<section class="cut" data-id="${c.id}" aria-label="Closed passage"><header>${ico('lock',14)}<b>Closed, ${mmss(len(c))}</b><span>${q?'Request '+q.n+'. ':''}${UNTIL[c.until]}</span><button class="btn sm" data-act="reopen" data-id="${c.id}">Reopen…</button></header>`}
+  o+=row(d.lines[i],i,i>d.fold&&!(c&&c.a===i)?d.lines[i-1]:null);if(c&&c.b===i&&!ui.open)o+='</section>'}
+ box.innerHTML=o+'<div class="tail"></div>';box.scrollTop=y;box.classList.toggle('plain',!pref.unsure);box.style.setProperty('--tx',pref.size+'px');extras();paintFind()}
+function reveal(i){const d=D();if(i<d.fold){d.fold=0;script()}const r=$(`.ln[data-i="${i}"]`);if(r)r.scrollIntoView({block:'nearest'})}
+function setCur(i,{cue=true,keep=false,show=false}={}){const d=D();if(!d.has)return;commit();const box=$('#script'),r0=$(`.ln[data-i="${i}"]`),y0=r0?r0.getBoundingClientRect().top:0;d.cur=i;if(!keep)d.sel=[i,i];if(cue)d.t=d.lines[i].t0;
+ $$('.ln').forEach(r=>{const n=+r.dataset.i;r.classList.toggle('on',n===i);r.classList.toggle('sel',d.sel[0]!==d.sel[1]&&n>=d.sel[0]&&n<=d.sel[1])});extras();if(r0&&!show)box.scrollTop+=r0.getBoundingClientRect().top-y0;else reveal(i);heads();count()}
+let typed=null;
+function commit(){if(!typed)return;const{i,el,was}=typed;typed=null;const l=D().lines[i],v=read(el).replace(/\s+/g,' ').trim();if(v===l.tx)return;if(!v){el.innerHTML=html(l.tx);say('A line keeps its words. Close the passage if they should not go out.');return}l.tx=v;el.innerHTML=html(v);if(i===D().cur)extras();bench()}
+function selTo(i){const d=D();d.sel=[Math.min(d.cur,i),Math.max(d.cur,i)];$$('.ln').forEach(r=>{const n=+r.dataset.i;r.classList.toggle('sel',d.sel[0]!==d.sel[1]&&n>=d.sel[0]&&n<=d.sel[1])});extras()}
+function count(){const d=D(),n=d.lines.filter(l=>l.ok).length;$$('.count').forEach(e=>e.textContent=d.has?`${n} of ${d.lines.length} lines checked`:'No transcript')}
+function setOk(i,v){const l=D().lines[i];if(l.ok===v)return;mark(v?'Check line':'Uncheck line');l.ok=v;if(v)l.tx=l.tx.replace(/\{u:([^}]+)\}/g,'$1');const r=$(`.ln[data-i="${i}"]`);if(r){$('.ck',r).setAttribute('aria-checked',v);$('.tx',r).innerHTML=html(l.tx)}bench();count();sync()}
+/* ---------- side panel ---------- */
+function panel(){const p=$('#panel'),d=D();if(!p)return;$$('#tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===ui.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ if(!d.has){p.innerHTML=`<p class="none">${{req:'Agnes Thorley asked for nothing to be closed on side B.',pla:'Places show up here once side B has a transcript.',spk:'Speakers show up here once side B has a transcript.'}[ui.tab]}</p>`;return}
+ if(ui.tab==='req')p.innerHTML=d.reqs.length?`<p class="lead">From the release form Agnes Thorley signed on 14 May 1987</p><ol class="reqs">${[...d.reqs].sort((a,b)=>!!reqCut(a.n)-!!reqCut(b.n)).map(r=>{const c=reqCut(r.n);return `<li class="${c?'':'todo'}"><span class="num">${r.n}</span><div><q>${esc(r.text)}</q>${c?`<button class="link" data-act="gocut" data-id="${c.id}">${ico('lock',13)}${mmss(range(c)[0])} to ${mmss(range(c)[1])}</button><small>${UNTIL[c.until]}</small>`:`<p class="st">${ico('warn',14)}Not on the tape yet</p><div class="two"><button class="btn pri" data-act="closereq" data-n="${r.n}">${tc('Close passage…')}</button>${r.hint?`<button class="btn" data-act="hint" data-q="${r.hint}">Find “${r.hint}”</button>`:''}</div>`}</div></li>`}).join('')}</ol>`:`<p class="none">Agnes Thorley asked for nothing to be closed on side ${ui.side}.</p>`;
+ if(ui.tab==='pla'){const use={};d.lines.forEach((l,i)=>{for(const m of l.tx.matchAll(MARK))if(m[2])(use[m[2]]??=[]).push(i)});const ids=Object.keys(PLACES).filter(k=>use[k]);
+  p.innerHTML=`${map(use)}<ul class="plist">${ids.map(k=>`<li><div><b>${esc(PLACES[k].name)}</b><small>${PLACES[k].note}</small></div><span class="times">${use[k].map(i=>`<button class="link" data-act="goline" data-i="${i}" aria-label="${esc(PLACES[k].name)} at ${mmss(d.lines[i].t0)}">${mmss(d.lines[i].t0)}</button>`).join('')}</span></li>`).join('')||'<li class="none">No places marked yet. Select the words in a line, then choose Mark place.</li>'}</ul>`}
+ if(ui.tab==='spk'){const tot={A:0,R:0,P:0},cnt={A:0,R:0,P:0},first={};d.lines.forEach((l,i)=>{tot[l.sp]+=l.t1-l.t0;cnt[l.sp]++;first[l.sp]??=i});const S=tot.A+tot.R+tot.P;
+  p.innerHTML=`<p class="lead">Each voice keeps its own track on the tape.</p><ul class="voices">${Object.keys(SPK).map(k=>`<li>${voice(k)}<div><label for="n${k}">${SPK[k].role}</label><input class="fld" id="n${k}" data-sp="${k}" value="${esc(SPK[k].name)}" autocomplete="off"><div class="talk"><i style="width:${Math.round(tot[k]/S*100)}%;background:${['var(--v0)','var(--v1)','var(--v2)'][SPK[k].lane]}"></i></div><small>${mmss(tot[k])} in ${cnt[k]} lines</small>${cnt[k]?`<button class="link" data-act="goline" data-i="${first[k]}">${tc('First line')}</button>`:''}</div></li>`).join('')}</ul>`}}
+function map(use){const pts=Object.entries(PLACES).filter(([k,v])=>v.x&&use[k]);return `<figure><svg class="map" viewBox="0 0 264 158" role="img" aria-label="Sketch map of the valley with the reservoir and the marked places"><path class="land" d="M0 0h264v158H0z"/><path class="hill" d="M178 0c-4 22 10 34 30 44s40 6 56-4V0zM192 0c0 16 10 24 24 30s34 2 48-6V0z"/><path class="water" d="M70 120c8-14 4-30 20-44s40-34 66-30 44 22 62 34-4 26-24 22-26 4-44 14-34 2-48 8-36 8-32-4z"/><path class="river" d="M0 150c24-6 44-10 68-28M88 108c12-8 14-20 26-28s24-8 38-20 40-6 62 30M70 120c6-4 12-8 18-12M218 80c14 6 28 20 46 24"/>${pts.map(([k,v])=>{const e=v.x>150;return `<circle class="${v.wet?'wet':'dry'}" cx="${v.x}" cy="${v.y}" r="4"/><text x="${v.x+(e?-8:8)}" y="${v.y+4}" text-anchor="${e?'end':'start'}">${esc(v.name.replace('St Anne’s chapel','St Anne’s'))}</text>`}).join('')}</svg><figcaption>Blue is the reservoir. Rings are under water.</figcaption></figure>`}
+/* ---------- controls shared by all three systems, drawn per system in CSS ---------- */
+const seg=(n,opts,v,lab)=>`<div class="seg" role="radiogroup" aria-label="${lab}" data-seg="${n}">${opts.map(([k,l])=>`<button role="radio" aria-checked="${k===v}" tabindex="${k===v?0:-1}" data-v="${k}">${WIN?l:tc(l)}</button>`).join('')}</div>`;
+const SELS={};
+const sel=(id,label,opts,v,on)=>{SELS[id]={opts,v:String(v),on,label};const t=(opts.find(o=>String(o[0])===String(v))||opts[0])[1];return `<button type="button" class="sel" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)}: ${esc(t)}"><span>${esc(t)}</span>${ico(MAC?'updown':'down',12)}</button>`};
+const selVal=id=>SELS[id].v;
+function setSel(id,v){const s=SELS[id];s.v=String(v);const b=$('#'+id),t=s.opts.find(o=>String(o[0])===s.v)[1];if(b){$('span',b).textContent=t;b.setAttribute('aria-label',s.label+': '+t)}}
+let pop=null;
+function shut(back){if(!pop)return;const{el,an}=pop;pop=null;el.remove();an.setAttribute('aria-expanded','false');an.classList.remove('open');if(back)an.focus()}
+function place(el,an,{over=0,minw=0}={}){const r=an.getBoundingClientRect(),st=$('.stage'),s=st.getBoundingClientRect();pop={el,an};an.setAttribute('aria-expanded','true');an.classList.add('open');
+ if(!r.width){el.classList.add('inl');(an.parentElement.style.position||(an.parentElement.style.position='relative'));an.after(el);return}
+ st.append(el);el.style.minWidth=Math.max(minw,0)+'px';const w=el.offsetWidth,h=el.offsetHeight;let x=r.left-s.left,y=r.bottom-s.top+4-over;if(an.closest('.menubar'))y=r.bottom-s.top;if(x+w>s.width-8)x=Math.max(8,r.right-s.left-w);if(y+h>s.height-8)y=over?s.height-8-h:Math.max(8,r.top-s.top-h-4);el.style.left=x+'px';el.style.top=Math.max(4,y)+'px'}
+function keysIn(el,q,esc0){el.addEventListener('keydown',e=>{const L=$$(q,el).filter(b=>!b.disabled),i=L.indexOf(document.activeElement);const go=n=>{e.preventDefault();L[(n+L.length)%L.length]?.focus()};
+ if(e.key==='ArrowDown')go(i+1);else if(e.key==='ArrowUp')go(i<0?-1:i-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(-1);else if(e.key==='Escape'){e.preventDefault();shut(true)}else if(e.key==='Tab')shut(true);else if(e.key.length===1&&/\S/.test(e.key)&&!e.ctrlKey&&!e.metaKey){const k=e.key.toLowerCase(),o=[...L.slice(i+1),...L];const f=o.find(b=>b.textContent.trim().toLowerCase().startsWith(k));f&&f.focus()}e.stopPropagation()})}
+function openSel(b){if(pop&&pop.an===b)return shut(true);shut();const s=SELS[b.id],el=document.createElement('div');el.className='pop list';el.setAttribute('role','listbox');el.setAttribute('aria-label',s.label);
+ el.innerHTML=s.opts.map(([k,l])=>`<button type="button" role="option" aria-selected="${String(k)===s.v}" data-v="${k}"><span class="tick">${ico('check',14)}</span><span class="t">${esc(l)}</span></button>`).join('');
+ const i=s.opts.findIndex(o=>String(o[0])===s.v);place(el,b,{minw:b.offsetWidth,over:!GTK&&s.opts.length<8?(i+1)*(MAC?24:34)+6:0});
+ el.addEventListener('click',e=>{const o=e.target.closest('[role=option]');if(!o)return;setSel(b.id,o.dataset.v);shut(true);s.on&&s.on(o.dataset.v)});keysIn(el,'[role=option]');const c=$('[aria-selected=true]',el);c&&(c.focus({preventScroll:true}),c.scrollIntoView({block:'nearest'}))}
+function openMenu(an,items){if(pop&&pop.an===an)return shut(true);shut();const el=document.createElement('div');el.className='pop menu';el.setAttribute('role','menu');const fx=[];
+ el.innerHTML=items.map(it=>{if(it==='-')return '<hr>';if(it.head)return `<div class="mh">${esc(it.head)}</div>`;const c=it.cmd?CMD[it.cmd]:it;fx.push(c);const lab=it.label||tc(typeof c.label==='function'?c.label():c.label);return `<button type="button" role="${it.on===undefined?'menuitem':'menuitemradio'}" ${it.on===undefined?'':`aria-checked="${it.on}"`} data-x="${fx.length-1}" ${c.dis&&c.dis()?'disabled':''}><span class="tick">${it.on?ico('check',14):''}</span>${it.glyph||''}<span class="t">${esc(lab)}</span>${c.key?`<kbd>${esc(K(c.key))}</kbd>`:''}</button>`}).join('');
+ place(el,an);el.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const c=fx[+b.dataset.x];shut(true);c.run()});keysIn(el,'[data-x]');$('[data-x]:not(:disabled)',el)?.focus()}
+/* ---------- sheets and dialogs ---------- */
+let dlg=null;
+function dialog({title,body,ok,cancel='Cancel',kind='',danger=false,run,wide}){unDialog();shut();pause();const back=document.activeElement,o=document.createElement('div');o.className='scrim';const B=`<button class="btn${danger?' bad':' pri'}" data-d="ok">${ok?tc(ok):''}</button>`,C=cancel?`<button class="btn" data-d="no">${tc(cancel)}</button>`:'';const gtop=GTK&&kind!=='alert';
+ o.innerHTML=`<form class="dlg ${kind} ${wide?'wide':''}" role="${kind==='alert'?'alertdialog':'dialog'}" aria-modal="true" aria-labelledby="dt" novalidate>${gtop?`<header class="dhb">${C}<h2 id="dt">${tc(title)}</h2>${ok?B:'<button type="button" class="wx" data-d="no" aria-label="Close">'+ico('x',16)+'</button>'}</header>`:`<h2 id="dt">${kind==='alert'||WIN?title:tc(title)}</h2>`}<div class="dbody">${body}</div>${gtop?'':`<footer>${WIN?(ok?B:'')+C:C+(ok?B:'')}</footer>`}</form>`;
+ $$('.btn',o).forEach(b=>b.type=b.dataset.d==='ok'?'submit':'button');$('.window').append(o);dlg={o,back,run};const f=$('.dlg',o);
+ f.addEventListener('submit',e=>{e.preventDefault();if(!run||run(f)!==false)unDialog()});o.addEventListener('click',e=>{if(e.target.closest('[data-d=no]')){unDialog();bench()}});
+ o.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();unDialog();bench()}if(e.key==='Tab'){const L=$$('button,input',f).filter(x=>!x.disabled&&x.offsetParent!==null);if(!L.length)return;const i=L.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();L.at(-1).focus()}else if(!e.shiftKey&&i===L.length-1){e.preventDefault();L[0].focus()}}});
+ const first=kind==='alert'?$('[data-d=no]',f):$('.sel,input',f)||$('button',f);first&&first.focus();return f}
+function unDialog(){if(!dlg)return;shut();const{o,back}=dlg;dlg=null;o.remove();back&&back.isConnected&&back.focus()}
+const field=(l,c,h='',id='')=>`<div class="field"${id?` id="${id}"`:''}><span class="lab">${l}</span><div class="ctl">${c}${h?`<small>${h}</small>`:''}<p class="err" role="alert" hidden></p></div></div>`;
+const fail=(id,t)=>{const e=$(`#${id} .err`);e.innerHTML=ico('warn',14)+`<span>${t}</span>`;e.hidden=false;$('.fld,.sel',$('#'+id))?.focus()};
+const box=(id,l,on)=>GTK||WIN&&0?`<button type="button" class="switch" role="switch" aria-checked="${on}" id="${id}" aria-label="${l}"><i></i></button>`:`<button type="button" class="chk" role="checkbox" aria-checked="${on}" id="${id}"><i>${ico('check',12)}</i><span>${l}</span></button>`;
+const short=(s,n=42)=>s.length>n?s.slice(0,n-1).replace(/[.,?]?\s\S*$/,'')+'…':s;
+function closeDlg(n){const d=D();commit();if(cutAt(d.sel[0])&&!n){return say('These lines are already closed.')}let[a,b]=d.sel;const mis=missing(),pick=n||mis[0]?.n||0,lo=d.lines.map((l,i)=>[i,mmss(l.t0)+'  '+short(plain(l.tx))]);const u0=n||mis[0]?REQS.find(r=>r.n===pick).until:'review';
+ const upd=()=>{$$('.err').forEach(e=>e.hidden=true);const a=+selVal('cf'),b=+selVal('ct'),r=$('#cres');$('#cwhy').hidden=selVal('cr')!=='0';if(b<a){r.innerHTML='';bench();return}const p={a,b},now=d.T-closedT(),t=tape({w:520,h:34,t1:d.T,cuts:d.cuts,pend:p,step:3,leaders:false});bench(p);r.innerHTML=`<svg viewBox="0 0 520 34" aria-hidden="true">${t.svg}</svg><p><b>${mmss(now)} → ${mmss(now-len(p))}</b> goes out. ${b-a+1} line${b>a?'s':''} and ${mmss(len(p))} of sound stay in the archive.</p>`};
+ dialog({title:'Close passage',ok:'Close passage',wide:true,body:
+  field('From line',sel('cf','From line',lo,a,()=>{if(+selVal('ct')<+selVal('cf'))setSel('ct',selVal('cf'));upd()}),'','ffrom')+field('To line',sel('ct','To line',lo,b,upd),'','fto')
+  +field('Asked for in',sel('cr','Asked for in',[...d.reqs.map(r=>[r.n,`Request ${r.n}: ${r.short}`]),[0,'Not on the release form']],pick,v=>{const q=d.reqs.find(r=>r.n==v);if(q)setSel('cu',q.until);upd()}),'','freq')
+  +`<div id="cwhy" ${pick?'hidden':''}>${field('<label for="cwt">Who asked, and when</label>','<input class="fld" id="cwt" autocomplete="off">','','fwhy')}</div>`
+  +field('Stays closed',sel('cu','Stays closed',Object.entries(UNTIL),u0,upd),'','funt')
+  +field(GTK?'Say how long the gap is':'In the open copy',box('clen','Say how long the gap is',true),'Listeners always hear that something is closed.','flen')
+  +'<div id="cres" class="result"></div>',
+  run(){const a=+selVal('cf'),b=+selVal('ct'),r=+selVal('cr');$$('.err').forEach(e=>e.hidden=true);if(b<a){fail('fto','This line comes before the first one. Pick a line after '+mmss(d.lines[a].t0)+'.');return false}
+   const hit=d.cuts.find(c=>a<=c.b&&b>=c.a);if(hit){fail('ffrom',`Lines from ${mmss(range(hit)[0])} to ${mmss(range(hit)[1])} are closed already. Pick lines outside them.`);return false}
+   if(!r&&!$('#cwt').value.trim()){fail('fwhy','Write who asked for this, so the next archivist knows.');return false}
+   const len0=$('#clen').getAttribute('aria-checked')==='true',why=$('#cwt').value;mark('Close passage');d.cuts.push({id:Date.now()%1e7,a,b,req:r||0,until:selVal('cu'),len:len0,why});d.cuts.sort((x,y)=>x.a-y.a);d.sel=[d.cur,d.cur];render();const m=missing().length;say(`Closed ${b-a+1} line${b>a?'s':''}. ${m?m+' request left.':r?'Every request is on the tape.':''}`,true)}});upd()}
+function reopen(id){const d=D(),c=d.cuts.find(x=>x.id==id);if(!c)return;const n=c.b-c.a+1;dialog({kind:'alert',title:`Reopen ${n} line${n>1?'s':''}?`,danger:true,ok:'Reopen passage',body:`<p>${mmss(len(c))} goes back into the open copy.${c.req?` Request ${c.req} will have no passage on the tape.`:''}</p>`,run(){mark('Reopen passage');d.cuts=d.cuts.filter(x=>x!==c);render();say(`Reopened ${n} line${n>1?'s':''}.`,true)}})}
+function placeDlg(){const d=D();commit();const l=d.lines[d.cur],s=String(window.getSelection?window.getSelection():'').trim(),free=l.tx.replace(MARK,'§');let w=s&&free.includes(s)?s:'';if(!w)w=Object.values(PLACES).flatMap(p=>[p.name,p.name.split(' ').slice(0,-1).join(' ')]).find(n=>/ /.test(n)&&free.includes(n))||'';
+ const guess=Object.keys(PLACES).find(k=>w&&PLACES[k].name.startsWith(w))||Object.keys(PLACES)[0];
+ dialog({title:'Mark place',ok:'Mark place',body:`<blockquote>${esc(plain(l.tx))}</blockquote>`+field('<label for="pw">Words in this line</label>',`<input class="fld" id="pw" value="${esc(w)}" autocomplete="off">`,'','fw')+field('Place',sel('pp','Place',[...Object.entries(PLACES).map(([k,v])=>[k,v.name]),['new','A new place']],guess,v=>$('#pnew').hidden=v!=='new'),'','fp')+`<div id="pnew" hidden>${field('<label for="pn">Name of the place</label>','<input class="fld" id="pn" autocomplete="off">','It has no spot on the map yet.','fn')}</div>`,
+  run(){$$('.err').forEach(e=>e.hidden=true);const w=$('#pw').value.trim();if(!w){fail('fw','Write the words as they stand in the line.');return false}if(!free.includes(w)){fail('fw',plain(l.tx).includes(w)?'These words are marked already. Pick other words.':'These words are not in the line. Write them as they stand above.');return false}
+   let k=selVal('pp');const nm=$('#pn').value.trim();if(k==='new'&&!nm){fail('fn','Give the place a name.');return false}mark('Mark place');if(k==='new'){k='n'+Date.now()%1e6;PLACES[k]={name:nm,note:'Not on the map yet'}}
+   let done=false;l.tx=l.tx.split(/(\{[^}]+\})/).map(p=>{if(done||p[0]==='{'||!p.includes(w))return p;done=true;return p.replace(w,`{p:${k}:${w}}`)}).join('');ui.tab='pla';render();say(`Marked ${PLACES[k].name} at ${mmss(l.t0)}.`,true)}})}
+function exportDlg(){const d=D();commit();const mis=missing(),un=d.lines.filter((l,i)=>!l.ok&&!cutAt(i)).length,out=d.T-closedT();
+ if(!d.has)return dialog({kind:'alert',title:'Side B has no transcript yet',body:'<p>Transcribe and read it first, so you know what goes out.</p>',cancel:'Close'});
+ if(mis.length)return dialog({kind:'alert',title:`Request ${mis.map(r=>r.n).join(' and ')} is not on the tape yet`,ok:'Show request',body:`<p>“${esc(mis[0].text)}” An open copy made now would let it out.</p>`,run(){ui.tab='req';ui.insp=true;render()}});
+ dialog({title:'Export open copy',ok:'Export',body:`<div class="result"><svg viewBox="0 0 520 34" aria-hidden="true">${tape({w:520,h:34,t1:d.T,cuts:d.cuts,leaders:false}).svg}</svg><p><b>${mmss(out)} goes out,</b> ${d.cuts.length?mmss(closedT())+' stays closed.':'nothing is closed.'}</p></div>${un?`<p class="st">${ico('warn',14)}${un} lines are not checked against the tape. They go out as the machine wrote them.</p>`:''}<p class="soft">In this sample only the transcript is saved, as a text file.</p>`,
+  run(){const o=[`Thorley reel 4, side ${d.side}. Open copy`,''];for(let i=0;i<d.lines.length;i++){const c=cutAt(i);if(c){o.push(`[Passage closed${c.len?', '+mmss(len(c)):''}. ${UNTIL[c.until]}.]`,'');i=c.b;continue}const l=d.lines[i];o.push(`${mmss(l.t0)}  ${SPK[l.sp].name}: ${plain(l.tx)}`,'')}const f=`thorley-reel-4${d.side.toLowerCase()}-open.txt`;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\n')],{type:'text/plain'}));a.download=f;a.click()}catch(e){}say(`Saved ${f}, with ${d.cuts.length} closed passage${d.cuts.length===1?'':'s'} left out.`)}})}
+const rng=(id,l,a,b,v)=>`<input type="range" class="rng" id="${id}" aria-label="${l}" min="${a}" max="${b}" value="${v}" style="--p:${(v-a)/(b-a)*100}%">`;
+function prefsDlg(){dialog({title:WIN?'Settings':MAC?'Settings':'Preferences',cancel:GTK?'':'Close',body:
+  field('At the end of a line',sel('se','At the end of a line',[['go','Keep playing'],['stop','Stop'],['loop','Play the line again']],pref.end,v=>pref.end=v))
+  +field('Step back by',sel('sb','Step back by',[['2','2 seconds'],['3','3 seconds'],['5','5 seconds']],pref.step,v=>{pref.step=v;sync()}))
+  +field(GTK?'Underline uncertain words':'Transcript',box('su','Underline uncertain words',pref.unsure))
+  +field('Text size',`<div class="rr">${rng('sz','Text size',14,19,pref.size)}<output id="szo">${pref.size}</output></div>`)+field('Volume',`<div class="rr">${rng('sv','Volume',0,100,pref.vol)}<output id="svo">${pref.vol}%</output></div>`)})}
+function keysDlg(){dialog({title:'Keyboard shortcuts',cancel:GTK?'':'Close',body:'<dl class="keys">'+[['Play or pause','play'],['Step back','back'],['Close passage','close'],['Mark place','place'],['Find in transcript','find'],['Undo','undo'],['Show or hide side panel','insp'],['Export open copy','export']].map(([l,c])=>`<dt>${l}</dt><dd><kbd>${K(CMD[c].key)}</kbd></dd>`).join('')+`<dt>Line is right, go to the next</dt><dd><kbd>${MAC?'↩':'Enter'}</kbd></dd><dt>Take in more lines</dt><dd><kbd>${MAC?'⇧':'Shift+'}click</kbd></dd></dl>`})}
+const aboutDlg=()=>dialog({title:'About Splice Room',cancel:GTK?'':'Close',body:`<div class="about">${LOGO(64)}<p><b>Splice Room</b><br>For reading interviews back to the tape, and for keeping the promises made when it was recorded.</p><p class="soft">Sample data. Every person and place in it is made up.</p></div>`});
+/* ---------- messages ---------- */
+let sayT;function say(t,undo){clearTimeout(sayT);const e=$('#say');e.innerHTML=`${WIN?ico('info'):''}<span>${esc(t)}</span>${undo?'<button class="btn sm" data-act="undo">Undo</button>':''}<button class="wx" data-act="hush" aria-label="Dismiss">${ico('x',14)}</button>`;e.hidden=false;const arm=()=>sayT=setTimeout(()=>e.hidden=true,undo?8000:5000);e.onmouseenter=e.onfocusin=()=>clearTimeout(sayT);e.onmouseleave=arm;arm()}
+/* ---------- playing ---------- */
+let raf,lastN,ac,voiceN;
+function murmur(on){try{if(!on){voiceN&&voiceN.g.gain.setTargetAtTime(0,ac.currentTime,.03);return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac){ac=new C;const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';f.type='bandpass';f.frequency.value=480;f.Q.value=1.1;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);o.start();voiceN={o,f,g}}ac.resume()}catch(e){ac=null;voiceN=null}}
+function hum(){if(!voiceN)return;const d=D(),l=d.lines[lineAt(d.t)],hz={A:196,R:232,P:118}[l.sp]*(.94+.14*rnd(Math.floor(d.t*3)));voiceN.o.frequency.setTargetAtTime(hz,ac.currentTime,.05);voiceN.f.frequency.setTargetAtTime(350+500*rnd(Math.floor(d.t*5)),ac.currentTime,.04);voiceN.g.gain.setTargetAtTime(d.t>=l.t0?amp(d.t)*pref.vol/100*.16:0,ac.currentTime,.03)}
+function play(){if(ui.playing)return pause();const d=D();if(d.t>=d.T-.1)d.t=0;ui.playing=true;lastN=performance.now();murmur(true);sync();raf=requestAnimationFrame(tick)}
+function pause(){if(!ui.playing)return;ui.playing=false;cancelAnimationFrame(raf);murmur(false);sync();heads()}
+function tick(n){const d=D();d.t+=Math.min(.25,(n-lastN)/1000)*+ui.rate;lastN=n;const l=d.lines[d.cur];
+ if(d.has&&pref.end!=='go'&&d.t>l.t1&&d.t<l.t1+1){d.t=pref.end==='loop'?l.t0:l.t1;if(pref.end==='stop')return pause()}
+ if(ui.open){const c=d.cuts.find(c=>{const[a,b]=range(c);return d.t>=a&&d.t<b});if(c)d.t=range(c)[1]}
+ if(d.t>=d.T){d.t=d.T;return pause()}
+ if(d.has){const i=lineAt(d.t);if(i!==d.cur&&!typed){setCur(i,{cue:false,show:true})}}hum();heads();raf=requestAnimationFrame(tick)}
+function seek(t){const d=D();d.t=Math.max(0,Math.min(d.T,t));if(d.has){const i=lineAt(d.t);if(i!==d.cur)setCur(i,{cue:false,show:true})}heads()}
+/* ---------- find ---------- */
+function hits(){const q=ui.find.trim().toLowerCase();return q?D().lines.map((l,i)=>plain(l.tx).toLowerCase().includes(q)?i:-1).filter(i=>i>=0&&!(ui.open&&cutAt(i))):[]}
+function paintFind(){const q=ui.find.trim().toLowerCase(),h=D().has?hits():[];$$('.fcount').forEach(e=>e.textContent=q?(h.length?`${Math.max(0,h.indexOf(ui.hit))+1} of ${h.length}`:'None'):'');$$('.ln').forEach(r=>r.classList.toggle('hit',h.includes(+r.dataset.i)));
+ if(typeof Highlight==='undefined'||!CSS.highlights)return;const R=[];if(q)$$('.ln.hit .tx').forEach(el=>{const s=el.textContent.toLowerCase();let k=-1;while((k=s.indexOf(q,k+1))>=0){const r=rangeIn(el,k,k+q.length);r&&R.push(r)}});CSS.highlights.set('found',new Highlight(...R))}
+function findNext(dir=1){const h=hits();if(!h.length)return paintFind();let n=dir>0?h.find(i=>i>ui.hit):h.filter(i=>i<ui.hit).at(-1);if(n===undefined)n=dir>0?h[0]:h.at(-1);ui.hit=n;setCur(n,{show:true});paintFind()}
+function openFind(q){const f=$('#find');document.body.classList.add('finding');if(q!==undefined){f.value=q;ui.find=q;ui.hit=-1;findNext()}f.focus();f.select()}
+/* ---------- commands ---------- */
+const noDoc=()=>!D().has;
+const CMD={
+ play:{label:()=>ui.playing?'Pause':'Play',key:'Mod+Enter',run:play},back:{label:()=>`Back ${pref.step} seconds`,key:'Mod+[',run:()=>seek(D().t-+pref.step)},
+ undo:{label:()=>'Undo '+(D().undo.at(-1)?.[0].toLowerCase()||''),key:'Mod+Z',dis:()=>!D().undo.length&&!typed,run:()=>step('undo','redo','Undone')},
+ redo:{label:()=>'Redo '+(D().redo.at(-1)?.[0].toLowerCase()||''),key:WIN?'Ctrl+Y':'Mod+Shift+Z',dis:()=>!D().redo.length,run:()=>step('redo','undo','Redone')},
+ find:{label:'Find in transcript…',key:'Mod+F',dis:noDoc,run:()=>openFind()},next:{label:'Find next',key:'Mod+G',dis:()=>!hits().length,run:()=>findNext()},
+ close:{label:'Close passage…',key:'Mod+Shift+K',dis:()=>noDoc()||!!cutAt(D().cur),run:()=>closeDlg()},reopen:{label:'Reopen passage…',dis:()=>noDoc()||!cutAt(D().cur),run:()=>reopen(cutAt(D().cur).id)},
+ place:{label:'Mark place…',key:'Mod+Shift+P',dis:noDoc,run:placeDlg},ok:{label:()=>D().lines[D().cur]?.ok?'Mark line as unchecked':'Mark line as checked',dis:noDoc,run:()=>setOk(D().cur,!D().lines[D().cur].ok)},
+ whole:{label:'Whole tape',run:()=>{ui.open=false;render()}},open:{label:'Open copy',run:()=>{ui.open=true;render()}},
+ insp:{label:()=>ui.insp?'Hide side panel':'Show side panel',key:GTK?'F9':MAC?'Mod+Alt+I':'Ctrl+I',run:()=>{ui.insp=!ui.insp;render()}},
+ prefs:{label:GTK?'Preferences':'Settings…',key:'Mod+,',run:prefsDlg},keys:{label:'Keyboard shortcuts',key:GTK?'Ctrl+?':MAC?'Mod+/':'F1',run:keysDlg},about:{label:'About Splice Room',run:aboutDlg},
+ export:{label:'Export open copy…',key:'Mod+Shift+E',run:exportDlg},
+ sideA:{label:'Side A',run:()=>side('A')},sideB:{label:'Side B',run:()=>side('B')},
+ min:{label:'Minimize',key:MAC?'Mod+M':'',run:()=>away()},zoom:{label:'Zoom',run:()=>$('.window').classList.toggle('full')},bye:{label:MAC?'Close window':'Close',key:MAC?'Mod+W':'',run:()=>away()},quit:{label:'Quit Splice Room',key:'Mod+Q',run:()=>away()},
+ cut:{label:'Cut',key:'Mod+X',run:()=>document.execCommand('cut')},copy:{label:'Copy',key:'Mod+C',run:()=>document.execCommand('copy')}};
+function away(){commit();pause();$('.window').hidden=true;$('#reopen').hidden=false;$('#reopen').focus()}
+function side(s){if(s===ui.side)return;commit();pause();ui.side=s;ui.open=false;ui.find='';ui.hit=-1;const f=$('#find');if(f)f.value='';$('#script').scrollTop=0;render()}
+function sync(){$$('[data-cmd]').forEach(b=>{const c=CMD[b.dataset.cmd];if(!c)return;const lab=tc(typeof c.label==='function'?c.label():c.label).trim();if(c.dis)b.disabled=!!c.dis();if(b.dataset.tip!==undefined){b.dataset.tip=lab.replace('…','')+(c.key?'  '+K(c.key):'');b.setAttribute('aria-label',lab)}if(b.dataset.cmd==='play'){const g=$('.ico',b);if(g)g.outerHTML=ico(ui.playing?'pause':'play',+b.dataset.s||16);const t=$('.pl-t',b);if(t)t.textContent=ui.playing?'Pause':'Play'}if(b.dataset.cmd==='insp')b.setAttribute('aria-pressed',ui.insp)})
+ $$('[data-seg=side] [data-v],[data-side]').forEach(b=>{const on=(b.dataset.v||b.dataset.side)===ui.side;b.setAttribute(b.getAttribute('role')==='tab'?'aria-selected':'aria-checked',on);b.tabIndex=on?0:-1});$('.window').classList.toggle('noinsp',!ui.insp)}
+function render(){bench();script();panel();count();sync()}
+let jobT;function transcribe(){ui.job=4;script();jobT=setInterval(()=>{ui.job+=6;if(ui.job>=100){clearInterval(jobT);ui.job=0;docs.B.has=true;if(ui.side==='B')render();say('Side B has a first transcript. Read it against the tape.')}else if(ui.side==='B'&&!D().has)script()},160)}
+/* ---------- events ---------- */
+const ACT={miss(){ui.tab='req';ui.insp=true;render()},unfold(){D().fold=0;script()},transcribe,stopjob(){clearInterval(jobT);ui.job=0;script()},undo(){CMD.undo.run()},hush(){$('#say').hidden=true},
+ reopen:b=>reopen(b.dataset.id),closereq:b=>closeDlg(+b.dataset.n),hint:b=>openFind(b.dataset.q),goline:b=>{if(ui.open&&cutAt(+b.dataset.i)){ui.open=false;render()}setCur(+b.dataset.i,{show:true})},gocut:b=>{const c=D().cuts.find(x=>x.id==b.dataset.id);if(c&&ui.open){ui.open=false;render()}if(c)setCur(c.a,{show:true})},
+ speaker:b=>openMenu(b,Object.keys(SPK).map(k=>({label:SPK[k].name,glyph:voice(k),on:D().lines[D().cur].sp===k,run(){const l=D().lines[D().cur];if(l.sp===k)return;mark('Change speaker');l.sp=k;render();say(`${SPK[k].name} speaks at ${mmss(l.t0)}.`,true)}})))};
+document.addEventListener('click',e=>{const t=e.target;if(pop&&!t.closest('.pop')&&!pop.an.contains(t))shut();
+ const b=t.closest('button,[role=button],#strip');
+ if(t.closest('#strip')){const c=t.closest('[data-cut]');if(c)return ACT.gocut({dataset:{id:c.dataset.cut}});const s=$('#strip').getBoundingClientRect();if(s.width){const x=(e.clientX-s.left)*BW/s.width;seek((x-24)*D().T/(BW-48))}return}
+ if(t.closest('.strip')){const s=t.closest('.strip').getBoundingClientRect(),l=D().lines[D().cur];if(s.width){D().t=l.t0+Math.max(0,Math.min(1,(e.clientX-s.left)/s.width))*(l.t1-l.t0);heads()}return}
+ const ln=t.closest('.ln');
+ if(b&&b.disabled)return;
+ if(b){if(b.dataset.act)return ACT[b.dataset.act](b);if(b.dataset.menu)return openMenu(b,MENUS[b.dataset.menu]());if(b.classList.contains('sel'))return openSel(b);if(b.dataset.cmd)return CMD[b.dataset.cmd].run();if(b.dataset.side)return side(b.dataset.side);
+  if(b.dataset.tab){ui.tab=b.dataset.tab;return panel()}const g=b.closest('.seg');if(g){const n=g.dataset.seg,v=b.dataset.v;if(n==='view'){ui.open=v==='open';render();$(`[data-seg=view] [data-v=${v}]`).focus()}else side(v);return}
+  if(b.matches('.chk,.switch')){const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);if(b.id==='su'){pref.unsure=v;$('#script').classList.toggle('plain',!v)}return}
+  if(b.id==='reopen'){b.hidden=true;$('.window').hidden=false;return}
+  if(ln&&b.classList.contains('ck')){const i=+ln.dataset.i;commit();return setOk(i,!D().lines[i].ok)}
+  if(ln&&b.classList.contains('tm')){const i=+ln.dataset.i;if(e.shiftKey)return selTo(i);setCur(i);if(!ui.playing)play();return}}
+ if(ln&&!t.closest('.ex')){const i=+ln.dataset.i;if(e.shiftKey)return selTo(i);if(i!==D().cur)setCur(i)}});
+document.addEventListener('dblclick',e=>{if(e.target.closest('[data-drag]')&&!e.target.closest('button,input'))CMD.zoom.run()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.classList.contains('tx')){const i=+t.closest('.ln').dataset.i;if(!typed){mark('Edit line');typed={i,el:t}}const u=getSelection().anchorNode?.parentElement;if(u?.classList.contains('unsure'))u.className='fixed';sync()}
+ if(t.id==='find'){ui.find=t.value;ui.hit=-1;paintFind()}
+ if(t.type==='range'){t.style.setProperty('--p',(t.value-t.min)/(t.max-t.min)*100+'%');if(t.id==='sz'){pref.size=+t.value;$('#szo').textContent=t.value;$('#script').style.setProperty('--tx',t.value+'px')}else{pref.vol=+t.value;const o=$('#svo');if(o)o.textContent=t.value+'%';$$('#sv,#vol').forEach(v=>{if(v!==t){v.value=t.value;v.style.setProperty('--p',t.value+'%')}})}}});
+document.addEventListener('change',e=>{const s=e.target.dataset.sp;if(s){const v=e.target.value.trim();if(!v){e.target.value=SPK[s].name;return say('A speaker needs a name.')}mark('Rename speaker');SPK[s].name=v;render();say('Renamed on every line.',true)}});
+document.addEventListener('focusin',e=>{if(e.target.classList.contains('tx')&&e.target.matches(':focus-visible')&&!down){const i=+e.target.closest('.ln').dataset.i;if(i!==D().cur)setCur(i)}});
+document.addEventListener('focusout',e=>{if(e.target.classList?.contains('tx')&&typed)commit()});
+let down=false;document.addEventListener('pointerdown',()=>down=true,true);document.addEventListener('click',()=>down=false);
+document.addEventListener('paste',e=>{if(e.target.closest?.('.tx')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))}});
+document.addEventListener('keydown',e=>{const t=e.target,tx=t.classList?.contains('tx'),mod=MAC?e.metaKey||e.ctrlKey:e.ctrlKey,k=e.key;
+ if(dlg){if(k==='Enter'&&t.matches('.sel'))return;return}
+ if(mod){const m={Enter:'play','[':'back',f:'find',g:'next',',':'prefs','/':MAC?'keys':'','?':GTK?'keys':'',z:e.shiftKey?'redo':'undo',Z:'redo',y:'redo',K:'close',P:'place',E:'export',i:e.altKey||WIN?'insp':''}[e.shiftKey&&k.length===1&&/[kpe]/i.test(k)?k.toUpperCase():k];if(m){e.preventDefault();const c=CMD[m];if(!c.dis||!c.dis())c.run()}return}
+ if(k==='F9'&&GTK||k==='F1'&&WIN){e.preventDefault();return CMD[GTK?'insp':'keys'].run()}
+ if(k==='F10'&&GTK){e.preventDefault();return $('[data-menu=main]').click()}
+ if(t.id==='find'){if(k==='Enter'){e.preventDefault();findNext(e.shiftKey?-1:1)}if(k==='Escape'){t.value='';ui.find='';paintFind();document.body.classList.remove('finding');$('.ln.on .tx')?.focus()}return}
+ if(tx){const d=D(),i=+t.closest('.ln').dataset.i,to=n=>{if(n<d.fold||n>=d.lines.length)return;e.preventDefault();setCur(n,{show:true});$(`.ln[data-i="${n}"] .tx`)?.focus()};
+  if(k==='Enter'){e.preventDefault();commit();setOk(i,true);to(i+1)}else if(k==='Escape')t.blur();
+  else if((k==='ArrowDown'||k==='ArrowUp')&&!e.shiftKey){const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0).getClientRects()[0],q=t.getBoundingClientRect();if(!r||(k==='ArrowDown'?q.bottom-r.bottom<14:r.top-q.top<14))to(i+(k==='ArrowDown'?1:-1))}}return}
+ if(t.id==='ph'){const s={ArrowRight:2,ArrowLeft:-2,PageUp:15,PageDown:-15}[k];if(s){e.preventDefault();seek(D().t+s);$('#ph').focus()}}
+ const g=t.closest?.('.seg,[role=tablist]');if(g&&/^Arrow(Left|Right)$/.test(k)){const L=$$('[role=radio],[role=tab]',g),n=(L.indexOf(t)+(k==='ArrowRight'?1:-1)+L.length)%L.length;e.preventDefault();L[n].click();($$('[role=radio],[role=tab]',g)[n]||$(`.seg[data-seg=${g.dataset.seg}] [aria-checked=true]`))?.focus()}
+ if((k==='Enter'||k===' ')&&t.dataset?.cut){e.preventDefault();return ACT.gocut({dataset:{id:t.dataset.cut}})}
+ if(k===' '&&!t.closest('button,input')){e.preventDefault();play()}});
+/* drag along the tape */
+let drag=false;document.addEventListener('pointerdown',e=>{if(e.target.closest('#strip')&&!e.target.closest('[data-cut]')&&e.button===0){drag=true;e.preventDefault()}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const s=$('#strip').getBoundingClientRect();D().t=Math.max(0,Math.min(D().T,((e.clientX-s.left)*BW/s.width-24)*D().T/(BW-48)));heads()});
+document.addEventListener('pointerup',()=>{setTimeout(()=>down=false);if(drag){drag=false;seek(D().t)}});
+/* tooltips */
+let tipT;const tip=$('#tip');const showTip=b=>{const r=b.getBoundingClientRect(),s=$('.stage').getBoundingClientRect();if(!r.width)return;tip.textContent=b.dataset.tip;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(s.width-w-6,r.left-s.left+r.width/2-w/2))+'px';const y=r.bottom-s.top+6;tip.style.top=(y+30>s.height?r.top-s.top-32:y)+'px'};
+document.addEventListener('pointerover',e=>{const b=e.target.closest?.('[data-tip]');clearTimeout(tipT);tip.hidden=true;if(b)tipT=setTimeout(()=>showTip(b),500)});
+document.addEventListener('focusin',e=>{const b=e.target.closest?.('[data-tip]');tip.hidden=true;if(b&&b.matches(':focus-visible')&&!down)showTip(b)});
+const LOGO=s=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#bcd7ee"/><path d="M2 24h20l-6 20H2z" fill="${OX}"/><path d="M26 24h16l-6 20H20z" fill="#f7c92e"/><path d="M46 24h16v20H40z" fill="${OX}"/><path d="M28 10h16l-5 17H23z" fill="${OX}"/><path d="M29 15h11M28 19h11" stroke="#f7e8cf" stroke-width="2"/></svg>`;
+$$('[data-ico]').forEach(e=>e.insertAdjacentHTML('afterbegin',ico(e.dataset.ico,+e.dataset.s||16)));$$('[data-logo]').forEach(e=>e.innerHTML=LOGO(+e.dataset.logo));
+$$('[data-rate]').forEach(e=>e.innerHTML=sel('rate','Speed',[['.5','0.5×'],['.75','0.75×'],['1','1×'],['1.25','1.25×'],['1.5','1.5×']],ui.rate,v=>ui.rate=v));
+$$('[data-sides]').forEach(e=>e.innerHTML=seg('side',[['A','Side A'],['B','Side B']],'A','Side of the tape'));
+$$('[data-vol]').forEach(e=>e.innerHTML=ico('vol')+rng('vol','Volume',0,100,pref.vol));
+$('#tabs').innerHTML=[['req','Requests'],['pla','Places'],['spk','Speakers']].map(([k,l])=>`<button role="tab" id="tab-${k}" aria-controls="panel" data-tab="${k}">${l}</button>`).join('');
+render();
+</script></body></html>

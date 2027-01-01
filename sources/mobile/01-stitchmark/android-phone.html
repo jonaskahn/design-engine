@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stitchmark for Android phones</title>
+<meta name="description" content="Keeps your place in a knitting pattern.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;
+ --surface:#DDE5F7;--raised:#F7F9FE;--sunk:#C9D4EE;--ink:#141A3C;--muted:#4A5377;--line:#AEBBDC;--tint:#2A3EA8;--on-tint:#FFFFFF;--tint-soft:#C6D1F4;
+ --mark:#FFD21F;--on-mark:#141A3C;--bad:#A32513;--wash:#EEF2FB;--scrim:rgba(13,17,40,.46)}
+@media (prefers-color-scheme:dark){:root{--surface:#12173A;--raised:#1F2650;--sunk:#0B0F2A;--ink:#EEF1FC;--muted:#AEB8DC;--line:#3E487C;--tint:#AFBDFF;--on-tint:#141A3C;--tint-soft:#333E7C;--bad:#FF9C8B;--wash:#181E45;--scrim:rgba(4,6,18,.62)}}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--sunk);color:var(--ink);font-family:var(--ui);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:where(button){background:none;border:0;padding:0;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(h1,h2,p,ul,ol,fieldset,legend){margin:0;padding:0;border:0;list-style:none}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+.i{width:24px;height:24px;flex:none;fill:currentColor;display:block}
+[hidden]{display:none!important}
+#screen{position:relative;overflow:hidden;background:var(--surface);isolation:isolate}
+#app{position:absolute;inset:0}
+#view{position:absolute;inset:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* row screen */
+.row{position:absolute;inset:0 0 auto;overflow:hidden}
+.fabric{position:absolute;inset:0;width:100%;display:block;overflow:hidden}
+.fabric:focus-visible{outline-offset:-5px}
+.fabric .art{position:absolute;inset:0}
+.art svg{display:block}
+.hole{fill:var(--surface)}
+.cell{stroke:var(--line);stroke-width:1}
+.read{position:absolute;inset-inline:0;padding:0 16px;pointer-events:none}
+.read>*,.read button{pointer-events:auto}
+.read h1{display:flex}
+.count{display:flex;align-items:baseline;gap:8px;min-height:48px;padding-inline-end:8px;border-radius:12px}
+.count b{font:800 2.375rem/48px var(--big);letter-spacing:-.01em}
+.count.long b{font-size:2rem}
+.count span{font-size:1.0625rem;color:var(--muted);font-weight:500}
+.count .i{width:20px;height:20px;align-self:center;color:var(--muted);margin-inline-start:-4px}
+.side{position:absolute;top:5px;inset-inline-end:16px;text-align:end;font-size:.875rem;line-height:1.3125rem;color:var(--muted);font-weight:500;max-width:170px}
+.tiles{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tline{display:flex;gap:6px}
+.tile{flex:1 1 0;min-width:0;display:grid;place-items:center;border-radius:14px;padding:0 4px;position:relative;font-family:var(--big);line-height:1;letter-spacing:-.01em;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--edge,var(--line))}
+.tile.plain{background:var(--raised);color:var(--ink)}
+.tile span{display:flex;align-items:baseline;gap:.2em;white-space:nowrap}
+.tile b{font-weight:800}.tile i{font-style:normal;font-weight:500}
+.tile small{font-size:.5em;font-weight:600}
+.tile.done{opacity:.34}
+.tile.here{box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 0 0 6px var(--mark),inset 0 0 0 7.5px var(--ink)}
+.tile:active{transform:scale(.98)}
+.slot{display:flex;align-items:center;gap:8px;width:100%;height:44px;margin-top:2px;font-size:1rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:44px}
+p.slot{display:block}
+.slot b{color:var(--ink);font-weight:600;margin-inline-end:4px}
+.slot.note{color:var(--ink);font-weight:600}
+.slot.note span{overflow:hidden;text-overflow:ellipsis}
+.slot .i{width:22px;height:22px}
+.go{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--mark);color:var(--on-mark);height:88px;box-shadow:0 0 0 2px var(--on-mark)}
+.go b{font:800 1.75rem/1.15 var(--big);letter-spacing:-.01em}
+.go small{font-size:.875rem;font-weight:500}
+.fabric:active .go{background:#F2C200}
+.back{position:absolute;width:76px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--raised);color:var(--ink);font-size:.875rem;font-weight:600;box-shadow:0 0 0 2px var(--on-mark)}
+.back:disabled{color:var(--muted);cursor:default}.back:disabled .i{opacity:.5}
+.row.right .go{inset-inline:104px 16px}.row.right .back{inset-inline-start:16px}
+.row.left .go{inset-inline:16px 104px}.row.left .back{inset-inline-end:16px}
+/* scrolling screens */
+.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.big{padding:4px 16px 12px}
+.big p{color:var(--muted);font-size:.9375rem;line-height:1.4;margin-top:4px;text-wrap:pretty}
+.grid{display:block;cursor:pointer;touch-action:pan-y}
+.grid:focus-visible{outline-offset:-4px}
+.grid svg{display:block}
+.sq{stroke:var(--ink);stroke-opacity:.22;stroke-width:1}
+.nm,.mn{font:500 13px var(--ui);fill:var(--muted);font-variant-numeric:tabular-nums}
+.mn{font:800 17px var(--big);fill:var(--on-mark)}
+.lt{font:700 13px var(--big);text-anchor:middle}
+.mine rect{fill:var(--mark);stroke:var(--on-mark);stroke-width:2}
+.looked rect{fill:none;stroke:var(--ink);stroke-width:3}
+.legend{padding:16px}
+.legend h2,.gh{font-size:1rem;font-weight:600;line-height:1.5rem}
+.legend ul{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:8px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:.9375rem}
+.legend i,.yrow>i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font:800 1rem var(--big);box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.lookbar{position:absolute;inset-inline:12px;background:var(--raised);padding:8px;border-radius:24px;box-shadow:0 4px 20px rgba(13,17,40,.22),0 0 0 1px var(--line)}
+.lk{display:flex;align-items:center;gap:8px}
+.lk button{width:48px;height:48px;border-radius:16px;background:var(--tint-soft);display:grid;place-items:center;flex:none}
+.lk button:disabled{opacity:.45}
+.lk p{flex:1;min-width:0;text-align:center}
+.lk b{display:block;font:800 1.25rem/1.25 var(--big)}
+.lk p span{display:block;font-size:.875rem;line-height:1.35;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lookbar .btn{width:100%;margin-top:8px}
+/* lists */
+.list{margin:0 16px;background:var(--raised);overflow:hidden}
+.list li+li{box-shadow:inset 0 1px 0 var(--sep,var(--line))}
+.list button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:64px}
+.list button:active{background:var(--wash)}
+.list button:focus-visible{outline-offset:-4px}
+.gh{padding:16px 16px 8px}
+.nn{flex:none;width:58px;text-align:center;border-radius:12px;background:var(--wash);padding:6px 4px;align-self:flex-start}
+.nn small{display:block;font-size:.75rem;line-height:1rem;color:var(--muted)}
+.nn b{display:block;font:800 1.5rem/1.625rem var(--big)}
+.nt{flex:1;font-size:1rem;line-height:1.45}
+.nt em{display:block;font-style:normal;font-size:.875rem;color:var(--muted);margin-top:2px}
+.empty{margin:24px 16px;padding:0}
+.empty h2{font:700 1.375rem/1.3 var(--ui)}
+.empty p{color:var(--muted);line-height:1.5;margin:8px 0 20px}
+.answer{display:flex;gap:12px;padding:0 16px 8px;font-size:.9375rem;line-height:1.4;color:var(--muted)}
+.answer .i{margin-top:3px;color:var(--ink)}
+.answer b{display:block;color:var(--ink);font:800 1.5rem/1.2 var(--big);margin-bottom:4px}
+.stage{margin:8px 0 16px}
+.cakes{display:block}
+.shelf{fill:var(--sunk)}
+.cedge{fill:none;stroke:var(--ink);stroke-opacity:.3}
+.need{stroke:var(--mark);stroke-width:4;stroke-linecap:round}.needo{stroke:#141A3C;stroke-width:8;stroke-linecap:round}
+.miss{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:4 4}
+.key{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:.875rem;color:var(--ink);background:var(--sunk)}
+.yn{flex:1;min-width:0}.yl{text-align:end;flex:none}
+.yrow b,.prow b{display:block;font-size:1.0625rem;font-weight:600;line-height:1.35}
+.yrow small,.prow small{display:block;font-size:.875rem;line-height:1.35;color:var(--muted)}
+.yrow small.bad{color:var(--bad);font-weight:600}
+.yrow>.i{width:16px;height:16px;color:var(--muted);margin-inline-start:-4px}
+.hint{padding:12px 16px 24px;font-size:.875rem;line-height:1.45;color:var(--muted)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:999px;font-weight:600;font-size:1.0625rem;text-align:center}
+.btn.main{background:var(--tint);color:var(--on-tint)}
+.btn.tonal{background:var(--tint-soft);color:var(--ink)}
+.btn.text{color:var(--tint)}
+.btn.del{color:var(--bad);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.wide{width:100%;margin-top:16px}
+/* sheet */
+#sheetwrap{position:absolute;inset:0;z-index:5}
+#scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;background:var(--surface);display:flex;flex-direction:column;max-height:86%;overflow:hidden}
+.sheet form{display:flex;flex-direction:column;min-height:0}
+.sheet .body{overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px}
+.sheet .list{margin:0}
+.grab{margin:0 auto;background:var(--muted);border-radius:9px;flex:none}
+.field{position:relative;margin-bottom:20px;min-width:0}
+.field label:not(.swatches label),.field legend,.lab{display:block;font-size:1rem;font-weight:600;line-height:1.5rem;margin-bottom:6px}
+.help{font-size:.9375rem;line-height:1.45;color:var(--muted);margin-bottom:10px;margin-top:-2px;text-wrap:pretty}
+.err{display:flex;gap:6px;align-items:flex-start;color:var(--bad);font-size:.875rem;line-height:1.35;font-weight:600;margin-top:8px}
+.err .i{width:18px;height:18px}
+.field input:not([type]),.field textarea,.select{border:0;margin:0;width:100%;min-height:52px;padding:12px 16px;background:var(--raised);font-size:1.0625rem;line-height:1.5;outline-offset:0}
+.field textarea{resize:none;display:block}
+.field input:not([type]):focus,.field textarea:focus{outline:3px solid var(--tint);outline-offset:-1px}
+.field.bad input:not([type]),.field.bad textarea,.field.bad .stepper{box-shadow:inset 0 0 0 2px var(--bad)}
+.stepper{display:flex;align-items:center;background:var(--raised);position:relative}
+.stepper button{width:52px;height:52px;display:grid;place-items:center;flex:none;color:var(--tint)}
+.stepper button:active{background:var(--wash)}
+.field .stepper input{flex:1;width:0;min-width:0;text-align:center;padding:0;background:none;box-shadow:none;font:800 1.5rem/52px var(--big);border-radius:8px}
+.unit{position:absolute;inset-inline-end:64px;color:var(--muted);font-weight:600;pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.select{display:flex;align-items:center;justify-content:space-between;text-align:start}
+.select .i{width:20px;height:20px;color:var(--tint)}
+#menu{position:absolute;z-index:8;background:var(--raised);overflow:hidden}
+#menu button{display:flex;align-items:center;width:100%;min-height:48px;padding:8px 16px;font-size:1.0625rem}
+#menu button:focus-visible,#menu button:active{background:var(--tint-soft);outline:none}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.swatches label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8125rem;cursor:pointer;min-height:68px}
+.swatches input{position:absolute;opacity:0;width:44px;height:44px;margin:0}
+.swatches i{width:44px;height:44px;border-radius:14px;background:var(--c);color:var(--t);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.swatches i .i{display:none}
+.swatches input:checked+i{outline:3px solid var(--ink);outline-offset:2px}.swatches input:checked+i .i{display:block}
+.swatches input:checked~span{font-weight:700}
+.swatches input:focus-visible+i{outline-color:var(--tint);outline-width:4px}
+.verdict{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px;min-height:24px}.verdict.bad{color:var(--bad)}
+.lrow{display:flex;justify-content:space-between;align-items:baseline}.lrow output{color:var(--muted);font-size:.9375rem}
+.aa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;font-family:var(--big);font-weight:800}.aa span:first-child{font-size:1.125rem}.aa span:last-child{font-size:2rem;line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:0;background:none;cursor:pointer;display:block}
+.group{background:var(--raised);overflow:hidden}
+.swrow{display:flex;align-items:center;gap:16px;justify-content:space-between;width:100%;padding:12px 16px;min-height:64px}
+.swrow+.swrow{box-shadow:inset 0 1px 0 var(--line)}
+.swrow:focus-visible{outline-offset:-4px}
+.swrow b{display:block;font-weight:500;font-size:1.0625rem;line-height:1.4}.swrow small{display:block;font-size:.875rem;color:var(--muted);line-height:1.35}
+.sw8{flex:none;border-radius:12px}.swbg{fill:var(--sunk)}
+.prow>span:nth-of-type(1){flex:1;min-width:0}
+/* notice */
+#toast{position:absolute;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--surface);font-size:.9375rem;line-height:1.35}
+#toast button{min-height:48px;min-width:56px;padding:0 12px;font-weight:700;color:var(--mark);text-align:center}
+@media (prefers-color-scheme:dark){#toast button{color:#2A3EA8}}
+#toast button:focus-visible{outline-color:currentColor;outline-offset:-4px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px)}to{transform:none}}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
+:root{--ui:Roboto,"Roboto Flex",sans-serif;--big:"Atkinson Hyperlegible Next",Roboto,sans-serif}
+#screen{width:412px;height:924px}
+#status{position:absolute;inset:0 0 auto;height:48px;z-index:3;pointer-events:none}
+#top{position:absolute;top:0;inset-inline:0;height:112px;padding:48px 4px 0 16px;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+#top>*{pointer-events:auto}
+#screen:not([data-tab=row]) #top{background:var(--surface)}
+#proj{display:flex;align-items:center;gap:2px;min-height:48px;max-width:310px;font-size:1.375rem;line-height:1.75rem;border-radius:8px}
+#proj b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#act{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+#act:active,#proj:active{background:var(--tint-soft)}
+.scroll{padding:112px 0 100px;bottom:88px}
+.big h1{font:500 1.75rem/2.25rem var(--ui)}
+.go,.back{bottom:16px;height:96px;border-radius:28px}
+.go:active{border-radius:20px}
+#tabs{position:absolute;inset-inline:0;bottom:0;height:88px;padding:0 8px 24px;display:flex;background:var(--raised);z-index:2}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.75rem;line-height:1rem;font-weight:500;letter-spacing:.5px;color:var(--muted)}
+#tabs .ic{width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
+#tabs [aria-current]{color:var(--ink);font-weight:700}#tabs [aria-current] .ic{background:var(--tint-soft)}
+#homebar{position:absolute;bottom:10px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--ink);z-index:6;pointer-events:none}
+.seg{display:flex;margin:0 16px 12px;gap:2px}
+.field .seg{margin:0}
+.seg button{flex:1;min-height:48px;background:var(--raised);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.875rem;font-weight:500}
+.seg button:first-child{border-start-start-radius:24px;border-end-start-radius:24px}.seg button:last-child{border-start-end-radius:24px;border-end-end-radius:24px}
+.seg [aria-checked=true]{background:var(--tint);color:var(--on-tint);border-radius:24px}.seg .i{width:18px;height:18px}
+.list{background:none;display:flex;flex-direction:column;gap:2px;border-radius:16px}
+.list li{background:var(--raised);border-radius:4px;overflow:hidden}.list li+li{box-shadow:none}
+.lookbar{bottom:96px;border-radius:28px}
+.chart.scroll{padding-bottom:170px}
+.fab{position:absolute;inset-inline-end:16px;bottom:104px;height:56px;padding:0 20px 0 16px;border-radius:16px;background:var(--tint);color:var(--on-tint);display:flex;align-items:center;gap:8px;font-weight:500;box-shadow:0 3px 8px rgba(13,17,40,.3)}
+.btn{min-height:48px;padding:10px 24px;font-size:.9375rem;font-weight:500}
+.lookbar .btn,.empty .btn{min-height:56px;font-size:1rem}
+#toast{inset-inline:16px;bottom:104px;min-height:48px;border-radius:4px;padding:0 4px 0 16px;font-size:.875rem;box-shadow:0 3px 10px rgba(13,17,40,.3)}
+[data-tab=row] #toast{bottom:212px}[data-tab=notes] #toast{bottom:172px}[data-tab=chart] #toast{bottom:172px}
+.sheet{inset-inline:0;bottom:0;border-radius:28px 28px 0 0;padding-bottom:24px}
+.grab{width:32px;height:4px;margin:22px auto 14px}
+.sheet h2{font-size:1.5rem;line-height:2rem;font-weight:400;padding:0 16px 12px}
+.sheet footer{display:flex;justify-content:flex-end;gap:8px;padding:4px 16px 12px}.sheet footer .text{padding:10px 16px}
+.field input:not([type]),.field textarea,.select{border-radius:4px;background:none;box-shadow:inset 0 0 0 1px var(--muted);min-height:56px}
+.stepper{border-radius:28px}.stepper button{width:56px;height:56px;border-radius:50%}
+.field .stepper input{line-height:56px;min-height:56px;box-shadow:none}
+.group{background:none;display:flex;flex-direction:column;gap:2px;border-radius:16px}.swrow{background:var(--raised);border-radius:4px}.swrow+.swrow{box-shadow:none}
+#menu{width:100%;top:100%;border-radius:4px;padding:8px 0;box-shadow:0 2px 8px rgba(13,17,40,.35)}
+#menu button{font-size:1rem}#menu [aria-selected=true]{background:var(--tint-soft)}
+.sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--wash);box-shadow:inset 0 0 0 2px var(--muted);position:relative}
+.sw i{position:absolute;top:8px;left:8px;width:16px;height:16px;border-radius:50%;background:var(--muted);display:grid;place-items:center;transition:transform .15s}
+.sw i .i{width:16px;height:16px}
+[aria-checked=true] .sw{background:var(--tint);box-shadow:none}
+[aria-checked=true] .sw i{top:4px;left:24px;width:24px;height:24px;background:var(--on-tint);color:var(--tint)}
+.radio{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--muted);margin-inline-end:4px}
+.radio.on{box-shadow:inset 0 0 0 2px var(--tint),inset 0 0 0 5px var(--raised);background:var(--tint)}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--tint) var(--p),var(--tint-soft) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:44px;border-radius:2px;background:var(--tint);margin-top:-14px;box-shadow:0 0 0 5px var(--surface)}
+input[type=range]::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--tint) var(--p),var(--tint-soft) var(--p))}
+input[type=range]::-moz-range-thumb{width:4px;height:44px;border:0;border-radius:2px;background:var(--tint);box-shadow:0 0 0 5px var(--surface)}
+</style>
+</head>
+<body>
+<main id="screen" data-platform="android" data-device="Pixel 11">
+<svg id="status" width="412" height="48" viewBox="0 0 412 48" aria-hidden="true"><circle cx="206" cy="25" r="11" fill="#000"/><g fill="var(--ink)"><text x="26" y="30" font-size="14" font-weight="500" font-family="Roboto,sans-serif">9:41</text><path d="M330 31.500L322 21.700a12.500 12.500 0 0 1 16 0z"/><path d="M356 18.500V31.500H343z"/><rect x="363" y="19" width="22" height="12" rx="3.500"/></g><rect x="386" y="22.500" width="2" height="5" rx="1" fill="var(--ink)"/><text x="374" y="28.700" font-size="10" font-weight="700" text-anchor="middle" fill="var(--surface)" font-family="Roboto,sans-serif">82</text></svg>
+<div id="app">
+<div id="view"></div>
+<div id="top"><button id="proj" data-act="projects" aria-label="Change project"><b></b><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><g fill="currentColor"><path d="M459-381 314-526q-3-3-4.5-6.5T308-540q0-8 5.5-14t14.5-6h304q9 0 14.5 6t5.5 14q0 2-6 14L501-381q-5 5-10 7t-11 2q-6 0-11-2t-10-7Z"/></g></svg></button><button id="act" aria-label="Reading settings"></button></div>
+<nav id="tabs" aria-label="Sections"><button data-act="tab" data-tab="row" data-ic="rows"><span class="ic"></span><span>Row</span></button><button data-act="tab" data-tab="chart" data-ic="chart"><span class="ic"></span><span>Chart</span></button><button data-act="tab" data-tab="notes" data-ic="note"><span class="ic"></span><span>Notes</span></button><button data-act="tab" data-tab="yarn" data-ic="yarn"><span class="ic"></span><span>Yarn</span></button></nav>
+</div>
+<div id="toast" role="status" hidden></div>
+<div id="sheetwrap" hidden><div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="menu" role="listbox" hidden></div>
+<div id="homebar"></div>
+<p id="live" class="sr" aria-live="polite"></p>
+</main>
+<script>
+/* Glyphs: Material Symbols Rounded, Apache 2.0. */
+const OS='android',ICON={"rows":["<path d=\"M150-80q-13 0-21.5-8.5T120-110q0-13 8.5-21.5T150-140h70v-30h-30q-13 0-21.5-8.5T160-200q0-13 8.5-21.5T190-230h30v-30h-70q-13 0-21.5-8.5T120-290q0-13 8.5-21.5T150-320h90q17 0 28.5 11.5T280-280v40q0 17-11.5 28.5T240-200q17 0 28.5 11.5T280-160v40q0 17-11.5 28.5T240-80h-90Zm0-280q-13 0-21.5-8.5T120-390v-80q0-17 11.5-28.5T160-510h60v-30h-70q-13 0-21.5-8.5T120-570q0-13 8.5-21.5T150-600h90q17 0 28.5 11.5T280-560v70q0 17-11.5 28.5T240-450h-60v30h70q13 0 21.5 8.5T280-390q0 13-8.5 21.5T250-360H150Zm38.5-288.5Q180-657 180-670v-150h-30q-13 0-21.5-8.5T120-850q0-13 8.5-21.5T150-880h60q13 0 21.5 8.5T240-850v180q0 13-8.5 21.5T210-640q-13 0-21.5-8.5ZM400-200q-17 0-28.5-11.5T360-240q0-17 11.5-28.5T400-280h400q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H400Zm0-240q-17 0-28.5-11.5T360-480q0-17 11.5-28.5T400-520h400q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H400Zm0-240q-17 0-28.5-11.5T360-720q0-17 11.5-28.5T400-760h400q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H400Z\"/>"],"rows1":["<path d=\"M150-80q-13 0-21.5-8.5T120-110q0-13 8.5-21.5T150-140h70v-30h-30q-13 0-21.5-8.5T160-200q0-13 8.5-21.5T190-230h30v-30h-70q-13 0-21.5-8.5T120-290q0-13 8.5-21.5T150-320h90q17 0 28.5 11.5T280-280v40q0 17-11.5 28.5T240-200q17 0 28.5 11.5T280-160v40q0 17-11.5 28.5T240-80h-90Zm0-280q-13 0-21.5-8.5T120-390v-80q0-17 11.5-28.5T160-510h60v-30h-70q-13 0-21.5-8.5T120-570q0-13 8.5-21.5T150-600h90q17 0 28.5 11.5T280-560v70q0 17-11.5 28.5T240-450h-60v30h70q13 0 21.5 8.5T280-390q0 13-8.5 21.5T250-360H150Zm38.5-288.5Q180-657 180-670v-150h-30q-13 0-21.5-8.5T120-850q0-13 8.5-21.5T150-880h60q13 0 21.5 8.5T240-850v180q0 13-8.5 21.5T210-640q-13 0-21.5-8.5ZM400-200q-17 0-28.5-11.5T360-240q0-17 11.5-28.5T400-280h400q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H400Zm0-240q-17 0-28.5-11.5T360-480q0-17 11.5-28.5T400-520h400q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H400Zm0-240q-17 0-28.5-11.5T360-720q0-17 11.5-28.5T400-760h400q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H400Z\"/>"],"chart":["<path d=\"M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h133v-133H200v133Zm213 0h134v-133H413v133Zm214 0h133v-133H627v133ZM200-413h133v-134H200v134Zm213 0h134v-134H413v134Zm214 0h133v-134H627v134ZM200-627h133v-133H200v133Zm213 0h134v-133H413v133Zm214 0h133v-133H627v133Z\"/>"],"chart1":["<path d=\"M200-120h107v-187H120v107q0 33 23.5 56.5T200-120Zm187 0h186v-187H387v187Zm266 0h107q33 0 56.5-23.5T840-200v-107H653v187ZM120-387h187v-186H120v186Zm267 0h186v-186H387v186Zm266 0h187v-186H653v186ZM120-653h187v-187H200q-33 0-56.5 23.5T120-760v107Zm267 0h186v-187H387v187Zm266 0h187v-107q0-33-23.5-56.5T760-840H653v187Z\"/>"],"note":["<path d=\"M200-200h360v-160q0-17 11.5-28.5T600-400h160v-360H200v560Zm0 80q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v367q0 16-6 30.5T817-337L623-143q-11 11-25.5 17t-30.5 6H200Zm240-280H320q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480h120q17 0 28.5 11.5T480-440q0 17-11.5 28.5T440-400Zm200-160H320q-17 0-28.5-11.5T280-600q0-17 11.5-28.5T320-640h320q17 0 28.5 11.5T680-600q0 17-11.5 28.5T640-560ZM200-200v-560 560Z\"/>"],"note1":["<path d=\"m560-200 200-200H600q-17 0-28.5 11.5T560-360v160Zm-360 80q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v367q0 16-6 30.5T817-337L623-143q-11 11-25.5 17t-30.5 6H200Zm120-280h120q17 0 28.5-11.5T480-440q0-17-11.5-28.5T440-480H320q-17 0-28.5 11.5T280-440q0 17 11.5 28.5T320-400Zm0-160h320q17 0 28.5-11.5T680-600q0-17-11.5-28.5T640-640H320q-17 0-28.5 11.5T280-600q0 17 11.5 28.5T320-560Z\"/>"],"yarn":["<path d=\"M280-80H122q-17 0-28.5-12.5T83-122q9-151 86-259.5T400-520v-120q-39-5-88-19t-94.5-38Q172-721 137-754.5T92-831q-5-19 6.5-34t31.5-15h700q20 0 31.5 15t6.5 34q-10 43-45 76.5T742.5-697Q697-673 648-659t-88 19v120q154 30 231 138.5T877-122q1 17-10.5 29.5T838-80H680q-17 0-28.5-11.5T640-120q0-17 11.5-28.5T680-160h115q-18-152-113.5-220T480-448q-106 0-201.5 68T165-160h115q17 0 28.5 11.5T320-120q0 17-11.5 28.5T280-80Zm362-659.5Q713-764 755-800H205q42 36 113 60.5T480-715q91 0 162-24.5ZM480-80q-33 0-56.5-23.5T400-160q0-17 6.5-31t17.5-25q12-12 32.5-24.5T505-266l92-37q12-5 21.5 4.5T623-277l-37 92q-13 28-25.5 48.5T536-104q-11 11-25 17.5T480-80Zm0-635Z\"/>"],"yarn1":["<path d=\"M280-80H122q-17 0-28.5-12.5T83-122q9-151 86-259.5T400-520v-120q-39-5-88-19t-94.5-38Q172-721 137-754.5T92-831q-5-19 6.5-34t31.5-15h700q20 0 31.5 15t6.5 34q-10 43-45 76.5T742.5-697Q697-673 648-659t-88 19v120q154 30 231 138.5T877-122q1 17-10.5 29.5T838-80H680q-17 0-28.5-11.5T640-120q0-17 11.5-28.5T680-160h115q-18-152-113.5-220T480-448q-106 0-201.5 68T165-160h115q17 0 28.5 11.5T320-120q0 17-11.5 28.5T280-80Zm200 0q-33 0-56.5-23.5T400-160q0-17 6.5-31t17.5-25q12-12 32.5-24.5T505-266l92-37q12-5 21.5 4.5T623-277l-37 92q-13 28-25.5 48.5T536-104q-11 11-25 17.5T480-80Z\"/>"],"down":["<path d=\"M459-381 314-526q-3-3-4.5-6.5T308-540q0-8 5.5-14t14.5-6h304q9 0 14.5 6t5.5 14q0 2-6 14L501-381q-5 5-10 7t-11 2q-6 0-11-2t-10-7Z\"/>"],"right":["<path d=\"M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z\"/>"],"updown":["<path d=\"m480-236 93-93q12-12 29-12t29 12q12 12 12 29t-12 29L508-148q-6 6-13 8.5t-15 2.5q-8 0-15-2.5t-13-8.5L329-271q-12-12-12-29t12-29q12-12 29-12t29 12l93 93Zm0-484-93 93q-12 12-29 12t-29-12q-12-12-12-29t12-29l123-123q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l123 123q12 12 12 29t-12 29q-12 12-29 12t-29-12l-93-93Z\"/>"],"plus":["<path d=\"M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z\"/>"],"minus":["<path d=\"M240-440q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h480q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H240Z\"/>"],"close":["<path d=\"M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z\"/>"],"check":["<path d=\"m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z\"/>"],"undo":["<path d=\"M320-200q-17 0-28.5-11.5T280-240q0-17 11.5-28.5T320-280h244q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l76 76q11 11 11 28t-11 28q-11 11-28 11t-28-11L188-572q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l144-144q11-11 28-11t28 11q11 11 11 28t-11 28l-76 76h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H320Z\"/>"],"trash":["<path d=\"M280-120q-33 0-56.5-23.5T200-200v-520q-17 0-28.5-11.5T160-760q0-17 11.5-28.5T200-800h160q0-17 11.5-28.5T400-840h160q17 0 28.5 11.5T600-800h160q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM428.5-291.5Q440-303 440-320v-280q0-17-11.5-28.5T400-640q-17 0-28.5 11.5T360-600v280q0 17 11.5 28.5T400-280q17 0 28.5-11.5Zm160 0Q600-303 600-320v-280q0-17-11.5-28.5T560-640q-17 0-28.5 11.5T520-600v280q0 17 11.5 28.5T560-280q17 0 28.5-11.5ZM280-720v520-520Z\"/>"],"warn":["<path d=\"M109-120q-11 0-20-5.5T75-140q-5-9-5.5-19.5T75-180l370-640q6-10 15.5-15t19.5-5q10 0 19.5 5t15.5 15l370 640q6 10 5.5 20.5T885-140q-5 9-14 14.5t-20 5.5H109Zm399.5-131.5Q520-263 520-280t-11.5-28.5Q497-320 480-320t-28.5 11.5Q440-297 440-280t11.5 28.5Q463-240 480-240t28.5-11.5Zm0-120Q520-383 520-400v-120q0-17-11.5-28.5T480-560q-17 0-28.5 11.5T440-520v120q0 17 11.5 28.5T480-360q17 0 28.5-11.5Z\"/>"],"aa":["<path d=\"M297.5-177.5Q280-195 280-220v-460H140q-25 0-42.5-17.5T80-740q0-25 17.5-42.5T140-800h400q25 0 42.5 17.5T600-740q0 25-17.5 42.5T540-680H400v460q0 25-17.5 42.5T340-160q-25 0-42.5-17.5Zm360 0Q640-195 640-220v-260h-60q-25 0-42.5-17.5T520-540q0-25 17.5-42.5T580-600h240q25 0 42.5 17.5T880-540q0 25-17.5 42.5T820-480h-60v260q0 25-17.5 42.5T700-160q-25 0-42.5-17.5Z\"/>"]};
+/* ---------- yarns, patterns, sample projects ---------- */
+const YARNS={
+  cobalt:{n:'Cobalt',c:'#2A3EA8',d:'#1B2A7C',l:'#4C62D0',t:'#FFFFFF'},
+  chalk:{n:'Chalk',c:'#EDEEE7',d:'#C6C9BD',l:'#FDFEFA',t:'#141A3C'},
+  tomato:{n:'Tomato',c:'#D43A21',d:'#A82814',l:'#EA6650',t:'#FFFFFF'},
+  mint:{n:'Mint',c:'#6BC7A2',d:'#45A37E',l:'#93DDBF',t:'#0F2B22'},
+  pine:{n:'Pine',c:'#257A63',d:'#154E3F',l:'#3C9A80',t:'#FFFFFF'},
+  lilac:{n:'Lilac',c:'#A9A0E6',d:'#8278C9',l:'#C6BFF5',t:'#1B1645'}
+};
+const LET='ABCD';
+/* Lantern Cardigan: one line per row, seven letters from the edge of the repeat (d=6) is built from d=0..6.
+   m = first colour, g = second colour; never more than two yarns in a row. */
+const LANTERN=[
+ ['ggggggg','A','A'],['mgmgmgm','B','A'],['ggggggg','A','A'],
+ ['mggmggm','D','A'],['mmgmmmg','D','A'],['mggmggm','D','A'],['ggggggg','A','A'],
+ ['mgmgmgm','A','B'],['ggggggg','B','B'],
+ ['mgggggm','A','B'],['mmgggmm','A','B'],['mmmgggm','A','B'],['mgmmggg','A','B'],
+ ['mmgmmgg','C','B'],['mggmmmg','C','B'],['mmgggmm','C','B'],['mggmmmg','C','B'],['mmgmmgg','C','B'],
+ ['mgmmggg','A','B'],['mmmgggm','A','B'],['mmgggmm','A','B'],['mgggggm','A','B'],
+ ['ggggggg','B','B'],['mgmgmgm','B','A'],['ggggggg','A','A'],
+ ['mgggmgg','C','A'],['mmgmmmg','C','A'],['gmmmgmm','C','A'],['ggggggg','C','C'],
+ ['gmmmgmm','A','D'],['ggggggg','D','D'],['mgmgmgm','D','A']
+];
+const PATTERNS={
+  lantern:{w:12,stitch:r=>'k',
+    yarnAt(r,i){const q=LANTERN[(r-1)%32],d=Math.abs(i-6);return LET.indexOf(q[0][d]==='m'?q[1]:q[2])}},
+  ropewalk:{w:12,stitch(r,i){
+      if(i<2||i>9)return 'p';
+      if(r%8===5)return i<6?'cf':'cb';
+      return 'k'},yarnAt:()=>0},
+  tide:{w:12,stitch(r,i){const q=r%4;
+      if(q===1)return ['t','t','o','k','o','k','o','k','o','k','t','t'][i];
+      if(q===3)return 'p';return 'k'},yarnAt:()=>0},
+  stocking:{w:12,stitch:()=>'k',yarnAt:()=>0},
+  garter:{w:12,stitch:r=>r%2?'k':'p',yarnAt:()=>0},
+  rib:{w:12,stitch:(r,i)=>i%4<2?'k':'p',yarnAt:()=>0}
+};
+const G=0.0175; /* grams in one stitch, estimated */
+function sample(){return {
+  cur:'lantern',tab:'row',
+  set:{size:100,side:'right',aloud:false,awake:false,letters:false},
+  projects:{
+    lantern:{name:'Lantern Cardigan',part:'Yoke, size 3',pat:'lantern',flat:true,rows:96,sts:168,row:47,place:0,
+      yarns:[{k:'cobalt',bought:200,left:93,at:41},{k:'chalk',bought:150,left:69,at:41},{k:'tomato',bought:50,left:27,at:41},{k:'mint',bought:50,left:26,at:41}],
+      notes:[{id:1,row:12,t:'Went down to 3.5 mm needles here. The left sleeve has to match.'},
+             {id:2,row:31,t:'Left out one Mint stitch at the button band. Fix it with duplicate stitch.'},
+             {id:3,row:48,t:'Change to the long cable before this row.'},
+             {id:4,row:64,t:'Try it on. Mum wants the yoke 2 cm deeper than the pattern.'}]},
+    ropewalk:{name:'Ropewalk Scarf',part:'Main piece',pat:'ropewalk',flat:true,rows:320,sts:48,row:117,place:0,
+      yarns:[{k:'pine',bought:300,left:208,at:112}],
+      notes:[{id:1,row:117,t:'Cross both cables over the spare needle, not the thumb.'}]},
+    tide:{name:'Tide Cowl',part:'Worked in the round',pat:'tide',flat:false,rows:80,sts:144,row:9,place:0,
+      yarns:[{k:'lilac',bought:100,left:96,at:1}],notes:[]}
+  }}}
+/* ---------- reading the pattern ---------- */
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='stitchmark-'+OS+'-1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){} if(!S||!S.projects)S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.projects[S.cur], pat=p=>PATTERNS[p.pat];
+const word=p=>p.flat?'Row':'Round', lc=p=>word(p).toLowerCase();
+const wrong=(p,r)=>p.flat&&r%2===0;            /* wrong-side row: read left to right */
+const ST={k:['K','knit'],p:['P','purl'],o:['YO','yarn over'],t:['K2tog','knit 2 together'],cf:['C4F','cable 4, front'],cb:['C4B','cable 4, back']};
+const multi=p=>p.yarns.length>1;
+function opAt(p,r,i){let s=pat(p).stitch(r,i);if(wrong(p,r)&&p.pat!=='garter')s=s==='k'?'p':s==='p'?'k':s;if(p.pat==='garter'&&p.flat)s='k';return s}
+/* one row as groups in working order */
+function groups(p,r){
+  const w=pat(p).w,seq=[];
+  for(let j=0;j<w;j++){const i=wrong(p,r)?j:w-1-j;seq.push({y:pat(p).yarnAt(r,i),s:opAt(p,r,i)})}
+  const key=q=>q.y+q.s;
+  let per=w;for(let q=1;q<w;q++){if(w%q)continue;if(seq.every((a,n)=>key(a)===key(seq[n%q]))){per=q;break}}
+  const out=[];
+  for(let n=0;n<per;n++){const a=seq[n],b=out[out.length-1];if(b&&key(b)===key(a))b.n++;else out.push({...a,n:1,from:n})}
+  return {per,times:p.sts/per,g:out,multi:multi(p),solid:per===1};
+}
+function label(p,x,solid){ /* big text on a tile */
+  if(multi(p))return solid?['all',LET[x.y]]:[x.n,LET[x.y]];
+  const t=ST[x.s][0];if(solid)return ['all',t];
+  if(x.s==='cf'||x.s==='cb')return ['',t];
+  if(x.s==='o'||x.s==='t')return ['',t,x.n>1?'× '+x.n:''];
+  return ['',t+x.n];
+}
+function say(p,x,solid){
+  if(multi(p))return (solid?'all stitches':x.n)+' in '+LET[x.y]+', '+YARNS[p.yarns[x.y].k].n;
+  const n=(x.s==='cf'||x.s==='cb')?'':solid?'all ':x.n+' ';return ST[x.s][1]+' '+n;
+}
+const short=(p,r)=>{const q=groups(p,r);return q.g.map(x=>label(p,x,q.solid).filter(t=>t!=='').join(' ')).join(', ')};
+const side=(p,r)=>!p.flat?(multi(p)?'Knit every stitch':'Right side'):wrong(p,r)?'Wrong side'+(multi(p)?', purl':''):'Right side'+(multi(p)?', knit':'');
+function foot(p,r){const q=groups(p,r);return q.solid?`All ${p.sts} stitches`:`${q.per} stitches, ${q.times} times`}
+/* yarn maths: estimated from the stitches, corrected whenever a ball is weighed */
+function use(p,y,a,b){let n=0;const w=pat(p).w;for(let r=a;r<=b;r++)for(let i=0;i<w;i++)if(pat(p).yarnAt(r,i)===y)n++;return n*(p.sts/w)*G}
+function yarn(p,y){const a=p.yarns[y],row=Math.min(p.row,p.rows+1);
+  const left=Math.max(0,a.left-(row>=a.at?use(p,y,a.at,row-1):-use(p,y,row,a.at-1))),need=use(p,y,row,p.rows);
+  let out=null,acc=left;if(left<need)for(let r=row;r<=p.rows;r++){acc-=use(p,y,r,r);if(acc<0){out=r;break}}
+  return {left:Math.round(left),need:Math.round(need),gap:Math.round(left)-Math.round(need),out,...YARNS[a.k],L:LET[y],a}}
+
+/* ---------- drawing the knitting ---------- */
+const mix=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=h(a),y=h(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const f1=n=>Math.round(n*10)/10;
+/* the two legs of one knit stitch in a cell x,y,w,h */
+function leg(x,y,w,h,m,sk=0){const X=u=>f1(x+(m?1-u:u)*w),Y=v=>f1(y+v*h),K=(u,v)=>f1(x+(m?1-u:u)*w+sk*(.5-v))+' '+Y(v);
+  return `M${K(.04,-.02)}C${K(.05,-.34)} ${K(.3,-.36)} ${K(.38,-.06)}C${K(.47,.3)} ${K(.54,.72)} ${K(.5,1.12)}C${K(.3,.98)} ${K(.04,.56)} ${K(.04,-.02)}Z`}
+function ply(x,y,w,h,m,sk=0){const K=(u,v)=>f1(x+(m?1-u:u)*w+sk*(.5-v))+' '+f1(y+v*h);return `M${K(.14,.02)}Q${K(.2,.5)} ${K(.42,.84)}M${K(.27,-.12)}Q${K(.32,.34)} ${K(.46,.62)}`}
+const bump=(x,y,w,h)=>`M${f1(x-.04*w)} ${f1(y+.62*h)}C${f1(x+.02*w)} ${f1(y-.02*h)} ${f1(x+.98*w)} ${f1(y-.02*h)} ${f1(x+1.04*w)} ${f1(y+.62*h)}C${f1(x+.9*w)} ${f1(y+1.0*h)} ${f1(x+.1*w)} ${f1(y+1.0*h)} ${f1(x-.04*w)} ${f1(y+.62*h)}Z`;
+/* rows r..1 hanging from y0 downwards */
+function knitted(p,top,y0,x0,sw,rh,maxY,n=12){
+  const pt=pat(p),B={},put=(k,d)=>{B[k]=(B[k]||'')+d};let out='';const w=pt.w;
+  const rows=[];for(let r=top;r>=1;r--){const y=y0+(top-r)*rh;if(y>maxY)break;rows.push([r,y])}
+  const end=rows.length?rows[rows.length-1][1]+rh:y0, base=YARNS[p.yarns[0].k];
+  if(!rows.length)return '';
+  out+=`<rect x="${x0}" y="${y0-rh*.2}" width="${n*sw}" height="${Math.min(end,maxY)-y0+rh*.35}" fill="${mix(base.d,'#0A0D20',.38)}"/>`;
+  for(let k=rows.length-1;k>=0;k--){const [r,y]=rows[k];const G0={};
+    const add=(c,l,d)=>{(G0[c]=G0[c]||{L:'',R:'',P:'',U:'',H:''})[l]+=d};let holes='',cab={b:'',bp:'',f:'',fp:''};
+    for(let j=0;j<n;j++){const i=j%w,s=pt.stitch(r,i),y1=pt.yarnAt(r,i),x=x0+j*sw,c=p.yarns[y1].k;
+      let cr=null;if(p.pat==='ropewalk'&&i>=2&&i<=9){const u=((r-5)%8+8)%8,v=u>4?u-8:u;if(Math.abs(v)<=1)cr=v}
+      if(s==='p'){add(c,'U',bump(x,y,sw,rh));continue}
+      if(cr!==null){const q=(i-2)%4,left=q<2,mir=i>5,t=[.22,.5,.78][cr+1],front=mir?!left:left;
+        const shift=(left?1:-1)*t*2*sw,sk=(left?-1:1)*sw*.6,X=x+shift;
+        const d=leg(X,y,sw,rh,0,-sk)+leg(X,y,sw,rh,1,-sk),pl=ply(X,y,sw,rh,0,-sk)+ply(X,y,sw,rh,1,-sk);
+        if(front){cab.f+=d;cab.fp+=pl}else{cab.b+=d;cab.bp+=pl}continue}
+      if(s==='o'){holes+=`<ellipse cx="${f1(x+sw/2)}" cy="${f1(y+rh*.42)}" rx="${f1(sw*.36)}" ry="${f1(rh*.5)}" class="hole"/>`;continue}
+      const sk=s==='t'?(i<6?sw*.3:-sw*.3):0;
+      add(c,'L',leg(x,y,sw,rh,0,sk));add(c,'R',leg(x,y,sw,rh,1,sk));add(c,'P',ply(x,y,sw,rh,0,sk)+ply(x,y,sw,rh,1,sk));
+    }
+    out+=holes;
+    for(const c in G0){const q=G0[c],y=YARNS[c];
+      if(q.U)out+=`<path d="${q.U}" fill="${y.c}" stroke="${y.d}" stroke-width="1.2"/>`;
+      if(q.L)out+=`<path d="${q.L}" fill="${y.c}"/><path d="${q.R}" fill="${mix(y.c,y.d,.5)}"/><path d="${q.P}" fill="none" stroke="${y.d}" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>`}
+    if(cab.f)out+=`<path d="${cab.b}" fill="${base.d}"/><path d="${cab.f}" fill="${base.l}"/><path d="${cab.fp}" fill="none" stroke="${base.d}" stroke-width="1.1"/>`;
+  }
+  if(rows[rows.length-1][0]===1&&end<maxY)for(let j=0;j<n*2;j++)out+=`<path d="${bump(x0+j*sw/2,end-rh*.12,sw/2,rh*.5)}" fill="${base.c}" stroke="${base.d}" stroke-width="1.2"/>`; /* cast-on edge */
+  return out}
+/* the live work: two needles that meet at the place in the row */
+function work(p,W,H,ny,rh){
+  const w=pat(p).w,sw=W/w,done=p.row>p.rows,r=Math.min(p.row,p.rows),top=p.row-1,y0=ny+rh*.72;
+  const q=groups(p,r),ltr=wrong(p,r);let n=0;for(let k=0;k<p.place&&k<q.g.length;k++)n+=q.g[k].n;
+  if(done)n=0;
+  const split=ltr?n*sw:W-n*sw;            /* where the needles meet */
+  let back='',front='',drop='';
+  for(let i=0;i<w;i++){const x=i*sw,cx=x+sw/2,worked=ltr?i<n:i>=w-n;
+    const yy=YARNS[p.yarns[worked?pat(p).yarnAt(r,i):pat(p).yarnAt(Math.max(1,top),i)].k];
+    if(top<1&&!worked){/* cast-on loops */}
+    back+=`<path d="M${f1(cx+sw*.24)} ${f1(y0+4)}Q${f1(cx+sw*.3)} ${f1(ny-13)} ${f1(cx+sw*.02)} ${f1(ny-12)}" stroke="${yy.d}" />`;
+    front+=`<path d="M${f1(cx+sw*.06)} ${f1(ny-12)}Q${f1(cx-sw*.34)} ${f1(ny-13)} ${f1(cx-sw*.24)} ${f1(y0+4)}" stroke="${yy.c}"/><path d="M${f1(cx-sw*.02)} ${f1(ny-10.5)}Q${f1(cx-sw*.3)} ${f1(ny-9)} ${f1(cx-sw*.22)} ${f1(y0)}" stroke="${yy.d}" stroke-opacity=".5" stroke-width="1.2"/>`}
+  const nl=split,t=8; /* needle half thickness */
+  const L=`<g transform="rotate(-1.6 ${f1(nl)} ${ny})"><path d="M-40 ${ny-t}H${f1(nl-26)}C${f1(nl-8)} ${ny-t} ${f1(nl+8)} ${ny-3} ${f1(nl+15)} ${ny}C${f1(nl+8)} ${ny+3} ${f1(nl-8)} ${ny+t} ${f1(nl-26)} ${ny+t}H-40Z" fill="url(#steel)"/></g>`;
+  const R=`<g transform="rotate(1.6 ${f1(nl)} ${ny})"><path d="M${W+40} ${ny-t}H${f1(nl+26)}C${f1(nl+8)} ${ny-t} ${f1(nl-8)} ${ny-3} ${f1(nl-15)} ${ny}C${f1(nl-8)} ${ny+3} ${f1(nl+8)} ${ny+t} ${f1(nl+26)} ${ny+t}H${W+40}Z" fill="url(#steel)"/></g>`;
+  const mx=Math.max(15,Math.min(W-15,split));
+  let strip='';if(!done)for(let i=0;i<w;i++){const yy=YARNS[p.yarns[pat(p).yarnAt(r,i)].k],s=pat(p).stitch(r,i);const worked=ltr?i<n:i>=w-n;
+    strip+=`<g ${worked?'opacity=".35"':''}><rect x="${f1(i*sw+1.5)}" y="${ny-42}" width="${f1(sw-3)}" height="19" rx="4" fill="${yy.c}" class="cell"/>${sym(s,i*sw+sw/2,ny-32.5,yy.t,i)}</g>`}
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FD"/><stop offset=".35" stop-color="#C3CADB"/><stop offset=".7" stop-color="#7F89A3"/><stop offset="1" stop-color="#535C78"/></linearGradient></defs>
+  ${strip}<g class="drop">${knitted(p,top,y0,0,sw,rh,H)}<g fill="none" stroke-width="6.5" stroke-linecap="round">${back}</g></g>
+  <g>${ltr?L+R:R+L}</g><g class="drop" fill="none" stroke-width="6.5" stroke-linecap="round">${front}</g>
+  ${done?'':`<g class="ring"><ellipse cx="${f1(mx)}" cy="${ny+3}" rx="7" ry="17" fill="none" stroke="#141A3C" stroke-width="8"/><ellipse cx="${f1(mx)}" cy="${ny+3}" rx="7" ry="17" fill="none" stroke="#FFD21F" stroke-width="4.5"/></g>`}</svg>`}
+function sym(s,x,y,c,i){const a=`fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"`;
+  if(s==='p')return `<circle cx="${f1(x)}" cy="${y}" r="2.6" fill="${c}"/>`;
+  if(s==='o')return `<circle cx="${f1(x)}" cy="${y}" r="4.6" ${a}/>`;
+  if(s==='t')return i<6?`<path d="M${f1(x-4)} ${y+5}L${f1(x+4)} ${y-5}M${f1(x)} ${y}L${f1(x+4)} ${y+5}" ${a}/>`:`<path d="M${f1(x+4)} ${y+5}L${f1(x-4)} ${y-5}M${f1(x)} ${y}L${f1(x-4)} ${y+5}" ${a}/>`;
+  if(s==='cf'||s==='cb'){const f=s==='cf'?1:-1;return `<path d="M${f1(x-6*f)} ${y+5}L${f1(x+6*f)} ${y-5}" ${a}/>`}
+  return ''}
+/* ---------- screens ---------- */
+const W=OS==='ios'?402:412, ios=OS==='ios';
+const I=n=>`<svg class="i" viewBox="${ICON[n][1]||(ios?'0 0 24 24':'0 -960 960 960')}" aria-hidden="true"><g fill="currentColor">${ICON[n][0]}</g></svg>`;
+let look=null, toastT=null, toastUndo=null, lastFocus=null, closing=null;
+const scr=$('#screen'),view=$('#view'),live=$('#live');
+
+function tiles(p){
+  const r=p.row,Z=OS==='ios'?196:212,w=W-32;
+  if(r>p.rows)return `<div class="tiles"><div class="tline" style="height:${Z}px"><p class="tile plain" style="font-size:64px"><b>Cast off</b></p></div></div>`;
+  const q=groups(p,r),n=q.g.length,per=n<=3?n:n===4?2:n<=6?3:4,L=Math.ceil(n/per),lines=[];
+  /* even lines, never a single one left over */
+  let k=0;for(let a=0;a<L;a++){const c=Math.ceil((n-k)/(L-a));lines.push(q.g.slice(k,k+c));k+=c}
+  const h=(Z-(L-1)*6)/L;let idx=0;
+  const sz=Math.min(...lines.map(l=>{const wts=l.map(x=>1+Math.min(x.n,6)*.09+(label(p,x,q.solid)[2]?1.1:label(p,x,q.solid).join('').length>3?.7:0)),sum=wts.reduce((a,b)=>a+b);
+    return Math.min(...l.map((x,i)=>{const t=label(p,x,q.solid),len=t[2]?7.4:Math.max(1.6,String(t[0]).length+String(t[1]).length+(t[0]!==''?.45:0));return ((w-(l.length-1)*6)*wts[i]/sum-16)/(len*.64)}))}).concat(h*.78,124*S.set.size/100));
+  return `<ol class="tiles" aria-label="${word(p)} ${r}, in working order">`+lines.map(l=>`<li class="tline" style="height:${f1(h)}px">`+l.map(x=>{const me=idx++,t=label(p,x,q.solid),y=YARNS[p.yarns[x.y].k],purl=!multi(p)&&x.s==='p';
+    const st=me<p.place?'done':me===p.place?'here':'',c=multi(p)||x.s==='k'?y:null;
+    return `<button class="tile ${st} ${c?'':'plain'}" data-act="place" data-k="${me}" ${me===p.place?'aria-current="step"':''} aria-label="${esc(say(p,x,q.solid))}${st==='done'?', done':''}" style="flex-grow:${(1+Math.min(x.n,6)*.09+(t[2]?1.1:t.join('').length>3?.7:0)).toFixed(2)};font-size:${f1(Math.min(sz,h*.78)*(S.set.size<100?S.set.size/100:1))}px;${c?`background:${c.c};color:${c.t};--edge:${c.d}`:''}"><span>${t[0]!==''?(q.solid?`<i>${t[0]}</i><b>${t[1]}</b>`:`<b>${t[0]}</b><i>${t[1]}</i>`):`<b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}`}</span></button>`}).join('')+'</li>').join('')+'</ol>'}
+
+function rowView(anim){
+  const p=P(),r=p.row,fin=r>p.rows,H=ios?874:836,top=ios?108:112,note=p.notes.find(n=>n.row===r),ny=ios?452:466;
+  const slot=fin?`<p class="slot">${p.notes.length?`${p.notes.length} notes are kept with the project`:'Nothing left to count'}</p>`
+   :note?`<button class="slot note" data-act="tab" data-tab="notes">${I('note')}<span>${esc(note.t)}</span></button>`
+   :`<p class="slot"><b>Next</b> ${r<p.rows?esc(short(p,r+1)):'cast off'}</p>`;
+  const main=fin?'Open projects':`${word(p)} ${r} done`;
+  return `<div class="row ${S.set.side}" style="height:${H}px">
+   <button class="fabric" data-act="${fin?'projects':'next'}" aria-label="${main}">${`<span class="art">${work(p,W,H,ny,ios?25.5:26)}</span>`}
+     <span class="go"><b>${main}</b>${fin?'':'<small>or tap anywhere on the knitting</small>'}</span></button>
+   <div class="read" style="top:${top}px">
+     <h1><button class="count ${(word(p)+' '+r).length>7?'long':''}" data-act="goto" aria-label="${fin?'All '+p.rows+' '+lc(p)+'s done':word(p)+' '+r+' of '+p.rows}. Go to another ${lc(p)}"><b>${fin?'Done':word(p)+' '+r}</b><span>${fin?'all '+p.rows+' '+lc(p)+'s':'of '+p.rows}</span>${I('updown')}</button></h1>
+     <p class="side">${fin?'':side(p,r)+`<br>${foot(p,r)}`}</p>
+     ${tiles(p)}${slot}
+   </div>
+   <button class="back" data-act="prev" ${r<=1?'disabled':''} aria-label="Go back one ${lc(p)}">${I('undo')}<span>Back</span></button>
+  </div>`}
+
+function chartView(){
+  const p=P(),pt=pat(p),w=pt.w,cw=ios?25:26,ch=22,gx=(W-w*cw)/2,top=14,H=p.rows*ch+top*2,y=r=>top+(p.rows-r)*ch,me=Math.min(p.row,p.rows),lk=look||me;
+  const sq={},let_=[];let s='';
+  const lo=p.rows>120?Math.max(1,me-60):1, hi=p.rows>120?Math.min(p.rows,me+60):p.rows; /* long pieces: the 120 rows around your place */
+  const Y=r=>top+(hi-r)*ch,HH=(hi-lo+1)*ch+top*2;
+  for(let r=p.row;r<=hi;r++)for(let i=0;i<w;i++){const k=p.yarns[pt.yarnAt(r,i)].k,x=gx+i*cw,yy=Y(r);sq[k]=(sq[k]||'')+`M${f1(x+1)} ${yy+1}h${cw-2}v${ch-2}h-${cw-2}z`;
+    if(multi(p)){if(S.set.letters)s+=`<text x="${f1(x+cw/2)}" y="${yy+15.5}" fill="${YARNS[k].t}">${LET[pt.yarnAt(r,i)]}</text>`}else s+=sym(pt.stitch(r,i),x+cw/2,yy+ch/2,YARNS[k].t,i)}
+  const nums=[];for(let r=lo;r<=hi;r++){if(r===me)continue;const wr=wrong(p,r);nums.push(`<text x="${wr?gx-8:W-gx+8}" y="${Y(r)+15.5}" text-anchor="${wr?'end':'start'}">${r}</text>`)}
+  const sub=Object.assign({},p);
+  const work0=p.row>lo?`<svg x="0" y="${Y(p.row-1)}" width="${W}" height="${(p.row-lo)*ch+4}" viewBox="0 ${0} ${W} ${(p.row-lo)*ch+4}">${knitted(p,p.row-1,0,gx,cw,ch,(p.row-lo)*ch-1)}</svg>`:'';
+  const band=(r,c)=>`<g class="${c}"><rect x="${f1(gx-(c==='mine'?44:4))}" y="${Y(r)-3}" width="${f1(w*cw+(c==='mine'?88:8))}" height="${ch+6}" rx="9"/></g>`;
+  return `<div class="scroll chart" id="sc"><header class="big"><h1>Chart</h1><p>${w} stitches repeat ${p.sts/w} times. Below your place it shows what you have knitted.</p></header>
+   ${multi(p)?`<div class="seg" role="radiogroup" aria-label="What the squares show">${[['Colours',false],['Letters',true]].map(([t,v])=>`<button role="radio" aria-checked="${S.set.letters===v}" data-act="letters" data-v="${v?1:''}">${ios?'':S.set.letters===v?I('check'):''}${t}</button>`).join('')}</div>`:''}
+   <div class="grid" role="slider" tabindex="0" aria-label="${word(p)} to look at" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${lk}" aria-valuetext="${word(p)} ${lk}: ${esc(short(p,lk))}" data-hi="${hi}" data-lo="${lo}" data-top="${top}" data-ch="${ch}">
+   <svg width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}" aria-hidden="true">
+   ${p.row<=p.rows?band(me,'mine'):''}${work0}<g>${Object.keys(sq).map(k=>`<path d="${sq[k]}" fill="${YARNS[k].c}" class="sq"/>`).join('')}</g><g class="lt">${s}</g><g class="nm">${nums.join('')}</g>
+   ${p.row<=p.rows?`<text class="mn" x="${wrong(p,me)?gx-8:W-gx+8}" y="${Y(me)+16}" text-anchor="${wrong(p,me)?'end':'start'}">${me}</text>`:''}
+   ${lk!==me?band(lk,'looked'):''}</svg></div>
+   <section class="legend"><h2>${multi(p)?'Yarns':'Signs'}</h2><ul>${multi(p)?p.yarns.map((a,i)=>`<li><i style="background:${YARNS[a.k].c};color:${YARNS[a.k].t}">${LET[i]}</i>${YARNS[a.k].n}</li>`).join(''):legend(p)}</ul></section></div>
+   <div class="lookbar"><div class="lk"><button data-act="look" data-d="-1" aria-label="Look one ${lc(p)} down" ${lk<=lo?'disabled':''}>${I('minus')}</button><p aria-live="polite"><b>${word(p)} ${lk}</b><span>${lk===p.row?'Your place: ':''}${esc(short(p,lk))}</span></p><button data-act="look" data-d="1" aria-label="Look one ${lc(p)} up" ${lk>=hi?'disabled':''}>${I('plus')}</button></div>
+   ${lk!==p.row&&look?`<button class="btn main" data-act="move">Move my place to ${lc(p)} ${lk}</button>`:''}</div>`}
+function legend(p){const seen=new Set();for(let r=1;r<=8;r++)for(let i=0;i<12;i++)seen.add(pat(p).stitch(r,i));const y=YARNS[p.yarns[0].k];
+  const T={k:'Knit',p:'Purl',o:'Yarn over',t:'Two together',cf:'Cable 4, front',cb:'Cable 4, back'};
+  return [...seen].map(s=>`<li><i style="background:${y.c}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${sym(s,14,14,y.t,0)}</svg></i>${T[s]}</li>`).join('')}
+
+function notesView(){
+  const p=P(),s=[...p.notes].sort((a,b)=>a.row-b.row),ahead=s.filter(n=>n.row>=p.row),past=s.filter(n=>n.row<p.row).reverse();
+  const li=n=>`<li><button class="nrow" data-act="editnote" data-id="${n.id}"><span class="nn"><small>${word(p)}</small><b>${n.row}</b></span><span class="nt">${esc(n.t)}${n.row>=p.row?`<em>${n.row===p.row?'This '+lc(p):'In '+(n.row-p.row)+' '+lc(p)+(n.row-p.row>1?'s':'')}</em>`:''}</span></button></li>`;
+  return `<div class="scroll" id="sc"><header class="big"><h1>Notes</h1><p>${s.length?`A note shows up when you reach its ${lc(p)}.`:''}</p></header>
+  ${!s.length?`<div class="empty"><h2>No notes for ${esc(p.name)}</h2><p>Write down a change or a mistake. It comes back when you reach that ${lc(p)}.</p><button class="btn main" data-act="addnote">${I('plus')}Add a note to ${lc(p)} ${Math.min(p.row,p.rows)}</button></div>`:''}
+  ${ahead.length?`<h2 class="gh">Coming up</h2><ul class="list">${ahead.map(li).join('')}</ul>`:''}
+  ${past.length?`<h2 class="gh">Already knitted</h2><ul class="list">${past.map(li).join('')}</ul>`:''}</div>
+  ${!ios&&s.length?`<button class="fab" data-act="addnote">${I('plus')}Add note</button>`:''}`}
+
+function cakes(ys){
+  const n=ys.length,H=212,base=196,mx=Math.max(...ys.map(y=>Math.max(y.left,y.need)),1),cw=n>1?74:150,g=(W-32-n*cw)/n;let s='';
+  ys.forEach((y,i)=>{const x=16+g/2+i*(cw+g),h=Math.max(4,y.left/mx*150),ny=base-Math.max(3,y.need/mx*150),t=base-h;
+    let st='';for(let a=-cw;a<cw+h;a+=9)st+=`M${f1(x-4)} ${f1(t+a)}L${f1(x+cw+4)} ${f1(t+a+34)}`;
+    let st2='';for(let a=-cw;a<cw+h;a+=9)st2+=`M${f1(x-4)} ${f1(t+a+34)}L${f1(x+cw+4)} ${f1(t+a)}`;
+    const id='ck'+i;
+    if(y.gap<0)s+=`<rect x="${f1(x+1)}" y="${f1(ny)}" width="${cw-2}" height="${f1(t-ny+8)}" rx="6" class="miss"/>`;
+    s+=`<clipPath id="${id}"><rect x="${f1(x)}" y="${f1(t)}" width="${cw}" height="${f1(h)}" rx="${Math.min(10,h/2)}"/></clipPath><g clip-path="url(#${id})"><rect x="${f1(x)}" y="${f1(t)}" width="${cw}" height="${f1(h)}" fill="${y.c}"/><path d="${st2}" stroke="${mix(y.c,y.d,.55)}" stroke-width="2.4" fill="none"/><path d="${st}" stroke="${y.d}" stroke-width="2" fill="none"/><path d="${st}" transform="translate(0 -2.2)" stroke="${y.l}" stroke-width="1.4" fill="none"/></g>
+    <rect x="${f1(x+.5)}" y="${f1(t+.5)}" width="${cw-1}" height="${f1(h-1)}" rx="${Math.min(10,h/2)}" class="cedge"/>
+    <ellipse cx="${f1(x+cw/2)}" cy="${f1(t+1)}" rx="${cw/2-5}" ry="5" fill="${mix(y.c,y.l,.6)}" stroke="${y.d}" stroke-width="1"/><ellipse cx="${f1(x+cw/2)}" cy="${f1(t+1)}" rx="9" ry="2.4" fill="${y.d}"/>
+    <path d="M${f1(x-7)} ${f1(ny)}H${f1(x+cw+7)}" class="needo"/><path d="M${f1(x-7)} ${f1(ny)}H${f1(x+cw+7)}" class="need"/>`});
+  return `<svg class="cakes" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ys.map(y=>`${y.n}: about ${y.left} grams left, about ${y.need} needed`).join('. ')}"><path d="M0 ${base}H${W}V${H}H0Z" class="shelf"/>${s}</svg>`}
+function yarnView(){
+  const p=P(),ys=p.yarns.map((_,i)=>yarn(p,i)),bad=ys.filter(y=>y.gap<0);
+  const h=p.row>p.rows?'The knitting is done':bad.length?`${bad[0].n} runs out in ${lc(p)} ${bad[0].out||p.rows}`:ys.length>1?'Every yarn lasts to the end':'This yarn lasts to the end';
+  return `<div class="scroll yarn" id="sc"><header class="big"><h1>Yarn</h1></header><p class="answer">${bad.length?I('warn'):I('check')}<span><b>${h}</b>${bad.length?`About ${-bad[0].gap} g short. ${p.rows-(bad[0].out||p.rows)+1} ${lc(p)}s are left from there.`:'Estimated from the stitches still to knit.'}</span></p>
+   <div class="stage">${cakes(ys)}<p class="key"><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" class="needo"/><path d="M0 5H26" class="need"/></svg>The line marks what the rest of the pattern needs</p></div>
+   <ul class="list ylist">${ys.map((y,i)=>`<li><button class="yrow" data-act="weigh" data-y="${i}"><i style="background:${y.c};color:${y.t}">${y.L}</i><span class="yn"><b>${y.n}</b><small>Used about ${y.a.bought-y.left} g of ${y.a.bought} g</small></span><span class="yl"><b>${y.left} g left</b><small class="${y.gap<0?'bad':''}">${y.gap<0?`${-y.gap} g short`:`${y.gap} g to spare`}</small></span>${ios?I('right'):''}</button></li>`).join('')}</ul>
+   <p class="hint">Numbers are estimates. Weigh a ball and tap it here to correct them.</p></div>`}
+
+function draw(anim){
+  const p=P();scr.dataset.tab=S.tab;scr.dataset.bar=S.tab==='row'&&p.row>17?'light':'dark';
+  $('#proj b').textContent=p.name;$('#proj').setAttribute('aria-label','Project: '+p.name+'. Change project');
+  const act=$('#act');const add=S.tab==='notes';
+  act.hidden=S.tab==='notes'&&!ios;act.dataset.act=add?'addnote':'reading';act.setAttribute('aria-label',add?'Add a note':'Reading settings');act.innerHTML=add?I('plus'):I('aa');
+  const sc=$('#sc'),y=sc?sc.scrollTop:0,same=view.dataset.v===S.tab+S.cur;
+  view.innerHTML={row:rowView,chart:chartView,notes:notesView,yarn:yarnView}[S.tab]();
+  view.dataset.v=S.tab+S.cur;
+  const s2=$('#sc');if(s2){if(same)s2.scrollTop=y;else if(S.tab==='chart')toPlace(s2)}
+  $$('#tabs button').forEach(b=>{const on=b.dataset.tab===S.tab;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('.ic',b).innerHTML=I(b.dataset.ic+(on&&!ios?'1':''))});
+  if(anim&&S.tab==='row'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$$('.drop').forEach(d=>d.animate&&d.animate([{transform:`translateY(${-25*anim}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}));
+  save()}
+function toPlace(s){const g=$('.grid');if(!g)return;const r=look||Math.min(P().row,P().rows);s.scrollTop=(g.offsetTop||0)+(g.dataset.hi-r)*g.dataset.ch-300}
+
+/* ---------- speech, wake lock ---------- */
+function speak(){const p=P();if(!('speechSynthesis' in window)||p.row>p.rows)return;speechSynthesis.cancel();const q=groups(p,p.row);
+  speechSynthesis.speak(new SpeechSynthesisUtterance(`${word(p)} ${p.row}. `+q.g.map(x=>say(p,x,q.solid)).join('. ')))}
+let lock=null;async function awake(on){try{if(on&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(lock){lock.release();lock=null}}catch(e){}}
+
+/* ---------- sheets ---------- */
+function sheet(title,body,o={}){
+  lastFocus=document.activeElement;const d=$('#sheet');$('#sheetwrap').hidden=false;$('#app').inert=true;scr.dataset.sheet=1;
+  d.className='sheet '+(o.cls||'');d.setAttribute('aria-label',title);
+  d.innerHTML=`<form novalidate data-form="${o.form||''}"><div class="grab"></div><header>${ios?`<button type="button" class="round" data-act="close" aria-label="Close">${I('close')}</button>`:''}<h2>${title}</h2>${ios?(o.save?`<button class="round ok" aria-label="${o.save}">${I('check')}</button>`:'<span class="round ghost"></span>'):''}</header><div class="body">${body}</div>${ios?'':`<footer>${o.save?`<button type="button" class="btn text" data-act="close">Cancel</button><button class="btn main">${o.save}</button>`:'<button type="button" class="btn text" data-act="close">Close</button>'}</footer>`}</form>`;
+  const f=$('[autofocus]',d)||$('button',d);f&&f.focus({preventScroll:true})}
+function close_(){if(!$('#menu').hidden)closeMenu();$('#sheetwrap').hidden=true;$('#app').inert=false;delete scr.dataset.sheet;$('#sheet').innerHTML='';if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
+const field=(id,lab,inp,help='')=>`<div class="field" id="f-${id}"><label for="${id}">${lab}</label>${help?`<p class="help" id="h-${id}">${help}</p>`:''}${inp}<p class="err" id="e-${id}" hidden></p></div>`;
+const step=(id,v,min,max,unit='')=>`<div class="stepper"><button type="button" data-act="step" data-for="${id}" data-d="-1" aria-label="One less">${I('minus')}</button><input id="${id}" inputmode="numeric" autocomplete="off" value="${v}" data-min="${min}" data-max="${max}" aria-describedby="e-${id}">${unit?`<span class="unit">${unit}</span>`:''}<button type="button" data-act="step" data-for="${id}" data-d="1" aria-label="One more">${I('plus')}</button></div>`;
+function bad(id,msg){const f=$('#f-'+id),e=$('#e-'+id);f.classList.toggle('bad',!!msg);e.hidden=!msg;e.innerHTML=msg?I('warn')+esc(msg):'';const i=$('#'+id);msg?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return !!msg}
+function num(id,what){const i=$('#'+id),a=+i.dataset.min,b=+i.dataset.max,t=i.value.trim(),v=+t;if(t===''||!/^\d+$/.test(t)||v<a||v>b){bad(id,`Enter ${what} from ${a} to ${b}.`);return null}bad(id,'');return v}
+const slider=(id,v,min,max,st,lab,txt)=>`<input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}" style="--p:${(v-min)/(max-min)*100}%" aria-label="${lab}" aria-valuetext="${txt}">`;
+const sw=(k,t,sub)=>`<button type="button" class="swrow" role="switch" aria-checked="${!!S.set[k]}" data-act="toggle" data-k="${k}"><span><b>${t}</b><small>${sub}</small></span><span class="sw"><i>${!ios&&S.set[k]?I('check'):''}</i></span></button>`;
+const sizeWord=v=>v<90?'Small':v<110?'Large':'Largest';
+
+const SHEETS={
+  projects(){sheet('Projects',`<ul class="list plist">${Object.entries(S.projects).map(([id,p])=>{const on=id===S.cur;return `<li><button type="button" class="prow" data-act="pick" data-id="${id}" ${on?'aria-current="true"':''}><svg class="sw8" width="64" height="56" viewBox="0 0 64 56" aria-hidden="true"><rect width="64" height="56" class="swbg"/>${knitted(p,Math.max(p.row-1,0),-4,-16,8,6.4,60)}</svg><span><b>${esc(p.name)}</b><small>${p.row>p.rows?'Finished':`${word(p)} ${p.row} of ${p.rows}`}</small></span>${ios?(on?I('check'):''):`<span class="radio ${on?'on':''}"></span>`}</button></li>`}).join('')}</ul><button type="button" class="btn tonal wide" data-act="newproject">${I('plus')}Count a new project</button>`)},
+  reading(){sheet('Reading',`<div class="field"><div class="lrow"><span class="lab" id="lsz">Size of the row letters</span><output id="szo">${sizeWord(S.set.size)}</output></div><div class="aa"><span aria-hidden="true">A</span>${slider('size',S.set.size,70,130,10,'Size of the row letters',sizeWord(S.set.size))}<span aria-hidden="true">A</span></div></div>
+    <div class="field"><span class="lab" id="lside">Hand that taps</span><div class="seg" role="radiogroup" aria-labelledby="lside">${[['left','Left'],['right','Right']].map(([v,t])=>`<button type="button" role="radio" aria-checked="${S.set.side===v}" data-act="side" data-v="${v}">${!ios&&S.set.side===v?I('check'):''}${t}</button>`).join('')}</div></div>
+    <div class="group">${sw('aloud','Read each row aloud','For when your eyes are on the needles')}${sw('awake','Keep the screen on','While the row is open')}</div>
+    <button type="button" class="btn text wide" data-act="reset">Put the sample projects back</button>`,{cls:'low'})},
+  goto(){const p=P();sheet(`Go to ${lc(p)}`,field('gr',`${word(p)} on your needles`,step('gr',Math.min(p.row,p.rows),1,p.rows),`Count the ${lc(p)}s in your knitting, then set the number. Notes and yarn follow.`),{form:'goto',save:`Go to this ${lc(p)}`,cls:'low'})},
+  note(n){const p=P();sheet(n?'Edit note':'New note',field('nt','Note',`<textarea id="nt" rows="4" autocomplete="off" aria-describedby="e-nt" autofocus>${n?esc(n.t):''}</textarea>`)+field('nr',`Show it at ${lc(p)}`,step('nr',n?n.row:Math.min(p.row,p.rows),1,p.rows))+(n?`<button type="button" class="btn del wide" data-act="delnote" data-id="${n.id}">${I('trash')}Delete note</button>`:''),{form:'note'+(n?':'+n.id:''),save:'Save note'})},
+  weigh(i){const p=P(),y=yarn(p,i);sheet(`Weigh ${y.n}`,field('wg','Left on the scale',step('wg',y.left,0,y.a.bought,'g'),`The rest of the pattern needs about ${y.need} g.`)+slider('wgs',y.left,0,y.a.bought,1,'Left on the scale',y.left+' grams')+`<p class="verdict" id="vd"></p>`,{form:'weigh:'+i,save:'Save weight',cls:'low'});verdict(i)},
+  newproject(){sheet('New project',field('pn','Project name',`<input id="pn" autocomplete="off" aria-describedby="e-pn" autofocus>`)+
+    field('ps','Stitch',select('ps',[['stocking','Stocking stitch'],['garter','Garter stitch'],['rib','Rib, 2 by 2']],'stocking'))+
+    `<div class="two">${field('pc','Stitches cast on',step('pc',96,12,480))}${field('pr','Rows to knit',step('pr',120,1,900))}</div>`+
+    `<fieldset class="field"><legend>Yarn colour</legend><div class="swatches">${Object.entries(YARNS).map(([k,y],i)=>`<label><input type="radio" name="yc" value="${k}" ${k==='tomato'?'checked':''}><i style="--c:${y.c};--t:${y.t}">${I('check')}</i><span>${y.n}</span></label>`).join('')}</div></fieldset>`,{form:'new',save:'Start counting'})}
+};
+function verdict(i){const p=P(),v=+$('#wg').value,y=yarn(p,i),d=$('#vd');if(!/^\d+$/.test($('#wg').value.trim())){d.textContent='';return}const g=Math.round(v-y.need);d.innerHTML=(g<0?I('warn'):I('check'))+`<span>${g<0?`About ${-g} g short of the end`:`Lasts to the end, about ${g} g to spare`}</span>`;d.classList.toggle('bad',g<0)}
+/* select: a button that opens the platform's own menu */
+function select(id,opts,v){return `<button type="button" class="select" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu" data-act="select" data-v="${v}" data-o='${esc(JSON.stringify(opts))}'><span>${opts.find(o=>o[0]===v)[1]}</span>${I(ios?'updown':'down')}</button>`}
+function openMenu(b){const m=$('#menu'),o=JSON.parse(b.dataset.o);m.dataset.for=b.id;b.parentNode.append(m);
+  m.innerHTML=o.map(([v,t])=>`<button type="button" role="option" aria-selected="${v===b.dataset.v}" data-act="option" data-v="${v}">${ios?`<i>${v===b.dataset.v?I('check'):''}</i>`:''}<span>${t}</span></button>`).join('');
+  m.hidden=false;b.setAttribute('aria-expanded','true');($('[aria-selected=true]',m)||m.firstChild).focus()}
+function closeMenu(){const m=$('#menu');if(m.hidden)return;m.hidden=true;const b=$('#'+m.dataset.for);scr.append(m);if(b){b.setAttribute('aria-expanded','false');b.focus()}}
+
+function toast(t,undo){clearTimeout(toastT);toastUndo=undo;const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>${undo?'<button data-act="undo">Undo</button>':''}`;e.hidden=false;toastT=setTimeout(()=>e.hidden=true,7000)}
+const hideToast=()=>{clearTimeout(toastT);$('#toast').hidden=true};
+function goRow(r,d){const p=P();p.row=r;p.place=0;look=null;draw(d);live.textContent=r>p.rows?'All rows done. Cast off.':`${word(p)} ${r}. ${short(p,r)}`;if(S.set.aloud)speak()}
+
+/* ---------- what each control does ---------- */
+const ACT={
+  tab(b){S.tab=b.dataset.tab;look=null;hideToast();draw()},
+  next(){const p=P();if(p.row<=p.rows){navigator.vibrate&&navigator.vibrate(12);hideToast();goRow(p.row+1,1)}},
+  prev(){const p=P();if(p.row>1){hideToast();goRow(p.row-1,-1)}},
+  place(b){const p=P(),k=+b.dataset.k;p.place=p.place===k?(groups(p,p.row).g.length>k+1?k+1:0):k;draw();const n=$(`.tile[data-k="${k}"]`);n&&n.focus({preventScroll:true})},
+  projects(){SHEETS.projects()},reading(){SHEETS.reading()},goto(){SHEETS.goto()},addnote(){SHEETS.note()},
+  editnote(b){SHEETS.note(P().notes.find(n=>n.id==b.dataset.id))},
+  weigh(b){SHEETS.weigh(+b.dataset.y)},
+  newproject(){close_();SHEETS.newproject()},
+  pick(b){hideToast();S.cur=b.dataset.id;look=null;close_();draw();$('#proj').focus({preventScroll:true})},
+  close(){close_()},
+  letters(b){S.set.letters=!!b.dataset.v;draw();$('.seg [aria-checked=true]').focus({preventScroll:true})},
+  look(b){const p=P(),g=$('.grid'),me=Math.min(p.row,p.rows);look=Math.max(+g.dataset.lo,Math.min(+g.dataset.hi,(look||me)+(+b.dataset.d)));if(look===p.row)look=null;draw();const s=$('#sc'),y=(g=>g.offsetTop+(g.dataset.hi-(look||me))*g.dataset.ch)($('.grid'));if(y<s.scrollTop+130||y>s.scrollTop+520)s.scrollTop=y-300;const n=$(`.lk [data-d="${b.dataset.d}"]`);n&&n.focus({preventScroll:true})},
+  move(){const p=P(),was=p.row;const to=look;goRow(to);toast(`Your place is now ${lc(p)} ${to}`,()=>{goRow(was)})},
+  step(b){const i=$('#'+b.dataset.for),v=parseInt(i.value)||0;i.value=Math.max(+i.dataset.min,Math.min(+i.dataset.max,v+(+b.dataset.d)));i.dispatchEvent(new Event('input',{bubbles:true}))},
+  toggle(b){const k=b.dataset.k;S.set[k]=!S.set[k];b.setAttribute('aria-checked',S.set[k]);if(!ios)$('.sw i',b).innerHTML=S.set[k]?I('check'):'';if(k==='awake')awake(S.set[k]);if(k==='aloud'){if(S.set[k])speak();else window.speechSynthesis&&speechSynthesis.cancel()}save()},
+  side(b){S.set.side=b.dataset.v;$$('.seg button',$('#sheet')).forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);if(!ios)x.innerHTML=(on?I('check'):'')+(x.dataset.v==='left'?'Left':'Right')});draw()},
+  reset(){const old=JSON.stringify(S);S=sample();close_();draw();toast('Sample projects are back',()=>{S=JSON.parse(old);draw()})},
+  delnote(b){const p=P(),i=p.notes.findIndex(n=>n.id==b.dataset.id),n=p.notes.splice(i,1)[0];close_();draw();toast(`Note for ${lc(p)} ${n.row} deleted`,()=>{p.notes.splice(i,0,n);draw()})},
+  undo(){const u=toastUndo;hideToast();u&&u()},
+  select(b){b.getAttribute('aria-expanded')==='true'?closeMenu():openMenu(b)},
+  option(b){const s=$('#'+$('#menu').dataset.for);s.dataset.v=b.dataset.v;$('span',s).textContent=$('span',b).textContent;closeMenu()}
+};
+const FORM={
+  goto(){const p=P(),v=num('gr','a '+lc(p));if(v===null)return 'gr';const was=p.row;close_();goRow(v);if(v!==was)toast(`Moved from ${lc(p)} ${was} to ${v}`,()=>goRow(was))},
+  note(id){const p=P(),t=$('#nt').value.trim();const a=bad('nt',t?'':'Write a few words, so you know what to do there.');const r=num('nr','a '+lc(p));if(a)return 'nt';if(r===null)return 'nr';
+    if(id){const n=p.notes.find(n=>n.id==id);n.t=t;n.row=r}else p.notes.push({id:Date.now(),t,row:r});close_();S.tab==='row'||(S.tab='notes');draw();toast(`Note saved for ${lc(p)} ${r}`)},
+  weigh(i){const p=P(),v=num('wg','a weight in grams');if(v===null)return 'wg';const a=p.yarns[i],old={...a};a.left=v;a.at=p.row;close_();draw();toast(`${YARNS[a.k].n}: ${v} g at ${lc(p)} ${p.row}`,()=>{Object.assign(a,old);draw()})},
+  new(){const nm=$('#pn').value.trim(),a=bad('pn',nm?'':'Give it a name, like “Blue socks”.'),c=num('pc','a number'),r=num('pr','a number');
+    let c2=c;if(c!==null&&c%4){bad('pc','Use a number that divides by 4.');c2=null}
+    if(a)return 'pn';if(c2===null)return 'pc';if(r===null)return 'pr';
+    const id='p'+Date.now(),w=Math.ceil(c*r*G*1.15/50)*50;S.projects[id]={name:nm,part:'',pat:$('#ps').dataset.v,flat:true,rows:r,sts:c,row:1,place:0,yarns:[{k:$('[name=yc]:checked').value,bought:w,left:w,at:1}],notes:[]};
+    hideToast();S.cur=id;S.tab='row';close_();draw()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
+  if(!$('#menu').hidden&&!e.target.closest('#menu')&&!(b&&b.dataset.act==='select')){closeMenu();return}
+  if(e.target.id==='scrim'){close_();return}
+  if(b&&!b.disabled){ACT[b.dataset.act](b);return}
+  const g=e.target.closest('.grid');if(g){const y=e.clientY-g.getBoundingClientRect().top-g.dataset.top,r=g.dataset.hi-Math.floor(y/g.dataset.ch);look=Math.max(+g.dataset.lo,Math.min(+g.dataset.hi,r));if(look===P().row)look=null;draw()}});
+document.addEventListener('submit',e=>{e.preventDefault();const [k,a]=e.target.dataset.form.split(':');if(!FORM[k])return;const wrong=FORM[k](a);if(wrong)$('#'+wrong).focus()});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.type==='range'){t.style.setProperty('--p',(t.value-t.min)/(t.max-t.min)*100+'%')}
+  if(t.id==='size'){S.set.size=+t.value;$('#szo').textContent=sizeWord(S.set.size);t.setAttribute('aria-valuetext',sizeWord(S.set.size));draw()}
+  if(t.id==='wgs'){$('#wg').value=t.value;t.setAttribute('aria-valuetext',t.value+' grams')}
+  if(t.id==='wg'){const s=$('#wgs');s.value=t.value;s.style.setProperty('--p',(s.value/s.max)*100+'%')}
+  if(t.id==='wg'||t.id==='wgs')verdict(+t.closest('form').dataset.form.split(':')[1]);
+  const f=t.closest('.field.bad');if(f&&t.id)bad(t.id,'')});
+document.addEventListener('keydown',e=>{const m=$('#menu'),open=!m.hidden;
+  if(e.key==='Escape'){if(open)closeMenu();else if(!$('#sheetwrap').hidden)close_();return}
+  const d={ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
+  if(open){e.preventDefault();const o=$$('button',m);o[(o.indexOf(document.activeElement)+d+o.length)%o.length].focus();return}
+  const a=document.activeElement;
+  if(a.classList.contains('grid')){e.preventDefault();ACT.look({dataset:{d:e.key==='ArrowUp'||e.key==='ArrowRight'?1:-1}});$('.grid').focus({preventScroll:true})}
+  else if(a.getAttribute('role')==='radio'){e.preventDefault();const o=$$('[role=radio]',a.parentNode);const n=o[(o.indexOf(a)+d+o.length)%o.length];n.focus();n.click()}
+  else if(a.id==='ps'&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();openMenu(a)}});
+draw();
+</script>
+</body>
+</html>

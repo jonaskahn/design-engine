@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><title>Loomdraft for macOS</title>
+<!-- Loomdraft for macOS. Icons are drawn stand-ins for SF Symbols; text uses the system font. -->
+<style>
+:where(*,*::before,*::after){box-sizing:border-box}
+:where(body,h1,h2,h3,p,dl,dd,hr){margin:0}
+:where(button,input){font:inherit;color:inherit;letter-spacing:inherit}
+:where(button){background:none;border:0;padding:0;text-align:inherit}
+[hidden]{display:none!important} /* the attribute must win over every display rule */
+html{color-scheme:light dark;background:var(--desk)}
+body{min-height:100vh;display:grid;place-items:center;background:var(--desk);color:var(--fg);font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--track,0);-webkit-font-smoothing:antialiased;overflow:auto}
+#stage{position:relative;width:1280px;height:800px;overflow:hidden;background:var(--desk);user-select:none;-webkit-user-select:none}
+input{user-select:text;-webkit-user-select:text}
+#win{position:absolute;display:grid;overflow:hidden;background:var(--panel);color:var(--fg)}
+.ic{flex:none;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#canvas{position:relative;overflow:hidden;background:var(--ground);outline:0;min-width:0;min-height:0}
+#canvas.scrolls{overflow:auto}
+#loom{display:block;touch-action:none}
+#canvas:focus-visible::after{content:"";position:sticky;display:block;inset:0;height:0}
+.num{font-size:11px;fill:var(--ground-fg);font-variant-numeric:tabular-nums}
+.reg{font-weight:600}
+#empty{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:320px;text-align:center;display:grid;gap:10px;justify-items:center;padding:20px;background:var(--panel);border-radius:12px;box-shadow:var(--pop-shadow)}
+#empty h2{font-size:1.15em}
+.dim{color:var(--dim)}
+.dim.more{padding:8px 10px}
+#insp{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--insp)}
+.pane{flex:1;min-height:0;display:flex;flex-direction:column}
+.big{display:flex;align-items:center;gap:12px}
+.big b{font-size:44px;line-height:46px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.verdict{display:flex;align-items:center;gap:6px;color:var(--bad);font-weight:600}
+.verdict.good{color:var(--good)}
+.note{display:flex;gap:6px;color:var(--bad)}
+#floats{flex:1;min-height:0;overflow:auto;outline:0}
+.frow{display:flex;align-items:center;gap:8px;cursor:default}
+.frow .fl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow b{font-weight:600}
+.frow svg{flex:none}
+.fn{width:18px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.clear{display:grid;gap:6px;justify-items:start;padding:14px 12px}
+#fix{display:grid;gap:8px}
+#fix p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld{display:grid;gap:5px;min-width:0}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.sel>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf{width:100%;min-width:0;outline:0}
+.err{display:flex;gap:6px;color:var(--bad)}
+.err .ic,.note .ic,.verdict .ic{margin-top:0;color:currentColor}
+/* slider: the system's own range input, track and knob drawn per platform */
+.rng{appearance:none;-webkit-appearance:none;display:block;width:100%;height:var(--rh);margin:0;background:none;outline:0}
+.rng::-webkit-slider-runnable-track{height:var(--th);border-radius:99px;background:var(--trk)}
+.rng::-moz-range-track{height:var(--th);border-radius:99px;background:var(--trk)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:20px;height:20px;border-radius:50%;background:var(--knob);border:var(--knob-b);box-shadow:var(--knob-s);margin-top:calc((var(--th) - 20px)/2)}
+.rng::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;background:var(--knob);border:var(--knob-b);box-shadow:var(--knob-s)}
+.cb{position:relative;display:inline-flex;align-items:center}
+.cb input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.cb i{flex:none;display:grid;place-items:center;color:transparent}
+.yrow{display:flex;align-items:center;gap:10px;width:100%}
+.yrow .yn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tick{width:16px}
+#dyes{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.dye{height:26px;border-radius:6px;background:var(--d);box-shadow:inset 0 0 0 1px var(--casing);display:grid;place-items:center}
+.ysec{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pop{position:absolute;z-index:40;display:flex;flex-direction:column;max-height:780px;overflow:auto;background:var(--pop);color:var(--fg);box-shadow:var(--pop-shadow)}
+.pop .mi{display:flex;align-items:center;gap:8px;width:100%;white-space:nowrap;outline:0;cursor:default}
+.pop .ml{flex:1}.pop .mk{width:16px;height:16px;flex:none}.pop .mh{color:var(--dim);margin-left:20px}
+.pop .mi:disabled{color:var(--dis)}
+.pop hr{border:0;height:1px;background:var(--line);flex:none}
+#tip{position:absolute;z-index:60;pointer-events:none;white-space:nowrap}
+#dlg{position:absolute;inset:0;z-index:30}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.dialog{position:absolute;background:var(--dialog);color:var(--fg);box-shadow:var(--dlg-shadow)}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.keys{display:grid;gap:8px}.keys div{display:flex;justify-content:space-between;gap:24px}.keys dd{color:var(--dim)}
+#desk{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;color:var(--fg)}
+#desk>div{background:var(--panel);padding:20px 24px;border-radius:12px;display:grid;gap:12px;justify-items:center;box-shadow:var(--pop-shadow)}
+button:focus-visible,.sel:focus-visible,[role=option]:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+#canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent-line)}
+.rng:focus-visible,.cb input:focus-visible+i{border-radius:5px;outline:2px solid var(--accent-line);outline-offset:2px}
+#floats:focus-visible{box-shadow:inset 0 0 0 2px var(--accent-line)}
+button:disabled{cursor:default}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .1s ease-out}@keyframes pop{from{opacity:0}}#toast{animation:pop .15s ease-out}.dialog{animation:pop .15s ease-out}}
+@media (forced-colors:active){.sel,.btn,.tf,.cb input,.cb i{border:1px solid ButtonText}[aria-selected=true],[aria-checked=true],[aria-pressed=true]{outline:2px solid Highlight}}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,sans-serif}
+:root{--fs:13px;--lh:16px;--track:-.006em;
+--desk:#a9b8c6;--panel:#f6f7f8;--insp:#eceef1;--fg:#1d1f24;--dim:#5b6069;--dis:#9a9ea6;--line:#d3d7dc;--ground:#dde4ea;--ground-fg:#3d4653;--bar:#9daab8;--mark:#171c2b;--casing:#5d6878;--accent:#0064d8;--accent-line:#0064d8;--on-accent:#fff;--hot:#e5002b;--bad:#b80022;--good:#0c6b34;
+--ctl:#fff;--ctl-line:#c3c8cf;--track-bg:#cbd0d7;--pop:#f7f8f9;--pop-shadow:0 0 0 .5px #0003,0 10px 30px #0003;--dialog:#f2f3f5;--dlg-shadow:0 0 0 .5px #0004,0 20px 60px #0005;--scrim:#0000001f;--seg:#dfe2e7;--seg-on:#fff;--th:4px;--rh:22px;--knob:#fff;--knob-b:0;--knob-s:0 0 0 .5px #0003,0 1px 4px #0004}
+@media (prefers-color-scheme:dark){:root{--desk:#28323d;--panel:#26282c;--insp:#2d3035;--fg:#eceef2;--dim:#a9aeb8;--dis:#6d727b;--line:#3f434a;--ground:#333a44;--ground-fg:#c6ced9;--bar:#6b7685;--mark:#f0f3f8;--casing:#11141a;--accent:#0a6be0;--accent-line:#5cb8ff;--hot:#ff2d4b;--bad:#ff8a94;--good:#6fdc93;--ctl:#43474e;--ctl-line:#565b63;--track-bg:#545962;--pop:#33363b;--pop-shadow:0 0 0 .5px #fff3,0 10px 30px #0008;--dialog:#303338;--seg:#3a3e44;--seg-on:#5d626b}}
+@media (prefers-contrast:more){:root{--dim:var(--fg);--line:var(--fg);--ctl-line:var(--fg)}}
+#menubar{position:absolute;inset:0 0 auto;height:24px;display:flex;align-items:center;padding:0 10px;background:#e9eef3cc;z-index:5;color:#14161b}
+#menubar button{height:24px;padding:0 10px;border-radius:5px}#menubar button.open{background:#0000001f}#menubar .app{font-weight:700}
+#menubar .clock{margin-left:auto;padding:0 8px;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){#menubar{background:#1b2129;color:#eceef2}#menubar button.open{background:#ffffff2b}}
+#win{left:32px;top:38px;width:1216px;height:746px;border-radius:16px;grid-template:52px minmax(0,1fr) 26px/minmax(0,1fr) 284px;grid-template-areas:"bar insp" "canvas insp" "stat insp";box-shadow:0 0 0 .5px #0005,0 22px 60px #0005}
+#win.noinsp{grid-template-columns:minmax(0,1fr) 0}#win.max{left:0;top:24px;width:1280px;height:776px;border-radius:0}
+.bar{grid-area:bar;display:flex;align-items:center;gap:8px;padding:0 12px 0 20px}
+.lights{display:flex;gap:8px;margin-right:12px}.lights button{width:20px;height:20px;margin:0 -4px;display:grid;place-items:center}.lights i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px #0003;display:grid;place-items:center;color:#0000}.lights button:nth-child(1) i{background:#ff5f57}.lights button:nth-child(2) i{background:#febc2e}.lights button:nth-child(3) i{background:#28c840}.lights:hover i{color:#0009}.lights .ic{width:10px;height:10px}
+.ttl{min-width:0;margin-right:auto}.ttl h1{font-size:13px;line-height:16px;font-weight:700;white-space:nowrap}.ttl p{font-size:11px;line-height:14px;color:var(--dim);white-space:nowrap}
+.grp{display:flex;align-items:center;height:32px;border-radius:16px;background:var(--ctl);box-shadow:0 0 0 .5px var(--ctl-line),0 1px 3px #0000001a;padding:0 2px}
+.tb{height:28px;min-width:30px;padding:0 9px;border-radius:14px;display:flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap}.tb:hover:not(:disabled),.tb.open{background:#8081851f}.tb:active:not(:disabled){background:#80818545}.tb[aria-pressed=true]{background:#80818540}.tb:disabled{color:var(--dis)}.tb .ic{width:16px;height:16px}.tb .dn{width:10px;height:10px;color:var(--dim)}
+.seg{display:flex;padding:2px;border-radius:16px;background:var(--seg);height:32px}.seg button{height:28px;padding:0 14px;border-radius:14px;flex:1;text-align:center;white-space:nowrap}.seg [aria-selected=true]{background:var(--seg-on);font-weight:600;box-shadow:0 1px 3px #0000002e}
+.seg.s{height:26px;border-radius:13px}.seg.s button{height:22px;border-radius:11px;padding:0 10px}
+#canvas{grid-area:canvas;border-top:1px solid var(--line)}
+.stat{grid-area:stat;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:11px;line-height:14px;color:var(--fg);min-width:0}.stat .idle{color:var(--dim)}.stat .z{margin-left:auto}
+#toast{display:flex;align-items:center;gap:8px;margin-left:auto}#toast+.z{margin-left:0}#toast .ic{width:13px;height:13px;color:var(--good)}.tbtn{color:var(--accent-line);font-weight:600;min-height:20px;padding:0 4px;border-radius:5px}
+#insp{grid-area:insp;border-left:1px solid var(--line)}
+.ih{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px}.ih .seg{flex:1}
+.pad{padding:0 16px}.hero{padding:6px 16px 12px;display:grid;gap:8px}
+.big{line-height:16px}.hero .sub{color:var(--dim)}
+.btn{min-height:24px;padding:3px 12px;border-radius:7px;background:var(--ctl);box-shadow:0 0 0 .5px var(--ctl-line),0 1px 1px #00000014}.btn:active{filter:brightness(.92)}.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:none;font-weight:600}.btn:disabled{color:var(--dis);box-shadow:0 0 0 .5px var(--ctl-line)}
+#fix .btn{min-height:28px;border-radius:14px}
+#fix{font-size:12px;line-height:15px;padding:0 16px 12px}
+.lh{display:flex;align-items:center;gap:6px;padding:8px 10px 6px 16px;border-top:1px solid var(--line);font-weight:700}.lh .tb{min-width:24px;height:24px;padding:0;width:24px}.lh span:nth-child(2){margin-right:auto;color:var(--dim);font-weight:400}
+#floats{padding:0 8px 8px}.frow{height:24px;padding:0 8px;border-radius:6px;font-size:12px}.frow[aria-selected=true]{background:var(--accent);color:#fff;--dim:#fff;--fg:#fff;--casing:#fff}
+.opts{border-top:1px solid var(--line);padding:12px 16px 14px;display:grid;gap:9px}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:8px}.row>span:first-child,.row>label:first-child{text-align:right;white-space:nowrap;color:var(--fg)}.row .v{font-size:11px;line-height:14px;color:var(--dim);grid-column:2;margin-top:-6px}
+.sel{height:24px;padding:0 4px 0 10px;border-radius:7px;background:var(--ctl);box-shadow:0 0 0 .5px var(--ctl-line),0 1px 1px #00000014;width:100%}.sel .ic{width:16px;height:16px;padding:2px;border-radius:5px;background:var(--accent);color:#fff;stroke-width:2.2}.sel:active{filter:brightness(.95)}
+.tf{height:24px;padding:0 8px;border:0;border-radius:6px;background:var(--ctl);box-shadow:0 0 0 .5px var(--ctl-line),inset 0 1px 1px #00000012}.tf:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 50%,transparent),0 0 0 1px var(--accent)}.tf[data-bad]{box-shadow:0 0 0 1.5px var(--bad)}
+.err{font-size:11px;line-height:14px}
+.cb{gap:6px;min-height:20px;margin-right:14px}.cb i{width:16px;height:16px;border-radius:5px;background:var(--ctl);box-shadow:0 0 0 .5px var(--ctl-line),inset 0 1px 1px #00000012}.cb i .ic{width:12px;height:12px;stroke-width:2.2}.cb input:checked+i{background:var(--accent);color:#fff;box-shadow:none}
+.rng.col{--th:8px}
+#pyarn{padding:4px 16px 14px;gap:12px;overflow:auto}#yarns{display:grid;gap:2px;margin:0 -8px}.yrow{height:34px;padding:0 8px;border-radius:7px}.yrow:hover{background:#80818518}.yrow[aria-checked=true]{background:#8081852e;font-weight:600}.yrow .dim{font-size:11px;font-weight:400}.yrow .tick{color:var(--accent-line)}
+.ybtn{display:flex;gap:8px;flex-wrap:wrap}.hr{height:1px;background:var(--line)}.hint{font-size:11px;line-height:14px;color:var(--dim)}
+.pop{border-radius:10px;padding:5px}.pop .mi{height:22px;padding:0 10px 0 6px;border-radius:5px}.pop .mi:focus:not(:disabled){background:var(--accent);color:#fff;--dim:#fff}.pop .mi:not(:has(.mk)){padding-left:10px}.pop .mk .ic{width:13px;height:13px;margin:1.5px}.pop hr{margin:5px 10px}.mhd{font-size:11px;line-height:14px;font-weight:600;color:var(--dim);padding:6px 10px 3px}.mhd:not(:first-child){border-top:1px solid var(--line);margin-top:5px;padding-top:8px}
+#tip{font-size:11px;line-height:14px;padding:4px 8px;border-radius:5px;background:var(--pop);box-shadow:var(--pop-shadow)}
+.dialog{top:90px;left:calc(50% - 184px);width:368px;border-radius:16px;padding:20px}.db{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.dialog h2{font-size:13px;line-height:16px;font-weight:700}.df{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.df .btn{min-width:80px;min-height:28px;border-radius:14px}
+.dialog .fld{grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px}.dialog .fld>span:first-child{text-align:right}.dialog .two{grid-template-columns:minmax(0,1fr);gap:12px}.dialog .err{margin-left:120px;margin-top:-6px}
+</style></head><body>
+<div id="stage"><nav id="menubar" class="mbar" role="menubar" aria-label="Menu bar"><button role="menuitem" class="app" data-menu="app" aria-haspopup="menu" aria-expanded="false">Loomdraft</button><button role="menuitem" class="" data-menu="file" aria-haspopup="menu" aria-expanded="false">File</button><button role="menuitem" class="" data-menu="edit" aria-haspopup="menu" aria-expanded="false">Edit</button><button role="menuitem" class="" data-menu="draft" aria-haspopup="menu" aria-expanded="false">Draft</button><button role="menuitem" class="" data-menu="yarn" aria-haspopup="menu" aria-expanded="false">Yarn</button><button role="menuitem" class="" data-menu="viewm" aria-haspopup="menu" aria-expanded="false">View</button><button role="menuitem" class="" data-menu="window" aria-haspopup="menu" aria-expanded="false">Window</button><button role="menuitem" class="" data-menu="help" aria-haspopup="menu" aria-expanded="false">Help</button><span class="clock">Fri 1 Jan 09:41</span></nav>
+<main id="win" aria-label="Loomdraft"><header class="bar" data-drag>
+<div class="lights"><button aria-label="Close" data-act="close"><i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4"/></svg></i></button><button aria-label="Minimise" data-act="min"><i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5h10"/></svg></i></button><button aria-label="Enter Full Screen" data-act="max"><i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v10.4M2.8 8h10.4"/></svg></i></button></div>
+<div class="ttl"><h1><span data-b="name"></span><span class="dim" style="font-weight:400" data-b="edited"></span></h1><p data-b="sub"></p></div>
+<div class="grp"><button class="tb" aria-label="Undo" data-tip="Undo ⌘Z" data-act="undo"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3 2.5 6l3 3M2.5 6h6.6a3.7 3.7 0 0 1 0 7.4H6"/></svg></button><button class="tb" aria-label="Redo" data-tip="Redo ⇧⌘Z" data-act="redo"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3l3 3-3 3M13.5 6H6.9a3.7 3.7 0 0 0 0 7.4H10"/></svg></button></div>
+<div class="grp"><button class="tb" data-menu="fill" aria-haspopup="menu" aria-expanded="false" data-tip="Fill the threading, treadling or tie-up">Fill <svg class="ic dn" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg></button></div>
+<div class="seg" role="tablist" aria-label="View"><button role="tab" data-on="view:draft" data-act="view" data-arg="draft">Draft</button><button role="tab" data-on="view:cloth" data-act="view" data-arg="cloth">Cloth</button></div>
+<div class="grp"><button class="tb" data-on="side:back" data-act="side" aria-label="Show the back" data-tip="Show the back ⌘B"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8v12.4M5.8 4.2 2 11.8h3.8zM10.2 4.2l3.8 7.6h-3.8z"/></svg> Back</button><button class="tb" data-menu="zoom" aria-haspopup="menu" aria-expanded="false" aria-label="Zoom"><span data-b="zoom"></span><svg class="ic dn" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg></button></div>
+<div class="grp"><button class="tb" aria-label="Export" data-tip="Export ⌘E" data-act="export"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2.6M5 5.4l3-3 3 3M3 8.5v4.7h10V8.5"/></svg></button><button class="tb" id="showinsp" aria-label="Inspector" data-tip="Hide or show the inspector ⌘I" data-on="insp" data-act="insp"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.2h12v9.6H2zM9.8 3.2v9.6"/></svg></button></div>
+</header>
+<div id="canvas" tabindex="0" role="application" aria-label="Weaving draft. Arrow keys move, Space hangs or ties. T, U, R, W and F jump to threading, tie-up, treadling, warp and weft."><svg id="loom" role="img" aria-label="Draft and cloth"></svg><div id="empty" hidden><h2>No thread is on a shaft yet</h2><p class="dim">Click a shaft line above the cloth to hang a thread there, or fill the whole warp.</p><button class="btn primary" data-act="fillth" data-arg="straight">Thread straight</button></div></div>
+<footer class="stat"><span data-b="status"></span><div id="toast" hidden></div></footer>
+<aside id="insp" aria-label="Inspector"><div class="ih"><div class="seg" role="tablist" aria-label="Inspector"><button role="tab" data-on="tab:floats" data-act="tab" data-arg="floats">Floats</button><button role="tab" data-on="tab:yarn" data-act="tab" data-arg="yarn">Yarn</button></div></div>
+<section class="pane" id="pfloats" role="tabpanel" aria-label="Floats">
+<div class="hero"><div class="verdict" data-b="verdict"></div><div class="big"><b data-b="big"></b><div><div data-b="bigunit"></div><div class="sub" data-b="len"></div></div></div><div data-b="gauge"></div><div class="note" data-b="loose" hidden></div></div>
+<div id="fix" hidden></div>
+<div class="lh"><span>Longest first</span><span></span><button class="tb" aria-label="Previous long float" data-tip="Previous ⇧⌘G" data-act="prev"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8l4-4 4 4"/></svg></button><button class="tb" aria-label="Next long float" data-tip="Next ⌘G" data-act="next"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg></button></div>
+<div id="floats" role="listbox" tabindex="0" aria-label="Floats over the limit"></div>
+<div class="opts"><div class="row"><span id="purpose-l">Cloth for</span><button type="button" class="sel" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="purpose-l purpose-v" data-sel="purpose"><span id="purpose-v"></span><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2l3-3 3 3M5 9.8l3 3 3-3"/></svg></button></div>
+<div class="row"><span>Limit</span><input type="range" class="rng" id="limit" min="2" max="15" aria-label="Longest float allowed, in threads"><span class="v" data-b="limit"></span></div>
+<div class="row"><label for="sett" data-b="settlabel"></label><input class="tf" id="sett" inputmode="decimal" autocomplete="off" style="width:64px" aria-describedby="sett-err"></div><p class="err" id="sett-err" hidden></p>
+<div class="row"><span>Check</span><span><label class="cb"><input type="checkbox" data-check="face"><i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.6l3.3 3.3L13 4.7"/></svg></i><span>Face</span></label><label class="cb"><input type="checkbox" data-check="back"><i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.6l3.3 3.3L13 4.7"/></svg></i><span>Back</span></label></span></div></div>
+</section>
+<section class="pane" id="pyarn" role="tabpanel" aria-label="Yarn" hidden>
+<div id="yarns" role="radiogroup" aria-label="Yarns"></div><div class="ybtn"><button class="btn" data-act="addyarn">Add yarn</button><button class="btn" data-act="rmyarn">Remove</button></div><p class="hint" data-b="paint"></p>
+<div class="ybtn"><button class="btn" data-act="allwarp">Paint all warp</button><button class="btn" data-act="allweft">Paint all weft</button></div>
+<div class="hr"></div>
+<div class="row"><label for="yname">Name</label><input class="tf" id="yname" maxlength="24" autocomplete="off"></div>
+<div id="dyes" role="radiogroup" aria-label="Dye colours"></div>
+<div class="row"><span>Hue</span><input type="range" class="rng col" id="hue" min="0" max="360" aria-label="Hue"></div><div class="row"><span>Depth</span><input type="range" class="rng col" id="depth" min="8" max="95" aria-label="Depth, dark to light"></div>
+<div class="row"><label for="yhex">Hex</label><input class="tf" id="yhex" maxlength="7" autocomplete="off" spellcheck="false" style="width:96px" aria-describedby="yhex-err"></div><p class="err" id="yhex-err" hidden></p>
+<div class="hr"></div><label class="cb"><input type="checkbox" data-check="greys"><i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.6l3.3 3.3L13 4.7"/></svg></i><span>Show in greys</span></label><p class="hint">In grey you see whether two yarns differ enough for the pattern to show.</p><p class="hint" data-b="rmwhy"></p>
+</section></aside></main>
+<div id="desk" hidden><div><span data-b="away"></span><button class="btn" data-act="reopen">Open Loomdraft</button></div></div>
+<div id="dlg" hidden></div><div id="tip" role="tooltip" hidden></div><div id="live" class="vh" role="status" aria-live="polite"></div></div>
+<template id="i-undo"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3 2.5 6l3 3M2.5 6h6.6a3.7 3.7 0 0 1 0 7.4H6"/></svg></template><template id="i-redo"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3l3 3-3 3M13.5 6H6.9a3.7 3.7 0 0 0 0 7.4H10"/></svg></template><template id="i-plus"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v10.4M2.8 8h10.4"/></svg></template><template id="i-minus"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8h10.4"/></svg></template><template id="i-x"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4"/></svg></template><template id="i-check"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.6l3.3 3.3L13 4.7"/></svg></template><template id="i-down"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg></template><template id="i-up"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8l4-4 4 4"/></svg></template><template id="i-updown"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2l3-3 3 3M5 9.8l3 3 3-3"/></svg></template><template id="i-right"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 4l4 4-4 4"/></svg></template><template id="i-panel"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.2h12v9.6H2zM9.8 3.2v9.6"/></svg></template><template id="i-menu"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></template><template id="i-more"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01"/></svg></template><template id="i-export"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2.6M5 5.4l3-3 3 3M3 8.5v4.7h10V8.5"/></svg></template><template id="i-open"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.8V3.4h4l1.5 1.8H14v7.6z"/></svg></template><template id="i-warn"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.3 14.3 13.3H1.7zM8 6.6v3.1M8 11.5v.01"/></svg></template><template id="i-ok"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9M5.2 8.2l2 2 3.7-4.1"/></svg></template><template id="i-min"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5h10"/></svg></template><template id="i-max"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></template><template id="i-flip"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8v12.4M5.8 4.2 2 11.8h3.8zM10.2 4.2l3.8 7.6h-3.8z"/></svg></template><template id="i-sel"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2l3-3 3 3M5 9.8l3 3 3-3"/></svg></template>
+<script>var P={mac:true,open:['harbour'],unit:'cm',size:(m,i)=>[(m?1280:1216)-(i?284:0),(m?776:746)-78],gauge:252,popGap:5,top:24,listAlign:'over',overY:0,overX:6,okFirst:false,settings:'Settings',done:'Done',edited:' — Edited',maxName:'Enter Full Screen',toastIcon:true,hint:'Point at the cloth to follow a thread to its shaft',
+k:k=>'⌘'+k,
+menus:({mi,K,V,docs,FILL,TIES,...x})=>{const d=()=>x.D,S={sep:1};const D0=()=>window.__loom.D();return{
+app:()=>[mi('About Loomdraft','about'),S,mi('Settings…','settings',0,{key:'⌘,'}),S,mi('Hide Loomdraft','min',0,{key:'⌘H'}),S,mi('Quit Loomdraft','quit',0,{key:'⌘Q'})],
+file:()=>[mi('New Draft…','new',0,{key:'⌘N'}),{head:'Open Recent'},...Object.values(docs).map(q=>mi(q.name,'open',q.id)),S,mi('Close','close',0,{key:'⌘W'}),mi('Save','save',0,{key:'⌘S',off:D0().saved}),mi('Export…','export',0,{key:'⌘E'})],
+edit:()=>{const q=D0(),u=q.undo[q.undo.length-1],r=q.redo[q.redo.length-1];return[mi(u?'Undo '+u[0]:'Undo','undo',0,{key:'⌘Z',off:!u}),mi(r?'Redo '+r[0]:'Redo','redo',0,{key:'⇧⌘Z',off:!r}),S,mi('Find Next Long Float','next',0,{key:'⌘G',off:!window.__loom.F().over.length}),mi('Find Previous Long Float','prev',0,{key:'⇧⌘G',off:!window.__loom.F().over.length})]},
+draft:()=>[{head:'Threading'},...Object.keys(FILL).map(k=>mi(FILL[k][0],'fillth',k)),{head:'Treadling'},...['straight','point','broken'].map(k=>mi(FILL[k][0],'filltr',k)),mi('As Threaded','filltr','writ'),{head:'Tie-up'},...Object.keys(TIES).map(k=>mi(TIES[k][0].replace(/ (\w)/g,(m,a)=>' '+a.toUpperCase()),'tie',k))],
+yarn:()=>[{head:'Paint With'},...D0().yarns.map((y,i)=>mi(y[0],'yarn',i,{on:i===V.yarn})),S,mi('Add Yarn','addyarn'),mi('Paint All Warp','allwarp'),mi('Paint All Weft','allweft')],
+viewm:()=>[mi('Draft','view','draft',{key:'⌘1',on:V.view==='draft'}),mi('Cloth','view','cloth',{key:'⌘2',on:V.view==='cloth'}),S,mi('Show Back of Cloth','side',0,{key:'⌘B',on:V.side==='back'}),mi('Mark Long Floats','marks',0,{on:V.marks}),mi('Show in Greys','greys',0,{on:V.greys}),S,mi('Zoom In','zoomin',0,{key:'⌘+',on:false}),mi('Zoom Out','zoomout',0,{key:'⌘−',on:false}),mi('Zoom to Fit','zoom','0',{key:'⌘0',on:false}),S,mi(V.insp?'Hide Inspector':'Show Inspector','insp',0,{key:'⌘I',on:false}),mi('Enter Full Screen','max',0,{on:false})],
+window:()=>[mi('Minimize','min',0,{key:'⌘M'}),mi('Zoom','max'),S,mi(D0().name,'open',D0().id)],
+help:()=>[mi('Keyboard Shortcuts','keys')]}}};</script>
+<script>
+/* Loomdraft: draft engine, drawing and interaction. P (platform) is set before this script. */
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n1=x=>Math.round(x*10)/10, rng=n=>[...Array(n).keys()];
+const plural=(n,a,b)=>n+' '+(n===1?a:b||a+'s');
+
+/* ---------- sample drafts ---------- */
+const point=(n,s,o=0)=>rng(n).map(i=>{const r=2*s-2,k=(i+o)%r;return k<s?k:r-k});
+const straight=(n,s)=>rng(n).map(i=>i%s);
+const broken=(n,s)=>rng(n).map(i=>{const k=i%(2*s);return k<s?k:(s-1-((k-s+s/2)%s))});
+const advance=(n,s,g)=>rng(n).map(i=>(Math.floor(i/g)+i%g)%s);
+const twill=(t,s,ups)=>rng(t).map(k=>rng(s).map(x=>ups.includes((x-k+s*9)%s)));
+const bands=(n,list)=>{const o=[];while(o.length<n)for(const [c,k] of list)for(let i=0;i<k&&o.length<n;i++)o.push(c);return o};
+const knot=(m,t,s)=>{m[t][s]=!m[t][s];return m};
+const samples=()=>({
+ harbour:{name:'Harbour runner',E:70,P:42,S:8,T:8,th:point(70,8),tr:point(42,8),tie:knot(twill(8,8,[0,1,2,4]),0,4),
+  yarns:[['Fjord','#1f45a8'],['Chalk','#f1f3ea'],['Marigold','#f5ad12'],['Beetroot','#8c1d4f']],
+  warp:bands(70,[[0,11],[1,3],[0,14],[1,3],[0,39]]).map((c,i)=>i>69-28?[...Array(11).fill(0),...Array(3).fill(1),...Array(14).fill(0)][69-i]:c),
+  weft:rng(42).map(i=>[6,7,8,34,35,36].includes(i)?3:2),purpose:'runner',limit:5,sett:8},
+ pinewood:{name:'Pinewood throw',E:64,P:40,S:8,T:8,th:advance(64,8,5),tr:rng(40).map(i=>[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,6,5,4,3,2,1,0,7,6,5,4,3,2,1,0,7][i%32]),tie:knot(twill(8,8,[0,1,2,4]),5,5),
+  yarns:[['Spruce','#0f5b47'],['Lichen','#c9d94a'],['Cloudberry','#ff8a3c'],['Frost','#dfeef2']],
+  warp:bands(64,[[0,14],[3,2]]),weft:rng(40).map(i=>[14,15,16,17].includes(i)?2:1),purpose:'throw',limit:5,sett:5},
+ heather:{name:'Heather towels',E:60,P:42,S:8,T:8,
+  th:rng(60).map(i=>[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,6,5,4,3,2,1,0,7,6,5,4,3,2,1][i%30]),tr:point(42,8),tie:knot(twill(8,8,[0,1,2,4]),1,4),
+  yarns:[['Linen','#ece6d6'],['Lagoon','#1397a3'],['Heather','#8a6bc4'],['Soot','#23252d']],
+  warp:rng(60).map(i=>[14,15,16,44,45,46].includes(i)?3:0),weft:rng(42).map(i=>i%14>10?2:1),purpose:'towel',limit:5,sett:10}
+});
+const PURPOSE=[['towel','Towels',5],['scarf','Scarf',5],['runner','Table runner',5],['throw','Throw or blanket',5],['hanging','Wall hanging',9],['custom','My own limit',0]];
+const DYES=[['Madder','#c2332b'],['Cloudberry','#ff8a3c'],['Marigold','#f5ad12'],['Lichen','#c9d94a'],['Clover','#1e8f5a'],['Spruce','#0f5b47'],['Lagoon','#1aa3ad'],['Cornflower','#3d6fe0'],['Fjord','#1f45a8'],['Heather','#8a6bc4'],['Beetroot','#8c1d4f'],['Walnut','#5b4034'],['Chalk','#f1f3ea'],['Linen','#ece6d6'],['Pewter','#8b929c'],['Soot','#23252d']];
+
+/* ---------- state ---------- */
+const docs=samples();
+for(const k in docs){const d=docs[k];d.id=k;d.undo=[];d.redo=[];d.saved=true}
+const open=P.open.slice();
+let D=docs[open[0]];
+const V={view:'draft',side:'face',greys:false,marks:true,insp:true,tab:'floats',zoom:0,unit:P.unit||'cm',every:10,face:true,back:true,yarn:2,sel:null,trace:null,cur:null};
+const CORE=['th','tr','tie','warp','weft','yarns','limit','purpose','sett','name'];
+const snap=()=>JSON.stringify(CORE.map(k=>D[k]));
+const put=s=>JSON.parse(s).forEach((v,i)=>D[CORE[i]]=v);
+function commit(label,fn,quiet){const b=snap();fn();if(snap()===b){if(!quiet)say(`No change: ${label} is already set`);return false}D.undo.push([label,b]);D.redo=[];D.saved=false;refresh();if(!quiet)say(label,true);return true}
+function undo(){const u=D.undo.pop();if(!u)return;D.redo.push([u[0],snap()]);put(u[1]);D.saved=false;V.sel=null;refresh();say('Undid: '+u[0])}
+function redo(){const u=D.redo.pop();if(!u)return;D.undo.push([u[0],snap()]);put(u[1]);D.saved=false;V.sel=null;refresh();say('Redid: '+u[0])}
+
+/* ---------- weaving ---------- */
+const up=(e,p,d=D)=>{const s=d.th[e],t=d.tr[p];return s>=0&&t>=0&&d.tie[t][s]};
+function circ(n,f){ /* runs of equal value round one repeat */
+ const v=rng(n).map(f);let b=v.findIndex((x,i)=>x!==v[(i+n-1)%n]);if(b<0)return[{s:0,n,v:v[0],end:true}];
+ const o=[];for(let i=0;i<n;){let k=1;while(i+k<n&&v[(b+i+k)%n]===v[(b+i)%n])k++;o.push({s:(b+i)%n,n:k,v:v[(b+i)%n]});i+=k}return o}
+function floats(d=D){const o=[];
+ for(let p=0;p<d.P;p++)for(const r of circ(d.E,e=>up(e,p,d)))o.push({dir:'weft',side:r.v?'back':'face',line:p,s:r.s,n:r.n,never:r.end});
+ for(let e=0;e<d.E;e++)for(const r of circ(d.P,p=>up(e,p,d)))o.push({dir:'warp',side:r.v?'face':'back',line:e,s:r.s,n:r.n,never:r.end});
+ return o}
+const key=f=>f.dir+f.side+f.line+'_'+f.s;
+let F={all:[],over:[],max:0};
+const bare=d=>d.th.every(s=>s<0)||d.tr.every(t=>t<0);
+function check(d=D){const all=bare(d)?[]:floats(d).filter(f=>V[f.side]);return{all,over:all.filter(f=>f.n>d.limit).sort((a,b)=>b.n-a.n||(a.side>b.side?-1:a.side<b.side?1:0)||(a.dir<b.dir?1:-1)||a.line-b.line),max:all.reduce((m,f)=>Math.max(m,f.n),0)}}
+function remedy(f){const d=D,c=[],N=f.dir==='weft'?d.E:d.P,seen={};
+ for(let i=0;i<f.n;i++){const k=(f.s+i)%N,s=f.dir==='weft'?d.th[k]:d.th[f.line],t=f.dir==='weft'?d.tr[f.line]:d.tr[k];
+  if(s<0||t<0||seen[s+'.'+t])continue;seen[s+'.'+t]=1;d.tie[t][s]=!d.tie[t][s];const r=check();d.tie[t][s]=!d.tie[t][s];c.push({s,t,add:!d.tie[t][s],n:r.over.length,max:r.max})}
+ c.sort((a,b)=>a.n-b.n||a.max-b.max);return c[0]&&c[0].n<F.over.length?c[0]:null}
+const mm=n=>{const cm=n/D.sett;return V.unit==='cm'?(cm<1?Math.round(cm*10)+'\u00a0mm':n1(cm)+'\u00a0cm'):(Math.round(cm/2.54*100)/100)+'\u00a0in'};
+const span=(f)=>{const N=f.dir==='weft'?D.E:D.P;return f.never?'the whole repeat':(f.dir==='weft'?'ends ':'picks ')+(f.s+1)+'–'+((f.s+f.n-1)%N+1)};
+const fname=f=>(f.dir==='weft'?'Pick ':'End ')+(f.line+1);
+
+/* ---------- colour ---------- */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const[r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const grey=h=>{const y=lum(h),v=Math.round(255*(y<=.0031308?y*12.92:1.055*y**(1/2.4)-.055));return'#'+[v,v,v].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const col=i=>{const h=D.yarns[i]?D.yarns[i][1]:'#888888';return V.greys?grey(h):h};
+function hsl(h){let[r,g,b]=rgb(h).map(x=>x/255);const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;let H=0,S=0;if(d){S=d/(1-Math.abs(2*l-1));H=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4}return[Math.round(H*60),Math.round(S*100),Math.round(l*100)]}
+function unhsl(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
+
+/* ---------- drawing ---------- */
+const rr=(x,y,w,h,r)=>{r=Math.min(r,w/2,h/2);const a=n1,q=(dx,dy)=>`a${a(r)} ${a(r)} 0 0 1 ${a(dx)} ${a(dy)}`;return`M${a(x+r)} ${a(y)}h${a(w-2*r)}${q(r,r)}v${a(h-2*r)}${q(-r,r)}h${a(-(w-2*r))}${q(-r,-r)}v${a(-(h-2*r))}${q(r,-r)}z`};
+function weave(c,side){ /* one repeat of cloth: every float is one unbroken strand */
+ const W=D.E*c,H=D.P*c,fill={},hi=[],lo=[],g=Math.max(.35,c*.07),r=c*.42,back=side==='back';
+ const add=(k,s)=>(fill[k]=fill[k]||[]).push(s);
+ const runs=(n,f,cb)=>{for(let i=0;i<n;){let k=1;const v=f(i);while(i+k<n&&f(i+k)===v)k++;if(v)cb(i,k);i+=k}};
+ const top=(e,p)=>up(e,p)!==back;
+ for(let p=0;p<D.P;p++)runs(D.E,e=>!top(e,p),(s,k)=>{const a=s?g:-1,b=s+k<D.E?g:-1,x=s*c+a,w=k*c-a-b,y=p*c+g;add(D.weft[p],rr(x,y,w,c-2*g,r));hi.push(`M${n1(x+r)} ${n1(y+c*.27)}h${n1(Math.max(.1,w-2*r))}`);lo.push(`M${n1(x+r)} ${n1(y+c*.76)}h${n1(Math.max(.1,w-2*r))}`)});
+ for(let e=0;e<D.E;e++)runs(D.P,p=>top(e,p),(s,k)=>{const a=s?g:-1,b=s+k<D.P?g:-1,y=s*c+a,h=k*c-a-b,x=e*c+g;add(D.warp[e],rr(x,y,c-2*g,h,r));hi.push(`M${n1(x+c*.27)} ${n1(y+r)}v${n1(Math.max(.1,h-2*r))}`);lo.push(`M${n1(x+c*.76)} ${n1(y+r)}v${n1(Math.max(.1,h-2*r))}`)});
+ return`<rect width="${n1(W)}" height="${n1(H)}" fill="#1b1d26"/>`+Object.keys(fill).map(k=>`<path d="${fill[k].join('')}" fill="${col(k)}"/>`).join('')+`<path d="${lo.join('')}" stroke="#05070f" stroke-opacity=".2" stroke-width="${n1(c*.16)}" stroke-linecap="round" fill="none"/><path d="${hi.join('')}" stroke="#fff" stroke-opacity=".34" stroke-width="${n1(c*.14)}" stroke-linecap="round" fill="none"/>`}
+function pieces(f){const N=f.dir==='weft'?D.E:D.P,k=Math.min(f.n,D.limit),o=[];const put=(s,n,hot)=>{while(n>0){const a=s%N,m=Math.min(n,N-a);o.push([a,m,hot]);s+=m;n-=m}};put(f.s,k,0);put(f.s+k,f.n-k,1);return o}
+function mark(f,c,big){ /* the float lifted off the cloth: yarn up to the limit, signal red past it */
+ const yarn=col(f.dir==='weft'?D.weft[f.line]:D.warp[f.line]),w=big?c*1.3:c*.78,o=(c-w)/2;let a='',b='',hot='';
+ const box=(s,n,i)=>f.dir==='weft'?rr(s*c+i,f.line*c+o+i*0,n*c-2*i,w,w*.45):rr(f.line*c+o,s*c+i,w,n*c-2*i,w*.45);
+ const N=f.dir==='weft'?D.E:D.P,all=[];for(let s=f.s,n=f.n;n>0;){const x=s%N,m=Math.min(n,N-x);all.push([x,m]);s+=m;n-=m}
+ a=all.map(([s,n])=>box(s,n,.6)).join('');
+ for(const[s,n,h]of pieces(f))if(h)hot+=box(s,n,.6);
+ const pins=big&&!f.never?[f.s,(f.s+f.n)%N||N].map(k=>f.dir==='weft'?[k*c,(f.line+.5)*c]:[(f.line+.5)*c,k*c]).map(([x,y])=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(c*.42)}" fill="#fff" stroke="#14161d" stroke-width="1.6"/>`).join(''):'';
+ const sh=big?`<path d="${a}" transform="translate(${n1(c*.16)} ${n1(c*.42)})" fill="#05070f" fill-opacity=".42"/>`:'';
+ let cut='';const k=(f.s+D.limit)%N;if(big)cut=f.dir==='weft'?`M${n1(k*c)} ${n1(f.line*c-c*.35)}v${n1(c*1.7)}`:`M${n1(f.line*c-c*.35)} ${n1(k*c)}h${n1(c*1.7)}`;
+ return sh+`<path d="${a}" fill="${yarn}" stroke="#14161d" stroke-width="${big?4.4:2.6}"/><path d="${a}" fill="${yarn}" stroke="#fff" stroke-width="${big?2:1}"/><path d="${hot}" fill="var(--hot)" stroke="#fff" stroke-width="${big?2:1}"/>`+(cut?`<path d="${cut}" stroke="#14161d" stroke-width="4.4"/><path d="${cut}" stroke="#fff" stroke-width="2"/>`:'')+pins}
+let G={};
+function geom(W,H){const{E,P:Pk,S,T}=D,L=32,top=50,gap=16,right=52,bot=14;let c=Math.min((W-L-gap-right)/(E+T),(H-top-gap-bot)/(S+Pk));c=Math.max(7,c)*(V.zoom||1);
+ const w=L+E*c+gap+T*c+right,h=top+S*c+gap+Pk*c+bot,ox=Math.max(0,(W-w)/2),oy=Math.max(0,(H-h)/2);
+ return{c,W:Math.max(W,w),H:Math.max(H,h),x:ox+L,ys:oy+top,y:oy+top+S*c+gap,xt:ox+L+E*c+gap,x2:ox+L+E*c+gap+T*c+12,oy,ox}}
+function drawDraft(W,H){const g=G=geom(W,H),{c,x,y,ys,xt}=g,{E,P:Pk,S,T}=D,shY=s=>ys+(S-1-s+.5)*c,tX=t=>xt+(t+.5)*c,eX=e=>x+(e+.5)*c,pY=p=>y+(p+.5)*c;let o='';
+ const by={},bx={};
+ D.th.forEach((s,e)=>(by[D.warp[e]]=by[D.warp[e]]||[]).push(`M${n1(eX(e))} ${n1(ys-8)}V${n1(y+1)}`));
+ D.tr.forEach((t,p)=>(bx[D.weft[p]]=bx[D.weft[p]]||[]).push(`M${n1(x+E*c-1)} ${n1(pY(p))}H${n1(g.x2+2)}`));
+ const yw=n1(Math.max(2,c*.3));
+ const lines=(m)=>{const all=Object.values(m).flat().join('');return`<path d="${all}" stroke="var(--casing)" stroke-width="${n1(+yw+1.2)}" fill="none"/>`+Object.keys(m).map(k=>`<path d="${m[k].join('')}" stroke="${col(k)}" stroke-width="${yw}" fill="none"/>`).join('')};
+ o+=`<path d="${rng(S).map(s=>`M${n1(x-6)} ${n1(shY(s))}H${n1(xt+T*c)}`).join('')}${rng(T).map(t=>`M${n1(tX(t))} ${n1(ys)}V${n1(y+Pk*c)}`).join('')}" stroke="var(--bar)" stroke-width="1.5" fill="none"/>`;
+ o+=lines(by)+lines(bx)+`<g id="lead"${V.trace?' style="display:none"':''}>${lead()[0]||''}</g>`;
+ /* heddle eyes and treadle eyes */
+ const eye=(a,b,v)=>rr(a-(v?.36:.44)*c,b-(v?.44:.36)*c,(v?.72:.88)*c,(v?.88:.72)*c,c*.3),hole={};let eyes='';
+ D.th.forEach((s,e)=>{if(s>=0){eyes+=eye(eX(e),shY(s),1);(hole[D.warp[e]]=hole[D.warp[e]]||[]).push(rr(eX(e)-c*.13,shY(s)-c*.24,c*.26,c*.48,c*.13))}});
+ D.tr.forEach((t,p)=>{if(t>=0){eyes+=eye(tX(t),pY(p),0);(hole[D.weft[p]]=hole[D.weft[p]]||[]).push(rr(tX(t)-c*.24,pY(p)-c*.13,c*.48,c*.26,c*.13))}});
+ o+=`<path d="${eyes}" fill="var(--mark)"/>`+Object.keys(hole).map(k=>`<path d="${hole[k].join('')}" fill="${col(k)}"/>`).join('');
+ /* tie-up knots */
+ let kn='',em='';D.tie.forEach((r,t)=>r.forEach((v,s)=>{const a=tX(t),b=shY(s),q=v?c*.4:c*.13;(v?kn+=rr(a-q,b-q,2*q,2*q,q):em+=rr(a-q,b-q,2*q,2*q,q))}));
+ o+=`<path d="${em}" fill="var(--bar)"/><path d="${kn}" fill="var(--mark)"/>`;
+ /* bobbins */
+ o+=D.warp.map((k,e)=>`<path d="${rr(eX(e)-c*.4,ys-20,c*.8,12,2.5)}" fill="${col(k)}" stroke="var(--casing)" stroke-width="1"/>`).join('')+D.weft.map((k,p)=>`<path d="${rr(g.x2,pY(p)-c*.4,14,c*.8,2.5)}" fill="${col(k)}" stroke="var(--casing)" stroke-width="1"/>`).join('');
+ /* numbers and names */
+ const tx=(a,b,s,an='middle',cl='')=>`<text x="${n1(a)}" y="${n1(b)}" text-anchor="${an}" class="num ${cl}">${s}</text>`;
+ o+=tx(x-2,ys-27,'Threading','start','reg')+tx(xt,ys-27,'Tie-up','start','reg');
+ for(let e=V.every-1;e<E;e+=V.every)if(eX(e)>x+74)o+=tx(eX(e),ys-27,e+1);
+ for(let s=0;s<S;s++)o+=tx(x-12,shY(s)+4,s+1,'end');
+ for(let p=V.every-1;p<Pk;p+=V.every)o+=tx(x-8,pY(p)+4,p+1,'end');
+ o+=tx(x-8,pY(0)+4,1,'end');
+ for(let t=0;t<T;t++)if(T*c>70)o+=tx(tX(t),ys-8,t+1);
+ const mid=(pY(0)+pY(Pk-1))/2;o+=`<text transform="translate(${n1(g.x2+28)} ${n1(mid)}) rotate(90)" text-anchor="middle" class="num reg">Treadling</text>`;
+ o+=`<g transform="translate(${n1(x)} ${n1(y)})">${weave(c,V.side)}${marks(c)}</g><g id="trace">${trace()}</g><g id="cursor">${cursor()}</g>`;
+ return o}
+function marks(c,flat){if(!V.marks)return'';const vis=F.over.filter(f=>f.side===V.side),s=!flat&&V.sel&&vis.find(f=>key(f)===V.sel);return vis.filter(f=>f!==s).map(f=>mark(f,c)).join('')+(s?mark(s,c,true):'')}
+function lead(){ /* from the chosen float to the one knot that would tie it down */
+ const f=V.sel&&V.marks&&F.over.find(f=>key(f)===V.sel);if(!f||f.side!==V.side)return[];const r=remedy(f);if(!r)return[];const{c,x,y,ys,xt}=G,sy=ys+(D.S-1-r.s+.5)*c,tx=xt+(r.t+.5)*c;let d;
+ if(f.dir==='weft')d=`M${n1(x+D.E*c)} ${n1(y+(f.line+.5)*c)}H${n1(tx)}V${n1(sy+c*.6)}`;else{const p=rng(f.n).map(i=>(f.s+i)%D.P).find(p=>D.tr[p]===r.t);d=`M${n1(x+(f.line+.5)*c)} ${n1(y)}V${n1(sy)}H${n1(tx-c*.6)}M${n1(tx)} ${n1(sy+c*.6)}V${n1(y+(p+.5)*c)}H${n1(x+D.E*c)}`}
+ return[`<path d="${d}" stroke="var(--ground)" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="var(--accent-line)" stroke-width="3" fill="none" stroke-linejoin="round"/>`,`<circle cx="${n1(tx)}" cy="${n1(sy)}" r="${n1(c*.62)}" fill="${r.add?'var(--ground)':'var(--mark)'}" stroke="var(--accent-line)" stroke-width="3"/>`]}
+function paintTrace(){const t=$('#trace'),l=$('#lead');if(t)t.innerHTML=trace();if(l)l.style.display=V.trace?'none':''}
+function trace(){const q=V.trace;if(V.view!=='draft')return'';if(!q)return lead()[1]||'';const{c,x,y,ys,xt}=G,{S,E,P:Pk,T}=D,{e,p}=q,s=D.th[e],t=D.tr[p],sy=ys+(S-1-s+.5)*c,X=x+(e+.5)*c,Y=y+(p+.5)*c,tx=xt+(t+.5)*c;
+ let d=`M${n1(x+e*c)} ${n1(y)}v${n1(Pk*c)}M${n1(x+e*c+c)} ${n1(y)}v${n1(Pk*c)}M${n1(x)} ${n1(y+p*c)}h${n1(E*c)}M${n1(x)} ${n1(y+p*c+c)}h${n1(E*c)}`,w='';
+ if(s>=0)w+=`M${n1(X)} ${n1(y)}V${n1(sy)}`;if(t>=0)w+=`M${n1(x+E*c)} ${n1(Y)}H${n1(tx)}`;if(s>=0&&t>=0)w+=`M${n1(X)} ${n1(sy)}H${n1(tx)}V${n1(Y)}`;
+ return`<path d="${d}" stroke="#14161d" stroke-width="2.6" stroke-opacity=".8" fill="none"/><path d="${d}" stroke="#fff" stroke-width="1" fill="none"/><path d="${w}" stroke="var(--ground)" stroke-width="5" fill="none"/><path d="${w}" stroke="var(--accent-line)" stroke-width="2.5" fill="none"/>`+(s>=0&&t>=0?`<circle cx="${n1(tx)}" cy="${n1(sy)}" r="${n1(c*.55)}" fill="${D.tie[t][s]?'var(--accent-line)':'var(--ground)'}" stroke="var(--accent-line)" stroke-width="2.5"/>`:'')}
+function cursor(){const q=V.cur;if(!q||V.view!=='draft')return'';const{c,x,y,ys,xt,x2}=G;const m={threading:[x+q.a*c,ys+(D.S-1-q.b)*c,c,c],treadling:[xt+q.b*c,y+q.a*c,c,c],tieup:[xt+q.b*c,ys+(D.S-1-q.a)*c,c,c],warp:[x+q.a*c,ys-21,c,14],weft:[x2-1,y+q.a*c,16,c]}[q.zone];if(!m)return'';const r=rr(m[0]-1,m[1]-1,m[2]+2,m[3]+2,4);return`<path d="${r}" fill="none" stroke="var(--ground)" stroke-width="5"/><path d="${r}" fill="none" stroke="var(--accent-line)" stroke-width="2.5"/>`}
+function drawCloth(W,H){const fr=30,pad=P.pad||34;let c=5.2*(V.zoom||1);const nx=Math.max(1,Math.floor((W-2*pad)/(D.E*c))),ny=Math.max(1,Math.round((H-2*pad-fr)/(D.P*c)));c=V.zoom?c:Math.min((W-2*pad)/(nx*D.E),(H-2*pad-fr)/(ny*D.P));
+ const w=nx*D.E*c,h=ny*D.P*c,TW=Math.max(W,w+2*pad),TH=Math.max(H,h+2*pad+fr),ox=(TW-w)/2,oy=Math.max(pad,(TH-h-fr)/2);
+ const fringe={};for(let i=0;i<nx*D.E;i++){const k=D.warp[i%D.E],X=ox+(i+.5)*c,b=((i*7)%5-2)*.8;(fringe[k]=fringe[k]||[]).push(`M${n1(X)} ${n1(oy+h)}q${n1(b)} ${fr/2} ${n1(b*1.6)} ${fr+((i*5)%4)}`)}
+ G={cloth:true,W:TW,H:TH,c,ox,oy,nx,ny};
+ return`<rect x="${n1(ox+4)}" y="${n1(oy+10)}" width="${n1(w-2)}" height="${n1(h)}" fill="#05070f" fill-opacity=".2"/>`+Object.keys(fringe).map(k=>`<path d="${fringe[k].join('')}" stroke="var(--casing)" stroke-width="${n1(c*.8)}" fill="none"/><path d="${fringe[k].join('')}" stroke="${col(k)}" stroke-width="${n1(c*.6)}" fill="none"/>`).join('')+
+ `<defs><g id="tile">${weave(c,V.side)}${V.marks?marks(c,true):''}</g></defs>`+rng(nx*ny).map(i=>`<use href="#tile" x="${n1(ox+(i%nx)*D.E*c)}" y="${n1(oy+Math.floor(i/nx)*D.P*c)}"/>`).join('')}
+const box=$('#canvas'),svg=$('#loom');
+function size(){const r=box.getBoundingClientRect();return r.height?[box.clientWidth,box.clientHeight]:P.size($('#win').classList.contains('max'),V.insp)}
+function draw(){const[W,H]=size(),empty=D.th.every(s=>s<0);svg.innerHTML=V.view==='draft'?drawDraft(W,H):drawCloth(W,H);svg.setAttribute('width',n1(G.W));svg.setAttribute('height',n1(G.H));svg.setAttribute('viewBox',`0 0 ${n1(G.W)} ${n1(G.H)}`);
+ box.classList.toggle('scrolls',G.W>W+1||G.H>H+1);$('#empty').hidden=!empty}
+
+/* ---------- panel ---------- */
+function bar(f,w,h){ /* float to scale, cut at the limit */
+ const L=D.limit,n=f?f.n:F.max,N=Math.max(n,L+1),u=(w-4)/N,y=h/2,t=Math.min(h-4,14);const yc=f?col(f.dir==='weft'?D.weft[f.line]:D.warp[f.line]):'var(--bar)';
+ return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${rr(2,y-t/2,n*u,t,t/2)}" fill="${yc}" stroke="var(--casing)" stroke-width="1"/>${n>L?`<path d="${rr(2+L*u,y-t/2,(n-L)*u,t,t/2)}" fill="var(--hot)"/><rect x="${n1(2+L*u)}" y="${n1(y-t/2)}" width="${n1(Math.min(t/2,(n-L)*u/2))}" height="${t}" fill="var(--hot)"/>`:''}<rect x="${n1(1+L*u)}" y="0" width="2" height="${h}" fill="var(--fg)"/></svg>`}
+function gauge(f){const L=D.limit,n=f?f.n:F.max,N=Math.max(n,L+2,8),w=P.gauge,u=(w-8)/N,y=26,t=16,yc=f?col(f.dir==='weft'?D.weft[f.line]:D.warp[f.line]):'var(--bar)',cx=f?col(f.dir==='weft'?(D.warp[f.s]):(D.weft[f.s])):'var(--bar)';
+ let o=rng(N+1).map(i=>{const over=i===0||i===n;return`<path d="M${n1(4+i*u)} 12V40" stroke="var(--casing)" stroke-width="4.6"/><path d="M${n1(4+i*u)} 12V40" stroke="${cx}" stroke-width="3"/>`}).join('');
+ o+=`<path d="${rr(4,y-t/2,n*u,t,t/2)}" fill="${yc}" stroke="var(--casing)" stroke-width="1.5"/><path d="M12 ${y-3}h${n1(Math.max(1,Math.min(n,L)*u-14))}" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>`;
+ if(n>L)o+=`<path d="M${n1(4+L*u)} ${y-t/2}h${n1((n-L)*u-t/2)}a${t/2} ${t/2} 0 0 1 0 ${t}h${n1(-((n-L)*u-t/2))}z" fill="var(--hot)"/>`;
+ o+=[0,n].map(i=>`<path d="M${n1(4+i*u)} 12V40" stroke="var(--casing)" stroke-width="5"/><path d="M${n1(4+i*u)} 12V40" stroke="${cx}" stroke-width="3.4"/>`).join('');
+ o+=`<path d="M${n1(4+L*u)} 6V46" stroke="var(--panel)" stroke-width="5"/><path d="M${n1(4+L*u)} 6V46" stroke="var(--fg)" stroke-width="2"/>`;
+ const lx=4+L*u;return`<svg width="${w}" height="60" viewBox="0 0 ${w} 60" role="img" aria-label="Float of ${n} threads against a limit of ${L}">${o}<text x="${n1(Math.max(18,Math.min(w-24,lx)))}" y="58" text-anchor="middle" class="num">limit ${L}</text></svg>`}
+const ICO=n=>($('#i-'+n)||{innerHTML:''}).innerHTML;
+function bind(k,v){$$(`[data-b="${k}"]`).forEach(x=>{if(x.innerHTML!==v)x.innerHTML=v})}
+function panel(){
+ const s=V.sel&&F.over.find(f=>key(f)===V.sel),h=s||F.over[0]||F.all.filter(f=>f.n===F.max)[0],ok=!F.over.length,loose=D.th.filter(x=>x<0).length;
+ bind('big',String(h?h.n:0));bind('bigunit',s?`threads loose on ${esc(fname(s).toLowerCase())}`:'threads, longest float');
+ bind('len',h?`${mm(h.n)} long, limit ${mm(D.limit)}`:'Nothing to measure yet');
+ bind('gauge',h?gauge(h):'');
+ bind('verdict',bare(D)?`${ICO('warn')}<span>Hang the threads to check floats</span>`:!V.face&&!V.back?`${ICO('warn')}<span>Turn on face or back to check</span>`:ok?`${ICO('ok')}<span>No float is over the limit</span>`:`${ICO('warn')}<span>${plural(F.over.length,'float')} too long</span>`);
+ $$('[data-b="verdict"]').forEach(x=>x.classList.toggle('good',ok&&!bare(D)&&(V.face||V.back)));
+ bind('count',ok?'':String(F.over.length));
+ bind('loose',loose?`${ICO('warn')}<span>${loose===D.E?'No end is on a shaft yet':plural(loose,'end is','ends are')+' not on a shaft'}</span>`:'');$$('[data-b="loose"]').forEach(x=>x.hidden=!loose||bare(D));$$('.big').forEach(x=>x.hidden=bare(D));
+ $$('.lh').forEach(x=>x.hidden=ok);const list=$('#floats'),st=list.scrollTop;
+ list.innerHTML=F.over.slice(0,80).map((f,i)=>{const k=key(f),on=k===V.sel;return`<div role="option" id="f${i}" class="frow" data-f="${k}" aria-selected="${on}"><span class="fl"><b>${fname(f)}</b> <span class="dim">${span(f)}${f.side==='back'?', back':''}</span></span>${bar(f,64,12)}<span class="fn">${f.n}</span></div>`}).join('')+(F.over.length>80?`<p class="dim more">${F.over.length-80} shorter ones are not listed.</p>`:'');
+ if(bare(D))list.innerHTML='';else if(ok)list.innerHTML=`<div class="clear"><b>${V.face||V.back?'Nothing will catch':'Nothing is being checked'}</b><span class="dim">${V.face||V.back?`Every thread is tied down within ${D.limit}. Export the draft for your loom.`:'Turn on face or back.'}</span>${V.face||V.back?'<button class="btn" data-act="export">Export draft</button>':''}</div>`;
+ list.scrollTop=st;const si=F.over.findIndex(f=>key(f)===V.sel);si>=0?list.setAttribute('aria-activedescendant','f'+si):list.removeAttribute('aria-activedescendant');
+ const fx=$('#fix');fx.hidden=!s;if(s){const r=remedy(s);fx.innerHTML=r?`<button class="btn primary" data-act="fix">${r.add?'Tie':'Untie'} shaft ${r.s+1} ${r.add?'to':'from'} treadle ${r.t+1}</button><p>Too long: <b>${F.over.length} → ${r.n}</b>. Longest: <b>${F.max} → ${r.max}</b>. The pattern changes wherever treadle ${r.t+1} is used.</p>`:`<p><b>No single knot helps here.</b> Move the thread to another ${s.dir==='weft'?'treadle':'shaft'} in the draft.</p>`}
+ /* yarns */
+ const ce=i=>D.warp.filter(x=>x===i).length,cp=i=>D.weft.filter(x=>x===i).length;V.yarn=Math.min(V.yarn,D.yarns.length-1);
+ $('#yarns').innerHTML=D.yarns.map((y,i)=>`<button role="radio" class="yrow" aria-checked="${i===V.yarn}" data-act="yarn" data-arg="${i}" tabindex="${i===V.yarn?0:-1}"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="${rr(1,1,28,20,5)}" fill="${y[1]}" stroke="var(--casing)"/><path d="M8 2v18M15 2v18M22 2v18" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><path d="M11 2v18M18 2v18M25 2v18" stroke="#05070f" stroke-opacity=".16" stroke-width="2"/></svg><span class="yn">${esc(y[0])}</span><span class="dim">${ce(i)||cp(i)?[ce(i)&&plural(ce(i),'end'),cp(i)&&plural(cp(i),'pick')].filter(Boolean).join(', '):'Not used'}</span><span class="tick">${i===V.yarn?ICO('check'):''}</span></button>`).join('');
+ const y=D.yarns[V.yarn],a=document.activeElement;const[hu,sa,li]=hsl(y[1]);
+ if(a!==$('#yname'))$('#yname').value=y[0];if(a!==$('#yhex')){$('#yhex').value=y[1].toUpperCase();fieldError('yhex','')}
+ $('#dyes').innerHTML=DYES.map(d=>`<button role="radio" class="dye" aria-label="${d[0]}" data-tip="${d[0]}" aria-checked="${d[1]===y[1]}" data-act="dye" data-arg="${d[1]}" style="--d:${d[1]}">${d[1]===y[1]?ICO('check'):''}</button>`).join('');
+ $$('.dye').forEach(b=>b.style.color=lum(b.dataset.arg)>.3?'#14161d':'#fff');
+ setRange('hue',hu);setRange('depth',li);$('#hue').style.setProperty('--trk',`linear-gradient(90deg,${[0,60,120,180,240,300,360].map(h=>`hsl(${h} ${Math.max(sa,45)}% ${Math.min(65,Math.max(35,li))}%)`).join()})`);$('#depth').style.setProperty('--trk',`linear-gradient(90deg,hsl(${hu} ${sa}% 10%),hsl(${hu} ${sa}% 50%),hsl(${hu} ${sa}% 95%))`);
+ const used=ce(V.yarn)+cp(V.yarn);$$('[data-act="rmyarn"]').forEach(b=>{b.disabled=used>0||D.yarns.length<2});bind('rmwhy',used?`${esc(y[0])} is in use, so it can’t be removed.`:'');
+ bind('paint',`Paint with ${esc(y[0])}: click a bobbin above the warp or beside the treadling.`);
+ /* limits */
+ setRange('limit',D.limit);bind('limit',`${D.limit} threads, ${mm(D.limit)}`);if(a!==$('#sett')){$('#sett').value=V.unit==='cm'?D.sett:n1(D.sett*2.54);fieldError('sett','')}
+ bind('settlabel',V.unit==='cm'?'Ends per cm':'Ends per inch');
+ setSelect('purpose',D.purpose);
+ $$('[data-check]').forEach(c=>c.checked=V[c.dataset.check]);
+}
+function setRange(id,v){const i=$('#'+id);if(!i)return;i.value=v;if(id==='limit'){const p=n1((v-i.min)/(i.max-i.min)*100);i.style.setProperty('--trk',`linear-gradient(90deg,var(--accent) ${p}%,var(--track-bg) ${p}%)`)}}
+function fieldError(id,m){const i=$('#'+id),e=$('#'+id+'-err');i.toggleAttribute('data-bad',!!m);i.setAttribute('aria-invalid',!!m);e.hidden=!m;e.innerHTML=m?ICO('warn')+`<span>${m}</span>`:''}
+
+/* ---------- refresh ---------- */
+function refresh(){F=check();if(V.sel&&!F.over.some(f=>key(f)===V.sel))V.sel=null;draw();panel();chrome()}
+function chrome(){
+ bind('name',esc(D.name));bind('sub',`${D.E} ends × ${D.P} picks, ${D.S} shafts`);bind('edited',D.saved?'':P.edited);
+ $$('[data-on]').forEach(b=>{const[k,v]=b.dataset.on.split(':'),on=v===undefined?!!V[k]:String(V[k])===v;b.setAttribute(b.getAttribute('role')==='tab'||b.getAttribute('role')==='radio'?(b.getAttribute('role')==='tab'?'aria-selected':'aria-checked'):'aria-pressed',on);if(/tab|radio/.test(b.getAttribute('role')||''))b.tabIndex=on?0:-1});
+ $$('[data-act="undo"]').forEach(b=>b.disabled=!D.undo.length);$$('[data-act="redo"]').forEach(b=>b.disabled=!D.redo.length);
+ $$('[data-act="next"],[data-act="prev"]').forEach(b=>b.disabled=!F.over.length);
+ const w=$('#win');w.classList.toggle('noinsp',!V.insp);$('#insp').hidden=!V.insp;$('#pfloats').hidden=V.tab!=='floats';$('#pyarn').hidden=V.tab!=='yarn';
+ bind('zoom',V.zoom?Math.round(V.zoom*100)+'%':'Fit');status();
+ const tabs=$('#doctabs');if(tabs)tabs.innerHTML=open.map(id=>`<div class="dt${id===D.id?' on':''}"><button role="tab" aria-selected="${id===D.id}" data-act="open" data-arg="${id}"><span>${esc(docs[id].name)}</span>${docs[id].saved?'':'<i title="Edited">•</i>'}</button><button class="dx" aria-label="Close ${esc(docs[id].name)}" data-act="closetab" data-arg="${id}">${ICO('x')}</button></div>`).join('');
+ if(G.cloth){bind('cap',`${plural(G.nx,'repeat')} across, ${mm(G.nx*D.E)} wide`)}}
+function status(){const q=V.trace,el=$$('[data-b="status"]');let t;
+ if(V.view==='cloth')t=`${V.side==='face'?'Face':'Back'} of the cloth, ${plural(G.nx||1,'repeat')} across, ${mm((G.nx||1)*D.E)} wide`;
+ else if(q){const s=D.th[q.e],tr=D.tr[q.p],u=up(q.e,q.p);t=`End ${q.e+1} ${s<0?'is on no shaft':'on shaft '+(s+1)}, pick ${q.p+1} ${tr<0?'has no treadle':'on treadle '+(tr+1)}: ${u?'warp':'weft'} on top`}
+ else t=P.hint;el.forEach(x=>{if(x.textContent!==t)x.textContent=t;x.classList.toggle('idle',!q&&V.view==='draft')})}
+let sayT;function say(m,u){$('#live').textContent=m;const t=$('#toast');t.innerHTML=`${P.toastIcon?ICO('ok'):''}<span>${esc(m)}</span>${u?`<button class="tbtn" data-act="undo">Undo</button>`:''}${P.toastClose?`<button class="ib" aria-label="Dismiss" data-act="hush">${ICO('x')}</button>`:''}`;t.hidden=false;clearTimeout(sayT);sayT=setTimeout(hush,7000)}
+function hush(){const t=$('#toast');if(t.matches(':hover')||t.contains(document.activeElement)){sayT=setTimeout(hush,2000);return}t.hidden=true}
+function select(f,focus){V.sel=f?key(f):null;if(f){V.side=f.side;V.marks=true;V.tab='floats';V.trace=null}refresh();if(f){bring();const i=F.over.indexOf(f),r=$('#f'+i);if(r)r.scrollIntoView({block:'nearest'});$('#live').textContent=`${fname(f)}, ${span(f)}, ${f.n} threads`}}
+function bring(){ /* when zoomed in, keep the chosen float in the middle */
+ const f=V.sel&&F.over.find(f=>key(f)===V.sel);if(!f||V.view!=='draft'||!V.zoom)return;const{c,x,y}=G,m=(f.s+f.n/2)%(f.dir==='weft'?D.E:D.P),X=x+(f.dir==='weft'?m:f.line)*c,Y=y+(f.dir==='weft'?f.line:m)*c;box.scrollLeft=X-box.clientWidth/2;box.scrollTop=Y-box.clientHeight/2}
+function step(d){if(!F.over.length)return;const i=F.over.findIndex(f=>key(f)===V.sel);V.insp=true;select(F.over[(i<0?(d>0?0:F.over.length-1):i+d+F.over.length)%F.over.length])}
+
+/* ---------- actions ---------- */
+const FILL={straight:['Straight',straight],point:['Point',(n,s)=>point(n,s)],broken:['Broken',broken],advance:['Advancing',(n,s)=>advance(n,s,4)]};
+const TIES={plain:['Plain weave',s=>rng(s).filter(i=>i%2===0)],half:['Even twill',s=>rng(s/2)],warp:['Warp-faced twill',s=>rng(s-1)],weft:['Weft-faced twill',()=>[0]]};
+const A={
+ undo,redo,hush(){$('#toast').hidden=true},
+ save(){D.saved=true;chrome();say(`Saved ${D.name}`)},
+ open(id){if(!docs[id])return;if(!open.includes(id))open.push(id);D=docs[id];V.sel=V.trace=V.cur=null;V.yarn=Math.min(2,D.yarns.length-1);$('#win').hidden=false;$('#desk').hidden=true;refresh();say(`Opened ${D.name}`)},
+ closetab(id){if(open.length===1){A.close();return}const i=open.indexOf(id);open.splice(i,1);if(D.id===id)D=docs[open[Math.max(0,i-1)]];V.sel=null;refresh();say(`Closed ${docs[id].name}. Your changes are kept`)},
+ fillth(k){const n=FILL[k];commit(`${n[0]} threading`,()=>{D.th=n[1](D.E,D.S)})},
+ filltr(k){if(k==='writ'){commit('Treadled as threaded',()=>{D.tr=rng(D.P).map(i=>{const t=D.th[i%D.E];return t<0?-1:t%D.T})});return}const n=FILL[k];commit(`${n[0]} treadling`,()=>{D.tr=n[1](D.P,Math.min(D.T,D.S))})},
+ tie(k){const n=TIES[k];commit(`${n[0]} tie-up`,()=>{D.tie=k==='plain'?rng(D.T).map(t=>rng(D.S).map(s=>(s+t)%2===0)):twill(D.T,D.S,n[1](D.S))})},
+ view(v){V.view=v;V.zoom=0;refresh()},
+ side(v){V.side=v||(V.side==='face'?'back':'face');refresh()},
+ greys(){V.greys=!V.greys;refresh()},marks(){V.marks=!V.marks;refresh()},insp(){V.insp=!V.insp;refresh()},
+ tab(v){V.tab=v;V.insp=true;refresh()},
+ zoom(v){V.zoom=+v||0;refresh();bring()},zoomin(){V.zoom=Math.min(3,(V.zoom||1)+.25);refresh();bring()},zoomout(){V.zoom=Math.max(.5,(V.zoom||1)-.25);refresh();bring()},
+ next(){step(1)},prev(){step(-1)},
+ fix(){const s=F.over.find(f=>key(f)===V.sel);if(!s)return;const r=remedy(s);if(r)commit(`${r.add?'Tied':'Untied'} shaft ${r.s+1} ${r.add?'to':'from'} treadle ${r.t+1}`,()=>{D.tie[r.t][r.s]=r.add});if(F.over.length)select(F.over[0])},
+ yarn(i){V.yarn=+i;panel();const b=$('#yarns [aria-checked=true]');if(b)b.focus()},
+ dye(h){commit(`${D.yarns[V.yarn][0]} recoloured`,()=>{const y=D.yarns[V.yarn],d=DYES.find(x=>x[1]===h);if(DYES.some(x=>x[0]===y[0])&&!D.yarns.some(x=>x!==y&&x[0]===d[0]))y[0]=d[0];y[1]=h});const b=$('#dyes [aria-checked=true]');if(b)b.focus()},
+ addyarn(){commit('Yarn added',()=>{const u=D.yarns.map(y=>y[1]),d=DYES.find(x=>!u.includes(x[1]))||DYES[0];D.yarns.push(d.slice())});V.yarn=D.yarns.length-1;panel()},
+ rmyarn(){const i=V.yarn,n=D.yarns[i][0];commit(`${n} removed`,()=>{D.yarns.splice(i,1);const f=x=>x>i?x-1:x;D.warp=D.warp.map(f);D.weft=D.weft.map(f)})},
+ allwarp(){commit(`Whole warp in ${D.yarns[V.yarn][0]}`,()=>{D.warp=D.warp.map(()=>V.yarn)})},allweft(){commit(`Whole weft in ${D.yarns[V.yarn][0]}`,()=>{D.weft=D.weft.map(()=>V.yarn)})},
+ max(){$('#win').classList.toggle('max');refresh();$$('[data-act="max"]').forEach(b=>b.setAttribute('aria-label',$('#win').classList.contains('max')?'Restore':P.maxName))},
+ min(){away('is minimised')},close(){away('is closed. Your drafts are kept')},quit(){away('is closed. Your drafts are kept')},
+ reopen(){$('#win').hidden=false;$('#desk').hidden=true;refresh()},
+ about(){dialog({title:'Loomdraft',small:true,body:`<p>Version 1.2. Draws weaving drafts for floor and table looms, up to 8 shafts.</p>`,ok:'Close'})},
+ keys(){dialog({title:'Keyboard shortcuts',body:`<dl class="keys">${[['Move between threads','Arrow keys'],['Hang, tie or paint','Space'],['Take a thread off','Delete'],['Next long float',P.k('G')],['Draft or cloth',P.k('1')+', '+P.k('2')],['Show the back',P.k('B')],['Undo',P.k('Z')]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`,ok:'Close'})},
+ settings(){dialog({title:P.settings,body:`<div class="form">${selHTML('unit','Measure in')}${selHTML('every','Number the threads')}</div>`,ok:P.done})},
+ new(){dialog({title:'New draft',body:`<div class="form"><label class="fld"><span>Name</span><input class="tf" id="nname" value="Untitled draft" maxlength="40" autocomplete="off"></label><p class="err" id="nname-err" hidden></p><div class="two">${selHTML('nshafts','Shafts')}${selHTML('ntreadles','Treadles')}</div><div class="two"><label class="fld"><span>Ends in a repeat</span><input class="tf" id="nends" inputmode="numeric" value="48" autocomplete="off"></label><label class="fld"><span>Picks in a repeat</span><input class="tf" id="npicks" inputmode="numeric" value="32" autocomplete="off"></label></div><p class="err" id="nends-err" hidden></p><p class="err" id="npicks-err" hidden></p>${selHTML('nstart','Start with')}</div>`,ok:'Create draft',cancel:true,run(){
+   const nm=$('#nname').value.trim(),e=+$('#nends').value,p=+$('#npicks').value;fieldError('nname',nm?'':'Enter a name for the draft.');fieldError('nends',e>=8&&e<=120&&e%1===0?'':'Enter 8 to 120 ends.');fieldError('npicks',p>=8&&p<=120&&p%1===0?'':'Enter 8 to 120 picks.');const bad=$('#dlg [data-bad]');if(bad){bad.focus();return false}
+   const S=+SEL.nshafts.v,T=+SEL.ntreadles.v,em=SEL.nstart.v==='empty',id='d'+Date.now();docs[id]={id,name:nm,E:e,P:p,S,T,th:em?Array(e).fill(-1):SEL.nstart.v==='point'?point(e,S):straight(e,S),tr:SEL.nstart.v==='point'?point(p,Math.min(S,T)):straight(p,Math.min(S,T)),tie:twill(T,S,rng(S/2)),yarns:[['Fjord','#1f45a8'],['Chalk','#f1f3ea'],['Marigold','#f5ad12']],warp:Array(e).fill(0),weft:Array(p).fill(2),purpose:'runner',limit:5,sett:8,undo:[],redo:[],saved:false};V.view='draft';A.open(id);say(`Created ${nm}`)}})},
+ export(){dialog({title:`Export ${D.name}`,body:`<div class="form"><label class="fld"><span>File name</span><input class="tf" id="xname" value="${esc(D.name)}" autocomplete="off"></label><p class="err" id="xname-err" hidden></p>${selHTML('xfmt','Format')}<p class="dim" data-b="xhint">${xhint()}</p></div>`,ok:'Export file',cancel:true,run(){const nm=$('#xname').value.trim();if(!nm||/[\\/:*?"<>|]/.test(nm)){fieldError('xname',nm?'Leave out / \\ : * ? " < > |':'Enter a file name.');$('#xname').focus();return false}const w=SEL.xfmt.v==='wif',f=nm+(w?'.wif':'.svg');give(f,w?wif():clothSVG(),w?'text/plain':'image/svg+xml');say(`Exported ${f}`)}})}
+};
+const xhint=()=>SEL.xfmt.v==='wif'?'WIF opens in other weaving programs and on computer-driven looms.':'A picture of one repeat, for your notebook or to print.';
+function give(n,t,m){try{const u=URL.createObjectURL(new Blob([t],{type:m})),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){}}
+function wif(){const L=(t,a)=>`[${t}]\n`+a.join('\n')+'\n\n';return L('WIF',['Version=1.1','Source Program=Loomdraft'])+L('CONTENTS',['COLOR PALETTE=true','COLOR TABLE=true','WEAVING=true','WARP=true','WEFT=true','TIEUP=true','THREADING=true','TREADLING=true','WARP COLORS=true','WEFT COLORS=true'])+L('COLOR PALETTE',['Entries='+D.yarns.length,'Form=RGB','Range=0,255'])+L('COLOR TABLE',D.yarns.map((y,i)=>`${i+1}=${rgb(y[1]).join()}`))+L('WEAVING',['Shafts='+D.S,'Treadles='+D.T,'Rising Shed=true'])+L('WARP',['Threads='+D.E])+L('WEFT',['Threads='+D.P])+L('THREADING',D.th.map((s,i)=>s<0?'':`${i+1}=${s+1}`).filter(Boolean))+L('TREADLING',D.tr.map((s,i)=>s<0?'':`${i+1}=${s+1}`).filter(Boolean))+L('TIEUP',D.tie.map((r,t)=>`${t+1}=${r.map((v,s)=>v?s+1:0).filter(Boolean).join()}`))+L('WARP COLORS',D.warp.map((c,i)=>`${i+1}=${c+1}`))+L('WEFT COLORS',D.weft.map((c,i)=>`${i+1}=${c+1}`))}
+const clothSVG=()=>`<svg xmlns="http://www.w3.org/2000/svg" width="${D.E*12}" height="${D.P*12}">${weave(12,V.side)}</svg>`;
+function away(m){$('#desk').hidden=false;$('#win').hidden=true;bind('away',`Loomdraft ${m}.`);$('#desk button').focus()}
+function run(a,arg){closePop();if(A[a])A[a](arg)}
+
+/* ---------- selects ---------- */
+const SEL={
+ purpose:{get opts(){return PURPOSE.map(p=>[p[0],p[1],p[2]?`${p[2]} threads`:''])},set(v){const p=PURPOSE.find(x=>x[0]===v);commit(`Checked for: ${p[1]}`,()=>{D.purpose=v;if(p[2])D.limit=p[2]},true)}},
+ unit:{get v(){return V.unit},opts:[['cm','Centimetres'],['in','Inches']],set(v){V.unit=v;refresh()}},
+ every:{get v(){return String(V.every)},opts:[['5','Every 5'],['10','Every 10']],set(v){V.every=+v;refresh()}},
+ nshafts:{v:'8',opts:[['4','4'],['8','8']],set(v){this.v=v}},ntreadles:{v:'8',opts:[['4','4'],['6','6'],['8','8']],set(v){this.v=v}},
+ nstart:{v:'straight',opts:[['straight','Straight twill'],['point','Point twill'],['empty','Empty shafts']],set(v){this.v=v}},
+ xfmt:{v:'wif',opts:[['wif','Weaving file (.wif)'],['svg','Cloth picture (.svg)']],set(v){this.v=v;bind('xhint',xhint())}}
+};
+function selHTML(id,label){const s=SEL[id],o=s.opts.find(x=>x[0]===s.v);return`<div class="fld"><span id="${id}-l">${label}</span><button type="button" class="sel" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="${id}-l ${id}-v" data-sel="${id}"><span id="${id}-v">${o[1]}</span>${ICO('sel')}</button></div>`}
+function setSelect(id,v){SEL[id].v=v;const o=SEL[id].opts.find(x=>x[0]===v),e=$('#'+id+'-v');if(e&&o)e.textContent=o[1]}
+function openSelect(b){const id=b.dataset.sel,s=SEL[id];if(pop&&pop.from===b){closePop(true);return}
+ const el=document.createElement('div');el.className='pop list';el.setAttribute('role','listbox');el.setAttribute('aria-labelledby',id+'-l');
+ el.innerHTML=s.opts.map(o=>`<div role="option" tabindex="-1" class="mi" aria-selected="${o[0]===s.v}" data-v="${o[0]}"><span class="mk">${o[0]===s.v?ICO('check'):''}</span><span class="ml">${o[1]}</span>${o[2]?`<span class="mh">${o[2]}</span>`:''}</div>`).join('');
+ el.addEventListener('click',e=>{const o=e.target.closest('[data-v]');if(o){const v=o.dataset.v;closePop(true);s.set(v);setSelect(id,v)}});
+ show(el,b,{match:true,align:P.listAlign,cur:s.opts.findIndex(o=>o[0]===s.v)})}
+
+/* ---------- menus ---------- */
+const K=P.k;
+const mi=(label,act,arg,o={})=>({label,act,arg,...o});
+const MENUS={
+ fill:()=>[{head:'Threading'},...Object.keys(FILL).map(k=>mi(FILL[k][0],'fillth',k)),{head:'Treadling'},...['straight','point','broken'].map(k=>mi(FILL[k][0],'filltr',k)),mi('As threaded','filltr','writ'),{head:'Tie-up'},...Object.keys(TIES).map(k=>mi(TIES[k][0],'tie',k))],
+ fillth:()=>Object.keys(FILL).map(k=>mi(FILL[k][0],'fillth',k)),
+ filltr:()=>[...['straight','point','broken'].map(k=>mi(FILL[k][0],'filltr',k)),mi('As threaded','filltr','writ')],
+ tie:()=>Object.keys(TIES).map(k=>mi(TIES[k][0],'tie',k)),
+ zoom:()=>[mi('Fit','zoom','0',{on:!V.zoom}),{sep:1},...[1.5,2,3].map(z=>mi(z*100+'%','zoom',z,{on:V.zoom===z}))],
+ open:()=>[...(P.openHead?[{head:'Recent'}]:[]),...Object.values(docs).map(d=>mi(d.name,'open',d.id,{on:d===D}))],
+ viewopts:()=>[mi('Mark long floats','marks',0,{on:V.marks}),mi('Show the back','side',0,{on:V.side==='back',key:K('B')}),mi('Show in greys','greys',0,{on:V.greys})],
+ ...(P.menus?P.menus({mi,K,V,docs,get D(){return D},FILL,TIES}):{})
+};
+let pop=null;
+function closePop(back){if(!pop)return;const p=pop;pop=null;p.el.remove();p.from.setAttribute('aria-expanded','false');p.from.classList.remove('open');if(back)p.from.focus()}
+function openMenu(b){const id=b.dataset.menu;if(pop&&pop.from===b){closePop(true);return}
+ const el=document.createElement('div');el.className='pop menu';el.setAttribute('role','menu');el.setAttribute('aria-label',b.getAttribute('aria-label')||b.textContent.trim());
+ const items=MENUS[id](),marked=items.some(i=>'on'in i);el.innerHTML=items.map(i=>i.sep?'<hr>':i.head?`<div class="mhd">${i.head}</div>`:`<button role="${'on'in i?'menuitemcheckbox':'menuitem'}" ${'on'in i?`aria-checked="${!!i.on}"`:''} tabindex="-1" class="mi" ${i.off?'disabled':''} data-act="${i.act}" data-arg="${i.arg??''}">${marked?`<span class="mk">${i.on?ICO('check'):''}</span>`:''}<span class="ml">${esc(i.label)}</span>${i.key?`<span class="mh">${i.key}</span>`:''}</button>`).join('');
+ show(el,b,{align:b.dataset.align||'start',bar:b.closest('.mbar')})}
+function show(el,b,o){closePop();pop={el,from:b,bar:o.bar};b.setAttribute('aria-expanded','true');b.classList.add('open');$('#stage').append(el);
+ const s=$('#stage').getBoundingClientRect(),r=b.getBoundingClientRect(),w=el.offsetWidth||200,h=el.offsetHeight||200;if(o.match)el.style.minWidth=r.width+'px';
+ const w2=Math.max(w,o.match?r.width:0);let x=r.left-s.left,y=r.bottom-s.top+(o.bar?0:P.popGap);if(o.align==='end')x=r.right-s.left-w2;if(o.align==='over'&&o.match){const c=el.children[Math.max(0,o.cur)];y=r.top-s.top-(c?c.offsetTop||0:0)-(P.overY||0);x-=P.overX||0}
+ if(y+h>792)y=Math.max(8,o.align==='over'?792-h:r.top-s.top-h-P.popGap);if(r.height===0){x=Math.max(8,x)}el.style.left=Math.round(Math.max(6,Math.min(x,1274-w2)))+'px';el.style.top=Math.round(Math.max(6,y))+'px';
+ const f=o.cur>=0?el.children[o.cur]:el.querySelector('.mi:not(:disabled)');if(f)f.focus({preventScroll:true})}
+
+/* ---------- dialog ---------- */
+let dlg=null;
+function dialog(o){const d=$('#dlg'),from=document.activeElement;dlg={o,from};$('#win').inert=true;const ok=`<button class="btn primary" data-dlg="ok">${o.ok}</button>`,no=o.cancel?`<button class="btn" data-dlg="no">Cancel</button>`:'';
+ d.innerHTML=`<div class="scrim"></div><div class="dialog${o.cancel?'':' single'}" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="db"><h2 id="dt">${esc(o.title)}</h2>${o.body}</div><div class="df">${P.okFirst?ok+no:no+ok}</div></div>`;d.hidden=false;const f=$('.tf',d)||$('.sel',d)||$('[data-dlg=ok]',d);f.focus();if(f.select)f.select()}
+function shut(){if(!dlg)return;const f=dlg.from;dlg=null;$('#dlg').hidden=true;$('#dlg').innerHTML='';$('#win').inert=false;if(f&&f.isConnected)f.focus()}
+
+/* ---------- pointing at the draft ---------- */
+function zone(ev){const r=svg.getBoundingClientRect(),X=ev.clientX-r.left,Y=ev.clientY-r.top;if(G.cloth)return null;const{c,x,y,ys,xt,x2}=G,e=Math.floor((X-x)/c),p=Math.floor((Y-y)/c),s=D.S-1-Math.floor((Y-ys)/c),t=Math.floor((X-xt)/c),iE=e>=0&&e<D.E,iP=p>=0&&p<D.P,iS=s>=0&&s<D.S,iT=t>=0&&t<D.T;
+ if(iE&&iP)return{zone:'cloth',a:e,b:p};if(iE&&iS)return{zone:'threading',a:e,b:s};if(iT&&iS)return{zone:'tieup',a:s,b:t};if(iT&&iP)return{zone:'treadling',a:p,b:t};if(iE&&Y<ys&&Y>ys-26)return{zone:'warp',a:e};if(iP&&X>=x2-4&&X<x2+20)return{zone:'weft',a:p};return null}
+let drag=null;
+const LAB={threading:'Threading changed',treadling:'Treadling changed',tieup:'Tie-up changed',warp:'Warp painted',weft:'Weft painted'};
+function apply(z,first){if(z.zone==='threading')D.th[z.a]=first&&D.th[z.a]===z.b?-1:z.b;else if(z.zone==='treadling')D.tr[z.a]=first&&D.tr[z.a]===z.b?-1:z.b;else if(z.zone==='tieup'){if(first)drag.v=!D.tie[z.b][z.a];D.tie[z.b][z.a]=drag.v}else if(z.zone==='warp')D.warp[z.a]=V.yarn;else if(z.zone==='weft')D.weft[z.a]=V.yarn}
+svg.addEventListener('pointerdown',ev=>{if(ev.button)return;const z=zone(ev);if(!z)return;if(z.zone==='cloth'){const f=F.over.find(f=>f.side===V.side&&V.marks&&(f.dir==='weft'?f.line===z.b&&(z.a-f.s+D.E)%D.E<f.n:f.line===z.a&&(z.b-f.s+D.P)%D.P<f.n));if(f)select(f);V.trace={e:z.a,p:z.b,pin:true};paintTrace();status();return}
+ drag={zone:z.zone,before:snap(),last:z};V.cur=null;apply(z,true);F=check();draw();try{svg.setPointerCapture(ev.pointerId)}catch(e){}});
+svg.addEventListener('pointermove',ev=>{const z=zone(ev);if(drag){if(!z||z.zone!==drag.zone)return;const l=drag.last;if(l.a===z.a&&l.b===z.b)return;if(z.zone==='tieup')apply(z);else{const d=Math.sign(z.a-l.a)||1,n=Math.abs(z.a-l.a);for(let i=n?1:0;i<=n;i++)apply({zone:z.zone,a:l.a+d*i,b:n?Math.round((l.b??0)+((z.b??0)-(l.b??0))*i/n):z.b})}drag.last=z;F=check();draw();return}
+ svg.style.cursor=!z?'default':z.zone==='cloth'?'crosshair':'pointer';
+ if(z&&!(V.trace&&V.trace.pin)){const q=z.zone==='cloth'?{e:z.a,p:z.b}:null;if(q||V.trace){V.trace=q;paintTrace();status()}}});
+svg.addEventListener('pointerleave',()=>{if(V.trace&&!V.trace.pin){V.trace=null;paintTrace();status()}});
+addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(snap()!==d.before){D.undo.push([LAB[d.zone],d.before]);D.redo=[];D.saved=false}refresh();say(d.zone==='warp'||d.zone==='weft'?`${LAB[d.zone]} in ${D.yarns[V.yarn][0]}`:LAB[d.zone],true)});
+/* keyboard drawing: the canvas is one stop, Tab moves on, arrows move inside, letters T U R W F jump between parts */
+const ZN={threading:['a','b'],tieup:['a','b'],treadling:['a','b'],warp:['a'],weft:['a']},order=['threading','tieup','treadling','warp','weft'];
+const lim=z=>z==='threading'?[D.E,D.S]:z==='tieup'?[D.S,D.T]:z==='treadling'?[D.P,D.T]:z==='warp'?[D.E,1]:[D.P,1];
+function tell(){const q=V.cur,l=$('#live');if(!q)return;const on=q.zone==='threading'?D.th[q.a]===q.b:q.zone==='treadling'?D.tr[q.a]===q.b:q.zone==='tieup'?D.tie[q.b][q.a]:null;l.textContent=q.zone==='threading'?`Threading, end ${q.a+1}, shaft ${q.b+1}${on?', threaded':''}`:q.zone==='treadling'?`Treadling, pick ${q.a+1}, treadle ${q.b+1}${on?', pressed':''}`:q.zone==='tieup'?`Tie-up, shaft ${q.a+1}, treadle ${q.b+1}${on?', tied':''}`:`${q.zone==='warp'?'End':'Pick'} ${q.a+1}, ${D.yarns[D[q.zone][q.a]][0]}`}
+box.addEventListener('focus',()=>{if(box.matches(':focus-visible')&&!V.cur&&V.view==='draft'){V.cur={zone:'threading',a:0,b:Math.max(0,D.th[0])};$('#cursor').innerHTML=cursor();tell()}});
+box.addEventListener('blur',()=>{if(V.cur){V.cur=null;const c=$('#cursor');if(c)c.innerHTML=''}});
+box.addEventListener('keydown',ev=>{if(V.view!=='draft'||ev.metaKey||ev.ctrlKey||ev.altKey)return;let q=V.cur||{zone:'threading',a:0,b:0};const k=ev.key,[na,nb]=lim(q.zone),mv=(da,db)=>{V.cur={...q,a:Math.max(0,Math.min(na-1,q.a+da)),b:Math.max(0,Math.min(nb-1,(q.b||0)+db))}};
+ const H={threading:[[1,0],[-1,0],[0,1],[0,-1]],tieup:[[0,1],[0,-1],[1,0],[-1,0]],treadling:[[0,1],[0,-1],[-1,0],[1,0]],warp:[[1,0],[-1,0],[0,0],[0,0]],weft:[[0,0],[0,0],[-1,0],[1,0]]}[q.zone],i=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].indexOf(k);
+ if(i>=0)mv(...H[i]);else if('turwf'.includes(k.toLowerCase())&&k.length===1)V.cur={zone:{t:'threading',u:'tieup',r:'treadling',w:'warp',f:'weft'}[k.toLowerCase()],a:0,b:0};
+ else if(k===' '||k==='Enter'){drag={};const z=q;commit(LAB[q.zone],()=>apply(z,true));drag=null;V.cur=q}
+ else if(k==='Delete'||k==='Backspace'){commit(LAB[q.zone],()=>{if(q.zone==='threading')D.th[q.a]=-1;if(q.zone==='treadling')D.tr[q.a]=-1;if(q.zone==='tieup')D.tie[q.b][q.a]=false})}
+ else if(k==='Escape'){V.trace=null;V.sel=null;refresh();return}else return;ev.preventDefault();draw();tell()});
+
+/* ---------- page events ---------- */
+document.addEventListener('click',ev=>{const t=ev.target;
+ const g=t.closest('[data-dlg]');if(g){closePop();if(g.dataset.dlg==='ok'&&dlg.o.run&&dlg.o.run()===false)return;shut();return}
+ const s=t.closest('[data-sel]');if(s){openSelect(s);return}
+ const m=t.closest('[data-menu]');if(m){openMenu(m);return}
+ const f=t.closest('[data-f]');if(f){const x=F.over.find(z=>key(z)===f.dataset.f);select(x);return}
+ const a=t.closest('[data-act]');if(a&&!a.disabled){run(a.dataset.act,a.dataset.arg);return}
+ if(pop&&!t.closest('.pop'))closePop()});
+document.addEventListener('pointerover',ev=>{const b=ev.target.closest&&ev.target.closest('.mbar [data-menu]');if(b&&pop&&pop.bar&&pop.from!==b)openMenu(b);const i=ev.target.closest&&ev.target.closest('.pop .mi');if(i&&!i.disabled)i.focus({preventScroll:true})});
+document.addEventListener('keydown',ev=>{const k=ev.key,mod=ev.metaKey||ev.ctrlKey;
+ if(pop){const it=$$('.mi:not(:disabled)',pop.el),i=it.indexOf(document.activeElement);let n=-1;if(k==='ArrowDown')n=(i+1)%it.length;else if(k==='ArrowUp')n=(i-1+it.length)%it.length;else if(k==='Home')n=0;else if(k==='End')n=it.length-1;else if(k==='Escape'){ev.preventDefault();closePop(true);return}else if(k==='Tab'){closePop();return}else if(k==='Enter'||k===' '){ev.preventDefault();if(i>=0)it[i].click();return}else if((k==='ArrowRight'||k==='ArrowLeft')&&pop.bar){const bs=$$('[data-menu]',pop.bar),j=bs.indexOf(pop.from);openMenu(bs[(j+(k==='ArrowRight'?1:-1)+bs.length)%bs.length]);ev.preventDefault();return}else if(k.length===1&&!mod)n=it.findIndex((x,j)=>j>i&&$('.ml',x).textContent.toLowerCase().startsWith(k.toLowerCase()));if(n>=0){ev.preventDefault();it[n].focus()}return}
+ if(dlg){if(k==='Escape'){shut();return}if(k==='Enter'&&document.activeElement.matches('.tf')){ev.preventDefault();$('[data-dlg=ok]').click();return}if(k==='Tab'){const f=$$('#dlg button,#dlg input'),i=f.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&i===f.length-1){ev.preventDefault();f[0].focus()}return}if(k==='ArrowDown'&&document.activeElement.matches('.sel')){ev.preventDefault();openSelect(document.activeElement)}return}
+ const a=document.activeElement;
+ if(a&&a.matches('.sel')&&(k==='ArrowDown'||k==='ArrowUp')){ev.preventDefault();openSelect(a);return}
+ if(a&&a.id==='floats'&&(k==='ArrowDown'||k==='ArrowUp')){ev.preventDefault();step(k==='ArrowDown'?1:-1);return}
+ const grp=a&&a.closest&&a.closest('[role=tablist],[role=radiogroup]');if(grp&&/^Arrow/.test(k)){const f=$$('[role=tab],[role=radio]',grp),d=/Right|Down/.test(k)?1:-1,n=f[(f.indexOf(a)+d+f.length)%f.length];ev.preventDefault();const sel=n.dataset.act+'"][data-arg="'+n.dataset.arg;n.click();const z=$(`[data-act="${sel}"]`,document);if(z)z.focus();return}
+ if(k==='F10'&&!P.mac){const b=$('[data-menu="main"],[data-menu="more"]');if(b){ev.preventDefault();openMenu(b)}return}
+ if(!mod)return;if(a&&a.matches('input.tf')&&/^[zxcva]$/i.test(k))return;const q=k.toLowerCase(),M={z:ev.shiftKey?'redo':'undo',y:'redo',s:'save',e:'export',g:ev.shiftKey?'prev':'next',b:'side','1':['view','draft'],'2':['view','cloth'],'=':'zoomin','+':'zoomin','-':'zoomout','0':['zoom','0'],',':'settings',n:'new',i:'insp'}[q];if(M){ev.preventDefault();Array.isArray(M)?run(...M):run(M)}});
+let rb=null;
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.id==='limit'){rb=rb||snap();D.limit=+t.value;D.purpose=(PURPOSE.find(p=>p[0]===D.purpose&&p[2]===D.limit)||['custom'])[0];refresh()}
+ if(t.id==='hue'||t.id==='depth'){rb=rb||snap();const[h,s,l]=hsl(D.yarns[V.yarn][1]);D.yarns[V.yarn][1]=t.id==='hue'?unhsl(+t.value,Math.max(s,35),Math.min(88,Math.max(12,l))):unhsl(+$('#hue').value,s,+t.value);const keep=$('#hue').value;refresh();if(t.id==='depth')setRange('hue',keep)}
+ if(t.dataset.bad!==undefined&&t.id==='yhex'&&/^#?[0-9a-f]{6}$/i.test(t.value.trim()))fieldError('yhex','')});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(rb&&t.type==='range'){if(rb!==snap()){D.undo.push([t.id==='limit'?'Limit changed':'Yarn recoloured',rb]);D.redo=[];D.saved=false}rb=null;refresh()}
+ if(t.dataset.check){const c=t.dataset.check;V[c]=t.checked;if(c==='face'||c==='back')V.sel=null;refresh()}
+ if(t.id==='sett'){const v=parseFloat(t.value.replace(',','.')),cm=V.unit==='cm'?v:v/2.54;if(!(cm>=1&&cm<=40)){fieldError('sett',V.unit==='cm'?'Enter 1 to 40 ends per cm.':'Enter 3 to 100 ends per inch.');return}fieldError('sett','');commit('Sett changed',()=>{D.sett=Math.round(cm*100)/100})}
+ if(t.id==='yname'){const v=t.value.trim();if(v)commit('Yarn renamed',()=>{D.yarns[V.yarn][0]=v});else t.value=D.yarns[V.yarn][0]}
+ if(t.id==='yhex'){let v=t.value.trim();if(v[0]!=='#')v='#'+v;if(!/^#[0-9a-f]{6}$/i.test(v)){fieldError('yhex','Use six digits, like #1F45A8.');return}fieldError('yhex','');commit(`${D.yarns[V.yarn][0]} recoloured`,()=>{D.yarns[V.yarn][1]=v.toLowerCase()})}});
+/* tooltips: name and shortcut */
+let tipT;const tip=$('#tip');function showTip(b){const r=b.getBoundingClientRect(),s=$('#stage').getBoundingClientRect();tip.textContent=b.dataset.tip;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.round(Math.max(6,Math.min(1274-w,r.left-s.left+r.width/2-w/2)))+'px';const y=r.bottom-s.top+8;tip.style.top=Math.round(y+34>800?r.top-s.top-34:y)+'px'}
+document.addEventListener('pointerover',ev=>{const b=ev.target.closest&&ev.target.closest('[data-tip]');clearTimeout(tipT);tip.hidden=true;if(b)tipT=setTimeout(()=>{if(!pop&&b.isConnected)showTip(b)},500)});
+document.addEventListener('focusin',ev=>{const b=ev.target.closest('[data-tip]');tip.hidden=true;try{if(b&&b.matches(':focus-visible')&&!pop)showTip(b)}catch(e){}});
+document.addEventListener('pointerdown',()=>{tip.hidden=true;clearTimeout(tipT)});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')tip.hidden=true});
+/* moving the window by its title */
+$$('[data-drag]').forEach(h=>{h.addEventListener('pointerdown',ev=>{if(ev.target.closest('button,input,[role=tab]')||$('#win').classList.contains('max'))return;const w=$('#win'),x=ev.clientX-w.offsetLeft,y=ev.clientY-w.offsetTop,mv=e=>{w.style.left=Math.max(-900,Math.min(1180,e.clientX-x))+'px';w.style.top=Math.max(P.top,Math.min(740,e.clientY-y))+'px'},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});h.addEventListener('dblclick',ev=>{if(!ev.target.closest('button'))A.max()})});
+F=check();V.sel=F.over[0]?key(F.over[0]):null;const s0=F.over.slice(0,3).find(f=>f.s>8&&f.s+f.n<(f.dir==='weft'?D.E:D.P)-4);if(s0)V.sel=key(s0);
+refresh();
+if(window.ResizeObserver)new ResizeObserver(()=>{draw();chrome()}).observe(box);
+window.__loom={D:()=>D,F:()=>F,V,docs,check};
+})();
+</script></body></html>

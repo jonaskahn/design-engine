@@ -6,275 +6,260 @@
 <title>Design Engine · an agent skill for interface design</title>
 <meta name="description" content="An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games and terminals. It fits each platform and gives you only the output you want.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111716" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Design Engine · an agent skill for interface design">
 <meta property="og:description" content="An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games and terminals. It fits each platform and gives you only the output you want.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/theme.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav id="site-nav" aria-label="Site">
-      <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="docs/index.html">Docs</a></li><li><a href="index.html#demos">Demos</a></li><li><a href="sources/">Sources</a></li><li><a href="index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
-    </nav>
-  </div>
+<header class="wrap bar">
+  <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="30" height="30"><span>Design Engine</span></a>
+  <button class="btn btn-side btn-icon menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+  <nav id="site-nav" aria-label="Site">
+    <ul role="list"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="index.html#demos">Demos</a></li><li><a href="sources/index.html">Live viewer</a></li><li><a href="docs/index.html">Docs</a></li><li><a href="index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    <div class="seg seg-icons" id="theme" role="group" aria-label="Color theme" hidden>
+      <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
+      <button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Same as your device" title="Same as your device"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,24.87a83.53,83.53,0,0,1,24,7.25V203.88a83.53,83.53,0,0,1-24,7.25ZM44,128a84.12,84.12,0,0,1,72-83.13V211.13A84.12,84.12,0,0,1,44,128Zm144,58.71V69.29a83.81,83.81,0,0,1,0,117.42Z"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg></button>
+    </div>
+  </nav>
 </header>
 <main id="main">
-
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <img class="hero-logo" src="assets/img/logo.png" alt="" width="88" height="88">
-    <p class="eyebrow">Agent Skill · 4.0.3</p>
-    <h1 id="hero-title">Design Engine</h1>
-    <p class="lead">An agent skill that designs, fixes and reviews screens for web, phones, desktop, TV, games and terminals.</p>
-    <p class="sub">It starts from your own code and design rules, fits each platform, and gives you only the output you want: changed code, a mockup, a prompt or a DESIGN.md. Then it checks the result and says what it could not check.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#install">Install the Skill</a>
-      <a class="link-more" href="docs/index.html">Read the docs</a>
+    <h1 id="h1"><span class="narrow">From a phone in the hand</span> <span class="wide">to a TV across the room</span></h1>
+    <div class="hero-row">
+      <p>Design Engine is an agent skill that designs, fixes and reviews screens. It starts from your own code and design rules, fits each platform, and says what it could not check.</p>
+      <div class="hero-act">
+        <div class="copybox"><pre tabindex="0">npx skills add jonaskahn/design-engine</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
+        <a class="btn btn-main" href="docs/index.html">Read the guide</a>
+      </div>
     </div>
-    <ul class="meta">
-      <li><b>Format</b> <a href="https://agentskills.io">Agent Skill</a></li>
-      <li><b>License</b> GPL-3.0</li>
-      <li><b>Needs</b> no build step or dependencies</li>
+  </div>
+  <div class="lineup" role="group" aria-label="All 22 demo screens at one scale">
+    <ul role="list" tabindex="0" aria-label="Line-up of 22 screens, scrolls sideways">
+<li><a href="sources/index.html#mobile/01-stitchmark/ios-phone" style="--wall:#d43a21;--ink:#ffffff"><span class="band"><img style="--w:402;--h:874;--rad:56" src="assets/img/demo/mobile-01-stitchmark-ios-phone-s.webp" width="320" height="696" alt="" decoding="async"></span><span class="tag"><b>Stitchmark</b><span>iPhone<br>402 × 874</span></span></a></li>
+<li><a href="sources/index.html#mobile/01-stitchmark/android-phone" style="--wall:#d43a21;--ink:#ffffff"><span class="band"><img style="--w:412;--h:924;--rad:56" src="assets/img/demo/mobile-01-stitchmark-android-phone-s.webp" width="320" height="718" alt="" decoding="async"></span><span class="tag"><b>Stitchmark</b><span>Android phone<br>412 × 924</span></span></a></li>
+<li><a href="sources/index.html#tv/01-backroom-sessions/tvos" style="--wall:#f59a23;--ink:#101615"><span class="band"><img style="--w:1920;--h:1080;--rad:12" src="assets/img/demo/tv-01-backroom-sessions-tvos-s.webp" width="960" height="540" alt="" decoding="async"></span><span class="tag"><b>Backroom Sessions</b><span>Apple TV<br>1920 × 1080</span></span></a></li>
+<li><a href="sources/index.html#embedded/02-courtside" style="--wall:#1a7350;--ink:#ffffff"><span class="band"><img style="--w:402;--h:874;--rad:56" src="assets/img/demo/embedded-02-courtside-s.webp" width="320" height="696" alt="" decoding="async"></span><span class="tag"><b>Courtside</b><span>Telegram mini app<br>402 × 874</span></span></a></li>
+<li><a href="sources/index.html#desktop/01-loomdraft/macos" style="--wall:#0064d8;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/desktop-01-loomdraft-macos-s.webp" width="720" height="450" alt="" decoding="async"></span><span class="tag"><b>Loomdraft</b><span>macOS<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#desktop/01-loomdraft/windows" style="--wall:#0064d8;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/desktop-01-loomdraft-windows-s.webp" width="720" height="450" alt="" decoding="async"></span><span class="tag"><b>Loomdraft</b><span>Windows<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#desktop/01-loomdraft/gtk" style="--wall:#0064d8;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/desktop-01-loomdraft-gtk-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Loomdraft</b><span>GNOME<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#games/01-lantern-ferry" style="--wall:#f0592b;--ink:#101615"><span class="band"><img style="--w:874;--h:402;--rad:48" src="assets/img/demo/games-01-lantern-ferry-s.webp" width="720" height="331" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Lantern Ferry</b><span>Phone game<br>874 × 402</span></span></a></li>
+<li><a href="sources/index.html#web/01-nightjar-sleeper" style="--wall:#ffd149;--ink:#101615"><span class="band"><img style="--w:1440;--h:900;--rad:22" src="assets/img/demo/web-01-nightjar-sleeper-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Nightjar Sleeper</b><span>Browser<br>1440 × 900</span></span></a></li>
+<li><a href="sources/index.html#mobile/02-proofbox/ios-tablet" style="--wall:#e2688d;--ink:#101615"><span class="band"><img style="--w:1180;--h:820;--rad:30" src="assets/img/demo/mobile-02-proofbox-ios-tablet-s.webp" width="720" height="500" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Proofbox</b><span>iPad<br>1180 × 820</span></span></a></li>
+<li><a href="sources/index.html#mobile/02-proofbox/android-tablet" style="--wall:#e2688d;--ink:#101615"><span class="band"><img style="--w:1280;--h:800;--rad:30" src="assets/img/demo/mobile-02-proofbox-android-tablet-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Proofbox</b><span>Android tablet<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#terminal/02-ferrypack" style="--wall:#2b6853;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/terminal-02-ferrypack-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>ferrypack</b><span>Terminal<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#games/02-saltmarsh-keep" style="--wall:#a78fd0;--ink:#101615"><span class="band"><img style="--w:1920;--h:1080;--rad:12" src="assets/img/demo/games-02-saltmarsh-keep-s.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Saltmarsh Keep</b><span>PC and console<br>1920 × 1080</span></span></a></li>
+<li><a href="sources/index.html#email/01-spoke-and-pawl" style="--wall:#8cc4f2;--ink:#101615"><span class="band"><img style="--w:800;--h:1100;--rad:8" src="assets/img/demo/email-01-spoke-and-pawl-s.webp" width="480" height="660" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Spoke &amp; Pawl</b><span>Email<br>800 × 1100</span></span></a></li>
+<li><a href="sources/index.html#terminal/01-emberwatch" style="--wall:#1f2528;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/terminal-01-emberwatch-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>emberwatch</b><span>Terminal<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#tv/02-stillwater/googletv" style="--wall:#ffa396;--ink:#101615"><span class="band"><img style="--w:1920;--h:1080;--rad:12" src="assets/img/demo/tv-02-stillwater-googletv-s.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Stillwater</b><span>Google TV<br>1920 × 1080</span></span></a></li>
+<li><a href="sources/index.html#embedded/01-marginalia" style="--wall:#b3dbec;--ink:#101615"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/embedded-01-marginalia-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Marginalia</b><span>Browser side panel<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#desktop/02-splice-room/macos" style="--wall:#4b2529;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/desktop-02-splice-room-macos-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Splice Room</b><span>macOS<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#desktop/02-splice-room/windows" style="--wall:#4b2529;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/desktop-02-splice-room-windows-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Splice Room</b><span>Windows<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#desktop/02-splice-room/gtk" style="--wall:#4b2529;--ink:#ffffff"><span class="band"><img style="--w:1280;--h:800;--rad:22" src="assets/img/demo/desktop-02-splice-room-gtk-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Splice Room</b><span>GNOME<br>1280 × 800</span></span></a></li>
+<li><a href="sources/index.html#email/02-lowtide-letter" style="--wall:#eba3b7;--ink:#101615"><span class="band"><img style="--w:800;--h:1100;--rad:8" src="assets/img/demo/email-02-lowtide-letter-s.webp" width="480" height="660" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>The Low Tide Letter</b><span>Email<br>800 × 1100</span></span></a></li>
+<li><a href="sources/index.html#web/02-hiveward" style="--wall:#c3a8ff;--ink:#101615"><span class="band"><img style="--w:1440;--h:900;--rad:22" src="assets/img/demo/web-02-hiveward-s.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></span><span class="tag"><b>Hiveward</b><span>Browser<br>1440 × 900</span></span></a></li>
     </ul>
+    <div class="wrap lineup-foot">
+      <p>All 22 demo screens, drawn at one scale. Agent Skill · 5.4.5</p>
+      <button class="btn btn-side btn-icon" type="button" data-slide="-1" aria-label="Previous screens" title="Previous screens" hidden><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg></button>
+      <button class="btn btn-side btn-icon" type="button" data-slide="1" aria-label="Next screens" title="Next screens" hidden><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></button>
+    </div>
   </div>
 </section>
 
 <section class="demos" id="demos" aria-labelledby="demos-title">
-  <div class="wrap">
-    <h2 id="demos-title" class="visually-hidden">Demos</h2>
-  </div>
-  <div class="cf" role="region" aria-roledescription="carousel" aria-label="Demo screenshots">
-    <div class="cf-bar">
-      <div class="segmented" role="group" aria-label="Show demos for">
-        <button type="button" data-filter="all" aria-pressed="true">All<span class="count">27</span></button>
-        <button type="button" data-filter="web" aria-pressed="false">Web<span class="count">6</span></button>
-        <button type="button" data-filter="desktop" aria-pressed="false">Desktop<span class="count">9</span></button>
-        <button type="button" data-filter="mobile" aria-pressed="false">Mobile<span class="count">12</span></button>
-      </div>
-    </div>
-    <div class="cf-view">
-      <ul class="cf-stage">
-        <li class="cf-item" data-kind="web" data-name="Meridian Dispatch" data-desc="Maritime berth &amp; manifest dispatch" data-platform="Web"><a class="shot cf-card" href="assets/img/demo/web-01-meridian-dispatch.webp?v=3" style="aspect-ratio:3040/2256"><img src="assets/img/demo/web-01-meridian-dispatch.webp?v=3" width="3040" height="2256" loading="lazy" decoding="async" alt="Meridian Dispatch, maritime berth and manifest dispatch, on the web"></a><span class="cf-cap"><b>Meridian Dispatch</b> <span>Web · Maritime berth &amp; manifest dispatch</span></span></li>
-        <li class="cf-item" data-kind="web" data-name="Atelier Kuroda" data-desc="Kyoto hand-forged knife storefront" data-platform="Web"><a class="shot cf-card" href="assets/img/demo/web-02-atelier-kuroda.webp?v=3" style="aspect-ratio:3040/2256"><img src="assets/img/demo/web-02-atelier-kuroda.webp?v=3" width="3040" height="2256" loading="lazy" decoding="async" alt="Atelier Kuroda, Kyoto hand-forged knife storefront, on the web"></a><span class="cf-cap"><b>Atelier Kuroda</b> <span>Web · Kyoto hand-forged knife storefront</span></span></li>
-        <li class="cf-item" data-kind="web" data-name="Fieldnotes Biomes" data-desc="Alpine ecology monograph &amp; archive" data-platform="Web"><a class="shot cf-card" href="assets/img/demo/web-03-fieldnotes-biomes.webp?v=3" style="aspect-ratio:3040/2256"><img src="assets/img/demo/web-03-fieldnotes-biomes.webp?v=3" width="3040" height="2256" loading="lazy" decoding="async" alt="Fieldnotes Biomes, alpine ecology monograph and archive, on the web"></a><span class="cf-cap"><b>Fieldnotes Biomes</b> <span>Web · Alpine ecology monograph &amp; archive</span></span></li>
-        <li class="cf-item" data-kind="web" data-name="Socratic Workbench" data-desc="Citation-linked AI contract review" data-platform="Web"><a class="shot cf-card" href="assets/img/demo/web-04-socratic-workbench.webp?v=3" style="aspect-ratio:3040/2256"><img src="assets/img/demo/web-04-socratic-workbench.webp?v=3" width="3040" height="2256" loading="lazy" decoding="async" alt="Socratic Workbench, citation-linked AI contract review, on the web"></a><span class="cf-cap"><b>Socratic Workbench</b> <span>Web · Citation-linked AI contract review</span></span></li>
-        <li class="cf-item" data-kind="web" data-name="Helio Grid" data-desc="Solar microgrid launch &amp; autonomy calc" data-platform="Web"><a class="shot cf-card" href="assets/img/demo/web-05-helio-grid.webp?v=3" style="aspect-ratio:3040/2256"><img src="assets/img/demo/web-05-helio-grid.webp?v=3" width="3040" height="2256" loading="lazy" decoding="async" alt="Helio Grid, solar microgrid launch and autonomy calc, on the web"></a><span class="cf-cap"><b>Helio Grid</b> <span>Web · Solar microgrid launch &amp; autonomy calc</span></span></li>
-        <li class="cf-item" data-kind="web" data-name="Tomas Lindholm Acoustics" data-desc="Architectural acoustics hall index" data-platform="Web"><a class="shot cf-card" href="assets/img/demo/web-06-tomas-lindholm.webp?v=3" style="aspect-ratio:3040/2256"><img src="assets/img/demo/web-06-tomas-lindholm.webp?v=3" width="3040" height="2256" loading="lazy" decoding="async" alt="Tomas Lindholm Acoustics, architectural acoustics hall index, on the web"></a><span class="cf-cap"><b>Tomas Lindholm Acoustics</b> <span>Web · Architectural acoustics hall index</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Stratum Audio" data-desc="Podcast mastering suite, dark" data-platform="macOS"><a class="shot cf-card" href="assets/img/demo/desktop-01-stratum-audio-macos.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-01-stratum-audio-macos.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Stratum Audio, podcast mastering suite, dark, on macOS"></a><span class="cf-cap"><b>Stratum Audio</b> <span>macOS · Podcast mastering suite, dark</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Stratum Audio" data-desc="Podcast mastering suite, dark" data-platform="Windows"><a class="shot cf-card" href="assets/img/demo/desktop-01-stratum-audio-windows.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-01-stratum-audio-windows.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Stratum Audio, podcast mastering suite, dark, on Windows"></a><span class="cf-cap"><b>Stratum Audio</b> <span>Windows · Podcast mastering suite, dark</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Stratum Audio" data-desc="Podcast mastering suite, dark" data-platform="GNOME"><a class="shot cf-card" href="assets/img/demo/desktop-01-stratum-audio-gtk.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-01-stratum-audio-gtk.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Stratum Audio, podcast mastering suite, dark, on GNOME"></a><span class="cf-cap"><b>Stratum Audio</b> <span>GNOME · Podcast mastering suite, dark</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Kiln Git" data-desc="Commit DAG &amp; hunk diff client" data-platform="macOS"><a class="shot cf-card" href="assets/img/demo/desktop-02-kiln-git-macos.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-02-kiln-git-macos.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Kiln Git, commit DAG and hunk diff client, on macOS"></a><span class="cf-cap"><b>Kiln Git</b> <span>macOS · Commit DAG &amp; hunk diff client</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Kiln Git" data-desc="Commit DAG &amp; hunk diff client" data-platform="Windows"><a class="shot cf-card" href="assets/img/demo/desktop-02-kiln-git-windows.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-02-kiln-git-windows.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Kiln Git, commit DAG and hunk diff client, on Windows"></a><span class="cf-cap"><b>Kiln Git</b> <span>Windows · Commit DAG &amp; hunk diff client</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Kiln Git" data-desc="Commit DAG &amp; hunk diff client" data-platform="GNOME"><a class="shot cf-card" href="assets/img/demo/desktop-02-kiln-git-gtk.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-02-kiln-git-gtk.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Kiln Git, commit DAG and hunk diff client, on GNOME"></a><span class="cf-cap"><b>Kiln Git</b> <span>GNOME · Commit DAG &amp; hunk diff client</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Vaultleaf Finance" data-desc="Local-first double-entry ledger" data-platform="macOS"><a class="shot cf-card" href="assets/img/demo/desktop-03-vaultleaf-finance-macos.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-03-vaultleaf-finance-macos.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Vaultleaf Finance, local-first double-entry ledger, on macOS"></a><span class="cf-cap"><b>Vaultleaf Finance</b> <span>macOS · Local-first double-entry ledger</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Vaultleaf Finance" data-desc="Local-first double-entry ledger" data-platform="Windows"><a class="shot cf-card" href="assets/img/demo/desktop-03-vaultleaf-finance-windows.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-03-vaultleaf-finance-windows.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Vaultleaf Finance, local-first double-entry ledger, on Windows"></a><span class="cf-cap"><b>Vaultleaf Finance</b> <span>Windows · Local-first double-entry ledger</span></span></li>
-        <li class="cf-item" data-kind="desktop" data-name="Vaultleaf Finance" data-desc="Local-first double-entry ledger" data-platform="GNOME"><a class="shot cf-card" href="assets/img/demo/desktop-03-vaultleaf-finance-gtk.webp?v=3" style="aspect-ratio:2720/2108"><img src="assets/img/demo/desktop-03-vaultleaf-finance-gtk.webp?v=3" width="2720" height="2108" loading="lazy" decoding="async" alt="Vaultleaf Finance, local-first double-entry ledger, on GNOME"></a><span class="cf-cap"><b>Vaultleaf Finance</b> <span>GNOME · Local-first double-entry ledger</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="TrailPulse" data-desc="Offline topo hiking &amp; elevation" data-platform="iPhone"><a class="shot cf-card" href="assets/img/demo/mobile-01-trailpulse-ios-phone.webp?v=3" style="aspect-ratio:1720/2026"><img src="assets/img/demo/mobile-01-trailpulse-ios-phone.webp?v=3" width="1720" height="2026" loading="lazy" decoding="async" alt="TrailPulse, offline topo hiking and elevation, on iPhone"></a><span class="cf-cap"><b>TrailPulse</b> <span>iPhone · Offline topo hiking &amp; elevation</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="TrailPulse" data-desc="Offline topo hiking &amp; elevation" data-platform="Android"><a class="shot cf-card" href="assets/img/demo/mobile-01-trailpulse-android-phone.webp?v=3" style="aspect-ratio:1720/2024"><img src="assets/img/demo/mobile-01-trailpulse-android-phone.webp?v=3" width="1720" height="2024" loading="lazy" decoding="async" alt="TrailPulse, offline topo hiking and elevation, on Android"></a><span class="cf-cap"><b>TrailPulse</b> <span>Android · Offline topo hiking &amp; elevation</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="TrailPulse" data-desc="Offline topo hiking &amp; elevation" data-platform="iPad"><a class="shot cf-card" href="assets/img/demo/mobile-01-trailpulse-ios-tablet.webp?v=3" style="aspect-ratio:2400/2026"><img src="assets/img/demo/mobile-01-trailpulse-ios-tablet.webp?v=3" width="2400" height="2026" loading="lazy" decoding="async" alt="TrailPulse, offline topo hiking and elevation, on iPad"></a><span class="cf-cap"><b>TrailPulse</b> <span>iPad · Offline topo hiking &amp; elevation</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="TrailPulse" data-desc="Offline topo hiking &amp; elevation" data-platform="Android tablet"><a class="shot cf-card" href="assets/img/demo/mobile-01-trailpulse-android-tablet.webp?v=3" style="aspect-ratio:2560/1978"><img src="assets/img/demo/mobile-01-trailpulse-android-tablet.webp?v=3" width="2560" height="1978" loading="lazy" decoding="async" alt="TrailPulse, offline topo hiking and elevation, on Android tablet"></a><span class="cf-cap"><b>TrailPulse</b> <span>Android tablet · Offline topo hiking &amp; elevation</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Kinfolk Kitchen" data-desc="Weekly meal planner &amp; scalable prep" data-platform="iPhone"><a class="shot cf-card" href="assets/img/demo/mobile-02-kinfolk-kitchen-ios-phone.webp?v=3" style="aspect-ratio:1720/2026"><img src="assets/img/demo/mobile-02-kinfolk-kitchen-ios-phone.webp?v=3" width="1720" height="2026" loading="lazy" decoding="async" alt="Kinfolk Kitchen, weekly meal planner and scalable prep, on iPhone"></a><span class="cf-cap"><b>Kinfolk Kitchen</b> <span>iPhone · Weekly meal planner &amp; scalable prep</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Kinfolk Kitchen" data-desc="Weekly meal planner &amp; scalable prep" data-platform="Android"><a class="shot cf-card" href="assets/img/demo/mobile-02-kinfolk-kitchen-android-phone.webp?v=3" style="aspect-ratio:1720/2024"><img src="assets/img/demo/mobile-02-kinfolk-kitchen-android-phone.webp?v=3" width="1720" height="2024" loading="lazy" decoding="async" alt="Kinfolk Kitchen, weekly meal planner and scalable prep, on Android"></a><span class="cf-cap"><b>Kinfolk Kitchen</b> <span>Android · Weekly meal planner &amp; scalable prep</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Kinfolk Kitchen" data-desc="Weekly meal planner &amp; scalable prep" data-platform="iPad"><a class="shot cf-card" href="assets/img/demo/mobile-02-kinfolk-kitchen-ios-tablet.webp?v=3" style="aspect-ratio:2400/2026"><img src="assets/img/demo/mobile-02-kinfolk-kitchen-ios-tablet.webp?v=3" width="2400" height="2026" loading="lazy" decoding="async" alt="Kinfolk Kitchen, weekly meal planner and scalable prep, on iPad"></a><span class="cf-cap"><b>Kinfolk Kitchen</b> <span>iPad · Weekly meal planner &amp; scalable prep</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Kinfolk Kitchen" data-desc="Weekly meal planner &amp; scalable prep" data-platform="Android tablet"><a class="shot cf-card" href="assets/img/demo/mobile-02-kinfolk-kitchen-android-tablet.webp?v=3" style="aspect-ratio:2560/1978"><img src="assets/img/demo/mobile-02-kinfolk-kitchen-android-tablet.webp?v=3" width="2560" height="1978" loading="lazy" decoding="async" alt="Kinfolk Kitchen, weekly meal planner and scalable prep, on Android tablet"></a><span class="cf-cap"><b>Kinfolk Kitchen</b> <span>Android tablet · Weekly meal planner &amp; scalable prep</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Cadence Transit" data-desc="Multimodal transit &amp; pass, dark" data-platform="iPhone"><a class="shot cf-card" href="assets/img/demo/mobile-03-cadence-transit-ios-phone.webp?v=3" style="aspect-ratio:1720/2026"><img src="assets/img/demo/mobile-03-cadence-transit-ios-phone.webp?v=3" width="1720" height="2026" loading="lazy" decoding="async" alt="Cadence Transit, multimodal transit and pass, dark, on iPhone"></a><span class="cf-cap"><b>Cadence Transit</b> <span>iPhone · Multimodal transit &amp; pass, dark</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Cadence Transit" data-desc="Multimodal transit &amp; pass, dark" data-platform="Android"><a class="shot cf-card" href="assets/img/demo/mobile-03-cadence-transit-android-phone.webp?v=3" style="aspect-ratio:1720/2024"><img src="assets/img/demo/mobile-03-cadence-transit-android-phone.webp?v=3" width="1720" height="2024" loading="lazy" decoding="async" alt="Cadence Transit, multimodal transit and pass, dark, on Android"></a><span class="cf-cap"><b>Cadence Transit</b> <span>Android · Multimodal transit &amp; pass, dark</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Cadence Transit" data-desc="Multimodal transit &amp; pass, dark" data-platform="iPad"><a class="shot cf-card" href="assets/img/demo/mobile-03-cadence-transit-ios-tablet.webp?v=3" style="aspect-ratio:2400/2026"><img src="assets/img/demo/mobile-03-cadence-transit-ios-tablet.webp?v=3" width="2400" height="2026" loading="lazy" decoding="async" alt="Cadence Transit, multimodal transit and pass, dark, on iPad"></a><span class="cf-cap"><b>Cadence Transit</b> <span>iPad · Multimodal transit &amp; pass, dark</span></span></li>
-        <li class="cf-item" data-kind="mobile" data-name="Cadence Transit" data-desc="Multimodal transit &amp; pass, dark" data-platform="Android tablet"><a class="shot cf-card" href="assets/img/demo/mobile-03-cadence-transit-android-tablet.webp?v=3" style="aspect-ratio:2560/1978"><img src="assets/img/demo/mobile-03-cadence-transit-android-tablet.webp?v=3" width="2560" height="1978" loading="lazy" decoding="async" alt="Cadence Transit, multimodal transit and pass, dark, on Android tablet"></a><span class="cf-cap"><b>Cadence Transit</b> <span>Android tablet · Multimodal transit &amp; pass, dark</span></span></li>
-      </ul>
-      <button class="cf-nav cf-prev" type="button" aria-label="Previous screenshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="cf-nav cf-next" type="button" aria-label="Next screenshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="cf-status" aria-live="polite"><div class="t"></div><div class="d"></div></div>
-  </div>
-  <div class="wrap">
-    <p class="cf-hint">Twelve fictional products, each designed with the skill. Select the front screenshot to see it larger.</p>
-    <div class="download">
-      <a class="btn btn-tinted" href="sources/">Browse Demo Sources</a>
-      <a class="link-more" href="assets/img/demo/gallery.webp?v=3">Full showcase grid</a>
-      <p>Explore all 12 interactive HTML demos, separated Cover Flow previews, and DESIGN.md specs.</p>
-    </div>
+  <div class="wrap head-wrap"><div class="head">
+    <h2 id="demos-title">16 made-up apps, and the question each one answers first</h2>
+    <p>Before it draws, the skill looks for what people need to know at first sight. That question stands on the wall, above the screen that answers it. Every wall takes its color from the app’s own DESIGN.md. Select a screen to use it live.</p>
+  </div></div>
+  <nav class="kinds" aria-label="Kinds of app"><ul class="wrap" role="list"><li><a href="#web">Web</a></li><li><a href="#mobile">Phone and tablet</a></li><li><a href="#desktop">Desktop</a></li><li><a href="#embedded">Inside another app</a></li><li><a href="#tv">TV</a></li><li><a href="#games">Games</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#email">Email</a></li></ul></nav>
+<section class="kind" id="web" style="--fit:100%" aria-labelledby="k-web">
+<div class="wrap kind-head"><h3 id="k-web">Web</h3><p>Sites, stores, web apps, dashboards and AI chats, from phone to wide desktop.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#ffd149;--ink:#101615;--span:7" aria-labelledby="w-web-01-nightjar-sleeper">
+  <div class="words"><p class="ask">Who is behind my door?</p><div><h4 id="w-web-01-nightjar-sleeper">Nightjar Sleeper</h4><p class="say">Book a night train by picking your exact berth in the drawn carriage and seeing who shares your door.</p></div></div>
+  <div class="shots solo"><a class="shot as-page" href="sources/index.html#web/01-nightjar-sleeper"><span class="open">Browser<span>1440 × 900</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/web-01-nightjar-sleeper.webp" srcset="assets/img/demo/web-01-nightjar-sleeper-s.webp 720w, assets/img/demo/web-01-nightjar-sleeper.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Nightjar Sleeper, Browser"></a></div>
+</article>
+<article class="wall" style="--wall:#c3a8ff;--ink:#101615;--span:5" aria-labelledby="w-web-02-hiveward">
+  <div class="words"><p class="ask">Which hives, and why?</p><div><h4 id="w-web-02-hiveward">Hiveward</h4><p class="say">A morning dashboard that shows a beekeeping cooperative which of its 140 hives need a visit, why, and whether the drive fits the day.</p></div></div>
+  <div class="shots solo"><a class="shot as-page" href="sources/index.html#web/02-hiveward"><span class="open">Browser<span>1440 × 900</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/web-02-hiveward.webp" srcset="assets/img/demo/web-02-hiveward-s.webp 720w, assets/img/demo/web-02-hiveward.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Hiveward, Browser"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="mobile" style="--fit:78%" aria-labelledby="k-mobile">
+<div class="wrap kind-head"><h3 id="k-mobile">Phone and tablet</h3><p>iPhone, iPad, Android phones, folding phones and tablets. One app here runs on two phones, the other on two tablets.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#d43a21;--ink:#ffffff;--span:6" aria-labelledby="w-mobile-01-stitchmark">
+  <div class="words"><p class="ask">What do I knit now?</p><div><h4 id="w-mobile-01-stitchmark">Stitchmark</h4><p class="say">Keeps your place in a knitting pattern and draws the knitting as it should look right now.</p></div></div>
+  <div class="shots pair"><a class="shot as-phone" href="sources/index.html#mobile/01-stitchmark/ios-phone"><span class="open">iPhone<span>402 × 874</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/mobile-01-stitchmark-ios-phone.webp" srcset="assets/img/demo/mobile-01-stitchmark-ios-phone-s.webp 320w, assets/img/demo/mobile-01-stitchmark-ios-phone.webp 640w" sizes="(max-width:700px) 40vw, 300px" width="640" height="1391" loading="lazy" decoding="async" alt="Stitchmark, iPhone"></a><a class="shot as-phone" href="sources/index.html#mobile/01-stitchmark/android-phone"><span class="open">Android phone<span>412 × 924</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/mobile-01-stitchmark-android-phone.webp" srcset="assets/img/demo/mobile-01-stitchmark-android-phone-s.webp 320w, assets/img/demo/mobile-01-stitchmark-android-phone.webp 640w" sizes="(max-width:700px) 40vw, 300px" width="640" height="1435" loading="lazy" decoding="async" alt="Stitchmark, Android phone"></a></div>
+</article>
+<article class="wall" style="--wall:#e2688d;--ink:#101615;--span:6" aria-labelledby="w-mobile-02-proofbox">
+  <div class="words"><p class="ask">How long until this dough goes in?</p><div><h4 id="w-mobile-02-proofbox">Proofbox</h4><p class="say">A bakery&#x27;s night shift on one shelf: every dough rising towards its rubber band, every oven planned until the doors open.</p></div></div>
+  <div class="shots step"><a class="shot as-tablet" href="sources/index.html#mobile/02-proofbox/ios-tablet"><span class="open">iPad<span>1180 × 820</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/mobile-02-proofbox-ios-tablet.webp" srcset="assets/img/demo/mobile-02-proofbox-ios-tablet-s.webp 720w, assets/img/demo/mobile-02-proofbox-ios-tablet.webp 1600w" sizes="(max-width:700px) 80vw, 42vw" width="1600" height="1112" loading="lazy" decoding="async" alt="Proofbox, iPad"></a><a class="shot as-tablet" href="sources/index.html#mobile/02-proofbox/android-tablet"><span class="open">Android tablet<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/mobile-02-proofbox-android-tablet.webp" srcset="assets/img/demo/mobile-02-proofbox-android-tablet-s.webp 720w, assets/img/demo/mobile-02-proofbox-android-tablet.webp 1600w" sizes="(max-width:700px) 80vw, 42vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Proofbox, Android tablet"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="desktop" style="--fit:108%" aria-labelledby="k-desktop">
+<div class="wrap kind-head"><h3 id="k-desktop">Desktop</h3><p>macOS and Windows; GNOME, KDE Plasma and Qt with the plugin or the full edition. Each app keeps the controls of its system.</p></div>
+<div class="walls stack">
+<article class="wall" style="--wall:#0064d8;--ink:#ffffff;--span:12" aria-labelledby="w-desktop-01-loomdraft">
+  <div class="words"><p class="ask">Which threads are too long?</p><div><h4 id="w-desktop-01-loomdraft">Loomdraft</h4><p class="say">Hand weavers draw a draft, see the cloth, and fix floats that would catch.</p></div></div>
+  <div class="shots trio"><a class="shot as-window" href="sources/index.html#desktop/01-loomdraft/macos"><span class="open">macOS<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/desktop-01-loomdraft-macos.webp" srcset="assets/img/demo/desktop-01-loomdraft-macos-s.webp 720w, assets/img/demo/desktop-01-loomdraft-macos.webp 1600w" sizes="(max-width:700px) 90vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Loomdraft, macOS"></a><a class="shot as-window" href="sources/index.html#desktop/01-loomdraft/windows"><span class="open">Windows<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/desktop-01-loomdraft-windows.webp" srcset="assets/img/demo/desktop-01-loomdraft-windows-s.webp 720w, assets/img/demo/desktop-01-loomdraft-windows.webp 1600w" sizes="(max-width:700px) 45vw, 31vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Loomdraft, Windows"></a><a class="shot as-window" href="sources/index.html#desktop/01-loomdraft/gtk"><span class="open">GNOME<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/desktop-01-loomdraft-gtk.webp" srcset="assets/img/demo/desktop-01-loomdraft-gtk-s.webp 720w, assets/img/demo/desktop-01-loomdraft-gtk.webp 1600w" sizes="(max-width:700px) 45vw, 31vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Loomdraft, GNOME"></a></div>
+</article>
+<article class="wall" style="--wall:#4b2529;--ink:#ffffff;--span:12" aria-labelledby="w-desktop-02-splice-room">
+  <div class="words"><p class="ask">How much goes out, and which request is still open?</p><div><h4 id="w-desktop-02-splice-room">Splice Room</h4><p class="say">Archivists correct an interview against its tape and cut out what the speaker asked to keep closed.</p></div></div>
+  <div class="shots trio"><a class="shot as-window" href="sources/index.html#desktop/02-splice-room/macos"><span class="open">macOS<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/desktop-02-splice-room-macos.webp" srcset="assets/img/demo/desktop-02-splice-room-macos-s.webp 720w, assets/img/demo/desktop-02-splice-room-macos.webp 1600w" sizes="(max-width:700px) 90vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Splice Room, macOS"></a><a class="shot as-window" href="sources/index.html#desktop/02-splice-room/windows"><span class="open">Windows<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/desktop-02-splice-room-windows.webp" srcset="assets/img/demo/desktop-02-splice-room-windows-s.webp 720w, assets/img/demo/desktop-02-splice-room-windows.webp 1600w" sizes="(max-width:700px) 45vw, 31vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Splice Room, Windows"></a><a class="shot as-window" href="sources/index.html#desktop/02-splice-room/gtk"><span class="open">GNOME<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/desktop-02-splice-room-gtk.webp" srcset="assets/img/demo/desktop-02-splice-room-gtk-s.webp 720w, assets/img/demo/desktop-02-splice-room-gtk.webp 1600w" sizes="(max-width:700px) 45vw, 31vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Splice Room, GNOME"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="embedded" style="--fit:88%" aria-labelledby="k-embedded">
+<div class="wrap kind-head"><h3 id="k-embedded">Inside another app</h3><p>Browser extensions, Shopify, apps in Claude and ChatGPT, Telegram mini apps, widgets on other sites.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#b3dbec;--ink:#101615;--span:8" aria-labelledby="w-embedded-01-marginalia">
+  <div class="words"><p class="ask">What did I mark here already?</p><div><h4 id="w-embedded-01-marginalia">Marginalia</h4><p class="say">A side panel that keeps your notes beside the passages they belong to and exports them with sources.</p></div></div>
+  <div class="shots solo"><a class="shot as-page" href="sources/index.html#embedded/01-marginalia"><span class="open">Browser side panel<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/embedded-01-marginalia.webp" srcset="assets/img/demo/embedded-01-marginalia-s.webp 720w, assets/img/demo/embedded-01-marginalia.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Marginalia, Browser side panel"></a></div>
+</article>
+<article class="wall" style="--wall:#1a7350;--ink:#ffffff;--span:4" aria-labelledby="w-embedded-02-courtside">
+  <div class="words"><p class="ask">Where is a place left?</p><div><h4 id="w-embedded-02-courtside">Courtside</h4><p class="say">A badminton club&#x27;s week as a hall floor: spot the empty box, take your place, settle the shuttlecocks.</p></div></div>
+  <div class="shots solo"><a class="shot as-phone" href="sources/index.html#embedded/02-courtside"><span class="open">Telegram mini app<span>402 × 874</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/embedded-02-courtside.webp" srcset="assets/img/demo/embedded-02-courtside-s.webp 320w, assets/img/demo/embedded-02-courtside.webp 640w" sizes="470px" width="640" height="1391" loading="lazy" decoding="async" alt="Courtside, Telegram mini app"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="tv" style="--fit:125%" aria-labelledby="k-tv">
+<div class="wrap kind-head"><h3 id="k-tv">TV</h3><p>Apple TV and Google TV, read from the sofa and moved through with a remote.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#f59a23;--ink:#101615;--span:6" aria-labelledby="w-tv-01-backroom-sessions">
+  <div class="words"><p class="ask">Where was I, and what else is there?</p><div><h4 id="w-tv-01-backroom-sessions">Backroom Sessions</h4><p class="say">Concerts recorded in tiny rooms, where every song keeps the light it was played under.</p></div></div>
+  <div class="shots solo"><a class="shot as-tv" href="sources/index.html#tv/01-backroom-sessions/tvos"><span class="open">Apple TV<span>1920 × 1080</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/tv-01-backroom-sessions-tvos.webp" srcset="assets/img/demo/tv-01-backroom-sessions-tvos-s.webp 960w, assets/img/demo/tv-01-backroom-sessions-tvos.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="900" loading="lazy" decoding="async" alt="Backroom Sessions, Apple TV"></a></div>
+</article>
+<article class="wall" style="--wall:#ffa396;--ink:#101615;--span:6" aria-labelledby="w-tv-02-stillwater">
+  <div class="words"><p class="ask">How far can I go today?</p><div><h4 id="w-tv-02-stillwater">Stillwater</h4><p class="say">Gentle home exercise that shows how far each joint should go today.</p></div></div>
+  <div class="shots solo"><a class="shot as-tv" href="sources/index.html#tv/02-stillwater/googletv"><span class="open">Google TV<span>1920 × 1080</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/tv-02-stillwater-googletv.webp" srcset="assets/img/demo/tv-02-stillwater-googletv-s.webp 960w, assets/img/demo/tv-02-stillwater-googletv.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="900" loading="lazy" decoding="async" alt="Stillwater, Google TV"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="games" style="--fit:116%" aria-labelledby="k-games">
+<div class="wrap kind-head"><h3 id="k-games">Games</h3><p>Menus, settings, subtitles and what shows during play, on phone, PC, console and handheld.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#f0592b;--ink:#101615;--span:6" aria-labelledby="w-games-01-lantern-ferry">
+  <div class="words"><p class="ask">Am I in line?</p><div><h4 id="w-games-01-lantern-ferry">Lantern Ferry</h4><p class="say">Bring two lanterns into line and carry twelve sleeping passengers across the water.</p></div></div>
+  <div class="shots solo"><a class="shot as-flat" href="sources/index.html#games/01-lantern-ferry"><span class="open">Phone game<span>874 × 402</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/games-01-lantern-ferry.webp" srcset="assets/img/demo/games-01-lantern-ferry-s.webp 720w, assets/img/demo/games-01-lantern-ferry.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="736" loading="lazy" decoding="async" alt="Lantern Ferry, Phone game"></a></div>
+</article>
+<article class="wall" style="--wall:#a78fd0;--ink:#101615;--span:6" aria-labelledby="w-games-02-saltmarsh-keep">
+  <div class="words"><p class="ask">Which wall is too low, and by how much?</p><div><h4 id="w-games-02-saltmarsh-keep">Saltmarsh Keep</h4><p class="say">Keep five hearths lit by raising your walls before the tide reaches the line.</p></div></div>
+  <div class="shots solo"><a class="shot as-tv" href="sources/index.html#games/02-saltmarsh-keep"><span class="open">PC and console<span>1920 × 1080</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/games-02-saltmarsh-keep.webp" srcset="assets/img/demo/games-02-saltmarsh-keep-s.webp 960w, assets/img/demo/games-02-saltmarsh-keep.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="900" loading="lazy" decoding="async" alt="Saltmarsh Keep, PC and console"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="terminal" style="--fit:96%" aria-labelledby="k-terminal">
+<div class="wrap kind-head"><h3 id="k-terminal">Terminal</h3><p>Full-screen terminal apps and plain commands.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#1f2528;--ink:#ffffff;--span:6" aria-labelledby="w-terminal-01-emberwatch">
+  <div class="words"><p class="ask">What would a stop lose?</p><div><h4 id="w-terminal-01-emberwatch">emberwatch</h4><p class="say">Shows how many minutes of work each training run would lose if you stopped it now.</p></div></div>
+  <div class="shots solo"><a class="shot as-window" href="sources/index.html#terminal/01-emberwatch"><span class="open">Terminal<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/terminal-01-emberwatch.webp" srcset="assets/img/demo/terminal-01-emberwatch-s.webp 720w, assets/img/demo/terminal-01-emberwatch.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="1000" loading="lazy" decoding="async" alt="emberwatch, Terminal"></a></div>
+</article>
+<article class="wall" style="--wall:#2b6853;--ink:#ffffff;--span:6" aria-labelledby="w-terminal-02-ferrypack">
+  <div class="words"><p class="ask">How much is on the other side?</p><div><h4 id="w-terminal-02-ferrypack">ferrypack</h4><p class="say">Moves a database between servers and shows how far every table got.</p></div></div>
+  <div class="shots solo"><a class="shot as-window" href="sources/index.html#terminal/02-ferrypack"><span class="open">Terminal<span>1280 × 800</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/terminal-02-ferrypack.webp" srcset="assets/img/demo/terminal-02-ferrypack-s.webp 720w, assets/img/demo/terminal-02-ferrypack.webp 1600w" sizes="(max-width:700px) 80vw, 52vw" width="1600" height="1000" loading="lazy" decoding="async" alt="ferrypack, Terminal"></a></div>
+</article>
+</div>
+</section>
+<section class="kind" id="email" style="--fit:84%" aria-labelledby="k-email">
+<div class="wrap kind-head"><h3 id="k-email">Email</h3><p>Marketing, newsletters and transactional mail, with the plugin or the full edition.</p></div>
+<div class="walls">
+<article class="wall" style="--wall:#8cc4f2;--ink:#101615;--span:6" aria-labelledby="w-email-01-spoke-and-pawl">
+  <div class="words"><p class="ask">What did you do to my bike, and what do I owe?</p><div><h4 id="w-email-01-spoke-and-pawl">Spoke &amp; Pawl</h4><p class="say">A repair-ready email that shows your own bike with only the mended parts in yellow, each matched to its price.</p></div></div>
+  <div class="shots solo"><a class="shot as-sheet" href="sources/index.html#email/01-spoke-and-pawl"><span class="open">Email<span>full letter</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/email-01-spoke-and-pawl.webp" srcset="assets/img/demo/email-01-spoke-and-pawl-s.webp 480w, assets/img/demo/email-01-spoke-and-pawl.webp 1100w" sizes="470px" width="1100" height="1512" loading="lazy" decoding="async" alt="Spoke &amp; Pawl, Email"></a></div>
+</article>
+<article class="wall" style="--wall:#eba3b7;--ink:#101615;--span:6" aria-labelledby="w-email-02-lowtide-letter">
+  <div class="words"><p class="ask">Which ledges can I stand on?</p><div><h4 id="w-email-02-lowtide-letter">The Low Tide Letter</h4><p class="say">Shows which rock ledges each low-tide walk will reach.</p></div></div>
+  <div class="shots solo"><a class="shot as-sheet" href="sources/index.html#email/02-lowtide-letter"><span class="open">Email<span>full letter</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></span><img src="assets/img/demo/email-02-lowtide-letter.webp" srcset="assets/img/demo/email-02-lowtide-letter-s.webp 480w, assets/img/demo/email-02-lowtide-letter.webp 1100w" sizes="470px" width="1100" height="1512" loading="lazy" decoding="async" alt="The Low Tide Letter, Email"></a></div>
+</article>
+</div>
+</section>
+</section>
+
+<section class="plain wrap" id="struck" aria-labelledby="struck-title">
+  <div class="head"><h2 id="struck-title">Struck out before drawing</h2>
+  <p>A design that the category word alone explains belongs to everybody in it. So the skill crosses that out first and asks who would miss it. These lines come from the DESIGN.md files of the demos.</p></div>
+  <ul class="struck" role="list">
+<li style="--wall:#ffd149;--ink:#101615"><i></i><s>Navy page with moon and stars</s><div><b>Nightjar Sleeper</b>Lamps, curtains and dark windows say that it is a night train.</div></li>
+<li style="--wall:#c3a8ff;--ink:#101615"><i></i><s>Honey yellow page and hexagons</s><div><b>Hiveward</b>White boxes in the grass say beekeeping.</div></li>
+<li style="--wall:#d43a21;--ink:#ffffff"><i></i><s>A counter with one giant number</s><div><b>Stitchmark</b>The row itself is the largest thing. The number only names it.</div></li>
+<li style="--wall:#4b2529;--ink:#ffffff"><i></i><s>Padlock list of restrictions</s><div><b>Splice Room</b>Gaps cut in the tape show how much is missing, and where.</div></li>
+<li style="--wall:#f0592b;--ink:#101615"><i></i><s>Hull bar and game over</s><div><b>Lantern Ferry</b>One mistake wakes a passenger, and a window lights up.</div></li>
+<li style="--wall:#ffa396;--ink:#101615"><i></i><s>Rings, streaks, calories</s><div><b>Stillwater</b>Nobody missed them. The place stayed empty.</div></li>
+  </ul>
+</section>
+
+<section class="plain wrap" id="ask" aria-labelledby="ask-title">
+  <div class="split">
+    <div class="head"><h2 id="ask-title">Say it in plain words</h2>
+    <p>The skill picks the kind of work from what you say, and loads only what the task needs. You get the changed screen, an HTML mockup, a prompt for another tool, or a DESIGN.md. If your request doesn’t settle which, it asks first.</p>
+    <p><a href="docs/modes.html">How it picks the work</a></p>
+    <p><a href="docs/output.html">What you get, and what you keep</a></p></div>
+    <dl class="says">
+<div><dt>“Design a habit tracker for web, iOS, and Android.”</dt><dd>A direction to pick, then the screen or mockup you want</dd></div>
+<div><dt>“Fix the spacing on our SwiftUI settings screen.”</dt><dd>A small fix that fits the rest of the app, reported in three lines</dd></div>
+<div><dt>“Make our pricing page look like this screenshot.”</dt><dd>A design system inspired by it, not a copy</dd></div>
+<div><dt>“Give this product a new look.”</dt><dd>A redesign that studies the current one first</dd></div>
+<div><dt>“Build the billing screen using our DESIGN.md.”</dt><dd>A new screen that matches the saved design</dd></div>
+<div><dt>“This page is too busy.”</dt><dd>One clear move on that part; the rest stays</dd></div>
+<div><dt>“Show me 3 versions of this card.”</dt><dd>One page with all three; your code waits until you pick</dd></div>
+<div><dt>“Unify our buttons.”</dt><dd>A count first, then one component after your yes</dd></div>
+<div><dt>“What’s wrong with this screen?”</dt><dd>Ranked findings, no files changed</dd></div>
+<div><dt>“Will this hold up with real data?”</dt><dd>A stress test with long names, empty and huge lists, errors, offline. Only what broke</dd></div>
+<div><dt>“Is this ready to ship?”</dt><dd>The last repairs in order, then ready or not, and why</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section tint" id="run" aria-labelledby="run-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="run-title">You choose what comes out</h2>
-      <p>Describe the screen in plain words. If the output is clear from your request, the skill just makes it. If not, it asks first.</p>
-    </div>
-    <div class="run">
-      <div class="card">
-        <p class="run-label">You ask, in plain words</p>
-        <p class="run-request">Design a tide-planning landing page for small-boat sailors. The main action is checking the next safe departure window. Build it in SvelteKit.</p>
-      </div>
-      <div class="card">
-        <p class="run-label">You get one of these, or a mix</p>
-        <ul class="list">
-          <li><b>Result</b><span>the changed code or screen, with a short report</span></li>
-          <li><b>Mockup</b><span>one HTML page to look at</span></li>
-          <li><b>Prompt</b><span>for another design or coding tool, complete in itself</span></li>
-          <li><b>DESIGN.md</b><span>tokens, settings and decisions; the next session starts from it</span></li>
-        </ul>
-        <pre class="tree" aria-label="Files the skill writes when you ask for them">DESIGN.md      <span class="c"># only if you want one</span>
-docs/designs/  <span class="c"># full edition, only if you want it</span></pre>
-      </div>
-    </div>
-  </div>
+<section class="plain wrap" id="run" aria-labelledby="run-title">
+  <div class="head"><h2 id="run-title">A new design, step by step</h2>
+  <p>Name the screen, who it is for, the main action, the platform and the framework. A small fix skips all this: the part changes, nothing else does, and you read three lines.</p></div>
+  <ol class="run" role="list">
+<li><h3>Reads what exists</h3><p>It lists the components, colors and icons you really have, and keeps them. New work extends your design instead of replacing it.</p></li>
+<li><h3>Finds the question</h3><p>What do people hold against what before they act? That pair decides the first view.</p></li>
+<li><h3>Offers directions</h3><p>Short cards to pick from. Each one answers a different question first, such as “Who is still free on Friday?”.</p></li>
+<li><h3>Shows one real screen</h3><p>You confirm by seeing it, not by reading a list of colors. The other screens follow after your yes.</p></li>
+<li><h3>Builds</h3><p>Only when you ask, in your own stack, with the parts your project already has.</p></li>
+<li><h3>Checks the result</h3><p>It scans the code, looks at the screen on a laptop and a phone, tries it with your longest and emptiest data, and lists what it could not check.</p></li>
+  </ol>
+  <p class="more">What nobody saw on a screen is reported as <b>Not checked on screen</b>, never as a pass. <a href="docs/checks.html">All checks, flags and exit codes</a></p>
 </section>
 
-<section class="section" id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="how-title">How a run goes</h2>
-      <p>Name the screen, who it is for, the main action, the platform and the framework. Add a repo, URL, screenshot or brand guide if you have one. No special commands.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>Reads what exists</h3><p>Lists the components, colors and icons you really have, and keeps them. New work extends your design instead of replacing it.</p></li>
-      <li><h3>Finds what people compare</h3><p>A wish against what is left, today against the usual, a plan against what was meant. That pair decides the first view.</p></li>
-      <li><h3>Offers directions</h3><p>Short cards to pick from. Each one answers a different question first, such as “Who is still free on Friday?”.</p></li>
-      <li><h3>Shows one real screen</h3><p>You confirm by seeing it, not by reading a list of colors. The other screens follow after your yes.</p></li>
-      <li><h3>Builds</h3><p>Only when you ask, in your own stack, with the parts your project already has.</p></li>
-      <li><h3>Checks the result</h3><p>It scans the code, looks at the screen on a laptop and a phone, tries it with your longest and emptiest data, and lists what it could not check.</p></li>
-    </ol>
-    <p class="note">A small fix skips all this: the part changes, nothing else does, and you read three lines.</p>
-  </div>
-</section>
-
-<section class="section tint" id="modes" aria-labelledby="modes-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="modes-title">Seven kinds of work, picked from what you say</h2>
-      <p>The skill reads intent first and loads only what the task needs. You never have to name a mode; plain requests select it.</p>
-    </div>
-    <table class="modes">
-      <thead><tr><th scope="col">Mode</th><th scope="col">You might say</th><th scope="col">What happens</th></tr></thead>
-      <tbody>
-        <tr><td><span class="mode-name">New design</span><span class="mode-key">sketch</span></td><td><q>Design a habit tracker for web, iOS, and Android.</q></td><td>A direction to pick, then the screen or mockup you want.</td></tr>
-        <tr><td><span class="mode-name">Small fix</span><span class="mode-key">part</span></td><td><q>Fix the spacing on our SwiftUI settings screen.</q></td><td>One part ends up right, and nobody else notices.</td></tr>
-        <tr><td><span class="mode-name">Larger change</span><span class="mode-key">tune</span></td><td><q>This page is too busy.</q></td><td>One clear move inside your design. Also: compare versions, unify buttons, stress-test, get ready to ship.</td></tr>
-        <tr><td><span class="mode-name">Reference match</span><span class="mode-key">mirror</span></td><td><q>Make our pricing page look like this screenshot.</q></td><td>A design system inspired by the source, never a copy of it.</td></tr>
-        <tr><td><span class="mode-name">Redesign</span><span class="mode-key">reshape</span></td><td><q>Give this product a new look.</q></td><td>A new look that studies the current one first.</td></tr>
-        <tr><td><span class="mode-name">Continue</span><span class="mode-key">continue</span></td><td><q>Build the billing screen using our DESIGN.md.</q></td><td>The next screen, matching the saved design.</td></tr>
-        <tr><td><span class="mode-name">Review</span><span class="mode-key">review</span></td><td><q>What's wrong with this screen?</q></td><td>Ranked findings, no files changed. Ask again later: what is fixed, still open and new.</td></tr>
-      </tbody>
-    </table>
-    <p class="note">More detail in <a href="docs/modes.html">Modes and routing</a>.</p>
-  </div>
-</section>
-
-<section class="section" id="platforms" aria-labelledby="plat-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="plat-title">Native where it should be, one brand across targets</h2>
-      <p>Multi-platform products share a brand layer while keeping native navigation, controls, typography, and motion.</p>
-    </div>
-    <div class="split">
-      <div class="card">
-        <h3>Default native looks</h3>
-        <p class="src">Each platform has its own file with sizes, frames and native parts, the sources, and the date it was checked. <b>Full</b> marks what needs the full edition or the Claude Code plugin.</p>
-        <ul class="list">
-          <li><b>iOS, iPadOS</b><span>Liquid Glass</span></li>
-          <li><b>Android</b><span>Material 3 Expressive</span></li>
-          <li><b>macOS</b><span>Liquid Glass</span></li>
-          <li><b>Windows</b><span>WinUI 3, Fluent 2</span></li>
-          <li><b>TV</b><span>Apple TV, Google TV</span></li>
-          <li><b>GNOME</b><span>GTK 4, libadwaita · Full</span></li>
-          <li><b>KDE Plasma, Qt</b><span>Breeze, Kirigami, Qt Quick · Full</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>When a project sets no look</h3>
-        <p>The skill asks once whether to use the native default, follow a reference, or describe a custom look, and saves the answer as <code>look</code> in DESIGN.md.</p>
-        <h3>Everything else</h3>
-        <p>On the web you pick the look, and every screen works from 320 to 2560 px. Games, terminals, browser extensions and apps inside other apps have their own rules. Email comes with the full edition or the plugin.</p>
-        <p><a href="docs/platforms.html">Platforms and looks</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section tint" id="checks" aria-labelledby="checks-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="checks-title">Checks judge the rendered screen</h2>
-      <p>They cover accessibility, component states, layout drift and generic design patterns. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p>
-    </div>
-    <div class="checks">
-      <div class="check card">
-        <div><h3>Source scanner</h3><p>Needs only Node, in both editions. Reads your settings and exceptions from DESIGN.md, and exits with code 1 on a serious finding.</p></div>
-        <div class="codebox"><pre class="code">node skills/design-engine/scripts/slop-scan.mjs src/</pre></div>
-      </div>
-      <div class="check card">
-        <div><h3>Rendered measurements</h3><p>Full edition, with Playwright. <code>--viewports</code> loads a web page at every width of the device set to catch sideways scroll and long lines.</p></div>
-        <div class="codebox"><pre class="code">node extras/scripts/measure.mjs http://localhost:3000 m.json --viewports</pre></div>
-      </div>
-      <div class="check card">
-        <div><h3>Rendered probe</h3><p>Full edition, with Playwright. Checks spacing, fit, target size, contrast, consistency, floating and covered parts, in every state and theme its spec lists.</p></div>
-        <div class="codebox"><pre class="code">node .design-engine/probes/&lt;screen&gt;.probe.mjs</pre></div>
-      </div>
-    </div>
-    <p class="note">All flags and exit codes: <a href="docs/checks.html">Checks</a>.</p>
-  </div>
-</section>
-
-<section class="section" id="install" aria-labelledby="install-title">
-  <div class="wrap install-grid">
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="wrap split">
+    <div class="head"><h2 id="install-title">Install</h2>
+    <p>Two editions, the same rules. <b>Full</b> adds deeper checks, email, GNOME, KDE and Qt. <b>Core</b> is smaller and fits everywhere. No build step, no dependencies.</p>
+    <p>Then ask for a screen in plain words. There are no special commands.</p>
+    <p><a href="docs/index.html#install">Compare the editions, update and remove</a></p></div>
     <div>
-      <div class="section-head">
-        <h2 id="install-title">Install</h2>
-        <p>Two editions, the same rules. <b>Full</b> adds deeper checks, email, GNOME, KDE and Qt. <b>Core</b> is smaller and fits everywhere. No build step, no dependencies.</p>
-      </div>
-      <div class="tabs">
-        <div class="segmented" role="tablist" aria-label="Install method">
-          <button role="tab" id="t-cli" aria-controls="p-cli" aria-selected="true" type="button">Skills CLI</button>
-          <button role="tab" id="t-sh" aria-controls="p-sh" aria-selected="false" type="button">macOS / Linux</button>
-          <button role="tab" id="t-ps" aria-controls="p-ps" aria-selected="false" type="button">Windows</button>
-          <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" type="button">Claude Code</button>
-        </div>
-        <div role="tabpanel" id="p-cli" aria-labelledby="t-cli">
-          <p>Core edition. Add <code>-g</code> for all projects.</p>
-          <div class="codebox"><pre class="code">npx skills add jonaskahn/design-engine</pre></div>
-        </div>
-        <div role="tabpanel" id="p-sh" aria-labelledby="t-sh" hidden>
-          <p>Full edition. Run with <code>--help</code> for options.</p>
-          <div class="codebox"><pre class="code">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash</pre></div>
-        </div>
-        <div role="tabpanel" id="p-ps" aria-labelledby="t-ps" hidden>
-          <p>Full edition, PowerShell 5.1 or later.</p>
-          <div class="codebox"><pre class="code">irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex</pre></div>
-        </div>
-        <div role="tabpanel" id="p-cc" aria-labelledby="t-cc" hidden>
-          <p>Core with three extras: email, GNOME, KDE and Qt, and brand references. Two commands inside Claude Code.</p>
-          <div class="codebox"><pre class="code">/plugin marketplace add jonaskahn/design-engine
-/plugin install design-engine@design-engine</pre></div>
-        </div>
-      </div>
-      <p class="note">Or copy <a href="https://github.com/jonaskahn/design-engine/tree/main/skills/design-engine"><code>skills/design-engine</code></a> into your agent's skills folder: that is core. For Claude, ChatGPT and Gemini uploads, take the core ZIP from the <a href="https://github.com/jonaskahn/design-engine/releases/latest">latest release</a>.</p>
-    </div>
-    <div class="card">
-      <h3>Then ask</h3>
-      <p>Describe the interface, who it is for, the main action, the platform and the framework. Attach what you already have.</p>
-      <div class="codebox"><pre class="code">Fix the spacing on our SwiftUI settings screen.</pre></div>
-      <p><a class="link-more" href="docs/index.html">Getting started guide</a></p>
+      <div class="seg" role="tablist" aria-label="Install method" hidden><button type="button" role="tab" id="t-npx" aria-controls="p-npx" aria-selected="true" tabindex="0">Skills CLI</button><button type="button" role="tab" id="t-sh" aria-controls="p-sh" aria-selected="false" tabindex="-1">macOS and Linux</button><button type="button" role="tab" id="t-ps" aria-controls="p-ps" aria-selected="false" tabindex="-1">Windows</button><button type="button" role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">Claude Code</button></div>
+<div class="method" id="p-npx"><h3>Skills CLI</h3><p>Core edition. Add <code>-g</code> for all projects.</p><div class="copybox"><pre tabindex="0">npx skills add jonaskahn/design-engine</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div></div>
+<div class="method" id="p-sh"><h3>macOS and Linux</h3><p>Full edition. Run with <code>--help</code> for options.</p><div class="copybox"><pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.sh | bash</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div></div>
+<div class="method" id="p-ps"><h3>Windows</h3><p>Full edition, PowerShell 5.1 or later.</p><div class="copybox"><pre tabindex="0">irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div></div>
+<div class="method" id="p-cc"><h3>Claude Code</h3><p>Core with three extras: email, GNOME, KDE and Qt, and brand references. Two commands inside Claude Code.</p><div class="copybox"><pre tabindex="0">/plugin marketplace add jonaskahn/design-engine
+/plugin install design-engine@design-engine</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div></div>
+
+      <p class="more">Or copy <a href="https://github.com/jonaskahn/design-engine/tree/main/skills/design-engine"><code>skills/design-engine</code></a> into your agent’s skills folder: that is core. For Claude, ChatGPT and Gemini uploads, take the core ZIP from the <a href="https://github.com/jonaskahn/design-engine/releases/latest">latest release</a>.</p>
     </div>
   </div>
 </section>
-
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p>Design Engine 4.0.3 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
-    <ul>
+    <p>Design Engine 5.4.5 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul role="list">
       <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>

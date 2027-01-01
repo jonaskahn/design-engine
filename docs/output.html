@@ -6,43 +6,40 @@
 <title>What you get · Design Engine docs</title>
 <meta name="description" content="What Design Engine gives back: the four outputs, the handoff, the pilot, DESIGN.md, and what the full edition adds: a design library, the web component sheet and your user store.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111716" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="What you get · Design Engine docs">
 <meta property="og:description" content="What Design Engine gives back: the four outputs, the handoff, the pilot, DESIGN.md, and what the full edition adds: a design library, the web component sheet and your user store.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../assets/js/theme.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav id="site-nav" aria-label="Site">
-      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../sources/">Sources</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
-    </nav>
-  </div>
-</header>
-<div class="wrap docs">
-  <nav class="docs-nav" aria-label="Docs">
-    <h2>Docs</h2>
-    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+<header class="wrap bar">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="30" height="30"><span>Design Engine</span></a>
+  <button class="btn btn-side btn-icon menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+  <nav id="site-nav" aria-label="Site">
+    <ul role="list"><li><a href="../index.html">Home</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../sources/index.html">Live viewer</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    <div class="seg seg-icons" id="theme" role="group" aria-label="Color theme" hidden>
+      <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
+      <button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Same as your device" title="Same as your device"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,24.87a83.53,83.53,0,0,1,24,7.25V203.88a83.53,83.53,0,0,1-24,7.25ZM44,128a84.12,84.12,0,0,1,72-83.13V211.13A84.12,84.12,0,0,1,44,128Zm144,58.71V69.29a83.81,83.81,0,0,1,0,117.42Z"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg></button>
+    </div>
   </nav>
-  <main id="main" class="doc">
-    <details class="docs-menu">
-      <summary>Docs pages</summary>
-      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
-    </details>
-<!--desc: What Design Engine gives back: the four outputs, the handoff, the pilot, DESIGN.md, and what the full edition adds: a design library, the web component sheet and your user store.-->
-<h1>What you get</h1>
-<p class="intro">Only what you asked for. No design file appears in your repo unless you want one.</p>
-
+</header>
+<main id="main">
+<div class="doc-band"><div class="wrap"><h1>What you get</h1>
+<p>Only what you asked for. No design file appears in your repo unless you want one.</p></div></div>
+<div class="wrap docs">
+<nav class="side" aria-label="Docs"><ul role="list"><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul></nav>
+<div class="doc">
+<details class="pages"><summary>Docs pages<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary><ul role="list"><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html" aria-current="page">What you get</a></li><li><a href="checks.html">Checks</a></li></ul></details>
 <h2 id="outputs">You choose the output</h2>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Output</th><th scope="col">What it is</th><th scope="col">How to ask</th></tr></thead>
   <tbody>
     <tr><td><b>Result</b></td><td>The changed code or screen, with a short report</td><td>“fix”, “build”, “restyle”, in a project</td></tr>
@@ -78,7 +75,7 @@
 
 <h2 id="library">DESIGN.md and the design library</h2>
 <p><b>DESIGN.md</b> holds every token value, the project <code>settings:</code> and the decisions. A confirmed one is kept up to date by later runs. In the full edition you can also have <b>a library</b>, by default in <code>docs/designs/</code>, with one file per foundation, component and screen. It explains how tokens are applied and never redefines a value.</p>
-<pre class="tree">DESIGN.md                    <span class="c"># tokens, settings (look, viewports), indexes, anti-slop ledger</span>
+<pre tabindex="0">DESIGN.md                    <span class="c"># tokens, settings (look, viewports), indexes, anti-slop ledger</span>
 docs/designs/
 ├── color-palette.md         <span class="c"># roles, contrast, platform mapping</span>
 ├── typography.md
@@ -90,8 +87,9 @@ docs/designs/
 <p>Elevation, shapes and iconography get files when needed. If your project keeps design docs elsewhere, the skill uses that folder and records it in <code>settings.library</code>; it never moves existing files.</p>
 <p>DESIGN.md follows the Google Labs DESIGN.md spec. Later sessions read DESIGN.md, open only the files their task touches, and track screens from planned through verified.</p>
 
+<p>Every demo comes with its own file, for example <a href="../sources/index.html#web/01-nightjar-sleeper/design">the DESIGN.md of Nightjar Sleeper</a>.</p>
 <h3 id="settings">Settings the scanner reads</h3>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Key</th><th scope="col">Values</th></tr></thead>
   <tbody>
     <tr><td><code>status</code></td><td><code>draft</code> · <code>confirmed &lt;date&gt;</code></td></tr>
@@ -122,7 +120,7 @@ docs/designs/
 
 <h2 id="user-store">Your user store</h2>
 <p>Full edition only. Confirmed preferences and researched references live outside projects and survive skill updates, so reinstalling the skill never erases them.</p>
-<pre class="tree">~/.design-engine/            <span class="c"># override with DESIGN_ENGINE_HOME</span>
+<pre tabindex="0">~/.design-engine/            <span class="c"># override with DESIGN_ENGINE_HOME</span>
 ├── memory.md                <span class="c"># standing preferences</span>
 ├── index.md                 <span class="c"># saved-entry index</span>
 ├── styles/
@@ -139,18 +137,15 @@ docs/designs/
   <li><code>memory.md</code> sets which option is <b>Recommended</b>. It never picks for you: intent is still asked, and the current request wins when they disagree.</li>
   <li>Rejected entries stay, so a look you turned down isn't offered again.</li>
 </ul>
-
-    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="platforms.html"><small>Previous</small>Platforms and looks</a><a class="next" href="checks.html"><small>Next</small>Checks</a></nav>
-  </main>
-  <aside class="toc" aria-label="On this page">
-    <h2>On this page</h2>
-    <ul></ul>
-  </aside>
+<nav class="pager" aria-label="Previous and next page"><a href="platforms.html"><small>Previous</small>Platforms and looks</a><a class="next" href="checks.html"><small>Next</small>Checks</a></nav>
 </div>
+<nav class="side toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a href="#outputs">You choose the output</a></li><li><a href="#handoff">The parts of a design handoff</a></li><li><a href="#pilot">The pilot</a></li><li><a href="#library">DESIGN.md and the design library</a></li><li><a href="#component-sheet">The web component sheet</a></li><li><a href="#user-store">Your user store</a></li></ul></nav>
+</div>
+</main>
 <footer class="foot">
   <div class="wrap">
-    <p>Design Engine 4.0.3 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
-    <ul>
+    <p>Design Engine 5.4.5 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul role="list">
       <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>

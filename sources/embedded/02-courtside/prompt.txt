@@ -1,0 +1,1 @@
+Design a Telegram mini app for a neighbourhood badminton club: see this week's sessions, take or give up a place, join the waiting list and see who owes what for shuttlecocks.

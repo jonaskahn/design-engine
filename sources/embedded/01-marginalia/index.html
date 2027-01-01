@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia, a side panel for notes in the margin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  /* Marginalia: the two ends of a proofreader's pencil on pale blue */
+  --surface:light-dark(#cbe7f3,#0f2136);
+  --surface-raised:light-dark(#f6fbfd,#1a314b);
+  --surface-hover:light-dark(#b3dbec,#26425f);
+  --on-surface:light-dark(#0c2340,#e6f1f8);
+  --muted:light-dark(#3a5470,#a6bdd0);
+  --border:light-dark(#55779a,#7592ad);
+  --blue:light-dark(#1a4fc4,#82b1ff);
+  --blue-fill:light-dark(#1a4fc4,#2f6be0);
+  --red:light-dark(#cf2318,#ff8273);
+  --primary:light-dark(#c41f14,#cf3226);
+  --primary-hover:light-dark(#a3170d,#b3261b);
+  --on-primary:#ffffff;
+  --warning:light-dark(#ffe59a,#4a3a08);
+  --on-warning:light-dark(#4a3500,#ffe59a);
+  --focus:light-dark(#0c2340,#ffffff);
+  --mark-blue:light-dark(#dbe7fd,#1d3767);
+  --mark-blue-on:light-dark(#b4cdfb,#2b529a);
+  --mark-red:light-dark(#fddcd8,#5c2420);
+  /* The browser and its pages: neutral on purpose */
+  --host-strip:light-dark(#d9dbde,#1b1d20);
+  --host-bar:light-dark(#f1f2f3,#2b2e32);
+  --host-field:light-dark(#e2e4e7,#1f2225);
+  --host-text:light-dark(#33373c,#d5d8dc);
+  --host-muted:light-dark(#5b6168,#a3a9b0);
+  --host-hover:light-dark(#c9ccd1,#3b3f45);
+  --page:light-dark(#fefefe,#16181a);
+  --page-text:light-dark(#222528,#dcdfe2);
+  --page-muted:light-dark(#5d636a,#a0a6ad);
+  --page-line:light-dark(#d8dbdf,#3a3e43);
+  --sans:"Alegreya Sans","Gill Sans",Calibri,sans-serif;
+  --serif:"Literata",Georgia,serif;
+  --host:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
+  --r-control:6px;--r-pop:10px;
+  --fast:100ms;--mid:150ms;--ease:cubic-bezier(.2,0,0,1);
+}
+:where(*){box-sizing:border-box}
+:where(h1,h2,h3,p,fieldset,ul,ol,dl,dd){margin:0}
+:where(button,input,textarea){font:inherit;color:inherit}
+[hidden]{display:none}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:light-dark(#aeb4bb,#0a0b0c);font-family:var(--host)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.i{width:18px;height:18px;flex:none}
+
+/* ---------- browser window ---------- */
+.stage{position:relative;width:1280px;height:800px;overflow:hidden;background:var(--host-bar);color:var(--host-text);font-size:13px;line-height:18px}
+.strip{height:38px;display:flex;align-items:flex-end;gap:2px;padding:0 12px;background:var(--host-strip)}
+.strip button{height:32px;max-width:230px;padding:0 14px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--host-muted);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip button:hover{background:var(--host-hover)}
+.strip button[aria-selected=true]{background:var(--host-bar);color:var(--host-text);font-weight:600}
+.bar{height:42px;display:flex;align-items:center;gap:12px;padding:0 12px}
+.addr{flex:1;height:28px;display:flex;align-items:center;padding:0 14px;border-radius:14px;background:var(--host-field);color:var(--host-muted);overflow:hidden}
+.ext{height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;border:0;border-radius:6px;background:transparent;cursor:pointer}
+.ext:hover{background:var(--host-hover)}
+.ext[aria-expanded=true]{background:var(--host-field);font-weight:600}
+.ext svg{width:12px;height:18px}
+.view{display:flex;height:720px}
+.scroll{flex:1;min-width:0;height:720px;overflow-y:auto;background:var(--page);scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ---------- the made-up web pages ---------- */
+.site{height:56px;display:flex;align-items:center;gap:24px;padding:0 64px 0 40px;color:var(--page-muted);font-size:13px}
+.site b{color:var(--page-text);font-size:15px}
+.site span:last-child{margin-left:auto}
+.doc{width:600px;margin:0 56px 0 auto;padding:36px 0 320px;color:var(--page-text);font:400 18px/30px var(--serif);position:relative}
+.closed .doc{margin-right:auto}
+.doc h1{font-size:37px;line-height:44px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.doc .stand{margin-top:10px;color:var(--page-muted);font-size:19px;line-height:28px;text-wrap:pretty}
+.doc p{margin-top:22px;text-wrap:pretty}
+.doc h2{margin-top:38px;font-size:23px;line-height:30px;font-weight:600}
+.by{position:absolute;left:-168px;top:44px;width:136px;color:var(--page-muted);font:400 13px/20px var(--host)}
+.by b{display:block;color:var(--page-text);font-weight:600}
+.by span{display:block;margin-top:8px}
+.doc table{width:100%;margin-top:22px;border-collapse:collapse;font:400 15px/22px var(--host);font-variant-numeric:tabular-nums}
+.doc th,.doc td{padding:8px 12px 8px 0;text-align:right;border-bottom:1px solid var(--page-line)}
+.doc th:first-child,.doc td:first-child{text-align:left}
+.doc ::selection{background:var(--mark-red)}
+mark{color:inherit;background:var(--mark-blue);text-decoration:underline 2px var(--blue);text-underline-offset:5px;text-decoration-skip-ink:none;transition:background-color var(--fast)}
+mark.on{background:var(--mark-blue-on)}
+mark.now{background:var(--mark-red);text-decoration-color:var(--red)}
+.nomarks mark:not(.now){background:none;text-decoration:none}
+
+/* ---------- side panel: host header ---------- */
+.side{position:relative;width:400px;flex:none;display:flex;flex-direction:column;height:720px}
+.closed .side{display:none}
+.hosthead{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;background:var(--host-bar);font-weight:600}
+.hosthead button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;cursor:pointer}
+.hosthead button:hover{background:var(--host-hover)}
+
+/* ---------- Marginalia ---------- */
+.app{position:relative;flex:1;min-height:0;background:var(--surface);color:var(--on-surface);font:500 17px/22px var(--sans)}
+.main{height:100%;display:flex;flex-direction:column}
+.top{height:48px;flex:none;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3)}
+.tab{height:32px;padding:0 var(--s3);border:0;border-radius:var(--r-control);background:transparent;color:var(--muted);font-weight:700;cursor:pointer;white-space:nowrap}
+.tab i{font-style:normal;font-weight:500;margin-left:var(--s1);font-variant-numeric:lining-nums tabular-nums}
+.tab:hover{background:var(--surface-hover)}
+.tab[aria-selected=true]{background:var(--on-surface);color:var(--surface)}
+.sq{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-control);background:transparent;cursor:pointer}
+.sq:hover,.sq[aria-expanded=true]{background:var(--surface-hover)}
+.top .sq{margin-left:auto}
+.lane{position:relative;flex:1;min-height:0;overflow:clip}
+.lane svg.braces{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.braces path{fill:var(--blue);transition:fill 200ms var(--ease)}
+.braces path.now{fill:var(--red)}
+.braces path.src{fill:var(--on-surface)}
+.braces path.lead{fill:none;stroke:var(--blue);stroke-width:1.5}
+.braces path.lead.now{stroke:var(--red)}
+.braces path.lead.src{stroke:var(--on-surface)}
+.note{position:absolute;left:48px;right:var(--s3);top:0;display:flex;align-items:flex-start;gap:var(--s1)}
+.note .txt{flex:1;min-width:0;padding:5px 0}
+.note p{font-size:19px;line-height:23px;font-weight:500;overflow-wrap:anywhere;text-wrap:pretty}
+.note p.q,.quote{font:400 15px/21px var(--serif)}
+.meta{color:var(--muted);font-size:15px;line-height:19px;font-weight:500;font-variant-numeric:lining-nums}
+.note .meta{margin-top:2px}
+.note.src p{font-weight:800}
+.note.src .meta{display:block}
+.linkish{min-height:24px;padding:0;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.linkish:hover{text-decoration-thickness:2px}
+
+/* fields and buttons: one family everywhere */
+label,.lab{display:block;font-size:16px;line-height:20px;font-weight:700}
+.lab small,label small{font-size:15px;font-weight:500;color:var(--muted)}
+.field{display:block;width:100%;height:38px;margin-top:var(--s1);padding:0 var(--s3);border:1.5px solid var(--border);border-radius:var(--r-control);background:var(--surface-raised);color:var(--on-surface);font-size:17px;line-height:22px;font-weight:500}
+textarea.field{height:78px;padding:7px var(--s3);resize:none}
+.field:hover{border-color:var(--on-surface)}
+.field[aria-invalid=true]{border-color:var(--on-surface);background:var(--warning);color:var(--on-warning)}
+.btn{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s4);border:1.5px solid var(--border);border-radius:var(--r-control);background:transparent;font-size:17px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color var(--fast)}
+.btn:hover{background:var(--surface-hover)}
+.btn:active{transform:translateY(1px)}
+.btn.main-act{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.btn.main-act:hover{border-color:var(--primary-hover);background:var(--primary-hover)}
+.btn.plain{border-color:transparent}
+.acts{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2)}
+.work kbd{display:none}
+.acts kbd{white-space:nowrap;margin-left:auto;font:500 15px/19px var(--sans);color:var(--muted)}
+.compose{flex:1;min-width:0;padding:2px 0}
+:is(button,input,textarea,[tabindex]):focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
+.hosthead button:focus-visible,.strip button:focus-visible,.ext:focus-visible{outline-color:var(--host-text);outline-offset:-2px}
+
+/* select and menu share one popup */
+.sel{position:relative;margin-top:var(--s1)}
+.sel>button{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:0;text-align:left;cursor:pointer}
+.sel>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel>button svg{transition:transform var(--mid) var(--ease)}
+.sel>button[aria-expanded=true]{border-color:var(--on-surface)}
+.sel>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:var(--s1);list-style:none;border:1.5px solid var(--border);border-radius:var(--r-pop);background:var(--surface-raised);color:var(--on-surface);box-shadow:0 8px 20px light-dark(rgb(12 35 64/.22),rgb(0 0 0/.5))}
+.pop.up{top:auto;bottom:calc(100% + 4px)}
+.pop.free{left:auto;right:auto;width:220px}
+.pop [role=option],.pop [role^=menuitem]{width:100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s1) var(--s3);border:0;border-radius:var(--r-control);background:transparent;font-size:17px;line-height:22px;font-weight:500;text-align:left;cursor:pointer}
+.sel .pop{right:auto;min-width:100%;white-space:nowrap}
+.pop [role=option].at,.pop [role^=menuitem]:hover,.pop [role^=menuitem]:focus-visible{background:var(--surface-hover)}
+.pop [aria-selected=true],.pop [aria-checked=true]{font-weight:700}
+.pop svg{visibility:hidden}
+.pop [aria-selected=true] svg,.pop [aria-checked=true] svg{visibility:visible}
+.pop .head{padding:var(--s2) var(--s3) 2px;font-size:15px;line-height:19px;font-weight:700;color:var(--muted)}
+
+.check{display:flex;align-items:center;gap:var(--s2);min-height:28px;cursor:pointer;font-weight:500;font-size:17px}
+.check input{-webkit-appearance:none;appearance:none;width:20px;height:20px;flex:none;margin:0;border:1.5px solid var(--border);border-radius:4px;background:var(--surface-raised) center/16px no-repeat;cursor:pointer}
+.check input[type=radio]{border-radius:50%}
+.check input[type=checkbox]:checked{border-color:var(--blue-fill);background-color:var(--blue-fill);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4l3.2 3.2 6.4-7'/%3E%3C/svg%3E")}
+.check input[type=radio]:checked{border:6px solid var(--blue-fill)}
+.check:hover input{border-color:var(--on-surface)}
+.check .n{margin-left:auto;color:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+
+/* status line and footer */
+.status{min-height:36px;flex:none;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3) 0 var(--s4);color:var(--muted);font-size:16px}
+.status .go{display:flex;gap:var(--s1);margin-left:auto}
+.status .go button{height:28px;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2);border:0;border-radius:var(--r-control);background:transparent;color:var(--on-surface);font-size:16px;font-weight:700;cursor:pointer;font-variant-numeric:lining-nums}
+.status .go button:hover{background:var(--surface-hover)}
+.status .go svg{width:16px;height:16px}
+.status.told{background:var(--on-surface);color:var(--surface)}
+.status.told .linkish{margin-left:auto}
+.status.told :focus-visible{outline-color:var(--surface)}
+.foot{flex:none;display:flex;align-items:flex-end;gap:var(--s2);padding:var(--s2) var(--s3) var(--s3)}
+.foot .who{flex:1;min-width:0}
+
+/* project: a scholar's brace tree */
+.tree{height:100%;overflow-y:auto;padding:var(--s2) var(--s3) var(--s4) var(--s4);scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.work{display:grid;grid-template-columns:104px 26px 1fr;margin-bottom:var(--s5)}
+.work>div{padding-top:4px}
+.work h2{font-size:17px;line-height:20px;font-weight:800;overflow-wrap:anywhere}
+.work .meta{margin:2px 0 var(--s1)}
+.work svg.b{overflow:visible}
+.work svg.b path{fill:var(--blue)}
+.work ul{padding:0;list-style:none;min-width:0}
+.work li{display:flex;align-items:flex-start;gap:2px;padding:var(--s1) 0 var(--s3)}
+.work li:last-child{padding-bottom:var(--s1)}
+.work li div{flex:1;min-width:0}
+.work li p{font-size:18px;line-height:22px;text-wrap:pretty}
+.work li .quote{margin-top:3px;color:var(--muted);font-size:14px;line-height:19px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.work li .compose{padding-right:0}
+.none{padding:88px var(--s5) 0 48px}
+.none h2{font-size:22px;line-height:26px;font-weight:800;text-wrap:balance}
+.none p{margin-top:var(--s2);font-size:18px;line-height:24px}
+.lane .none{position:absolute;inset:0}
+
+/* sheets cover the panel, never the page */
+.sheet{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--surface)}
+.sheet header{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s3) 0 var(--s4)}
+.sheet header h2{font-size:21px;line-height:26px;font-weight:800}
+.sheet .in{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s1) var(--s4) var(--s3)}
+.sheet fieldset{padding:0;border:0;min-width:0}
+.sheet legend{padding:0;margin-bottom:2px;font-size:16px;line-height:20px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.warn{display:flex;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-control);background:var(--warning);color:var(--on-warning);font-size:16px;line-height:20px}
+.err{display:flex;gap:var(--s1);margin-top:var(--s1);font-size:16px;line-height:20px;font-weight:700}
+.prev{flex:1;min-height:0;display:flex;flex-direction:column}
+.prev pre{flex:1;min-height:0;margin:var(--s1) 0 0;padding:var(--s3) var(--s4);overflow-y:auto;border:1.5px solid var(--border);border-radius:var(--r-control);background:var(--surface-raised);font:400 14px/21px var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.sheet footer{flex:none;display:flex;gap:var(--s2);padding:var(--s2) var(--s4) var(--s3)}
+.sheet footer .main-act{flex:1}
+@media (prefers-reduced-motion:no-preference){
+  .pop{animation:pop var(--mid) var(--ease)}
+  @keyframes pop{from{opacity:.4;transform:scale(.97)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (pointer:coarse){.sq,.tab,.btn,.status .go button{min-height:44px;min-width:44px}}
+@media (prefers-contrast:more){:root{--border:var(--on-surface);--muted:var(--on-surface)}}
+@media (forced-colors:active){.braces path,.work svg.b path{fill:CanvasText}.tab[aria-selected=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="strip" role="tablist" aria-label="Browser tabs" id="strip"></div>
+  <div class="bar">
+    <div class="addr" id="addr"></div>
+    <button class="ext" id="ext" aria-expanded="true" aria-controls="side"><svg viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><path d="M1 0C5 0 7 1.500 7 5C7 7.500 8 9 12 9C8 9 7 10.500 7 13C7 16.500 5 18 1 18C3.500 17.500 4 16 4 13C4 11 5 9.500 7 9C5 8.500 4 7 4 5C4 2 3.500 .5 1 0Z"/></svg>Marginalia</button>
+  </div>
+  <div class="view">
+    <main class="scroll" id="scroll" tabindex="0" aria-label="Web page"></main>
+    <aside class="side" id="side" aria-label="Marginalia side panel">
+      <div class="hosthead"><span>Marginalia</span><button id="shut" aria-label="Close side panel" title="Close side panel"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div class="app" id="app">
+        <div class="main" id="main">
+          <div class="top">
+            <div role="tablist" aria-label="Show" id="tabs">
+              <button class="tab" role="tab" id="t-page" aria-controls="lane">This page <i></i></button>
+              <button class="tab" role="tab" id="t-proj" aria-controls="lane">Project <i></i></button>
+            </div>
+            <button class="sq" id="opts" aria-haspopup="menu" aria-expanded="false" aria-label="View options" title="View options"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button>
+          </div>
+          <div class="lane" id="lane" role="tabpanel"></div>
+          <div class="status" id="status"></div>
+          <div class="foot">
+            <div class="who"><span class="lab" id="l-proj">Project</span><div class="sel" id="s-proj"></div></div>
+            <button class="btn" id="export">Export…</button>
+          </div>
+        </div>
+        <div id="sheet"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="sr" role="status" id="live"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON = {
+  down:'<path d="M6 9l6 6 6-6"/>', check:'<path d="M5 12l5 5L20 7"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  up:'<path d="M12 5v14M18 11l-6-6-6 6"/>', dn:'<path d="M12 5v14M18 13l-6 6-6-6"/>',
+  dots:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
+  alert:'<path d="M12 9v4M12 16.500v.01M10.363 3.591L2.257 17.125a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.870L13.637 3.590a1.914 1.914 0 0 0-3.274 0z"/>'
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ---------- sample data: every page, person and place is made up ---------- */
+const pages = {
+  city:{tab:'The city at four in the morning', url:'kestrelreview.example/city-at-four',
+    source:{authors:'Halloran, Ines; Wren, Tobias', title:'The city at four in the morning', site:'The Kestrel Review', date:'14 March 2026'},
+    top:'<b>The Kestrel Review</b><span>Cities</span><span>Issue 31</span>',
+    html:`<div class="by"><b>Ines Halloran</b><b>Tobias Wren</b><span>14 March 2026</span></div><header><h1>The city at four in the morning</h1><p class="stand">Nobody designs the hour when a city is quietest. Three years of listening in Varnholm suggest that somebody should.</p></header><p>Between three and four in the morning Varnholm goes quiet, and no office has ever been put in charge of it. The trams have stopped, the bakeries have not started, and the harbour fans run at half speed. Volunteers have hung small recorders from balconies to find out how long that quiet lasts.</p><p>In the first winter they counted 74 quiet minutes on an ordinary weeknight. By the third they counted 51. The loss did not come from one new road or one loud bar. It came from deliveries, moved out of the day and into the night because the day was full.</p><p>Residents rarely complain about it. Asked in a survey, they named motorbikes and parties, which the recorders hardly heard. The sound that grew was low, regular and easy to get used to, and so it went unreported.</p><h2>What counts as quiet</h2><p>The volunteers argued about this for a whole spring. They settled on a plain test: a minute is quiet when a person at an open window can hear somebody walk past on the other side of the street. No instrument was needed to agree on it, only a window and a neighbour willing to walk.</p><p>That choice has a cost. A window on the harbour and a window on a courtyard do not hear the same city, and the group never claimed that their minutes could be compared between districts. They can only be compared with the same window, a year earlier.</p><h2>Whose hour is it</h2><p>The transport office plans the last tram and the first one. The port plans its fans. The space between belongs to nobody, which is why it was so easy to fill. One planner told the group that she had looked for the quiet hour in her own files and had found it only as a gap between two timetables.</p><p>The group now asks for one thing: that the gap gets a name, a number and a person who answers for it. Everything else, they say, can wait until the morning.</p>`},
+  register:{tab:'Night noise register 2025', url:'varnholm.example/environment/night-noise-2025',
+    source:{authors:'', title:'Night noise register 2025', site:'City of Varnholm', date:'2 February 2026'},
+    top:'<b>City of Varnholm</b><span>Environment</span><span>Reports</span>',
+    html:`<div class="by"><b>Environment office</b><span>2 February 2026</span></div><header><h1>Night noise register 2025</h1><p class="stand">Complaints and measured levels between 22:00 and 06:00, by district.</p></header><p>The register counts what residents report. It received 1,206 complaints in 2025, of which 38 concerned delivery traffic. Measured levels come from six fixed stations and are listed beside the complaints for the first time this year.</p><table><tr><th>District</th><th>Complaints</th><th>About deliveries</th></tr><tr><td>Harbour</td><td>412</td><td>21</td></tr><tr><td>Old Town</td><td>538</td><td>9</td></tr><tr><td>Lindmark</td><td>256</td><td>8</td></tr></table><p>A low number of complaints is not evidence of a quiet street. Stations in Harbour recorded a rise in night levels in the same months in which complaints fell.</p><p>The next register will list delivery permits granted for the hours after midnight.</p>`},
+  hearing:{tab:'Getting used to it', url:'slowhearing.example/getting-used-to-it',
+    source:{authors:'Oduya, Runa', title:'Getting used to it', site:'Slow Hearing', date:'9 September 2024'},
+    top:'<b>Slow Hearing</b><span>Essays</span><span>2024</span>',
+    html:`<div class="by"><b>Runa Oduya</b><span>9 September 2024</span></div><header><h1>Getting used to it</h1><p class="stand">What we stop hearing does not stop reaching us.</p></header><p>People who live beside a pumping station say they no longer notice it. Ask them to sit in a silent room and they will describe the pump exactly, down to the pause before it starts again.</p><p>Getting used to a sound is a skill of attention, not a change in the ear. The sound is still received every night. It is only no longer announced.</p><p>This is why a question such as “does the noise bother you?” finds so little. A better question is what people do when it stops.</p>`},
+  library:{tab:'Reading room hours', url:'library.varnholm.example/reading-room',
+    source:{authors:'', title:'Reading room hours', site:'Varnholm City Library', date:''},
+    top:'<b>Varnholm City Library</b><span>Visit</span><span>Catalogue</span>',
+    html:`<header><h1>Reading room hours</h1><p class="stand">The reading room is on the second floor, above the map collection.</p></header><p>From January the room is open from nine in the morning until eight in the evening, Monday to Saturday. On Sundays it opens at noon.</p><p>Bound newspapers are brought up from the store twice a day. Ask for them before eleven to read them the same afternoon.</p>`}
+};
+let open = ['city','register','library'], at = 'city';
+let projects = ['Night noise, chapter 2','Reading group','Methods essay'], project = projects[0];
+let seq = 1, passages = [];
+const drafts = {};
+const plain = {};
+for (const k in pages) { const d = document.createElement('div'); d.innerHTML = pages[k].html; plain[k] = d.textContent; }
+const add = (page, quote, note, date, proj = projects[0]) => {
+  const start = plain[page].indexOf(quote);
+  passages.push({id:'p' + seq++, page, start, end:start + quote.length, quote, note, date, project:proj});
+};
+add('city','The trams have stopped, the bakeries have not started, and the harbour fans run at half speed.','Opening image for section 2.1.','12 November');
+add('city','In the first winter they counted 74 quiet minutes on an ordinary weeknight. By the third they counted 51.','74 down to 51 minutes. Ask them for the raw counts.','12 November');
+add('city','a minute is quiet when a person at an open window can hear somebody walk past on the other side of the street','Best definition so far, because anyone can repeat it.','13 November');
+add('city','she had looked for the quiet hour in her own files and had found it only as a gap between two timetables','Read this one aloud on Thursday.','20 November','Reading group');
+add('register','It received 1,206 complaints in 2025, of which 38 concerned delivery traffic.','Only 38 of 1,206. Complaints miss the real cause.','2 December');
+add('register','A low number of complaints is not evidence of a quiet street.','','2 December');
+add('hearing','Getting used to a sound is a skill of attention, not a change in the ear.','Explains why nobody reports it.','5 December');
+add('hearing','A better question is what people do when it stops.','Idea for my interview questions.','5 December');
+{
+  const q = 'The loss did not come from one new road or one loud bar. It came from deliveries, moved out of the day and into the night because the day was full.';
+  const s = plain.city.indexOf(q);
+  drafts.city = {start:s, end:s + q.length, quote:q, note:'Deliveries, not nightlife. Check this against the city’s own register.', touched:false};
+}
+
+let tab = 'page', marksOn = true, theme = 'system', told = null, editing = null, lit = null;
+const editText = {};
+const say = t => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 30); };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const byPlace = (a, b) => a.start - b.start;
+const here = () => passages.filter(p => p.page === at).sort(byPlace);
+const inProject = () => passages.filter(p => p.project === project);
+
+/* ---------- citations ---------- */
+function readDate(t) {
+  t = (t || '').trim(); if (!t) return {};
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31) return {y:+m[1], m:+m[2] - 1, d:+m[3]};
+  const mon = s => { const i = MONTHS.findIndex(x => x.toLowerCase().startsWith(s.toLowerCase())); return s.length >= 3 && i >= 0 ? i : null; };
+  m = t.match(/^(\d{1,2})\.?\s+([a-z]+)\.?,?\s+(\d{4})$/i); if (m && mon(m[2]) !== null && +m[1] >= 1 && +m[1] <= 31) return {y:+m[3], m:mon(m[2]), d:+m[1]};
+  m = t.match(/^([a-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/i); if (m && mon(m[1]) !== null && +m[2] >= 1 && +m[2] <= 31) return {y:+m[3], m:mon(m[1]), d:+m[2]};
+  m = t.match(/^([a-z]+)\s+(\d{4})$/i); if (m && mon(m[1]) !== null) return {y:+m[2], m:mon(m[1])};
+  m = t.match(/^(\d{4})$/); if (m) return {y:+m[1]};
+  return null;
+}
+const people = s => s.split(';').map(x => x.trim()).filter(Boolean).map(x => { const [l, f] = x.split(',').map(y => y.trim()); return {l, f:f || ''}; });
+const names = (s, and) => { const p = people(s).map(x => x.l); return p.length > 2 ? p[0] + ' et al.' : p.join(and); };
+const short = s => names(s.authors, ' & ') || s.title;
+function inText(s, style) {
+  const y = (readDate(s.date) || {}).y || 'n.d.', t = s.title;
+  if (style === 'apa') return `(${names(s.authors, ' & ') || t}, ${y})`;
+  if (style === 'mla') return `(${names(s.authors, ' and ') || `“${t}”`})`;
+  return `(${names(s.authors, ' and ') || `“${t}”`} ${y})`;
+}
+function reference(s, url, style, em = '') {
+  const d = readDate(s.date) || {}, p = people(s.authors), link = 'https://' + url, it = t => em + t + em;
+  const stop = t => /[.?!]$/.test(t) ? t : t + '.';
+  if (style === 'apa') {
+    const a = p.map(x => x.l + (x.f ? ', ' + x.f.split(/\s+/).map(w => w[0] + '.').join(' ') : ''));
+    const who = a.length > 1 ? a.slice(0, -1).join(', ') + ', & ' + a[a.length - 1] : a[0];
+    const when = `(${d.y ? d.y + (d.m !== undefined ? ', ' + MONTHS[d.m] + (d.d ? ' ' + d.d : '') : '') : 'n.d.'}).`;
+    return (who ? `${stop(who)} ${when} ${it(stop(s.title))}` : `${it(stop(s.title))} ${when}`) + `${s.site ? ' ' + stop(s.site) : ''} ${link}`;
+  }
+  const a = p.map((x, i) => i ? (x.f ? x.f + ' ' : '') + x.l : x.l + (x.f ? ', ' + x.f : ''));
+  const who = a.length > 2 && style === 'mla' ? a[0] + ', et al' : a.length > 1 ? a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1] : a[0];
+  if (style === 'mla') {
+    const mo = d.m === undefined ? '' : (MONTHS[d.m].length > 4 ? (d.m === 8 ? 'Sept' : MONTHS[d.m].slice(0, 3)) + '.' : MONTHS[d.m]) + ' ';
+    return `${who ? stop(who) + ' ' : ''}“${stop(s.title)}” ${[s.site ? it(s.site) : '', d.y ? (d.d ? d.d + ' ' : '') + mo + d.y : '', url].filter(Boolean).join(', ')}.`;
+  }
+  const full = d.m === undefined ? '' : MONTHS[d.m] + (d.d ? ' ' + d.d + ',' : '') + ' ' + d.y;
+  return `${who ? `${stop(who)} ${d.y || 'n.d.'}. “${stop(s.title)}”` : `“${stop(s.title)}” ${d.y || 'n.d.'}.`} ${[s.site ? it(s.site) : '', full].filter(Boolean).join(', ')}. ${link}.`;
+}
+const ex = {scope:'project', style:'apa', file:'md', notes:true};
+const STYLES = [['apa','APA 7'],['mla','MLA 9'],['chi','Chicago, author–date']];
+const FILES = [['md','Markdown (.md)'],['txt','Plain text (.txt)'],['bib','BibTeX (.bib)']];
+const exList = () => ex.scope === 'page' ? here() : inProject();
+const exPages = list => [...new Set(list.map(p => p.page))].sort((a, b) => short(pages[a].source).localeCompare(short(pages[b].source)));
+function exportText() {
+  const list = exList(), ps = exPages(list), md = ex.file === 'md';
+  if (!list.length) return '';
+  if (ex.file === 'bib') return ps.map(k => {
+    const s = pages[k].source, d = readDate(s.date) || {}, a = people(s.authors);
+    const key = (a[0] ? a[0].l : s.title.split(' ')[0]).toLowerCase().replace(/[^a-z]/g, '') + (d.y || '');
+    return `@online{${key},\n` + [a.length && `  author = {${a.map(x => x.f ? x.l + ', ' + x.f : '{' + x.l + '}').join(' and ')}}`, `  title = {${s.title}}`, s.site && `  organization = {${s.site}}`, d.y && `  date = {${d.y}${d.m !== undefined ? '-' + String(d.m + 1).padStart(2, '0') + (d.d ? '-' + String(d.d).padStart(2, '0') : '') : ''}}`, `  url = {https://${pages[k].url}}`].filter(Boolean).join(',\n') + '\n}';
+  }).join('\n\n') + '\n';
+  const name = ex.scope === 'page' ? pages[at].source.title : project;
+  let t = (md ? '# ' : '') + name + '\n\n';
+  for (const k of ps) for (const p of list.filter(x => x.page === k).sort(byPlace)) {
+    t += `${md ? '> ' : ''}“${p.quote}” ${inText(pages[k].source, ex.style)}\n\n`;
+    if (ex.notes && p.note) t += (md ? '' : 'Note: ') + p.note + '\n\n';
+  }
+  return t + (md ? '## ' : '') + 'Sources\n\n' + ps.map(k => reference(pages[k].source, pages[k].url, ex.style, md ? '*' : '')).join('\n\n') + '\n';
+}
+
+/* ---------- select: one button and one list, same look in every browser ---------- */
+let closePop = null;
+const shutPop = () => { if (closePop) { const c = closePop; closePop = null; c(); } };
+function select(box, {labelId, id, options, value, change, up}) {
+  const cur = options.find(o => o[0] === value) || options[0];
+  box.innerHTML = `<button type="button" class="field" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-labelledby="${labelId} ${id}"><span>${esc(cur[1])}</span>${icon('down')}</button>`;
+  const b = box.firstChild; let ul = null, i = 0, typed = '', timer;
+  const paint = () => { [...ul.children].forEach((li, n) => li.classList.toggle('at', n === i)); b.setAttribute('aria-activedescendant', `${id}-${i}`); };
+  const show = () => {
+    shutPop(); i = Math.max(0, options.findIndex(o => o[0] === value));
+    ul = document.createElement('ul'); ul.className = 'pop' + (up ? ' up' : ''); ul.id = id + '-list'; ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-labelledby', labelId);
+    ul.innerHTML = options.map((o, n) => `<li role="option" id="${id}-${n}" aria-selected="${o[0] === value}"><span>${esc(o[1])}</span>${icon('check')}</li>`).join('');
+    box.append(ul); b.setAttribute('aria-expanded', 'true'); paint();
+    ul.addEventListener('pointermove', e => { const li = e.target.closest('li'); if (li) { i = [...ul.children].indexOf(li); paint(); } });
+    ul.addEventListener('mousedown', e => e.preventDefault());
+    ul.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick([...ul.children].indexOf(li)); });
+    closePop = () => { ul.remove(); ul = null; b.setAttribute('aria-expanded', 'false'); b.removeAttribute('aria-activedescendant'); };
+  };
+  const pick = n => { const v = options[n][0]; shutPop(); change(v); const nb = $(id); if (nb && !$('sheet').querySelector('#np')) nb.focus(); };
+  b.onclick = () => ul ? shutPop() : show();
+  b.onblur = () => { if (ul) shutPop(); };
+  b.onkeydown = e => {
+    const k = e.key;
+    if (!ul) { if (['ArrowDown','ArrowUp','Enter',' '].includes(k)) { e.preventDefault(); show(); } return; }
+    if (k === 'ArrowDown') i = Math.min(options.length - 1, i + 1);
+    else if (k === 'ArrowUp') i = Math.max(0, i - 1);
+    else if (k === 'Home') i = 0; else if (k === 'End') i = options.length - 1;
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); return pick(i); }
+    else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); return shutPop(); }
+    else if (k.length === 1) { typed += k.toLowerCase(); clearTimeout(timer); timer = setTimeout(() => typed = '', 600); const n = options.findIndex(o => o[1].toLowerCase().startsWith(typed)); if (n >= 0) i = n; }
+    else return;
+    e.preventDefault(); paint();
+  };
+}
+function menu(btn, items) {
+  if (btn.getAttribute('aria-expanded') === 'true') return shutPop();
+  shutPop();
+  const m = document.createElement('div'); m.className = 'pop free'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', btn.getAttribute('aria-label'));
+  m.innerHTML = items.map((x, n) => x.head ? `<div class="head">${esc(x.head)}</div>` : `<button type="button" role="${x.on === undefined ? 'menuitem' : x.radio ? 'menuitemradio' : 'menuitemcheckbox'}" ${x.on === undefined ? '' : `aria-checked="${x.on}"`} tabindex="-1" data-n="${n}"><span>${esc(x.label)}</span>${x.on === undefined ? '' : icon('check')}</button>`).join('');
+  $('main').append(m);
+  const a = btn.getBoundingClientRect(), r = $('app').getBoundingClientRect();
+  const h = m.offsetHeight || 150, top = a.bottom - r.top + 4;
+  m.style.right = '12px';
+  m.style.top = Math.max(8, top + h > r.height - 8 && r.height ? a.top - r.top - h - 4 : r.height ? top : Number(btn.dataset.y || 44)) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  const bs = [...m.querySelectorAll('button')]; bs[0].focus();
+  const away = e => { if (!m.contains(e.target) && !btn.contains(e.target)) shutPop(); };
+  document.addEventListener('pointerdown', away);
+  closePop = () => { m.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', away); };
+  m.onclick = e => { const b = e.target.closest('button'); if (!b) return; shutPop(); btn.focus(); items[b.dataset.n].run(); };
+  m.onkeydown = e => {
+    const n = bs.indexOf(document.activeElement);
+    const to = {ArrowDown:(n + 1) % bs.length, ArrowUp:(n - 1 + bs.length) % bs.length, Home:0, End:bs.length - 1}[e.key];
+    if (to !== undefined) { e.preventDefault(); bs[to].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shutPop(); btn.focus(); }
+    else if (e.key === 'Tab') shutPop();
+    else if (e.key.length === 1) { const f = bs.find(b => b.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (f) f.focus(); }
+  };
+}
+
+/* ---------- the web page and its marks ---------- */
+const root = () => $('scroll').querySelector('.doc');
+function drawPage() {
+  const p = pages[at];
+  $('strip').innerHTML = open.map(k => `<button role="tab" aria-selected="${k === at}" aria-controls="scroll" data-k="${k}">${esc(pages[k].tab)}</button>`).join('');
+  $('addr').textContent = p.url;
+  $('scroll').innerHTML = `<div class="site">${p.top}</div><article class="doc">${p.html}</article>`;
+  for (const x of here()) wrap(x.start, x.end, x.id, '');
+  const d = drafts[at]; if (d) wrap(d.start, d.end, 'draft', 'now');
+  $('stage').classList.toggle('nomarks', !marksOn);
+}
+function wrap(start, end, id, cls) {
+  const w = document.createTreeWalker(root(), NodeFilter.SHOW_TEXT), hits = []; let n, pos = 0;
+  while ((n = w.nextNode())) { const a = Math.max(start, pos), b = Math.min(end, pos + n.length); if (a < b) hits.push([n, a - pos, b - pos]); pos += n.length; }
+  for (const [t, a, b] of hits) {
+    let x = t; if (a) x = x.splitText(a); if (b - a < x.length) x.splitText(b - a);
+    const m = document.createElement('mark'); m.dataset.p = id; m.className = cls; x.before(m); m.append(x);
+  }
+}
+function takeSelection() {
+  const s = getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return;
+  const r = s.getRangeAt(0), box = root(); if (!box.contains(r.startContainer) || !box.contains(r.endContainer)) return;
+  const pre = document.createRange(); pre.selectNodeContents(box); pre.setEnd(r.startContainer, r.startOffset);
+  const all = plain[at]; let a = pre.toString().length, b = a + r.toString().length;
+  while (a < b && /\s/.test(all[a])) a++; while (b > a && /\s/.test(all[b - 1])) b--;
+  if (b - a < 2) return;
+  while (a > 0 && /[\p{L}\p{N}]/u.test(all[a - 1]) && /[\p{L}\p{N}]/u.test(all[a])) a--;
+  while (b < all.length && /[\p{L}\p{N}]/u.test(all[b]) && /[\p{L}\p{N}]/u.test(all[b - 1])) b++;
+  const old = drafts[at];
+  drafts[at] = {start:a, end:b, quote:all.slice(a, b), note:old && old.touched ? old.note : '', touched:!!(old && old.touched)};
+  s.removeAllRanges(); tab = 'page'; told = null; editing = null;
+  if ($('stage').classList.contains('closed')) panel(true);
+  closeSheet(); drawPage(); drawPanel(); const f = $('draft-note'); if (f) f.focus({preventScroll:true});
+  say('Passage selected. Write a note, or save it as it is.');
+}
+
+/* ---------- braces ---------- */
+function brace(x0, xs, xt, t, b, m, w) {
+  w = Math.min(w, (b - t) / 6); const r = Math.min(13, (b - t) / 4.2), o = xs + w / 2, i = xs - w / 2, k = (xs - x0) * .7, j = (xt - xs) * .5;
+  m = Math.max(t + 2 * r, Math.min(b - 2 * r, m));
+  const f = n => n.toFixed(1);
+  return {m, d:`M${f(x0)} ${f(t)}C${f(x0 + k)} ${f(t)} ${f(o)} ${f(t + r * .3)} ${f(o)} ${f(t + r)}L${f(o)} ${f(m - r)}C${f(o)} ${f(m - r * .35)} ${f(xt - j)} ${f(m)} ${f(xt)} ${f(m)}C${f(xt - j)} ${f(m)} ${f(o)} ${f(m + r * .35)} ${f(o)} ${f(m + r)}L${f(o)} ${f(b - r)}C${f(o)} ${f(b - r * .3)} ${f(x0 + k)} ${f(b)} ${f(x0)} ${f(b)}C${f(x0 + k * .7)} ${f(b - 1.5)} ${f(i)} ${f(b - r * .5)} ${f(i)} ${f(b - r)}L${f(i)} ${f(m + r)}C${f(i)} ${f(m + r * .5)} ${f(i + 2)} ${f(m + 2)} ${f(o + 1)} ${f(m)}C${f(i + 2)} ${f(m - 2)} ${f(i)} ${f(m - r * .5)} ${f(i)} ${f(m - r)}L${f(i)} ${f(t + r)}C${f(i)} ${f(t + r * .5)} ${f(x0 + k * .7)} ${f(t + 1.5)} ${f(x0)} ${f(t)}Z`};
+}
+
+/* ---------- panel ---------- */
+function composer(id, value, save) {
+  return `<div class="compose"><label for="${id}">Your note <small>(optional)</small></label><textarea class="field" id="${id}">${esc(value)}</textarea><div class="acts"><button type="button" class="btn main-act" data-do="save">${save}</button><button type="button" class="btn plain" data-do="cancel">Cancel</button><kbd>${/Mac|iP/.test(navigator.platform || '') ? '⌘' : 'Ctrl'} Enter</kbd></div></div>`;
+}
+const more = p => `<button type="button" class="sq" data-more="${p.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for: ${esc((p.note || p.quote).slice(0, 60))}" title="Actions">${icon('dots')}</button>`;
+function drawPanel() {
+  $('t-page').querySelector('i').textContent = here().length; $('t-proj').querySelector('i').textContent = inProject().length;
+  for (const [id, k] of [['t-page','page'],['t-proj','project']]) { $(id).setAttribute('aria-selected', tab === k); $(id).tabIndex = tab === k ? 0 : -1; }
+  const lane = $('lane'); lane.setAttribute('aria-labelledby', tab === 'page' ? 't-page' : 't-proj');
+  select($('s-proj'), {labelId:'l-proj', id:'proj', up:true, value:project, options:[...projects.map(p => [p, p]), ['+', 'New project…']], change:v => { if (v === '+') return newProject(); project = v; drawPanel(); say(v); }});
+  if (tab === 'page') drawLane(lane); else drawTree(lane);
+  drawStatus();
+}
+function drawLane(lane) {
+  const list = here(), d = drafts[at], s = pages[at].source; above = []; below = []; srcGone = false;
+  if (!list.length && !d) {
+    lane.innerHTML = `<svg class="braces" viewBox="0 0 48 540" width="48" height="540" aria-hidden="true"><path d="${brace(8, 22, 38, 76, 196, 101, 6).d}"/></svg><div class="none"><h2>Nothing saved on this page yet</h2><p>Select any text on the page. Your note will sit here, right beside it.</p></div>`;
+    return;
+  }
+  const where = [s.site, s.date].filter(Boolean).join(', ');
+  const items = [{id:'src', start:-1, html:`<div class="txt"><p>${esc(short(s))}</p><span class="meta">${esc(where)}${s.authors ? '' : '<br>No author found'}</span><button type="button" class="linkish" data-src="${at}">Edit source</button></div>`}]
+    .concat(list.map(p => ({id:p.id, start:p.start, html: editing === p.id ? composer('e-' + p.id, editText[p.id] ?? p.note, 'Save note') :
+      `<div class="txt"><p${p.note ? '' : ' class="q"'}>${p.note ? esc(p.note) : '“' + esc(p.quote.split(' ').slice(0, 9).join(' ')) + (p.quote.split(' ').length > 9 ? '…' : '') + '”'}</p><div class="meta">${esc(p.date)}${p.project === project ? '' : ', ' + esc(p.project)}</div></div>${more(p)}`})));
+  if (d) items.push({id:'draft', start:d.start, html:composer('draft-note', d.note, 'Save passage')});
+  items.sort(byPlace);
+  lane.innerHTML = '<svg class="braces" aria-hidden="true"></svg>' + items.map(i => `<div class="note ${i.id === 'src' ? 'src' : ''}" data-id="${i.id}">${i.html}</div>`).join('');
+  place();
+}
+/* Where a passage stands, in lane pixels. Engines without layout get the numbers of the opening view. */
+const OPENING = {src:[4, 118], p1:[172, 232], p2:[314, 374], draft:[374, 464], p3:[760, 820], p4:[1250, 1310], p5:[172, 232], p6:[458, 486], p7:[222, 248], p8:[334, 360]};
+function span(id) {
+  const lane = $('lane').getBoundingClientRect();
+  if (!lane.height) return (id === 'src' && at === 'hearing' ? [4, 88] : OPENING[id]) || [40, 100];
+  const els = id === 'src' ? [root().querySelector('header')] : [...$('scroll').querySelectorAll(`mark[data-p="${id}"]`)];
+  const rs = els.flatMap(e => [...e.getClientRects()]); if (!rs.length) return [-999, -900];
+  return [Math.min(...rs.map(r => r.top)) - lane.top, Math.max(...rs.map(r => r.bottom)) - lane.top];
+}
+let above = [], below = [], srcGone = false;
+function place() {
+  const lane = $('lane'), svg = lane.querySelector('svg.braces'); above = []; below = [];
+  if (tab !== 'page' || !svg || !lane.querySelector('.note')) return;
+  const H = lane.clientHeight > 50 ? lane.clientHeight : 540, gap = 8, all = [];
+  for (const el of lane.querySelectorAll('.note')) {
+    const id = el.dataset.id, [t, b] = span(id), hold = id === 'draft' || id === editing;
+    const h = el.getBoundingClientRect().height || (hold ? 156 : Math.ceil(el.querySelector('p').textContent.length / 37) * 23 + (id === 'src' ? 58 : 31));
+    let y = (t + b) / 2 - h / 2;
+    const gone = b < 12 ? -1 : t > H - 12 ? 1 : 0;
+    if (!gone && hold) y = Math.max(4, Math.min(H - h - 4, y));
+    all.push({el, id, t, b, h, y, hold, gone});
+  }
+  const on = all.filter(a => !a.gone), pin = Math.max(0, on.findIndex(a => a.hold));
+  if (on[0] && !on[pin].hold && on[0].t >= 0) on[0].y = Math.max(0, on[0].y);
+  for (let i = pin + 1; i < on.length; i++) on[i].y = Math.max(on[i].y, on[i - 1].y + on[i - 1].h + gap);
+  for (let i = pin - 1; i >= 0; i--) on[i].y = Math.min(on[i].y, on[i + 1].y - on[i].h - gap);
+  let out = '';
+  for (const a of all) {
+    const lost = a.gone || (a.y + Math.min(40, a.h) < 0 ? -1 : a.y + Math.min(40, a.h) > H ? 1 : 0);
+    a.el.style.transform = `translateY(${Math.round(lost ? (lost < 0 ? -a.h - 400 : H + 400) : a.y)}px)`;
+    if (a.id === 'src') srcGone = !!lost;
+    if (lost && a.id !== 'src') (lost < 0 ? above : below).push(a.id);
+    if (a.gone) continue;
+    const c = a.y + a.h / 2, cls = a.hold ? 'now' : a.id === 'src' ? 'src' : '', w = a.hold || lit === a.id ? 8 : 6;
+    const g = a.b - a.t < 40 ? brace(20, 28, 38, a.t - 1, a.b + 1, c, w) : brace(8, 22, 38, a.t + 2, a.b - 2, c, w);
+    out += `<path class="${cls}" d="${g.d}"/>`;
+    const to = Math.max(a.y + 14, Math.min(a.y + a.h - 14, g.m));
+    if (!lost && Math.abs(to - g.m) > 3) out += `<path class="lead ${cls}" d="M37 ${g.m.toFixed(1)}C43 ${g.m.toFixed(1)} 40 ${to.toFixed(1)} 46 ${to.toFixed(1)}"/>`;
+  }
+  svg.setAttribute('viewBox', `0 0 48 ${H}`); svg.setAttribute('width', 48); svg.setAttribute('height', H);
+  svg.innerHTML = out;
+}
+function drawTree(lane) {
+  const list = inProject();
+  if (!list.length) { lane.innerHTML = `<div class="none"><h2>No passages in ${esc(project)} yet</h2><p>Keep this project chosen below and select text on any page. What you save goes here.</p></div>`; return; }
+  lane.innerHTML = '<div class="tree" id="tree">' + exPages(list).map(k => {
+    const s = pages[k].source, ps = list.filter(p => p.page === k).sort(byPlace);
+    return `<section class="work" data-k="${k}"><div><h2>${esc(short(s))}</h2><div class="meta">${s.authors ? esc(String((readDate(s.date) || {}).y || 'No date')) : 'No author found'}</div>${k === at ? '' : `<button type="button" class="linkish" data-open="${k}" aria-label="Open page: ${esc(s.title)}">Open page</button>`}</div><svg class="b" aria-hidden="true"></svg><ul>${ps.map(p => `<li data-id="${p.id}">${editing === p.id ? composer('e-' + p.id, editText[p.id] ?? p.note, 'Save note') : `<div>${p.note ? `<p>${esc(p.note)}</p>` : ''}<div class="quote">“${esc(p.quote)}”</div></div>${more(p)}`}</li>`).join('')}</ul></section>`;
+  }).join('') + '</div>';
+  for (const w of lane.querySelectorAll('.work')) {
+    const guess = [...w.querySelectorAll('li')].reduce((n, li) => n + 16 + (li.querySelector('p') ? Math.ceil(li.querySelector('p').textContent.length / 26) * 22 + 3 : 0) + Math.min(4, Math.ceil(li.querySelector('.quote,textarea').textContent.length / 29)) * 19, -8);
+    const h = w.querySelector('ul').getBoundingClientRect().height || guess;
+    /* mirrored: the tip points at the source, the arms hold its passages */
+    const sv = w.querySelector('svg'); sv.setAttribute('viewBox', `0 0 26 ${h}`); sv.setAttribute('width', 26); sv.setAttribute('height', h);
+    sv.innerHTML = `<path transform="translate(26 0) scale(-1 1)" d="${brace(5, 14, 25, 2, h, 24, 5).d}"/>`;
+  }
+}
+function drawStatus() {
+  const s = $('status');
+  if (told) { s.className = 'status told'; s.innerHTML = `<span>${esc(told.text)}</span>${told.undo ? '<button type="button" class="linkish" id="undo">Undo</button>' : ''}`; return; }
+  s.className = 'status'; if (tab !== 'page') { s.innerHTML = `<span>${plural(inProject().length, 'passage')} from ${plural(exPages(inProject()).length, 'page')}</span>`; return; }
+  const hint = !drafts[at] && here().length ? '<span>Select text to save it</span>' : '';
+  s.innerHTML = hint + `<span class="go">${above.length ? `<button type="button" data-go="up" aria-label="${plural(above.length, 'note')} further up">${icon('up')}${above.length} above</button>` : ''}${below.length ? `<button type="button" data-go="down" aria-label="${plural(below.length, 'note')} further down">${icon('dn')}${below.length} below</button>` : ''}</span>`;
+}
+let tellTimer;
+function tell(text, undo) {
+  told = {text, undo}; drawStatus(); place(); say(text + (undo ? '. Undo is available.' : ''));
+  const arm = () => { clearTimeout(tellTimer); tellTimer = setTimeout(() => { if ($('status').matches(':hover') || $('status').contains(document.activeElement)) return arm(); told = null; drawStatus(); }, undo ? 10000 : 4000); };
+  arm();
+}
+function light(id) { if (lit === id) return; lit = id; document.querySelectorAll('mark').forEach(m => m.classList.toggle('on', m.dataset.p === id)); place(); }
+function goTo(id, then) {
+  const m = $('scroll').querySelector(`mark[data-p="${id}"]`); if (!m) return;
+  const sc = $('scroll'), y = m.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 260;
+  sc.scrollTo({top:y, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); light(id);
+  if (then) then();
+}
+const find = id => passages.find(p => p.id === id);
+function savePassage() {
+  const d = drafts[at]; if (!d) return;
+  const p = {id:'p' + seq++, page:at, start:d.start, end:d.end, quote:d.quote, note:$('draft-note').value.trim(), date:'Just now', project};
+  OPENING[p.id] = OPENING.draft; passages.push(p); delete drafts[at]; drawPage(); drawPanel(); tell('Saved to ' + project);
+  const b = $('lane').querySelector(`[data-more="${p.id}"]`); if (b) b.focus({preventScroll:true});
+}
+function remove(p) {
+  const i = passages.indexOf(p); passages.splice(i, 1); drawPage(); drawPanel(); $(tab === 'page' ? 't-page' : 't-proj').focus();
+  tell('Passage deleted', () => { passages.splice(i, 0, p); told = null; drawPage(); drawPanel(); say('Passage restored'); const b = $('lane').querySelector(`[data-more="${p.id}"]`); if (b) b.focus({preventScroll:true}); });
+}
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); tell(done); return true; }
+  catch (e) { tell('Not copied: the browser blocked the clipboard'); return false; }
+}
+function openPage(k) { if (!open.includes(k)) open.splice(open.indexOf(at) + 1, 0, k); at = k; told = null; $('scroll').scrollTop = 0; drawPage(); drawPanel(); }
+function noteMenu(btn) {
+  const p = find(btn.dataset.more), s = pages[p.page].source, items = [];
+  if (tab === 'project') items.push({label:p.page === at ? 'Show on page' : 'Open page', run:() => { const id = p.id; tab = 'page'; if (p.page !== at) openPage(p.page); else drawPanel(); goTo(id); const b = $('lane').querySelector(`[data-more="${id}"]`); if (b) b.focus({preventScroll:true}); }});
+  items.push({label:p.note ? 'Edit note' : 'Add a note', run:() => { editing = p.id; drawPanel(); const f = $('e-' + p.id); f.focus({preventScroll:tab === 'page'}); f.setSelectionRange(f.value.length, f.value.length); }},
+    {label:'Copy with source', run:() => copy(`“${p.quote}” ${inText(s, ex.style)}\n\n${reference(s, pages[p.page].url, ex.style)}`, 'Copied with its source')},
+    {label:'Delete passage', run:() => remove(p)});
+  const n = btn.closest('.note'); if (n) btn.dataset.y = 48 + (parseInt((n.style.transform.match(/-?\d+/) || [0])[0], 10) || 0) + 36;
+  menu(btn, items);
+}
+
+/* ---------- sheets ---------- */
+let back = null;
+function sheet(title, body, foot, from) {
+  shutPop(); back = from || back;
+  $('sheet').innerHTML = `<form class="sheet" role="dialog" aria-labelledby="sh" novalidate><header><h2 id="sh" tabindex="-1">${title}</h2><button type="button" class="sq" data-close aria-label="Close ${title.toLowerCase()}" title="Close">${icon('x')}</button></header><div class="in">${body}</div><footer>${foot}</footer></form>`;
+  $('main').inert = true; return $('sheet').firstChild;
+}
+function closeSheet() { if (!$('sheet').firstChild) return; $('sheet').innerHTML = ''; $('main').inert = false; const b = back && ($(back) || document.querySelector(back)); back = null; if (b) b.focus(); }
+function exportSheet(focusId) {
+  const list = exList(), bad = exPages(list).filter(k => !pages[k].source.authors), bib = ex.file === 'bib';
+  const row = (v, label, n) => `<label class="check"><input type="radio" name="scope" value="${v}" id="sc-${v}" ${ex.scope === v ? 'checked' : ''}><span>${esc(label)}</span><span class="n">${n}</span></label>`;
+  const f = sheet('Export with sources',
+    `<fieldset><legend>Passages from</legend>${row('project', project, inProject().length)}${row('page', 'This page', here().length)}</fieldset>
+     <div class="two"><div><span class="lab" id="l-style">Citation style</span><div class="sel" id="s-style"></div></div><div><span class="lab" id="l-file">File</span><div class="sel" id="s-file"></div></div></div>
+     ${bib ? '<p class="meta">BibTeX holds the sources only, without passages or notes. Your citation tool sets the style.</p>' : `<label class="check"><input type="checkbox" id="inc" ${ex.notes ? 'checked' : ''}><span>Include my notes</span></label>`}
+     ${bad.length ? `<div class="warn">${icon('alert')}<div>No author found for ${esc(pages[bad[0]].source.title)}. It is listed by its title. <button type="button" class="linkish" data-src="${bad[0]}">Add author</button></div></div>` : ''}
+     <div class="prev"><span class="lab" id="l-prev">Preview</span><pre tabindex="0" role="region" aria-labelledby="l-prev">${list.length ? esc(exportText()) : 'Nothing to export here yet. Choose the other set of passages, or save one first.'}</pre></div>`,
+    `<button type="button" class="btn" id="cp">Copy text</button><button class="btn main-act" id="dl">Download file</button>`, 'export');
+  select($('s-style'), {labelId:'l-style', id:'style', options:STYLES, value:ex.style, change:v => { ex.style = v; exportSheet('style'); }});
+  select($('s-file'), {labelId:'l-file', id:'file', options:FILES, value:ex.file, change:v => { ex.file = v; exportSheet('file'); }});
+  f.onchange = e => { if (e.target.name === 'scope') { ex.scope = e.target.value; exportSheet('sc-' + ex.scope); } else if (e.target.id === 'inc') { ex.notes = e.target.checked; exportSheet('inc'); } };
+  const none = () => { say('Nothing to export here yet.'); f.querySelector('pre').focus(); };
+  $('cp').onclick = async () => { if (!list.length) return none(); const n = list.length, t = exportText(); closeSheet(); copy(t, `${plural(n, 'passage')} copied with sources`); };
+  f.onsubmit = e => {
+    e.preventDefault(); if (!list.length) return none();
+    const name = (ex.scope === 'page' ? pages[at].source.title : project).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.' + ex.file;
+    if (URL.createObjectURL) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportText()], {type:'text/plain'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+    closeSheet(); tell('Downloading ' + name);
+  };
+  ($(focusId) || $('sh')).focus();
+}
+function sourceSheet(k, from) {
+  const s = pages[k].source, fromExport = from === 'export-sheet';
+  const row = (id, label, v, hint, opt) => `<div><label for="${id}">${label}${opt ? ' <small>(optional)</small>' : ''}</label>${hint ? `<div class="meta" id="${id}-h">${hint}</div>` : ''}<input class="field" id="${id}" type="text" autocomplete="off" value="${esc(v)}" ${hint ? `aria-describedby="${id}-h"` : ''}><div id="${id}-e"></div></div>`;
+  const f = sheet('Edit source', row('sa', 'Authors', s.authors, 'Last name, first name; then the next person', 1) + row('st', 'Title', s.title) + row('ss', 'Website', s.site, '', 1) + row('sd', 'Published', s.date, 'For example 14 March 2026', 1) + `<div><span class="lab">Address</span><div class="meta" style="overflow-wrap:anywhere">${esc(pages[k].url)}</div></div>`,
+    `<button type="button" class="btn" data-close>Cancel</button><button class="btn main-act">Save source</button>`, fromExport ? 'export' : `[data-src="${k}"]`);
+  const fail = (id, t) => { $(id).setAttribute('aria-invalid', !!t); $(id + '-e').innerHTML = t ? `<div class="err" id="${id}-m">${icon('alert')}${t}</div>` : ''; if (t) $(id).setAttribute('aria-errormessage', id + '-m'); return !t; };
+  const okT = () => fail('st', $('st').value.trim() ? '' : 'Write the title of the page.');
+  const okD = () => fail('sd', readDate($('sd').value) ? '' : 'Write the date like 14 March 2026, or leave it empty.');
+  $('sd').onblur = okD; $('sd').oninput = () => { if ($('sd').getAttribute('aria-invalid') === 'true') okD(); }; $('st').oninput = () => { if ($('st').getAttribute('aria-invalid') === 'true') okT(); };
+  const leave = () => { if (fromExport) exportSheet(); else closeSheet(); };
+  f.querySelectorAll('[data-close]').forEach(b => { b.removeAttribute('data-close'); b.onclick = leave; }); f.leave = leave;
+  f.onsubmit = e => { e.preventDefault(); const a = okT(), b = okD(); if (!a) return $('st').focus(); if (!b) return $('sd').focus();
+    pages[k].source = {authors:$('sa').value.trim(), title:$('st').value.trim(), site:$('ss').value.trim(), date:$('sd').value.trim()};
+    drawPanel(); leave(); if (fromExport) say('Source saved'); else tell('Source saved'); };
+  $('sa').focus();
+}
+function newProject() {
+  const f = sheet('New project', `<div><label for="np">Project name</label><input class="field" id="np" type="text" autocomplete="off" maxlength="60"><div id="np-e"></div></div>`, `<button type="button" class="btn" data-close>Cancel</button><button class="btn main-act">Create project</button>`, 'proj');
+  const bad = t => { $('np').setAttribute('aria-invalid', !!t); $('np-e').innerHTML = t ? `<div class="err" id="np-m">${icon('alert')}${t}</div>` : ''; if (t) { $('np').setAttribute('aria-errormessage', 'np-m'); $('np').focus(); } };
+  $('np').oninput = () => bad('');
+  f.onsubmit = e => { e.preventDefault(); const v = $('np').value.trim(); if (!v) return bad('Give the project a name.'); if (projects.some(p => p.toLowerCase() === v.toLowerCase())) return bad('You already have a project with this name.'); projects.push(v); project = v; drawPanel(); closeSheet(); tell('Project created. New passages go there.'); };
+  $('np').focus();
+}
+function panel(on) { shutPop(); $('stage').classList.toggle('closed', !on); $('ext').setAttribute('aria-expanded', on); if (on) { drawPanel(); } }
+
+/* ---------- events ---------- */
+$('strip').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.k !== at) { closeSheet(); openPage(b.dataset.k); $('strip').querySelector('[aria-selected=true]').focus(); } };
+const arrows = el => el.addEventListener('keydown', e => { if (!['ArrowLeft','ArrowRight'].includes(e.key)) return; const bs = [...el.querySelectorAll('button')], n = bs.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1); const b = bs[(n + bs.length) % bs.length]; const id = b.id, k = b.dataset.k; b.click(); const t = id ? $(id) : el.querySelector(`[data-k="${k}"]`); if (t) t.focus(); });
+arrows($('strip')); arrows($('tabs'));
+$('t-page').onclick = () => { tab = 'page'; drawPanel(); }; $('t-proj').onclick = () => { tab = 'project'; drawPanel(); };
+$('ext').onclick = () => panel($('stage').classList.contains('closed'));
+$('shut').onclick = () => { panel(false); $('ext').focus(); };
+$('export').onclick = () => { exportSheet(); };
+$('opts').onclick = () => { const th = (v, label) => ({label, radio:true, on:theme === v, run:() => { theme = v; document.documentElement.style.colorScheme = v === 'system' ? '' : v; say(label); }});
+  menu($('opts'), [{label:'Marks on the page', on:marksOn, run:() => { marksOn = !marksOn; $('stage').classList.toggle('nomarks', !marksOn); say(marksOn ? 'Marks shown' : 'Marks hidden'); }}, {head:'Appearance'}, th('system', 'Same as browser'), th('light', 'Light'), th('dark', 'Dark')]); };
+$('lane').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.more) return noteMenu(b);
+  if (b.dataset.src) return sourceSheet(b.dataset.src);
+  if (b.dataset.open) { tab = 'page'; return openPage(b.dataset.open); }
+  const id = b.closest('[data-id]') && b.closest('[data-id]').dataset.id;
+  if (b.dataset.do === 'save') saveOne(id);
+  if (b.dataset.do === 'cancel') cancelOne(id);
+});
+function saveOne(id) {
+  if (id === 'draft') return savePassage();
+  const p = find(id); p.note = $('e-' + id).value.trim(); editing = null; delete editText[id]; drawPanel(); tell('Note saved'); const b = $('lane').querySelector(`[data-more="${id}"]`); if (b) b.focus({preventScroll:true});
+}
+function cancelOne(id) {
+  if (id === 'draft') { const d = drafts[at]; delete drafts[at]; drawPage(); drawPanel(); $('t-page').focus(); if (d.note) tell('Passage not saved', () => { drafts[at] = d; told = null; drawPage(); drawPanel(); $('draft-note').focus({preventScroll:true}); }); return; }
+  editing = null; delete editText[id]; drawPanel(); const b = $('lane').querySelector(`[data-more="${id}"]`); if (b) b.focus({preventScroll:true});
+}
+$('lane').addEventListener('input', e => { if (e.target.id === 'draft-note') { drafts[at].note = e.target.value; drafts[at].touched = true; } else if (e.target.id.startsWith('e-')) editText[e.target.id.slice(2)] = e.target.value; });
+$('lane').addEventListener('keydown', e => {
+  if (e.target.tagName !== 'TEXTAREA') return; const id = e.target.closest('[data-id]').dataset.id;
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); saveOne(id); }
+  if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); cancelOne(id); }
+});
+$('lane').addEventListener('pointerover', e => { const n = e.target.closest('.note'); light(n && n.dataset.id !== 'src' ? n.dataset.id : null); });
+$('lane').addEventListener('pointerleave', () => light(null));
+$('lane').addEventListener('focusin', e => { const n = e.target.closest('.note'); if (n && n.dataset.id === 'src' && srcGone) $('scroll').scrollTop = 0;
+  if (n && (above.includes(n.dataset.id) || below.includes(n.dataset.id))) goTo(n.dataset.id); });
+$('lane').addEventListener('wheel', e => { if (tab === 'page' && e.target.tagName !== 'TEXTAREA') { $('scroll').scrollTop += e.deltaY; e.preventDefault(); } }, {passive:false});
+$('status').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'undo') return told.undo();
+  const up = b.dataset.go === 'up'; goTo(up ? above[above.length - 1] : below[0]);
+});
+$('sheet').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-close')) closeSheet(); else if (b.dataset.src) sourceSheet(b.dataset.src, 'export-sheet'); });
+$('sheet').addEventListener('keydown', e => { if (e.key === 'Escape') { const f = $('sheet').firstChild; f.leave ? f.leave() : closeSheet(); } });
+let tick = 0;
+$('scroll').addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (tab === 'page') { const a = above.length, b = below.length; place(); if (!told && (a !== above.length || b !== below.length)) drawStatus(); } }); });
+$('scroll').addEventListener('pointerover', e => { const m = e.target.closest('mark'); light(m ? m.dataset.p : null); });
+document.addEventListener('pointerup', e => { if ($('scroll').contains(e.target)) setTimeout(takeSelection, 0); });
+$('scroll').addEventListener('keyup', e => { if (e.key === 'Shift') takeSelection(); });
+
+drawPage(); drawPanel();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (tab === 'page') { place(); drawStatus(); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Design a web dashboard for a beekeeping cooperative with 140 hives in nine places. The person on duty sees which hives need a visit today and why, from weight, temperature and sound sensors, and plans the drive.

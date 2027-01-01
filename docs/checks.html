@@ -6,41 +6,38 @@
 <title>Checks · Design Engine docs</title>
 <meta name="description" content="How Design Engine checks its work: floors and tiers, empty places, the source scanner, project facts, the stress test, rendered measurements, the probe and the component sheet check.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111716" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Checks · Design Engine docs">
 <meta property="og:description" content="How Design Engine checks its work: floors and tiers, empty places, the source scanner, project facts, the stress test, rendered measurements, the probe and the component sheet check.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../assets/js/theme.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav id="site-nav" aria-label="Site">
-      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../sources/">Sources</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
-    </nav>
-  </div>
-</header>
-<div class="wrap docs">
-  <nav class="docs-nav" aria-label="Docs">
-    <h2>Docs</h2>
-    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html" aria-current="page">Checks</a></li></ul>
+<header class="wrap bar">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="30" height="30"><span>Design Engine</span></a>
+  <button class="btn btn-side btn-icon menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+  <nav id="site-nav" aria-label="Site">
+    <ul role="list"><li><a href="../index.html">Home</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../sources/index.html">Live viewer</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    <div class="seg seg-icons" id="theme" role="group" aria-label="Color theme" hidden>
+      <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
+      <button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Same as your device" title="Same as your device"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,24.87a83.53,83.53,0,0,1,24,7.25V203.88a83.53,83.53,0,0,1-24,7.25ZM44,128a84.12,84.12,0,0,1,72-83.13V211.13A84.12,84.12,0,0,1,44,128Zm144,58.71V69.29a83.81,83.81,0,0,1,0,117.42Z"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg></button>
+    </div>
   </nav>
-  <main id="main" class="doc">
-    <details class="docs-menu">
-      <summary>Docs pages</summary>
-      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html" aria-current="page">Checks</a></li></ul>
-    </details>
-<!--desc: How Design Engine checks its work: floors and tiers, empty places, the source scanner, project facts, the stress test, rendered measurements, the probe and the component sheet check.-->
-<h1>Checks</h1>
-<p class="intro">Checks judge the rendered screen, not the source. A design choice is done when the rendered screen shows it. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p>
-
+</header>
+<main id="main">
+<div class="doc-band"><div class="wrap"><h1>Checks</h1>
+<p>Checks judge the rendered screen, not the source. A design choice is done when the rendered screen shows it. What was not rendered is reported as <b>Not checked on screen</b>, never as a pass.</p></div></div>
+<div class="wrap docs">
+<nav class="side" aria-label="Docs"><ul role="list"><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html" aria-current="page">Checks</a></li></ul></nav>
+<div class="doc">
+<details class="pages"><summary>Docs pages<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary><ul role="list"><li><a href="index.html">Getting started</a></li><li><a href="modes.html">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html" aria-current="page">Checks</a></li></ul></details>
 <h2 id="floors">Floors</h2>
 <p>No instruction lowers a floor. A request that would break one gets the closest compliant version plus one line on why.</p>
 <ol>
@@ -51,7 +48,7 @@
 </ol>
 
 <h2 id="tiers">Tiers</h2>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Tier</th><th scope="col">Meaning</th><th scope="col">Lifted by</th></tr></thead>
   <tbody>
     <tr><td>Floor</td><td>Never shipped</td><td>Nothing</td></tr>
@@ -75,10 +72,10 @@
 
 <h2 id="scanner">Source scanner</h2>
 <p><code>slop-scan.mjs</code> needs only Node 18 or later, with no install. It finds DESIGN.md at the root, in <code>docs/</code> or in <code>design/</code>, reads <code>settings:</code>, and honors the ledger's deliberate exceptions. It is in both editions. The paths on this page are those of a checkout of the repository.</p>
-<div class="codebox"><pre class="code">node skills/design-engine/scripts/slop-scan.mjs src/
+<div class="copybox"><pre tabindex="0">node skills/design-engine/scripts/slop-scan.mjs src/
 node skills/design-engine/scripts/slop-scan.mjs src/ --json
-node skills/design-engine/scripts/slop-scan.mjs --rules</pre></div>
-<div class="table-wrap"><table>
+node skills/design-engine/scripts/slop-scan.mjs --rules</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Flag</th><th scope="col">Does</th></tr></thead>
   <tbody>
     <tr><td><code>--json</code></td><td>Machine-readable output</td></tr>
@@ -104,13 +101,13 @@ node skills/design-engine/scripts/slop-scan.mjs --rules</pre></div>
 
 <h2 id="project">Project facts and what a change lost</h2>
 <p><code>project.mjs</code> needs only Node too, and writes nothing in your project.</p>
-<div class="codebox"><pre class="code">node skills/design-engine/scripts/project.mjs facts .
+<div class="copybox"><pre tabindex="0">node skills/design-engine/scripts/project.mjs facts .
 node skills/design-engine/scripts/project.mjs reach .btn src
 node skills/design-engine/scripts/project.mjs edges data locales
 node skills/design-engine/scripts/project.mjs agree
 node skills/design-engine/scripts/project.mjs keep /tmp/kept.json src/orders
-node skills/design-engine/scripts/project.mjs lost /tmp/kept.json</pre></div>
-<div class="table-wrap"><table>
+node skills/design-engine/scripts/project.mjs lost /tmp/kept.json</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Command</th><th scope="col">Tells you</th></tr></thead>
   <tbody>
     <tr><td><code>facts</code></td><td>The components by use, tokens, icons and screens you really have</td></tr>
@@ -126,19 +123,19 @@ node skills/design-engine/scripts/project.mjs lost /tmp/kept.json</pre></div>
 
 <h2 id="measure">Rendered measurements</h2>
 <p>Full edition. <code>measure.mjs</code> needs Playwright. It collects the rendered values the comfort rules need and writes them for the scanner.</p>
-<div class="codebox"><pre class="code">node extras/scripts/measure.mjs http://localhost:3000 m.json
-node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json</pre></div>
+<div class="copybox"><pre tabindex="0">node extras/scripts/measure.mjs http://localhost:3000 m.json
+node skills/design-engine/scripts/slop-scan.mjs src/ --measures m.json</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
 <p>For a web page, <code>--viewports</code> loads it at every width of the device set (320 to 2560 px) to catch sideways scroll and long lines. For a preview of a native screen, <code>--width</code> sets the device width and <code>--platform</code> names the platform:</p>
-<div class="codebox"><pre class="code">node extras/scripts/measure.mjs http://localhost:3000 m.json --viewports
+<div class="copybox"><pre tabindex="0">node extras/scripts/measure.mjs http://localhost:3000 m.json --viewports
 node extras/scripts/measure.mjs preview.html m.json --width 402
-node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json</pre></div>
+node skills/design-engine/scripts/slop-scan.mjs preview.html --platform ios --measures m.json</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
 
 <h2 id="probe">Rendered probe</h2>
 <p>Full edition. The probe kit in <code>extras/scripts/probe/</code> renders the screen and checks what it shows after the cascade, in every state, theme and device frame its spec lists. It needs Playwright and a browser, its own or an installed Chrome or Edge. Each screen gets its own probe, made from <code>extras/delivery/templates/probe-spec.md</code> and saved at <code>.design-engine/probes/&lt;screen&gt;.probe.mjs</code>, so the next run reuses it. It names one thing that only this screen shows, and refuses every picture without it.</p>
-<div class="codebox"><pre class="code"># write .design-engine/probes/&lt;screen&gt;.probe.mjs from extras/delivery/templates/probe-spec.md, then:
+<div class="copybox"><pre tabindex="0"># write .design-engine/probes/&lt;screen&gt;.probe.mjs from extras/delivery/templates/probe-spec.md, then:
 node .design-engine/probes/&lt;screen&gt;.probe.mjs
-node extras/scripts/probe/run.mjs --records records.json</pre></div>
-<div class="table-wrap"><table>
+node extras/scripts/probe/run.mjs --records records.json</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Check</th><th scope="col">Rule</th></tr></thead>
   <tbody>
     <tr><td><code>inset</code></td><td>Every side of a drawn box is at least the comfort floor for its kind</td></tr>
@@ -153,33 +150,30 @@ node extras/scripts/probe/run.mjs --records records.json</pre></div>
   </tbody>
 </table></div>
 <p>Exit codes: <b>0</b> no Floor or Hard finding in what ran, <b>1</b> a Floor or Hard finding, <b>3</b> not checked on screen.</p>
-<div class="callout"><p>With no Playwright or no browser, the probe renders nothing, exits 3, and its summary opens with <b>Not checked on screen</b>, the reason, and every check that did not run. It keeps only <code>summary.md</code> and <code>summary.json</code>; raw records are deleted.</p></div>
+<div class="note"><p>With no Playwright or no browser, the probe renders nothing, exits 3, and its summary opens with <b>Not checked on screen</b>, the reason, and every check that did not run. It keeps only <code>summary.md</code> and <code>summary.json</code>; raw records are deleted.</p></div>
 
 <h2 id="sheet-check">Component sheet check</h2>
 <p>Full edition. <code>sheet-check.mjs</code> keeps the web component sheet in step with the design: catalog coverage, the Components index, states per part, the token block against DESIGN.md in light and dark, and forced states that share one selector with the real state.</p>
-<div class="codebox"><pre class="code">node extras/scripts/sheet-check.mjs docs/designs/previews/components.html --design DESIGN.md
-node extras/scripts/sheet-check.mjs --print-tokens --design DESIGN.md</pre></div>
+<div class="copybox"><pre tabindex="0">node extras/scripts/sheet-check.mjs docs/designs/previews/components.html --design DESIGN.md
+node extras/scripts/sheet-check.mjs --print-tokens --design DESIGN.md</pre><button class="copy" type="button" data-copy hidden><span class="todo"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg></span><span class="done"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></span><span data-label>Copy</span></button></div>
 <p>Exit codes: <b>0</b> no Hard finding, <b>1</b> a Hard finding, <b>2</b> bad input.</p>
 
 <h2 id="gate">The report line</h2>
 <p>After a build, the check reports one line, for example:</p>
-<pre class="code">Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · looked at: 1280, 360, dark · review: complete, 4 of 4 passes, 2 found, 2 fixed · P0 0 · P1 0</pre>
+<pre tabindex="0">Check: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · looked at: 1280, 360, dark · review: complete, 4 of 4 passes, 2 found, 2 fixed · P0 0 · P1 0</pre>
 <p>What nobody saw on a screen is called <code>Not checked on screen</code>, with the reason, and the report then never reads as a pass. The full edition adds the results of its probe and its reviewers to this line.</p>
 
 <h2 id="evals">Release checks</h2>
 <p>Maintainers run the evals in <code>evals/</code> before each release: scanner regression, the probe suite, the component sheet check, and a prompt set. They are not part of the skill and are never loaded at run time. See the <a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">evals README</a>.</p>
-
-    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="output.html"><small>Previous</small>What you get</a></nav>
-  </main>
-  <aside class="toc" aria-label="On this page">
-    <h2>On this page</h2>
-    <ul></ul>
-  </aside>
+<nav class="pager" aria-label="Previous and next page"><a href="output.html"><small>Previous</small>What you get</a></nav>
 </div>
+<nav class="side toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a href="#floors">Floors</a></li><li><a href="#tiers">Tiers</a></li><li><a href="#anti-slop">Against generic design</a></li><li><a href="#scanner">Source scanner</a></li><li><a href="#project">Project facts and what a change lost</a></li><li><a href="#stress">Stress test</a></li><li><a href="#measure">Rendered measurements</a></li><li><a href="#probe">Rendered probe</a></li><li><a href="#sheet-check">Component sheet check</a></li><li><a href="#gate">The report line</a></li><li><a href="#evals">Release checks</a></li></ul></nav>
+</div>
+</main>
 <footer class="foot">
   <div class="wrap">
-    <p>Design Engine 4.0.3 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
-    <ul>
+    <p>Design Engine 5.4.5 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul role="list">
       <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>ferrypack: move a database to another server</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- text= because the normal subsets leave out box drawing, which would fall back to a face of another width -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;700&display=block&text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%E2%96%84%E2%96%88%E2%94%A4%E2%94%9C%E2%94%90%E2%94%8C%E2%94%98%E2%94%94%E2%94%81%E2%95%90%E2%95%B3%E2%96%91%E2%80%A6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Big+Shoulders+Stencil:wght@800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --deck:#2b6853; --paint:#f3f6ee; --open:#f6c927; --on-open:#17291f; --on-paint:#1c4a3a;
+  --term:#eef4f1; --term-bar:#dbe6e0; --fg:#17302c; --dim:#4f6661;
+  --blue:#0a58a6; --green:#0b7038; --yellow:#7a5600; --red:#b3261e; --sel:#bcd9ee;
+  --mono:"Noto Sans Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --ui:"Barlow","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=night]{
+  color-scheme:dark;
+  --deck:#17453a; --paint:#e4ece4; --open:#f0c535; --on-open:#17291f; --on-paint:#123a30;
+  --term:#10262b; --term-bar:#1a363b; --fg:#d9e6e1; --dim:#8fa8a3;
+  --blue:#6db6f2; --green:#63cb8c; --yellow:#e8be4a; --red:#ff8a7a; --sel:#2b5568;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--deck);color:var(--paint);font:500 14px/20px var(--ui)}
+button{font:inherit;color:inherit;cursor:pointer}
+.stage{position:relative;width:1280px;height:800px;margin:0 auto;overflow:hidden}
+
+/* the car deck: painted lanes run from the left edge, under the terminal, to the right edge */
+.rail{position:absolute;left:0;top:0;bottom:0;width:232px;padding:12px 0;display:flex;flex-direction:column}
+.brand{padding:0 16px;margin:0 0 12px}
+.brand h1{margin:0;font:800 34px/36px "Big Shoulders Stencil",var(--ui);letter-spacing:.01em}
+.brand p{margin:0}
+.rail h2{margin:0;padding:0 16px 8px;font:600 14px/20px var(--ui)}
+.lanes{list-style:none;width:1280px;margin:0 0 12px;padding:3px 0;background:var(--paint);display:grid;gap:3px}
+.lanes li{background:var(--deck)}
+.lane{display:flex;align-items:center;gap:12px;width:232px;height:44px;padding:0 12px 0 16px;border:0;background:var(--deck);text-align:left;font-weight:600;font-size:15px}
+.lane b{width:20px;font:800 29px/1 "Big Shoulders Stencil",var(--ui);text-align:center}
+.lane:hover{background:color-mix(in oklab,var(--deck),var(--paint) 16%)}
+.lane[aria-current=true]{background:var(--open);color:var(--on-open)}
+.lane:active{background:var(--open);color:var(--on-open)}
+.sets{margin-top:auto;padding:0 16px;display:grid;gap:8px}
+.set{display:grid;grid-template-columns:52px 1fr;align-items:center;border:0;margin:0;padding:0}
+.seg{display:flex;border:1.5px solid var(--paint);border-radius:4px;overflow:hidden}
+.seg button{flex:1 1 auto;height:27px;padding:0 4px;border:0;background:transparent;font-weight:600}
+.seg button:hover{background:color-mix(in oklab,var(--deck),var(--paint) 16%)}
+.seg button[aria-pressed=true]{background:var(--paint);color:var(--on-paint)}
+:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+.lane:focus-visible{outline-offset:-5px;outline-color:var(--paint)}
+.lane[aria-current=true]:focus-visible{outline-color:var(--on-open)}
+.seg button:focus-visible{outline-offset:-4px}
+
+/* the terminal */
+.win{position:absolute;left:232px;top:16px;height:738px;width:calc(8.4px * var(--cols) + 24px);background:var(--term);color:var(--fg);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.bar{flex:none;display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 12px;background:var(--term-bar);font:600 14px/20px var(--ui)}
+.scr{flex:1;min-height:0;overflow:hidden auto;padding:8px 12px;font:400 14px/19px var(--mono);font-variant-ligatures:none;scrollbar-width:thin;scrollbar-color:var(--dim) transparent;cursor:text}
+.scr ::selection{background:var(--sel)}
+.ln{height:19px;white-space:pre;position:relative}
+.ln b,.b{font-weight:700}
+.d{color:var(--dim)}.u{color:var(--blue)}.g{color:var(--green)}.y{color:var(--yellow)}.r{color:var(--red)}
+.mono .d,.mono .u,.mono .g,.mono .y,.mono .r{color:inherit}
+.run{font:inherit;line-height:19px;height:19px;padding:0;margin:0;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mono .run{color:inherit}
+.run:hover{text-decoration-thickness:2px}
+.run:disabled{text-decoration:none;cursor:default}
+.scr .run:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+.err::after{content:"stderr";position:absolute;right:0;color:var(--dim);font:500 14px/19px var(--ui)}
+.ask{display:flex}
+.ask label{white-space:pre}
+.typed{position:relative;flex:1;white-space:pre}
+.typed input{position:absolute;inset:0;width:100%;height:19px;padding:0;margin:0;border:0;outline:0;background:none;font:inherit;color:transparent;caret-color:transparent}
+.typed i{display:inline-block;width:8.4px;height:18px;line-height:19px;vertical-align:top;font-style:normal;box-shadow:inset 0 0 0 1px var(--fg)}
+.typed:focus-within i{background:var(--fg);color:var(--term);box-shadow:none}
+
+.keys{position:absolute;left:232px;right:16px;bottom:8px;height:30px;display:flex;align-items:center;gap:16px}
+.keys button{display:flex;align-items:center;gap:8px;height:28px;padding:0;border:0;background:none;font-weight:600}
+.keys button:hover span{text-decoration:underline;text-underline-offset:3px}
+.keys button:disabled{cursor:default;opacity:.62}
+.keys button:disabled span{text-decoration:none}
+kbd{font:600 14px/18px var(--ui);padding:0 4px;border:1.5px solid var(--paint);border-radius:4px}
+.keys p{margin:0 0 0 auto}
+.keys .hint{display:flex;gap:8px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <nav class="rail" aria-label="Commands to try">
+    <header class="brand"><h1>ferrypack</h1><p>Moves a database<br>to another server</p></header>
+    <h2>When all goes well</h2>
+    <ul class="lanes" id="good"></ul>
+    <h2>When it goes wrong</h2>
+    <ul class="lanes" id="bad"></ul>
+    <div class="sets" id="sets"></div>
+  </nav>
+  <main class="win" id="win">
+    <div class="bar"><span id="title"></span><span id="size"></span></div>
+    <div class="scr" id="scr"><div id="log"></div><div id="ask"></div></div>
+  </main>
+  <footer class="keys" aria-label="Keys">
+    <span class="hint"><kbd>1</kbd>to<kbd>8</kbd>on an empty line</span>
+    <button data-key="tab"><kbd>Tab</kbd><span>Complete</span></button>
+    <button data-key="up"><kbd>↑</kbd><span>Last command</span></button>
+    <button data-key="stop"><kbd>Ctrl C</kbd><span>Stop</span></button>
+    <button data-key="clear"><kbd>Ctrl L</kbd><span>Clear</span></button>
+    <p id="note"></p>
+  </footer>
+  <div class="sr" role="status" id="say"></div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+
+/* ---------- sample data ---------- */
+const GB = 1e9, MB = 1e6, RATE = 26 * MB, PACK = 50000, WORKERS = 4, SPEED = 60;
+const TABLES = [
+  ['loans', 48210663, 14.2*GB], ['audit_log', 31904118, 12.6*GB], ['items', 6318540, 9.8*GB],
+  ['titles', 2204871, 6.2*GB], ['title_subjects', 39482207, 4.1*GB], ['holds', 2771096, 1.2*GB],
+  ['interlibrary_request_history', 3106300, 900*MB], ['patrons', 412390, 388*MB], ['authors', 918442, 140*MB],
+  ['fines', 388017, 96*MB], ['subjects', 41276, 6.2*MB], ['branches', 37, 64e3],
+].map(([name, rows, bytes]) => ({name, rows, bytes, dur: Math.max(1, bytes / RATE)}));
+const KEYS = {name: 'indexes and keys', rows: 45, bytes: 0, dur: 96, keys: true};
+const ITEMS = [...TABLES, KEYS];
+const TOTAL = TABLES.reduce((a, t) => a + t.bytes, 0), INDEX = 11.8*GB, FREE = 120*GB;
+const num = n => Math.round(n).toLocaleString('en-US');
+const size = b => b >= GB ? (b/GB).toFixed(1)+' GB' : b >= 10*MB ? Math.round(b/MB)+' MB' : b >= MB ? (b/MB).toFixed(1)+' MB' : Math.round(b/1e3)+' kB';
+const dur = s => { s = Math.max(1, Math.round(s)); return s < 60 ? s+'s' : Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'; };
+const mins = s => s < 60 ? 'under 1 min' : 'about '+Math.round(s/60)+' min';
+const clock = s => [s/3600, s/60%60, s%60].map(x => String(Math.floor(x)).padStart(2,'0')).join(':');
+const many = (n, w) => n+' '+w+(n === 1 ? '' : 's');
+
+/* ---------- state ---------- */
+const sys = matchMedia('(prefers-color-scheme: dark)');
+const view = {cols: 120, theme: sys.matches ? 'night' : 'day', out: 'color'};
+let world, log = [], hist = [], hi = 0, job = null, asking = null, lastCode = 0, lane = 0;
+const fresh = () => ({done: {}, clock: 14*3600 + 2*60 + 11, noRights: false, drop: 0, gap: false});
+world = fresh();
+const frac = (w, i) => w.done[i.name] || 0;
+const landed = w => { const n = ITEMS.filter(i => frac(w,i) > 0).length; return !n ? 'empty' : ITEMS.every(i => frac(w,i) === 1) ? 'full' : 'partial'; };
+
+/* ---------- a line is a list of [text, class, command] ---------- */
+const L = (...s) => s.map(x => typeof x === 'string' ? [x] : x);
+const pe = (s, n) => String(s).padEnd(n), ps = (s, n) => String(s).padStart(n);
+const mid = (s, n) => s.length <= n ? s : s.slice(0, Math.ceil((n-1)/2)) + '…' + s.slice(s.length - Math.floor((n-1)/2));
+const wrap = (text, width) => { const out = ['']; for (const w of text.split(' ')) { const l = out[out.length-1]; if (!l) out[out.length-1] = w; else if (l.length + 1 + w.length <= width) out[out.length-1] = l+' '+w; else out.push(w); } return out; };
+const para = (c, text, cls) => wrap(text, Math.min(c.W, 92) - 2).map(t => L('  ', [t, cls]));
+const facts = (c, rows) => { const n = Math.max(...rows.map(r => r[0].length)) + 3; return rows.flatMap(([k, t, cls]) => wrap(t, Math.min(c.W, 98) - 2 - n).map((x, i) => L('  ', [pe(i ? '' : k, n), 'b '+(cls||'')], x))); };
+const next = (c, rows) => { const n = Math.max(...rows.map(r => r[0].length)) + 3; return rows.map(([k, cmd]) => L('  ', pe(k, n), [cmd, 'cmd', cmd])); };
+const blank = L('');
+
+const UNI = {boat: '▄█▄', wake: '━', l: '┤', r: '├', tl: '┐', tr: '┌', same: '═', x: '╳', full: '█', rest: '░'};
+const ASC = {boat: '\\_/', wake: '=', l: '|', r: '|', tl: '+', tr: '+', same: '=', x: 'X', full: '#', rest: '.'};
+
+/* the signature: every table is one crossing between the two servers */
+function crossing(c, state, f) {
+  const G = c.G, C = c.C, p = Math.round(Math.min(1, f) * (C - 3)), q = [G.l, 'd'], e = [G.r, 'd'];
+  if (state === 'done') return [q, [G.wake.repeat(C-3) + G.boat, 'g'], e];
+  if (state === 'go') return [q, [G.wake.repeat(p) + G.boat, 'u'], [' '.repeat(C-3-p)], e];
+  if (state === 'stop') return [q, [G.wake.repeat(p), 'u'], [G.boat, 'r'], [' '.repeat(C-3-p)], e];
+  return [q, [G.boat, 'd'], [' '.repeat(C-3)], e];
+}
+const grid = c => { const wide = c.cols >= 120; c.N = wide ? 28 : 18; c.S = wide ? 17 : 8; c.C = c.W - (c.N + c.S + 29); return wide; };
+const shores = (c, first) => L('  ', [pe(first, c.N), 'd'], ' ', [ps('cellar', 10), 'b'], ' ', [c.G.tl, 'd'], ' '.repeat(c.C), [c.G.tr, 'd'], ' ', [ps('loft', 10), 'b']);
+const row = (c, i, mid_, right, word, cls) => [['  '], [pe(mid(i.name, c.N), c.N)], [' '+ps(num(i.rows), 10)+' '], ...mid_, [' '], [ps(right, 10), cls === 'd' ? 'd' : ''], ['  '], [word, cls]];
+
+/* ---------- copy: the plan and the run ---------- */
+function plan(w, only) {
+  const free = Array(WORKERS).fill(0), P = {};
+  for (const t of TABLES) {
+    const from = only ? (only === t.name ? 0 : 1) : frac(w, t);
+    if (from === 1) { P[t.name] = {from, start: 0, dur: 0, kept: true}; continue; }
+    const k = free.indexOf(Math.min(...free)), d = t.dur * (1 - from);
+    P[t.name] = {from, start: free[k], dur: d}; free[k] += d;
+  }
+  const s = Math.max(...free), kf = only ? 1 : frac(w, KEYS);
+  P[KEYS.name] = kf === 1 ? {from: 1, start: 0, dur: 0, kept: true} : {from: kf, start: s, dur: KEYS.dur * (1 - kf)};
+  P.end = s + P[KEYS.name].dur;
+  return P;
+}
+const at = (P, i, t) => { const p = P[i.name]; return p.from === 1 ? 1 : t <= p.start ? p.from : Math.min(1, p.from + (1 - p.from) * (t - p.start) / p.dur); };
+const rowsAt = (i, f) => f >= 1 ? i.rows : i.keys ? Math.floor(f * i.rows) : Math.floor(f * i.rows / PACK) * PACK;
+const bytesAt = (P, t) => TABLES.reduce((a, i) => a + i.bytes * at(P, i, t), 0);
+
+function copyLines(c, r) {
+  const wide = grid(c), out = [], {P, t, status} = r, over = status !== 'run';
+  out.push(...para(c, r.only ? 'Copying '+r.only+' again. The other tables on loft stay as they are.' : r.resume ? 'Going on where the last copy stopped. Rows already on loft stay there.' : 'Copying stacks from cellar to loft, 4 tables at a time. cellar is only read.'), blank, shores(c, 'table'));
+  for (const i of ITEMS) {
+    const p = P[i.name], f = at(P, i, t), going = f < 1 && t > p.start, part = f < 1 && (going || f > 0);
+    const pct = Math.floor(f * 100) + '%';
+    if (f >= 1) out.push(row(c, i, crossing(c, 'done', 1), num(i.rows), p.kept ? (wide ? 'copied before' : 'copied') : wide ? 'copied in '+dur(p.dur) : 'copied', 'g'));
+    else if (over && part) out.push(row(c, i, crossing(c, 'stop', f), num(rowsAt(i, f)), wide ? 'stopped at '+pct : 'at '+pct, 'r'));
+    else if (going) out.push(row(c, i, crossing(c, 'go', f), num(rowsAt(i, f)), ps(pct, 3) + (wide ? '  '+dur(p.start + p.dur - t)+' left' : ''), 'u'));
+    else out.push(row(c, i, crossing(c, part ? 'go' : 'wait', f), num(rowsAt(i, f)), 'waiting', 'd'));
+  }
+  out.push(blank);
+  const b = bytesAt(P, t), left = TOTAL - b, n = TABLES.filter(i => at(P, i, t) >= 1).length, half = TABLES.filter(i => { const f = at(P, i, t); return f > 0 && f < 1; }).length;
+  if (status === 'run') {
+    const tail = t < P.end - P[KEYS.name].dur || r.only ? size(b)+' of '+size(TOTAL) : 'All rows are on loft. Building indexes and keys';
+    out.push(L('  ', [tail, 'b'], '   '+mins(P.end - t)+' left', wide ? ['   Ctrl+C stops, and --resume goes on later', 'd'] : ['   Ctrl+C stops', 'd']));
+  } else if (status === 'done') {
+    out.push(L('  ', ['Copied. ', 'b g'], r.only ? r.only+' is complete on loft again, in '+dur(P.end)+'.' : '12 tables, '+size(TOTAL)+', in '+dur(P.end)+'. cellar was not changed.'), blank);
+    out.push(...para(c, 'Keep your app on cellar until verify has compared every row.'), blank, ...next(c, [['Compare both sides', 'ferrypack verify']]));
+  } else {
+    const rest = TABLES.length - n - half;
+    out.push(...(status === 'lost'
+      ? wrap('Stopped. loft did not answer 5 tries in 60 s. Its last answer came at '+clock(r.t0 + t)+'.', Math.min(c.W, 92) - 2)
+      : ['Stopped by you with Ctrl+C at '+clock(r.t0 + t)+'.']).map((x, i) => L('  ', i ? x : ['Stopped', status === 'lost' ? 'b r' : 'b'], i ? '' : x.slice(7))), blank);
+    out.push(...facts(c, [
+      ['Arrived', size(b)+' of '+size(TOTAL)+'. '+many(n, 'table')+' complete, '+half+' partly on loft, '+rest+' not started.'],
+      status === 'lost' ? ['Not sure', many(half, 'pack')+' of 50,000 rows sent, but never confirmed. Going on sends '+(half === 1 ? 'it' : 'them')+' again. No row is stored twice.'] : ['Packs', 'Rows travel in packs of 50,000. Packs that were under way are sent again when you go on.'],
+      ['Safe', 'cellar was only read. Keep your app on cellar: loft is not complete.'],
+    ]), blank);
+    out.push(...next(c, [...(status === 'lost' ? [['See if loft is up', 'ferrypack check']] : []), ['Start over instead', 'ferrypack discard'], ['Send the last '+size(left), 'ferrypack copy --resume']]));
+  }
+  return out;
+}
+function copyPlain(r) {
+  const o = [], e = (t, s) => o.push([t, 'e', s]), {P, t} = r;
+  e(0, 'start     '+(r.only || 'stacks')+' from cellar to loft');
+  for (const i of ITEMS) { const p = P[i.name]; if (!p.kept && t >= p.start + p.dur) e(p.start + p.dur, 'copied    '+i.name+' '+i.rows); }
+  for (let m = 120; m < Math.min(t, P.end); m += 120) e(m, 'progress  '+Math.floor(bytesAt(P, m)/TOTAL*100)+'%');
+  o.sort((a, b) => a[0] - b[0]);
+  const out = o.map(([s, , x]) => ({err: 1, seg: L(clock(r.t0 + s)+'  '+x)}));
+  if (r.status === 'done') out.push({seg: L('copied '+(r.only ? 1 : 12)+' tables '+Math.round(P.end)+' s')});
+  if (r.status === 'lost' || r.status === 'stop') out.push({err: 1, seg: L(clock(r.t0 + t)+'  error     '+(r.status === 'lost' ? 'loft did not answer 5 tries in 60 s' : 'stopped with Ctrl+C'))}, {err: 1, seg: L(clock(r.t0 + t)+'  hint      ferrypack copy --resume')}, {seg: L('stopped '+Math.round(bytesAt(P, t)/1e6)+' of '+Math.round(TOTAL/1e6)+' MB')});
+  return out;
+}
+
+/* ---------- check ---------- */
+function checks(w) {
+  const on = landed(w), n = TABLES.filter(t => frac(w, t) === 1).length;
+  return [
+    ['answers', 'in 0.4 ms', 'in 1.9 ms', 'ok'],
+    ['PostgreSQL', '13.18', '17.2', 'ok'],
+    ['text encoding', 'UTF8', 'UTF8', 'ok'],
+    ['sort order', 'en_GB.UTF-8', 'en_GB.UTF-8', 'ok'],
+    ['extensions', 'pg_trgm, unaccent', w.noRights ? 'unaccent missing' : 'both installed', w.noRights ? 'blocked' : 'ok'],
+    ['rights of mover', 'read: allowed', w.noRights ? 'create: refused' : 'create: allowed', w.noRights ? 'blocked' : 'ok'],
+    ['room', 'needs '+size(TOTAL + INDEX), size(FREE)+' free', 'ok'],
+    ['tables', '12', on === 'empty' ? '0, empty' : on === 'full' ? '12, copied' : n+' of 12 whole', on === 'empty' ? 'ok' : 'look'],
+    ['open sessions', '41', '0', 'look'],
+  ].map(([item, a, b, state]) => ({item, a, b, state}));
+}
+function checkLines(c, e) {
+  const wide = c.cols >= 120, I = wide ? 20 : 15, V = wide ? 20 : 17, S = 8, C = c.W - (2 + I + 1 + V + 1 + 2 + 1 + V + 2 + S), G = c.G, k = e.k, out = [];
+  out.push(...para(c, 'Checking both servers. Nothing is changed.'), blank, L('  ', pe('', I), ' ', [ps('cellar', V), 'b'], ' ', [G.tl, 'd'], ' '.repeat(C), [G.tr, 'd'], ' ', ['loft', 'b']));
+  k.forEach((r, n) => {
+    const known = n < e.step, s = known ? r.state : 'wait', cut = Math.floor(C * .55);
+    const ch = s === 'ok' ? [[G.wake.repeat(C), 'g']] : s === 'look' ? [[((G.wake+' ').repeat(C)).slice(0, C), 'y']] : s === 'blocked' ? [[G.wake.repeat(cut) + G.x, 'r'], [' '.repeat(C - cut - 1)]] : [[' '.repeat(C)]];
+    out.push([['  '], [pe(r.item, I)], [' '+ps(known ? r.a : '', V)+' '], [G.l, 'd'], ...ch, [G.r, 'd'], [' '+pe(known ? r.b : '', V)+'  '], [known ? s : '', s === 'ok' ? 'g' : s === 'look' ? 'b y' : 'b r']]);
+  });
+  out.push(blank);
+  if (e.step < k.length) return out.push(L('  ', ['Checking '+k[e.step].item, 'd'])), out;
+  const bad = k.filter(r => r.state === 'blocked').length, look = k.filter(r => r.state === 'look').length;
+  const sess = ['Look', '41 sessions are open on cellar. Rows they write during the copy stay behind, so stop the app first.', 'y'];
+  if (bad) {
+    out.push(L('  ', ['Not ready. ', 'b r'], many(bad, 'check')+' blocked, '+look+' to look at. Nothing was changed.'), blank);
+    const fix = (word, why, sql) => [...facts(c, [[pe(word, 9), why+' An admin of loft runs:', 'r']]), L(' '.repeat(14), [sql, 'b']), blank];
+    out.push(...fix('Extension', 'An index on titles uses unaccent, and loft does not have it.', 'psql -h loft stacks -c "CREATE EXTENSION unaccent"'));
+    out.push(...fix('Rights', 'The role mover may not create tables on loft.', 'psql -h loft stacks -c "GRANT CREATE ON SCHEMA public TO mover"'));
+    out.push(...facts(c, [['Look     ', sess[1], 'y']]), blank, ...next(c, [['After that', 'ferrypack check']]));
+    return out;
+  }
+  if (e.on === 'empty') out.push(L('  ', ['Ready to copy. ', 'b g'], '8 of 9 are fine, 1 to look at.'), blank, ...facts(c, [sess]), blank, ...next(c, [['See the plan first', 'ferrypack copy --dry-run']]));
+  else if (e.on === 'full') out.push(L('  ', ['Already copied. ', 'b'], 'loft has all 12 tables.'), blank, ...facts(c, [sess]), blank, ...next(c, [['Compare both sides', 'ferrypack verify']]));
+  else out.push(L('  ', ['Ready to go on. ', 'b g'], 'loft answers again and holds a part of the copy.'), blank, ...facts(c, [sess]), blank, ...next(c, [['Send the rest', 'ferrypack copy --resume']]));
+  return out;
+}
+
+/* ---------- dry run ---------- */
+function dryLines(c, e) {
+  const wide = c.cols >= 120, N = wide ? 28 : 18, B = c.W - (2 + N + 1 + 8 + 3 + 2 + 7), P = e.P, G = c.G, out = [];
+  out.push(...para(c, 'This is the plan. Nothing is copied. Times are estimated from a 5 second speed test.'), blank);
+  const step = 2, ax = Array(B + 6).fill(' ');
+  for (let m = 0; m * 60 < P.end; m += step) { const x = Math.round(m * 60 / P.end * B), s = m ? String(m) : '0 min'; for (let k = 0; k < s.length; k++) ax[x + k] = s[k]; }
+  out.push(L('  ', [pe('table', N)+' '+ps('size', 8)+'   '+ax.join('').slice(0, B).padEnd(B), 'd'], '  ', ['   time', 'd']));
+  for (const i of ITEMS) {
+    const p = P[i.name], a = Math.min(B - 1, Math.floor(p.start / P.end * B)), n = Math.max(1, Math.round(p.dur / P.end * B)), len = Math.min(n, B - a);
+    out.push(L('  ', pe(mid(i.name, N), N), ' '+ps(i.keys ? size(INDEX) : size(i.bytes), 8)+'   ', ' '.repeat(a), [G.wake.repeat(len), 'u'], ' '.repeat(B - a - len), '  '+ps(p.kept ? 'copied' : dur(p.dur), 7)));
+  }
+  const need = TOTAL + INDEX, n = Math.round(need / FREE * (wide ? 60 : 38)), all = wide ? 60 : 38;
+  out.push(blank, L('  ', pe('Time', 15), [mins(P.end), 'b'], ', 4 tables at once'));
+  out.push(L('  ', pe('Room on loft', 15), [G.full.repeat(n), 'u'], [G.rest.repeat(all - n), 'd'], '  '+(wide ? size(FREE)+' free' : '')));
+  out.push(L('  ', pe('', 15), [size(need)+' needed', 'b'], ', '+size(FREE - need)+' stays free'), blank);
+  out.push(...facts(c, [['On cellar', 'nothing changes, it is only read'], ['On loft', e.on === 'empty' ? '12 tables and 45 indexes and keys are added to stacks' : 'rows that arrived earlier stay, the rest is added']]), blank);
+  out.push(...next(c, [['Start the copy', e.on === 'partial' ? 'ferrypack copy --resume' : 'ferrypack copy']]));
+  return out;
+}
+
+/* ---------- verify ---------- */
+const GAP = {name: 'holds', first: 1904552, n: 3};
+function verifyLines(c, e) {
+  const wide = grid(c), G = c.G, out = [...para(c, 'Comparing every row on both sides. Nothing is changed.'), blank, shores(c, 'table')];
+  ITEMS.forEach((i, n) => {
+    const q = [G.l, 'd'], z = [G.r, 'd'], bad = e.gap && i.name === GAP.name;
+    if (n >= e.step) out.push(row(c, i, [q, [' '.repeat(c.C)], z], '', n === e.step ? 'comparing' .slice(0, c.S) : 'waiting', 'd'));
+    else if (bad) { const p = Math.round(GAP.first / i.rows * (c.C - 5)); out.push(row(c, i, [q, [G.same.repeat(p), 'g'], ['  '+G.x+'  ', 'b r'], [G.same.repeat(c.C - 5 - p), 'g'], z], num(i.rows - GAP.n), wide ? GAP.n+' rows missing' : GAP.n+' gone', 'b r')); }
+    else out.push(row(c, i, [q, [G.same.repeat(c.C), 'g'], z], num(i.rows), 'same', 'g'));
+  });
+  out.push(blank);
+  if (e.step < ITEMS.length) return out.push(L('  ', [e.step+' of '+ITEMS.length+' compared', 'd'])), out;
+  if (e.gap) {
+    out.push(L('  ', ['Not the same. ', 'b r'], '1 of 12 tables differs. Do not switch to loft yet.'), blank);
+    out.push(...facts(c, [['Missing', 'on loft, in holds: the rows with id 1,904,552 to 1,904,554.'], ['Not sure', 'why. ferrypack confirmed these rows at 14:09. Look for a job on loft that deletes old holds.'], ['Safe', 'cellar still has all rows. Copying holds again does not touch the other tables.']]), blank);
+    out.push(...next(c, [['Copy this table again', 'ferrypack copy --only holds']]));
+  } else {
+    out.push(L('  ', ['The same. ', 'b g'], 'Every row in 12 tables, and all 45 indexes and keys.'), blank);
+    out.push(...para(c, 'You can point your app to loft now. cellar stays as it is until you switch it off.'));
+  }
+  return out;
+}
+
+/* ---------- other output ---------- */
+const HELP = c => [
+  ...para(c, 'ferrypack moves a PostgreSQL database from one server to another.'), blank,
+  L('  ', ['Examples', 'b']), L('  ', ['ferrypack copy --dry-run', 'cmd', 'ferrypack copy --dry-run'], '   see what would be copied, and how long it takes'), L('  ', ['ferrypack copy', 'cmd', 'ferrypack copy'], '             copy it, with progress'), blank,
+  L('  ', ['Commands', 'b']),
+  ...[['check', 'see if both servers are ready; changes nothing'], ['copy', 'copy tables, then build indexes and keys'], ['verify', 'compare every row on both sides'], ['discard', 'drop a copy on the new server; asks for the name']].map(([a, b]) => L('  '+pe(a, 16)+b)), blank,
+  L('  ', ['Options', 'b']),
+  ...[['--dry-run', 'show the plan, copy nothing'], ['--resume', 'go on with a copy that stopped'], ['--only TABLE', 'copy one table again'], ['--plain, --json', 'one record a line, for scripts'], ['--no-input', 'never ask; fail and name the missing option'], ['--no-color', 'also off with NO_COLOR, or when piped'], ['--ascii', 'draw with letters only']].map(([a, b]) => L('  '+pe(a, 16)+b)), blank,
+  L('  ', ['Exit codes', 'b']),
+  ...[['0', 'done'], ['2', 'the command was typed wrong'], ['3', 'not ready; nothing was changed'], ['4', 'stopped halfway; --resume goes on'], ['5', 'the two sides differ'], ['130', 'stopped with Ctrl+C']].map(([a, b]) => L('  '+pe(a, 6)+b)), blank,
+  ...para(c, 'Servers are read from ferrypack.toml in this folder. Passwords come from a prompt or ~/.pgpass, never from an option.')];
+const errLines = (c, head, more, cmds) => [...wrap(head, c.W - 2).map((x, i) => L('  ', [x, i ? '' : 'b r'])), ...(more ? para(c, more) : []), ...(cmds ? [blank, ...next(c, cmds)] : [])];
+
+/* ---------- drawing ---------- */
+const esc = s => s.replace(/[&<>"]/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+const ctx = e => { const ascii = e.flags && e.flags.ascii; return {cols: view.cols, W: view.cols - 2, G: ascii ? ASC : UNI}; };
+function draw(seg, cols, err) {
+  let used = 0, html = '', lines = [];
+  for (const s of seg) { let t = s[0]; if (!t) continue; const cls = s[1] || '';
+    while (t) { const room = cols - used, part = t.slice(0, room); t = t.slice(room); used += part.length;
+      html += cls === 'cmd' ? `<button class="run" data-run="${esc(s[2])}"${job ? ' disabled' : ''}>${esc(part)}</button>` : cls ? `<span class="${cls}">${esc(part)}</span>` : esc(part);
+      if (t) { lines.push(html); html = ''; used = 0; } } }
+  lines.push(html);
+  return lines.map(h => `<div class="ln${err ? ' err' : ''}">${h || ' '}</div>`).join('');
+}
+const prompt = code => (code ? [['exit '+code+' ', 'r']] : []).concat([['~/stacks ', 'd'], ['$ ', 'b']]);
+const isPiped = e => view.out === 'pipe' || e.flags && (e.flags.plain || e.flags.json);
+function entryHTML(e) {
+  const c = ctx(e);
+  let h = e.cmd == null ? '' : draw([...prompt(e.before), [e.cmd + (view.out === 'pipe' && /^ferrypack/.test(e.cmd) ? ' 2>&1 | cat' : '')]], c.cols);
+  if (!e.pretty) return h;
+  if (isPiped(e) && e.plain) for (const l of e.plain(c)) h += draw(l.seg, c.cols, l.err);
+  else { const ls = e.pretty(c); h += (e.cmd == null ? '' : draw([], 1)) + ls.map(l => draw(l, c.cols)).join('') + draw([], 1); }
+  return h;
+}
+const plainCtx = e => view.out !== 'color' || e.flags && (e.flags['no-color'] || e.flags.plain || e.flags.json);
+function paintEntry(e) { if (!e.el) { e.el = document.createElement('div'); $('#log').append(e.el); } e.el.className = plainCtx(e) ? 'mono' : ''; e.el.innerHTML = entryHTML(e); }
+function bottom() { const s = $('#scr'); s.scrollTop = s.scrollHeight; }
+function paintAll() {
+  document.documentElement.dataset.theme = view.theme;
+  $('#win').style.setProperty('--cols', view.cols);
+  $('#log').textContent = ''; for (const e of log) { e.el = null; paintEntry(e); }
+  paintChrome(); paintAsk(); bottom();
+}
+function paintChrome() {
+  $('#title').textContent = 'stacks on cellar, moving to loft'; $('#size').textContent = view.cols+' × 36';
+  $('#note').textContent = 'The demo clock runs 60 times faster. Sample data.';
+  document.querySelectorAll('.lane').forEach(b => +b.dataset.lane === lane ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(view[b.dataset.k]) === b.dataset.v));
+  document.querySelectorAll('.keys button').forEach(b => { b.disabled = job ? b.dataset.key !== 'stop' : false; });
+}
+function paintAsk(value = '') {
+  const box = $('#ask');
+  if (job) { box.innerHTML = ''; return; }
+  const p = asking ? '  ' + asking.label : null;
+  box.className = view.out === 'color' ? '' : 'mono';
+  box.innerHTML = `<div class="ln ask"><label for="in">${p ? esc(p) : prompt(lastCode).map(([t, c]) => `<span class="${c}">${esc(t)}</span>`).join('')}</label><span class="typed"><span aria-hidden="true" id="echo"></span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="90" aria-label="${asking ? 'Name of the database to drop' : 'Command'}"></span></div>`;
+  const i = $('#in'); i.value = value; echo(); i.focus({preventScroll: true});
+}
+function echo() { const i = $('#in'); if (!i) return; const v = i.value, p = i.selectionStart ?? v.length; $('#echo').innerHTML = esc(v.slice(0, p)) + '<i>' + (esc(v[p] || '') || ' ') + '</i>' + esc(v.slice(p + 1)); }
+const say = t => { $('#say').textContent = t; };
+
+/* ---------- running ---------- */
+function stopTimer() { if (job) { clearInterval(job.id); job = null; } }
+function add(e) { log.push(e); if (log.length > 40) { const o = log.shift(); o.el && o.el.remove(); } paintEntry(e); }
+function finish(code, text) { stopTimer(); lastCode = code; log.slice(-1).forEach(paintEntry); paintChrome(); paintAsk(); bottom(); if (text) say(text); }
+function steps(e, n, ms, code, text) {
+  job = {e, kind: 'steps', id: setInterval(() => { e.step++; paintEntry(e); bottom(); if (e.step >= n) { world.clock += n; finish(code, text); } }, ms)};
+  log.forEach(x => x !== e && paintEntry(x)); paintEntry(e); paintChrome(); paintAsk(); bottom();
+}
+function startCopy(e, r) {
+  let last = performance.now(), quarter = 0;
+  job = {e, r, kind: 'copy', id: setInterval(() => {
+    const now = performance.now(); r.t += Math.min(300, now - last) / 1000 * SPEED; last = now;
+    if (r.stopAt && r.t >= r.stopAt) { r.t = r.stopAt; return endCopy('lost'); }
+    if (r.t >= r.P.end) { r.t = r.P.end; return endCopy('done'); }
+    const q = Math.floor(bytesAt(r.P, r.t) / TOTAL * 4); if (q > quarter) { quarter = q; say(q * 25 + '% copied'); }
+    paintEntry(e); bottom();
+  }, 100)};
+  log.forEach(x => x !== e && paintEntry(x)); paintChrome(); paintAsk(); bottom();
+}
+function endCopy(status) {
+  const {r} = job; r.status = status;
+  for (const i of ITEMS) { const f = at(r.P, i, r.t); world.done[i.name] = f >= 1 ? 1 : rowsAt(i, f) / i.rows; }
+  world.clock = r.t0 + Math.round(r.t) + (status === 'lost' ? 60 : 0) + 20; world.drop = 0;
+  if (r.only && status === 'done') world.gap = false;
+  finish(status === 'done' ? 0 : status === 'lost' ? 4 : 130, status === 'done' ? 'Copied. Next: ferrypack verify' : 'Copy stopped. Next: ferrypack copy --resume');
+}
+
+const near = (w, list) => { const d = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const q = m[j]; m[j] = Math.min(m[j] + 1, m[j-1] + 1, p + (a[i-1] !== b[j-1])); p = q; } } return m[b.length]; }; const s = list.map(x => [d(w, x), x]).sort((a, b) => a[0] - b[0])[0]; return s[0] <= Math.max(2, s[1].length / 3) ? s[1] : null; };
+const SUBS = ['check', 'copy', 'verify', 'discard', 'help'];
+const FLAGS = ['--dry-run', '--resume', '--only', '--plain', '--json', '--no-input', '--no-color', '--ascii', '--help', '--version', '--confirm'];
+const plainOf = (rows) => () => rows().map(s => ({seg: L(s)}));
+
+function run(text, opt = {}) {
+  const cmd = text.trim(), e = {cmd, before: lastCode, flags: {}};
+  if (cmd) { hist.push(cmd); hi = hist.length; }
+  const put = (pretty, code, plain) => { e.pretty = pretty; e.plain = plain; add(e); finish(code); };
+  const fail = (code, head, more, cmds) => put(c => errLines(c, head, more, cmds), code, () => [L('error  '+head), ...(cmds || []).map(x => L('hint   '+x[1]))].map(seg => ({err: 1, seg})));
+  if (!cmd) { add(e); return finish(0); }
+  if (cmd === 'clear') { log.forEach(x => x.el && x.el.remove()); log = []; return finish(0); }
+  const a = cmd.split(/\s+/);
+  if (a[0] !== 'ferrypack') { const n = near(a[0], ['ferrypack', 'clear']) || near(a[0], SUBS); const s = n && (SUBS.includes(n) ? 'ferrypack '+n : n === 'ferrypack' ? [n, ...a.slice(1)].join(' ') : n); return fail(127, a[0]+': command not found', 'This demo shell knows ferrypack and clear.', [[s ? 'Did you mean' : 'See what it can do', s || 'ferrypack --help']]); }
+  let sub = null, only = null, confirm = null;
+  for (let k = 1; k < a.length; k++) {
+    const w = a[k];
+    if (w === '-h') e.flags.help = 1;
+    else if (w.startsWith('-')) { if (!FLAGS.includes(w)) { const n = near(w, FLAGS); return fail(2, 'There is no option '+w+'.', '', [[n ? 'Did you mean' : 'See all options', n ? a.map((x, j) => j === k ? n : x).join(' ') : 'ferrypack --help']]); }
+      if (w === '--only' || w === '--confirm') { const v = a[++k]; if (!v) return fail(2, w+' needs '+(w === '--only' ? 'the name of a table.' : 'the name of the database.'), '', [['For example', w === '--only' ? 'ferrypack copy --only holds' : 'ferrypack discard --confirm stacks']]); if (w === '--only') only = v; else confirm = v; }
+      else e.flags[w.slice(2)] = 1; }
+    else if (!sub) { if (!SUBS.includes(w)) { const n = near(w, SUBS); return fail(2, 'There is no command "'+w+'".', '', [[n ? 'Did you mean' : 'See all commands', n ? a.map((x, j) => j === k ? n : x).join(' ') : 'ferrypack --help']]); } sub = w; }
+    else return fail(2, 'ferrypack '+sub+' does not take "'+w+'".', '', [['See all options', 'ferrypack --help']]);
+  }
+  const f = e.flags, on = landed(world);
+  if (f.version) return put(() => [L('  ferrypack 2.3.0')], 0, plainOf(() => ['ferrypack 2.3.0']));
+  if (!sub || sub === 'help' || f.help) return put(HELP, 0);
+  const js = (head, rows) => ['{'+head+',"rows":[', ...rows.map((r, n) => ' '+JSON.stringify(r)+(n < rows.length - 1 ? ',' : '')), ']}'];
+
+  if (sub === 'check') {
+    e.k = checks(world); e.on = on; e.step = 0; const bad = e.k.some(r => r.state === 'blocked');
+    e.pretty = c => checkLines(c, e);
+    e.plain = plainOf(() => f.json ? js('"ready":'+!bad, e.k.map(r => ({check: r.item, cellar: r.a, loft: r.b, state: r.state}))) : e.k.slice(0, e.step).map(r => pe(r.state, 9)+pe(r.item, 17)+pe(r.a, 19)+r.b));
+    add(e); return steps(e, e.k.length, 90, bad ? 3 : 0, bad ? 'Not ready. 2 checks blocked.' : 'Check finished.');
+  }
+  if (sub === 'verify') {
+    if (on === 'empty') return fail(3, 'There is nothing to compare. stacks on loft is empty.', '', [['Copy it first', 'ferrypack copy']]);
+    if (on === 'partial') return fail(3, 'The copy on loft is not complete, so it cannot be compared yet.', '', [['Send the rest', 'ferrypack copy --resume']]);
+    e.step = 0; e.gap = world.gap;
+    const rows = () => ITEMS.slice(0, f.json ? 99 : e.step).map(i => { const b = e.gap && i.name === GAP.name; return {table: i.name, cellar: i.rows, loft: i.rows - (b ? GAP.n : 0), state: b ? 'missing' : 'same'}; });
+    e.pretty = c => verifyLines(c, e);
+    e.plain = plainOf(() => f.json ? js('"same":'+!e.gap, rows()) : rows().map(r => pe(r.state, 9)+pe(r.table, 30)+ps(r.cellar, 9)+' '+ps(r.loft, 9)));
+    add(e); return steps(e, ITEMS.length, 90, e.gap ? 5 : 0, e.gap ? 'Not the same. 3 rows are missing in holds.' : 'Both sides are the same.');
+  }
+  if (sub === 'copy') {
+    if (only && !TABLES.some(t => t.name === only)) { const n = near(only, TABLES.map(t => t.name)); return fail(2, 'There is no table "'+only+'" in stacks.', '', [[n ? 'Did you mean' : 'See all tables', n ? 'ferrypack copy --only '+n : 'ferrypack copy --dry-run']]); }
+    if (f['dry-run']) {
+      if (on === 'full' && !only) return fail(3, 'There is nothing left to copy. loft has all 12 tables.', '', [['Compare both sides', 'ferrypack verify']]);
+      const P = plan(world, only); e.P = P; e.on = on;
+      return put(c => dryLines(c, e), 0, plainOf(() => { const r = ITEMS.filter(i => !P[i.name].kept); return f.json ? js('"seconds":'+Math.round(P.end), r.map(i => ({table: i.name, rows: i.rows, start: Math.round(P[i.name].start), seconds: Math.round(P[i.name].dur)}))) : r.map(i => pe(i.name, 30)+ps(i.rows, 9)+ps(Math.round(P[i.name].start), 6)+ps(Math.round(P[i.name].dur), 6)); }));
+    }
+    if (world.noRights) return fail(3, 'Not started. loft is not ready: unaccent is missing and mover may not create tables.', 'Nothing was changed.', [['See how to fix it', 'ferrypack check']]);
+    if (f.resume && on === 'empty') return fail(3, 'There is no stopped copy to go on with. stacks on loft is empty.', '', [['Start a new copy', 'ferrypack copy']]);
+    if (on === 'full' && !only) return fail(3, 'loft already has all 12 tables. ferrypack never writes over them.', '', [['Drop them and start over', 'ferrypack discard'], ['Compare both sides', 'ferrypack verify']]);
+    if (on === 'partial' && !f.resume) return fail(3, only ? 'The copy on loft is not complete. Finish it before you copy one table again.' : 'loft holds a part of an earlier copy. Nothing was changed.', '', [['Drop it and start over', 'ferrypack discard'], ['Send the rest', 'ferrypack copy --resume']]);
+    if (only && on === 'empty') return fail(3, '--only repairs a finished copy, and stacks on loft is empty.', '', [['Copy everything', 'ferrypack copy']]);
+    const r = {P: plan(world, only), t: opt.from || 0, t0: world.clock, status: 'run', resume: !!f.resume, only, stopAt: world.drop};
+    e.pretty = c => copyLines(c, r); e.plain = () => copyPlain(r); add(e); return startCopy(e, r);
+  }
+  if (sub === 'discard') {
+    if (on === 'empty') return put(() => [L('  Nothing to drop. stacks on loft is empty.')], 0, plainOf(() => ['nothing to drop']));
+    const dropped = c => [L('  ', ['Dropped. ', 'b'], 'stacks on loft is empty again. cellar was not changed.'), blank, ...next(c, [['Start a new copy', 'ferrypack copy']])];
+    const end = (name, ent) => { const ok = name === 'stacks'; if (ok) { world.done = {}; world.gap = false; }
+      ent.pretty = ok ? dropped : c => [L('  ', ['Nothing was dropped. ', 'b'], '"'+name.slice(0, 30)+'" is not the name of the database.'), blank, ...next(c, [['Try again', 'ferrypack discard']])];
+      ent.plain = plainOf(() => [ok ? 'dropped stacks on loft' : 'error  wrong name, nothing was dropped']); add(ent); finish(ok ? 0 : 2); };
+    if (confirm) return end(confirm, e);
+    if (f['no-input'] || view.out === 'pipe') return fail(2, 'discard needs a yes, and nobody can be asked here.', 'Nothing was dropped. Name the database in the command:', [['Without a question', 'ferrypack discard --confirm stacks']]);
+    const n = TABLES.filter(t => frac(world, t) > 0).length;
+    e.pretty = c => [...para(c, 'This drops '+many(n, 'table')+' in stacks on loft, '+size(TABLES.reduce((s, t) => s + t.bytes * frac(world, t), 0))+'. It cannot be undone.', 'b'), ...para(c, 'cellar is not touched.')];
+    const html = e.pretty(ctx(e)); e.pretty = () => html;
+    add(e);
+    asking = {label: 'Type stacks to drop it, or press Enter to keep it: ', done: v => { asking = null; const ent = {cmd: null, flags: {}}; add({cmd: null, flags: {}, pretty: () => [L('  Type stacks to drop it, or press Enter to keep it: '+v)]}); if (!v) { ent.pretty = c => [L('  Kept. Nothing was dropped.')]; add(ent); return finish(0); } end(v, ent); }};
+    paintChrome(); paintAsk(); bottom(); say('Type stacks to drop it');
+  }
+}
+
+/* ---------- lanes ---------- */
+const all = o => Object.fromEntries(ITEMS.map(i => [i.name, o]));
+function halfway(w) { const P = plan(w); ITEMS.forEach(i => { const f = at(P, i, 318); w.done[i.name] = f >= 1 ? 1 : rowsAt(i, f) / i.rows; }); w.clock += 400; }
+const LANES = [
+  ['Check', 'ferrypack check', () => {}],
+  ['Dry run', 'ferrypack copy --dry-run', () => {}],
+  ['Copy', 'ferrypack copy', () => {}],
+  ['Verify', 'ferrypack verify', w => { w.done = all(1); w.clock += 700; }],
+  ['Check is blocked', 'ferrypack check', w => { w.noRights = true; }],
+  ['Copy stops halfway', 'ferrypack copy', w => { w.drop = 318; }],
+  ['Resume the copy', 'ferrypack copy --resume', halfway],
+  ['Verify finds a gap', 'ferrypack verify', w => { w.done = all(1); w.gap = true; w.clock += 700; }],
+];
+function go(n, opt) {
+  stopTimer(); asking = null; lane = n; lastCode = 0; world = fresh(); LANES[n-1][2](world);
+  log.forEach(x => x.el && x.el.remove()); log = []; run(LANES[n-1][1], opt);
+}
+LANES.forEach(([t], n) => { const li = document.createElement('li'); li.innerHTML = `<button class="lane" data-lane="${n+1}"><b>${n+1}</b>${t}</button>`; (n < 4 ? $('#good') : $('#bad')).append(li); });
+[['Width', 'cols', [['80', 80], ['120', 120]]], ['Theme', 'theme', [['Day', 'day'], ['Night', 'night']]], ['Output', 'out', [['Color', 'color'], ['None', 'none'], ['Pipe', 'pipe']]]].forEach(([label, k, o]) => {
+  const names = {80: '80 columns', 120: '120 columns', none: 'No color', pipe: 'Piped to another program', color: 'In color'};
+  $('#sets').insertAdjacentHTML('beforeend', `<div class="set" role="group" aria-label="${label}"><span>${label}</span><div class="seg">${o.map(([t, v]) => `<button data-k="${k}" data-v="${v}"${names[v] ? ` aria-label="${names[v]}" title="${names[v]}"` : ''}>${t}</button>`).join('')}</div></div>`);
+});
+
+/* ---------- input ---------- */
+function interrupt() {
+  if (job && job.kind === 'copy') return endCopy('stop');
+  if (job) { const e = job.e; stopTimer(); e.pretty = (p => c => [...p(c).slice(0, -1), L('  Stopped by you with Ctrl+C. Nothing was changed.')])(e.pretty); return finish(130); }
+  const i = $('#in'), v = i ? i.value : ''; add({cmd: asking ? null : v+'^C', before: lastCode, flags: {}, pretty: asking ? () => [L('  Kept. Nothing was dropped.')] : null}); asking = null; finish(130);
+}
+function complete() {
+  const i = $('#in'); if (!i || asking) return; const v = i.value, a = v.split(/\s+/), w = a[a.length-1];
+  const pool = a.length < 2 ? ['ferrypack', 'clear'] : a[a.length-2] === '--only' ? TABLES.map(t => t.name) : w.startsWith('-') ? FLAGS : a.length === 2 ? SUBS : FLAGS;
+  const hit = pool.find(x => x.startsWith(w)); if (!hit) return say('Nothing to complete');
+  a[a.length-1] = hit; i.value = a.join(' ') + ' '; i.setSelectionRange(i.value.length, i.value.length); echo(); i.focus();
+}
+function recall(d) { const i = $('#in'); if (!i || asking) return; hi = Math.max(0, Math.min(hist.length, hi + d)); i.value = hist[hi] || ''; i.setSelectionRange(i.value.length, i.value.length); echo(); i.focus(); }
+function clear() { if (job) { log.forEach(x => x !== job.e && x.el && x.el.remove()); log = [job.e]; } else { const v = $('#in') ? $('#in').value : ''; log.forEach(x => x.el && x.el.remove()); log = []; if (asking) { asking = null; } lastCode = 0; paintAsk(v); } }
+document.addEventListener('keydown', ev => {
+  const k = ev.key, inp = $('#in'), here = ev.target === inp;
+  if (ev.ctrlKey && !ev.metaKey && !ev.altKey && k.toLowerCase() === 'c') { if (String(getSelection())) return; ev.preventDefault(); return interrupt(); }
+  if (ev.ctrlKey && !ev.metaKey && !ev.altKey && k.toLowerCase() === 'l') { ev.preventDefault(); return clear(); }
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (/^[1-8]$/.test(k) && !asking && (!inp || !inp.value)) { ev.preventDefault(); return go(+k); }
+  if (here) {
+    if (k === 'Enter') { ev.preventDefault(); const v = inp.value; if (asking) return asking.done(v.trim()); lane = 0; return run(v); }
+    if (k === 'Tab' && !ev.shiftKey && inp.value && !asking) { ev.preventDefault(); return complete(); }
+    if (k === 'ArrowUp' || k === 'ArrowDown') { ev.preventDefault(); return recall(k === 'ArrowUp' ? -1 : 1); }
+  } else if (inp && k.length === 1 && k !== ' ' && !/INPUT/.test(ev.target.tagName)) inp.focus();
+});
+document.addEventListener('input', echo); document.addEventListener('keyup', echo);
+document.addEventListener('selectionchange', echo);
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (b) {
+    if (b.dataset.lane) return go(+b.dataset.lane);
+    if (b.dataset.run) { if (asking) return; lane = 0; return run(b.dataset.run); }
+    if (b.dataset.k) { const v = b.dataset.v, had = $('#in') ? $('#in').value : ''; view[b.dataset.k] = b.dataset.k === 'cols' ? +v : v; paintAll(); if ($('#in')) { $('#in').value = had; echo(); } b.focus(); return; }
+    return ({tab: complete, up: () => recall(-1), stop: interrupt, clear})[b.dataset.key]();
+  }
+  if (ev.target.closest('#scr') && !String(getSelection()) && $('#in')) $('#in').focus({preventScroll: true});
+});
+
+paintAll();
+go(3, {from: 285});
+})();
+</script>
+</body>
+</html>

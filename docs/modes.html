@@ -6,50 +6,47 @@
 <title>Modes and routing · Design Engine docs</title>
 <meta name="description" content="How Design Engine reads a request and picks the work: the seven modes, tune scopes, what people compare, app types, web surfaces, kinds and flows.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111716" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Modes and routing · Design Engine docs">
 <meta property="og:description" content="How Design Engine reads a request and picks the work: the seven modes, tune scopes, what people compare, app types, web surfaces, kinds and flows.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../assets/js/theme.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="28" height="28">Design Engine</a>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav id="site-nav" aria-label="Site">
-      <ul><li><a href="../index.html">Home</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../sources/">Sources</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
-    </nav>
-  </div>
-</header>
-<div class="wrap docs">
-  <nav class="docs-nav" aria-label="Docs">
-    <h2>Docs</h2>
-    <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
+<header class="wrap bar">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="" width="30" height="30"><span>Design Engine</span></a>
+  <button class="btn btn-side btn-icon menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" title="Menu"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></button>
+  <nav id="site-nav" aria-label="Site">
+    <ul role="list"><li><a href="../index.html">Home</a></li><li><a href="../index.html#demos">Demos</a></li><li><a href="../sources/index.html">Live viewer</a></li><li><a href="../docs/index.html" aria-current="page">Docs</a></li><li><a href="../index.html#install">Install</a></li><li><a href="https://github.com/jonaskahn/design-engine">GitHub</a></li></ul>
+    <div class="seg seg-icons" id="theme" role="group" aria-label="Color theme" hidden>
+      <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
+      <button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Same as your device" title="Same as your device"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,24.87a83.53,83.53,0,0,1,24,7.25V203.88a83.53,83.53,0,0,1-24,7.25ZM44,128a84.12,84.12,0,0,1,72-83.13V211.13A84.12,84.12,0,0,1,44,128Zm144,58.71V69.29a83.81,83.81,0,0,1,0,117.42Z"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg></button>
+    </div>
   </nav>
-  <main id="main" class="doc">
-    <details class="docs-menu">
-      <summary>Docs pages</summary>
-      <ul><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul>
-    </details>
-<!--desc: How Design Engine reads a request and picks the work: the seven modes, tune scopes, what people compare, app types, web surfaces, kinds and flows.-->
-<h1>Modes and routing</h1>
-<p class="intro">The skill reads intent first, then loads only what the task needs. A router turns your request into one route line and a short list of files to load. You never have to name a mode yourself.</p>
-
+</header>
+<main id="main">
+<div class="doc-band"><div class="wrap"><h1>Modes and routing</h1>
+<p>The skill reads intent first, then loads only what the task needs. A router turns your request into one route line and a short list of files to load. You never have to name a mode yourself.</p></div></div>
+<div class="wrap docs">
+<nav class="side" aria-label="Docs"><ul role="list"><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul></nav>
+<div class="doc">
+<details class="pages"><summary>Docs pages<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></summary><ul role="list"><li><a href="index.html">Getting started</a></li><li><a href="modes.html" aria-current="page">Modes and routing</a></li><li><a href="platforms.html">Platforms and looks</a></li><li><a href="output.html">What you get</a></li><li><a href="checks.html">Checks</a></li></ul></details>
 <h2 id="route-line">The route line</h2>
 <p>Every run starts by detecting what exists, then routing. The first line of the skill's inventory is a statement of the route, for example:</p>
-<pre class="code">Route: part · web · load 3 files
+<pre tabindex="0">Route: part · web · load 3 files
 Route: tune · color · web · application · confirmed library · output: result · load 14 files
 Route: sketch · web · content · new design · output: unclear · load 13 files</pre>
 <p>It names the mode, the targets, the surface, the detected state, the output, and how many files the first step loads. The skill reads no file outside that list.</p>
 
 <h2 id="modes">The seven modes</h2>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Mode</th><th scope="col">When</th></tr></thead>
   <tbody>
     <tr><td><code>sketch</code></td><td>A new page, screen or app, with no design yet</td></tr>
@@ -73,7 +70,7 @@ Route: sketch · web · content · new design · output: unclear · load 13 file
 <h3 id="tune">tune: larger change</h3>
 <p>The goal is a change that looks like it was always there, not an overhaul. The skill names the target, the problem, and the boundary: what must not change. The shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport don't move.</p>
 <p>Scoped tunes are picked from what you say:</p>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Scope</th><th scope="col">You might say</th><th scope="col">What changes</th></tr></thead>
   <tbody>
     <tr><td><code>tune · color</code></td><td>“Make it warmer”, “new accent”</td><td>The palette; nothing else moves</td></tr>
@@ -103,11 +100,11 @@ Route: sketch · web · content · new design · output: unclear · load 13 file
 <p>No build and no changed files. You get a few plain sentences first, then findings ranked P0 to P3, each with its rule, element, evidence and the smallest fix, then what works and should stay, and the three changes that matter most. There is no score, because a number changes from run to run.</p>
 <p>Say yes at the end, and findings are kept as tests of that screen: “do this, bad when that”. Everybody who works on the screen later tries them again.</p>
 <p>Core reviews in four short passes. The full edition also has medium and heavy reviews with separate reviewers; a heavy one always waits for your yes.</p>
-<div class="callout"><p>A review never presents a check as done when it did not run.</p></div>
+<div class="note"><p>A review never presents a check as done when it did not run.</p></div>
 
 <h2 id="comparison">What people compare</h2>
 <p>Before people act, they hold one thing against another. That pair, not the kind of app, decides what the first view shows, which chart fits, and what the stress test tries.</p>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">They hold it against</th><th scope="col">Question on the screen</th><th scope="col">Examples</th></tr></thead>
   <tbody>
     <tr><td>Many others</td><td>Which one now, or which one is mine?</td><td>A queue, search results, a catalog</td></tr>
@@ -122,7 +119,7 @@ Route: sketch · web · content · new design · output: unclear · load 13 file
 
 <h2 id="types">App types and targets</h2>
 <p>One request can name one or more targets. Language and framework never change the type.</p>
-<div class="table-wrap"><table>
+<div class="table" role="region" tabindex="0" aria-label="Table"><table>
   <thead><tr><th scope="col">Signal</th><th scope="col">Type</th></tr></thead>
   <tbody>
     <tr><td>Browser page, web app, PWA, responsive site, any web framework</td><td>web</td></tr>
@@ -160,18 +157,15 @@ Route: sketch · web · content · new design · output: unclear · load 13 file
 
 <h3 id="kinds">Kinds</h3>
 <p>A kind adds questions and risks for a product the surfaces don't name. It never sets a layout. Examples: a status page, a pricing page or a developer portal on the web; messaging, money or health apps on mobile; a code editor, a creative canvas or a menu bar utility on desktop.</p>
-
-    <nav class="doc-pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>Previous</small>Getting started</a><a class="next" href="platforms.html"><small>Next</small>Platforms and looks</a></nav>
-  </main>
-  <aside class="toc" aria-label="On this page">
-    <h2>On this page</h2>
-    <ul></ul>
-  </aside>
+<nav class="pager" aria-label="Previous and next page"><a href="index.html"><small>Previous</small>Getting started</a><a class="next" href="platforms.html"><small>Next</small>Platforms and looks</a></nav>
 </div>
+<nav class="side toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a href="#route-line">The route line</a></li><li><a href="#modes">The seven modes</a></li><li><a href="#comparison">What people compare</a></li><li><a href="#types">App types and targets</a></li><li><a href="#surfaces">Web surfaces</a></li></ul></nav>
+</div>
+</main>
 <footer class="foot">
   <div class="wrap">
-    <p>Design Engine 4.0.3 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
-    <ul>
+    <p>Design Engine 5.4.5 · <a href="https://github.com/jonaskahn/design-engine/blob/main/LICENSE">GPL-3.0</a> · by <a href="https://github.com/jonaskahn">jonaskahn</a></p>
+    <ul role="list">
       <li><a href="https://github.com/jonaskahn/design-engine">Source on GitHub</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/jonaskahn/design-engine/blob/main/evals/README.md">Release checks</a></li>

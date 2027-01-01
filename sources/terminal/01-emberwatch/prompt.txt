@@ -1,0 +1,1 @@
+Design a full-screen terminal app that watches machine learning training runs on a shared GPU machine: runs, loss curves, GPU memory and heat, logs, and stopping or resuming a run safely.

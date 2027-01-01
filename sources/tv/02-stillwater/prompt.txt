@@ -1,0 +1,1 @@
+Design a Google TV app for gentle home exercise for older people: pick a class by length and what hurts today, follow along, pause and rest. Read from the sofa, used with a simple remote.

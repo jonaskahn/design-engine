@@ -1,0 +1,1 @@
+Design a phone app for hand knitters that keeps their place in a pattern: row counter, the current row in large letters, chart view, notes and yarn used. It is used with busy hands, on a sofa or a train. iPhone and Android phone.

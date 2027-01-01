@@ -1,0 +1,1 @@
+Design a desktop app for hand weavers to draw a weaving draft (threading, tie-up, treadling), see the cloth it makes, pick yarn colours and check for floats that are too long. macOS, Windows and GNOME.

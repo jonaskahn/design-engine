@@ -1,0 +1,1 @@
+Design the booking site of a small sleeper-train company. A traveller picks a night, a route and a berth they can actually see in the carriage, and pays. It must be clear what is shared and what is private.

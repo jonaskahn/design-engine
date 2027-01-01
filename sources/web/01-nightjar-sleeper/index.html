@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nightjar Sleeper: pick a berth, see who shares your door</title>
+<meta name="description" content="Night trains with one sleeping carriage. Pick a night, a route and the exact berth, and see what is yours and what you share before you pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens: DESIGN.md */
+:root{
+  color-scheme:light;
+  --surface:#cde4d8; --raised:#e9f4ee; --field:#f6fbf8; --ink:#12302b; --muted:#3b5751; --border:#5f7f76; --line:#a9c8ba;
+  --primary:#ad123a; --primary-hover:#8f0d2f; --on-primary:#fff4f5;
+  --lamp:#ffd149; --lamp-hi:#ffe694; --on-lamp:#2b2203;
+  --night:#a8c0ff; --night-lo:#7f9cf0; --on-night:#101f4d; --car:#cdd9f6; --on-car:#1b2c55;
+  --error:#a1190f; --error-bg:#fbe3de; --focus:#12302b;
+  --body:#173f38; --body-hi:#265c52; --on-body:#e4f2ea; --wall:#35675c; --wall-lo:#2a544b; --curtain:#1f463f; --curtain-hi:#2c5b51;
+  --linen:#f2f7f2; --sky:#0c2030; --hill:#1d3c46; --steel:#6b8a82; --rail:#3b5751;
+  --shadow:0 12px 32px rgb(12 40 35 / .22);
+  --r-s:6px; --r-m:10px; --r-l:16px;
+  --display:"Anybody","Arial Black",system-ui,sans-serif;
+  --text:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --xs:100ms; --sm:150ms; --md:200ms; --ease:cubic-bezier(.2,0,0,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --surface:#0f2623; --raised:#193733; --field:#122d29; --ink:#e3f1ea; --muted:#a6c2b8; --border:#7b9d93; --line:#33564f;
+  --primary:#ff8298; --primary-hover:#ffa0b1; --on-primary:#33050f;
+  --lamp:#f9ca45; --lamp-hi:#ffe491; --night:#96b0f7; --night-lo:#6c89dc; --car:#2c3e68; --on-car:#dfe7ff;
+  --error:#ffb0a3; --error-bg:#4a201b; --focus:#ffe491;
+  --body:#2b5f55; --body-hi:#3c7569; --on-body:#eef8f2; --wall:#24483f; --wall-lo:#1b3932; --curtain:#16312c; --curtain-hi:#21463f;
+  --rail:#7b9d93; --steel:#5d7d75; --shadow:0 12px 32px rgb(0 0 0 / .5);
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --surface:#0f2623; --raised:#193733; --field:#122d29; --ink:#e3f1ea; --muted:#a6c2b8; --border:#7b9d93; --line:#33564f;
+  --primary:#ff8298; --primary-hover:#ffa0b1; --on-primary:#33050f;
+  --lamp:#f9ca45; --lamp-hi:#ffe491; --night:#96b0f7; --night-lo:#6c89dc; --car:#2c3e68; --on-car:#dfe7ff;
+  --error:#ffb0a3; --error-bg:#4a201b; --focus:#ffe491;
+  --body:#2b5f55; --body-hi:#3c7569; --on-body:#eef8f2; --wall:#24483f; --wall-lo:#1b3932; --curtain:#16312c; --curtain-hi:#21463f;
+  --rail:#7b9d93; --steel:#5d7d75; --shadow:0 12px 32px rgb(0 0 0 / .5);
+}
+:where(*,*::before,*::after){box-sizing:border-box}
+:where(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0}
+:where(ul,ol){padding:0;list-style:none}
+:where(button,input){font:inherit;color:inherit}
+[hidden]{display:none!important} /* author display values must not undo hidden */
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--text)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{width:min(100% - 2*var(--gut),1680px);margin-inline:auto;--gut:clamp(16px,2.8vw,40px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:20px;height:20px;fill:var(--ic,var(--ink));flex:none}
+.own{--ic:var(--on-lamp)}.shr{--ic:var(--on-night)}.all{--ic:var(--on-car)}.err,.alert{--ic:var(--error)}.routes [aria-pressed=true]{--ic:var(--surface)}
+h1,h2,.brand,.big{font-family:var(--display);font-stretch:118%;letter-spacing:-.01em;text-wrap:balance}
+h1{max-width:15em;font-size:clamp(26px,2.9vw,52px);line-height:1.08;font-weight:640}
+h2{font-size:clamp(21px,2.3vw,34px);line-height:1.15;font-weight:620}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:var(--r-s);z-index:30}
+.skip:focus{top:12px}
+
+/* bar */
+.bar{display:flex;align-items:center;gap:8px;min-height:64px}
+.brand{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:680;font-size:18px;font-stretch:135%;margin-right:auto;white-space:nowrap}
+.nav{display:flex;gap:4px;white-space:nowrap}
+.nav a,.quiet{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:var(--r-s);color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:background-color var(--xs)}
+.nav a:hover,.quiet:hover{background:var(--raised)}
+.menu-btn{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:var(--r-m);border:1.5px solid var(--ink);background:none;color:inherit;font-weight:600;line-height:1.25;cursor:pointer;text-decoration:none;transition:background-color var(--xs)}
+.btn:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.btn.main{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-size:17px}
+.btn.main:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn[disabled]{background:none;border:1.5px dashed var(--border);color:var(--muted);cursor:not-allowed}
+.btn.bad{border-color:var(--error);color:var(--error)}
+.btn.small{min-height:44px;padding:8px 14px;font-size:15px}
+.sq{width:44px;padding:0}
+
+/* fields */
+.f{position:relative;min-width:0}
+.f>label,.f>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.help{font-size:14px;color:var(--muted);margin:0 0 6px}
+.ctl{display:flex;align-items:center;width:100%;min-height:48px;padding:8px 14px;gap:8px;border:1.5px solid var(--border);border-radius:var(--r-m);background:var(--field);color:var(--ink);font-size:16px;text-align:left}
+button.ctl{cursor:pointer;justify-content:space-between}
+button.ctl:hover,input.ctl:hover{border-color:var(--ink)}
+button.ctl>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl:focus-visible{outline-offset:0;border-color:var(--ink)}
+.ctl[aria-expanded=true]{border-color:var(--ink)}
+.ctl[aria-expanded=true] .i{transform:rotate(180deg)}
+.ctl[aria-invalid=true]{border-color:var(--error);border-width:2px}
+.err{display:flex;gap:6px;align-items:flex-start;color:var(--error);font-size:15px;font-weight:500;margin-top:6px}
+.pop{position:absolute;z-index:20;left:0;top:calc(100% + 6px);min-width:100%;background:var(--field);border:1.5px solid var(--ink);border-radius:var(--r-m);box-shadow:var(--shadow);padding:6px}
+@media (prefers-reduced-motion:no-preference){.pop:not([hidden]){animation:pop var(--sm) var(--ease)}@keyframes pop{from{transform:translateY(-4px)}}}
+.pop.up{top:auto;bottom:calc(100% + 6px)}
+.opt{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:center;min-height:44px;padding:8px 12px 8px 8px;border-radius:var(--r-s);cursor:pointer}
+.opt small{display:block;font-size:14px;color:var(--muted);line-height:1.3}
+.opt .i{visibility:hidden}
+.opt[aria-selected=true]{font-weight:600}.opt[aria-selected=true] small{font-weight:400}
+.opt[aria-selected=true] .i{visibility:visible}
+.opt.on{background:var(--surface)}
+.date{display:flex}
+.date input{border-radius:var(--r-m) 0 0 var(--r-m);border-right:0;min-width:0}
+.date button{flex:none;width:48px;justify-content:center;padding:8px 12px;border-radius:0 var(--r-m) var(--r-m) 0}
+.date button .i{transform:none!important} /* the calendar glyph never turns like a select arrow */
+.cal{width:384px;max-width:calc(100vw - 32px);padding:12px}
+.cal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cal header strong{font-family:var(--display);font-stretch:112%;font-weight:620;font-size:17px}
+.cal table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.cal th{font-size:13px;font-weight:500;color:var(--muted);padding:4px 0}
+.cal td{padding:0}
+.day{display:grid;place-content:center;width:100%;min-height:46px;padding:2px;border:0;border-radius:var(--r-s);background:var(--raised);font-weight:600;line-height:1.15;text-align:center;cursor:pointer}
+.day small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.day:hover{background:var(--surface)}
+.day[aria-disabled=true]{background:none;color:var(--muted);font-weight:400;cursor:not-allowed}
+.day[aria-selected=true]{background:var(--ink);color:var(--surface)}
+.day[aria-selected=true] small{color:inherit}
+.cal .note{font-size:14px;color:var(--muted);padding:8px 2px 0}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--border);border-radius:var(--r-s);background:var(--field);display:grid;place-content:center;cursor:pointer;flex:none}
+.check input::before{content:"";width:16px;height:16px;background:var(--surface);clip-path:polygon(14% 48%,0 62%,38% 98%,100% 22%,86% 9%,37% 69%);opacity:0}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::before{opacity:1}
+.check:hover input{border-color:var(--ink)}
+
+/* head */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px clamp(24px,4vw,72px);align-items:center;padding:12px 0 14px}
+.search{display:grid;grid-template-columns:1.35fr 1.25fr .8fr;gap:12px;align-items:start}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px;margin-bottom:10px}
+.strip p{margin-right:auto}
+.strip b{font-weight:600}
+
+/* carriage */
+.scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.car{position:relative;width:100%;min-width:1000px;aspect-ratio:1360/292;container-type:inline-size}
+.car>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;color:var(--on-body);font-size:clamp(12px,1.08cqw,17px);line-height:1.2;white-space:nowrap;display:flex;align-items:center;gap:.5em}
+.tag b{font-weight:700}
+.tag.sel{color:var(--lamp-hi)}
+.paint{font-family:var(--display);font-stretch:150%;font-weight:600;letter-spacing:.34em;font-size:clamp(12px,1.25cqw,20px);justify-content:center}
+.berth{position:absolute;background:none;border:0;padding:0;border-radius:var(--r-s);cursor:pointer;text-align:left;color:#fff;transition:background-color var(--xs)}
+.berth span{position:absolute;left:11%;top:6%;font-size:clamp(13px,1.15cqw,18px);line-height:1.15}
+.berth b{display:block;font-family:var(--display);font-stretch:110%;font-weight:680;font-size:1.22em}
+.berth:hover:not([disabled]){background:rgb(255 255 255 / .16)}
+.berth:focus-visible{outline:3px solid #fff;outline-offset:-4px;box-shadow:inset 0 0 0 1px #12302b}
+.berth[disabled]{cursor:not-allowed;color:#b9d2c8}
+.berth[disabled] span{font-size:clamp(12px,1cqw,16px)}
+.berth.room,.berth.mine{color:var(--on-night)}
+.berth.mine{color:var(--on-lamp)}
+.berth.mine:focus-visible{outline-color:#12302b}
+.tabs{display:none}
+
+/* scene states */
+.b .n{fill:var(--wall);transition:fill var(--md) var(--ease)}
+.b .blk{fill:var(--steel)}
+
+.b .cone{opacity:0;transition:opacity var(--md) var(--ease)}
+.b .cf{fill:var(--curtain)}.b .cl{stroke:var(--curtain-hi)}
+.b.room .n{fill:var(--night)}.b.room .cf{fill:var(--night-lo)}.b.room .cl{stroke:var(--night)}
+.b.mine .n{fill:var(--lamp)}.b.mine .cone{opacity:1}
+.b.mine .blk{fill:var(--blanket)}
+.b.dim .in{opacity:.35}
+.r .dr{fill:var(--wall-lo);transition:fill var(--md) var(--ease)}.r .dp{fill:var(--body-hi);transition:fill var(--md) var(--ease)}
+.r.shared .dr{fill:var(--night-lo)}.r.shared .dp{fill:var(--night)}
+.r.own .dr{fill:var(--lamp)}.r.own .dp{fill:var(--lamp-hi)}
+.r .up{fill:var(--wall)}.r.own .up{fill:var(--lamp)}
+.wc{fill:var(--wall-lo)}.lit .wc{fill:var(--car)}.wcl{stroke:var(--steel)}.lit .wcl{stroke:var(--on-car)}.wcf{fill:var(--on-car)}
+
+/* who is behind what */
+.zones{display:grid;grid-template-columns:1fr 1.5fr 1.1fr 1fr;border-radius:var(--r-l);overflow:hidden;margin-top:8px}
+.zone{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;transition:background-color var(--md) var(--ease);min-width:0}
+.zone h2{font:600 15px/1.5 var(--text);letter-spacing:0}
+.zone p,.zone ul{font-size:15px;line-height:1.45}
+.zone .big,.big{font-size:clamp(22px,2vw,36px);line-height:1.12;font-weight:660}
+.own{background:var(--lamp);color:var(--on-lamp)}
+.shr{background:var(--night);color:var(--on-night)}
+.all{color:var(--on-car);background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--on-car) 9%,transparent) 9px 11px) var(--car)}
+.pay{background:var(--raised)}
+.pay .btn{margin-top:8px}
+.shr .btn,.own .btn{align-self:flex-start;margin-top:10px;border-color:currentColor}
+.pillows{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pillows svg{width:38px;height:24px}
+.live{margin-top:0}
+
+/* sections */
+section.s{padding-top:clamp(48px,6vw,88px)}
+.lead{max-width:62ch;margin-top:8px;color:var(--muted);font-size:17px}
+.share{width:100%;border-collapse:separate;border-spacing:0;margin-top:20px;table-layout:fixed}
+.share th{text-align:left;font-weight:600;padding:10px 12px 10px 0;vertical-align:top}
+.share thead th{vertical-align:bottom;font-size:18px;padding:0 12px 10px}
+.share thead th:first-child{width:26%}
+.share thead small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.share tbody th{vertical-align:middle}.share td{padding:12px 16px;font-weight:600}.share tbody td{border:2px solid var(--surface)}
+.share td .w{display:flex;align-items:center;gap:8px}
+.share tfoot td{padding:10px 0 0}
+.line{position:relative;margin:28px 0 12px;height:190px}
+.track{position:absolute;left:0;right:0;top:84px;height:22px;border-radius:var(--r-s);background:var(--lamp)}
+.dark-h{position:absolute;left:var(--x);width:var(--w);top:84px;height:22px;background:var(--body);color:var(--on-body)}
+.dark-h span{position:absolute;left:12px;right:12px;top:30px;color:var(--ink);font-size:15px;line-height:1.4}
+.stop{position:absolute;top:0;height:190px;width:0}
+.stop:first-of-type{z-index:1}.stop i{position:absolute;left:0;top:80px;width:14px;height:30px;border-radius:4px;background:var(--ink);border:2px solid var(--surface)}
+.stop div{position:absolute;bottom:118px;left:0;white-space:nowrap;line-height:1.25}
+.stop.low div{bottom:auto;top:118px}
+.stop.end i{left:-14px}.stop.end div{left:auto;right:0;text-align:right}
+.stop b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.routes{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+.routes button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:left;border:1.5px solid var(--border);border-radius:var(--r-m);padding:14px 16px;background:none;cursor:pointer;transition:background-color var(--xs)}
+.routes button:hover{background:var(--raised)}
+.routes b{font-size:18px}.routes span{color:var(--muted)}
+.routes .pick{grid-row:1/3;grid-column:2;display:flex;gap:6px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.routes [aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.routes [aria-pressed=true] span{color:inherit;text-decoration:none}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(24px,5vw,88px);align-items:start}
+.terms{margin-top:16px;display:grid;gap:12px}
+.terms dt{font-weight:600}.terms dd{color:var(--muted)}
+details{background:var(--raised);border-radius:var(--r-m);margin-bottom:8px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 18px;font-weight:600;font-size:17px;cursor:pointer;list-style:none;border-radius:var(--r-m)}
+summary::-webkit-details-marker{display:none}
+details[open] summary .i{transform:rotate(180deg)}
+details p{padding:0 18px 18px;max-width:66ch}
+footer{margin-top:clamp(56px,7vw,104px);background:var(--body);color:var(--on-body)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;padding:28px 0;align-items:center}
+footer p{max-width:70ch}footer .brand{margin:0}
+
+/* pay and ticket */
+.back{margin-left:-12px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:start;padding-bottom:24px;max-width:1240px}
+.tix h1{max-width:none}.two h1,.tix h1{margin:12px 0 20px;font-size:clamp(28px,3vw,44px)}
+form fieldset{border:0;margin:0 0 28px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+form legend{padding:0;margin-bottom:12px;font-family:var(--display);font-stretch:114%;font-weight:620;font-size:21px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.sum{background:var(--raised);border-radius:var(--r-l);overflow:hidden}
+.sum .room-pic,.tix .room-pic{display:block;width:100%;background:var(--body)}
+.sum .in2{padding:20px 24px 24px}
+.rows{display:grid;gap:10px;margin:14px 0}
+.rows>div{display:flex;justify-content:space-between;gap:16px}
+.rows dt{color:var(--muted)}.rows dd{font-weight:600;text-align:right}
+.keys{display:grid;gap:4px;margin:14px 0}
+.keys p{padding:10px 14px;border-radius:var(--r-s);line-height:1.35}
+.total{font-size:20px}
+.total dt{color:inherit;font-weight:600}
+.alert{display:flex;gap:10px;background:var(--error-bg);color:var(--ink);border:1.5px solid var(--error);border-radius:var(--r-m);padding:14px 16px;margin-bottom:20px}
+.alert .i{color:var(--error);margin-top:2px}.alert a{color:inherit;font-weight:600}
+.demo{border:1.5px dashed var(--border);border-radius:var(--r-m);padding:14px 16px 16px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent}
+.btn.main[aria-busy=true]{background:var(--primary);color:var(--on-primary);border:1.5px solid var(--primary)}
+@media (prefers-reduced-motion:no-preference){.spin{animation:sp 900ms linear infinite}@keyframes sp{to{transform:rotate(1turn)}}}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);max-width:1080px;background:var(--raised);border-radius:var(--r-l);overflow:hidden}
+.ticket .room-pic{height:100%;min-height:260px}
+.ticket .in2{padding:24px 28px 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+dialog{border:1.5px solid var(--ink);border-radius:var(--r-l);background:var(--field);color:var(--ink);padding:24px;width:min(460px,calc(100vw - 32px));box-shadow:var(--shadow)}
+dialog::backdrop{background:rgb(8 26 23 / .6)}
+dialog h2{font-size:22px;margin-bottom:8px}
+
+@media (max-width:1100px){
+  .head{grid-template-columns:minmax(0,1fr);gap:14px}h1{font-size:clamp(26px,4.4vw,44px)}
+  .zones{grid-template-columns:1fr 1.5fr}
+}
+@media (max-width:960px){
+  .tabs{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut)) 8px;padding:3px var(--gut)}
+  .tabs button{flex:none;min-height:44px;padding:6px 12px;border-radius:var(--r-s);border:1.5px solid var(--border);background:none;line-height:1.2;font-size:15px;cursor:pointer;text-align:left}
+  .tabs b{display:block}
+  .tabs [aria-current=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .scroller{height:217px;margin-inline:calc(-1*var(--gut));scroll-behavior:smooth}
+  .car{min-width:1180px}
+}
+@media (max-width:860px){
+  .bar{min-height:56px;position:relative}
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;z-index:25;right:0;top:56px;flex-direction:column;background:var(--field);border:1.5px solid var(--ink);border-radius:var(--r-m);box-shadow:var(--shadow);padding:6px;min-width:230px}
+  .nav.open{display:flex}
+}
+@media (max-width:760px){
+  .head{padding:4px 0 10px;gap:12px}h1{font-size:clamp(22px,6.9vw,40px);font-stretch:108%}
+  .search{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}.search .f:first-child{grid-column:1/-1}
+  .search .f>.lab,.search .f>label{margin-bottom:3px}
+  .strip{gap:0 8px;margin-bottom:4px}.strip p{width:100%;font-size:15px}.strip .wide{display:none}.strip .check{margin-right:auto}
+  .zones{grid-template-columns:1fr;overflow:visible;border-radius:0;margin-inline:calc(-1*var(--gut))}
+  .zone{padding:14px 16px 16px}
+  .z-door{order:-1}
+  .pay{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgb(12 40 35 / .18)}
+  .pay h2,.pay .inc{display:none}.pay .btn{margin:0}
+  .share thead th:first-child{width:28%}.share th,.share thead small{font-size:14px;line-height:1.3}.share thead th{font-size:15px;padding:0 4px 8px}
+  .share td{padding:10px 6px;font-size:14px;line-height:1.25}.share td .i{display:none}.share tfoot .btn{padding:8px 4px;width:100%;font-size:14px}.share tfoot th{padding-right:4px}
+  .line{height:auto;margin-top:20px;display:grid;gap:0;padding-left:0}
+  .track{display:none}.dark-h{position:static;width:auto;height:auto;order:var(--o);padding:14px 16px;border-radius:var(--r-s);margin:4px 0}
+  .dark-h span{position:static;color:inherit}
+  .stop{position:static;height:auto;width:auto;order:var(--o)}
+  .stop i{display:none}.stop div,.stop.low div,.stop.end div{position:static;display:flex;gap:14px;text-align:left;padding:7px 0}.stop b{min-width:56px}
+  .qa,.two,.ticket{grid-template-columns:minmax(0,1fr)}#paybtn{width:100%}
+  .two .sum{order:-1}.two .room-pic{display:none}.sum .in2,.ticket .in2{padding:16px 18px 20px}
+}
+@media (max-width:420px){.brand{font-size:16px}.pair{grid-template-columns:1fr 1fr;gap:10px}}
+@media (max-width:350px){.brand{font-size:14px}.bar{gap:0}.quiet{padding-inline:8px}.search{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.date .ctl{padding-inline:10px}.date button{width:42px}}
+@media (min-width:1900px){.zone p,.zone h3{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;scroll-behavior:auto!important}} /* user setting wins over every component */
+@media (forced-colors:active){.berth{border:1px solid}.berth.mine{border-width:4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#carriage">Skip to the carriage</a>
+<header class="wrap bar">
+  <a class="brand" href="#top">Nightjar Sleeper</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#shared">Who shares what</a><a href="#routes">Routes and times</a><a href="#questions">Fares and questions</a><a href="#ticket" id="myticket" hidden>My ticket</a>
+  </nav>
+  <button class="quiet" id="theme" type="button"></button>
+  <button class="quiet menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main id="v-main">
+  <div class="wrap" id="top">
+    <div class="head">
+      <h1>Pick a berth. See who shares your door.</h1>
+      <div class="search" role="search" aria-label="Route, night and travellers">
+        <div class="f" id="f-route"></div>
+        <div class="f" id="f-night">
+          <label for="night">Night</label>
+          <div class="date"><input class="ctl" id="night" type="text" autocomplete="off" spellcheck="false" aria-describedby="night-err"><button class="ctl" type="button" id="calbtn" aria-label="Open the night calendar" aria-haspopup="dialog" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></button></div>
+          <div class="pop cal" id="cal" role="dialog" aria-label="Choose a night" hidden></div>
+          <p class="err" id="night-err" role="alert" hidden></p>
+        </div>
+        <div class="f" id="f-n"></div>
+      </div>
+    </div>
+    <div class="strip">
+      <p id="status" role="status"></p>
+      <label class="check"><input type="checkbox" id="low">Lower berths only</label>
+      <button class="btn small sq" type="button" id="prev" aria-label="Earlier night"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <button class="btn small sq" type="button" id="next" aria-label="Later night"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Go to a room"></div>
+    <div class="scroller" id="carriage" tabindex="-1" role="group" aria-label="Sleeping carriage seen from the side, 6 rooms, 14 berths"><div class="car" id="car"></div></div>
+    <div class="zones" id="zones" aria-label="What is yours and what you share" role="region"></div>
+    <p class="vh" id="say" aria-live="polite"></p>
+
+    <section class="s" id="shared">
+      <h2>Your curtain, your door, the corridor</h2>
+      <p class="lead">Every bed has its own curtain. What changes with the room is how many people hold a key to the door. Book every bed in a room and the door is yours alone.</p>
+      <table class="share" id="share"></table>
+    </section>
+
+    <section class="s" id="routes">
+      <h2 id="rh"></h2>
+      <p class="lead" id="rl"></p>
+      <div class="line" id="line"></div>
+      <div class="routes" id="rlist" role="group" aria-label="Choose a route"></div>
+    </section>
+
+    <section class="s qa" id="questions">
+      <div>
+        <h2>If you can't travel</h2>
+        <dl class="terms">
+          <div><dt>7 days or more before</dt><dd>All your money back.</dd></div>
+          <div><dt>1 to 6 days before</dt><dd>Half your money back.</dd></div>
+          <div><dt>On the day</dt><dd>No refund.</dd></div>
+        </dl>
+        <p class="lead">Cancel from your ticket, without calling anyone.</p>
+      </div>
+      <div>
+        <details open><summary>Will I know who the others are?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary><p>No names, in either direction. You see how many beds behind your door are booked, and they see the same about yours.</p></details>
+        <details><summary>Who can open the door at night?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary><p>Each berth gets one key card for its own room. The night attendant has a card for every room and knocks before using it.</p></details>
+        <details><summary>Where does my luggage go?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary><p>A cabin bag fits the locker under your mattress, and only your card opens it. Larger cases stand on the shared rack beside the door.</p></details>
+        <details><summary>How do I get into an upper berth?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary><p>By a ladder with five rungs, fixed to the wall. Tick "Lower berths only" above the carriage to leave the upper ones out.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="v-pay" hidden><div class="wrap">
+  <a class="quiet back" href="#carriage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>Back to the carriage</a>
+  <div class="two">
+    <form id="form" novalidate><h1 id="payh" tabindex="-1"></h1><div id="payerr"></div><div id="fields"></div></form>
+    <aside class="sum" id="sum" aria-label="Your booking"></aside>
+  </div>
+</div></main>
+
+<main id="v-ticket" hidden><div class="wrap tix" id="tix"></div></main>
+
+<dialog id="dlg" aria-labelledby="dlgh"></dialog>
+
+<footer><div class="wrap"><span class="brand">Nightjar Sleeper</span><p>Nightjar Sleeper is a made-up company. Routes, times, fares and bookings are sample data, and nothing is charged.</p></div></footer>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ICON={down:'<path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/>',left:'<path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>',right:'<path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>',check:'<path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>',err:'<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>',cal:'<path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>',one:'<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>',many:'<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2));
+const pl=(n,a,b)=>n+' '+(n===1?a:b||a+'s');
+
+/* ---------- sample data ---------- */
+const ROUTES=[
+ {a:'Bremen',b:'Trieste',days:[3,4,5,6,0],k:1,stops:[['Bremen','19:42'],['Hannover','20:51'],['Göttingen','21:47'],['Villach','07:34'],['Udine','09:02'],['Trieste','10:18']]},
+ {a:'Trieste',b:'Bremen',days:[4,5,6,0,1],k:1,stops:[['Trieste','18:56'],['Udine','20:09'],['Villach','21:41'],['Göttingen','07:12'],['Hannover','08:10'],['Bremen','09:24']]},
+ {a:'Malmö',b:'Bolzano',days:[2,4,5,6],k:1.06,stops:[['Malmö','17:38'],['Odense','19:41'],['Hamburg','22:16'],['Innsbruck','08:38'],['Bolzano','10:44']]},
+ {a:'Bolzano',b:'Malmö',days:[3,5,6,0],k:1.06,stops:[['Bolzano','18:12'],['Innsbruck','20:21'],['Hamburg','06:52'],['Odense','09:31'],['Malmö','11:40']]},
+ {a:'Ghent',b:'Ljubljana',days:[3,5,6,0],k:.94,stops:[['Ghent','18:50'],['Brussels','19:44'],['Aachen','21:20'],['Villach','07:58'],['Ljubljana','09:55']]},
+ {a:'Ljubljana',b:'Ghent',days:[4,6,0,1],k:.94,stops:[['Ljubljana','19:04'],['Villach','21:02'],['Aachen','07:22'],['Brussels','08:57'],['Ghent','09:49']]}];
+const ROOMS=[{r:1,t:'Solo',beds:[11]},{r:2,t:'Solo',beds:[21]},{r:3,t:'Duo',beds:[31,32]},{r:4,t:'Duo',beds:[41,42]},{r:5,t:'Four',beds:[51,52,53,54]},{r:6,t:'Four',beds:[61,62,63,64]}];
+const BEDS=ROOMS.flatMap(r=>r.beds),roomOf=b=>ROOMS[Math.floor(b/10)-1],upper=b=>roomOf(b).t!=='Solo'&&b%2===0;
+const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>{const d=D(s);return `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`},fmtY=s=>fmt(s)+' '+D(s).getFullYear();
+const TODAY=iso(new Date()),MIN=add(TODAY,1),MAX=add(TODAY,150);
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);return (h^h>>>13)>>>0};
+const runs=(r,d)=>d>=MIN&&d<=MAX&&ROUTES[r].days.includes(D(d).getDay());
+let DEF=add(TODAY,14);while(!runs(0,DEF))DEF=add(DEF,1);
+
+const store={get(k){try{return JSON.parse(localStorage.getItem('nightjar-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('nightjar-'+k,JSON.stringify(v))}catch(e){/* storage may be off; the page works without it */}}};
+let extra=store.get('taken')||{};
+function booked(r,d){
+  const s=new Set(extra[r+d]||[]);
+  if(r===0&&d===DEF)[11,32,51,53,62,63].forEach(b=>s.add(b));
+  else{const h=hash(r+d),full=h%13===0,p=25+h%45;BEDS.forEach(b=>{if(full||hash(d+r+'b'+b)%100<p)s.add(b)})}
+  return s;
+}
+const price=(r,d,b)=>{const t=roomOf(b).t,base=t==='Solo'?178:t==='Duo'?(upper(b)?92:104):(upper(b)?54:64),w=[5,6,0].includes(D(d).getDay())?1.15:1;return Math.round(base*w*ROUTES[r].k)};
+const freeOf=(r,d)=>{const k=booked(r,d);return BEDS.filter(b=>!k.has(b))};
+
+/* ---------- state ---------- */
+const S=Object.assign({route:0,date:DEF,n:1,low:false,sel:[],whole:0},store.get('state')||{});
+const q=new URLSearchParams(location.search);
+if(q.has('route')&&ROUTES[+q.get('route')])S.route=+q.get('route');
+if(/^\d{4}-\d\d-\d\d$/.test(q.get('night')||''))S.date=q.get('night');
+if(q.has('berth')){S.sel=q.get('berth').split('.').map(Number).filter(b=>BEDS.includes(b)).slice(0,4);S.whole=0;S.n=Math.max(1,S.sel.length)}
+const draft=store.get('draft')||{names:[],email:'',knock:'45'};
+let ticket=store.get('ticket');
+const isFree=b=>!booked(S.route,S.date).has(b)&&!(S.low&&upper(b));
+const nextRun=(r,d,dir)=>{for(let i=0,x=d;i<160;i++){x=add(x,dir);if(x<MIN||x>MAX)return null;if(runs(r,x))return x}return null};
+
+function autopick(n){
+  const f=BEDS.filter(isFree),by=(a,b)=>price(S.route,S.date,a)-price(S.route,S.date,b)||a-b;
+  if(f.length<n)return [];
+  if(n>1){const rooms=ROOMS.map(r=>r.beds.filter(b=>f.includes(b)).sort(by).slice(0,n)).filter(x=>x.length===n);
+    if(rooms.length)return rooms.sort((a,b)=>a.reduce((s,x)=>s+price(S.route,S.date,x),0)-b.reduce((s,x)=>s+price(S.route,S.date,x),0))[0]}
+  return f.sort(by).slice(0,n);
+}
+function fix(){
+  if(!runs(S.route,S.date))S.date=nextRun(S.route,S.date<MIN?TODAY:S.date,1)||nextRun(S.route,MAX,-1);
+  if(S.whole&&!ROOMS[S.whole-1].beds.every(isFree)){S.whole=0;S.sel=[]}
+  const was=S.sel.length;S.sel=S.sel.filter(isFree);
+  if(!S.whole&&(S.sel.length!==S.n||!was))S.sel=autopick(S.n);
+}
+const total=()=>S.sel.reduce((s,b)=>s+price(S.route,S.date,b),0);
+const roomsSel=sel=>ROOMS.filter(r=>r.beds.some(b=>sel.includes(b)));
+
+/* ---------- carriage drawing (units: 1360 x 292) ---------- */
+const X0=14,BW=114,DW=36,Y=44,H=88;let gx=X0+92;
+ROOMS.forEach(r=>{r.x=gx;r.w=r.t==='Four'?2*BW+DW:BW+DW;gx+=r.w+4});
+const WCX=gx;
+function bedPos(b){const r=roomOf(b),i=b%10;if(r.t==='Solo')return[r.x,Y+H];const right=i>2;return[r.x+(right?BW+DW:0),upper(b)?Y:Y+H]}
+function bedSVG(b,id){const[x,y]=bedPos(b);let folds='';for(let i=6;i<BW;i+=9)folds+=`M${x+i} ${y+5}V${y+H-8}`;
+ return `<g class="b" data-b="${b}"><rect class="n" x="${x}" y="${y}" width="${BW}" height="${H}"/>
+ <path class="cone" d="M${x+104} ${y+17}L${x+20} ${y+H-20}H${x+112}V${y+20}Z" fill="var(--lamp-hi)"/>
+ <g class="in"><rect x="${x+56}" y="${y+14}" width="35" height="27" rx="5" fill="var(--sky)"/><path d="M${x+56} ${y+34}q10-9 18-3t17-4v9a5 5 0 0 1-5 5h-25a5 5 0 0 1-5-5z" fill="var(--hill)"/>
+ <path d="M${x+110} ${y+8}v8h-8" fill="none" stroke="var(--body)" stroke-width="3"/><rect x="${x+94}" y="${y+12}" width="10" height="8" rx="2" fill="var(--body)"/>
+ <rect x="${x+4}" y="${y+H-26}" width="106" height="18" rx="4" fill="var(--linen)"/><rect x="${x+82}" y="${y+H-36}" width="26" height="14" rx="6" fill="var(--linen)" stroke="var(--steel)" stroke-width="1"/>
+ <path class="blk" style="--blanket:url(#wool${id})" d="M${x+4} ${y+H-8}v-20q0-7 8-7h56q9 0 10 7v20z"/>
+ <path d="M${x+2} ${y+4}h7q-3 30 0 58l-7 1z" class="cf"/></g>
+ <g class="cur" display="none"><rect class="cf" x="${x+2}" y="${y+4}" width="${BW-4}" height="${H-12}"/><path class="cl" d="${folds}" stroke-width="2.5" fill="none"/></g>
+ <rect x="${x}" y="${y+2}" width="${BW}" height="2.5" fill="var(--steel)"/><rect x="${x}" y="${y+H-8}" width="${BW}" height="8" fill="var(--body)"/></g>`}
+function roomSVG(r,id){const dx=r.x+BW;let s='';
+ if(r.t==='Solo')s+=`<rect class="up" x="${r.x}" y="${Y}" width="${BW}" height="${H}"/><rect x="${r.x+14}" y="${Y+14}" width="86" height="40" rx="7" fill="var(--sky)"/><path d="M${r.x+14} ${Y+44}q22-16 44-5t42-8v16a7 7 0 0 1-7 7h-72a7 7 0 0 1-7-7z" fill="var(--hill)"/><rect x="${r.x}" y="${Y+H-10}" width="${BW}" height="4" fill="var(--steel)"/><rect x="${r.x+64}" y="${Y+H-27}" width="34" height="17" rx="3" fill="var(--body-hi)"/><path d="M${r.x+76} ${Y+H-27}v-4h10v4" fill="none" stroke="var(--body-hi)" stroke-width="2"/>`;
+ s+=r.beds.map(b=>bedSVG(b,id)).join('');
+ s+=`<rect class="dr" x="${dx}" y="${Y}" width="${DW}" height="${2*H}"/><path class="dp" d="M${dx+4} ${Y+2*H}v-142a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v142z"/><rect x="${dx+12}" y="${Y+46}" width="12" height="34" rx="3" fill="var(--body)"/><rect x="${dx+24}" y="${Y+102}" width="4" height="15" rx="2" fill="var(--body)"/>`;
+ return `<g class="r" data-r="${r.r}">${s}</g>`}
+const wool=id=>`<defs><pattern id="wool${id}" width="18" height="12" patternUnits="userSpaceOnUse"><rect width="18" height="12" fill="#ad123a"/><path d="M0 9l4.5-5 4.5 5 4.5-5 4.5 5" fill="none" stroke="#ffb3c0" stroke-width="2.4"/><path d="M4.5 9.5v2.5M13.5 9.5v2.5" stroke="#5c0a20" stroke-width="2.6"/></pattern></defs>`;
+function carSVG(){
+ const bog=x=>`<rect x="${x-62}" y="248" width="124" height="14" rx="4" fill="var(--steel)"/>${[-40,40].map(o=>`<circle cx="${x+o}" cy="268" r="19" fill="var(--body)"/><circle cx="${x+o}" cy="268" r="11" fill="var(--steel)"/><circle cx="${x+o}" cy="268" r="4" fill="var(--body)"/>`).join('')}`;
+ const w1=X0,w2=WCX,ww=88,w2w=1346-WCX;
+ return `<svg viewBox="0 0 1360 292" aria-hidden="true" focusable="false">${wool('m')}
+ <path d="M0 286.5h1360" stroke="var(--rail)" stroke-width="3"/>${bog(190)}${bog(1170)}<rect x="480" y="248" width="400" height="18" rx="4" fill="var(--steel)"/>
+ <path d="M3 250V44Q5 12 40 9 680-3 1320 9q35 3 37 35v206a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="var(--body)"/>
+ <g class="lit"><rect class="wc" x="${w1}" y="${Y}" width="${ww}" height="${2*H}"/><rect class="wc" x="${w2}" y="${Y}" width="${w2w}" height="${2*H}"/>
+ <g class="wcf"><rect x="${w1+14}" y="140" width="20" height="40" rx="4"/><rect x="${w1+30}" y="170" width="46" height="8" rx="4"/><path d="M${w1+20} 180h52q-3 20-24 24v16h-24z"/><path d="M${w1+18} 72h34v4h-34z"/><circle cx="${w1+35}" cy="82" r="9"/><path d="M${w1+27} 82h17v22h-17z"/></g><g class="wcl" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M${w2+18} 212V92q0-14 14-14h16q12 0 12 14M${w2+48} 96h24"/><path d="M${w2+50} 110v14M${w2+60} 114v18M${w2+70} 110v14M${w2+50} 140v14M${w2+60} 146v18M${w2+70} 140v14" stroke-width="3.5"/></g></g>
+ ${ROOMS.map(r=>roomSVG(r,'m')).join('')}</svg>`}
+function paint(root,sel,bk,low){
+ $$('.b',root).forEach(g=>{const b=+g.dataset.b,r=roomOf(b),inRoom=r.beds.some(x=>sel.includes(x));
+  g.classList.toggle('mine',sel.includes(b));g.classList.toggle('room',inRoom&&!sel.includes(b));g.classList.toggle('booked',bk.has(b)&&!sel.includes(b));g.classList.toggle('dim',low&&upper(b));
+  const shut=bk.has(b)&&!sel.includes(b);$('.in',g).setAttribute('display',shut?'none':'inline');$('.cur',g).setAttribute('display',shut?'inline':'none')});
+ $$('.r',root).forEach(g=>{const r=ROOMS[g.dataset.r-1],m=r.beds.filter(b=>sel.includes(b)).length;g.classList.toggle('own',m===r.beds.length);g.classList.toggle('shared',m>0&&m<r.beds.length)});
+}
+function roomPic(rooms,sel,bk,id){const r=rooms[0],p=6;return `<svg class="room-pic" data-pic viewBox="${r.x-p} ${Y-p} ${r.w+2*p} ${2*H+2*p}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Room ${r.r} with your berth lit">${wool(id)}${roomSVG(r,id)}</svg>`}
+const pc=(v,t)=>(v/t*100).toFixed(3)+'%',box=(x,y,w,h)=>`left:${pc(x,1360)};top:${pc(y,292)};width:${pc(w,1360)};height:${pc(h,292)}`;
+function buildCar(){
+ $('#car').innerHTML=carSVG()+`<span class="tag" style="${box(X0+4,14,84,28)}">Toilet</span><span class="tag" style="${box(WCX+4,14,84,28)}">Shower</span>`
+ +ROOMS.map(r=>`<span class="tag" data-tag="${r.r}" style="${box(r.x+4,14,r.w-4,28)}"><b>Room ${r.r}</b> ${pl(r.beds.length,'bed')}</span>`).join('')
+ +BEDS.map(b=>{const[x,y]=bedPos(b);return `<button type="button" class="berth" id="b${b}" data-bed="${b}" style="${box(x,y,BW,H)}"></button>`}).join('')
+ +`<span class="tag paint" aria-hidden="true" style="${box(200,223,960,28)}">NIGHTJAR SLEEPER</span>`;
+ $('#tabs').innerHTML=ROOMS.map(r=>`<button type="button" data-room="${r.r}"></button>`).join('');
+}
+
+/* ---------- main view ---------- */
+const others=(r,sel)=>r.beds.filter(b=>!sel.includes(b));
+const me=n=>n===1?'You':'Your party';
+function doorText(sel,n){const rs=roomsSel(sel);if(rs.length>1)return pl(rs.length,'door');const o=others(rs[0],sel).length;return o?`${me(n)} and ${pl(o,'other')}`:(n===1?'Only you':'Only your party')}
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const berths=sel=>(sel.length===1?'berth ':'berths ')+list([...sel].sort((a,b)=>a-b));
+function pillows(rs,sel,bk){return `<div class="pillows" aria-hidden="true">${rs.flatMap(r=>r.beds).map(b=>{const m=sel.includes(b),k=bk.has(b);return `<svg viewBox="0 0 38 24"><path d="M4 3q15 3 30 0 3 9 0 18-15-3-30 0-3-9 0-18z" fill="${m?'var(--lamp-hi)':k?'var(--on-night)':'none'}" stroke="var(--on-night)" stroke-width="2" ${!m&&!k?'stroke-dasharray="4 3"':''}/></svg>`}).join('')}</div>`}
+function render(say){
+ fix();const bk=booked(S.route,S.date),free=BEDS.filter(b=>!bk.has(b)),car=$('#car'),R=ROUTES[S.route];
+ paint(car,S.sel,bk,S.low);
+ BEDS.forEach(b=>{const e=$('#b'+b),k=bk.has(b),r=roomOf(b),mine=S.sel.includes(b),off=k||(S.low&&upper(b)),p=price(S.route,S.date,b);
+  e.disabled=off;e.setAttribute('aria-pressed',mine);e.className='berth'+(mine?' mine':r.beds.some(x=>S.sel.includes(x))?' room':'');
+  e.innerHTML=k?'':`<span><b>${b}</b>${eur(p)}</span>`;
+  const o=r.beds.length-1;e.setAttribute('aria-label',`Berth ${b}, room ${r.r}${r.t==='Solo'?'':upper(b)?', upper':', lower'}, ${k?'booked':eur(p)+', '+(o?'door shared with '+pl(o,'other'):'door is yours alone')}`);
+ });
+ $$('[data-tag]').forEach(t=>t.classList.toggle('sel',ROOMS[t.dataset.tag-1].beds.some(b=>S.sel.includes(b))));
+ $$('#tabs button').forEach((t,i)=>{const r=ROOMS[i],f=r.beds.filter(isFree).length;t.innerHTML=`<b>Room ${r.r}</b>${f?f+' of '+r.beds.length+' free':'Full'}`;t.setAttribute('aria-current',r.beds.some(b=>S.sel.includes(b)))});
+ $('#status').innerHTML=`<b><span class="wide">${fmt(S.date)}, </span>${R.stops[0][1]}</b> to <span class="wide">${fmt(add(S.date,1))}, </span>${R.stops.at(-1)[1]}. ${free.length?`<b>${free.length} of 14 berths free</b>`:'<b>Every berth is booked</b>'}`;
+ $('#night').value=fmtY(S.date);nightErr('');
+ $('#low').checked=S.low;$('#prev').disabled=!nextRun(S.route,S.date,-1);$('#next').disabled=!nextRun(S.route,S.date,1);
+ zones(bk);shareTable();routeView();routeSel.set(S.route);nSel.set(S.n);
+ store.set('state',S);
+ try{history.replaceState(null,'',`?route=${S.route}&night=${S.date}${S.sel.length?'&berth='+S.sel.join('.'):''}${location.hash}`)}catch(e){/* file pages may refuse; state is stored too */}
+ if(say&&S.sel.length)$('#say').textContent=`${berths(S.sel)} picked. Behind the door: ${doorText(S.sel,S.n)}. ${eur(total())}.`;
+}
+function zones(bk){
+ const z=$('#zones');
+ if(!S.sel.length){const nx=nextFit();z.innerHTML=`<div class="zone shr" style="grid-column:1/-1"><h2>${S.low?'Lower berths':'Berths'} on ${fmt(S.date)}</h2><p class="big">${S.low||freeOf(S.route,S.date).length?`Not enough free beds for ${pl(S.n,'traveller')}`:'This night is full'}</p>${nx?`<button class="btn" type="button" data-go="${nx}">Show ${fmt(nx)}, from ${eur(minFare(S.route,nx))}</button>`:'<p>Try another route or fewer travellers.</p>'}</div>`;return}
+ const rs=roomsSel(S.sel),one=rs.length===1,r=rs[0],oth=rs.flatMap(x=>others(x,S.sel)),ob=oth.filter(b=>bk.has(b)).length,priv=!oth.length;
+ const can=one&&!S.whole&&oth.length&&oth.every(b=>!bk.has(b));
+ const roomSum=r.beds.reduce((s,b)=>s+price(S.route,S.date,b),0),left=S.n-S.sel.length;
+ let door;
+ if(one)door=`<p class="big">${doorText(S.sel,S.n)}</p>${pillows(rs,S.sel,bk)}<p>${priv?`Nobody else gets a key to room ${r.r}. The washbasin and window are yours too.`:`${ob?pl(ob,'bed')+' booked':'None booked yet'}${oth.length-ob?`, ${oth.length-ob} still free`:''}. You share the lock, washbasin and window of room ${r.r}.`}</p>`;
+ else door=`<p class="big">${pl(rs.length,'door')}</p>${rs.map(x=>{const o=others(x,S.sel).length,m=x.beds.filter(b=>S.sel.includes(b));return `<p><b>Room ${x.r}, ${berths(m)}:</b> ${o?'with '+pl(o,'other'):'nobody else'}</p>`}).join('')}`;
+ if(can)door+=`<button class="btn small" type="button" data-whole="${r.r}">Take all ${r.beds.length} beds for ${eur(roomSum)}</button>`;
+ if(S.whole)door+=`<button class="btn small" type="button" data-whole="0">Pay for ${pl(S.n,'bed')} only</button>`;
+ z.innerHTML=`<div class="zone own"><h2>Behind ${S.n===1?'your':'each'} curtain</h2><p class="big">${S.n===1?'Only you':'One of you'}</p><ul><li>Bed and bedding</li><li>Reading lamp</li><li>Power socket</li><li>Locker under the mattress</li></ul></div>
+ <div class="zone z-door ${priv?'own':'shr'}"><h2>Behind the door</h2>${door}</div>
+ <div class="zone all"><h2>Down the corridor</h2><p class="big">All 14 beds</p><ul><li>One toilet</li><li>One shower</li><li>The corridor and its windows</li></ul></div>
+ <div class="zone pay"><h2>${berths(S.sel).replace('b','B')}${S.sel.length===1&&r.t!=='Solo'?(upper(S.sel[0])?', upper':', lower'):''}</h2><p class="big">${eur(total())}</p>${left>0?`<button class="btn" type="button" disabled>Pick ${pl(left,'more berth')}</button>`:`<a class="btn main" href="#pay">Book ${S.whole?'room '+r.r:S.sel.length>1?pl(S.sel.length,'berth'):'berth '+S.sel[0]}</a>`}<p class="inc">Full price, with bedding, a towel and breakfast.</p></div>`;
+}
+const minFare=(r,d)=>Math.min(...freeOf(r,d).map(b=>price(r,d,b)));
+function nextFit(){for(let d=S.date;d=nextRun(S.route,d,1);)if(freeOf(S.route,d).filter(b=>!(S.low&&upper(b))).length>=S.n)return d;return null}
+
+$('#car').addEventListener('click',e=>{const t=e.target.closest('[data-bed]');if(!t)return;const b=+t.dataset.bed;
+ if(S.whole){S.whole=0;S.sel=S.n===1?[b]:[]}
+ if(!S.sel.includes(b)){S.sel.push(b);if(S.sel.length>S.n)S.sel.shift()}
+ pickRender()});
+function pickRender(){const keep=S.sel.slice();if(keep.length<S.n){/* fill the rest in the same room when it has space */
+  const r=roomOf(keep[0]),more=r.beds.filter(b=>isFree(b)&&!keep.includes(b));S.sel=keep.concat(more).slice(0,S.n);
+  if(S.sel.length<S.n)S.sel=S.sel.concat(BEDS.filter(b=>isFree(b)&&!S.sel.includes(b))).slice(0,S.n)}
+ render(true)}
+$('#zones').addEventListener('click',e=>{const w=e.target.closest('[data-whole]'),g=e.target.closest('[data-go]');
+ if(w){const r=+w.dataset.whole;if(r){S.whole=r;S.sel=ROOMS[r-1].beds.slice()}else{S.sel=S.sel.slice(-S.n);S.whole=0}render(true);const f=$('#zones [data-whole]');if(f)f.focus()}
+ if(g){S.date=g.dataset.go;S.sel=[];render(true);center()}});
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const r=ROOMS[t.dataset.room-1],f=r.beds.filter(isFree);if(f.length){S.whole=0;S.sel=[f[0]];pickRender()}center(r)});
+function center(r){r=r||roomsSel(S.sel)[0];const s=$('#carriage');if(!r||s.scrollWidth<=s.clientWidth)return;const w=$('#car').offsetWidth;s.scrollLeft=(r.x+r.w/2)/1360*w-s.clientWidth/2;
+ const t=$('#tabs'),c=t.children[r.r-1];t.scrollLeft=c.offsetLeft-t.clientWidth/2+c.offsetWidth/2}
+$('#low').addEventListener('change',e=>{S.low=e.target.checked;if(S.low&&S.whole){S.whole=0;S.sel=[]}render(true);center()});
+const step=d=>{const x=nextRun(S.route,S.date,d);if(x){S.date=x;render(true);center()}};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+
+function shareTable(){
+ const T=[['Solo','Solo room','1 bed, 1 door',1],['Duo','Duo room','2 beds, 1 door',2],['Four','Four-berth room','4 beds, 1 door',4]];
+ const y=`<td class="own"><span class="w">${ic('one')}Yours</span></td>`,s=n=>`<td class="${n===14?'all':'shr'}"><span class="w">${ic('many')}${n} share</span></td>`;
+ const row=(h,f)=>`<tr><th scope="row">${h}</th>${T.map(t=>f(t[3])).join('')}</tr>`;
+ const cheap=t=>BEDS.filter(b=>roomOf(b).t===t&&isFree(b)).sort((a,b)=>price(S.route,S.date,a)-price(S.route,S.date,b))[0];
+ $('#share').innerHTML=`<caption class="vh">What is yours and what is shared in each kind of room</caption><thead><tr><th scope="col"><span class="vh">Part of the carriage</span></th>${T.map(t=>`<th scope="col">${t[1]}<small>${t[2]}</small></th>`).join('')}</tr></thead><tbody>
+ ${row('Bed and curtain',()=>y)}${row('Lamp, socket, locker',()=>y)}${row('Door and lock',n=>n===1?y:s(n))}${row('Washbasin, window',n=>n===1?y:s(n))}${row('Toilet and shower',()=>s(14))}</tbody>
+ <tfoot><tr><th scope="row">${fmt(S.date)}</th>${T.map(t=>{const b=cheap(t[0]);return `<td>${b?`<button class="btn small" type="button" data-see="${b}">Berth ${b}, ${eur(price(S.route,S.date,b))}</button>`:'Booked up'}</td>`}).join('')}</tr></tfoot>`;
+}
+$('#share').addEventListener('click',e=>{const t=e.target.closest('[data-see]');if(!t)return;S.n=1;S.whole=0;S.sel=[+t.dataset.see];render(true);$('#top').scrollIntoView();center();$('#b'+S.sel[0]).focus({preventScroll:true})});
+
+/* ---------- route line ---------- */
+const mins=(t,i,a)=>{const[h,m]=t.split(':').map(Number);return h*60+m+(h<12?1440:0)};
+function routeView(){
+ const R=ROUTES[S.route],st=R.stops.map(x=>[x[0],x[1],mins(x[1])]),a=st[0][2],z=st.at(-1)[2],P=m=>((m-a)/(z-a)*100).toFixed(2)+'%';
+ let gi=0;st.forEach((x,i)=>{if(i&&x[2]-st[i-1][2]>st[gi+1][2]-st[gi][2])gi=i-1});
+ const L0=1350,L1=1830,dur=z-a;
+ $('#rh').textContent=`${R.a} to ${R.b}, asleep by half past ten`;
+ $('#rl').textContent=`The corridor lights go down at 22:30. Nobody boards between ${st[gi][0]} and ${st[gi+1][0]}, so the people behind your door stay the same all night.`;
+ $('#line').innerHTML=`<div class="track"></div><div class="dark-h" style="--x:${P(L0)};--w:${((L1-L0)/dur*100).toFixed(2)}%;--o:${gi*2+1}"><span>Lights down, 22:30 to 06:30</span></div>`+st.map((x,i)=>`<div class="stop${i%2?' low':''}${i===st.length-1?' end':''}" style="left:${P(x[2])};--o:${i*2}"><i></i><div><b>${x[1]}</b>${x[0]}</div></div>`).join('');
+ const nd=d=>{const o=[1,2,3,4,5,6,0].filter(x=>d.includes(x));return list(o.map(x=>DAY[x]))};
+ $('#rlist').innerHTML=ROUTES.map((r,i)=>`<button type="button" data-route="${i}" aria-pressed="${i===S.route}"><b>${r.a} to ${r.b}</b><span>${r.stops[0][1]} to ${r.stops.at(-1)[1]}, ${nd(r.days)}</span><span class="pick">${i===S.route?ic('check')+'Chosen':'Choose'}</span></button>`).join('');
+}
+$('#rlist').addEventListener('click',e=>{const t=e.target.closest('[data-route]');if(!t)return;setRoute(+t.dataset.route);$(`[data-route="${S.route}"]`).focus({preventScroll:true})});
+function setRoute(i){S.route=i;S.sel=[];S.whole=0;render(true);center()}
+
+/* ---------- select: button + listbox, one part for the whole site ---------- */
+function select(host,id,label,opts,val,on,help){
+ host.innerHTML=`<span class="lab" id="${id}-l">${label}</span>${help?`<p class="help" id="${id}-h">${help}</p>`:''}<button type="button" class="ctl" id="${id}" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-p" aria-labelledby="${id}-l ${id}-v"${help?` aria-describedby="${id}-h"`:''}><span id="${id}-v"></span>${ic('down')}</button><ul class="pop" id="${id}-p" role="listbox" aria-labelledby="${id}-l" hidden>${opts.map((o,i)=>`<li class="opt" role="option" id="${id}-${i}" data-i="${i}">${ic('check')}<span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></li>`).join('')}</ul>`;
+ const b=$('#'+id),p=$('#'+id+'-p'),li=$$('.opt',p);let at=0,buf='',tm;
+ const mark=i=>{at=Math.max(0,Math.min(opts.length-1,i));li.forEach((x,j)=>x.classList.toggle('on',j===at));b.setAttribute('aria-activedescendant',li[at].id);li[at].scrollIntoView&&li[at].scrollIntoView({block:'nearest'})};
+ const open=o=>{if(o)closeAll(p);p.hidden=!o;b.setAttribute('aria-expanded',o);if(o){p.classList.toggle('up',innerHeight-b.getBoundingClientRect().bottom<p.offsetHeight+12&&b.getBoundingClientRect().top>p.offsetHeight+12);mark(opts.findIndex(x=>x[0]===val))}else b.removeAttribute('aria-activedescendant')};
+ const set=v=>{val=v;const i=opts.findIndex(x=>x[0]===v);$('#'+id+'-v').textContent=opts[i][1];li.forEach((x,j)=>x.setAttribute('aria-selected',j===i))};
+ const choose=i=>{const v=opts[i][0],ch=v!==val;set(v);open(false);b.focus();if(ch)on(v)};
+ p._close=()=>open(false);
+ b.onclick=()=>open(p.hidden);
+ p.onmousemove=e=>{const l=e.target.closest('.opt');if(l&&+l.dataset.i!==at)mark(+l.dataset.i)};
+ p.onclick=e=>{const l=e.target.closest('.opt');if(l)choose(+l.dataset.i)};
+ b.onkeydown=e=>{const k=e.key,o=!p.hidden;
+  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();o?mark(at+(k==='ArrowDown'?1:-1)):open(true)}
+  else if(o&&(k==='Home'||k==='End')){e.preventDefault();mark(k==='Home'?0:opts.length-1)}
+  else if(o&&(k==='Enter'||k===' ')){e.preventDefault();choose(at)}
+  else if(o&&k==='Escape'){e.preventDefault();open(false)}
+  else if(o&&k==='Tab')open(false);
+  else if(k.length===1&&k!==' '&&!e.ctrlKey&&!e.metaKey){clearTimeout(tm);buf+=k.toLowerCase();tm=setTimeout(()=>buf='',600);const i=opts.findIndex(x=>x[1].toLowerCase().startsWith(buf));if(i>=0){if(!o)open(true);mark(i)}}};
+ set(val);return{set,get:()=>val};
+}
+function closeAll(but){$$('.pop').forEach(p=>{if(p!==but&&!p.hidden)p._close&&p._close()});if(!but||but.id!=='nav')menu(false)}
+document.addEventListener('pointerdown',e=>{$$('.pop:not([hidden])').forEach(p=>{if(!p.parentElement.contains(e.target))p._close()});if(!e.target.closest('.bar'))menu(false)});
+const menu=o=>{$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o)};
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
+$('#nav').onclick=()=>menu(false);
+$('.bar').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}});
+
+const routeSel=select($('#f-route'),'route','Route',ROUTES.map((r,i)=>[i,`${r.a} to ${r.b}`,`${r.stops[0][1]} to ${r.stops.at(-1)[1]}`]),S.route,setRoute);
+const nSel=select($('#f-n'),'people','Travellers',[1,2,3,4].map(n=>[n,String(n)]),S.n,n=>{S.n=n;S.whole=0;S.sel=[];render(true);center()});
+
+/* ---------- night field and calendar ---------- */
+const cal=$('#cal');let cm=null,cf=null;
+function nightErr(t){const e=$('#night-err'),i=$('#night');e.hidden=!t;e.innerHTML=t?ic('err')+`<span>${t}</span>`:'';t?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')}
+function parseNight(t){t=t.trim().toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s*/,'');let m,d,mo,y;
+ if(m=t.match(/^(\d{4})-(\d\d?)-(\d\d?)$/))[,y,mo,d]=m.map(Number);
+ else if(m=t.match(/^(\d\d?)[\/. -](\d\d?)(?:[\/. -](\d{2,4}))?$/)){d=+m[1];mo=+m[2];y=+m[3]||0}
+ else if(m=t.match(/^(\d\d?)(?:st|nd|rd|th)?\s*([a-z]{3,})\.?,?\s*(\d{4})?$/)){d=+m[1];mo=MON.findIndex(x=>m[2].startsWith(x.toLowerCase()))+1;y=+m[3]||0}
+ if(!d||!mo||mo>12)return null;if(y&&y<100)y+=2000;const mk=y=>iso(new Date(y,mo-1,d));if(!y){y=D(TODAY).getFullYear();if(mk(y)<MIN)y++}
+ const r=mk(y);return D(r).getDate()===d?r:null}
+function tryNight(){const v=$('#night').value;if(v===fmtY(S.date))return nightErr('');const d=parseNight(v);
+ if(!d)return nightErr(`Write a date such as ${fmt(DEF).slice(4)}.`);
+ if(d<MIN||d>MAX)return nightErr(`Choose a night from ${fmt(MIN)} to ${fmt(MAX)}.`);
+ if(!runs(S.route,d)){const n=nextRun(S.route,d,1)||nextRun(S.route,d,-1);return nightErr(`No train on ${fmt(d)}. Next: ${fmt(n)}.`)}
+ S.date=d;render(true);center()}
+$('#night').addEventListener('change',tryNight);
+$('#night').addEventListener('keydown',e=>{if(e.key==='Enter')tryNight();if(e.key==='ArrowDown'){e.preventDefault();calOpen(true)}});
+$('#night').addEventListener('focus',e=>e.target.select());
+function calOpen(o){if(o){closeAll(cal);cm=S.date.slice(0,7);cf=S.date;drawCal();cal.hidden=false;const over=cal.getBoundingClientRect().right-document.documentElement.clientWidth+16;cal.style.left=over>0?-over+'px':'';focusDay()}else{cal.hidden=true;cal.style.left=''}$('#calbtn').setAttribute('aria-expanded',o)}
+cal._close=()=>calOpen(false);
+$('#calbtn').onclick=()=>calOpen(cal.hidden);
+const focusDay=()=>{const e=$(`[data-d="${cf}"]`,cal);e&&e.focus({preventScroll:true})};
+const mShift=(m,n)=>{const[y,k]=m.split('-').map(Number);return iso(new Date(y,k-1+n,1)).slice(0,7)};
+function drawCal(){const[y,m]=cm.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,n=new Date(y,m,0).getDate();let c=[],rows='';
+ for(let i=0;i<lead;i++)c.push('<td></td>');
+ for(let d=1;d<=n;d++){const s=`${cm}-${String(d).padStart(2,'0')}`,ok=runs(S.route,s),f=ok?freeOf(S.route,s):[],can=f.length>0,dd=D(s);
+  c.push(`<td><button type="button" class="day" data-d="${s}" tabindex="${s===cf?0:-1}" aria-selected="${s===S.date}" ${can?'':'aria-disabled="true"'} aria-label="${LONG[dd.getDay()]} ${d} ${MONTH[m-1]}, ${can?'from '+eur(minFare(S.route,s)):ok?'full':'no train'}">${d}${can?`<small>${eur(minFare(S.route,s))}</small>`:ok?'<small>Full</small>':''}</button></td>`)}
+ while(c.length%7)c.push('<td></td>');for(let i=0;i<c.length;i+=7)rows+=`<tr>${c.slice(i,i+7).join('')}</tr>`;
+ cal.innerHTML=`<header><button type="button" class="btn small sq" data-m="-1" aria-label="Month before" ${cm<=MIN.slice(0,7)?'disabled':''}>${ic('left')}</button><strong aria-live="polite">${MONTH[m-1]} ${y}</strong><button type="button" class="btn small sq" data-m="1" aria-label="Month after" ${cm>=MAX.slice(0,7)?'disabled':''}>${ic('right')}</button></header><table role="grid" aria-label="${MONTH[m-1]} ${y}"><thead><tr>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><p class="note">Cheapest free berth that night. No price: no train.</p>`}
+cal.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),d=e.target.closest('[data-d]');
+ if(m){const dir=m.dataset.m;cm=mShift(cm,+dir);cf=cm+'-01';drawCal();const b=$(`[data-m="${dir}"]`,cal);(b.disabled?$('[data-m]:not([disabled])',cal):b).focus()}
+ if(d&&d.getAttribute('aria-disabled')!=='true'){S.date=d.dataset.d;calOpen(false);render(true);center();$('#calbtn').focus()}});
+cal.addEventListener('keydown',e=>{if(e.key==='Escape'){calOpen(false);$('#calbtn').focus();return}if(!e.target.dataset.d)return;
+ const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];let t=null;if(mv)t=add(cf,mv);else if(e.key==='PageUp'||e.key==='PageDown')t=mShift(cm,e.key==='PageUp'?-1:1)+'-01';
+ if(t){e.preventDefault();if(t.slice(0,7)<MIN.slice(0,7)||t.slice(0,7)>MAX.slice(0,7))return;cf=t;cm=t.slice(0,7);drawCal();focusDay()}});
+
+/* ---------- pay ---------- */
+let busy=false,knock,sample;
+const KNOCK=[['60','60 minutes before'],['45','45 minutes before'],['30','30 minutes before'],['0','No knock','You set your own alarm']];
+const SAMPLE=[['4242 4242 4242 4242','Payment goes through'],['4000 0000 0000 0002','Bank declines the card'],['4000 0000 0000 0119','Someone books the berth first']];
+const fld=(id,label,attrs,val='',help='')=>`<div class="f"><label for="${id}">${label}</label>${help?`<p class="help" id="${id}-h">${help}</p>`:''}<input class="ctl" id="${id}" name="${id}" value="${esc(val)}" ${attrs} required aria-describedby="${help?id+'-h ':''}${id}-e"><p class="err" id="${id}-e" hidden></p></div>`;
+function summary(sel,n,o){const R=ROUTES[o.route],bk=booked(o.route,o.date),rs=roomsSel(sel),oth=rs.flatMap(r=>others(r,sel));
+ return{pic:roomPic(rs,sel,bk,o.id),bk,keys:`<div class="keys"><p class="own"><b>Behind ${n===1?'your':'each'} curtain:</b> ${n===1?'only you':'one of you'}</p>${rs.map(r=>{const k=others(r,sel).length;return `<p class="${k?'shr':'own'}"><b>Behind door ${r.r}:</b> ${k?(n===1?'you':'your party')+' and '+pl(k,'other'):n===1?'only you':'only your party'}</p>`}).join('')}<p class="all"><b>Down the corridor:</b> all 14 beds</p></div>`,
+ rows:`<div><dt>Leaves ${R.a}</dt><dd>${fmt(o.date)}, ${R.stops[0][1]}</dd></div><div><dt>Arrives ${R.b}</dt><dd>${fmt(add(o.date,1))}, ${R.stops.at(-1)[1]}</dd></div>`}}
+function payView(){
+ $('#payh').textContent=`Book ${berths(S.sel)}`;$('#payerr').innerHTML='';
+ $('#fields').innerHTML=`<fieldset><legend>Who is travelling</legend>${Array.from({length:S.n},(_,i)=>fld('name'+i,S.n>1?`Traveller ${i+1}, full name`:'Full name',i?'autocomplete="off"':'autocomplete="name"',draft.names[i]||'')).join('')}${fld('email','Email','type="email" autocomplete="email" inputmode="email" spellcheck="false"',draft.email)}<div class="f" id="f-knock"></div></fieldset>
+ <fieldset><legend>Card</legend><div class="f demo" id="f-sample"></div>${fld('card','Card number','autocomplete="cc-number" inputmode="numeric"',sample?sample.get():SAMPLE[0][0])}<div class="pair">${fld('exp','Expiry, MM/YY','autocomplete="cc-exp" inputmode="numeric"','09/29')}${fld('cvc','Security code','autocomplete="cc-csc" inputmode="numeric" maxlength="4"','123')}</div></fieldset>
+ <button class="btn main" id="paybtn" type="submit">Pay ${eur(total())}</button>`;
+ const R=ROUTES[S.route];
+ knock=select($('#f-knock'),'knock','Wake-up knock',KNOCK,draft.knock,v=>{draft.knock=v;store.set('draft',draft)},`The attendant knocks on the door before ${R.b}, ${R.stops.at(-1)[1]}.`);
+ sample=select($('#f-sample'),'sample','Sample card for this demo',SAMPLE,sample?sample.get():SAMPLE[0][0],v=>{$('#card').value=v;setErr('card','')},'Nothing is charged. Choose what should happen when you pay.');
+ const s=summary(S.sel,S.n,{route:S.route,date:S.date,id:'p'});
+ $('#sum').innerHTML=s.pic+`<div class="in2"><dl class="rows">${s.rows}<div><dt>Carriage 24</dt><dd>Room ${list(roomsSel(S.sel).map(r=>r.r))}, ${berths(S.sel)}</dd></div></dl>${s.keys}<dl class="rows">${S.sel.length>1?S.sel.map(b=>`<div><dt>Berth ${b}</dt><dd>${eur(price(S.route,S.date,b))}</dd></div>`).join(''):''}<div class="total"><dt>Total, tax included</dt><dd>${eur(total())}</dd></div></dl><p class="help">All your money back until ${D(S.date)-D(TODAY)>=8*864e5?fmt(add(S.date,-7)):'7 days before departure'}.</p></div>`;
+ paint($('#sum'),S.sel,s.bk,false);
+}
+function setErr(id,t){const i=$('#'+id),e=$('#'+id+'-e');e.hidden=!t;e.innerHTML=t?ic('err')+`<span>${t}</span>`:'';t?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return !t}
+function check(id){const v=$('#'+id).value.trim(),dg=v.replace(/\D/g,'');
+ if(id.startsWith('name'))return setErr(id,v.length<2?'Enter the name as it is on the ID card or passport.':'');
+ if(id==='email')return setErr(id,/^\S+@\S+\.\S+$/.test(v)?'':'Enter an email address, such as ada@example.com.');
+ if(id==='card')return setErr(id,dg.length>=13&&dg.length<=19?'':'Enter the full card number, 13 to 19 digits.');
+ if(id==='cvc')return setErr(id,/^\d{3,4}$/.test(v)?'':'Enter the 3 or 4 digits.');
+ if(id==='exp'){const m=dg.length===4&&+dg.slice(0,2)>=1&&+dg.slice(0,2)<=12&&'20'+dg.slice(2)+'-'+dg.slice(0,2)>=TODAY.slice(0,7);return setErr(id,m?'':'Enter a month and year from today on, such as 09/29.')}
+ return true}
+$('#form').addEventListener('input',e=>{const t=e.target;if(t.getAttribute('aria-invalid'))check(t.id);if(t.id.startsWith('name'))draft.names[+t.id.slice(4)]=t.value;if(t.id==='email')draft.email=t.value;store.set('draft',draft)});
+$('#form').addEventListener('focusout',e=>{if(['email','card','exp'].includes(e.target.id)&&e.target.value.trim())check(e.target.id)});
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(busy)return;
+ const bad=$$('#form input').map(i=>i.id).filter(id=>!check(id));if(bad.length){$('#'+bad[0]).focus();return}
+ busy=true;$('#payerr').innerHTML='';const b=$('#paybtn'),sum=total(),card=$('#card').value.replace(/\D/g,'');b.setAttribute('aria-busy','true');b.disabled=true;b.innerHTML=`<span class="spin"></span>Paying ${eur(sum)}`;
+ setTimeout(()=>{busy=false;
+  const alertBox=h=>{$('#payerr').innerHTML=`<div class="alert" role="alert">${ic('err')}<div>${h}</div></div>`;b.removeAttribute('aria-busy');b.disabled=false;b.textContent=`Pay ${eur(sum)}`;$('#payh').focus()};
+  const key=S.route+S.date;
+  if(card.endsWith('0002'))return alertBox(`<b>Your bank declined the card.</b> Nothing was charged and ${berths(S.sel)} ${S.sel.length>1?'are':'is'} still free. Use another card, or ask your bank.`);
+  if(card.endsWith('0119')){const g=S.sel[0];extra[key]=[...(extra[key]||[]),g];store.set('taken',extra);S.whole=0;S.sel=[];render();alertBox(`<b>Berth ${g} was booked by someone else while you paid.</b> Nothing was charged. <a href="#carriage">Pick another berth</a>; your details stay filled in.`);b.disabled=true;b.textContent=`Berth ${g} is gone`;return}
+  ticket={ref:'NJ'+(hash(key+S.sel+Date.now()).toString(36).toUpperCase()+'7K4Q').slice(0,5),route:S.route,date:S.date,sel:S.sel.slice().sort((a,b)=>a-b),n:S.n,sum,names:draft.names.slice(0,S.n),knock:draft.knock,off:false};
+  extra[key]=[...(extra[key]||[]),...S.sel];store.set('taken',extra);store.set('ticket',ticket);S.whole=0;S.sel=[];location.hash='#ticket'},1300)});
+
+/* ---------- ticket ---------- */
+function refund(t){const d=Math.round((D(t.date)-D(TODAY))/864e5);return d>=7?t.sum:d>=1?t.sum/2:0}
+function ticketView(){
+ const t=ticket,R=ROUTES[t.route],s=summary(t.sel,t.n,{route:t.route,date:t.date,id:'t'}),k=KNOCK.find(x=>x[0]===t.knock);
+ if(t.off){$('#tix').innerHTML=`<h1 id="tixh" tabindex="-1">Booking ${t.ref} is cancelled</h1><p class="lead">${berths(t.sel).replace('b','B')} on ${fmt(t.date)} ${t.sel.length>1?'are':'is'} free again. ${t.back?`${eur(t.back)} goes back to your card.`:'No refund on the day of travel.'}</p><div class="acts"><a class="btn main" href="#carriage">Pick another night</a></div>`;return}
+ $('#tix').innerHTML=`<h1 id="tixh" tabindex="-1">${berths(t.sel).replace('b','B')} ${t.sel.length>1?'are':'is'} yours</h1><div class="ticket">${s.pic}<div class="in2"><p class="big">${R.a} to ${R.b}</p><dl class="rows">${s.rows}<div><dt>Carriage 24</dt><dd>Room ${list(roomsSel(t.sel).map(r=>r.r))}, ${berths(t.sel)}</dd></div><div><dt>${t.n>1?'Travellers':'Traveller'}</dt><dd>${esc(list(t.names))}</dd></div><div><dt>Wake-up knock</dt><dd>${k[1]}</dd></div><div><dt>Booking</dt><dd>${t.ref}</dd></div><div><dt>Paid</dt><dd>${eur(t.sum)}</dd></div></dl>${s.keys}</div></div>
+ <div class="acts"><button class="btn main" type="button" id="ics">Add to calendar</button><a class="btn" href="#carriage">Book another berth</a><button class="btn" type="button" id="cancel">Cancel booking</button></div><p class="lead" id="icsm" role="status">Show this page on your phone when you board. It stays under "My ticket".</p>`;
+ paint($('#tix'),t.sel,s.bk,false);
+ $('#ics').onclick=()=>{const c=(d,x)=>d.replace(/-/g,'')+'T'+x.replace(':','')+'00',txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nightjar Sleeper//EN','BEGIN:VEVENT','UID:'+t.ref+'@nightjar.example','DTSTAMP:'+c(TODAY,'12:00')+'Z','DTSTART:'+c(t.date,R.stops[0][1]),'DTEND:'+c(add(t.date,1),R.stops.at(-1)[1]),`SUMMARY:Night train ${R.a} to ${R.b}\\, ${berths(t.sel).replace(/,/g,'\\,')}`,`DESCRIPTION:Carriage 24. Booking ${t.ref}.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');try{a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}))}catch(e){a.href='data:text/calendar,'+encodeURIComponent(txt)}a.download=`nightjar-${t.ref}.ics`;a.click();$('#icsm').textContent=`Saved nightjar-${t.ref}.ics. Open it to add the night to your calendar.`};
+ $('#cancel').onclick=()=>{const g=refund(t),d=$('#dlg');d.innerHTML=`<h2 id="dlgh">Cancel ${berths(t.sel)} on ${fmt(t.date)}?</h2><p>${g?`You get ${eur(g)} of ${eur(t.sum)} back.`:'You get no money back on the day of travel.'} ${t.sel.length>1?'The berths go':'The berth goes'} back on sale at once.</p><div class="acts"><button class="btn" type="button" id="dno">Keep booking</button><button class="btn bad" type="button" id="dyes">Cancel booking</button></div>`;
+  d.showModal?d.showModal():d.setAttribute('open','');$('#dno').focus();
+  const shut=()=>{d.close?d.close():d.removeAttribute('open')};$('#dno').onclick=()=>{shut();$('#cancel').focus()};
+  $('#dyes').onclick=()=>{shut();const key=t.route+t.date;extra[key]=(extra[key]||[]).filter(b=>!t.sel.includes(b));store.set('taken',extra);t.off=true;t.back=g;store.set('ticket',t);ticketView();mine();$('#tixh').focus()}};
+}
+const mine=()=>{$('#myticket').hidden=!ticket||ticket.off};
+
+/* ---------- views, theme ---------- */
+function go(first){let h=location.hash;if(h==='#pay'&&S.sel.length<S.n||h==='#ticket'&&!ticket){h='#top'}
+ const v=h==='#pay'?'pay':h==='#ticket'?'ticket':'main',was=$('main:not([hidden])').id.slice(2);
+ ['main','pay','ticket'].forEach(x=>$('#v-'+x).hidden=x!==v);mine();closeAll();
+ document.title=v==='pay'?'Book and pay | Nightjar Sleeper':v==='ticket'?'Your ticket | Nightjar Sleeper':'Nightjar Sleeper: pick a berth, see who shares your door';
+ if(v==='pay'){payView();scrollTo(0,0);if(!first)$('#payh').focus()}
+ else if(v==='ticket'){ticketView();scrollTo(0,0);if(!first)$('#tixh').focus()}
+ else{render();center();const el=h.length>1&&$(h);if(el&&(was!=='main'||first)){h==='#top'||h==='#carriage'?scrollTo(0,0):el.scrollIntoView();if(h==='#carriage'&&!first)el.focus({preventScroll:true})}}}
+addEventListener('hashchange',()=>go());
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):{matches:false};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mq.matches};
+const th=store.get('theme');if(th)document.documentElement.dataset.theme=th;
+const themeBtn=()=>{$('#theme').textContent=isDark()?'Light':'Dark';$('#theme').setAttribute('aria-label',isDark()?'Light page':'Dark page')};
+$('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);themeBtn()};
+mq.addEventListener&&mq.addEventListener('change',themeBtn);
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;center()}});
+themeBtn();buildCar();go(true);
+</script>
+</body>
+</html>

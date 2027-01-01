@@ -1,0 +1,1 @@
+Design a browser extension side panel for students and researchers: save a passage from any page with a note, see what they saved on this page before, and export with sources. Show it inside a plain made-up browser window next to a made-up article.

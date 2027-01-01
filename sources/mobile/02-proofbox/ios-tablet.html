@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" data-os="ios">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofbox, night shift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,600&display=swap">
+<style>
+:root{color-scheme:light dark;--field:#A9C7F8;--shelf:#4F7FDB;--shelf-2:#2F5DB8;--panel:#F1F5FF;--raise:#FFFFFF;--sunk:#DCE7FC;--ink:#0B1B40;--muted:#35476F;--line:#C0D1F3;--edge:#6F83AE;--act:#1238C9;--on-act:#FFFFFF;--soft:#CBDBFC;--on-soft:#0B2A8F;--bad:#9C0D1C;--bad-bg:#FFE4E1;--glass:#FFFFFF;--band:#1238C9;--jar:rgba(255,255,255,.34);--scrim:rgba(8,20,54,.42);--lift:0 10px 30px rgba(11,27,64,.24);--page:#DDE6F7}
+@media (prefers-color-scheme:dark){:root{--field:#0F1E46;--shelf:#35549F;--shelf-2:#1D3470;--panel:#172856;--raise:#213568;--sunk:#0F1E46;--ink:#EBF1FF;--muted:#AEBFE6;--line:#34497F;--edge:#7F94C6;--act:#9DBBFF;--on-act:#08153A;--soft:#2C458A;--on-soft:#DCE7FF;--bad:#FFA39A;--bad-bg:#4B1E30;--glass:#D5E3FF;--band:#5B8BFF;--jar:rgba(157,187,255,.14);--scrim:rgba(3,8,24,.6);--lift:0 10px 30px rgba(0,0,0,.5);--page:#070E22}}
+:where(*,*::before,*::after){box-sizing:border-box}
+:where(h1,h2,h3,p,ul){margin:0;padding:0}:where(ul){list-style:none}:where(button,input,textarea){font:inherit;color:inherit}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);display:grid;place-items:center;-webkit-font-smoothing:antialiased}
+#screen{position:relative;overflow:hidden;background:var(--field);color:var(--ink);-webkit-user-select:none;user-select:none}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ic{flex:none;width:20px;height:20px}
+svg.ic.fill .nf{stroke:var(--soft)}
+.bad{color:var(--bad)}.bad .ic{display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px}
+#status{position:absolute;inset:0 0 auto;height:24px;display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums;z-index:2}
+#status .r{display:flex;gap:6px;align-items:center}
+#main{position:absolute}
+/* shelf of jars */
+.shelf{position:relative;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:linear-gradient(var(--shelf) 0 5px,var(--shelf-2) 5px) 0 var(--h)/100% 16px no-repeat}
+.shelf::-webkit-scrollbar{display:none}
+.slot{flex:1 1 0;min-width:104px;display:grid;grid-template-rows:var(--h) 16px auto;padding:0;border:0;background:none;text-align:center}
+.slot .stand{align-self:end;justify-self:center;display:block;position:relative;line-height:0}
+.slot .cap{grid-row:3;display:block;margin-top:8px;padding:6px 0;border-radius:12px;line-height:20px}
+.cap b,.cap>span{display:block}.cap b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cap span{font-variant-numeric:tabular-nums}
+.cap .bad{white-space:nowrap;margin:0 -6px;display:block;font-weight:600}
+button.slot:active .cap{background:var(--soft)}
+.slot.open{flex:0 0 456px;grid-template-columns:176px 1fr;column-gap:24px;text-align:left}
+.slot.open .stand{grid-area:1/1;justify-self:start}
+.say{grid-area:1/2;align-self:end;padding-bottom:12px}
+.say h2{font-weight:700}.say .sub,.say .tmp,.say .bigl{font-variant-numeric:tabular-nums}
+.say .sub{color:var(--ink)}
+.big{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:68px;line-height:72px;white-space:nowrap;margin-top:8px;letter-spacing:-.01em}
+.bigl{font-weight:600;margin-bottom:8px}
+.big.long{font-size:52px}
+.st{display:flex;gap:6px;align-items:flex-start}.st .ic{margin-top:1px}.st.bad{font-weight:600}.st.bad .ic{width:20px;height:20px;margin-right:0}
+.tmp{margin-top:2px}.say .btn{margin-top:8px}
+.under{grid-area:3/1/4/3;display:flex;align-items:center;gap:12px;margin-top:14px}
+.why{line-height:18px;max-width:132px}
+.grip{touch-action:none;cursor:ns-resize;border-radius:20px}
+.knob{position:absolute;right:-16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1238C9;box-shadow:0 2px 8px rgba(11,27,64,.35)}
+.jar{display:block}.jar .gl{fill:var(--jar);stroke:var(--glass);stroke-width:2.5}.jar .rim{fill:var(--glass)}
+.jar .shine{stroke:#fff;stroke-opacity:.5;stroke-linecap:round;fill:none}
+.jar .band{stroke:var(--band);fill:none;stroke-linecap:round}.jar .bandhi{stroke:#A9C2FF;fill:none;stroke-linecap:round}
+.jar .tk path{stroke:#0B1B40;stroke-opacity:.6;stroke-width:1.5}.jar .tk text{font:600 12px/1 system-ui,sans-serif;fill:#0B1B40}
+.jar .tk.ondark path{stroke:#fff}.jar .tk.ondark text{fill:#fff}.jar .tk .air path{stroke:var(--ink)}.jar .tk .air text{fill:var(--ink)}
+.none{align-self:center;padding-top:60px}.none h2{font-weight:700}.none p{margin:6px 0 18px}
+/* plan until opening */
+.plan{display:flex;background:var(--panel);overflow:hidden}
+.grid{flex:1;min-width:0;padding:10px 0 8px 20px}
+.lane{display:flex;align-items:stretch}.ov{flex:0 0 136px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:5px;line-height:19px}
+.ov b{font-weight:600}.ov span{color:var(--muted);font-variant-numeric:tabular-nums}
+.trk{position:relative;flex:1;height:60px}
+.axis .ov{color:var(--muted);padding-bottom:0;justify-content:center}.axis .trk{height:22px}
+.axis .trk span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums;color:var(--muted);line-height:22px}
+.axis .half{top:9px;width:4px;height:4px;border-radius:50%;background:var(--edge)}.axis .trk .now{transform:none;color:var(--ink);font-weight:600}
+.lane:not(.axis) .trk::before{content:"";position:absolute;inset:20px 0 2px;border-radius:10px 0 0 10px;background:var(--sunk)}
+.bar{position:absolute;top:20px;height:38px;border:0;padding:0 8px;border-radius:10px;background:var(--c);color:#14100A;text-align:left;font-weight:600;box-shadow:inset 0 0 0 1.500px var(--d)}
+.bar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar.dk{color:#fff}
+.bar::after{content:"";position:absolute;inset:-2px -5px}
+.bar.on{box-shadow:inset 0 0 0 3px var(--act)}
+.bar.hot{border-radius:0 10px 10px 0;background:#F0752B;box-shadow:none;color:#1E0D02}
+.cool{position:absolute;top:20px;height:38px;background:linear-gradient(90deg,var(--c),transparent);opacity:.5;border-radius:0 10px 10px 0}
+.coolt{position:absolute;top:20px;line-height:38px;padding-left:12px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk{position:absolute;top:6px;width:6px;height:16px;margin-left:-3px;border-radius:3px;background:var(--act)}
+.gap{position:absolute;top:12px;height:4px;background:var(--bad);border-radius:2px}
+.gapt{position:absolute;top:-6px;margin-left:8px;color:var(--bad);font-weight:600;line-height:17px;white-space:nowrap}
+.door{flex:0 0 188px;border:0;background:var(--soft);text-align:left;padding:16px 12px 16px 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.door b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:40px;line-height:44px;font-variation-settings:"wdth" 110}
+.door .bad,.door .fine{margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--bad-bg);font-weight:600;line-height:18px}.door .fine{background:var(--panel);display:flex;gap:6px;align-items:center}
+/* ovens */
+.ovens{display:grid;grid-template-columns:1fr 372px;gap:16px;height:100%}.stack{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.oven{background:var(--panel);display:grid;min-height:0;padding:16px 20px}
+.stack .oven{grid-template:auto auto 1fr/minmax(0,1fr) 260px;column-gap:20px;row-gap:8px}
+.stack .oven header{grid-area:1/1}.stack .front{grid-area:2/1}.stack .ctl{grid-area:1/2/3/3}.stack .set{grid-area:3/2;align-self:end}.stack .q{grid-area:3/1}
+.oven.r{grid-template-rows:auto auto auto auto 1fr;row-gap:12px}
+.oven header{display:flex;align-items:baseline;gap:10px}.oven header p{color:var(--muted)}
+.oven h2,.det h2{font-weight:700}.oven h3,.tot h3{font-weight:600;color:var(--muted)}
+.mouth{display:block;width:100%;height:auto}.mouth .tray{stroke:#C7B6AC;stroke-width:3;stroke-linecap:round}
+.loaf{flex:none}.loaf path{fill:var(--c);stroke:var(--d);stroke-width:1.300;stroke-linejoin:round;stroke-linecap:round}.loaf .sc{fill:none}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:center}.stack .ctl{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.clock span{display:block;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:48px;line-height:50px;min-width:140px}.clock small{font-size:inherit;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;min-height:52px}.row small{display:block;font-size:inherit;color:var(--muted)}
+.q{position:relative;min-height:0;display:flex;flex-direction:column}.q ul{min-height:0;overflow-y:auto;scrollbar-width:none}
+.q li{display:flex;align-items:center;gap:10px;min-height:52px}.q li div{flex:1;min-width:0;line-height:20px}.q li b,.q li div>span{display:block;font-weight:600;font-variant-numeric:tabular-nums}.q li div>span{font-weight:400;color:var(--muted)}.q li div>span.bad{color:var(--bad)}.q .nil{color:var(--muted)}
+/* orders */
+.orders{display:grid;grid-template-columns:304px minmax(0,1fr) 268px;gap:16px;height:100%}
+.lst,.det,.tot{min-height:0}.lst{display:flex;flex-direction:column;gap:12px}
+.names{overflow-y:auto;scrollbar-width:none;flex:1}
+.names button{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:0;background:none}
+.names .t{min-width:0}.names b,.names .t>span{display:block}.names b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.names time{font-variant-numeric:tabular-nums}
+.names .t .ic{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
+.find{position:relative;display:flex;align-items:center}.find>.ic{position:absolute;left:14px;pointer-events:none}.find input{width:100%;-webkit-appearance:none;appearance:none}.find input::-webkit-search-cancel-button{display:none}.find button{position:absolute;right:0;border:0;background:none;display:grid;place-items:center}
+input::placeholder{color:var(--muted);opacity:1}input,textarea{-webkit-user-select:text;user-select:text}
+.det,.tot{background:var(--panel);padding:20px 24px;overflow-y:auto;scrollbar-width:none}.det,.tot{align-self:start;max-height:100%}.tot{padding:20px}
+.det header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.det header p{color:var(--muted)}.pk{font-variant-numeric:tabular-nums;white-space:nowrap}.pk b{color:var(--ink)}
+.det.none{padding:28px 24px;text-align:left}
+.alert{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--bad-bg)}.alert>.ic{color:var(--bad);width:24px;height:24px}.alert div{flex:1}
+.items{margin:12px 0 16px}.items li{display:flex;align-items:center;gap:12px;min-height:60px}.items li div{flex:1;line-height:21px}.items b{display:block;font-weight:600}.items div>span{color:var(--muted);font-variant-numeric:tabular-nums}.items div>.bad{color:var(--bad)}
+.items strong{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:28px}
+.cb{border:0;background:none;padding:0;display:grid;place-items:center}.cb i{display:grid;place-items:center;border:2px solid var(--edge)}.cb[aria-checked=true] i{background:var(--act);border-color:var(--act);color:var(--on-act)}
+textarea{width:100%;resize:none;display:block}
+.tot li{display:grid;grid-template-columns:1fr auto;padding-top:14px;line-height:20px}.tot .v{font-variant-numeric:tabular-nums}.tot li.bad span{font-weight:600}
+.mt{grid-column:1/3;position:relative;height:12px;margin-top:5px}.mt i{position:absolute;top:0;bottom:0;border-radius:6px}.sp{left:0;background:var(--line)}.nd{left:0;background:var(--c);box-shadow:inset 0 0 0 1.500px var(--d)}.ms2{background:var(--bad);margin-left:2px}
+/* controls shared by both systems */
+.btn{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:600}
+.pri{background:var(--act);color:var(--on-act)}.ton{background:var(--soft);color:var(--on-soft)}.txt{background:none;color:var(--act)}
+.btn:active,.stp button:active,.sel:active{filter:brightness(.92)}
+.btn:disabled{background:var(--sunk);color:var(--muted);filter:none}
+.stp{display:inline-flex;align-items:center;background:var(--raise)}.stp button{border:0;background:none;color:var(--act);display:grid;place-items:center}.stp button:disabled{color:var(--muted);opacity:.5}
+.stp output{min-width:66px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;line-height:18px;white-space:nowrap}.stp small{display:block;font-weight:400;color:var(--muted)}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:0;background:var(--raise)}
+.fld{position:relative}.fld .lb{display:block;color:var(--muted)}.fld small{font-size:inherit}
+.scrim{position:absolute;inset:0;background:var(--scrim);z-index:5}
+.sheet{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);box-shadow:var(--lift)}
+.fc{line-height:22px;display:grid;gap:8px;font-variant-numeric:tabular-nums;min-height:84px;align-content:start}
+.menu{position:absolute;z-index:9;min-width:264px;background:var(--raise);box-shadow:var(--lift);max-height:470px;overflow-y:auto}
+.fld .menu{top:calc(100% + 6px);right:0;left:0}.q .menu{right:0;max-height:none}.q .menu.up{transform:translateY(-100%)}
+.menu button{width:100%;border:0;background:none;display:flex;align-items:center;text-align:left;gap:8px}.menu small{display:block;color:var(--muted)}.menu .mk2{width:20px;flex:none;display:grid;color:var(--act)}.menu button:disabled{color:var(--muted);opacity:.6}
+.menu button:focus{background:var(--soft);outline:none}.menu hr{border:0;height:1px;background:var(--line);margin:6px 0}
+.toast{position:absolute;z-index:8;display:flex;align-items:center;gap:8px}.toast span{overflow:hidden;text-overflow:ellipsis}.toast button{flex:none;border:0;background:none;font-weight:600}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:240ms}
+@media (prefers-reduced-motion:no-preference){.btn,.slot .cap,.sw,.sw i{transition:background-color 120ms,transform 160ms,filter 100ms}}
+@media (prefers-contrast:more){:root{--muted:var(--ink);--line:var(--edge)}}
+#screen{width:1180px;height:820px;font:400 15px/20px -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+#status{padding:0 20px;font-size:13px}#status b{font-weight:600}
+#bar{position:absolute;inset:24px 24px auto;height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.lead b{font-size:17px;line-height:22px;display:block}.lead span{display:block}.tr{justify-self:end}
+.tabs{display:flex;padding:3px;border-radius:26px;background:color-mix(in srgb,var(--raise) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 2px 14px rgba(11,27,64,.16)}
+.tabs button{height:44px;padding:0 20px;border:0;border-radius:22px;background:none;display:flex;gap:8px;align-items:center;font-weight:600}.tabs .pill{display:grid}
+.tabs [aria-current]{background:var(--soft);color:var(--on-soft)}
+@media (prefers-reduced-transparency:reduce){.tabs,.glass{background:var(--raise)!important}}/* beats the glass fill only when the person asks for solid */
+#main{inset:88px 24px 24px}
+#main[data-tab=night]{inset:84px 0 24px}#main[data-tab=night] .shelf{padding:0 24px;height:416px}
+.plan{margin:0 24px;border-radius:28px;height:288px;position:absolute;left:0;right:0;bottom:0}
+.grid{padding-top:16px}.trk{height:76px}.axis .trk{height:24px}.lane:not(.axis) .trk::before{inset:30px 0 2px}.bar,.cool{top:30px;height:44px}.coolt{top:30px;line-height:44px}.mk{top:16px}.gap{top:22px}.gapt{top:3px}.ov{padding-bottom:8px}.bar{font-size:14px}
+.say h2,.det h2{font-size:22px;line-height:28px}.oven h2{font-size:20px;line-height:25px}.sub{font-size:15px}.none h2{font-size:28px;line-height:34px}
+.oven,.det,.tot{border-radius:28px}
+.oven h3,.tot h3{font-size:15px;line-height:20px}
+.btn{height:44px;padding:0 18px;border-radius:22px;font-size:17px;letter-spacing:-.02em}.say .btn{font-size:15px;height:44px;padding:0 16px}.btn .ic{width:18px;height:18px}/* slop-ok: small-target — the icon inside a 44 px button, not a target */
+.glass{background:color-mix(in srgb,var(--raise) 78%,transparent);box-shadow:0 2px 14px rgba(11,27,64,.16)}.txt{padding:0 8px}
+.stp{border-radius:22px;height:44px}.stp button{width:44px;height:44px;border-radius:22px}.stp output{font-size:15px}.stp small{font-size:12px;line-height:14px}
+.sel{height:48px;width:100%;padding:0 14px 0 16px;border-radius:16px;font-size:17px}.sel .ic{color:var(--act);width:18px}
+.sw{width:51px;height:44px;border:0;background:none;padding:0;display:grid;align-items:center;position:relative}.sw::before{content:"";grid-area:1/1;height:31px;border-radius:16px;background:var(--edge)}.sw i{grid-area:1/1;width:27px;height:27px;border-radius:50%;background:#fff;margin-left:2px;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.sw[aria-checked=true]::before{background:var(--act)}.sw[aria-checked=true] i{transform:translateX(20px)}
+.cb{width:44px;height:44px}.cb i{width:26px;height:26px;border-radius:50%}.cb:disabled i{border-style:dashed;opacity:.55}.cb .ic{width:16px;height:16px;stroke-width:3}
+.find input{height:44px;border:0;border-radius:22px;background:var(--panel);padding:0 44px 0 42px;font-size:17px}.find button{width:44px;height:44px}
+.seg{display:flex;padding:2px;border-radius:22px;background:color-mix(in srgb,var(--ink) 12%,transparent)}.seg button{flex:1;height:40px;border:0;border-radius:20px;background:none;font-weight:600;position:relative}.seg button::after{content:"";position:absolute;inset:-2px 0}.seg [aria-checked=true]{background:var(--raise);box-shadow:0 1px 4px rgba(11,27,64,.2)}
+.names{background:var(--panel);border-radius:24px;padding:6px;flex:0 1 auto}.names button{min-height:64px;padding:8px 14px;border-radius:18px}.names b{font-size:17px;line-height:22px}.names .t>span{color:var(--muted)}.names .t>.bad{color:var(--bad)}
+.names [aria-current=true]{background:var(--soft)}
+.items b{font-size:17px}.fld .lb{padding:0 0 6px 2px}
+textarea{border:0;border-radius:16px;background:var(--raise);padding:12px 16px;font-size:17px;line-height:22px}
+.sheet{width:540px;border-radius:36px;padding:16px 24px 24px}.sheet header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:16px}.sheet h2{font-size:17px;line-height:22px;font-weight:600}.sheet header .btn:first-child{justify-self:start}.sheet header .btn:last-child{justify-self:end}
+.form{display:grid;gap:16px}.fc{font-size:17px}
+.menu{border-radius:24px;padding:8px}.menu button{min-height:44px;padding:6px 12px;border-radius:16px;font-size:17px;line-height:21px}.menu small{font-size:13px;line-height:17px}.menu .ic{width:18px;height:18px}
+.toast{left:16px;max-width:392px;top:28px;min-height:52px;padding:4px 8px 4px 20px;border-radius:26px;background:var(--ink);color:var(--field);font-weight:600;white-space:nowrap;box-shadow:var(--lift)}.toast button{height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:3px}
+#home{position:absolute;bottom:7px;left:50%;width:300px;height:5px;margin-left:-150px;border-radius:3px;background:var(--ink);z-index:7;pointer-events:none}
+</style>
+</head>
+<body>
+<!-- [draft copy] All names, orders and amounts are made-up sample data. Icons: Lucide (ISC), stand-in for SF Symbols. -->
+<div id="screen" data-platform="ios" data-device="iPad Air 11 (M4)">
+<div id="status"></div>
+<header id="bar"></header>
+<main id="main"></main>
+<div id="layer"></div><div id="toast" role="status"></div>
+<div id="home"></div>
+</div>
+<script>
+(() => {
+const P = document.documentElement.dataset.os, IOS = P === 'ios';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- sample data: one made-up bakery, one night ---------- */
+const OPEN = 360, T0 = 167, started = Date.now();
+const now = () => T0 + (Date.now() - started) / 60000;
+const K = {
+  sour:    {n:'Country sour', unit:'loaf',  units:'loaves', c:'#F4E3BF', d:'#CDB17C', need:250, bake:42, cool:60, target:75, rate:.5, aim:'24 to 26°', g:900, shape:'boule', per:24, oven:'d1'},
+  brioche: {n:'Brioche',      unit:'bun',   units:'buns',   c:'#F8CB5B', d:'#CF9322', need:180, bake:18, cool:30, target:100,rate:.7, aim:'23 to 25°', g:80,  shape:'bun',   per:48, oven:'r'},
+  rye:     {n:'Dark rye',     unit:'tin',   units:'tins',   c:'#B98A5E', d:'#7E5632', need:230, bake:55, cool:90, target:40, rate:.4, aim:'27 to 29°', g:1000,shape:'tin',   per:16, oven:'d2'},
+  beet:    {n:'Beetroot',     unit:'loaf',  units:'loaves', c:'#E2688D', d:'#AD3560', need:240, bake:38, cool:60, target:60, rate:.5, aim:'24 to 26°', g:700, shape:'boule', per:18, oven:'d1'},
+  cocoa:   {n:'Cocoa cherry', unit:'loaf',  units:'loaves', c:'#71493A', d:'#45271C', need:230, bake:45, cool:60, target:65, rate:.5, aim:'23 to 25°', g:600, shape:'baton', per:14, oven:'d2', dark:1},
+  spinach: {n:'Spinach',      unit:'roll',  units:'rolls',  c:'#A9BE68', d:'#748A34', need:190, bake:22, cool:30, target:90, rate:.5, aim:'24 to 26°', g:70,  shape:'bun',   per:72, oven:'r'},
+  baguette:{n:'Baguettes',    unit:'baguette',units:'baguettes', c:'#EFCF93', d:'#BE9040', need:240, bake:24, cool:20, target:50, rate:.6, aim:'23 to 25°', g:350, shape:'baton', per:60, oven:'d2'},
+  cinnamon:{n:'Cinnamon buns',unit:'bun',   units:'buns',   c:'#DDA566', d:'#A06A2C', need:180, bake:20, cool:20, target:80, rate:.7, aim:'24 to 26°', g:95,  shape:'bun',   per:36, oven:'r'},
+  milk:    {n:'Milk rolls',   unit:'roll',  units:'rolls',  c:'#F8EAD2', d:'#CDB084', need:190, bake:16, cool:20, target:90, rate:.7, aim:'24 to 26°', g:60,  shape:'bun',   per:40, oven:'r'}
+};
+const S = {
+  tab:'night', sel:'sour', draft:null, drag:false, order:'school', filter:'all', q:'',
+  jars:[
+    {id:'sour',   k:'sour',   pcs:24, rise:73, at:T0, want:170, temp:24.6, chk:'02:20', who:'Ida', oven:'d1'},
+    {id:'brioche',k:'brioche',pcs:48, rise:88, at:T0, want:185, temp:24.1, chk:'02:31', who:'Ida', oven:'r'},
+    {id:'rye',    k:'rye',    pcs:16, rise:30, at:T0, want:193, temp:27.8, chk:'02:05', who:'Marek', oven:'d2'},
+    {id:'beet',   k:'beet',   pcs:18, rise:53, at:T0, want:216, temp:28.9, warm:1, chk:'02:34', who:'Ida', oven:'d1'},
+    {id:'cocoa',  k:'cocoa',  pcs:14, rise:23, at:T0, want:252, temp:23.8, lost:'02:05', chk:'01:50', who:'Marek', oven:'d2'},
+    {id:'spinach',k:'spinach',pcs:72, rise:35, at:T0, want:280, temp:24.9, chk:'02:12', who:'Marek', oven:'r'}
+  ],
+  ovens:{
+    d1:{n:'Deck 1',    set:250, real:248, steam:true,  batch:null},
+    d2:{n:'Deck 2',    set:230, real:231, steam:false, batch:{id:'bag0', k:'baguette', pcs:60, end:T0+22.24}},
+    r: {n:'Rack oven', set:180, real:180, steam:false, batch:{id:'cin0', k:'cinnamon', pcs:36, end:T0+8.67}}
+  },
+  out:[{id:'milk0', k:'milk', pcs:40, end:130}],
+  orders:[
+    {id:'cafe',  n:'Harbour Café',       due:'06:00', by:'Van, first stop', items:{milk:10, sour:6, spinach:24, cinnamon:12}, packed:{}, note:''},
+    {id:'hotel', n:'Hotel Mirabel',      due:'06:00', by:'Van, second stop', items:{milk:12, brioche:30, spinach:20, baguette:20}, packed:{}, note:'Back door, ring twice.'},
+    {id:'kiosk', n:'Tilda’s Kiosk',      due:'06:00', by:'Collected', items:{milk:4, cinnamon:16, spinach:16}, packed:{}, note:''},
+    {id:'shelf', n:'Our own shop shelf', due:'06:00', by:'Front of house', items:{milk:12, sour:12, rye:6, beet:6, cocoa:8, spinach:10, baguette:14, cinnamon:8}, packed:{}, note:''},
+    {id:'deli',  n:'Number Nine Deli',   due:'06:15', by:'Collected', items:{rye:8, baguette:24, sour:4}, packed:{}, note:''},
+    {id:'school',n:'Hill Street School', due:'06:30', by:'Van, third stop', items:{brioche:22, beet:4}, packed:{}, note:''},
+    {id:'okafor',n:'Okafor christening', due:'06:30', by:'Collected', items:{cocoa:3, beet:6}, packed:{}, note:''}
+  ],
+  sheet:null, menu:null, toast:null, n:0
+};
+/* ---------- time and plan ---------- */
+const hm = m => { m = Math.round(m); m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+const dur = m => { m = Math.max(0, Math.round(m)); return m >= 60 ? Math.floor(m/60) + ' h' + (m%60 ? ' ' + m%60 + ' min' : '') : m + ' min'; };
+const ms = m => { const s = Math.max(0, Math.round(m*60)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const pl = (n, k) => n + ' ' + (n === 1 ? K[k].unit : K[k].units);
+const jar = id => S.jars.find(j => j.id === id);
+const rate = j => j.rate || K[j.k].rate;
+const riseOf = j => Math.min(125, j.rise + (now() - j.at) * rate(j));
+const readyAt = (j, r = riseOf(j)) => now() + (K[j.k].target - r) / rate(j);
+const mid = o => o.n === 'Rack oven' ? 'rack oven' : o.n;
+const jname = j => K[j.k].n + (j.nr ? ', batch ' + j.nr : '');
+function plan() {
+  for (const o in S.ovens) {
+    const b = S.ovens[o].batch; let t = b ? Math.max(now(), b.end) + 3 : now();
+    for (const j of S.jars.filter(j => j.oven === o)) { j.slot = Math.max(t, j.want); j.done = j.slot + K[j.k].bake; t = j.done + 4; }
+  }
+  return S.jars.slice().sort((a, b) => a.slot - b.slot);
+}
+const nextIn = id => S.jars.filter(j => j.oven === id).reduce((a, b) => a && a.slot <= b.slot ? a : b, null);
+function verdict(j, r) {
+  const ready = readyAt(j, r), d = Math.round(j.slot - ready), o = S.ovens[j.oven];
+  if (j.cold) return {ok:1, ready:j.slot, d:0, t:'Slowed down in the cold room'};
+  if (ready <= now() - 3 && !o.batch) return {ok:0, ready, d, go:1, t:'Past its band: load it now', s:'past its band'};
+  if (d > 8) return {ok:0, ready, d, t:`Waits ${dur(d)} past its band`, s:`waits ${dur(d)}`};
+  if (d < -8) return {ok:0, ready, d, t:`Goes in ${dur(-d)} too soon`, s:`${dur(-d)} too soon`};
+  return {ok:1, ready, d, t: nextIn(j.oven) !== j ? `${o.n} is kept for it at ${hm(j.slot)}` : o.batch ? `${o.n} is free at ${hm(o.batch.end)}` : `${o.n} is empty and hot`};
+}
+function supply() {
+  const s = {}; const add = (k, n) => s[k] = (s[k] || 0) + n;
+  S.jars.forEach(j => add(j.k, j.pcs)); for (const o in S.ovens) S.ovens[o].batch && add(S.ovens[o].batch.k, S.ovens[o].batch.pcs);
+  S.out.forEach(b => add(b.k, b.pcs)); return s;
+}
+function cover() {
+  const left = supply(), res = {};
+  S.orders.forEach(o => { res[o.id] = {}; for (const k in o.items) { const g = Math.min(o.items[k], left[k] || 0); left[k] = (left[k] || 0) - g; res[o.id][k] = o.items[k] - g; } });
+  return res;
+}
+const shortOf = c => Object.values(c).reduce((a, b) => a + b, 0);
+/* ---------- icons: each system's own; Lucide (ISC) stands in for SF Symbols ---------- */
+const LU = {
+  night:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  ovens:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  orders:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path class="nf" d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+  add:'<path d="M5 12h14M12 5v14"/>', remove:'<path d="M5 12h14"/>', check:'<path d="M20 6 9 17l-5-5"/>', close:'<path d="M18 6 6 18M6 6l12 12"/>',
+  menu:'<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>', next:'<path d="m9 18 6-6-6-6"/>', updown:'<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>',
+  warn:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>', search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+};
+const MS = {night:'bedtime', ovens:'oven_gen', orders:'shopping_bag', add:'add', remove:'remove', check:'check', close:'close', menu:'arrow_drop_down', next:'chevron_right', updown:'unfold_more', warn:'warning', ok:'check_circle', search:'search'};
+const ic = (n, cls = '') => IOS ? `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cls === 'fill' ? LU[n].replace('<path d', '<path fill="currentColor" d') : LU[n]}</svg>` : `<span class="ic ms ${cls}" aria-hidden="true">${MS[n]}</span>`;
+/* ---------- the jar: dough held against its rubber band ---------- */
+function rnd(seed) { let x = 0; for (const c of seed) x = (x * 31 + c.charCodeAt(0)) >>> 0; return () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function jarSvg(j, w, h, rise, big) {
+  const k = K[j.k], x0 = 7, x1 = w - 7, yb = h - 7, IH = h - 30, b0 = IH * .44, yAt = r => yb - b0 * (1 + r / 100);
+  const top = Math.max(9, yAt(rise)), over = Math.max(0, rise - k.target), dome = Math.max(2, (big ? 20 : 12) - over * .9), R = big ? 20 : 13, c = w / 2, e = top + dome;
+  const dough = `M${x0} ${e}C${x0} ${top + dome * .2} ${c - w * .24} ${top} ${c} ${top}S${x1} ${top + dome * .2} ${x1} ${e}V${yb - R}Q${x1} ${yb} ${x1 - R} ${yb}H${x0 + R}Q${x0} ${yb} ${x0} ${yb - R}Z`;
+  const rn = rnd(j.k), id = 'c' + j.id + (big ? 'b' : ''); let bub = '';
+  const n = Math.round((big ? 16 : 8) + rise * (big ? .34 : .17));
+  for (let i = 0; i < n; i++) { const bx = x0 + rn() * (x1 - x0), f = rn(), by = e + 6 + f * (yb - e - 12), rr = (big ? 2 : 1.4) + rn() * rn() * (big ? 9 : 5.5) * (.45 + rise / 130); bub += `<ellipse cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" rx="${(rr * 1.25).toFixed(1)}" ry="${rr.toFixed(1)}"/>`; }
+  const yt = yAt(k.target), bt = big ? 11 : 7; let ticks = '';
+  for (const r of [0, 25, 50, 75, 100]) ticks += `<g class="${r > rise ? 'air' : ''}"><path d="M${x1 - (big ? (r % 50 ? 9 : 15) : 7)} ${yAt(r)}H${x1 - 2}"/>` + (big && !(r % 50) ? `<text x="${x1 - 19}" y="${yAt(r) + 4}" text-anchor="end">${r ? '+' + r : 'start'}</text>` : '') + '</g>';
+  return `<svg class="jar" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">
+  <defs><clipPath id="${id}"><path d="${dough}"/></clipPath></defs>
+  <path class="gl" d="M4 12H${w - 4}V${h - 4 - R}Q${w - 4} ${h - 3} ${w - 4 - R} ${h - 3}H${4 + R}Q4 ${h - 3} 4 ${h - 4 - R}Z"/>
+  <path d="${dough}" fill="${k.c}"/><g clip-path="url(#${id})"><g fill="${k.d}" opacity=".62">${bub}</g><path d="M${x0} ${e}C${x0} ${top + dome * .2} ${c - w * .24} ${top} ${c} ${top}S${x1} ${top + dome * .2} ${x1} ${e}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${big ? 7 : 4}"/></g>
+  <g class="tk ${k.dark ? 'ondark' : ''}">${ticks}</g>
+  <path class="shine" d="M${big ? 17 : 13} ${big ? 34 : 26}V${h - (big ? 44 : 28)}" stroke-width="${big ? 7 : 4}"/>
+  <rect class="rim" x="1" y="4" width="${w - 2}" height="${big ? 12 : 9}" rx="${big ? 6 : 4.5}"/>
+  <path class="band" d="M2 ${yt}Q${c} ${yt + (big ? 9 : 6)} ${w - 2} ${yt}" stroke-width="${bt}"/><path class="bandhi" d="M5 ${yt - bt * .2}Q${c} ${yt + (big ? 9 : 6) - bt * .2} ${w - 5} ${yt - bt * .2}" stroke-width="${bt * .2}"/></svg>`;
+}
+const LOAF = {
+  boule:'<path d="M3 17c0-7 4-11 9-11s9 4 9 11q0 2-2 2H5q-2 0-2-2Z"/><path class="sc" d="M8 10q3 2 3 7M13 9q3 2 3 8"/>',
+  bun:'<path d="M4 16c0-5 3.5-8 8-8s8 3 8 8q0 3-3 3H7q-3 0-3-3Z"/><path class="sc" d="M9 12q3-2 6 0"/>',
+  tin:'<path d="M4 10q0-4 8-4t8 4l-1 9H5Z"/><path class="sc" d="M7 10h10"/>',
+  baton:'<path d="M2 15q0-5 10-5t10 5q0 4-10 4T2 15Z"/><path class="sc" d="m7 12 2 4M11 11.500l2 4.500M15.500 12l2 3.500"/>'
+};
+const loaf = (k, s = 28) => `<svg class="loaf" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" style="--c:${K[k].c};--d:${K[k].d}">${LOAF[K[k].shape]}</svg>`; /* inline: dough color comes from data */
+/* ---------- controls ---------- */
+const btn = (act, label, cls = 'pri', x = '') => `<button type="button" class="btn ${cls}" data-act="${act}" ${x}>${label}</button>`;
+const stepper = (act, name, val, lo, hi, text) => `<div class="stp" role="group" aria-label="${esc(name)}"><button type="button" data-act="${act}:-1" aria-label="${esc(name)}: less" ${val <= lo ? 'disabled' : ''}>${ic('remove')}</button><output>${text}</output><button type="button" data-act="${act}:1" aria-label="${esc(name)}: more" ${val >= hi ? 'disabled' : ''}>${ic('add')}</button></div>`;
+const select = (act, label, text) => `<div class="fld"><span class="lb" id="l-${act}">${label}</span><button type="button" class="sel" data-act="${act}" aria-haspopup="listbox" aria-expanded="${S.menu && S.menu.act === act}" aria-labelledby="l-${act} v-${act}"><span id="v-${act}">${text}</span>${ic('menu')}</button></div>`;
+const sw = (act, name, on) => `<button type="button" role="switch" class="sw" data-act="${act}" aria-checked="${on}" aria-label="${esc(name)}"><i>${!IOS && on ? ic('check') : ''}</i></button>`;
+const state = v => `<span class="st ${v.ok ? '' : 'bad'}">${ic(v.ok ? 'ok' : 'warn')}<span>${v.t}</span></span>`;
+/* ---------- Night ---------- */
+const H = IOS ? 296 : 284;
+function slotHtml(j) {
+  const k = K[j.k], r = riseOf(j);
+  if (j.id !== S.sel) {
+    const v = verdict(j);
+    return `<button type="button" class="slot" data-act="pick:${j.id}" aria-label="${esc(jname(j))}, rise ${Math.round(r)} of ${k.target} percent, at its band ${hm(v.ready)}, ${S.ovens[j.oven].n} at ${hm(j.slot)}${v.ok ? '' : ', ' + v.t}">
+      <span class="stand" style="view-transition-name:jar-${j.id}">${jarSvg(j, 104, H - 62, r)}</span>
+      <span class="cap"><b>${esc(jname(j))}</b><span>Band ${hm(v.ready)}</span>${v.ok ? `<span>Oven ${hm(j.slot)}</span>` : `<span class="bad">${ic('warn')}${v.go ? 'Load now' : v.d > 0 ? dur(v.d) + ' early' : dur(-v.d) + ' late'}</span>`}</span></button>`;
+  }
+  const dr = S.draft != null, rr = dr ? S.draft : r, v = verdict(j, rr), o = S.ovens[j.oven], m = Math.round(v.ready - now());
+  const prog = Math.min(1, rr / k.target), at = m <= 0;
+  const big = j.cold ? [hm(j.slot), 'due in ' + o.n] : at ? (m < -3 ? [dur(-m), 'past the band'] : ['Now', 'at the band']) : [dur(m), 'to the band, estimated'];
+  const tmp = j.cold ? 'Dough cooling to 5°' : j.lost ? (j.wait ? 'Asking the probe…' : `Probe silent since ${j.lost}, last ${j.temp}°`) : `${j.warm ? 'Too warm:' : 'Dough'} ${j.temp.toFixed(1)}°, aim ${k.aim}`;
+  let fix = '';
+  if (!dr && !v.ok && !v.go) fix = v.d > 0 ? btn('cold:' + j.id, 'Move to the cold room') : btn('later:' + j.id, `Bake at ${hm(v.ready)} instead`);
+  else if (!dr && j.lost && !j.cold) fix = btn('probe:' + j.id, j.wait ? 'Asking…' : 'Try the probe again', 'ton', j.wait ? 'disabled' : '');
+  const busy = o.batch;
+  return `<section class="slot open" aria-label="${esc(jname(j))}">
+    <div class="stand grip" role="slider" tabindex="0" data-key="grip" aria-label="Rise you see in the jar" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="120" aria-valuenow="${Math.round(rr)}" aria-valuetext="plus ${Math.round(rr)} percent, band at plus ${k.target}" style="view-transition-name:jar-${j.id}">${jarSvg(j, 176, H, rr, 1)}<span class="knob" style="bottom:${7 + (H - 30) * .44 * (1 + rr / 100) - 22}px">${ic('updown')}</span></div>
+    <div class="say"><h2>${esc(jname(j))}</h2><p class="sub">${pl(j.pcs, j.k)}, ${o.n} at ${hm(j.slot)}</p>
+      <p class="big ${big[0].length > 7 ? 'long' : ''}" style="font-variation-settings:'wdth' ${Math.round(75 + 50 * prog)}">${big[0]}</p><p class="bigl">${big[1]}</p>
+      ${dr ? `<span class="st"><span>We guessed +${Math.round(r)}%. You see +${Math.round(rr)}%.</span></span>` : ''}${state(v)}${dr ? '' : `<p class="tmp ${(j.warm || j.lost) && !j.cold ? 'bad' : ''}">${tmp}</p>`}${fix}</div>
+    <div class="under">${stepper('rise', 'Rise you see', rr, 0, 120, `<small>Rise</small>+${Math.round(rr)}%`)}
+      ${dr ? btn('save', 'Save check') + btn('undraft', 'Cancel', 'txt') : btn('load:' + j.id, 'Load ' + mid(o), !busy && (nextIn(j.oven) !== j || (!v.ok && !v.go) || m > 8) ? 'ton' : 'pri', busy ? 'disabled aria-describedby="why"' : '') + `<span class="why" id="why">${busy ? `Busy with ${K[busy.k].n.toLowerCase()} until ${hm(busy.end)}` : `Checked ${j.chk}<br>by ${j.who}`}</span>`}</div></section>`;
+}
+function lanes() {
+  const n = now(), span = OPEN - n, x = t => Math.max(0, Math.min(100, (t - n) / span * 100)), c = cover();
+  const sh = S.orders.filter(o => shortOf(c[o.id]));
+  let ax = ''; for (let t = Math.ceil((n + 24) / 30) * 30; t < OPEN - 10; t += 30) ax += `<span class="${t % 60 ? 'half' : ''}" style="left:${x(t)}%">${t % 60 ? '' : hm(t)}</span>`;
+  const bar = (k, a, b, cool, o = {}) => { const w = (Math.min(b, OPEN) - Math.max(a, n)) / span * 100, px = w * 7.6;
+    return `<i class="cool" style="left:${x(b)}%;width:${x(cool) - x(b)}%;--c:${K[k].c}"></i>${o.tail && (x(cool) - x(b)) * 7.6 > 130 ? `<span class="coolt" style="left:${x(b)}%">${cool > OPEN ? 'cooling when doors open' : 'cool at ' + hm(cool)}</span>` : ''}<button type="button" class="bar ${o.cls || ''} ${K[k].dark ? 'dk' : ''}" data-act="${o.act}" aria-label="${esc(o.label)}" style="left:${x(a)}%;width:${w}%;--c:${K[k].c};--d:${K[k].d}">${px > 62 ? `<span>${esc(o.text)}</span>` : ''}</button>`; };
+  let rows = '';
+  for (const id in S.ovens) {
+    const o = S.ovens[id], b = o.batch; let t = '';
+    if (b) t += bar(b.k, n, b.end, b.end + K[b.k].cool, {cls:'hot', act:'tab:ovens', text:K[b.k].n, label:`${K[b.k].n} baking in ${o.n} until ${hm(b.end)}. Open ovens`});
+    const js = S.jars.filter(j => j.oven === id); for (const j of js) {
+      const v = verdict(j, j.id === S.sel && S.draft != null ? S.draft : undefined), a = x(Math.min(v.ready, j.slot)), z = x(Math.max(v.ready, j.slot));
+      t += bar(j.k, j.slot, j.done, j.done + K[j.k].cool, {tail: j === js[js.length - 1], cls: j.id === S.sel ? 'on' : '', act:'pick:' + j.id, text:jname(j), label:`${jname(j)}, ${hm(j.slot)} to ${hm(j.done)}. Show its jar`});
+      if (!v.ok) t += `<i class="gap" style="left:${a}%;width:${z - a}%"></i>` + ((z - a) * 7.6 > 76 ? `<span class="gapt" style="left:${a}%">${v.s}</span>` : '');
+      t += `<i class="mk" style="left:${x(v.ready)}%"></i>`;
+    }
+    rows += `<div class="lane"><div class="ov"><b>${o.n}</b><span>${b ? `<span data-end="${b.end}">${ms(b.end - n)}</span> left` : 'Empty'} at ${o.real}°</span></div><div class="trk">${t}</div></div>`;
+  }
+  return `<section class="plan" aria-label="Ovens until opening"><div class="grid"><div class="lane axis"><div class="ov">Until opening</div><div class="trk"><span class="now" style="left:0">Now</span>${ax}</div></div>${rows}</div>
+  <button type="button" class="door" data-act="${sh.length ? 'short' : 'tab:orders'}"><b>${hm(OPEN)}</b><span>Doors open in<br>${dur(span)}</span><span>${S.orders.length} orders due</span>${sh.length ? `<span class="bad">${ic('warn')}${missing(c)}</span>` : `<span class="fine">${ic('ok')}All covered</span>`}</button></section>`;
+}
+function missing(c) { const m = {}; for (const o in c) for (const k in c[o]) if (c[o][k]) m[k] = (m[k] || 0) + c[o][k]; return Object.entries(m).map(([k, n]) => `${n} ${K[k].n.toLowerCase()} short`).join(', '); }
+function night() {
+  const js = plan(); if (!jar(S.sel) && js[0]) S.sel = js[0].id;
+  return `<div class="shelf" style="--h:${H}px">${js.length ? js.map(slotHtml).join('') : `<div class="none"><h2>The shelf is empty</h2><p>Every dough of tonight is in an oven or out of it.</p>${btn('new', 'Start a dough')}</div>`}</div>${lanes()}`;
+}
+/* ---------- Ovens ---------- */
+function mouth(id) {
+  const o = S.ovens[id], b = o.batch, rack = id === 'r', w = rack ? 320 : 420, h = rack ? 262 : 120; let g = '';
+  const rows = rack ? 4 : 1, per = rack ? 5 : b && K[b.k].shape === 'baton' ? 6 : 8;
+  for (let r = 0; r < rows; r++) { const y = rack ? 62 + r * 60 : h - 20;
+    g += `<path class="tray" d="M14 ${y}H${w - 14}"/>`;
+    if (b) for (let i = 0; i < per; i++) { const s = rack ? 46 : K[b.k].shape === 'baton' ? 62 : 50, gap = (w - 40) / per; g += `<svg x="${20 + gap * (i + .5) - s / 2}" y="${y - s * .8}" width="${s}" height="${s}" viewBox="0 0 24 24" class="loaf" style="--c:${K[b.k].d};--d:#5A2F10">${LOAF[K[b.k].shape]}</svg>`; } }
+  return `<svg class="mouth ${b ? 'lit' : ''}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2A0F06"/><stop offset="1" stop-color="${b ? '#E8641B' : '#6E2A10'}"/></linearGradient></defs><rect width="${w}" height="${h}" rx="16" fill="url(#g${id})"/>${g}</svg>`;
+}
+const first = q => q.reduce((a, b) => b.slot < a.slot ? b : a);
+function oven(id) {
+  const o = S.ovens[id], b = o.batch, q = S.jars.filter(j => j.oven === id), heat = o.set - o.real;
+  const queue = q.length ? q.map(j => { const off = o.set - K[j.k].need, v = verdict(j); return `<li>${loaf(j.k, 34)}<div><b>${hm(j.slot)} ${esc(jname(j))}</b><span class="${Math.abs(off) > 10 || !v.ok ? 'bad' : ''}">${Math.abs(off) > 10 ? `${ic('warn')}Wants ${K[j.k].need}°, set to ${o.set}°` : v.ok ? `${pl(j.pcs, j.k)}, out at ${hm(j.done)}` : ic('warn') + v.t}</span></div><button type="button" class="btn txt" data-act="move:${j.id}" aria-haspopup="menu" aria-label="Move ${esc(jname(j))}">Move${ic('menu')}</button></li>`; }).join('') : '<li class="nil">Nothing planned here. Move a dough in from another oven.</li>';
+  return `<section class="oven ${id}" aria-label="${o.n}"><header><h2>${o.n}</h2><p>${b ? `${pl(b.pcs, b.k)}${K[b.k].units === 'baguettes' ? '' : ', ' + K[b.k].n.toLowerCase()}` : 'Empty'}</p></header>
+   <div class="front">${mouth(id)}</div>
+   <div class="ctl"><p class="clock">${b ? `<span data-end="${b.end}">${ms(b.end - now())}</span><small>${b.end > now() ? 'out at ' + hm(b.end) : 'time is up'}</small>` : `<span>${o.real}°</span><small>${Math.abs(heat) <= 3 ? 'hot, ready to load' : heat > 0 ? 'heating' : 'cooling'}</small>`}</p>${b ? btn('out:' + id, 'Take out', 'ton') : q.length ? btn('load:' + first(q).id, 'Load ' + K[first(q).k].n.toLowerCase()) : ''}</div>
+   <div class="set"><div class="row"><span>Set to<small>now ${o.real}°</small></span>${stepper('temp:' + id, o.n + ' temperature', o.set, 120, 280, o.set + '°')}</div><div class="row"><span>Steam</span>${sw('steam:' + id, o.n + ' steam', o.steam)}</div></div>
+   <div class="q"><h3>Next in</h3><ul>${queue}</ul></div></section>`;
+}
+const ovens = () => (plan(), `<div class="ovens"><div class="stack">${oven('d1')}${oven('d2')}</div>${oven('r')}</div>`);
+/* ---------- Orders ---------- */
+function comes(k) {
+  const o = Object.values(S.ovens).find(o => o.batch && o.batch.k === k); if (S.out.some(b => b.k === k)) return 'Baked, ready to box'; if (o) return `In ${mid(o)}, out ${hm(o.batch.end)}`;
+  const j = S.jars.find(j => j.k === k); return j ? `${S.ovens[j.oven].n}, out ${hm(j.done)}` : 'Not planned tonight';
+}
+function orders() {
+  plan(); const c = cover(), F = {all:() => 1, short:o => shortOf(c[o.id]), packed:o => Object.keys(o.items).every(k => o.packed[k])};
+  const num = f => S.orders.filter(F[f]).length, list = S.orders.filter(o => F[S.filter](o) && o.n.toLowerCase().includes(S.q.trim().toLowerCase()));
+  const o = list.find(o => o.id === S.order) || list[0], seg = [['all', 'All'], ['short', 'Short'], ['packed', 'Packed']];
+  const need = {}; S.orders.forEach(o => { for (const k in o.items) need[k] = (need[k] || 0) + o.items[k]; }); const sup = supply();
+  let d = '';
+  if (o) { const ks = Object.keys(o.items), sk = ks.find(k => c[o.id][k]), sj = sk && S.jars.find(j => j.k === sk), pk = ks.filter(k => o.packed[k]).length;
+    d = `<section class="det" aria-label="${esc(o.n)}"><header><div><h2>${esc(o.n)}</h2><p>${o.by}, due ${o.due}</p></div><p class="pk"><b>${pk} of ${ks.length}</b> packed</p></header>
+    ${sk ? `<div class="alert">${ic('warn')}<div><b>${c[o.id][sk]} ${K[sk].n.toLowerCase()} short</b><p>${need[sk]} are ordered, ${sup[sk]} are coming.${sj ? ` Shape ${need[sk]} at ${Math.floor(sj.pcs * K[sk].g / need[sk])} g each, not ${Math.round((sj.g || K[sk].g))} g.` : ' The batch is past shaping: call the customer, or start another.'}</p></div>${sj ? btn('more:' + sk, `Shape ${need[sk]}`, 'pri') : ''}</div>` : ''}
+    <ul class="items">${ks.map(k => { const s = c[o.id][k], on = !!o.packed[k], baked = S.out.some(b => b.k === k); return `<li><button type="button" role="checkbox" class="cb" aria-checked="${on}" data-act="pack:${k}" ${baked ? '' : 'disabled'} aria-label="${o.items[k]} ${K[k].n}, packed${baked ? '' : ': not baked yet'}"><i>${on ? ic('check') : ''}</i></button>${loaf(k, 40)}<div><b>${K[k].n}</b><span class="${s ? 'bad' : ''}">${s ? `${ic('warn')}${o.items[k] - s} of ${o.items[k]} covered` : comes(k)}</span></div><strong>${o.items[k]}</strong></li>`; }).join('')}</ul>
+    <div class="fld note"><label class="lb" for="note">Note for the morning shift (optional)</label><textarea id="note" data-key="note" rows="2" maxlength="160">${esc(o.note)}</textarea></div></section>`; }
+  else d = `<section class="det none"><h2>${S.q ? `No order called “${esc(S.q)}”` : S.filter === 'short' ? 'Nothing is short' : 'Nothing is packed yet'}</h2><p>${S.q ? 'Check the spelling, or look through all of them.' : S.filter === 'short' ? 'Every order is covered by what is rising, baking or baked.' : 'Tick breads off in an order as you box them.'}</p>${btn('all', 'Show all orders', 'ton')}</section>`;
+  const rank = Object.keys(need), mx = Math.max(...rank.map(k => Math.max(need[k], sup[k] || 0)));
+  return `<div class="orders"><div class="lst"><div class="find"><label class="vh" for="q">Search orders</label>${ic('search')}<input id="q" data-key="q" type="search" autocomplete="off" placeholder="Customer name" value="${esc(S.q)}">${S.q ? `<button type="button" data-act="clear" aria-label="Clear search">${ic('close')}</button>` : ''}</div>
+   <div class="seg" role="radiogroup" aria-label="Show orders">${seg.map(([v, t]) => `<button type="button" role="radio" aria-checked="${S.filter === v}" data-act="filter:${v}">${!IOS && S.filter === v ? ic('check') : ''}${t} ${num(v)}</button>`).join('')}</div>
+   <ul class="names">${list.map(r => { const s = shortOf(c[r.id]), ks = Object.keys(r.items), all = ks.every(k => r.packed[k]); return `<li><button type="button" data-act="order:${r.id}" aria-current="${o && r.id === o.id}"><span class="t"><b>${esc(r.n)}</b><span class="${s ? 'bad' : ''}">${s ? ic('warn') + s + ' short' : all ? ic('ok') + 'Packed' : Object.values(r.items).reduce((a, b) => a + b, 0) + ' pieces'}</span></span><time>${r.due}</time></button></li>`; }).join('')}</ul></div>
+   ${d}<section class="tot" aria-label="All orders against tonight's baking"><h3>Ordered against coming</h3><ul>${rank.map(k => { const s = sup[k] || 0, n = need[k]; return `<li class="${n > s ? 'bad' : ''}"><span>${K[k].n}</span><span class="v">${n} of ${s}</span><i class="mt"><i class="sp" style="width:${s / mx * 100}%"></i><i class="nd" style="width:${Math.min(n, s) / mx * 100}%;--c:${K[k].c};--d:${K[k].d}"></i>${n > s ? `<i class="ms2" style="left:${s / mx * 100}%;width:${(n - s) / mx * 100}%"></i>` : ''}</i></li>`; }).join('')}</ul></section></div>`;
+}
+/* ---------- sheet: start a dough ---------- */
+function forecast(f) {
+  const k = K[f.k], ready = now() + k.target / k.rate; plan();
+  const q = S.jars.filter(j => j.oven === f.oven), b = S.ovens[f.oven].batch, free = q.length ? Math.max(...q.map(j => j.done)) + 4 : b ? b.end + 3 : now();
+  const slot = Math.max(ready, free), out = slot + k.bake, off = S.ovens[f.oven].set - k.need;
+  return {ready, slot, out, cool:out + k.cool, late:out + k.cool > OPEN, off};
+}
+function sheet() {
+  const f = S.sheet; if (!f) return ''; const k = K[f.k], x = forecast(f), ov = S.ovens[f.oven];
+  const body = `<div class="form">${select('fk', 'Dough', k.n)}<div class="fld"><span class="lb">How many</span>${stepper('pcs', 'How many', f.pcs, 2, 120, pl(f.pcs, f.k))}</div>${select('fo', 'Oven', ov.n)}
+   <div class="fc"><p>At its band <b>${hm(x.ready)}</b>, in ${ov.n} <b>${hm(x.slot)}</b>, out <b>${hm(x.out)}</b>.</p>
+   ${state(x.late ? {ok:0, t:`Still cooling at ${hm(OPEN)}: ready to sell at ${hm(x.cool)}`} : {ok:1, t:`Cool by ${hm(x.cool)}, before the doors open`})}${Math.abs(x.off) > 10 ? state({ok:0, t:`Wants ${k.need}°, ${ov.n} is set to ${ov.set}°`}) : ''}</div></div>`;
+  return `<div class="scrim" data-act="shut"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">${IOS
+    ? `<header>${btn('shut', 'Cancel', 'txt')}<h2 id="sh">Start a dough</h2>${btn('start', 'Start')}</header>${body}`
+    : `<h2 id="sh">Start a dough</h2>${body}<footer>${btn('shut', 'Cancel', 'txt')}${btn('start', 'Start dough')}</footer>`}</div>`;
+}
+/* ---------- shell ---------- */
+const TABS = [['night', 'Night'], ['ovens', 'Ovens'], ['orders', 'Orders']];
+function shell() {
+  const t = TABS.map(([id, n]) => `<button type="button" data-act="tab:${id}" ${S.tab === id ? 'aria-current="page"' : ''}><span class="pill">${ic(id, S.tab === id ? 'fill' : '')}</span><span>${n}</span></button>`).join('');
+  const sub = 'Night into Saturday 16 January', nw = btn('new', ic('add') + 'Start a dough', IOS ? 'glass' : 'ton');
+  const bats = IOS ? '<svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2.400" fill="currentColor"/><path d="M25 4.500v4q1.500-.500 1.500-2t-1.500-2Z" fill="currentColor" opacity=".5"/></svg>' : '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M3 0h4v2h2q1 0 1 1v12q0 1-1 1H1q-1 0-1-1V3q0-1 1-1h2Z" fill="currentColor"/></svg>';
+  const wifi = '<svg width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><path d="M9 13 0 3.200Q3.800 0 9 0t9 3.200Z" fill="currentColor"/></svg>';
+  $('#status').innerHTML = `<span><b id="clk">${hm(Math.floor(now()))}</b>${IOS ? ' Sat 16 Jan' : ''}</span><span class="r">${IOS ? wifi + '82%' + bats : wifi + bats + '82%'}</span>`;
+  $('#bar').innerHTML = IOS ? `<p class="lead"><b>Proofbox</b><span>${sub}</span></p><nav class="tabs" aria-label="Sections">${t}</nav><div class="tr">${nw}</div>` : `<div class="lead"><h1>${TABS.find(x => x[0] === S.tab)[1]}</h1><p>${sub}</p></div>${nw}`;
+  if (!IOS) $('#rail').innerHTML = t;
+}
+const V = {night, ovens, orders};
+function draw(all = true) {
+  const a = document.activeElement, key = a && (a.dataset.key || a.dataset.act), sel = a && a.tagName === 'INPUT' ? a.selectionStart : null;
+  const keep = ['.names', '.shelf', '.det', '.q ul'].map(s => $$(s).map(e => [e.scrollTop, e.scrollLeft])), inl = a && a.closest && a.closest('#layer');
+  if (all) shell(); const m = $('#main'); m.dataset.tab = S.tab; m.innerHTML = V[S.tab]();
+  ['.names', '.shelf', '.det', '.q ul'].forEach((s, i) => $$(s).forEach((e, n) => { if (keep[i][n]) [e.scrollTop, e.scrollLeft] = keep[i][n]; }));
+  $('#layer').innerHTML = sheet(); ['#bar', '#rail', '#main'].forEach(s => { const e = $(s); if (e) e.inert = !!S.sheet; });
+  if (key) { const e = $$('[data-key],[data-act]', inl ? $('#layer') : document).find(e => (e.dataset.key || e.dataset.act) === key); if (e) { e.focus({preventScroll:true}); if (sel != null && e.setSelectionRange) try { e.setSelectionRange(sel, sel); } catch {} } }
+}
+const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move = f => document.startViewTransition && !calm() ? document.startViewTransition(f) : f();
+/* ---------- message with undo ---------- */
+let tt; const snap = () => JSON.stringify({jars:S.jars, ovens:S.ovens, out:S.out, sel:S.sel, orders:S.orders});
+function toast(text, back) {
+  clearTimeout(tt); $('#toast').innerHTML = `<div class="toast"><span>${esc(text)}</span>${back ? '<button type="button" data-act="undo">Undo</button>' : ''}</div>`; S.toast = back;
+  tt = setTimeout(untoast, 10000);
+}
+function untoast() { clearTimeout(tt); $('#toast').innerHTML = ''; S.toast = null; }
+/* ---------- menus ---------- */
+function openMenu(act, anchor, items, pick, role = 'listbox') {
+  shutMenu(); const el = document.createElement('div'), li = anchor.closest('.q li'), host = li ? li.closest('.q') : anchor.closest('.fld'), kind = role === 'menu' ? 'menuitemradio' : 'option';
+  anchor.setAttribute('aria-expanded', 'true'); el.className = 'menu'; el.setAttribute('role', role); el.setAttribute('aria-label', role === 'menu' ? 'Move' : 'Choose');
+  el.innerHTML = items.map(i => i === '-' ? '<hr>' : `<button type="button" tabindex="-1" role="${i.on == null && role === 'menu' ? 'menuitem' : kind}" ${i.on != null ? `aria-${role === 'menu' ? 'checked' : 'selected'}="${!!i.on}"` : ''} data-v="${i.v}" ${i.off ? 'disabled' : ''}><span class="mk2">${i.on ? ic('check') : ''}</span><span>${esc(i.t)}${i.s ? `<small>${esc(i.s)}</small>` : ''}</span></button>`).join('');
+  if (li) { const n = [...li.parentNode.children].indexOf(li), up = !anchor.closest('.d1'); el.classList.add(up ? 'up' : 'down'); el.style.top = 20 + (n + (up ? 0 : 1)) * 52 - li.parentNode.scrollTop + 'px'; } /* inline: row position */
+  host.append(el); S.menu = {act, anchor, pick, el};
+  const on = $('[aria-selected=true],[aria-checked=true]', el) || $('button:not(:disabled)', el); on && on.focus({preventScroll:true});
+}
+function shutMenu(back) { const m = S.menu; if (!m) return; S.menu = null; m.el.remove(); if (m.anchor) { m.anchor.setAttribute('aria-expanded', 'false'); if (back) { const e = $$('[data-act]').find(e => e.dataset.act === m.act); e && e.focus({preventScroll:true}); } } }
+const tell = (t, f) => { const b = snap(); f(); move(() => draw()); toast(t, b); };
+/* ---------- actions ---------- */
+const see = () => { const s = $('.slot.open'), f = $('.shelf'); if (!s || !f) return; if (s.offsetLeft + s.offsetWidth > f.scrollLeft + f.clientWidth) f.scrollLeft = s.offsetLeft + s.offsetWidth - f.clientWidth + 24; else if (s.offsetLeft < f.scrollLeft) f.scrollLeft = s.offsetLeft - 24; };
+const A = {
+  tab: v => { S.tab = v; S.draft = null; move(() => draw()); },
+  pick: id => { S.sel = id; S.draft = null; move(() => { draw(false); see(); }); },
+  rise: v => { const j = jar(S.sel); S.draft = Math.max(0, Math.min(120, Math.round(S.draft ?? riseOf(j)) + +v * 2)); draw(false); },
+  undraft: () => { S.draft = null; draw(false); },
+  save: () => { const j = jar(S.sel), r = S.draft; tell(`${jname(j)} checked: +${r}%`, () => { j.rise = r; j.at = now(); j.chk = hm(Math.floor(now())); j.who = 'you'; j.cold = 0; delete j.rate; S.draft = null; }); },
+  cold: id => { const j = jar(id); tell(`${jname(j)} moved to the cold room`, () => { j.rise = riseOf(j); j.at = now(); j.rate = Math.max(.02, (K[j.k].target - j.rise) / (j.slot - now())); j.cold = 1; j.warm = 0; }); },
+  later: id => { const j = jar(id), v = verdict(j); tell(`${jname(j)} now bakes at ${hm(v.ready)}`, () => { j.want = v.ready; }); },
+  probe: id => { const j = jar(id); j.wait = 1; draw(false); setTimeout(() => { j.wait = 0; j.lost = null; j.temp = 23.9; draw(false); toast('The probe answers again: 23.9°'); }, 1200); },
+  load: id => { const j = jar(id), o = S.ovens[j.oven], k = K[j.k]; if (o.batch) return; tell(`${jname(j)} is in ${o.n === 'Rack oven' ? 'the rack oven' : o.n} until ${hm(now() + k.bake)}`, () => { o.batch = {id:j.id, k:j.k, pcs:j.pcs, end:now() + k.bake}; S.jars = S.jars.filter(x => x !== j); S.sel = (plan()[0] || {}).id; }); },
+  out: id => { const o = S.ovens[id], b = o.batch, early = b.end - now(); tell(`${K[b.k].n} out${early > 1 ? `, ${dur(early)} early` : ''}`, () => { S.out.push(b); o.batch = null; }); },
+  temp: (id, v) => { S.ovens[id].set = Math.max(120, Math.min(280, S.ovens[id].set + +v * 5)); draw(false); },
+  steam: id => { S.ovens[id].steam = !S.ovens[id].steam; draw(false); },
+  move: (id, _, el) => { const j = jar(id), q = S.jars.filter(x => x.oven === j.oven), i = q.indexOf(j);
+    openMenu('move:' + id, el, [{t:'Bake earlier', v:'up', off:i === 0}, {t:'Bake later', v:'down', off:i === q.length - 1}, '-', ...Object.entries(S.ovens).map(([o, x]) => ({t:x.n, v:o, on:o === j.oven, s:x.set === K[j.k].need ? `Set to ${x.set}°, as it wants` : `Set to ${x.set}°, it wants ${K[j.k].need}°`}))], v => {
+      if (v === j.oven) return draw(false);
+      if (v === 'up' || v === 'down') { const o = q[i + (v === 'up' ? -1 : 1)]; tell(`${jname(j)} now bakes ${v === 'up' ? 'before' : 'after'} ${jname(o)}`, () => { const a = S.jars.indexOf(j), b = S.jars.indexOf(o); S.jars[a] = o; S.jars[b] = j; q.forEach(x => x.want = readyAt(x)); }); }
+      else tell(`${jname(j)} moved to ${S.ovens[v].n}`, () => { j.oven = v; S.jars = S.jars.filter(x => x !== j); S.jars.push(j); const qq = S.jars.filter(x => x.oven === v); j.want = readyAt(j); qq.sort((a, b) => (a === j ? j.want : a.slot) - (b === j ? j.want : b.slot)); S.jars = S.jars.filter(x => x.oven !== v).concat(qq); });
+    }, 'menu'); },
+  short: () => { const c = cover(), o = S.orders.find(o => shortOf(c[o.id])); S.tab = 'orders'; S.filter = 'all'; S.q = ''; S.order = o.id; move(() => draw()); },
+  order: id => { S.order = id; draw(false); }, filter: v => { S.filter = v; draw(false); }, clear: () => { S.q = ''; draw(false); $('#q').focus(); }, all: () => { S.q = ''; S.filter = 'all'; draw(false); },
+  pack: k => { const o = S.orders.find(o => o.id === $('.names [aria-current=true]').dataset.act.split(':')[1]); o.packed[k] = !o.packed[k]; draw(false); },
+  more: k => { const j = S.jars.find(j => j.k === k), n = S.orders.reduce((a, o) => a + (o.items[k] || 0), 0), g = Math.floor(j.pcs * (j.g || K[k].g) / n); tell(`${K[k].n}: shape ${n} at ${g} g`, () => { j.g = g; j.pcs = n - ((supply()[k] || 0) - j.pcs); }); },
+  new: () => { S.sheet = {k:'sour', pcs:12, oven:'d1'}; untoast(); draw(false); const f = $('.sheet .sel'); f && f.focus(); },
+  shut: () => { S.sheet = null; shutMenu(); draw(false); const e = $('[data-act=new]'); e && e.focus(); },
+  fk: (_, __, el) => openMenu('fk', el, Object.entries(K).map(([v, k]) => ({t:k.n, v, on:v === S.sheet.k})), v => { const k = K[v]; S.sheet = {k:v, pcs:Math.round(k.per / 4) * 2, oven:k.oven}; draw(false); }),
+  fo: (_, __, el) => openMenu('fo', el, Object.entries(S.ovens).map(([v, o]) => ({t:o.n, v, on:v === S.sheet.oven, s:`Set to ${o.set}°`})), v => { S.sheet.oven = v; draw(false); }),
+  pcs: v => { S.sheet.pcs = Math.max(2, Math.min(120, S.sheet.pcs + +v * 2)); draw(false); },
+  start: () => { const f = S.sheet, x = forecast(f), nr = S.jars.filter(j => j.k === f.k).length + S.out.filter(j => j.k === f.k).length + Object.values(S.ovens).filter(o => o.batch && o.batch.k === f.k).length, id = 'n' + ++S.n; S.sheet = null; S.tab = 'night';
+    tell(`${K[f.k].n} started, at its band ${hm(x.ready)}`, () => { S.jars.push({id, k:f.k, pcs:f.pcs, rise:0, at:now(), want:x.slot, temp:25, chk:hm(Math.floor(now())), who:'you', oven:f.oven, nr:nr ? nr + 1 : 0}); S.sel = id; }); setTimeout(see, 60); },
+  undo: () => { const b = S.toast; if (!b) return; Object.assign(S, JSON.parse(b)); S.draft = null; untoast(); move(() => draw()); }
+};
+document.addEventListener('click', e => {
+  const o = e.target.closest('.menu button'); if (o) { const m = S.menu; shutMenu(); m.pick(o.dataset.v); const a = $$('[data-act]').find(x => x.dataset.act === m.act); a && a.focus({preventScroll:true}); return; }
+  const b = e.target.closest('[data-act]'); if (S.menu) { const same = b && b === S.menu.anchor; shutMenu(); if (same || !b) return; }
+  if (!b || b.disabled) return; const [a, x, y] = b.dataset.act.split(':'); A[a](x, y, b);
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; draw(false); } if (e.target.id === 'note') { const c = $('.names [aria-current=true]'); S.orders.find(o => 'order:' + o.id === c.dataset.act).note = e.target.value; } });
+document.addEventListener('keydown', e => {
+  if (S.menu) { const l = $$('.menu button:not(:disabled)'), i = l.indexOf(document.activeElement), k = e.key; const to = k === 'ArrowDown' ? (i + 1) % l.length : k === 'ArrowUp' ? (i - 1 + l.length) % l.length : k === 'Home' ? 0 : k === 'End' ? l.length - 1 : k.length === 1 && k !== ' ' ? l.findIndex(b => b.innerText.trim().toLowerCase().startsWith(k.toLowerCase())) : -1;
+    if (to >= 0) { e.preventDefault(); l[to].focus(); } if (k === 'Escape' || k === 'Tab') { e.preventDefault(); shutMenu(true); } return; }
+  if (e.target.classList && e.target.classList.contains('grip')) { const d = {ArrowUp:1, ArrowRight:1, ArrowDown:-1, ArrowLeft:-1}[e.key]; if (d) { e.preventDefault(); A.rise(d); } }
+  if (e.target.getAttribute && e.target.getAttribute('role') === 'radio' && /^Arrow/.test(e.key)) { const l = $$('[role=radio]'), i = l.indexOf(e.target), n = l[(i + (/Right|Down/.test(e.key) ? 1 : l.length - 1)) % l.length]; e.preventDefault(); const a = n.dataset.act; n.click(); const f = $$('[role=radio]').find(b => b.dataset.act === a); f && f.focus(); }
+  if (S.sheet && e.key === 'Escape') A.shut();
+  if (e.altKey && (e.key === 'ArrowDown') && e.target.classList.contains('sel')) e.target.click();
+});
+/* dragging the dough to the height the baker sees */
+document.addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g) return; e.preventDefault(); g.focus({preventScroll:true}); S.drag = {y:e.clientY, r:S.draft ?? riseOf(jar(S.sel)), moved:false}; });
+window.addEventListener('pointermove', e => { const d = S.drag; if (!d) return; const dy = d.y - e.clientY; if (!d.moved && Math.abs(dy) < 4) return; d.moved = true; S.draft = Math.round(Math.max(0, Math.min(120, d.r + dy / ((H - 30) * .44) * 100))); draw(false); });
+const up = () => { S.drag = false; }; window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+/* real timers tick by the second; guesses only move by the minute */
+let last = Math.floor(now());
+setInterval(() => { $$('[data-end]').forEach(e => { e.textContent = ms(e.dataset.end - now()); }); const m = Math.floor(now()); if (m !== last && !S.drag && !S.menu && !S.sheet && document.activeElement.id !== 'note') { last = m; draw(); } }, 1000);
+draw();
+})();
+</script>
+</body>
+</html>

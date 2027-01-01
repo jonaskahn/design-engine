@@ -1,0 +1,1 @@
+Design the output of a plain command line tool that moves a database from one server to another: check, dry run, copy with progress, verify, and what it prints when something fails halfway. Plain commands, not a full-screen app.

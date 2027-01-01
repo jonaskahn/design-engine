@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Courtside: this week's badminton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* What the host hands over. In Telegram these arrive by themselves. */
+:root{
+  color-scheme:light;
+  --tg-theme-bg-color:#ffffff; --tg-theme-text-color:#17191c; --tg-theme-hint-color:#5d636b;
+  --tg-theme-secondary-bg-color:#eceef1; --tg-theme-destructive-text-color:#b3261e;
+  --host-edge:#858b93; --room:#cfd3d8; --scrim:rgb(15 20 18 / .5);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --tg-theme-bg-color:#16191b; --tg-theme-text-color:#eef0f1; --tg-theme-hint-color:#a5acb3;
+  --tg-theme-secondary-bg-color:#25292d; --tg-theme-destructive-text-color:#ffb0a6;
+  --host-edge:#7b838b; --room:#08090a; --scrim:rgb(0 0 0 / .62);
+}
+/* Courtside's own: two real floors, and yellow for "you". */
+:root{
+  --bg:var(--tg-theme-bg-color,#ffffff); --text:var(--tg-theme-text-color,#17191c);
+  --hint:var(--tg-theme-hint-color,#5d636b); --soft:var(--tg-theme-secondary-bg-color,#eceef1);
+  --bad:var(--tg-theme-destructive-text-color,#b3261e);
+  --you:#ffd21f; --on-you:#1d1a0c;
+  --lino:#1a7350; --lino-deep:#0c4430; --lino-paint:#fbfffc;
+  --maple:#dba463; --maple-deep:#243064; --maple-paint:#243064;
+  --free:#ffffff; --on-free:#17191c;
+  --plank:#efc78d; --on-plank:#33210c;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --body:"Sofia Sans",system-ui,sans-serif;
+}
+:root[data-theme=dark]{ --lino:#17654a; --maple:#cf9657; --free:#f4f6f5; }
+*,*::before,*::after{box-sizing:border-box}
+:where(h1,h2,h3,p,ul,ol,fieldset,legend){margin:0;padding:0}
+:where(ul,ol){list-style:none}
+:where(fieldset){border:0;min-width:0}
+:where(button,input){font:inherit;color:inherit}
+:where(button){background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--room);
+  font:400 16px/1.42 var(--body);color:var(--text);-webkit-font-smoothing:antialiased}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+svg{display:block}
+.ic{flex:none}
+
+.stage{position:relative;width:min(402px,100%);height:874px;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+@media (min-width:440px) and (min-height:900px){.stage{border-radius:28px}.stage .foot{border-radius:0 0 28px 28px}}
+
+/* host frame: plain on purpose */
+.host{background:var(--soft);flex:none}
+.status{display:flex;justify-content:space-between;align-items:center;height:42px;padding:8px 24px 0;font-weight:600;font-size:15px}
+.hbar{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;height:52px;padding:0 8px}
+.hbar button{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:8px;border-radius:10px;font-weight:600}
+.hbar button{justify-self:start}
+.hbar button:last-child{justify-self:end;justify-content:center}
+.hbar p{text-align:center;font-weight:700;line-height:1.1}
+.hbar small{display:block;font-weight:400;font-size:13px;color:var(--hint);margin-top:2px}
+.hostmenu{position:absolute;z-index:9;top:92px;right:12px;width:258px;padding:8px;border-radius:14px;background:var(--bg);border:1px solid var(--host-edge)}
+.hostmenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border-radius:8px}
+.hostmenu button:hover{background:var(--soft)}
+.foot{padding:10px 16px 24px;display:grid;gap:8px;background:var(--bg);position:relative;z-index:6}
+.foot:empty{padding:0 0 24px}
+.hbtn{min-height:50px;padding:10px 16px;border-radius:12px;text-align:center;font-weight:700;font-size:17px}
+.hbtn.main{background:var(--you);color:var(--on-you)}
+.hbtn.main:hover{background:#ffdb4d}
+.hbtn.quiet{background:var(--soft);color:var(--text)}
+.hbtn.risk{background:var(--soft);color:var(--bad)}
+.hbtn:active{transform:scale(.985)}
+.hbtn[aria-disabled=true]{cursor:progress;opacity:.75}
+
+/* app */
+.app{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;position:relative}
+.app::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 16px 2px;padding:4px;border-radius:12px;background:var(--soft)}
+.tabs button{min-height:44px;padding:6px 12px;border-radius:9px;text-align:center;font-weight:600;color:var(--hint)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--text);font-weight:700}
+
+.sess{display:block;width:100%}
+.sess:focus-visible{outline-offset:-3px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 10px}
+.day{font:800 30px/1 var(--display)}
+.when{display:block;font-size:14px;line-height:1.3;color:var(--hint);margin-top:2px}
+.val{font:800 30px/1 var(--display);text-align:right;white-space:nowrap}
+.val small{display:block;font:400 14px/1.3 var(--body);color:var(--hint);margin-top:2px}
+.val .in{display:inline-block;padding:6px 10px 2px;border-radius:7px;background:var(--you);color:var(--on-you);font-size:24px}
+.strip{width:100%;height:auto}
+.ini{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:16px;text-anchor:middle}
+
+.intro{padding:14px 16px 14px}
+.intro h1{font:800 30px/1 var(--display)}
+.intro .when{font-size:15px}
+.big{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:60px}
+.big b{font:800 76px/.8 var(--display);letter-spacing:-.01em}
+.big b.word{font-size:54px;line-height:1;white-space:nowrap}
+.big b.mine{font-size:46px;line-height:1;white-space:nowrap}
+.big b.mine{padding:6px 12px 0;border-radius:10px;background:var(--you);color:var(--on-you)}
+.big span{font-size:16px;line-height:1.3;text-wrap:balance}
+.big span i{display:block;font-style:normal;color:var(--hint)}
+
+.floor{position:relative;padding:12px 16px 16px;isolation:isolate;background:var(--ground);color:var(--paint)}
+.floor>.under{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lino{--ground:var(--lino);--paint:var(--lino-paint)}
+.maple{--ground:var(--maple);--paint:var(--maple-paint)}
+.courts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.cname{font:700 17px/1 var(--display);margin-bottom:4px}
+.court{position:relative;height:100px;background:var(--ground)}
+.court>svg{position:absolute;inset:0;width:100%;height:100%}
+.q{position:absolute;width:50%;height:50%;display:flex;align-items:center;justify-content:center}
+.q0{left:0;top:0}.q1{left:0;bottom:0}.q2{right:0;top:0}.q3{right:0;bottom:0}
+.nm{padding:1px 4px;white-space:nowrap;background:var(--ground);font:700 19px/1.1 var(--display)}
+.nm.long{width:82px;overflow:hidden;text-overflow:ellipsis;font-size:17px;text-align:center}
+.fill{position:absolute;inset:3px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:2px;font:800 19px/1 var(--display)}
+.free .fill{background:var(--free);color:var(--on-free)}
+.free:hover .fill{background:var(--you);color:var(--on-you)}
+.free:focus-visible{outline:none}.free:focus-visible .fill{outline:3px solid var(--on-free);outline-offset:-5px}
+.free .ic{width:16px;height:16px}
+.me .fill{background:var(--you);color:var(--on-you);animation:land .2s ease-out}
+@keyframes land{from{transform:scale(.9)}}
+.fg{align-self:end;background:var(--ground);margin-bottom:8px;padding:4px 8px;font-weight:600;font-size:16px;line-height:1.35;text-wrap:balance}
+.bench{margin-top:16px;padding:8px 12px 10px;border-radius:5px;background:var(--plank);color:var(--on-plank)}
+.bench h2{font:700 17px/1.2 var(--display)}
+.bench ol{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bench li{padding:4px 10px;border-radius:5px;background:var(--on-plank);color:#fff6e8;font:700 19px/1.1 var(--display)}
+.bench li.y{background:var(--you);color:var(--on-you)}
+.notes{padding:14px 16px 16px;display:grid;gap:6px;font-size:15px;color:var(--hint)}
+.note-bad{display:flex;gap:8px;color:var(--bad);font-weight:600}
+
+/* shuttles */
+.owe{position:relative;isolation:isolate;padding:14px 16px 16px;background:var(--lino);color:var(--lino-paint);margin-top:4px;overflow:hidden}
+.owe>.under{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.owe h1{font:600 16px/1.3 var(--body)}
+.owe .sum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.owe b{font:800 76px/.9 var(--display)}
+.owe p{text-wrap:balance;margin-top:6px;font-size:15px;line-height:1.35}
+.sec{padding:18px 16px 0}
+.sec h2{font:800 25px/1.1 var(--display)}
+.sec>p{font-size:14px;color:var(--hint);margin-top:2px}
+.debts{width:100%;border-collapse:collapse;margin-top:6px}
+.debts th{font-weight:600;text-align:left}
+.debts th,.debts td{padding:6px 0;height:36px}
+.debts td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.debts .y th span{display:inline-block;padding:0 8px;margin-left:-8px;border-radius:6px;background:var(--you);color:var(--on-you);font-weight:700}
+.debts td svg{display:inline-block;vertical-align:middle}
+.debts small{font-size:14px;color:var(--hint);margin-left:10px}
+.ghost{opacity:.5}
+.debts .tot th,.debts .tot td{padding-top:12px;font-weight:700}
+.tubes{display:grid;gap:8px;margin:12px 0 10px}
+.tubes svg{width:100%;height:auto}
+.end{height:20px}
+
+/* sheet */
+.scrim{position:absolute;inset:94px 0 0;z-index:4;background:var(--scrim)}
+.sheet{position:absolute;z-index:5;left:0;right:0;bottom:var(--foot,84px);padding:20px 16px 10px;border-radius:18px 18px 0 0;background:var(--bg);animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(16px)}}
+.sheet h2{font:800 32px/1.05 var(--display);text-wrap:balance;padding-right:48px}
+.sheet h2:focus{outline:none}
+.sheet>p{margin-top:8px}
+.shut{position:absolute;top:10px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.sheet fieldset{margin-top:18px}
+.sheet legend,.field label{font-weight:700;margin-bottom:8px;display:block}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--host-edge);cursor:pointer;line-height:1.25}
+.opt small{display:block;font-size:14px;color:var(--hint)}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt input:focus-visible+.box{outline:3px solid var(--text);outline-offset:3px}
+.opt .box{width:30px;height:24px;flex:none;border:2px solid var(--host-edge);border-radius:2px;display:grid;place-items:center}
+.opt .box .ic{width:18px;height:18px;visibility:hidden}
+.opt input:checked+.box{background:var(--you);border-color:var(--on-you);color:var(--on-you)}
+.opt input:checked+.box .ic{visibility:visible}
+.field{margin-top:18px}
+.inp{display:flex;align-items:center;gap:6px;min-height:58px;padding:4px 14px;border-radius:12px;border:1.5px solid var(--host-edge);font:800 34px/1 var(--display)}
+.inp:focus-within{outline:3px solid var(--text);outline-offset:2px}
+.inp input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;outline:none;font:inherit;caret-color:currentColor}
+.inp.bad{border-color:var(--bad)}
+.help{font-size:14px;color:var(--hint);margin-top:6px}
+.err{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:var(--bad);font-weight:600;font-size:15px}
+
+.toast{position:absolute;z-index:3;left:16px;right:16px;bottom:calc(var(--foot,84px) + 8px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 4px 16px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:600;font-size:15px}
+.toast button{min-height:44px;padding:8px 12px;border-radius:8px;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.toast button:focus-visible{outline-color:var(--bg);outline-offset:-4px}
+
+/* the chat behind */
+.chat{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;background:var(--soft)}
+.bub{max-width:84%;padding:10px 14px;border-radius:14px;background:var(--bg)}
+.bub b{display:block;font-size:14px}
+.bub.mine{align-self:flex-end}
+.bub button{display:block;width:100%;min-height:46px;margin-top:10px;padding:8px 14px;border-radius:10px;background:var(--you);color:var(--on-you);font-weight:700;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.hbtn:active{transform:none}}
+@media (forced-colors:active){.fill,.opt .box,.hbtn,.in{border:1px solid}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <header class="host">
+    <div class="status"><span>18:04</span><span id="net">Online</span></div>
+    <div class="hbar" id="hbar"></div>
+  </header>
+  <main class="app" id="app"></main>
+  <div id="layer"></div>
+  <footer class="foot" id="foot"></footer>
+  <div class="sr" role="status" id="live"></div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const I = {
+  back:'<path d="M15 6l-6 6l6 6"/>', x:'<path d="M18 6l-12 12M6 6l12 12"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="M5 12l5 5l10 -10"/>', dots:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>',
+  alert:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0M12 8v4M12 16h.01"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const ord = n => n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10] || 'th');
+const gbp = p => '£' + (p/100).toFixed(2);
+const pl = (n,w) => `${n}\u00a0${w}${n===1?'':'s'}`;
+const ME = 'You', EACH = 220; // pence for one shuttle: a tube of 12 costs £26.40
+
+// Quarter order on a court: 0 and 1 play together on the left of the net, 2 and 3 on the right.
+const fresh = () => ({
+  view:'week', open:null, dark:null, offline:false, paid:null, until:{},
+  s:[
+    {id:'tue',day:'Tuesday',date:'12 January',from:'19:30',to:'21:30',hall:'Larkfield School',floor:'lino',last:'Last Tuesday came to £1.65 each for shuttles.',
+     c:[['Marek','Ines','Joost','Priyanka'],['Wen','Dagmar','Tomasz',null],['Bettina','Colm',null,null]],b:[]},
+    {id:'thu',day:'Thursday',date:'14 January',from:'20:00',to:'22:00',hall:'Canal Street Sports Centre',floor:'maple',last:'Last Thursday came to £2.20 each for shuttles.',
+     c:[['Joost','Wen','Hanneke','Marek'],['Priyanka','Colm','Yusuf','Ines']],b:['Samir','Bettina']},
+    {id:'sun',day:'Sunday',date:'17 January',from:'10:00',to:'12:00',hall:'Larkfield School',floor:'lino',last:'Last Sunday came to £2.75 each for shuttles.',
+     c:[['Marek','Ines','Maximiliane','Yusuf'],['Dagmar',ME,'Tomasz','Colm'],['Wen','Joost','Priyanka','Aoife'],['Petra','Rui','Bettina','Olek']],b:['Samir','Hanneke']}
+  ]
+});
+const KEY='courtside-demo-1';
+let st; try{ st = JSON.parse(sessionStorage.getItem(KEY)) }catch(e){} st = st || fresh();
+// short-lived: what is on top, what is being sent
+let sheet=null, toast=null, menu=false, closed=false, busy='', fail='', draft={}, scrollAt={}, timer;
+const save = () => { try{ sessionStorage.setItem(KEY, JSON.stringify(st)) }catch(e){} };
+
+const debts = [['Joost',1100],['Priyanka',880],[ME,660],['Tomasz',605],['Ines',440],['Wen',385],['Bettina',220],['Samir',165]];
+const mineFrom = [['Tue 5 January',9,12,165],['Thu 7 January',8,8,220],['Sun 10 January',15,12,275]];
+const BOUGHT = 7920;
+
+const seat = (s,who) => { for(let c=0;c<s.c.length;c++){ const q=s.c[c].indexOf(who); if(q>=0) return {c,q}; } return null; };
+const left = s => s.c.flat().filter(x=>!x).length;
+const firstFree = s => seat(s,null);
+const game = (s,p) => { const k=s.c[p.c], mate=k[p.q^1], opp=(p.q<2?[k[2],k[3]]:[k[0],k[1]]).filter(Boolean);
+  return [mate?`with ${mate}`:'', opp.length?`against ${opp.join(' and ')}`:''].filter(Boolean).join(', ') || 'nobody else there yet'; };
+const get = id => st.s.find(s=>s.id===id);
+
+/* ---------- drawing ---------- */
+// The school hall is shared: basketball (amber), handball (red) and volleyball (blue) lines run under the courts.
+function under(floor,w,h,quiet){
+  if(quiet) return `<path d="M${w*.72} -10A${h} ${h} 0 0 0 ${w*.72} ${h+10}" fill="none" stroke="#f2b23a" stroke-width="3" opacity=".45" transform="translate(${w*.34} 0)"/>`;
+  if(floor==='lino') return `<g fill="none" stroke-width="3" opacity=".62"><path d="M${w*.86} -10A${h*.9} ${h*.9} 0 0 0 ${w*.86} ${h+10}" stroke="#f2b23a"/><path d="M-5 ${h*.22}H${w+5}" stroke="#7db7ea"/><path d="M${w*.3} -5Q${w*.42} ${h*.5} ${w*.24} ${h+5}" stroke="#ef8b78"/></g>`;
+  let d=''; for(let y=0,i=0;y<h;y+=13,i++){ d+=`M0 ${y}H${w}`; for(let x=(i*67)%120;x<w;x+=120) d+=`M${x} ${y}v13`; }
+  return `<path d="${d}" stroke="#8a5419" stroke-opacity=".28" fill="none"/>`;
+}
+const INI={Maximiliane:'Mx',Marek:'Mk'};
+function strip(s){ // the whole hall from above, one box per place
+  const lino=s.floor==='lino', paint=lino?'var(--lino-paint)':'var(--maple-paint)', deep=lino?'var(--lino-deep)':'var(--maple-deep)', g=lino?'var(--lino)':'var(--maple)';
+  const W=64,H=132,Y=10; let o=`<rect width="402" height="152" fill="${g}"/>`+under(s.floor,402,152);
+  s.c.forEach((k,c)=>{ const X=16+c*(W+10);
+    o+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="${g}"/>`;
+    const at=[[0,0],[32,0],[0,66],[32,66]], people=[];
+    k.forEach((n,q)=>{ const x=X+at[q][0], y=Y+at[q][1];
+      if(!n||n===ME) o+=`<rect x="${x+2}" y="${y+2}" width="28" height="62" fill="${n?'var(--you)':'var(--free)'}"/>`;
+      if(n===ME) people.push(`<text class="ini" x="${x+16}" y="${y+38}" fill="var(--on-you)">You</text>`);
+      else if(n) people.push(`<circle cx="${x+16}" cy="${y+33}" r="12.5" fill="${deep}"/><text class="ini" x="${x+16}" y="${y+38}" fill="#fff">${INI[n]||n.slice(0,2)}</text>`); });
+    o+=`<path d="M${X+5} ${Y}v${H}M${X+W-5} ${Y}v${H}M${X} ${Y+7.5}h${W}M${X} ${Y+H-7.5}h${W}M${X} ${Y+46.5}h${W}M${X} ${Y+85.5}h${W}M${X+32} ${Y}v46.5M${X+32} ${Y+85.5}v46.5" stroke="${paint}" stroke-width="1" opacity=".55"/>`;
+    o+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="none" stroke="${paint}" stroke-width="2"/><path d="M${X-3} ${Y+66}h${W+6}" stroke="${paint}" stroke-width="3"/>`+people.join('');
+  });
+  if(s.b.length){ const x=345; o+=`<rect x="${x}" y="10" width="41" height="132" rx="4" fill="var(--plank)"/><path d="M${x+14} 10v132M${x+27} 10v132" stroke="#b98443"/>`;
+    const show=s.b.length>4?3:s.b.length;
+    for(let i=0;i<show;i++){ const n=i===show-1&&s.b.indexOf(ME)>=show?ME:s.b[i], y=28+i*32; o+=`<circle cx="${x+20.5}" cy="${y}" r="13" fill="${n===ME?'var(--you)':'var(--on-plank)'}"/><text class="ini" x="${x+20.5}" y="${y+5}" fill="${n===ME?'var(--on-you)':'#fff6e8'}">${n===ME?'You':INI[n]||n.slice(0,2)}</text>`; }
+    if(show<s.b.length) o+=`<text class="ini" x="${x+20.5}" y="129" fill="var(--on-plank)">+${s.b.length-show}</text>`; }
+  return `<svg class="strip" viewBox="0 0 402 152" aria-hidden="true">${o}</svg>`;
+}
+const lines = `<svg viewBox="0 0 178 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--paint)"><path d="M0 8H178M0 92H178M10 0V100M168 0V100M63 0V100M115 0V100M0 50H63M115 50H178" stroke-width="1.2" opacity=".6"/><rect x="1" y="1" width="176" height="98" stroke-width="2"/><path d="M89 -4V104" stroke-width="3.5"/></g></svg>`;
+// One shuttle lying on its side; 30 units wide. amount = how many, the last one cut to scale.
+function bird(f,c,l){ return `<path d="M20 9.2L3 1Q1 2.4 1 5L20 10.4ZM20 10.6L1.4 6Q0 8 .4 10.2L20 11.6ZM20 11.8L.4 11.2Q.2 13.6 1.4 15.4L20 13ZM20 13.2L1.2 16.6Q1.4 19 3 20.6L20 14.4Z" fill="${f}"/><path d="M12 5.6Q10.6 11 12 17M16 7.6Q15 11 16 15.2" fill="none" stroke="${l}" stroke-width="1"/><path d="M19.6 7.6h3.2a4.1 4.1 0 0 1 0 8.2h-3.2Z" fill="${c}"/>`; }
+let uid=0;
+function birds(p,h,cols,per=6){ const n=p/EACH, full=Math.ceil(n-1e-9), id='k'+(++uid), w=full*30; let o='';
+  for(let i=0;i<full;i++) o+=`<g transform="translate(${i*30} 0)">${bird(...cols)}</g>`;
+  return `<svg width="${w*h/22}" height="${h}" viewBox="0 0 ${w} 22" aria-hidden="true"><defs><clipPath id="${id}"><rect width="${Math.floor(n)*30+(n%1)*28}" height="22"/></clipPath></defs><g opacity=".28">${o}</g><g clip-path="url(#${id})">${o}</g></svg>`; }
+function tube(i,back){ // corks in a tube of 12: dark = paid back, pale = still out
+  let o=`<rect x="1" y="1" width="360" height="28" rx="5" fill="var(--soft)" stroke="var(--host-edge)" stroke-width="1.5"/><path d="M361 3h6a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3h-6Z" fill="var(--host-edge)"/>`;
+  for(let k=0;k<12;k++){ const f=Math.max(0,Math.min(1,back-(i*12+k))), x=10+k*29;
+    o+=`<path d="M${x} 7h13a8 8 0 0 1 0 16h-13Z" fill="none" stroke="var(--host-edge)" stroke-width="1.5"/>`;
+    if(f===1) o+=`<path d="M${x} 7h13a8 8 0 0 1 0 16h-13Z" fill="var(--lino)"/>`; else if(f>0) o+=`<rect x="${x}" y="7" width="${21*f}" height="16" fill="var(--lino)"/>`; }
+  return `<svg viewBox="0 0 370 30" aria-hidden="true">${o}</svg>`; }
+
+/* ---------- views ---------- */
+const tabs = () => `<div class="tabs" role="tablist" aria-label="Courtside">${[['week','This week'],['shuttles','Shuttles']].map(([k,t])=>`<button role="tab" id="tab-${k}" data-act="tab" data-v="${k}" aria-controls="panel" aria-selected="${st.view===k}" tabindex="${st.view===k?0:-1}">${t}</button>`).join('')}</div>`;
+function week(){
+  return tabs()+`<div role="tabpanel" id="panel" aria-labelledby="tab-week"><h1 class="sr">This week's sessions, 11 to 17 January</h1><ul>`+st.s.map(s=>{
+    const me=seat(s,ME), w=s.b.indexOf(ME), n=left(s); let v;
+    if(me) v=`<span class="in">You’re in</span><small>${n?pl(n,'place')+' left':s.b.length?s.b.length+' waiting':'Full'}</small>`;
+    else if(w>=0) v=`<span class="in">${ord(w+1)} in line</span><small>Full</small>`;
+    else if(n) v=`${n} left<small>of ${s.c.length*4} places</small>`;
+    else v=`Full<small>${s.b.length?s.b.length+' waiting':'nobody waiting'}</small>`;
+    return `<li><button class="sess" data-act="open" data-v="${s.id}"><span class="shead"><span><span class="day">${s.day}</span><span class="when">${s.from} to ${s.to}, ${s.hall}</span></span><span class="val">${v}</span></span>${strip(s)}</button></li>`; }).join('')+`</ul></div>`;
+}
+function detail(s){
+  const me=seat(s,ME), w=s.b.indexOf(ME), n=left(s), all=s.c.length*4; let big;
+  if(me) big=`<b class="word mine">You’re in</b><span>Court ${me.c+1}, ${game(s,me)}</span>`;
+  else if(w>=0) big=`<b class="mine">${ord(w+1)}</b><span>in line for a place<i>${untilText(s)}</i></span>`;
+  else if(n) big=`<b>${n}</b><span>${n===1?'place':'places'} left<i>${all-n} of ${all} taken</i></span>`;
+  else big=`<b class="word">Full</b><span>All ${all} places are taken<i>${s.b.length?s.b.length+' waiting on the bench':'Nobody is waiting'}</i></span>`;
+  const courts=s.c.map((k,c)=>`<li><p class="cname">Court ${c+1}</p><div class="court">${lines}${k.map((x,q)=> x===ME?`<span class="q q${q} me"><span class="fill">You</span></span>`
+      : x?`<span class="q q${q}"><span class="nm${x.length>11?' long':''}">${x}</span></span>`
+      :`<button class="q q${q} free" data-act="box" data-v="${c},${q}" aria-label="${me?'Move to':'Take'} the free place on court ${c+1}, ${game(s,{c,q})}"><span class="fill">${ic('plus')}Free</span></button>`).join('')}</div></li>`).join('')+(s.c.length%2?`<li class="fg">This is the first game. Pairs change after every game.</li>`:'');
+  const rows=Math.ceil(s.c.length/2), h=28+rows*134+(s.b.length?80:0);
+  return `<div class="intro"><h1>${s.day} ${s.date}</h1><p class="when">${s.from} to ${s.to}, ${s.hall}</p><div class="big">${big}</div></div>
+  <section class="floor ${s.floor}" aria-label="Who plays where in the first game"><svg class="under" viewBox="0 0 402 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${under(s.floor,402,h)}</svg><ul class="courts">${courts}</ul>
+  ${s.b.length?`<div class="bench"><h2>Waiting on the bench</h2><ol>${s.b.map((x,i)=>`<li${x===ME?' class="y"':''}>${i+1} ${x}</li>`).join('')}</ol></div>`:''}</section>
+  <div class="notes">${fail?`<p class="note-bad" role="alert">${ic('alert')}<span>${fail}</span></p>`:''}${me&&n?'<p>Tap a free box to move there.</p>':s.c.length%2?'':'<p>This is the first game. Pairs change after every game.</p>'}<p>${s.last}</p></div>`;
+}
+const LIM=[['any','Up to the start'],['two','Up to 2 hours before'],['day','Up to the evening before']];
+const limSub=(s,k)=> k==='any'?`${s.day}, ${s.from}`: k==='two'?`${s.day}, ${String(+s.from.slice(0,2)-2).padStart(2,'0')}${s.from.slice(2)}`:`${{tue:'Monday',thu:'Wednesday',sun:'Saturday'}[s.id]}, 21:00`;
+const untilText=s=>`Yours if one opens by ${limSub(s,st.until[s.id]||'two').replace(s.day+', ','')}`;
+function shuttles(){
+  const sent=st.paid, rest=660-(sent?sent.p:0), tot=debts.reduce((a,d)=>a+d[1],0);
+  const white=['#ffffff','#e9bd7c','#1a7350'];
+  return tabs()+`<div role="tabpanel" id="panel" aria-labelledby="tab-shuttles"><section class="owe"><svg class="under" viewBox="0 0 402 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${under('lino',402,150,true)}</svg>
+   <h1>${sent?'You told Dagmar you paid':'You owe Dagmar'}</h1><div class="sum"><b>${gbp(sent?sent.p:rest)}</b><span${sent?' class="ghost"':''}>${birds(sent?sent.p:rest,46,white)}</span></div>
+   <p>${sent?`${sent.how==='cash'?'In cash':'By bank transfer'}, waiting for Dagmar to confirm.${rest?` ${gbp(rest)} more to pay.`:''}`:'Your share of the last three sessions.'}</p></section>
+  <section class="sec"><h2>Who owes what</h2><p>One shuttle drawn is £2.20.</p><table class="debts"><thead class="sr"><tr><th scope="col">Player</th><th scope="col">In shuttles</th><th scope="col">Owes</th></tr></thead><tbody>${debts.map(([n,p])=>`<tr${n===ME?' class="y"':''}><th scope="row"><span>${n}</span></th><td><span class="sr">${p/EACH} shuttles</span>${birds(p,21,['var(--host-edge)','var(--text)','var(--bg)'])}${n===ME&&sent?`<small>${gbp(sent.p)} sent</small>`:''}</td><td>${gbp(p)}</td></tr>`).join('')}<tr class="tot"><th scope="row" colspan="2">8 players together</th><td>${gbp(tot)}</td></tr></tbody></table></section>
+  <section class="sec"><h2>Your ${gbp(660)}</h2><table class="debts"><thead class="sr"><tr><th scope="col">Session</th><th scope="col">Split</th><th scope="col">Your share</th></tr></thead><tbody>${mineFrom.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]} shuttles, ${r[2]} players</td><td>${gbp(r[3])}</td></tr>`).join('')}</tbody></table></section>
+  <section class="sec"><h2>Three tubes since December</h2><div class="tubes">${[0,1,2].map(i=>tube(i,(BOUGHT-tot)/EACH)).join('')}</div><p>Dagmar bought 36 shuttles for ${gbp(BOUGHT)}. ${gbp(BOUGHT-tot)} is paid back (green), ${gbp(tot)} is still to come.</p></section><div class="end"></div></div>`;
+}
+const chat = () => `<div class="chat"><div class="bub"><b>Colm</b>Is the school hall heated again?</div><div class="bub mine">It was on Sunday.</div><div class="bub"><b>Courtside</b>${(n=>n?`Tuesday, 19:30 at Larkfield School. ${pl(n,'place')} left.`:'Tuesday, 19:30 at Larkfield School is full.')(left(get('tue')))}<button data-act="reopen">Open Courtside</button></div></div>`;
+
+/* ---------- sheets ---------- */
+function sheetHTML(){
+  const s=get(st.open), top=t=>`<button class="shut" data-act="shut" aria-label="Close">${ic('x')}</button><h2 id="st" tabindex="-1">${t}</h2>`;
+  const bad=fail?`<p class="err" role="alert">${ic('alert')}<span>${fail}</span></p>`:'';
+  const opt=(name,v,t,sub,on)=>`<label class="opt"><input type="radio" name="${name}" value="${v}" ${on?'checked':''}><span class="box">${ic('check')}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span></label>`;
+  if(sheet==='wait') return top(`You’d be ${ord(s.b.length+1)} in line for ${s.day}`)+`<p>When a place opens, the first in line gets it at once. We’ll message you here.</p><fieldset><legend>How late may we give you a place?</legend><div class="opts">${LIM.map(([k,t])=>opt('lim',k,t,limSub(s,k),(draft.lim||'two')===k)).join('')}</div></fieldset>${bad}`;
+  if(sheet==='give') return top(`Give up your place on ${s.day}?`)+`<p><b>${s.b[0]}</b> is first in line and gets it at once. If you change your mind, you’d be ${ord(s.b.length)} in line.</p>${bad}`;
+  if(sheet==='pay') return top('Tell Dagmar you’ve paid')+`<p>Courtside doesn’t move money. Pay Dagmar first, then send this.</p><div class="field"><label for="amt">Amount you paid</label><div class="inp${draft.err?' bad':''}"><span aria-hidden="true">£</span><input id="amt" inputmode="decimal" autocomplete="off" value="${(draft.amt??'6.60').replace(/[&"<>]/g,'')}" aria-describedby="amth" ${draft.err?'aria-invalid="true"':''}></div>${draft.err?`<p class="err" id="amth">${ic('alert')}<span>${draft.err}</span></p>`:`<p class="help" id="amth">You owe £6.60. Part of it is fine.</p>`}</div><fieldset><legend>How you paid</legend><div class="opts">${opt('how','bank','Bank transfer','',(draft.how||'bank')==='bank')}${opt('how','cash','Cash at the hall','',draft.how==='cash')}</div></fieldset>${bad}`;
+  return '';
+}
+
+/* ---------- host buttons ---------- */
+function bar(){
+  if(closed) return [];
+  const s=get(st.open);
+  if(sheet==='wait') return [['main','join',`Join as ${ord(s.b.length+1)} in line`]];
+  if(sheet==='give') return [['main','shut','Keep my place'],['risk','giveup','Give up my place']];
+  if(sheet==='pay') return [['main','sendpay','Send to Dagmar']];
+  if(st.view==='shuttles') return st.paid?[['quiet','unpay','Take the message back']]:[['main','pay','Tell Dagmar I’ve paid']];
+  if(!s) return [];
+  if(seat(s,ME)) return [['quiet','give','Give up my place']];
+  if(s.b.includes(ME)) return [['quiet','unwait','Leave the waiting list']];
+  return left(s)?[['main','take',`Take a place on court ${firstFree(s).c+1}`]]:[['main','wait','Join the waiting list']];
+}
+
+/* ---------- render ---------- */
+function render(focus){
+  const el=document.activeElement, was=el&&el.dataset&&el.dataset.act?`[data-act="${el.dataset.act}"]${el.dataset.v?`[data-v="${el.dataset.v}"]`:''}`:null;
+  document.documentElement.dataset.theme=(st.dark??matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  $('#net').textContent=st.offline?'No connection':'Online';
+  const back=!!st.open&&!closed;
+  $('#hbar').innerHTML=(closed?`<span></span><p>Larkfield Badminton<small>23 members</small></p>`:`<button data-act="${back?'back':'close'}">${ic(back?'back':'x')}${back?'Back':'Close'}</button><p>Courtside<small>mini app</small></p>`)+`<button data-act="menu" aria-label="Host menu" aria-haspopup="menu" aria-expanded="${menu}">${ic('dots')}</button>`;
+  const app=$('#app'), y=app.scrollTop;
+  app.innerHTML=closed?chat():st.open?detail(get(st.open)):st.view==='week'?week():shuttles();
+  app.scrollTop=y;
+  const b=bar();
+  $('#foot').innerHTML=b.map(([k,a,t])=>`<button class="hbtn ${k}" data-act="${a}" ${busy===a?'aria-disabled="true"':''}>${busy===a?'Sending…':t}</button>`).join('');
+  $('#foot').style.background=closed?'var(--soft)':'';
+  $('#stage').style.setProperty('--foot',(b.length===2?142:b.length?84:24)+'px');
+  $('#layer').innerHTML=(sheet?`<div class="scrim" data-act="shut"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">${sheetHTML()}</div>`:'')
+   +(toast&&!sheet&&!closed?`<div class="toast"><span>${toast.t}</span><button data-act="undo">Undo</button></div>`:'')
+   +(menu?`<div class="hostmenu" role="menu" aria-label="Host menu">${[['dark','Dark appearance',document.documentElement.dataset.theme==='dark'],['offline','Cut the connection',st.offline],['reset','Start the demo again',null]].map(([a,t,on])=>`<button role="${on===null?'menuitem':'menuitemcheckbox'}" ${on===null?'':`aria-checked="${on}"`} data-act="${a}">${t}${on?ic('check'):''}</button>`).join('')}</div>`:'');
+  app.inert=!!sheet; $('#hbar').inert=!!sheet;
+  save();
+  const t=focus?$(focus):(was&&$(was)); if(t&&(focus||document.activeElement===document.body)) t.focus({preventScroll:true});
+}
+const say = t => { $('#live').textContent=''; setTimeout(()=>$('#live').textContent=t,30); };
+function offer(t,undo){ clearTimeout(timer); toast={t,undo}; timer=setTimeout(()=>{ if(document.activeElement?.dataset.act==='undo'){ return; } toast=null; render(); },9000); }
+// Every change goes through here, so nothing is shown as done before it is.
+function send(act,what,done){
+  if(busy) return; busy=act; fail=''; render();
+  setTimeout(()=>{ busy='';
+    if(st.offline||!navigator.onLine){ fail=`Not sent: this phone has no connection. ${what} Try again when you’re back online.`; render();
+      const n=$('.note-bad'); if(n&&!sheet) n.scrollIntoView({block:'nearest'}); return; }
+    done(); render('#foot button'); },320);
+}
+function take(s,p){
+  const old=seat(s,ME);
+  send('take', old?'You keep the place you had.':'The place isn’t yours yet.',()=>{
+    if(old) s.c[old.c][old.q]=null; s.c[p.c][p.q]=ME; toast=null; say(`You’re in. Court ${p.c+1}, ${game(s,p)}. ${pl(left(s),'place')} left.`); $('#app').scrollTop=0; });
+}
+const shut = () => { const back={wait:'wait',give:'give',pay:'pay'}[sheet]; sheet=null; fail=''; draft.err=''; render(`[data-act="${back}"]`); };
+
+const act = {
+  tab(v){ scrollAt[st.view]=$('#app').scrollTop; st.view=v; toast=null; fail=''; render(`#tab-${v}`); $('#app').scrollTop=scrollAt[v]||0; },
+  open(v){ scrollAt.week=$('#app').scrollTop; st.open=v; fail=''; toast=null; render('[data-act=back]'); $('#app').scrollTop=0; },
+  back(){ const v=st.open; st.open=null; fail=''; toast=null; render(`[data-act=open][data-v=${v}]`); $('#app').scrollTop=scrollAt.week||0; },
+  close(){ closed=true; toast=null; render('[data-act=reopen]'); },
+  reopen(){ closed=false; render('[data-act=close]'); },
+  menu(){ menu=!menu; render(menu?'.hostmenu button':'[data-act=menu]'); },
+  dark(){ st.dark=document.documentElement.dataset.theme!=='dark'; menu=false; render('[data-act=menu]'); },
+  offline(){ st.offline=!st.offline; fail=''; menu=false; render('[data-act=menu]'); },
+  reset(){ const d=st.dark; st=fresh(); st.dark=d; closed=menu=false; sheet=toast=null; fail=''; draft={}; render('[data-act=menu]'); },
+  take(){ const s=get(st.open); take(s,firstFree(s)); },
+  box(v){ const [c,q]=v.split(',').map(Number), s=get(st.open); if(s.c[c][q]===null) take(s,{c,q}); },
+  give(){ const s=get(st.open);
+    if(s.b.length){ sheet='give'; fail=''; render('#st'); return; }
+    const p=seat(s,ME); send('give','You still have your place.',()=>{ s.c[p.c][p.q]=null; say(`You gave up your place on ${s.day}.`);
+      offer(`You gave up ${s.day}.`,()=>{ if(s.c[p.c][p.q]===null) s.c[p.c][p.q]=ME; }); }); },
+  giveup(){ const s=get(st.open), p=seat(s,ME); send('giveup','You still have your place.',()=>{ const n=s.b.shift(); s.c[p.c][p.q]=n; sheet=null; say(`${n} has your place on ${s.day} now.`); }); },
+  wait(){ sheet='wait'; fail=''; draft.lim=draft.lim||'two'; render('#st'); },
+  join(){ const s=get(st.open); send('join','You’re not in line yet.',()=>{ s.b.push(ME); st.until[s.id]=draft.lim||'two'; sheet=null; say(`You’re ${ord(s.b.length)} in line for ${s.day}.`); $('#app').scrollTop=0; }); },
+  unwait(){ const s=get(st.open), i=s.b.indexOf(ME); send('unwait','You’re still in line.',()=>{ s.b.splice(i,1); say('You left the waiting list.'); offer('You left the waiting list.',()=>s.b.splice(i,0,ME)); }); },
+  pay(){ sheet='pay'; fail=''; render('#st'); },
+  sendpay(){ const raw=(draft.amt??'6.60').trim().replace(/[£\s]/g,'').replace(',','.'), p=Math.round(parseFloat(raw)*100);
+    if(!/^\d*\.?\d{0,2}$/.test(raw)||!(p>0)||p>660){ draft.err=p>660?'You owe £6.60. Enter that or less.':'Enter an amount in pounds, like 6.60.'; render('#amt'); return; }
+    draft.err=''; send('sendpay','Dagmar hasn’t heard from you yet.',()=>{ st.paid={p,how:draft.how||'bank'}; sheet=null; $('#app').scrollTop=0; say(`${gbp(p)} sent. Waiting for Dagmar to confirm.`); }); },
+  unpay(){ const o=st.paid; send('unpay','Dagmar still has your message.',()=>{ st.paid=null; offer('Message taken back.',()=>{ st.paid=o; }); }); },
+  undo(){ const u=toast&&toast.undo; clearTimeout(timer); toast=null; if(u) u(); render('#foot button'); },
+  shut
+};
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
+  if(menu&&!e.target.closest('.hostmenu')&&b?.dataset.act!=='menu'){ menu=false; if(!b) return render('[data-act=menu]'); }
+  if(!b||b.getAttribute('aria-disabled')==='true') return; act[b.dataset.act](b.dataset.v); });
+document.addEventListener('input',e=>{ const t=e.target;
+  if(t.name==='lim') draft.lim=t.value; if(t.name==='how') draft.how=t.value;
+  if(t.id==='amt'){ draft.amt=t.value; if(draft.err){ const p=parseFloat(t.value.replace(',','.')); if(p>0&&p<=6.6){ const at=t.selectionStart; draft.err=''; render('#amt'); $('#amt').setSelectionRange(at,at); } } } });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if(menu){ menu=false; render('[data-act=menu]'); } else if(sheet) shut(); else if(st.open&&!closed) act.back(); }
+  if(e.key==='Enter'&&e.target.id==='amt'&&!e.isComposing) act.sendpay();
+  if(e.target.getAttribute('role')==='tab'&&/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)){ e.preventDefault(); act.tab(e.key==='Home'?'week':e.key==='End'?'shuttles':st.view==='week'?'shuttles':'week'); }
+  if(menu&&/^Arrow(Up|Down)$/.test(e.key)){ e.preventDefault(); const m=[...document.querySelectorAll('.hostmenu button')]; m[(m.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+m.length)%m.length].focus(); }
+  if(sheet&&e.key==='Tab'){ const f=[...document.querySelectorAll('.sheet button,.sheet input,#foot button')].filter(x=>x.type!=='radio'||x.checked), i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){ e.preventDefault(); f.at(-1).focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } }
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>render());
+render();
+})();
+</script>
+</body>
+</html>

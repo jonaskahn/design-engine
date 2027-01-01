@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern Ferry</title>
+<meta name="description" content="Lantern Ferry, a calm phone game: bring two lanterns into line and carry twelve sleeping passengers across the water.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Krona+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hull:#0A2830; --hull-raised:#143E47; --ink:#EEF3DA; --muted:#A9C7BC; --edge:#6A9A98;
+  --action:#F5E27A; --on-action:#0A2830; --chosen:#BFE3CB; --alert:#FFB59E;
+  --front:#F0592B; --rear:#FFF6CF; --awake:#FFB02E;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r-control:14px; --r-full:999px; --safe-x:64px; --safe-y:20px;
+  --fast:100ms; --mid:200ms; --slow:300ms; --ease:cubic-bezier(.2,0,0,1);
+  --body:"Atkinson Hyperlegible Next",system-ui,sans-serif; --sign:"Krona One","Arial Black",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+:where(*){margin:0}
+html{font-size:16px;height:100%;background:var(--hull)}
+body{height:100%;overflow:hidden;font-family:var(--body);color:var(--ink);font-size:1.125rem;line-height:1.5;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#scene,#play,#play button{touch-action:none}
+#stage{position:absolute;left:0;top:0;width:874px;height:402px;overflow:hidden;transform-origin:0 0;background:var(--hull)}
+#scene{position:absolute;inset:0;width:874px;height:402px;display:block}
+.screen{position:absolute;inset:0}
+[hidden]{display:none!important} /* the attribute must beat any layout class */
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+svg{display:block;flex:none}
+
+/* type */
+h1,h2{font-family:var(--sign);font-weight:400;line-height:1.25;text-wrap:balance}
+h1{font-size:1.5rem}
+#lh{font-size:1.75rem}
+.quiet{color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s3);min-height:52px;padding:var(--s2) var(--s5);
+  border-radius:var(--r-control);font-weight:600;font-size:1.1875rem;line-height:1.2;text-align:center;
+  background:var(--hull-raised);border:2px solid var(--edge);transition:background var(--fast),transform var(--fast)}
+.btn:hover{background:#1C4E58}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--action);border-color:var(--action);color:var(--on-action);font-weight:700}
+.btn.main:hover{background:#FFF0A0;border-color:#FFF0A0}
+.btn.erase{border-color:var(--alert);color:var(--alert)}
+.round{width:52px;height:52px;border-radius:var(--r-full);display:grid;place-items:center;background:var(--hull);border:2px solid var(--edge)}
+.round:hover{background:var(--hull-raised)}
+:focus{outline:none}
+:focus-visible,[data-input=keys] :focus{outline:4px solid var(--ink);outline-offset:3px}
+.key{display:none;min-width:1.7em;padding:0 var(--s2);border-radius:6px;border:2px solid currentColor;font-size:1rem;line-height:1.5;font-weight:600}
+[data-input=keys] .key{display:inline-block}
+
+/* title */
+#title .menu{position:absolute;left:var(--safe-x);bottom:var(--safe-y);width:500px;display:flex;flex-wrap:wrap;gap:var(--s3)}
+#title .menu .main{flex:1 0 100%;justify-content:space-between;min-height:64px;text-align:left;font-size:1.375rem;flex-wrap:wrap;gap:0 var(--s4)}
+#title .menu .main span:last-child{font-size:1.125rem;font-weight:600}
+#title .menu .btn:not(.main){flex:1}
+
+/* crossings */
+#crossings{background:#0F424B;overflow:hidden auto;scrollbar-color:var(--edge) var(--hull)}
+.chart{position:relative;height:288px}
+.chart>svg{position:absolute;inset:0}
+.round{flex:none}
+.head{position:relative;flex-wrap:wrap;z-index:2;display:flex;align-items:center;gap:var(--s4)}
+.chart .head{position:absolute;left:var(--safe-x);top:var(--s4);padding-right:var(--s5);border-radius:var(--r-full);background:var(--hull)}
+.stop:is(:focus-visible,[data-input=keys] :focus){outline-offset:13px}
+.stop{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:var(--r-full);display:grid;place-items:center;
+  font:700 22px/1 var(--body);background:var(--ink);color:var(--hull);border:4px solid var(--hull)}
+.stop.next{background:var(--front);color:var(--hull)}
+.stop.locked{background:var(--hull);color:var(--muted);border-color:var(--edge);border-width:2px}
+.stop[aria-pressed=true]{width:68px;height:68px;margin:-34px 0 0 -34px;box-shadow:0 0 0 4px #0F424B,0 0 0 8px var(--ink)}
+.berth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);min-height:114px;
+  padding:var(--s4) var(--safe-x) var(--safe-y);background:var(--hull)}
+[data-big] .berth>:nth-child(2){order:2}
+.berth h2{font-size:1.25rem}
+.berth .why{display:flex;align-items:center;gap:var(--s3);color:var(--ink)}
+.cabin{display:flex;gap:4px}
+.cabin i{display:block;width:16px;height:22px;border-radius:4px;border:2px solid var(--edge);background:linear-gradient(var(--edge) 55%,transparent 55%)}
+.cabin i.up{background:var(--awake);border-color:var(--awake)}
+.cabin.big{gap:12px;padding:var(--s4);background:var(--ink);border-radius:var(--r-control);width:max-content}
+.cabin.big i{width:34px;height:48px;border:3px solid var(--hull);border-radius:6px;background:linear-gradient(#5C8583 62%,var(--hull) 62%)}
+.cabin.big i.up{background:radial-gradient(circle at 50% 56%,var(--hull) 6px,transparent 6.6px),radial-gradient(ellipse 11px 13px at 50% 106%,var(--hull) 98%,transparent),var(--awake)}
+
+/* in play */
+#play{pointer-events:none}
+#play button{pointer-events:auto}
+.plate{background:var(--hull);border-radius:var(--r-control);padding:var(--s1) var(--s4)}
+.hud{position:absolute;top:var(--s4);display:flex;align-items:center;gap:var(--s3);font-weight:600;min-height:52px}
+.hud.l{left:var(--safe-x)} .hud.r{right:var(--safe-x)}
+.legs{display:flex;gap:4px;margin:0 0 4px}
+.legs i{flex:1;height:6px;border-radius:3px;background:var(--edge);overflow:hidden}
+.legs b{display:block;height:100%;background:var(--ink);transform-origin:0 0}
+.cue{position:absolute;top:var(--s4);left:50%;transform:translateX(-50%);font-size:1.25rem;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:var(--s2);min-height:44px}
+[data-big] .cue{white-space:normal;text-align:center;width:max-content;max-width:330px;line-height:1.2}
+.cue.tip{top:auto;bottom:138px;font-weight:600;font-size:1.125rem}
+[data-big] .cue.tip{max-width:720px}
+.helm{position:absolute;bottom:var(--safe-y);width:92px;height:92px;border-radius:var(--r-full);display:grid;place-items:center;align-content:center;background:var(--hull);border:3px solid var(--edge)}
+.helm.l{left:var(--safe-x)} .helm.r{right:var(--safe-x)}
+.helm.on{background:var(--ink);color:var(--hull);border-color:var(--ink)}
+#wheel{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px}
+#light{position:absolute;bottom:128px;min-height:60px}
+#light.r{right:var(--safe-x)} #light.l{left:var(--safe-x)}
+
+/* panels over the scene */
+.panel{position:absolute;inset:0 auto 0 0;width:704px;background:var(--hull);padding:var(--s4) var(--s5) 0 var(--safe-x);display:flex;flex-direction:column;gap:var(--s3)}
+.scroll{flex:1;min-height:0;overflow:hidden auto;scrollbar-color:var(--edge) var(--hull);scrollbar-width:thin;padding:var(--s2) var(--s3) var(--safe-y) var(--s2);margin-left:-8px}
+.split{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:flex-start}
+.stack{display:grid;gap:var(--s2);flex:1 0 260px}
+.stack .btn{min-height:60px}
+.side{flex:1 1 280px;display:grid;gap:var(--s4)}
+.side h2{font:700 1.125rem/1.4 var(--body)}
+.row2{display:flex;flex-wrap:wrap;gap:var(--s3)}
+
+/* settings */
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin-left:auto}
+.tab{min-height:48px;padding:0 var(--s4);border-radius:var(--r-full);font-weight:600;border:2px solid transparent}
+.tab:hover{background:var(--hull-raised)}
+.tab[aria-selected=true]{background:var(--chosen);color:var(--hull)}
+.set{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s5);padding:var(--s2) 0;min-height:64px}
+.set>label,.set>.name{flex:1 1 200px;font-weight:600}
+.set small{display:block;font-size:1rem;font-weight:400;color:var(--muted);line-height:1.35}
+.slide{flex:0 1 350px;width:350px;display:flex;align-items:center;gap:var(--s4)}
+.slide output{min-width:3.1em;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;height:48px;cursor:pointer;border-radius:var(--r-control);touch-action:pan-y;
+background:none}
+.track{flex:1;min-width:0;--at:calc(14px + (100% - 28px)*var(--v)/100);border-radius:5px;
+  background:repeating-linear-gradient(90deg,transparent 0 16px,var(--hull) 16px 20px) center/100% 10px no-repeat,linear-gradient(90deg,var(--chosen) var(--at),var(--edge) var(--at)) center/100% 10px no-repeat}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:none}
+input[type=range]::-moz-range-track{height:10px;background:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:38px;margin-top:-14px;border-radius:10px;background:var(--ink);border:4px solid var(--hull);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:30px;border-radius:10px;background:var(--ink);border:4px solid var(--hull);box-shadow:0 0 0 2px var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:18px;border:2px solid var(--edge)}
+.seg button{min-height:44px;min-width:64px;padding:0 var(--s4);border-radius:12px;font-weight:600}
+.seg button:hover{background:var(--hull-raised)}
+.seg button[aria-checked=true]{background:var(--chosen);color:var(--hull)}
+.switch{display:flex;align-items:center;gap:var(--s3);min-height:48px;font-weight:600;border-radius:var(--r-control);padding:0 var(--s1)}
+.switch span{min-width:2.1em;text-align:right}
+.switch i{position:relative;width:72px;height:38px;border-radius:19px;border:2px solid var(--edge)}
+.switch i::after{content:"";position:absolute;left:5px;top:4px;width:24px;height:26px;border-radius:9px;border:2px solid var(--edge);transition:transform var(--mid) var(--ease)}
+.switch[aria-checked=true] i{background:var(--chosen);border-color:var(--chosen)}
+.switch[aria-checked=true] i::after{transform:translateX(34px);background:var(--hull);border-color:var(--hull)}
+.bind{min-width:150px}
+.bind.wait{border-style:dashed;border-color:var(--ink)}
+.msg{display:flex;gap:var(--s2);align-items:center;color:var(--alert);font-weight:600}
+
+/* question */
+#ask{background:rgb(6 24 30/.72);display:grid;place-items:center;z-index:5}
+#ask>div{width:520px;max-height:380px;overflow:auto;background:var(--hull);border:2px solid var(--edge);border-radius:22px;padding:var(--s5);display:grid;gap:var(--s4)}
+#ask h2{font-size:1.25rem}
+#ask .row2{justify-content:flex-end}
+
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}} /* wins over every component on purpose */
+</style>
+</head>
+<body>
+<main id="stage">
+  <svg id="scene" viewBox="0 0 874 402" aria-hidden="true"></svg>
+
+  <section class="screen" id="title" aria-label="Title">
+    <h1 id="live-name" style="position:absolute;clip-path:inset(50%)">Lantern Ferry</h1>
+    <nav class="menu" id="menu" aria-label="Main"></nav>
+  </section>
+
+  <section class="screen" id="crossings" aria-labelledby="ch" hidden>
+    <div class="chart" id="chart">
+      <div class="head"><button class="round" data-go="back" aria-label="Back to title"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="ch">Crossings</h1></div>
+    </div>
+    <div class="berth" id="berth"></div>
+  </section>
+
+  <section class="screen" id="play" aria-label="In play" hidden>
+    <div class="hud l">
+      <button class="round" id="pauseBtn" aria-label="Pause"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.6" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.6" fill="currentColor"/></svg></button>
+      <div class="plate"><span id="legText"></span><div class="legs" id="legBar" aria-hidden="true"></div></div>
+    </div>
+    <div class="cue plate" id="cue"></div>
+    <div class="cue tip plate" id="tip">Bring the low lantern under the high one</div>
+    <div class="hud r"><div class="plate" id="asleep"></div></div>
+    <button class="btn main" id="light">Light the lanterns <span class="key" data-key="light"></span></button>
+    <button class="helm l" id="helmL" aria-label="Steer left" aria-pressed="false"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="key" data-key="left"></span></button>
+    <button class="helm r" id="helmR" aria-label="Steer right" aria-pressed="false"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="key" data-key="right"></span></button>
+    <svg id="wheel" viewBox="-56 -56 112 112" aria-hidden="true"></svg>
+  </section>
+
+  <section class="screen" id="pause" aria-labelledby="ph" hidden>
+    <div class="panel">
+      <h1 id="ph">Paused</h1>
+      <div class="scroll"><div class="split">
+        <div class="stack">
+          <button class="btn main" id="resume">Resume</button>
+          <button class="btn" data-go="settings">Settings</button>
+          <button class="btn" id="again">Start again</button>
+          <button class="btn" id="leave">Leave crossing</button>
+        </div>
+        <div class="side" id="pauseInfo"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="screen" id="landed" aria-labelledby="lh" hidden>
+    <div class="panel"><div class="scroll" id="landedBody" style="padding-top:12px"></div></div>
+  </section>
+
+  <section class="screen" id="settings" aria-labelledby="sh" hidden>
+    <div class="panel">
+      <div class="head"><button class="round" data-go="back" aria-label="Close settings"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="sh">Settings</h1>
+        <div class="tabs" role="tablist" aria-label="Settings" id="tabs"></div></div>
+      <div class="scroll" role="tabpanel" id="setBody"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="ask" role="alertdialog" aria-modal="true" aria-labelledby="askH" aria-describedby="askP" hidden><div>
+    <h2 id="askH"></h2><p id="askP"></p>
+    <div class="row2"><button class="btn" id="askNo">Cancel</button><button class="btn erase" id="askYes">Yes</button></div>
+  </div></section>
+
+  <div id="live" role="status"></div>
+</main>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const seeded=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296));
+
+/* ---------- data (made up) ---------- */
+const NIGHT={
+  rose:{sky:['#1B2F4A','#34506A','#7C7F92','#D79A8A','#F6CF9A'],water:['#7A7484','#3F5570','#24415A','#152D43'],hill:'#4A5570',near:'#1B2F4A'},
+  simmer:{sky:['#0B3540','#135058','#2E7C78','#86BC96','#EEE79E'],water:['#3E8F86','#1F6468','#124850','#0B323B'],hill:'#4E9487',near:'#0F424B'},
+  midnight:{sky:['#0A2531','#0D333F','#15505A','#2B7573','#7DB08F'],water:['#1B5A60','#134650','#0D3540','#092730'],hill:'#1F5F62',near:'#0B2C37'},
+  dawn:{sky:['#20455A','#4A7C8C','#92B7AE','#F0CDB0','#FBE9B8'],water:['#7FA9A5','#43757F','#275564','#173C4C'],hill:'#8FB0AC',near:'#2A5365'}};
+const CROSS=[
+  {name:'Tern Steps',at:'21:50',night:'rose',legs:2,pull:.10,x:100,y:222},
+  {name:'Long Mussel',at:'22:20',night:'rose',legs:3,pull:.16,x:196,y:150},
+  {name:'Osier Bend',at:'22:55',night:'simmer',legs:3,pull:.22,x:300,y:232},
+  {name:'Heron Sound',at:'23:30',night:'midnight',legs:4,pull:.28,x:380,y:128},
+  {name:'Skerry Gap',at:'00:15',night:'midnight',legs:4,pull:.34,x:506,y:170},
+  {name:'Kelp Stairs',at:'01:05',night:'midnight',legs:5,pull:.40,x:598,y:236},
+  {name:'Old Signal',at:'02:20',night:'simmer',legs:5,pull:.46,x:684,y:128},
+  {name:'Lark Landing',at:'03:40',night:'dawn',legs:6,pull:.52,x:786,y:196}];
+const CREW=12;
+const DEF={music:60,water:75,bell:50,captions:true,steer:'hold',quick:'normal',hand:'right',size:100,cues:true,calm:null,
+  keys:{left:'ArrowLeft',right:'ArrowRight',light:'Space',pause:'KeyP'}};
+const SAMPLE={best:[12,12,10],now:{c:3,leg:1,up:1,when:'31 Dec, 22:14'}};
+const store={get(k){try{return JSON.parse(localStorage.getItem('lantern-ferry.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('lantern-ferry.'+k,JSON.stringify(v))}catch{}}};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let set={...DEF,...store.get('set')}, save=store.get('save')||SAMPLE;
+const calm=()=>set.calm??still.matches; /* follows the phone until the player decides */
+const keep=()=>{store.set('set',set);store.set('save',save)};
+const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toTimeString().slice(0,5)};
+
+/* ---------- sound: three quiet synths ---------- */
+const snd={ctx:null,start(){
+  if(this.ctx){this.ctx.resume?.();return}
+  const A=window.AudioContext||window.webkitAudioContext; if(!A)return;
+  const c=this.ctx=new A(), g=()=>{const n=c.createGain();n.gain.value=0;n.connect(c.destination);return n};
+  this.g={music:g(),water:g(),bell:g()};
+  const b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3}
+  const n=c.createBufferSource();n.buffer=b;n.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=520;
+  const sw=c.createGain();sw.gain.value=.6;const o=c.createOscillator(),og=c.createGain();o.frequency.value=.13;og.gain.value=.3;o.connect(og).connect(sw.gain);o.start();
+  n.connect(f).connect(sw).connect(this.g.water);n.start();
+  this.chord=0;this.pad();setInterval(()=>this.pad(),7000);this.levels()},
+  levels(){if(!this.g)return;const t=this.ctx.currentTime;for(const[k,m]of[['music',.10],['water',.5],['bell',.25]])this.g[k].gain.setTargetAtTime(set[k]/100*m,t,.08)},
+  tone(f,len,to,type='sine',vol=.3,att=.01){const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(this.g[to]);o.start();o.stop(t+len)},
+  pad(){if(document.hidden)return;const C=[[146.8,220,329.6],[130.8,196,293.7],[174.6,220,261.6],[110,196,246.9]][this.chord++%4];for(const f of C)this.tone(f,8.5,'music','triangle',.3,2.5)},
+  ring(hi){if(this.ctx)for(const[m,v]of[[1,.4],[2.76,.14],[5.4,.06]])this.tone((hi?660:440)*m,2.6/m+.3,'bell','sine',v)},
+  knock(){if(this.ctx)this.tone(74,.35,'water','sine',.9)}};
+
+/* ---------- scene ---------- */
+const H=168, F=420, SKY=[0,36,70,102,134], WAT=[168,186,216,262];
+const cap=(x,y,w,h,f)=>`<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h/2}" fill="${f}"/>`;
+function backdrop(n,title){
+  const r=seeded(7),p=NIGHT[n];let s='';
+  p.sky.forEach((c,i)=>s+=`<rect y="${SKY[i]}" width="874" height="${402-SKY[i]}" fill="${c}"/>`);
+  for(let i=1;i<5;i++)for(let k=0;k<7;k++){const up=k%2;s+=cap(r()*874,SKY[i]+(up?-1:1)*(3+r()*8),60+r()*190,5,p.sky[up?i:i-1])}
+  s+=title?`<g id="hills"><path fill="${p.near}" d="M0 168v-5q30-8 50 5ZM640 168q20-12 60-10t70-4 104-10V168Z"/></g>`:`<g id="hills"><path fill="${p.hill}" d="M-300 168V150q60-20 120-8t110-12 90 8 120 6 100-20 120 6 130 14 110-26 120 10 130 8 120-16 100 12 120 4V168Z"/>
+  <path fill="${p.near}" d="M-300 168v-6q90-12 150-4t100 8h60q40-16 110-12t90 14h420q50-18 120-12t100 10 180-8 160 4V168Z"/></g>`;
+  p.water.forEach((c,i)=>s+=`<rect y="${WAT[i]}" width="874" height="${402-WAT[i]}" fill="${c}"/>`);
+  for(let i=1;i<4;i++)for(let k=0;k<9;k++){const up=k%2;s+=cap(r()*874,WAT[i]+(up?-1:1)*(3+r()*(4+i*4)),60+r()*170,3+i*1.5,p.water[up?i:i-1])}
+  return s}
+const SIGN=`<g id="sign"><defs>${[0,1,2,3,4,5,6].map(i=>`<clipPath id="sl${i}"><rect x="0" y="${173+i*7}" width="874" height="${6-i*.55}"/></clipPath>`).join('')}</defs>
+  <text id="word" x="62" y="168" font-family="Krona One, Arial Black, sans-serif" font-size="58" textLength="560" lengthAdjust="spacingAndGlyphs" fill="#0A2830">Lantern Ferry</text>
+  ${[0,1,2,3,4,5,6].map(i=>`<g clip-path="url(#sl${i})"><text x="${62+[1,-3,4,-5,6,-4,7][i]}" y="168" transform="translate(0 340) scale(1 -1)" font-family="Krona One, Arial Black, sans-serif" font-size="58" textLength="560" lengthAdjust="spacingAndGlyphs" fill="#0F424B">Lantern Ferry</text></g>`).join('')}</g>`;
+/* ferry from astern, origin at bottom centre */
+function ferry(up){
+  let w='';for(let i=0;i<CREW;i++){const x=-69+(i%6)*24,y=-92+(i>5?25:0),u=i<up;
+    w+=`<rect x="${x}" y="${y}" width="18" height="19" rx="4" fill="${u?'#FFB02E':'#0A2830'}"/>`+(u?`<circle cx="${x+9}" cy="${y+9}" r="3.600" fill="#0A2830"/><path d="M${x+3} ${y+19}q0-7 6-7t6 7Z" fill="#0A2830"/>`:`<rect x="${x+2}" y="${y+2}" width="14" height="10" rx="2" fill="#5C8583"/>`)}
+  return `<path d="M-38-98v-26q0-6 6-6h64q6 0 6 6v26Z" fill="#EEF3DA"/><rect x="-30" y="-122" width="60" height="14" rx="4" fill="#0A2830"/>
+  <rect x="-46" y="-134" width="92" height="7" rx="3.500" fill="#0A2830"/><rect x="-34" y="-156" width="4" height="24" fill="#0A2830"/><rect x="18" y="-150" width="13" height="18" rx="2" fill="#BFE3CB"/><rect x="18" y="-145" width="13" height="5" fill="#0A2830"/>
+  <path d="M-80-40v-54q0-6 6-6H74q6 0 6 6v54Z" fill="#EEF3DA"/>${w}
+  <path d="M-98-46H98q-3 34-16 56H-82Q-95-12-98-46Z" fill="#1F6468"/><path d="M-98-46H98l-1 8H-97Z" fill="#BFE3CB"/>
+  <text y="-16" text-anchor="middle" font-family="Krona One, sans-serif" font-size="13" fill="#EEF3DA">MAUD</text>`}
+const el={};
+function buildScene(night,title){
+  const r=seeded(21);flow=Array.from({length:44},()=>({x:(r()-.5)*60,z:1+r()*13,w:.5+r()}));
+  $('#scene').innerHTML=`<g id="bg">${backdrop(night,title)}</g><g id="flow">${flow.map(()=>`<rect fill="${NIGHT[night].water[0]}"/>`).join('')}</g>${SIGN}
+  <g id="pair"><g id="refR"></g><g id="refF"></g><g id="lampR"></g><g id="lampF"></g></g>
+  <ellipse id="wake" cy="398" rx="128" ry="10" fill="${NIGHT[night].water[0]}"/><g id="ferry"></g>`;
+  for(const k of['hills','flow','sign','pair','refR','refF','lampR','lampF','ferry','wake'])el[k]=$('#'+k);
+  lastUp=-1}
+let flow=[],lastUp=-1;
+function lamp(x,base,lampY,s,front,lit,night){
+  const w=(front?9:10)*s,c=lit?(front?'#F0592B':'#FFF6CF'):NIGHT[night].hill,d='#0A2830',L=lampY;
+  return (lit?`<circle cx="${x}" cy="${L}" r="${w*3.100}" fill="${c}" opacity=".16"/><circle cx="${x}" cy="${L}" r="${w*2}" fill="${c}" opacity=".26"/>`:'')+
+  `<path d="M${x-16*s} ${base+2}q${4*s} ${-9*s} ${15*s} ${-8*s}t${18*s} ${8*s}Z" fill="${d}"/><rect x="${x-1.700*s}" y="${L}" width="${3.400*s}" height="${base-L-2}" fill="${d}"/>`+
+  (front?`<path d="M${x-w*1.150} ${L-w*.9}L${x} ${L-w*1.900}L${x+w*1.150} ${L-w*.9}Z" fill="${d}"/><rect x="${x-w}" y="${L-w}" width="${w*2}" height="${w*2.200}" rx="${w*.3}" fill="${d}"/><rect x="${x-w*.68}" y="${L-w*.66}" width="${w*1.360}" height="${w*1.560}" rx="${w*.2}" fill="${c}"/>`
+  :`<circle cx="${x}" cy="${L}" r="${w}" fill="${d}"/><circle cx="${x}" cy="${L}" r="${w*.7}" fill="${c}"/><rect x="${x-w*.5}" y="${L-w*1.400}" width="${w}" height="${w*.5}" rx="1" fill="${d}"/>`)}
+function gleam(x,from,to,w,color,join,t){ /* broken light on water; joins into one path when in line */
+  let s='';const n=10;for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,y0=from+(to-from)*a*(.55+.45*a),y1=from+(to-from)*b*(.55+.45*b),h=(y1-y0)*(.5+.56*join);
+    const wob=(1-join)*(3+i*1.300)*Math.sin(t*1.700+i*2.300),ww=w*(.7+a*1.500)*(1+(1-join)*.35*Math.sin(t*1.300+i*1.700));
+    s+=`<rect x="${(x+wob-ww/2).toFixed(1)}" y="${y0.toFixed(1)}" width="${ww.toFixed(1)}" height="${h.toFixed(1)}" rx="${(Math.min(h/2,4)*(1-join)+.5).toFixed(1)}" fill="${color}"/>`}
+  return s}
+function draw(v){ /* v: cx,x,off,p,lit,helm,up,t,night,fade */
+  const zf=30-20*v.p,zr=zf+30,sf=1.150*(1+.3*v.p*v.p+.35*v.p),sr=1.150+.300*v.p;
+  const fx=v.cx+v.off*F/zf,rx=v.cx+v.off*F/zr,fb=H+10*sf,rb=H+5*sr;
+  const join=v.lit?clamp(1.250-Math.abs(v.off)*1.300,0,1):0,t=calm()?0:v.t;
+  el.pair.setAttribute('opacity',v.fade??1);
+  el.refR.innerHTML=v.lit?gleam(rx,rb+4,300,15,'#FFF6CF',join,t):'';
+  el.refF.innerHTML=v.lit?gleam(fx,fb+4,292,9*sf*.7,'#F0592B',join,t+1):'';
+  el.lampR.innerHTML=lamp(rx,rb,H-56*sr,sr,false,v.lit,v.night);
+  el.lampF.innerHTML=lamp(fx,fb,H-13*sf,sf,true,v.lit,v.night);
+  el.hills.setAttribute('transform',`translate(${(-v.x*2.500).toFixed(1)} 0)`);
+  const kids=el.flow.children;flow.forEach((d,i)=>{const y=H+230/d.z,X=v.cx+(((d.x-v.x+1030)%60)-30)*150/d.z,w=d.w*130/d.z,h=Math.max(1.500,9/d.z),k=kids[i];
+    k.setAttribute('x',(X-w/2).toFixed(1));k.setAttribute('y',y.toFixed(1));k.setAttribute('width',w.toFixed(1));k.setAttribute('height',h.toFixed(1));k.setAttribute('rx',(h/2).toFixed(1))});
+  if(v.up!==lastUp){el.ferry.innerHTML=ferry(v.up);lastUp=v.up}
+  const tilt=calm()?0:v.helm*3+Math.sin(v.t*.9)*.6;
+  el.ferry.setAttribute('transform',`translate(${v.cx} 394) rotate(${tilt.toFixed(2)})`);el.wake.setAttribute('cx',v.cx)}
+
+/* ---------- game ---------- */
+let g=null, held={left:false,right:false}, drag=null, tipSeen=false;
+function newGame(c,leg=0,up=0){const r=seeded(c*97+5);let X=0;const lines=[];
+  for(let i=0;i<CROSS[c].legs;i++){X+=(i%2^c%2?-1:1)*(3.400+r()*2.200);lines.push(X)}
+  g={c,leg,up,lines,x:leg?lines[leg-1]:0,v:0,helm:0,p:0,lit:true,off:0,bad:0,t:0,fade:1,was:false,note:'',noteT:0,entered:0};
+  buildScene(CROSS[c].night);el.sign.remove();lightBtn();hud(true);render()}
+const SPEED={gentle:1.250,normal:1.800,quick:2.600}, LEG=15;
+function step(dt){
+  g.t+=dt;g.noteT=Math.max(0,g.noteT-dt);
+  const want=drag?drag.h:(held.right?1:0)-(held.left?1:0);
+  g.helm+=(want-g.helm)*Math.min(1,dt*6);
+  const C=CROSS[g.c], pull=g.lit?C.pull*Math.sin(g.t*.55+g.leg):0;
+  g.v+=(g.helm*SPEED[set.quick]-g.v)*Math.min(1,dt*3.200);
+  g.x+=(g.v+pull)*dt;g.x=clamp(g.x,g.lines[g.leg]-7,g.lines[g.leg]+7);
+  if(!calm())for(const d of flow){d.z-=dt*(g.lit?1.300:.25);if(d.z<1)d.z+=13}
+  if(g.lit){g.p+=dt/LEG;g.fade=Math.min(1,g.fade+dt*3)}else g.fade=Math.min(1,g.fade+dt*3);
+  g.off=g.lines[g.leg]-g.x;
+  const inLine=Math.abs(g.off)<.45;
+  if(g.lit&&inLine&&!g.was){snd.ring(true);tipSeen=true;}
+  g.was=g.lit&&inLine;
+  if(g.lit&&g.p>.38&&Math.abs(g.off)>1.200){g.bad+=dt;if(g.bad>2.200&&g.up<CREW){g.bad=0;g.up++;snd.knock();note('Waves knock, one wakes up')}}else g.bad=Math.max(0,g.bad-dt);
+  if(g.p>=1){g.leg++;
+    if(g.leg>=C.legs)return land();
+    g.p=0;g.lit=false;g.fade=0;g.was=false;g.off=g.lines[g.leg]-g.x;store1();lightBtn();say('Next lanterns are dark. Light the lanterns.')}
+  hud();render()}
+function render(){draw({cx:at==='play'?437:789,x:g.x,off:g.lines[g.leg]-g.x,p:g.p,lit:g.lit,helm:g.helm,up:g.up,t:g.t,night:CROSS[g.c].night,fade:g.fade})}
+function store1(){save.now={c:g.c,leg:g.leg,up:g.up,when:stamp()};keep()}
+function note(s){g.note=s;g.noteT=2.800;if(set.captions)say(s)}
+function lightUp(){if(!g||g.lit||at!=='play')return;g.lit=true;snd.ring(false);lightBtn();say('Lanterns lit')}
+function lightBtn(){const b=$('#light');b.hidden=g.lit;b.className='btn main '+(set.hand==='right'?'r':'l')}
+let hudKey='';
+function hud(force){
+  const C=CROSS[g.c],off=g.off=g.lines[g.leg]-g.x,a=Math.abs(off);
+  const big=set.size>=150;let cue='';if(set.captions&&g.noteT>0)cue=big?'One wakes up':g.note;else if(!g.lit)cue=big?'':'The next lanterns are dark';else if(set.cues)cue=a<.45?'In line':off<0?'Steer left':'Steer right';
+  const tip=g.leg===0&&g.lit&&!tipSeen&&g.c<4, k=[cue,g.leg,g.up,tip,g.c,big].join();
+  const bar=$('#legBar').children[g.leg]?.firstChild;if(bar&&!force)bar.style.transform=`scaleX(${g.p})`;
+  if(k===hudKey&&!force)return;hudKey=k;
+  $('#cue').hidden=!cue;$('#cue').textContent=cue;$('#tip').hidden=!tip;
+  $('#legText').textContent=`${big?'':'Leg '}${g.leg+1} of ${C.legs}`;
+  $('#legBar').innerHTML=Array.from({length:C.legs},(_,i)=>`<i><b style="transform:scaleX(${i<g.leg?1:i===g.leg?g.p:0})"></b></i>`).join('');
+  $('#asleep').textContent=`${CREW-g.up}${big?'':` of ${CREW}`} asleep`}
+function land(){const n=CREW-g.up,c=g.c;save.best[c]=Math.max(save.best[c]??0,n);save.now=null;keep();snd.ring(true);
+  g.leg=CROSS[c].legs-1;g.p=1;g.off=0;g.x=g.lines[g.leg];
+  const nx=CROSS[c+1];
+  $('#landedBody').innerHTML=`<p class="quiet">Landed at ${CROSS[c].name}</p><h1 id="lh" style="margin-bottom:16px">${n===CREW?'All 12 slept through':n===0?'Everyone woke up':`${n} of ${CREW} slept through`}</h1>
+  <div class="cabin big" role="img" aria-label="${n} windows dark, ${g.up} lit" style="margin-bottom:10px">${cabin(g.up)}</div>
+  <p class="quiet" style="margin-bottom:18px">${g.up?'Lit windows are passengers who woke when the ferry left the line.':'The ferry kept to the line all the way.'}</p>
+  <div class="row2">${nx?`<button class="btn main" data-sail="${c+1}">Sail to ${nx.name}</button>`:`<button class="btn main" data-go="crossings">See all crossings</button>`}
+  <button class="btn" data-sail="${c}">Sail again</button>${nx?'<button class="btn" data-go="crossings">Crossings</button>':''}</div>`;
+  go('landed')}
+const cabin=up=>Array.from({length:CREW},(_,i)=>`<i class="${i<up?'up':''}"></i>`).join('');
+
+/* ---------- screens ---------- */
+let at='title', back='title', picked=0, tab='Sound', asking=null, lastFocus={};
+const open=()=>save.best.length; /* first crossing not landed yet */
+function go(to,focus=true){
+  lastFocus[at]=document.activeElement?.id||null;const from=at;at=to;
+  $$('.screen').forEach(s=>s.hidden=s.id!==to);
+  if(to==='title'){titleMenu();buildScene('simmer',true);g=null;drawTitle(0)}
+  if(to==='crossings'){if(from!=='settings')picked=Math.min(save.now?.c??open(),CROSS.length-1);chart()}
+  if(to==='pause')pauseInfo();
+  if(to==='settings')settings();
+  if(g)render();else drawTitle(0);
+  held.left=held.right=false;drag=null;helmLook();
+  if(to==='play'){lightBtn();hudKey='';hud(true);controlsLook()}
+  if(focus){const s=$('#'+to),el=(lastFocus[to]&&document.getElementById(lastFocus[to]));
+    (el&&s.contains(el)&&!el.hidden?el:to==='crossings'?s.querySelector('.stop[aria-pressed=true]'):to==='settings'?s.querySelector('.tab[aria-selected=true]'):to==='play'?null:s.querySelector('.main')||s.querySelector('button'))?.focus({preventScroll:true});
+    if(to==='play')document.activeElement?.blur()}}
+function drawTitle(t){draw({cx:at==='title'?716:789,x:0,off:0,p:.35,lit:true,helm:0,up:save.now?.up??0,t,night:'simmer'})}
+function titleMenu(){const n=save.now,first=!save.best.length&&!n,i=Math.min(n?.c??open(),CROSS.length-1);
+  $('#menu').innerHTML=`<button class="btn main" id="cont"><span>${first?'Start first crossing':n?'Continue':'Sail'}</span><span>${CROSS[i].name}${n?`, leg ${n.leg+1} of ${CROSS[i].legs}`:`, ${CROSS[i].at}`}</span></button>
+  <button class="btn" id="toCross" data-go="crossings">Crossings</button><button class="btn" id="toSet" data-go="settings">Settings</button>`;
+  $('#cont').onclick=()=>n?sail(n.c,n.leg,n.up):sail(i)}
+function sail(c,leg=0,up=0){newGame(c,leg,up);store1();go('play')}
+const blob=(cx,cy,rx,ry,s)=>{const r=seeded(s),n=11,P=Array.from({length:n},(_,i)=>{const a=i/n*6.283,k=.82+r()*.34;return[cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k]});
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=p=>p.map(v=>v.toFixed(1)).join(' ');let d='M'+f(m(P[n-1],P[0]));P.forEach((p,i)=>d+='Q'+f(p)+' '+f(m(p,P[(i+1)%n])));return d+'Z'};
+const ISLES=[[40,262,80,44,3],[104,256,72,36,5],[190,108,86,40,9],[310,276,92,36,12],[404,92,80,34,17],[524,134,66,32,20],[612,280,104,40,24],[700,88,84,38,31],[840,206,76,66,36],[452,262,30,14,41],[262,168,22,10,44],[700,206,26,12,47],[560,74,26,11,52]];
+function chart(){
+  const P=[{x:20,y:206},...CROSS],r=seeded(3);let w='';for(let i=0;i<46;i++)w+=cap(r()*874,r()*288,24+r()*70,3,'#1B5A60');
+  let legs='';for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],m=(a.x+b.x)/2,done=i<=save.best.length;
+    legs+=`<path d="M${a.x} ${a.y}C${m} ${a.y} ${m} ${b.y} ${b.x} ${b.y}" fill="none" stroke="${done?'#EEF3DA':'#6A9A98'}" stroke-width="${done?5:4}" stroke-linecap="round" ${done?'':'stroke-dasharray="1 11"'}/>`}
+  const box=$('#chart');box.querySelectorAll(':scope>svg,.stop').forEach(n=>n.remove());
+  box.insertAdjacentHTML('afterbegin',`<svg width="874" height="288" viewBox="0 0 874 288" aria-hidden="true">${w}${ISLES.map(a=>`<path d="${blob(a[0],a[1],a[2]+12,a[3]+10,a[4])}" fill="#1F6468"/>`).join('')}${ISLES.map(a=>`<path d="${blob(...a)}" fill="#86BC96"/><path d="${blob(a[0]-4,a[1]-3,a[2]*.55,a[3]*.5,a[4])}" fill="#4E9487"/>`).join('')}${legs}</svg>`);
+  box.insertAdjacentHTML('beforeend',CROSS.map((c,i)=>{const st=i<open()?'done':i===open()?'next':'locked';
+    return`<button class="stop ${st}" id="stop${i}" data-stop="${i}" style="left:${c.x}px;top:${c.y}px" aria-pressed="${i===picked}" aria-label="Crossing ${i+1}, ${c.name}, ${st==='done'?'landed':st==='next'?'open':'locked'}">${st==='locked'?'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V7.5a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.600" fill="currentColor"/></svg>':i+1}</button>`}).join(''));
+  berth()}
+function pick(i){if(i===picked)return;picked=i;$$('.stop').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));berth()}
+function berth(){const i=picked,c=CROSS[i],b=save.best[i],n=save.now?.c===i?save.now:null;
+  $('#berth').innerHTML=`<div><h2>${c.name}</h2><p class="quiet">Leaves ${c.at}, ${c.legs} legs</p></div>`+
+  (i>open()?`<p class="why"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V7.5a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.600" fill="currentColor"/></svg>Opens when you land at ${CROSS[i-1].name}</p>`:
+  `<div>${b!=null?`<div class="cabin" aria-hidden="true">${cabin(CREW-b)}</div><p>Best: ${b} of ${CREW} asleep</p>`:`<p>${n?`Saved at leg ${n.leg+1}<br><span class="quiet">${n.when}</span>`:'Not sailed yet'}</p>`}</div>
+  <button class="btn main" id="sailBtn">${n?`Continue leg ${n.leg+1}`:`Sail ${b!=null?'again':'now'}`}</button>`);
+  const s=$('#sailBtn');if(s)s.onclick=()=>{
+    if(!n&&save.now)return ask(`Leave ${CROSS[save.now.c].name}?`,`Your place at leg ${save.now.leg+1}, saved ${save.now.when}, is replaced by ${c.name}.`,`Sail ${c.name}`,()=>sail(i));
+    n?sail(i,n.leg,n.up):sail(i)}}
+function pauseInfo(){const C=CROSS[g.c];
+  $('#pauseInfo').innerHTML=`<div><h2>${C.name}, leg ${g.leg+1} of ${C.legs}</h2><p>${CREW-g.up} of ${CREW} passengers asleep</p><p class="quiet">Saved at the start of leg ${save.now.leg+1}, ${save.now.when}</p></div>
+  <div><h2>How to steer</h2><p>Bring the low lantern under the high one. Off the line, waves wake the passengers.</p></div>`}
+
+/* ---------- settings ---------- */
+const keyName=k=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',Escape:'Esc'}[k]||k.replace(/^Key|^Digit/,''));
+const ACTS={left:'Steer left',right:'Steer right',light:'Light the lanterns',pause:'Pause'};
+const slider=(k,n)=>`<div class="set"><label for="s-${k}">${n}</label><div class="slide"><div class="track" style="--v:${set[k]}"><input type="range" id="s-${k}" min="0" max="100" step="5" value="${set[k]}" data-set="${k}"></div><output for="s-${k}">${set[k]?set[k]+'%':'Off'}</output></div></div>`;
+const sw=(k,n,h)=>`<div class="set"><div class="name" id="n-${k}">${n}<small>${h}</small></div><button class="switch" role="switch" id="s-${k}" aria-labelledby="n-${k}" aria-checked="${k==='calm'?calm():set[k]}" data-sw="${k}"><span>${(k==='calm'?calm():set[k])?'On':'Off'}</span><i></i></button></div>`;
+const seg=(k,n,o)=>`<div class="set"><div class="name" id="n-${k}">${n}</div><div class="seg" role="radiogroup" aria-labelledby="n-${k}">${o.map(([v,t])=>`<button role="radio" id="s-${k}-${v}" aria-checked="${set[k]===v}" data-seg="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+let waiting=null, bindMsg='';
+const TABS={
+  Sound:()=>slider('music','Music')+slider('water','Water and wind')+slider('bell','Bell')+sw('captions','Sound captions','Writes out sounds that matter'),
+  Controls:()=>seg('steer','Steering',[['hold','Hold a side'],['drag','Drag']])+seg('quick','Ferry turns',[['gentle','Gently'],['normal','Normal'],['quick','Quickly']])+seg('hand','Lantern button',[['left','Left'],['right','Right']])+
+    Object.entries(ACTS).map(([k,n])=>`<div class="set"><div class="name">${n}<small>Keyboard</small></div><button class="btn bind ${waiting===k?'wait':''}" id="b-${k}" data-bind="${k}" aria-label="${n}, key ${keyName(set.keys[k])}. Change key">${waiting===k?'Press a key':keyName(set.keys[k])}</button></div>`+(bindMsg&&waiting===k?`<p class="msg" role="alert"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 22 20.500H2Z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M12 10v4.500m0 2.600v.2" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>${bindMsg}</p>`:'')).join(''),
+  Display:()=>seg('size','Text size',[[100,'100%'],[125,'125%'],[150,'150%'],[200,'200%']])+sw('cues','Steering words','Says which way the line is')+sw('calm','Less movement','Stills the water and the rocking'),
+  Save:()=>`<div class="set"><div class="name">${save.best.length} of ${CROSS.length} crossings landed<small>${save.now?`${CROSS[save.now.c].name}, leg ${save.now.leg+1}, saved ${save.now.when}`:'No crossing under way'}</small></div></div>`+
+    (save.best.length||save.now?`<div class="set"><div class="name">Erase the save<small>Sound, controls and display stay as they are</small></div><button class="btn erase" id="erase">Erase crossings</button></div>`:'<p class="quiet">Nothing to erase. Your first landing is saved here.</p>')};
+function settings(){
+  $('#tabs').innerHTML=Object.keys(TABS).map(t=>`<button class="tab" role="tab" id="t-${t}" aria-selected="${t===tab}" data-tab="${t}">${t}</button>`).join('');
+  $('#setBody').innerHTML=TABS[tab]()}
+function redo(id){const y=$('#setBody').scrollTop;settings();$('#setBody').scrollTop=y;const e=document.getElementById(id);if(e){e.focus({preventScroll:true})}}
+function apply(){document.documentElement.style.fontSize=16*set.size/100+'px';document.body.toggleAttribute('data-big',set.size>=150);snd.levels();$$('.key').forEach(k=>k.textContent=keyName(set.keys[k.dataset.key]));keep()}
+function controlsLook(){const d=set.steer==='drag';$('#helmL').hidden=$('#helmR').hidden=d;$('#wheel').style.display=d?'block':'none';if(d)wheel()}
+function wheel(){const w=$('#wheel'),c=drag?[drag.x0,drag.y0]:[120,320];w.style.left=c[0]+'px';w.style.top=c[1]+'px';
+  w.innerHTML=`<g transform="rotate(${(drag?.h||0)*70})"><circle r="36" fill="#0A2830" stroke="#EEF3DA" stroke-width="7"/>${[0,60,120].map(a=>`<path d="M-52 0H52" transform="rotate(${a})" stroke="#EEF3DA" stroke-width="6" stroke-linecap="round"/>`).join('')}<circle r="10" fill="#F0592B" stroke="#0A2830" stroke-width="4"/></g>`}
+function helmLook(){for(const[b,k]of[['#helmL','left'],['#helmR','right']]){$(b).classList.toggle('on',held[k]);$(b).setAttribute('aria-pressed',held[k])}}
+
+/* ---------- question ---------- */
+function ask(h,p,yes,fn){asking={fn,from:document.activeElement};$('#askH').textContent=h;$('#askP').textContent=p;$('#askYes').textContent=yes;$('#ask').hidden=false;$('#'+at).inert=true;$('#askNo').focus()}
+function answer(y){const a=asking;asking=null;$('#ask').hidden=true;$('#'+at).inert=false;if(y)a.fn();else a.from?.focus()}
+$('#askNo').onclick=()=>answer(false);$('#askYes').onclick=()=>answer(true);
+const say=s=>$('#live').textContent=s;
+
+/* ---------- input ---------- */
+const openSettings=()=>{back=at;go('settings')};
+function goBack(){waiting=null;bindMsg='';
+  if(at==='settings')go(back);else if(at==='crossings')go('title');else if(at==='pause')go('play');else if(at==='landed')go('crossings');else if(at==='play')go('pause')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;snd.start();const d=b.dataset;if(waiting&&!d.bind){waiting=null;bindMsg=''}
+  if(d.go==='back')goBack();else if(d.go==='settings')openSettings();else if(d.go)go(d.go);
+  else if(d.stop)pick(+d.stop);else if(d.sail)sail(+d.sail);
+  else if(d.tab){tab=d.tab;waiting=null;bindMsg='';settings();$('#setBody').scrollTop=0;$('#t-'+tab).focus()}
+  else if(d.sw){set[d.sw]=!(d.sw==='calm'?calm():set[d.sw]);apply();redo(b.id)}
+  else if(d.seg){set[d.seg]=d.seg==='size'?+d.v:d.v;apply();redo(b.id)}
+  else if(d.bind){waiting=d.bind;bindMsg='';redo(b.id)}
+  else if(b.id==='erase')ask('Erase all crossings?',`${save.best.length} landings and the saved place are removed. This can't be undone.`,'Erase crossings',()=>{save={best:[],now:null};keep();lastFocus.title='cont';if(back!=='title'){back='title'}settings();$('#t-Save').focus()})});
+document.addEventListener('input',e=>{const k=e.target.dataset.set;if(!k)return;set[k]=+e.target.value;e.target.parentNode.style.setProperty('--v',set[k]);e.target.parentNode.nextElementSibling.textContent=set[k]?set[k]+'%':'Off';snd.start();apply()});
+document.addEventListener('change',e=>{if(e.target.dataset.set==='bell')snd.ring(true)});
+$('#pauseBtn').onclick=()=>go('pause');$('#resume').onclick=()=>go('play');$('#light').onclick=lightUp;
+$('#again').onclick=()=>ask(`Start ${CROSS[g.c].name} again?`,`You go back to leg 1. Leg ${g.leg+1} and the sleepers so far are lost.`,'Start again',()=>sail(g.c));
+$('#leave').onclick=()=>go('title');
+for(const[b,k]of[['#helmL','left'],['#helmR','right']]){const n=$(b);
+  n.addEventListener('pointerdown',e=>{try{n.setPointerCapture(e.pointerId)}catch{}held[k]=true;helmLook()});
+  n.addEventListener('click',e=>{if(e.detail)return;held[k]=true;helmLook();setTimeout(()=>{held[k]=false;helmLook()},450)}); /* screen reader or switch: one press, one nudge */
+  for(const t of['pointerup','pointercancel','lostpointercapture'])n.addEventListener(t,()=>{held[k]=false;helmLook()})}
+const spot=e=>{const r=$('#stage').getBoundingClientRect(),k=874/r.width;return{x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k}};
+$('#scene').addEventListener('pointerdown',e=>{if(at!=='play')return;snd.start();const p=spot(e);
+  if(!g.lit){lightUp();return}
+  try{$('#scene').setPointerCapture(e.pointerId)}catch{}
+  if(set.steer==='drag'){drag={x0:clamp(p.x,70,804),y0:clamp(p.y,130,330),h:0};wheel()}else{held[p.x<437?'left':'right']=true;helmLook()}});
+$('#scene').addEventListener('pointermove',e=>{if(drag){drag.h=clamp((spot(e).x-drag.x0)/70,-1,1);wheel()}});
+for(const t of['pointerup','pointercancel'])$('#scene').addEventListener(t,()=>{held.left=held.right=false;const d=drag;drag=null;helmLook();if(d&&at==='play')wheel()});
+document.addEventListener('pointerdown',()=>document.body.dataset.input='touch',true);
+function move(dir){const box=asking?$('#ask'):$('#'+at),all=[...box.querySelectorAll('button,input')].filter(n=>n.offsetParent&&!n.disabled),cur=document.activeElement;
+  if(!all.includes(cur)){all[0]?.focus();return}
+  const R=n=>n.getBoundingClientRect(),a=R(cur),h=dir==='ArrowLeft'||dir==='ArrowRight',sgn=dir==='ArrowRight'||dir==='ArrowDown'?1:-1;let best=null,score=1e9;
+  for(const n of all){if(n===cur)continue;const b=R(n),dx=b.x+b.width/2-a.x-a.width/2,dy=b.y+b.height/2-a.y-a.height/2,main=(h?dx:dy)*sgn;
+    const miss=h?Math.max(0,Math.max(a.top,b.top)-Math.min(a.bottom,b.bottom)):Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right)); /* gap across the direction */
+    if(main<4||(h&&!cur.classList.contains('stop')&&miss>0))continue;const s=main+miss*2+Math.abs(h?dy:dx)*.2;if(s<score){score=s;best=n}}
+  if(!best&&!h&&(at==='pause'||asking))best=sgn>0?all[0]:all[all.length-1]; /* one-way menus loop */
+  if(best){best.focus();best.scrollIntoView({block:'nearest'});if(best.dataset.stop)pick(+best.dataset.stop)}}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;document.body.dataset.input='keys';
+  const k=e.code;
+  if(waiting){e.preventDefault();const id='b-'+waiting;
+    if(k==='Escape'){waiting=null;redo(id);return}
+    if(k==='Tab'||k==='Enter'){bindMsg=`${k} moves through the menus. Press another key.`;redo(id);return}
+    const used=Object.keys(set.keys).find(a=>set.keys[a]===k&&a!==waiting);
+    if(used){bindMsg=`${keyName(k)} is already used for “${ACTS[used]}”. Press another key.`}
+    else{set.keys={...set.keys,[waiting]:k};waiting=null;bindMsg='';apply()}
+    redo(id);if(bindMsg)$('.msg').scrollIntoView({block:'nearest'});return}
+  if(asking){if(k==='Escape')answer(false);else if(k.startsWith('Arrow')){e.preventDefault();move(k)}else if(k==='Tab'){e.preventDefault();(document.activeElement.id==='askNo'?$('#askYes'):$('#askNo')).focus()}return}
+  if(at==='play'){
+    const a=Object.keys(set.keys).find(n=>set.keys[n]===k);
+    if(k==='Escape'||a==='pause'){e.preventDefault();go('pause');return}
+    if(a==='left'||a==='right'){e.preventDefault();held[a]=true;helmLook();return}
+    if(document.activeElement?.id!=='pauseBtn'&&(a==='light'||k==='Enter')){e.preventDefault();snd.start();lightUp()}
+    return}
+  if(k==='Escape'){if(at!=='title')goBack();return}
+  if(at==='pause'&&k===set.keys.pause&&!e.repeat){go('play');return}
+  if(k.startsWith('Arrow')){if(document.activeElement?.type==='range'&&(k==='ArrowLeft'||k==='ArrowRight'))return;e.preventDefault();move(k)}
+  else if(k==='Enter'&&document.activeElement?.dataset.stop&&$('#sailBtn')){e.preventDefault();pick(+document.activeElement.dataset.stop);$('#sailBtn').focus()}});
+document.addEventListener('keyup',e=>{for(const a of['left','right'])if(set.keys[a]===e.code){held[a]=false;helmLook()}});
+const away=()=>{if(at==='play')go('pause')};
+window.addEventListener('blur',away);document.addEventListener('visibilitychange',()=>{if(document.hidden){away();snd.ctx?.suspend?.()}else snd.ctx?.resume?.()});
+
+/* ---------- stage and clock ---------- */
+function fit(){const k=Math.min(innerWidth/874,innerHeight/402);$('#stage').style.transform=`translate(${(innerWidth-874*k)/2}px,${(innerHeight-402*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+let last=0;
+function tick(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  if(!asking){if(at==='play')step(dt);else if(at==='title'&&!calm()){for(const d of flow){d.z-=dt*.25;if(d.z<1)d.z+=13}drawTitle(now/1000)}}
+  requestAnimationFrame(tick)}
+apply();go('title',false);requestAnimationFrame(tick);
+</script>
+</body>
+</html>
