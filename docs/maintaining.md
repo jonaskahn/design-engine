@@ -11,8 +11,8 @@ Contents: Editions · Tests · Platform facts · Releases · Release files · Sl
 - **Install list.** Both installers write `.install-list` into the skill folder: version, edition and a SHA-256 checksum for each file. An update reads it to keep the edition and to save changed and added files in `design-engine-backup-<date>` beside the skill. No list (an older version, `npx`, a copy by hand), a damaged one, or no `sha256sum` and no `shasum` for `install.sh`: the whole old folder is saved. `--uninstall` removes only files on the list that lie in the folder itself, never behind a link, and keeps a folder whose list is missing or has a path that leads out of it. The files of a release carry no list.
 - Paths in every file are written from the skill root of a full install, so `extras/checks/gate.md` is right after an install. In the repo, `extras/` sits at the root; its scripts look in both places.
 - Core never names `extras/`, except one line in `SKILL.md`. A rule both editions need lives in core, and extras cite it. `extras/index.md` says when each extra file loads.
-- `tests/edition.mjs` builds the full edition in a temp folder. Tests check links in both editions, that no file is unreachable, and that core stays under 90 files, 28 KB a file and 1,300 words in `SKILL.md`.
-- `SKILL.md` → Load batches holds stage 1 of each mode; the mode file → Load holds its later stages. `tests/routes.test.mjs` reads both and fails when a kind of job loads more than its limit. A limit is the size that release measured plus 5 KB (a small fix 28 KB, 37 KB when the part takes input, 41 KB when it moves). The 12 jobs that grew in 5.4.3 (new screens, new apps, a color change) keep only 1 to 2 KB of room. When a file gets shorter, lower the limit with it. A limit goes up only with a reason in the changelog. A new bracketed condition in a route must be named there.
+- `tests/edition.mjs` builds the full edition in a temp folder. Tests check links in both editions, that no file is unreachable, and that core stays at 90 files or fewer with the license, 28 KB a file and 1,300 words in `SKILL.md`.
+- `SKILL.md` → Load batches holds stage 1 of each mode; the mode file → Load holds its later stages. `tests/routes.test.mjs` reads both and fails when a kind of job loads more than its limit. A limit is the size that 5.4.7 measured plus at most 3 KB, and never more than the limit before it. A new rule that needs more room takes it from an old one. When a file gets shorter, lower the limit with it. A limit goes up only with a reason in the changelog. A new bracketed condition in a route must be named there.
 
 **Two descriptions.** `skills/design-engine/SKILL.md` has the one for core. The one for the full edition is the single line in `extras/description.txt`: plain letters, 800 at most, the same first 60 as core. Both installers write it into the installed `SKILL.md` before they make the checksums, and `scripts/pack.mjs` into the full ZIP. The small archives keep the core text, because an installer can take core out of the full one. `npx`, uploads and the plugin show the core text. A test holds both against the files they promise.
 
@@ -28,7 +28,7 @@ bash scripts/test.sh
 
 **Key rules.** `tests/rules.test.mjs` compares the floors, precedence, Hard rules, duties and platform numbers with `tests/rules.json`: the numbers, the IDs and the words that turn a meaning (never, only, fails), not the wording. A failing line names the rule and what changed. Meant it? Run `node tests/rules.mjs --write`, read the diff and commit both files.
 
-**Do the tests bite?** `node evals/rules/check.mjs` breaks 97 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 60 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
+**Do the tests bite?** `node evals/rules/check.mjs` breaks 109 rules, one at a time, in a copy of the repo and counts how many a test notices. At least 60 must be caught. It takes about a minute, so `scripts/test.sh` leaves it out: run it before a release. A new key rule gets its section in `tests/rules.mjs`.
 
 GitHub Actions runs the suite on pull requests and pushes to `main`, using Linux with Node.js 22 and 24. Windows runners are omitted to reduce CI costs. `tests/install.test.mjs` runs `install.ps1` where PowerShell is on the machine and skips it elsewhere; everywhere it checks that both installers have the same options and say the same sentences. Change one, change the other.
 
@@ -93,13 +93,13 @@ Never add a command file named `design-engine`: Claude Code could then run the w
 skills/design-engine/        # core
 ├── SKILL.md                 # entry point: routes and per-stage load batches
 ├── intake/                  # what they want, what the project and the host have, which output
-├── modes/                   # sketch, part, tune, mirror, reshape, review
+├── modes/                   # sketch, part, tune, mirror, reshape, review; scopes.md holds the scopes of tune, read by heading
 ├── rules/                   # what must always be true: floors, build, usability, comfort, anti-slop, website tells
-├── direction/               # how it should look: brief with the range, pick, first view, palette, plan check, order on the screen, versions
-├── elements/                # how each piece is made: components, forms, icons, motion, copy, charts, unify
+├── direction/               # how it should look: brief with the range, character, pick, first view, palette, plan check, order on the screen
+├── elements/                # how each piece is made: components, forms, icons, motion, copy, charts
 ├── products/                # what kind of product: index.md is the map; web surfaces, mobile, desktop, inside another app, game, terminal, comparisons, kinds, flows, unknown device
 ├── platforms/               # where it runs: one folder per OS, TV and web; duties/ for every look
-├── checks/                  # is it good: quick check, stress test, finish, app tells
+├── checks/                  # is it good: quick check, stress test, app tells
 ├── delivery/                # what we hand over: handoff, DESIGN.md
 └── scripts/                 # the source scanner; project.mjs lists what a project has, what a change reaches and lost, and the edges of its data
 extras/                      # full edition: same folder names, plus email, index.md, references/ and markets/

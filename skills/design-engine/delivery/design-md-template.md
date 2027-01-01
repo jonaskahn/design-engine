@@ -124,12 +124,15 @@ Details: [docs/designs/motion.md](docs/designs/motion.md) · per-screen Motion M
 ## Anti-slop ledger
 **Signature:** <subject-specific visual move; motion counterpart on Bold>
 
+**Named look:** <the user's word> → <source, year> → <thing: where>, … (only when the request named one)
+
 **Rejected defaults:**
 - <default>: <what people would miss, or "nothing"> → <what says it now>
 
 **Conventions:**
 - Job: <the one thing the primary screen must get done, for whom> · compared: <what against what> · answers first: <question> · world: <the subject's materials and artifacts>
-- Tasks: <goal; top 3 tasks by frequency>
+- Tasks: <goal; top 3 tasks by frequency; must-haves, each built or missing>
+- Whole app: <task · its screens · its states · works, yes or no> (one line each, until all say yes)
 - Posture: <sovereign | transient | occasional · expertise>
 - Use: <how often · visit · what interrupts · who shares it · connection>
 - Skeleton: <nav model, back, form pattern, dialog order, settings apply model; departures picked by the user, with date>

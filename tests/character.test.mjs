@@ -84,14 +84,43 @@ test('what is compared comes before the subject, the signature draws it, and the
   assert.match(text('direction/first-view.md', 'Drafts'), /Only for the main screen of a new app/);
 });
 
-test('the look check has five answers, for laptop and phone, and none can be skipped in silence', () => {
+test('the look check has six answers, for laptop and phone, and none can be skipped in silence', () => {
   const look = text('checks/quick-check.md', 'Look check');
-  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Without words']);
+  assert.deepEqual([...look.matchAll(/^(\d)\. \*\*([^:*]+):\*\*/gm)].map((m) => m[2]), ['Leads', 'A yes changes', 'Colors', 'Empty', 'Without words', 'Asked for']);
   assert.match(look, /laptop and phone/);
   assert.match(look, /P1 at the pilot/);
   assert.match(look, /"look check not run"/);
   assert.match(read('extras/checks/review/prompts/page-anti-slop.md'), /closed until step 1 is written: DESIGN\.md with its ledger \{design_md\}, the brief/);
   assert.match(text('checks/quick-check.md', 'Report'), /^Look check, laptop: leads .*filled buttons \d.*\nLook check, phone: leads .*filled buttons \d/m);
+});
+
+test('a look the request names is an order: a line in the brief, three readings of the word, a test without text', () => {
+  const named = text('direction/character.md', 'Named look');
+  assert.match(named, /That word is an order, `\[user\]`\. Nobody translates it away/);
+  assert.match(named, /\*\*One source with a date\.\*\*/);
+  assert.match(named, /At least two of them change how a part works or answers/);
+  assert.match(named, /\*\*The options are three readings of the word,\*\*/);
+  const brief = read('direction/brief.md');
+  assert.match(brief, /^Named look /m);
+  assert.match(brief, /^Promises .*checks\/stress\.md/m);
+  assert.match(text('direction/pick.md', 'Build bundles'), /never that word beside two looks nobody asked for/);
+  assert.match(text('checks/quick-check.md', 'Look check'), /The person's own photo with an effect on it doesn't count/);
+  assert.match(read('SKILL.md'), /^\| `sketch` or `reshape`: the request or DESIGN\.md names a look.*`direction\/character\.md` \|$/m);
+});
+
+test('a tool for making gets its character from the control, not from the bars', () => {
+  assert.match(section(read('direction/brief.md'), 'Start from the surface').join('\n'), /^\| tool for making: camera, photo, music, drawing, writing \| Distinct;/m);
+  const tool = text('direction/character.md', 'The tool in the hand');
+  assert.match(tool, /\*\*The rest stays plain:\*\*/);
+  assert.match(tool, /at least half the height/);
+});
+
+test('an order for a finished app still waits for the yes, and a product to replace is a list of jobs', () => {
+  assert.match(text('rules/base.md', 'Unattended'), /An order for a finished app answers no question: direction and pilot wait for the user's yes/);
+  assert.match(text('modes/sketch.md', 'How much'), /It skips no question/);
+  const jobs = text('intake/questions.md', 'A product to replace');
+  for (const g of ['Must have', 'Different here', 'Left out']) assert.ok(jobs.includes(`- **${g}`), g);
+  assert.match(jobs, /Each must-have is built, or stands in the report as missing/);
 });
 
 test('a page has a first view of its own: what the request names is seen, the headline has its step, one button is filled', () => {
@@ -133,9 +162,9 @@ test('every plain word is a scope of tune, known to the router, with a file that
 });
 
 test('versions are shown on a page of their own; the code waits for the pick', () => {
-  assert.match(text('direction/versions.md', 'Make'), /outside the source/);
-  assert.match(text('direction/versions.md', 'Make'), /The kind of bet says what may change/);
-  assert.match(text('direction/versions.md', 'Ask'), /Nothing in your code has changed yet/);
+  assert.match(text('modes/scopes.md', 'Make'), /outside the source/);
+  assert.match(text('modes/scopes.md', 'Make'), /The kind of bet says what may change/);
+  assert.match(text('modes/scopes.md', 'Ask'), /Nothing in your code has changed yet/);
 });
 
 test('a kept finding is a test that can be tried again; a fresh look comes first, and there is no score', () => {
@@ -168,7 +197,7 @@ test('the first minutes: nothing is asked above its gift, and what comes first a
 });
 
 test('repairs before a release go by what can still be changed tomorrow', () => {
-  const order = section(read('checks/finish.md'), 'Order').filter((l) => /^\d\. /.test(l)).map((l) => /\*\*([^*]+?)\.?\*\*/.exec(l)[1]);
+  const order = section(read('modes/scopes.md'), 'Order').filter((l) => /^\d\. /.test(l)).map((l) => /\*\*([^*]+?)\.?\*\*/.exec(l)[1]);
   assert.deepEqual(order, ['It is gone', 'It stays with the person', 'It waits for a new version', 'We can change it tomorrow']);
 });
 

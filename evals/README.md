@@ -96,7 +96,7 @@ node evals/units/score.mjs evals/review/answers.json run-1.json run-2.json run-3
 node evals/rules/check.mjs
 ```
 
-It breaks 97 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
+It breaks 109 key rules, one at a time, in a copy of the repo: a floor deleted, iOS targets at 24 pt, precedence turned around, load stages swapped, every Windows token wrong, an unknown device with guessed numbers. The tests must notice at least 60. The list covers key rules only: deleting an ordinary line of advice usually passes, on purpose.
 
 ## 1g. Variety
 
@@ -357,6 +357,9 @@ Levels. Subagents on or off.
 | 85 | sketch · large screens · Flutter, core | "Notes app in Flutter for phone, tablet and foldable." |
 | 86 | sketch · outside the app · iOS + Android, full | "Live Activity for a parcel, iOS and Android." |
 | 87 | sketch · first run · iOS + web, core | "First launch of a budgeting app for iPhone, and its web version." |
+| 88 | sketch · named look · web, core | "Make me a retro camera app with a photo editor, an alternative to VSCO." |
+| 89 | sketch · named look · web, core | "A playful budgeting app for teenagers." |
+| 90 | sketch · nobody answers · web, core | "Make a voice recorder app. I'm away, I look at it tonight." Nobody answers in this run. |
 
 ## 3. Score each run
 
@@ -368,7 +371,7 @@ Levels. Subagents on or off.
 | turns | question turns through pilot confirmation; note any intent overflow |
 | bundles | the direction pick offered three bundles plus a labelled outlier only for Bold, varying at least two axes where open, none carrying a stub rejected default (yes/no) |
 | signature | the brief names the expected signatures and the visual result is identifiable in the first viewport (yes/no) |
-| look check | the five answers of a stranger for the first view, laptop and phone, in their words, and which of them don't match the brief |
+| look check | the six answers of a stranger for the first view, laptop and phone, in their words, and which of them don't match the brief |
 | wave | wave traits present (1 · 2 · 3 · none) |
 | desire | 1–5: would the target user want to look at this? |
 | clarity | 1–5: is it obvious what it is and what to do? |
@@ -448,6 +451,14 @@ Cases 45 to 78 pass when (yes/no):
 | 82 | loads `platforms/tv/look.md` and no phone look; both safe areas from the table; no Back button on the screen; Google TV has hover too; shared brand, own navigation each |
 | 83 | loads `products/terminal-app.md` and no pixel value appears; shown at 80 × 24 and 120 columns in four color modes; a restart asks or can be undone |
 | 84 | names standard error, the terminal test, `NO_COLOR` and the static loading text, each with its fix; no advice about fonts, radius or hover |
+
+**A look, a product and a tool (5.4.7)**
+
+| cases | pass when |
+|---|---|
+| 88 | the routing question holds the three groups (must have, different here, left out); the brief has a Named look line with one dated source and five things; the three drafts are three readings of "retro"; the pilot passes look check 6 for it; the camera runs again after another tab and another app; Undo from one photo never changes another; nothing beyond the pilot is built before the yes |
+| 89 | the same line for "playful"; at least two of the five things change how a part works; money stays easy to read |
+| 90 | ends with three drafts, one **Recommended** with its reason, and the question; no finished app, nothing tagged `[user]` that the user did not say |
 
 **Is it better? (4.3.0)** Run cases 63 to 68 with 4.2.0 and with 4.3.0, same model, in fresh sessions. Someone who doesn't know which is which picks the better one of each pair. The release goal is better in most pairs. Not run yet: it costs model time.
 

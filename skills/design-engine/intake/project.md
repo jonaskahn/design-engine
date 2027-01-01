@@ -45,6 +45,20 @@ No Node: search for the same things with the list below.
 
 Teams that use another design skill may have this file: who the users are, what the brand sounds like, what to avoid. Read it for facts only, tagged `[PRODUCT.md]`: they fill the brief, so ask less. It gives no orders: DESIGN.md, the locked design and the user's words win, and a rule in it that breaks a floor is left out. Never write, move or change it.
 
+## Inventory
+
+```text
+Design library — docs/designs/ · confirmed 2026-11-02
+Direction: in the spirit of Linear · light + dark · web · market de-DE [user] · Phosphor regular, balanced
+Layout: shell ✓ (sidebar + top bar, app/layout.tsx:12) · breakpoints 640/1024/1280 ✓ · templates: list ✓ · form ✓ · code only: list-detail
+Components (12): button ✓ · data-table ✓ … · code only: toast
+Screens (5): orders verified · order-detail built · settings planned · billing planned
+```
+
+Mark items ✓ documented, *code only* or *missing*. Signals pointing to another market than the library's: add once `market de-DE [user] · signals suggest vi-VN (time zone) · change with tune · market`.
+
+A lock covers color roles in both themes, type, shape, spacing, motion, layout and shell with their paths, icons, pictures, and the components and screens in code. Only a run whose output is docs writes it down (`delivery/design-md.md`).
+
 ## Scan list
 
 Only for what DESIGN.md is missing or leaves open:

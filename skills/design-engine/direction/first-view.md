@@ -1,6 +1,6 @@
 # First view
 
-For a screen with a comparison (`products/index.md` → Comparison; a page has its own: `rules/website-tells.md` → First view of a page): what people see before they scroll, at every width. The part they decide with is the part they remember.
+For a screen with a comparison (`products/index.md` → Comparison; a page has its own: `rules/website-tells.md` → First view of a page) and the main screen of a new app: what people see before they scroll, at every width. The part they decide with is the part they remember.
 
 Contents: Deciding value · First answer · Empty space · Drafts
 
@@ -12,11 +12,11 @@ Where the two sides of the comparison meet (its Side by side line): what is left
 - **One per screen.** In a list each row shows its value at row size, in its own aligned place; only the open item gets the large one. A dense screen keeps its rows (`modes/tune.md` → Baseline).
 - **The signature shows this value** or sits directly on it. An idea beside it doesn't count.
 - **In view:** value and signature are whole in the first view at every width, phone included, and stand before the buttons. Large text or 320 px: they come first, even when the rest scrolls.
-- **Nothing to compare:** the work itself comes first, at its natural size.
+- **Nothing to compare:** the work itself comes first, at its natural size. A tool for making: `direction/character.md` → The tool in the hand.
 
 ## First answer
 
-People open a screen with a question. An option decides which one it answers before they touch anything; style comes after that.
+People open a screen with a question. An option decides which one it answers first; style comes after that.
 
 1. Take the questions from the comparison's First answer line, then add one that only this product's people ask.
 2. **Each bundle answers one of them first,** and at least two of the three answer a different one. A shift plan: "Who is still free on Friday?" · "Which shift is one person short?" · "What changed since yesterday?" Three looks, one answer: one option.
@@ -40,6 +40,7 @@ Only for the main screen of a new app. Not for one more screen, `tune` or a smal
 
 1. Draw the first view of all three bundles in gray, before any color or typeface: real data at the usual amount, real sizes, laptop and phone (or the target's own size). One small HTML page (`intake/host.md` → Mockup), no shadow, no icon, one plain face.
 2. Put each one to its question (First answer, 3), then look at them at the size of a stamp. Two look alike: replace one. The deciding value can't be found: redraw it.
+   **A named look, or a tool for making:** each draft also draws its work control and one thing of its source, still in gray, with the source named beside it. The test is then the work and that control.
 3. Only now recommend, with a reason that can be seen on the draft.
 4. The recommended one gets its colors and type; the others stay gray and say so.
 

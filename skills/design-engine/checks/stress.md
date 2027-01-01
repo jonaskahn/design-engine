@@ -1,10 +1,10 @@
 # Stress test
 
-A screen makes promises: this is the total, it is saved. Does it keep them with real people, real data and on a bad day? After `checks/quick-check.md`, on the screens of the top tasks.
+A screen makes promises: this is the total, it is saved. Does it keep them on a bad day? After `checks/quick-check.md`, on the screens of the top tasks.
 
 ## Run it
 
-1. **List the promises** of these screens, five to ten, in the person's words. Each number, state word, list, name and button makes one. Add "Looks right, is wrong" of the screen's comparison (`products/comparison.md`). The rows below hold the common ones.
+1. **List the promises** of these screens, five to ten, in the person's words. Each number, state word, list, name and button makes one. Add "Looks right, is wrong" of the screen's comparison (`products/comparison.md`). The brief's Promises come first; the rows below hold the common ones.
 2. **Sort by what a broken one costs:** money or lost work, a wrong decision, a poor look. Out of time: the cheap ones stay untried, and the report says so.
 3. **Make each one untrue** through the app's own data (fixture, mock, seed, props), never by editing the look. Take it out afterwards. Never against live data or real accounts.
 4. Look at the result. Nothing renders: read the code for the case and report **Not checked on screen**.
@@ -31,6 +31,17 @@ Try those edges, then one step past them: the field's own limit (`maxlength`, sc
 | it is saved | two people change one thing; leave halfway; the network goes | the second is told before anything is lost; the draft is there | `UX-H8` |
 | it is working on it | a very slow answer, then none | something shows at once; a second try does no harm | `platforms/duties/all.md` → Between screens |
 | I can take it back | undo after one more step, after Back, after a reload | all as before, totals too, or it says that it is too late | `UX-H7` |
+
+## What people make, and what listens
+
+| the app promises | make it untrue | kept when | rule |
+|---|---|---|---|
+| I change this one only | change A, open B, change B, press Undo in A's message | only A changes, or the message has gone with A | `UX-H7` |
+| I can bring it back | delete, restore, wait until the message is gone | still there, still opens, same place and edits | `UX-H7` |
+| my last change is saved | change A, open B and change it at once, reload | both have their change | `UX-H8` |
+| it listens now, and only now | press start twice; leave while it starts; leave while it runs | one stream at most, none after leaving; each press of a shutter is one shot | `UX-H6` |
+| it goes on when I return | another tab of the app, another app, lock; then back | it runs again, or one button says so; a sample or an empty picture is never saved as theirs | `UX-H6`, `UX-H8` |
+| it says why it can't | refused; in use elsewhere; not there | a sentence for each, and another way in | `UX-H5` |
 
 ## Web
 

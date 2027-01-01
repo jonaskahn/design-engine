@@ -1,0 +1,9 @@
+/* The control is large enough; what is small is the picture, the mark or the line inside it. */
+:root { --line: #d8cfc0; --accent: #b4451f; }
+button { min-height: 44px; }
+.select > button svg { width: 16px; height: 16px; }
+.btn .badge { height: 18px; }
+.btn::after { height: 2px; }
+.chip svg, .close > img { width: 12px; }
+/* a divider in a warm line color is still a divider: here between bars, as the whole app draws it */
+.bar { border: 1px solid var(--line); }

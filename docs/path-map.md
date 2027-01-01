@@ -4,6 +4,20 @@ Paths from `skills/design-engine/`. Use it to fix links in old notes, `DESIGN.md
 
 Contents: 5.4.4 to 5.4.5 · 5.4.2 to 5.4.3 · 5.0.x to 5.1.0 · 4.3.x to 4.4.0 · 4.2.x to 4.3.0 · 3.4.x to 4.0.0 · 3.1.x to 3.2.0
 
+## 5.4.6 to 5.4.7
+
+| 5.4.6 | 5.4.7 |
+| --- | --- |
+| `checks/finish.md` | `modes/scopes.md` → Finish |
+| `elements/unify.md` | `modes/scopes.md` → Unify |
+| `direction/versions.md` | `modes/scopes.md` → Versions |
+| `modes/tune.md` → New screen, Next screen | `modes/scopes.md` → New screen |
+| `elements/icon-sets.md` | `direction/pick.md` → Open icon sets |
+| `intake/request.md` → Inventory, its form | `intake/project.md` → Inventory |
+| `intake/market.md` → Choose, 3, its cases | `intake/request.md` → Market signals |
+
+New: `direction/character.md`
+
 ## 5.4.4 to 5.4.5
 
 | 5.4.4 | 5.4.5 |
@@ -49,10 +63,10 @@ New: `direction/first-view.md` · `rules/website-tells.md`
 | 4.3.x | 4.4.0 |
 | --- | --- |
 | `SKILL.md` → Continue | `intake/request.md` → Continue |
-| `elements/icons.md` → Web, no set yet | `elements/icon-sets.md` |
+| `elements/icons.md` → Web, no set yet | `elements/icon-sets.md` (now `direction/pick.md` → Open icon sets) |
 | `elements/icons.md` → Previews | `platforms/device-frames.md` → Glyphs and fonts |
 
-New: `products/jobs.md` (now `products/comparison.md`) · `direction/intensity.md` (now `direction/order.md`) · `direction/versions.md` · `elements/charts.md` · `elements/unify.md` · `checks/finish.md`
+New: `products/jobs.md` (now `products/comparison.md`) · `direction/intensity.md` (now `direction/order.md`) · `elements/charts.md` · `direction/versions.md`, `elements/unify.md` and `checks/finish.md` (now `modes/scopes.md`)
 
 ## 4.2.x to 4.3.0
 
@@ -229,7 +243,7 @@ Whole folders: `references/`, `scripts/probe/`, `scripts/measure.mjs`, `scripts/
 | --- | --- |
 | `kernel/router.md` | `SKILL.md` (routes, load batches) |
 | `kernel/questions.md`, `kernel/detect.md` | `core/ask.md` |
-| `modes/continue.md` | `intake/request.md` → Continue; `modes/tune.md` → Next screen |
+| `modes/continue.md` | `intake/request.md` → Continue; `modes/scopes.md` → Next screen |
 | `apps/web/tells.md`, `apps/mobile/tells.md`, `apps/desktop/tells.md` | `apps/tells.md` |
 | `apps/_template/README.md` | `apps/placeholders.md`; repo `docs/adding-an-app-type.md` |
 | `design/README.md` | `platforms/multi-target.md` → What each look keeps; repo `docs/platform-defaults.md` |

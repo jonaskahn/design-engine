@@ -594,17 +594,46 @@ function paintsClearSide(at, hit) {
 }
 const oneSided = (line, ext, at) => oneSidedBorders(line, ext).filter((h) => !/var\(--[\w-]*(?:text-?(?:box|field)|input)/i.test(h.match) && (!h.only || (h.only === 'color' && paintsClearSide(at, h))) && !drawsShape(at, h.at));
 
+// Which element a selector sizes: its last part. `button > svg` is the picture in the control, `.btn::after` a drawing on it;
+// the link or the × inside a chip is a control of its own.
+const CONTROL = /^(?:button|\.btn[\w-]*|\.icon-button|\.icon-btn|\[role=["']?button["']?\]|\.chip|\.close)(?=$|[:.[#])/;
+function isControl(selector) {
+  const parts = splitTop(selector, /[\s>+~]/), last = parts.at(-1) ?? '';
+  if (/::|:(?:before|after)\b/.test(last)) return false;
+  return CONTROL.test(last) || (parts.some((p) => CONTROL.test(p)) && (/^(?:a|select|summary)(?=$|[:.[#])/.test(last) || /\.[\w-]*(?:close|remove|dismiss|clear)\b/.test(last)));
+}
+
 // A thin line in a border color is a quiet divider (Soft); the same line in the accent color is a stripe (Hard).
 const HUES = 'red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
 const HUE_WORD = new RegExp(`(?<![\\w-])(?:${HUES}|crimson|tomato|coral|gold|navy|magenta|turquoise|orchid|salmon|maroon|(?:dark|deep|light|medium|royal|sky|steel|dodger|forest|sea|hot|spring)-?(?:${HUES}))(?![\\w-])`, 'i');
 const ACCENT_NAME = /(?<![a-z])(?:accent|primary|brand|tint|danger|error|destructive|success|warning|info|highlight)(?![a-z])/i, QUIET_NAME = /text|foreground|(?:^|[^a-z])on(?:[^a-z]|$)|border|line|divider|separator|outline|surface|background|(?:^|[^a-z])bg|muted|subtle|label/i;
-function accented(text, vars) {
+const strongName = (n) => { const w = n.replace(/([a-z])([A-Z])/g, '$1-$2'); return ACCENT_NAME.test(w) && !QUIET_NAME.test(w); };
+const quietName = (n) => QUIET_NAME.test(n) && !ACCENT_NAME.test(n);
+// Does this variable hold the accent: by its name (`--line: var(--brand-600)`), or the same color written again?
+function isAccent(name, vars) {
+  const color = (text) => { const v = lookUp(text, 'light', vars) ?? ''; return colorsIn(/^\s*-?[\d.]+(?:deg)?[\s,]+[\d.]+%[\s,]+[\d.]+%\s*$/.test(v) ? `hsl(${v})` : v)[0]; };
+  const near = (a, b) => (a.oklch || b.oklch ? a.raw.toLowerCase() === b.raw.toLowerCase() : Math.abs(a.h - b.h) < 2 && Math.abs(a.s - b.s) < 0.02 && Math.abs(a.l - b.l) < 0.02);
+  let own = vars.light.get(name);
+  for (let i = 0; i < 3; i++) {
+    const next = /^\s*(?:(?:hsl|rgb|oklch)\(\s*)?var\(\s*(--[\w-]+)\s*\)\s*\)?\s*$/.exec(own ?? '')?.[1];
+    if (!next) break;
+    if (strongName(next)) return true;
+    own = vars.light.get(next);
+  }
+  if (!own || /\bcolor-mix\(/.test(own)) return false; // a tint made from the accent is no longer the accent
+  const c = color(own);
+  return !!c && [...vars.light.keys()].some((n) => { const d = strongName(n) && color(`var(${n})`); return !!d && near(c, d); });
+}
+// `thin`: a line of 1px or less in `var(--line)` says what it is for, so a warm tint keeps it quiet, unless it is the accent itself.
+function accented(text, vars, thin = true) {
   const v = lookUp(text, 'light', vars) ?? text;
+  const name = /^\s*var\(\s*(--[\w-]+)\s*\)\s*$/.exec(text.replace(/\b(?:\d*\.?\d+(?:px|r?em)|solid|thin)\b|!important/gi, ''))?.[1];
+  if (thin && name && quietName(name) && vars.light.has(name)) return isAccent(name, vars);
   const strong = (c) => (c.oklch ? c.C >= 0.06 : c.s * (1 - Math.abs(2 * c.l - 1)) >= 0.2);
   const native = [...v.matchAll(/\b0x[0-9a-f]{2}([0-9a-f]{6})\b/gi)].map((m) => `#${m[1]}`).join(' ');
   if (colorsIn(`${v} ${native}`).some(strong) || HUE_WORD.test(v)) return true;
   // `colorAccent` and `colorScheme.primary` name the accent; `--text-primary` and `--primary-border` do not
-  return [...v.matchAll(/[\w-]+(?:\.[\w-]+)*/g)].some(([w]) => { const word = w.replace(/([a-z])([A-Z])/g, '$1-$2'); return ACCENT_NAME.test(word) && !QUIET_NAME.test(word); });
+  return [...v.matchAll(/[\w-]+(?:\.[\w-]+)*/g)].some(([w]) => strongName(w));
 }
 const TW_COLOR = new RegExp(`^border-(?:[lrtbsexy]-)?(?:(?:${HUES})-\\d+|(?:primary|accent|brand|destructive|danger|success|warning|info))(?:/(\\d+))?$`);
 function inAccentColor(line, h, at) {
@@ -1895,7 +1924,7 @@ const FILE_RULES = [
       });
       const text = lines.join('\n');
       for (const b of cssBlocks(text, ext)) {
-        if (!/(?:^|[\s,>+~])(?:button|\.btn[\w-]*|\.icon-button|\.icon-btn|\[role=["']?button["']?\]|\.chip|\.close)(?=$|[\s,:.[>+~])/.test(b.selector)) continue;
+        if (!splitTop(b.selector, /,/).some(isControl)) continue;
         for (const d of decls(b.body)) {
           if (!/^(?:min-)?(?:height|width|block-size|inline-size)$/.test(d.prop)) continue;
           const v = d.value.match(/^(\d*\.?\d+)(px|rem|em)\b/);
@@ -2665,7 +2694,7 @@ const FILE_RULES = [
         const side = [d.left, d['inset-inline-start'], d.right, d['inset-inline-end'], sides[3], sides[1]].some((v) => /^-?[01](?:px)?$/.test(v ?? ''));
         const bg = d.background ?? d['background-color'];
         if (d.position !== 'absolute' || width === null || width < 2 || width > 10 || !tall || !side || !bg || /transparent|none|url\(/.test(bg)) continue;
-        if (accented(bg, ctx.vars)) at.push({ i: b.line, m: `${b.selector.slice(0, 40)} { width: ${d.width ?? d['inline-size']} }` });
+        if (accented(bg, ctx.vars, false)) at.push({ i: b.line, m: `${b.selector.slice(0, 40)} { width: ${d.width ?? d['inline-size']} }` });
       }
       if (MARKUP_EXT.has(ext)) for (const t of tagsIn(text)) {
         const c = t.close ? null : classesOf(t.attrs);

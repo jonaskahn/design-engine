@@ -57,7 +57,7 @@
  ],
  "rules/base.md → Unattended": [
   "no pass not one",
-  "nothing every one",
+  "nothing no yes every one",
   "nothing only one",
   "",
   "not",
@@ -82,7 +82,7 @@
   "ux-h8 never never",
   "ux-h9 no no no no no can't all",
   "ux-h12 no unless one never one passes ux-h1 ux-h3",
-  "ux-h13 always only all three every",
+  "ux-h13 always only all three every only",
   "ux-h14 nobody never not not not only never 0 every"
  ],
  "rules/usability.md → Soft": [
@@ -166,8 +166,16 @@
   "don't",
   "",
   "",
-  "one none",
+  "one none not",
+  "never",
   "not"
+ ],
+ "intake/request.md → Market signals": [
+  "never one",
+  "18",
+  "",
+  "never never only one",
+  "one no nothing"
  ],
  "intake/request.md → Lock": [
   "never no",
@@ -175,13 +183,12 @@
   "can't one",
   "every",
   "not never one nothing",
-  "only",
   "only"
  ],
  "intake/request.md → Turns": [
   "only never never",
-  "one four",
-  "every four 3 only no one four",
+  "one four three",
+  "every four only no one four",
   "no one only",
   "2 only",
   "one only not",
@@ -192,6 +199,13 @@
   "one only never floor hard",
   "nothing every"
  ],
+ "intake/questions.md → A product to replace": [
+  "nobody 12 three",
+  "must without nobody",
+  "",
+  "",
+  "one must"
+ ],
  "intake/host.md → Called by another skill": [
   "only",
   "one no",
@@ -201,6 +215,20 @@
   "nothing no no",
   "",
   "hard one only"
+ ],
+ "intake/host.md → Output": [
+  "only",
+  "",
+  "",
+  "one 3",
+  "0",
+  "",
+  "one",
+  "nothing without"
+ ],
+ "modes/sketch.md → How much": [
+  "one no yes",
+  "one yes no every yes not"
  ],
  "modes/tune.md → Harvest and lock": [
   "",
@@ -343,6 +371,7 @@
   "only not one",
   "all three one no no one",
   "one 3 two one can't",
+  "one",
   "only",
   "one",
   "nothing three nobody"
@@ -355,7 +384,7 @@
   "nobody not",
   "",
   "",
-  "only no no",
+  "only nobody no no",
   "no one one three",
   "one",
   "only",
@@ -391,21 +420,6 @@
   "no one never one",
   "one 4 1 1 5"
  ],
- "direction/versions.md → Make": [
-  "one nothing one",
-  "one two four five one not",
-  "nothing",
-  "",
-  "",
-  "",
-  "one",
-  "",
-  "",
-  "two one no unless",
-  "one every",
-  "both one every",
-  "every all passes never one no"
- ],
  "elements/charts.md → Honest axes": [
   "",
   "never never not one five one four",
@@ -421,7 +435,77 @@
   "both 10% 12% 20% 2 can't",
   "not always only"
  ],
- "elements/unify.md → Steps": [
+ "elements/copy.md → Hard moments": [
+  "nobody three one",
+  "5 7",
+  "nobody can't never only",
+  "without yes no not no not don't 5",
+  "never only not",
+  "one never",
+  "one"
+ ],
+ "direction/pick.md → Build bundles": [
+  "one never three never two nobody one",
+  "",
+  "",
+  "one",
+  "",
+  "",
+  "without",
+  "only",
+  "",
+  "one not never hard",
+  "one only never never",
+  "only never 3 one not every",
+  "",
+  "hard 1",
+  "4 every",
+  "two one one only never",
+  "not every",
+  "not only both only only one nobody never both both both",
+  "never",
+  "never",
+  "",
+  "",
+  "one one"
+ ],
+ "direction/character.md → Named look": [
+  "nobody nobody",
+  "one not one 1998 one",
+  "not",
+  "only hard",
+  "five one one two not only hard soft",
+  "one one one not",
+  "all no 4",
+  "three one no every 1999 hard not",
+  "two one two one",
+  "",
+  "all five"
+ ],
+ "direction/character.md → The tool in the hand": [
+  "nothing",
+  "one every one",
+  "",
+  "one never",
+  "",
+  ""
+ ],
+ "modes/scopes.md → Make": [
+  "one nothing one",
+  "one two four five one not",
+  "nothing",
+  "",
+  "",
+  "",
+  "one",
+  "",
+  "",
+  "two one no unless",
+  "one every",
+  "both one every",
+  "every all passes never one no"
+ ],
+ "modes/scopes.md → Steps": [
   "one no nothing",
   "one",
   "one one both one nothing two one two only never",
@@ -432,21 +516,33 @@
   "only don't",
   "7 1 3 64 66 2"
  ],
- "elements/copy.md → Hard moments": [
-  "nobody three one",
-  "5 7",
-  "nobody can't never only",
-  "without yes no not no not don't 5",
-  "never only not",
-  "one never",
-  "one"
- ],
- "checks/finish.md → Answer": [
+ "modes/scopes.md → Answer": [
   "one three never",
   "no floor hard p0 p1 every",
   "except must",
   "not cannot",
   "not never not"
+ ],
+ "checks/stress.md → Every app": [
+  "",
+  "nobody not not ux-h14",
+  "no fails ux-h14 ux-s10",
+  "no one ux-s10",
+  "two one nothing two ux-s13",
+  "no",
+  "two not no hard ux-h5 ux-h6 ux-h8",
+  "two one ux-h8",
+  "none no all",
+  "one all ux-h7"
+ ],
+ "checks/stress.md → What people make, and what listens": [
+  "",
+  "one only only ux-h7",
+  "ux-h7",
+  "both ux-h8",
+  "only one none one ux-h6",
+  "one never ux-h6 ux-h8",
+  "can't not ux-h5"
  ],
  "products/flows.md → First run": [
   "only",
@@ -569,22 +665,26 @@
   "never only"
  ],
  "checks/quick-check.md → Look check": [
-  "every 1280 720 one five",
+  "every 1280 720 one",
   "one ux-s1 ux-s2",
   "yes nothing",
   "",
   "",
   "without all one nothing nothing",
-  "1 2 3 4 5 both only one not no",
+  "two no no none",
+  "1 2 3 4 5 both only one 6 not no",
   "p1 two p2 never",
   "5 nothing no not",
+  "6 two 4",
   "not one two not never"
  ],
  "checks/quick-check.md → Failure walk": [
   "ux-h5 ux-h7 ux-h8",
   "one",
   "one ux-h7",
-  "all",
+  "one one",
+  "all not",
+  "only one",
   "one",
   "",
   "one not only",
@@ -602,7 +702,7 @@
   "every all",
   "p1 p0 only floor hard",
   "p0 p2",
-  "hard every p3 p2 only never floor hard",
+  "hard every p3 p2 never floor hard",
   "p0 p1 p2 p3 five never fails",
   "only never never never none floor hard only"
  ],
@@ -616,11 +716,11 @@
   "never"
  ],
  "checks/quick-check.md → Report": [
-  "nobody one",
+  "one nobody",
   "floor 0 hard 0 soft 1 0 1280 360 4 4 passes 2 2 p0 0 p1 0",
-  "2 5 1 yes 5 4 without one five",
-  "2 5 1 yes 5 4 nothing without",
-  "not one nobody no not never passes not pass"
+  "2 5 1 yes 5 4 without one five none",
+  "2 5 1 yes 5 4 nothing without none",
+  "not one nobody no not never passes not"
  ],
  "platforms/duties/all.md → Rule": [
   "every never",

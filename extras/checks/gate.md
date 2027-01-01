@@ -40,7 +40,7 @@ Isolated, read-only reviewers; triggers: `extras/checks/review/page.md` → When
 ## 5. Score and loop
 
 ```text
-Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · look check: 5 of 5, laptop and phone · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · level: medium · risk: money · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
+Slop gate: floor 0 · hard 0 · soft 1 (0 unrecorded) · stack ok · look check: 6 of 6, laptop and phone · trunk ✓ · clickability ✓ · scan ✓ · probe ✓ · visual ✓ · level: medium · risk: money · evidence: E3 · agents: slop ✓ ux ✓ test ✓ laws ✓ people ✓ align — contract ✓ · check ✓ · research: 3 guesses · units: 14 reviewed · 3 skipped · 1 cap · P0 0 · P1 0
 ```
 
 - Agent fields: ✓ ran, no open P0 or P1 · ✗ open P0 or P1 · `inline` beside the mark: the main chat ran it (`ux ✓ inline`) · — not triggered. `check`: the cross-check ran and its verdicts were applied. `research`: guesses the research check found; never fails the gate. `level` and `risk`: `extras/checks/review/context.md` → Level. `evidence`: native targets only (`extras/checks/review/native.md` → Evidence levels). `units`: `extras/checks/review/component.md` → Gate step 4b.

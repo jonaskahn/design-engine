@@ -25,6 +25,16 @@ Five choices come in levels: creative range (`direction/brief.md`), density (`ru
 
 **Never a level to choose:** floors, Hard, Soft and stack tiers, precedence (`rules/base.md`), the severity of a finding (P0 to P3), and how much was proven on a real screen. Reduced motion, text scaling, contrast and target size hold at every level.
 
+## A product to replace
+
+"An alternative to X", "like X, but", "our own X": the name carries a list of features, and nobody wrote it down. Read X's public feature pages (`rules/base.md` → Missing facts). Write what people do there, 12 lines at most, tagged `[reference: X]`, in three groups:
+
+- **Must have:** without it nobody changes over.
+- **Different here:** the reason to change.
+- **Left out,** each with why.
+
+The groups are the scope line of the routing question, one decision; the user moves what is wrong. Each must-have is built, or stands in the report as missing. Its look is another question: `mirror`, or a reference in the pick.
+
 ## Redesign
 
 "Redesign", "make it better", "modernize" and "refresh" name no depth. Never pick one in silence. The rest of the request doesn't settle it: one question, before the work.

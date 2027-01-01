@@ -32,7 +32,7 @@ A native target uses its platform's own set, fixed and **Recommended**: SF Symbo
 - Record `settings.icon-set: platform`. A web target in the same product picks one open set as usual and records it after the keyword: `platform · web <set, style, license — reason>`. No colon after `web`, so the YAML stays one value.
 
 - **A preview shows each target's own glyphs,** or that OS's stand-in with its label (`platforms/<platform>/look.md` → Icons and fonts). A system font loads by name only; never embed one whose license forbids it. Phones and tablets: `platforms/device-frames.md` → Glyphs and fonts.
-- **Web with no set yet:** `elements/icon-sets.md`. Lucide with no reason is a reflex (`icon-reflex`); recorded in `settings.icon-set` with a reason, it is a choice.
+- **Web with no set yet:** `direction/pick.md` → Open icon sets. Lucide with no reason is a reflex (`icon-reflex`); recorded in `settings.icon-set` with a reason, it is a choice.
 
 ### One set per target
 
@@ -65,7 +65,7 @@ Navigation keeps its labels where platform expects them (`UX-H13`, `icon-only-na
 
 ## Motion
 
-Only as feedback for the action that touched it, at level 1. Never loop at rest. Never animate every icon on hover. Under reduced motion, the glyph changes instantly.
+Only as feedback for the action that touched it. Never loop at rest or animate every icon on hover. Under reduced motion the glyph changes instantly.
 
 ## Direction
 
@@ -85,11 +85,11 @@ Never hand-drawn by default: rough hand-coded SVG is a tell. Use the closest hon
 | balanced | + recognition at speed (2) and scanning aid (4) | apps, dashboards, desktop tools, mobile utilities |
 | rich | + icon-only where space requires (5) and leading menu glyphs | sovereign editors, pro tools |
 
-A starting point: the context decides, picked or asked as `intake/questions.md` → Levels says. One level for the project, stored as `settings.icons`; a screen that works differently (an editor inside a marketing site) may take its own, with its reason in the plan. A locked placement survives level changes unless explicitly reopened.
+Picked or asked as `intake/questions.md` → Levels says. One level for the project, stored as `settings.icons`; a screen that works differently (an editor inside a marketing site) may take its own, with its reason in the plan. A locked placement survives level changes unless explicitly reopened.
 
 ## Plan
 
-Derive placements from the level and each component's icon slots. Show only slots that meet their minimum level and apply to the variant. `{icons.<name>}` maps a slot to its glyph ID in DESIGN.md. Apply confirmed exceptions last, never against platform or accessibility needs. Confirm the level and exceptions, not every placement.
+Derive placements from the level and each component's icon slots, only those whose minimum level is met (`{icons.<name>}` in DESIGN.md holds the glyph). Confirmed exceptions come last, never against platform or accessibility needs. The user confirms the level and the exceptions, not every placement.
 
 **Already approved** (never asked, tagged `[platform]` or `[locked]`): platform-required icons (back or up, modal close, window controls, search-field glyph, iOS and Android bar glyphs with labels, icons that native menus draw); placements the lock settled; status icons with text at every level; convention placements at every level except none.
 
@@ -97,29 +97,15 @@ Pilot example:
 
 ```text
 Icon plan — Orders · icons: balanced · Phosphor regular, 20 px beside 15 px text
-| # | where            | icon                  | why         | label            |
-| 1 | toolbar · filter | Funnel                | recognition | keeps its label  |
-| 2 | toolbar · export | DownloadSimple        | recognition | keeps its label  |
-| 3 | row · status     | CheckCircle / Warning | status      | keeps its text   |
-| — | sidebar items    | none                  | labels scan well alone | — |
+1 toolbar · filter: Funnel, recognition, keeps its label
+2 row · status: CheckCircle / Warning, status, keeps its text
+— sidebar items: none, labels scan well alone
 ```
 
-**Recommended:** confirm this level. User may change level or edit rows by number. "No optional icons" sets none.
-
-- **Direction pick:** render the set at the Recommended level, marked "icon preview". No approval implied.
-- **Pilot:** confirming the table confirms level and exceptions. Record `settings.icons`, exceptions in the iconography foundation, slots in component files.
+- **Pilot:** confirming the list (**Recommended**; the user may change the level or a row by its number, "no optional icons" sets none) confirms level and exceptions. Record `settings.icons`, exceptions in the iconography foundation, slots in component files.
 - **Continue and tune:** inherit level and slots, no question. Derive slots for new components. Ask only about out-of-level placements, inside the scope question.
 - **Unattended:** with a confirmed level, build normally. Without one: a confident level is `[suggested]` with its reason; an unsure one uses the Recommended placements, flagged `[pending icon level]` in Build Notes, with the question delivered. Neither is marked confirmed.
 
 ## Checks
 
-Visual pass backs every scanner id.
-
-| tier | rule (scanner id) |
-|---|---|
-| Floor `UX-F4` | icon-only control, no accessible name (`icon-no-name`) |
-| Hard | two sets on one target (`mixed-icon-sets`); emoji as icons (`emoji-icon`); one OS's glyphs on another OS's screen or system bar, idiom leakage (`platform-icon-leak`) |
-| Hard `UX-H13` | icon-only navigation where labels are expected (`icon-only-nav`, partial, + UX lens) |
-| Soft | set by reflex, Lucide with no `icon-set:` (`icon-reflex`); stock feature icons, sparkle for AI, icons in tiles (`lucide-five`, `sparkle-ai`) |
-| Soft, P2 | missing expected glyph (`icon-missing`) |
-| P1 alignment | a glyph outside the level or slots, with no recorded exception |
+Every scanner id is backed by a look. Floor: an icon-only control without a name (`icon-no-name`). Hard: two sets on one target (`mixed-icon-sets`), emoji as icons (`emoji-icon`), one OS's glyphs on another OS's screen or system bar (`platform-icon-leak`), icon-only navigation where labels are expected (`icon-only-nav`). Soft: a set by reflex (`icon-reflex`), stock feature icons, icons in tiles (`lucide-five`), sparkle for AI (`sparkle-ai`), a missing expected glyph (`icon-missing`, P2). A glyph outside the level or the slots with no recorded exception: P1, by eye.

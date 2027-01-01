@@ -2,9 +2,7 @@
 
 Contents: Hard tells · Empty places · Soft tells · Convention or cliché · Where the result goes. Web pages that are read or sell: `rules/website-tells.md` too. Plan check: `direction/plan-check.md`
 
-A tell is a default nobody chose. The brief comes before any option (`direction/brief.md`), the plan is checked before anything is built, the screen after every build (`checks/quick-check.md`), copy like pixels (`elements/copy.md`). Signature, rejected defaults and deliberate exceptions go into DESIGN.md, so later sessions don't slide back.
-
-Usability: `rules/usability.md`, same tiers (`rules/base.md` → Tiers) and gate. Each owns its layer: the skeleton follows convention; composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
+A tell is a default nobody chose. The plan is checked before anything is built, the screen after every build (`checks/quick-check.md`). Tiers: `rules/base.md` → Tiers. Usability: `rules/usability.md`; the skeleton follows convention, composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
 
 ## Hard tells
 
@@ -61,8 +59,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
 - an accent nobody gave a job (`direction/palette.md` → Color jobs), whatever its hue
-- neon on near-black with glowing card borders; near-black with one loud accent; dark-only by reflex
-- cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page alone
+- neon on near-black with glowing card borders; near-black with one loud accent, a photo or video tool too; dark-only by reflex
+- cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page
 - ◐ a main button in the color of the text and the top bar (`action-is-ink`); a box without an edge that is almost its page (`faint-layer`)
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
@@ -70,9 +68,8 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Typography
 
 - reflex free fonts: Space Grotesk, Space Mono, Geist, Instrument Serif, Fraunces, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Sora
-- Inter as stand-in for every proprietary brand face (use reference's own open fallback)
+- Inter as stand-in for every proprietary brand face; a font declared in CSS but never loaded
 - monospace labels and `A · B · C` meta strings as decoration
-- font declared in CSS but never loaded
 - display weight 700+ by reflex. One family for everything is normal in tools and native apps
 - a last line of one word, in a heading or a paragraph (`text-wrap: balance`, `pretty`)
 - ◐ web UI text smaller than the density level allows (`small-text`, never counted; native targets follow their type ramp)
@@ -93,19 +90,14 @@ Point at each part that is no content and no control, and that separates nothing
 
 ### Motion
 
-- bounce easing; count-up stats
-- lift and scale on every card hover; transform on every image hover (*Gemini*)
-- staggered page-load cascades before the user can act
-- springs with overshoot on everything, opacity, color and large panels included
-- one slide transition for every navigation
-- skeletons with bright sweeping shimmer, worst in dark themes
+- bounce easing; count-up stats; overshoot on everything, opacity, color and large panels included
+- lift and scale on every card or image hover; page-load cascades before the user can act
+- one slide transition for every navigation; skeletons with a bright sweeping shimmer
 
 ### Icons and imagery
 
 - sparkle for "AI" (`sparkle-ai`); one stock set with no size or stroke system
-- a missing convention, speed or status glyph that the icon level calls for (`icon-missing`)
-- Lucide with no `icon-set:` record (`icon-reflex`)
-- icons that don't earn their place: every settings row, heading, feature
+- Lucide with no `icon-set:` record (`icon-reflex`); the rest: `elements/icons.md` → Checks
 
 ### Copy
 
@@ -130,9 +122,6 @@ A convention is something users rely on to operate the interface: back button, t
 
 ## Where the result goes
 
-- **DESIGN.md `## Anti-slop ledger`**: lists and exception line format in `delivery/design-md.md` (`scripts/slop-scan.mjs` reads it). `: <value>` is optional and narrows it: `` `font-reflex`: Inter ``. Every later session, component and subagent reads the ledger before building.
+- **DESIGN.md `## Anti-slop ledger`**: signature, rejected defaults, exceptions; form in `delivery/design-md.md`, read by the scanner. `: <value>` narrows an exception: `` `font-reflex`: Inter ``. Whoever builds later reads it first.
 - **Final Prompt Avoid list**: Hard tells relevant to this surface, UX Hard rules most at risk on it (form: `UX-H4`, `UX-H5`; delete flow: `UX-H7`), brief's rejected defaults, profile's tells. 12 items at most. "Avoid a generic AI look" doesn't count: name patterns.
-- **DESIGN.md Do's and Don'ts**: the same list as Avoid, not a second one.
-- **Build Notes**: exceptions added this run; Hard tells found in locked design.
-
-Passing this check does not make a page accessible, usable or wanted. The gate, UX lens and verification stay separate.
+- **DESIGN.md Do's and Don'ts**: the same list as Avoid. **Build Notes**: exceptions added this run; Hard tells found in a locked design.

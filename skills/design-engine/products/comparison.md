@@ -49,6 +49,6 @@ Is this what I wanted? Pay, send, publish, delete, book, change a setting, let a
 ## Nothing to compare
 They make, read, listen, play, talk or follow steps. The work itself leads, at its natural size.
 - **Side by side:** only the work and its state: saved, running, where they are.
-- **Draw:** nothing beside the work. Never blow up a number to fill the place.
+- **Draw:** nothing beside the work. Never blow up a number to fill the place. What may speak is the one control that hands return to.
 - **Looks right, is wrong:** they come back to another place than they left; undo goes past a save; a message that never went out looks sent.
 - **First answer:** Where was I? · What comes next? · Is it saved?

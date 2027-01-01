@@ -36,7 +36,7 @@ Translation files (`.xcstrings`, `.arb`, `.resx`, `.po`) are read for their word
 
 The scanner also pairs reset and global rules with the component rules they reach: a reset like `.app button{padding:0}` that beats `.btn` and leaves it under its padding floor is a Hard `cascade-floor` finding, with the rule that won.
 
-It leaves out test folders, `*.stories.*` files, build output and well-known libraries too. How often its serious alerts are right on code it has never seen: 72 of 96 (75%), measured on 13 public projects on December 31, 2026. Measured with 5.0.0. 5.0.1 moved thin divider lines from Hard to Soft, and nobody has measured the share again. Method and every label: [`evals/README.md`](../evals/README.md) → 1h.
+It leaves out test folders, `*.stories.*` files, build output and well-known libraries too. How often its serious alerts are right on code it has never seen: 72 of 96 (75%), measured on 13 public projects on December 31, 2026. Measured with 5.0.0. 5.0.1 moved thin divider lines from Hard to Soft, and 5.4.7 repaired two false alarms (a small picture inside a large button, a quiet line in a tinted color). Nobody has measured the share again. Method and every label: [`evals/README.md`](../evals/README.md) → 1h.
 
 ### In a pull request
 

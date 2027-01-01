@@ -395,3 +395,19 @@ test('a designed select with the system popup is reported; a styled popup, a lis
   assert.deepEqual(found({ 'a.css': css, 'b.tsx': 'export const A = () => <Select><Option /></Select>\n' }), []);
   assert.deepEqual(found({ 'b.html': page }), []);
 });
+
+// 5.4.7: both hit an app that was fine. The small thing was a picture in a large button, the strong color a warm line.
+test('the control is the last part of a selector, and a quiet line stays quiet until it holds the accent', (t) => {
+  assert.deepEqual(serious(t, {
+    'icon.css': '.select > button svg { width: 16px; }\n.btn .badge { height: 18px; }\n.btn::after { height: 2px; }\n.chip > img { width: 12px; }\n',
+    'small.css': 'button.mini { height: 16px; }\n.bar > .btn { height: 18px; }\n.x, .btn:hover { width: 12px; }\n.chip > .remove { width: 16px; }\n',
+    'line.css': ':root { --line: #d8b48a; --accent: #b4451f; --rule-line: #b4451f; }\n.bar { border-bottom: 1px solid var(--line); }\n.head { border-bottom: 1px solid var(--rule-line); }\n.q { border-left: 4px solid var(--line); }\n',
+  }), ['one-sided-accent line.css:3', 'one-sided-accent line.css:4', 'small-target small.css:1', 'small-target small.css:2', 'small-target small.css:3', 'small-target small.css:4']);
+  // the accent under another name, in another notation, or as a wide drawn stripe
+  assert.deepEqual(serious(t, {
+    'brand.css': ':root { --color-brand: #6366f1; --line: rgb(99, 102, 241); --soft-line: color-mix(in srgb, var(--color-brand) 20%, white); }\n.a { border-left: 1px solid var(--line); }\n.b { border-left: 1px solid var(--soft-line); }\n',
+    'triplet.css': ':root { --primary: 262 83% 58%; --border: hsl(var(--primary)); }\n.a { border-left: 1px solid var(--border); }\n',
+  }), ['one-sided-accent brand.css:2', 'one-sided-accent triplet.css:2']);
+  const drawn = JSON.parse(run(project(t, { 'drawn.css': ':root { --border: #6366f1; }\n.x::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--border); }\n' }), '.').stdout).findings;
+  assert.ok(drawn.some((f) => f.id === 'drawn-stripe'));
+});

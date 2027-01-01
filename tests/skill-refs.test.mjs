@@ -146,7 +146,7 @@ test('core and full each describe what they hold', () => {
     assert.ok(more.includes(word), word);
     assert.ok(existsSync(join(root, 'extras', path)), path);
   }
-  for (const [word, path] of [['TV', 'platforms/tv/look.md'], ['games', 'products/game.md'], ['terminals', 'products/terminal-app.md'], ['browser extensions', 'products/hosted-app.md'], ['next screen', 'modes/tune.md'], ['compare versions', 'direction/versions.md'], ['screenshot', 'modes/mirror.md'], ['new look', 'modes/reshape.md'], ['critique', 'modes/review.md'], ['stress-test', 'checks/stress.md'], ['ready to ship', 'checks/finish.md']]) {
+  for (const [word, path] of [['TV', 'platforms/tv/look.md'], ['games', 'products/game.md'], ['terminals', 'products/terminal-app.md'], ['browser extensions', 'products/hosted-app.md'], ['next screen', 'modes/scopes.md'], ['compare versions', 'modes/scopes.md'], ['screenshot', 'modes/mirror.md'], ['new look', 'modes/reshape.md'], ['critique', 'modes/review.md'], ['stress-test', 'checks/stress.md'], ['ready to ship', 'modes/scopes.md']]) {
     for (const text of [said, more]) assert.ok(text.includes(word), word);
     assert.ok(existsSync(join(core, path)), path);
   }

@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.4.7 — hear the whole request
+
+In a blind comparison of two retro camera apps, the one built with this skill lost, 39 to 47 of 60. Its screens were dark gray with the system typeface, the editor missed tools people expect, and the camera did not come back after another app. Each lost point was traced to a rule that was missing, in the wrong place, or behind the wrong condition. One test with two model judges is a lead, not a proof.
+
+- **A look you name is an order.** "Retro" or "playful" gets its own line in the brief: one source with a date, five things people can see or touch, and a place for each. The three drafts are then three readings of that word, each with its work control and one thing of its source drawn in gray. At the end somebody covers all text and asks if the word can still be seen. A retro filter on your photo doesn't count (`direction/character.md` → Named look).
+- **"An alternative to X" is a list of jobs,** not a look: must have, different here, left out. You see the list with the first question and move what is wrong. A must-have that was not built stands in the report (`intake/questions.md` → A product to replace).
+- **Apps where people make something** (camera, photo, music, drawing, writing) get their character from the one control that hands return to. Bars, back and forms stay plain, and the work keeps half of the screen.
+- **How much gets built** is said: one screen, the main flow or the whole app. A whole app keeps a table of tasks, and a row that doesn't work is named.
+- **The skill still asks.** An order for a finished app answers no question: the direction and the trial screen wait for your yes, or for "you choose". Nobody there: three drafts, a recommended one and the question are ready, and it stops.
+- **Promises before the build.** The brief names three to five things the top task promises and what could break them. The stress test now also loads for apps that keep, record or send something, with six new rows: undo that touches another photo, a restored item, the last change, two fast taps, a camera after another app, and a reason when it can't start.
+- **Scanner:** two false serious alerts are gone. `small-target` no longer takes the small picture inside a large button for the button, and a thin line in a tinted `--line` color is a quiet divider again, unless it holds the accent itself, under any name or notation. Both sit in Floor and Hard rules, so the measured share of right alerts (75%) is older than this scanner.
+- **Most jobs read less.** The market file, the form of the inventory and the surface of a color change load only where they are used. A new web app reads 221 KB (was 222), a color change 132 KB (was 143), although rules were added. Some read more: a small fix 1 KB, a work tool with tables 2 KB, a new app that names a look 1 KB more than a new web app in 5.4.6. No limit went up.
+- **Small things:** an unsure small request is now treated as one part, not as a larger change. Remix Icon has its own license since January 2026, no longer Apache 2.0. The full edition's pilot no longer waits for a second "build it" after your yes.
+- **Files moved:** finish, unify, versions and the new-screen steps live in `modes/scopes.md`, the open icon sets in `direction/pick.md`. Old paths: `docs/path-map.md`.
+- **Not checked:** no model has built an app with these rules yet, so nobody knows if the next design is better. The cases are 88 to 90 in `evals/README.md`.
+
 ## 5.4.6 — the open list of a select
 
 A designed page still opened the system's list when someone clicked a `<select>`, because the skill said "use the native select" and never asked to style what it opens.

@@ -6,14 +6,14 @@ Change, fix, restyle or add one component, section or screen inside something th
 
 Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
 
-- **2 Scope**: `direction/order.md` (order), `checks/finish.md` (finish), `checks/stress.md` (finish, with live data), `elements/unify.md` (unify), `direction/versions.md` (versions)
+- **2 Scope**: `direction/order.md` (order), `modes/scopes.md` (new screen, finish, unify, versions), `checks/stress.md` (finish: a screen shows people's or live data, or keeps, records or sends something)
 - **3 Build**: `rules/build.md`, `direction/first-view.md` (new screen), `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
-- **4 Verify**: `checks/stress.md` (new screen shows people's or live data); rest loaded
+- **4 Verify**: `checks/stress.md` (new screen shows people's or live data, or keeps, records or sends something); rest loaded
 
 ## Scope
 
 - Name the target, the problem or goal, and the boundary (what must not change).
-- Name the slot: the page template and region the part goes into. A new screen: New screen, below.
+- Name the slot: the page template and region the part goes into. A new screen: `modes/scopes.md` → New screen.
 - Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None of them moves.
 - Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
 - A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
@@ -25,16 +25,16 @@ Scoped tunes:
 
 | scope | runs | then |
 |---|---|---|
-| `tune · color` | `direction/palette.md` → Change | nothing else moves |
+| `tune · color` | `direction/palette.md` → Change | nothing else moves; captures at one phone and one laptop width are enough |
 | `tune · density` | `direction/palette-change.md` → Change, scoped to density: tokens first, then only components whose spacing or type uses them | `settings.density` in DESIGN.md (`rules/comfort.md` → Levels) |
 | `tune · motion` | harvest existing motion, then `elements/motion.md` | the part's Motion Map rows |
 | `tune · icons` | only the requested set, level or exceptions, and the slots they touch | persist in DESIGN.md settings and component files |
 | `tune · market` | `intake/market.md` → Choose with the new pick or rejection; list what changes (formats, script, color meanings, legal floor, density range) and the cost once | `settings.market`; only the parts the change touches |
 | `tune · stress` | `checks/stress.md` on the screens in scope, top tasks first | only what broke: fixed inside the scope, the rest listed; the look stays |
 | `order` | `direction/order.md`: what is seen against what is needed | one part moves up or down; the shell and the neighbours stay |
-| `finish` | `checks/finish.md` | repairs only: no new feature, no new look |
-| `unify` | `elements/unify.md`: count, ask, move, compare | old versions deleted only at zero uses |
-| `versions` | `direction/versions.md`: one page, code untouched | the picked one is built as a normal `tune` |
+| `finish` | `modes/scopes.md` → Finish | repairs only: no new feature, no new look |
+| `unify` | `modes/scopes.md` → Unify: count, ask, move, compare | old versions deleted only at zero uses |
+| `versions` | `modes/scopes.md` → Versions: one page, code untouched | the picked one is built as a normal `tune` |
 
 ## Harvest and lock
 
@@ -59,25 +59,6 @@ Fix a wrong-looking part (no side padding, a lost background, a misplaced button
    - a look somebody chose would change: ask once first (Scope).
 2. **Override budget:** `rules/build.md` → Screen is the truth. Over it: stop and fix the base layer.
 3. **Check on screen.** Look at the part in every state it has (`rules/build.md` → Screen is the truth). Nothing renders: say **Not checked on screen**, never "fixed".
-
-## New screen
-
-A screen the product doesn't have yet. A `planned` screen already in code is not new: keep its content, flow and entry, and restyle it with the new tokens and components.
-
-1. **Template.** Match the screen to a page template (`intake/project.md` → Load). **Recommended:** the template of the closest sibling screen in the same navigation section. No template recorded: that sibling's code is the template. A new template only when none fits, with one line why (web: the surface's heading of `products/web/layouts.md`). Never a new shell.
-2. **Entry.** How the user arrives and leaves: navigation destination, link, deep link, back path. A new destination is a shell change (Scope).
-3. **Content.** Its comparison (`products/index.md` → Comparison) says what stands side by side; `direction/first-view.md` how large, where, and which question it answers first. Unclear: 2–4 options first (`intake/questions.md` → Options).
-4. **States:** the Required states of the surface or `products/<type>-app.md`, the Watch for of the surface, and the duties of its app type (`platforms/duties/all.md`): coming back to the same place, waiting, permissions, offline.
-
-The screen file records `template:` and its Entry line.
-
-## Next screen
-
-A resumed run ("next screen", "continue") routes here from `intake/request.md → Continue`.
-
-- No screen named: offer the `planned` screens of the Screens index as options in one question (`intake/questions.md` → Options). **Recommended:** the one the others depend on, or the next in the primary flow. Unattended: deliver the question, stop.
-- The picked screen runs as New screen, above.
-- On a confirmed library: reuse its tokens, icon level and component slots. Ask only for out-of-level icon exceptions, in the scope question. No direction pick, no pilot.
 
 ## Decide only what is open
 

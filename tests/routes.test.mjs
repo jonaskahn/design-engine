@@ -91,7 +91,15 @@ test('the example route lines count their files right', () => {
   const want = [
     count(JOBS['small fix']),
     count(JOBS['color change']),
-    count({ mode: 'sketch', surface: surface('content'), on: ['new design or unsettled market', 'web, page structure open'], cases: ['intake/questions.md', 'rules/website-tells.md'] }),
+    count({ mode: 'sketch', surface: surface('content'), on: ['web, page structure open'], cases: ['intake/questions.md', 'rules/website-tells.md', 'direction/character.md'] }),
   ];
   assert.deepEqual(lines.map((l) => +/load (\d+) files/.exec(l)[1]), want);
+});
+
+test('a camera opens the rules for its look, its drafts and its stress test', () => {
+  const camera = new Set([1, 2, 3, 4].flatMap((n) => load(JOBS['new camera or editor, web'], n)));
+  for (const f of ['direction/character.md', 'direction/first-view.md', 'checks/stress.md']) assert.ok(camera.has(f), f);
+  const draftsFor = /`direction\/first-view\.md` \(([^)]*)\)/.exec(read('modes/sketch.md'))[1];
+  assert.match(draftsFor, /a new app's main screen/);
+  assert.match(read('modes/sketch.md'), /`checks\/stress\.md` \(built screen shows people's or live data, or keeps, records or sends something\)/);
 });

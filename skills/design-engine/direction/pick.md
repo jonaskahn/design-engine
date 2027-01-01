@@ -1,17 +1,17 @@
 # Direction pick
 
-One question turn settles every open visual slot of a new design. A **bundle** answers them all at once, grown from one reading of the subject.
+One question turn settles every open visual slot. A **bundle** answers them all at once, grown from one reading of the subject.
 
 ## When
 
 - `sketch` on a new design, or a pilot pending without a pick. `reshape`: reopened slots. Code-only or partial design: bundles vary only the open slots.
 - Never on a confirmed library (except reshape slots), in `tune` or in `continue`. Color-only change: `direction/palette.md` → Change.
 - **One open slot:** bundles are that slot's options (palette: `direction/palette.md` → Build), still with a recommendation and mixing.
-- **Native targets:** the platform system is fixed; bundles vary only the brand layer (`platforms/multi-target.md` → Brand layer vs platform layer). Bundle 1 is **Recommended**: the platform system with a brand accent, or, when `settings.look` is `reference` or `custom`, carrying that brand layer.
+- **Native targets:** the platform system is fixed; bundles vary only the brand layer (`platforms/multi-target.md` → Brand layer vs platform layer). Bundle 1 is **Recommended**: the platform system with a brand accent, or, when `settings.look` is `reference`, `custom` or `mixed`, carrying that brand layer. The request names a look: all three are readings of it in the brand layer, none is the plain system.
 
 ## Build bundles
 
-Each stub reading (`direction/brief.md`) becomes one bundle, named for its reading ("who is still here"), never a style label. It carries one value per open slot:
+Each stub reading (`direction/brief.md`) becomes one bundle, named for its reading ("who is still here"), never a style label. The request names a look: the bundles are three readings of that word, never that word beside two looks nobody asked for (`direction/character.md` → Named look). Each carries one value per open slot:
 
 | slot | bundle carries | options from |
 |---|---|---|
@@ -20,7 +20,7 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 | type | faces by role, the voice's visible consequence (x-height, contrast, weight range) | Type, below |
 | shape and density | radius scale, spacing rhythm, card usage, density level | the density the context points to |
 | first answer | the question the first view answers, and what follows; a page without a comparison: hierarchy and emphasis | `direction/first-view.md` |
-| icon set (web only) | set, style, why it fits the type and shape | `elements/icon-sets.md`. Native: the platform set, locked |
+| icon set (web only) | set, style, why it fits the type and shape | Open icon sets, below. Native: the platform set, locked |
 | signature idea | a subject move visible in the first viewport; on a screen with a comparison it draws that; Bold adds a motion counterpart | the reading |
 
 - **Reference:** a product or design system the user names, or one whose lesson fits ("Carbon: density and grid discipline"). Lessons, not looks: signature moves stay with their brand. A reference never lifts a Hard tell, even when locked. Its values come from its official source, or are marked ◌ (`rules/base.md` → Missing facts).
@@ -41,6 +41,23 @@ Each stub reading (`direction/brief.md`) becomes one bundle, named for its readi
 
 **Levels** (range, density, icons, motion): confident ones are stated here with their reason; unsure ones share one line of this turn (`intake/questions.md` → Levels). A density bundles vary on stays one the context supports (`rules/comfort.md` → Levels).
 
+## Open icon sets
+
+For a web target whose set is still open. Each bundle names one, matched to its type and shape:
+- **stroke** near the body text's stem weight at icon size: pairing in `ICONS` (`rules/numbers.md`); heavier type wants a heavier stroke or the filled style;
+- **corners and terminals** follow the shape scale: rounded joins with rounded radii, mitred with square;
+- **filled companion** exists when selected states need one.
+
+Open sets (confirm license before shipping):
+- Material Symbols (Apache 2.0): variable fill, weight, grade, optical size; broadest coverage.
+- Phosphor (MIT): six weights incl. duotone; friendly.
+- Tabler (MIT): 2 px stroke, technical.
+- Heroicons (MIT): outline, solid, mini; small and tight.
+- Fluent UI System Icons (MIT), Carbon icons (Apache 2.0), Iconoir (MIT), Remix Icon (its own license since January 2026: read it), Radix Icons (MIT, 15 px grid, small).
+- Lucide (ISC): good, and the shadcn default. Needs a reason (`elements/icons.md` → Per target).
+
+A lock, or a reference with its own set (Carbon, Polaris, Primer Octicons, Spectrum, Atlassian, Gestalt), uses that set. Never copy a brand's proprietary set into another product.
+
 ## Pre-check
 
 Plan-check each bundle lightly before offering it (`direction/plan-check.md` → Plan check, items 1, 3, 4, 7, 8, 9, plus the trend and market lines). Replace one that fails; never offer slop.
@@ -54,7 +71,7 @@ One response:
 3. **One question:** pick one · mix ("palette from 2, type from 1") · pick two to see both as pilots · describe another direction. Offer "pick two" only for real alternatives.
 4. **Same turn:** theme strategy when open, remaining intent (imagery and existing assets, device priority, gated topics when signaled), each with a **Recommended** answer. Never ask about craft.
 
-Re-check a mix before it locks: contrast, a type pairing that holds, no soft-tell stack. Failing: say so in one line, offer the closest passing mix.
+Re-check a mix before it locks (readings of a named look: one source leads, the other gives single values): contrast, a type pairing that holds, no soft-tell stack. Failing: say so in one line, offer the closest passing mix.
 
 ## Lock
 

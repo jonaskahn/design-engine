@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 97 in all, and runs the
+// Do the tests notice when a rule is broken? Breaks one rule at a time in a copy of the repo, 109 in all, and runs the
 // rule tests and the scanner check on each copy. A breakage that no test notices is printed as missed.
 // Run from anywhere: node evals/rules/check.mjs [--only <n>]   Exit 1 when fewer than FLOOR are caught.
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -80,11 +80,11 @@ const BREAKAGES = [
   ['three re-colored options for a work tool', 'direction/first-view.md', swap('at least two of the three answer a different one', 'all three may answer the same one')],
   ['each option moves the navigation', 'direction/first-view.md', drop('- **Navigation stays:**')],
   ['the category fills every option', 'direction/plan-check.md', swap('One option of three may be it', 'Every option may be it')],
-  ['versions are written into the code', 'direction/versions.md', swap('outside the source', 'inside the source')],
+  ['versions are written into the code', 'modes/scopes.md', swap('outside the source', 'inside the source')],
   ['old findings vanish as fixed', 'modes/review.md', swap('only a test that was tried can turn good', 'a fault not seen today is good')],
   ['the review list is saved unasked', 'modes/review.md', swap('**Save after a yes,**', '**Save it,**')],
   ['bars may start anywhere', 'elements/charts.md', drop('- Bars and areas start at zero.')],
-  ['an old component is deleted while in use', 'elements/unify.md', swap('only at zero uses', 'at once')],
+  ['an old component is deleted while in use', 'modes/scopes.md', swap('only at zero uses', 'at once')],
   ['an extension draws its own header', 'products/hosted-app.md', drop('- No logo, app name or main menu')],
   ['six actions on a card in Claude', 'products/hosted-app.md', swap('2 actions at most and 4 to 5 data points', '6 actions at most and 4 to 5 data points')],
   ['focus may vanish', 'products/focus-app.md', drop('1. **One item has focus, always.**')],
@@ -126,11 +126,24 @@ const BREAKAGES = [
   ['the first gift needs an account', 'products/flows.md', swap('**The first gift asks nothing.**', '**The first gift asks for an account.**')],
   ['an old balance is good enough', 'elements/components.md', swap('money, health and safety ask for a fresh value first', 'money too')],
   ['pay again while the first payment is open', 'elements/components.md', swap('no second try, unless it does no harm', 'a second try')],
-  ['a small change that cannot be taken back waits', 'checks/finish.md', swapLines('1. **It is gone.**', '4. **We can change it tomorrow.**')],
+  ['a small change that cannot be taken back waits', 'modes/scopes.md', swapLines('1. **It is gone.**', '4. **We can change it tomorrow.**')],
   ['decoration counts as an answer to boring', 'direction/order.md', swap('Same order as before: the change was decoration. Undo it', 'Same order as before: fine. Keep it')],
   ['an empty place gets something new', 'rules/anti-slop.md', swap('A new thing only when nothing there can.', 'A new thing goes in.')],
   ['a cliche is swapped, not taken out', 'rules/anti-slop.md', swap('1. **Take it out** and close the gap.', '1. **Swap it** for two others.')],
   ['a page fills its empty places again', 'rules/website-tells.md', swap('what goes is not replaced, unless people miss something', 'what goes is replaced')],
+  // 5.4.7: what the request says arrives on the screen, and what people make is safe
+  ['a named look may be dropped', 'direction/character.md', swap('Nobody translates it away', 'It may be translated away')],
+  ['two looks nobody asked for stand beside the word', 'direction/pick.md', swap('never that word beside two looks nobody asked for', 'or that word beside two other looks')],
+  ['a filter on a photo counts as the look of the app', 'checks/quick-check.md', swap("The person's own photo with an effect on it doesn't count.", "The person's own photo with an effect on it counts.")],
+  ['nobody asks for the word on the screen', 'checks/quick-check.md', drop('6. **Asked for:**')],
+  ['an order for an app replaces the yes', 'rules/base.md', swap("An order for a finished app answers no question: direction and pilot wait for the user's yes", "An order for a finished app answers every question: direction and pilot need no yes")],
+  ['a product to replace is a look to copy', 'intake/questions.md', drop('- **Must have:**')],
+  ['a missing must-have goes unsaid', 'intake/questions.md', swap('Each must-have is built, or stands in the report as missing.', 'Must-haves are a wish.')],
+  ['the camera opens no stress test', 'modes/sketch.md', swap('`checks/stress.md` (built screen shows', '`checks/app-tells.md` (built screen shows')],
+  ['undo reaches another photo', 'checks/stress.md', drop('| I change this one only |')],
+  ['a stream may stay on', 'checks/stress.md', swap('one stream at most, none after leaving', 'a stream may stay on')],
+  ['a sample is saved as their photo', 'checks/stress.md', drop('| it goes on when I return |')],
+  ['a whole app is done when one screen is', 'modes/sketch.md', drop('A main flow or a whole app keeps one small table')],
   // numbers
   ['every macOS tracking value wrong', 'extras/platforms/macos/tokens.json', numbers],
   ['body text 10px at regular density', 'scripts/slop-scan.mjs', swap('regular:     { body: 14', 'regular:     { body: 10')],

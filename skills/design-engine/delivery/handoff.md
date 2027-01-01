@@ -19,6 +19,8 @@ Short, in plain words:
 - what changed or was made, one line per file or screen, and how to see or run it;
 - the look in 3–5 lines with origin tags, when it is new;
 - the check's report line (`checks/quick-check.md` → Report): it names the scan result, or says "not scanned" and why, and what nobody checked; on a changed screen the `kept:` line, on a stress-tested one the `Stress:` line;
+- a whole app: its table (`modes/sketch.md` → How much), rows not built by name; a product to replace: `must-haves: 7 of 8, missing: batch edit`;
+- a look the request named: the word, its source, and where it shows;
 - what is still open and needs the user.
 
 ## 1. Selected direction
@@ -67,7 +69,6 @@ Only practical consequences useful outside the prompt:
 - risky responsive or interaction areas; implementation dependencies; validation priorities;
 - reference status; bundles shown, pick or mix; palette source, research URLs, contrast fixes; font licensing;
 - the check: open findings (unevidenced and ◐ apart), false positives, `[assumed]` lines, what couldn't be checked here;
-- think-aloud advice for work that ships to real people (`rules/build.md`);
 - levels picked in this run, each with its reason and origin (`intake/questions.md` → Levels);
 - ledger exceptions added this run; Hard tells in a locked design, fix offered (`rules/anti-slop.md` → Where the result goes);
 - profile defaults overridden, their cost; framework limits (imitation instead of native), transitions included;
@@ -88,6 +89,6 @@ One response:
 
 ## Final check
 
-Every section of the chosen outputs is there, no other, Build Notes last, one direction only. DESIGN.md tokens match the prompt's values exactly, motion tokens included. The plan check passed and Avoid names specific patterns. After a build the check ran, or skipped parts are named with reason.
+Every section of the chosen outputs is there, no other, Build Notes last, one direction only. DESIGN.md tokens match the prompt's values exactly. Avoid names specific patterns. After a build the check ran, or skipped parts are named with reason.
 
 Asked to build, implement or fix with a prompt or docs beside it: those are a midpoint. Build next (`rules/build.md` → Implement), then the Result report.

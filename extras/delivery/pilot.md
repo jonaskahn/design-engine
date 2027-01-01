@@ -14,6 +14,6 @@ Beside the pilot, the direction summary and the brief:
 
 - Docs chosen: write DESIGN.md and, when they want the full library, its files (`extras/delivery/library.md` → Write). Web, and the user wants it: the component sheet (`extras/elements/component-sheet.md`).
 - Save store entries (`extras/delivery/user-store.md` → Write).
-- Give the handoff; continue the build when asked.
+- Give the handoff; build on as `modes/sketch.md`, step 12 says.
 
 A later session resumes from the draft or `previews/direction.md`. No library file before the user confirms.

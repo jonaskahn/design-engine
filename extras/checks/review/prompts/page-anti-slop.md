@@ -1,6 +1,6 @@
 # Page brief: anti-slop
 
-Shared rules: `extras/checks/review/page.md`. `{anti_slop_md}`: `rules/anti-slop.md`; for a personal, marketing, shop or content page `rules/website-tells.md` too. `{look}`: `checks/quick-check.md` → Free and fixed, Four questions. `{tells_md}`: the app type's section of `checks/app-tells.md` (email: `extras/platforms/email/look.md` → Tells); on native targets, only the tells its look allows, with the idiom severities (`extras/checks/review/native.md` → Layers), and where idiom is judged also Default rules, Control metrics and Tells of `platforms/<os>/look.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. `{anti_slop_md}`: `rules/anti-slop.md`; for a personal, marketing, shop or content page `rules/website-tells.md` too. `{asked_look}`: the request's own words for the look, "none" when it has none. `{look}`: `checks/quick-check.md` → Free and fixed, Four questions. `{tells_md}`: the app type's section of `checks/app-tells.md` (email: `extras/platforms/email/look.md` → Tells); on native targets, only the tells its look allows, with the idiom severities (`extras/checks/review/native.md` → Layers), and where idiom is judged also Default rules, Control metrics and Tells of `platforms/<os>/look.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 
@@ -21,7 +21,7 @@ INPUTS
 - Level: {level}
 
 TASK, in order:
-1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write five short answers for each size: what leads (first, second, third), and how many filled buttons · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · with all text and numbers covered, what the shapes and pictures still tell about this work or place; "nothing" is an answer too. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2; its rule is `look check` and the number of the answer.
+1. Look check, from the captures alone, laptop and phone, the blurred copy first. Write six short answers for each size: what leads (first, second, third), and how many filled buttons · what a yes changes, from what to what · what each strong color means · the biggest empty piece, and how much of its panel · with all text and numbers covered, what the shapes and pictures still tell about this work or place; "nothing" is an answer too · each word the request used for the look ({asked_look}), and two things in the picture that say it, no text among them. Only then open the brief and DESIGN.md. An answer that doesn't match is P1 at a pilot, else P2; its rule is `look check` and the number of the answer.
 2. Risk or heavy only: argue against, as {level} says.
 3. As the gate's screenshot tests: Hard tells drawn any way, two icon sets included (test 1); catalog sweep and stack per viewport, icons by reflex and cultural costume included (2); own words (3); wave (4); empty places (5).
 4. Hierarchy: type sizes and weights form clear steps; on the blurred capture the top task wins and nothing competes with it.
@@ -33,5 +33,5 @@ Craft findings (4 to 8): P1 when they hide the primary action or confuse a top t
 Own style: when the context reads the look as custom, put each unusual choice through the four questions before you report it. A choice that passes is listed as working, not as a finding.
 Severity: {severity}
 
-Reply, in order: ranked findings (rule or craft area, severity, element, capture region, fix); own style choices that passed; your five look answers for each size; the weakest of hierarchy, rhythm, type and color, with why; the one change that would make the screen more memorable.
+Reply, in order: ranked findings (rule or craft area, severity, element, capture region, fix); own style choices that passed; your six look answers for each size; the weakest of hierarchy, rhythm, type and color, with why; the one change that would make the screen more memorable.
 ```

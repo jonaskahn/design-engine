@@ -35,10 +35,12 @@ Make only what the user gets.
 
 | output | is | clear from |
 |---|---|---|
-| **result** | the changed code or screen | fix, build, add, change or restyle, with a project |
-| **mockup** | one HTML page to look at | "mockup", "show me", "preview", "prototype", "3 versions" (`direction/versions.md`) |
+| **result** | the changed code or screen | fix, build, add, change or restyle, with a project; "make me an app" |
+| **mockup** | one HTML page to look at | "mockup", "show me", "preview", "prototype", "3 versions" (`modes/scopes.md` → Versions) |
 | **prompt** | a prompt for another tool | "just the prompt", "for Figma", "for v0" |
 | **docs** | DESIGN.md | "design system", "DESIGN.md", "document it" |
+
+Something new also has a size, `one screen`, `main flow` or `whole app`: `modes/sketch.md` → How much.
 
 Outputs combine. `review` gives its report, nothing else. A project that already has a confirmed DESIGN.md keeps it up to date without a question: tokens, settings and index rows this run changed.
 

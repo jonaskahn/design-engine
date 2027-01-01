@@ -55,7 +55,7 @@ test('in the plugin, extras add platforms, email and references, never the heavy
 });
 
 test('a stress test has rows for every app, web, phone and desktop, each with its rule', () => {
-  for (const name of ['Every app', 'Web', 'Phone', 'Desktop']) {
+  for (const name of ['Every app', 'What people make, and what listens', 'Web', 'Phone', 'Desktop']) {
     const rows = section(read('checks/stress.md'), name).filter((l) => /^\| /.test(l)).slice(1);
     assert.ok(rows.length >= 6, `${name}: ${rows.length} rows`);
     for (const r of rows) assert.match(r.split('|')[4], /UX-|rules\/|platforms\/|TEXT\.|✓ /, r);
