@@ -484,18 +484,15 @@ fetch() {
     cat "$2.error" >&2
     return 1
 }
-# GitHub sends releases/latest on to the newest release that is neither a draft nor a pre-release.
-# The address it ends at names the tag, so no API call and no JSON are needed.
+# The tag feed is public and needs neither git nor an API token.
 newest_release() {
-    local found=''
-    if command -v curl >/dev/null 2>&1; then
-        found=$(curl --fail --location --silent --show-error --head --connect-timeout 15 --max-time 60 -o /dev/null -w '%{url_effective}' "$base/releases/latest") || found=''
-    elif command -v wget >/dev/null 2>&1; then
-        found=$(wget --spider --server-response --timeout=60 "$base/releases/latest" 2>&1 | sed -n 's/^ *[Ll]ocation: *\([^ ]*\).*/\1/p' | tail -n 1) || found=''
-    else
-        fail 'Install curl or wget to download the skill'
+    local found='' feed
+    feed=$(mktemp "${TMPDIR:-/tmp}/design-engine-tags.XXXXXXXX")
+    if fetch "$base/tags.atom" "$feed"; then
+        found=$(sed -n 's|.*<id>[^<]*/\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)</id>.*|\1|p' "$feed" | sed 's/^v//' | sort -t . -k1,1n -k2,2n -k3,3n | tail -n 1)
     fi
-    ref=${found##*/releases/tag/}
+    rm -f "$feed" "$feed.error"
+    ref=${found:+v$found}
     [[ $ref =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail 'Could not find the newest release. Nothing was changed. Try again later, or name a release with --version.'
 }
 if [[ -z $root ]]; then

@@ -34,7 +34,7 @@ async function github(t, { latest = '/releases/tag/v5.4.0', files = {}, status =
   const asked = [];
   const server = createServer((request, response) => {
     asked.push(request.url);
-    if (request.url === '/releases/latest') return response.writeHead(302, { location: latest }).end();
+    if (request.url === '/tags.atom') return response.writeHead(200).end(`<feed><entry><id>repo/${latest.split('/').at(-1)}</id><title>A version title</title></entry></feed>`);
     if (request.url === latest) return response.writeHead(200).end();
     if (files[request.url]) return response.writeHead(200).end(files[request.url]);
     return response.writeHead(status).end();

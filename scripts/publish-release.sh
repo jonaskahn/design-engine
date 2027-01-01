@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Publish an existing stable tag with two files for each edition: a ZIP for people and a small .tar.gz for the installers.
-# The Release workflow runs this. Safe to rerun: an existing release keeps its notes and its assets. Only a missing file
+# Legacy manual publisher; CI does not run this script. Safe to rerun: an existing release keeps its notes and its assets. Only a missing file
 # is added, and a draft left by a stopped run is published.
 set -euo pipefail
 cd "$(dirname "$0")/.."

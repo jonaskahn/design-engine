@@ -90,7 +90,7 @@ curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/instal
 irm https://raw.githubusercontent.com/jonaskahn/design-engine/main/install.ps1 | iex
 ```
 
-**Full edition, by hand:** download `design-engine-full-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest), unpack it, and put the `design-engine` folder in your agent's skills folder. It has too many files for Gemini uploads; use core there.
+**Full edition, by hand:** download the source from a [version tag](https://github.com/jonaskahn/design-engine/tags), unpack it, and run `node scripts/pack.mjs --edition full`. Unpack the generated ZIP and put the `design-engine` folder in your agent's skills folder. It has too many files for Gemini uploads; use core there.
 
 **Which version?** You get the newest finished release, and the installer shows the change, such as `4.1.0 → 5.4.0`. `--version 5.1.0` takes that one. `--latest` takes `main`, which may be unfinished. On Windows the options are `-Version` and `-Latest`: every option has the same name there, with one dash.
 
@@ -130,7 +130,7 @@ Use `/design-engine` followed by your request.
 <details>
 <summary>Other ways to get core</summary>
 
-**Upload to Claude, ChatGPT or Gemini:** download `design-engine-core-<version>.zip` from the [latest release](https://github.com/jonaskahn/design-engine/releases/latest) and add it in the app's skills settings. Don't unpack it. If the app refuses the `.mjs` files, make a ZIP without it: `node scripts/pack.mjs --no-scripts`. The skill then searches by hand.
+**Upload to Claude, ChatGPT or Gemini:** download and unpack the source from a [version tag](https://github.com/jonaskahn/design-engine/tags), run `node scripts/pack.mjs --edition core`, and add the generated ZIP in the app's skills settings. Don't unpack the ZIP. If the app refuses the `.mjs` files, make a ZIP without them: `node scripts/pack.mjs --no-scripts`. The skill then searches by hand.
 
 **Core with the installer,** macOS and Linux:
 

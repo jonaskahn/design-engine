@@ -7,14 +7,16 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-test('CI publishes manual tags without creating versions or committing Pages changes', () => {
+test('CI validates manual tags without publishing releases or committing Pages changes', () => {
   assert.equal(existsSync(join(root, '.github/workflows/auto-tag.yml')), false);
   const release = readFileSync(join(root, '.github/workflows/release.yml'), 'utf8');
   assert.match(release, /tags: \['v\*'\]/);
   assert.match(release, /merge-base --is-ancestor/);
+  assert.doesNotMatch(release, /contents: write|publish-release\.sh|gh release/);
   assert.doesNotMatch(release, /scripts\/(release\.sh|version\.mjs)/);
   const pages = readFileSync(join(root, '.github/workflows/pages.yml'), 'utf8');
   assert.match(pages, /pages-version\.mjs site/);
+  assert.doesNotMatch(pages, /gh release|types: \[published/);
   assert.doesNotMatch(pages, /git (commit|push)/);
 });
 

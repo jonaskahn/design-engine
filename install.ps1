@@ -453,17 +453,13 @@ function Remove-InstallEntry([string] $Path) {
     }
     Remove-Item -LiteralPath $Path -Recurse -Force
 }
-# GitHub sends releases/latest on to the newest release that is neither a draft nor a pre-release.
-# The address it ends at names the tag, so no API call is needed. Windows PowerShell keeps that
-# address in ResponseUri, PowerShell 7 in the request message.
+# Resolve a stable version from the public tag feed without a GitHub Release.
 function Get-NewestRelease {
-    $address = ''
+    $name = ''
     try {
-        $answer = (Invoke-WebRequest -UseBasicParsing -Method Head -Uri "$base/releases/latest" -TimeoutSec 60).BaseResponse
-        if ($answer.PSObject.Properties['ResponseUri']) { $address = [string]$answer.ResponseUri }
-        else { $address = [string]$answer.RequestMessage.RequestUri }
+        [xml]$feed = (Invoke-WebRequest -UseBasicParsing -Uri "$base/tags.atom" -TimeoutSec 60).Content
+        $name = @($feed.feed.entry | ForEach-Object { ([string]$_.id -split '/')[-1] } | Where-Object { $_ -cmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' } | Sort-Object { [version]$_.Substring(1) } -Descending | Select-Object -First 1)[0]
     } catch { Write-Row "  $dot $($_.Exception.Message)" }
-    $name = $address -replace '^.*/releases/tag/', ''
     if ($name -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Could not find the newest release. Nothing was changed. Try again later, or name a release with -Version.' }
     return $name
 }
