@@ -457,7 +457,9 @@ function Remove-InstallEntry([string] $Path) {
 function Get-NewestRelease {
     $name = ''
     try {
-        [xml]$feed = (Invoke-WebRequest -UseBasicParsing -Uri "$base/tags.atom" -TimeoutSec 60).Content
+        $content = (Invoke-WebRequest -UseBasicParsing -Uri "$base/tags.atom" -TimeoutSec 60).Content
+        if ($content -is [byte[]]) { $content = [Text.Encoding]::UTF8.GetString($content) }
+        [xml]$feed = $content
         $name = @($feed.feed.entry | ForEach-Object { ([string]$_.id -split '/')[-1] } | Where-Object { $_ -cmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' } | Sort-Object { [version]$_.Substring(1) } -Descending | Select-Object -First 1)[0]
     } catch { Write-Row "  $dot $($_.Exception.Message)" }
     if ($name -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Could not find the newest release. Nothing was changed. Try again later, or name a release with -Version.' }
