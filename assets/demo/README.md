@@ -2,25 +2,44 @@
 
 [Back to Design Engine](../../README.md) · [Browse live interactive demos and DESIGN.md](https://jonaskahn.github.io/design-engine/sources/)
 
-Demos: twelve made-up products, with full-size screenshots for every platform. None of them is a shipped app. Select a link to inspect the original render.
-
-## Mobile and tablet
-
-- **TrailPulse** — offline topo hiking & elevation companion: [iPhone](mobile-01-trailpulse-ios-phone.png) · [iPad](mobile-01-trailpulse-ios-tablet.png) · [Android](mobile-01-trailpulse-android-phone.png) · [Android tablet](mobile-01-trailpulse-android-tablet.png)
-- **Kinfolk Kitchen** — weekly meal planner & scalable prep: [iPhone](mobile-02-kinfolk-kitchen-ios-phone.png) · [iPad](mobile-02-kinfolk-kitchen-ios-tablet.png) · [Android](mobile-02-kinfolk-kitchen-android-phone.png) · [Android tablet](mobile-02-kinfolk-kitchen-android-tablet.png)
-- **Cadence Transit** — multimodal transit & pass, dark: [iPhone](mobile-03-cadence-transit-ios-phone.png) · [iPad](mobile-03-cadence-transit-ios-tablet.png) · [Android](mobile-03-cadence-transit-android-phone.png) · [Android tablet](mobile-03-cadence-transit-android-tablet.png)
+Demos: sixteen made-up apps on 22 screens, two of each kind. None of them is a shipped app. Select a link to see the full-size picture.
 
 ## Web
 
-- **Meridian Dispatch** — maritime freight berth & manifest dispatch: [Web](web-01-meridian-dispatch.png)
-- **Atelier Kuroda** — Kyoto hand-forged knife storefront: [Web](web-02-atelier-kuroda.png)
-- **Fieldnotes Biomes** — alpine ecology research monograph: [Web](web-03-fieldnotes-biomes.png)
-- **Socratic Workbench** — citation-linked AI legal contract review: [Web](web-04-socratic-workbench.png)
-- **Helio Grid** — residential solar microgrid launch & autonomy calc: [Web](web-05-helio-grid.png)
-- **Tomas Lindholm Acoustics** — architectural acoustics hall index & RT60: [Web](web-06-tomas-lindholm.png)
+- **Nightjar Sleeper**: Book a night train by picking your exact berth in the drawn carriage and seeing who shares your door. [Web](web-01-nightjar-sleeper.png)
+- **Hiveward**: A morning dashboard that shows a beekeeping cooperative which of its 140 hives need a visit, why, and whether the drive fits the day. [Web](web-02-hiveward.png)
+
+## Phone and tablet
+
+- **Stitchmark**: Keeps your place in a knitting pattern and draws the knitting as it should look right now. [iPhone](mobile-01-stitchmark-ios-phone.png) · [Android phone](mobile-01-stitchmark-android-phone.png)
+- **Proofbox**: A bakery's night shift on one shelf: every dough rising towards its rubber band, every oven planned until the doors open. [iPad](mobile-02-proofbox-ios-tablet.png) · [Android tablet](mobile-02-proofbox-android-tablet.png)
 
 ## Desktop
 
-- **Stratum Audio** — podcast mastering suite, dark: [macOS](desktop-01-stratum-audio-macos.png) · [Windows](desktop-01-stratum-audio-windows.png) · [GNOME](desktop-01-stratum-audio-gtk.png)
-- **Kiln Git** — commit DAG & hunk diff client: [macOS](desktop-02-kiln-git-macos.png) · [Windows](desktop-02-kiln-git-windows.png) · [GNOME](desktop-02-kiln-git-gtk.png)
-- **Vaultleaf Finance** — local-first double-entry ledger: [macOS](desktop-03-vaultleaf-finance-macos.png) · [Windows](desktop-03-vaultleaf-finance-windows.png) · [GNOME](desktop-03-vaultleaf-finance-gtk.png)
+- **Loomdraft**: Hand weavers draw a draft, see the cloth, and fix floats that would catch. [macOS](desktop-01-loomdraft-macos.png) · [Windows](desktop-01-loomdraft-windows.png) · [GNOME](desktop-01-loomdraft-gtk.png)
+- **Splice Room**: Archivists correct an interview against its tape and cut out what the speaker asked to keep closed. [macOS](desktop-02-splice-room-macos.png) · [Windows](desktop-02-splice-room-windows.png) · [GNOME](desktop-02-splice-room-gtk.png)
+
+## Inside another app
+
+- **Marginalia**: A side panel that keeps your notes beside the passages they belong to and exports them with sources. [Browser extension](embedded-01-marginalia.png)
+- **Courtside**: A badminton club's week as a hall floor: spot the empty box, take your place, settle the shuttlecocks. [Telegram mini app](embedded-02-courtside.png)
+
+## TV
+
+- **Backroom Sessions**: Concerts recorded in tiny rooms, where every song keeps the light it was played under. [Apple TV](tv-01-backroom-sessions-tvos.png)
+- **Stillwater**: Gentle home exercise that shows how far each joint should go today. [Google TV](tv-02-stillwater-googletv.png)
+
+## Games
+
+- **Lantern Ferry**: Bring two lanterns into line and carry twelve sleeping passengers across the water. [Phone game](games-01-lantern-ferry.png)
+- **Saltmarsh Keep**: Keep five hearths lit by raising your walls before the tide reaches the line. [PC and console game](games-02-saltmarsh-keep.png)
+
+## Terminal
+
+- **emberwatch**: Shows how many minutes of work each training run would lose if you stopped it now. [Terminal app](terminal-01-emberwatch.png)
+- **ferrypack**: Moves a database between servers and shows how far every table got. [Command line](terminal-02-ferrypack.png)
+
+## Email
+
+- **Spoke & Pawl**: A repair-ready email that shows your own bike with only the mended parts in yellow, each matched to its price. [Transactional email](email-01-spoke-and-pawl.png)
+- **The Low Tide Letter**: Shows which rock ledges each low-tide walk will reach. [Newsletter email](email-02-lowtide-letter.png)

@@ -14,8 +14,8 @@ An agent skill that designs, fixes and reviews screens for web, phones, desktop,
 </div>
 
 <p align="center">
-  <a href="https://jonaskahn.github.io/design-engine/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo/coverflow-dark.webp"><img src="assets/demo/coverflow.webp" width="100%" alt="The Design Engine gallery: an iPhone hiking app in front, with desktop, Android and iPad screens fanned out on both sides"></picture></a>
-  <br><sub>Demos: 12 made-up products, 27 screens. <a href="https://jonaskahn.github.io/design-engine/">Open the live gallery</a></sub>
+  <a href="https://jonaskahn.github.io/design-engine/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo/coverflow-dark.webp"><img src="assets/demo/coverflow.webp" width="100%" alt="The 22 demo screens in three rows, each on its app's own color: web, phone, tablet, desktop, TV, game, terminal, email and apps inside other apps"></picture></a>
+  <br><sub>Demos: 16 made-up apps, 22 screens. <a href="https://jonaskahn.github.io/design-engine/">Open the live gallery</a></sub>
 </p>
 
 ## When to use it
