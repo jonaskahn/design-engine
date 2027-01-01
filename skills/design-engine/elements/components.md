@@ -34,7 +34,7 @@ Role and keyboard per component. On a native target the platform's own part come
 | `switch` | `switch` or `aria-pressed` | Space toggles; state not by color alone |
 | `checkbox`, `radio` | `checkbox` (tri-state `mixed`), `radiogroup` | Space checks; arrows move within group |
 | `text-field`, `textarea` | visible label (never placeholder-as-label, `UX-H4`), required/optional in text, `aria-describedby` for help and error, `aria-invalid` | `elements/forms.md` |
-| `select`, `combobox` | native `<select>`, or `combobox` + `listbox`, `aria-expanded`, `aria-activedescendant` | Alt+Down opens; arrows, Home/End, type-ahead; Esc closes |
+| `select`, `combobox` | native `<select>`, or `combobox` + `listbox`, `aria-expanded`, `aria-activedescendant` | Alt+Down opens; arrows, Home/End, type-ahead; Esc closes; the open list looks like the app (web: `platforms/web/basics.md` → Select popup) |
 | `tabs`, `segmented` | `tablist` / `tab` / `tabpanel`, `aria-selected` | arrows move; Home/End; choose auto vs manual activation |
 | `top-bar`, `bottom-bar`, `sidebar`, `drawer` | `navigation` landmark, `aria-current="page"` | tab or bottom bar: platform's destination count (`platforms/<os>/look.md`); menus and sidebars uncapped (`rules/usability.md` → Rulings); modal drawer traps focus |
 | `dialog` (dialog, sheet) | `dialog` + `aria-modal`, labelled | focus in, returns on close; Esc closes; not obscured; sheets have grabber and detents; buttons in platform order via its own button box; a destructive confirmation (`UX-H7`) repeats the verb on its button |

@@ -17,6 +17,7 @@ Maintainer notes for `skills/design-engine/platforms/web/look.md`. Verified as o
 - MDN browser-compat-data (accent-color, `ui-*` families, `light-dark()`, `AccentColor`): https://github.com/mdn/browser-compat-data
 - MDN keydown event → keydown events with IME (`checks/stress.md`: choosing a suggestion does not send; ignore keys while `isComposing` or `keyCode` 229), read 2026-12-31: https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event
 - Contrast ratios: computed with the WCAG 2 relative-luminance formula from the hex values.
+- Customizable `<select>` (`platforms/web/basics.md` → Select popup), read 2027-01-01: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select · support from MDN browser-compat-data 8.1.14 (`appearance: base-select`, `::picker`: Chrome and Edge 135, Safari 27; Firefox no). Tried in headless Chromium 158 only.
 
 ## Open items
 

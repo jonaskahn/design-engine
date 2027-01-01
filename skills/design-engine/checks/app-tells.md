@@ -8,7 +8,7 @@ App-type tells; catalog and tiers: `rules/anti-slop.md`. Read your type's sectio
 
 - div-buttons (Hard, `UX-H3`, `div-button`)
 - outline removed with no focus ring; fixed headers covering focused elements (`rules/base.md` → Floors)
-- fake `<select>` rebuilt from divs; essential information in tooltips; auto-advancing carousels
+- a designed `<select>` that opens the system's list (◐ `unstyled-select`); fake `<select>` rebuilt from divs; essential information in tooltips; auto-advancing carousels
 - viewport-only breakpoints for components
 - mobile-web bottom bar without labels (Hard, `UX-H13`)
 

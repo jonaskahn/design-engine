@@ -11,7 +11,7 @@ Browser and OS draw the look (system font, native controls, the user's light or 
 ## Rules
 
 1. Semantic HTML and native elements first: `<button>`, `<input>`, `<select>`, `<dialog>`, `popover`, `<details>`.
-2. Tint checkbox, radio, range and progress with `accent-color` ✓ (Chrome 93, Firefox 92, Safari 26.2).
+2. A `select`'s open list takes the tokens too (`platforms/web/basics.md` → Select popup). Tint checkbox, radio, range and progress with `accent-color` ✓ (Chrome 93, Firefox 92, Safari 26.2).
 3. One accent hue, for primary action, links, selection and focus only.
 4. Two weights only: 400 and 600.
 5. Text never below 12px. Sizes in `rem`, so the user's font size applies.

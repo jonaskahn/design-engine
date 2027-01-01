@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.4.6 — the open list of a select
+
+A designed page still opened the system's list when someone clicked a `<select>`, because the skill said "use the native select" and never asked to style what it opens.
+
+- **Web designs style the list too**, with their own colors, edge and radius: `appearance: base-select` and `::picker(select)`, with marks for the chosen, hovered, focused and disabled option (`platforms/web/basics.md` → Select popup). The select stays native, so the keyboard works as before.
+- **Where it does not work:** Firefox keeps the system's list. The popups of `date`, `time` and `color` inputs stay the browser's own.
+- **Scanner:** `unstyled-select` reports a drop-down select in a styled web project that has no styled popup. Reported, never counted: its accuracy is not measured.
+- **Costs more to load:** web jobs read about 1.9 KB more, so the size limits of the jobs near their limit went up by 1 to 3 KB.
+
 ## 5.4.5 — our own way
 
 Twenty-three ideas in this skill began with two other design skills, Impeccable and Taste Skill. No text was copied, but the ideas were not ours. Each one went back to the problem of the person who uses the app and was worked out again, built on an official source, or taken out. Fresh comparisons, three rounds in all, then found five more and many single places; they went the same way. `docs/SOURCES.md` says for each where it began, what it is now, and where a relation can still be seen. **Not proven:** nobody has compared designs made with 5.4.4 and 5.4.5.

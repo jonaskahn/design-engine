@@ -381,3 +381,17 @@ test('it reads the sheets a page links, and stays silent about whatever it can\'
   for (const [why, page] of Object.entries(silent)) assert.deepEqual(flat(t, { 'a.html': page }), [], why);
   assert.equal(flat(t, { 'a.html': pageOf(site, undefined, '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">') }).length, 1);
 });
+
+test('a designed select with the system popup is reported; a styled popup, a list box and a plain page are not', (t) => {
+  const found = (files) => JSON.parse(run(project(t, files), '.').stdout).findings.filter((f) => f.id === 'unstyled-select' && !f.waived).map((f) => `${f.tier} ${f.file}:${f.line}`);
+  const css = 'select { border: 1px solid #888; border-radius: 4px; }\n';
+  const page = '<label for="a">Team</label>\n<select id="a"><option>One</option></select>\n';
+  assert.deepEqual(found({ 'a.css': css, 'b.html': page }), ['cal b.html:2']);
+  assert.deepEqual(found({ 'b.tsx': 'export const A = () => <select className="rounded border"><option>One</option></select>\n' }), ['cal b.tsx:1']);
+  assert.deepEqual(found({ 'a.css': `${css}select, select::picker(select) { appearance: base-select; }\n`, 'b.html': page }), []);
+  // half done: the picker is named, but never switched on
+  assert.deepEqual(found({ 'a.css': `${css}select::picker(select) { padding: 4px; }\n`, 'b.html': page }), ['cal b.html:2']);
+  assert.deepEqual(found({ 'a.css': css, 'b.html': '<select multiple><option>One</option></select>\n<select size="4"><option>One</option></select>\n<select aria-hidden="true" tabindex="-1"></select>\n' }), []);
+  assert.deepEqual(found({ 'a.css': css, 'b.tsx': 'export const A = () => <Select><Option /></Select>\n' }), []);
+  assert.deepEqual(found({ 'b.html': page }), []);
+});

@@ -21,10 +21,35 @@ Deviate when the target browser matrix forbids a feature. Name the fallback.
 - `oklch()`, `color-mix()`, relative color: tonal ramps and states (`color-mix(in oklch, var(--accent) 88%, black)`). Author tokens in OKLCH.
 - `light-dark()` with `color-scheme`: one-line theme pairs.
 - Scroll-driven animations (`animation-timeline: scroll()/view()`): always inside `@media (prefers-reduced-motion: no-preference)`.
-- Customizable `<select>` (`appearance: base-select`, `::picker(select)`): progressive-enhance; never rebuild selects in divs.
+- Customizable `<select>`: style its open list too (Select popup, below); never rebuild selects in divs.
 - View transitions: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto }` (`platforms/web/motion.md`).
 
 **Support, December 2026.** All three engines ship anchor positioning (Firefox 147), scroll-driven animations (Firefox 159), cross-document view transitions (Firefox 162), `@starting-style` (Firefox doesn't animate `display` on exit by default), container style queries on custom properties (range syntax Chromium-only). Sub-features differ: re-check MDN compat data before relying on one.
+
+## Select popup
+
+The OS draws a `<select>`'s open list unless the page styles it. Style box and list with this design's tokens:
+
+```css
+select, select::picker(select) { appearance: base-select; }
+select { align-items: center; }
+select::picker(select) { margin-block: 4px; padding: 4px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: 8px; }
+option { min-height: 32px; padding: 4px 8px; border-radius: 4px; }
+option:checked { font-weight: 600; }
+option:hover, option:focus-visible { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+option:disabled { color: var(--text-muted); background: none; }
+option::checkmark { color: var(--accent); }
+select::picker-icon { color: var(--text-muted); }
+```
+
+- `base-select` also resets the closed box: give it the other inputs' field style and focus ring.
+- Put `::picker()` only in rules of its own or beside `select`: a browser that doesn't know it drops the whole rule.
+- Support, December 2026 (MDN compat data): Chrome and Edge 135, Safari 27, not Firefox. Elsewhere the system's list stays and works; say so in Build Notes. Must it match there too, and the user asks: `combobox` + `listbox` (`elements/components.md`).
+- Phones get it too, unless the app is meant to feel like the phone's own; say so.
+- `date`, `time` and `color` inputs: the browser draws their pickers and `color-scheme` only sets light or dark. A picker that must match is built (`date-picker`).
+- Open every select once in each theme, with the keyboard.
 
 ## Accessibility bar
 

@@ -1167,6 +1167,24 @@ function plainFindings(sheets, elements, vars, tokens) {
 // links or imports, when they are in the scan. Whatever it can't work out keeps it silent: Tailwind sizes, container
 // units, class names built in code, a sheet it can't read. Under FLAT.app the h1 is the name of a screen, and there the value leads.
 const FLAT = { app: 28, views: [[390, 844], [1280, 720], [1440, 900]] };
+const SELECT_HINT = { 'unstyled-select': 'A `<select>` whose open list the operating system draws, so it does not look like the rest of the app. Style it with `appearance: base-select` and `::picker(select)` (platforms/web/basics.md → Select popup). Firefox keeps the system list. Scan the stylesheets together with the markup. Reported, never counted.' };
+// [{ file, list: [{ i, m }] }] for each markup file with a drop-down <select>, when no scanned file styles the popup
+function plainSelects(sources) {
+  const codes = [...sources].map(([file, { code }]) => ({ file, code, ext: extname(file).toLowerCase() }));
+  const all = codes.map((c) => c.code).join('\n');
+  if (/::picker\(\s*select\s*\)/.test(all) && /base-select/.test(all)) return [];
+  // a project with no styling at all keeps the system's look everywhere: nothing there is out of place
+  const styled = codes.some((c) => STYLE_EXT.has(c.ext) || (MARKUP_EXT.has(c.ext) && /<style\b|\bclass(?:Name)?=/.test(c.code)));
+  if (!styled) return [];
+  return codes.filter((c) => MARKUP_EXT.has(c.ext)).flatMap(({ file, code }) => {
+    const list = tagsIn(code).filter((t) => !t.close && t.tag === 'select').filter((t) => {
+      const a = t.attrs, size = Number(a.match(/\bsize\s*=\s*\D{0,2}(\d+)/)?.[1] ?? 1);
+      return size < 2 && !/(?:^|\s)(?:multiple|hidden)(?=[\s=/]|$)|aria-hidden\s*=\s*["'{]*true|tab[Ii]ndex\s*=\s*["'{]*-1/.test(a);
+    }).map((t) => ({ i: lineAt(code, t.index), m: '<select> with the system popup' }));
+    return list.length ? [{ file, list }] : [];
+  });
+}
+
 const FLAT_HINT = { 'flat-headline': 'The page headline is less than `LEAD.headline` (rules/numbers.md) times the largest section heading at this width, so both seem equally important. Make the section headings smaller or the headline larger, also between the ends of a clamp(). Reported, never counted.' };
 const NOT_SHOWN = /^(?:dialog|template|noscript|script|style|svg|head)$/, UNSEEN_CLASS = /^(?:sr-only|(?:visually|screen-reader)-(?:hidden|text|only)|visuallyhidden|hidden)$/;
 
@@ -3146,7 +3164,7 @@ function main() {
     console.log(`${'cal'.padEnd(5)}  ${'cascade-override'.padEnd(26)} A reset or global rule wins over a component rule on another property (background, border, colour, size).`);
     console.log(`${'cal'.padEnd(5)}  ${'inline-override'.padEnd(26)} An inline style beats the component's own stylesheet value (e.g. style="bottom:…" on a FAB).`);
     console.log(`${'cal'.padEnd(5)}  ${'layer-contrast'.padEnd(26)} A stacked layer under 3:1 against what is behind it. Needs --measures (rendered layers).`);
-    for (const [id, hint] of Object.entries({ ...PLAIN_HINT, ...FLAT_HINT, ...DRIFT_HINT })) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
+    for (const [id, hint] of Object.entries({ ...PLAIN_HINT, ...FLAT_HINT, ...SELECT_HINT, ...DRIFT_HINT })) console.log(`${'cal'.padEnd(5)}  ${id.padEnd(26)} ${hint}`);
     console.log(`${'hard'.padEnd(5)}  ${'mixed-icon-sets'.padEnd(26)} Two icon sets imported across the project. Keep one set with one stroke system.`);
     console.log(`${'soft'.padEnd(5)}  ${'cream-terracotta'.padEnd(26)} Wave-2 "paper editorial" palette found across the project. Ground the palette in the subject.`);
     console.log(`${'soft'.padEnd(5)}  ${'icon-reflex'.padEnd(26)} Lucide (the shadcn default) with no \`icon-set:\` in DESIGN.md settings.`);
@@ -3279,6 +3297,11 @@ function main() {
     if (at) findings.push({ tier: 'cal', id: 'flat-headline', file: rel, line: f.line + 1, match: f.m, value: null, hint: FLAT_HINT['flat-headline'], lines: at[0], code: at[1], idx: f.line });
   }
 
+  if (opt.platform === 'web') for (const { file, list } of plainSelects(sources)) {
+    const rel = relative(process.cwd(), file) || file, at = fileLines.get(rel), [hit] = grouped(list, 'selects with the system popup');
+    if (at) findings.push({ tier: 'cal', id: 'unstyled-select', file: rel, line: hit.line + 1, match: hit.match, value: null, hint: SELECT_HINT['unstyled-select'], lines: at[0], code: at[1], idx: hit.line, group: hit.group });
+  }
+
   const drift = new Map();
   const strays = designDrift(literals, tokens);
   // one file rarely shows whose DESIGN.md it is: look at the rest of its folder before staying quiet
@@ -3404,7 +3427,7 @@ function main() {
       for (const rule of l.match(SLOP_OK)?.[1].split(/\s*,\s*/) ?? []) if (!spent.has(`${at} ${rule}`)) unused.push(`${at}  ${rule}`);
     });
     // a ledger line may name a rule that only a reviewer checks: say nothing about those
-    const known = [...LINE_RULES, ...FILE_RULES].map((r) => r.id).concat(Object.keys(PLAIN_HINT), Object.keys(FLAT_HINT), Object.keys(DRIFT_HINT), Object.keys(CASCADE_HINT), 'mixed-icon-sets', 'cream-terracotta', 'icon-reflex');
+    const known = [...LINE_RULES, ...FILE_RULES].map((r) => r.id).concat(Object.keys(PLAIN_HINT), Object.keys(FLAT_HINT), Object.keys(SELECT_HINT), Object.keys(DRIFT_HINT), Object.keys(CASCADE_HINT), 'mixed-icon-sets', 'cream-terracotta', 'icon-reflex');
     for (const w of waivers) if (!spent.has(w) && known.some((id) => idMatches(id, w.id)) && !(w.id === 'font-reflex' && w.value && [...fonts].some((x) => x.includes(w.value)))) unused.push(`${designPath}  ${w.id}${w.value ? `: ${w.value}` : ''}`);
     if (opt.json) console.log(JSON.stringify({ files: sources.size, unused }, null, 2));
     else console.log(unused.length ? `Exceptions that match nothing in ${sources.size} files:\n${unused.map((u) => `  ${u}`).join('\n')}` : `Every exception still matches something (${sources.size} files).`);
