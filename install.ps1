@@ -38,7 +38,6 @@ if ($script:Terminal -and -not $env:NO_COLOR -and $env:TERM -ne 'dumb') {
 # does not corrupt the logo or box-drawing characters.
 $dot = [string][char]0x00B7
 $check = [string][char]0x2713
-$arrow = [string][char]0x2192
 $play = [string][char]0x25B6
 function Write-Border([int] $Left, [int] $Right) {
     Write-Host ($script:Accent + [char]$Left + (([string][char]0x2500) * $script:Width) + [char]$Right + $script:Reset)
@@ -61,6 +60,10 @@ function Write-Center([string] $Text, [int] $Canvas = 0) {
 function Write-Section([string] $Text) {
     if ($script:Framed) { Write-Border 0x251C 0x2524 }
     Write-Row ''; Write-Row "  $Text"; Write-Row ''
+}
+function Write-Notice([string] $Text) {
+    if ($script:Framed) { Write-Border 0x251C 0x2524 }
+    Write-Row ''; Write-Row "  $Text" $script:Accent; Write-Row ''
 }
 function Close-Screen {
     if ($script:Framed) { Write-Border 0x2514 0x2518; $script:Framed = $false }
@@ -425,7 +428,6 @@ Write-Row "  $dot Agents: $($selected -join ', ')"
 Write-Row "  $dot Scope: $scope"
 if (-not $editionSet -and (Test-AnyInstalled)) { Write-Row "  $dot Edition: the installed one; full in a new place" }
 else { Write-Row "  $dot Edition: $Edition" }
-Write-Section 'Install Design Engine'
 $destinations = @($selected | ForEach-Object { Get-Destination $_ } | Select-Object -Unique)
 $download = $null
 $entries = @()
@@ -517,8 +519,6 @@ try {
             Expand-Download 'source' '--strip-components=1'
         }
         Write-Row "  $check Downloaded and unpacked the source"
-    } else {
-        Write-Row "  $dot Using the checkout at $root"
     }
     $source = Join-Path $root 'skills/design-engine'
     if (-not (Test-Path -LiteralPath (Join-Path $source 'SKILL.md') -PathType Leaf)) { throw 'Source has no skills/design-engine/SKILL.md' }
@@ -548,7 +548,7 @@ try {
             $wanted = Get-InstalledEdition $dest
             if (-not $wanted) { $wanted = 'full' }
         }
-        $entry = @{ Destination = $dest; Stage = $stage; Backup = (Join-Path $stage 'previous'); Written = $false; Saved = $false; Edition = $wanted }
+        $entry = @{ Destination = $dest; Stage = $stage; Backup = (Join-Path $stage 'previous'); Written = $false; Saved = $false }
         $entries += $entry
         $copy = Join-Path $stage 'skill'
         Copy-Item -LiteralPath $source -Destination $copy -Recurse -Force
@@ -575,9 +575,6 @@ try {
         $entries += @{ Destination = $command; Stage = $stage; Backup = (Join-Path $stage 'previous'); Written = $false; Saved = $false; Retired = $true }
     }
     foreach ($entry in $entries) {
-        $change = $newVersion
-        $oldVersion = if ($entry.ContainsKey('Retired')) { '' } else { Get-SkillVersion $entry.Destination }
-        if ($oldVersion -and $oldVersion -ne $newVersion) { $change = "$oldVersion $arrow $newVersion" }
         if (Get-Item -LiteralPath $entry.Destination -Force -ErrorAction SilentlyContinue) {
             Move-Item -LiteralPath $entry.Destination -Destination $entry.Backup
             $entry.Saved = $true
@@ -588,16 +585,13 @@ try {
         }
         Move-Item -LiteralPath (Join-Path $entry.Stage 'skill') -Destination $entry.Destination
         $entry.Written = $true
-        Write-Row "  $check Installed $change ($($entry.Edition)): $($entry.Destination)"
     }
     $committed = $true
-    Write-Section 'Ready'
-    Write-Row "  $check Installed 1 skill in $($destinations.Count) location(s) ($scope)."
-    Write-Row '  Describe a UI to your agent to begin.'
-    Write-Row ''
+    $installedVersion = if ($newVersion) { " v$newVersion" } else { '' }
+    Write-Notice "$check Successfully installed$installedVersion"
 } catch {
+    Write-Notice "! $($_.Exception.Message)"
     Close-Screen
-    Write-Host "  ! $($_.Exception.Message)"
     throw
 } finally {
     Close-Screen

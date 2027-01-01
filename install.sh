@@ -22,7 +22,6 @@ stages=()
 backups=()
 written=()
 kinds=()
-editions=()
 keeps=()
 download=''
 committed=0
@@ -72,6 +71,10 @@ section() {
     if [[ $framed == 1 ]]; then border '├' '┤'; fi
     row ''; row "  $1"; row ''
 }
+notice() {
+    if [[ $framed == 1 ]]; then border '├' '┤'; fi
+    row ''; row "  $1" "$accent"; row ''
+}
 close_screen() {
     if [[ $framed == 1 ]]; then border '└' '┘'; framed=0; fi
 }
@@ -92,7 +95,12 @@ open_screen() {
     center 'I N S T A L L E R'
     row ''; center "skills · $label"; row ''
 }
-fail() { close_screen; printf '%s! %s%s\n' "$tint" "$*" "$reset" >&2; exit 1; }
+fail() {
+    if [[ $framed == 1 ]]; then notice "! $*"; fi
+    close_screen
+    printf '%s! %s%s\n' "$tint" "$*" "$reset" >&2
+    exit 1
+}
 prompt() {
     if [[ $framed == 1 ]]; then row "  ▶ $1"; fi
     printf '%s  ▶ %s %s' "$accent" "$1" "$reset"
@@ -432,7 +440,6 @@ row "  · Agents: ${agents[*]}"
 row "  · Scope: $scope"
 if [[ $edition_set == 0 ]] && any_installed; then row '  · Edition: the installed one; full in a new place'
 else row "  · Edition: $edition"; fi
-section 'Install Design Engine'
 
 cleanup() {
     local status=$? i
@@ -457,7 +464,7 @@ cleanup() {
         if [[ -n ${stages[$i]} ]]; then rm -rf -- "${stages[$i]}"; fi
     done
     if [[ -n $download ]]; then rm -rf -- "$download"; fi
-    if [[ $status != 0 ]]; then row '  ! Installation failed; previous copies restored where possible.'; fi
+    if [[ $status != 0 ]]; then notice '! Installation failed; previous copies restored where possible.'; fi
     close_screen
     exit "$status"
 }
@@ -521,8 +528,6 @@ if [[ -z $root ]]; then
         tar -xzf "$archive" -C "$root" --strip-components=1
     fi
     row '  ✓ Downloaded and unpacked the source'
-else
-    row "  · Using the checkout at $root"
 fi
 source_path=$root/skills/design-engine
 [[ -f $source_path/SKILL.md ]] || fail 'Source has no skills/design-engine/SKILL.md'
@@ -572,7 +577,6 @@ for id in "${agents[@]}"; do
         save_edits "$dest" "$parent"
         destinations+=("$dest")
         kinds+=(skill)
-        editions+=("$wanted")
         # An earlier version's command file goes, with a backup until every move succeeds.
         command_dir=$(dirname "$parent")/commands
         command=$command_dir/design-engine.md
@@ -588,17 +592,11 @@ for id in "${agents[@]}"; do
         stages+=("$stage")
         destinations+=("$command")
         kinds+=(retired)
-        editions+=('')
     done
 done
 for i in "${!destinations[@]}"; do
     dest=${destinations[$i]}
     backups[$i]=''
-    change=$new_version
-    if [[ ${kinds[$i]} == skill ]]; then
-        old_version=$(version_of "$dest")
-        if [[ -n $old_version && $old_version != "$new_version" ]]; then change="$old_version → $new_version"; fi
-    fi
     if [[ -e $dest || -L $dest ]]; then
         backups[$i]=${stages[$i]}/previous
         mv -- "$dest" "${backups[$i]}"
@@ -609,13 +607,7 @@ for i in "${!destinations[@]}"; do
     fi
     mv -- "${stages[$i]}/skill" "$dest"
     written[$i]=1
-    row "  ✓ Installed${change:+ $change} (${editions[$i]}): $dest"
 done
 committed=1
-skills=0
-for kind in "${kinds[@]}"; do if [[ $kind == skill ]]; then skills=$((skills + 1)); fi; done
-section 'Ready'
-row "  ✓ Installed 1 skill in $skills location(s) ($scope)."
-row '  Describe a UI to your agent to begin.'
-row ''
+notice "✓ Successfully installed${new_version:+ v$new_version}"
 close_screen

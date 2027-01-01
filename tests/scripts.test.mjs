@@ -230,7 +230,8 @@ test('installer installs, updates and deduplicates project destinations', (t) =>
   });
   const first = run();
   assert.equal(first.status, 0, first.stderr);
-  assert.match(first.stdout, /1 location\(s\)/);
+  assert.match(first.stdout, /✓ Successfully installed v[0-9.]+/);
+  assert.equal(first.stdout.match(/Successfully installed/g).length, 1);
   const parent = join(project, '.agents/skills');
   const dest = join(parent, 'design-engine');
   const own = readFileSync(join(root, 'skills/design-engine/SKILL.md'), 'utf8'), words = readFileSync(join(root, 'extras/description.txt'), 'utf8').trimEnd();
@@ -313,7 +314,8 @@ test('installer writes no command file, removes the one an earlier version wrote
   writeFileSync(join(shared, 'design-engine.md'), 'my own /design-engine\n');
   const first = run('--agent', 'claude-code,codex,cursor');
   assert.equal(first.status, 0, first.stderr);
-  assert.match(first.stdout, /Installed 1 skill in 2 location\(s\)/);
+  assert.match(first.stdout, /✓ Successfully installed v[0-9.]+/);
+  assert.equal(first.stdout.match(/Successfully installed/g).length, 1);
   assert.match(first.stdout, /Removed the old command file/);
   assert.match(first.stdout, /Kept your own command/);
   assert.deepEqual(readdirSync(claude), ['mine.md'], 'only our file went, and no stage is left behind');

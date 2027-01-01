@@ -73,16 +73,18 @@ test('without a source option the newest finished release is installed, not main
   assert.equal(first.status, 0, first.stderr);
   assert.match(readFileSync(skill(dir, 'SKILL.md'), 'utf8'), /"5\.4\.0"/);
   assert.match(first.stdout, /Newest release: v5\.4\.0/);
-  assert.match(first.stdout, /✓ Installed 5\.4\.0/);
+  assert.match(first.stdout, /✓ Successfully installed v5\.4\.0/);
   assert.ok(!asked.includes(MAIN), 'main is never asked for');
 });
 
-test('an update shows the old and the new version', async (t) => {
+test('an update shows one success line with the installed version', async (t) => {
   const dir = temporary(t), { url } = await github(t, { files: { [TAG]: source(t, '5.4.0') } });
   write(skill(dir), { 'SKILL.md': skillText('4.1.0'), 'extras/index.md': 'old\n' });
   const run = await install(dir, url, ['--yes']);
   assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /✓ Installed 4\.1\.0 → 5\.4\.0/);
+  assert.match(run.stdout, /✓ Successfully installed v5\.4\.0/);
+  assert.equal(run.stdout.match(/Successfully installed/g).length, 1);
+  assert.doesNotMatch(run.stdout, /✓ Installed|Install Design Engine|Using the checkout|→/);
 });
 
 test('--latest still takes main, and the help says that it may be unfinished', async (t) => {
@@ -168,7 +170,8 @@ test('a checkout installs itself and asks the web nothing', async (t) => {
   const dir = temporary(t);
   const run = spawnSync('bash', [join(root, 'install.sh'), '--project', '--target', dir, '--agent', 'codex', '--yes'], { encoding: 'utf8', env: { ...process.env, HOME: dir, DESIGN_ENGINE_BASE_URL: 'http://127.0.0.1:1' } });
   assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /Using the checkout/);
+  assert.match(run.stdout, /✓ Successfully installed v[0-9.]+/);
+  assert.doesNotMatch(run.stdout, /Using the checkout|✓ Installed|Install Design Engine/);
 });
 
 // Two finished releases, and an update from the first to the second.
@@ -220,7 +223,7 @@ test('an update keeps the edition, and saves what the user changed or added', as
   write(skill(dir), { 'notes/mine.md': 'my note\n' });
   const run = await next(dir);
   assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /✓ Installed 5\.4\.0 → 5\.5\.0 \(core\)/);
+  assert.match(run.stdout, /✓ Successfully installed v5\.5\.0/);
   assert.deepEqual(listed(skill(dir)), CORE, 'still core');
   assert.equal(readFileSync(skill(dir, 'rules/base.md'), 'utf8'), 'rules 5.5.0\n');
   assert.equal(backups(dir).length, 1);
@@ -421,7 +424,7 @@ function sentences(text, commands) {
 }
 
 test('both installers say the same things', () => {
-  const sh = sentences(script, /\b(?:row|fail|section|choose|prompt) /), ps = sentences(ps1, /\b(?:Write-Row|throw|Write-Section|Select-InstallOption|Read-Host)\b|\$options =/);
+  const sh = sentences(script, /\b(?:row|fail|section|notice|choose|prompt) /), ps = sentences(ps1, /\b(?:Write-Row|throw|Write-Section|Write-Notice|Select-InstallOption|Read-Host)\b|\$options =/);
   const only = (a, b) => [...a].filter((s) => !b.has(s)).sort();
   assert.ok(sh.size > 40, `${sh.size} sentences read`);
   // PowerShell itself reports a wrong option, value or edition. A shell script unpacks with tar and stops by itself when that fails.
@@ -464,7 +467,9 @@ for (const shell of ['pwsh', 'powershell']) {
     write(skill(dir), { 'rules/base.md': 'my rule\n', 'mine.md': 'mine\n', 'SKILL.md': `${skillText('5.4.0')}mine\n` });
     const next = await run('-Version 5.5.0');
     assert.equal(next.status, 0, next.all);
-    assert.match(next.stdout, /Installed 5\.4\.0 \S+ 5\.5\.0 \(core\)/);
+    assert.match(next.stdout, /Successfully installed v5\.5\.0/);
+    assert.equal(next.stdout.match(/Successfully installed/g).length, 1);
+    assert.doesNotMatch(next.stdout, /Installed 5\.|Install Design Engine|Using the checkout/);
     assert.deepEqual(listed(skill(dir)), CORE, 'still core');
     assert.deepEqual(listed(backup(dir)), ['SKILL.md.bak', 'mine.md', 'rules/base.md']);
     assert.equal(readFileSync(backup(dir, 0, 'rules/base.md'), 'utf8'), 'my rule\n');
