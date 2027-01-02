@@ -1,6 +1,6 @@
 # Page brief: perception and memory
 
-Shared rules: `extras/checks/review/page.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
+Shared rules: `extras/checks/review/page.md`. `{ux_people_md}`: `extras/rules/perception.md`. `{ux_rules_md}`: `rules/usability.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules.
 
 ---
 

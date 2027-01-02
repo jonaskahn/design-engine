@@ -1,12 +1,12 @@
 # UX laws
 
-Load only inside the Laws of UX reviewer's packet (`extras/checks/review/prompts/page-laws.md`). Psychology that predicts where users slip, as screen tests. Ideas from Jon Yablonski's Laws of UX, rewritten (`docs/SOURCES.md`).
+Load only inside the Laws of UX reviewer's packet (`extras/checks/review/prompts/page-laws.md`). Psychology that predicts where users slip, as screen tests. Ideas from Jon Yablonski's Laws of UX.
 
 ## Use
 
 - **A law is a prediction, not a rule.** Report a finding only when the captures show the predicted slip on a top task or a state the screen reaches.
 - **Severity comes from the rule it maps to** (`checks/quick-check.md` → Severity). Mapped to none: P1 when it blocks or confuses a top-task step, else P2; P3 for polish.
-- **Rulings win.** A law never overrides `rules/usability.md` → Rulings: menu length, choice count, response times, polish hides flaws.
+- **Rulings win.** A law never overrides `rules/usability.md` → Rulings: menu length, choice count.
 
 ## Laws
 
@@ -29,7 +29,7 @@ Load only inside the Laws of UX reviewer's packet (`extras/checks/review/prompts
 | Von Restorff | the one different item is remembered | the item made distinct is the one that matters (primary action, error, current step), and only one | UX-S1, UX-S2 |
 | Serial position | first and last items are remembered best | key navigation and actions at the ends of lists and bars, not the middle | none |
 | Selective attention | users filter out what looks like ads or noise | key messages never styled as banners, promos or decoration | UX-H5, UX-F3 |
-| Aesthetic-usability | polish makes users forgive flaws, in a test too | judge the grayscale and blurred captures, not the styled ones alone | Rulings → Polish |
+| Aesthetic-usability | polish makes users forgive flaws, in a test too | judge the grayscale and blurred captures, not the styled ones alone | none |
 | Doherty threshold | flow breaks when responses lag | pressed state at once; pending state on every slow action; nothing waits silently | UX-H6 |
 | Goal-gradient | effort rises near a visible goal | multi-step flows show progress and remaining steps | UX-S10 |
 | Zeigarnik effect | unfinished tasks stay on the mind | interrupted work is saved and shown as unfinished, with the way back | UX-H8 |
