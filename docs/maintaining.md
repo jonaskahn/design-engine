@@ -61,17 +61,15 @@ There is one way. Never edit a version by hand, never create a tag yourself.
 2. `bash scripts/release.sh patch`, `minor` or `major`. It takes the next number, writes it into both plugin manifests, `SKILL.md` and the README's badge, makes one commit and tags it. It stops when the entry has another number, when anything else is changed, or away from `main`. `current` tags the version that is in the files already but was never released, so that no number is skipped.
 3. `git push --atomic origin main v<VERSION>`. Main moved meanwhile and the push was refused? `git tag -d v<VERSION>`, bring the commit onto the new `main`, then `bash scripts/release.sh current`.
 
-The tag starts the **Release** workflow: tests, a GitHub release with generated notes and four files, then GitHub Pages. A push to `main` alone runs tests only. CI never raises a version or creates a tag. Never write `[skip ci]` in a commit that gets a tag: GitHub then skips the release too.
-
-A run that stopped: run the **Release** workflow again with the same tag. It keeps an existing release with its notes and files, adds only what is missing, and publishes a draft that was left behind.
+The tag starts the **Validate tag** workflow: tests, then GitHub Pages. A push to `main` alone runs tests only. CI never raises a version or creates a tag. Never write `[skip ci]` in a commit that gets a tag: GitHub then skips the tag's workflow too. A run that stopped: run **Validate tag** again with the same tag.
 
 Without a source option, both installers select the highest stable version in GitHub's public `tags.atom` feed. Prerelease tags are excluded. When they find none they stop; they never fall back to `main`. Run from a checkout, they install the checkout. GitHub Releases are not published; version tags provide source archives. In tests, `DESIGN_ENGINE_BASE_URL` puts a server on the same machine in place of GitHub (`tests/install.test.mjs`).
 
-Pages takes its displayed version from the latest published release when building the deployment artifact. CI does not commit version changes back to `gh-pages`, avoiding conflicts with site edits.
+Pages takes its displayed version from the latest stable tag when building the deployment artifact. CI does not commit version changes back to `gh-pages`, avoiding conflicts with site edits.
 
 ## Release files
 
-`scripts/publish-release.sh`, run by the workflow, attaches two files for each edition. All hold one folder, `design-engine/`, with `SKILL.md` at its top.
+CI publishes none of these. `scripts/publish-release.sh`, by hand, attaches two files for each edition to a GitHub release. All hold one folder, `design-engine/`, with `SKILL.md` at its top.
 
 - **Core,** `node scripts/pack.mjs`: `dist/design-engine-core-<version>.zip`, for uploads. It fails when core passes the limits above.
 - **Full,** `node scripts/pack.mjs --edition full`: `dist/design-engine-full-<version>.zip`, core with `extras/` inside, the same files the installers give. No limits: it is for a skills folder, not for an upload.
