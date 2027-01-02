@@ -53,6 +53,7 @@ No scanner id, or one that sees only part: the look (`checks/quick-check.md` →
 | UX-H12 | **Novelty budget.** No unconventional skeleton for a standard task unless the user picked it. The skill may offer one with its cost, never introduce one. A picked departure still passes UX-H1 and UX-H3. | — |
 | UX-H13 | **Navigation keeps its labels** where the platform expects them: iOS tab bars, Android navigation bars, mobile-web bottom navigation always show labels. An icon-only rail on desktop or web needs all three: it expands to a labeled state, every item has a tooltip, posture is sovereign. | `icon-only-nav` |
 | UX-H14 | **Honest data.** What nobody knows never looks like a known value: missing, not needed, not loaded, not confirmed, maybe old, only estimated. Each says so in words; an action that rests on it waits or names the gap. Never show 0, a bare dash or an old value as the answer. Every total says what it counts. How: `elements/components.md` → Honest data. | — |
+| UX-H15 | **Every control works.** Each button, link, tab, chip, switch, slider and tool drawn does what it names when used, and answers the press at once (`UX-H6`). In a mockup, preview or pilot too. Not built: leave it out, or disabled with the reason. | `scripts/controls.mjs` |
 
 ### Soft
 

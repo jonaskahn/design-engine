@@ -30,6 +30,16 @@ Search the changed files for the Hard tells, the catalog, placeholder-only input
 
 The scanner covers copy, emoji, fonts, one-sided strokes, fake glass outside Apple targets, a GTK menubar. Other idiom leakage and native target sizes: the look, below.
 
+### Controls
+
+After the scan, on a screen with controls:
+
+```text
+node <skill-dir>/scripts/controls.mjs <pages or folders> --click
+```
+
+Names dead controls and buttons with no pressed state (`UX-H15`); exit 1 on either. `--click` uses each control when the project has jsdom: never install it for this. Without it, and for native or served apps, use each control yourself, or report **controls not clicked**.
+
 ## Nothing lost
 
 For every change to an existing screen, except a `part`.
@@ -77,7 +87,7 @@ Run on images; findings cite them by number.
 4. **Wave:** two or more traits from one wave.
 5. **Empty places:** in thought, take away each line, frame and tint: who misses it? Nobody: out. Did a convention go missing (a control no longer looks clickable, navigation moved)?
 6. **Trunk test** (`UX-H1`) on a non-home screen.
-7. **Clickability map** (`UX-H3`): what looks tappable against real handlers.
+7. **Clickability map** (`UX-H3`, `UX-H15`): what looks tappable against real handlers; none dead.
 8. **Color independence** (`UX-F2`): every state distinguishable in grayscale.
 9. **States** (`UX-S10`, `UX-H5`): error and empty captures say what happened and what to do, next to the cause.
 10. **Icons:** missing and extra glyphs against level, slots and exceptions; one set, one stroke per size; icon-only controls conventional and named; navigation labels kept (`UX-H13`); RTL mirrors directional glyphs only.

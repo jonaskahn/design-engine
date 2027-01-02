@@ -8,6 +8,7 @@ Craft defaults, not questions. Override with stated cost.
 
 - Responsive or adaptive layout for platform and device priority. Web: designed and checked at every width of the device set (`platforms/web/responsive.md`).
 - Semantic structure, readable hierarchy, native before custom controls.
+- Every control works, previews too (`UX-H15`): it changes what it names or goes where it says, and shows a press (web `:active`; native: the system's own, never turned off). The top task's controls are never left disabled.
 - Native by default: on a native target, every part (controls, bars, sheets, icons, system bars, device frame) looks as its platform draws it unless the user says otherwise. Default looks, sizes, sources: `platforms/<platform>/look.md`. `settings.look` decides whether it applies (`intake/look.md` → Look question). Web with no named style and no direction pick uses `platforms/web/look.md`. Same for a preview of a native screen (`platforms/multi-target.md` → Native by default, `platforms/device-frames.md`).
 - Realistic states: empty, loading, error, disabled, pending, success, and a closure state at the end of every flow (`UX-S10`).
 - Feedback within the response-time limits. Undo or a named confirmation for destructive actions. Work never lost (`UX-H6`–`UX-H8`).

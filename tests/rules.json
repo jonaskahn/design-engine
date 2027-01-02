@@ -83,7 +83,8 @@
   "ux-h9 no no no no no can't all",
   "ux-h12 no unless one never one passes ux-h1 ux-h3",
   "ux-h13 always only all three every only",
-  "ux-h14 nobody never not not not only never 0 every"
+  "ux-h14 nobody never not not not only never 0 every",
+  "ux-h15 every ux-h6 not"
  ],
  "rules/usability.md → Soft": [
   "",

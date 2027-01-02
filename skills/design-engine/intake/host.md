@@ -57,5 +57,5 @@ Optional, and last: it shows settled decisions.
 
 - **New design, no code:** scope, content, look and target settled: offer it. "Everything is settled. Shall I make an HTML mockup of the orders screen? **Recommended: yes**, you see it before you use it."
 - **Already asked for:** make it, don't re-ask.
-- **Form:** one self-contained page per screen, shown in that place. Permanent storage: `previews/<screen>.html` in the design folder. Web: one sheet of all widths (`platforms/web/responsive.md` → Previews).
+- **Form:** one self-contained page per screen, shown in that place, every control in it working (`UX-H15`). Permanent storage: `previews/<screen>.html` in the design folder. Web: one sheet of all widths (`platforms/web/responsive.md` → Previews).
 - **No mockup and no build:** the report says **Not checked on screen** (`checks/quick-check.md` → Report).
