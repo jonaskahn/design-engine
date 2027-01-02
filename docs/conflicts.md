@@ -1,6 +1,6 @@
 # Rule conflicts settled
 
-C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0, C63 to C67 in 4.4.0, C68 to C72 in 5.0.0, C73 to C75 in 5.0.1, C76 and C77 in 5.1.0, C78 to C80 in 5.3.0, C81 to C85 in 5.4.3, C86 to C88 in 5.4.4, C89 to C93 in 5.4.5, C94 to C98 in 5.4.7. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
+C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0, C49 to C52 in 4.0.1, C53 in 4.0.2, C54 in 4.0.3, C55 in 4.1.0, C56 in 4.1.1, C57 and C58 in 4.2.0, C59 to C62 in 4.3.0, C63 to C67 in 4.4.0, C68 to C72 in 5.0.0, C73 to C75 in 5.0.1, C76 and C77 in 5.1.0, C78 to C80 in 5.3.0, C81 to C85 in 5.4.3, C86 to C88 in 5.4.4, C89 to C93 in 5.4.5, C94 to C98 in 5.4.7, C99 and later after 5.4.7. Each row: what disagreed, the ruling, and the one file that now holds it. Other files cite that home and never restate it. Paths from the skill root of the full edition (`skills/design-engine/` with `extras/` inside).
 
 | # | conflict | ruling | home |
 |---|---|---|---|
@@ -102,5 +102,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C96 | an order for a finished app, and nobody to answer: decide and go on, or stop | stop, with the drafts, the recommended one and the question ready. Only the user's yes or their "you choose" goes on | `rules/base.md` → Unattended |
 | C97 | "an alternative to X": copy its look, or guess its features | neither: what people do there, in three groups the user can move; the look is another question | `intake/questions.md` → A product to replace |
 | C98 | the stress test: only for people's or live data, or for every app that saves | also where something is kept, recorded or sent: a camera, an editor, a form of several steps | `modes/sketch.md` → Load |
+| C99 | a custom look: may navigation move | it stays where people expect it unless the user picked another place; the other idioms are free | `checks/quick-check.md` → Free and fixed |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

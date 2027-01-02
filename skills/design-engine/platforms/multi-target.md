@@ -9,7 +9,7 @@ Default: **native per platform, brand in content.**
 - **Brand layer (shared):** accent in each platform's slot, logo and app icon art, illustration style, icon placement and meaning (glyphs per platform: `elements/icons.md` → Per target), voice and copy, content hierarchy with its first answer (`direction/first-view.md` → First answer), product components (chart style, domain-object card), brand type for display moments only (body, controls, system text keep the platform face), density within platform options, motion *character* (calm or lively, level per screen type), signature moment.
 - **Platform layer (per target):** navigation, window chrome, title bars, materials (Liquid Glass, Mica, Adwaita surfaces), system controls, type family and ramp, transitions and motion tokens, back and close behavior, menus and shortcuts, accessibility settings, dialog button order, settings apply model, undo.
 
-**One brand design everywhere** (`look: custom`): only on user request; native per platform stays **Recommended** for new builds. Fits best in content-led apps (media, games, marketing-heavy commerce). Still keep the platform contract (`platforms/duties/all.md`): back gesture, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates. Tab placement and other idioms are the app's own choice.
+**One brand design everywhere** (`look: custom`): only on user request; native per platform stays **Recommended** for new builds. Fits best in content-led apps (media, games, marketing-heavy commerce). Still keep the platform contract (`platforms/duties/all.md`): back gesture, Mac menu bar, Windows caption buttons and Snap, system text scaling, reduced motion and transparency. State the cost once: no more free platform design updates. Navigation stays where people expect it unless the user picked another place (`UX-H12`); other idioms are the app's own choice.
 
 ## Who draws the control?
 
@@ -27,7 +27,7 @@ Ask this before promising a native look from a framework.
 
 - `native`: all of it, the brand layer on top.
 - `reference`: the look the user pointed to is the brand layer (`modes/mirror.md` → 2. Extract). Platform structure, targets and system parts stay unless the user says otherwise.
-- `custom`: structure and look are the app's own. The platform contract stays (`platforms/duties/all.md`).
+- `custom`: layout and look are the app's own. Where navigation sits and the platform contract stay (`platforms/duties/all.md`).
 - `mixed`: the layers in `settings.look-scope` follow `custom`, every other layer `native`.
 
 An unlisted part has no checked number: look it up (`rules/base.md` → Missing facts), or draw it as approximate (`rules/base.md` → Origin tags).
