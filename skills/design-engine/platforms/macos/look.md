@@ -6,7 +6,7 @@ Current: macOS 27 Golden Gate (27.0, 2026-09-14; latest 27.2.1, 2026-11-09 ✓ A
 
 Apple publishes no point heights or radii for macOS controls, windows or sidebar rows, and says to avoid hard-coding control heights: every control size and radius here is ◌, *(secondary)* or "look up". Published chrome numbers (targets, menu bar, split divider, inspector, sidebar fraction), rules, shapes, colors and the type ramp are ✓. *(press)*: secondary reporting.
 
-Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
+Contents: When this is the default · Default · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
