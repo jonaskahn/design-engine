@@ -25,11 +25,11 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 ## Actions
 
 - Verb + object, naming the outcome: "Create invoice", "Export CSV". Not "Submit", not "OK" where a verb fits. Another language: the form its buttons have, "Enregistrer" in French.
-- Links make sense out of context: "Read the refund policy", not "Click here". Same text, same destination.
+- Links make sense out of context: "Read the refund policy". Same text, same destination.
 - One name through the whole flow: "Publish" → toast "Published" → menu "Unpublish".
 - Destructive confirmations name the object, count and consequence: "Delete 3 invoices? This can't be undone." Buttons "Delete invoices" and "Cancel".
 - Decline options are neutral: "Not now", "No thanks". Never confirmshaming, never double negative (`UX-H9`).
-- Marketing CTAs name the first real step: "Plan a trip", "See a sample report". Not "Get started", "Learn more".
+- Marketing CTAs name the first real step: "Plan a trip", "See a sample report". Generic ones: Tells.
 
 ## States
 
