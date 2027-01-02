@@ -160,6 +160,8 @@ export function checkPage(raw, page) {
   const press = pressRules(css), dead = [], flat = [];
   const all = controlsIn(text);
   for (const c of all) {
+    // inside a screen that is shown as a picture
+    if (c.above.some((p) => value(p.attrs, 'aria-hidden') === 'true')) continue;
     const at = { line: lineOf(text, c.index), control: label(c) };
     if (!byItself(c) && !hidden.script && !hooked(c, script)) dead.push({ ...at, why: script.trim() ? 'no script mentions it' : 'the page has no script' });
     if (css.trim() && !hidden.style && pressable(c) && !has(c.attrs, 'disabled') && !/(?:^|\s)[\w-]*active:/.test(value(c.attrs, 'class') ?? '') && !press.some((p) => [c, ...c.above].some((el) => matches(p, el)))) flat.push(at);

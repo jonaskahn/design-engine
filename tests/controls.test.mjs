@@ -136,3 +136,12 @@ test('--click: a screen that never draws its buttons is not checked (exit 2), an
   assert.match(r.stdout, /not checked, its scripts draw buttons and none appeared/);
   assert.match(r.stdout, /no camera here/);
 });
+
+test('a screen shown as a picture holds no controls; the same screen shown as a live one does', (t) => {
+  const screen = (attrs) => page(`<figure ${attrs}><div><button>Shoot</button></div></figure>`, '', 'button{border:0}');
+  const dir = temporary(t, {});
+  const pictured = checkPage(screen('aria-hidden="true"'), join(dir, 'a.html'));
+  assert.equal(pictured.dead.length + pictured.flat.length, 0);
+  const live = checkPage(screen('class="demo"'), join(dir, 'a.html'));
+  assert.deepEqual(names(live.dead), ['<button> Shoot']);
+});
