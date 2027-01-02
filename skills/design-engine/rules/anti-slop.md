@@ -2,25 +2,25 @@
 
 Contents: Hard tells · Empty places · Soft tells · Convention or cliché · Where the result goes. Web pages that are read or sell: `rules/website-tells.md` too. Plan check: `direction/plan-check.md`
 
-A tell is a default nobody chose. The plan is checked before anything is built, the screen after every build (`checks/quick-check.md`). Tiers: `rules/base.md` → Tiers. Usability: `rules/usability.md`; the skeleton follows convention, composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
+A tell is a default nobody chose. Check the plan before anything is built, the screen after every build (`checks/quick-check.md`). Tiers: `rules/base.md` → Tiers. Usability: `rules/usability.md`; the skeleton follows convention, composition and skin carry the product. App tells: `checks/app-tells.md` and each OS file. A ledger exception names the scanner id.
 
 ## Hard tells
 
 **1. One-sided stripes.** Color or weight on one side of a box:
 
-- `one-sided-accent`: stripe over 1px, or any line in the accent color, on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge (the scanner reports it as ◐ `drawn-stripe` until it has proved itself); a colored underline, drawn as a border, under a heading or an active tab.
+- `one-sided-accent`: stripe over 1px, or any line in the accent color, on one or two sides of card, callout, alert, quote, list row, nav item, tab or section; inset single-side shadow used that way (`inset 4px 0 0`); pseudo-element bar pinned to one edge (scanner reports it as ◐ `drawn-stripe` until proved); a colored underline, drawn as a border, under a heading or an active tab.
 - `borders: strict` makes every one-sided line Hard, row separators too: use zebra tint, tonal hover or spacing. A memory line against one-sided borders and row dividers makes strict **Recommended** for new projects; show it with the direction. Never change a locked value.
 - `one-sided-native`: same rule on native targets.
 
-Instead: spacing and grouping; tonal surface step; full 1px border around container; tint or leading icon for status; type weight or selected fill (tonal pill, not underline). Link underlines are not borders. Platform components that draw their own separators or indicators (Apple inset-grouped lists, Adwaita boxed lists, `AdwPreferencesGroup`, Kirigami `FormCard`, WinUI `NavigationView` selection, M3 tab indicator) stay as the system draws them, in either mode. Use the component; never hand-draw an imitation.
+Instead: spacing and grouping; tonal surface step; full 1px border around container; tint or leading icon for status; type weight or selected fill (tonal pill, not underline). Link underlines are not borders. Platform components with their own separators or indicators (Apple inset-grouped lists, Adwaita boxed lists, `AdwPreferencesGroup`, Kirigami `FormCard`, WinUI `NavigationView` selection, M3 tab indicator) stay as the system draws them, in either mode. Use the component; never hand-draw an imitation.
 
 **2. Emoji as icons or bullets.** Use platform or project set. Emoji as user content (messages, reactions, user labels) are not icons.
 
 **3. Invented proof.** Testimonials, customer logos, avatars, star ratings, user counts or performance claims the user did not supply. A floor (`rules/base.md` → Floors, `invented-proof`): no ledger line lifts it. Missing proof stays `[needs real data]`.
 
-**4. Content hidden at rest** (`hidden-at-rest`). Anything left at `opacity: 0` or off-screen when reveal script, timeline or observer fails.
+**4. Content hidden at rest** (`hidden-at-rest`). Left at `opacity: 0` or off-screen when reveal script, timeline or observer fails.
 
-**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: The Hard rule `platform-icon-leak` catches icons; the visual pass catches the rest (`elements/icons.md` → Checks). Inside one platform: an unconventional skeleton for a standard task, when the user did not pick it: Hard under every look (`UX-H12`). The other idioms are Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most.
+**5. Idiom leakage** (`idiom-leakage`). FAB or Android top bar on iOS, hamburger or bottom tabs on macOS, traffic lights or centered titles on Windows, iOS chevrons and sheets on Android, menubar on GNOME, dialog buttons hand-ordered against platform. One OS's glyphs or system bar on another OS's screen: Hard rule `platform-icon-leak` catches icons, the visual pass the rest (`elements/icons.md` → Checks). Inside one platform: an unconventional skeleton for a standard task, when the user did not pick it: Hard under every look (`UX-H12`). The other idioms are Hard only under `look: native`, `reference` or the native layers of `mixed`; under a custom look, one uncounted P3 note at most.
 
 **6. Wrong glass.** Liquid Glass on Apple content layers (cards, list rows), glass on glass, fake glass (blur plus white hairline) on any non-Apple native target (`fake-glass-native`). Web glass is a Soft tell (Components, below). Same look condition as 5; under any look, glass that drops text below contrast or ignores Reduce Transparency is a contract finding (`platforms/duties/all.md`).
 
@@ -30,11 +30,11 @@ Instead: spacing and grouping; tonal surface step; full 1px border around contai
 
 ## Empty places
 
-Most defaults hold a place and say nothing. Take one away and see who misses it.
+Most defaults hold a place and say nothing. Take one away; see who misses it.
 
 1. **Take it out** and close the gap.
-2. **What can people not tell or do now?** Nothing: done. Most places end here.
-3. **Something is missing:** say it in one sentence. What is already on the screen says it now: content, order, size, a color with a job. A new thing only when nothing there can.
+2. **What can people not tell or do now?** Nothing: done. Most end here.
+3. **Something is missing:** say it in one sentence. What is already on screen says it now: content, order, size, a color with a job. A new thing only when nothing there can.
 
 | taken out | people may miss | what says it now |
 |---|---|---|
@@ -58,10 +58,10 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Color
 
 - purple or indigo → blue gradients (`purple-gradient`); gradient headline text, `bg-clip-text` (`gradient-text`); glowing blur blobs (`glow-blob`)
-- an accent nobody gave a job (`direction/palette.md` → Color jobs), whatever its hue
+- an accent with no job (`direction/palette.md` → Color jobs), whatever its hue
 - neon on near-black with glowing card borders; near-black with one loud accent, a photo or video tool too; dark-only by reflex
 - cream or beige with terracotta or soft gold (`cream-terracotta`); a cream page
-- ◐ a main button in the color of the text and the top bar (`action-is-ink`); a box without an edge that is almost its page (`faint-layer`)
+- ◐ a main button in the color of text and top bar (`action-is-ink`); a box without an edge that is almost its page (`faint-layer`)
 - untouched shadcn or Tailwind palettes, or any palette not traced to source
 - ◐ a value in the code that DESIGN.md does not list (`off-token-color`, `-radius`, `-size`, `-font`, never counted)
 
@@ -77,13 +77,13 @@ Floor breaches are never tells: low text contrast, missing focus, ignored reduce
 ### Layout
 
 - a layout any product could wear: bento grids by reflex, everything centered, one padding and one radius for everything
-- numbers on things that have no order ("01 / 02 / 03")
+- numbers on things with no order ("01 / 02 / 03")
 - a frame inside a frame
 - decorative 1px rule on one side (`one-sided-divider`); row separators in tables, lists and menus are fine
 
 ### Components
 
-Point at each part that is no content and no control, and that separates nothing. Finish the sentence "this is here because …" with something true about the product. You can't: out.
+Point at each part that is no content, no control, and separates nothing. Finish the sentence "this is here because …" with something true about the product. You can't: out.
 
 - `rounded-2xl` + `shadow-lg` on everything (`rounded-shadow-everywhere`); glass and `backdrop-blur` navbars by reflex (`backdrop-blur`)
 - thick black frames, hard shadows, stickers, tilted stamps (wave 3)
@@ -114,14 +114,14 @@ Point at each part that is no content and no control, and that separates nothing
 
 ## Convention or cliché
 
-A convention is something users rely on to operate the interface: back button, tab bar, cart at the top trailing edge, the platform's dialog. A cliché is something they merely recognize: three icon cards under "Features", stats band, "most popular" ring.
+A convention is what users rely on to operate the interface: back button, tab bar, cart at the top trailing edge, the platform's dialog. A cliché is what they merely recognize: three icon cards under "Features", stats band, "most popular" ring.
 
 - Skeleton conventions are never tells. Clichés are never defended as conventions.
-- Unsure? Would users be slower or make mistakes without it? Yes: convention.
+- Unsure: would users be slower or make mistakes without it? Yes: convention.
 - In application UI and native apps, the silhouette test reads content regions, never chrome.
 
 ## Where the result goes
 
-- **DESIGN.md `## Anti-slop ledger`**: signature, rejected defaults, exceptions; form in `delivery/design-md.md`, read by the scanner. `: <value>` narrows an exception: `` `font-reflex`: Inter ``. Whoever builds later reads it first.
+- **DESIGN.md `## Anti-slop ledger`**: signature, rejected defaults, exceptions; form in `delivery/design-md.md`, read by the scanner. `: <value>` narrows an exception: `` `font-reflex`: Inter ``. Later builders read it first.
 - **Final Prompt Avoid list**: Hard tells relevant to this surface, UX Hard rules most at risk on it (form: `UX-H4`, `UX-H5`; delete flow: `UX-H7`), brief's rejected defaults, profile's tells. 12 items at most. "Avoid a generic AI look" doesn't count: name patterns.
 - **DESIGN.md Do's and Don'ts**: the same list as Avoid. **Build Notes**: exceptions added this run; Hard tells found in a locked design.

@@ -1,15 +1,15 @@
 # Website tells
 
-For personal, marketing, shop and content pages, beside `rules/anti-slop.md`: same tiers, same count, same ledger. App screens never load it.
+For personal, marketing, shop and content pages, beside `rules/anti-slop.md`: same tiers, count and ledger. App screens never load it.
 
 ## First view of a page
 
-What `direction/first-view.md` is for a screen with a comparison. It holds at every width, a small laptop and a phone included; the brief's First answer line says it before the page is built.
+What `direction/first-view.md` is for a screen with a comparison. It holds at every width, small laptop and phone included; the brief's First answer line says it before the page is built.
 
-- **What the request names is seen,** not only read: "on a cliff", "hand-forged". It fits the window's height too; below the edge it doesn't count. No photo yet: a marked empty frame says which one belongs there.
+- **What the request names is seen,** not only read: "on a cliff", "hand-forged". It fits the window's height too; below the edge it doesn't count. No photo yet: a marked empty frame says which belongs there.
 - **A picture people choose by shows what they choose:** the cut loaf, the blade, the desk by the window. A pattern or a mood is decoration.
 - **One leads:** picture, headline or the product at work. The page headline is at least `LEAD.headline` × the largest section heading, at every width (◐ `flat-headline`). Neither picture nor product leads: the headline is the largest thing in view.
-- **One filled button in view** (`UX-S1`). The bar repeats the action as a text link or an outline.
+- **One filled button in view** (`UX-S1`). The bar repeats the action as text link or outline.
 - The signature is whole at both sizes.
 
 ## Soft tells
@@ -17,7 +17,7 @@ What `direction/first-view.md` is for a screen with a comparison. It holds at ev
 - one family for everything, no pairing, on marketing and personal sites
 - one italic, serif or accent-colored word in sans headline
 - tracked all-caps eyebrow over every section (`eyebrow-everywhere`)
-- a headline so big that the first action falls below the edge; letters that touch (`letter-spacing`)
+- a headline so big the first action falls below the edge; letters that touch (`letter-spacing`)
 - fake handwriting: marker-font asides, scribbled arrows, circled words, "psst!" notes
 
 **Layout**
@@ -30,7 +30,7 @@ What `direction/first-view.md` is for a screen with a comparison. It holds at ev
 **Components**
 - pill buttons with permanent trailing arrow; wave dividers
 - fake window dots and terminal mockups; stock spotlight, beam, marquee (`marquee-band`) or meteor effects
-- a photo so tinted that nobody could say what is on it
+- a photo so tinted nobody could say what is on it
 
 **Motion**
 - same fade-up on every section (`fade-up-everywhere`); scroll-driven reveals on every section; parallax (`elements/motion.md` → Eye comfort bans it)

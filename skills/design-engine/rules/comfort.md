@@ -1,6 +1,6 @@
 # Comfort
 
-How a screen feels after an hour: space, text size and leading, contrast without glare. Principles and vocabulary only. **No taste numbers here.** They live in `rules/numbers.md` (`COMFORT`, `MEASURE`). The scanner measures the build against them. Most are this skill's opinion; the comments beside the scanner tables say which are not. Standards keep their own numbers (target size, contrast, text spacing).
+How a screen feels after an hour: space, text size and leading, contrast without glare. Principles and vocabulary only. **No taste numbers here.** They live in `rules/numbers.md` (`COMFORT`, `MEASURE`). The scanner measures the build against them. Most are this skill's opinion; comments beside the scanner tables say which are not. Standards keep their own numbers (target size, contrast, text spacing).
 
 ## Levels
 
@@ -20,19 +20,19 @@ One scale for the whole skill: **compact**, **regular**, **comfortable**.
   | transient | regular |
   | occasional | regular · comfortable |
 
-  A novice audience leans away from compact; accessibility-first leans to comfortable. A Market line, or a taste the user stated before, shifts the suggestion. A level outside the row is fine with a reason from the context: a clinic's daily list read by older staff may be comfortable.
-- **Not `regular`?** Tell the scanner, or it measures the wrong numbers: `settings.density` in DESIGN.md, or `--density <level>` when there is no DESIGN.md.
-- One screen may differ from the project, with its reason: scan it with its own `--density`.
-- Native targets follow the platform's density metrics (`platforms/<platform>/look.md` → Control metrics); this file never overrides them. An HTML preview of a native screen is checked against those metrics, not these web numbers.
-- Recorded as `settings.density` in DESIGN.md; the scanner reads it; no value means `regular`. Change it with `tune · density` (`modes/tune.md` → Scope).
+  A novice audience leans away from compact; accessibility-first leans to comfortable. A Market line, or a taste the user stated before, shifts the suggestion. A level outside the row is fine with a reason from context: a clinic's daily list read by older staff may be comfortable.
+- **Not `regular`?** Tell the scanner, or it measures the wrong numbers: `settings.density` in DESIGN.md, or `--density <level>` with no DESIGN.md.
+- One screen may differ from the project, with reason: scan it with its own `--density`.
+- Native targets follow the platform's density metrics (`platforms/<platform>/look.md` → Control metrics); this file never overrides them. Check an HTML preview of a native screen against those metrics, not these web numbers.
+- Recorded as `settings.density` in DESIGN.md, read by the scanner; no value means `regular`. Change it with `tune · density` (`modes/tune.md` → Scope).
 - Intake words: "very spacious", "light but sufficient" → comfortable; "complete but clean" → regular; "compact", "information-dense" → compact.
 - Density follows the task, not a trend. A trend report of compact tools never makes a product denser by itself.
 
 ## Principles
 
 1. **Space comes from the scale.** Every padding, margin and gap is a spacing step. Off-scale is a decision to record, not a rounding (`off-scale-spacing`).
-2. **Inside space is not outside space.** Padding keeps content clear of the edge on every side. No side much smaller than its opposite. No zero padding on a box that draws a background or border (`tight-padding`).
-3. **Space shows grouping.** The gap between groups is clearly larger than the gap inside one (`group-gap`, rendered page only). Rules and borders are for structure, not a stand-in for space.
+2. **Inside space is not outside space.** Padding keeps content clear of the edge on every side. No side much smaller than its opposite. No zero padding on a box with a background or border (`tight-padding`).
+3. **Space shows grouping.** The gap between groups is clearly larger than inside one (`group-gap`, rendered page only). Rules and borders are for structure, not a stand-in for space.
 4. **Text has room.** Running text keeps the size for its level and the line height for its script (`small-text`, `tight-leading`). Long reading text takes the comfortable leading at every level. A market note can raise either, never lower it. Headings may be tighter than body.
 5. **Contrast without glare.** No pure black on pure white (`pure-black-white`). Dark themes lift surfaces by tone, not shadow, and avoid saturated colors on dark surfaces.
 6. **Structure may be drawn.** Native separators stay. Authored row dividers only under `borders: structural`. Decorative thin lines are a Soft tell.
@@ -41,4 +41,4 @@ One scale for the whole skill: **compact**, **regular**, **comfortable**.
 
 ## Checks
 
-The scanner reports a comfort finding with its measured value, expected value and fix. Fix it, or waive a deliberate value: `delivery/design-md.md` → Rules, Deliberate exceptions.
+The scanner reports a comfort finding with measured value, expected value and fix. Fix it, or waive a deliberate value: `delivery/design-md.md` → Rules, Deliberate exceptions.
