@@ -1,6 +1,6 @@
 # Mode: sketch
 
-New page, screen or app. Also runs the reopened slots of `reshape`. One batch of files per stage. Skip a step whose decisions are settled.
+New page, screen or app. Also runs the reopened slots of `reshape`. One file batch per stage. Skip steps whose decisions are settled.
 
 Question turns: `intake/request.md` → Turns.
 
@@ -14,12 +14,12 @@ Question turns: `intake/request.md` → Turns.
 
 1. **Retain** every decision already in the request, the output included (`intake/host.md` → Output). Unclear screens, features or top tasks: offer options in the routing question.
 2. **Detect** (`intake/request.md` → Detect). A confirmed library or found design is locked: extend it. A confirmed library already answers steps 4–6. Load only the design files the task needs (`intake/project.md` → Load).
-3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a comparison, a kind and a flow (`products/index.md`). Collect only the missing items of their Required context. The Market line goes in the routing question, or is only stated (`intake/request.md` → Market signals). Web with open page structure: a shortlist from `products/web/page-structures.md` and the surface's layouts goes in the routing question.
+3. **Route.** Profile and surface come from `SKILL.md`, in the stage 1 batch. Match a comparison, a kind and a flow (`products/index.md`). Collect only missing items of their Required context. The Market line goes in the routing question, or is only stated (`intake/request.md` → Market signals). Web with open page structure: a shortlist from `products/web/page-structures.md` and the surface's layouts goes in the routing question.
 4. **Ground.** Write the Compared line, then the subject's world in one line (`direction/brief.md`). A look the request names, or a tool for making: `direction/character.md`, both headings when both fit. Then:
    - market: record the answer to the routing Market line, or the stated one as `[suggested]`;
    - the brief stub, its readings from Diverge: `direction/brief.md`, stub stage;
    - what the category gave is struck out of them: `direction/plan-check.md` → Category test.
-   A statement, not a question. Every option offered from here on is checked against the stub. On a confirmed library the ledger is the stub.
+   A statement, not a question. Check every option offered from here on against the stub. On a confirmed library the ledger is the stub.
 5. **Direction pick** (`direction/pick.md`), one question turn; a new app's main screen gets three gray drafts first (`direction/first-view.md` → Drafts). Bundles, theme strategy and remaining intent in the same turn. No open slot: skip.
 6. **Lock** the pick (`direction/pick.md` → Lock): palette (`direction/palette.md` → Lock), type, shape and density as `[user]`.
 7. **Leftovers.** Intent still open after step 5: options (`intake/questions.md` → Options). Usually nothing: it rides the pick turn as a conditional line.
@@ -34,20 +34,20 @@ Question turns: `intake/request.md` → Turns.
 
 `one screen` · `main flow` · `whole app`, from the request, in the route line. "Make an app" is a whole app. It skips no question: the yes at the pilot starts the rest.
 
-A main flow or a whole app keeps one small table from plan to report: task · its screens · its states · works from start to end, yes or no. Done: every row says yes, or the report lists it as not built.
+A main flow or a whole app keeps one small table from plan to report: task · its screens · its states · works start to end, yes or no. Done: every row says yes, or the report lists it as not built.
 
 ## Pilot
 
-- **When:** a new design or a pilot pending; a reshape that changes the visual system. Never on a confirmed library. Skip when the user says so ("no preview", "skip the pilot").
+- **When:** a new design or pending pilot; a reshape that changes the visual system. Never on a confirmed library. Skip when the user says so ("no preview", "skip the pilot").
 - **Form:** build asked: real code in the target stack; pilot screens become the app's first screens. No code: the HTML mockup, offered as `intake/host.md` → Mockup says. No mockup and no build: go to step 11; the pick was the confirmation.
-- **Which:** one screen, the one carrying the most decisions (main dashboard view, landing page through its first sections, mobile app's main list). A second only for a task mode that tests the system differently. Never more than two. Multi-target: `platforms/multi-target.md` → Library. Two picked bundles: the same screen once per bundle, each with its own palette and type.
+- **Which:** the one screen carrying the most decisions (main dashboard view, landing page through its first sections, mobile app's main list). A second only for a task mode that tests the system differently. Never more than two. Multi-target: `platforms/multi-target.md` → Library. Two picked bundles: the same screen once per bundle, each with its palette and type.
 - **Shows:** real structure, platform chrome, navigation; signature in the first viewport, on the deciding value (`direction/first-view.md`); both themes when both ship; one empty, loading or error state per data region; a closure state when the screen ends a flow; the key motion moment; the top task from start to end, as states of this screen: choose, check, change, come back to the same place, and the next step after it; draft copy and labeled placeholders for missing facts and assets.
-- **Ask:** the screen, a 3–5 line direction summary with origin tags, the check's report, the icon plan (`elements/icons.md` → Plan), then one question that says what the yes starts, the other screens or only the handoff: "Confirm this direction and icon level? I then build the other screens." Options: confirm (**Recommended** unless a check failed) · adjust (type what to change, icon rows by number) · a different direction.
+- **Ask:** the screen, a 3–5 line direction summary with origin tags, the check's report, the icon plan (`elements/icons.md` → Plan), then one question saying what the yes starts, the other screens or only the handoff: "Confirm this direction and icon level? I then build the other screens." Options: confirm (**Recommended** unless a check failed) · adjust (type what to change, icon rows by number) · a different direction.
 - **Adjust:** revise, ask again. A color change is an explicit instruction: update the locked palette, tag `[user]`.
 - **Different direction:** back to the pick (`direction/pick.md` → Returning here), keeping settled decisions.
-- **Before a yes,** write only the pilot's own files and previews. Docs chosen and storage permanent: also a `draft` DESIGN.md, so a later session can resume. A confirmed DESIGN.md is never overwritten (`modes/reshape.md` → Pilot and library).
-- **Unattended** (`rules/base.md` → Unattended): no pilot while intent is open; deliver the open decisions, stop. All settled: build the pilot, stop at the confirmation question.
+- **Before a yes,** write only the pilot's files and previews. Docs chosen and storage permanent: also a `draft` DESIGN.md, so a later session can resume. A confirmed DESIGN.md is never overwritten (`modes/reshape.md` → Pilot and library).
+- **Unattended** (`rules/base.md` → Unattended): no pilot while intent is open; deliver open decisions, stop. All settled: build the pilot, stop at the confirmation question.
 
 ## Design-only
 
-No build: the run stops after the handoff. Skipped pilot, docs chosen: DESIGN.md has status `confirmed <date>`, since the pick was the confirmation; it goes to disk only when the user asked for the file. An unsure icon level stays open (`elements/icons.md` → Plan).
+No build: stop after the handoff. Skipped pilot, docs chosen: DESIGN.md has status `confirmed <date>`, since the pick was the confirmation; on disk only when the user asked for the file. An unsure icon level stays open (`elements/icons.md` → Plan).

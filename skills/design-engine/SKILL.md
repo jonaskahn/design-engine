@@ -8,21 +8,21 @@ metadata:
 
 # Design Engine
 
-Paths are skill-relative. Commands run from the user's project: `<skill-dir>` is the folder that holds this file.
+Paths are skill-relative. Commands run from the user's project: `<skill-dir>` is this file's folder.
 
 Contents: Start · Mode · App type and targets · Surface · Route line · Load batches
 
 ## Start
 
-No request: ask in one line what to design, change or review, naming the modes, and load nothing first. A brief from another skill is the request: `intake/host.md → Called by another skill`.
+No request: ask in one line what to design, change or review, naming the modes; load nothing first. A brief from another skill is the request: `intake/host.md → Called by another skill`.
 
-**A small fix** (one existing part, a clear goal, nothing new): `modes/part.md` with its own batch, and none of the steps below.
+**A small fix** (one existing part, a clear goal, nothing new): `modes/part.md` with its own batch, none of the steps below.
 
 1. Classify, Mode to Surface, plus scope: screens, features, the part and its boundary (`intake/request.md → Intent or craft`), and the output (`intake/host.md` → Output). Unclear points join the routing question (`intake/request.md → Turns`).
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `intake/request.md → Detect` finds more: one more batch.
 3. Report the inventory (`intake/request.md → Inventory`), then ask.
 
-**Extras.** `extras/index.md` in this folder is the full edition: read it in stage 1, except for `part`; it adds files to the batches below. Found two folders up instead, as the plugin has it: only its → Plugin section applies. In neither place: core. A request for an extra you don't have (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best that core can do.
+**Extras.** `extras/index.md` in this folder is the full edition: read it in stage 1, except for `part`; it adds files to the batches below. Found two folders up instead, as the plugin has it: only its → Plugin section applies. In neither place: core. A request for an extra you don't have (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best core can do.
 
 ## Mode
 
@@ -52,7 +52,7 @@ One or more.
 Guards:
 - Responsive web on a phone, browser dashboard: web.
 - Electron or Tauri: desktop chrome, web content; both profiles.
-- Framework never changes the type (Flutter, React Native, MAUI): targets shipped decide.
+- Framework never changes the type (Flutter, React Native, MAUI): shipped targets decide.
 
 ## Surface
 

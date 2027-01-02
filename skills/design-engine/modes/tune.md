@@ -12,12 +12,12 @@ Change, fix, restyle or add one component, section or screen inside something th
 
 - Name the target, the problem or goal, and the boundary (what must not change).
 - Name the slot: the page template and region the part goes into. A new screen: `modes/scopes.md` → New screen.
-- Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None of them moves.
-- Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question when there is one.
-- A part that adds to the shell (a navigation destination, a global banner, a sticky bar, a new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
-- The part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/questions.md` → Options).
-- **From a `review`:** the scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each one closed or open, with evidence, by its ID (`modes/review.md` → 6. Kept tests).
-- Inherit the icon level and component slots. Only placements outside the level go into the scope question. Other levels a part sets: `intake/questions.md` → Levels.
+- Name the layout boundary: the shell, the neighbours in the same row, grid or stack, and the primary action in the first viewport. None moves.
+- Boundary unclear and the change can spread (a shared button, a global token, the shell): one question, safest boundary **Recommended**. Fold it into the routing question, if any.
+- A part that adds to the shell (navigation destination, global banner, sticky bar, new shell region) spreads like a global token. Check the shell's capacity first (`elements/components.md` → Per component, `top-bar` row). Over capacity: the platform's overflow pattern is **Recommended**.
+- Part's content unclear (what a new screen holds, which features a component carries): 2–4 options first (`intake/questions.md` → Options).
+- **From a `review`:** scope is the findings the user picked. "Fix them" means every P0 and P1 plus the report's three changes. Base layer first, one screen at a time. The handoff marks each closed or open, with evidence, by its ID (`modes/review.md` → 6. Kept tests).
+- Inherit the icon level and component slots. Only placements outside the level go in the scope question. Other levels a part sets: `intake/questions.md` → Levels.
 
 Scoped tunes:
 
@@ -37,45 +37,45 @@ Scoped tunes:
 ## Harvest and lock
 
 1. Start from the library (`intake/project.md` → Load): DESIGN.md with its ledger, the target's own file, the files under its `Used in` or Components. A new screen matches a page template first, then its parts against the Components index.
-2. Run `intake/request.md` → Detect for what the library leaves open, scoped to what the target touches: its tokens, the shell and page template it sits in, the components it uses or sits next to, the platform conventions the code follows. Native: read the platform resource files too.
-3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: carry the market that product signals show, as `detected`, with no question unless the part is bound to a market (`intake/request.md` → Turns).
+2. Run `intake/request.md` → Detect for what the library leaves open, scoped to what the target touches: its tokens, its shell and page template, the components it uses or sits next to, the platform conventions the code follows. Native: platform resource files too.
+3. Everything found is locked: palette, layout (shell, containers, breakpoints, the template in use), icon set (`settings.icon-set`, or the set the code imports), and motion (durations, easings, springs, native transitions in use). New motion for the part matches them. The market is carried, not locked: it changes only through `tune · market`. Code-only design: carry the market product signals show, as `detected`, with no question unless the part is bound to a market (`intake/request.md` → Turns).
 
-The codebase breaks its own system (three button radii, raw hex beside tokens): never fix the rest silently, offer `tune · unify`.
+Codebase breaks its own system (three button radii, raw hex beside tokens): never fix the rest silently, offer `tune · unify`.
 
-- A Hard tell or Hard UX rule broken inside the scope: offer the fix as part of the change, **Recommended**.
-- A floor failure inside the scope: fix it as part of the change, one line saying so.
-- Anything outside the scope: Build Notes, as optional follow-ups.
+- Hard tell or Hard UX rule broken inside the scope: offer the fix as part of the change, **Recommended**.
+- Floor failure inside the scope: fix it as part of the change, one line saying so.
+- Outside the scope: Build Notes, as optional follow-ups.
 - Use the locked majority for your change.
 
 ## Fix the source first
 
 Fix a wrong-looking part (no side padding, a lost background, a misplaced button) where the wrong value comes from, never with one more rule on top.
 
-1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` names the rule that won. A reset that beats components is fixed in the reset (scope it with `:where()` or drop the property), even outside the scope. Then the reach decides:
-   - nothing outside the boundary changes on screen: fix it, one line saying so;
-   - a neighbour changes, only back to a style the project already wrote for it (its own rule was losing, or DESIGN.md gives the value): fix it, and name each neighbour that changes;
+1. **Base layer first.** Before any change, find what sets the value on screen: resets and global rules, then inline `style`, then the component. The scanner's `cascade-floor` names the rule that won. Fix a reset that beats components in the reset (scope it with `:where()` or drop the property), even outside the scope. Then reach decides:
+   - nothing outside the boundary changes on screen: fix it, say so in one line;
+   - a neighbour changes, only back to a style the project already wrote for it (its own rule was losing, or DESIGN.md gives the value): fix it, name each neighbour that changes;
    - a look somebody chose would change: ask once first (Scope).
 2. **Override budget:** `rules/build.md` → Screen is the truth. Over it: stop and fix the base layer.
 3. **Check on screen.** Look at the part in every state it has (`rules/build.md` → Screen is the truth). Nothing renders: say **Not checked on screen**, never "fixed".
 
 ## Decide only what is open
 
-Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file, use only the Required states and Watch for lines that apply to the part.
+Ask only what the existing design can't answer: a component type with no precedent, a state the system never defined. Offer the profile's native pattern as **Recommended**. From the surface or app file, use only the Required states and Watch for lines that apply.
 
 ## Baseline
 
-Before any edit, when the screen can render, capture the containing screen and every screen that uses the touched components, in the widths and themes of `checks/quick-check.md` → 2. Look. A new screen: baseline its sibling screen. Captures go in a temp folder, never the library, and are deleted after Verify.
+Before any edit, if the screen can render, capture the containing screen and every screen using the touched components, in the widths and themes of `checks/quick-check.md` → 2. Look. A new screen: baseline its sibling screen. Captures go in a temp folder, never the library; delete them after Verify.
 
-A screen people work in: count what its first view shows (rows, numbers, actions), once in the picture before, once after. Fewer of them after it: the user says yes to the loss, or it goes back. Write both counts: `first view: 14 rows, 6 numbers → 14, 6`.
+A screen people work in: count what its first view shows (rows, numbers, actions), once in the picture before, once after. Fewer after: the user says yes to the loss, or it goes back. Write both counts: `first view: 14 rows, 6 numbers → 14, 6`.
 
-Also write down what the screen can do, before the first edit: `node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files of the screen>` (`checks/quick-check.md` → Nothing lost).
+Before the first edit, also record what the screen can do: `node <skill-dir>/scripts/project.mjs keep <temp>/kept.json <files of the screen>` (`checks/quick-check.md` → Nothing lost).
 
 ## Handoff and build
 
-- Handoff: `delivery/handoff.md` → Tune handoff. The prompt covers only the part. It names the files and components to reuse, and the slot. It says what must not change: the shell, the template, the neighbours.
-- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. A native screen sits in its named device frame (`platforms/device-frames.md`).
-- Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits, and record it.
-- Design files: keep a DESIGN.md and library files that exist in step (`intake/project.md` → Reuse). None exists: write none, unless the output is docs (`intake/host.md` → Output).
+- Handoff: `delivery/handoff.md` → Tune handoff. The prompt covers only the part. It names files and components to reuse, and the slot. It says what must not change: shell, template, neighbours.
+- Design-only preview: render the part or screen inside the product's shell (`layout.md` → Shell, or a capture of the sibling screen as the frame). Never an invented navigation. Native screen: in its named device frame (`platforms/device-frames.md`).
+- Build: change only what the scope covers. Reuse components and tokens. Add a token only when none fits; record it.
+- Design files: keep an existing DESIGN.md and library files in step (`intake/project.md` → Reuse). None exists: write none, unless the output is docs (`intake/host.md` → Output).
 - Verify, in order:
   1. `elements/components.md` on every component touched, including states the change needs (a loading state on a button made async).
   2. `checks/quick-check.md` on the containing screen: the changed files, the touched parts in every state, and parts that read a changed token.
@@ -84,4 +84,4 @@ Also write down what the screen can do, before the first edit: `node <skill-dir>
 
 ## Breaking on purpose
 
-The user wants it (a promo banner, an experiment): do it. Say once where it now diverges.
+The user wants it (promo banner, experiment): do it. Say once where it now diverges.
