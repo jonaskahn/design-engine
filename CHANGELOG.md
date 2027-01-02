@@ -11,6 +11,7 @@
 - The report names the tasks walked to their end and those nobody walked. A demo shipped without undo or a saved message, and its report did not show that nobody had tried them.
 - Products that are about pictures get real ones: the user's, else openly licensed photos with their source and license, never passed off as the user's own. Drawn scenes made a camera demo's film looks hard to judge.
 - A tool for making shows each filter, theme or brush by its name and its effect on the person's work, where it is picked (`direction/character.md` → The tool in the hand).
+- A landing page for a product that changes something shows one item before and after.
 
 ## 5.4.8 — version tags
 

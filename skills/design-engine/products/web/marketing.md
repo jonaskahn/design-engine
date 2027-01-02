@@ -32,6 +32,6 @@ Page structure open: pick first, `products/web/layouts.md` → Marketing. Cinema
 Form from content, not habit (stock sequence: `rules/website-tells.md` → Soft tells):
 
 - **Proof:** one deep case study with real numbers beats logo strip plus three testimonials; own public numbers (status page, open-source stars, docs traffic) beat invented ones.
-- **Features:** show it working (annotated screenshot, short real clip), not icon cards; group by job, not in threes.
+- **Features:** show it working (annotated screenshot, short real clip), not icon cards; group by job, not in threes. A product that changes something (a photo, a text, a chart) shows one item before and after; each section answers one new question with a real fact.
 - **Pricing:** calculator for usage-based; one plan stated plainly; comparison table for many.
 - **Footer:** sitemap only for that many pages; else contact, legal, one secondary path.
