@@ -69,8 +69,8 @@ First start with no save · Continue with an old save · loading over 3 seconds,
 
 - the text floors above, at the default setting, and 200% without loss
 - the whole shell by digital input alone, focus always visible
-- 4.5:1 for text, 3:1 for large text and for signs that carry meaning
-- reduce motion: camera shake, flashes and parallax can be turned off; nothing flashes more than three times a second
+- the contrast floor (`rules/base.md` → Floors), also for signs that carry meaning
+- reduce motion: camera shake, flashes and parallax can be turned off; flashes stay under the floor (`rules/base.md` → Floors)
 - progress is never lost by leaving, a call or an empty battery
 - an unskippable scene can be paused
 

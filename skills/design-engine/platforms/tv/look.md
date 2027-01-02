@@ -68,7 +68,7 @@ First start with no account · Continue with nothing to continue · slow network
 
 - text and controls at or above the numbers here, inside the safe area
 - every item reached with the arrows, focus always seen (`products/focus-app.md` → Rules)
-- 4.5:1 for text on the picture behind it, on its worst part
+- text on a picture meets the contrast floor on the picture's worst part
 - captions for speech, and the system's caption style honored
 - the system's settings for larger or bolder text, less motion and the screen reader reach every custom part
 - no exit question, no trap: Back leaves in the end

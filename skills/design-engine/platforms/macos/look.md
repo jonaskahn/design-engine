@@ -78,7 +78,7 @@ None published ✓. Concentric with the container (`cornerConfiguration`, `.cont
 ✓ HIG Color. Dynamic `NSColor` roles for label, text, link, window, control and under-page backgrounds, alternating rows, control text, accent, selection, separator, grid and focus. Respect the user's accent and highlight color: the app accent applies only when the user's accent setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
 
 - System colors for previews only, never hard-coded in a build: one RGB table for all Apple platforms; look the values up (`rules/base.md` → Missing facts).
-- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. The floor (`rules/base.md` → Floors) wins where HIG's "or bold" is looser than the WCAG large-text size, and over the default accent: accent fills under white text and accent text fail 4.5:1 in every hue but indigo. Previews use the IC value or a darker shade and say so in Build Notes. The tint stays for icons and fills with no text (3:1).
+- Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. The floor (`rules/base.md` → Floors) wins where HIG's "or bold" is looser than the WCAG large-text size, and over the default accent: accent fills under white text and accent text fail 4.5:1 in every hue but indigo. Previews use the IC value or a darker shade and say so in Build Notes.
 
 ### Materials
 

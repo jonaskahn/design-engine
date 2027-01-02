@@ -45,7 +45,7 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 19. Alerts: title at most two lines, up to three buttons, the cancel button titled "Cancel", "OK" only for a purely informational alert.
 20. Segmented controls: about five segments at most on iPhone, equal widths, text or symbols, not mixed. Not for top-level sections (tab bar).
 21. Switches only in list rows. Outside a list, a button that toggles.
-22. Accent fills under white text and accent-colored text fail 4.5:1 for every default system color but Indigo (Foundations → Color). The contrast floor wins (`rules/base.md` → Floors): a white label on an accent fill is text. Check both; in previews use the increased-contrast value or a darker shade and say so in Build Notes. The tint stays for icons and fills with no text (3:1).
+22. Accent fills under white text and accent-colored text fail 4.5:1 for every default system color but Indigo (Foundations → Color). The contrast floor wins (`rules/base.md` → Floors): in previews use the increased-contrast value or a darker shade and say so in Build Notes.
 
 ## Foundations
 

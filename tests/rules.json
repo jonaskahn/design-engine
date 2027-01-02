@@ -823,8 +823,8 @@
  "products/game.md → Duties": [
   "200% without",
   "always",
-  "4.5:1 3:1",
-  "nothing three",
+  "floor",
+  "floor",
   "never",
   ""
  ],
@@ -882,7 +882,7 @@
  "platforms/tv/look.md → Duties": [
   "",
   "every always",
-  "4.5:1",
+  "floor",
   "",
   "every",
   "no no"
@@ -959,7 +959,7 @@
   "nothing no",
   ""
  ],
- "platforms/ios/look.md → Default rules": "5ea57f8f1b4b",
+ "platforms/ios/look.md → Default rules": "7d7abd90fe40",
  "platforms/ios/look.md → Control metrics": "c14c34be1f5b",
  "platforms/android/look.md → Default rules": "d3bb139222ee",
  "platforms/android/look.md → Control metrics": "b7c96edfb0ae",
