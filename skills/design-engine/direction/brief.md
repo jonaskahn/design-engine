@@ -58,7 +58,7 @@ Picked or asked as `intake/questions.md` → Levels says, never silent: `Range: 
 | | Safe | Distinct | Bold |
 |---|---|---|---|
 | directions | 3; one may be close to the category | 3; one may be the familiar object, named as that | 3 distinct + a labelled outlier |
-| signatures | 1 | 1 | 2: one visual, one motion |
+| signatures | 1, visual | 1, visual | 2: one visual, one motion |
 | motion | by context | by context | usually one signature moment (`elements/motion.md` → Read the screen) |
 
 The skeleton stays conventional at every range, and every range has clear color jobs and one first answer: that is clarity, not boldness. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.

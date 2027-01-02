@@ -1,7 +1,7 @@
 {
  "small fix": {"files":4,"kb":24.6},
  "small fix, the part takes input": {"files":6,"kb":34.4},
- "small fix, the part moves": {"files":6,"kb":37.8},
+ "small fix, the part moves": {"files":6,"kb":37.7},
  "color change": {"files":18,"kb":132},
  "larger change of one part, web": {"files":20,"kb":138.7},
  "new screen in an existing web product": {"files":29,"kb":188.8},
@@ -13,11 +13,11 @@
  "new camera or editor, web": {"files":34,"kb":223.1},
  "landing page": {"files":32,"kb":211.7},
  "new app for two phones": {"files":36,"kb":256.3},
- "new app for phone, tablet and foldable": {"files":38,"kb":262.4},
+ "new app for phone, tablet and foldable": {"files":38,"kb":262.3},
  "browser extension": {"files":32,"kb":214.3},
  "game menus": {"files":29,"kb":197.6},
- "TV app": {"files":30,"kb":200.6},
- "terminal app": {"files":28,"kb":195.2},
+ "TV app": {"files":30,"kb":200.5},
+ "terminal app": {"files":28,"kb":195.1},
  "review, web": {"files":21,"kb":140.3},
  "review of a dashboard": {"files":21,"kb":142.1},
  "review, two phones": {"files":22,"kb":173.3}

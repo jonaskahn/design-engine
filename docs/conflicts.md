@@ -103,5 +103,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C97 | "an alternative to X": copy its look, or guess its features | neither: what people do there, in three groups the user can move; the look is another question | `intake/questions.md` → A product to replace |
 | C98 | the stress test: only for people's or live data, or for every app that saves | also where something is kept, recorded or sent: a camera, an editor, a form of several steps | `modes/sketch.md` → Load |
 | C99 | a custom look: may navigation move | it stays where people expect it unless the user picked another place; the other idioms are free | `checks/quick-check.md` → Free and fixed |
+| C100 | motion as the only signature at Safe and Distinct | no: their one signature is visual and shows the deciding value; only Bold adds a motion one | `direction/brief.md` → Range |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

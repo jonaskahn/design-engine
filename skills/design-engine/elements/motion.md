@@ -12,7 +12,7 @@ Suggest per screen, never one fixed style. Stop at the first rung that does the 
 
 1. **Inherit.** System navigation, containers and controls bring the platform's transitions, gestures, interruption and reduced-motion handling free. Never re-implement or override them to look "smoother".
 2. **Tune.** Something custom must move: drive it with the platform's motion tokens.
-3. **Compose.** Custom choreography only for one product-specific moment, built from rung-2 tokens, justified in Build Notes. Safe and Distinct may spend their one signature on motion. Bold pairs one visual signature with one motion moment.
+3. **Compose.** Custom choreography only for one product-specific moment, built from rung-2 tokens, justified in Build Notes. A motion signature: only at Bold (`direction/brief.md` → Range).
 
 Web has no OS motion: rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`); rung 2 is the reference's tokens, else `platforms/web/motion.md`.
 
@@ -95,7 +95,7 @@ Use the platform's switch. Never make reduced motion an in-app setting only.
 - **Choreography.** The acted-on element leads; the rest follows within `MOTION.follow`. Stagger rarely, inside `MOTION.stagger`.
 - **Cheap to render.** Web: only `transform` and `opacity` (and `filter` on small elements), zero layout shift. Native: avoid per-frame offscreen rendering. Hold 60 fps, 120 where the display offers it.
 - **Icons move only as feedback** for the action that touched them (`elements/icons.md` → Motion).
-- **Grounded signature.** The one signature moment comes from the subject's world: how its objects move, settle or stack.
+- **Grounded moment.** The one moment comes from the subject's world: how its objects move, settle or stack.
 
 ## Motion Map
 
