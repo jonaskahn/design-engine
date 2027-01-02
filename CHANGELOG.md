@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.4.9 — development
+
+- Bump the manifests, skill metadata and README badge after tagging 5.4.8.
+
 ## 5.4.8 — version tags
 
 - Installers use stable Git tags instead of GitHub Releases, including compressed tag feeds in PowerShell.
