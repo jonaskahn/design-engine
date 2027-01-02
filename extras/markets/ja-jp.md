@@ -1,6 +1,6 @@
 # Japan · ja-JP
 
-Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes).
 Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan · https://www.boia.org/blog/japans-digital-accessibility-laws-an-overview · https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan · https://global.fujitsu/en-benelux/local/blog/2025/when-clutter-got-purpose-understanding-the-role-of-cultural-context-in-ux-ui
 
 ## Script and type

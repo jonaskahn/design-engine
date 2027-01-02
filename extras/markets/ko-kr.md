@@ -1,6 +1,6 @@
 # South Korea · ko-KR
 
-Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes).
 Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republic-of-korea · https://www.deque.com/accessibility-compliance/apac/south-korea/
 
 ## Script and type

@@ -1,6 +1,6 @@
 # United Kingdom · en-GB
 
-Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes).
 Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps · https://www.taylorwessing.com/fr/interface/2025/predictions-2026/2026-bridging-the-accessibility-gap-through-new-laws-and-old
 
 ## Script and type

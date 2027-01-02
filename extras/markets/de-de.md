@@ -1,6 +1,6 @@
 # Germany · de-DE
 
-Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes).
 Sources: https://www.gesetze-im-internet.de/ddg/__5.html · https://www.taylorwessing.com/en/insights-and-events/insights/2026/06/the-eaa-and-bfsg-recap-and-update · https://www.levelaccess.com/blog/eaa-compliance-in-2026-how-enforcement-has-evolved-and-what-to-expect-next/
 
 ## Script and type

@@ -1,6 +1,6 @@
 # China (mainland) · zh-CN
 
-Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes). Refresh when older than ~3 months and web tools are available.
+Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Notes).
 Sources: https://www.w3.org/TR/clreq/ · https://www.thoughtworks.com/en-us/insights/blog/why-do-chinese-websites-and-apps-look-so-busy · https://mfg.fhstp.ac.at/?p=11747 · https://www.benzinga.com/general/education/21/10/23258001/did-you-know-you-dont-want-to-be-in-the-green-if-youre-trading-in-china-japan-or-taiwan
 
 ## Script and type

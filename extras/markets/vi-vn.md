@@ -1,6 +1,6 @@
 # Vietnam · vi-VN
 
-Verified as of: 2026-12-13 · Starter note (`extras/markets/research.md` → Notes). All source links checked on this date. Refresh after ~3 months; check behavior against the actual audience before using it.
+Verified as of: 2026-12-13 · Starter note (`extras/markets/research.md` → Notes). All source links checked on this date. Check behavior against the actual audience before using it.
 
 ## Script and type
 - Vietnamese uses Latin script, LTR. Stacked marks need room above and below: test `Nguyễn`, `Ắ`, `Ộ`, `Ỹ` in headings, fields and multiline buttons. Increase line height until accents clear both adjacent lines and clipping bounds. Ship the Vietnamese subset, not Latin alone. [Vietnamese Typography](https://vietnamesetypography.com/design-challenges/) · [Be Vietnam Pro](https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/METADATA.pb) · [Noto Sans](https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/METADATA.pb)
