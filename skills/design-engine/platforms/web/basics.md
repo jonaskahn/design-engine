@@ -22,7 +22,7 @@ Deviate when the target browser matrix forbids a feature; name the fallback.
 - `light-dark()` with `color-scheme`: one-line theme pairs.
 - Scroll-driven animations (`animation-timeline: scroll()/view()`): always inside `@media (prefers-reduced-motion: no-preference)`.
 - Customizable `<select>`: style its open list too (Select popup, below); never rebuild selects in divs.
-- View transitions: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto }` (`platforms/web/motion.md`).
+- View transitions, same-document and cross-document: `platforms/web/motion.md`.
 
 **Support, December 2026.** All three engines ship anchor positioning (Firefox 147), scroll-driven animations (Firefox 159), cross-document view transitions (Firefox 162), `@starting-style` (Firefox doesn't animate `display` on exit by default), container style queries on custom properties (range syntax Chromium-only). Sub-features differ: re-check MDN compat data before using one.
 

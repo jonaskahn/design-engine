@@ -13,6 +13,7 @@
 - A tool for making shows each filter, theme or brush by its name and its effect on the person's work, where it is picked (`direction/character.md` → The tool in the hand).
 - A landing page for a product that changes something shows one item before and after.
 - On phones, sheets and menus over a dark camera, viewer or player are dark too.
+- Two things are now said once: the view transition calls, in the web motion file, and dead controls, in the check's Controls section.
 
 ## 5.4.8 — version tags
 
