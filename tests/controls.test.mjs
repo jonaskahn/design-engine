@@ -106,3 +106,33 @@ test('--click uses each control once and names those that change nothing', { ski
   assert.deepEqual(names(r.dead), ['<button> Does nothing']);
   assert.equal(r.clicked, 4);
 });
+
+// a screen drawn only once its picture has loaded and its fonts are ready
+const LATE = (screen) => page(
+  '<a href="b.html">Other page</a><div id="screen"></div>',
+  `var im=new Image();var got=new Promise(function(done){im.onload=done});im.src='data:image/png;base64,AAAA';
+   got.then(function(){return document.fonts.ready}).then(function(){var s=document.getElementById('screen');${screen}});`,
+);
+
+test('--click draws a screen that waits for its pictures and fonts, and reads a repainted canvas as a change', { skip: !jsdom && 'no jsdom here' }, async (t) => {
+  const html = LATE(`s.innerHTML='<canvas></canvas><button id="paint">Warmer</button><button id="no">Share</button>';
+    var c=s.querySelector('canvas').getContext('2d');document.getElementById('paint').onclick=function(){c.fillRect(0,0,1,1)};`);
+  const r = await clickPage(jsdom, html, join(temporary(t, {}), 'a.html'));
+  assert.deepEqual(names(r.dead), ['<button> Share']);
+  assert.equal(r.unchecked, false);
+});
+
+test('--click: a canvas that repaints on its own does not make a dead button look alive', { skip: !jsdom && 'no jsdom here' }, async (t) => {
+  const html = page('<canvas></canvas><button onclick="void 0">Share</button>', `var c=document.querySelector('canvas').getContext('2d');(function draw(){c.fillRect(0,0,1,1);requestAnimationFrame(draw)})();`);
+  const r = await clickPage(jsdom, html, join(temporary(t, {}), 'a.html'));
+  assert.deepEqual(names(r.dead), ['<button> Share']);
+});
+
+// run as the command, which is where a dropped promise would end the process
+test('--click: a screen that never draws its buttons is not checked (exit 2), and a dropped promise is named, not fatal', { skip: !jsdom && 'no jsdom here' }, (t) => {
+  const dir = temporary(t, { 'a.html': LATE(`Promise.reject(new Error('no camera here'));if(window.never)s.innerHTML='<button>Shoot</button>';`) });
+  const r = spawnSync(process.execPath, [script, join(dir, 'a.html'), '--click'], { cwd: process.env.JSDOM_FROM ?? root, encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stdout, /not checked, its scripts draw buttons and none appeared/);
+  assert.match(r.stdout, /no camera here/);
+});

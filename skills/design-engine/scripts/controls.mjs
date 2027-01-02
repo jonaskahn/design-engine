@@ -11,9 +11,11 @@
 //
 // `--click` also loads each web page in jsdom, when the project already has it, and uses every control once: what changes
 // nothing is dead. It runs the page's own scripts inside jsdom, which is no sandbox: use it on the project's own pages.
-// It fetches nothing, installs nothing and writes nothing. A page that draws itself by script is only checked this way.
+// jsdom loads no picture or font and draws no canvas, so stand-ins answer for them, and a page that waits for them still
+// draws. It fetches nothing, installs nothing and writes nothing. A page that draws itself by script is only checked this way.
 //
-// Exit code: 1 when a control is dead or has no pressed state. 2: a wrong path, or no file to read.
+// Exit code: 1 when a control is dead or has no pressed state. 2: a wrong path, no file to read, or a page not checked:
+// its scripts draw buttons and none appeared.
 
 import { existsSync, statSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -29,6 +31,8 @@ const ROLES = /^(?:button|tab|switch|checkbox|radio|slider|menuitem|menuitemradi
 const MAX_PAGE = 16 * 1024 * 1024;
 const VOID = /^(?:input|img|br|hr|meta|link|source|area|base|col|embed|track|wbr)$/;
 const HANDLER = /(?:^|\s)(?:on[A-Za-z]+|@[\w.:-]+|v-on(?::[\w.-]+)?|on:[a-z]+|\([a-z]+\)|x-on:[\w.-]+|hx-[a-z-]+)\s*=|(?:^|\s)(?:bind:[\w-]+|ref)(?=[\s=]|$)/;
+// a script that makes buttons: where none appears, the page did not draw and nothing was checked
+const DRAWS = /<button\b|<input\b[^>]*\btype=\\?["']?(?:range|button|submit)\b|createElement\(\s*['"`](?:button)['"`]/i;
 const DEAD_HREF = /^(?:|#|#!|javascript:\s*(?:void\s*\(?\s*0?\s*\)?)?;?)$/i;
 
 const value = (attrs, name) => {
@@ -221,10 +225,53 @@ function standalone(raw, page) {
     });
 }
 
-async function use(jsdom, html, i) {
+// what jsdom never does, answered at once: pictures and fonts arrive, a canvas takes what is drawn on it
+function standIns(w, drew) {
+  const later = (done) => w.setTimeout(done, 0);
+  const picture = w.HTMLImageElement.prototype;
+  Object.defineProperty(picture, 'src', { configurable: true, get() { return this.getAttribute('src') ?? ''; }, set(v) { this.setAttribute('src', v); later(() => this.dispatchEvent(new w.Event('load'))); } });
+  for (const [name, answer] of [['complete', true], ['naturalWidth', 100], ['naturalHeight', 100]]) Object.defineProperty(picture, name, { configurable: true, get: () => answer });
+  picture.decode = () => Promise.resolve();
+  w.createImageBitmap ??= () => Promise.resolve({ width: 100, height: 100, close() {} });
+  const pixels = (width, height) => ({ width, height, data: new w.Uint8ClampedArray(Math.max(0, Math.min(width * height * 4, 4e6)) || 0) });
+  const PAINTS = /^(?:drawImage|putImageData|fill|fillRect|fillText|stroke|strokeRect|strokeText|clearRect)$/;
+  const contexts = new WeakMap();
+  w.HTMLCanvasElement.prototype.getContext = function getContext() {
+    if (contexts.has(this)) return contexts.get(this);
+    const kept = { canvas: this };
+    const context = new Proxy(kept, {
+      get: (_, key) => {
+        if (key in kept) return kept[key];
+        if (key === 'getImageData') return (x, y, width, height) => pixels(width, height);
+        if (key === 'createImageData') return pixels;
+        if (key === 'measureText') return () => ({ width: 0 });
+        if (typeof key !== 'string' || key === 'then') return undefined;
+        return () => { if (PAINTS.test(key)) drew(); return context; };
+      },
+    });
+    context.addColorStop = () => {};
+    contexts.set(this, context);
+    return context;
+  };
+  w.HTMLCanvasElement.prototype.toDataURL = () => 'data:,';
+  w.HTMLCanvasElement.prototype.toBlob = (done) => later(() => done(new w.Blob([])));
+  Object.defineProperty(w.document, 'fonts', { configurable: true, value: { ready: Promise.resolve(), load: () => Promise.resolve([]), check: () => true, add() {}, addEventListener() {}, removeEventListener() {} } });
+  w.FontFace ??= class { load() { return Promise.resolve(this); } };
+  w.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+  w.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+}
+
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+const drawn = (d) => [...d.querySelectorAll(USED)].filter((el) => el.localName !== 'a' || el.hasAttribute('role')).length;
+
+async function use(jsdom, html, i, draws = false) {
   const { JSDOM, VirtualConsole } = jsdom, effects = [], errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', (e) => errors.push(String(e.message)));
+  // a promise that the page drops reaches this process and would end the whole run
+  const dropped = (e) => errors.push(String(e?.message ?? e));
+  process.on('unhandledRejection', dropped);
+  let painted = 0;
   const dom = new JSDOM(html, {
     url: 'http://localhost/page.html', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole,
     beforeParse(w) {
@@ -233,6 +280,7 @@ async function use(jsdom, html, i) {
       for (const name of ['scrollIntoView', 'scrollTo', 'scrollBy']) w.Element.prototype[name] = note(name);
       for (const name of ['showModal', 'show', 'close']) if (w.HTMLDialogElement) w.HTMLDialogElement.prototype[name] = note(name);
       for (const name of ['play', 'pause']) w.HTMLMediaElement.prototype[name] = note(name);
+      standIns(w, () => painted++);
       w.matchMedia ??= (query) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       Object.defineProperty(w.navigator, 'share', { value: note('share'), configurable: true });
       Object.defineProperty(w.navigator, 'vibrate', { value: note('vibrate'), configurable: true });
@@ -242,8 +290,23 @@ async function use(jsdom, html, i) {
   const w = dom.window, d = w.document;
   try {
     await new Promise((done) => (d.readyState === 'complete' ? done() : w.addEventListener('load', done)));
+    // let the page draw: until it stops changing, longer while a button it should draw is still missing
+    let changes = 0;
+    const start = new w.MutationObserver((list) => { changes += list.length; });
+    start.observe(d.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    for (let n = 0, seen = -1; n < 50; n++) {
+      const waiting = draws && !drawn(d);
+      if (!waiting && (n >= 10 || seen === changes + painted)) break;
+      seen = changes + painted;
+      await pause(20);
+    }
+    start.disconnect();
+    // a page that paints on its own would make every control look alive
+    const still = painted;
+    if (still) await pause(40);
+    const restless = painted !== still;
     const all = [...d.querySelectorAll(USED)];
-    if (i === null) return { count: all.length, errors };
+    if (i === null) return { count: all.length, drawn: drawn(d), errors };
     const el = all[i];
     if (!el) return { skip: true };
     const words = el.cloneNode(true);
@@ -258,9 +321,8 @@ async function use(jsdom, html, i) {
     if (href !== null && !DEAD_HREF.test(href.trim()) && !(href.startsWith('#') && !d.getElementById(href.slice(1)) && !d.getElementsByName(href.slice(1)).length)) return { name };
     const state = () => [...d.querySelectorAll('input,select,textarea')].map((f) => `${f.value}${f.checked}`).join('|') + w.location.href + w.history.length;
     const watch = new w.MutationObserver((list) => effects.push(...list.map((m) => m.type)));
-    // let the page's own start-up work settle first
-    await new Promise((done) => setTimeout(done, 20));
     effects.length = 0;
+    const paintedBefore = painted;
     watch.observe(d.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
     const range = el.localName === 'input' && el.type === 'range';
     if (range) el.value = el.value === (el.max || '100') ? el.min || '0' : el.max || '100';
@@ -271,25 +333,33 @@ async function use(jsdom, html, i) {
       el.click();
       if (role === 'slider') fire('keydown', w.KeyboardEvent, { key: 'ArrowRight' });
     }
-    await new Promise((done) => setTimeout(done, 40));
+    await pause(40);
     effects.push(...watch.takeRecords().map((m) => m.type));
+    if (!restless && painted !== paintedBefore) effects.push('paint');
     const moved = d.activeElement && d.activeElement !== d.body && d.activeElement !== el;
     return effects.length || moved || state() !== before ? { name } : { name, dead: true };
-  } finally { w.close(); }
+  } finally {
+    w.close();
+    // a dropped promise is reported only after the present turn
+    await new Promise((done) => setImmediate(done));
+    process.off('unhandledRejection', dropped);
+  }
 }
 
 export async function clickPage(jsdom, raw, page) {
   const html = standalone(raw, page);
-  const { count, errors } = await use(jsdom, html, null);
+  const draws = DRAWS.test(sources(codeOf(raw, '.html'), page).scripts.join('\n'));
+  const first = await use(jsdom, html, null, draws);
+  const { count, errors } = first;
   const dead = [];
   let clicked = 0;
   for (let i = 0; i < count; i++) {
-    const r = await use(jsdom, html, i);
+    const r = await use(jsdom, html, i, draws);
     if (r.skip) continue;
     clicked++;
     if (r.dead) dead.push({ control: r.name, why: 'used it, nothing changed' });
   }
-  return { count, clicked, dead, errors: [...new Set(errors)] };
+  return { count, clicked, dead, unchecked: draws && !first.drawn, errors: [...new Set(errors)] };
 }
 
 // ---------- main ----------
@@ -324,6 +394,8 @@ async function main(args) {
           found.dead = r.dead.map((d) => ({ ...d, line: null }));
           found.controls = r.count;
           found.clicked = r.clicked;
+          found.unchecked = r.unchecked;
+          if (r.unchecked) notes.push(`${rel}: not checked, its scripts draw buttons and none appeared.`);
           if (r.errors.length) notes.push(`${rel}: script error while loading or clicking: ${r.errors[0].slice(0, 120)}`);
           if (hidden.script) notes.push(`${rel}: clicked without that script.`);
         }
@@ -334,17 +406,18 @@ async function main(args) {
   if (!results.length) { console.error('Nothing was read: no page or screen file in these paths.'); return 2; }
   const sum = (key) => results.reduce((n, r) => n + r[key].length, 0), dead = sum('dead'), flat = sum('flat');
   const clicked = results.reduce((n, r) => n + (r.clicked ?? 0), 0);
-  if (json) { console.log(JSON.stringify({ files: results.length, dead, flat, clicked, notes, results }, null, 2)); }
+  const unchecked = results.filter((r) => r.unchecked).length;
+  if (json) { console.log(JSON.stringify({ files: results.length, dead, flat, clicked, unchecked, notes, results }, null, 2)); }
   else {
     for (const r of results) {
       for (const d of r.dead) console.log(`DEAD   ${r.file}${d.line ? `:${d.line}` : ''}  ${d.control}  (${d.why})`);
       for (const f of r.flat) console.log(`PRESS  ${r.file}:${f.line}  ${f.control}  (no pressed state)`);
     }
     for (const n of notes) console.log(`NOTE   ${n}`);
-    console.log(`\nFiles ${results.length} · dead controls ${dead} · no pressed state ${flat} · clicked ${clicked}`);
+    console.log(`\nFiles ${results.length} · dead controls ${dead} · no pressed state ${flat} · clicked ${clicked}${unchecked ? ` · pages not checked ${unchecked}` : ''}`);
     if (!clicked) console.log('Read as text only: a control that a script mentions may still do nothing.');
   }
-  return dead || flat ? 1 : 0;
+  return dead || flat ? 1 : unchecked ? 2 : 0;
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) process.exitCode = await main(process.argv.slice(2));

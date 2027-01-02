@@ -19,7 +19,7 @@ node skills/design-engine/scripts/controls.mjs previews/ --click
 
 Without `--click` it reads text: a web page's controls against its own scripts and styles, React, Vue, Svelte and Astro buttons against their handlers, and empty handlers in SwiftUI, Compose and Flutter. It is tolerant on purpose, so a control that a script only mentions passes.
 
-`--click` also uses every control once in [jsdom](https://github.com/jsdom/jsdom), when your project already has it: a control that changes nothing is dead. It runs the page's scripts, fetches nothing and installs nothing. jsdom draws nothing, so it does not see whether the change shows on screen, and it does not run module scripts. It exits with code 1 on a dead control or a missing pressed state. How often it is wrong has not been measured.
+`--click` also uses every control once in [jsdom](https://github.com/jsdom/jsdom), when your project already has it: a control that changes nothing is dead. It runs the page's scripts, fetches nothing and installs nothing. jsdom loads no picture or font and draws no canvas, so stand-ins answer for them, and a screen that waits for them is still drawn. It does not see whether the change shows on screen, and it does not run module scripts. It exits with code 1 on a dead control or a missing pressed state, and with code 2 on a page whose scripts draw buttons where none appeared: that page is not checked. How often it is wrong has not been measured.
 
 ## Source scanner
 

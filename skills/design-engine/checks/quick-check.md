@@ -38,7 +38,7 @@ After the scan, on a screen with controls:
 node <skill-dir>/scripts/controls.mjs <pages or folders> --click
 ```
 
-Names dead controls and buttons with no pressed state (`UX-H15`); exit 1 on either. `--click` uses each control when the project has jsdom: never install it for this. Without it, and for native or served apps, use each control yourself, or report **controls not clicked**.
+Names dead controls and buttons with no pressed state (`UX-H15`); exit 1 on either, 2 on a page it could not check. `--click` uses each control when the project has jsdom: never install it for this. Without it, and for native or served apps, use each control yourself, or report **controls not clicked**.
 
 ## Nothing lost
 

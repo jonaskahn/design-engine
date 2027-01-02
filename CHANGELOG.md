@@ -4,7 +4,8 @@
 
 - Bump the manifests, skill metadata and README badge after tagging 5.4.8.
 - **Every control works (`UX-H15`, Hard).** In a camera demo built with 5.4.9, most editor and camera buttons did nothing and no button showed a press. The skill asked only for a look at "what looks tappable against real handlers". Now a mockup, preview or pilot with a dead control fails, like a built screen.
-- **New check `scripts/controls.mjs`:** names dead controls and buttons with no pressed state, with no browser. It reads pages, framework markup and native code; `--click` also uses each control in the project's jsdom. On that demo it named 44 dead controls and 61 buttons with no pressed state. Its error rate is not measured.
+- **New check `scripts/controls.mjs`:** names dead controls and buttons with no pressed state, with no browser. It reads pages, framework markup and native code; `--click` also uses each control in the project's jsdom. On that demo it named 42 dead controls and 61 buttons with no pressed state. Its error rate is not measured.
+- **The controls check draws the screens first.** It had passed a camera demo whose four screens are drawn only after its photos load, which jsdom never reports. Stand-ins now answer for pictures, fonts and canvas, a page's dropped promise is named instead of ending the run, and a page whose scripts draw buttons where none appeared exits 2 as not checked.
 
 ## 5.4.8 — version tags
 
