@@ -16,7 +16,7 @@ Default: **native per platform, brand in content.**
 Ask this before promising a native look from a framework.
 
 - **The system draws** (SwiftUI, UIKit, Compose on Android, Expo UI, NativeScript, .NET MAUI): use the system's part and never paint over it. Glass, dynamic color and text size come free. NativeScript and MAUI show Android's older parts until the app turns Material 3 on.
-- **The framework draws** (Flutter, Compose outside Android, Avalonia): every part is an imitation. Say so once. Structure, back, sheets and text size come first, materials last.
+- **The framework draws** (Flutter, Compose outside Android, Avalonia): parts are imitations. Say so once. Exception: Google's own Material parts, in Flutter's `material_ui` and in Compose, which are official as far as their changelog says. Structure, back, sheets and text size come first, materials last.
 - **A web view draws** (Capacitor, Ionic, Tauri, Electron): web rules inside the page, system rules for window, back and safe areas.
 - **Liquid Glass on iOS from a framework that draws:** not real. Put the system's own bar in, or use a solid bar. Never blur plus a white line.
 - **Transitions and the back gesture** follow each platform, never one animation everywhere.
