@@ -41,7 +41,7 @@ One self-contained prompt another design or coding agent can use without the int
 6. **Interaction and motion:** feedback timing, undo and confirmation, error and empty states, forms (`elements/forms.md`), task behavior; what is kept when the user leaves and returns, waiting, permission timing, offline (`platforms/duties/all.md`); the Motion Map.
 7. **Constraints and preservation:** brand rules, preserved content, functions and assets, technical limits, privacy placeholders, defaults applied, prohibited invention.
 8. **Acceptance criteria:** observable qualities, including the trunk test and top tasks done without explanation.
-9. **Avoid:** the named list (`rules/anti-slop.md` → Where the result goes). Always includes one-sided borders.
+9. **Avoid:** the named list (`rules/anti-slop.md` → Where the result goes). Always includes one-sided accent stripes.
 
 With a reference: "in the spirit of <name>'s design language". One direction. Visible consequences, not adjectives. No interview commentary.
 

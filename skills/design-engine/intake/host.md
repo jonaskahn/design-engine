@@ -12,7 +12,7 @@ What this place can do, and below what the user gets. Settle it once in stage 1,
 
 - **Temporary storage:** hand over every file the user should keep, in the reply. Never say that something is saved or remembered for next time.
 - **Canvas or hosted page:** its own rules win on format, page frame and system bars. Floors always stay (`rules/base.md` → Floors). Say once what changed.
-- **Reviewers, ask first:** offer them once, in a question you ask anyway. Never start them silently.
+- **Reviewers, ask first:** offer them once, in a question you ask anyway, and go on without waiting. Never start them silently.
 - **Reviewers, none or no yes:** the main chat reviews, one pass at a time. Never skip a review because no subagent can run.
 - **Reads:** keep one read or batch under about 28 KB, unless this host is known to show more. A result that was cut off: read the rest before you use the file.
 - **No file access after install:** a skill file that cannot be opened is named in one line. Never act as if it was read.

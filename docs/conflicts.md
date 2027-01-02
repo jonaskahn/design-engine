@@ -118,5 +118,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C112 | "never pick for the user", and "you choose" | never unasked; "you choose" is an answer | `intake/questions.md` → Skipped or "you choose" |
 | C113 | palettes: always 2–3 (C14), and a fourth direction at Bold | 2–3, plus the outlier at Bold | `direction/brief.md` → Range |
 | C114 | one simulator command with two proof marks | one list, one mark: the more careful one until somebody runs it | `platforms/duties/mobile.md` → Look at it |
+| C115 | offering reviewers: in a question, or in one line without waiting | in a question you ask anyway, and the work goes on | `intake/host.md` |
+| C116 | the avoid list bans every one-sided border; C73 allows a thin divider | it bans the accent stripe | `rules/anti-slop.md` → Hard tells |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

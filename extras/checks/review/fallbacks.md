@@ -8,7 +8,7 @@ Contents: When the main chat reviews · Passes · Rules for each pass · Researc
 
 The same reviews run in this chat, one after another. Fewer agents never means fewer checks.
 
-- **Cannot create** or **not permitted** count the same. A host that allows subagents only when the user asks: offer them once, in one line, without waiting. Until a yes, review here. Never start them silently.
+- **Cannot create** or **not permitted** count the same. A host that allows subagents only when the user asks: `intake/host.md` says how to offer them. Until a yes, review here.
 - **Level:** as with subagents (`extras/checks/review/context.md` → Level): from the context, medium when unclear, heavy only on the user's word.
 - **Who runs:** the same tables (`extras/checks/review/page.md` → When). Leave out only what the level or moment leaves out there.
 
