@@ -1,24 +1,24 @@
 # Markets
 
-Settles the **target market** and turns it into visible decisions, never a costume.
+Settle the **target market** and turn it into visible decisions, never a costume.
 
-What the market decides is checked, never remembered: look up formats, script needs, color meanings, sign-in and payment, and the legal floor when the task touches them (`rules/base.md` → Missing facts). Not looked up: keep the global value and list it as open.
+Check what the market decides, never trust memory: look up formats, script needs, color meanings, sign-in and payment, and legal floor when the task touches them (`rules/base.md` → Missing facts). Not looked up: keep the global value, list it as open.
 
 ## Choose
 
 1. **Detect:** `intake/request.md` → Market signals; product outranks environment. A designer in Hanoi may build for Germany. The request's language isn't product copy. "Japanese calm" is a mood (`rules/anti-slop.md` → Soft tells).
 2. **Suggest one**, **Recommended**:
    - product signals point to one market: that market;
-   - product signals conflict: the one with the most evidence; the others become localization scope;
+   - product signals conflict: the one with most evidence; the others become localization scope;
    - only an environment signal: that country for local delivery, booking, payments, clinics, government, local commerce and community services; global for SaaS, developer tools and B2B platforms, the country next;
    - no signal: global (`en-US`, LTR, `en-US` formats, WCAG 2.2 AA, no regional color meanings).
    A market habit the user stated before can break a tie, never decide the audience.
-3. **Ask only when the market changes the result;** else state it in one line and go on. Which case it is: `intake/request.md` → Market signals.
-4. **One Market line in routing** when it is asked, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global always listed, never applied in silence. The basis names the signal, never where the user lives. A reply that skips the line: `intake/questions.md` → Skipped or "you choose".
+3. **Ask only when the market changes the result;** else state it in one line and go on. Which case: `intake/request.md` → Market signals.
+4. **One Market line in routing** when asked, with the basis: `Market: Vietnam (vi-VN, from time zone Asia/Ho_Chi_Minh) — Recommended · global (en-US) · other`. Global always listed, never applied in silence. The basis names the signal, never where the user lives. A reply that skips the line: `intake/questions.md` → Skipped or "you choose".
 5. **The user decides.** A pick is `[user]`. A rejection is recorded with the pick: `market: global · rejected vi-VN`; never suggested again from the same signal, but a new product signal may bring it back once, named.
-6. **Until answered:** `[detected: <basis>]`. Options and previews may show it; nothing market-bound is built on it.
+6. **Until answered:** `[detected: <basis>]`. Options and previews may show it; build nothing market-bound on it.
 7. **Unattended:** `rules/base.md` → Unattended. The market never stops a run.
-8. **Never locked.** The user can change it any time; on a confirmed library with `tune · market` (`modes/tune.md`). Detection disagreeing with the library: mentioned once in the inventory (`intake/request.md` → Inventory), never applied on its own.
+8. **Never locked.** User can change it any time; on a confirmed library with `tune · market` (`modes/tune.md`). Detection disagrees with the library: mention it once in the inventory (`intake/request.md` → Inventory), never apply it on its own.
 
 ## Market line
 
@@ -30,7 +30,7 @@ Market   <locale(s) · script and direction · density range · color meanings �
 
 Example: `Market   ja-JP · Japanese, LTR, no vertical text · regular to compact · red up / green down for prices · LINE login, konbini and PayPay · APPI, reasonable accommodation — [user] · checked: 2026-12-12`
 
-It feeds: the density to suggest, beside posture · type and line height for the script · color meanings no bundle may break · copy formats (dates, numbers, currency, names, addresses) · culture-bound icon checks · a legal accessibility floor above WCAG 2.2 AA, never lowered · the alignment reviewer's market check. Stored as `settings.market`.
+Feeds: density to suggest, beside posture · type and line height for the script · color meanings no bundle may break · copy formats (dates, numbers, currency, names, addresses) · culture-bound icon checks · a legal accessibility floor above WCAG 2.2 AA, never lowered · the alignment reviewer's market check. Stored as `settings.market`.
 
 ## Precedence
 

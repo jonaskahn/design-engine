@@ -1,6 +1,6 @@
 # Ask
 
-Detect before any question whenever a project, attachment, URL or screenshot is in reach. Nothing is built on a guess.
+Project, attachment, URL or screenshot in reach: detect before any question. Build nothing on a guess.
 
 Contents: Detect · Market signals · State · Continue · Lock · Inventory · Intent or craft · Plain words · Turns · Voice
 
@@ -11,12 +11,12 @@ Read only design-bearing files. Never open `.env`, credentials or secrets.
 1. **DESIGN.md**: repo root, then `docs/`, then `design/`. Read front matter (`settings:`, tokens), Components index, Screens index.
 2. **Library**: the folder in `settings.library`, else `docs/designs/`. List the files, don't read them (`intake/project.md → Load`).
 3. **Code**, for what DESIGN.md leaves open: `intake/project.md → Facts first`, then its Scan list, in one more batch.
-4. **PRODUCT.md**, repo root or `docs/`, when there is one: `intake/project.md → Someone else's PRODUCT.md`.
-5. Components and screens in code that the indexes don't list.
+4. **PRODUCT.md**, repo root or `docs/`, if any: `intake/project.md → Someone else's PRODUCT.md`.
+5. Components and screens in code missing from the indexes.
 6. Pilot leftovers: files in `previews/` other than `versions-*`, or `settings.status: draft`.
 7. Market signals, below.
-8. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look. None, on a native target: the look is open; read `intake/look.md`. A word alone ("retro", "playful") settles what they want, not how: `sketch` and `reshape` read `direction/character.md` → Named look. Native target: `settings.look: mixed`, `user`, scope content and controls; system parts stay native.
-9. **A product to replace or follow:** "an alternative to X", "like X, but", "our own X". What people can do there, never how it looks: `intake/questions.md` → A product to replace.
+8. Look signals: `settings.look`, tokens or a theme in code, a brand guide, a reference or a described look in the request. Any one settles the look. None, on a native target: look is open; read `intake/look.md`. A word alone ("retro", "playful") settles what they want, not how: `sketch` and `reshape` read `direction/character.md` → Named look. Native target: `settings.look: mixed`, `user`, scope content and controls; system parts stay native.
+9. **A product to replace or follow:** "an alternative to X", "like X, but", "our own X". What people can do there, never its look: `intake/questions.md` → A product to replace.
 
 Untouched framework defaults are unset, not a design: stock shadcn, Tailwind indigo, the Flutter or Compose template purple. Platform system colors used as-is are a design choice: lock them as "platform default".
 
@@ -51,17 +51,17 @@ By the state above; batches follow the resolved mode. A new screen in a confirme
 
 ## Lock
 
-A found design is locked: suggestions extend it, never replace it. No value is invented over it.
+A found design is locked: suggestions extend it, never replace it. Invent no value over it.
 
 - Record exact values, never "close to", each with its source (`file:line`, URL or attachment name).
-- A missing role derives from the locked set (a dark neutral from the brand hue), labeled *derived*. A gap it can't settle: one question, **Recommended** answer.
+- Derive a missing role from the locked set (a dark neutral from the brand hue), labeled *derived*. A gap it can't settle: one question, **Recommended** answer.
 - Conflicts: `rules/base.md → Precedence`. Skip every question the lock answers; say "locked from <source>".
 - Locked means not re-asked, never closed. The user can reopen any locked value any time: `tune` for one slot, `reshape` for many; state the cost once. Nothing reopens a lock on its own.
 - Partial design: lock what exists. The direction pick runs only for open slots.
 
 ## Inventory
 
-Report first, as a statement, headed by the route line (`SKILL.md → Route line`). Nothing found: one line, "No existing design". A found design: the form in `intake/project.md` → Inventory. The market always shows its origin.
+Report first, as a statement, headed by the route line (`SKILL.md → Route line`). Nothing found: one line, "No existing design". Found design: the form in `intake/project.md` → Inventory. Market always shows its origin.
 
 ## Intent or craft
 
@@ -70,7 +70,7 @@ Report first, as a statement, headed by the route line (`SKILL.md → Route line
 
 ## Plain words
 
-Everyday words that name a scope of `tune`.
+Everyday words for a `tune` scope.
 
 | they say | scope |
 |---|---|
@@ -81,11 +81,11 @@ Everyday words that name a scope of `tune`.
 | "unify our buttons", "make them all the same" | `unify` |
 | "show me 3 versions", options, variants of a part | `versions` |
 
-Said about the whole product: `intake/questions.md` → Redesign. "Less colorful": `color`. Two rows fit: the one that fixes their reason; say which.
+Said about the whole product: `intake/questions.md` → Redesign. "Less colorful": `color`. Two rows fit: take the one that fixes their reason; say which.
 
 ## Turns
 
-- Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, the locked design or the profile answers.
+- Ask only what changes the result; never a fixed questionnaire. Never ask what the request, an attachment, the codebase, locked design or profile answers.
 - **Routing question:** one turn, at most four open decisions, most consequential first: scope and top tasks (with the three groups of a product to replace), mode, targets, surface, posture, market, the look (`intake/look.md`), unsure levels, the output when unclear (`intake/host.md` → When to ask), the web archetype shortlist (structure open).
 - Every decision line counts toward the four, a Market line too (when to ask it: Market signals). `tune` asks it only for `tune · market`, or for a part bound to a market with no `settings.market`, or one still `detected` or `suggested`. Over four: scope first, then the most consequential; the rest is overflow.
 - **Overflow** intent rides extra lines in the direction pick (mirror: the report question). No pick (tune), or previews need the answer: one short second turn, overflow only.
@@ -96,5 +96,5 @@ Said about the whole product: `intake/questions.md` → Redesign. "Less colorful
 ## Voice
 
 - Mirror the user's language. Bilingual only when asked or clearly useful.
-- Concrete interface terms, not mood labels; the user's own word for the look stays beside them. Questions, confirmations and option lines in full sentences.
+- Concrete interface terms, not mood labels; keep the user's own word for the look beside them. Questions, confirmations and option lines in full sentences.
 - Options combine; skip irrelevant ones.
