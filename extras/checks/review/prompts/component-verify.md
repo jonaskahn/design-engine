@@ -8,6 +8,6 @@ Round 2 of `extras/checks/review/component.md` → Loop. Send the whole componen
 ROUND 2
 Your earlier open findings, after a fix: {own_open_findings}
 For each one, answer closed or open. Back "open" with new evidence from Measured values or a sheet region.
-Report new findings only at P0. Leave everything else alone.
+Report new findings only at P0. Leave all else alone.
 Same JSON shape, plus "round2": [{ "rule": "...", "probe_node": "...", "status": "closed | open", "evidence": {...} }].
 ```

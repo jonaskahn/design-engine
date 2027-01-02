@@ -19,10 +19,10 @@ TASK:
 1. Risk or heavy only: argue against first, as {level} says.
 2. Vision: on the blurred and grayscale captures, mark the first three places the eye lands. Compare with the top task.
 3. Reading: read only headings, first words and emphasis. Can the user act from those alone?
-4. Memory: list every fact the user must carry between steps or screens. Each one is a finding unless the screen shows it where it is needed.
+4. Memory: list every fact the user must carry between steps or screens. Each is a finding unless the screen shows it where it is needed.
 5. Attention: find every change the user must notice (saved, error, update, new item). Is it visible at the point of action?
 6. Motivation: does the screen show progress and an honest default?
-7. Judge each step for this user's skill, setting and device, not a designer at a desk.
+7. Judge each step for this user's skill, setting and device, not for a designer at a desk.
 Severity: {severity}
 
 Reply: ranked findings. Each: area (vision, reading, memory, attention, motivation), mapped rule ID or none, element, capture region, what this user misses or forgets, smallest fix. Then the three focal points you saw, in order.

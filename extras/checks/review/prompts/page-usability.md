@@ -22,8 +22,8 @@ TASK:
 3. Walk each scenario on that occasion, thinking aloud at every step: what I see, what I think it means, what I do, what I expect next.
 4. Decide what you would do before you check the code or build. Then check: did it do what you expected?
 5. Log every point where you stop, guess, go the wrong way, or doubt that it worked.
-6. Look away from the screen and tell it back in the user's words: what did I just do, what is true now, what comes next, who else knows? Then check every sentence with the code or the build.
-7. Finish with the worst moment and how the task ended.
+6. Look away and tell it back in the user's words: what did I just do, what is true now, what comes next, who else knows? Then check every sentence with the code or build.
+7. End with the worst moment and how the task ended.
 
 LOG SEVERITY
 - stuck: cannot finish without help. P1; P0 only when it also breaks a Floor or Hard rule, with evidence.
@@ -35,5 +35,5 @@ LOG SEVERITY
 - remark: noticed something odd, carried on. P3.
 Otherwise: {severity}
 
-Reply: the occasion; per scenario, the task line, the think-aloud in at most eight short lines, and the log (step, element, capture region, what I tried, severity), and what I told back, each sentence true, false or guessed. Then the three worst problems across all scenarios, worst first, each with the smallest tweak that fixes it: tweak, don't redesign. Last, any stuck point that rests on an [assumed] Context line: name it as worth a real test with three users.
+Reply: the occasion; per scenario, the task line, the think-aloud in at most eight short lines, the log (step, element, capture region, what I tried, severity), what I told back, each sentence true, false or guessed. Then the three worst problems across all scenarios, worst first, each with the smallest tweak that fixes it, never a redesign. Last, any stuck point resting on an [assumed] Context line: name it as worth a real test with three users.
 ```

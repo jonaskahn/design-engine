@@ -9,7 +9,7 @@ Isolated, read-only reviewers (`extras/checks/review/page.md` → Shared rules) 
 Triggers: `extras/checks/review/page.md` → When.
 
 - **Isolation:** one `<section data-component>` of the component sheet (`extras/elements/component-sheet.md`), every catalog state. Judges anatomy, states, tokens, accessibility, themes.
-- **Context:** one component cluster or section on a screen. Judges use in place: role, hierarchy in its region, real content fit, responsive form per width, states this screen reaches. Cites the sheet verdict; never re-judges what it verified unchanged. No sheet yet: context only, card from DESIGN.md, catalog and platform defaults.
+- **Context:** one component cluster or section on a screen. Judges use in place: role, hierarchy in its region, real content fit, responsive form per width, states reached here. Cites the sheet verdict; never re-judges what it verified unchanged. No sheet yet: context only, card from DESIGN.md, catalog, platform defaults.
 
 ## Units
 
@@ -59,11 +59,11 @@ prior: { verified: 2026-12-10, fingerprint: 9f3c1a2b7d04 }
 - **Interaction reviewer,** second, for composite units (form, table or data view, dialog, command palette, checkout step): `extras/checks/review/prompts/interaction.md`.
 - **Cap:** 8 agents per round. Over 8: batch atoms (badge, divider, kbd, link, tooltip, avatar, spinner, skeleton), up to 4 units per agent. Still over, order: new, changed, holds a probe Floor or Hard finding, composite, atom. Past the cap: Build Notes `not reviewed (cap)`, never dropped silently.
 - **Deterministic first:** scan and probe run before any agent; their findings enter the packet to confirm or refute, never to restate.
-- **Skip:** no agent when the fingerprint matches the last `## Verification` entry and no token, reset or global rule the unit reads has changed.
+- **Skip:** no agent when the fingerprint matches the last `## Verification` entry and no token, reset or global rule the unit reads changed.
 
 ## Packet
 
-About 6k tokens of text, at most 3 contact sheets and 1 locator thumbnail, atom batches too. Only:
+About 6k tokens of text, at most 3 contact sheets, 1 locator thumbnail, atom batches too. Only:
 
 1. `extras/checks/review/prompts/component.md`, placeholders filled.
 2. The target card.
@@ -75,19 +75,19 @@ About 6k tokens of text, at most 3 contact sheets and 1 locator thumbnail, atom 
 
 ## Output
 
-JSON only, shaped as `extras/checks/review/prompts/component-output.md`. Severity, evidence, cap: `checks/quick-check.md` → Severity. The reviewer chooses a level only for a Soft issue (P1 when it blocks a task, else P2) and for polish (P3). Every `measured` number comes from the probe slice.
+JSON only, shaped as `extras/checks/review/prompts/component-output.md`. Severity, evidence, cap: `checks/quick-check.md` → Severity. The reviewer chooses a level only for a Soft issue (P1 when it blocks a task, else P2) and polish (P3). Every `measured` number comes from the probe slice.
 
 ## Merge
 
 1. Key = rule + root cause: the rule or token that won in `cascade`, else component + property.
-2. One root cause in 2 or more units: one base-layer finding (token, reset or global), first.
-3. Agent and probe disagree: re-probe; the number wins, the loser goes in Build Notes as a false positive.
+2. One root cause in 2+ units: one base-layer finding (token, reset or global), first.
+3. Agent and probe disagree: re-probe; the number wins, the loser goes in Build Notes as false positive.
 4. A fix changing anything under `locked` or `exceptions` is dropped, unless it breaks a floor: then a **Recommended** option to the user (`rules/base.md` → Precedence).
 5. Same element as a page finding: `extras/checks/review/page.md` → Shared rules.
 
 ## Gate step 4b
 
-After the page review (`extras/checks/gate.md` → Review), in parallel when possible. Web and email. Score field: `extras/checks/gate.md` → Score and loop; `inline` added when the main chat reviewed, or `units: not checked on screen`. An open P0 or P1 fails the gate.
+After the page review (`extras/checks/gate.md` → Review), in parallel when possible. Score field: `extras/checks/gate.md` → Score and loop; `inline` added when the main chat reviewed, or `units: not checked on screen`. An open P0 or P1 fails the gate.
 
 ## Loop
 

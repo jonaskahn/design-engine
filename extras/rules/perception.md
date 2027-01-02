@@ -12,11 +12,11 @@ Load only inside the perception reviewer's packet (`extras/checks/review/prompts
 | fact | test on the captures | maps to |
 |---|---|---|
 | Central vision is narrow; the periphery catches motion and big shapes | key message and action inside the first focal area; nothing moving in the periphery during a task | UX-S2 |
-| People see what they expect to see | controls where this platform puts them; a changed convention is a finding | UX-H12 |
-| Faces, people and eyes pull the gaze | a photo's gaze leads to the content or action, never away | UX-S2 |
+| People see what they expect | controls where this platform puts them; a changed convention is a finding | UX-H12 |
+| Faces, people and eyes pull the gaze | a photo's gaze leads to content or action, never away | UX-S2 |
 | Grouping comes from space and lines first | groups visible on the blurred capture without reading | UX-S6 |
 | Red and green, blue on red, low contrast fail many viewers | grayscale capture keeps every state and series apart | UX-F2 |
-| Scanning follows the layout, not a fixed pattern | the scan path on the blurred capture meets title, content, action in that order | UX-S2 |
+| Scanning follows the layout, not a fixed pattern | the blurred capture's scan path meets title, content, action in that order | UX-S2 |
 
 ## Reading
 
@@ -31,10 +31,10 @@ Load only inside the perception reviewer's packet (`extras/checks/review/prompts
 
 | fact | test on the captures | maps to |
 |---|---|---|
-| Working memory holds few items, and interruption wipes it | no value to carry across screens; interrupted work resumes in place | UX-H8 |
+| Working memory holds few items; interruption wipes it | no value to carry across screens; interrupted work resumes in place | UX-H8 |
 | Recognition beats recall | options shown, recent items offered, fields prefilled | none |
 | People forget and rebuild memories | confirmation and closure restate what happened (amount, recipient, date) | UX-S10 |
-| Chunks of three or four are easier to keep | codes, numbers and steps chunked | none |
+| Chunks of three or four keep better | codes, numbers and steps chunked | none |
 
 ## Attention
 
@@ -52,5 +52,5 @@ Load only inside the perception reviewer's packet (`extras/checks/review/prompts
 | Progress toward a goal raises effort | steps and remaining work visible | UX-S10 |
 | People decide fast and justify later | the recommended or default option is the safe one for the user | UX-F3, UX-H9 |
 | Too many options lower satisfaction | comparisons limited and differences shown | UX-H2 |
-| People fear losing more than they value gaining | loss framing never used to pressure | UX-H9 |
+| People fear loss more than they value gain | loss framing never used to pressure | UX-H9 |
 | Mistakes are certain | errors prevented, explained, recoverable | UX-H5, UX-H7, UX-S9 |

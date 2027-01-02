@@ -24,7 +24,7 @@ TASK:
 1. Five-second: what is this, for whom, the one thing to do here?
 2. Trunk test, non-home screen, not an email (UX-H1).
 3. Clickability map (UX-H3).
-4. Primary path: rate each top-task step self-evident, needs a moment, or needs explanation (UX-H2); note steps that aren't mindless choices. Daily use: also note each step repeated at every visit, and each frequent action with no faster path (UX-S11).
+4. Primary path: rate each top-task step self-evident, needs a moment, or needs explanation (UX-H2); note steps that aren't mindless choices. Daily use: also note each step repeated at every visit and each frequent action with no faster path (UX-S11).
 5. Gulf check per action: can the user tell what it does and that it worked? (UX-H6, UX-S10)
 5b. Custom control on a top task: will the user notice it, know what it does, and see that it worked? A no is P1.
 6. Failure walk: one error, one destructive action, one back navigation mid-task (UX-H5, UX-H7, UX-H8); from the walk results, else the states shown.

@@ -1,6 +1,6 @@
 # Verify
 
-After every build or fix, on each created or changed page or screen, with the tools at hand. List what needs a device, OS or person you lack. Never skip silently. Native target or design-only native preview: also `extras/checks/verify-native.md`.
+After every build or fix, on each created or changed page or screen, with the tools at hand. List what needs a device, OS or person you lack; never skip silently. Native target or design-only native preview: also `extras/checks/verify-native.md`.
 
 ## Tokens
 
@@ -8,7 +8,7 @@ Tokens changed and CLI present: `npx --no-install @google/design.md spec --rules
 
 ## Accessibility
 
-Run the profile's `Verification tools` (web: axe-core, Lighthouse). When the project has axe-core, the probe runs it in every state it reaches, so also with menus and dialogs open: don't run it apart. Its results are data; `rules/base.md` → Tiers decides what counts. The summary says `axe: not installed`: report that, never install it unasked. axe can't see the order of focus or whether focus is visible: the keyboard pass below stays.
+Run the profile's `Verification tools` (web: axe-core, Lighthouse). Project has axe-core: the probe runs it in every state it reaches, menus and dialogs open too. Don't run it apart. Its results are data; `rules/base.md` → Tiers decides what counts. The summary says `axe: not installed`: report that, never install it unasked. axe can't see focus order or whether focus is visible: the keyboard pass below stays.
 
 ## Visual
 
@@ -34,7 +34,7 @@ A screen with a comparison (`direction/first-view.md`) or a page (`rules/website
 node <skill-dir>/extras/scripts/measure.mjs http://localhost:3000/requests first.json --first-view --lead '.days-left' --idea '.who-stays'
 ```
 
-It prints the headline against the largest section heading, the filled buttons with their words, how many screens long the page is, the size of the deciding value against normal text, whether value and special idea are whole in the first view, the biggest empty piece in a panel, and each strong color with its share. They are facts, not a grade: more color is not better, and nobody designs for the number. A value under `LEAD.times`, a page headline under `LEAD.headline`, a second filled button, an idea out of view or a piece over `LEAD.empty` is a reason to look at that place; what you see decides. A chosen tab or chip can look like a button: read its words. Name the job of each color yourself, the script can't know it.
+It prints: headline against the largest section heading; filled buttons with their words; page length in screens; size of the deciding value against normal text; whether value and special idea are whole in the first view; biggest empty piece in a panel; each strong color with its share. Facts, not a grade: more color is not better, nobody designs for the number. A value under `LEAD.times`, a page headline under `LEAD.headline`, a second filled button, an idea out of view or a piece over `LEAD.empty` is a reason to look there; what you see decides. A chosen tab or chip can look like a button: read its words. Name each color's job yourself: the script can't know it.
 
 ### Preview frames
 
@@ -55,7 +55,7 @@ Check against `elements/motion.md` → Eye comfort:
 
 ## Manual passes
 
-The failure walk comes first (`checks/quick-check.md` → Failure walk); the gate's reviewers get its results. Then, reporting any not possible here: keyboard-only (all actions reachable, visible focus, logical order, shortcuts on sovereign desktop tools) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
+First the failure walk (`checks/quick-check.md` → Failure walk); the gate's reviewers get its results. Then, reporting any not possible here: keyboard-only (all actions reachable, visible focus, logical order, shortcuts on sovereign desktop tools) · screen reader (VoiceOver, TalkBack, Narrator, Orca, NVDA) · 320 px reflow on web · reduced motion on.
 
 ## Gate
 
@@ -64,7 +64,7 @@ Run `extras/checks/gate.md` on the build, then check the prompt's acceptance cri
 ## Library sync
 
 With a library (`extras/delivery/library.md` → Sync rules):
-- each built or touched component and screen has a file with `source`, `status`, and a `## Verification` entry dated today;
+- each built or touched component and screen has a file with `source`, `status`, a `## Verification` entry dated today;
 - indexes match files on disk; no raw token value in library files (grep hex, px, font names against the front matter);
 - each screen's Components table matches the rendered code; each component's `Used in` lists the screen;
 - web: `sheet-check.mjs` on the component sheet shows no Hard finding (`extras/elements/component-sheet.md` → Keep in step);
@@ -74,14 +74,14 @@ With a library (`extras/delivery/library.md` → Sync rules):
 
 Checks the rendered screen, not the source (`rules/build.md` → Screen is the truth). Kit, exit codes, raw records: `extras/scripts/probe/README.md`. One spec per screen or preview page from `extras/delivery/templates/probe-spec.md`, at `.design-engine/probes/<screen>.probe.mjs`.
 
-- **Covers:** every changed screen in every reachable state, shipped theme and spec device frame. A state the screen can't show goes in `noStates` with a reason, so the summary shows it skipped on purpose.
+- **Covers:** every changed screen in every reachable state, shipped theme and spec device frame. A state the screen can't show: `noStates` with a reason, so the summary shows it skipped on purpose.
 - **Checks:** `extras/scripts/probe/README.md` → Checks, with the `part` group of `extras/platforms/<platform>/tokens.json`. An unconfirmed value is reported Soft with that note, never Hard.
 - **Native:** `extras/checks/verify-native.md` → Probe and comfort.
-- **Ask first:** the first time, before writing into the project: "May I keep the screen checks in `.design-engine/`, so they can run again? **Recommended: yes** for a project you keep." On a yes, also offer the line for `.gitignore`. No, no answer or unattended: spec and output go in a temp folder (`--out <dir>`), deleted after the report. A folder that already exists is the yes.
-- **Text on a picture:** a ◐ names the hardest word and its ratio. Look there; hard to read: a contrast finding (`rules/base.md` → Floors). The crop moves the picture, so look at every theme and width.
-- **Not measured:** video, moving grounds and the rest the probe lists with a reason. Look at each one in the capture, word by word. Never report it as passed; still open: say "not measured" in the report.
+- **Ask first:** the first time, before writing into the project: "May I keep the screen checks in `.design-engine/`, so they can run again? **Recommended: yes** for a project you keep." On a yes, also offer the line for `.gitignore`. No, no answer or unattended: spec and output go in a temp folder (`--out <dir>`), deleted after the report. An existing folder is the yes.
+- **Text on a picture:** a ◐ names the hardest word and its ratio. Look there; hard to read: a contrast finding (`rules/base.md` → Floors). The crop moves the picture: look at every theme and width.
+- **Not measured:** video, moving grounds and the rest the probe lists with a reason. Look at each in the capture, word by word. Never report it as passed; still open: say "not measured" in the report.
 - **Output:** `summary.md`, `summary.json` and `units.json` stay in the project's `.design-engine/probes/<screen>/`. Nothing goes to the user store. `review`: spec and output in a temp folder (`--out <dir>`; a `url` that is a file: absolute path), deleted after the report.
-- **Template:** a page that still shows `{{placeholders}}` (a design canvas file, a mail template) is not judged. Probe a copy filled with real values.
+- **Template:** a page still showing `{{placeholders}}` (design canvas file, mail template) is not judged. Probe a copy with real values.
 - **Nothing rendered, or another screen** (its proof is missing, blank, sign-in, wrong address or theme): exit 3; the summary opens with **Not checked on screen**; carry that line as is into gate score and report.
 
 ## Rendered comfort
@@ -93,7 +93,7 @@ node <skill-dir>/extras/scripts/measure.mjs http://localhost:3000/orders measure
 node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures measures.json
 ```
 
-`measure.mjs` needs Playwright. Read ◐ findings against screenshots: contradicted, a false positive listed in Build Notes; real, fixed or recorded as an exception. Native: `extras/checks/verify-native.md` → Probe and comfort.
+`measure.mjs` needs Playwright. Read ◐ findings against screenshots. Contradicted: false positive, listed in Build Notes. Real: fix or record as an exception. Native: `extras/checks/verify-native.md` → Probe and comfort.
 
 ## Report
 

@@ -5,7 +5,7 @@ Shared rules: `extras/checks/review/page.md`. `{contract}`: the target's column 
 ---
 
 ```text
-Platform tester: you check that this screen keeps the duties of the platform it runs on. You see it for the first time.
+Platform tester: you see this screen for the first time and check that it keeps its platform's duties.
 Read only: never edit files or start agents.
 Judge duties, never looks. A custom look is a choice, not a finding.
 

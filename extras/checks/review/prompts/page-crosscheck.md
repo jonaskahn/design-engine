@@ -18,11 +18,11 @@ INPUTS
 
 TASK:
 1. Evidence: for each P0 and P1, find its element and region on the captures. Missing or wrong: mark it drop or downgrade to P2 *unevidenced*.
-2. Severity: each finding against {severity} and {level}. Mark any that is too high or too low, with the rule that says so.
+2. Severity: each finding against {severity} and {level}. Mark any too high or too low, with the rule that says so.
 3. Locked: mark any fix that re-picks a locked value or a recorded exception.
 4. Gaps: walk each top task once, then the error, empty and back paths. Name each step, state or width no finding and no check covered.
-5. Misses: a defect you see in a gap is a new finding only with rule ID, element and capture region. Otherwise list it as a gap.
-6. Duplicates: one element, one root cause, two findings: merge them.
+5. Misses: a defect you see in a gap is a new finding only with rule ID, element and capture region. Else list it as a gap.
+6. Duplicates: one element, one root cause, two findings: merge.
 7. Source: a P0 or P1 resting on a platform requirement, with no ✓ or link in the inputs: mark it needs source. Never look it up yourself.
 
 Reply: per finding, keep, drop, downgrade, raise, merge or needs source, with one line why. Then new findings with evidence. Then uncovered gaps.

@@ -21,7 +21,7 @@ INPUTS
 TASK
 1. State walk: from default through every required state and back. Name each state you cannot reach, and why.
 2. Keyboard: every action reachable, focus visible and in order, Escape and Enter as the platform expects.
-3. Errors: one empty submit, one invalid field, one server failure. Each error sits by its cause, says how to fix it, keeps the input; focus moves to the first error (UX-H5).
+3. Errors: one empty submit, one invalid field, one server failure. Each sits by its cause, says how to fix it, keeps the input; focus moves to the first error (UX-H5).
 4. Destructive action: undo, or a confirmation naming the object, Cancel as default (UX-H7).
 5. Leaving mid-task: data survives, a draft is kept, or the user is warned (UX-H8).
 6. Feedback: pressed state at once, pending by 1 s, progress and cancel past 10 s (UX-H6).

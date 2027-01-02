@@ -1,12 +1,12 @@
 # Extras
 
-Read in stage 1 when this file exists. It adds depth to core and never lowers a core rule. Each row names when an extra file loads: with the stage it names, in the same call, and never outside its case.
+Read in stage 1 when this file exists. It adds depth to core and never lowers a core rule. Each row names when an extra file loads: with its stage, in the same call, never outside its case.
 
 Contents: Plugin · Targets · Every mode · What extras add to a core step · Cases · By mode · Never read
 
 ## Plugin
 
-The Claude Code plugin keeps this folder beside the skill: two folders above `SKILL.md`. There, this section is all that applies: more places to design for, no heavier checks. A path that starts with `extras/` is read from that folder, every other path from the skill folder. `part` loads none of it.
+The Claude Code plugin keeps this folder beside the skill: two folders above `SKILL.md`. There only this section applies: more places to design for, no heavier checks. A path that starts with `extras/` is read from that folder, every other path from the skill folder. `part` loads none of it.
 
 | case | files |
 |---|---|
@@ -18,21 +18,21 @@ The Claude Code plugin keeps this folder beside the skill: two folders above `SK
 | public kiosk | `extras/products/public-kiosk.md` |
 | a brand, app or style named as the reference; `mirror` | `extras/references/index.md`, then only that `extras/references/brands/<slug>.md`, or `extras/references/styles.md`; picked: `extras/references/lock-in.md` |
 
-Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component sheet, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check and the step is left out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
+Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component sheet, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check; leave the step out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
 
 ## Targets
 
-- **email**, marketing, newsletter or transactional: `extras/products/email.md` and `extras/platforms/email/look.md` in stage 1, as its profile and surface; `extras/platforms/duties/email.md` with the check. `extras/products/email.md` → Changes to the core steps says which core files and steps it drops.
-- **desktop, GNOME or KDE:** `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, beside `products/desktop-app.md`. GNOME keeps standard Adwaita metrics at every density: `.compact` is for status pages only. KDE settings follow its own apply model.
+- **email**, marketing, newsletter or transactional: `extras/products/email.md` and `extras/platforms/email/look.md` in stage 1, as its profile and surface; `extras/platforms/duties/email.md` with the check. `extras/products/email.md` → Changes to the core steps names the core files and steps it drops.
+- **desktop, GNOME or KDE:** `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, beside `products/desktop-app.md`. GNOME keeps standard Adwaita metrics at every density: `.compact` for status pages only. KDE settings follow its own apply model.
 - **Qt**, mobile or desktop: also `extras/platforms/qt/look.md`; its → Detect joins `intake/project.md` → Scan list.
 - Desktop Linux preview: `extras/platforms/<os>/frame.md`.
 - **Inside another app, game, TV, terminal:** core files hold the whole profile. The gate judges by → Duties of that file. The probe reads their HTML preview, but its web text and target numbers don't judge a TV, a game or a terminal: write those rows `Not measured`.
 
 ## Every mode
 
-- **Check** (`checks/quick-check.md`) grows into the full gate: `extras/checks/gate.md` loads beside it. Read the app's own look with `extras/checks/review/look.md` first, on every app type.
+- **Check** (`checks/quick-check.md`) grows into the full gate: `extras/checks/gate.md` loads beside it. First read the app's own look with `extras/checks/review/look.md`, on every app type.
 - **Market note:** `extras/markets/<locale>.md`, only when the task touches formats, script, type or color meaning. Starter notes: ja-JP, zh-CN, ko-KR, de-DE, en-GB, vi-VN. The Market line ends with `note: <file or user store>`.
-- **User store:** `extras/delivery/user-store.md` → Read, after the project's own files. A standing rule or an agreed fact is saved there.
+- **User store:** `extras/delivery/user-store.md` → Read, after the project's own files. Save a standing rule or an agreed fact there.
 
 ## What extras add to a core step
 
@@ -55,7 +55,7 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 | `modes/review.md`, 4. Report | the gate's score line, level first; native findings and readiness table: `extras/checks/review/native.md` → Report; heavy: the research check's three steps; contract rows not measured, by name |
 | `modes/review.md`, 6. Kept tests | the main chat tries them, not a reviewer. A capture that is blank, of another screen, a sign-in page or in the wrong theme shows nothing: its findings are "not checked" |
 | `modes/review.md`, 5. Learn | facts checked at the source, with link and date: `extras/delivery/user-store.md` → Facts |
-| `checks/stress.md` → Run it | the probe can do four of the tries: a hard text, offline, a slow answer, one server error (`extras/delivery/templates/probe-spec.md`, stress states). Still by hand: the rest of its rows |
+| `checks/stress.md` → Run it | the probe can do four of the tries: a hard text, offline, a slow answer, one server error (`extras/delivery/templates/probe-spec.md`, stress states). By hand: the rest of its rows |
 | `rules/build.md` → Screen is the truth | the probe reads the computed result: `extras/checks/verify.md` → Probe |
 | `delivery/handoff.md` | Build Notes also hold level, risk, research status and store writes with the undo line. A full library: one line per file with status, the sheet with its score line. Paste library files only when they couldn't be written and the user asked |
 | `elements/components.md` | catalog ids, states and sheet tier: `extras/elements/component-sheet.md` → Catalog |
@@ -94,7 +94,7 @@ In every mode. With the named stage, or beside the file that names it.
 | elevation, shapes or iconography file, or multi-target screen | `extras/delivery/templates/library-files-extra.md` |
 | email target | `extras/checks/gate-limits.md` |
 | comfort finding reported or waived | `extras/rules/comfort-findings.md` |
-| subagents cannot be created or are not permitted, one failed and left steps open, or nothing rendered | `extras/checks/review/fallbacks.md` |
+| subagents cannot be created or are not permitted, one failed with steps left open, or nothing rendered | `extras/checks/review/fallbacks.md` |
 | component sheet asked, or one exists (web) | `extras/elements/component-sheet.md`; outside the pilot also `extras/elements/component-sheet-sync.md`; created, not only updated: also `extras/delivery/templates/component-sheet.md` |
 
 ## By mode
@@ -111,7 +111,7 @@ Added to the same stage in `SKILL.md` → Load batches and in each mode file →
 ## Never read
 
 - `extras/platforms/ios/tokens.json` and `extras/platforms/android/tokens.json`: the probe reads them. Exception: one group while drawing a preview, iOS `color` (for macOS too) or Android `motion`.
-- `extras/platforms/<os>/tokens.json` for macOS, Windows, GNOME and KDE holds one group and nothing else: `tracking` for macOS, `color` for the others (Windows hex is #RRGGBBAA). Only while drawing a preview.
+- `extras/platforms/<os>/tokens.json` for macOS, Windows, GNOME and KDE holds one group only: `tracking` for macOS, `color` for the others (Windows hex is #RRGGBBAA). Only while drawing a preview.
 - `extras/references/brands/<slug>.tokens.json`: only at lock-in (`extras/references/lock-in.md`).
-- `extras/checks/review/prompts/`: only the one being sent, or the one whose pass runs now in the main chat.
-- `extras/rules/psychology.md`, `extras/rules/perception.md`: only inside their reviewer's packet, or during their own pass in the main chat; never while building.
+- `extras/checks/review/prompts/`: only the one being sent, or whose pass runs now in the main chat.
+- `extras/rules/psychology.md`, `extras/rules/perception.md`: only in their reviewer's packet, or during their own pass in the main chat; never while building.

@@ -1,8 +1,8 @@
 # Research brief: web
 
-Shared rules: `extras/intake/research.md` → Heavy research. One brief per agent, one question per brief; how many agents, and each one's `{searches}`: Heavy research. `{question}` and `{look_at}` from the table, or your own for a question it does not hold. `{subject}`: general words only, such as "food delivery checkout on Android". Never the project's name, client, code, copy or screenshots. One exception, for the name alone: `extras/intake/research.md` → Heavy research. Settle it before sending; name private: leave store reviews out.
+Shared rules: `extras/intake/research.md` → Heavy research. One brief per agent, one question per brief; how many agents, and each one's `{searches}`: Heavy research. `{question}` and `{look_at}` from the table, or your own for a question it lacks. `{subject}`: general words only, such as "food delivery checkout on Android". Never the project's name, client, code, copy or screenshots. One exception, for the name alone: `extras/intake/research.md` → Heavy research. Settle it before sending; name private: no store reviews.
 
-Split a row when it holds two questions, such as two platforms. Leave out a row nothing depends on.
+Split a row with two questions, such as two platforms. Leave out a row nothing depends on.
 
 | agent | question | look at |
 |---|---|---|
@@ -26,9 +26,9 @@ INPUTS
 - Searches you may run: {searches}
 
 TASK:
-1. Run at most {searches} searches, and open no more pages than that. Stop earlier when the question is answered. Prefer the owner of the fact over someone who quotes it.
-2. Keep a fact only when you read it on the page itself, never from a search summary or from memory.
-3. Drop facts everyone knows and facts that would change nothing on a screen.
+1. Run at most {searches} searches and open no more pages than that. Stop once the question is answered. Prefer the owner of the fact over someone who quotes it.
+2. Keep a fact only when you read it on the page itself, never from a search summary or memory.
+3. Drop facts everyone knows or that would change nothing on a screen.
 4. A shipped app is an example, never a rule. Say what it does, not that others should.
 5. Nothing useful found: say so. Never fill the list.
 

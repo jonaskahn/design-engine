@@ -21,4 +21,4 @@ node <skill-dir>/extras/scripts/measure.mjs preview.html measures.json --width 4
 node <skill-dir>/scripts/slop-scan.mjs preview.html --measures measures.json --platform ios
 ```
 
-- Native builds check comfort with the probe, not on trust in platform controls.
+- Native builds: check comfort with the probe, not on trust in platform controls.

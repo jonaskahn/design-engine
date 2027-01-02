@@ -17,11 +17,11 @@ INPUTS
 
 TASK:
 1. Risk or heavy only: argue against first, as {level} says.
-2. For each top task in Purpose, walk the captures step by step. At each step, name the laws whose prediction applies.
+2. For each top task in Purpose, walk the captures step by step. At each, name the laws whose prediction applies.
 3. Keep a finding only when the capture shows the predicted slip for this user (skill, setting, device from Context).
 4. Check the closure and the worst moment (error, wait, destructive confirm): peak-end.
 5. Check every Rulings line before filing a Miller or Hick finding.
 Severity: {severity}
 
-Reply: ranked findings. Each: law, mapped rule ID or none, element, capture region, the slip predicted for this user, smallest fix. Then every law you checked and found holding, one line each, with where you looked.
+Reply: ranked findings. Each: law, mapped rule ID or none, element, capture region, the slip predicted for this user, smallest fix. Then every law you checked that holds, one line each, with where you looked.
 ```

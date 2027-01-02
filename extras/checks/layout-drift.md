@@ -11,8 +11,8 @@ node <skill-dir>/extras/scripts/measure.mjs http://localhost:3000/orders before.
 node <skill-dir>/scripts/slop-scan.mjs <changed files> --measures after.json --baseline before.json
 ```
 
-  `--scope` is the changed part: regions inside may change; regions holding it may grow in height, never width. ◐ `layout-drift` lists other regions moved or resized past the `DRIFT` table; ◐ `first-view-loss` says when the first view shows over a fifth fewer rows or numbers; `off-scale-breakpoint` flags media queries outside `settings.breakpoints`;
+  `--scope` is the changed part: regions inside may change, regions holding it may grow in height, never width. ◐ `layout-drift` lists other regions moved or resized past the `DRIFT` table; ◐ `first-view-loss` says when the first view shows over a fifth fewer rows or numbers; `off-scale-breakpoint` flags media queries outside `settings.breakpoints`;
 - native: diff the Baseline screens' snapshot tests, no region dump;
 - design-only: beside the sibling screen's capture: same shell, container, template.
 
-Real drift: fix, or widen the boundary with the user's yes. Contradicted by the captures: a false positive, listed in Build Notes.
+Real drift: fix, or widen the boundary with the user's yes. Contradicted by the captures: false positive, listed in Build Notes.

@@ -2,7 +2,7 @@
 
 Contents: Layers · Evidence levels · Report · Captures first
 
-How review and the gate judge a native screen, once its look is read (`extras/checks/review/look.md`). Judge a custom look against its own system and the platform contract, never against the OS look it chose not to use. Loads for native targets (`SKILL.md` → Load batches).
+How review and gate judge a native screen, once its look is read (`extras/checks/review/look.md`). Judge a custom look against its own system and the platform contract, never against the OS look it chose not to use. Loads for native targets (`SKILL.md` → Load batches).
 
 ## Layers
 
@@ -16,12 +16,12 @@ How review and the gate judge a native screen, once its look is read (`extras/ch
 - One look and behavior per component across screens and targets.
 - Custom controls look operable, carry a name and show their state.
 - States complete: pressed, focus, disabled, error, loading, empty.
-- Every replaced native system still does its job: a custom back, picker, sheet or title bar keeps its contract rows.
+- Every replaced native system still does its job: custom back, picker, sheet or title bar keeps its contract rows.
 - Tokens, not raw values; navigation stable across screens.
 - Brand restrained: accent on few elements, content first.
 - Chosen departures recorded in the ledger. An unrecorded mixed look is P2.
 
-**Idiom under a custom look:** at most one uncounted P3 note per screen, only when a native part would cost the user less. An idiom worry that hurts the user counts as a contract or own-system finding instead.
+**Idiom under a custom look:** at most one uncounted P3 note per screen, only when a native part would cost the user less. An idiom worry that hurts the user is a contract or own-system finding instead.
 
 **Severity by layer** (evidence rules: `checks/quick-check.md` → Severity):
 
@@ -36,7 +36,7 @@ Contract findings: `platforms/duties/all.md` → Judging.
 
 **Walkthrough** for each custom control on a top task: question 2 of `checks/quick-check.md` → Four questions.
 
-**Game engines:** the contract covers only what the engine exposes. Say which items it cannot reach.
+**Game engines:** the contract covers only what the engine exposes. Name the items it cannot reach.
 
 ## Evidence levels
 
@@ -60,7 +60,7 @@ Contract findings: `platforms/duties/all.md` → Judging.
 
 ## Captures first
 
-Before the reviewers see a native preview or build:
+Before reviewers see a native preview or build:
 
 1. Key screen drawn or captured at large text (iOS AX5, Android 200%, Windows 225%) and in high contrast: no clipping, no overlap.
 2. Native build with a runner: capture and dump the tree (E3). No runner: report the level reached, never a pass.

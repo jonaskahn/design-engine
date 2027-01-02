@@ -1,6 +1,6 @@
 # Page review
 
-A builder rationalizes its own choices; a reviewer that never saw the reasoning catches what the builder explains away. Page reviewers judge only what needs the whole screen: composition, hierarchy, flow, fit with sibling screens. Each component's anatomy, states, tokens and accessibility: `extras/checks/review/component.md`. Cross-component consistency (every button one height and radius) is the probe's `consistency` check, not a reviewer's.
+A builder explains away its own faults; a reviewer that never saw the reasoning catches them. Page reviewers judge only what needs the whole screen: composition, hierarchy, flow, fit with sibling screens. Each component's anatomy, states, tokens and accessibility: `extras/checks/review/component.md`. Cross-component consistency (every button one height and radius) is the probe's `consistency` check, not a reviewer's.
 
 ## Reviewers
 
@@ -41,23 +41,23 @@ Wherever the UX lens runs, its companions join by the screen's level (`extras/ch
 | medium | ✓ one occasion | ✓ | ✓ | ✓ | pilot of a new design or reshape; risk screen of a build | ✓ |
 | heavy | ✓ two occasions | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-"Builds only": every mode except `review`. A light `review` runs the anti-slop and UX lens alone, with no component review, and its report names what did not run.
+"Builds only": every mode except `review`. A light `review`: anti-slop and UX lens alone, no component review; its report names what did not run.
 
-The platform contract reviewer runs on every app type, with the target's contract file. On native screens the anti-slop reviewer gets only the tells the look allows (`extras/checks/review/native.md` → Layers). Under `custom` or `mixed`: alignment judges the own system against `settings.design-system` or the app's repeated components; the UX lens walks each custom control on a top task.
+The platform contract reviewer runs on every app type, with the target's contract file. On native, the anti-slop reviewer gets only the tells the look allows (`extras/checks/review/native.md` → Layers). Under `custom` or `mixed`: alignment judges the own system against `settings.design-system` or the app's repeated components; the UX lens walks each custom control on a top task.
 
 Run in parallel when the host has subagents and permits them; else one after another in the main chat (`extras/checks/review/fallbacks.md` → Passes). Reviewers never see each other's findings, nor the component reviewers'. Only the cross-check sees them, after the merge.
 
 ## Shared rules
 
-- **Read-only.** No edit tools, no Agent tool. A reviewer reads its inputs and returns findings; the builder fixes.
-- **Fixed brief.** Start each reviewer from its brief file. Fill placeholders from its listed inputs, nothing else. `{units_not_reviewed}`: units no component review ran on.
-- **Context packet.** `{context}` in every brief. Fill it once per screen, before any reviewer starts.
-- **Isolation.** A fresh agent with only the listed inputs (`extras/checks/review/context.md` → Fresh start). The role line says it sees this for the first time.
+- **Read-only.** No edit tools, no Agent tool. A reviewer returns findings; the builder fixes.
+- **Fixed brief.** Start each reviewer from its brief file. Fill placeholders from its listed inputs only. `{units_not_reviewed}`: units no component review ran on.
+- **Context packet.** Fill `{context}` once per screen, before any reviewer starts.
+- **Isolation.** A fresh agent with only the listed inputs (`extras/checks/review/context.md` → Fresh start). Its role line says it sees this for the first time.
 - **Whole screen only.** A defect inside one component goes to its unit reviewer. A page reviewer reports it only when no component review ran on that unit, and says so.
 - **Severity, evidence, rank, cap, targeted fixes:** `checks/quick-check.md` → Severity.
-- **Merge.** The builder merges outputs. One element flagged twice: one finding at the higher severity, both rule IDs.
+- **Merge.** The builder merges outputs. One element flagged twice: one finding, higher severity, both rule IDs.
 - **Fix loop:** `checks/quick-check.md` → Fix loop; its two-loop limit covers all page reviewers together.
-- **No subagents,** because the host cannot create them or does not permit them: the main chat runs the same reviews, `extras/checks/review/fallbacks.md`.
+- **No subagents,** cannot be created or not permitted: same reviews in the main chat, `extras/checks/review/fallbacks.md`.
 
 ### Failed subagent
 
@@ -67,17 +67,17 @@ One that errors, times out, comes back empty or ignores its reply shape. That is
 - **Steps of its brief without an answer** are done in this chat (`extras/checks/review/fallbacks.md` → Rules for each pass), no others and without a question.
 - The report names the reviewer and those steps. What nobody could do is **not done**, never a pass, also in the score line.
 
-The same rule covers component, cross-check and web research agents.
+Same for component, cross-check and web research agents.
 
 ## Cross-check
 
 A fresh auditor after the merge, at medium and heavy (`extras/checks/review/context.md` → Level): `extras/checks/review/prompts/page-crosscheck.md`.
 
-- **Inputs:** the packet, the captures, the merged findings with reviewer names removed, and what each reviewer and check covered.
+- **Inputs:** packet, captures, merged findings with reviewer names removed, what each reviewer and check covered.
 - **Evidence, not taste.** It keeps, drops, downgrades, raises or merges findings, and names gaps no reviewer covered. A new finding needs full evidence.
 - **The builder applies every verdict.** Only a probe number overrules one; the loser goes in Build Notes as a false positive.
 - **Needs source:** the builder looks the rule up, or lowers the finding (`extras/intake/research.md` → Review).
-- **Once per loop,** on that loop's merged findings. Its raises and new findings join the fix loop.
+- **Once per loop,** on that loop's merged findings. Raises and new findings join the fix loop.
 
 ## Record
 

@@ -1,6 +1,6 @@
 # Comfort: scanner and probe
 
-Loaded on demand from `rules/comfort.md`, which holds levels and principles. Numbers: `COMFORT` (`rules/numbers.md`).
+Loaded on demand from `rules/comfort.md` (levels and principles). Numbers: `COMFORT` (`rules/numbers.md`).
 
 ## Scanner rules
 
@@ -22,10 +22,10 @@ One comfort rule is Hard, not ◐: it is a bug, not taste.
 | `cascade-floor` | source (CSS and markup) | reset or global rule (`button{padding:0}`, `.app button{…}`) or inline `style` that beats a component rule and leaves a box under its padding floor. Fix the reset, not the component (`rules/build.md` → Screen is the truth) |
 
 - **Waive** a deliberate value under Deliberate exceptions (`` - `tight-padding`: card — dense log viewer · locked · 2026-12-12 ``) or inline with `slop-ok` (a Hard rule: with its reason).
-- **Rendered values** (computed padding, inherited leading, group gaps) need a rendered page: `extras/checks/verify.md` → Rendered comfort. Without the file, source rules run and `group-gap` is skipped.
-- **On screen:** the probe checks the padding that wins after the cascade, left vs right, top vs bottom. It also checks the visual inset of icon-only controls (`COMFORT` `icon` row). It runs in every state and theme (`extras/checks/verify.md` → Probe). A source value that the screen does not show counts for nothing.
+- **Rendered values** (computed padding, inherited leading, group gaps) need a rendered page: `extras/checks/verify.md` → Rendered comfort. Without the file, source rules run; `group-gap` is skipped.
+- **On screen:** the probe runs in every state and theme (`extras/checks/verify.md` → Probe). It checks the padding that wins after the cascade, left vs right, top vs bottom, and the visual inset of icon-only controls (`COMFORT` `icon` row). A source value the screen does not show counts for nothing.
 - **Report line:** `tight-padding: .card 8px (top) · expected ≥ 16px at regular · use a spacing step`.
 
 ## Tuning
 
-Numbers are starting values. When the evals show a rule flagging good designs or missing bad ones, change the `COMFORT` table, not the prose, and record it in CHANGELOG. A ◐ rule becomes Soft only after the evals agree with reviewers.
+Numbers are starting values. Evals show a rule flagging good designs or missing bad ones: change the `COMFORT` table, not the prose, and record it in CHANGELOG. A ◐ rule becomes Soft only after the evals agree with reviewers.
