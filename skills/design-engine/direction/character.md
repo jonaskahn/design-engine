@@ -28,4 +28,5 @@ Camera, photo, music, drawing, writing: people make something, often with nothin
 - **The rest stays plain:** bars, back, dialogs, lists, forms.
 - **The work keeps at least half the height** of a phone screen. Tools take turns: one group open at a time, never rows on rows.
 - **The finished thing carries the idea too:** what people save, send or print.
+- **A look is picked by its result:** a filter, theme or brush shows its name and its effect on the person's own work where it is chosen.
 - An edit still has a before: `products/comparison.md` → Against before.

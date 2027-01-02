@@ -10,6 +10,7 @@
 - The stress test asks that a new shot or item is where people look for it, and that undo takes back sliders and switches too. Camera demos passed with shots that never reached the library and an undo that left the slider.
 - The report names the tasks walked to their end and those nobody walked. A demo shipped without undo or a saved message, and its report did not show that nobody had tried them.
 - Products that are about pictures get real ones: the user's, else openly licensed photos with their source and license, never passed off as the user's own. Drawn scenes made a camera demo's film looks hard to judge.
+- A tool for making shows each filter, theme or brush by its name and its effect on the person's work, where it is picked (`direction/character.md` → The tool in the hand).
 
 ## 5.4.8 — version tags
 
