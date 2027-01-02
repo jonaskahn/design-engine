@@ -1,6 +1,6 @@
 # GNOME — preview frame
 
-Window chrome for GNOME previews; load only to draw or check one. Rules, metrics, status marks and dates: `extras/platforms/gnome/look.md`.
+Load only to draw or check window chrome in a GNOME preview. Rules, metrics, status marks and dates: `extras/platforms/gnome/look.md`.
 
 ## Frame
 

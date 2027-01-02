@@ -1,7 +1,7 @@
 # GOV.UK Design System
 Source: https://design-system.service.gov.uk/ (colour, typeface, type scale, spacing, focus states, header, question pages) ; `govuk-frontend` 6.6.0 on npm (published)
 Verified as of: 2026-12-31
-Character: Clear, plain, and inclusive. Optimized for task completion by the widest possible public audience, not for brand expression.
+Character: Clear, plain, inclusive. Built for task completion by the widest possible public, not brand expression.
 Poor fit for: luxury/consumer brand sites
 Palette roles (v6, 2026): canvas `#FFFFFF`, tinted surface `#F4F8FB`, text `#0B0C0C`, muted text `#484949`, border `#CECECE`, input border `#0B0C0C`, focus yellow `#FFDD00`, link `#1A65A6` (hover `#0F385C`, visited `#54319F`), brand and header blue `#1D70B8`, success green `#0F7A52`, error red `#CA3535`
 Typography: GDS Transport, light and bold (GOV.UK services only — never ship it elsewhere). Off GOV.UK: Helvetica Neue → Helvetica → Arial. Body 19/25px; headings 24, 36, 48px on wide screens.

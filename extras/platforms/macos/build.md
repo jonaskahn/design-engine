@@ -1,6 +1,6 @@
 # macOS — native build
 
-APIs and test tools for a SwiftUI or AppKit build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/macos/look.md`.
+SwiftUI or AppKit build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/macos/look.md`.
 
 ## Motion APIs
 
@@ -31,7 +31,7 @@ APIs and test tools for a SwiftUI or AppKit build. Load only when a native build
 
 - **SwiftUI / AppKit:** native. Mac Catalyst gets the system treatment too.
 - **Electron / Tauri:** window vibrancy plus web content: close in look, not behavior. Keep native menus and traffic lights.
-- **Qt:** the Quick `macOS` style and the Widgets `macos` style draw controls natively; Switch and TabBar fall back to Fusion; structure (sidebar, toolbar, glass) is still yours to build (`extras/platforms/qt/look.md`).
+- **Qt:** the Quick `macOS` style and the Widgets `macos` style draw controls natively; Switch and TabBar fall back to Fusion; structure (sidebar, toolbar, glass) is yours to build (`extras/platforms/qt/look.md`).
 - **Flutter / Avalonia / Compose Desktop:** imitation. Keep native menu bar integration.
 
 ## Verification tools

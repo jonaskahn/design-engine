@@ -16,7 +16,7 @@ Never copy one system's surface to the other. Ask what people want to know, then
 
 ## Widget
 
-- **Sizes** ✓: no table in dp, because the grid differs by device. Google's best level: it can be resized to 2×1 and to at least two of 1×1, 2×2, 4×2, 4×4 cells. Design each of them, not one that stretches.
+- **Sizes** ✓: no table in dp, because the grid differs by device. Google's best level: resizable to 2×1 and to at least two of 1×1, 2×2, 4×2, 4×4 cells. Design each of them, not one that stretches.
 - **Fills its cells** ✓: a rectangle touches all four edges of its space.
 - **Corner** ✓: the system's own radius on the outside, never a fixed number (the phone maker sets it, 28 dp at most). Inside: that radius minus the padding.
 - **Or one shape:** a photo, weather or music widget may be a single expressive shape ✓.
@@ -27,7 +27,7 @@ Never copy one system's surface to the other. Ask what people want to know, then
 
 ## Live Update
 
-Android 16 and later. An ordinary notification that the system lifts to the top, with a small chip in the status bar.
+Android 16 and later. An ordinary notification the system lifts to the top, with a small chip in the status bar.
 
 - **Only when all three are true** ✓: it is going on now, the person started it, and minutes matter. Good: navigation, a call, a ride, food delivery.
 - **Not allowed** ✓: ads, promotions, chat, alerts, coming calendar events, shortcuts into the app.

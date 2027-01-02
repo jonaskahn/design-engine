@@ -4,17 +4,17 @@ Verified as of: 2026-12-15.
 
 Current: GNOME 51 "A Coruña" (2026-09-16) · libadwaita 1.10.0 (stable branch `libadwaita-1-10`) · GTK 4.23 · GNOME 50 / libadwaita 1.9 is oldstable; libadwaita `main` is 1.11.alpha · next check 2027-03 (GNOME 52 due 2027-03-17, alpha 2027-01-09)
 
-All sizes are CSS px at scale 1 unless they say sp or pt. "derived" means arithmetic on verified values (min-size plus padding), not a measured render.
+Sizes are CSS px at scale 1 unless marked sp or pt. "derived": arithmetic on verified values (min-size plus padding), not a measured render.
 
 Contents: When this is the default · Default · Recent changes · Default rules · Foundations · Control metrics · Structure · Native parts · Accessibility settings · Motion · Icons and fonts · UX conventions · Tells
 
 ## When this is the default
 
-`settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). KDE target: `extras/platforms/kde/look.md`. Qt app on GNOME: `extras/platforms/qt/look.md`, with this file for chrome. Flutter or web imitations of Adwaita are look-alikes: these numbers guide them, but they are not native. Not covered: GTK 3, apps without libadwaita.
+`settings.look: native` for a GNOME target: GTK 4 with libadwaita (C, Rust, Python, Vala, GJS, Go, Blueprint). KDE target: `extras/platforms/kde/look.md`. Qt app on GNOME: `extras/platforms/qt/look.md`, with this file for chrome. Flutter or web imitations of Adwaita are look-alikes, not native: these numbers guide them. Not covered: GTK 3, apps without libadwaita.
 
 ## Default
 
-libadwaita widgets, header bar, system accent, Adwaita Sans, adaptive layouts. Brand belongs in the app icon, illustration, content and, optionally, a fixed accent override.
+libadwaita widgets, header bar, system accent, Adwaita Sans, adaptive layouts. Brand goes in the app icon, illustration, content and, optionally, a fixed accent override.
 
 Deviate (custom CSS, a brand accent) only through libadwaita's CSS variables, so dark and high contrast still work. A GNOME-first app won't look native on KDE: say so if KDE users matter.
 
@@ -30,18 +30,18 @@ Contract rules (every look): 14, 19 (reduced motion), 20. The rest are idiom: ju
 2. UI text is Adwaita Sans 11pt, code is Adwaita Mono 11pt. No other UI font.
 3. Use only the libadwaita type ramp (table below). No all caps.
 4. Button, toggle, header-bar title and button-row labels are bold. Content text is sentence case.
-5. Standard controls are 34px tall with a 9px radius. Text buttons pad 17px horizontally; icon buttons are 34×34.
-6. The window has 15px corners and the CSD shadow; corners go square when maximized, fullscreen or tiled.
+5. Standard controls: 34px tall, 9px radius. Text buttons pad 17px horizontally; icon buttons are 34×34.
+6. The window has 15px corners and the CSD shadow; square corners when maximized, fullscreen or tiled.
 7. The top bar is an AdwHeaderBar (46px inside AdwToolbarView): flat icon buttons, bold centred title, primary menu at the end, one close button at the trailing edge. No minimize, maximize or menubar.
 8. Surfaces come from libadwaita variables (Colour table). Text is rgb(0 0 6 / 80%) on light, #ffffff on dark.
 9. The user's accent (default blue #3584e4) colours only suggested actions, switches, checks, sliders, selection and focus. At most one suggested-action per view.
-10. Settings and forms are boxed lists: 12px-radius card, 54px rows with a 1px divider under every row but the last (Control metrics), AdwClamp column (600sp) with 24px / 12px margins, 24px between groups.
+10. Settings and forms: boxed lists, 12px-radius card, 54px rows with a 1px divider under every row but the last (Control metrics), AdwClamp column (600sp) with 24px / 12px margins, 24px between groups.
 11. Grouped content uses `.card` (12px radius, three-layer soft shadow), never a hand-drawn bordered box.
 12. Segmented choices use AdwToggleGroup (34px, 3px inset, white active segment), never a row of linked buttons.
 13. 3–5 peer views: view switcher in the header bar, moving to a bottom bar below 550sp. More: AdwSidebar (25%, 180–280sp, 36px rows, 9px radius), collapsing into a navigation stack below 400sp.
 14. Layouts work from 360×294px (phone) to 1024×600px and up (desktop). Breakpoints are in sp so they follow text size.
 15. Popovers have 15px radius with 32px menu items; tooltips 9px radius, white on rgb(0 0 6 / 80%); alert dialogs (AdwAlertDialog) 18px radius with 44px buttons; other floating dialogs (AdwDialog) 15px. Dialogs become bottom sheets when narrow.
-16. Transient feedback is a bottom pill toast with Undo. Empty states are AdwStatusPage: 128px dimmed icon, `.title-1`.
+16. Transient feedback: bottom pill toast with Undo. Empty states: AdwStatusPage, 128px dimmed icon, `.title-1`.
 17. Icons are 16px Adwaita symbolics; 32, 64 or 128 only when large. No other sizes, except a part's own size in Control metrics.
 18. Spacing stays on the 6px grid: 3px half-steps, 12px and 24px blocks.
 19. State changes animate at 200ms ease-out-quad; motion drops when reduced motion is on.
@@ -173,14 +173,14 @@ AdwApplicationWindow + AdwToolbarView + AdwHeaderBar: no menubar, a primary menu
 
 High contrast, large text, reduced motion, system dark style, Orca, keyboard navigation and mnemonics, the user's accent.
 
-Review: the HIG accessibility test is the procedure: names on every element, high contrast, large text, keyboard only, Orca with the display off, on-screen keyboard in every entry ✓. Its steps are the readiness table. Flathub's quality guidelines cover the store listing only (icon, name, screenshots, release notes) ✓, so they never judge the app.
+Review by the HIG accessibility test: names on every element, high contrast, large text, keyboard only, Orca with the display off, on-screen keyboard in every entry ✓. Its steps are the readiness table. Flathub's quality guidelines cover the store listing only (icon, name, screenshots, release notes) ✓, so they never judge the app.
 
 ## Motion
 
 Inherit `AdwNavigationView` push and pop with swipe, `AdwNavigationSplitView` collapse, `AdwDialog` (bottom sheet when narrow), `AdwToast`, `AdwTabOverview`, `AdwCarousel`, `AdwBottomSheet`. Timed animations for system-triggered changes, springs for gestures; timing in Foundations → Timing. Reduce Animation (`gtk-enable-animations`) skips Adwaita animations. API per relationship and tests: `extras/platforms/gnome/build.md` → Motion APIs.
 
 ## Icons and fonts
-- Icons: Adwaita symbolic set (`*-symbolic`), recoloured by the toolkit; 16×16px (also 32, 64, 128), 2px main strokes, pixel-aligned ✓. Full colour only for app icons and large content items. App-specific symbolics are drawn in the same style, from Icon Development Kit glyphs where they exist.
+- Icons: Adwaita symbolic set (`*-symbolic`), recoloured by the toolkit; 16×16px (also 32, 64, 128), 2px main strokes, pixel-aligned ✓. Full colour only for app icons and large content items. Draw app-specific symbolics in the same style, from Icon Development Kit glyphs where they exist.
 - adwaita-icon-theme license: LGPLv3 or CC BY-SA 3.0 US ✓. Credit line: "GNOME Project" is enough; link to www.gnome.org where available. Keep the icons under share-alike.
 - Icon Development Kit: CC0-1.0 (GitLab license detection) ✓. Prefer its glyphs where they exist: no attribution. Browse with the Icon Library app.
 - Where allowed: local mockups and public previews, with the credit above. No stand-in needed.

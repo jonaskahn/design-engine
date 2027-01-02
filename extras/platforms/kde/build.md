@@ -1,6 +1,6 @@
 # KDE Plasma — native build
 
-APIs, style selection and test tools for a Kirigami or QtWidgets build. Load only when a native build is asked. Rules, metrics and status marks: `extras/platforms/kde/look.md`.
+Kirigami or QtWidgets build. Load only when a native build is asked. Rules, metrics and status marks: `extras/platforms/kde/look.md`.
 
 ## Qt Quick style
 

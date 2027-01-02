@@ -1,6 +1,6 @@
 # KDE Plasma — less common parts
 
-Metrics for parts not on most screens. Load only when a preview or build draws one of them. Main table, units and sources: `extras/platforms/kde/look.md` → Control metrics. px at 1×.
+Load only when a preview or build draws one of them. Main table, units and sources: `extras/platforms/kde/look.md` → Control metrics. px at 1×.
 
 ## Less common parts
 

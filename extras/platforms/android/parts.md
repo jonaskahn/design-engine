@@ -1,6 +1,6 @@
 # Android — less common parts
 
-Metrics for parts not on most screens. Load only when a preview or build draws one of them. Status marks and the main table: `platforms/android/look.md` → Control metrics. dp; ✓ = androidx source.
+Load only when a preview or build draws one of them. Status marks and the main table: `platforms/android/look.md` → Control metrics. dp; ✓ = androidx source.
 
 ## Less common parts
 

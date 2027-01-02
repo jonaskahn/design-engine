@@ -1,6 +1,6 @@
 # Android — native build
 
-APIs and test tools for a Compose or Views build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/android/look.md`.
+Compose or Views build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/android/look.md`.
 
 **Newest code:** Google keeps Android skills, for example for Compose (https://developer.android.com/tools/agents/android-skills). One is installed here: let it write the code from this design, and keep the design's decisions. None: say once that it exists. Never set one up yourself.
 

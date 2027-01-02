@@ -17,25 +17,25 @@ Loaded on demand from `intake/market.md`: a market with no starter note, a note 
 | formats and names | date, time, number, currency, name order, address, phone | `2026/12/12`, `12.12.2026`, `12/12/2026`; family name first in CJK and Vietnamese |
 | tone | formality, directness, humor | German *Sie* vs *du*, Japanese keigo, Korean honorifics |
 
-Tendencies to check, never stereotypes. Each behavior finding needs two independent, dated sources for that audience; otherwise it stays a question to test. Inside a market, posture and product type still decide: density follows the task first.
+Tendencies to check, never stereotypes. Each behavior finding needs two independent, dated sources for that audience; otherwise a question to test. Inside a market, posture and product type still decide: density follows the task first.
 
 ### Nastaliq script (Urdu)
 
 Verified as of: 2026-12-16. Sources: https://www.w3.org/TR/arab-ur-lreq/ · https://www.w3.org/TR/arab-ur-gap · https://fonts.googleblog.com/2023/03/why-are-there-so-few-digital-nastaliq.html · https://fontsource.org/fonts/noto-nastaliq-urdu/about (both W3C Urdu documents are retired notes; the facts used here still hold)
 
-Not a starter note: script facts only, for any Urdu or other Nastaliq product. Market facts still come from Notes, below.
-- Direction: right to left, and the page layout mirrors when Urdu is the main script. Numbers run left to right inside it. Mirror directional icons (`elements/icons.md` → Direction).
+Not a starter note: script facts only, for any Urdu or other Nastaliq product. Market facts: Notes, below.
+- Direction: right to left; the page layout mirrors when Urdu is the main script. Numbers run left to right inside it. Mirror directional icons (`elements/icons.md` → Direction).
 - Face: Nastaliq, not Naskh. A Naskh fallback distorts Urdu letterforms. Browsers have no generic Nastaliq fallback yet (CSS Fonts 4 `generic(nastaliq)` is unsupported), so name the face in the stack. Open face: Noto Nastaliq Urdu (OFL-1.1, variable weight 400–700).
 - Vertical space: Nastaliq cascades diagonally and needs more height than Naskh or Latin. No source gives one number: set line height on rendered text and check that marks are not clipped in inputs, buttons and single-line rows.
-- Emphasis: changing weight, size or style mid-word can break the cursive joins in some engines. Emphasize whole words, or use color or underline.
-- Latin is the secondary script: check baselines where the two scripts share a line.
+- Emphasis: changing weight, size or style mid-word can break cursive joins in some engines. Emphasize whole words, or use color or underline.
+- Latin is the secondary script: check baselines where both scripts share a line.
 
 ## Notes
 
 For a market with no starter note:
 1. Check the user store (`<user store>/markets/<locale>.md`, `extras/delivery/user-store.md`). Younger than about 3 months: use it.
 2. Else, with web tools, research it **when needed**, inside the shared budget (after platform facts, before references and trends). Tier A first (the national accessibility law or standard, W3C `jlreq`, `clreq`, `klreq`, the platform's localization guides), then 3–5 shipped products from that market in the same category. Two independent sources per finding.
-3. Write the note in the starter shape (below). Save it to the store, `status: draft` until a direction built on it is confirmed.
+3. Write the note in the starter shape (below), save it to the store, `status: draft` until a direction built on it is confirmed.
 4. No web tools: apply only what the request states. Everything else the note would settle (formats, color meanings, sign-in and payment, legal floor) keeps global values, and Build Notes list it as open: "market research not run".
 
 A starter note older than about 3 months: same steps, preferring a fresher store note. Budget runs out: `not refreshed (budget)`. Never present an unchecked finding as current.
@@ -45,11 +45,11 @@ A starter note older than about 3 months: same steps, preferring a fresher store
 - Title `# <Country> · <locale>`, then `Verified as of: <date>` and a `Sources:` line.
 - Sections in this order: Script and type · Density and layout · Color and symbols · Sign-in, payment, messaging · Behavior · Formats and forms · Tone · Legal floor · Costume to avoid · Observe.
 - Leave out a section with nothing sourced. Add one only for what the order has no place for, after Formats and forms (as `extras/markets/zh-cn.md` → Hosting and services).
-- Reading values that `rules/numbers.md` already holds are cited, never restated (`rules/build.md` → Limits).
+- Cite reading values that `rules/numbers.md` holds, never restate them (`rules/build.md` → Limits).
 
 ## Costume
 
-A place named as a mood ("Japanese calm", "Nordic light") becomes a reading of the subject: restraint, materials, light, pacing. It never becomes decoration that stands for the place:
+A place named as a mood ("Japanese calm", "Nordic light") becomes a reading of the subject (restraint, materials, light, pacing), never decoration that stands for the place:
 - lanterns, dragons, cherry blossoms, torii, pagodas, flags or national colors as ornament;
 - faux brush, faux Gothic or faux "ethnic" display faces;
 - patterns lifted from textiles or ceremonial art as backgrounds;

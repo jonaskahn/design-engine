@@ -1,6 +1,6 @@
 # GNOME — less common parts
 
-Metrics for parts not on most screens. Load only when a preview or build draws one of them. Main table and sources: `extras/platforms/gnome/look.md` → Control metrics. CSS px, `libadwaita-1-10` stylesheet.
+Load only when a preview or build draws one of them. Main table and sources: `extras/platforms/gnome/look.md` → Control metrics. CSS px, `libadwaita-1-10` stylesheet.
 
 ## Less common parts
 

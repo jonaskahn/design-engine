@@ -1,6 +1,6 @@
 # Windows — less common parts, compact density, non-Latin fonts
 
-Metrics for parts not on most screens, the compact density dictionary, and UI fonts for non-Latin scripts. Load only when a preview or build draws one of these parts, uses compact density, or has a non-Latin UI language. Main table and sources: `platforms/windows/look.md` → Control metrics. epx.
+Load only when a preview or build draws one of these parts, uses compact density, or has a non-Latin UI language. Main table and sources: `platforms/windows/look.md` → Control metrics. epx.
 
 ## Less common parts
 

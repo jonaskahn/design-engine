@@ -1,6 +1,6 @@
 # Qt — opt-in and mobile styles
 
-Foundations and control tables for FluentWinUI3, Material, Universal, Basic and the iOS style. Load only when a Qt target uses one: Material on Android, iOS on iOS, or one chosen opt-in. Rules, default styles and status marks: `extras/platforms/qt/look.md`.
+FluentWinUI3, Material, Universal, Basic and the iOS style. Load only when a Qt target uses one: Material on Android, iOS on iOS, or one chosen opt-in. Rules, default styles and status marks: `extras/platforms/qt/look.md`.
 
 ## Foundations per style
 

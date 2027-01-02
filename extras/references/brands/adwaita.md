@@ -2,7 +2,7 @@
 Source: https://developer.gnome.org/hig/ (principles, header bars, menus, buttons, boxed lists) , https://github.com/GNOME/libadwaita (docs and stylesheet) , https://release.gnome.org/51/developers/ , https://github.com/GNOME/adwaita-fonts , https://github.com/GNOME/adwaita-icon-theme , https://foundation.gnome.org/legal-and-trademarks/
 Verified as of: 2026-12-31
 Verify at lock-in: libadwaita version (1.10 with GNOME 51, `extras/platforms/gnome/look.md`) and accent palette.
-Character: Plain, calm, and adaptive. Header bars with a primary menu, boxed lists, generous spacing, one suggested or destructive button per view; the same app scales from phone to desktop.
+Character: Plain, calm, adaptive. Header bars with a primary menu, boxed lists, generous spacing, one suggested or destructive button per view; the same app scales from phone to desktop.
 Poor fit for: dense pro tools that need full menubars, flashy marketing, KDE-first apps
 Numbers: `extras/platforms/gnome/look.md`.
 Brand layer: plain calm surfaces, boxed lists, one suggested action per view; Adwaita Sans (from Inter) and Adwaita Mono (from Iosevka), both SIL OFL 1.1.

@@ -91,7 +91,7 @@ Kirigami Units, ms ✓ units.cpp: veryShort 50 · short 100 · long 200 · veryL
 veryShort: hint of smoothness; short: hover and accent; long: screen-covering dialogs ✓. On Plasma only durations rescale, by the Animation speed slider (kdeglobals `AnimationDurationFactor`, default 1.0): long = round(200 × factor), at least 1; veryShort long / 4, short long / 2, veryLong long × 2. At Instant: long 1, short and veryShort 0. humanMoment and toolTipDelay do not scale ✓ qqc2-desktop-style plasmadesktopunits.cpp, animationspeedprovider.cpp.
 
 ## Control metrics
-Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights come from font metrics plus these margins; a height marked "derived" is arithmetic from source, not rendered. Target: KDE publishes no minimum target size ✓ HIG Accessibility; the floor is the target row of `platforms/duties/desktop.md`.
+Breeze QStyle metrics, px at 1×, and Kirigami / qqc2-desktop-style QML. Heights: font metrics plus these margins; "derived" is arithmetic from source, not rendered. Target: KDE publishes no minimum target size ✓ HIG Accessibility; the floor is the target row of `platforms/duties/desktop.md`.
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
@@ -144,7 +144,7 @@ Segmented group: no checked metrics. Look up before drawing.
 
 The user's color scheme (Breeze ships none for high contrast; a user can install one), font size, animation speed (Units durations follow it), Orca, keyboard navigation and shortcuts.
 
-Review: the HIG accessibility procedure: system font at 14, keyboard only, pointer only, touch only, an unfamiliar color scheme, audio muted, Orca reads "label, type", animations off ✓. Its steps are the readiness table. Flathub's quality guidelines cover the store listing only (icon, name, screenshots, release notes) ✓, so they never judge the app.
+Review by the HIG accessibility procedure: system font at 14, keyboard only, pointer only, touch only, an unfamiliar color scheme, audio muted, Orca reads "label, type", animations off ✓. Its steps are the readiness table. Flathub's quality guidelines cover the store listing only (icon, name, screenshots, release notes) ✓, so they never judge the app.
 
 ## Motion
 

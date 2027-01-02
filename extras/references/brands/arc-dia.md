@@ -15,4 +15,4 @@ Do: hand colour choice to the user · sidebar-first navigation · warm, personal
 Don't: fixed brand gradients the user cannot change · springs on dense data · glass over text
 Slop overlap: gradient surfaces, pill shapes and glass are tells when Arc is not locked
 Licensing: custom typefaces; licensing unknown.
-Conflicts: the older snapshot named custom playful type of unknown licence; open-design names Inter and Argent CF.
+Conflicts: older snapshot named custom playful type of unknown licence; open-design names Inter and Argent CF.

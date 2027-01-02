@@ -7,7 +7,7 @@ Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/ac
 - British spelling (colour, organise, licence as a noun). Sentence case for headings and buttons is the public-service norm and reads well everywhere.
 
 ## Density and layout
-- The GOV.UK Design System sets the bar for public and transactional services: one thing per page for complex forms, plain language, "Step 1 of 5", start pages, large clear targets, visible focus. It is also a strong reference for any form-heavy product (`extras/references/brands/gov-uk.md`). Its typeface is restricted to gov.uk domains.
+- The GOV.UK Design System sets the bar for public and transactional services: one thing per page for complex forms, plain language, "Step 1 of 5", start pages, large clear targets, visible focus. Also a strong reference for any form-heavy product (`extras/references/brands/gov-uk.md`). Its typeface is restricted to gov.uk domains.
 
 ## Color and symbols
 - Western conventions: rising green, falling red.
@@ -16,16 +16,16 @@ Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/ac
 - Cards, Apple Pay and Google Pay, Open Banking payments, pay-later services. Address entry by postcode lookup, with manual entry always available.
 
 ## Behavior
-- For a banking-app handoff, test return on the same phone and approval on a second device. Can customers check payment status after a timeout without paying twice?
+- Banking-app handoff: test return on the same phone and approval on a second device. Can customers check payment status after a timeout without paying twice?
 
 ## Formats and forms
 - Dates `12 December 2026` in text, `12/12/2026` in tables (day first); currency `£1,234.56`; postcodes like `SW1A 1AA` accepted with or without the space and in any case; times like `5:30pm` in public-service style.
 
 ## Tone
-- Plain, direct, and calm; no exclamation marks in transactional copy. GOV.UK's style guide is a reliable reference for public-facing words.
+- Plain, direct, and calm; no exclamation marks in transactional copy. GOV.UK's style guide is reliable for public-facing words.
 
 ## Legal floor
-- Equality Act 2010: reasonable adjustments, which covers digital services. Public-sector sites and apps must meet the accessibility regulations (WCAG 2.2 AA) and publish an accessibility statement.
+- Equality Act 2010: reasonable adjustments, digital services included. Public-sector sites and apps must meet the accessibility regulations (WCAG 2.2 AA) and publish an accessibility statement.
 - UK GDPR and PECR for consent and cookies. The UK is outside the EU: the European Accessibility Act applies only to services sold into the EU.
 - Mandatory fees shown only at the end of checkout (drip pricing) are unlawful for consumers: show the full price early (`UX-F3`).
 
@@ -33,4 +33,4 @@ Sources: https://design-system.service.gov.uk/ · https://www.gov.uk/guidance/ac
 Union Jack overlays, red phone boxes, double-decker buses, Big Ben, and "Keep Calm" pastiche as decoration (`extras/markets/research.md` → Costume).
 
 ## Observe
-Shipped products in the same category, for example: a GOV.UK service, a high-street bank, a challenger bank, a grocery retailer, and a rail app.
+Shipped products in the same category, such as a GOV.UK service, a high-street bank, a challenger bank, a grocery retailer, and a rail app.

@@ -4,7 +4,7 @@ Use for an HTML email only when the user names no style, reference or brand, the
 
 Verified as of: 2026-12-15.
 
-Hard constraints (tables, inline CSS, no JavaScript, alt text, background images): `extras/products/email.md` → Constraints. This file gives the look inside them: the Recommended answers of `extras/products/email.md` → Decisions, with numbers.
+Hard constraints (tables, inline CSS, no JavaScript, alt text, background images): `extras/products/email.md` → Constraints. The look inside them: the Recommended answers of `extras/products/email.md` → Decisions, with numbers.
 
 ## Layout
 

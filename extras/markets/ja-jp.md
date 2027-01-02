@@ -21,12 +21,12 @@ Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan �
 - LINE Login is widely expected alongside Apple and Google. Payment: cards, convenience-store (konbini) payment, PayPay and other QR wallets, carrier billing, bank transfer.
 
 ## Behavior
-- If konbini payment is supported, test retrieving the reference and deadline on a phone with poor reception. Check Golden Week delivery cutoffs with the actual carrier before changing checkout copy.
+- Konbini payment supported: test retrieving the reference and deadline on a phone with poor reception. Check Golden Week delivery cutoffs with the carrier before changing checkout copy.
 
 ## Formats and forms
 - Dates `2026年12月12日` or `2026/12/12`; some government and insurance forms use era years (令和). Currency `¥1,234`, no decimals.
 - Names family name first, with a separate reading field (furigana, katakana) on most forms.
-- Postal code `〒123-4567` fills the address; addresses run from prefecture down. Accept both full-width and half-width digits and letters, and normalize them.
+- Postal code `〒123-4567` fills the address; addresses run from prefecture down. Accept full-width and half-width digits and letters; normalize them.
 
 ## Tone
 - Polite form (です・ます); business products use keigo. Exclamation marks and casual imperatives read as pushy in transactional copy.
@@ -39,4 +39,4 @@ Sources: https://www.w3.org/TR/jlreq/ · https://www.w3.org/WAI/policies/japan �
 Cherry blossoms, torii, waves in the ukiyo-e style, red hanko seals, faux brush type, and "zen" stones as decoration (`extras/markets/research.md` → Costume).
 
 ## Observe
-Shipped products in the same category, for example: a major marketplace, a flea-market app, a news app, a transit app, and a bank's app.
+Shipped products in the same category, such as a major marketplace, a flea-market app, a news app, a transit app, and a bank's app.

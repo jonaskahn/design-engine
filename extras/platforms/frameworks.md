@@ -21,7 +21,7 @@ Load only for a cross-platform framework: native looks per framework, and how to
 
 **Versions, read 2026-12-31:** Compose Material3 1.5.0 · Compose Multiplatform 1.13.0 · Flutter 3.50, `material_ui` 1.14.0, `cupertino_ui` 1.1.8 · Expo SDK 58 · .NET MAUI 11 · Tauri 2.13.1.
 
-**Flutter packages:** current Flutter deprecates `flutter/material.dart` and `flutter/cupertino.dart`. New code imports `material_ui` and `cupertino_ui`; an existing app moves with `dart fix --apply --code=migrate_design_widgets`. In an app that has not moved, widgets from a package that has ignore the app's theme with no error: look at the dark theme after every package update.
+**Flutter packages:** current Flutter deprecates `flutter/material.dart` and `flutter/cupertino.dart`. New code imports `material_ui` and `cupertino_ui`; an existing app moves with `dart fix --apply --code=migrate_design_widgets`. In an app not yet moved, widgets from a moved package ignore the app's theme with no error: check the dark theme after every package update.
 
 **React Native bars:** `expo-router/native-tabs` draws the system tab bar on iOS and Material tabs on Android, 5 at most there. Before SDK 58 the import is `expo-router/unstable-native-tabs`.
 
@@ -42,6 +42,6 @@ Imitation only: say so once in Build Notes, then:
 - No native dialog or button box: imitate its order and roles; say so in Build Notes.
 
 Own design system (`look: custom`, user's choice): not an imitation, so the list above does not apply. Then:
-- one token source for every target is fine; one brand transition is fine while Reduce Motion and system back survive;
+- one token source for every target is fine; so is one brand transition while Reduce Motion and system back survive;
 - keep every row of the contract per target (`platforms/duties/all.md` names the file), through framework APIs;
 - name the system in `settings.design-system`; review judges it against itself (`extras/checks/review/native.md` → Layers).

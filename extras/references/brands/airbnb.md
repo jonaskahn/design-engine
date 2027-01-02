@@ -14,4 +14,4 @@ Do: real photography at hero scale · one coral action per view · price, dates,
 Don't: stock or generated photos · coral on large fills · shadows on images
 Slop overlap: pill controls (deliberate here), rounded cards
 Licensing: Airbnb Cereal is proprietary.
-Conflicts: the older snapshot held radius 8–12; open-design reports 14–20 for photos.
+Conflicts: older snapshot held radius 8–12; open-design reports 14–20 for photos.

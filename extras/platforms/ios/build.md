@@ -1,6 +1,6 @@
 # iOS and iPadOS — native build
 
-APIs and test tools for a SwiftUI or UIKit build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/ios/look.md`.
+SwiftUI or UIKit build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/ios/look.md`.
 
 **Newest code:** Apple ships agent skills with Xcode 27, for example for SwiftUI. One is installed here: let it write the code from this design, and keep the design's decisions. None: say once that it exists. Never set one up yourself.
 
@@ -27,7 +27,7 @@ Since 2026-04-28: built with Xcode 26 or later and the iOS 26 / iPadOS 26 SDK. A
 
 - Springs: `.smooth` (no bounce, UI default), `.snappy` (small bounce, quick controls), `.bouncy` (level-3 moments only), or `Spring(duration:bounce:)`. `withAnimation` without an argument is a spring since iOS 17. UIKit: the spring form of `UIView.animate(…bounce:)`.
 - Reduce Motion: `@Environment(\.accessibilityReduceMotion)`, `UIAccessibility.isReduceMotionEnabled`, `prefersCrossFadeTransitions`.
-- Test: Simulator › Debug › Slow Animations, and Reduce Motion on. The zoom transition has open interactive swipe-back glitches on iOS 26 (Apple forums, FB21078443): test the back gesture on a device.
+- Test: Simulator › Debug › Slow Animations, and Reduce Motion on. Zoom transition: open interactive swipe-back glitches on iOS 26 (Apple forums, FB21078443): test the back gesture on a device.
 
 ## Implementation
 

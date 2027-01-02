@@ -1,6 +1,6 @@
 # GNOME — native build
 
-APIs, style classes and test tools for a GTK 4 / libadwaita build. Load only when a native build is asked. Rules, metrics and status marks: `extras/platforms/gnome/look.md`.
+GTK 4 / libadwaita build. Load only when a native build is asked. Rules, metrics and status marks: `extras/platforms/gnome/look.md`.
 
 ## Motion APIs
 

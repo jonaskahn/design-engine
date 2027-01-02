@@ -14,4 +14,4 @@ Do: let images set the colour · one red action per view · keep gutters tight a
 Don't: masonry for same-ratio content · red on large fills · text-heavy cards
 Slop overlap: reflex masonry; use it only when aspect ratios vary
 Licensing: Pin Sans is proprietary.
-Conflicts: the older snapshot held ink `#211922`, muted `#62625b`, sand button `#e5e5e0` (observed live, warmer than the tokens).
+Conflicts: older snapshot held ink `#211922`, muted `#62625b`, sand button `#e5e5e0` (observed live, warmer than the tokens).

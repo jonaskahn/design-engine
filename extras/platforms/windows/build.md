@@ -1,6 +1,6 @@
 # Windows — native build
 
-APIs and test tools for a WinUI 3 build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/windows/look.md`.
+WinUI 3 build. Load only when a native build is asked. Rules, metrics and status marks: `platforms/windows/look.md`.
 
 ## Motion APIs
 

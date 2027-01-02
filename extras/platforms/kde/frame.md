@@ -1,6 +1,6 @@
 # KDE Plasma — preview frame
 
-Window chrome for KDE Plasma previews; load only to draw or check one. Rules, metrics, status marks and dates: `extras/platforms/kde/look.md`.
+Load only to draw or check window chrome in a KDE Plasma preview. Rules, metrics, status marks and dates: `extras/platforms/kde/look.md`.
 
 ## Frame
 

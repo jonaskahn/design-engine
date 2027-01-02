@@ -1,6 +1,6 @@
 # Platform contract: email
 
-Duties in a mail client. Rule and judging: `platforms/duties/all.md`. Sizes and client limits live in `extras/platforms/email/look.md`; this file says what must survive. Verified as of: 2026-12-22.
+Duties in a mail client. Rule and judging: `platforms/duties/all.md`. Sizes and client limits: `extras/platforms/email/look.md`. This file: what must survive. Verified as of: 2026-12-22.
 
 | item | duty |
 |---|---|

@@ -14,4 +14,4 @@ Do: tabular figures in every number column · headings at 300–400 · tint shad
 Don't: ruby or magenta on buttons and links · headlines at 600+ · pill-shaped controls
 Slop overlap: gradient sections and a violet accent are the wave-1 tell (`purple-gradient`) off Stripe
 Licensing: Söhne is a commercial Klim face.
-Conflicts: the older snapshot held accent `#635BFF`, ink `#0A2540`, muted `#425466`, cyan `#00D4FF`. 2026 extractions of stripe.com show the values above.
+Conflicts: older snapshot held accent `#635BFF`, ink `#0A2540`, muted `#425466`, cyan `#00D4FF`. 2026 extractions of stripe.com show the values above.

@@ -4,12 +4,12 @@ Verified as of: 2026-12-12 · Starter note (`extras/markets/research.md` → Not
 Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republic-of-korea · https://www.deque.com/accessibility-compliance/apac/south-korea/
 
 ## Script and type
-- Hangul, with occasional Latin. System faces: Apple SD Gothic Neo (Apple), Malgun Gothic (Windows); open faces Pretendard (very common in Korean products), Noto Sans KR, Spoqa Han Sans Neo.
+- Hangul, occasional Latin. System faces: Apple SD Gothic Neo (Apple), Malgun Gothic (Windows); open faces Pretendard (very common in Korean products), Noto Sans KR, Spoqa Han Sans Neo.
 - Korean uses spaces between words: `word-break: keep-all` so lines break at spaces, not inside words. Body line height: `SCRIPT.ko-kr` in `rules/numbers.md`. No true italics.
 
 ## Density and layout
 - Portals (search, news, commerce) are dense. Fintech and newer consumer apps set the opposite benchmark: one question per screen, very large type, plain words. Pick by posture and task, not by "Korean style".
-- Character mascots and illustration are a mainstream brand practice, not decoration: use one only when the brand has one.
+- Character mascots and illustration are mainstream brand practice, not decoration: use one only when the brand has one.
 
 ## Color and symbols
 - Prices and charts: rising red, falling blue. Never color alone (`UX-F2`).
@@ -33,4 +33,4 @@ Sources: https://www.w3.org/TR/klreq/ · https://www.w3.org/WAI/policies/republi
 Taegeuk symbols, dancheong patterns, hanbok illustrations, and brush-style hangul as decoration (`extras/markets/research.md` → Costume).
 
 ## Observe
-Shipped products in the same category, for example: a portal, a messenger, a fintech app, a delivery app, and a commerce app.
+Shipped products in the same category, such as a portal, a messenger, a fintech app, a delivery app, and a commerce app.

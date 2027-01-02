@@ -14,4 +14,4 @@ Do: square corners everywhere · blue only on what can be pressed · let photogr
 Don't: rounded buttons · playful motion · colour washes over photos
 Slop overlap: dark-only, tracked uppercase labels (deliberate here)
 Licensing: BMW Type is proprietary; model names are trademarked.
-Conflicts: the older snapshot read "mostly square, low radius"; open-design reports 0px throughout.
+Conflicts: older snapshot read "mostly square, low radius"; open-design reports 0px throughout.

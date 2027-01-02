@@ -1,7 +1,7 @@
 # AWS Cloudscape
 Source: https://cloudscape.design/foundation/visual-foundation/design-tokens/ (official; also colors, typography, visual style, motion, content density, table view) ; `@cloudscape-design/design-tokens` 3.0.121 on npm (published)
 Verified as of: 2026-12-31
-Character: Console-grade enterprise density. White and grayscale surfaces; color is kept for calls to action and status. Built for AWS service consoles.
+Character: Console-grade enterprise density. White and grayscale surfaces; color kept for calls to action and status. Built for AWS service consoles.
 Poor fit for: consumer marketing, lifestyle ecommerce, personal sites, anything that sells emotion
 Palette roles, light: background `#ffffff`, text `#0f141a`, secondary text `#424650`, divider `#c6c6cd`, input border `#8c8c94`, link, primary and focus `#006ce0` (hover `#002b66`), success `#00802f`, warning `#855900`, error `#db0000`
 Palette roles, dark: background `#161d26`, text `#c6c6cd`, headings `#ebebf0`, accent `#42b4ff`

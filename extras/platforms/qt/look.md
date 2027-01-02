@@ -8,9 +8,9 @@ Contents: When this is the default · Default · Recent changes · Default rules
 
 ## When this is the default
 - `settings.look: native` and the target is built with Qt Quick Controls or Qt Widgets, on any OS.
-- Load it together with the OS file of each target (`platforms/windows/look.md`, `platforms/macos/look.md`, `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, `platforms/ios/look.md`, `platforms/android/look.md`). This file gives the style; the OS file gives the window, chrome and platform conventions.
+- Load it with the OS file of each target (`platforms/windows/look.md`, `platforms/macos/look.md`, `extras/platforms/gnome/look.md`, `extras/platforms/kde/look.md`, `platforms/ios/look.md`, `platforms/android/look.md`). This file: the style. The OS file: window, chrome and platform conventions.
 - Qt has no design system of its own: each style borrows one (Fluent, Material, Apple, Universal) or draws with the OS.
-- KDE apps built on Kirigami take their look from `extras/platforms/kde/look.md`; this file covers only the Qt base under it.
+- KDE apps built on Kirigami take their look from `extras/platforms/kde/look.md`; this file covers only the Qt base.
 
 ## Default
 
@@ -64,7 +64,7 @@ Contract rules (every look): 11 (window chrome duties), 15, 16. The rest are idi
 
 - Opt-in: FluentWinUI3 (6.8+, runs on all platforms, "not native"), Material, Universal, Fusion, Imagine, Basic. ✓
 - `import QtQuick.Controls.Native` (6.12) picks the best-suited style at compile time: Windows on Windows, macOS on macOS, Fusion on Linux, Material on Android, iOS on iOS, else Basic; never FluentWinUI3 ✓ native/CMakeLists.txt.
-- The Quick Windows style draws through its own copy of the XP visual-styles QStyle (uxtheme), or the plain Windows QStyle when themes are off; not windows11. Sizes come from uxtheme parts at run time, so there is no fixed px table ✓ qqc2qnativestyle.cpp, qquickwindowsxpstyle.cpp.
+- The Quick Windows style draws through its own copy of the XP visual-styles QStyle (uxtheme), or the plain Windows QStyle when themes are off; not windows11. Sizes come from uxtheme parts at run time, so no fixed px table ✓ qqc2qnativestyle.cpp, qquickwindowsxpstyle.cpp.
 - On KDE Plasma, Qt Quick apps get `org.kde.desktop` (QApplication; `org.kde.union` when `widgetStyle=union`) or `org.kde.breeze` (QGuiApplication) ✓ plasma-integration kdeplatformtheme.cpp.
 - Unsupported controls fall back: FluentWinUI3 and macOS to Fusion, iOS Tumbler to Basic. ✓
 - In Build Notes, mark FluentWinUI3, Material and iOS as imitation. The Windows and macOS styles draw controls natively, but Qt's structure (no NavigationView, no native sidebar, no glass) is still imitation (rule 17).
@@ -93,7 +93,7 @@ No named ramp in any style; headings are `Label` with a larger `font.pixelSize`;
 
 ### Spacing
 
-No scale. Each control carries its own padding (tables below). Material uses multiples of 4 and 8. Layouts: RowLayout, ColumnLayout, GridLayout, FlexboxLayout (tech preview, 6.10). ✓
+No scale. Each control has its own padding (tables below). Material uses multiples of 4 and 8. Layouts: RowLayout, ColumnLayout, GridLayout, FlexboxLayout (tech preview, 6.10). ✓
 
 ### Elevation
 
@@ -119,7 +119,7 @@ Light, dark and high contrast (`contrastPreference`; FluentWinUI3 switches to sy
 
 ## Control metrics
 
-Sizes are implicit sizes in device-independent pixels. Height is the background's implicit height; insets can make the control taller.
+Implicit sizes in device-independent pixels. Height: the background's implicit height; insets can make the control taller.
 
 ### FluentWinUI3, Material, Universal, Basic, iOS (Quick)
 

@@ -1,6 +1,6 @@
 # Qt — preview frame
 
-Window chrome for Qt previews; load only to draw or check one. Rules, metrics, status marks and dates: `extras/platforms/qt/look.md`.
+Load only to draw or check window chrome in a Qt preview. Rules, metrics, status marks and dates: `extras/platforms/qt/look.md`.
 
 ## Frame
 
