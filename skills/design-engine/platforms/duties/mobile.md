@@ -15,6 +15,8 @@ Duties on iOS, iPadOS and Android. Rule and judging: `platforms/duties/all.md`. 
 | motion | Reduce Motion and Reduce Transparency honored ✓ | Remove animations (animator scale 0): nothing stuck mid-state or hidden ✓ |
 | gestures | every gesture has an onscreen path; no system edge gesture taken ✓ | every gesture has an onscreen path; system gesture areas kept clear ✓ |
 
+Where a media screen stays dark (camera, viewer, player), the sheets and menus over it are dark too.
+
 ## Between screens
 
 | item | iOS, iPadOS | Android |
