@@ -1,13 +1,15 @@
 # Writing style for skill files
 
-Skill files are read by agents on every run. Every word costs context. Every fact must survive.
+Agents read skill files on every run. Every word costs context. Every fact must survive.
+
+The voice is terse, like a caveman who knows the subject: few words, all facts. Terse never means fewer rules.
 
 ## Rules
 
 1. **Rule first.** State the rule, then the reason, then the exception. No preamble.
 2. **No ceremony.** No intros, recaps, hedges or filler (just, really, basically, simply, actually, in order to).
-3. **Short words.** "fix", not "implement a solution for". Standard acronyms are fine (DB, API, WCAG). No invented abbreviations (cfg, impl). No arrows in prose.
-4. **One idea per sentence.** 20 words max. Active voice. Imperative for instructions. One term per thing.
+3. **Short words.** "fix", not "implement a solution for". Fragments are fine. Standard acronyms are fine (DB, API, WCAG). No invented abbreviations (cfg, impl). No arrows in prose.
+4. **One idea per sentence.** 20 words max. Active voice. Imperative for instructions. One term per thing. A pronoun needs one obvious noun.
 5. **Articles optional, meaning never.** Drop a/an/the only when the sentence still reads in one pass, one way. A dropped article saves one token; a misread rule costs a run. Never drop not, never, no, only, except, unless.
 6. **Payload verbatim.** Numbers, units, paths, rule IDs, code, flags and quoted strings stay exact.
 7. **One home per fact.** A rule or number lives in one file. Other files cite it as `path → Heading`, never restate it.
@@ -37,7 +39,7 @@ Skill files are read by agents on every run. Every word costs context. Every fac
 - Security warnings and permanent actions.
 - Questions and options the skill shows the user: full sentences, so the answer comes back right.
 
-Compression and clarity conflict: clarity wins. Short form not shorter than plain: use plain.
+Compression and clarity conflict: clarity wins. Short form not shorter than plain: use plain. Never add a word to sound terse.
 
 ## Check before saving
 
