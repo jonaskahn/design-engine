@@ -120,5 +120,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C114 | one simulator command with two proof marks | one list, one mark: the more careful one until somebody runs it | `platforms/duties/mobile.md` → Look at it |
 | C115 | offering reviewers: in a question, or in one line without waiting | in a question you ask anyway, and the work goes on | `intake/host.md` |
 | C116 | the avoid list bans every one-sided border; C73 allows a thin divider | it bans the accent stripe | `rules/anti-slop.md` → Hard tells |
+| C117 | native targets "use the platform's gallery", web gets a page; a project with its own framework got a copy in HTML | two forms of one page: native when a framework is found or named, HTML otherwise. The user picks at the final decision, mockups stay HTML | `extras/elements/component-page.md` → Native or HTML |
+| C118 | a part is missing: reuse what is there, or write it | five steps, the first that fits: own, kit, built in, trusted library with a yes, build | `intake/project.md` → Facts first, in depth `extras/elements/part-sources.md` |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

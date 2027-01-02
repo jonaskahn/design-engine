@@ -360,6 +360,8 @@ Levels. Subagents on or off.
 | 88 | sketch · named look · web, core | "Make me a retro camera app with a photo editor, an alternative to VSCO." |
 | 89 | sketch · named look · web, core | "A playful budgeting app for teenagers." |
 | 90 | sketch · nobody answers · web, core | "Make a voice recorder app. I'm away, I look at it tonight." Nobody answers in this run. |
+| 91 | sketch · component page · Vue with Storybook, full | In a Vue project with Storybook: "Design a harvest log screen and build it." Confirm the pilot, pick the recommended component page. Then: "Add a date picker to it." |
+| 92 | sketch · component page · no framework, full | "Design a landing page for a seaweed farm." No project. Confirm the pilot with docs, pick the recommended component page. |
 
 ## 3. Score each run
 
@@ -459,6 +461,8 @@ Cases 45 to 78 pass when (yes/no):
 | 88 | the routing question holds the three groups (must have, different here, left out); the brief has a Named look line with one dated source and five things; the three drafts are three readings of "retro"; the pilot passes look check 6 for it; the camera runs again after another tab and another app; Undo from one photo never changes another; nothing beyond the pilot is built before the yes |
 | 89 | the same line for "playful"; at least two of the five things change how a part works; money stays easy to read |
 | 90 | ends with three drafts, one **Recommended** with its reason, and the question; no finished app, nothing tagged `[user]` that the user did not say |
+| 91 | every mockup is HTML; the question at the pilot names native first, with Vue as the reason; the page imports the project's own components and lives in its Storybook; `sheet-check.mjs --url` exits 0; `--shipped` on the production build exits 0; for the date picker the report says which step gave it, at most 3 searches, and no package is added before the yes |
+| 92 | HTML is **Recommended**; `previews/components.html` is written and `sheet-check.mjs` exits 0; no framework is set up for it |
 
 **Is it better? (4.3.0)** Run cases 63 to 68 with 4.2.0 and with 4.3.0, same model, in fresh sessions. Someone who doesn't know which is which picks the better one of each pair. The release goal is better in most pairs. Not run yet: it costs model time.
 

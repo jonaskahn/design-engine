@@ -33,10 +33,17 @@ docs/designs/
 ├── motion.md
 ├── components/<name>.md     # anatomy, variants, states, native equivalent
 ├── screens/<name>.md        # structure, components, motion, status
-└── previews/                # pilot and design-only previews; components.html (web component sheet)
+└── previews/                # pilot and design-only previews; components.html (component page, HTML form)
 ```
 
-On a web target, the full edition can also write a **component sheet** (`previews/components.html`) when you ask for it: one page with every standard part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. It is the reference for every later screen, and `extras/scripts/sheet-check.mjs` keeps it in step with `DESIGN.md`.
+Once a design is settled, the full edition can also make a **component page**: every part in the locked look and its states (hover, focus, pressed, disabled, error, loading, empty) in light and dark. You pick the form, and it recommends one:
+
+- **Native,** when it finds your framework or you name one: your real components, in your Storybook or on a page that runs only in development. It can't drift from the app, and a check proves it is not in the build.
+- **HTML,** when there is no framework: one file, `previews/components.html`, that opens anywhere. `extras/scripts/sheet-check.mjs` keeps it in step with `DESIGN.md`.
+
+Quick mockups stay HTML either way. SwiftUI, Compose and Flutter apps use the platform's own previews; without that system at hand the report says **Not checked on screen**.
+
+**A part you don't have yet** is looked for first: your own code, your UI kit, what the browser or framework has built in, then a trusted library, and only then built. Motion goes the same way. It asks before it adds a package, and searches the web only for what the first three leave open.
 
 Additional foundations, such as elevation, shapes, and iconography, get files when needed. Library files reference tokens in `DESIGN.md`. Later sessions load only the relevant files and track screens from planned through verified.
 

@@ -51,7 +51,7 @@ Dates alone miss a new system version. Every year, check again after:
 | each big Android release, and Google I/O in May | Android, Material and Google TV | Android and TV looks, frameworks, device frames |
 | each big Windows release, mostly in autumn | Windows and WinUI | Windows look |
 | March and September | GNOME; KDE Plasma and Qt on their own dates | GNOME, KDE and Qt looks |
-| each release of this skill | hosts, browsers and frameworks change monthly | `products/hosted-app.md`, `platforms/web/`, `extras/platforms/frameworks.md` |
+| each release of this skill | hosts, browsers and frameworks change monthly | `products/hosted-app.md`, `platforms/web/`, `extras/platforms/frameworks.md`, `extras/elements/part-sources.md`, recipes in `extras/delivery/templates/component-page.md` |
 
 ## Releases
 
