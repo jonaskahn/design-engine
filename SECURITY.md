@@ -17,6 +17,7 @@ All scripts are readable `.mjs` files for Node and bring no packages from others
 | script | what it does | starts another program |
 |---|---|---|
 | `scripts/slop-scan.mjs` | reads your source files, prints findings | `git`, only with `--changed` |
+| `scripts/controls.mjs` | reads pages and screen files, names dead controls; with `--click` runs a page's own scripts in the jsdom your project has (jsdom is no sandbox) | no |
 | `scripts/project.mjs` | lists components, colors and links, follows a name to its screens, reads the lengths in your data files; writes one list, in a file you name | no |
 | `extras/scripts/` (full edition) | opens the page you name in a browser you already have, measures it, writes pictures and results into a folder you name | that browser, `npm root -g` to find Playwright, the scanner |
 

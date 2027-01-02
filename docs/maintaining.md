@@ -99,7 +99,7 @@ skills/design-engine/        # core
 ├── platforms/               # where it runs: one folder per OS, TV and web; duties/ for every look
 ├── checks/                  # is it good: quick check, stress test, app tells
 ├── delivery/                # what we hand over: handoff, DESIGN.md
-└── scripts/                 # the source scanner; project.mjs lists what a project has, what a change reaches and lost, and the edges of its data
+└── scripts/                 # the source scanner; controls.mjs finds dead controls; project.mjs lists what a project has, what a change reaches and lost, and the edges of its data
 extras/                      # full edition: same folder names, plus email, index.md, references/ and markets/
 docs/                        # output, checks, this guide, style guide, sources, path map
 evals/                       # release cases, scanner fixtures, fixed prompts, kit/ for blind tests
