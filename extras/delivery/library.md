@@ -44,7 +44,7 @@ On an existing library, writing is part of a build or fix: no extra question. No
 ### Sync rules
 
 - Token values live only in DESIGN.md. A library file never holds a raw value; it references the token (`{colors.primary}`, `{typography.body}`, `{rounded.md}`, component keys like `button-primary-hover`, motion tokens by name from DESIGN.md's `## Motion` table), so a DESIGN.md change reaches everywhere. One exception: the color role table may show hex beside each token reference, for contrast checks. DESIGN.md stays the source; a mismatch is a sync error.
-- Open decision: `TBD`. Never invent a value, hex or typeface to fill it. In DESIGN.md, `TBD` goes in prose and the key stays out of the YAML.
+- Open decision: `TBD`, as `delivery/design-md.md` → Rules has it.
 - Every component and screen file records its `source` path, or `none` while a preview.
 - A screen's `template:` names a template in `layout.md` → Page templates, or `none`.
 - Indexes match files on disk. A row without a file only as `planned` or `code only`. A file without a row is an error.
