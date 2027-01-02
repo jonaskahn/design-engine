@@ -1,22 +1,22 @@
 # Component checklist
 
-Run on every component designed, built or touched. Skip rows that don't apply; never fake one. Platform values: the active profile.
+Run on every component designed, built or touched. Skip rows that don't apply; never fake one. Platform values: active profile.
 
 ## Every component
 
 - **Anatomy:** named parts (container, label, icon, supporting text, indicator), optional ones marked.
-- **States:** default, hover (pointer only, never the only signifier), focus-visible, pressed, selected or checked, disabled (reason visible or announced), pending, success, error, empty, read-only. Only those that can occur, but never omit one that can.
+- **States:** default, hover (pointer only, never the only signifier), focus-visible, pressed, selected or checked, disabled (reason visible or announced), pending, success, error, empty, read-only. Only those that can occur; never omit one that can.
 - **Signifier:** `UX-H3`. Web: real `<button>`, `<a>` or form control, never a clickable `div` (`div-button`).
 - **Feedback:** `UX-H6`; over 1 s also block double activation.
 - **Destructive variant:** `UX-H7`. **Hierarchy:** `UX-S1`.
 - **Tokens:** every color, size, radius and spacing value from DESIGN.md or platform resources. No raw values.
-- **Target size:** `UX-F1`. Native: drawn control follows `platforms/<platform>/look.md` → Control metrics; the hit area is larger than the drawn control only where the platform's own control does that. State is never shown by color alone (`UX-F2`).
+- **Target size:** `UX-F1`. Native: drawn control follows `platforms/<platform>/look.md` → Control metrics; the hit area exceeds the drawn control only where the platform's own control does that. Never show state by color alone (`UX-F2`).
 - **Spacing:** `UX-S6`, judged on the rendered value, not the rule that set it.
 - **Text:** survives 200% text, Dynamic Type accessibility sizes and Android font scale, no clipping or overlap. Long and localized strings (`TEXT.expansion`) wrap or truncate on purpose.
-- **Fit:** content stays inside its control at every text size in the matrix. Plan each label's longest real or localized string: wrap (list rows, alerts, body), ellipsis with the full text in the accessible name (bars, buttons, chips, tabs), or more room (stacked buttons, a sheet footer turning vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding stay fixed: the label gives way, not the padding.
+- **Fit:** content stays inside its control at every text size in the matrix. Plan each label's longest real or localized string: wrap (list rows, alerts, body), ellipsis with full text in the accessible name (bars, buttons, chips, tabs), or more room (stacked buttons, a sheet footer turning vertical). Never `nowrap` with no overflow rule. Icon size, gap and side padding stay fixed: the label gives way, not the padding.
 - **Themes:** light, dark, high or increased contrast. Apple 27: Reduce Transparency and glass slider extremes.
 - **Motion:** native where the component has one; custom motion per `elements/motion.md` → Eye comfort (tokens, interruptible, enter and exit, reduced-motion replacement).
-- **Comfort:** `UX-S13` and `rules/comfort.md` → Principles. No reset, global rule or inline `style` decides the look (`cascade-floor`). Answer every scanner and probe finding: fix it, record an exception, or log it as a false positive.
+- **Comfort:** `UX-S13` and `rules/comfort.md` → Principles. No reset, global rule or inline `style` decides the look (`cascade-floor`). Answer every scanner and probe finding: fix it, record an exception or log a false positive.
 - **Icons:** `elements/icons.md`: one set, ramp size, the component's Icon slots at the project level, Icon-only, States.
 - **Direction:** mirrors in RTL when localization is in scope (`elements/icons.md` → Direction).
 - **Market:** dates, numbers, currency, names, addresses follow the Market line's locale.
@@ -26,7 +26,7 @@ Run on every component designed, built or touched. Skip rows that don't apply; n
 
 ## Per component
 
-Role and keyboard per component. On a native target the platform's own part comes first (`platforms/<platform>/look.md` → Native parts).
+On a native target the platform's own part comes first (`platforms/<platform>/look.md` → Native parts).
 
 | id | role / semantics | keyboard and behavior |
 |---|---|---|
@@ -61,25 +61,25 @@ Role and keyboard per component. On a native target the platform's own part come
 
 ## Data views
 
-Every list, table, grid, chart, feed or dashboard region (`UX-S10`):
+Each list, table, grid, chart, feed or dashboard region (`UX-S10`):
 
 - **empty** with why and first action; **loading** as skeleton or progress (no bright shimmer); **error** with what happened and retry; **partial** (some rows failed or still loading); **success**;
 - **overflow:** long names, many items, huge numbers, each with a planned treatment (wrap, truncate with full text available, paginate or virtualize);
-- a flow that ends here ends in a closure state.
+- a flow ending here ends in a closure state.
 
 ### After the tap
 
-Before the last tap, show what will be true after it, and ask who else notices.
+Before the last tap, show what will be true after it; ask who else notices.
 
-- **Who notices:** the person, the other side, a limit, a date. Show the one to three things that could change their mind: "The night shift has 1 person left · Tom is free on Friday". None: no line.
-- **A number** stands with its old value, "28 → 26 days", as text, for a screen reader too.
-- **A limit:** one divided bar: used, this request, left, the limit marked on it. **A minimum** (people on duty, stock): draw what stays, not what goes.
-- **The sentence** gives the reason only, 20 words at most: "Not together with Ana, who is away on the 18th." A risk is always said in words; the drawing never replaces it.
+- **Who notices:** the person, the other side, a limit, a date. Show one to three things that could change their mind: "The night shift has 1 person left · Tom is free on Friday". None: no line.
+- **A number** stands with its old value, "28 → 26 days", as text, for screen readers too.
+- **A limit:** one divided bar: used, this request, left, the limit marked. **A minimum** (people on duty, stock): draw what stays, not what goes.
+- **The sentence** gives the reason only, 20 words at most: "Not together with Ana, who is away on the 18th." Always say a risk in words; the drawing never replaces it.
 - Zero parts leave the sum. No bar without a limit or a minimum.
 
 ### Honest data
 
-A value is a claim (`UX-H14`). What do we know, and what may a person do with that?
+A value is a claim (`UX-H14`). What do we know, and what may a person do with it?
 
 | what we know | the screen shows | what rests on it |
 |---|---|---|
@@ -92,11 +92,11 @@ A value is a claim (`UX-H14`). What do we know, and what may a person do with th
 | known, maybe old | the last value with its time, never as live | small things go on; money, health and safety ask for a fresh value first |
 | not measured | the word beside it: estimated, planned | never added to measured values in silence |
 
-- A failed load is an error with a retry, not an empty list and not zero.
-- **Totals** match the filter on screen, and say when rows are missing: "at least €4,120, 3 invoices without an amount".
+- A failed load is an error with retry, not an empty list and not zero.
+- **Totals** match the filter on screen and say when rows are missing: "at least €4,120, 3 invoices without an amount".
 - **Counts come before rates:** `elements/charts.md` → Counts before rates.
 - **Live values** show when they were read. New rows wait behind a line ("3 new") while somebody reads or points.
 
 ## Record
 
-Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. With a library, also write the result into the component file's `## Verification` and add new states to its `## States` table. Set `status: verified` only when every applicable row passed.
+Per component built or touched, in Build Notes or the report: rows checked, rows not verifiable here and why. With a library, also write the result in the component file's `## Verification` and new states in its `## States` table. Set `status: verified` only when every applicable row passed.

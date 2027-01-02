@@ -1,31 +1,31 @@
 # Copy
 
-Template copy gives a page away faster than a gradient. These rules cover every string the skill writes: pilot and preview text, Final Prompt examples, states, labels.
+Covers every string the skill writes: pilot and preview text, Final Prompt examples, states, labels.
 
 ## Draft copy and facts
 
-- No copy supplied: write specific, realistic text from the brief and the user's description. Mark `[draft copy]` once per block (small tag in previews, comment in code), state strings included. Never lorem ipsum or "Feature title here".
+- No copy supplied: write specific, realistic text from the brief and the user's words. Mark `[draft copy]` once per block (small tag in previews, comment in code), state strings included. Never lorem ipsum or "Feature title here".
 - Facts stay placeholders: numbers, prices, names, quotes, customer names, logos, capability or performance claims. Write `[needs real data: <what>]`. Draft copy never adds a capability the user did not describe.
 - Confidential context stays generalized (`rules/base.md` → Privacy and accuracy).
 
 ## Voice
 
-- Say what it does, for whom, with nouns from the subject's world: "Plan tomorrow's crossing around the tide", not "Elevate your sailing experience".
-- **Own word:** in a headline or a claim, underline the word that only this product can say. None: rewrite it.
+- Say what it does, for whom, in nouns from the subject's world: "Plan tomorrow's crossing around the tide", not "Elevate your sailing experience".
+- **Own word:** in a headline or claim, underline the word only this product can say. None: rewrite it.
 - One claim per sentence. Concrete before abstract. A number only when real.
-- Match the audience's register and the user's language. Reuse the product's own terms.
+- Match the audience's register, the user's language, the product's own terms.
 - Capitalization follows the profile (GNOME: header capitalization for titles and header buttons). Web: sentence case. Title case on every heading is a tell.
 
 ## Headings and labels
 
-- A screen title may be a noun: "Invoices". Headings in marketing, help and long pages are statements, questions or verb phrases, key word first: "Pay an invoice", not "Invoice management" (`UX-S3`); noun-only only on reference lists. Siblings parallel.
+- A screen title may be a noun: "Invoices". Headings in marketing, help and long pages: statements, questions or verb phrases, key word first: "Pay an invoice", not "Invoice management" (`UX-S3`); noun-only only on reference lists. Siblings parallel.
 - Labels, menu items and rows differ by the first word: "Invoices · overdue", "Invoices · paid".
 - No happy talk or instructions on the primary path (`UX-S5`). Needs instructions: `UX-H2` failed; fix the design, not the copy.
 
 ## Actions
 
-- Verb + object, naming the outcome: "Create invoice", "Export CSV". Not "Submit", not "OK" where a verb fits. Another language: the form its buttons have, "Enregistrer" in French.
-- Links make sense out of context: "Read the refund policy". Same text, same destination.
+- Verb + object, naming the outcome: "Create invoice", "Export CSV". Not "Submit", not "OK" where a verb fits. Another language: the form its buttons use, "Enregistrer" in French.
+- Links make sense alone: "Read the refund policy". Same text, same destination.
 - One name through the whole flow: "Publish" → toast "Published" → menu "Unpublish".
 - Destructive confirmations name the object, count and consequence: "Delete 3 invoices? This can't be undone." Buttons "Delete invoices" and "Cancel".
 - Decline options are neutral: "Not now", "No thanks". Never confirmshaming, never double negative (`UX-H9`).
@@ -34,21 +34,21 @@ Template copy gives a page away faster than a gradient. These rules cover every 
 ## States
 
 - **Errors:** what happened, why when known, how to fix, in the field's terms ("Enter a date after today"), next to the cause. Input kept. No apology, blame, "Oops" or bare codes (`UX-H5`).
-- **Empty:** who can fill it, and their next step (`products/flows.md` → Empty states).
+- **Empty:** who can fill it, their next step (`products/flows.md` → Empty states).
 - **Loading:** once a pending state shows (`UX-H6`), name what is loading.
-- **Success:** name the object and what changed. No celebration for routine actions. A flow's end says what happens next.
+- **Success:** name the object and what changed. No celebration for routine actions. A flow's end says what comes next.
 
 ## Hard moments
 
-Something went wrong, or nobody knows. Three short parts, in this order; an empty one is left out.
+Something went wrong, or nobody knows. Three short parts, in order; leave out an empty one.
 
 1. **Certain:** what surely happened. "5 of 7 files are uploaded."
-2. **Open:** what nobody can know yet. "We can't tell yet if the payment arrived." Never "failed" for it: the words name only what the code has checked, so "Check your connection" needs a device that is offline.
-3. **Safe:** what they can do now without harm. May this request run twice and count once? The code says. Yes: offer it. No, or not known: no such button, but what not to do and where to look. "Don't pay again. Your bank shows it in about 5 minutes."
+2. **Open:** what nobody can know yet. "We can't tell yet if the payment arrived." Never "failed" for it: the words name only what the code has checked; "Check your connection" needs an offline device.
+3. **Safe:** what they can do now without harm. May this request run twice and count once? The code says. Yes: offer it. No, or not known: no such button; say what not to do and where to look. "Don't pay again. Your bank shows it in about 5 minutes."
 
-- **A button names its request, never more.** The outcome is only a wish while somebody else decides: "Request refund", not "Refund".
-- **Translation:** one whole sentence with a gap for the value, never parts joined in code; plural forms handled.
-- **Word list:** the product's terms stand in DESIGN.md → Conventions, one word per thing.
+- **A button names its request, never more.** While somebody else decides, the outcome is only a wish: "Request refund", not "Refund".
+- **Translation:** one whole sentence with a gap for the value, never parts joined in code; handle plural forms.
+- **Word list:** the product's terms: DESIGN.md → Conventions, one word per thing.
 
 ## Tells
 
@@ -65,4 +65,4 @@ Soft unless marked. Scanner ids in brackets.
 
 ## Check
 
-Before a pilot or handoff, read every visible string once against this file: own word (headlines and claims), tells, headings and labels, actions, links, errors, states, hard moments, every fact real or labeled. Does the product send or export? Lay two mails, exports or receipts from different weeks side by side, without the app: which is which, and whose? Not clear: add what is missing.
+Before a pilot or handoff, read every visible string once against this file: own word (headlines and claims), tells, headings and labels, actions, links, errors, states, hard moments, every fact real or labeled. The product sends or exports: lay two mails, exports or receipts from different weeks side by side, without the app: which is which, and whose? Not clear: add what is missing.
