@@ -2,6 +2,7 @@
 
 ## 5.4.9 — development
 
+- README: usage comes first, with much less text. A new gallery shows one camera app brief built with design-engine and three other design skills.
 - Bump the manifests, skill metadata and README badge after tagging 5.4.8.
 - **Every control works (`UX-H15`, Hard).** In a camera demo built with 5.4.9, most editor and camera buttons did nothing and no button showed a press. The skill asked only for a look at "what looks tappable against real handlers". Now a mockup, preview or pilot with a dead control fails, like a built screen.
 - **New check `scripts/controls.mjs`:** names dead controls and buttons with no pressed state, with no browser. It reads pages, framework markup and native code; `--click` also uses each control in the project's jsdom. On that demo it named 42 dead controls and 61 buttons with no pressed state. Its error rate is not measured.

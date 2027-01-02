@@ -110,6 +110,12 @@ curl -fsSL https://raw.githubusercontent.com/jonaskahn/design-engine/main/instal
 
 </details>
 
+## One brief, four skills
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo/camera-gallery-dark.webp"><img src="assets/demo/camera-gallery.webp" width="100%" alt="Four made-up camera apps side by side, each with its website and four phone screens: Proofstrip made with design-engine, Halfstop with impeccable, Saltprint with taste-skill and Safelight with ui-ux-pro-max"></picture>
+
+<sub>A camera app for iPhone, Android and the web. design-engine's is its third build, after new rules from the first round. Mockup renders, not device screenshots. [Details](assets/demo/README.md#camera-app-gallery). Proofstrip photos: [tower by Daniel Buechele](https://www.flickr.com/photos/danielbuechele/6061409035/) and [dahlia by vultilion](https://www.flickr.com/photos/vultilion/6056698931/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped and filtered.</sub>
+
 ## Editions and platforms
 
 | | Core | Full |
