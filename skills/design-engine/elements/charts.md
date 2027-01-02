@@ -38,7 +38,7 @@ No pair: how is it spread: histogram, or dots for few cases · do two things mov
 
 A rate is a claim about cases the reader can't see, so show enough to do the sum again: "30 of 400 orders came back in June (7.5%)". People also judge such counts better (Hoffrage and others, 2000).
 
-- Under 100 cases: the count alone, because one case more moves the rate by over a point. Nothing to divide by: words, "no visits yet".
+- Under 100 cases: never a percentage alone, because one case more moves the rate by over a point: "8 of 20 (40%)". Nothing to divide by: words, "no visits yet".
 - A total line does its own sum from its own counts. The mean of the lines above it is another number.
 - A change shows both ends, 10% → 12%. "20% more" or "2 points" alone can't be checked.
 - Up is not always good. Words say better or worse; color only supports them.
