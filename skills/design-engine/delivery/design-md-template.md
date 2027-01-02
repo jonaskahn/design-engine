@@ -1,6 +1,6 @@
 # DESIGN.md template
 
-The form of a new DESIGN.md. Rules for every line: `delivery/design-md.md`. Leave out what is not decided; no angle bracket stays.
+Rules for every line: `delivery/design-md.md`. Leave out what is not decided; no angle bracket stays.
 
 ## Skeleton
 

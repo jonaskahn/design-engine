@@ -1,22 +1,22 @@
 # Stress test
 
-A screen makes promises: this is the total, it is saved. Does it keep them on a bad day? After `checks/quick-check.md`, on the screens of the top tasks.
+A screen makes promises: this is the total, it is saved. Does it keep them on a bad day? Run after `checks/quick-check.md`, on the top tasks' screens.
 
 ## Run it
 
-1. **List the promises** of these screens, five to ten, in the person's words. Each number, state word, list, name and button makes one. Add "Looks right, is wrong" of the screen's comparison (`products/comparison.md`). The brief's Promises come first; the rows below hold the common ones.
-2. **Sort by what a broken one costs:** money or lost work, a wrong decision, a poor look. Out of time: the cheap ones stay untried, and the report says so.
-3. **Make each one untrue** through the app's own data (fixture, mock, seed, props), never by editing the look. Take it out afterwards. Never against live data or real accounts.
-4. Look at the result. Nothing renders: read the code for the case and report **Not checked on screen**.
-5. A broken promise is a finding under its row's rule (`checks/quick-check.md` → Severity). Fix inside the scope; list the rest.
+1. **List the promises** of these screens, five to ten, in the person's words. Each number, state word, list, name and button makes one. Add "Looks right, is wrong" of the screen's comparison (`products/comparison.md`). The brief's Promises first; common ones: the rows below.
+2. **Sort by what a broken one costs:** money or lost work, a wrong decision, a poor look. Out of time: leave the cheap ones untried and say so in the report.
+3. **Make each one untrue** through the app's own data (fixture, mock, seed, props), never by editing the look. Take it out after. Never against live data or real accounts.
+4. Look at the result. Nothing renders: read the code for it, report **Not checked on screen**.
+5. A broken promise is a finding under its row's rule (`checks/quick-check.md` → Severity). Fix inside scope; list the rest.
 
 ## Edges from the data
 
 `node <skill-dir>/scripts/project.mjs edges <data folder or file>`
 
-It reads JSON, CSV and translation files: how long texts get, how often a field is empty, how many digits and items, which translation grows most. Lengths and places only, never a value.
+Reads JSON, CSV and translation files: text length, how often a field is empty, how many digits and items, which translation grows most. Lengths and places only, never values.
 
-Try those edges, then one step past them: the field's own limit (`maxlength`, schema, column), else twice the longest. No data: ask, or guess and call it a guess.
+Try those edges, then one step past: the field's own limit (`maxlength`, schema, column), else twice the longest. No data: ask, or guess and say so.
 
 ## Every app
 
@@ -30,7 +30,7 @@ Try those edges, then one step past them: the field's own limit (`maxlength`, sc
 | this button does it, once | two fast presses; signed out; not allowed; somebody was faster; no answer | it happens once; the words as in `elements/copy.md` → Hard moments; input stays | `UX-H5`, `UX-H6`, `UX-H8` |
 | it is saved | two people change one thing; leave halfway; the network goes | the second is told before anything is lost; the draft is there | `UX-H8` |
 | it is working on it | a very slow answer, then none | something shows at once; a second try does no harm | `platforms/duties/all.md` → Between screens |
-| I can take it back | undo after one more step, after Back, after a reload | all as before, totals too, or it says that it is too late | `UX-H7` |
+| I can take it back | undo after one more step, after Back, after a reload | all as before, totals too, or it says it is too late | `UX-H7` |
 
 ## What people make, and what listens
 
@@ -78,11 +78,11 @@ Try those edges, then one step past them: the field's own limit (`maxlength`, sc
 
 ## Another device
 
-The worst answer to each of the six points of `products/unknown-device.md`.
+The worst answer to each of the six points in `products/unknown-device.md`.
 
 ## Report
 
-One line, then only what broke: promise, how it was made untrue, what the person sees, `file:line` or capture, rule, smallest fix.
+One line, then only what broke: promise, how you made it untrue, what the person sees, `file:line` or capture, rule, smallest fix.
 
 ```text
 Stress: 9 promises · 6 kept · 3 broken: 2 fixed, 1 open · edges from orders.json (longest name 47) · not tried: a call (no device)
