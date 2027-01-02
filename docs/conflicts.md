@@ -105,5 +105,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C99 | a custom look: may navigation move | it stays where people expect it unless the user picked another place; the other idioms are free | `checks/quick-check.md` → Free and fixed |
 | C100 | motion as the only signature at Safe and Distinct | no: their one signature is visual and shows the deciding value; only Bold adds a motion one | `direction/brief.md` → Range |
 | C101 | under 100 cases: the count alone (charts), or a percentage beside it (C93) | C93 stands: a percentage only beside its count | `elements/charts.md` → Counts before rates |
+| C102 | Android target floor, and smaller pointer-only controls in a window | both, as one rule: 48 dp, except an extra control for the pointer alone in a desktop window | `rules/usability.md` → UX-F1 |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

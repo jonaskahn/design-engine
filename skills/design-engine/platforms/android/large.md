@@ -22,7 +22,7 @@ Read beside `platforms/android/look.md` when a foldable, a tablet, a laptop wind
 Android apps run in free windows on Googlebook, on tablets and on a connected screen.
 
 - **Header bar:** the system draws one on every window, with close and maximize, even in full immersive mode ✓. Tabs, search or the account may go into it. Keep clear of the system's buttons: read `getBoundingRects()`. No height is published: read `WindowInsets.captionBar`.
-- **Pointer** ✓: right click opens a context menu, controls you can act on have a hover state, text shows the I-beam, edges that resize show the resize pointer. A scrollbar shows while a mouse or trackpad scrolls. An extra control for the pointer alone may be smaller than 48 dp. Nothing exists only on hover.
+- **Pointer** ✓: right click opens a context menu, controls you can act on have a hover state, text shows the I-beam, edges that resize show the resize pointer. A scrollbar shows while a mouse or trackpad scrolls. An extra control for the pointer alone may be smaller than 48 dp, if touch has another way (`UX-F1`). Nothing exists only on hover.
 - **Several windows of one app** where people compare or copy between things ✓: a "New window" entry (`PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI`, Android 15).
 - **Text:** short copy runs to about 60 characters a line ✓.
 
