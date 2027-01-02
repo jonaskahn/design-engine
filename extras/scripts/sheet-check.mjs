@@ -2,13 +2,16 @@
 // design-engine · sheet-check
 // Keeps the component sheet (extras/elements/component-sheet.md) in step with the design: catalog coverage, states per
 // component, the token block against DESIGN.md, and forced states that share a selector with their real one.
-// Reads source only. Whether the sheet looks right on screen is the probe's job (extras/scripts/probe/).
+// An HTML sheet is read from its source. A native page (extras/elements/component-page.md) has no such source: --url reads
+// it in a browser, as the framework drew it. Whether either looks right on screen is the probe's job (extras/scripts/probe/).
 //
 // Usage:
 //   node sheet-check.mjs <previews/components.html> [--design <DESIGN.md>] [--surface <surface>] [--catalog <md>] [--json]
+//   node sheet-check.mjs --url <http://localhost:5173/component-page.html> [the same options]   a native page, running
+//   node sheet-check.mjs --shipped <build folder>              after a production build: fails when the page is in it
 //   node sheet-check.mjs --print-tokens --design <DESIGN.md>   prints the token block to paste between the markers
-// Exit: 0 no Hard finding · 1 a Hard finding · 2 bad input.
-import { readFileSync, existsSync, realpathSync } from 'node:fs';
+// Exit: 0 no Hard finding · 1 a Hard finding · 2 bad input · 3 nothing was rendered.
+import { readFileSync, readdirSync, existsSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -88,6 +91,54 @@ export function readSheet(html) {
   return { sections, leftOut, vars, hasBlock: !!block, forcedMarkup, rules, header: /Generated from DESIGN\.md/.test(html.replace(/<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')) };
 }
 
+// ---------- a native page, as the browser shows it ----------
+// Runs in the page. Only `.sheet-state` marks a state here: UI kits write their own data-state ("closed", "checked").
+export function readPageInPage() {
+  const still = document.createElement('style');
+  still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+  document.head.append(still);
+  const LOOK = ['color', 'backgroundColor', 'backgroundImage', 'borderTopColor', 'borderTopWidth', 'borderBottomColor', 'outlineStyle', 'outlineColor', 'outlineWidth', 'boxShadow', 'textDecorationLine', 'textDecorationColor', 'opacity', 'filter', 'transform', 'translate', 'scale'];
+  const look = (el) => [el, ...el.querySelectorAll('*')].map((e) => { const cs = getComputedStyle(e); return LOOK.map((k) => cs[k]).join('|'); }).join('\n');
+  const parts = [...document.querySelectorAll('section[data-component]')].map((s) => {
+    const marks = [...s.querySelectorAll('.sheet-state[data-state]')], same = [];
+    for (const mark of marks) for (const el of [mark, ...mark.querySelectorAll('[data-force]')]) {
+      const force = el.getAttribute('data-force');
+      if (!force) continue;
+      // the same element with the force off: what it shows without the state
+      if (force === 'focus') el.focus?.({ focusVisible: true });
+      const on = look(el);
+      if (force === 'focus') el.blur?.();
+      el.removeAttribute('data-force');
+      const off = look(el);
+      el.setAttribute('data-force', force);
+      if (on === off) same.push(force);
+    }
+    return { id: s.dataset.component, states: marks.flatMap((m) => m.dataset.state.split(/\s+/)), empty: marks.filter((m) => ![...m.children].some((c) => !c.matches('.sheet-label') && c.getBoundingClientRect().height > 0)).map((m) => m.dataset.state), same };
+  });
+  still.remove();
+  return { marked: !!document.querySelector('[data-component-page]'), parts, leftOut: [...document.querySelectorAll('li[data-left-out]')].map((l) => [l.dataset.leftOut, l.textContent.trim()]), title: document.title, says: document.body.innerText.trim().slice(0, 120) };
+}
+export function pageOf(read) {
+  const sections = new Map();
+  for (const p of read.parts) {
+    if (sections.has(p.id)) sections.get(p.id).dup = true;
+    else sections.set(p.id, { states: new Set(p.states), empty: p.empty, same: p.same });
+  }
+  return { rendered: true, marked: read.marked, sections, leftOut: new Map(read.leftOut) };
+}
+
+// ---------- the shipped app must not hold the page ----------
+export function pageIn(folder) {
+  const found = [];
+  const look = (dir) => { for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) { if (!/^(?:node_modules|cache|\.git)$/.test(e.name)) look(p); }
+    else if (/\.(?:[cm]?js|html?|json|map|css)$/.test(e.name) && readFileSync(p, 'utf8').includes('data-component-page')) found.push(p);
+  } };
+  look(folder);
+  return found;
+}
+
 // ---------- the token block, generated from DESIGN.md (the only way it should be written) ----------
 const TYPE_PROPS = { fontFamily: 'family', fontSize: 'size', fontWeight: 'weight', lineHeight: 'leading', letterSpacing: 'tracking' };
 export function tokenBlock(design) {
@@ -112,6 +163,7 @@ const REAL = { hover: /:hover\b/, focus: /:focus(?:-visible|-within)?\b/, presse
 export function check({ catalog, design, sheet, surface }) {
   const findings = [];
   const add = (tier, id, el, msg) => findings.push({ tier, id, el, msg });
+  const total = () => ({ counts: { hard: findings.filter((f) => f.tier === 'hard').length, soft: findings.filter((f) => f.tier === 'soft').length }, sections: sheet.sections.size, leftOut: sheet.leftOut.size, findings });
   const want = catalog.filter((c) => c.tier === 'core' || (surface && c.tier === 'use' && c.coreOn.includes(surface)));
   for (const c of want) {
     if (sheet.sections.has(c.id)) continue;
@@ -134,6 +186,15 @@ export function check({ catalog, design, sheet, surface }) {
       if (row.platforms && !row.platforms.includes('web')) continue;
       if (!sheet.sections.has(row.name) && !sheet.leftOut.has(row.name)) add('hard', 'sheet-index-missing', row.name, 'in the Components index, not on the sheet');
     }
+  }
+  // a native page has the app's own theme and its real rules: no pasted tokens, no forced selectors to compare
+  if (sheet.rendered) {
+    if (!sheet.marked) add('hard', 'page-unmarked', 'page', 'no data-component-page on its root: --shipped cannot find it in a build');
+    for (const [id, s] of sheet.sections) {
+      if (s.empty.length) add('hard', 'page-state-empty', id, `nothing is drawn for: ${[...new Set(s.empty)].join(', ')}`);
+      if (s.same.length) add('soft', 'page-state-same', id, `looks the same with and without: ${[...new Set(s.same)].join(', ')}. No style for it, or data-force sits on the wrong element`);
+    }
+    return total();
   }
   // tokens
   if (!sheet.hasBlock) add('hard', 'sheet-no-token-block', 'tokens', 'no /* tokens:begin */ … /* tokens:end */ block');
@@ -168,9 +229,29 @@ export function check({ catalog, design, sheet, surface }) {
   }
   for (const f of sheet.forcedMarkup) if (!sheet.rules.some((s) => new RegExp(`\\[data-force[~*|]?=["']?${f}\\b`).test(s))) add('soft', 'sheet-force-unstyled', f, 'data-force used in markup, no rule styles it');
   if (!sheet.header) add('soft', 'sheet-header', 'header', 'no "Generated from DESIGN.md <status>" line');
-  const counts = { hard: findings.filter((f) => f.tier === 'hard').length, soft: findings.filter((f) => f.tier === 'soft').length };
-  return { counts, sections: sheet.sections.size, leftOut: sheet.leftOut.size, findings };
+  return total();
 }
+
+// starts a browser, reads the running page; { page } or { reason } why there is none to judge
+export async function openPage(url, start) {
+  const { launch, notFilledIn } = await import('./browser.mjs');
+  const { browser, reason } = await (start || launch)();
+  if (!browser) return { reason };
+  try {
+    const tab = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await tab.goto(url);
+    // the framework draws after the page has loaded, and a dev server may load it a second time: ask until it is there twice
+    for (let n = 0, there = 0; n < 50 && there < 2; n++) { there = (await tab.evaluate(partsInPage).catch(() => 0)) ? there + 1 : 0; await tab.waitForTimeout(200); }
+    const holes = await notFilledIn(tab);
+    if (holes) return { reason: holes };
+    const read = await tab.evaluate(readPageInPage);
+    if (!read.parts.length) return { reason: `no section[data-component] at ${url}. The page shows: "${read.says || read.title || 'nothing'}"` };
+    return { page: pageOf(read) };
+  } catch (e) {
+    return { reason: `${url} did not open (${String(e.message).split('\n')[0]})` };
+  } finally { await browser.close(); }
+}
+export function partsInPage() { return document.querySelectorAll('section[data-component]').length; }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const args = process.argv.slice(2);
@@ -182,8 +263,17 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
     console.log(tokenBlock(readDesign(readText(p))));
     process.exit(0);
   }
-  const sheetPath = args.find((a, i) => !a.startsWith('--') && !['--design', '--surface', '--catalog'].includes(args[i - 1]));
-  if (!sheetPath || !existsSync(sheetPath)) { console.error('usage: sheet-check.mjs <sheet.html> [--design DESIGN.md] [--surface <surface>] [--catalog <md>] [--json]'); process.exit(2); }
+  const shipped = opt('--shipped');
+  if (args.includes('--shipped')) {
+    if (!shipped || !existsSync(shipped) || !statSync(shipped).isDirectory()) { console.error('usage: sheet-check.mjs --shipped <build folder>'); process.exit(2); }
+    const found = pageIn(shipped);
+    console.log(found.length ? `The component page is in the build:\n${found.slice(0, 8).map((f) => `- ${f}`).join('\n')}` : `The component page is not in ${shipped}`);
+    process.exit(found.length ? 1 : 0);
+  }
+  const url = opt('--url');
+  const sheetPath = url || args.find((a, i) => !a.startsWith('--') && !['--design', '--surface', '--catalog'].includes(args[i - 1]));
+  if (args.includes('--url') && !/^(?:https?|file):/.test(url || '')) { console.error('usage: sheet-check.mjs --url <http://localhost:5173/component-page.html> [--design DESIGN.md] [--surface <surface>]'); process.exit(2); }
+  if (!url && (!sheetPath || !existsSync(sheetPath))) { console.error('usage: sheet-check.mjs <sheet.html> [--design DESIGN.md] [--surface <surface>] [--catalog <md>] [--json]'); process.exit(2); }
   const catalogPath = opt('--catalog') || join(here, '..', 'elements', 'component-sheet.md');
   const surface = (opt('--surface') || '').toLowerCase();
   const designPath = opt('--design') || ['DESIGN.md', 'docs/DESIGN.md', 'design/DESIGN.md'].find((p) => existsSync(p));
@@ -199,10 +289,12 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
       if (pm) row.platforms = pm[1].split(',').map((s) => s.trim());
     }
   }
-  const result = check({ catalog, design, sheet: readSheet(readText(sheetPath)), surface });
+  const opened = url ? await openPage(url) : null;
+  if (opened?.reason) { console.error(`Not checked on screen: ${opened.reason}. Nothing was read.`); process.exit(3); }
+  const result = check({ catalog, design, sheet: opened ? opened.page : readSheet(readText(sheetPath)), surface });
   if (json) console.log(JSON.stringify({ sheet: sheetPath, design: designPath || null, surface: surface || null, ...result }, null, 2));
   else {
-    console.log(`Sheet: ${result.sections} components · ${result.leftOut} left out · Hard ${result.counts.hard} · Soft ${result.counts.soft}${design ? '' : ' · no DESIGN.md: tokens and index not checked'}`);
+    console.log(`${url ? 'Page' : 'Sheet'}: ${result.sections} components · ${result.leftOut} left out · Hard ${result.counts.hard} · Soft ${result.counts.soft}${design ? (url ? " · tokens: run project.mjs agree" : '') : ' · no DESIGN.md: tokens and index not checked'}`);
     for (const f of result.findings) console.log(`- ${f.tier.toUpperCase()} ${f.id} · ${f.el}: ${f.msg}`);
   }
   process.exit(result.counts.hard ? 1 : 0);

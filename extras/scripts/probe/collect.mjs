@@ -7,7 +7,7 @@
 //
 // Use: const rec = await page.evaluate(collectInPage, { roles, scope, platform, units });
 // Each node also carries `unit` (the review unit it belongs to, extras/checks/review/component.md → Units) and `stateLabel`
-// (the nearest [data-state], as on the component sheet).
+// (the nearest [data-state] a component page wrote, `.sheet-state`; else the nearest one: UI kits write their own).
 
 export function collectInPage(opts = {}) {
   const roles = opts.roles || {};
@@ -178,7 +178,7 @@ export function collectInPage(opts = {}) {
     if (r) return { unit: `section/${r.getAttribute('data-region')}`, root: r === el };
     return { unit: null, root: false };
   };
-  const stateOf = (el) => { const s = el.closest('[data-state]'); return s ? s.getAttribute('data-state') : null; };
+  const stateOf = (el) => { const s = el.closest('.sheet-state[data-state]') || el.closest('[data-state]'); return s ? s.getAttribute('data-state') : null; };
   const sizeOf = (el) => el.getAttribute('data-size') || ((typeof el.className === 'string' && el.className.match(/(?:^|[-_\s])(xs|sm|small|md|medium|lg|large|xl)(?:$|[-_\s])/i)) || [])[1] || 'default';
 
   // a price that breaks: its first match in the element's own text, or a short element that is a price as a whole
