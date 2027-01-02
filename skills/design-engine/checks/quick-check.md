@@ -155,7 +155,7 @@ For each unusual choice, in order:
 |---|---|---|
 | P0 | a Floor or Hard rule broken, or a contract duty whose loss blocks a task, with evidence | Floor, Hard |
 | P1 | a blocked or confusing task; stacked or generic structure; a conflict with existing logic; an open look check at the pilot | — |
-| P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified* | Soft |
+| P2 | one Soft issue; a P0 claim without full evidence, marked *unevidenced*; a platform claim without a source, marked *unverified*; a glyph missing from or outside the icon level | Soft |
 | P3 | polish | — |
 
 - **Contract findings,** on every app type, rank by `platforms/duties/all.md` → Judging.

@@ -27,7 +27,7 @@ TASK:
 5. Words and motion: one name per action; existing motion vocabulary.
 6. Layout: sibling's shell, template, container width, columns, rhythm, breakpoints; navigation capacity; drift against captures.
 7. Icons and market: one set, ramp sizes; formats, script, color meanings.
-P1: inconsistent pattern for one task; unrequested layout pattern; glyph outside level or slots without exception; contradicted market color meaning. P2: missing glyph the level places. Else: {severity}
+P1: inconsistent pattern for one task; unrequested layout pattern; contradicted market color meaning. P2: missing glyph the level places; glyph outside level or slots without exception. Else: {severity}
 
 Reply: ranked findings, each with the conflicting file or screen and the smallest fix.
 ```
