@@ -93,7 +93,7 @@ States: `default` `hover` `focus` (focus-visible) `pressed` `selected` `checked`
 | context-menu | overlays | use | | open | items of a visible menu |
 | table | data | use | application | default hover selected loading empty error | sortable header, row actions, bulk bar, phone priority columns |
 | toolbar | data | use | application | default | filter, sort, view switch, applied filters |
-| description-list | data | use | application | default | empty value as em dash |
+| description-list | data | use | application | default | empty value in words, or a dash the list explains |
 | stat | data | use | application | default loading | label, value, period; no invented change |
 | avatar | data | use | | default | image, initials, overflow group |
 | timeline | data | use | | default | dated events, current marker |
