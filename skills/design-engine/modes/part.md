@@ -12,7 +12,7 @@ Size is not the question; who else notices is. Ask the code before the first edi
 |---|---|
 | this part only, or neighbours that get back a style the project already wrote for them | here |
 | other screens too, and the user wants them all to change | `tune`: a scoped one for color, density, motion or icons |
-| other screens too, and nobody asked for that | here, at this part alone; the report names the others |
+| other screens too, and nobody asked for that | here, at this part alone; step 3 says when to ask first. The report names the others |
 | nobody yet, because something is still missing: a new token, component or screen, or a choice the user has not made | `tune` |
 
 It turns out later that others notice: one line about it, then `tune` from its stage 1 (`SKILL.md → Load batches`), without the files already open. No Node: search the names by hand.
