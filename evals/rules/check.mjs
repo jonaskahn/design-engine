@@ -44,7 +44,7 @@ const BREAKAGES = [
   // precedence and tiers
   ['user instruction above the Hard rules', 'rules/base.md', swapLines('2. Hard rules', '3. Explicit user instruction')],
   ['six soft tells before the stack fails', 'rules/base.md', swap('fails at 3 distinct', 'fails at 6 distinct')],
-  ['a brief lifts a Hard rule', 'rules/base.md', swap('| Hard | never shipped | an explicit user instruction naming the pattern |', '| Hard | never shipped | a subject reason in the brief |')],
+  ['a brief lifts a Hard rule', 'rules/base.md', swap('| Hard | never shipped | an explicit user instruction naming the pattern; in a locked design, the user keeping it (`source: locked`) |', '| Hard | never shipped | a subject reason in the brief |')],
   // UX rules
   ['UX-H7 deleted', 'rules/usability.md', drop('| UX-H7 |')],
   ['placeholder as label allowed', 'rules/usability.md', swap('No placeholder as label.', 'A placeholder may be the label.')],

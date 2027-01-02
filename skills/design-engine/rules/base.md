@@ -30,7 +30,7 @@ No instruction lowers a floor. A request that would break one gets the closest c
 Highest first:
 
 1. Floors. Nothing lifts them.
-2. Hard rules: the Hard tells (`rules/anti-slop.md`) and the `UX-H*` rules. Only an explicit user instruction that names the pattern for this project lifts one. A ledger entry, a reference or a reason in the brief never does.
+2. Hard rules: the Hard tells (`rules/anti-slop.md`) and the `UX-H*` rules. Only an explicit user instruction that names the pattern for this project lifts one; a locked design keeps the one it has (below). A ledger entry, a reference or a reason in the brief never does.
 3. Explicit user instruction.
 4. Locked design.
 5. Platform profile.
@@ -48,7 +48,7 @@ Highest first:
 | tier | meaning | lifted by |
 |---|---|---|
 | Floor | never shipped | nothing |
-| Hard | never shipped | an explicit user instruction naming the pattern |
+| Hard | never shipped | an explicit user instruction naming the pattern; in a locked design, the user keeping it (`source: locked`) |
 | Soft | off by default | a higher precedence level, or a subject reason in the brief; record the exception |
 | Stack | each fine alone | fails at 3 distinct unrecorded soft tells in one viewport (4 on Bold). The first viewport of the pilot or the primary screen allows 0 unrecorded soft tells. This row is the only home of these thresholds; the scanner approximates a viewport by a file |
 | ◐ Calibrating | reported, never counted | promoted only in a release note, after the evals agree |

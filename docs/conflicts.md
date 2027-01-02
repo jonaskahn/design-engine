@@ -109,5 +109,7 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C103 | a glyph outside the icon level: P1, or P2 like a missing one | P2, in the one severity table | `checks/quick-check.md` → Severity |
 | C104 | reshape asks for depth after the redesign question did | once; the lightest step is `tune`, not a depth | `modes/reshape.md` → Route in one question |
 | C105 | a small fix that other screens would notice: stay quiet, or ask (C57) | ask once when a look somebody chose would change; nobody to answer: this part alone | `modes/tune.md` → Fix the source first |
+| C106 | who lifts a Hard rule: only the user's words (tiers, gate), or a locked design too (severity) | both; the record says `user` or `locked` | `rules/base.md` → Tiers |
+| C107 | an unconventional skeleton: always Hard (UX-H12), or by look (Hard tell 5) | always; only foreign platform parts depend on the look | `rules/usability.md` → UX-H12 |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

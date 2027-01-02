@@ -18,7 +18,7 @@
  "rules/base.md → Precedence": [
   "",
   "nothing",
-  "hard hard only explicit one never",
+  "hard hard only explicit one one never",
   "explicit",
   "",
   "",
@@ -110,7 +110,7 @@
   "2 not",
   "3 not floor no",
   "4 0 fails",
-  "5 one hard pass one not ux-h12 hard only one p3",
+  "5 one hard pass one not hard every ux-h12 hard only one p3",
   "6 soft 5 all",
   "7 ux-h9 floor ux-f3 not",
   "8"
