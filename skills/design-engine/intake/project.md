@@ -35,7 +35,7 @@ It prints stack and UI kit, components with use counts, color and other tokens, 
 
 - **Use real names.** A plan, a prompt or code names only components, tokens and icons shown in the list or a file you opened. Never one the kit "usually has".
 - **The most used one is the rule.** Two buttons: take the one with more uses, mention the other once. Open its file before you use it: the list gives no props.
-- **Not in the list is not proof.** Search once by its job ("date", "picker") before you make a new one.
+- **Not in the list is not proof.** Search once by its job ("date", "picker"). Nothing: take the UI kit's, else what browser, framework or platform builds in, else a library (ask before adding one), else build it. Motion too.
 - **DESIGN.md against the code.** With a DESIGN.md, also run `project.mjs agree`. It lists what moved (old name, likely new one), what the file names but the project no longer has, and what code repeats but the file does not name. Neither side is right by itself: say it in one line, plan only with what is there, ask once about a line this work touches, never repair the rest.
 - Two icon sets or many colors with no token: a fact for Build Notes, not a job for now (`modes/tune.md` → Harvest and lock).
 

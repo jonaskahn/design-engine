@@ -2,7 +2,7 @@
 
 Read with `elements/motion.md` whenever a web result moves. Lazy part of `platforms/web/basics.md`.
 
-Rungs: `elements/motion.md` → Stance: native first. Rung 1 APIs: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, forwards and backwards types via `:active-view-transition-type()` (Baseline 2026), `view-transition-name: match-element` for lists; `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`; `<details>` via `::details-content`. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris); none: these defaults (Material's standard easing family).
+Rungs: `elements/motion.md` → Stance: native first. Rung 1 APIs: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, forwards and backwards types via `:active-view-transition-type()` (Baseline 2026), `view-transition-name: match-element` for lists; `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`; `<details>` via `::details-content`. A framework's own is rung 1 too: React `<ViewTransition>`, Vue `<Transition>`, Svelte `transition:`, Angular `animate.enter`. None follows reduced motion by itself; CSS never reaches Svelte's. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris); none: these defaults (Material's standard easing family).
 
 Durations are `MOTION.web` (`rules/numbers.md`); the block below is filled from it. `xs`–`lg` stay inside `MOTION.timing` for the surface. `xl` is page-level spatial motion, full-screen only, never past `MOTION.fullScreen`.
 
