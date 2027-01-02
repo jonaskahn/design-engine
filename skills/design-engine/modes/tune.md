@@ -4,8 +4,6 @@ Change, fix, restyle or add one component, section or screen inside something th
 
 ## Load
 
-Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
-
 - **2 Scope**: `direction/order.md` (order), `modes/scopes.md` (new screen, finish, unify, versions), `checks/stress.md` (finish: a screen shows people's or live data, or keeps, records or sends something)
 - **3 Build**: `rules/build.md`, `direction/first-view.md` (new screen), `rules/anti-slop.md`, `rules/usability.md`, `elements/components.md`, `elements/copy.md` (text added or edited), `rules/comfort.md` (spacing or type changes), `elements/forms.md` (part takes input), `elements/motion.md` and `platforms/web/motion.md` (part moves, or a new screen), `elements/icons.md` (part places icons, or a new screen), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, check, `delivery/handoff.md`, preview files (design-only native preview)
 - **4 Verify**: `checks/stress.md` (new screen shows people's or live data, or keeps, records or sends something); rest loaded

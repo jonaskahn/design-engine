@@ -6,8 +6,6 @@ Question turns: `intake/request.md` → Turns.
 
 ## Load
 
-Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
-
 - **2 Direction** (steps 4–7): `direction/brief.md`, `direction/first-view.md` (screen with a comparison, or a new app's main screen), `direction/pick.md`, `direction/palette.md`, `rules/anti-slop.md`, `direction/plan-check.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`, preview files (native, sample pages asked)
 - **3 Pilot** (steps 8–11): `rules/build.md`, `elements/motion.md`, `platforms/web/motion.md` (web), `elements/copy.md`, `elements/components.md`, `elements/forms.md` (pilot screen takes input), `elements/charts.md` (screen has a chart), `checks/app-tells.md`, `checks/stress.md` (built screen shows people's or live data, or keeps, records or sends something), check, preview files (native). Resumed here without stage 2: also `rules/anti-slop.md`, `rules/comfort.md`, `elements/icons.md`, `rules/usability.md`. At confirmation, or with no pilot: `delivery/handoff.md`. No pilot and no build: only the motion, copy, duties and handoff files
 - **4 Verify** (steps 12–13): `elements/forms.md` (new screen takes input), `elements/charts.md` (new screen has a chart); rest loaded

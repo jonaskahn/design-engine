@@ -4,8 +4,6 @@ Critique or audit an existing interface. No build, no direction pick. Writes not
 
 ## Load
 
-Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
-
 - **3–4 Check and report**: `checks/app-tells.md`, `rules/anti-slop.md`, `rules/usability.md`, `elements/copy.md`, `elements/forms.md` (a judged screen takes input), `elements/icons.md`, `elements/charts.md` (a judged screen has a chart), `checks/stress.md` (a judged screen shows people's or live data, or keeps, records or sends something), check
 
 ## 1. Inputs

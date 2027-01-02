@@ -4,8 +4,6 @@ A new look. One bounded change is `tune`. Depth unclear: `intake/questions.md` �
 
 ## Load
 
-Stage 1 and the words profile, surface, check and preview files: `SKILL.md → Load batches`.
-
 - **2–4**: stages 2–4 of `modes/sketch.md` → Load (its steps 4–13), reopened slots only. Web structure reopened: `products/web/page-structures.md` joins stage 2
 
 ## One screen or the whole product
