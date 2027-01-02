@@ -23,7 +23,7 @@ Carry explicit answers forward; ask only what is missing:
 
 - **Preserve** (multi-select): brand colors · logo and brand elements · page structure and navigation · copy · workflows · icons · the native or own look (native target) · nothing. Recommend what still works, with the reason. "Nothing" releases visual locks only, never floors or functions.
 - **Icons**: keep (locks placements, infers the level) · upgrade (the level the context points to, `elements/icons.md` → Density) · none (`icons: none`; required icons stay, `elements/icons.md` → Plan). An unrecorded Lucide import: offer "keep Lucide (record it)" or "switch to <bundle set>", never drop it silently.
-- **Depth**: light refine · clear redesign · strong reset · near-complete rebuild. **Recommended:** the depth that fixes the stated reason.
+- **Depth**, unless the request or `intake/questions.md` → Redesign settled it: clear redesign · strong reset · near-complete rebuild. **Recommended:** the depth that fixes the stated reason. Less than that is `tune`.
 - **Primary improvement**: from the request, else one line of concrete alternatives from inspection. Question full (`intake/request.md` → Turns): it rides the direction pick.
 
 ## Reopen only what the answer permits
@@ -31,7 +31,7 @@ Carry explicit answers forward; ask only what is missing:
 - List preserved values and reopened slots.
 - Run `modes/sketch.md` steps 4–9 on reopened slots, even on a confirmed library. The old ledger keeps the rest.
 - Layout, type, card treatment, imagery and color are bundle axes, not five interviews. Preserved values are locked in every bundle, subject to the contrast floor.
-- Depth sets bundle range: light refine at most two slots · clear redesign the stated problem · strong reset all open slots · near-complete rebuild also unpreserved structure.
+- Depth sets bundle range: clear redesign the stated problem · strong reset all open slots · near-complete rebuild also unpreserved structure.
 - Open web structure: silhouette test and `products/web/page-structures.md`.
 
 ## Pilot and library
