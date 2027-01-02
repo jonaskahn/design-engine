@@ -1,6 +1,6 @@
 # Pilot: with a library
 
-`modes/sketch.md` → Pilot holds when, form, which screens, what it shows and the question. This file adds what the full edition does around it.
+`modes/sketch.md` → Pilot holds when, form, which screens, what it shows and the question. Here: what the full edition adds.
 
 ## Response
 

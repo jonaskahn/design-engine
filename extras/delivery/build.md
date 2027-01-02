@@ -1,6 +1,6 @@
 # Build
 
-Read only when the request asks to build, implement or fix; the handoff (`delivery/handoff.md`) is then a midpoint.
+Only when the request asks to build, implement or fix; the handoff (`delivery/handoff.md`) is then a midpoint.
 
 1. **Write** or merge DESIGN.md and library (`extras/delivery/library.md` → Write; `tune`: `modes/tune.md` → Handoff and build). A new design did this at pilot confirmation; pilot skipped: write it now.
 2. **Implement:** `rules/build.md` → Implement. Review agents get only their listed inputs.

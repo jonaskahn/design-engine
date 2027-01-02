@@ -6,7 +6,7 @@ Verified as of: 2026-12-12. Sources: https://developer.apple.com/sf-symbols/ · 
 
 ## Per target
 
-Apple, Android and Windows sets, and the rules for previews: `elements/icons.md` → Set. GNOME uses Adwaita symbolic icons, KDE uses Breeze Icons.
+Apple, Android and Windows sets, and the rules for previews: `elements/icons.md` → Set. GNOME: Adwaita symbolic icons. KDE: Breeze Icons.
 
 Qt resolves icons per target via `QIcon::fromTheme` and `QIcon::ThemeIcon`. Keep that; never one bundled set on every OS (`extras/platforms/qt/look.md`).
 

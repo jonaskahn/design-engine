@@ -2,15 +2,15 @@
 
 Contents: Read · How entries count · Save a mirrored reference · Entries · memory.md · Facts · Write
 
-The user's design memory across projects, kept outside any project and the skill folder so a reinstall never erases it. Reading it: Read, below. Its weight: How entries count, below.
+The user's design memory across projects, outside any project and the skill folder so a reinstall never erases it.
 
 Location: `$DESIGN_ENGINE_HOME`, else `~/.design-engine/` (`%USERPROFILE%\.design-engine\` on Windows). Created on the first save, never before. Plain Markdown the user can read, edit or keep in git.
 
-Top level: `README.md` (one paragraph on what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror) · `facts/<slug>.md` (platform or usability facts checked at the source, one file per platform or topic).
+Top level: `README.md` (one paragraph: what the folder is, written on creation), `memory.md` (habits and taste), `index.md` (every saved entry). Entry folders: `styles/<slug>.md` (styles researched and confirmed, or rejected) · `trends/<YYYY-MM>.md` (dated snapshots newer than the skill's) · `markets/<locale>.md` (researched market notes) · `icons/<slug>.md` (icon sets chosen, with size and stroke notes) · `references/<slug>.md` (saved from mirror) · `facts/<slug>.md` (platform or usability facts checked at the source, one file per platform or topic).
 
-**Final results only:** what was decided and confirmed (picked style, market note, icon plan, rule). Never raw data: probe records, screenshots, captures, `measures.json`, scan output, logs, research dumps. Those stay in the project (`.design-engine/probes/<screen>/` keeps its summaries and `units.json`) or in a temp folder deleted after the run.
+**Final results only:** what was decided and confirmed (picked style, market note, icon plan, rule). Never raw data: probe records, screenshots, captures, `measures.json`, scan output, logs, research dumps. Those stay in the project (`.design-engine/probes/<screen>/` keeps its summaries and `units.json`) or a temp folder deleted after the run.
 
-**An index in every folder,** new ones included: `index.md`, one row per file (file, name, status, date), newest first. A subfolder is created only with its `index.md`.
+**An index in every folder,** new ones included: `index.md`, one row per file (file, name, status, date), newest first. Create a subfolder only with its `index.md`.
 
 Slugs kebab-case. Locales lowercase BCP 47 (`vi-vn`).
 
@@ -36,9 +36,9 @@ For `mirror`, beside its own offer (`modes/mirror.md` → 5. Offer to keep it): 
 Source not already a built-in or saved reference: ask once, non-blocking, **Recommended: yes**. Skip when unattended. "Save this as reference design `<slug>` so it can be offered next time?"
 
 On yes:
-1. Write `references/<slug>.md`, in the format of `extras/references/entry-format.md`. Add the store's front matter (`kind: reference`) and a `Provenance:` line: source URL or image name, date, method, confidence.
+1. Write `references/<slug>.md`, in the format of `extras/references/entry-format.md`. Add store front matter (`kind: reference`) and a `Provenance:` line: source URL or image name, date, method, confidence.
 2. Add its row to the store's `index.md`, with the surfaces it fits as `app_types`.
-3. List the write at the end of the response. Home folder not writable: give the file content and the row, and say so.
+3. List the write at the end of the response. Home folder not writable: say so, give the file content and the row.
 
 What never goes in: `modes/mirror.md` → 5. Offer to keep it.
 
@@ -104,24 +104,24 @@ By scope, so a run reads the part it needs:
 Line form: `- <rule in plain words> · <stated | seen N×> · <YYYY-MM> · <projects, optional>`.
 
 - Standing rules ("always", "never", "from now on") save directly. Repeated choices are evidence for a proposal, not permission.
-- A saved "you usually build for vi-VN" sets **Recommended** among open market options; it never overrides product evidence. A Never line against one-sided borders, row dividers included, recommends `borders: strict`.
+- A saved "you usually build for vi-VN" sets **Recommended** among open market options, never overrides product evidence. A Never line against one-sided borders, row dividers included, recommends `borders: strict`.
 - Design choices only: themes, density, type voice, icon habits, refused palettes, liked references, market defaults, question style. Never secrets, client names, private URLs, people, or anything `rules/base.md` → Privacy and accuracy keeps out of prompts.
 - Under ~150 lines; past that, merge overlapping lines.
 - A rule contradicted twice: propose removing it. Change it only on consent.
 
 ## Facts
 
-A saved fact spares the next run a lookup. It counts like a built-in value with the same mark and date.
+A saved fact counts like a built-in value with the same mark and date.
 
-- Younger than about 3 months: use it, cite its link. Older: check it again before a finding rests on it.
+- Younger than about 3 months: use it, cite its link. Older: recheck before a finding rests on it.
 - It can correct or add a platform value. It never lowers a Floor or lifts a Hard rule.
-- It disagrees with a skill file: the newer official source wins for this run. Offer the change to the skill as an edit; never change a skill file silently.
+- It disagrees with a skill file: the newer official source wins this run. Offer the change to the skill as an edit; never change a skill file silently.
 - Facts only: no findings, no project names, no screenshots, nothing about the user's app.
 
 ## Write
 
 - Save directly: explicit standing rules, confirmed pilot entries, agreed mirror references.
-- Each write updates its folder's `index.md` and the top `index.md` in the same step. No raw data (Final results only, above).
+- Each write updates its folder's `index.md` and the top `index.md` in one step. No raw data (Final results only, above).
 - Inferred habit seen in two projects: propose it in one line at the end: "Save to memory: 'compact density on dashboards' (seen 2×)? **Recommended: yes**, to reuse this preference." Write only after yes. Silence is not consent. Unattended: list proposals, never save inferences.
 
 What each moment writes (nothing at the direction pick; a pick is saved when the pilot is confirmed):
@@ -133,10 +133,10 @@ What each moment writes (nothing at the direction pick; a pick is saved when the
 - user agrees to save a mirror reference: `references/<slug>.md`;
 - user agrees to save facts checked in a review or research: `facts/<slug>.md`, rows added or their dates renewed.
 
-Write nothing that comes from an unconfirmed pilot, an unanswered question or an open decision of an unattended run, except a researched market note marked `draft` (`rules/base.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
+Write nothing from an unconfirmed pilot, an unanswered question or an open decision of an unattended run, except a researched market note marked `draft` (`rules/base.md` → Unattended). Settled decisions still save in unattended runs, listed like any other.
 
 - Home folder read-only or missing: say so in one line, give the lines to add by hand.
-- "Don't remember this": skip that write, record nothing about it. "Forget <x>": delete the line or entry. "Stop saving": no writes for the rest of the session. Hand edits are fine; the next read takes them as they are.
+- "Don't remember this": skip that write, record nothing about it. "Forget <x>": delete the line or entry. "Stop saving": no writes for the rest of the session. Hand edits are fine; the next read takes them as is.
 
 List actual writes separately so the user can undo them:
 

@@ -4,7 +4,7 @@ Marketing, newsletter or transactional email. Constraints below are hard. Say pl
 
 ## Changes to the core steps
 
-Core holds no email rules. On these points this file wins over the core steps.
+Core holds no email rules. On these points this file wins over core.
 
 - **Never loaded:** `elements/motion.md`, `platforms/web/motion.md`, `products/web/page-structures.md`, `checks/app-tells.md`. Where a core step reads the app's tells, read `extras/platforms/email/look.md` → Tells.
 - **Look:** no look question. The direction pick sets it (`direction/pick.md`). No named style and no pick: `extras/platforms/email/look.md`, said in one line. Its single family is not a soft tell.
@@ -14,7 +14,7 @@ Core holds no email rules. On these points this file wins over the core steps.
 - **Theme strategy:** not asked; Dark mode, below.
 - **Sample pages:** the email itself at 600 px, light and dark side by side, in place of nav bar, field and toggle.
 - **Motion step:** skipped; no Motion Map.
-- **Check:** `extras/platforms/duties/email.md` with `platforms/duties/all.md`; its evidence is the probe, the captures and a manual pass, never native evidence levels. Skipped tests, images off, client renders: `extras/checks/gate-limits.md` → Email.
+- **Check:** `extras/platforms/duties/email.md` with `platforms/duties/all.md`; evidence: probe, captures and a manual pass, never native evidence levels. Skipped tests, images off, client renders: `extras/checks/gate-limits.md` → Email.
 
 ## Intake carve-out
 

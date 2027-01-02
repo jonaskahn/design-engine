@@ -12,7 +12,7 @@ Lazy: load when a trend check researches on the web: the `extras/direction/trend
 
 - A finding needs two independent sources (one Tier A counts as both).
 - Build Notes per finding: `trend: <finding> · <URL> · <date> · <used as: rejected | current form | evidence>`.
-- Every finding then passes `extras/direction/trends.md` → Filter.
+- Every finding passes `extras/direction/trends.md` → Filter.
 
 ## Tier A snapshot
 

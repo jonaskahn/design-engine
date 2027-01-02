@@ -14,11 +14,11 @@ Override vocabulary, when the brand, a lock or the user's words point away from 
 
 ## Controls
 
-Primary action style: rounded solid · rounded outline · square solid · square outline · text-only · solid primary with outline secondary · one oversized primary with quiet secondaries · custom. Application UI: this is the control language, not one style for every action. Radius comes from the locked or referenced shape scale.
+Primary action style: rounded solid · rounded outline · square solid · square outline · text-only · solid primary with outline secondary · one oversized primary with quiet secondaries · custom. Application UI: a control language, not one style for every action. Radius: from the locked or referenced shape scale.
 
 ## Accessibility target
 
-Options: WCAG 2.2 AA (default) · WCAG 2.2 AA plus a WCAG 2.1 AA citation (when a contract names 2.1) · WCAG 2.2 AAA for selected criteria · a named in-house standard. Reduced motion, focus and keyboard are already mandated; don't re-ask them.
+Options: WCAG 2.2 AA (default) · WCAG 2.2 AA plus a WCAG 2.1 AA citation (when a contract names 2.1) · WCAG 2.2 AAA for selected criteria · a named in-house standard. Reduced motion, focus and keyboard are mandated: don't re-ask.
 
 ## Localization and direction
 

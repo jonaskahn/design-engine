@@ -10,19 +10,19 @@ Older than about 3 months, with web tools: refresh per `extras/direction/trends-
 - **A style named** by the user or a reference ("glass", "brutalist", "in the spirit of Stripe"): look up its **current form** (`extras/references/styles.md`), never replace it. The style stays `[user]`.
 - **Reshape on a confirmed library:** reopened slots only.
 - Skip on: other confirmed-library work, `tune` without a new foundation, `continue`, a request not to research. A locked design outranks every trend.
-- **No web tools:** this file and the store as they are. Build Notes: "trend snapshot from <date>, not refreshed".
+- **No web tools:** this file and the store as is. Build Notes: "trend snapshot from <date>, not refreshed".
 
 ## Filter
 
 Every candidate trend passes all five before it reaches a bundle:
 
 1. **Wave check.** Matches a wave (`rules/anti-slop.md` → Empty places) or the catalog of tells: evidence the look is spreading, not a trend to follow. Add it to Rejected.
-2. **Default-look warning.** A look most trend articles (Tier C) push is becoming the median: add it to Rejected, even if not in the catalog yet. Tier C is **never a style source**.
+2. **Default-look warning.** A look most trend articles (Tier C) push is becoming the median: add it to Rejected, even if not in the catalog. Tier C is **never a style source**.
 3. **Standards pass.** A Tier A capability (CSS feature, platform material, API) is not a look: it changes *how* something is built, never *what* it looks like.
 4. **Subject pass.** A trend survives only when it serves a reading of the subject. "It's popular" is never a reason.
 5. **Floor pass.** Nothing that breaks a floor or Hard rule survives: scroll-jacking, low-contrast glass, motion on reading text.
 
-A Tier C trend passing all five goes in the bundle's lesson with its source; the plan check runs on it like any choice.
+A Tier C trend passing all five goes in the bundle's lesson with its source; plan check as for any choice.
 
 ## Snapshot
 
