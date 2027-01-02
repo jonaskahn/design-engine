@@ -25,7 +25,7 @@ Scoped tunes:
 
 | scope | runs | then |
 |---|---|---|
-| `tune · color` | `direction/palette.md` → Change | nothing else moves; captures at one phone and one laptop width are enough |
+| `tune · color` | `direction/palette-change.md` → Change | nothing else moves; captures at one phone and one laptop width are enough |
 | `tune · density` | `direction/palette-change.md` → Change, scoped to density: tokens first, then only components whose spacing or type uses them | `settings.density` in DESIGN.md (`rules/comfort.md` → Levels) |
 | `tune · motion` | harvest existing motion, then `elements/motion.md` | the part's Motion Map rows |
 | `tune · icons` | only the requested set, level or exceptions, and the slots they touch | persist in DESIGN.md settings and component files |

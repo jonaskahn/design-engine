@@ -62,10 +62,6 @@ Direction pick: bundle cards and sample pages carry the palette (`direction/pick
 
 ## Lock
 
-Picked means locked (`intake/request.md` → Lock); no later step re-picks a color, only Change does. Unattended: `rules/base.md` → Unattended; stop before the pilot.
+Picked means locked (`intake/request.md` → Lock); no later step re-picks a color, only `direction/palette-change.md` → Change does. Unattended: `rules/base.md` → Unattended; stop before the pilot.
 
 With a DESIGN.md: `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`delivery/design-md.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
-
-## Change
-
-Lazy: `direction/palette-change.md`, for `tune · color` (any color request on an existing design).

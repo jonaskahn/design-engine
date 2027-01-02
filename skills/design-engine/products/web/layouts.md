@@ -34,7 +34,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 **Use when:** creation, whiteboarding, diagramming, node-based workflows.
 **Structure:** infinite canvas; floating tool palette; inspector on selection; minimap and zoom; multiplayer cursors if collaborative.
 **Seen at:** figma.com, tldraw.com, miro.com, n8n.io editor.
-**Slop guard:** decorative grid background on non-canvas pages (a third-wave tell).
+**Slop guard:** decorative grid background on non-canvas pages.
 
 ### Table-first workspace
 **Use when:** data is the product: records sorted, filtered, edited in bulk.
@@ -178,7 +178,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 **Use when:** real news volume with editorial ranking.
 **Structure:** column grid of "containers" (lead story, secondaries, lists), section color coding, headline size as ranking signal.
 **Seen at:** theguardian.com, ft.com, nytimes.com.
-**Slop guard:** broadsheet styling (`rules/anti-slop.md` → Soft tells) on a five-post blog.
+**Slop guard:** broadsheet styling (`rules/anti-slop.md` → Empty places) on a five-post blog.
 
 ### Scrollytelling feature
 **Use when:** data journalism, annual reports, explainers; a chart or map evolves with the argument.

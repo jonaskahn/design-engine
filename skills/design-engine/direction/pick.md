@@ -5,7 +5,7 @@ One question turn settles every open visual slot. A **bundle** answers them all 
 ## When
 
 - `sketch` on a new design, or a pilot pending without a pick. `reshape`: reopened slots. Code-only or partial design: bundles vary only the open slots.
-- Never on a confirmed library (except reshape slots), in `tune` or in `continue`. Color-only change: `direction/palette.md` → Change.
+- Never on a confirmed library (except reshape slots), in `tune` or in `continue`. Color-only change: `direction/palette-change.md` → Change.
 - **One open slot:** bundles are that slot's options (palette: `direction/palette.md` → Build), still with a recommendation and mixing.
 - **Native targets:** the platform system is fixed; bundles vary only the brand layer (`platforms/multi-target.md` → Brand layer vs platform layer). Bundle 1 is **Recommended**: the platform system with a brand accent, or, when `settings.look` is `reference`, `custom` or `mixed`, carrying that brand layer. The request names a look: all three are readings of it in the brand layer, none is the plain system.
 

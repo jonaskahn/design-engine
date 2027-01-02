@@ -31,4 +31,4 @@ Inside an archetype; not styles. Each only under its condition.
 
 ## Hero
 
-Hero states a thesis from the subject's world (materials, instruments, artifacts, vernacular). Openings: real product UI at work, working input, the field's signature object or document, a real, sourced number. The hero metric layout (`rules/anti-slop.md` → Soft tells) is a tell unless the number is the product (price, live status, score).
+Hero states a thesis from the subject's world (materials, instruments, artifacts, vernacular). Openings: real product UI at work, working input, the field's signature object or document, a real, sourced number. A hero number (`rules/website-tells.md` → Soft tells) is a tell unless the number is the product (price, live status, score).
