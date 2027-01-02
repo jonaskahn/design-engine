@@ -1,6 +1,6 @@
 # iPad and iPhone Duo
 
-Read beside `platforms/ios/look.md` when an iPad, an iPhone Duo or a window that people resize is in scope. Sizes: `platforms/ios/frame.md` → Frame. Verified as of: 2026-12-31. Sources: docs/sources/ios.md (maintainer notes, not installed).
+Read beside `platforms/ios/look.md` when an iPad, an iPhone Duo or a window that people resize is in scope. Sizes: `platforms/ios/frame.md` → Frame. Verified as of: 2026-12-31.
 
 Both screens of a Duo and every iPad window are one app: same functions, same state ✓. Folding, resizing or moving a window never loses typed text, the scroll position or an open sheet.
 

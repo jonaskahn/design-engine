@@ -1,6 +1,6 @@
 # Page brief: research check
 
-Shared rules: `extras/checks/review/page.md`. Never blocks the gate: its output is a report section, never a finding with severity. Method from Erika Hall's Just Enough Research, rewritten (`docs/SOURCES.md`).
+Shared rules: `extras/checks/review/page.md`. Never blocks the gate: its output is a report section, never a finding with severity. Method from Erika Hall's Just Enough Research.
 
 ---
 

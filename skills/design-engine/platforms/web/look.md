@@ -2,7 +2,7 @@
 
 Use for a web target only when the user names no style, reference or brand, the project has no design rules, and no direction pick runs (`intake/look.md` → Look question). Say so in one line in reply and Build Notes: "No style named: web system default (`platforms/web/look.md`)." A named style, a reference or project rules always win.
 
-Verified as of: 2026-12-15. Sources: docs/sources/web.md (maintainer notes, not installed).
+Verified as of: 2026-12-15.
 
 Motion: `platforms/web/motion.md`.
 

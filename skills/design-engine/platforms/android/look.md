@@ -1,6 +1,6 @@
 # Android — default look (Material 3 Expressive)
 
-Verified as of: 2026-12-15. Sources: docs/sources/android.md (maintainer notes, not installed).
+Verified as of: 2026-12-15.
 
 Current: Android 17 (API 37, stable 2026-06-16), QPR2 = SDK 37.2 (2026-12-03); Android 18 Beta 1 since 2026-12-04 · Compose Material3 1.5.0 (M3 Expressive, stable 2026-11-18; latest 1.6.0-alpha02) with Jetpack Compose 1.13 (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1) · metrics read from androidx-main 4ff154fe (carries 1.6.0-alpha work) · next check 2027-03
 
@@ -31,7 +31,7 @@ Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a 
 5. Spacing on the 4 dp scale; 2, 6, 10 and 14 only inside components. 16 dp side insets on compact width.
 6. Every tappable element gets a 48 × 48 dp target, even when its visual is 32 or 40.
 7. Default button: 40 dp full-round pill, Label Large. Sized expressive buttons (XS 32 · S 40 · M 56 · L 96 · XL 136) take their own padding, icon and label from Control metrics.
-8. A button's icon matches its size token: 18 in the default button (`ButtonDefaults`; token 20, open item in docs/sources/android.md), 20 in XS and S, 24 in M, 32 in L, 40 in XL.
+8. A button's icon matches its size token: 18 in the default button (`ButtonDefaults`; token 20, open item), 20 in XS and S, 24 in M, 32 in L, 40 in XL.
 9. Compact width: 64 dp short navigation bar, 3–5 destinations, 56 × 32 pill indicator in `secondaryContainer`. Medium width and up: 96 dp collapsed wide navigation rail. Tabletop posture or compact height: short bar with horizontal items.
 10. Top app bar small with a Title Large title; medium or large flexible for roots with a big title (heights: Control metrics).
 11. Lists: rows, insets, icons and avatars per Control metrics → List item. Grouped expressive lists: 4 dp item corners, 16 dp group, 2 dp gaps.
@@ -112,7 +112,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | Icon button XS / S / M / L / XL | 32 / 40 / 56 / 96 / 136 | default 6 / 8 / 16 / 32 / 48 each side; narrow 4 / 4 / 12 / 16 / 32; wide 10 / 14 / 24 / 48 / 72 | full, or square 12 / 12 / 16 / 28 / 28 | 20 / 24 / 24 / 32 / 40 | 48 | ✓ `T:IconButton*Tokens`, `C:IconButton` |
 | FAB S / baseline / M / L | 40 / 56 / 80 / 96 | - | 12 / 16 / 20 / 28 | 24 / 24 / 28 / 36 | - | ✓ `T:Fab*Tokens` |
 | Text field (filled, outlined) | min 56, min width 280 | 16 horizontal; 4 above supporting text | filled 4 top corners; outlined 4 | 24 | - | ✓ `C:TextFieldDefaults`, `T:*TextFieldTokens` |
-| Text field indicator | filled 1, focused 2; outlined 1, focused 2 (token 3) | - | - | - | - | ✓ conflict, open item in docs/sources/android.md |
+| Text field indicator | filled 1, focused 2; outlined 1, focused 2 (token 3) | - | - | - | - | ✓ conflict, open item |
 | Checkbox | box 18, stroke 2 | - | 2 | check 18 | state layer 40; 48 | ✓ `T:CheckboxTokens`, `C:Checkbox` |
 | Radio button | 20 | - | full | - | state layer 40; 48 | ✓ `T:RadioButtonTokens`, `C:RadioButton` |
 | Switch | track 52 × 32, outline 2; thumb 16 off, 24 on, 28 pressed | - | full | thumb icon 16 | state layer 40; 48 | ✓ `T:SwitchTokens`, `C:Switch` |

@@ -1,6 +1,6 @@
 # iOS: widgets, Live Activities, controls
 
-Load when an iPhone or iPad app shows something outside its own window. Look of the app itself: `platforms/ios/look.md`. Android, and what matches what: `extras/platforms/android/surfaces.md`. Verified as of: 2026-12-31. Sources: docs/sources/ios.md (maintainer notes, not installed).
+Load when an iPhone or iPad app shows something outside its own window. Look of the app itself: `platforms/ios/look.md`. Android, and what matches what: `extras/platforms/android/surfaces.md`. Verified as of: 2026-12-31.
 
 Contents: Which one · Widget · Live Activity · Control · App Clip · App Shortcuts · Preview
 

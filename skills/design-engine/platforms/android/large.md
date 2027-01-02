@@ -1,6 +1,6 @@
 # Android folds, tablets and laptops
 
-Read beside `platforms/android/look.md` when a foldable, a tablet, a laptop window or an outer screen is in scope. Width classes and their navigation: `platforms/android/look.md` → Structure. Sizes: `platforms/android/frame.md` → Frame. Verified as of: 2026-12-31. Sources: docs/sources/android.md (maintainer notes, not installed).
+Read beside `platforms/android/look.md` when a foldable, a tablet, a laptop window or an outer screen is in scope. Width classes and their navigation: `platforms/android/look.md` → Structure. Sizes: `platforms/android/frame.md` → Frame. Verified as of: 2026-12-31.
 
 ## Folds
 

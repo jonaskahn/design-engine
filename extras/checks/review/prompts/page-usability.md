@@ -1,6 +1,6 @@
 # Page brief: usability test
 
-Shared rules: `extras/checks/review/page.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules. `{occasion}`: `extras/checks/review/context.md` → Occasions, step 4. At heavy, one agent per occasion. Method from Steve Krug's Rocket Surgery Made Easy, rewritten (`docs/SOURCES.md`).
+Shared rules: `extras/checks/review/page.md`. `{severity}`: `checks/quick-check.md` → Severity, whole. `{level}`: `extras/checks/review/context.md` → Level, the screen's row, risk and rules. `{occasion}`: `extras/checks/review/context.md` → Occasions, step 4. At heavy, one agent per occasion. Method from Steve Krug's Rocket Surgery Made Easy.
 
 ---
 

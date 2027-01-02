@@ -2,7 +2,7 @@
 
 Read when a preview, mockup or screenshot draws a phone or tablet. Native builds skip it: simulator or emulator draws the real device.
 
-Verified as of: 2026-12-14. Sources: docs/sources/ios.md, docs/sources/android.md (maintainer notes, not installed).
+Verified as of: 2026-12-14.
 
 ## Pick the devices
 

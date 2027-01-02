@@ -1,6 +1,6 @@
 # Android: widgets, Live Updates, tiles
 
-Load when an Android app shows something outside its own window. Look of the app itself: `platforms/android/look.md`. iPhone: `extras/platforms/ios/surfaces.md`. Verified as of: 2026-12-31. Sources: docs/sources/android.md (maintainer notes, not installed).
+Load when an Android app shows something outside its own window. Look of the app itself: `platforms/android/look.md`. iPhone: `extras/platforms/ios/surfaces.md`. Verified as of: 2026-12-31.
 
 ## Same idea, two systems
 

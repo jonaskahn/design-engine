@@ -1,6 +1,6 @@
 # iOS and iPadOS — default look
 
-Verified as of: 2026-12-15. Sources: docs/sources/ios.md (maintainer notes, not installed).
+Verified as of: 2026-12-15.
 
 Current: iOS 27 (27.0 shipped 2026-09-14; current 27.2.1) / iPadOS 27, Liquid Glass (27 refinements), iOS and iPadOS 27 UI Kit, SF Symbols 27 · next check 2027-03
 
@@ -112,7 +112,7 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 |---|---|---|---|---|---|---|
 | any tappable control | hit area 44 × 44 pt (touch floor); drawn as small as 28 × 28 inside it | 12 bezeled, 24 unbezeled | n/a | n/a | 44 | ✓ HIG Accessibility, Buttons |
 | button sizes | mini, small, regular, large, extraLarge | look up | n/a | n/a | 44 | ✓ ControlSize (sizes only), WWDC25 323 |
-| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1 per view (rule 4); regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets (forum thread, docs/sources/ios.md); Apple gives none; check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
+| primary button | `.glassProminent` / `.borderedProminent`, accent fill, 1 per view (rule 4); regular ≈ 44 tall ◌ | 12 sides, 7 top/bottom *(secondary)*: `UIButton.Configuration` default content insets (forum thread); Apple gives none; check against a measured reference | capsule or concentric | n/a | 44 | ✓ style · HIG Buttons; height ◌; padding *(secondary)* |
 | secondary button | `.glass` / `.bordered`; height ◌ (pre-26 regular ≈ 34, large ≈ 50) | as primary *(secondary)* | capsule ✓ | n/a | 44 | ✓ style, shape · WWDC25 323; height ◌ |
 | bar item | symbol, no border ring; glass groups; title kept for overflow | look up | capsule group | bar size ◌ | 44 | ✓ HIG Toolbars, Duo page |
 | text / search field | ≈ 34–36 tall ◌ | look up | concentric in bars | n/a | 44 | ✓ shape · HIG Toolbars; height ◌ |

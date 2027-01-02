@@ -1,6 +1,6 @@
 # How people see, read and remember
 
-Load only inside the perception reviewer's packet (`extras/checks/review/prompts/page-perception.md`). Facts about human vision, attention, memory and motivation, as screen tests. Ideas from Susan Weinschenk's 100 Things Every Designer Needs to Know About People, rewritten (`docs/SOURCES.md`).
+Load only inside the perception reviewer's packet (`extras/checks/review/prompts/page-perception.md`). Facts about human vision, attention, memory and motivation, as screen tests. Ideas from Susan Weinschenk's 100 Things Every Designer Needs to Know About People.
 
 ## Use
 
