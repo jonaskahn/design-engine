@@ -71,6 +71,21 @@ test('facts lists the real components, tokens, icons and screens, and reads no s
   assert.deepEqual(readdirSync(dir), before, 'nothing written');
 });
 
+test('facts names the parts tool and the motion library, and leaves the component page out of the counts', (t) => {
+  const { run, put } = project(t, WEB), without = run('facts').stdout;
+  assert.doesNotMatch(without, /^(?:Stories|Motion libraries|Component page):/m);
+  put({
+    'package.json': '{"dependencies":{"vue":"3.5.49","motion-v":"^2.15.0"},"devDependencies":{"storybook":"^11.1.2","@storybook/vue3-vite":"^11.1.2"}}',
+    'src/component-page/Page.tsx': 'export function ComponentPage() { return <main data-component-page><Button>A</Button><Button>B</Button><Button>C</Button></main>; }\n',
+  });
+  const out = run('facts').stdout;
+  assert.match(line(out, 'Stack'), /Vue 3\.5\.49/);
+  assert.equal(line(out, 'Stories'), 'Stories: Storybook 11.1.2');
+  assert.equal(line(out, 'Motion libraries'), 'Motion libraries: Motion 2.15.0');
+  assert.match(line(out, 'Component page'), /src\/component-page, not counted below/);
+  assert.equal(line(out, 'Components'), line(without, 'Components'));
+});
+
 test('lost is quiet when nothing went, and when a part only moved to another file', (t) => {
   const { put, run } = project(t, WEB);
   assert.match(run('keep', 'list.json', 'app', 'components').stdout, /4 links · 2 fields · 4 actions · 2 names/);

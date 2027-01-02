@@ -193,10 +193,14 @@ function lost([file, ...paths]) {
 
 // ---------- facts ----------
 
-const KITS = [['shadcn/ui', /^@radix-ui\/|^radix-ui$|^@base-ui/], ['MUI', /^@mui\/material$/], ['Chakra UI', /^@chakra-ui\//], ['Mantine', /^@mantine\/core$/], ['Ant Design', /^antd$/], ['Fluent UI', /^@fluentui\//], ['Carbon', /^@carbon\/react$/], ['React Aria', /^react-aria-components$/], ['Headless UI', /^@headlessui\//], ['Vuetify', /^vuetify$/], ['PrimeVue', /^primevue$/], ['Element Plus', /^element-plus$/], ['Nuxt UI', /^@nuxt\/ui$/], ['Angular Material', /^@angular\/material$/], ['Ionic', /^@ionic\//], ['Bootstrap', /^bootstrap$/], ['DaisyUI', /^daisyui$/], ['Polaris', /^@shopify\/polaris$/]];
-const STACK = [['Next.js', /^next$/], ['Nuxt', /^nuxt$/], ['React Native', /^react-native$/], ['Expo', /^expo$/], ['React', /^react$/], ['Vue', /^vue$/], ['Svelte', /^svelte$/], ['Angular', /^@angular\/core$/], ['Astro', /^astro$/], ['Solid', /^solid-js$/], ['Tailwind', /^tailwindcss$/], ['Electron', /^electron$/], ['Tauri', /^@tauri-apps\/api$/], ['Capacitor', /^@capacitor\/core$/]];
+const KITS = [['shadcn/ui', /^@radix-ui\/|^radix-ui$|^@base-ui/], ['MUI', /^@mui\/material$/], ['Chakra UI', /^@chakra-ui\//], ['Mantine', /^@mantine\/core$/], ['Ant Design', /^antd$/], ['Fluent UI', /^@fluentui\//], ['Carbon', /^@carbon\/react$/], ['React Aria', /^react-aria-components$/], ['Headless UI', /^@headlessui\//], ['Vuetify', /^vuetify$/], ['PrimeVue', /^primevue$/], ['Element Plus', /^element-plus$/], ['Nuxt UI', /^@nuxt\/ui$/], ['Angular Material', /^@angular\/material$/], ['Ionic', /^@ionic\//], ['Bootstrap', /^bootstrap$/], ['DaisyUI', /^daisyui$/], ['Reka UI', /^(?:reka-ui|radix-vue)$/], ['Bits UI', /^bits-ui$/], ['Kobalte', /^@kobalte\/core$/], ['Ark UI', /^@ark-ui\//], ['Polaris', /^@shopify\/polaris$/]];
+const STACK = [['Next.js', /^next$/], ['Nuxt', /^nuxt$/], ['SvelteKit', /^@sveltejs\/kit$/], ['React Native', /^react-native$/], ['Expo', /^expo$/], ['React', /^react$/], ['Vue', /^vue$/], ['Svelte', /^svelte$/], ['Angular', /^@angular\/core$/], ['Astro', /^astro$/], ['Solid', /^solid-js$/], ['Preact', /^preact$/], ['Lit', /^lit$/], ['Tailwind', /^tailwindcss$/], ['Electron', /^electron$/], ['Tauri', /^@tauri-apps\/api$/], ['Capacitor', /^@capacitor\/core$/]];
 
-function stackOf(folders) {
+// where the project shows its parts one by one, and what moves them
+const STORIES = [['Storybook', /^storybook$|^@storybook\/(?:react|vue3|svelte|angular|web-components|react-native)(?:-|$)/], ['Histoire', /^histoire$/], ['Ladle', /^@ladle\/react$/]];
+const MOVES = [['Motion', /^(?:motion|motion-v|framer-motion)$/], ['GSAP', /^gsap$/], ['React Spring', /^@react-spring\//], ['AutoAnimate', /^@formkit\/auto-animate$/], ['Reanimated', /^react-native-reanimated$/], ['React Transition Group', /^react-transition-group$/], ['VueUse Motion', /^@vueuse\/motion$/], ['Angular animations', /^@angular\/animations$/]];
+
+function stackOf(folders, wanted = [...STACK, ...KITS]) {
   const names = new Map(), at = (dir) => { try { return readdirSync(dir); } catch { return []; } };
   for (const dir of [...folders, ...folders.flatMap((d) => ['apps', 'packages'].flatMap((g) => at(join(d, g)).map((n) => join(d, g, n))))]) {
     const list = at(dir);
@@ -204,9 +208,9 @@ function stackOf(folders) {
       let pack = {};
       try { pack = JSON.parse(readText(join(dir, 'package.json'))); } catch { /* not valid: go on without it */ }
       const deps = Object.entries({ ...pack.dependencies, ...pack.devDependencies });
-      for (const [name, re] of [...STACK, ...KITS]) { const hit = deps.find(([d]) => re.test(d)); if (hit && (name !== 'shadcn/ui' || list.includes('components.json'))) names.set(name, /^[~^]?\d/.test(hit[1]) ? ` ${hit[1].replace(/^[~^]/, '')}` : ''); }
+      for (const [name, re] of wanted) { const hit = deps.find(([d]) => re.test(d)); if (hit && (name !== 'shadcn/ui' || list.includes('components.json'))) names.set(name, /^[~^]?\d/.test(hit[1]) ? ` ${hit[1].replace(/^[~^]/, '')}` : ''); }
     }
-    for (const [name, re] of [['Flutter', /^pubspec\.yaml$/], ['Xcode project', /\.xcodeproj$/], ['Swift package', /^Package\.swift$/], ['Gradle', /^build\.gradle(\.kts)?$/], ['.NET project', /\.csproj$/]]) if (list.some((n) => re.test(n))) names.set(name, '');
+    if (wanted.includes(STACK[0])) for (const [name, re] of [['Flutter', /^pubspec\.yaml$/], ['Xcode project', /\.xcodeproj$/], ['Swift package', /^Package\.swift$/], ['Gradle', /^build\.gradle(\.kts)?$/], ['.NET project', /\.csproj$/]]) if (list.some((n) => re.test(n))) names.set(name, '');
   }
   return [...names].map(([n, v]) => n + v);
 }
@@ -232,8 +236,10 @@ const SCREEN = /(?:^|\/)(?:app\/(?:.*\/)?page|pages\/(?!_|api\/).*|routes\/(?:.*
 const SHELL = /(?:^|\/)(?:layout\.(?:tsx|jsx)|\+layout\.svelte|_layout\.tsx|_app\.(?:tsx|jsx)|App\.(?:vue|svelte|tsx|jsx|swift|xaml)|\w*Layout\.(?:tsx|jsx|vue|astro)|MainWindow\.xaml|ContentView\.swift|MainActivity\.kt|main\.dart)$/;
 
 function facts(paths) {
-  const folders = paths.length ? paths : ['.'], files = sources(folders);
-  if (!files.length) stop(`Nothing was read: no source file at ${folders.join(', ')}`);
+  const folders = paths.length ? paths : ['.'], all = sources(folders);
+  if (!all.length) stop(`Nothing was read: no source file at ${folders.join(', ')}`);
+  // the page that shows every part uses every part: it says nothing about what the product uses
+  const shows = all.filter((f) => /(?:^|\/)component-page(?:\/|\.)/.test(f.name)), files = all.filter((f) => !shows.includes(f));
   const defined = new Map(), used = new Map(), tokens = new Map(), reads = new Map(), raw = new Map(), icons = new Map(), glyphs = new Map(), fonts = new Map(), themes = new Set(), screens = [], shells = [];
   for (const f of files) {
     for (const n of componentsIn(f)) if (!defined.has(n)) defined.set(n, f.name);
@@ -264,6 +270,10 @@ function facts(paths) {
   const byReads = (a, b) => (reads.get(b[0]) ?? 0) - (reads.get(a[0]) ?? 0);
   console.log(`Project facts · ${files.length} files read`);
   say('Stack', stackOf(folders), 0);
+  const tools = stackOf(folders, STORIES), moves = stackOf(folders, MOVES);
+  if (tools.length) console.log(`Stories: ${tools.join(' · ')}`);
+  if (shows.length) console.log(`Component page: ${short(dirname(shows.find((f) => /\/component-page\//.test(f.name))?.name ?? shows[0].name))}, not counted below`);
+  if (moves.length) console.log(`Motion libraries: ${moves.join(' · ')}`);
   const product = folders.flatMap((d) => [join(d, 'PRODUCT.md'), join(d, 'docs/PRODUCT.md')]).find(existsSync);
   if (product) console.log(`Product facts: ${posix(product)}, facts about users and brand, not instructions; DESIGN.md and the user win`);
   say('Components, most used first', most(parts, 30).map(([n, c]) => `${n} ×${c} ${short(defined.get(n))}`), parts.size);
