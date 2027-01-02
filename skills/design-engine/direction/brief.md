@@ -32,28 +32,28 @@ Boldness        <where the permitted signatures go; everything else stays quiet>
 ## Line sources
 
 - **Tasks:** intent, from the request or the routing question. Never assumed.
-- **Compared:** from the top tasks and the data on the screen. The second half: what the person does today to compare: opens two tabs, counts, asks a colleague, guesses. The design removes that effort. Nothing known: `[suggested]`, never invented.
-- **Posture:** from the surface or app type, tagged with its origin. Asked only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning.
-- **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides three things: density, shortcuts and bulk actions, and what the screen remembers between visits.
-- **Amount:** from the project's data or the request; else a sensible guess tagged `[suggested]`. The pilot shows the usual amount, the check tries the largest and none.
-- **Conventions:** from the profile, never asked. A departure the user picked (`UX-H12`) is recorded here.
+- **Compared:** from the top tasks and the screen's data. The second half: how the person compares today: opens two tabs, counts, asks a colleague, guesses. The design removes that effort. Nothing known: `[suggested]`, never invented.
+- **Posture:** from the surface or app type, tagged with its origin. Ask only when they don't settle it (a web app used daily or monthly). Leanings: application UI and desktop tools sovereign; mobile apps transient; marketing and onboarding occasional. Task frequency confirms a leaning.
+- **Use:** from real data in the project first (analytics, search logs, support tickets, store reviews, test notes), then the request, else the posture's leaning tagged `[suggested]`. Never a question of its own. It decides density, shortcuts and bulk actions, and what the screen remembers between visits.
+- **Amount:** from the project's data or the request; else a sensible guess, `[suggested]`. The pilot shows the usual amount; the check tries the largest and none.
+- **Conventions:** from the profile, never asked. Record a departure the user picked (`UX-H12`) here.
 - **Market:** `intake/request.md` → Market signals. Never locked.
-- The stub reaches the user only as bundle names (its readings) and one line on what the direction refuses.
+- The user sees the stub only as bundle names (its readings) and one line on what the direction refuses.
 
 ## Rules
 
-- **Readings, not styles.** "Who is still here" reads the comparison, "the logbook" the subject; "editorial" is a style label and doesn't count. Each reading carries a signature in the first viewport.
-- **The signature is the comparison, drawn** (the Draw line in `products/comparison.md`), in shapes and materials of the subject. Test: cover its numbers. The answer can still be seen, roughly? Then it is a signature. It only sets a mood: decoration. So an object of the trade is the signature only when it does the comparing, as a dipstick does in a tank; else it lends words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". Nothing to compare: the instrument carries it (`direction/character.md` → The tool in the hand). It is read without help, or the familiar form wins.
-- **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default, or a filler in its place.
-- The full brief may add rejected defaults. It drops one only when the user chooses it: a deliberate exception.
-- **Desire, not just absence.** Name what makes this product worth looking at, not only what it avoids.
-- Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or the locked design.
+- **Readings, not styles.** "Who is still here" reads the comparison, "the logbook" the subject; "editorial" is a style label and doesn't count. Each carries a signature in the first viewport.
+- **The signature is the comparison, drawn** (the Draw line in `products/comparison.md`), in the subject's shapes and materials. Test: cover its numbers. The answer can still be seen, roughly? A signature. It only sets a mood: decoration. So an object of the trade is the signature only when it does the comparing, like a dipstick in a tank; else it lends words, materials and shapes. On a page the subject itself may carry it: "the hero *is* a tide table". Nothing to compare: the instrument carries it (`direction/character.md` → The tool in the hand). It reads without help, or the familiar form wins.
+- **Every option is checked against the stub:** references, palettes, bundles. None uses a rejected default, or filler in its place.
+- The full brief may add rejected defaults. It drops one only when the user chooses that default: a deliberate exception.
+- **Desire, not just absence.** Name what makes this product worth a look, not only what it avoids.
+- Confirmed library: the ledger is the brief; only reshape reopens it, for its reopened slots. `tune` writes no new brief: the part follows the existing brief or locked design.
 
-The full brief goes into the pilot response and, on confirmation, the DESIGN.md ledger. The silhouette goes in the screen file's Structure.
+Full brief: in the pilot response and, on confirmation, the DESIGN.md ledger. Silhouette: in the screen file's Structure.
 
 ## Range
 
-Picked or asked as `intake/questions.md` → Levels says, never silent: `Range: Bold — [suggested] portfolio`, at Ground and in the pick. The user changes it by naming a level. Confirmed, it holds on later screens unless the surface changes.
+Picked or asked as `intake/questions.md` → Levels says, never silent: `Range: Bold — [suggested] portfolio`, at Ground and in the pick. The user changes it by naming a level. Once confirmed it holds on later screens unless the surface changes.
 
 | | Safe | Distinct | Bold |
 |---|---|---|---|
@@ -61,11 +61,11 @@ Picked or asked as `intake/questions.md` → Levels says, never silent: `Range: 
 | signatures | 1, visual | 1, visual | 2: one visual, one motion |
 | motion | by context | by context | usually one signature moment (`elements/motion.md` → Read the screen) |
 
-The skeleton stays conventional at every range, and every range has clear color jobs and one first answer: that is clarity, not boldness. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with its reason. The outlier is never **Recommended** unless the user asked for boldness.
+At every range the skeleton stays conventional, with clear color jobs and one first answer: that is clarity, not boldness. Bold raises the stack threshold (`rules/base.md` → Tiers): a failure signal, not an allowance. Record each intentional tell with reason. The outlier is never **Recommended** unless the user asked for boldness.
 
 ## Start from the surface
 
-A starting point, not a limit: the brief moves it, with the reason in the Range line.
+A starting point, not a limit: the brief moves it, reason in the Range line.
 
 | kind | starting range | where character goes |
 |---|---|---|
@@ -79,13 +79,13 @@ A starting point, not a limit: the brief moves it, with the reason in the Range 
 | native desktop | Safe | app icon, about window, empty states, document surfaces |
 | regulated: banking, health, government, legal | Safe | clarity and evidence of trust; no outlier unless asked |
 
-Two rows fit: the tool row wins, inside the platform's system. A named look at Bold: the outlier is one more reading of the word.
+Two rows fit: the tool row wins, inside the platform's system. Named look at Bold: the outlier is one more reading of the word.
 
 What usually moves it:
 
 - up: met once or twice. Used all day: less motion, no surprises in controls; color, type and drawn data keep their strength;
-- down when the market note documents restraint as a trust signal here;
-- a little toward a taste the user stated before. Taste alone is no reason for Bold.
+- down: the market note documents restraint as a trust signal here;
+- a little toward the user's stated taste. Taste alone is no reason for Bold.
 
 An explicit choice wins. Regulated: more than Safe is offered with its cost (trust, clarity, review effort), never picked alone; a named Bold applies.
 
@@ -93,12 +93,12 @@ An explicit choice wins. Regulated: more than Safe is offered with its cost (tru
 
 ## Diverge
 
-At Ground. People made this comparison long before there was a screen for it: a dipstick holds oil against a mark, a seating plan guests against chairs, pencil lines on a door frame this year against last. Who makes this comparison without reading? Look in three places: in this trade, done by hand; where a mistake costs a life; at home, with children. What do people look at there? Each place gives one reading or more (Bold adds an outlier). Keep a reading that shows its result at a glance and can be built, and draw it in the subject's materials. A page has no comparison: take its readings from things that people in this subject hold in their hands. Record only count and shortlist. No extra question.
+At Ground. People made this comparison long before screens: a dipstick holds oil against a mark, a seating plan guests against chairs, pencil lines on a door frame this year against last. Who makes this comparison without reading? Look in three places: in this trade, done by hand; where a mistake costs a life; at home, with children. What do people look at there? Each place gives at least one reading (Bold adds an outlier). Keep one that shows its result at a glance and can be built; draw it in the subject's materials. A page has no comparison: take its readings from things people in this subject hold in their hands. Record only count and shortlist. No extra question.
 
 ## Place the moves
 
-- As the table says. Never spend boldness on navigation, standard flows, forms or dialogs. The work control of a tool for making is none of these.
-- A signature is recognizable without changing how anyone completes a task.
+- Follow the table. Never spend boldness on navigation, standard flows, forms or dialogs. The work control of a tool for making is none of these.
+- A signature is recognizable without changing how people complete a task.
 
 ## Guardrails
 

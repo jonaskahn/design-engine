@@ -1,10 +1,10 @@
 # Palette
 
-Single source for color: settled from context, picked by the user, then locked. No fixed option list: options come from an existing design, research or the derivation below, fresh for this app.
+Single source for color: settled from context, picked by the user, then locked. No fixed option list: options come from an existing design, research or the derivation below, fresh per app.
 
 ## Existing
 
-A palette found by `intake/request.md` locks as-is: exact values, with sources. Only untouched framework defaults: treat as unset, go to Build.
+A palette found by `intake/request.md` locks as-is: exact values, with sources. Only untouched framework defaults: unset, go to Build.
 
 Uncertain: one question, detected roles shown, **Recommended** answer (usually "keep the detected palette" or the passing fix), when:
 - estimated from a screenshot or image;
@@ -16,45 +16,45 @@ Native target with system colors as-is: locked as "platform default"; only the a
 
 ## Color jobs
 
-Before any hue: what must people tell apart? Up to four jobs, and the number of colors follows from them.
+Before any hue: what must people tell apart? Up to four jobs; they set the number of colors.
 
 1. **Action:** the one thing to press. Never the color of the text, or of a filled bar or menu. Alone as the only filled thing on the screen, it may be.
 2. **States:** good, warning, wrong, info. Beside anything else they win.
-3. **Kinds** people tell apart while they scan (leave types, tanks, file types): two to six, one color each, always with a second sign: a word, an icon or a shape (`UX-F2`). More than six: make groups. Kinds nobody compares stay gray.
-4. **Place:** where the product's own color lives. First the content: the open item, the lead or the data; the menu only with a reason. The three bundles differ in it.
+3. **Kinds** people tell apart while they scan (leave types, tanks, file types): two to six, one color each, always with a second sign: a word, an icon or a shape (`UX-F2`). More than six: group them. Kinds nobody compares stay gray.
+4. **Place:** where the product's own color lives. First the content: the open item, the lead or the data; the menu only with a reason. The three bundles differ here.
 
 - One color, one job, on every screen. No two jobs share a color, but the place may take a pale step of the action's hue. A job nobody needs stays empty.
-- Any hue is fine once it has a job; without one it turns gray.
-- Look at it in grayscale: kinds and states still read by their second sign, and one thing still leads.
+- Any hue with a job is fine; without one it turns gray.
+- In grayscale, kinds and states still read by their second sign, and one thing still leads.
 - **Native:** kinds and states take the system's own colors, the accent is the action, its tint the place. A page that is read or sells: action and place are usually enough.
 
 ## Build
 
-New design: each bundle carries one palette built here. First read the context: subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
+New design: each bundle carries one palette built here. First read the subject's world and brief stub, audience, market, platform, theme strategy, brand marks.
 
-**Research** with web tools, only what the options need; reuse findings first.
+**Research** on the web, only what the options need; reuse findings first.
 1. Brand's own colors: official site, brand guide, press kit, app icon. Found: Existing, "found on the web".
-2. **Same-logic products:** 3–5 real products with the same category, task and audience (a pantry app looks at food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, action color placement, status, dark mode tuning.
+2. **Same-logic products:** 3–5 real products of the same category, task and audience (a pantry app: food-tracking apps, not fintech). Note how each assigns roles: neutral temperature, action color placement, status, dark mode tuning.
 3. **Category crowd:** competitors' dominant colors, so one option can stand apart on purpose.
 4. Audience and market: locale color meanings, sector conventions that carry meaning (finance, health, safety).
 5. A chosen reference: its official tokens.
 
 **Options:** 2–3 standalone, or one per bundle; each a complete role set.
-- **From the web** (1–2): one per same-logic product or reference, **adapted, not copied**: keep hue family and role logic, re-tune every value to this app's roles, the contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
+- **From the web** (1–2): one per same-logic product or reference, **adapted, not copied**: keep hue family and role logic, retune every value to this app's roles, contrast floor and both themes. Never reproduce another brand's signature color by default. Name the source URL. A confirmed mirror palette is not re-derived.
 - **Built-in** (1–2): from the subject's world. No web access: all 2–3 built-in, from different hue origins.
-- **Stand-apart** (optional, counts toward the 2–3): set against the crowd, one line on what it differs from.
+- **Stand-apart** (optional, counts toward the 2–3): set against the crowd, one line on how it differs.
 - **Keep current:** on a change, always last; not counted in the 2–3.
 
 Options differ visibly in hue family, neutral temperature or contrast character; never two shades of one idea.
 
 **Derivation** (every option):
-- The hue has an address: a material, a sign, a mark, or a product you name as its source.
+- The hue has an address: a material, a sign, a mark or a named source product.
 - Every color gets its role's name: `surface`, `surface-raised`, `on-surface`, `muted`, `border`, `primary` (action), `on-primary` (its label), `accent` (if different), `success`, `warning`, `error`, `info`, `focus`; `kind-1` to `kind-6`, only for kinds the brief names, each with a pale step when it fills a row or a bar.
-- Count the places where the product's color stands in the first view, all for one job. Other screens use it for that job only. The bundles differ in them, not only in the hue.
-- Build in OKLCH. Tint neutrals slightly toward the brand hue. States, kinds and the action stay distinct from each other, also for color-blind eyes: differ in lightness, not in hue alone.
+- Count the places the product's color holds in the first view, all for one job. Other screens use it for that job only. The bundles differ in those places, not only in hue.
+- Build in OKLCH. Tint neutrals slightly toward the brand hue. States, kinds and the action stay distinct, also for color-blind eyes: differ in lightness, not in hue alone.
 - Contrast: text 4.5:1, large text and UI parts 3:1, or the higher target.
-- Dark theme, when it ships: own neutral ramp, what lies higher is lighter, the accent tuned again and measured.
-- Check against the Color tells (`rules/anti-slop.md`) and the stub: never a rejected default, nor another hue in its place without a job; any other color tell needs a reason from the stub, or it changes.
+- Dark theme, when it ships: own neutral ramp, higher surfaces lighter, accent retuned and measured.
+- Check against the Color tells (`rules/anti-slop.md`) and the stub: never a rejected default, nor another hue in its place without a job; any other color tell needs a reason from the stub, or changes.
 
 ## Show
 
@@ -62,6 +62,6 @@ Direction pick: bundle cards and sample pages carry the palette (`direction/pick
 
 ## Lock
 
-Picked means locked (`intake/request.md` → Lock); no later step re-picks a color, only `direction/palette-change.md` → Change does. Unattended: `rules/base.md` → Unattended; stop before the pilot.
+Picked means locked (`intake/request.md` → Lock); only `direction/palette-change.md` → Change re-picks a color. Unattended: `rules/base.md` → Unattended; stop before the pilot.
 
 With a DESIGN.md: `colors` (`-dark` suffix for dark) and the `## Colors` `Source:` line (`delivery/design-md.md`). Build Notes: research sources, options shown and the pick, contrast fixes.
