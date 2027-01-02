@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.4.8 — version tags
+
+- Installers use stable Git tags instead of GitHub Releases, including compressed tag feeds in PowerShell.
+- Remove the release-validation GitHub Actions workflow. Version tags are the publishing mechanism.
+- Clarify the design rules, mode instructions and full-edition guidance, including component pages, missing parts and motion, and requests involving docs, sources, rulings and practice.
+- Project facts name component tools and motion libraries; component-page checks read the running page and keep the page out of builds.
+
 ## 5.4.7 — hear the whole request
 
 In a blind comparison of two retro camera apps, the one built with this skill lost, 39 to 47 of 60. Its screens were dark gray with the system typeface, the editor missed tools people expect, and the camera did not come back after another app. Each lost point was traced to a rule that was missing, in the wrong place, or behind the wrong condition. One test with two model judges is a lead, not a proof.
