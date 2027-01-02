@@ -44,7 +44,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 
 ### Inbox / queue
 **Use when:** arriving work must be cleared: approvals, moderation, support.
-**Structure:** prioritized queue, clear states; one-key actions (approve, reject, snooze); undo toast; quiet zero-state saying what is done and offering the next action (`elements/copy.md`).
+**Structure:** prioritized queue, clear states; one-key actions (approve, reject, snooze); undo toast; quiet zero-state says what is done and offers the next action (`elements/copy.md`).
 **Seen at:** Superhuman, Front, GitHub pull request review queue.
 **Slop guard:** decorative empty-state illustration instead of a real next action.
 
@@ -131,7 +131,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 **Slop guard:** low; the AI default is too airy. Risk: decorative whitespace, four products per screen.
 
 ### Masonry discovery feed
-**Use when:** inspiration catalogs whose images really vary in aspect ratio.
+**Use when:** inspiration catalogs whose images vary in aspect ratio.
 **Structure:** column masonry; save/add on hover and focus, always visible on touch; closeup transitions from the tile; related feed below.
 **Seen at:** pinterest.com, Etsy discovery surfaces.
 **Slop guard:** masonry for same-ratio content.

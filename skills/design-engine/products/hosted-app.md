@@ -6,7 +6,7 @@ Contents: Loads · Not for · Required context · Six questions · Shared rules 
 
 ## Loads
 
-Stage 1: this file, `platforms/web/basics.md` and `products/web/application.md` (States only). The check: `platforms/duties/all.md`, `platforms/duties/web.md`, then → Duties here. `platforms/web/responsive.md`: its widths come from the host row, not from the device set. `platforms/web/look.md`: skipped where the host gives colors and type. The product's own pages outside the host (options page, landing page) are ordinary web.
+Stage 1: this file, `platforms/web/basics.md` and `products/web/application.md` (States only). The check: `platforms/duties/all.md`, `platforms/duties/web.md`, then → Duties here. `platforms/web/responsive.md`: widths come from the host row, not the device set. `platforms/web/look.md`: skipped where the host gives colors and type. The product's own pages outside the host (options page, landing page) are ordinary web.
 
 Starting range (`direction/brief.md`): Safe. Character sits in the words, one accent and the empty state.
 
@@ -16,7 +16,7 @@ A web page that only links to a host, a PWA, a web view inside your own app (`pl
 
 ## Required context
 
-Host and surface (popup, panel, card, full page) · the one task done there · where the host's user comes from and goes back to · data it needs and the permission that takes · account of your own, or the host's · what lives on your own site instead.
+Host and surface (popup, panel, card, full page) · the one task done there · where the host's user comes from and goes back to · data it needs and the permission that takes · your own account, or the host's · what lives on your own site instead.
 
 ## Six questions
 
@@ -24,21 +24,21 @@ Answer them from the host's row or guide before any layout. They decide more tha
 
 1. **Frame:** what does the host draw (title, close, back, menu)? Never draw it twice.
 2. **Box:** smallest and largest size, who scrolls, what covers the edges.
-3. **Theme:** which colors and type the host hands over, and how a change of light and dark arrives while it is open.
+3. **Theme:** which colors and type the host hands over, and how a light or dark change arrives while it is open.
 4. **Depth:** where a second level goes: the host's back, a larger mode, or your own site.
-5. **Asks:** which permission, asked at the moment it is needed, as narrow as the task.
+5. **Asks:** which permission, asked when needed, as narrow as the task.
 6. **Review:** what the store rejects.
 
 ## Shared rules
 
 - One column at the smallest width first. No sideways scroll, no scroll inside a scroll.
 - One main action, two at most. The rest goes one level deeper.
-- No logo, app name or main menu where the host already shows them. Brand lives in an accent, an icon, the words.
-- The host's color variables with a fallback for each. No fixed color for text, surface or border.
-- It can close at any moment: every input is saved as it is made, and reopening returns to it (`UX-H8`).
+- No logo, app name or main menu where the host shows them. Brand lives in an accent, an icon, the words.
+- The host's color variables, each with a fallback. No fixed color for text, surface or border.
+- It can close at any moment: save every input as it is made; reopening returns to it (`UX-H8`).
 - Heights follow the content or the host's own value, never `100vh`.
 - Menus, pickers and tooltips stay inside the box. Where they would be cut, show the options.
-- Say who is asking when you ask for a sign-in or a payment: people trust the host, not you.
+- Asking for a sign-in or payment: say who asks. People trust the host, not you.
 
 ## Hosts
 
@@ -60,8 +60,8 @@ Another host (Figma, Teams, Office, VS Code, LINE, WeChat): the six questions, a
 
 ## Declared and reversed hosts
 
-- **Declared** (Slack messages, some work tools): you pick blocks, the host draws them. Design the order, the words and the actions; no colors, sizes or custom parts. A plain text version says the same, because some readers get only that.
-- **Reversed** (your chat, booking or checkout widget on a customer's site): you are the guest on an unknown page. Offer color, radius, font and side as settings; bring your own styles in a shadow root; never cover the page's main action or cookie banner; close stays closed. A click on the page still reaches the page.
+- **Declared** (Slack messages, some work tools): you pick blocks, the host draws them. Design the order, words and actions; no colors, sizes or custom parts. A plain text version says the same: some readers get only that.
+- **Reversed** (your chat, booking or checkout widget on a customer's site): you are a guest on an unknown page. Offer color, radius, font and side as settings; bring your own styles in a shadow root; never cover the page's main action or cookie banner; close stays closed. A click on the page still reaches the page.
 
 ## Required states
 
@@ -69,13 +69,13 @@ Not signed in · no permission yet, and permission refused · nothing on this pa
 
 ## Duties
 
-- works at the smallest size of its row and at 200% text, nothing cut off
-- the whole task by keyboard; focus starts inside, and Esc or the host's close gives it back
+- works at its row's smallest size and at 200% text, nothing cut off
+- whole task by keyboard; focus starts inside, and Esc or the host's close gives it back
 - name, role and state for every control: the host's screen reader reads yours
-- contrast holds on the host's light and dark surfaces, not only on yours
+- contrast holds on the host's light and dark surfaces, not only yours
 - asks for no permission before the feature that needs it
-- everything a user made here can be found outside the host, or the app says it can't
+- everything made here can be found outside the host, or the app says it can't
 
 ## Preview
 
-The true box size, light and dark, the host as a plain labelled grey frame. Never a copy of the host's screen. Say in Build Notes: "Not tried inside <host>."
+The true box size, light and dark, the host as a plain labelled grey frame, never a copy of its screen. Say in Build Notes: "Not tried inside <host>."

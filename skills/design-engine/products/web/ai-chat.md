@@ -20,7 +20,7 @@ Never invent assistant capabilities, tools, data access or sources.
 - **Output surface:** inline · side panel or canvas for long artifacts · both
 - **Citations:** none · inline markers · expandable source list. Never present generated content as sourced without a real, verifiable citation.
 
-Required, not a choice: a visible stop control, reachable at all times during generation. Streaming meets `UX-H6`: acknowledge the send at once, keep progress and stop visible.
+Required, not a choice: a visible stop control, always reachable during generation. Streaming meets `UX-H6`: acknowledge the send at once, keep progress and stop visible.
 
 ## Required states
 

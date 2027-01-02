@@ -37,7 +37,7 @@ A small internal tool may waive a line with a reason; records about people, mone
 
 ## Emphasis
 
-Efficient completion over decorative presentation. That limits motion and decoration, never the strength of the lead, the color jobs or the drawn data (`direction/brief.md` → Start from the surface). A dense screen stays dense: a new look keeps the rows, numbers and actions of the first view (`modes/tune.md` → Baseline).
+Efficient completion over decorative presentation. That limits motion and decoration, never the strength of the lead, the color jobs or the drawn data (`direction/brief.md` → Start from the surface). A dense screen stays dense: a new look keeps the first view's rows, numbers and actions (`modes/tune.md` → Baseline).
 
 ## Archetypes
 

@@ -122,7 +122,7 @@ How a kind works, Look up adding to 3–5 apps of the same category: `products/i
 
 - **Ask:** Gloves, sun, rain, a vehicle? Own phone or company device with a scanner? How long without network? What proves the job is done?
 - **Look up:** the scanner maker's guide, platform pages for offline work, background location and use while driving.
-- **Watch for:** today's list and its details work without a network, and show what isn't sent yet (`UX-H8`) · one next step, large, at the bottom · a wrong scan says what was expected · proof (photo, signature, code) is kept until it is sent · couldn't deliver is a normal way out, with a reason · nothing to type while moving.
+- **Watch for:** today's list and its details work without network, and show what isn't sent yet (`UX-H8`) · one next step, large, at the bottom · a wrong scan says what was expected · proof (photo, signature, code) kept until sent · couldn't deliver is a normal way out, with a reason · nothing to type while moving.
 - **Borrow:** Maps, navigation and travel.
 
 ## Widgets, live updates and companion surfaces

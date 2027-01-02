@@ -18,7 +18,7 @@ Top three tasks: brief's Tasks line (`direction/brief.md` → Line sources). Fal
 - **Variants and price:** simple selector (size, color, plan) · configurator, dependent options · single fixed price · range driven by variant · promotional or strikethrough
 - **Cart:** dedicated page · side drawer · mini preview only
 - **Checkout structure (choose one):** single page · multi-step · accordion
-- **Checkout options (combine):** guest checkout · express wallets (Apple Pay, Google Pay, etc.) only if really available
+- **Checkout options (combine):** guest checkout · express wallets (Apple Pay, Google Pay, etc.) only if available
 
 Minimum fields; no unnecessary personal data.
 

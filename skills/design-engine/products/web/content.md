@@ -11,7 +11,7 @@ Never invent article content, authorship, publish dates or version history.
 - **Index layout:** featured post + list · uniform card grid · dense text list · category-first landing, curated sections
 - **Article layout:** narrow single column · wide measure + persistent sidebar · two-pane (nav tree, content)
 - **Sidebar:** none · table of contents only · full nav tree · tree and TOC
-- **Code:** none expected · inline only · syntax-highlighted blocks with copy action. Code-block treatment only for genuinely technical content.
+- **Code:** none expected · inline only · syntax-highlighted blocks with copy action. Code-block treatment only for technical content.
 - **Search:** inline bar · command palette · dedicated results page · none needed at this scale
 - **Versioning:** none · version switcher in nav · per-page "applies to version X" notice
 - **Reader affordances (optional; docs and reference only):** copy page as Markdown · `llms.txt` or other machine-readable export · print-friendly view · none

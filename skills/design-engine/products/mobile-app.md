@@ -17,15 +17,15 @@ Posture leans transient: primary task one step from launch; every gesture has a 
 **Navigation model:** defaults from the OS files (`platforms/ios/look.md` → Default rules, rules 5 and 14; `platforms/android/look.md` → Default rules, rule 9). Decide only the product-specific: tab-based top level (3–5 destinations) · single stack with home screen · hub with search as main entry · modal task flows on top.
 
 **Screen structure:** single scroll · segmented or tabbed · form-driven flow · and three that use a wide window:
-- **List and detail** (iPad split view, Android list-detail pane). Narrow: one at a time, and back returns to the same row.
-- **Feed:** set the smallest useful item width, the number of columns follows. One item may span several columns, reading order stays. Narrow: one column.
-- **Supporting pane:** the main content plus help, filters or details that mean nothing without it, about 70 to 30. Narrow: below the content or in a sheet. Compose's own pane shows one at a time instead, so build the sheet.
+- **List and detail** (iPad split view, Android list-detail pane). Narrow: one at a time; back returns to the same row.
+- **Feed:** set the smallest useful item width; column count follows. One item may span several columns, reading order stays. Narrow: one column.
+- **Supporting pane:** main content plus help, filters or details that mean nothing without it, about 70 to 30. Narrow: below the content or in a sheet. Compose's own pane shows one at a time instead, so build the sheet.
 
 **Primary action:** toolbar or top app bar · bottom accessory or app bar · FAB or FAB menu (Android only, one per screen) · inline.
 
 **Sheets and modals:** detent sheet for secondary tasks · full-screen modal for focused tasks · minimal modals.
 
-**First start:** a new app, or an app people open for the first time in this task: flow First run (`products/index.md` → Flow).
+**First start:** a new app, or one people open for the first time in this task: flow First run (`products/index.md` → Flow).
 
 ## Required states
 

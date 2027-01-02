@@ -18,7 +18,7 @@ What people hold against what, before they act. It decides first view, options, 
 | what they had in mind | Against what they meant |
 | nothing: the work is the point | Nothing to compare |
 
-- Fill it from the top task and the data, never from a word in the request: a "board" for shifts is Against a limit when the question is who is still free.
+- Fill it from the top task and data, never from a word in the request: a "board" for shifts is Against a limit when the question is who is still free.
 - Two fit: which one, if it goes wrong, costs more? That one.
 - Several screens: one sentence each. The screen used most is the pilot.
 - `tune` and `review`: its Side by side, and Looks right, is wrong. A page that is read or sells (marketing, personal, article) has none.
@@ -34,7 +34,7 @@ None or one: the kind that names the product. No match is fine: nothing else cha
 | `products/kinds/mobile.md` | Messaging · Shopping · On-demand: delivery, rides, local services · Money: wallets, banking, payments · Health and fitness · Media player: audio, video, podcasts · Camera and photo · Maps, navigation and travel · News and reading · Learning · Productivity: notes, tasks, calendar · Smart home and devices · Games · AI assistant · Kids · Social feed and dating · Field and driver work · Widgets, live updates and companion surfaces |
 | `products/kinds/desktop.md` | Document and office editor · Code editor and IDE · Creative canvas: design, photo, video, audio · Media library and player · File manager and utilities · Communication: chat, mail, meetings · Menu bar and tray utility · Terminal and developer tools · Launcher and command palette · Monitoring dashboard · Installer and setup · AI assistant |
 
-Search the file for the `## ` heading and read that part only. In `tune` and `review`: its Watch for only. A kind from another file may fit too (a wallet on the web): take its Ask and Watch for, keep your target's surface and platform.
+Find the `## ` heading in the file; read only that part. In `tune` and `review`: its Watch for only. A kind from another file may fit too (a wallet on the web): take its Ask and Watch for, keep your target's surface and platform.
 
 A kind adds open points to the routed surface or app file. It never picks layout, pattern or look: answers, research and the direction pick do (`UX-H12`). It never overrides a platform convention.
 
@@ -62,4 +62,4 @@ ERP, CRM, HR, finance back office, warehouse office, case work, claims, clinic a
 
 ## Other targets
 
-Inside another app, games, TV and terminals have their own file (`SKILL.md` → App type and targets); → Start there says what the full edition adds. Every other one, such as a watch, car, headset, kiosk, till, factory panel, e-reader, fridge, bike computer or voice, takes `products/unknown-device.md`.
+Inside another app, games, TV and terminals have their own file (`SKILL.md` → App type and targets); → Start there says what the full edition adds. Any other, such as a watch, car, headset, kiosk, till, factory panel, e-reader, fridge, bike computer or voice: `products/unknown-device.md`.
