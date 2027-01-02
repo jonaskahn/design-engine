@@ -113,5 +113,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C107 | an unconventional skeleton: always Hard (UX-H12), or by look (Hard tell 5) | always; only foreign platform parts depend on the look | `rules/usability.md` → UX-H12 |
 | C108 | an empty value in a description list: em dash, or never a bare dash | words, or a dash that the list explains (C62) | `elements/components.md` → Honest data |
 | C109 | Flutter: every part an imitation, or Material official in part | official in part through `material_ui`, imitation elsewhere | `platforms/multi-target.md` → Who draws the control? |
+| C110 | smallest web text: 12px (default look), or 11 at compact (`COMFORT`) | the density level decides | `rules/numbers.md` |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

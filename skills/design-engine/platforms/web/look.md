@@ -14,7 +14,7 @@ Browser and OS draw the look (system font, native controls, the user's light or 
 2. A `select`'s open list takes the tokens too (`platforms/web/basics.md` → Select popup). Tint checkbox, radio, range and progress with `accent-color` ✓ (Chrome 93, Firefox 92, Safari 26.2).
 3. One accent hue, for primary action, links, selection and focus only.
 4. Two weights only: 400 and 600.
-5. Text never below 12px. Sizes in `rem`, so the user's font size applies.
+5. No text below its density level's size (`COMFORT`). Sizes in `rem`, so the user's font size applies.
 6. Long reading text and CJK markets take the market's font stack or plain `sans-serif`. `system-ui` is for UI; it can pick a poor face for long paragraphs ✓ MDN.
 7. Every value comes from the tables below. A brand accent replaces `--accent`; re-check contrast (Color).
 
