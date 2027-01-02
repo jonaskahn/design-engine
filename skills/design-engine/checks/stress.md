@@ -30,12 +30,13 @@ Try those edges, then one step past: the field's own limit (`maxlength`, schema,
 | this button does it, once | two fast presses; signed out; not allowed; somebody was faster; no answer | it happens once; the words as in `elements/copy.md` → Hard moments; input stays | `UX-H5`, `UX-H6`, `UX-H8` |
 | it is saved | two people change one thing; leave halfway; the network goes | the second is told before anything is lost; the draft is there | `UX-H8` |
 | it is working on it | a very slow answer, then none | something shows at once; a second try does no harm | `platforms/duties/all.md` → Between screens |
-| I can take it back | undo after one more step, after Back, after a reload | all as before, totals too, or it says it is too late | `UX-H7` |
+| I can take it back | undo after one more step, after Back, after a reload | all as before, totals, sliders and switches too, or it says it is too late | `UX-H7` |
 
 ## What people make, and what listens
 
 | the app promises | make it untrue | kept when | rule |
 |---|---|---|---|
+| what I just made is where I look for it | press the shutter or Create, then open the library or list | the new item is there first, looking as it did | `UX-H8` |
 | I change this one only | change A, open B, change B, press Undo in A's message | only A changes, or the message has gone with A | `UX-H7` |
 | I can bring it back | delete, restore, wait until the message is gone | still there, still opens, same place and edits | `UX-H7` |
 | my last change is saved | change A, open B and change it at once, reload | both have their change | `UX-H8` |
