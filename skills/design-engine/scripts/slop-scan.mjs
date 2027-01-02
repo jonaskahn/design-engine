@@ -64,9 +64,10 @@
 // Exit code: 1 when an unwaived floor or hard finding exists, or soft findings exceed --max-soft.
 // Exit code 2: a wrong option or path (a --design, --measures, --baseline or --screen file that is not there), or no file to scan. Nothing scanned is never a clean result.
 
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, dirname, join, extname, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const WEB = new Set(['.css', '.scss', '.sass', '.less', '.html', '.htm', '.jsx', '.tsx', '.js', '.mjs', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const NATIVE = new Set(['.swift', '.kt', '.kts', '.xaml', '.axaml', '.qml', '.ui', '.blp', '.dart', '.rs', '.cs', '.vala', '.py', '.go', '.cpp', '.h', '.hpp', '.xml', '.strings', '.json']);
@@ -3085,15 +3086,15 @@ function iconSetsIn(text) {
 
 // ---------- scan ----------
 
-function walk(p, out, named = true, onScreen = false) {
+function walk(p, out, named = true, onScreen = false, max = MAX_BYTES) {
   let st;
   try { st = statSync(p); } catch { return; }
   if (st.isDirectory()) {
     for (const name of readdirSync(p)) {
       if (SKIP_DIRS.has(name) || TEST_DIRS.has(name) || (TEST_WORDS.has(name) && !onScreen) || (name.startsWith('.') && name !== '.')) continue;
-      walk(join(p, name), out, false, onScreen || SCREEN_DIR.test(name));
+      walk(join(p, name), out, false, onScreen || SCREEN_DIR.test(name), max);
     }
-  } else if (st.isFile() && st.size <= MAX_BYTES) {
+  } else if (st.isFile() && st.size <= max) {
     const ext = extname(p).toLowerCase();
     if (/\.min\.|\.map$|package-lock|pnpm-lock|yarn\.lock/.test(p)) return;
     if (!named && TEST_FILE.test(p)) return; // a test file is read only when the caller names it
@@ -3506,6 +3507,6 @@ function main() {
   return floor > 0 || hard > 0 || soft > opt.maxSoft ? 1 : 0;
 }
 
-// scripts/project.mjs borrows these; importing them must not start a scan
+// scripts/project.mjs and scripts/controls.mjs borrow these; importing them must not start a scan
 export { walk, readTokens, usesToken, readText, codeOf, tagsIn, closing, iconSetsIn, rgbOf, sameColor, classesOf, VOTE, TEST_FILE };
-if (basename(process.argv[1] ?? '') !== 'project.mjs') process.exitCode = main();
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) process.exitCode = main();
