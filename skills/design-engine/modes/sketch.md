@@ -28,7 +28,7 @@ Question turns: `intake/request.md` → Turns.
 10. **Pilot**, below. Build it, run `checks/quick-check.md`, in real code try the brief's Promises too, show it, ask one confirmation question. Adjust and re-show until confirmed.
 11. **Handoff** (`delivery/handoff.md`): the chosen outputs, in one response. Docs chosen: write DESIGN.md (`delivery/design-md.md`).
 12. **Build** the rest (`rules/build.md` → Implement): a main flow or a whole app (How much, below) after the yes at the pilot. The user skipped the pilot: after the pick. A confirmed library: after the plan check. Anything else only when asked.
-13. **Verify** every component built or changed (`elements/components.md`, plus `elements/forms.md` for input) and every page or screen (`checks/quick-check.md`). A built screen that shows people's or live data, or keeps, records or sends something: `checks/stress.md` too, before you call it done.
+13. **Verify** every component built or changed (`elements/components.md`, plus `elements/forms.md` for input) and every page or screen (`checks/quick-check.md`). `checks/stress.md` too where its case in Load holds, before you call it done.
 
 ## How much
 

@@ -21,7 +21,7 @@ A resumed run ("next screen", "continue") routes here from `intake/request.md â†
 
 - No screen named: offer the `planned` screens of the Screens index as options in one question (`intake/questions.md` â†’ Options). **Recommended:** the one the others depend on, or the next in the primary flow. Unattended: deliver the question, stop.
 - The picked screen runs as above.
-- On a confirmed library: reuse its tokens, icon level and component slots. Ask only for out-of-level icon exceptions, in the scope question. No direction pick, no pilot.
+- On a confirmed library: reuse its tokens, icon level and component slots. Ask only for out-of-level icon exceptions, in the scope question.
 
 ## Finish
 

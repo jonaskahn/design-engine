@@ -26,7 +26,7 @@ Over about eight screens to look at: ask once before you start, with the list an
 
 `checks/quick-check.md` without the fix loop. Nothing renders: review the code only, reported as **Not checked on screen**. The scan's cascade findings still count: they come from source.
 
-A judged screen with people's or live data, or one that keeps, records or sends something, also gets `checks/stress.md`: on a running build with its own test data, else read from the code. Never with real accounts, and never by changing the project.
+`checks/stress.md`, where its case in Load holds: on a running build with its own test data, else read from the code. Never with real accounts, and never by changing the project.
 
 ## 4. Report
 
