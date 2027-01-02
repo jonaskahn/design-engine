@@ -34,8 +34,8 @@ Read each setting first, and write it down. Put it back after the picture, also 
 | step | iOS Simulator | Android emulator or device |
 |---|---|---|
 | picture | `xcrun simctl io booted screenshot <temp>/a.png` ◌ | `adb exec-out screencap -p > <temp>/a.png` ✓ |
-| dark | `xcrun simctl ui booted appearance dark` ✓ | `adb shell cmd uimode night yes` ◌ |
+| dark | `xcrun simctl ui booted appearance dark` *(secondary)* | `adb shell cmd uimode night yes` ◌ |
 | largest text | `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large` ◌ | `adb shell settings put system font_scale 2.0` ◌ |
 | read it, put it back | the same command with no value reads it ◌; then set what it said | `adb shell cmd uimode night`, `adb shell settings get system font_scale` ◌; `null` means never set: `settings delete system font_scale` ◌ |
 
-◌ here: the command answers with an error, use the settings screen instead.
+◌ or *(secondary)* here: the command answers with an error, use the settings screen instead.

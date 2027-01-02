@@ -117,5 +117,6 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C111 | native bundle 1 recommended at once, or after the gray drafts | after the drafts where there are any | `direction/first-view.md` → Drafts |
 | C112 | "never pick for the user", and "you choose" | never unasked; "you choose" is an answer | `intake/questions.md` → Skipped or "you choose" |
 | C113 | palettes: always 2–3 (C14), and a fourth direction at Bold | 2–3, plus the outlier at Bold | `direction/brief.md` → Range |
+| C114 | one simulator command with two proof marks | one list, one mark: the more careful one until somebody runs it | `platforms/duties/mobile.md` → Look at it |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.

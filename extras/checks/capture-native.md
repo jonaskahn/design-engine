@@ -19,13 +19,11 @@ Per key screen, at least: default; largest text; dark; contrast mode; motion off
 
 ```sh
 xcrun simctl boot "<device from settings.preview-devices>"; xcrun simctl install booted App.app; xcrun simctl launch booted com.example.app
-xcrun simctl ui booted appearance dark                                     # (secondary)
-xcrun simctl ui booted content_size accessibility-extra-extra-extra-large  # AX5 (secondary)
 xcrun simctl ui booted increase_contrast enabled                           # (secondary)
 xcrun simctl status_bar booted override --time 9:41 --batteryLevel 100     # (secondary)
-xcrun simctl io booted screenshot shot.png                                 # PNG at device px (secondary)
 ```
 
+- Picture, dark, largest text (AX5), and putting them back: `platforms/duties/mobile.md` → Look at it. The picture is at device px.
 - Reduce Motion, Reduce Transparency and Bold Text: Accessibility Inspector → Settings pane ✓; no `simctl ui` flag ◌.
 - **Audit (E3):** Accessibility Inspector → Audit, then File → Save Audit Report As (HTML) ✓. In a UI test, `try XCUIApplication().performAccessibilityAudit()` fails on each issue; its closure ignores a documented false positive only ✓.
 - **Tree:** `print(app.debugDescription)` in a UI test gives type, frame in pt, label, identifier ✓.
@@ -34,16 +32,14 @@ xcrun simctl io booted screenshot shot.png                                 # PNG
 ## Android
 
 ```sh
-adb exec-out screencap -p > shot.png                          # ✓; FLAG_SECURE windows come out black
 adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml   # bounds, content-desc, clickable (secondary)
 android layout                                                # Android CLI, JSON tree ✓
-adb shell settings put system font_scale 2.0                  # reset 1.0 (secondary)
-adb shell cmd uimode night yes                                # (secondary)
 adb shell settings put global animator_duration_scale 0       # also transition_ and window_animation_scale ◌
 adb shell wm density                                          # dpi for px to dp (secondary)
 adb emu fold; adb emu unfold; adb emu rotate                  # emulator ✓
 ```
 
+- Picture, dark and font scale, and putting them back: `platforms/duties/mobile.md` → Look at it. `FLAG_SECURE` windows come out black.
 - **Audit (E3):** Compose `composeTestRule.enableAccessibilityChecks()` ✓; Espresso `AccessibilityChecks.enable()` ✓; Accessibility Scanner on device ✓.
 - Large-screen emulators: resizable AVD, Foldable 802 × 802 dp and 1024 × 768 dp inner displays, Medium Tablet ✓.
 - Back: an edge swipe on gesture navigation; `input keyevent 4` skips the predictive animation ◌.
