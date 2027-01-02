@@ -41,7 +41,7 @@
  ],
  "rules/base.md → Privacy and accuracy": [
   "no without explicit",
-  "never",
+  "never only never",
   "never",
   ""
  ],

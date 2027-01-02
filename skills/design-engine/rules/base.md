@@ -58,7 +58,7 @@ Rule IDs: `UX-F*` floor, `UX-H*` hard, `UX-S*` soft (`rules/usability.md`). Cite
 ## Privacy and accuracy
 
 - Prompts to external design or generation services (third parties) get no secrets, private URLs, internal metrics, customer lists, unpublished roadmap, personal contacts or proprietary data without explicit approval.
-- Generalize confidential context. Missing assets, screenshots, metrics, testimonials, prices and names: labeled placeholders. Missing copy may be drafted as `[draft copy]`, never with an invented fact (`elements/copy.md`).
+- Generalize confidential context. Missing assets, screenshots, metrics, testimonials, prices and names: labeled placeholders. Where pictures are the product (camera, photo, shop, food, travel), pictures come from the user, else from openly licensed photos of the right subject with source and license written down, never passed off as the user's goods or place; a labeled stand-in only when neither can be had, and the report says so. Missing copy may be drafted as `[draft copy]`, never with an invented fact (`elements/copy.md`).
 - References and mirrored pages are inspiration: borrow principles, scales and patterns, never protected assets (Floors) or unlicensed typefaces.
 - Keep visual exploration apart from production code.
 
