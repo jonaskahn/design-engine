@@ -722,6 +722,8 @@
   "floor 0 hard 0 soft 1 0 1280 360 4 4 passes 2 2 p0 0 p1 0",
   "2 5 1 yes 5 4 without one five none",
   "2 5 1 yes 5 4 nothing without none",
+  "one nobody",
+  "not no",
   "not one nobody no not never passes not"
  ],
  "platforms/duties/all.md → Rule": [

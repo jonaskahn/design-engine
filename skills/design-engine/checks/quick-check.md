@@ -200,4 +200,10 @@ Look check, laptop: leads "2 of 5 left on site" · filled buttons 1 · a yes cha
 Look check, phone: leads "2 of 5 left" · filled buttons 1 · a yes changes "5 → 4" · colors the same · empty nothing · without words "the short row" · asked for none
 ```
 
+A flow built or changed gets one more line, the top tasks walked to their end (Failure walk) and those nobody walked, with why:
+
+```text
+Walked: shoot, find it in the library · edit, undo · save. Not walked: share (no device)
+```
+
 **Not checked on screen** is the one wording for work nobody saw rendered: no browser, simulator or preview that loads. Run the scan; open the report with that line and why; list what did not run as manual steps: states, themes, devices, tests above. Never write "passes" or "done" for what was not seen.

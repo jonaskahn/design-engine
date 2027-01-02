@@ -8,6 +8,7 @@
 - **The controls check draws the screens first.** It had passed a camera demo whose four screens are drawn only after its photos load, which jsdom never reports. Stand-ins now answer for pictures, fonts and canvas, a page's dropped promise is named instead of ending the run, and a page whose scripts draw buttons where none appeared exits 2 as not checked.
 - `UX-H15` says that a screen shown only as a picture holds no controls, so a landing page's phone shots are not dead buttons. The check reads `aria-hidden` on a parent the same way.
 - The stress test asks that a new shot or item is where people look for it, and that undo takes back sliders and switches too. Camera demos passed with shots that never reached the library and an undo that left the slider.
+- The report names the tasks walked to their end and those nobody walked. A demo shipped without undo or a saved message, and its report did not show that nobody had tried them.
 
 ## 5.4.8 — version tags
 
