@@ -143,10 +143,7 @@ Contents: Application · Marketing · Commerce · Content · AI chat · Personal
 **Slop guard:** "candle store" beige (the second-wave default) without real writing or photography.
 
 ### Configurator / build-your-own
-**Use when:** option-driven price and look.
-**Structure:** dominant visual, options rail, persistent summary (total, delivery, financing), shareable config link.
-**Seen at:** polestar.com, porsche.com, apple.com/shop/buy-mac, Nike By You.
-**Slop guard:** low; needs real data.
+As Configurator-led page (Marketing). **Seen at:** also Nike By You.
 
 ### Single-product store
 **Use when:** a brand selling one hero product (device, mattress, book).
