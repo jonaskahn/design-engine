@@ -6,7 +6,7 @@ When to ask, and how much at once: `intake/request.md` → Turns.
 
 Every option set (intent, scope, references, layouts, palettes, pilot directions, next screen, a fix's boundary) marks one **Recommended**, with a one-line reason tied to this app, never "it depends". Yes/no questions name the recommended answer too.
 
-- 2–4 concrete options from the request and the detected app, never a fixed list. Palettes: always 2–3 (`direction/palette.md → Build`).
+- 2–4 concrete options from the request and the detected app, never a fixed list. Palettes: always 2–3 (`direction/palette.md → Build`), plus the outlier at Bold (`direction/brief.md` → Range).
 - One line each: what the user gets (screens, features, visible direction). Flag a capability the product lacks: "adds: usage meter, new feature".
 - Accept numbers, labels or free text. Free text always overrides.
 - Asked outright for a recommendation: one coherent combination and its tradeoff, one line.

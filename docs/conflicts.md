@@ -114,5 +114,8 @@ C1 to C24 were settled in 3.2.0, C25 to C46 in 3.3 and 3.4, C47 and C48 in 4.0.0
 | C108 | an empty value in a description list: em dash, or never a bare dash | words, or a dash that the list explains (C62) | `elements/components.md` → Honest data |
 | C109 | Flutter: every part an imitation, or Material official in part | official in part through `material_ui`, imitation elsewhere | `platforms/multi-target.md` → Who draws the control? |
 | C110 | smallest web text: 12px (default look), or 11 at compact (`COMFORT`) | the density level decides | `rules/numbers.md` |
+| C111 | native bundle 1 recommended at once, or after the gray drafts | after the drafts where there are any | `direction/first-view.md` → Drafts |
+| C112 | "never pick for the user", and "you choose" | never unasked; "you choose" is an answer | `intake/questions.md` → Skipped or "you choose" |
+| C113 | palettes: always 2–3 (C14), and a fourth direction at Bold | 2–3, plus the outlier at Bold | `direction/brief.md` → Range |
 
 Also settled: one notation for unverified facts (✓ · *(secondary)* · ◌, `[knowledge]` retired); market notes are precedence level 6; email has a gate section and a probe spec.
