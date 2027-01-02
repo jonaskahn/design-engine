@@ -8,10 +8,10 @@ Verified as of: 2026-12-11. Sources: https://developer.apple.com/design/human-in
 
 ## Stance: native first
 
-Suggest per screen, never one fixed style. Stop at the first rung that does the job:
+Suggest per screen, never one fixed style. Stop at the first rung that works:
 
-1. **Inherit.** System navigation, containers and controls bring the platform's transitions, gestures, interruption and reduced-motion handling free. Never re-implement or override them to look "smoother".
-2. **Tune.** Something custom must move: drive it with the platform's motion tokens.
+1. **Inherit.** System navigation, containers and controls bring the platform's transitions, gestures, interruption and reduced-motion handling free. Never rebuild or override them to look "smoother".
+2. **Tune.** Something custom must move: use the platform's motion tokens.
 3. **Compose.** Custom choreography only for one product-specific moment, built from rung-2 tokens, justified in Build Notes. A motion signature: only at Bold (`direction/brief.md` → Range).
 
 Web has no OS motion: rung 1 is browser-native behavior (view transitions, `<dialog>`, `popover`, `<details>`); rung 2 is the reference's tokens, else `platforms/web/motion.md`.
@@ -20,11 +20,11 @@ A locked design's motion (durations and easings in code) outranks this file. Num
 
 ## Read the screen
 
-State each screen's **motion profile** with its level. The level is a starting point: `intake/questions.md` → Levels says when to pick another and when to ask.
+State each screen's **motion profile** with its level. The level is a starting point; when to pick another and when to ask: `intake/questions.md` → Levels.
 
 - **Task mode:** operating (tables, tools, forms, settings) · reading (articles, docs, chat history) · browsing (feeds, galleries, catalogs) · immersive (media, games, canvas) · moment (onboarding, first run, success, empty state).
-- **Repetition:** a few times, or hundreds a day. Each repeat costs the duration again, so repetition shrinks motion.
-- **Surface and input:** phone touch · tablet · desktop pointer and keyboard · large display. Pointer users expect faster responses. Large surfaces need shorter travel.
+- **Repetition:** a few times or hundreds a day. Each repeat costs the duration again: repetition shrinks motion.
+- **Surface and input:** phone touch · tablet · desktop pointer and keyboard · large display. Pointer users expect faster responses. Large surfaces: shorter travel.
 
 | task mode | starting level | what may move | character | usually left out |
 |---|---|---|---|---|
@@ -35,16 +35,16 @@ State each screen's **motion profile** with its level. The level is a starting p
 | moment | 3 — expressive | the one thing the moment is about | expressive allowed, once | confetti or loops blocking next action; replay on every visit |
 
 - Page types: marketing page = browsing, its hero or conversion confirmation = moment; dashboard or settings = operating; docs and articles = reading.
-- **What moves the level.** Down: used all day, dense or live data, fast keyboard work, long reading. Up: seen once, a brand that lives on motion, a result worth a moment. Every repeat costs its time again, so an operating or reading screen above 1 needs a reason the user would agree with, said in the profile line.
-- **Bold** usually lifts browsing to 3 for the signature moment, and leaves operating and reading at 1. This line is the one home of what Bold does to motion.
+- **What moves the level.** Down: used all day, dense or live data, fast keyboard work, long reading. Up: seen once, a brand that lives on motion, a result worth a moment. An operating or reading screen above 1 needs a reason the user would agree with, said in the profile line.
+- **Bold** usually lifts browsing to 3 for the signature moment, and leaves operating and reading at 1. This line alone says what Bold does to motion.
 - Levels set how much may move, not who authors it. Level 3 still uses rungs 1 and 2. Rung-3 choreography stays one moment per product.
-- Level 0 when the user or brand asks, or for kiosk and accessibility-first products.
-- Brand character usually moves a screen by one level. A dense screen in a playful brand usually stays at 1.
+- Level 0: the user or brand asks, or a kiosk or accessibility-first product.
+- Brand character usually moves a screen one level. A dense screen in a playful brand usually stays at 1.
 - Whatever the level: Eye comfort's safety lines hold (flashes, scroll, text being read, pause and stop, reduced motion).
 
 ## Pick by relationship
 
-Pick the pattern from how two states relate, never from taste. Native APIs: profile's Motion. No native pattern: crossfade or nothing.
+Pick by how two states relate, never by taste. Native APIs: profile's Motion. No native pattern: crossfade or nothing.
 
 | relationship | pattern | web |
 |---|---|---|
@@ -64,22 +64,22 @@ Values changing in place (counts, prices): content transition or short crossfade
 
 ## Eye comfort
 
-For people who look at screens all day and people sensitive to motion.
+For people at screens all day and people sensitive to motion.
 
-- **Small area, short distance.** Large-area motion triggers vestibular issues. In-page: opacity plus small translate (`MOTION.travel`). Large travel only for real navigation, which the system handles.
-- **One focus at a time.** Only the element acted on, or the one needing attention, moves. Nothing loops in peripheral vision. A spinner sits where the content will appear.
+- **Small area, short distance.** Large-area motion triggers vestibular issues. In-page: opacity plus small translate (`MOTION.travel`). Large travel only for real navigation; the system handles it.
+- **One focus at a time.** Only the element acted on, or the one needing attention, moves. Nothing loops in peripheral vision. A spinner sits where content will appear.
 - **No flashes, no luminance jumps.** At most three flashes a second (WCAG 2.3.1). In dark themes never fade through a bright surface. Skeletons pulse gently, no bright sheen.
 - **Scroll belongs to the user.** No scroll-jacking, wheel-changing smooth scroll, parallax, zoom-on-scroll, spinning content.
-- **Leave reading alone.** Text being read never moves or reflows. No typewriter headings. AI responses stream in whole words or lines, with the scroll position anchored. Never jump to the bottom while the user reads higher up.
+- **Leave reading alone.** Text being read never moves or reflows. No typewriter headings. AI responses stream in whole words or lines, scroll position anchored. Never jump to the bottom while the user reads higher up.
 - **Auto-motion can stop.** Anything moving on its own over 5 s gets pause, stop or hide (WCAG 2.2.2). Prefer no autoplay.
-- **Bounded timing.** Durations stay inside `MOTION.timing` for the surface; pointer surfaces run shorter. Only full-screen spatial transitions reach `MOTION.fullScreen`. Exits are faster than entries (`MOTION.exitFaster`).
+- **Bounded timing.** Durations stay inside `MOTION.timing` for the surface; pointer surfaces run shorter. Only full-screen spatial transitions reach `MOTION.fullScreen`. Exits faster than entries (`MOTION.exitFaster`).
 - **Overshoot is narrow.** Only on spatial properties (position, size, shape), small elements, level 3 or expressive brand. Opacity, color, blur and large surfaces never overshoot.
 - **Don't animate blur** on large areas. Platform materials animate themselves.
 
 **Reduced motion: replace, don't only delete.** When reduce-motion or animations-off is on:
 - spatial moves (push, slide, zoom, shared element) become crossfade or instant change;
-- state feedback stays: color, icon and text changes still show, without travel;
-- progress indicators keep running: they carry information;
+- state feedback stays: color, icon and text still change, without travel;
+- progress indicators keep running: they inform;
 - gestures still track the finger; release settles without overshoot;
 - auto-advance and decorative loops stop.
 
@@ -87,19 +87,19 @@ Use the platform's switch. Never make reduced motion an in-app setting only.
 
 ## Elegance
 
-- **Motion explains** where something came from, where it went, or what changed. None of these: remove it.
+- **Motion explains** where something came from, where it went, or what changed. None: remove it.
 - **One vocabulary.** Same action, same motion everywhere. About five patterns per product.
-- **Continuity.** The same object in two states keeps its identity with a shared element. Not the same object: don't fake a connection.
-- **Physics where hands are.** Anything touched, dragged or interrupted uses springs and retargets mid-flight. Time curves are fine for system-triggered fades. Never queue animations. Never block input during a non-modal transition.
+- **Continuity.** The same object in two states keeps its identity through a shared element. Not the same object: don't fake a link.
+- **Physics where hands are.** What is touched, dragged or interrupted uses springs and retargets mid-flight. Time curves suit system-triggered fades. Never queue animations. Never block input during a non-modal transition.
 - **Direction from cause.** Enter from the anchor, the tapped item or the gesture's edge. Decelerate in, accelerate out.
 - **Choreography.** The acted-on element leads; the rest follows within `MOTION.follow`. Stagger rarely, inside `MOTION.stagger`.
 - **Cheap to render.** Web: only `transform` and `opacity` (and `filter` on small elements), zero layout shift. Native: avoid per-frame offscreen rendering. Hold 60 fps, 120 where the display offers it.
 - **Icons move only as feedback** for the action that touched them (`elements/icons.md` → Motion).
-- **Grounded moment.** The one moment comes from the subject's world: how its objects move, settle or stack.
+- **Grounded moment.** Take it from the subject's world: how its objects move, settle or stack.
 
 ## Motion Map
 
-The handoff. Per screen in scope: the profile in one line, then the table. In `tune`, only the moments the part touches. Each row is one microinteraction: **trigger**, **pattern**, and **feedback** seen, heard or felt. A row with no visible feedback is incomplete. Timing follows `UX-H6`.
+The handoff. Per screen in scope: the profile in one line, then the table. `tune`: only the moments the part touches. Each row is one microinteraction: **trigger**, **pattern**, and **feedback** seen, heard or felt. No visible feedback: the row is incomplete. Timing follows `UX-H6`.
 
 ```text
 Orders table — operating · high repetition · desktop pointer → level 1, standard, fast tokens
