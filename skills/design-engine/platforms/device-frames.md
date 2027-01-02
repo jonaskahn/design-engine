@@ -1,12 +1,12 @@
 # Preview devices
 
-Read when a preview, mockup or screenshot draws a phone or tablet. Native builds skip it: simulator or emulator draws the real device.
+Read when a preview, mockup or screenshot draws a phone or tablet. Native builds skip it: the simulator or emulator draws the real device.
 
 Verified as of: 2026-12-14.
 
 ## Pick the devices
 
-- One named, current device per target and form factor: `iPhone 18 Pro`, `iPad Air 11 (M4)`, `Pixel 11`. An Android fold, tablet or laptop is drawn at Google's test size. Never "an iPhone" or a remembered size.
+- One named, current device per target and form factor: `iPhone 18 Pro`, `iPad Air 11 (M4)`, `Pixel 11`. Draw an Android fold, tablet or laptop at Google's test size. Never "an iPhone" or a remembered size.
 - Lead size first; add the smallest supported phone only when layout is tight.
 - Record in DESIGN.md `settings.preview-devices`, e.g. `[iPhone 18 Pro, Pixel 11]`; continue and tune reuse them unasked.
 - A user-named device wins. A device newer than this file: look it up; never reuse an older row.
@@ -27,22 +27,22 @@ Fields per frame, pt (Apple) or dp (Android), portrait and landscape:
 Rules:
 - **Look up, never recall** (`rules/base.md` → Missing facts). Source order: Apple Design Resources product bezels (Photoshop, PNG; scale to points) and Simulator (window `safeAreaInsets`, status bar frame) · Android Studio device definition and emulator skin, `WindowInsets` (`statusBars`, `navigationBars`, `displayCutout`), `adb shell wm size`, `wm density` · then Known rows · then secondary pages, marked *(secondary)*. No source: draw plainly, mark ◌. Corner radius, Island size and punch-hole position are rarely in text: read bezel art or device skin.
 - **Unchecked frame:** any ◌ field: caption "approximate frame"; Build Notes list them. Never present a guessed radius or inset as the device's.
-- **Each OS draws only its own system parts** (per-OS list: preview files, Known rows). Never copy one OS's part to the other: no iPad home indicator on an Android tablet, no Dynamic Island on a Pixel.
-- **Content respects insets.** Top bars start at the safe-area top, not the status bar's bottom when they differ. Bottom bars and floating controls sit above home indicator or gesture handle. Imagery may run under bars (edge-to-edge); text and controls may not.
+- **Each OS draws only its own system parts** (per-OS list: preview files, Known rows). Never copy one to the other: no iPad home indicator on an Android tablet, no Dynamic Island on a Pixel.
+- **Content respects insets.** Top bars start at the safe-area top, not the status bar's bottom when they differ. Bottom bars and floating controls: above home indicator or gesture handle. Imagery may run under bars (edge-to-edge); text and controls may not.
 - **Screen corners** follow the display radius; the bezel adds width outside the screen. Content corners nest concentrically (`platforms/ios/look.md` → Foundations).
 - **System glyphs:** the OS's set (Glyphs and fonts, below).
-- **Mark the frame:** the screen element carries `data-platform="ios|android"` and `data-device="<name>"`, so the scanner judges its contents by that platform.
+- **Mark the frame:** the screen element carries `data-platform="ios|android"` and `data-device="<name>"`, so the scanner judges it by that platform.
 - **Bezel art:** official bezel when on disk; device chrome only, never the app. Apple bezels in marketing follow Apple's marketing guidelines: check before a preview leaves the project. No art: plain neutral frame, no fake reflections.
 
 ## One sheet for a screen that folds or resizes
 
-One screen, same content, size in each caption: closed · open · half open, the fold drawn as a line · narrow window · wide window. Leave out a state the device doesn't have. Look at what moves, disappears or gets stretched.
+One screen, same content, size in each caption: closed · open · half open, the fold drawn as a line · narrow window · wide window. Skip a state the device lacks. Check what moves, disappears or stretches.
 
 ## Known rows
 
 Device rows and each OS's system parts: `platforms/ios/frame.md` → Frame · `platforms/android/frame.md` → Frame.
 
-Change a row there only from a source, with its mark. *(secondary)* and ◌ rows serve a draft frame; refresh from bezels, Simulator or emulator before a pilot is confirmed. A row without a size is looked up before drawing, or drawn plainly and marked ◌.
+Change a row there only from a source, with its mark. *(secondary)* and ◌ rows serve a draft frame; refresh from bezels, Simulator or emulator before a pilot is confirmed. No size in the row: look it up before drawing, or draw it plainly and mark ◌.
 
 ## Checks
 
@@ -51,10 +51,10 @@ Change a row there only from a source, with its mark. *(secondary)* and ◌ rows
 
 ## Glyphs and fonts
 
-The wrong set reads as the wrong platform.
+Wrong set reads as wrong platform.
 
 - **Apple:** SF Symbols only where `platforms/ios/look.md` → Icons and fonts allows (check the current license text first; never in a web build). Else that section's stand-in, labelled "stand-in for SF Symbols" in the caption and Build Notes.
 - **Android:** Material Symbols, in the profile's style.
 - **Fonts:** a system font loads only by name in the font stack (`-apple-system`, `"Segoe UI Variable"`, `Roboto`). Never embed or host a font whose license forbids it.
-- **License unclear:** use the platform file's stand-in and label it. A local mockup may use more than a public page.
-- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) drawn as that OS draws them: never another OS's glyphs, never the product's set.
+- **License unclear:** use the platform file's stand-in, labelled. A local mockup may use more than a public page.
+- **System bars** (time, signal, Wi-Fi, battery, home indicator or gesture handle) as that OS draws them: never another OS's glyphs, never the product's set.

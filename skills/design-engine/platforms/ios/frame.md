@@ -4,7 +4,7 @@ Device chrome for iOS and iPadOS previews; load only to draw or check one. Rules
 
 ## Frame
 
-Mark the screen element `data-platform="ios"` and `data-device="<name>"`. Rules: `platforms/device-frames.md`. Pixel counts ✓ from Apple tech specs and App Store Connect (ASC) screenshot specifications; pt = px ÷ scale, @3x iPhone, @2x iPad ◌ (HIG Layout dropped its device tables on 2026-09-09; no Apple text states a scale now). Safe-area insets, status bar, Dynamic Island and screen corner radius are not published in text: look them up for every device, from the bezels or the Simulator.
+Mark the screen element `data-platform="ios"` and `data-device="<name>"`. Rules: `platforms/device-frames.md`. Pixel counts ✓ from Apple tech specs and App Store Connect (ASC) screenshot specifications; pt = px ÷ scale, @3x iPhone, @2x iPad ◌ (HIG Layout dropped its device tables on 2026-09-09; no Apple text states a scale now). Safe-area insets, status bar, Dynamic Island and screen corner radius are not published in text: look them up for every device, in bezels or Simulator.
 
 | device | points | status |
 |---|---|---|
@@ -25,4 +25,4 @@ Mark the screen element `data-platform="ios"` and `data-device="<name>"`. Rules:
 - 17e: ASC groups it with notch-class iPhones (Face ID, medium display), not Dynamic Island: draw a notch; confirm its shape in the bezel.
 - No plain iPhone 18 exists. iPhone 17 safe area 62/34 and status bar 54 are *(secondary, useyourloaf)* and do not carry to 18 Pro: its Dynamic Island is smaller.
 - iOS draws status bar (time 9:41 ◌), Dynamic Island, home indicator on iPhone. Nothing interactive under the Island or home indicator.
-- iPhone Duo: where its bars, camera and fold go: `platforms/ios/large.md` → iPhone Duo.
+- iPhone Duo bars, camera and fold: `platforms/ios/large.md` → iPhone Duo.

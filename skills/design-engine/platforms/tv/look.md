@@ -12,16 +12,16 @@ Starting range (`direction/brief.md`): Safe controls; Distinct in pictures, the 
 
 ## Not covered
 
-Samsung, LG and Fire TV: their guides could not be read, so no number here is theirs. Take the shared rules, and get the canvas, the oldest browser and the code of the Back key from their own pages (`products/unknown-device.md`).
+Samsung, LG and Fire TV: their guides could not be read, so no number here is theirs. Take the shared rules. Get canvas, oldest browser and Back key code from their own pages (`products/unknown-device.md`).
 
 ## Shared by both
 
-- Few choices, large pictures, few words. A title and one line; the rest on the detail screen.
+- Few choices, large pictures, few words: a title and one line, the rest on the detail screen.
 - Dark by default: a white screen lights the room. No thin weights, no fine lines, no pure red on black.
-- Text and controls inside the safe area. Backgrounds and rows of cards run to the edge, and a cut card shows that there is more.
-- No Back button on the screen, no hamburger, no footer, no long page of text.
+- Text and controls inside the safe area. Backgrounds and rows of cards run to the edge; a cut card shows there is more.
+- No onscreen Back button, no hamburger, no footer, no long page of text.
 - Nothing plays with sound because focus rested on it, unless the user turned that on.
-- Several people use one TV: profiles, no private message or purchase history on the home screen, and a PIN before paying.
+- Several people use one TV: profiles, no private message or purchase history on the home screen, a PIN before paying.
 
 ## Numbers
 
@@ -36,7 +36,7 @@ Samsung, LG and Fire TV: their guides could not be read, so no number here is th
 | control, usual and smallest | 66 × 66 and 56 × 56 ✓ | button at least 40 high *(secondary)* |
 | focused size | the system's own effect; no number given ✓ | 1.025, 1.05 or 1.1 *(secondary)* |
 
-One dp is two px on a 1080p picture, so compare after doubling.
+One dp is two px at 1080p: compare after doubling.
 
 ## Where they differ
 
@@ -57,8 +57,8 @@ Icons, banners and shelf sizes: the store's page, at build time.
 ## Playing
 
 - Play and pause work at any moment, whatever has focus. Confirm on the picture shows the controls.
-- Controls leave by themselves and come back with any press. While they are gone, a press never triggers a hidden button.
-- Subtitles and audio language are one press away and are remembered. Leaving keeps the position to the second.
+- Controls leave by themselves and return on any press. While gone, a press never triggers a hidden button.
+- Subtitles and audio language: one press away, remembered. Leaving keeps the position to the second.
 
 ## Required states
 
@@ -69,13 +69,13 @@ First start with no account · Continue with nothing to continue · slow network
 - text and controls at or above the numbers here, inside the safe area
 - every item reached with the arrows, focus always seen (`products/focus-app.md` → Rules)
 - text on a picture meets the contrast floor on the picture's worst part
-- captions for speech, and the system's caption style honored
-- the system's settings for larger or bolder text, less motion and the screen reader reach every custom part
+- captions for speech, system caption style honored
+- system settings for larger or bolder text, less motion and the screen reader reach every custom part
 - no exit question, no trap: Back leaves in the end
 
 ## Preview
 
-A stage of 1920 × 1080 scaled to fit, safe area as a line that can be turned off, arrows, Enter and Esc running. Add one picture at a quarter of the size: that is about what the sofa sees ◌. Not shown: distance, parallax, picture settings, the remote. Say so.
+A stage of 1920 × 1080 scaled to fit, safe area as a line you can hide, arrows, Enter and Esc running. Add one picture at quarter size: about what the sofa sees ◌. Not shown: distance, parallax, picture settings, the remote. Say so.
 
 ## Sources
 

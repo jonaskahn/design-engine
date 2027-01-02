@@ -1,6 +1,6 @@
 # Web motion
 
-Lazy part of `platforms/web/basics.md`: read with `elements/motion.md`, whenever a web result moves.
+Read with `elements/motion.md` whenever a web result moves. Lazy part of `platforms/web/basics.md`.
 
 Rungs: `elements/motion.md` → Stance: native first. Rung 1 APIs: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto; }`, forwards and backwards types via `:active-view-transition-type()` (Baseline 2026), `view-transition-name: match-element` for lists; `<dialog>` and `popover` entry and exit with `@starting-style` + `transition-behavior: allow-discrete`; `<details>` via `::details-content`. Rung 2: the reference's tokens (Material, Fluent, Carbon, Polaris); none: these defaults (Material's standard easing family).
 
@@ -26,6 +26,6 @@ Durations are `MOTION.web` (`rules/numbers.md`); the block below is filled from 
 - View transitions for continuity (list → detail, thumbnail → closeup, step → step), never page-load decoration.
 - Scroll animation driven by the subject (a chart building its story, pinned media changing), never every heading.
 - Content visible at rest. Scroll-driven effects only add motion, behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Nothing needs JS or a timeline to reach `opacity: 1`.
-- Springs via `linear()` only, on spatial properties, for brands that use springs; overshoot limits: `elements/motion.md` → Eye comfort.
-- Hover motion: color, background or elevation only, within `MOTION.web.hover`.
+- Springs via `linear()` only, on spatial properties, for brands that use them; overshoot limits: `elements/motion.md` → Eye comfort.
+- Hover: color, background or elevation only, within `MOTION.web.hover`.
 - Test: DevTools › Rendering › emulate `prefers-reduced-motion`; Animations panel at 10%.

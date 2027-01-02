@@ -7,9 +7,9 @@ Surfaces: `products/web/<surface>.md`. Structure: `products/web/page-structures.
 
 ## Default
 
-Semantic HTML and native elements first (`<button>`, `<dialog>`, `popover`, `<select>`, `<details>`), progressive enhancement, tokens as CSS custom properties, component-level responsiveness, checked on every device-set device. Check each modern feature's Baseline status at build; older browsers get a working fallback.
+Semantic HTML and native elements first (`<button>`, `<dialog>`, `popover`, `<select>`, `<details>`), progressive enhancement, tokens as CSS custom properties, component-level responsiveness, checked on the whole device set. Check each modern feature's Baseline status at build; older browsers get a working fallback.
 
-Deviate when the target browser matrix forbids a feature. Name the fallback.
+Deviate when the target browser matrix forbids a feature; name the fallback.
 
 ## Modern CSS
 
@@ -24,11 +24,11 @@ Deviate when the target browser matrix forbids a feature. Name the fallback.
 - Customizable `<select>`: style its open list too (Select popup, below); never rebuild selects in divs.
 - View transitions: same-document `document.startViewTransition()`, cross-document `@view-transition { navigation: auto }` (`platforms/web/motion.md`).
 
-**Support, December 2026.** All three engines ship anchor positioning (Firefox 147), scroll-driven animations (Firefox 159), cross-document view transitions (Firefox 162), `@starting-style` (Firefox doesn't animate `display` on exit by default), container style queries on custom properties (range syntax Chromium-only). Sub-features differ: re-check MDN compat data before relying on one.
+**Support, December 2026.** All three engines ship anchor positioning (Firefox 147), scroll-driven animations (Firefox 159), cross-document view transitions (Firefox 162), `@starting-style` (Firefox doesn't animate `display` on exit by default), container style queries on custom properties (range syntax Chromium-only). Sub-features differ: re-check MDN compat data before using one.
 
 ## Select popup
 
-The OS draws a `<select>`'s open list unless the page styles it. Style box and list with this design's tokens:
+The OS draws a `<select>`'s open list unless the page styles it. Style box and list with the design's tokens:
 
 ```css
 select, select::picker(select) { appearance: base-select; }
@@ -44,12 +44,12 @@ option::checkmark { color: var(--accent); }
 select::picker-icon { color: var(--text-muted); }
 ```
 
-- `base-select` also resets the closed box: give it the other inputs' field style and focus ring.
-- Put `::picker()` only in rules of its own or beside `select`: a browser that doesn't know it drops the whole rule.
-- Support, December 2026 (MDN compat data): Chrome and Edge 135, Safari 27, not Firefox. Elsewhere the system's list stays and works; say so in Build Notes. Must it match there too, and the user asks: `combobox` + `listbox` (`elements/components.md`).
-- Phones get it too, unless the app is meant to feel like the phone's own; say so.
-- `date`, `time` and `color` inputs: the browser draws their pickers and `color-scheme` only sets light or dark. A picker that must match is built (`date-picker`).
-- Open every select once in each theme, with the keyboard.
+- `base-select` also resets the closed box: give it the other inputs' style and focus ring.
+- Put `::picker()` only in its own rules or beside `select`: a browser that doesn't know it drops the whole rule.
+- Support, December 2026 (MDN compat data): Chrome and Edge 135, Safari 27, not Firefox. Elsewhere the system's list stays and works; say so in Build Notes. If it must match there too and the user asks: `combobox` + `listbox` (`elements/components.md`).
+- Phones get it too, unless the app should feel like the phone's own; say so.
+- `date`, `time` and `color` inputs: the browser draws the picker; `color-scheme` only sets light or dark. Build a picker that must match (`date-picker`).
+- Open every select once per theme, by keyboard.
 
 ## Accessibility bar
 
@@ -59,7 +59,7 @@ European Accessibility Act applies since 2025-06-28 to covered products and serv
 
 ## Tokens
 
-DESIGN.md plus, when useful, a DTCG 2025.10 `tokens.json` (plain hex strings aren't valid 2025.10 colors: use the color object form). Tokens as CSS custom properties. Tailwind: generate its theme from them (CLI in the project: `npx --no-install @google/design.md export --format tailwind` / `--format dtcg`).
+DESIGN.md plus, when useful, a DTCG 2025.10 `tokens.json` (plain hex strings aren't valid 2025.10 colors: use the color object). Tokens as CSS custom properties. Tailwind: generate its theme from them (CLI in the project: `npx --no-install @google/design.md export --format tailwind` / `--format dtcg`).
 
 ## Structure
 

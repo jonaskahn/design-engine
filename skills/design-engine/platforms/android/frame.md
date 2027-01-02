@@ -4,7 +4,7 @@ Device chrome for Android previews; load only to draw or check one. Rules, metri
 
 ## Frame
 
-Safe area, insets and screen corner come from the device or emulator (`WindowInsets`), never from memory.
+Safe area, insets and screen corner come from the device or emulator (`WindowInsets`), never memory.
 
 | device | dp | status |
 |---|---|---|
@@ -24,4 +24,4 @@ What Android draws ✓ System bars, Android 16 behavior changes (edge-to-edge, p
 - Gesture navigation (default): transparent bar, handle adapts dark or light. No touch targets in the gesture inset.
 - 3-button navigation: translucent system scrim; set it transparent under a bottom bar and pad the bar to draw beneath.
 - Large screens: taskbar when shown; caption bar in desktop windowing.
-- No official dp found for status bar, nav bar, cutout or display corners: tag them ◌ until read from the emulator. Frame rules: `platforms/device-frames.md`.
+- No official dp found for status bar, nav bar, cutout or display corners: tag ◌ until read from the emulator. Frame rules: `platforms/device-frames.md`.

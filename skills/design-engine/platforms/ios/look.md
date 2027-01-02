@@ -10,42 +10,42 @@ Contents: When this is the default · Default · Default rules · Foundations ·
 
 ## When this is the default
 
-- `settings.look: native` for iPhone and iPad: SwiftUI, UIKit, and imitation previews for React Native, MAUI, Flutter or web shells of an iOS app.
-- Native builds get these looks free from system parts; the numbers here serve design-only previews and custom parts.
+- `settings.look: native` for iPhone and iPad: SwiftUI, UIKit, and previews imitating iOS for React Native, MAUI, Flutter or web shells.
+- Native builds get this look free from system parts; numbers here serve design-only previews and custom parts.
 - Not covered: macOS (`platforms/macos/look.md`), watchOS, visionOS, widget and Live Activity layouts.
 
 ## Default
 
 Standard SwiftUI/UIKit navigation, bars and controls: the system supplies Liquid Glass, the transparency slider and accessibility adaptations. Brand lives in accent, content, illustration and voice.
 
-Deviate when the app is content-led (media, games, immersive brand) and the user wants a custom shell. Cost: custom bars lose automatic glass, slider response, minimize-on-scroll and accessibility adaptation, and must re-implement all four.
+Deviate when the app is content-led (media, games, immersive brand) and the user wants a custom shell. Cost: custom bars must re-implement glass, slider response, minimize-on-scroll and accessibility adaptation.
 
 ## Default rules
 
 Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest are idiom: judged only under a native look (`rules/anti-slop.md` → Hard tells, item 5). Contract values: `platforms/duties/mobile.md`.
 
-1. Target iOS/iPadOS 27 with Liquid Glass. Name the glass slider state you draw (default tint); check clear, tinted, Reduce Transparency and Increase Contrast.
+1. Target iOS/iPadOS 27 with Liquid Glass. Name the slider state you draw (default tint); check clear, tinted, Reduce Transparency and Increase Contrast.
 2. Glass only on the functional layer: bars, tab bar, sidebars, menus, popovers, alerts. Never on rows, cards or backgrounds. Knobs turn to glass only while dragged.
-3. Regular glass by default. Clear glass only over photos and video, with a 35% dark dim behind it when the media is bright.
+3. Regular glass by default. Clear glass only over photos and video, with a 35% dark dim behind it on bright media.
 4. Bar glyphs and labels monochrome. Spend the accent on one prominent action and the selected tab.
-5. iPhone top level: a floating bottom glass tab bar at every size by default (27), filled symbols, one-word labels. From iOS 27 an iPhone app may opt into a sidebar instead (`sidebar.preferredPlacement = .sidebar` on the tab bar controller ✓ WWDC26 278). Never hide or disable a tab. Search as a tab, in the toolbar (bottom when there is room) or inline. No hamburger, no drawer, avoid the More tab.
+5. iPhone top level: a floating bottom glass tab bar at every size by default (27), filled symbols, one-word labels. From iOS 27 an iPhone app may opt into a sidebar instead (`sidebar.preferredPlacement = .sidebar` on the tab bar controller ✓ WWDC26 278). Never hide or disable a tab. Search as a tab, in the toolbar (bottom if room) or inline. No hamburger, no drawer, avoid the More tab.
 6. Toolbar: Back or Close leading, at most one `.prominent` action (Done) trailing, no more than three item groups, title under 15 characters.
-7. Top-level screens start with a Large Title (34/41) that collapses to an inline title on scroll.
-8. Text in SF Pro text styles at the Large size. Never below 11 pt; never Ultralight, Thin or Light. Text scales to the contract size. Apply the HIG tracking values in mockups.
+7. Top-level screens start with a Large Title (34/41) that collapses inline on scroll.
+8. Text in SF Pro text styles at the Large size. Never below 11 pt; never Ultralight, Thin or Light. Text scales to the contract size. Mockups use HIG tracking values.
 9. HIG system colors with their dark and increased-contrast values; semantic backgrounds, grouped set for inset lists.
-10. Every tappable element gets a 44 × 44 pt hit area: the touch floor (UX-F1, `rules/usability.md` → Floor). A control may draw smaller, down to 28 × 28 pt, only inside that 44 pt hit area. About 12 pt between bezeled controls, 24 pt around unbezeled ones.
+10. Every tappable element: 44 × 44 pt hit area, the touch floor (UX-F1, `rules/usability.md` → Floor). A control may draw smaller, down to 28 × 28 pt, only inside that 44 pt hit area. About 12 pt between bezeled controls, 24 pt around unbezeled ones.
 11. Controls are capsules or concentric (inner radius = outer radius − inset). Never hard-code a radius that should nest. Rounded rectangles use the continuous curve (`RoundedCornerStyle.continuous`, `CALayerCornerCurve.continuous`), never a plain circular arc in a native build.
 12. Content runs edge to edge under bars. Lift bars with a scroll edge effect, not an opaque or semi-opaque fill.
-13. Sub-tasks go in sheets with a grabber and medium/large detents: Cancel leading, Done trailing, never Cancel, Done and Back together. One sheet at a time.
+13. Sub-tasks: sheets with a grabber and medium/large detents: Cancel leading, Done trailing, never Cancel, Done and Back together. One sheet at a time.
 14. Lay out by size class, never by device or orientation. iPhone apps resize on 27.
-15. iPad, iPhone Duo or a window that people resize: `platforms/ios/large.md`. Keep content clear of the camera and fold regions.
-16. Draw only current devices from `platforms/ios/frame.md` → Frame. Take insets, Island and corner radius from Apple's bezels or the Simulator; caption any guessed field "approximate frame".
+15. iPad, iPhone Duo or resizable window: `platforms/ios/large.md`. Keep content clear of the camera and fold regions.
+16. Draw only current devices from `platforms/ios/frame.md` → Frame. Insets, Island and corner radius: from Apple's bezels or the Simulator. Caption any guessed field "approximate frame".
 17. SF Symbols only in local, design-only mockups of Apple-platform apps. Never in a public web page, a web build, a logo or an app icon. Elsewhere, a labelled open stand-in.
 18. Control heights marked ◌ are approximate: say so in Build Notes until read from the iOS 27 UI Kit.
 19. Alerts: title at most two lines, up to three buttons, the cancel button titled "Cancel", "OK" only for a purely informational alert.
 20. Segmented controls: about five segments at most on iPhone, equal widths, text or symbols, not mixed. Not for top-level sections (tab bar).
 21. Switches only in list rows. Outside a list, a button that toggles.
-22. Accent fills under white text and accent-colored text fail 4.5:1 for every default system color but Indigo (Foundations → Color). The contrast floor wins (`rules/base.md` → Floors): in previews use the increased-contrast value or a darker shade and say so in Build Notes.
+22. Accent fills under white text and accent-colored text fail 4.5:1 for every default system color but Indigo (Foundations → Color). The contrast floor wins (`rules/base.md` → Floors): previews use the increased-contrast value or a darker shade; say so in Build Notes.
 
 ## Foundations
 
@@ -68,23 +68,23 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 | Caption 2 | Regular | 11 / 13 | Semibold | +0.06 |
 
 - Other sizes, Large Title / Body pt ✓: xSmall 31/14 · Small 32/15 · Medium 33/16 · xLarge 36/19 · xxLarge 38/21 · xxxLarge 40/23 · AX1 44/28 · AX2 48/33 · AX3 52/40 · AX4 56/47 · AX5 60/53 (Body leading 62 at AX5).
-- Large titles render bold in system bars ◌ (the table lists Regular, Bold as emphasized).
+- Large titles render bold in system bars ◌ (table: Regular, Bold as emphasized).
 - Prefer Regular, Medium, Semibold, Bold ✓. No tight leading on text of three or more lines.
 
 ### Color
 
-✓ HIG Color. Build with semantic system colors (`label`, `secondaryLabel`, `systemBackground`, `secondarySystemBackground`, `tint`) so light, dark and Increase Contrast resolve automatically. Brand accent goes in the app tint.
+✓ HIG Color. Build with semantic system colors (`label`, `secondaryLabel`, `systemBackground`, `secondarySystemBackground`, `tint`) so light, dark and Increase Contrast resolve by themselves. Brand accent: the app tint.
 
 - System colors Blue, Red, Green, Orange, Yellow, Pink, Purple, Indigo, Teal, Mint, Cyan, Brown and Gray to Gray6 (UIKit `systemGray`…`systemGray6`; SwiftUI `Color.gray` = `systemGray`) ✓, one table for every Apple OS, in light, dark and increased contrast. Look values up only to draw a preview (`rules/base.md` → Missing facts).
 - Semantic ✓: `systemBackground` and secondary/tertiary, grouped set for grouped tables; `label`, `secondaryLabel`, `tertiaryLabel`, `quaternaryLabel`, `placeholderText`, `separator`, `opaqueSeparator`, `link`. RGB not published: white background and black label in light mode ◌.
 - Custom colors need all four variants, light and dark even for a single-appearance app ✓.
 - Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold, in light and dark. Where HIG's "or bold" is looser than the WCAG large-text size, the floor wins (`rules/base.md` → Floors). Custom foreground and background: aim for 7:1, especially small text (HIG Dark Mode).
 - Accent contrast, computed (WCAG 2 formula from the ✓ RGB): on white, Indigo 5.09 passes; Purple 4.17, Pink 3.65, Red 3.57, Brown 3.53 and Blue 3.52 fail; the others stay under 2.4. White text on these fills gives the same ratios. Every IC light value reaches 4.54 to 6.12 on white (IC Blue 4.57). Dark Blue on black 6.49. A `.glassProminent` or `.borderedProminent` fill with a white label fails too (rule 22).
-- Don't hard-code system color values in a build: they change between releases ✓. Glass has no color of its own: color the background of one primary action, never several controls ✓ HIG Color.
+- Never hard-code system color values in a build: they change between releases ✓. Glass has no color of its own: tint the background of one primary action, never several controls ✓ HIG Color.
 
 ### Materials
 
-✓ HIG Materials. Glass variants: rules 2–3; regular suits text-heavy surfaces (alerts, sidebars, popovers). Small glass (toolbars, tab bars) flips light/dark with the content beneath; larger glass (sidebars) is more opaque. Content layer: ultra-thin, thin, regular (default), thick, with vibrant label, fill and separator colors; no quaternary labels on thin and ultra-thin. Partial-height sheets are inset on glass; at full height they turn opaque and anchor to the screen edge ✓ WWDC25 323.
+✓ HIG Materials. Glass variants: rules 2–3; regular suits text-heavy surfaces (alerts, sidebars, popovers). Small glass (toolbars, tab bars) flips light/dark with content beneath; larger glass (sidebars) is more opaque. Content layer: ultra-thin, thin, regular (default), thick, with vibrant label, fill and separator colors; no quaternary labels on thin and ultra-thin. Partial-height sheets are inset on glass; full-height sheets turn opaque and anchor to the screen edge ✓ WWDC25 323.
 
 ### Spacing
 
@@ -92,7 +92,7 @@ Contract rules (every look): 8 (11 pt floor, text scaling), 10, 14, 22. The rest
 
 ### Shape
 
-✓ Adopting Liquid Glass, HIG Toolbars. Three shapes: fixed, capsule, concentric with the container (radius = parent radius minus padding; `ConcentricRectangle`, `rect(corners:isUniform:)`, `cornerConfiguration`). Anything that may stand alone is concentric with a fallback radius (`.rect(corner: .containerConcentric)`). Toolbar buttons, fields, headers and footers are concentric with bar corners by default. No radius scale in pt is published.
+✓ Adopting Liquid Glass, HIG Toolbars. Three shapes: fixed, capsule, concentric with the container (radius = parent radius minus padding; `ConcentricRectangle`, `rect(corners:isUniform:)`, `cornerConfiguration`). Parts that may stand alone are concentric with a fallback radius (`.rect(corner: .containerConcentric)`). Toolbar buttons, fields, headers and footers are concentric with bar corners by default. No radius scale in pt is published.
 - Capsule radius = half the container height. iPhone: capsules with extra margin near the screen edge; iPad: concentric with the window edge ✓ WWDC25 356. Bordered buttons are capsules by default ✓ WWDC25 323.
 - Continuous corners ✓ API: rule 11. HTML previews: plain `border-radius` (a circular arc). Closer, where supported (Chrome 139+ ✓ MDN): `corner-shape: superellipse(1.38)` with `border-radius` at 1.24 × r *(secondary, BDEfvox)*.
 
@@ -106,7 +106,7 @@ Padding follows the control, not the frame: label centered on both axes; icon an
 
 ## Control metrics
 
-Apple publishes no iOS point heights in text; controls changed dimensions under Liquid Glass. ◌ numbers are pre-26 or model knowledge.
+Apple publishes no iOS point heights in text; Liquid Glass changed control sizes. ◌ numbers are pre-26 or model knowledge.
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
@@ -128,11 +128,11 @@ Apple publishes no iOS point heights in text; controls changed dimensions under 
 
 No native checkbox, radio, chip or tooltip on iOS: use switches, checkmark rows, pickers, and pointer-hover help only ✓ HIG Toggles (chips, tooltip ◌).
 
-No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `button` row and COMFORT's floors, and records the departure (`rules/base.md` → Stance).
+No `chip` or `fab` row: iOS has neither. A preview that draws one uses the `button` row and COMFORT's floors, and records the departure (`rules/base.md` → Stance).
 
 ## Structure
 
-- **iPhone (compact):** floating tab bar (rule 5; 5 or fewer is a heuristic, the HIG default for customizable tabs; can minimize on scroll), navigation stack with swipe-back, sheets that start inset and grow more opaque, a bottom accessory for a persistent mini player.
+- **iPhone (compact):** floating tab bar (rule 5; 5 or fewer is a heuristic, the HIG default for customizable tabs; can minimize on scroll), navigation stack with swipe-back, sheets that start inset and grow more opaque, bottom accessory for a persistent mini player.
 - Content extends under bars; respect safe areas and the home indicator. Live Activities and widgets where relevant.
 
 ## Native parts
@@ -152,7 +152,7 @@ No `chip` or `fab` row: iOS has neither. A preview that draws one takes the `but
 
 Dynamic Type through accessibility sizes, Reduce Transparency (glass goes frosted or opaque), Increase Contrast, Reduce Motion (morphing toned down), Bold Text, Button Shapes, VoiceOver, Voice Control, Full Keyboard Access. Test all four states of rule 1, slider fully clear and fully tinted.
 
-Review: the nine App Store Accessibility Nutrition Labels (VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduced Motion, Captions, Audio Descriptions) are the readiness table. Claim a label only when every common task works with that feature ✓.
+Review: the nine App Store Accessibility Nutrition Labels (VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduced Motion, Captions, Audio Descriptions) are the readiness table. Claim a label only when every common task works with it ✓.
 
 ## Motion
 
@@ -162,7 +162,7 @@ Inherit system motion: `NavigationStack` push and swipe-back, sheets with detent
 
 - Set ✓: SF Symbols, current release SF Symbols 27 (27.3 beta as of 2026-12-14), over 7,000 symbols, 9 weights, 3 scales. Check the current version at https://developer.apple.com/sf-symbols/ before naming it.
 - Use ✓: follow text weight and style. Filled symbols in tab bars, `.fill` variant for selected; no border rings in toolbars; every bar item has a title and a symbol; ellipsis only for overflow.
-- License ✓ Design Resources License §2A: mockups of UIs for software that runs only on Apple OSes; §2B: no website content, no embedding in software. HIG bans symbols in app icons, logos or trademarked use. The SF Symbols app's own license was not read ◌.
+- License ✓ Design Resources License §2A: mockups of UIs for software that runs only on Apple OSes; §2B: no website content, no embedding in software. HIG bans symbols in app icons, logos or trademarked use. The SF Symbols app's own license: not read ◌.
 - Where allowed: rule 17. Never in an Android, Windows or other non-Apple product.
 - Stand-in ◌: Phosphor (MIT, regular or fill) or Lucide (ISC), labelled "stand-in for SF Symbols" (`elements/icons.md` → Set). Never Material Symbols drawn as if they were the iOS set.
 - Font stack: `-apple-system, system-ui, sans-serif`. Load by name only; never host or embed SF Pro or New York.
@@ -176,11 +176,11 @@ Layered icon from Icon Composer, rendered in Default, Dark, Clear and Tinted. Fo
 Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** navigation bar title (large at the top level), back button showing the parent's title, tab bar for top-level sections (sidebar-adaptable on iPad). App identity is implicit: the trunk test drops "which product".
-- **Signifiers:** iPhone has no hover. On iPad with a mouse or trackpad the system adds a pointer effect: highlight on bars, tab bars and segmented controls, lift on standalone glass controls; give custom controls the matching one, and never put anything on hover alone, because touch stays the main input. System button styles and glass controls with checked label contrast; honor Button Shapes.
-- **Dialog buttons:** alerts and confirmation dialogs place buttons by role (`.cancel`, `.destructive`). Never hand-order them. A destructive choice from a control uses a confirmation dialog with Cancel present.
+- **Signifiers:** iPhone has no hover. On iPad with a mouse or trackpad the system adds a pointer effect: highlight on bars, tab bars and segmented controls, lift on standalone glass controls; give custom controls the matching one. Never put anything on hover alone: touch stays the main input. System button styles and glass controls with checked label contrast; honor Button Shapes.
+- **Dialog buttons:** alerts and confirmation dialogs place buttons by role (`.cancel`, `.destructive`). Never hand-order them. Destructive choice from a control: confirmation dialog with Cancel.
 - **Destructive:** `.destructive` role, Cancel always available. Swipe-to-delete asks or offers undo for anything costly.
-- **Undo:** an in-app Undo (button or banner) for deletes and edits. Shake-to-undo (`UndoManager`) is never the only path.
-- **Settings apply model:** changes apply immediately. No Save button.
+- **Undo:** in-app Undo (button or banner) for deletes and edits. Shake-to-undo (`UndoManager`) is never the only path.
+- **Settings apply model:** changes apply at once. No Save button.
 - **Shortcuts:** keyboard commands on iPad for productivity apps (`.keyboardShortcut`). Every gesture has a visible alternative.
 - **Feedback:** `sensoryFeedback` for confirmations and selection; system transitions.
 
@@ -189,4 +189,4 @@ Defaults to verify, refreshed with this file's date.
 Add to Avoid when not chosen.
 
 - **Behavior** (every look): ignoring the home-indicator safe area · custom back buttons that break swipe-back · hard-coded 17 pt fonts instead of text styles · layout keyed on "iPhone vs iPad" instead of size class · controls under 44 pt with no larger hit area · labels clipped or spilling out of buttons.
-- **Look** (where idiom is judged): custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · Android-style centered top bar plus left drawer · FAB · baked-in icon gloss or mask · Material chips, outlined text fields or Material Symbols on an iOS screen · Android status bar glyphs or punch-hole on an iPhone frame · a device frame drawn from remembered numbers.
+- **Look** (where idiom is judged): custom opaque tab bars · hamburger menu on iPhone · glass on list rows, cards or content · glass on glass · hand-rolled `.ultraThinMaterial` toolbars faking glass · Android-style centered top bar plus left drawer · FAB · baked-in icon gloss or mask · Material chips, outlined text fields or Material Symbols on an iOS screen · Android status bar glyphs or punch-hole on an iPhone frame · a device frame drawn from memory.

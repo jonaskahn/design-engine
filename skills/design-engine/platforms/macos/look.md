@@ -10,7 +10,7 @@ Contents: When this is the default · Default · Recent changes · Default rules
 
 ## When this is the default
 
-`settings.look: native` on a macOS target: SwiftUI, AppKit and Mac Catalyst apps, and the window chrome of Electron or Tauri apps (content follows the web profile). Covers macOS 27 with Liquid Glass. Not covered: iPad apps run on the Mac (`platforms/ios/look.md`) or a custom canvas shell the user chose. Mac Catalyst in the iPad idiom scales the iPad layout to 77% (17 pt text becomes 13 pt) ✓ HIG Mac Catalyst.
+`settings.look: native` on a macOS target: SwiftUI, AppKit and Mac Catalyst apps, and the window chrome of Electron or Tauri apps (content follows the web profile). Covers macOS 27 with Liquid Glass. Not covered: iPad apps run on the Mac (`platforms/ios/look.md`) or a custom canvas shell the user chose. Mac Catalyst in the iPad idiom scales the layout to 77% (17 pt text becomes 13 pt) ✓ HIG Mac Catalyst.
 
 ## Default
 
@@ -22,26 +22,26 @@ Deviate for immersive or creative tools that want a custom canvas shell. Keep th
 
 Contract rules (every look): 10, 12 (10 pt floor), 13 (light, dark, increased contrast), 20. The rest are idiom: judged only under a native look (`rules/anti-slop.md` → Hard tells, item 5). Contract values: `platforms/duties/desktop.md`.
 
-1. Draw one standard window: traffic lights top-leading, colored only in the key window, gray in main-not-key and inactive windows.
-2. Integrate the toolbar with the title bar. Title the window in under 15 characters and never with the app name.
-3. Never cite a window, sidebar or control radius as Apple's. Make inner corners concentric with their container.
-4. Use an edge-to-edge glass sidebar on the leading side, not a floating card. Content flows behind it.
-5. Tint sidebar SF Symbols with the accent color; a fixed color only for an item where the color means something. Selected row text is semibold.
-6. Keep sidebars to two levels with short group labels. Offer View › Show/Hide Sidebar.
-7. Put per-object properties in a trailing edge-to-edge inspector with compact control metrics.
-8. Limit the toolbar to about three groups of bezel-less outline symbols, no enclosing circles. Text labels only where no symbol fits.
-9. Allow at most one `.prominent` tinted toolbar action, on the trailing edge. No custom toolbar backgrounds or tints.
-10. Mirror every toolbar action in the menu bar with its standard shortcut. Menus in this order: app menu, File, Edit, Format (only with text formatting), View, app-specific menus, Window, Help. Disable unavailable items, never hide them. Menu items in title case, no articles, "…" when the item needs more input.
+1. One standard window: traffic lights top-leading, colored only in the key window, gray in main-not-key and inactive windows.
+2. Integrate the toolbar with the title bar. Window title: under 15 characters, never the app name.
+3. Never cite a window, sidebar or control radius as Apple's. Inner corners: concentric with their container.
+4. Edge-to-edge glass sidebar on the leading side, not a floating card. Content flows behind it.
+5. Tint sidebar SF Symbols with the accent color; a fixed color only where the color means something. Selected row text is semibold.
+6. Sidebars: two levels at most, short group labels. Offer View › Show/Hide Sidebar.
+7. Per-object properties: a trailing edge-to-edge inspector with compact control metrics.
+8. Toolbar: at most about three groups of bezel-less outline symbols, no enclosing circles. Text labels only where no symbol fits.
+9. At most one `.prominent` tinted toolbar action, on the trailing edge. No custom toolbar backgrounds or tints.
+10. Mirror every toolbar action in the menu bar with its standard shortcut. Menu order: app menu, File, Edit, Format (only with text formatting), View, app-specific menus, Window, Help. Disable unavailable items, never hide them. Menu items in title case, no articles, "…" when the item needs more input.
 11. In 27, menus hide symbol images by default, except common system items (Settings, Share, Print). Show an icon only on key items (`preferredImageVisibility`), all or none per group.
-12. Set type in SF Pro on the macOS ramp below. Body 13 pt, never below 10 pt. No Dynamic Type on macOS.
-13. Color with dynamic `NSColor` roles. Give every custom color light, dark and increased-contrast values.
+12. Type: SF Pro on the macOS ramp below. Body 13 pt, never below 10 pt. No Dynamic Type on macOS.
+13. Color: dynamic `NSColor` roles. Every custom color gets light, dark and increased-contrast values.
 14. Mini, small and medium push buttons are rounded rectangles; large and extra large are capsules.
-15. The default button is trailing and accent-filled, Cancel before it. A destructive button is not the default, with one exception: in an alert that confirms a destructive action the person chose (Empty Trash), the confirming button keeps the default role without the destructive style. This is the one exception UX-H7 allows (`rules/usability.md` → Hard). To make people read an alert, make no button the default. A button that opens a window ends in "…".
+15. The default button: trailing, accent-filled, Cancel before it. A destructive button is not the default. The one exception UX-H7 allows (`rules/usability.md` → Hard): in an alert that confirms a destructive action the person chose (Empty Trash), the confirming button keeps the default role without the destructive style. Alert people must read: make no button the default. A button that opens a window ends in "…".
 16. Checkboxes for settings and hierarchies; a switch only for an emphasized group setting; mini switches in grouped-form rows; radio buttons for 2 to 5 exclusive options. None of them in toolbars or status bars.
 17. Liquid Glass stays in the functional layer (toolbar, sidebar, inspector, popovers, menus, alerts). Content uses standard materials. Clear glass only over media, with a 35% dark dim over bright content.
-18. View switching in the main window area uses a tab view; in a toolbar or inspector, a segmented control with the `tabs` role (27). Never a bottom tab bar or a hamburger menu.
+18. View switching: in the main window area a tab view; in a toolbar or inspector a segmented control with the `tabs` role (27). Never a bottom tab bar or a hamburger menu.
 19. A bottom bar, if any, holds only non-critical status text.
-20. Targets: 28 × 28 pt by default, 20 × 20 pt minimum (HIG Accessibility, macOS row). HIG Buttons still states 44 × 44 pt as a general rule; that size is the touch floor (UX-F1, `rules/usability.md` → Floor) and applies to touch input, not the pointer. About 12 pt around bezeled controls, 24 pt around unbezeled ones.
+20. Targets: 28 × 28 pt by default, 20 × 20 pt minimum (HIG Accessibility, macOS row). HIG Buttons still states 44 × 44 pt as a general rule; that size is the touch floor (UX-F1, `rules/usability.md` → Floor) and covers touch, not the pointer. About 12 pt around bezeled controls, 24 pt around unbezeled ones.
 
 ## Foundations
 
@@ -71,11 +71,11 @@ No macOS grid published. Control clearance: rule 20. Image button: about 10 px f
 
 ### Radius
 
-None published ✓. Concentric with the container (`cornerConfiguration`, `.containerConcentric(minimum)`) ✓ WWDC26 289. Never hard-code window, sidebar or control radii. Tahoe: toolbar windows rounder than titlebar-only windows ✓ WWDC25 310. 27: one shared radius, less rounded than Tahoe *(secondary, MacRumors)*. Window radius figures in the press: not used.
+None published ✓. Concentric with the container (`cornerConfiguration`, `.containerConcentric(minimum)`) ✓ WWDC26 289. Never hard-code window, sidebar or control radii. Tahoe: toolbar windows rounder than titlebar-only windows ✓ WWDC25 310. 27: one shared radius, less rounded than Tahoe *(secondary, MacRumors)*. Press figures for window radius: not used.
 
 ### Color
 
-✓ HIG Color. Dynamic `NSColor` roles for label, text, link, window, control and under-page backgrounds, alternating rows, control text, accent, selection, separator, grid and focus. Respect the user's accent and highlight color: the app accent applies only when the user's accent setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
+✓ HIG Color. Dynamic `NSColor` roles for label, text, link, window, control and under-page backgrounds, alternating rows, control text, accent, selection, separator, grid and focus. Respect the user's accent and highlight color: the app accent applies only when the user's setting is multicolor. No macOS gray ramp is published (the HIG gray table is iOS and iPadOS only).
 
 - System colors for previews only, never hard-coded in a build: one RGB table for all Apple platforms; look the values up (`rules/base.md` → Missing facts).
 - Contrast ✓ HIG Accessibility: 4.5:1 up to 17 pt, 3:1 at 18 pt or bold. The floor (`rules/base.md` → Floors) wins where HIG's "or bold" is looser than the WCAG large-text size, and over the default accent: accent fills under white text and accent text fail 4.5:1 in every hue but indigo. Previews use the IC value or a darker shade and say so in Build Notes.
@@ -135,7 +135,7 @@ Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, po
 - Set ✓: SF Symbols 27, over 7,000 symbols, nine weights, three scales; monochrome, hierarchical, palette, multicolor. Follow text weight and style; rendering modes and `symbolEffect` as on iOS.
 - Toolbars take outline symbols with no bezel or circle; sidebars tint symbols with the accent (rule 5).
 - License ✓ HIG SF Symbols: never in app icons, logos or trademarked use; Apple-product symbols shown but never customized. Design Resources license ✓: mockups of UI for Apple-OS software only; no website content or other distributed work.
-- Allowed only in a local, design-only Mac mockup, after the user checks the SF Symbols app's own license text. Never in published web previews, web builds, non-Apple targets.
+- Allowed only in a local, design-only Mac mockup, after the user checks the SF Symbols app's license text. Never in published web previews, web builds, non-Apple targets.
 - Stand-in: Phosphor regular or light (MIT) or Lucide (ISC), about 1.5 px stroke, labelled "stand-in for SF Symbols" ◌ closeness.
 - Font stack: `-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui` ◌. SF fonts have their own license: never embed or host them ✓.
 
@@ -144,11 +144,11 @@ Quieter than iOS. Inherit window open, close, full screen and tiling, sheets, po
 Defaults to verify, refreshed with this file's date.
 
 - **Wayfinding:** window title (rule 2), sidebar selection, toolbar, menu bar (rule 10).
-- **Signifiers:** pointer hover expected but never the only cue (touch displays reveal hover controls on tap); a tooltip on every symbol-only button and segment; visible keyboard focus. Targets: rule 20.
-- **Dialog buttons:** rule 15; the default button answers Return, and Cancel is titled "Cancel". An alert has up to three buttons.
+- **Signifiers:** hover expected but never the only cue (touch displays reveal hover controls on tap); a tooltip on every symbol-only button and segment; visible keyboard focus. Targets: rule 20.
+- **Dialog buttons:** rule 15; the default button answers Return, and Cancel is titled "Cancel". Alerts: up to three buttons.
 - **Destructive:** a sheet or alert naming the object, or an undoable action with a named Undo in the Edit menu.
 - **Undo:** Edit › Undo with ⌘Z for every reversible action, named ("Undo Delete Note"). Documents autosave.
-- **Settings apply model:** the Settings window applies instantly. No OK or Apply.
+- **Settings apply model:** the Settings window applies at once. No OK or Apply.
 - **Shortcuts:** standard menu-bar shortcuts (rule 10). A sovereign Mac app without them fails `UX-S11`.
 - **Feedback:** inline status, progress in the window or toolbar, notifications for long background work.
 

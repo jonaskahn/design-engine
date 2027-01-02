@@ -29,7 +29,7 @@ Duties on iOS, iPadOS and Android. Rule and judging: `platforms/duties/all.md`. 
 
 ## Look at it
 
-Read each setting first, and write it down. Put it back after the picture, also when the check fails: it belongs to the user's machine.
+Read each setting first and write it down. Put it back after the picture, even when the check fails: it is the user's machine.
 
 | step | iOS Simulator | Android emulator or device |
 |---|---|---|
@@ -38,4 +38,4 @@ Read each setting first, and write it down. Put it back after the picture, also 
 | largest text | `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large` ◌ | `adb shell settings put system font_scale 2.0` ◌ |
 | read it, put it back | the same command with no value reads it ◌; then set what it said | `adb shell cmd uimode night`, `adb shell settings get system font_scale` ◌; `null` means never set: `settings delete system font_scale` ◌ |
 
-◌ or *(secondary)* here: the command answers with an error, use the settings screen instead.
+◌ or *(secondary)* here: if the command errors, use the settings screen.

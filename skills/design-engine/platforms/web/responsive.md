@@ -19,9 +19,9 @@ Design and check widths, CSS px. A project may replace them in `settings.viewpor
 | desktop large | 1920×1080 | top desktop size (32.21%) |
 | wide check | 2560×1600 | large monitors (3.67%): checks max widths; not a design target |
 
-- Layout holds at every width, not only these (390, 393, 414 px phones fall between): drag the window 320 to 2560 once before calling a screen done: no jump, overlap or empty gap.
-- Heights are the screen's; browser bars shorten it, so nothing important waits below a full-height fold.
-- **Breakpoints are not the device set.** They are where this layout changes, set by content (`settings.breakpoints`). None yet: start from the stack's, Tailwind 640, 768, 1024, 1280, 1536 ✓, or Android window classes 600, 840, 1200, 1600 dp ✓ when sharing an Android target.
+- Layout holds at every width, not only these (390, 393, 414 px phones fall between). Drag the window 320 to 2560 once before calling a screen done: no jump, overlap or empty gap.
+- Heights are the screen's; browser bars shorten it. Nothing important waits below a full-height fold.
+- **Breakpoints are not the device set.** They mark where this layout changes, set by content (`settings.breakpoints`). None yet: start from the stack's, Tailwind 640, 768, 1024, 1280, 1536 ✓, or Android window classes 600, 840, 1200, 1600 dp ✓ when sharing an Android target.
 
 ## Plan each screen
 
@@ -32,7 +32,7 @@ A documented web screen has a `## Responsive` table: column per class, row per c
 | navigation | menu button, sheet | rail or top bar | sidebar | sidebar, wider content |
 | filters | sheet behind a button | inline row | side panel | side panel |
 
-- Omit rows with one cell everywhere. A missing region promises it doesn't change: check it.
+- Omit rows with one cell everywhere. A missing region promises no change: check it.
 - Primary action per class: thumb reach on phone; header or form end on desktop.
 - Content order follows the task, not the desktop grid. Decide here what reads first on phone, not by source order.
 
@@ -60,13 +60,13 @@ Defaults; surface file or product's own pattern wins.
 - Cap running text inside `MEASURE` (`max-width` in `ch`; `rules/numbers.md`), content at `settings.container`.
 - Spare width buys structure (second column, docked panel, wider table), never only bigger cards or longer lines.
 - Center or anchor content on purpose; background has a reason (surface color, shell). No lone content strip at 2560 px.
-- Dense tools (dashboards, editors) may fill width with panels; each panel's text keeps its line length.
+- Dense tools (dashboards, editors) may fill width with panels; panel text keeps its line length.
 
 ## Input and viewport
 
 - Touch is not a width: `@media (pointer: coarse)` and `(hover: none)` set target size and hover. Tablets have mice; small laptops have touch.
-- Nothing hover-only: hover reveals also show on focus (`:focus-within`) and stay visible or tap-reachable on touch.
-- Touch targets: `UX-F1` (`rules/usability.md` → Floor). The coarse-pointer size is a floor here though WCAG lists 44 only at AAA (2.5.5).
+- Nothing hover-only: hover reveals also show on focus (`:focus-within`) and stay visible or tappable on touch.
+- Touch targets: `UX-F1` (`rules/usability.md` → Floor). The coarse-pointer size is a floor here, though WCAG lists 44 only at AAA (2.5.5).
 - Full-height blocks: `dvh` or `svh`, `vh` fallback before it. `100vh` hides the bottom under a phone browser's bar.
 - Sticky and fixed bars respect `env(safe-area-inset-*)` with `viewport-fit=cover` and never cover a focused field, not even in part (stricter than WCAG 2.4.11). Phone: at most one sticky bar at top, one at bottom.
 - Inputs: right `type` and `inputmode` (`elements/forms.md`), text at least 16 px so iOS Safari doesn't zoom on focus ◌.
@@ -82,7 +82,7 @@ Defaults; surface file or product's own pattern wins.
 On screen, at every device-set width:
 
 - no sideways scroll, reflow floor included; tables and code blocks scroll only inside their own box;
-- the screen's `## Responsive` table holds; unlisted regions don't change;
+- the `## Responsive` table holds; unlisted regions don't change;
 - navigation, primary action, filters reachable at every width;
 - running text inside `MEASURE` at desktop large and the wide check;
-- a page over 10 phone screens long: shorten its longest set first, never by hiding prices.
+- a page over 10 phone screens: shorten its longest set first, never by hiding prices.

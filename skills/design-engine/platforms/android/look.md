@@ -10,15 +10,15 @@ Contents: When this is the default · Default · Default rules · Foundations ·
 
 ## When this is the default
 
-`settings.look: native` on an Android target: Jetpack Compose with Material3, or a Views, Flutter, Compose Multiplatform or web preview drawn to look like it. Phone first, with the window-class rules for tablets and foldables. Not covered: Wear OS, TV, Auto, or a brand look layered on Material.
+`settings.look: native` on an Android target: Jetpack Compose with Material3, or a Views, Flutter, Compose Multiplatform or web preview that imitates it. Phone first, window-class rules for tablets and foldables. Not covered: Wear OS, TV, Auto, or a brand look layered on Material.
 
 ## Default
 
 `MaterialExpressiveTheme` with dynamic color, a motion scheme per screen (Motion) and stock components. Brand enters through a seed color (dynamic color on, brand fallback when unavailable), type choice, shape emphasis and content.
 
 Deviate:
-- Dense productivity or data screens: baseline (non-emphasized) type, with `MotionScheme.standard()` as on every operating or reading screen. Expressive overshoot hurts scanning.
-- A brand that must not shift with wallpaper: disable dynamic color, generate a fixed scheme from the brand seed. Cost: the app stops matching the user's system palette.
+- Dense productivity or data screens: baseline (non-emphasized) type, with `MotionScheme.standard()` as on every operating or reading screen. Overshoot hurts scanning.
+- A brand that must not shift with wallpaper: disable dynamic color, generate a fixed scheme from the brand seed. Cost: the app no longer matches the system palette.
 
 ## Default rules
 
@@ -26,10 +26,10 @@ Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a 
 
 1. Theme with `MaterialExpressiveTheme`: dynamic color on, a seed-generated fallback scheme. Motion scheme per screen: Motion.
 2. Color only through roles. Separate layers with `surface` and `surfaceContainerLowest…Highest`, not drop shadows. Shadows only where the component has one (FAB, menu, nav bar Level2).
-3. Type on the M3 ramp in the system sans. Emphasized weights only for hero or selected moments. Running text stays within the Android measure (`MEASURE.maxChBy.android`, `rules/numbers.md`) ✓. No height or line count tied to Roboto metrics: from Android 18 the OEM can change the system sans.
+3. Type on the M3 ramp in the system sans. Emphasized weights only for hero or selected moments. Running text stays within the Android measure (`MEASURE.maxChBy.android`, `rules/numbers.md`) ✓. Tie no height or line count to Roboto metrics: from Android 18 the OEM can change the system sans.
 4. Corners only from the scale: 4 · 8 · 12 · 16 · 20 · 28 · 32 · 48 · full.
 5. Spacing on the 4 dp scale; 2, 6, 10 and 14 only inside components. 16 dp side insets on compact width.
-6. Every tappable element gets a 48 × 48 dp target, even when its visual is 32 or 40.
+6. Every tappable element: 48 × 48 dp target, even when drawn at 32 or 40.
 7. Default button: 40 dp full-round pill, Label Large. Sized expressive buttons (XS 32 · S 40 · M 56 · L 96 · XL 136) take their own padding, icon and label from Control metrics.
 8. A button's icon matches its size token: 18 in the default button (`ButtonDefaults`; token 20, open item), 20 in XS and S, 24 in M, 32 in L, 40 in XL.
 9. Compact width: 64 dp short navigation bar, 3–5 destinations, 56 × 32 pill indicator in `secondaryContainer`. Medium width and up: 96 dp collapsed wide navigation rail. Tabletop posture or compact height: short bar with horizontal items.
@@ -37,15 +37,15 @@ Contract rules (every look): 6, 15, 18. The rest are idiom: judged only under a 
 11. Lists: rows, insets, icons and avatars per Control metrics → List item. Grouped expressive lists: 4 dp item corners, 16 dp group, 2 dp gaps.
 12. Text fields filled or outlined, metrics per Control metrics.
 13. Dialogs with actions trailing; dialog and bottom sheet metrics per Control metrics.
-14. One FAB at most per screen: 56 dp, corner 16, end side above the nav bar. A floating toolbar (64 dp, full corners) where several actions belong together.
-15. Draw edge-to-edge: transparent status bar and gesture area, content padded by the insets, nothing tappable in the gesture inset. Inset sizes come from the device, never memory.
+14. At most one FAB per screen: 56 dp, corner 16, end side above the nav bar. A floating toolbar (64 dp, full corners) where several actions belong together.
+15. Draw edge-to-edge: transparent status bar and gesture area, content padded by the insets, nothing tappable in the gesture inset. Inset sizes: from the device, never memory.
 16. Icons: Material Symbols, one style per product, 24 dp, FILL 1 for selected.
-17. Motion: springs, not durations. Where springs can't run (web previews, Views transitions, CSS), use the easing and duration tokens in Foundations → Easing and durations. Under "remove animations" everything jumps to its end.
-18. Never lock orientation or resizability; check layouts at 600, 840, 1200 and 1600 dp wide and on both sides of 480 and 900 dp tall. Predictive back is on: back gestures preview the destination.
+17. Motion: springs, not durations. Where springs can't run (web previews, Views transitions, CSS), use the tokens in Foundations → Easing and durations. Under "remove animations" everything jumps to its end.
+18. Never lock orientation or resizability; check at 600, 840, 1200 and 1600 dp wide and on both sides of 480 and 900 dp tall. Predictive back is on: back gestures preview the destination.
 
 ## Foundations
 
-Components take color roles, type and shape from the theme, never raw values.
+Color roles, type and shape come from the theme, never raw values.
 
 ### Type
 
@@ -71,26 +71,26 @@ Emphasized styles change weight only, never size or line height. `WeightSemibold
 
 ### Elevation
 
-✓ `T:ElevationTokens`: Level0 0 · 1 = 1 · 2 = 3 · 3 = 6 · 4 = 8 · 5 = 12 dp. Shown mainly as a tonal overlay; shadow only on components whose spec has one.
+✓ `T:ElevationTokens`: Level0 0 · 1 = 1 · 2 = 3 · 3 = 6 · 4 = 8 · 5 = 12 dp. Mainly a tonal overlay; shadow only on components whose spec has one.
 
 ### Color
 
-✓ `C:ColorScheme`, `C:MaterialTheme`. Roles only in components (`primaryContainer`, `surfaceContainerLow…Highest` and the rest), never raw hex.
+✓ `C:ColorScheme`, `C:MaterialTheme`. Only roles in components (`primaryContainer`, `surfaceContainerLow…Highest` and the rest), never raw hex.
 - Roles: primary/secondary/tertiary with on-, container and on-container; inversePrimary; background; surface, surfaceVariant, surfaceTint, inverseSurface, inverseOnSurface; surfaceBright, surfaceDim, surfaceContainerLowest / Low / default / High / Highest; error set; outline, outlineVariant, scrim; primaryFixed, primaryFixedDim, onPrimaryFixed, onPrimaryFixedVariant (same for secondary, tertiary).
 - Five key colors, each a 13-tone palette (HCT). Dynamic color on Android 12+, with a fallback. Expressive default scheme: `expressiveLightColorScheme()`; containers more vibrant.
-- QPR2 adds wallpaper styles Neutral, Soft, Bright, Bold and a hue slider: dynamic palettes vary more. Check contrast on all four.
+- QPR2 adds wallpaper styles Neutral, Soft, Bright, Bold and a hue slider, so palettes vary more. Check contrast on all four.
 
 ### Pointer sizing
 
-Touch sizing everywhere by default; mouse-precision sizing is off.
+Default: touch sizing everywhere, mouse-precision sizing off.
 
 ### Springs
 
-✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens`: take springs from the theme's `MotionScheme`, not raw specs. Standard spatial springs are critically damped (0.9); expressive spatial springs have lower damping and overshoot; effects springs (1.0) are the same in both schemes.
+✓ `T:StandardMotionTokens`, `T:ExpressiveMotionTokens`: take springs from the theme's `MotionScheme`, not raw specs. Standard spatial springs are critically damped (0.9); expressive spatial springs have lower damping and overshoot; effects springs (1.0) match in both schemes.
 
 ### Easing and durations
 
-✓ `T:MotionTokens`, fallback only (rule 17): eight cubic-bezier curves (emphasized, emphasized decelerate and accelerate, standard, standard decelerate and accelerate, legacy, linear) and durations short 50 to extra long 1000 ms, only when springs can't run.
+✓ `T:MotionTokens`, fallback only (rule 17): eight cubic-bezier curves (emphasized, emphasized decelerate and accelerate, standard, standard decelerate and accelerate, legacy, linear) and durations short 50 to extra long 1000 ms.
 
 ### Window size classes
 
@@ -98,10 +98,10 @@ Breakpoints: Structure (✓ `W:WindowSizeClass`, lower bounds).
 
 ## Control metrics
 
-dp. Native builds use the stock components; previews copy these. ✓ = androidx source; ◌ = model knowledge.
+dp. Native builds use stock components; previews copy these. ✓ = androidx source; ◌ = model knowledge.
 
-- Padding follows the control, not the frame: icon and label vertically centered on one line; never shrink side padding to fit a longer label.
-- Text never runs past a control's edges. Buttons and chips truncate with an ellipsis or the layout gives them room; list items wrap to their two- or three-line size (`elements/components.md` → Every component, Fit).
+- Padding follows the control, not the frame: icon and label vertically centered on one line. Never shrink side padding to fit a label.
+- Text never runs past a control's edges. Buttons and chips truncate with an ellipsis or get more room; list items wrap to their two- or three-line size (`elements/components.md` → Every component, Fit).
 
 | part | size | padding | radius | icon | target | status · source |
 |---|---|---|---|---|---|---|
@@ -160,7 +160,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 | List item | headline Body Large · supporting Body Medium · overline and trailing text Label Small · avatar letter Title Medium |
 | Search bar | input and supporting Body Large |
 
-- A part not listed (split button, button group, expanded rail, tooltip and others): look it up (`rules/base.md` → Missing facts) or draw it as approximate.
+- Unlisted part (split button, button group, expanded rail, tooltip and others): look it up (`rules/base.md` → Missing facts) or draw it as approximate.
 
 ## Structure
 
@@ -173,7 +173,7 @@ dp. Native builds use the stock components; previews copy these. ✓ = androidx 
 
 Height classes ✓ `WindowSizeClass`: compact < 480, medium 480–899, expanded ≥ 900 dp. Checks: rule 18.
 
-`NavigationSuiteScaffold` picks this by default. Older `NavigationBar`, `NavigationRail` and `NavigationDrawer` remain, but the code steers to the short bar and wide rail. A fold, a tablet, a laptop window: `platforms/android/large.md`.
+`NavigationSuiteScaffold` picks this by default. Older `NavigationBar`, `NavigationRail` and `NavigationDrawer` remain; the code steers to the short bar and wide rail. Fold, tablet, laptop window: `platforms/android/large.md`.
 
 - **Adaptive is mandatory** on a smallest width of 600 dp or more: `platforms/duties/mobile.md`, row "chrome".
 - **Edge-to-edge is mandatory:** enforced from target 35; at target 36 on Android 16+ the opt-out is disabled (rule 15).
@@ -205,16 +205,16 @@ Inherit Navigation transitions, predictive back (system back-to-home and cross-a
 
 - `MotionScheme.expressive()` (theme default, overshoot) or `MotionScheme.standard()` (higher damping). Per screen by level: standard on operating and reading screens, expressive on browsing and moment screens of brand-led apps.
 - Spatial springs for position, size, shape; effects springs for color and opacity. Values: Foundations → Springs.
-- Springs stay the default. Where they can't run, use Foundations → Easing and durations (rule 17).
+- Springs by default. Where they can't run: Foundations → Easing and durations (rule 17).
 
 ## Icons and fonts
 
-- Icons: Material Symbols, Outlined, Rounded or Sharp (no separate Filled font: FILL 1). One style for the whole product. Material Icons classic is no longer updated ✓.
+- Icons: Material Symbols, Outlined, Rounded or Sharp (no separate Filled font: FILL 1). One style per product. Material Icons classic is no longer updated ✓.
 - Axes ✓: FILL 0–1 · wght 100–700 · GRAD −50 to 200 · opsz 20–48. Preferred size 24 dp. Selected: `FILL 1`, with the selection indicator. Mirroring: follow the RTL flag.
-- Android screens use Material Symbols even when the iOS target in the same project uses SF Symbols (`elements/icons.md` → Set).
+- Android screens use Material Symbols even when the project's iOS target uses SF Symbols (`elements/icons.md` → Set).
 - License ✓: Apache 2.0. Fine in HTML previews and mockups; keep the NOTICE when redistributing files. No stand-in needed.
 - Web loading: Google Fonts css2 `family=Material+Symbols+Outlined`, ligature names, `icon_names` subsetting, `display=block` to hide ligature text.
-- Font stack: `Roboto, "Roboto Flex", sans-serif`, by name only. Roboto's license was not checked in this run.
+- Font stack: `Roboto, "Roboto Flex", sans-serif`, by name only. Roboto's license: not checked in this run.
 
 ## UX conventions
 
@@ -223,9 +223,9 @@ Defaults to verify, refreshed with this file's date.
 - **Wayfinding:** top app bar title, system and predictive back, short navigation bar (compact) or wide rail (medium and up), expanded or modal rail for many destinations.
 - **Signifiers:** filled, tonal, outlined and text button hierarchy; state layers and ripple on every interactive surface.
 - **Dialog buttons:** actions trailing-aligned, confirming action last, dismissive before it. The button names the action.
-- **Destructive:** prefer acting at once with a Snackbar Undo. A dialog only for irreversible actions, with the verb on the button.
-- **Undo:** Snackbar with an Undo action. Predictive back never discards input without a prompt.
-- **Settings apply model:** preferences apply immediately. No Save button.
+- **Destructive:** prefer acting at once with a Snackbar Undo. Dialog only for irreversible actions, verb on the button.
+- **Undo:** Snackbar with Undo. Predictive back never discards input without a prompt.
+- **Settings apply model:** preferences apply at once. No Save button.
 - **Shortcuts:** keyboard shortcuts on large screens and ChromeOS, listed in the Keyboard Shortcuts Helper.
 - **Feedback:** state layers, haptics, a loading indicator for waits over about 1 s.
 
@@ -233,5 +233,5 @@ Defaults to verify, refreshed with this file's date.
 
 Add to Avoid when not chosen.
 
-- **Behavior** (every look): ignored insets, no edge-to-edge · layouts fixed to Roboto glyph metrics · labels clipped or spilling out of buttons and chips.
-- **Look** (where idiom is judged): iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from remembered numbers · button icons that don't match the button size's token (rule 8) · the 80 dp baseline navigation bar drawn as the Expressive default.
+- **Behavior** (every look): ignored insets, no edge-to-edge · layouts fixed to Roboto metrics · labels clipped or spilling out of buttons and chips.
+- **Look** (where idiom is judged): iOS-style back chevrons and iOS sheets everywhere · hard-coded hex instead of color roles · ignoring dynamic color with no reason · tween animations with linear easing · bouncy expressive springs on dense data tables · FAB on every screen · bottom nav with more than 5 items · drawer as primary nav on wide windows · Material 2 components mixed with M3 · iOS Dynamic Island, home indicator or iOS status glyphs on an Android frame · a device frame drawn from memory · button icons that don't match the size's token (rule 8) · the 80 dp baseline navigation bar drawn as the Expressive default.

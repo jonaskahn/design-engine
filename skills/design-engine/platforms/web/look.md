@@ -1,12 +1,12 @@
 # Web system default
 
-Use for a web target only when the user names no style, reference or brand, the project has no design rules, and no direction pick runs (`intake/look.md` → Look question). Say so in one line in reply and Build Notes: "No style named: web system default (`platforms/web/look.md`)." A named style, a reference or project rules always win.
+Use for a web target only when the user names no style, reference or brand, the project has no design rules, and no direction pick runs (`intake/look.md` → Look question). Say so in one line, in reply and Build Notes: "No style named: web system default (`platforms/web/look.md`)." A named style, a reference or project rules always win.
 
 Verified as of: 2026-12-15.
 
 Motion: `platforms/web/motion.md`.
 
-Browser and OS draw the look (system font, native controls, the user's light or dark choice); a thin token layer finishes it. Values are design defaults chosen for this skill; browser-support facts carry ✓ and a source.
+Browser and OS draw the look (system font, native controls, the user's light or dark choice); a thin token layer finishes it. Values are this skill's design defaults; browser-support facts carry ✓ and a source.
 
 ## Rules
 
@@ -15,7 +15,7 @@ Browser and OS draw the look (system font, native controls, the user's light or 
 3. One accent hue, for primary action, links, selection and focus only.
 4. Two weights only: 400 and 600.
 5. No text below its density level's size (`COMFORT`). Sizes in `rem`, so the user's font size applies.
-6. Long reading text and CJK markets take the market's font stack or plain `sans-serif`. `system-ui` is for UI; it can pick a poor face for long paragraphs ✓ MDN.
+6. Long reading text and CJK markets: the market's font stack or plain `sans-serif`. `system-ui` is for UI; it can pick a poor face for long paragraphs ✓ MDN.
 7. Every value comes from the tables below. A brand accent replaces `--accent`; re-check contrast (Color).
 
 ## Type
@@ -39,7 +39,7 @@ Columns of numbers: `font-variant-numeric: tabular-nums`, aligned at the end.
 | 7 | 28/36 | h2 |
 | 8 | 35/40 | h1, page title |
 
-Steps 7 and 8 may run from a lower step to their own with `clamp()`; the rest stay fixed. Steps follow the Radix Themes type scale ✓. Reading width: about 70ch, this skill's choice within `MEASURE` (`rules/numbers.md`).
+Steps 7 and 8 may grow from a lower step to their own with `clamp()`; the rest stay fixed. Steps follow the Radix Themes type scale ✓. Reading width: about 70ch, this skill's choice within `MEASURE` (`rules/numbers.md`).
 
 ## Spacing and radius
 
@@ -69,13 +69,13 @@ Author in OKLCH; ship each role with `light-dark()` ✓ (Chrome 123, Firefox 120
 | `--danger` | #c4261d | #ff8a80 | 5.77/8.0 |
 
 - Never take the accent from the `AccentColor` keyword: Chrome supports it only from 149; some browsers return a fixed value against fingerprinting ✓ MDN, browser-compat-data.
-- Accent as text or under a text label must pass the contrast floor (`rules/base.md` → Floors).
+- Accent as text or under text must pass the contrast floor (`rules/base.md` → Floors).
 
 ## Focus, dark mode, forced colors
 
 - Focus: `:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }`. Accent reaches 3:1 on `--bg` in both themes: the ring meets WCAG 2.4.7 and the 2.4.13 focus-appearance size ✓. Never remove an outline without a replacement.
 - Dark mode: `:root { color-scheme: light dark; }`, values through `light-dark()`, following `prefers-color-scheme`. A user toggle sets `color-scheme: light` or `dark` on `:root`.
-- `color-scheme` settles nearly all that the browser itself draws. Use the page once in each theme; what still looks like another app (selected text, a scrollbar) takes `--accent` or `--border`, and stays readable.
+- `color-scheme` settles nearly all the browser draws. Use the page once in each theme; what still looks like another app (selected text, a scrollbar) takes `--accent` or `--border` and stays readable.
 - Forced colors: under `@media (forced-colors: active)`, borders that would vanish take a system color (`Canvas`, `CanvasText`, `ButtonBorder`, `Highlight`) ✓ MDN system-color.
 
 ## Tells
