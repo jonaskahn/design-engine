@@ -67,7 +67,7 @@ With a library (`extras/delivery/library.md` → Sync rules):
 - each built or touched component and screen has a file with `source`, `status`, a `## Verification` entry dated today;
 - indexes match files on disk; no raw token value in library files (grep hex, px, font names against the front matter);
 - each screen's Components table matches the rendered code; each component's `Used in` lists the screen;
-- web: `sheet-check.mjs` on the component sheet shows no Hard finding (`extras/elements/component-sheet.md` → Keep in step);
+- component page: `sheet-check.mjs` shows no Hard finding, a native one with `--url`, and is not in the build (`extras/elements/component-page.md` → Checks);
 - pilot leftovers: `settings.status` not `draft`; each confirmed screen's preview listed as `preview:` in its file. Delete screen previews only when the user asks; direction and palette previews go after the pick unless kept (`direction/pick.md`).
 
 ## Probe

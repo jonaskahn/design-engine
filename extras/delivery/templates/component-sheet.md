@@ -126,7 +126,7 @@ export const spec = {
     loading: 'shown on the page',
     error: 'shown on the page',
   },
-  roles: { '.sheet-label': 'text' },
+  roles: { '.sheet-label': 'text', '.sheet-swatch': 'text' }, // a color sample is no card
   exceptions: [],
   bottomLine: [],
 };

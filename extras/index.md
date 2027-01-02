@@ -18,7 +18,7 @@ The Claude Code plugin keeps this folder beside the skill: two folders above `SK
 | public kiosk | `extras/products/public-kiosk.md` |
 | a brand, app or style named as the reference; `mirror` | `extras/references/index.md`, then only that `extras/references/brands/<slug>.md`, or `extras/references/styles.md`; picked: `extras/references/lock-in.md` |
 
-Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component sheet, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check; leave the step out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
+Off in the plugin: the gate and its reviewers, the probe and every other script here, heavy research, trends, market notes, the library of files, the component page, the user store. Where a file above calls for one of them, `checks/quick-check.md` does the check; leave the step out. Asked for a medium or heavy review, or for one of these: say in one line that it needs the full edition, then do what core can.
 
 ## Targets
 
@@ -44,12 +44,12 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 | `modes/sketch.md`, step 4 | "research first" in the request runs before anything else (`extras/intake/research.md` → Heavy research); trend check: `extras/direction/trends.md` |
 | `modes/sketch.md`, steps 5–6 | bundles may carry a reference: `extras/references/index.md` → Choose; locked by `extras/references/lock-in.md` → Lock-in |
 | `modes/sketch.md`, step 10 | `extras/delivery/pilot.md`; the gate with its reviewers |
-| `modes/sketch.md`, step 11 | docs chosen with a full library: `extras/delivery/library.md` → Write; web: the component sheet when wanted |
+| `modes/sketch.md`, step 11 | docs chosen with a full library: `extras/delivery/library.md` → Write; the component page in the form the user picked |
 | `modes/tune.md`, Baseline and verify | measured regions: `extras/checks/layout-drift.md`; the probe on the part in every state it has |
-| `modes/tune.md`, Design files | an existing library follows `extras/delivery/library.md` → Write; an existing component sheet follows `extras/elements/component-sheet.md` → Keep in step |
+| `modes/tune.md`, Design files | an existing library follows `extras/delivery/library.md` → Write; an existing component page follows `extras/elements/component-sheet-sync.md` → Keep in step |
 | `modes/mirror.md`, step 1 | match the source against `extras/references/index.md` and saved references. A match: say so, use `extras/references/lock-in.md` → Lock-in, skip extraction unless the user wants a fresh read. Still report |
 | `modes/mirror.md`, step 5 | `extras/delivery/user-store.md` → Save a mirrored reference |
-| `modes/review.md`, 1. Inputs | component sheet present: run `extras/scripts/sheet-check.mjs` on it at every level. Medium and heavy also capture it. Never read the file whole |
+| `modes/review.md`, 1. Inputs | component page present: run `extras/scripts/sheet-check.mjs` on it at every level (native: with `--url`, when it runs here). Medium and heavy also capture it. Never read the file whole |
 | `modes/review.md`, 2. Scope | the level decides instead: `extras/checks/review/context.md` → Level |
 | `modes/review.md`, 3. Check | the gate without its loop; probe files in a temp folder; the context packet (`extras/checks/review/context.md` → Packet); native evidence level (`extras/checks/review/native.md` → Evidence levels) |
 | `modes/review.md`, 4. Report | the gate's score line, level first; native findings and readiness table: `extras/checks/review/native.md` → Report; heavy: the research check's three steps; contract rows not measured, by name |
@@ -58,6 +58,7 @@ Off in the plugin: the gate and its reviewers, the probe and every other script 
 | `checks/stress.md` → Run it | the probe can do four of the tries: a hard text, offline, a slow answer, one server error (`extras/delivery/templates/probe-spec.md`, stress states). By hand: the rest of its rows |
 | `rules/build.md` → Screen is the truth | the probe reads the computed result: `extras/checks/verify.md` → Probe |
 | `delivery/handoff.md` | Build Notes also hold level, risk, research status and store writes with the undo line. A full library: one line per file with status, the sheet with its score line. Paste library files only when they couldn't be written and the user asked |
+| `intake/project.md` → Facts first, a part that is missing | each framework's own motion, what makes a library trusted, how many searches: `extras/elements/part-sources.md` |
 | `elements/components.md` | catalog ids, states and sheet tier: `extras/elements/component-sheet.md` → Catalog |
 
 ## Cases
@@ -95,7 +96,9 @@ In every mode. With the named stage, or beside the file that names it.
 | email target | `extras/checks/gate-limits.md` |
 | comfort finding reported or waived | `extras/rules/comfort-findings.md` |
 | subagents cannot be created or are not permitted, one failed with steps left open, or nothing rendered | `extras/checks/review/fallbacks.md` |
-| component sheet asked, or one exists (web) | `extras/elements/component-sheet.md`; outside the pilot also `extras/elements/component-sheet-sync.md`; created, not only updated: also `extras/delivery/templates/component-sheet.md` |
+| component page asked, offered at the final decision, or one exists | `extras/elements/component-page.md`; outside the pilot also `extras/elements/component-sheet-sync.md` |
+| its form is settled | `extras/elements/component-sheet.md`; created, not only updated: HTML `extras/delivery/templates/component-sheet.md`, native `extras/delivery/templates/component-page.md` |
+| a part or a motion the project lacks, framework known | `extras/elements/part-sources.md` |
 
 ## By mode
 

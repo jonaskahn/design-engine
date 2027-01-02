@@ -5,7 +5,7 @@ The full check: `checks/quick-check.md` plus probe, reviewers and a score. Order
 Contents: Runs · 1. Scan · 2. Probe · 3. Look · 4. Review · 5. Score and loop · 6. Record
 
 **Runs:** wherever `checks/quick-check.md` runs, plus:
-- web component sheet when built or changed, with its limits (`extras/elements/component-sheet.md` → Checks);
+- component page when built or changed, with its limits (HTML `extras/elements/component-sheet.md` → Checks, native `extras/elements/component-page.md` → Checks);
 - mirrored source: scan and catalog sweep (test 2) as a report, no reviewer;
 - email (`extras/products/email.md`): `extras/checks/gate-limits.md` → Email.
 

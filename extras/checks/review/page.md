@@ -28,7 +28,7 @@ Every reviewer gets the context packet (`extras/checks/review/context.md`). The 
 | pilot of a new design | ✓ | ✓ | only when it must fit something existing (partial or code-only design, a product the request names) | context tier, every unit |
 | pilot of a reshape | ✓ | ✓ | ✓, checking what the user asked to keep | context tier, every unit |
 | mirror turned into a new design | ✓ | ✓ | — | context tier, every unit |
-| component sheet built or changed (pilot confirmed, library write, token change) | — | — | — | isolation tier: the sections the change touches; every section on a token or `settings` change |
+| component page built or changed (pilot confirmed, library write, token change) | — | — | — | isolation tier: the sections the change touches; every section on a token or `settings` change |
 | a new component, in any mode | by its mode's row | by its mode's row | by its mode's row | isolation tier on its sheet section when a sheet exists, context tier on each screen that uses it |
 
 Component review runs on web and email only (`extras/checks/review/component.md`).

@@ -8,7 +8,7 @@ Isolated, read-only reviewers (`extras/checks/review/page.md` → Shared rules) 
 
 Triggers: `extras/checks/review/page.md` → When.
 
-- **Isolation:** one `<section data-component>` of the component sheet (`extras/elements/component-sheet.md`), every catalog state. Judges anatomy, states, tokens, accessibility, themes.
+- **Isolation:** one `<section data-component>` of the component page, native or HTML (`extras/elements/component-page.md`), every catalog state. Judges anatomy, states, tokens, accessibility, themes.
 - **Context:** one component cluster or section on a screen. Judges use in place: role, hierarchy in its region, real content fit, responsive form per width, states reached here. Cites the sheet verdict; never re-judges what it verified unchanged. No sheet yet: context only, card from DESIGN.md, catalog, platform defaults.
 
 ## Units

@@ -36,6 +36,7 @@ The project's design in one file: every token, `settings:`, conventions, the led
   | `look` | `native` · `reference: <name or link>` · `custom` · `mixed`, set by the look question (`intake/look.md` → Look question) | routing (`platforms/<platform>/look.md`), direction, review |
   | `look-source` | `user` · `detected` · `suggested` (unattended): where the look came from | review (tag of the look reading; findings resting on a `suggested` one stay P2) |
   | `look-scope` | `mixed` only: custom layers, e.g. `[content, controls]`; the rest stay native. Layers: `content`, `controls`, `navigation`, `chrome`, `motion` | review layers, scanner (idiom rules) |
+  | `component-page` | `native` · `html` · `none`: the user's answer, never asked twice | the component page, where the edition has one |
   | `design-system` | path of the app's own system (tokens, components, docs), e.g. `packages/ui` | alignment review under `custom` or `mixed` |
   | `preview-devices` | named devices previews draw, one per target and form factor, e.g. `[iPhone 18 Pro, Pixel 11]` | `platforms/device-frames.md` |
 

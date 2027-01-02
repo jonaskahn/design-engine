@@ -1,18 +1,8 @@
 # Component sheet
 
-Contents: When · What it shows · Catalog · Rules · Keep in step · Checks
+Contents: What it shows · Catalog · Rules · Keep in step · Checks
 
-One page: every standard web component in the locked look, every reachable state, every shipped theme. Answers "what does a disabled select look like here?" Also called kitchen sink, component gallery, UI style sheet; not a mood board. Web only: native targets use the platform's gallery (`platforms/<platform>/look.md`).
-
-## When
-
-| moment | sheet |
-|---|---|
-| direction pick, pilot | none: look not locked |
-| pilot confirmed (`sketch`, `reshape` with a new direction), docs chosen with the full library | with the library, same response (`extras/delivery/library.md` → Write) |
-| any other run | only when the user asks for it, or the sheet already exists |
-
-Backfill, `tune`, `continue`, `review`, a user's ask, unattended runs: `extras/elements/component-sheet-sync.md` → When.
+One page: every standard web component in the locked look, every reachable state, every shipped theme. Answers "what does a disabled select look like here?" Also called kitchen sink, component gallery, UI style sheet; not a mood board. This is the HTML form of the component page. When to make one, and HTML or the project's own framework: `extras/elements/component-page.md`. The native form takes What it shows and Catalog from here.
 
 Saved as `previews/components.html` in the library folder (`settings.library`, else `docs/designs/`); no writable project: a file or artifact. Never in the product build.
 

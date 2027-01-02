@@ -22,7 +22,7 @@ No request: ask in one line what to design, change or review, naming the modes; 
 2. One call: stage 1 batch plus `DESIGN.md`, `docs/DESIGN.md`, `design/DESIGN.md`, `docs/designs/`, token and theme files. `intake/request.md → Detect` finds more: one more batch.
 3. Report the inventory (`intake/request.md → Inventory`), then ask.
 
-**Extras.** `extras/index.md` in this folder is the full edition: read it in stage 1, except for `part`; it adds files to the batches below. Found two folders up instead, as the plugin has it: only its → Plugin section applies. In neither place: core. A request for an extra you don't have (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component sheet, a file per component) gets one line that says so, then the best core can do.
+**Extras.** `extras/index.md` in this folder is the full edition: read it in stage 1, except for `part`; it adds files to the batches below. Found two folders up instead, as the plugin has it: only its → Plugin section applies. In neither place: core. A request for an extra you don't have (an email, a GNOME, KDE or Qt look, a medium or heavy review, a component page, a file per component) gets one line that says so, then the best core can do.
 
 ## Mode
 

@@ -107,7 +107,7 @@ Details: inline
 | button | [components/button.md](docs/designs/components/button.md) | <path> | <designed / built / verified / removed> |
 | toast | — | <path> | code only |
 
-Sheet: [previews/components.html](docs/designs/previews/components.html) · synced <date> (web, only when the sheet exists)
+Component page: [previews/components.html](docs/designs/previews/components.html) or <folder, and address in development> · html or native <framework> · synced <date> (only when it exists)
 
 <shared conventions across components, in a few lines>
 

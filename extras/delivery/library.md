@@ -19,7 +19,7 @@ docs/designs/
 ├── components/<name>.md       one per component
 ├── screens/<name>.md          one per screen or page
 ├── previews/<screen>.html     pilot and design-only previews; screenshots beside them
-└── previews/components.html    web: the component sheet, every component in every state (extras/elements/component-sheet.md)
+└── previews/components.html    component page in its HTML form (extras/elements/component-page.md); a native one lives in the code
 ```
 
 - Design docs already elsewhere: use that folder, record it in `settings.library`. Never move existing files.
@@ -34,9 +34,9 @@ Only when docs is an output (`intake/host.md` → Output) and the user wants the
 | moment | write |
 |---|---|
 | pilot built (`extras/delivery/pilot.md`) | DESIGN.md `status: draft` only, never over a confirmed one (`modes/reshape.md` → Pilot and library): ledger holds the brief, Overview names the picked bundle. Two bundles: draft names both, no tokens; each pilot's files hold its values |
-| pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`); every foundation with content; a file per pilot component and screen; other screens of the experience as `planned` index rows (no file); web: component sheet `previews/components.html` |
+| pilot confirmed | DESIGN.md (`status: confirmed <date>`, full `settings:`); every foundation with content; a file per pilot component and screen; other screens of the experience as `planned` index rows (no file); the component page in the form the user picked |
 | docs chosen on a code-only design (backfill) | DESIGN.md from the locked inventory with `file:line` sources; foundations; only components and screens this run touches. Rest of the code: `code only` index rows, no file |
-| build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows; sheet sections of each component touched, whole sheet when tokens or settings changed |
+| build or fix on a confirmed library | files of every component and screen built or touched; new component files; new token keys marked `# added`; index rows; component page: sections of each component touched, all of it when tokens or settings changed |
 | design-only run on a confirmed library, no pilot | nothing on disk; DESIGN.md block and changed files in the response, plus one line offering to save |
 
 On an existing library, writing is part of a build or fix: no extra question. Nothing writable (chat, no project): the handoff carries the DESIGN.md block; library files go in the response only when asked.
@@ -48,5 +48,5 @@ On an existing library, writing is part of a build or fix: no extra question. No
 - Every component and screen file records its `source` path, or `none` while a preview.
 - A screen's `template:` names a template in `layout.md` → Page templates, or `none`.
 - Indexes match files on disk. A row without a file only as `planned` or `code only`. A file without a row is an error.
-- The component sheet follows DESIGN.md and component files, never the reverse: a look changed only on the sheet is drift (`extras/elements/component-sheet.md` → Keep in step).
+- The component page follows DESIGN.md and component files, never the reverse: a look changed only on the page is drift (`extras/elements/component-sheet-sync.md` → Keep in step).
 - Library changes are listed in the handoff and checked in `extras/checks/verify.md` → Library sync.
